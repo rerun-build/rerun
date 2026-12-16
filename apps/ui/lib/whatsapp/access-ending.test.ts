@@ -6,6 +6,7 @@ import { deliverWhatsApp } from './send'
 vi.mock('./send', () => ({ deliverWhatsApp: vi.fn() }))
 vi.mock('@/ee/lib/lifecycle/recipient', () => ({ loadFirstName: vi.fn(async () => 'Lucien') }))
 vi.mock('@/lib/og/board-image', () => ({ boardImageUrl: vi.fn((scene: unknown) => `https://app.rerun.build/og/board?scene=${JSON.stringify(scene)}`) }))
+vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), isLifetimePlan: (await import('@/ee/lib/billing/plans')).isLifetimePlan }))
 
 type Tables = { workspaces?: SupabaseResult; workspace_members?: SupabaseResult; agents?: SupabaseResult; notifications?: SupabaseResult }
 
@@ -76,6 +77,13 @@ describe('sweepAccessEnding', () => {
 
         expect(deliverWhatsApp).not.toHaveBeenCalled()
         expect(report.skipped).toEqual(['7: no_coworker'])
+    })
+
+    it('leaves alone a lifetime workspace that kept the end date of its cancelled trial', async () => {
+        const report = await sweepAccessEnding(database({ workspaces: { data: [{ id: 7, plan: 'lifetime', subscription_cancel_at: ENDS_AT }] } }).client, NOW)
+
+        expect(deliverWhatsApp).not.toHaveBeenCalled()
+        expect(report).toEqual({ considered: 1, sent: [], skipped: ['7: lifetime'] })
     })
 
     it('reports a refusal, and keeps a message already sent out of the report', async () => {

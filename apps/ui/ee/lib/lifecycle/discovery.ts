@@ -10,6 +10,7 @@ import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { isMachineEntitled, isPaidSubscription, isTrialLapsed } from '@/ee/lib/billing/entitlement'
+import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { wantsCategoryEmail } from '@/lib/notifications/prefs'
 import { loadRecommendCandidates, recommendContext, shortlistTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
@@ -39,6 +40,7 @@ type Client = SupabaseClient<Database>
 export type WorkspaceRow = {
     id: number
     name: string | null
+    plan: string | null
     trial_ends_at: string | null
     subscription_status: string | null
     subscription_cancel_at: string | null
@@ -60,6 +62,7 @@ export type WorkspaceRow = {
 const WORKSPACE_COLUMNS = [
     'id',
     'name',
+    'plan',
     'trial_ends_at',
     'subscription_status',
     'subscription_cancel_at',
@@ -397,7 +400,8 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             trialLapsed: !!workspace && isTrialLapsed(workspace.subscription_status, workspace.first_paid_at),
             trialPaymentFailed: workspace?.subscription_status === 'past_due',
             subscriptionPaid: isPaidSubscription(workspace?.subscription_status),
-            subscriptionCancelAt: workspace?.subscription_cancel_at ? new Date(workspace.subscription_cancel_at) : null,
+            // A lifetime plan never ends: a date there is the one its cancelled trial left before the code.
+            subscriptionCancelAt: workspace?.subscription_cancel_at && !isLifetimePlan(workspace) ? new Date(workspace.subscription_cancel_at) : null,
             boxesArchivedAt: workspace?.boxes_archived_at ? new Date(workspace.boxes_archived_at) : null,
             pausedArchive: expiringArchives.get(user.workspace_id) ?? null,
             renewalReminderAt: workspace?.renewal_reminder_at && workspace.renewal_reminder_user_id === user.id ? new Date(workspace.renewal_reminder_at) : null,

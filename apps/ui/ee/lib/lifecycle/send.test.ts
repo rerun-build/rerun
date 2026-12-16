@@ -81,6 +81,7 @@ const user: UserRow = { id: 'user-1', workspace_id: 1, signed_up_at: null, email
 const workspace: WorkspaceRow = {
     id: 1,
     name: 'Acme',
+    plan: 'base',
     trial_ends_at: null,
     subscription_status: 'trialing',
     subscription_cancel_at: null,

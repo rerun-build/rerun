@@ -162,6 +162,18 @@ describe('loadLifecycleContext', () => {
         expect(snapshots.map(snapshot => snapshot.userId)).toEqual(['soon'])
     })
 
+    it('counts down to nothing on a lifetime plan that kept the end date of its cancelled trial', async () => {
+        const db = database({
+            workspaces: [workspace(20, { plan: 'lifetime', subscription_cancel_at: at(3 * DAY) }), workspace(21, { plan: 'base', subscription_cancel_at: at(3 * DAY) })],
+            workspace_members: [member(20, 'lifetime', '2026-02-01T00:00:00.000Z'), member(21, 'base', '2026-02-01T00:00:00.000Z')],
+            users: [user('lifetime', 20), user('base', 21)],
+        })
+
+        const { snapshots } = await loadLifecycleContext(db.client, NOW)
+
+        expect(Object.fromEntries(snapshots.map(snapshot => [snapshot.userId, snapshot.subscriptionCancelAt]))).toEqual({ lifetime: null, base: new Date(at(3 * DAY)) })
+    })
+
     it('reaches whoever asked for a due renewal reminder, and only them', async () => {
         const db = database({
             workspaces: [

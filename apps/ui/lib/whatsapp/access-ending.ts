@@ -1,5 +1,6 @@
 // The message that goes out a day before a cancelled subscription, paid or still in trial, reaches
 // its end. No 'server-only', like the rest of this folder: a Trigger.dev task runs it.
+import { isLifetimePlan } from '@rerun/cloud/billing'
 import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
@@ -25,7 +26,7 @@ const HOME_PATH = ''
 
 export type AccessEndingReport = { considered: number; sent: number[]; skipped: string[] }
 
-type EndingWorkspace = { id: number; subscription_cancel_at: string | null }
+type EndingWorkspace = { id: number; plan: string | null; subscription_cancel_at: string | null }
 
 async function messageFor(supabase: SupabaseClient<Database>, workspaceId: number, ownerId: string, now: Date): Promise<WhatsAppMessage | null> {
     const team = await loadTeam(supabase, workspaceId)
@@ -48,7 +49,7 @@ export async function sweepAccessEnding(supabase: SupabaseClient<Database>, now:
     const { data } = await selectMany(
         supabase,
         'workspaces',
-        ['id', 'subscription_cancel_at'] as const,
+        ['id', 'plan', 'subscription_cancel_at'] as const,
         { subscription_cancel_at: { gte: now.toISOString(), lte: new Date(now.getTime() + ACCESS_ENDING_LEAD_MS).toISOString() }, ...(only ? { id: only } : {}) },
         { column: 'subscription_cancel_at', ascending: true },
     )
@@ -56,6 +57,11 @@ export async function sweepAccessEnding(supabase: SupabaseClient<Database>, now:
     const report: AccessEndingReport = { considered: workspaces.length, sent: [], skipped: [] }
 
     for (const workspace of workspaces) {
+        // A lifetime plan never ends. The date is the one its cancelled trial left before the code.
+        if (isLifetimePlan(workspace)) {
+            report.skipped.push(`${workspace.id}: lifetime`)
+            continue
+        }
         try {
             const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspace.id })
             const owner = members?.[0]
