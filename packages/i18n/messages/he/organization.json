@@ -14,7 +14,8 @@
         "alerts": "{count, plural, one {דבר אחד מחכה לך} two {# דברים מחכים לך} other {# דברים מחכים לך}}",
         "billing": "חיובים",
         "offer": "White label",
-        "templates": "תבניות"
+        "templates": "תבניות",
+        "apps": "אפליקציות"
     },
     "suspended": {
         "title": "הארגון הזה מושעה",
@@ -637,7 +638,8 @@
             "app": "תצוגה מקדימה של האפליקציה",
             "auth": "תצוגה מקדימה של דף הכניסה",
             "components": "תצוגה מקדימה של רכיבי האפליקציה",
-            "dialog": "תצוגה מקדימה של דיאלוג"
+            "dialog": "תצוגה מקדימה של דיאלוג",
+            "phone": "תצוגה מקדימה של אפליקציית המובייל"
         },
         "admin": "מנהל",
         "search": "חיפוש",
@@ -1217,7 +1219,8 @@
             "app": "אפליקציה",
             "auth": "כניסה",
             "components": "רכיבים",
-            "dialog": "דיאלוג"
+            "dialog": "דיאלוג",
+            "phone": "מובייל"
         },
         "split": "פיצול",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "{price} לעמית לחודש",
             "hint": "נוסף לחשבונית ה-White label שלכם בכל חודש. הלקוח שלכם משתמש עד הכמות שאתם נותנים, תחת המותג שלכם.",
             "hintManual": "נוסף לחשבונית החוזה שלכם בכל חודש. הלקוח שלכם משתמש עד הכמות שאתם נותנים, תחת המותג שלכם."
+        }
+    },
+    "apps": {
+        "title": "אפליקציות",
+        "renews": "מתחדש ב-{date}",
+        "progress": "{done}/{total}",
+        "guide": "לפתוח את המדריך",
+        "store": "חנות",
+        "download": "הורדה",
+        "editBrand": "לערוך במותג",
+        "sections": {
+            "setup": "הגדרה",
+            "apps": "האפליקציות שלך",
+            "usage": "שימוש"
+        },
+        "usage": {
+            "installs": "התקנות",
+            "active": "פעילים, 7 ימים",
+            "mobileOnly": "iPhone ו-Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "בהכנה",
+            "review": "בבדיקה",
+            "live": "פעיל"
+        },
+        "owner": {
+            "you": "תורך",
+            "us": "Rerun",
+            "done": "הושלם"
+        },
+        "steps": {
+            "duns": "מספר D-U-N-S",
+            "apple": "חשבון Apple Developer",
+            "google": "חשבון Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "להזמין את {email}",
+            "holder": "השלבים של בעל חשבון Apple",
+            "icon": "לוגו מרובע, 1024 פיקסלים, במותג",
+            "build": "בניית האפליקציות",
+            "test": "גרסת בדיקה",
+            "submit": "בדיקת החנות"
+        },
+        "offer": {
+            "title": "{name}, בכיס של הלקוחות שלך",
+            "lead": "האפליקציות שלך ב-<appStore>App Store</appStore>, ב-<googlePlay>Google Play</googlePlay>, ב-<mac>Mac</mac> וב-<windows>Windows</windows>.",
+            "packs": {
+                "mobile": "מובייל",
+                "desktop": "שולחן עבודה",
+                "pack": "מובייל + שולחן עבודה"
+            },
+            "perYear": "/ שנה",
+            "save": "חסכו {amount}",
+            "setup": "הקמה <strike>{amount}</strike> במתנה",
+            "buy": "לקנות",
+            "ask": "לפנות אלינו",
+            "asked": "הבקשה נשלחה",
+            "store": {
+                "where": "App Store",
+                "get": "להוריד"
+            },
+            "choose": "בחרו את האפליקציות",
+            "included": {
+                "ios": "אפליקציית iPhone ב-App Store",
+                "android": "אפליקציית Android ב-Google Play",
+                "mac": "אפליקציית Mac",
+                "windows": "אפליקציית Windows",
+                "linux": "אפליקציית Linux"
+            }
         }
     },
     "trialEnd": {

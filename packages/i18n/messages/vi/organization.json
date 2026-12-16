@@ -14,7 +14,8 @@
         "alerts": "{count, plural, other {# cần bạn}}",
         "billing": "Thanh toán",
         "offer": "White label",
-        "templates": "Mẫu"
+        "templates": "Mẫu",
+        "apps": "Ứng dụng"
     },
     "suspended": {
         "title": "Tổ chức này đã bị tạm ngưng",
@@ -637,7 +638,8 @@
             "app": "Xem trước app",
             "auth": "Xem trước trang đăng nhập",
             "components": "Xem trước các thành phần của app",
-            "dialog": "Xem trước một hộp thoại"
+            "dialog": "Xem trước một hộp thoại",
+            "phone": "Xem trước ứng dụng di động"
         },
         "admin": "Quản trị",
         "search": "Tìm kiếm",
@@ -1217,7 +1219,8 @@
             "app": "Ứng dụng",
             "auth": "Đăng nhập",
             "components": "Thành phần",
-            "dialog": "Hộp thoại"
+            "dialog": "Hộp thoại",
+            "phone": "Di động"
         },
         "split": "Chia đôi",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "{price} mỗi coworker mỗi tháng",
             "hint": "Được cộng vào hóa đơn white label của bạn mỗi tháng. Khách hàng của bạn dùng tối đa số bạn cấp, dưới thương hiệu của bạn.",
             "hintManual": "Được cộng vào hóa đơn hợp đồng của bạn mỗi tháng. Khách hàng của bạn dùng tối đa số bạn cấp, dưới thương hiệu của bạn."
+        }
+    },
+    "apps": {
+        "title": "Ứng dụng",
+        "renews": "Gia hạn vào {date}",
+        "progress": "{done}/{total}",
+        "guide": "Mở hướng dẫn",
+        "store": "Store",
+        "download": "Tải xuống",
+        "editBrand": "Sửa trong Thương hiệu",
+        "sections": {
+            "setup": "Thiết lập",
+            "apps": "Ứng dụng của bạn",
+            "usage": "Mức dùng"
+        },
+        "usage": {
+            "installs": "Lượt cài đặt",
+            "active": "Hoạt động, 7 ngày",
+            "mobileOnly": "iPhone và Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "Đang chuẩn bị",
+            "review": "Đang duyệt",
+            "live": "Đã lên"
+        },
+        "owner": {
+            "you": "Đến lượt bạn",
+            "us": "Rerun",
+            "done": "Xong"
+        },
+        "steps": {
+            "duns": "Mã D-U-N-S",
+            "apple": "Tài khoản Apple Developer",
+            "google": "Tài khoản Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Mời {email}",
+            "holder": "Các bước của chủ tài khoản Apple",
+            "icon": "Logo vuông, 1024 px, trong Thương hiệu",
+            "build": "Xây dựng ứng dụng",
+            "test": "Bản thử nghiệm",
+            "submit": "Duyệt trên store"
+        },
+        "offer": {
+            "title": "{name}, trong túi khách hàng của bạn",
+            "lead": "Ứng dụng của bạn trên <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> và <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Di động",
+                "desktop": "Máy tính",
+                "pack": "Di động + Máy tính"
+            },
+            "perYear": "/ năm",
+            "save": "Tiết kiệm {amount}",
+            "setup": "Phí thiết lập <strike>{amount}</strike> được tặng",
+            "buy": "Mua",
+            "ask": "Liên hệ chúng tôi",
+            "asked": "Đã gửi yêu cầu",
+            "store": {
+                "where": "App Store",
+                "get": "Tải"
+            },
+            "choose": "Chọn ứng dụng của bạn",
+            "included": {
+                "ios": "Ứng dụng iPhone, trên App Store",
+                "android": "Ứng dụng Android, trên Google Play",
+                "mac": "Ứng dụng Mac",
+                "windows": "Ứng dụng Windows",
+                "linux": "Ứng dụng Linux"
+            }
         }
     },
     "trialEnd": {

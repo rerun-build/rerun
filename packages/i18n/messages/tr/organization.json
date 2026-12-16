@@ -14,7 +14,8 @@
         "alerts": "{count, plural, one {# sizi bekliyor} other {# sizi bekliyor}}",
         "billing": "Faturalandırma",
         "offer": "White label",
-        "templates": "Şablonlar"
+        "templates": "Şablonlar",
+        "apps": "Uygulamalar"
     },
     "suspended": {
         "title": "Bu kuruluş askıya alındı",
@@ -637,7 +638,8 @@
             "app": "Uygulamanın önizlemesi",
             "auth": "Giriş sayfasının önizlemesi",
             "components": "Uygulama bileşenlerinin önizlemesi",
-            "dialog": "Bir iletişim kutusunun önizlemesi"
+            "dialog": "Bir iletişim kutusunun önizlemesi",
+            "phone": "Mobil uygulama önizlemesi"
         },
         "admin": "Yönetici",
         "search": "Ara",
@@ -1217,7 +1219,8 @@
             "app": "Uygulama",
             "auth": "Giriş",
             "components": "Bileşenler",
-            "dialog": "İletişim kutusu"
+            "dialog": "İletişim kutusu",
+            "phone": "Mobil"
         },
         "split": "Bölünmüş",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "Coworker başına ayda {price}",
             "hint": "Her ay white label faturanıza eklenir. Müşteriniz verdiğiniz sayıya kadar kullanır, markanız altında.",
             "hintManual": "Her ay sözleşme faturanıza eklenir. Müşteriniz verdiğiniz sayıya kadar kullanır, markanız altında."
+        }
+    },
+    "apps": {
+        "title": "Uygulamalar",
+        "renews": "{date} tarihinde yenilenir",
+        "progress": "{done}/{total}",
+        "guide": "Kılavuzu aç",
+        "store": "Mağaza",
+        "download": "İndir",
+        "editBrand": "Marka'da düzenle",
+        "sections": {
+            "setup": "Kurulum",
+            "apps": "Uygulamalarınız",
+            "usage": "Kullanım"
+        },
+        "usage": {
+            "installs": "Kurulumlar",
+            "active": "Etkin, 7 gün",
+            "mobileOnly": "iPhone ve Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "Hazırlanıyor",
+            "review": "İncelemede",
+            "live": "Yayında"
+        },
+        "owner": {
+            "you": "Sıra sizde",
+            "us": "Rerun",
+            "done": "Bitti"
+        },
+        "steps": {
+            "duns": "D-U-N-S numarası",
+            "apple": "Apple Developer hesabı",
+            "google": "Google Play hesabı",
+            "azure": "Azure Artifact Signing",
+            "invite": "Davet et: {email}",
+            "holder": "Apple hesap sahibinin adımları",
+            "icon": "Marka'da kare logo, 1024 px",
+            "build": "Uygulamaları derle",
+            "test": "Test sürümü",
+            "submit": "Mağaza incelemesi"
+        },
+        "offer": {
+            "title": "{name}, müşterilerinizin cebinde",
+            "lead": "Uygulamalarınız <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> ve <windows>Windows</windows> üzerinde.",
+            "packs": {
+                "mobile": "Mobil",
+                "desktop": "Masaüstü",
+                "pack": "Mobil + Masaüstü"
+            },
+            "perYear": "/ yıl",
+            "save": "{amount} tasarruf edin",
+            "setup": "Kurulum <strike>{amount}</strike> hediye",
+            "buy": "Satın al",
+            "ask": "Bize sorun",
+            "asked": "Talep gönderildi",
+            "store": {
+                "where": "App Store",
+                "get": "Edinin"
+            },
+            "choose": "Uygulamalarınızı seçin",
+            "included": {
+                "ios": "App Store'da iPhone uygulaması",
+                "android": "Google Play'de Android uygulaması",
+                "mac": "Mac uygulaması",
+                "windows": "Windows uygulaması",
+                "linux": "Linux uygulaması"
+            }
         }
     },
     "trialEnd": {

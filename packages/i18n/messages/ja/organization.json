@@ -14,7 +14,8 @@
         "alerts": "{count, plural, other {#件の対応が必要}}",
         "billing": "請求",
         "offer": "ホワイトラベル",
-        "templates": "テンプレート"
+        "templates": "テンプレート",
+        "apps": "アプリ"
     },
     "suspended": {
         "title": "この組織は停止されています",
@@ -637,7 +638,8 @@
             "app": "アプリのプレビュー",
             "auth": "サインインページのプレビュー",
             "components": "アプリのコンポーネントのプレビュー",
-            "dialog": "ダイアログのプレビュー"
+            "dialog": "ダイアログのプレビュー",
+            "phone": "モバイルアプリのプレビュー"
         },
         "admin": "管理者",
         "search": "検索",
@@ -1217,7 +1219,8 @@
             "app": "アプリ",
             "auth": "サインイン",
             "components": "コンポーネント",
-            "dialog": "ダイアログ"
+            "dialog": "ダイアログ",
+            "phone": "モバイル"
         },
         "split": "分割",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "コワーカー1人あたり月額{price}",
             "hint": "毎月、ホワイトラベルの請求に加算されます。クライアントは、あなたが付与した範囲内で、あなたのブランドで利用できます。",
             "hintManual": "毎月、契約の請求書に加算されます。クライアントは、あなたが付与した範囲内で、あなたのブランドで利用できます。"
+        }
+    },
+    "apps": {
+        "title": "アプリ",
+        "renews": "{date}に更新",
+        "progress": "{done}/{total}",
+        "guide": "ガイドを開く",
+        "store": "ストア",
+        "download": "ダウンロード",
+        "editBrand": "ブランドで編集",
+        "sections": {
+            "setup": "セットアップ",
+            "apps": "あなたのアプリ",
+            "usage": "使用量"
+        },
+        "usage": {
+            "installs": "インストール数",
+            "active": "アクティブ、7日間",
+            "mobileOnly": "iPhoneとAndroid"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "準備中",
+            "review": "審査中",
+            "live": "公開中"
+        },
+        "owner": {
+            "you": "あなたの番",
+            "us": "Rerun",
+            "done": "完了"
+        },
+        "steps": {
+            "duns": "D-U-N-S番号",
+            "apple": "Apple Developerアカウント",
+            "google": "Google Playアカウント",
+            "azure": "Azure Artifact Signing",
+            "invite": "{email}を招待",
+            "holder": "Appleアカウント保有者の手順",
+            "icon": "正方形のロゴ、1024 px、ブランドで設定",
+            "build": "アプリのビルド",
+            "test": "テスト版",
+            "submit": "ストア審査"
+        },
+        "offer": {
+            "title": "{name}を、お客様のポケットに",
+            "lead": "あなたのアプリを<appStore>App Store</appStore>、<googlePlay>Google Play</googlePlay>、<mac>Mac</mac>、<windows>Windows</windows>で。",
+            "packs": {
+                "mobile": "モバイル",
+                "desktop": "デスクトップ",
+                "pack": "モバイル + デスクトップ"
+            },
+            "perYear": "/ 年",
+            "save": "{amount}お得",
+            "setup": "セットアップ費用<strike>{amount}</strike>は無料",
+            "buy": "購入",
+            "ask": "問い合わせ",
+            "asked": "リクエストを送信しました",
+            "store": {
+                "where": "App Store",
+                "get": "入手"
+            },
+            "choose": "アプリを選択",
+            "included": {
+                "ios": "iPhoneアプリ、App Storeで配信",
+                "android": "Androidアプリ、Google Playで配信",
+                "mac": "Macアプリ",
+                "windows": "Windowsアプリ",
+                "linux": "Linuxアプリ"
+            }
         }
     },
     "trialEnd": {

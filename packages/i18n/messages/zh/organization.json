@@ -14,7 +14,8 @@
         "alerts": "{count, plural, other {# 项需要您处理}}",
         "billing": "账单",
         "offer": "白标",
-        "templates": "模板"
+        "templates": "模板",
+        "apps": "应用"
     },
     "suspended": {
         "title": "此组织已被暂停",
@@ -637,7 +638,8 @@
             "app": "应用预览",
             "auth": "登录页面预览",
             "components": "应用组件预览",
-            "dialog": "对话框预览"
+            "dialog": "对话框预览",
+            "phone": "移动应用预览"
         },
         "admin": "管理员",
         "search": "搜索",
@@ -1217,7 +1219,8 @@
             "app": "应用",
             "auth": "登录",
             "components": "组件",
-            "dialog": "对话框"
+            "dialog": "对话框",
+            "phone": "移动端"
         },
         "split": "分屏",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "每位同事每月 {price}",
             "hint": "每月计入您的白标账单。您的客户最多可使用您提供的数量，使用您的品牌。",
             "hintManual": "每月计入您的合同账单。您的客户最多可使用您提供的数量，使用您的品牌。"
+        }
+    },
+    "apps": {
+        "title": "应用",
+        "renews": "将于 {date} 续订",
+        "progress": "{done} / {total}",
+        "guide": "打开指南",
+        "store": "商店",
+        "download": "下载",
+        "editBrand": "在品牌中编辑",
+        "sections": {
+            "setup": "设置",
+            "apps": "您的应用",
+            "usage": "使用情况"
+        },
+        "usage": {
+            "installs": "安装量",
+            "active": "7 天活跃",
+            "mobileOnly": "iPhone 和 Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "准备中",
+            "review": "审核中",
+            "live": "已上线"
+        },
+        "owner": {
+            "you": "轮到您",
+            "us": "Rerun",
+            "done": "已完成"
+        },
+        "steps": {
+            "duns": "D-U-N-S 编号",
+            "apple": "Apple Developer 账号",
+            "google": "Google Play 账号",
+            "azure": "Azure Artifact Signing",
+            "invite": "邀请 {email}",
+            "holder": "Apple 账号持有人的步骤",
+            "icon": "品牌中的方形标志，1024 px",
+            "build": "构建应用",
+            "test": "测试版本",
+            "submit": "商店审核"
+        },
+        "offer": {
+            "title": "{name}，装进客户的口袋",
+            "lead": "您的应用将上架 <appStore>App Store</appStore>、<googlePlay>Google Play</googlePlay>、<mac>Mac</mac> 和 <windows>Windows</windows>。",
+            "packs": {
+                "mobile": "移动端",
+                "desktop": "桌面端",
+                "pack": "移动端 + 桌面端"
+            },
+            "perYear": "/ 年",
+            "save": "立省 {amount}",
+            "setup": "设置费 <strike>{amount}</strike> 免费",
+            "buy": "购买",
+            "ask": "联系我们",
+            "asked": "请求已发送",
+            "store": {
+                "where": "App Store",
+                "get": "获取"
+            },
+            "choose": "选择您的应用",
+            "included": {
+                "ios": "App Store 上的 iPhone 应用",
+                "android": "Google Play 上的 Android 应用",
+                "mac": "Mac 应用",
+                "windows": "Windows 应用",
+                "linux": "Linux 应用"
+            }
         }
     },
     "trialEnd": {

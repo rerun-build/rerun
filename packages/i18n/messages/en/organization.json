@@ -95,7 +95,8 @@
         "alerts": "{count, plural, one {# needs you} other {# need you}}",
         "billing": "Billing",
         "offer": "White label",
-        "templates": "Templates"
+        "templates": "Templates",
+        "apps": "Apps"
     },
     "suspended": {
         "title": "This organization is suspended",
@@ -718,7 +719,8 @@
             "app": "Preview of the app",
             "auth": "Preview of the sign-in page",
             "components": "Preview of the app's components",
-            "dialog": "Preview of a dialog"
+            "dialog": "Preview of a dialog",
+            "phone": "Preview of the mobile app"
         },
         "admin": "Admin",
         "search": "Search",
@@ -1303,7 +1305,8 @@
             "app": "App",
             "auth": "Sign-in",
             "components": "Components",
-            "dialog": "Dialog"
+            "dialog": "Dialog",
+            "phone": "Mobile"
         },
         "split": "Split",
         "groupHints": {
@@ -1402,6 +1405,82 @@
             "pricePerCoworker": "{price} per coworker per month",
             "hint": "Added to your white label bill every month. Your client uses up to what you give, under your brand.",
             "hintManual": "Added to the invoice of your contract every month. Your client uses up to what you give, under your brand."
+        }
+    },
+    "apps": {
+        "title": "Apps",
+        "renews": "Renews on {date}",
+        "ends": "Ends on {date}",
+        "progress": "{done}/{total}",
+        "guide": "Open the guide",
+        "store": "Store",
+        "download": "Download",
+        "editBrand": "Edit in Brand",
+        "sections": {
+            "setup": "Setup",
+            "apps": "Your apps",
+            "usage": "Usage"
+        },
+        "usage": {
+            "installs": "Installs",
+            "active": "Active, 7 days",
+            "mobileOnly": "iPhone and Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "Preparing",
+            "review": "In review",
+            "live": "Live"
+        },
+        "owner": {
+            "you": "Your turn",
+            "us": "Rerun",
+            "done": "Done"
+        },
+        "steps": {
+            "duns": "D-U-N-S number",
+            "apple": "Apple Developer account",
+            "google": "Google Play account",
+            "azure": "Azure Artifact Signing",
+            "invite": "Invite {email}",
+            "holder": "Apple account holder's steps",
+            "icon": "Square logo, 1024 px, in Brand",
+            "build": "Build the apps",
+            "test": "Test version",
+            "submit": "Store review"
+        },
+        "offer": {
+            "title": "{name}, in your clients' pockets",
+            "lead": "Your apps on <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> and <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Mobile",
+                "desktop": "Desktop",
+                "pack": "Mobile + Desktop"
+            },
+            "perYear": "/ year",
+            "save": "Save {amount}",
+            "setup": "Setup <strike>{amount}</strike> offered",
+            "buy": "Buy",
+            "ask": "Ask us",
+            "asked": "Request sent",
+            "store": {
+                "where": "App Store",
+                "get": "Get"
+            },
+            "choose": "Choose your apps",
+            "included": {
+                "ios": "iPhone app, on the App Store",
+                "android": "Android app, on Google Play",
+                "mac": "Mac app",
+                "windows": "Windows app",
+                "linux": "Linux app"
+            }
         }
     }
 }

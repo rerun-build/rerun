@@ -17,8 +17,8 @@ import { PreviewFrame } from '../PreviewFrame'
 export type PreviewMode = ThemeMode | 'split'
 
 const PREVIEW_SURFACES_SHOWN: PreviewSurface[] = ['app', 'components', 'dialog', 'auth']
-const SURFACE_ICON: Record<PreviewSurface, ReactNode> = { app: <MessageSquareIcon />, components: <LayoutGridIcon />, dialog: <SquareIcon />, auth: <LogInIcon /> }
-const SURFACE_PATH: Record<PreviewSurface, string> = { app: '/', components: '/components', dialog: '/invite', auth: '/sign-in' }
+const SURFACE_ICON: Record<PreviewSurface, ReactNode> = { app: <MessageSquareIcon />, components: <LayoutGridIcon />, dialog: <SquareIcon />, auth: <LogInIcon />, phone: <MessageSquareIcon /> }
+const SURFACE_PATH: Record<PreviewSurface, string> = { app: '/', components: '/components', dialog: '/invite', auth: '/sign-in', phone: '/' }
 const MODE_ICON: Record<PreviewMode, typeof SunIcon> = { light: SunIcon, dark: MoonIcon, split: SunMoonIcon }
 const MODES: PreviewMode[] = ['light', 'dark', 'split']
 const PREVIEW_WIDTH = 1180

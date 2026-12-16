@@ -14,7 +14,8 @@
         "alerts": "{count, plural, one {# потребує вас} few {# потребують вас} many {# потребують вас} other {# потребує вас}}",
         "billing": "Оплата",
         "offer": "White label",
-        "templates": "Шаблони"
+        "templates": "Шаблони",
+        "apps": "Застосунки"
     },
     "suspended": {
         "title": "Цю організацію призупинено",
@@ -637,7 +638,8 @@
             "app": "Попередній перегляд застосунку",
             "auth": "Попередній перегляд сторінки входу",
             "components": "Попередній перегляд компонентів застосунку",
-            "dialog": "Попередній перегляд діалогу"
+            "dialog": "Попередній перегляд діалогу",
+            "phone": "Попередній перегляд мобільного застосунку"
         },
         "admin": "Адміністратор",
         "search": "Пошук",
@@ -1217,7 +1219,8 @@
             "app": "Застосунок",
             "auth": "Вхід",
             "components": "Компоненти",
-            "dialog": "Діалог"
+            "dialog": "Діалог",
+            "phone": "Мобільний"
         },
         "split": "Порівняння",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "{price} за колегу на місяць",
             "hint": "Додається щомісяця до вашого рахунку white label. Ваш клієнт користується тим, що ви надаєте, під вашим брендом.",
             "hintManual": "Додається щомісяця до рахунку за вашим договором. Ваш клієнт користується тим, що ви надаєте, під вашим брендом."
+        }
+    },
+    "apps": {
+        "title": "Застосунки",
+        "renews": "Поновлення {date}",
+        "progress": "{done}/{total}",
+        "guide": "Відкрити посібник",
+        "store": "Магазин",
+        "download": "Завантажити",
+        "editBrand": "Редагувати в розділі Бренд",
+        "sections": {
+            "setup": "Налаштування",
+            "apps": "Ваші застосунки",
+            "usage": "Використання"
+        },
+        "usage": {
+            "installs": "Встановлення",
+            "active": "Активні, 7 днів",
+            "mobileOnly": "iPhone та Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "Підготовка",
+            "review": "На розгляді",
+            "live": "Активний"
+        },
+        "owner": {
+            "you": "Ваш хід",
+            "us": "Rerun",
+            "done": "Готово"
+        },
+        "steps": {
+            "duns": "Номер D-U-N-S",
+            "apple": "Обліковий запис Apple Developer",
+            "google": "Обліковий запис Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Запросіть: {email}",
+            "holder": "Кроки власника облікового запису Apple",
+            "icon": "Квадратний логотип, 1024 px, у розділі Бренд",
+            "build": "Збірка застосунків",
+            "test": "Тестова версія",
+            "submit": "Перевірка магазином"
+        },
+        "offer": {
+            "title": "{name}, у кишені ваших клієнтів",
+            "lead": "Ваші застосунки в <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, на <mac>Mac</mac> і <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Мобільні",
+                "desktop": "Десктоп",
+                "pack": "Мобільні + десктоп"
+            },
+            "perYear": "/ рік",
+            "save": "Заощадьте {amount}",
+            "setup": "Налаштування <strike>{amount}</strike> безкоштовно",
+            "buy": "Купити",
+            "ask": "Напишіть нам",
+            "asked": "Запит надіслано",
+            "store": {
+                "where": "App Store",
+                "get": "Отримати"
+            },
+            "choose": "Оберіть застосунки",
+            "included": {
+                "ios": "Застосунок для iPhone в App Store",
+                "android": "Застосунок для Android у Google Play",
+                "mac": "Застосунок для Mac",
+                "windows": "Застосунок для Windows",
+                "linux": "Застосунок для Linux"
+            }
         }
     },
     "trialEnd": {

@@ -19,13 +19,14 @@ export function Face({ name, photo, className }: { name: string; photo?: string 
     return <CardAvatar src={photo} fileUrl={asIs} name={name} className={cn('size-8 shrink-0', INITIALS, className)} />
 }
 
-type PageProps = { width?: string; footer?: ReactNode; children: ReactNode }
+// `flush`: the page lays its own width and padding out, edge to edge of the panel.
+type PageProps = { width?: string; flush?: boolean; footer?: ReactNode; children: ReactNode }
 
-export function Page({ width = 'max-w-6xl', footer, children }: PageProps) {
+export function Page({ width = 'max-w-6xl', flush = false, footer, children }: PageProps) {
     return (
         <div className="flex min-h-0 flex-1 flex-col">
             <ScrollFade className="min-h-0 flex-1">
-                <div className={cn('mx-auto w-full px-4 py-6 sm:px-8 sm:py-10', width)}>{children}</div>
+                <div className={flush ? 'w-full' : cn('mx-auto w-full px-4 py-6 sm:px-8 sm:py-10', width)}>{children}</div>
             </ScrollFade>
             {footer}
         </div>

@@ -22,6 +22,8 @@ export const RERUN_KEYS = [
     /^kit\.experts\./,
     // The agency's console names Rerun's own templates, next to the agency's: its brand would say the opposite.
     /^organization\.access\.features\.rerunTemplates\./,
+    // The setup of the agency's own apps: the steps Rerun's team does, beside the agency's own turn.
+    /^organization\.apps\.owner\.us$/,
     /^templates\.library\.empty\./,
 ]
 

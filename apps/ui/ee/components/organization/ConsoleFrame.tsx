@@ -13,6 +13,7 @@ import { abortWorkspaceSwitch } from '@/lib/workspace/workspace-switch'
 
 import { AccessSkeleton } from './AccessView'
 import { ApiSkeleton } from './ApiView'
+import { AppsSkeleton } from './apps/AppsView'
 import { BillingSkeleton } from './BillingView'
 import { BrandSkeleton } from './BrandView'
 import { countAlerts } from './console-alerts'
@@ -29,11 +30,12 @@ import type { ConsoleSection, OrganizationIdentity } from './types'
 import { WorkspaceDetailSkeleton } from './WorkspaceDetailView'
 import { WorkspacesSkeleton } from './WorkspacesView'
 
-const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: WorkspacesSkeleton, templates: TemplatesSkeleton, access: AccessSkeleton, models: ModelsSkeleton, credit: CreditSkeleton, team: TeamSkeleton, brand: BrandSkeleton, domains: DomainsSkeleton, api: ApiSkeleton, billing: BillingSkeleton }
+const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: WorkspacesSkeleton, templates: TemplatesSkeleton, access: AccessSkeleton, models: ModelsSkeleton, credit: CreditSkeleton, team: TeamSkeleton, brand: BrandSkeleton, domains: DomainsSkeleton, api: ApiSkeleton, billing: BillingSkeleton, apps: AppsSkeleton }
 
 // `hosted`: organizations have addresses of their own here, so there are domains to manage. Billing is
-// the owners' alone; while the role is read, nobody's.
-const hrefsOf = (hosted: boolean, owner: boolean) => ({ ...CONSOLE_SECTIONS, ...(hosted ? {} : { domains: undefined }), ...(owner ? {} : { billing: undefined }) })
+// the owners' alone; while the role is read, nobody's. Apps sells the pack to the owners, and shows the
+// whole team where the apps stand once it is bought.
+const hrefsOf = (hosted: boolean, owner: boolean, appsPack = false) => ({ ...CONSOLE_SECTIONS, ...(hosted ? {} : { domains: undefined }), ...(owner ? {} : { billing: undefined }), ...(owner || appsPack ? {} : { apps: undefined }) })
 
 const loadConsoleChangelog = async (): Promise<ChangelogFeed> => {
     const answer = await listOrganizationChangelogAction()
@@ -43,7 +45,7 @@ const loadConsoleChangelog = async (): Promise<ChangelogFeed> => {
 type ConsoleFrameProps = { organization: OrganizationIdentity; hosted: boolean; children: ReactNode }
 
 export function ConsoleFrame({ organization, hosted, children }: ConsoleFrameProps) {
-    const { userId, suspended, billingNotice, role, viewer, workspaces, reserveMicros, placesTaken, maxWorkspaces } = useConsole()
+    const { userId, suspended, billingNotice, role, appsPack, viewer, workspaces, reserveMicros, placesTaken, maxWorkspaces } = useConsole()
     const pathname = usePathname()
     const workspaceId = consoleWorkspaceIdOf(pathname)
     const current = workspaces.find(workspace => workspace.id === workspaceId)
@@ -53,7 +55,7 @@ export function ConsoleFrame({ organization, hosted, children }: ConsoleFramePro
         <OrganizationShell
             organization={organization}
             active={consoleSectionOf(pathname)}
-            hrefs={hrefsOf(hosted, role === 'owner')}
+            hrefs={hrefsOf(hosted, role === 'owner', appsPack)}
             suspended={suspended}
             billingNotice={billingNotice}
             places={{ taken: placesTaken, max: maxWorkspaces }}

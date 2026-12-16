@@ -14,7 +14,8 @@
         "alerts": "{count, plural, other {# 項需要您處理}}",
         "billing": "帳單",
         "offer": "White Label",
-        "templates": "範本"
+        "templates": "範本",
+        "apps": "應用程式"
     },
     "suspended": {
         "title": "此組織已停權",
@@ -637,7 +638,8 @@
             "app": "應用程式預覽",
             "auth": "登入頁面預覽",
             "components": "應用程式元件預覽",
-            "dialog": "對話框預覽"
+            "dialog": "對話框預覽",
+            "phone": "行動應用程式預覽"
         },
         "admin": "管理員",
         "search": "搜尋",
@@ -1217,7 +1219,8 @@
             "app": "應用程式",
             "auth": "登入",
             "components": "元件",
-            "dialog": "對話框"
+            "dialog": "對話框",
+            "phone": "行動版"
         },
         "split": "分割",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "每位同事每月 {price}",
             "hint": "每月計入您的 White Label 帳單。您的客戶最多可使用您提供的數量，使用您的品牌。",
             "hintManual": "每月計入您的合約帳單。您的客戶最多可使用您提供的數量，使用您的品牌。"
+        }
+    },
+    "apps": {
+        "title": "應用程式",
+        "renews": "於 {date} 續訂",
+        "progress": "{done}/{total}",
+        "guide": "開啟指南",
+        "store": "商店",
+        "download": "下載",
+        "editBrand": "在品牌中編輯",
+        "sections": {
+            "setup": "設定",
+            "apps": "您的應用程式",
+            "usage": "使用情況"
+        },
+        "usage": {
+            "installs": "安裝次數",
+            "active": "7 天內活躍",
+            "mobileOnly": "iPhone 與 Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "準備中",
+            "review": "審核中",
+            "live": "已上架"
+        },
+        "owner": {
+            "you": "輪到您",
+            "us": "Rerun",
+            "done": "完成"
+        },
+        "steps": {
+            "duns": "D-U-N-S 編號",
+            "apple": "Apple Developer 帳號",
+            "google": "Google Play 帳號",
+            "azure": "Azure Artifact Signing",
+            "invite": "邀請 {email}",
+            "holder": "Apple 帳號持有人的步驟",
+            "icon": "品牌中的方形標誌，1024 px",
+            "build": "建置應用程式",
+            "test": "測試版本",
+            "submit": "商店審核"
+        },
+        "offer": {
+            "title": "{name}，放進客戶的口袋",
+            "lead": "您的應用程式將上架 <appStore>App Store</appStore>、<googlePlay>Google Play</googlePlay>、<mac>Mac</mac> 與 <windows>Windows</windows>。",
+            "packs": {
+                "mobile": "行動版",
+                "desktop": "桌面版",
+                "pack": "行動版 + 桌面版"
+            },
+            "perYear": "/ 年",
+            "save": "省下 {amount}",
+            "setup": "設定費 <strike>{amount}</strike> 免費",
+            "buy": "購買",
+            "ask": "聯絡我們",
+            "asked": "已送出請求",
+            "store": {
+                "where": "App Store",
+                "get": "取得"
+            },
+            "choose": "選擇您的應用程式",
+            "included": {
+                "ios": "App Store 上的 iPhone 應用程式",
+                "android": "Google Play 上的 Android 應用程式",
+                "mac": "Mac 應用程式",
+                "windows": "Windows 應用程式",
+                "linux": "Linux 應用程式"
+            }
         }
     },
     "trialEnd": {

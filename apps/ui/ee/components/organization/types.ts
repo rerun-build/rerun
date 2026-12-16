@@ -6,7 +6,7 @@ import type { CreditMovement as OrganizationCreditMovement } from '@/ee/services
 import type { DnsRecord } from '@/components/domains/DnsRecordFields'
 import type { Refusal } from '@/hooks/useErrorText'
 
-export type ConsoleSection = 'workspaces' | 'templates' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing'
+export type ConsoleSection = 'workspaces' | 'templates' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing' | 'apps'
 
 export type OrganizationRole = 'owner' | 'admin'
 

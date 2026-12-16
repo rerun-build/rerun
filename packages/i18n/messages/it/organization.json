@@ -14,7 +14,8 @@
         "alerts": "{count, plural, one {# ha bisogno di te} other {# hanno bisogno di te}}",
         "billing": "Fatturazione",
         "offer": "White label",
-        "templates": "Template"
+        "templates": "Template",
+        "apps": "App"
     },
     "suspended": {
         "title": "Questa organizzazione è sospesa",
@@ -637,7 +638,8 @@
             "app": "Anteprima dell'app",
             "auth": "Anteprima della pagina di accesso",
             "components": "Anteprima dei componenti dell'app",
-            "dialog": "Anteprima di una finestra di dialogo"
+            "dialog": "Anteprima di una finestra di dialogo",
+            "phone": "Anteprima dell'app mobile"
         },
         "admin": "Admin",
         "search": "Cerca",
@@ -1217,7 +1219,8 @@
             "app": "App",
             "auth": "Accesso",
             "components": "Componenti",
-            "dialog": "Dialogo"
+            "dialog": "Dialogo",
+            "phone": "Mobile"
         },
         "split": "Dividi",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "{price} per coworker al mese",
             "hint": "Aggiunto ogni mese alla tua fattura white label. Il tuo cliente usa fino a quanto gli assegni, con il tuo brand.",
             "hintManual": "Aggiunto ogni mese alla fattura del tuo contratto. Il tuo cliente usa fino a quanto gli assegni, con il tuo brand."
+        }
+    },
+    "apps": {
+        "title": "App",
+        "renews": "Si rinnova il {date}",
+        "progress": "{done}/{total}",
+        "guide": "Apri la guida",
+        "store": "Store",
+        "download": "Scarica",
+        "editBrand": "Modifica in Brand",
+        "sections": {
+            "setup": "Configurazione",
+            "apps": "Le tue app",
+            "usage": "Utilizzo"
+        },
+        "usage": {
+            "installs": "Installazioni",
+            "active": "Attivi, 7 giorni",
+            "mobileOnly": "iPhone e Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "In preparazione",
+            "review": "In revisione",
+            "live": "Online"
+        },
+        "owner": {
+            "you": "Tocca a te",
+            "us": "Rerun",
+            "done": "Fatto"
+        },
+        "steps": {
+            "duns": "Numero D-U-N-S",
+            "apple": "Account Apple Developer",
+            "google": "Account Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Invita {email}",
+            "holder": "Passaggi del titolare dell'account Apple",
+            "icon": "Logo quadrato, 1024 px, in Brand",
+            "build": "Crea le app",
+            "test": "Versione di prova",
+            "submit": "Revisione dello store"
+        },
+        "offer": {
+            "title": "{name}, nelle tasche dei tuoi clienti",
+            "lead": "Le tue app su <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> e <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Mobile",
+                "desktop": "Desktop",
+                "pack": "Mobile + Desktop"
+            },
+            "perYear": "/ anno",
+            "save": "Risparmia {amount}",
+            "setup": "Configurazione <strike>{amount}</strike> offerta",
+            "buy": "Acquista",
+            "ask": "Scrivici",
+            "asked": "Richiesta inviata",
+            "store": {
+                "where": "App Store",
+                "get": "Ottieni"
+            },
+            "choose": "Scegli le tue app",
+            "included": {
+                "ios": "App per iPhone, sull'App Store",
+                "android": "App per Android, su Google Play",
+                "mac": "App per Mac",
+                "windows": "App per Windows",
+                "linux": "App per Linux"
+            }
         }
     },
     "trialEnd": {

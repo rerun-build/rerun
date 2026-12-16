@@ -14,7 +14,8 @@
         "alerts": "{count, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
         "billing": "Facturare",
         "offer": "White label",
-        "templates": "Șabloane"
+        "templates": "Șabloane",
+        "apps": "Aplicații"
     },
     "suspended": {
         "title": "Această organizație este suspendată",
@@ -637,7 +638,8 @@
             "app": "Previzualizarea aplicației",
             "auth": "Previzualizarea paginii de conectare",
             "components": "Previzualizarea componentelor aplicației",
-            "dialog": "Previzualizarea unei ferestre de dialog"
+            "dialog": "Previzualizarea unei ferestre de dialog",
+            "phone": "Previzualizare a aplicației mobile"
         },
         "admin": "Administrator",
         "search": "Căutare",
@@ -1217,7 +1219,8 @@
             "app": "Aplicație",
             "auth": "Conectare",
             "components": "Componente",
-            "dialog": "Dialog"
+            "dialog": "Dialog",
+            "phone": "Mobil"
         },
         "split": "Împărțit",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "{price} pe coworker pe lună",
             "hint": "Adăugat lunar la factura white label. Clientul dvs. folosește cel mult ce îi oferiți, sub marca dvs.",
             "hintManual": "Adăugat lunar la factura contractului dvs. Clientul dvs. folosește cel mult ce îi oferiți, sub marca dvs."
+        }
+    },
+    "apps": {
+        "title": "Aplicații",
+        "renews": "Se reînnoiește pe {date}",
+        "progress": "{done}/{total}",
+        "guide": "Deschideți ghidul",
+        "store": "Magazin",
+        "download": "Descărcare",
+        "editBrand": "Editați în Brand",
+        "sections": {
+            "setup": "Configurare",
+            "apps": "Aplicațiile dumneavoastră",
+            "usage": "Utilizare"
+        },
+        "usage": {
+            "installs": "Instalări",
+            "active": "Active, 7 zile",
+            "mobileOnly": "iPhone și Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "În pregătire",
+            "review": "În verificare",
+            "live": "Activ"
+        },
+        "owner": {
+            "you": "Rândul dvs.",
+            "us": "Rerun",
+            "done": "Gata"
+        },
+        "steps": {
+            "duns": "Număr D-U-N-S",
+            "apple": "Cont Apple Developer",
+            "google": "Cont Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Invitați {email}",
+            "holder": "Pașii titularului contului Apple",
+            "icon": "Logo pătrat, 1024 px, în Brand",
+            "build": "Construirea aplicațiilor",
+            "test": "Versiune de test",
+            "submit": "Verificare în magazin"
+        },
+        "offer": {
+            "title": "{name}, în buzunarul clienților dumneavoastră",
+            "lead": "Aplicațiile dumneavoastră pe <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> și <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Mobil",
+                "desktop": "Desktop",
+                "pack": "Mobil + Desktop"
+            },
+            "perYear": "/ an",
+            "save": "Economisiți {amount}",
+            "setup": "Configurare <strike>{amount}</strike> oferită",
+            "buy": "Cumpărați",
+            "ask": "Contactați-ne",
+            "asked": "Cerere trimisă",
+            "store": {
+                "where": "App Store",
+                "get": "Obțineți"
+            },
+            "choose": "Alegeți aplicațiile",
+            "included": {
+                "ios": "Aplicație iPhone, pe App Store",
+                "android": "Aplicație Android, pe Google Play",
+                "mac": "Aplicație Mac",
+                "windows": "Aplicație Windows",
+                "linux": "Aplicație Linux"
+            }
         }
     },
     "trialEnd": {

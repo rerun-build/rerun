@@ -14,7 +14,8 @@
         "alerts": "{count, plural, one {# te necesita} other {# te necesitan}}",
         "billing": "Facturación",
         "offer": "White label",
-        "templates": "Plantillas"
+        "templates": "Plantillas",
+        "apps": "Apps"
     },
     "suspended": {
         "title": "Esta organización está suspendida",
@@ -637,7 +638,8 @@
             "app": "Vista previa de la app",
             "auth": "Vista previa de la página de inicio de sesión",
             "components": "Vista previa de los componentes de la app",
-            "dialog": "Vista previa de un diálogo"
+            "dialog": "Vista previa de un diálogo",
+            "phone": "Vista previa de la app móvil"
         },
         "admin": "Admin",
         "search": "Buscar",
@@ -1217,7 +1219,8 @@
             "app": "App",
             "auth": "Inicio de sesión",
             "components": "Componentes",
-            "dialog": "Diálogo"
+            "dialog": "Diálogo",
+            "phone": "Móvil"
         },
         "split": "Dividido",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "{price} por coworker al mes",
             "hint": "Se suma cada mes a tu factura white label. Tu cliente usa hasta lo que le des, con tu marca.",
             "hintManual": "Se suma cada mes a la factura de tu contrato. Tu cliente usa hasta lo que le des, con tu marca."
+        }
+    },
+    "apps": {
+        "title": "Apps",
+        "renews": "Se renueva el {date}",
+        "progress": "{done}/{total}",
+        "guide": "Abrir la guía",
+        "store": "Tienda",
+        "download": "Descargar",
+        "editBrand": "Editar en Marca",
+        "sections": {
+            "setup": "Configuración",
+            "apps": "Tus apps",
+            "usage": "Uso"
+        },
+        "usage": {
+            "installs": "Instalaciones",
+            "active": "Activos, 7 días",
+            "mobileOnly": "iPhone y Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "En preparación",
+            "review": "En revisión",
+            "live": "Publicada"
+        },
+        "owner": {
+            "you": "Tu turno",
+            "us": "Rerun",
+            "done": "Hecho"
+        },
+        "steps": {
+            "duns": "Número D-U-N-S",
+            "apple": "Cuenta de Apple Developer",
+            "google": "Cuenta de Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Invitar a {email}",
+            "holder": "Pasos del titular de la cuenta de Apple",
+            "icon": "Logo cuadrado, 1024 px, en Marca",
+            "build": "Crear las apps",
+            "test": "Versión de prueba",
+            "submit": "Revisión de las tiendas"
+        },
+        "offer": {
+            "title": "{name}, en el bolsillo de tus clientes",
+            "lead": "Tus apps en <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, <mac>Mac</mac> y <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Móvil",
+                "desktop": "Escritorio",
+                "pack": "Móvil + Escritorio"
+            },
+            "perYear": "/ año",
+            "save": "Ahorra {amount}",
+            "setup": "Configuración <strike>{amount}</strike> gratis",
+            "buy": "Comprar",
+            "ask": "Contáctanos",
+            "asked": "Solicitud enviada",
+            "store": {
+                "where": "App Store",
+                "get": "Obtener"
+            },
+            "choose": "Elige tus apps",
+            "included": {
+                "ios": "App de iPhone, en la App Store",
+                "android": "App de Android, en Google Play",
+                "mac": "App de Mac",
+                "windows": "App de Windows",
+                "linux": "App de Linux"
+            }
         }
     },
     "trialEnd": {

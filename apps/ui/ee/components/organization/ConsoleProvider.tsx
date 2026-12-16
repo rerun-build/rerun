@@ -14,7 +14,7 @@ import { useConsoleData } from './useConsoleData'
 
 export type ConsoleViewer = { name: string | null; email: string | null; photo: string | null }
 
-type Console = { userId: string; role: OrganizationRole; suspended: boolean; billingNotice?: BillingNotice | null; selfBilled?: boolean; viewer: ConsoleViewer; brand: Brand }
+type Console = { userId: string; role: OrganizationRole; suspended: boolean; billingNotice?: BillingNotice | null; selfBilled?: boolean; appsPack?: boolean; viewer: ConsoleViewer; brand: Brand }
 
 type SharedConsole = Console & { workspaces: ConsoleWorkspace[]; maxWorkspaces: number; placesTaken: number; reserveMicros: number; reload: () => Promise<void> }
 

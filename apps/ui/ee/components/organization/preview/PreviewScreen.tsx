@@ -14,6 +14,7 @@ import { AppPreview } from './AppPreview'
 import { AuthPreview } from './AuthPreview'
 import { ComponentsPreview } from './ComponentsPreview'
 import { DialogPreview } from './DialogPreview'
+import { PhonePreview } from './PhonePreview'
 import { useFrameTheme } from './useFrameTheme'
 
 // `data-organization-preview`: none of what the app runs around its pages (see AppChrome).
@@ -54,6 +55,7 @@ export function PreviewScreen({ surface, theme, brand: saved, savedTheme = null,
                 {surface === 'auth' && <AuthPreview brand={brand} />}
                 {surface === 'components' && <ComponentsPreview />}
                 {surface === 'dialog' && <DialogPreview brand={brand} coworkerImageUrls={coworkerImageUrls} />}
+                {surface === 'phone' && <PhonePreview brand={brand} coworkerImageUrls={coworkerImageUrls} />}
             </div>
         </BrandProvider>
     )

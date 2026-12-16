@@ -13,7 +13,7 @@ import { PreviewFrame } from './PreviewFrame'
 export const addressOf = ({ appUrl }: Brand) => new URL(appUrl ?? APP_URL).host
 
 // The theme the page is read in, unknown on the server.
-function usePageTheme(): PreviewTheme | null {
+export function usePageTheme(): PreviewTheme | null {
     const { resolvedTheme } = useTheme()
     const mounted = useClientValue(() => true, false)
     if (!mounted) return null

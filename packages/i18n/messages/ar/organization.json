@@ -14,7 +14,8 @@
         "alerts": "{count, plural, zero {لا شيء يحتاج إليك} one {أمر واحد يحتاج إليك} two {أمران يحتاجان إليك} few {# أمور تحتاج إليك} many {# أمرًا يحتاج إليك} other {# أمر يحتاج إليك}}",
         "billing": "الفوترة",
         "offer": "White label",
-        "templates": "القوالب"
+        "templates": "القوالب",
+        "apps": "التطبيقات"
     },
     "suspended": {
         "title": "هذه المنظمة معلّقة",
@@ -637,7 +638,8 @@
             "app": "معاينة التطبيق",
             "auth": "معاينة صفحة تسجيل الدخول",
             "components": "معاينة مكونات التطبيق",
-            "dialog": "معاينة نافذة حوارية"
+            "dialog": "معاينة نافذة حوارية",
+            "phone": "معاينة تطبيق الجوال"
         },
         "admin": "مشرف",
         "search": "بحث",
@@ -1217,7 +1219,8 @@
             "app": "التطبيق",
             "auth": "تسجيل الدخول",
             "components": "المكونات",
-            "dialog": "نافذة حوارية"
+            "dialog": "نافذة حوارية",
+            "phone": "الجوال"
         },
         "split": "تقسيم",
         "groupHints": {
@@ -1316,6 +1319,81 @@
             "pricePerCoworker": "{price} لكل زميل شهريًا",
             "hint": "يُضاف إلى فاتورة White label كل شهر. يستخدم عميلك حتى الحد الذي تمنحه، تحت علامتك.",
             "hintManual": "يُضاف إلى فاتورة عقدك كل شهر. يستخدم عميلك حتى الحد الذي تمنحه، تحت علامتك."
+        }
+    },
+    "apps": {
+        "title": "التطبيقات",
+        "renews": "يتجدد في {date}",
+        "progress": "{done} من {total}",
+        "guide": "افتح الدليل",
+        "store": "المتجر",
+        "download": "تنزيل",
+        "editBrand": "عدّل في العلامة التجارية",
+        "sections": {
+            "setup": "الإعداد",
+            "apps": "تطبيقاتك",
+            "usage": "الاستخدام"
+        },
+        "usage": {
+            "installs": "عمليات التثبيت",
+            "active": "النشطون، 7 أيام",
+            "mobileOnly": "iPhone وAndroid"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "قيد الإعداد",
+            "review": "قيد المراجعة",
+            "live": "متاح"
+        },
+        "owner": {
+            "you": "دورك",
+            "us": "Rerun",
+            "done": "تم"
+        },
+        "steps": {
+            "duns": "رقم D-U-N-S",
+            "apple": "حساب Apple Developer",
+            "google": "حساب Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "دعوة {email}",
+            "holder": "خطوات صاحب حساب Apple",
+            "icon": "شعار مربع 1024 بكسل في العلامة التجارية",
+            "build": "بناء التطبيقات",
+            "test": "نسخة تجريبية",
+            "submit": "مراجعة المتجر"
+        },
+        "offer": {
+            "title": "{name} في جيوب عملائك",
+            "lead": "تطبيقاتك على <appStore>App Store</appStore> و<googlePlay>Google Play</googlePlay> و<mac>Mac</mac> و<windows>Windows</windows>.",
+            "packs": {
+                "mobile": "الجوال",
+                "desktop": "سطح المكتب",
+                "pack": "الجوال + سطح المكتب"
+            },
+            "perYear": "/ سنة",
+            "save": "وفّر {amount}",
+            "setup": "الإعداد <strike>{amount}</strike> مجاني",
+            "buy": "اشترِ",
+            "ask": "اسألنا",
+            "asked": "تم إرسال الطلب",
+            "store": {
+                "where": "App Store",
+                "get": "احصل عليه"
+            },
+            "choose": "اختر تطبيقاتك",
+            "included": {
+                "ios": "تطبيق iPhone على App Store",
+                "android": "تطبيق Android على Google Play",
+                "mac": "تطبيق Mac",
+                "windows": "تطبيق Windows",
+                "linux": "تطبيق Linux"
+            }
         }
     },
     "trialEnd": {
