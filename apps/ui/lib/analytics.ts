@@ -1,15 +1,12 @@
-import { WHITE_LABEL_ATTRIBUTE } from '@rerun/contracts'
 import { startAnalytics, startSessionReplay, stopAnalytics } from '@rerun/analytics/client'
 
 // The `/render/` and `/og/` routes are captured by a headless browser: no banner in the screenshots,
 // no fake pageviews. `/desktop-view` is a coworker's screen in the iOS app, which has its own
-// consent. A white-label host is not measured either: its visitors are the organisation's, and the
-// banner would quote Rerun's policy to them.
+// consent. An organization's pages are measured like Rerun's: its members' bugs are ours to fix.
 const NON_ANALYTICS_PREFIXES = ['/render/', '/og/', '/desktop-view']
 
 export function isAnalyticsSurface(): boolean {
     if (typeof window === 'undefined') return false
-    if (document.documentElement.hasAttribute(WHITE_LABEL_ATTRIBUTE)) return false
     return !NON_ANALYTICS_PREFIXES.some(prefix => window.location.pathname.startsWith(prefix))
 }
 

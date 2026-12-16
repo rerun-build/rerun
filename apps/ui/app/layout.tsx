@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter, Noto_Sans_Arabic, Noto_Sans_Hebrew } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { site } from "@/lib/site";
+import { landingUrl, site } from "@/lib/site";
 import { brandIcons } from "@/lib/brand/icons";
 import { getBrand } from "@/lib/brand/server";
 import { getPageBrand } from "@/lib/brand/page";
@@ -12,6 +12,7 @@ import { ThemeSheet } from "@/components/brand/ThemeSheet";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AffiliateTracking } from "@rerun/cloud/support";
+import { RERUN_CLOUD } from "@rerun/cloud/edition";
 import { AppChrome } from "@/components/layout/AppChrome";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { DeployUpdateWatcher } from "@/components/deploy-update/DeployUpdateWatcher";
@@ -22,7 +23,7 @@ import { OpenInDesktopPrompt } from "@/components/desktop-shell/OpenInDesktopPro
 import { PageAttentionWatcher } from "@/components/layout/PageAttentionWatcher";
 import { ShellTitleBar } from "@/components/desktop-shell/ShellTitleBar";
 import { requestDesktopShell } from "@/lib/desktop-shell/server";
-import { DESKTOP_SHELL_ATTRIBUTE, isWhiteLabel, TRIAL_DAYS, WHITE_LABEL_ATTRIBUTE } from "@rerun/contracts";
+import { DESKTOP_SHELL_ATTRIBUTE, isWhiteLabel, TRIAL_DAYS } from "@rerun/contracts";
 import { DomMutationGuard } from "@rerun/ui/dom-guard";
 import { RegisterSW } from "@/components/pwa/RegisterSW";
 import { ThemeCookieBootstrap, ThemeProvider } from "@rerun/ui/theme";
@@ -115,7 +116,6 @@ export default async function RootLayout({
       lang={locale}
       dir={localeDirection(locale)}
       suppressHydrationWarning
-      {...(isWhiteLabel(pageBrand) ? { [WHITE_LABEL_ATTRIBUTE]: '' } : {})}
       {...(desktopShell ? { [DESKTOP_SHELL_ATTRIBUTE]: desktopShell.platform } : {})}
       className={cn("h-full", "antialiased", geistMono.variable, "font-sans", inter.variable, notoArabic.variable, notoHebrew.variable)}
     >
@@ -145,7 +145,10 @@ export default async function RootLayout({
                     {children}
                     <Toaster />
                     <AppChrome>
-                      <CookieConsent />
+                      <CookieConsent
+                        policyHref={isWhiteLabel(pageBrand) ? pageBrand.links.privacy : landingUrl("/cookies")}
+                        ads={!isWhiteLabel(pageBrand) && RERUN_CLOUD}
+                      />
                       {!isWhiteLabel(pageBrand) && <AffiliateTracking />}
                       <DeployUpdateWatcher />
                       <DesktopShellBridge brandName={isWhiteLabel(pageBrand) ? pageBrand.name : null} />
