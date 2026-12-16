@@ -70,6 +70,8 @@ const REFUSED_IN_A_CHECKIN = new Set([
     'remote_transfer',
     'request_computer_access',
     'request_computer_link',
+    // Held only where the engine has a desktop (a box), so absent from a run on a laptop.
+    'request_takeover',
     'focus_agent',
     'db_execute',
     'card_table',
