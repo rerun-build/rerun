@@ -1289,6 +1289,10 @@
             "done": "{count, plural, one {# coworker instalado} other {# coworkers instalados}} em {name}"
         }
     },
+    "replays": {
+        "title": "Gravações de sessão",
+        "label": "Gravar a tela"
+    },
     "proApps": {
         "title": "Apps Pro",
         "perMonth": "{amount} por mês",

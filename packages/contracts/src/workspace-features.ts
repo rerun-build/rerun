@@ -111,9 +111,21 @@ export function ownWorkspaceSettings(stored: unknown): WorkspaceSettings | null 
 
 // `organization_settings` with one part set, or taken away (null) so it follows the organization again.
 // Null when nothing of its own is left.
-export function withOrganizationSetting(stored: unknown, part: 'features' | 'models', value: unknown): Record<string, unknown> | null {
+export function withOrganizationSetting(stored: unknown, part: 'features' | 'models' | 'replays', value: unknown): Record<string, unknown> | null {
     const next: Record<string, unknown> = { ...(isRecord(stored) ? stored : {}) }
     if (value === null) delete next[part]
     else next[part] = value
     return Object.keys(next).length ? next : null
 }
+
+// Whether PostHog records the screen of a workspace. An organization may turn it off for one of its
+// workspaces (`replays: false`); its events and errors are still captured, they are what keeps it debuggable.
+export function sessionReplaysOf(stored: unknown): boolean {
+    return !(isRecord(stored) && stored.replays === false)
+}
+
+// On <html>, for what runs before React: no session replay on this page.
+export const SESSION_REPLAY_OFF_ATTRIBUTE = 'data-no-replay'
+// On <html>: the workspace the page was drawn for, whose answer the attribute above gives. A tab in
+// another workspace asks for its own.
+export const SESSION_REPLAY_WORKSPACE_ATTRIBUTE = 'data-replay-workspace'

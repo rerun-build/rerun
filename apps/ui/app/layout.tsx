@@ -23,7 +23,8 @@ import { OpenInDesktopPrompt } from "@/components/desktop-shell/OpenInDesktopPro
 import { PageAttentionWatcher } from "@/components/layout/PageAttentionWatcher";
 import { ShellTitleBar } from "@/components/desktop-shell/ShellTitleBar";
 import { requestDesktopShell } from "@/lib/desktop-shell/server";
-import { DESKTOP_SHELL_ATTRIBUTE, isWhiteLabel, TRIAL_DAYS } from "@rerun/contracts";
+import { sessionReplays } from "@/lib/workspace/replays.server";
+import { DESKTOP_SHELL_ATTRIBUTE, isWhiteLabel, SESSION_REPLAY_OFF_ATTRIBUTE, SESSION_REPLAY_WORKSPACE_ATTRIBUTE, TRIAL_DAYS } from "@rerun/contracts";
 import { DomMutationGuard } from "@rerun/ui/dom-guard";
 import { RegisterSW } from "@/components/pwa/RegisterSW";
 import { ThemeCookieBootstrap, ThemeProvider } from "@rerun/ui/theme";
@@ -110,12 +111,14 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [locale, messages, desktopShell, brand, pageBrand] = await Promise.all([getLocale(), getMessages(), requestDesktopShell(), getBrand(), getPageBrand()]);
+  const [locale, messages, desktopShell, brand, pageBrand, replays] = await Promise.all([getLocale(), getMessages(), requestDesktopShell(), getBrand(), getPageBrand(), sessionReplays()]);
   return (
     <html
       lang={locale}
       dir={localeDirection(locale)}
       suppressHydrationWarning
+      {...(replays.on ? {} : { [SESSION_REPLAY_OFF_ATTRIBUTE]: '' })}
+      {...(replays.workspaceId === null ? {} : { [SESSION_REPLAY_WORKSPACE_ATTRIBUTE]: replays.workspaceId })}
       {...(desktopShell ? { [DESKTOP_SHELL_ATTRIBUTE]: desktopShell.platform } : {})}
       className={cn("h-full", "antialiased", geistMono.variable, "font-sans", inter.variable, notoArabic.variable, notoHebrew.variable)}
     >

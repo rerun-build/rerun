@@ -63,6 +63,7 @@ vi.mock('@/supabase/useRealtimeSubscription', () => ({
     },
 }))
 vi.mock('@/hooks/usePresenceHeartbeat', () => ({ usePresenceHeartbeat: () => {} }))
+vi.mock('@/hooks/useSessionReplay', () => ({ useSessionReplay: () => {} }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ reset: () => {} }) } }))
 vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({ reset: () => {} }) } }))
 vi.mock('@/lib/workspace/workspace-switch', () => ({ enterActiveWorkspace: () => {}, isWorkspaceSwitchInFlight: () => false }))

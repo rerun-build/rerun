@@ -161,7 +161,40 @@ export function persistAttribution() {
 // heatmaps and the dead clicks script they pull in (~70 KB and two long tasks) wait for the
 // visitor's first gesture, or a few seconds after `load`, and surveys are not loaded at all. The
 // replay then starts from that moment, not from the first millisecond.
-type PosthogRuntime = { token?: string; debug?: boolean; lateExtensions?: boolean }
+// `replay: false` keeps the screen from being recorded at all, while events and errors still go out: an
+// organization may ask it for one of its workspaces.
+type PosthogRuntime = { token?: string; debug?: boolean; lateExtensions?: boolean; replay?: boolean }
+
+const NO_REPLAY_CONFIG = { disable_session_recording: true } as const
+
+// The page's own answer, once it knows the workspace the tab is in (`setSessionReplay`): it outlives the
+// `replay` a later start is handed, read off the page before that was known.
+let decidedReplay: boolean | null = null
+let replayOn = true
+// Whether the recorder may be started or stopped yet: never before `init`, and with `lateExtensions` not
+// before the first gesture.
+let recorderArmed = false
+// A refusal's replay held back while the page did not allow it: started if it comes to allow it.
+let heldReplayOnly: PosthogRuntime | null = null
+
+function applyReplay() {
+    if (mode === 'off' || !recorderArmed) return
+    if (replayOn) posthog.startSessionRecording()
+    else posthog.stopSessionRecording()
+}
+
+export function setSessionReplay(on: boolean) {
+    const changed = decidedReplay !== on
+    decidedReplay = on
+    replayOn = on
+    if (on && heldReplayOnly) {
+        const runtime = heldReplayOnly
+        heldReplayOnly = null
+        startSessionReplay(runtime)
+        return
+    }
+    if (changed) applyReplay()
+}
 
 const LATE_EXTENSIONS_CONFIG = {
     disable_session_recording: true,
@@ -199,6 +232,7 @@ export function startAnalytics({
     debug = false,
     captureAttribution = false,
     lateExtensions = false,
+    replay = true,
 }: PosthogRuntime & { captureAttribution?: boolean }) {
     storageAllowed = true
     if (captureAttribution) persistAttribution()
@@ -217,35 +251,50 @@ export function startAnalytics({
     }
 
     mode = 'full'
+    replayOn = decidedReplay ?? replay
     if (!lateExtensions) {
-        posthog.init(token, { ...POSTHOG_BASE_CONFIG, debug })
+        posthog.init(token, { ...POSTHOG_BASE_CONFIG, ...(replayOn ? {} : NO_REPLAY_CONFIG), debug })
+        recorderArmed = true
         return
     }
 
     posthog.init(token, { ...POSTHOG_BASE_CONFIG, ...LATE_EXTENSIONS_CONFIG, debug })
     // Heatmaps and dead clicks go back to the project settings. `set_config` skips `undefined`, so
     // the client-side `false` is cleared on the config itself; the `set_config` inside
-    // `startSessionRecording` then has every extension read it again.
+    // `startSessionRecording`, or `stopSessionRecording` without a replay, then has every extension
+    // read it again.
     onFirstGestureOrLater(() => {
         posthog.config.capture_heatmaps = undefined
         posthog.config.capture_dead_clicks = undefined
-        posthog.startSessionRecording()
+        recorderArmed = true
+        applyReplay()
     })
 }
 
 // The one measurement a refusal does not switch off. Only ever called for a visitor who refused,
 // so it must stay storage-free and anonymous: see `POSTHOG_REPLAY_ONLY_CONFIG`.
-export function startSessionReplay({ token, debug = false, lateExtensions = false }: PosthogRuntime) {
+// With the replay off, a refusal leaves nothing to run until the page allows it.
+export function startSessionReplay(runtime: PosthogRuntime) {
+    const { token, debug = false, lateExtensions = false, replay = true } = runtime
     if (!token || mode !== 'off') return
+    replayOn = decidedReplay ?? replay
+    if (!replayOn) {
+        heldReplayOnly = runtime
+        return
+    }
     mode = 'replay'
     if (!lateExtensions) {
         posthog.init(token, { ...POSTHOG_REPLAY_ONLY_CONFIG, debug })
+        recorderArmed = true
         return
     }
 
     // `before_send` refuses heatmaps and dead clicks here anyway, so they are never loaded.
     posthog.init(token, { ...POSTHOG_REPLAY_ONLY_CONFIG, ...LATE_EXTENSIONS_CONFIG, debug })
-    onFirstGestureOrLater(() => posthog.startSessionRecording())
+    onFirstGestureOrLater(() => {
+        recorderArmed = true
+        applyReplay()
+    })
 }
 
 // Gated like the cookies rather than like `capture`: an `identify` writes the email into the

@@ -25,6 +25,8 @@ const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn(
 const enterActiveWorkspace = vi.hoisted(() => vi.fn())
 
 vi.mock('@/ee/actions/organization.actions', () => actions)
+const replayActions = vi.hoisted(() => ({ loadWorkspaceReplaysAction: vi.fn(), saveWorkspaceReplaysAction: vi.fn() }))
+vi.mock('@/ee/actions/organization-replays.actions', () => replayActions)
 vi.mock('next/navigation', () => ({ useRouter: () => router, usePathname: () => place.pathname, useSearchParams: () => place.search }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), BILLING_ENABLED: true }))
 vi.mock('sonner', () => ({ toast }))
@@ -52,6 +54,7 @@ beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
     Element.prototype.scrollIntoView ??= () => {}
     for (const action of Object.values(actions)) action.mockReset().mockResolvedValue({ ok: true })
+    replayActions.loadWorkspaceReplaysAction.mockReset().mockResolvedValue({ ok: true, replays: true })
     for (const mock of [...Object.values(router), ...Object.values(toast), enterActiveWorkspace]) mock.mockReset()
     actions.loadOrganizationWorkspaceAction.mockImplementation(async () => ({ ok: true, workspace: workspace() }))
     actions.loadOrganizationOverviewAction.mockImplementation(async () => ({ ok: true, ...overview() }))

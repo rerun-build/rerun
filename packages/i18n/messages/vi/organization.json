@@ -1289,6 +1289,10 @@
             "done": "Đã cài {count, plural, other {# coworker}} vào {name}"
         }
     },
+    "replays": {
+        "title": "Phát lại phiên",
+        "label": "Ghi lại màn hình"
+    },
     "proApps": {
         "title": "Ứng dụng Pro",
         "perMonth": "{amount} mỗi tháng",

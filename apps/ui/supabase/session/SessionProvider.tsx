@@ -10,6 +10,7 @@ import { createClient } from '@/supabase/client'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { usePresenceHeartbeat } from '@/hooks/usePresenceHeartbeat'
+import { useSessionReplay } from '@/hooks/useSessionReplay'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 import { enterActiveWorkspace, isWorkspaceSwitchInFlight } from '@/lib/workspace/workspace-switch'
 import { opensOnHost, pickHostWorkspace, type HostMembership, type HostScope } from '@/lib/workspace/host-workspace'
@@ -504,6 +505,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     }
 
     usePresenceHeartbeat(!!user?.id)
+    useSessionReplay(workspace)
 
     const signOut = async () => {
         await dropWebPush()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_WORKSPACE_SETTINGS, FULL_ACCESS, RERUN_BRAND, WORKSPACE_ACCESS_PRESETS, WORKSPACE_FEATURE_GROUPS, WORKSPACE_FEATURES, effectiveWorkspaceFeatures, hasChiefOfStaff, readWorkspaceSettings, withChiefOfStaffOf, workspaceSettingsInputSchema, workspaceSettingsSchema } from '@rerun/contracts'
+import { DEFAULT_WORKSPACE_SETTINGS, FULL_ACCESS, RERUN_BRAND, WORKSPACE_ACCESS_PRESETS, WORKSPACE_FEATURE_GROUPS, WORKSPACE_FEATURES, effectiveWorkspaceFeatures, hasChiefOfStaff, ownWorkspaceSettings, readWorkspaceSettings, sessionReplaysOf, withChiefOfStaffOf, withOrganizationSetting, workspaceSettingsInputSchema, workspaceSettingsSchema } from '@rerun/contracts'
 
 describe('workspace features', () => {
     it('puts every feature in exactly one group of the console', () => {
@@ -51,5 +51,15 @@ describe('workspace features', () => {
         const features = effectiveWorkspaceFeatures({ ...FULL_ACCESS, coworkerConfig: 'hidden' })
         expect(features).toMatchObject({ computer: false, shareLinks: false, apiKeys: false, publish: true })
         expect(effectiveWorkspaceFeatures({ ...FULL_ACCESS, coworkerConfig: 'view' })).toEqual({ ...FULL_ACCESS, coworkerConfig: 'view' })
+    })
+
+    it('records the screen unless the organization turned replays off, apart from the access', () => {
+        expect(sessionReplaysOf(null)).toBe(true)
+        expect(sessionReplaysOf({ features: FULL_ACCESS })).toBe(true)
+        const off = withOrganizationSetting({ features: FULL_ACCESS }, 'replays', false)
+        expect(sessionReplaysOf(off)).toBe(false)
+        expect(ownWorkspaceSettings(off)?.features).toEqual(FULL_ACCESS)
+        expect(sessionReplaysOf(withOrganizationSetting(off, 'replays', null))).toBe(true)
+        expect(withOrganizationSetting(withOrganizationSetting(null, 'replays', false), 'replays', null)).toBeNull()
     })
 })

@@ -1289,6 +1289,10 @@
             "done": "{count, plural, one {# coworker geïnstalleerd} other {# coworkers geïnstalleerd}} in {name}"
         }
     },
+    "replays": {
+        "title": "Sessie-opnames",
+        "label": "Scherm opnemen"
+    },
     "proApps": {
         "title": "Pro-apps",
         "perMonth": "{amount} per maand",

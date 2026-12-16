@@ -1289,6 +1289,10 @@
             "done": "已在 {name} 中安装 {count, plural, other {# 位同事}}"
         }
     },
+    "replays": {
+        "title": "会话回放",
+        "label": "录制屏幕"
+    },
     "proApps": {
         "title": "Pro 应用",
         "perMonth": "每月 {amount}",

@@ -1289,6 +1289,10 @@
             "done": "已在 {name} 安裝 {count, plural, other {# 位同事}}"
         }
     },
+    "replays": {
+        "title": "工作階段重播",
+        "label": "錄製螢幕"
+    },
     "proApps": {
         "title": "Pro 應用程式",
         "perMonth": "每月 {amount}",

@@ -1289,6 +1289,10 @@
             "done": "{count, plural, one {עמית אחד הותקן} two {# עמיתים הותקנו} other {# עמיתים הותקנו}} ב-{name}"
         }
     },
+    "replays": {
+        "title": "הקלטות סשן",
+        "label": "הקלטת המסך"
+    },
     "proApps": {
         "title": "אפליקציות Pro",
         "perMonth": "{amount} לחודש",

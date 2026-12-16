@@ -1289,6 +1289,10 @@
             "done": "{count, plural, one {# coworker instalat} few {# coworkeri instalați} other {# de coworkeri instalați}} în {name}"
         }
     },
+    "replays": {
+        "title": "Înregistrări de sesiune",
+        "label": "Înregistrează ecranul"
+    },
     "proApps": {
         "title": "Aplicații Pro",
         "perMonth": "{amount} pe lună",

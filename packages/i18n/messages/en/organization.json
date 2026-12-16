@@ -1,5 +1,7 @@
 {
     "_context": {
+        "replays.title": "Section of a client workspace in the agency console: whether the product records video replays of its users' sessions, for debugging.",
+        "replays.label": "Switch label: record what the users of this workspace see on screen (session replay).",
         "nav.label": "Accessibility name of the navigation of the console an agency manages its clients' workspaces from.",
         "workspaces.count": "How many workspaces the agency has out of its limit, next to the page title.",
         "credit.reserve": "The credit the agency bought and has not given to a workspace yet.",
@@ -1370,6 +1372,10 @@
             "started": "Installing in {name}…",
             "done": "{count, plural, one {# coworker installed} other {# coworkers installed}} in {name}"
         }
+    },
+    "replays": {
+        "title": "Session replays",
+        "label": "Record screen"
     },
     "proApps": {
         "title": "Pro apps",

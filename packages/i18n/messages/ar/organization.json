@@ -1289,6 +1289,10 @@
             "done": "{count, plural, zero {لم يُثبَّت أي زميل} one {ثُبّت زميل واحد} two {ثُبّت زميلان} few {ثُبّت # زملاء} many {ثُبّت # زميلًا} other {ثُبّت # زميل}} في {name}"
         }
     },
+    "replays": {
+        "title": "تسجيلات الجلسات",
+        "label": "تسجيل الشاشة"
+    },
     "proApps": {
         "title": "تطبيقات Pro",
         "perMonth": "{amount} شهريًا",

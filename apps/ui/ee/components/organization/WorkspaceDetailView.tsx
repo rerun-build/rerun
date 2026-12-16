@@ -48,6 +48,7 @@ type WorkspaceDetailViewProps = {
     models?: ReactNode
     // The WhatsApp Pro, LinkedIn Pro and Slack Pro slots the organization gives it.
     proApps?: ReactNode
+    replays?: ReactNode
     // What is running right now, so its button waits and the others stay put.
     pending: DetailAction | null
     block: WriteBlock | null
@@ -72,7 +73,7 @@ type WorkspaceDetailViewProps = {
 }
 
 export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
-    const { workspace, members, invitations, reserveMicros, machine, resize, performance, usage, access, models, proApps, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
+    const { workspace, members, invitations, reserveMicros, machine, resize, performance, usage, access, models, proApps, replays, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
     const t = useTranslations('organization')
     const blockReason = useBlockReason(block)
     const [inviting, setInviting] = useState(false)
@@ -147,6 +148,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                 {models}
                 {proApps}
                 {access}
+                {replays}
             </div>
 
             <InviteDialog

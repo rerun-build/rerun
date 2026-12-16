@@ -1289,6 +1289,10 @@
             "done": "{name}에 {count, plural, other {동료 #명 설치됨}}"
         }
     },
+    "replays": {
+        "title": "세션 리플레이",
+        "label": "화면 녹화"
+    },
     "proApps": {
         "title": "Pro 앱",
         "perMonth": "월 {amount}",

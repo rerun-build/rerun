@@ -8,7 +8,7 @@ vi.mock('@/supabase/supabase-helpers', () => ({
 }))
 vi.mock('./organization-context.service', () => ({ requireOrganizationWorkspace: vi.fn(async () => {}) }))
 
-const { loadWorkspaceAccess, saveWorkspaceAccess } = await import('./organization-workspace-access.service')
+const { loadWorkspaceAccess, loadWorkspaceReplays, saveWorkspaceAccess, saveWorkspaceReplays } = await import('./organization-workspace-access.service')
 
 const written: Record<string, unknown>[] = []
 const supabase = {
@@ -68,5 +68,32 @@ describe('saveWorkspaceAccess', () => {
         await saveWorkspaceAccess(ctx, 1, null)
 
         expect(written[0]).toEqual({ organization_settings: null })
+    })
+})
+
+describe('workspace replays', () => {
+    it('records the screen until the organization turns it off, without touching the access', async () => {
+        rows.workspaces = { organization_settings: { features: FULL_ACCESS } }
+        expect(await loadWorkspaceReplays(ctx, 1)).toBe(true)
+        written.length = 0
+
+        await saveWorkspaceReplays(ctx, 1, false)
+
+        expect(written[0]).toEqual({ organization_settings: { features: FULL_ACCESS, replays: false } })
+    })
+
+    it('leaves nothing stored once replays are back on', async () => {
+        rows.workspaces = { organization_settings: { replays: false } }
+        expect(await loadWorkspaceReplays(ctx, 1)).toBe(false)
+        written.length = 0
+
+        await saveWorkspaceReplays(ctx, 1, true)
+
+        expect(written[0]).toEqual({ organization_settings: null })
+    })
+
+    it('refuses a change while the organization is suspended', async () => {
+        const suspended = { ...ctx, organization: { id: 'org', status: 'suspended' } } as typeof ctx
+        await expect(saveWorkspaceReplays(suspended, 1, false)).rejects.toThrow()
     })
 })

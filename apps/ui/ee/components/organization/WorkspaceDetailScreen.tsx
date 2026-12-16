@@ -42,6 +42,7 @@ import { consoleMachineOf, consoleMachinePerformanceOf, consoleMembersOf, consol
 import { useConsole, useWriteBlock } from './ConsoleProvider'
 import { useBlockReason } from './useBlockReason'
 import { WorkspaceProApps } from './ProApps'
+import { WorkspaceReplays } from './WorkspaceReplays'
 import { Section } from './parts'
 import { WorkspaceAccess } from './WorkspaceAccess'
 import { consoleStatusOf, isBusy, type CreditTransfer, type WriteBlock } from './types'
@@ -159,6 +160,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
                 access={<AccessOfWorkspace workspaceId={workspace.id} block={block} />}
                 models={<ModelsOfWorkspace workspaceId={workspace.id} />}
                 proApps={<ProAppsOfWorkspace workspaceId={workspace.id} />}
+                replays={<ReplaysOfWorkspace workspaceId={workspace.id} block={block} />}
                 usage={
                     <Suspense fallback={<WorkspaceUsage balance={null} usage={null} />}>
                         <SpentCredit usage={usage} usedMicros={workspace.usedMicros} leftMicros={workspace.leftMicros} />
@@ -212,6 +214,10 @@ function SpentCredit({ usage, usedMicros, leftMicros }: { usage: Promise<CreditU
 
 function AccessOfWorkspace({ workspaceId, block }: { workspaceId: number; block: WriteBlock | null }) {
     return <WorkspaceAccess workspaceId={workspaceId} blockReason={useBlockReason(block)} />
+}
+
+function ReplaysOfWorkspace({ workspaceId, block }: { workspaceId: number; block: WriteBlock | null }) {
+    return <WorkspaceReplays workspaceId={workspaceId} blockReason={useBlockReason(block)} />
 }
 
 // Its models spend the organization's money: owners only, like the Models page.

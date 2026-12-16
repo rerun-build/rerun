@@ -42,6 +42,7 @@ import { readChangelogFeed, type ChangelogFeed } from '@/lib/changelog/feed.serv
 import { hostOrganizationId } from '@/lib/brand/request-site'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
+import { refused } from './console-refusal'
 import { getAuthUser } from '@/supabase/session/getServerSession'
 
 type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
@@ -62,14 +63,6 @@ const seqSchema = z.number().int().positive().optional()
 const proAppSlotSchema = z.number().int().min(0).max(ADDON_MAX_QUANTITIES.whatsapp_slot)
 const proAppSlotsSchema = z.object({ whatsapp: proAppSlotSchema, linkedin: proAppSlotSchema, slack: proAppSlotSchema })
 const newApiKeySchema = z.object({ name: z.string().max(1_000), access: z.enum(ORGANIZATION_API_ACCESS), expiresInDays: z.number().int().positive().nullable() })
-
-// What a person in an agency reads is one of ours: a database or a machine error stays in the logs.
-function refused(err: unknown, fallback: ErrorCode = 'generic'): ActionFailure {
-    if (err instanceof AppError) return failure(err.code, err.params)
-    if (err instanceof z.ZodError) return failure('invalidRequest')
-    console.error('[organizations] action failed', err)
-    return failure(fallback)
-}
 
 function answered(result: { ok: true; inviteUrl?: string } | ActionFailure | { ok: false; code: ErrorCode }): Result<{ inviteUrl?: string }> {
     if (result.ok) return result

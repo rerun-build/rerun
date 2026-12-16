@@ -15,6 +15,7 @@ import { accountFirstName } from '@/lib/naming/account-first-name'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { WORKSPACE_NAME_MAX, workspaceNameFrom } from '@/lib/naming/workspace-name'
 import { readWorkspaceLogo } from '@/lib/workspace/read-logo'
+import { sessionReplays } from '@/lib/workspace/replays.server'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 
@@ -163,5 +164,15 @@ export async function deleteWorkspaceAction(params: { confirmation: string }): P
         if (err instanceof AppError) return failure(err.code, err.params)
         console.error('[workspace] deletion failed', err)
         return failure('deleteWorkspaceFailed')
+    }
+}
+
+// Whether the tab's workspace has its screen recorded: the call names the tab's workspace, which a page
+// load does not.
+export async function loadSessionReplaysAction(): Promise<ActionResult<{ workspaceId: number | null; on: boolean }>> {
+    try {
+        return { ok: true, ...(await sessionReplays()) }
+    } catch (err) {
+        return failureOf(err, 'generic')
     }
 }

@@ -33,7 +33,8 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOr
 vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'console.nordlys.test' }) }))
 vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
 
-const actions = await import('./organization.actions')
+// The replays of a workspace sit in a file of their own, under the same guards.
+const actions = { ...(await import('./organization.actions')), ...(await import('./organization-replays.actions')) }
 const { stripe } = await import('@/ee/lib/billing/stripe')
 
 type ActionName = keyof typeof actions
@@ -114,6 +115,8 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     saveWorkspaceModelsAction: { args: id => [id, { settings: null }], min: 'owner', workspace: true },
     loadWorkspaceProAppsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceProAppsAction: { args: id => [id, { whatsapp: 0, linkedin: 0, slack: 0 }, REQUEST], min: 'owner', workspace: true },
+    loadWorkspaceReplaysAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
+    saveWorkspaceReplaysAction: { args: id => [id, false], min: 'admin', workspace: true },
 }
 // Open to whoever holds the link, and to the person it was sent to.
 const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationInvitationAction']

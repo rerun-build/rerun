@@ -1289,6 +1289,10 @@
             "done": "{name}に{count, plural, other {#人のコワーカーをインストールしました}}"
         }
     },
+    "replays": {
+        "title": "セッションリプレイ",
+        "label": "画面を記録"
+    },
     "proApps": {
         "title": "Proアプリ",
         "perMonth": "月額{amount}",
