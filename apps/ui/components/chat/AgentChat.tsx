@@ -550,7 +550,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         agentId={agentId}
                         alert={alert.pendingAlert ? { message: alert.pendingAlert.message, at: alert.alertAt, pending: alert.acknowledging, onAcknowledge: () => void alert.acknowledgeAlert(), onRunAnyway: alert.pendingAlert.held ? () => void alert.runHeldAnyway() : undefined, runningAnyway: alert.runningAnyway } : null}
                         proposals={{ proposals: skillProposals.pinned, pendingId: skillProposals.pendingId, onDecide: skillProposals.decide }}
-                        routineOffer={<RoutineOfferDock agentId={agentId} agentName={agentName} sessionId={sessionId ?? null} runStatus={status} />}
+                        routineOffer={<RoutineOfferDock agentId={agentId} sessionId={sessionId ?? null} runStatus={status} />}
                         field={
                             !composerKept
                                 ? null

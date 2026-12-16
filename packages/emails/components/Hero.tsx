@@ -45,7 +45,7 @@ export function Hero(props: HeroProps & { origin?: string }) {
   if ("video" in props) {
     return (
       <Section style={wrap}>
-        <Link href={props.video.url}>
+        <Link href={props.video.url} style={videoLink}>
           <Img src={props.video.thumbnail} width={SCENE_WIDTH} height={VIDEO_HEIGHT} alt="" style={art} />
         </Link>
       </Section>
@@ -66,6 +66,11 @@ export function Hero(props: HeroProps & { origin?: string }) {
     </Section>
   );
 }
+
+const videoLink: React.CSSProperties = {
+  color: theme.text.muted,
+  textDecoration: "none",
+};
 
 const wrap: React.CSSProperties = {
   fontSize: 0,

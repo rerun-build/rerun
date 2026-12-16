@@ -23,7 +23,8 @@ type Shown = { sessionId: string; state: RoutineOfferState; slug: string | null;
  * the conversation it ran in. The hub writes it when the run ends: it is read again each time a turn
  * is over, and on opening the conversation.
  */
-export function RoutineOfferDock({ agentId, agentName, sessionId, runStatus }: { agentId: string; agentName: string; sessionId: string | null; runStatus: string }) {
+// `nameShown` replaces the coworker's name the offer carries: the Chief of Staff's column knows the name it was given.
+export function RoutineOfferDock({ agentId, nameShown, sessionId, runStatus }: { agentId: string; nameShown?: string; sessionId: string | null; runStatus: string }) {
     const [shown, setShown] = useState<Shown | null>(null)
     const errorText = useErrorText()
     const canDecide = useCanDecideForCoworker(agentId)
@@ -94,7 +95,7 @@ export function RoutineOfferDock({ agentId, agentName, sessionId, runStatus }: {
                 <motion.div key="routine-offer" {...SLIDE} className="overflow-hidden">
                     <div className="pb-2">
                         <RoutineOfferBlock
-                            agentName={agentId === FOREMAN_AGENT_ID ? agentName : current.coworkerName || agentName}
+                            agentName={nameShown ?? current.coworkerName}
                             state={current.state}
                             onAccept={() => void decide('create')}
                             onDismiss={() => void decide('dismiss')}

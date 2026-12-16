@@ -30,13 +30,13 @@ export function RoutineOfferBlock({ agentName, state, onAccept, onDismiss, decis
     return (
         <div className={cn('relative overflow-hidden rounded-lg border border-border bg-card p-3', className)}>
             <Stripes fade="bottom" />
-            <div className="relative flex flex-wrap items-center gap-3 text-sm sm:flex-nowrap">
+            <div className="relative flex items-center gap-3 text-sm">
                 <Icon size="sm" icon={CalendarClockIcon} />
                 <div className="min-w-0 flex-1">
                     <span className="block font-medium text-balance">{created ? t('chat.routineOffer.created') : t('chat.routineOffer.title', { name: agentName })}</span>
                     {!created && <span className="block text-xs text-muted-foreground text-pretty">{t('chat.routineOffer.text')}</span>}
                 </div>
-                {created ? (
+                {created && (
                     <>
                         <GlassStatus size="md" />
                         {onOpenRoutine && (
@@ -45,9 +45,13 @@ export function RoutineOfferBlock({ agentName, state, onAccept, onDismiss, decis
                             </Button>
                         )}
                     </>
-                ) : (
-                    <TooltipDisabledReason reason={decisionDisabledReason} className="ms-auto shrink-0">
-                        <div className="flex shrink-0 items-center gap-1">
+                )}
+            </div>
+            {/* On a line of their own: the card sits in a chat column that can be much narrower than the screen. */}
+            {!created && (
+                <div className="relative mt-2 flex justify-end">
+                    <TooltipDisabledReason reason={decisionDisabledReason}>
+                        <div className="flex flex-wrap items-center justify-end gap-1">
                             <Button size="xs" variant="ghost" disabled={!!decisionDisabledReason || state === 'creating'} onClick={onDismiss}>
                                 {t('chat.routineOffer.notNow')}
                             </Button>
@@ -56,8 +60,8 @@ export function RoutineOfferBlock({ agentName, state, onAccept, onDismiss, decis
                             </Button>
                         </div>
                     </TooltipDisabledReason>
-                )}
-            </div>
+                </div>
+            )}
         </div>
     )
 }

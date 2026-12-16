@@ -365,7 +365,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const proposalDock = useMemo(
         () => (
             <>
-                <RoutineOfferDock agentId={FOREMAN_AGENT_ID} agentName={routineOfferAgentName} sessionId={routineOfferSessionId} runStatus={status} />
+                <RoutineOfferDock agentId={FOREMAN_AGENT_ID} nameShown={routineOfferAgentName} sessionId={routineOfferSessionId} runStatus={status} />
                 {skillProposals.pinned.length > 0 && <SkillProposalDock agentId={FOREMAN_AGENT_ID} proposals={skillProposals.pinned} pendingId={skillProposals.pendingId} onDecide={skillProposals.decide} />}
             </>
         ),

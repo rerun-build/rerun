@@ -8,7 +8,7 @@ import { emailTranslator, type EmailLocale } from "../i18n";
 import { text } from "../theme";
 
 export interface MoreTimeProps {
-  /** Someone who tried a coworker but came back only once or twice: Théo's words, not the regular's. */
+  /** Someone who tried a coworker but came back only once or twice: words of their own, without the praise. */
   light?: boolean;
   agentName: string;
   days: number;
