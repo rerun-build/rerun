@@ -3,6 +3,7 @@ import {
     trialConnectAiMessage,
     trialConnectChannelsMessage,
     trialInviteTeamMessage,
+    trialMobileAppMessage,
     trialMoreTimeMessage,
     WHATSAPP_TEMPLATES,
     WHATSAPP_TEMPLATE_KEYS,
@@ -39,6 +40,7 @@ describe('WhatsApp template builders', () => {
         [trialConnectAiMessage({ imageUrl: IMAGE, path: 'w' }), 'rerun_trial_connect_ai', undefined],
         [trialConnectChannelsMessage({ imageUrl: IMAGE, tool: 'Slack', action: 'a', path: 'w' }), 'rerun_trial_connect_channels', ['tool', 'action']],
         [trialInviteTeamMessage({ imageUrl: IMAGE, path: 'w' }), 'rerun_trial_invite_team', undefined],
+        [trialMobileAppMessage({ imageUrl: IMAGE, firstName: 'L', path: 'w' }), 'rerun_trial_mobile_app', ['first_name']],
         [trialMoreTimeMessage({ imageUrl: IMAGE, firstName: 'L', coworker: 'c', path: 'w' }), 'rerun_trial_more_time', ['first_name', 'coworker']],
     ])('declares what %o needs', (message, slug, names) => {
         expect(message.slug).toBe(slug)

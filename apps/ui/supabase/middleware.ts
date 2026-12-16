@@ -31,7 +31,7 @@ const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/claim', '/api/oauth/m
 // Pages under the sign-in that a signed-in browser opens on purpose, to hand an app a sign-in: the
 // desktop app's, and the consent an MCP client (Claude, ChatGPT) asks for.
 const HANDOFF_PATHS = [DESKTOP_AUTH_PATH, MCP_AUTHORIZE_PATH]
-const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/go', '/unsubscribe', MOBILE_APP_PATH, REFERRAL_PATH]
+const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/go', '/get-app', '/unsubscribe', MOBILE_APP_PATH, REFERRAL_PATH]
 
 export function isPublicPath(pathname: string): boolean {
     return PUBLIC_PATHS.some(path => pathname === path || pathname.startsWith(`${path}/`))

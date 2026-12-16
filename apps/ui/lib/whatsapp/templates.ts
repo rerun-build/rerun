@@ -17,6 +17,8 @@ export const WHATSAPP_TEMPLATES = {
     trial_connect_ai: { slug: 'rerun_trial_connect_ai', category: 'marketing', languages: [] },
     trial_connect_channels: { slug: 'rerun_trial_connect_channels', category: 'marketing', languages: [] },
     trial_invite_team: { slug: 'rerun_trial_invite_team', category: 'marketing', languages: [] },
+    // The link to the mobile app on day 3, for someone who does not have it. Not approved yet either.
+    trial_mobile_app: { slug: 'rerun_trial_mobile_app', category: 'marketing', languages: [] },
     // The offer of the last day. Not approved yet either.
     trial_more_time: { slug: 'rerun_trial_more_time', category: 'marketing', languages: [] },
 } as const satisfies Record<string, { slug: string; category: WhatsAppCategory; languages: readonly WhatsAppLanguage[] }>
@@ -132,6 +134,11 @@ export function trialConnectChannelsMessage(input: TrialNudge & { tool: string; 
 
 export function trialInviteTeamMessage(input: TrialNudge): WhatsAppMessage {
     return nudge('trial_invite_team', input)
+}
+
+// `path` opens the store of the phone that taps it (app/get-app).
+export function trialMobileAppMessage(input: CoworkerVoice): WhatsAppMessage {
+    return voiced('trial_mobile_app', input, {})
 }
 
 // `path` is the signed link that adds the days: one tap, no sign-in.

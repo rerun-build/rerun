@@ -1,7 +1,7 @@
 // The WhatsApp sequence between the start and the end of a trial: one message a day at most, to ask
 // its owner for the actions that make a trial pay off, then offer more days to those who need them.
 // No 'server-only', like the rest of this folder: a Trigger.dev task runs it.
-import { errorMessage } from '@rerun/contracts'
+import { CLIENT_PLATFORMS, errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { earliestMember } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
@@ -10,7 +10,7 @@ import { loadFirstName } from '@/ee/lib/lifecycle/recipient'
 import type { StoredAgentIdeas } from '@/lib/agent-ideas/stored'
 import { loadTeam, type TeamMember, type TeamStatus } from '@/lib/og/team-board'
 import { companyNameFromAnswers } from '@/lib/onboarding/box-name'
-import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { loadWhatsAppRecipient } from './recipient'
 import { deliverWhatsApp, loadWhatsAppLanguage } from './send'
 import { teamBoardUrl } from './team'
@@ -23,6 +23,7 @@ import {
     trialConnectAiMessage,
     trialConnectChannelsMessage,
     trialInviteTeamMessage,
+    trialMobileAppMessage,
     trialMoreTimeMessage,
     isTemplateApproved,
     fallbackWords,
@@ -35,6 +36,9 @@ type Client = SupabaseClient<Database>
 
 const RUN_LOG_LIMIT = 500
 const DAY_MS = 24 * 60 * 60_000
+
+// The redirect that sends a phone to its own store (app/get-app/route.ts).
+const GET_APP_PATH = 'get-app'
 
 // The emails of the trial's calendar, by the action they ask for.
 const EMAILED_ACTIONS: Record<string, TrialAction> = { connect_ai: 'ai', connect_tool: 'tool', team_invite: 'team' }
@@ -60,11 +64,13 @@ type Context = {
 }
 
 async function signalsOf(supabase: Client, workspace: { id: number; startedAt: Date; cancelled: boolean }, userId: string, now: Date): Promise<TrialSignals> {
-    const [{ data: phone }, { data: sent }, { data: steps }, { data: emails }] = await Promise.all([
+    const [{ data: phone }, { data: sent }, { data: steps }, { data: emails }, { data: appDays }, { data: phones }] = await Promise.all([
         selectMaybeSingle(supabase, 'user_phones', ['whatsapp_replied_at'] as const, { user_id: userId }),
         selectMany(supabase, 'whatsapp_messages', ['created_at', 'template_key'] as const, { user_id: userId, created_at: { gte: workspace.startedAt.toISOString() } }, { column: 'created_at', ascending: false }),
         selectMany(supabase, 'workspace_getting_started', ['item'] as const, { workspace_id: workspace.id }),
         selectMany(supabase, 'lifecycle_emails', ['sequence_key'] as const, { workspace_id: workspace.id, sequence_key: Object.keys(EMAILED_ACTIONS), sent_at: { gte: new Date(now.getTime() - DAY_MS).toISOString() } }),
+        selectCount(supabase, 'app_build_days', { user_id: userId }),
+        selectCount(supabase, 'device_tokens', { user_id: userId, platform: [...CLIENT_PLATFORMS], revoked_at: { isNull: true } }),
     ])
     const done = new Set((steps ?? []).map(row => row.item))
     const moreTime = await loadMoreTimeFacts(supabase, workspace.id, userId)
@@ -78,6 +84,7 @@ async function signalsOf(supabase: Client, workspace: { id: number; startedAt: D
         sendable: isTemplateApproved,
         emailedRecently: new Set((emails ?? []).flatMap(row => EMAILED_ACTIONS[row.sequence_key] ?? [])),
         moreTimeOffered: !!moreTime && isMoreTimeOffered(moreTime, now),
+        hasMobileApp: (appDays ?? 0) > 0 || (phones ?? 0) > 0,
     }
 }
 
@@ -120,6 +127,8 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             const named = tool && action ? { tool, action } : { tool: words.aWorkTool, action: words.aWorkAction }
             return trialConnectChannelsMessage({ language: ctx.language, imageUrl: board(ctx, {}), ...named, path: '?panel=vault' })
         }
+        case 'trial_mobile_app':
+            return trialMobileAppMessage({ ...voice, imageUrl: board(ctx, 'working'), path: GET_APP_PATH })
         case 'trial_more_time': {
             const coworker = ctx.team[0]
             if (!coworker) return null

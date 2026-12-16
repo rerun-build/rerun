@@ -24,6 +24,7 @@ function signals(overrides: Partial<TrialSignals> = {}): TrialSignals {
         sendable: () => true,
         emailedRecently: new Set(),
         moreTimeOffered: false,
+        hasMobileApp: true,
         ...overrides,
     }
 }
@@ -84,7 +85,7 @@ describe('the three actions', () => {
         expect(pick(2, { done: none, sent: new Set(['trial_connect_ai', 'trial_connect_channels', 'trial_invite_team']) })).toEqual({ skip: 'nothing_to_say' })
     })
 
-    it('asks for nothing after day 2', () => {
+    it('asks for no action after day 2', () => {
         expect(pick(3, { done: none })).toEqual({ skip: 'nothing_to_say' })
     })
 
@@ -95,6 +96,23 @@ describe('the three actions', () => {
     it('skips a message whose template Bird has not approved yet', () => {
         expect(pick(0, { done: none, sendable: key => key !== 'trial_connect_ai' })).toEqual({ key: 'trial_connect_channels', day: 0 })
         expect(pick(1, { done: none, sendable: () => false })).toEqual({ skip: 'nothing_to_say' })
+    })
+})
+
+describe('the mobile app on day 3', () => {
+    it('sends the link once to someone without the app', () => {
+        expect(pick(3, { hasMobileApp: false })).toEqual({ key: 'trial_mobile_app', day: 3 })
+        expect(pick(3, { hasMobileApp: false, sent: new Set(['trial_mobile_app']) })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(3)).toEqual({ skip: 'nothing_to_say' })
+    })
+
+    it('waits for Bird to approve the template, and keeps to day 3', () => {
+        expect(pick(3, { hasMobileApp: false, sendable: key => key !== 'trial_mobile_app' })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(2, { hasMobileApp: false })).toEqual({ skip: 'nothing_to_say' })
+    })
+
+    it('leaves a 4-day trial to the offer of its last day', () => {
+        expect(pickTrialMessage(signals({ hasMobileApp: false, moreTimeOffered: true }), slotOf(3, 3), nowOf(3))).toEqual({ key: 'trial_more_time', day: 3 })
     })
 })
 

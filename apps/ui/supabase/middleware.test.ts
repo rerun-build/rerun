@@ -424,6 +424,7 @@ describe('isPublicPath', () => {
         expect(isPublicPath('/invite/abc')).toBe(true)
         expect(isPublicPath('/organization/invite/abc')).toBe(true)
         expect(isPublicPath('/go/token.signature')).toBe(true)
+        expect(isPublicPath('/get-app')).toBe(true)
         expect(isPublicPath('/gold')).toBe(false)
         expect(isPublicPath('/organization')).toBe(false)
         expect(isPublicPath('/organization/team')).toBe(false)

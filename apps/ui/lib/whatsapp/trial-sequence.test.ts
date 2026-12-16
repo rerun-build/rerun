@@ -13,7 +13,7 @@ vi.mock('./templates', async importOriginal => ({ ...(await importOriginal<typeo
 vi.mock('@/ee/lib/lifecycle/recipient', () => ({ loadFirstName: vi.fn(async () => 'Lucien') }))
 vi.mock('@/lib/og/board-image', () => ({ boardImageUrl: vi.fn((scene: unknown) => `https://app.rerun.build/og/board?scene=${JSON.stringify(scene)}`) }))
 
-type Tables = Partial<Record<'workspaces' | 'workspace_members' | 'agents' | 'notifications' | 'user_phones' | 'whatsapp_messages' | 'workspace_getting_started' | 'workspace_onboarding' | 'lifecycle_emails', SupabaseResult>>
+type Tables = Partial<Record<'workspaces' | 'workspace_members' | 'agents' | 'notifications' | 'user_phones' | 'whatsapp_messages' | 'workspace_getting_started' | 'workspace_onboarding' | 'lifecycle_emails' | 'app_build_days' | 'device_tokens', SupabaseResult>>
 
 const HOUR = 60 * 60_000
 const START = new Date('2026-10-10T14:00:00.000Z')
@@ -21,6 +21,8 @@ const TRIAL_STARTED_AT = '2026-10-10T14:00:00+00:00'
 const TRIAL_ENDS_AT = '2026-10-15T14:00:00+00:00'
 const DAY_ZERO_EVENING = new Date(START.getTime() + 3.5 * HOUR)
 const DAY_ONE = new Date(START.getTime() + 24.5 * HOUR)
+const DAY_THREE = new Date(START.getTime() + 72.5 * HOUR)
+const ALL_DONE = { data: [{ item: 'ai_provider' }, { item: 'work_tool' }, { item: 'invite' }] }
 
 function database(overrides: Tables = {}) {
     const tables: Tables = {
@@ -33,6 +35,8 @@ function database(overrides: Tables = {}) {
         workspace_getting_started: { data: [] },
         workspace_onboarding: { data: { answers: {} } },
         lifecycle_emails: { data: [] },
+        app_build_days: { count: 0 },
+        device_tokens: { count: 0 },
         ...overrides,
     }
     return fakeSupabase(table => tables[table as keyof Tables])
@@ -96,6 +100,25 @@ describe('sweepTrialSequence', () => {
             { type: 'text', name: 'tool', text: 'LinkedIn and WhatsApp' },
             { type: 'text', name: 'action', text: 'prospect and answer your messages' },
         ])
+    })
+
+    it('sends the link to the mobile app on day 3 to someone without it, through the store redirect', async () => {
+        await sweepTrialSequence(database({ workspace_getting_started: ALL_DONE }).client, DAY_THREE)
+
+        expect(delivered().message).toMatchObject({
+            slug: 'rerun_trial_mobile_app',
+            components: [
+                { type: 'header', parameters: [{ type: 'image', url: expect.any(String) }] },
+                { type: 'body', parameters: [{ type: 'text', name: 'first_name', text: 'Lucien' }] },
+                { type: 'button', parameters: [{ type: 'text', text: 'get-app?ref=whatsapp&wa=trial_mobile_app' }] },
+            ],
+        })
+    })
+
+    it('leaves someone who already has the app alone on day 3', async () => {
+        expect(await sweepTrialSequence(database({ workspace_getting_started: ALL_DONE, device_tokens: { count: 1 } }).client, DAY_THREE)).toEqual({ considered: 1, sent: [], skipped: [] })
+        expect(await sweepTrialSequence(database({ workspace_getting_started: ALL_DONE, app_build_days: { count: 2 } }).client, DAY_THREE)).toEqual({ considered: 1, sent: [], skipped: [] })
+        expect(deliverWhatsApp).not.toHaveBeenCalled()
     })
 
     it('sends nothing until Bird approves the template', async () => {

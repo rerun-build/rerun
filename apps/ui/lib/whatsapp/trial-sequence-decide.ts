@@ -12,8 +12,10 @@ const SLOT_WINDOW_MS = 6 * HOUR_MS
 const DAILY_CAP_MS = 20 * HOUR_MS
 // The actions are asked for on the slots of day 0, 1 and 2.
 export const LAST_ACTION_DAY = 2
+// Then the link to the mobile app, for someone who does not have it.
+const MOBILE_APP_DAY = 3
 
-export type TrialMessageKey = 'trial_connect_ai' | 'trial_connect_channels' | 'trial_invite_team' | 'trial_more_time'
+export type TrialMessageKey = 'trial_connect_ai' | 'trial_connect_channels' | 'trial_invite_team' | 'trial_mobile_app' | 'trial_more_time'
 
 // The three actions that make a trial pay off, in the order the messages ask for them, each with the
 // message that asks for it.
@@ -40,6 +42,8 @@ export type TrialSignals = {
     emailedRecently: ReadonlySet<TrialAction>
     // The last day's offer of three more days applies (ee/lib/billing/more-time.ts).
     moreTimeOffered: boolean
+    // The person runs the mobile app, or has a phone that takes its notifications.
+    hasMobileApp: boolean
 }
 
 // The first days count from the start of the trial, the offer from its end: a trial the Getting
@@ -62,8 +66,10 @@ export function openTrialSlot(startedAt: Date, endsAt: Date, now: Date): TrialSl
 }
 
 function plannedMessage(signals: TrialSignals, slot: TrialSlot): TrialMessageKey | null {
-    if (slot.day !== slot.lastDay) return null
-    return signals.moreTimeOffered && !signals.sent.has('trial_more_time') && signals.sendable('trial_more_time') ? 'trial_more_time' : null
+    const once = (key: TrialMessageKey) => !signals.sent.has(key) && signals.sendable(key)
+    if (slot.day === slot.lastDay) return signals.moreTimeOffered && once('trial_more_time') ? 'trial_more_time' : null
+    if (slot.day === MOBILE_APP_DAY) return !signals.hasMobileApp && once('trial_mobile_app') ? 'trial_mobile_app' : null
+    return null
 }
 
 export function pickTrialMessage(signals: TrialSignals, slot: TrialSlot, now: Date): TrialPick {
