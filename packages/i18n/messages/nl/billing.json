@@ -1026,7 +1026,8 @@
                 "change": "Grootte wijzigen",
                 "locked": {
                     "pastDue": "Betaal eerst de geweigerde factuur.",
-                    "canceling": "Hervat Pro om de machine te wijzigen."
+                    "canceling": "Hervat Pro om de machine te wijzigen.",
+                    "paused": "Hervat Pro om de machine te wijzigen."
                 },
                 "from": "{size} vanaf {date}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "je verlenging",
             "locked": {
                 "pastDue": "Betaal de geweigerde factuur voordat je je facturatie wijzigt.",
-                "canceling": "Hervat Pro voordat je je facturatie wijzigt."
+                "canceling": "Hervat Pro voordat je je facturatie wijzigt.",
+                "paused": "Hervat Pro voordat je je facturatie wijzigt."
             },
             "success": {
                 "proTitle": "Welkom bij Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "je verlenging",
             "locked": {
                 "pastDue": "Betaal de geweigerde factuur voordat je je plekken wijzigt.",
-                "canceling": "Hervat Pro voordat je je plekken wijzigt."
+                "canceling": "Hervat Pro voordat je je plekken wijzigt.",
+                "paused": "Hervat Pro voordat je je plekken wijzigt."
             },
             "success": {
                 "title": "Plekken bijgewerkt",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "Je app-proefperiode loopt nog. Kies een machinegrootte zodra die afloopt.",
         "locked": {
             "pastDue": "Betaal eerst de geweigerde factuur.",
-            "canceling": "Hervat Pro om de machine te wijzigen."
+            "canceling": "Hervat Pro om de machine te wijzigen.",
+            "paused": "Hervat Pro om de machine te wijzigen."
         },
         "yourRenewal": "je verlenging",
         "tooFull": "Je machine bevat {used} GB, te veel voor {size} GB.",

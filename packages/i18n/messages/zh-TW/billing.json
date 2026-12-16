@@ -1026,7 +1026,8 @@
                 "change": "變更規格",
                 "locked": {
                     "pastDue": "請先支付遭拒的款項。",
-                    "canceling": "恢復 Pro 後即可變更機器。"
+                    "canceling": "恢復 Pro 後即可變更機器。",
+                    "paused": "恢復 Pro 後即可變更機器。"
                 },
                 "from": "{date} 起改為{size}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "您的續訂日",
             "locked": {
                 "pastDue": "請先支付遭拒的款項，再變更計費方式。",
-                "canceling": "請先恢復 Pro，再變更計費方式。"
+                "canceling": "請先恢復 Pro，再變更計費方式。",
+                "paused": "請先恢復 Pro，再變更計費方式。"
             },
             "success": {
                 "proTitle": "歡迎使用 Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "您的續訂日",
             "locked": {
                 "pastDue": "請先支付遭拒的款項，再變更名額。",
-                "canceling": "請先恢復 Pro，再變更名額。"
+                "canceling": "請先恢復 Pro，再變更名額。",
+                "paused": "請先恢復 Pro，再變更名額。"
             },
             "success": {
                 "title": "名額已更新",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "您的應用程式試用仍在進行中。結束後再選擇機器規格。",
         "locked": {
             "pastDue": "請先支付遭拒的款項。",
-            "canceling": "恢復 Pro 後即可變更機器。"
+            "canceling": "恢復 Pro 後即可變更機器。",
+            "paused": "恢復 Pro 後即可變更機器。"
         },
         "yourRenewal": "您的續訂日",
         "tooFull": "您的機器已使用 {used} GB，超過 {size} GB。",

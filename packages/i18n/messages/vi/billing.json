@@ -1026,7 +1026,8 @@
                 "change": "Đổi cấu hình",
                 "locked": {
                     "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
-                    "canceling": "Hãy tiếp tục Pro để đổi máy."
+                    "canceling": "Hãy tiếp tục Pro để đổi máy.",
+                    "paused": "Hãy tiếp tục Pro để đổi máy."
                 },
                 "from": "{size} từ {date}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "kỳ gia hạn của bạn",
             "locked": {
                 "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước khi thay đổi cách thanh toán.",
-                "canceling": "Hãy tiếp tục Pro trước khi thay đổi cách thanh toán."
+                "canceling": "Hãy tiếp tục Pro trước khi thay đổi cách thanh toán.",
+                "paused": "Hãy tiếp tục Pro trước khi thay đổi cách thanh toán."
             },
             "success": {
                 "proTitle": "Chào mừng đến với Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "kỳ gia hạn của bạn",
             "locked": {
                 "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước khi thay đổi slot.",
-                "canceling": "Hãy tiếp tục Pro trước khi thay đổi slot."
+                "canceling": "Hãy tiếp tục Pro trước khi thay đổi slot.",
+                "paused": "Hãy tiếp tục Pro trước khi thay đổi slot."
             },
             "success": {
                 "title": "Đã cập nhật slot",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "Bản dùng thử ứng dụng của bạn vẫn đang chạy. Hãy chọn kích cỡ máy sau khi nó kết thúc.",
         "locked": {
             "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
-            "canceling": "Hãy tiếp tục Pro để đổi máy."
+            "canceling": "Hãy tiếp tục Pro để đổi máy.",
+            "paused": "Hãy tiếp tục Pro để đổi máy."
         },
         "yourRenewal": "kỳ gia hạn của bạn",
         "tooFull": "Máy của bạn đang chứa {used} GB, quá nhiều cho {size} GB.",

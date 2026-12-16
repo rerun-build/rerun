@@ -456,6 +456,7 @@
     "taxIdInvalid": "Bu numara şu ülke için geçerli değil: {country}.",
     "noActiveSubscription": "Etkin abonelik yok. Önce abone olun.",
     "subscriptionNotActive": "Aboneliğiniz etkin değil.",
+    "subscriptionPaused": "Planınız duraklatıldı. Değiştirmeden önce Pro'yu sürdürün.",
     "noPlanSubscription": "Plan aboneliği bulunamadı.",
     "invalidAddonQuantity": "Geçersiz eklenti miktarı.",
     "invalidMachineSize": "Geçersiz makine boyutu.",

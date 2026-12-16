@@ -456,6 +456,7 @@
     "taxIdInvalid": "Số này không hợp lệ ở {country}.",
     "noActiveSubscription": "Không có gói đăng ký đang hoạt động. Hãy đăng ký trước.",
     "subscriptionNotActive": "Gói đăng ký của bạn không còn hoạt động.",
+    "subscriptionPaused": "Gói của bạn đang tạm dừng. Hãy tiếp tục Pro trước khi thay đổi.",
     "noPlanSubscription": "Không tìm thấy gói đăng ký.",
     "invalidAddonQuantity": "Số lượng tiện ích bổ sung không hợp lệ.",
     "invalidMachineSize": "Kích thước máy không hợp lệ.",

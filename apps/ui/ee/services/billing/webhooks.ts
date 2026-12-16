@@ -289,7 +289,8 @@ export async function markSubscriptionCanceled(subscription: Stripe.Subscription
     if (!workspaceId) return
     if (!(await ownsWorkspacePlan(workspaceId, subscription))) return
     const supabase = createServiceRoleClient()
-    const { error } = await supabase.from('workspaces').update<WorkspaceUpdate>({ subscription_status: 'canceled' }).eq('id', workspaceId)
+    // A pause ends with the plan: the board would otherwise keep saying it comes back on its own.
+    const { error } = await supabase.from('workspaces').update<WorkspaceUpdate>({ subscription_status: 'canceled', pause_starts_at: null, pause_ends_at: null }).eq('id', workspaceId)
     if (error) throw error
     await requestAgentActivationSync(await reconcileAgentActivation(workspaceId))
     await reportSubscriptionCancelled(subscription, workspaceId)

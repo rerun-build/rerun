@@ -101,10 +101,10 @@ describe('pickLifecycleEmail', () => {
     })
 
     it('caps non-urgent emails at one a day', () => {
-        const eligible = snapshot({ onboardingCompletedAt: null, sent: [sent('trial_started', { sentAt: ago(DAY - HOUR) })] })
+        const eligible = snapshot({ onboardingCompletedAt: null, sent: [sent('team_invite', { sentAt: ago(DAY - HOUR) })] })
         expect(pickLifecycleEmail(eligible, NOW)).toBeNull()
 
-        const yesterday = { ...eligible, sent: [sent('trial_started', { sentAt: ago(DAY + HOUR) })] }
+        const yesterday = { ...eligible, sent: [sent('team_invite', { sentAt: ago(DAY + HOUR) })] }
         expect(pickLifecycleEmail(yesterday, NOW)?.sequenceKey).toBe('onboarding_resume')
     })
 
@@ -487,7 +487,7 @@ describe('the emails of the card screen', () => {
     })
 
     it('says nothing to a trial refused at the card, a card that already had one: it keeps an end and no start', () => {
-        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(2 * HOUR), trialEndsAt: ago(HOUR) }), NOW)?.sequenceKey).not.toMatch(/^card_abandoned/)
+        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(2 * HOUR), trialEndsAt: ago(HOUR) }), NOW)?.sequenceKey ?? '').not.toMatch(/^card_abandoned/)
     })
 })
 
@@ -573,7 +573,8 @@ describe('the founder note and the onboarding reminder of a trial', () => {
     })
 
     it('sends the founder note a day in even with no AI yet: the receipt of the trial takes no day, so the AI email went at three hours', () => {
-        const trial = snapshot({ trialStartedAt: ago(DAY + HOUR), trialEndsAt: ahead(4 * DAY), onboardingCompletedAt: ago(DAY + 2 * HOUR), sent: [sent('trial_started', { sentAt: ago(DAY + HOUR) }), sent('connect_ai', { sentAt: ago(DAY - 2 * HOUR) })] })
+        // Started 28 hours ago: the AI email went at three hours in, 25 hours ago, and the note is due.
+        const trial = snapshot({ trialStartedAt: ago(DAY + 4 * HOUR), trialEndsAt: ahead(4 * DAY), onboardingCompletedAt: ago(DAY + 5 * HOUR), sent: [sent('trial_started', { sentAt: ago(DAY + 4 * HOUR) }), sent('connect_ai', { sentAt: ago(DAY + HOUR) })] })
         expect(pickLifecycleEmail(trial, NOW)?.sequenceKey).toBe('founder_note')
         expect(pickLifecycleEmail(snapshot({ trialStartedAt: ago(4 * HOUR), trialEndsAt: ahead(4 * DAY), onboardingCompletedAt: ago(5 * HOUR), sent: [sent('trial_started', { sentAt: ago(4 * HOUR) })] }), NOW)?.sequenceKey).toBe('connect_ai')
     })
@@ -656,7 +657,7 @@ describe('referral_invite', () => {
         expect(pickLifecycleEmail(subscriber({ planInterval: 'lifetime' }), NOW)).toBeNull()
         expect(pickLifecycleEmail(subscriber({ subscriptionCancelAt: ahead(10 * DAY) }), NOW)).toBeNull()
         expect(pickLifecycleEmail(subscriber({ trialPaymentFailed: true }), NOW)).toBeNull()
-        expect(pickLifecycleEmail(subscriber({ boxesArchivedAt: ago(DAY) }), NOW)?.sequenceKey).not.toMatch(/^usage_review/)
+        expect(pickLifecycleEmail(subscriber({ boxesArchivedAt: ago(DAY) }), NOW)?.sequenceKey ?? null).not.toBe('referral_invite')
         expect(pickLifecycleEmail(subscriber({ sent: [sent('referral_invite', { sentAt: ago(300 * DAY) })] }), NOW)).toBeNull()
     })
 })
@@ -681,6 +682,8 @@ describe('usage_review', () => {
     it('goes to the founder of a plan that renews, once per quarter', () => {
         expect(pickLifecycleEmail(subscriber({ isFounder: false }), NOW)).toBeNull()
         expect(pickLifecycleEmail(subscriber({ subscriptionCancelAt: ahead(10 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ trialPaymentFailed: true }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ boxesArchivedAt: ago(DAY) }), NOW)?.sequenceKey ?? '').not.toMatch(/^usage_review/)
         expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_review_3m', { sentAt: ago(2 * DAY), recipientId: 'user-2' })] }), NOW)).toBeNull()
     })
 })

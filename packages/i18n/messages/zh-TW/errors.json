@@ -456,6 +456,7 @@
     "taxIdInvalid": "此號碼在 {country} 無效。",
     "noActiveSubscription": "沒有有效的訂閱。請先訂閱。",
     "subscriptionNotActive": "您的訂閱目前無效。",
+    "subscriptionPaused": "您的方案已暫停。請先恢復 Pro，再進行變更。",
     "noPlanSubscription": "找不到方案訂閱。",
     "invalidAddonQuantity": "無效的加購數量。",
     "invalidMachineSize": "機器規格無效。",

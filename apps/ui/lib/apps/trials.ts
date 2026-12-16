@@ -69,7 +69,8 @@ async function convert(supabase: Client, workspaceId: number, slug: AppSlug): Pr
     }
     const account = newest?.label ?? 'the account'
 
-    if (!subscription || subscription.status !== 'active') {
+    // A paused plan voids the invoice of the slot, which would then be free.
+    if (!subscription || subscription.status !== 'active' || subscription.pause_collection) {
         await pauseNewest(`Your free ${app.providerLabel} slot ended while your plan is not active, so ${account} is paused. Add a slot in Billing within a week to keep it, or it will be disconnected.`, 'trialEndedPlanInactive')
         return 'declined'
     }

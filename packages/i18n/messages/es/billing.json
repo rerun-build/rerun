@@ -1026,7 +1026,8 @@
                 "change": "Cambiar tamaño",
                 "locked": {
                     "pastDue": "Primero paga la factura rechazada.",
-                    "canceling": "Reanuda Pro para cambiar la máquina."
+                    "canceling": "Reanuda Pro para cambiar la máquina.",
+                    "paused": "Reanuda Pro para cambiar la máquina."
                 },
                 "from": "{size} desde el {date}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "tu renovación",
             "locked": {
                 "pastDue": "Paga la factura rechazada antes de cambiar tu facturación.",
-                "canceling": "Reanuda Pro antes de cambiar tu facturación."
+                "canceling": "Reanuda Pro antes de cambiar tu facturación.",
+                "paused": "Reanuda Pro antes de cambiar tu facturación."
             },
             "success": {
                 "proTitle": "Te damos la bienvenida a Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "tu renovación",
             "locked": {
                 "pastDue": "Paga la factura rechazada antes de cambiar tus plazas.",
-                "canceling": "Reanuda Pro antes de cambiar tus plazas."
+                "canceling": "Reanuda Pro antes de cambiar tus plazas.",
+                "paused": "Reanuda Pro antes de cambiar tus plazas."
             },
             "success": {
                 "title": "Plazas actualizadas",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "Tu prueba de apps sigue en curso. Elige un tamaño de máquina cuando termine.",
         "locked": {
             "pastDue": "Primero paga la factura rechazada.",
-            "canceling": "Reanuda Pro para cambiar la máquina."
+            "canceling": "Reanuda Pro para cambiar la máquina.",
+            "paused": "Reanuda Pro para cambiar la máquina."
         },
         "yourRenewal": "tu renovación",
         "tooFull": "Tu máquina contiene {used} GB, demasiado para {size} GB.",

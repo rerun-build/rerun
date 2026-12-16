@@ -53,10 +53,16 @@ export type PauseMonths = (typeof PAUSE_MONTHS)[number]
 export const PAUSE_STARTS_AT_METADATA_KEY = 'pause_starts_at'
 
 // What a pause of `months` covers: from the end of the period already paid, during which the workspace
-// keeps running, to the date Stripe bills again and the machine comes back.
-export function pauseWindow(periodEnd: Date, months: PauseMonths): { startsAt: Date; endsAt: Date } {
-    return { startsAt: periodEnd, endsAt: addMonths(periodEnd, months) }
+// keeps running, to the renewal Stripe bills again at and the machine comes back on. The renewals
+// fall on the day of the subscription's anchor, held to the month's last day as Stripe does: a plan
+// anchored on the 31st that ends on February 28 comes back on March 31.
+export function pauseWindow(periodEnd: Date, months: PauseMonths, anchorDay = periodEnd.getUTCDate()): { startsAt: Date; endsAt: Date } {
+    return { startsAt: periodEnd, endsAt: addMonthsOnDay(periodEnd, months, anchorDay) }
 }
+
+// Stripe lifts the pause a little before the renewal it ends on, so the invoice of that renewal is
+// created once collection is back, and billed rather than voided with the pause.
+export const PAUSE_RESUMES_BEFORE_RENEWAL_MS = 60 * 60_000
 
 // The event property of each pause, so the retention events tell the two apart.
 export function pauseOfferEvent(months: PauseMonths): `pause_${PauseMonths}m` {
@@ -123,6 +129,16 @@ export function retentionOfferOfCoupon(couponId: string | null | undefined): Ret
     if (couponId === BASE_OFFER_COUPON_ID || couponId?.startsWith(`${BASE_OFFER_COUPON_ID}_`)) return 'base_1usd'
     if (couponId === TRIAL_OFFER_COUPON_ID) return 'trial_half'
     return null
+}
+
+// `months` later, on `day` of that month or its last day when it is shorter, at the same time of day.
+export function addMonthsOnDay(date: Date, months: number, day = date.getUTCDate()): Date {
+    const next = new Date(date)
+    next.setUTCDate(1)
+    next.setUTCMonth(date.getUTCMonth() + months)
+    const lastDay = new Date(Date.UTC(next.getUTCFullYear(), next.getUTCMonth() + 1, 0)).getUTCDate()
+    next.setUTCDate(Math.min(day, lastDay))
+    return next
 }
 
 export function addMonths(date: Date, months: number): Date {

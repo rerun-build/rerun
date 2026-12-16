@@ -1026,7 +1026,8 @@
                 "change": "Boyutu değiştir",
                 "locked": {
                     "pastDue": "Önce reddedilen faturayı ödeyin.",
-                    "canceling": "Makineyi değiştirmek için Pro'yu sürdürün."
+                    "canceling": "Makineyi değiştirmek için Pro'yu sürdürün.",
+                    "paused": "Makineyi değiştirmek için Pro'yu sürdürün."
                 },
                 "from": "{date} tarihinden itibaren {size}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "yenileme",
             "locked": {
                 "pastDue": "Faturalandırmanızı değiştirmeden önce reddedilen faturayı ödeyin.",
-                "canceling": "Faturalandırmanızı değiştirmeden önce Pro'yu sürdürün."
+                "canceling": "Faturalandırmanızı değiştirmeden önce Pro'yu sürdürün.",
+                "paused": "Faturalandırmanızı değiştirmeden önce Pro'yu sürdürün."
             },
             "success": {
                 "proTitle": "Pro'ya hoş geldiniz",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "yenileme",
             "locked": {
                 "pastDue": "Yerlerinizi değiştirmeden önce reddedilen faturayı ödeyin.",
-                "canceling": "Yerlerinizi değiştirmeden önce Pro'yu sürdürün."
+                "canceling": "Yerlerinizi değiştirmeden önce Pro'yu sürdürün.",
+                "paused": "Yerlerinizi değiştirmeden önce Pro'yu sürdürün."
             },
             "success": {
                 "title": "Yerler güncellendi",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "Uygulama denemeniz hâlâ sürüyor. Bittiğinde bir makine boyutu seçin.",
         "locked": {
             "pastDue": "Önce reddedilen faturayı ödeyin.",
-            "canceling": "Makineyi değiştirmek için Pro'yu sürdürün."
+            "canceling": "Makineyi değiştirmek için Pro'yu sürdürün.",
+            "paused": "Makineyi değiştirmek için Pro'yu sürdürün."
         },
         "yourRenewal": "yenileme",
         "tooFull": "Makinenizde {used} GB veri var, {size} GB için fazla.",

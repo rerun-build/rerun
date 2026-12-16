@@ -63,6 +63,7 @@ const TRIAL: SubscriptionState = {
     openInvoice: null,
     hasPaymentMethod: true,
     cancelAtPeriodEnd: false,
+    paused: false,
     cancelPhase: 'trial',
     retentionOffer: null,
     business: { name: null, country: null, taxId: null },

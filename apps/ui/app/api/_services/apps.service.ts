@@ -138,7 +138,7 @@ export async function addAppSlot(slug: AppSlug, requestId: string): Promise<AddS
     const app = appDefinition(slug)
     if (state.organization) throw new AuthorizationError('managedWorkspace')
     if (!state.entitled) throw new AppActionError('not_entitled', 'appSubscribeToAddSlot', { provider: app.providerLabel })
-    if (state.boxesArchived) throw new AppActionError('paused', 'workspacePaused')
+    if (state.boxesArchived || state.paused) throw new AppActionError('paused', state.boxesArchived ? 'workspacePaused' : 'subscriptionPaused')
 
     // A Checkout already paid whose webhook has not landed holds the slot this click asks for.
     if (state.lifetime && !state.subscription && (await adoptPendingLifetimeAddonsSubscription())) state = await readSlotState(supabase, workspace.id, slug)

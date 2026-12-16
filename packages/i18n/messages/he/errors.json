@@ -456,6 +456,7 @@
     "taxIdInvalid": "המספר הזה לא תקין עבור {country}.",
     "noActiveSubscription": "אין מינוי פעיל. יש להירשם קודם.",
     "subscriptionNotActive": "המינוי שלך לא פעיל.",
+    "subscriptionPaused": "התוכנית שלך מושהית. יש לחדש את Pro לפני שמשנים אותה.",
     "noPlanSubscription": "לא נמצא מינוי לתוכנית.",
     "invalidAddonQuantity": "כמות תוספות לא תקינה.",
     "invalidMachineSize": "גודל מכונה לא תקין.",

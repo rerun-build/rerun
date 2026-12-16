@@ -456,6 +456,7 @@
     "taxIdInvalid": "この番号は{country}では無効です。",
     "noActiveSubscription": "有効なサブスクリプションがありません。先に契約してください。",
     "subscriptionNotActive": "サブスクリプションが有効ではありません。",
+    "subscriptionPaused": "プランは一時停止中です。変更する前にProを再開してください。",
     "noPlanSubscription": "プランのサブスクリプションが見つかりません。",
     "invalidAddonQuantity": "無効なアドオン数量です。",
     "invalidMachineSize": "無効なマシンサイズです。",

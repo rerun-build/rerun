@@ -1026,7 +1026,8 @@
                 "change": "크기 변경",
                 "locked": {
                     "pastDue": "거절된 청구서를 먼저 결제하세요.",
-                    "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요."
+                    "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요.",
+                    "paused": "머신을 바꾸려면 Pro를 다시 시작하세요."
                 },
                 "from": "{date}부터 {size}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "갱신일",
             "locked": {
                 "pastDue": "결제 방식을 바꾸기 전에 거절된 청구서를 결제하세요.",
-                "canceling": "결제 방식을 바꾸기 전에 Pro를 다시 시작하세요."
+                "canceling": "결제 방식을 바꾸기 전에 Pro를 다시 시작하세요.",
+                "paused": "결제 방식을 바꾸기 전에 Pro를 다시 시작하세요."
             },
             "success": {
                 "proTitle": "Pro에 오신 걸 환영해요",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "갱신일",
             "locked": {
                 "pastDue": "슬롯을 바꾸기 전에 거절된 청구서를 결제하세요.",
-                "canceling": "슬롯을 바꾸기 전에 Pro를 다시 시작하세요."
+                "canceling": "슬롯을 바꾸기 전에 Pro를 다시 시작하세요.",
+                "paused": "슬롯을 바꾸기 전에 Pro를 다시 시작하세요."
             },
             "success": {
                 "title": "슬롯 변경됨",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "앱 체험이 아직 진행 중이에요. 체험이 끝나면 머신 크기를 고르세요.",
         "locked": {
             "pastDue": "거절된 청구서를 먼저 결제하세요.",
-            "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요."
+            "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요.",
+            "paused": "머신을 바꾸려면 Pro를 다시 시작하세요."
         },
         "yourRenewal": "갱신일",
         "tooFull": "머신에 {used}GB가 저장돼 있어 {size}GB로는 부족해요.",

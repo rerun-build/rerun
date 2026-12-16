@@ -68,6 +68,12 @@ describe('pauseWindow', () => {
         expect(pauseWindow(periodEnd, 2).endsAt).toEqual(new Date('2026-12-29T08:00:00Z'))
     })
 
+    it('ends on a renewal as Stripe dates it: the day of the anchor, held to the last day of a shorter month', () => {
+        expect(pauseWindow(new Date('2027-01-31T08:00:00Z'), 1).endsAt).toEqual(new Date('2027-02-28T08:00:00Z'))
+        // Anchored on the 31st, a period that ended on February 28 comes back on March 31.
+        expect(pauseWindow(new Date('2027-02-28T08:00:00Z'), 1, 31).endsAt).toEqual(new Date('2027-03-31T08:00:00Z'))
+    })
+
     it('names each pause in the retention events', () => {
         expect(pauseOfferEvent(1)).toBe('pause_1m')
         expect(pauseOfferEvent(2)).toBe('pause_2m')

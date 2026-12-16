@@ -75,6 +75,7 @@ function lineTaxCents(line: Stripe.InvoiceLineItem): number {
 // the change costs nothing today (a decrease only), which needs no confirmation.
 export async function previewSubscriptionUpdate(requested: Pick<PlanSelection, 'quantities' | 'machineSize'>): Promise<PlanChangePreview | null> {
     const { subscription } = await requireEditablePlanSubscription()
+    refusePaused(subscription)
     const target = selectionOfSubscription(subscription, { ...requested, interval: intervalOfItems(subscription.items.data) })
     assertValidSelection(target)
     const { increases, endingTrial } = planItemChanges(subscription, target)
@@ -125,6 +126,12 @@ function trialEndPreview(invoice: Stripe.Invoice, subscription: Stripe.Subscript
         taxIncluded: subscription.automatic_tax?.enabled ?? true,
         nextRenewalIso: subscriptionPeriodEndIso(subscription),
     }
+}
+
+// A pause taken from the cancel flow voids every invoice of the subscription until it ends, starting
+// the moment it is taken, while the paid period still runs: anything bought then would be free.
+function refusePaused(subscription: Stripe.Subscription): void {
+    if (subscription.pause_collection) throw new AppError('subscriptionPaused')
 }
 
 const TRIAL_EXTENSION_LEASE_MS = 30_000
@@ -283,6 +290,7 @@ async function assertSlotRemovalLeavesConnections(workspaceId: number, subscript
 export async function changePlan(requested: PlanSelection): Promise<PlanChangeResult> {
     assertValidSelection(fullSelection(requested))
     const { workspaceId, subscription: loaded } = await requireEditablePlanSubscription()
+    refusePaused(loaded)
     const selection = selectionOfSubscription(loaded, requested)
     assertValidSelection(selection)
     await assertSlotRemovalLeavesConnections(workspaceId, loaded, selection.quantities)
@@ -438,6 +446,7 @@ export type PlanQuote = PlanChangePreview & {
 export async function previewPlanChange(requested: PlanSelection): Promise<PlanQuote | null> {
     assertValidSelection(fullSelection(requested))
     const { workspaceId, subscription } = await requireEditablePlanSubscription()
+    refusePaused(subscription)
     const selection = selectionOfSubscription(subscription, requested)
     assertValidSelection(selection)
     await assertMachineFits(workspaceId, { machineSize: selection.machineSize, storagePacks: selection.quantities.storage_pack }, subscription.items.data)

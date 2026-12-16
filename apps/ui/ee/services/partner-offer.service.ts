@@ -11,6 +11,7 @@ import { getAppOrigin } from '@/lib/app-origin'
 import { AppError } from '@/lib/i18n/action-error'
 import { requestLocale } from '@/lib/i18n/request-locale'
 import { affiliateReferralMetadata } from '@/ee/lib/billing/affiliate'
+import { addMonthsOnDay } from '@/ee/lib/billing/cancel-flow'
 import { findCheckoutSession } from '@/ee/lib/billing/checkout-session'
 import { PARTNER_OFFER_CONSENT } from '@/ee/lib/billing/consent'
 import { BASE_PLAN_SLUG, PLAN_CURRENCY, isLifetimePlan } from '@/ee/lib/billing/plans'
@@ -56,13 +57,7 @@ async function ensureOfferCoupon(partner: PartnerOfferSlug): Promise<string> {
 // When the first full-price renewal of an offer bills: its anchor moved on by the offer's months, the
 // day held to the month's last as Stripe does (an anchor on the 31st renews on April 30th).
 export function offerRenewsAt(anchorSeconds: number, months: number): Date {
-    const anchor = new Date(anchorSeconds * 1000)
-    const renewal = new Date(anchor)
-    renewal.setUTCDate(1)
-    renewal.setUTCMonth(anchor.getUTCMonth() + months)
-    const lastDay = new Date(Date.UTC(renewal.getUTCFullYear(), renewal.getUTCMonth() + 1, 0)).getUTCDate()
-    renewal.setUTCDate(Math.min(anchor.getUTCDate(), lastDay))
-    return renewal
+    return addMonthsOnDay(new Date(anchorSeconds * 1000), months)
 }
 
 export async function createPartnerOfferCheckoutUrl(partner: PartnerOfferSlug, cancelUrl: string): Promise<string> {

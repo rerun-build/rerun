@@ -1026,7 +1026,8 @@
                 "change": "更改规格",
                 "locked": {
                     "pastDue": "请先支付被拒绝的款项。",
-                    "canceling": "恢复 Pro 后即可更改机器。"
+                    "canceling": "恢复 Pro 后即可更改机器。",
+                    "paused": "恢复 Pro 后即可更改机器。"
                 },
                 "from": "{date} 起改为{size}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "您的续订日",
             "locked": {
                 "pastDue": "请先支付被拒绝的款项，再更改计费方式。",
-                "canceling": "请先恢复 Pro，再更改计费方式。"
+                "canceling": "请先恢复 Pro，再更改计费方式。",
+                "paused": "请先恢复 Pro，再更改计费方式。"
             },
             "success": {
                 "proTitle": "欢迎使用 Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "您的续订日",
             "locked": {
                 "pastDue": "请先支付被拒绝的款项，再更改席位。",
-                "canceling": "请先恢复 Pro，再更改席位。"
+                "canceling": "请先恢复 Pro，再更改席位。",
+                "paused": "请先恢复 Pro，再更改席位。"
             },
             "success": {
                 "title": "席位已更新",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "您的应用试用仍在进行中。结束后再选择机器规格。",
         "locked": {
             "pastDue": "请先支付被拒绝的款项。",
-            "canceling": "恢复 Pro 后即可更改机器。"
+            "canceling": "恢复 Pro 后即可更改机器。",
+            "paused": "恢复 Pro 后即可更改机器。"
         },
         "yourRenewal": "您的续订日",
         "tooFull": "您的机器已占用 {used} GB，超出 {size} GB。",

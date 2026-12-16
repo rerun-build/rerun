@@ -52,6 +52,9 @@ export type SubscriptionState = {
     // Cancellation already requested: the subscription runs to the end of the period and stops.
     // Nothing that bills a new cycle is offered on top of that.
     cancelAtPeriodEnd: boolean
+    // A pause taken from the cancel flow, under way or still to start: Stripe voids every invoice
+    // until it ends, so nothing is sold on top of it until the plan is resumed.
+    paused: boolean
     // Where the cancel flow can be opened from, and which one. null for a trial without a card,
     // which ends on its own.
     cancelPhase: CancelPhase | null
@@ -155,6 +158,7 @@ export async function getSubscriptionState(): Promise<SubscriptionState | null> 
         openInvoice,
         hasPaymentMethod,
         cancelAtPeriodEnd: subscription.cancel_at_period_end,
+        paused: !!subscription.pause_collection,
         cancelPhase: cancelFlowPhase(subscription.status, hasPaymentMethod),
         retentionOffer: pendingRetentionOffer(subscription),
         business: businessDetailsOf(customer),

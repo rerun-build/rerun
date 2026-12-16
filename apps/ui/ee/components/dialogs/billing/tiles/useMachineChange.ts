@@ -56,7 +56,7 @@ export function useMachineChange({ state, onDone, draft, onDraft }: Pick<PanelPr
     const [error, setError] = useState<string | null>(null)
 
     const trial = state.status === 'trialing'
-    const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined
+    const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.paused ? t('locked.paused') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined
     const renewal = state.periodEnd ? billingDate(state.periodEnd, locale) : t('yourRenewal')
     const machine = state.machine
     const usedGb = Math.ceil(machine?.usedDiskGib ?? 0)

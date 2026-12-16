@@ -456,6 +456,7 @@
     "taxIdInvalid": "Diese Nummer ist für {country} nicht gültig.",
     "noActiveSubscription": "Kein aktives Abo. Schließ zuerst ein Abo ab.",
     "subscriptionNotActive": "Dein Abo ist nicht aktiv.",
+    "subscriptionPaused": "Dein Tarif ist pausiert. Setze Pro fort, bevor du ihn änderst.",
     "noPlanSubscription": "Kein Tarifabo gefunden.",
     "invalidAddonQuantity": "Ungültige Add-on-Menge.",
     "invalidMachineSize": "Ungültige Maschinengröße.",

@@ -1026,7 +1026,8 @@
                 "change": "Cambia dimensione",
                 "locked": {
                     "pastDue": "Paga prima la fattura rifiutata.",
-                    "canceling": "Riprendi Pro per cambiare la macchina."
+                    "canceling": "Riprendi Pro per cambiare la macchina.",
+                    "paused": "Riprendi Pro per cambiare la macchina."
                 },
                 "from": "{size} dal {date}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "il tuo rinnovo",
             "locked": {
                 "pastDue": "Paga la fattura rifiutata prima di cambiare la fatturazione.",
-                "canceling": "Riprendi Pro prima di cambiare la fatturazione."
+                "canceling": "Riprendi Pro prima di cambiare la fatturazione.",
+                "paused": "Riprendi Pro prima di cambiare la fatturazione."
             },
             "success": {
                 "proTitle": "Benvenuto in Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "il tuo rinnovo",
             "locked": {
                 "pastDue": "Paga la fattura rifiutata prima di cambiare gli slot.",
-                "canceling": "Riprendi Pro prima di cambiare gli slot."
+                "canceling": "Riprendi Pro prima di cambiare gli slot.",
+                "paused": "Riprendi Pro prima di cambiare gli slot."
             },
             "success": {
                 "title": "Slot aggiornati",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "La prova delle app è ancora in corso. Scegli la dimensione della macchina quando finisce.",
         "locked": {
             "pastDue": "Paga prima la fattura rifiutata.",
-            "canceling": "Riprendi Pro per cambiare la macchina."
+            "canceling": "Riprendi Pro per cambiare la macchina.",
+            "paused": "Riprendi Pro per cambiare la macchina."
         },
         "yourRenewal": "il tuo rinnovo",
         "tooFull": "La tua macchina contiene {used} GB, troppi per {size} GB.",

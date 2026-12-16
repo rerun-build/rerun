@@ -3,6 +3,7 @@ import { m, WORKSPACE_ID, useDb, sub, resetBillingMocks } from './billing.harnes
 import type Stripe from 'stripe'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { stripe } from '@/ee/lib/billing/stripe'
+import { addMonthsOnDay } from '@/ee/lib/billing/cancel-flow'
 import { cancelSubscription, claimRetentionOffer, getCancelFlowState, requestRenewalReminder, resumePausedSubscription, resumeSubscription } from '@/ee/services/billing'
 
 beforeEach(resetBillingMocks)
@@ -29,7 +30,7 @@ describe('the cancel flow', () => {
             const state = await getCancelFlowState()
 
             const end = new Date((subscription.items.data[0] as unknown as { current_period_end: number }).current_period_end * 1000)
-            const monthsLater = (months: number) => new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() + months, end.getUTCDate(), end.getUTCHours(), end.getUTCMinutes(), end.getUTCSeconds())).toISOString()
+            const monthsLater = (months: number) => addMonthsOnDay(end, months).toISOString()
             expect(state.phase).toBe('paid')
             expect(state.paidLeftCents).toBe(2610)
             expect(Date.parse(state.endsAt) - Date.parse(state.reminderAt ?? '')).toBe(7 * DAY_S * 1000)
@@ -117,8 +118,8 @@ describe('the cancel flow', () => {
             await expect(claimRetentionOffer(2)).resolves.toBe('pause')
 
             const end = new Date((subscription.items.data[0] as unknown as { current_period_end: number }).current_period_end * 1000)
-            const resumes = new Date(end)
-            resumes.setUTCMonth(resumes.getUTCMonth() + 2)
+            // Lifted an hour before the renewal it ends on, so that renewal is billed.
+            const resumes = new Date(addMonthsOnDay(end, 2).getTime() - 60 * 60_000)
             const [id, params, options] = vi.mocked(stripe.subscriptions.update).mock.calls[0]
             expect(id).toBe('sub_1')
             expect(params).toEqual({ pause_collection: { behavior: 'void', resumes_at: Math.floor(resumes.getTime() / 1000) }, metadata: { retention_offer_claimed_at: expect.any(String), pause_starts_at: end.toISOString() } })
@@ -160,14 +161,25 @@ describe('the cancel flow', () => {
     })
 
     describe('resumePausedSubscription', () => {
-        it('lifts the pause and clears it from the workspace', async () => {
+        it('lifts a pause that has not started yet: the period already paid runs on', async () => {
             const db = useDb({ row: paidRow })
-            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ pause_collection: { behavior: 'void', resumes_at: nowS() + 30 * DAY_S } }) as never)
+            const startsAt = new Date((nowS() + 20 * DAY_S) * 1000).toISOString()
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ pause_collection: { behavior: 'void', resumes_at: nowS() + 50 * DAY_S }, metadata: { pause_starts_at: startsAt } }) as never)
 
             await resumePausedSubscription()
 
             expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { pause_collection: '', metadata: { pause_starts_at: '' } })
             expect(db.updates()).toEqual([{ pause_starts_at: null, pause_ends_at: null }])
+        })
+
+        it('bills a new month from today when the pause had started', async () => {
+            useDb({ row: paidRow })
+            const startsAt = new Date((nowS() - 3 * DAY_S) * 1000).toISOString()
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ pause_collection: { behavior: 'void', resumes_at: nowS() + 27 * DAY_S }, metadata: { pause_starts_at: startsAt } }) as never)
+
+            await resumePausedSubscription()
+
+            expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { pause_collection: '', metadata: { pause_starts_at: '' }, billing_cycle_anchor: 'now', proration_behavior: 'none' })
         })
 
         it('leaves a subscription that is not paused alone', async () => {

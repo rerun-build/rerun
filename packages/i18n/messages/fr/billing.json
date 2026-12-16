@@ -1026,7 +1026,8 @@
                 "change": "Changer de taille",
                 "locked": {
                     "pastDue": "Payez d'abord la facture refusée.",
-                    "canceling": "Reprenez Pro pour changer de machine."
+                    "canceling": "Reprenez Pro pour changer de machine.",
+                    "paused": "Reprenez Pro pour changer de machine."
                 },
                 "from": "{size} dès le {date}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "votre renouvellement",
             "locked": {
                 "pastDue": "Payez la facture refusée avant de modifier votre facturation.",
-                "canceling": "Reprenez Pro avant de modifier votre facturation."
+                "canceling": "Reprenez Pro avant de modifier votre facturation.",
+                "paused": "Reprenez Pro avant de modifier votre facturation."
             },
             "success": {
                 "proTitle": "Bienvenue dans Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "votre renouvellement",
             "locked": {
                 "pastDue": "Payez la facture refusée avant de modifier vos places.",
-                "canceling": "Reprenez Pro avant de modifier vos places."
+                "canceling": "Reprenez Pro avant de modifier vos places.",
+                "paused": "Reprenez Pro avant de modifier vos places."
             },
             "success": {
                 "title": "Places mises à jour",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "Votre essai d'apps est encore en cours. Choisissez une taille de machine quand il se termine.",
         "locked": {
             "pastDue": "Payez d'abord la facture refusée.",
-            "canceling": "Reprenez Pro pour changer de machine."
+            "canceling": "Reprenez Pro pour changer de machine.",
+            "paused": "Reprenez Pro pour changer de machine."
         },
         "yourRenewal": "votre renouvellement",
         "tooFull": "Votre machine contient {used} Go, trop pour {size} Go.",

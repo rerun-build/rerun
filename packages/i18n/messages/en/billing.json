@@ -1139,7 +1139,8 @@
                 "change": "Change size",
                 "locked": {
                     "pastDue": "Pay the declined invoice first.",
-                    "canceling": "Resume Pro to change the machine."
+                    "canceling": "Resume Pro to change the machine.",
+                    "paused": "Resume Pro to change the machine."
                 },
                 "from": "{size} from {date}",
                 "usage": {
@@ -1206,7 +1207,8 @@
             "yourRenewal": "your renewal",
             "locked": {
                 "pastDue": "Pay the declined invoice before you change your billing.",
-                "canceling": "Resume Pro before you change your billing."
+                "canceling": "Resume Pro before you change your billing.",
+                "paused": "Resume Pro before you change your billing."
             },
             "success": {
                 "proTitle": "Welcome to Pro",
@@ -1280,7 +1282,8 @@
             "yourRenewal": "your renewal",
             "locked": {
                 "pastDue": "Pay the declined invoice before you change your slots.",
-                "canceling": "Resume Pro before you change your slots."
+                "canceling": "Resume Pro before you change your slots.",
+                "paused": "Resume Pro before you change your slots."
             },
             "success": {
                 "title": "Slots updated",
@@ -1376,7 +1379,8 @@
         "lifetimeTrialReason": "Your app trial is still running. Pick a machine size once it ends.",
         "locked": {
             "pastDue": "Pay the declined invoice first.",
-            "canceling": "Resume Pro to change the machine."
+            "canceling": "Resume Pro to change the machine.",
+            "paused": "Resume Pro to change the machine."
         },
         "yourRenewal": "your renewal",
         "tooFull": "Your machine holds {used} GB, too much for {size} GB.",

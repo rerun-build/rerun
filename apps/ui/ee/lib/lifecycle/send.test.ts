@@ -330,6 +330,8 @@ describe('deliverLifecycleEmail', () => {
 
     describe('unsubscribe link', () => {
         it('leaves it out of a mandatory end-of-access notice', async () => {
+            vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: null } } as never)
+            vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [] } as never)
             await deliver(input('trial_ending_3d', { snapshot: { trialEndsAt: new Date(NOW.getTime() + 20 * HOUR) } }))
 
             expect(emails.sendTrialEndingEmail).toHaveBeenCalledWith({ to: 'ada@example.com', unsubscribeUrl: null, locale: 'en', brand: RERUN_BRAND }, expect.objectContaining({ daysLeft: 1 }))
@@ -344,6 +346,8 @@ describe('deliverLifecycleEmail', () => {
     })
 
     it('writes to an account in the language it picked, dates included', async () => {
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: null } } as never)
+        vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [] } as never)
         const db = fakeSupabase(table => (table === 'users' ? { data: { locale: 'fr' } } : undefined))
         await deliverLifecycleEmail(db.client, input('trial_ending_3d', { snapshot: { trialEndsAt: new Date(NOW.getTime() + 20 * HOUR) } }))
 

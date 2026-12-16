@@ -232,8 +232,9 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'subscription_ending_24h':
             return endingRung(snapshot, SUBSCRIPTION_ENDING_LEADS[key])
         case 'renewal_reminder_7d': {
-            // A plan set to cancel no longer renews: the cancellation countdown speaks instead.
-            if (!snapshot.renewalReminderAt || !snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return null
+            // A plan set to cancel no longer renews: the cancellation countdown speaks instead. Nor does
+            // one paused since the request: the renewal is voided, its end has its own notice.
+            if (!snapshot.renewalReminderAt || !snapshot.subscriptionPaid || snapshot.subscriptionCancelAt || (snapshot.pauseEndsAt && now < snapshot.pauseEndsAt)) return null
             return { agentId: null, agentName: null, at: snapshot.renewalReminderAt }
         }
         case 'trial_ending_3d':

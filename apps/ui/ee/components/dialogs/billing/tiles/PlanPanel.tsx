@@ -48,7 +48,7 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
     const [error, setError] = useState<string | null>(null)
 
     const trial = state.status === 'trialing'
-    const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined
+    const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.paused ? t('locked.paused') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined
     const toYearly = state.interval === 'monthly' && interval === 'yearly'
     const toMonthly = state.interval === 'yearly' && interval === 'monthly'
     const paying = !lockedReason && (trial || toYearly)

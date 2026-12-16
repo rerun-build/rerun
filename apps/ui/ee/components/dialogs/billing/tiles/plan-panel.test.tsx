@@ -30,6 +30,7 @@ const ACTIVE: SubscriptionState = {
     openInvoice: null,
     hasPaymentMethod: true,
     cancelAtPeriodEnd: false,
+    paused: false,
     cancelPhase: 'paid',
     retentionOffer: null,
     business: { name: null, country: null, taxId: null },

@@ -34,7 +34,7 @@ describe('markSubscriptionCanceled', () => {
         m.reconcileAgentActivation.mockResolvedValue(['a1'])
         const subscription = sub({ status: 'canceled' })
         await markSubscriptionCanceled(subscription)
-        expect(db.updates()).toEqual([{ subscription_status: 'canceled' }])
+        expect(db.updates()).toEqual([{ subscription_status: 'canceled', pause_starts_at: null, pause_ends_at: null }])
         expect(m.requestAgentActivationSync).toHaveBeenCalledWith(['a1'])
         expect(m.reportSubscriptionCancelled).toHaveBeenCalledWith(subscription, WORKSPACE_ID)
     })

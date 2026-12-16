@@ -456,6 +456,7 @@
     "taxIdInvalid": "此号码对 {country} 无效。",
     "noActiveSubscription": "没有有效订阅。请先订阅。",
     "subscriptionNotActive": "您的订阅未生效。",
+    "subscriptionPaused": "您的套餐已暂停。请先恢复 Pro，再进行更改。",
     "noPlanSubscription": "未找到套餐订阅。",
     "invalidAddonQuantity": "附加项数量无效。",
     "invalidMachineSize": "机器规格无效。",

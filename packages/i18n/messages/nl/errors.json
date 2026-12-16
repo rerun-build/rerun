@@ -456,6 +456,7 @@
     "taxIdInvalid": "Dit nummer is niet geldig voor {country}.",
     "noActiveSubscription": "Geen actief abonnement. Neem eerst een abonnement.",
     "subscriptionNotActive": "Je abonnement is niet actief.",
+    "subscriptionPaused": "Je abonnement is gepauzeerd. Hervat Pro voordat je het wijzigt.",
     "noPlanSubscription": "Geen abonnement gevonden.",
     "invalidAddonQuantity": "Ongeldig aantal voor de add-on.",
     "invalidMachineSize": "Ongeldige machinegrootte.",

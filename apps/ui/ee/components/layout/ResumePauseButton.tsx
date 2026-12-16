@@ -11,8 +11,9 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
 
 /**
- * Ends the pause a paying customer chose in the cancel flow before its date: billing starts again
- * from the next renewal, and the machine comes back on its own within minutes. Only an admin pays.
+ * Ends the pause a paying customer chose in the cancel flow before its date: once the pause has
+ * started, a new month starts and is billed that day, and the machine comes back on its own within
+ * minutes. Only an admin pays.
  */
 export function ResumePauseButton({ variant = 'default' }: { variant?: 'default' | 'outline' }) {
     const t = useTranslations('billing.pause')

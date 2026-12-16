@@ -36,12 +36,14 @@ export type SlotState = {
     holding: { id: string; status: string; pause_reason: string | null }[]
     trialClaimed: boolean
     boxesArchived: boolean
+    // A pause taken from the cancel flow: Stripe voids every invoice until it ends, a slot bought would be free.
+    paused: boolean
     subscriptionStatus: string | null
 }
 
 export async function readSlotState(supabase: Client, workspaceId: number, slug: AppSlug): Promise<SlotState> {
     const [{ data: workspace }, { data: app }, { data: holding }, { data: claim }] = await Promise.all([
-        selectMaybeSingle(supabase, 'workspaces', [...SLOT_SUBSCRIPTION_COLUMNS, 'subscription_status', 'boxes_archived_at'] as const, { id: workspaceId }),
+        selectMaybeSingle(supabase, 'workspaces', [...SLOT_SUBSCRIPTION_COLUMNS, 'subscription_status', 'boxes_archived_at', 'pause_ends_at'] as const, { id: workspaceId }),
         selectMaybeSingle(supabase, 'workspace_apps', ['slots', 'status', 'trial_ends_at', 'trial_settled_at'] as const, { workspace_id: workspaceId, app_slug: slug }),
         selectMany(supabase, 'app_connections', ['id', 'status', 'pause_reason'] as const, { workspace_id: workspaceId, app_slug: slug, status: [...SLOT_HOLDING_STATUSES] }),
         selectMaybeSingle(supabase, 'app_trial_claims', ['id'] as const, { workspace_id: workspaceId, app_slug: slug }),
@@ -53,6 +55,7 @@ export async function readSlotState(supabase: Client, workspaceId: number, slug:
         holding: holding ?? [],
         trialClaimed: !!claim,
         boxesArchived: !!workspace?.boxes_archived_at,
+        paused: !!workspace?.pause_ends_at && Date.parse(workspace.pause_ends_at) > Date.now(),
         subscriptionStatus: workspace?.subscription_status ?? null,
     }
     if (isOrganizationPlan(workspace)) {

@@ -456,6 +456,7 @@
     "taxIdInvalid": "Цей номер недійсний для країни {country}.",
     "noActiveSubscription": "Немає активної підписки. Спершу оформіть підписку.",
     "subscriptionNotActive": "Ваша підписка не активна.",
+    "subscriptionPaused": "Ваш план призупинено. Відновіть Pro, перш ніж змінювати його.",
     "noPlanSubscription": "Підписку на план не знайдено.",
     "invalidAddonQuantity": "Недійсна кількість доповнень.",
     "invalidMachineSize": "Недійсний розмір машини.",

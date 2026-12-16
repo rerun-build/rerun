@@ -556,6 +556,7 @@
     "taxIdInvalid": "This number is not valid for {country}.",
     "noActiveSubscription": "No active subscription. Subscribe first.",
     "subscriptionNotActive": "Your subscription is not active.",
+    "subscriptionPaused": "Your plan is paused. Resume Pro before you change it.",
     "noPlanSubscription": "No plan subscription found.",
     "invalidAddonQuantity": "Invalid add-on quantity.",
     "invalidMachineSize": "Invalid machine size.",

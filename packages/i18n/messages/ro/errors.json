@@ -456,6 +456,7 @@
     "taxIdInvalid": "Acest număr nu este valid pentru {country}.",
     "noActiveSubscription": "Niciun abonament activ. Abonați-vă mai întâi.",
     "subscriptionNotActive": "Abonamentul nu este activ.",
+    "subscriptionPaused": "Planul este în pauză. Reluați Pro înainte de a-l schimba.",
     "noPlanSubscription": "Nu s-a găsit niciun abonament la un plan.",
     "invalidAddonQuantity": "Cantitate invalidă pentru supliment.",
     "invalidMachineSize": "Dimensiune de mașină invalidă.",

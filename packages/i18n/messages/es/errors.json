@@ -456,6 +456,7 @@
     "taxIdInvalid": "Este número no es válido para {country}.",
     "noActiveSubscription": "No hay ninguna suscripción activa. Suscríbete primero.",
     "subscriptionNotActive": "Tu suscripción no está activa.",
+    "subscriptionPaused": "Tu plan está en pausa. Reanuda Pro antes de cambiarlo.",
     "noPlanSubscription": "No se encontró ninguna suscripción a un plan.",
     "invalidAddonQuantity": "Cantidad de complemento no válida.",
     "invalidMachineSize": "Tamaño de máquina no válido.",

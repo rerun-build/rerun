@@ -1026,7 +1026,8 @@
                 "change": "Schimbați dimensiunea",
                 "locked": {
                     "pastDue": "Plătiți mai întâi factura refuzată.",
-                    "canceling": "Reluați Pro pentru a schimba mașina."
+                    "canceling": "Reluați Pro pentru a schimba mașina.",
+                    "paused": "Reluați Pro pentru a schimba mașina."
                 },
                 "from": "{size} de la {date}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "reînnoirea dvs.",
             "locked": {
                 "pastDue": "Plătiți factura refuzată înainte de a schimba facturarea.",
-                "canceling": "Reluați Pro înainte de a schimba facturarea."
+                "canceling": "Reluați Pro înainte de a schimba facturarea.",
+                "paused": "Reluați Pro înainte de a schimba facturarea."
             },
             "success": {
                 "proTitle": "Bun venit în Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "reînnoirea dvs.",
             "locked": {
                 "pastDue": "Plătiți factura refuzată înainte de a schimba locurile.",
-                "canceling": "Reluați Pro înainte de a schimba locurile."
+                "canceling": "Reluați Pro înainte de a schimba locurile.",
+                "paused": "Reluați Pro înainte de a schimba locurile."
             },
             "success": {
                 "title": "Locuri actualizate",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "Proba aplicațiilor este încă în curs. Alegeți o dimensiune de mașină după ce se încheie.",
         "locked": {
             "pastDue": "Plătiți mai întâi factura refuzată.",
-            "canceling": "Reluați Pro pentru a schimba mașina."
+            "canceling": "Reluați Pro pentru a schimba mașina.",
+            "paused": "Reluați Pro pentru a schimba mașina."
         },
         "yourRenewal": "reînnoirea dvs.",
         "tooFull": "Mașina dvs. conține {used} GB, prea mult pentru {size} GB.",

@@ -95,7 +95,7 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
     const [error, setError] = useState<string | null>(null)
 
     const trial = state.status === 'trialing'
-    const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined
+    const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.paused ? t('locked.paused') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined
     const interval = state.interval
     const renewal = state.periodEnd ? billingDate(state.periodEnd, locale) : t('yourRenewal')
     const added = data.apps.reduce((sum, slug) => sum + Math.max(0, slots[slug] - current[slug]), 0)

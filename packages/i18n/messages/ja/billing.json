@@ -1026,7 +1026,8 @@
                 "change": "サイズを変更",
                 "locked": {
                     "pastDue": "先に拒否された請求をお支払いください。",
-                    "canceling": "マシンを変更するにはProを再開してください。"
+                    "canceling": "マシンを変更するにはProを再開してください。",
+                    "paused": "マシンを変更するにはProを再開してください。"
                 },
                 "from": "{date}から{size}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "次回の更新日",
             "locked": {
                 "pastDue": "請求方法を変更する前に、拒否された請求をお支払いください。",
-                "canceling": "請求方法を変更する前に、Proを再開してください。"
+                "canceling": "請求方法を変更する前に、Proを再開してください。",
+                "paused": "請求方法を変更する前に、Proを再開してください。"
             },
             "success": {
                 "proTitle": "Proへようこそ",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "次回の更新日",
             "locked": {
                 "pastDue": "枠を変更する前に、拒否された請求をお支払いください。",
-                "canceling": "枠を変更する前に、Proを再開してください。"
+                "canceling": "枠を変更する前に、Proを再開してください。",
+                "paused": "枠を変更する前に、Proを再開してください。"
             },
             "success": {
                 "title": "枠を更新しました",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "アプリのトライアルはまだ続いています。終了後にマシンサイズを選んでください。",
         "locked": {
             "pastDue": "先に拒否された請求をお支払いください。",
-            "canceling": "マシンを変更するにはProを再開してください。"
+            "canceling": "マシンを変更するにはProを再開してください。",
+            "paused": "マシンを変更するにはProを再開してください。"
         },
         "yourRenewal": "次回の更新日",
         "tooFull": "マシンには{used}GBのデータがあり、{size}GBには収まりません。",

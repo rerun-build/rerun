@@ -10,6 +10,7 @@ import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import type { SendEmailResult } from '@/lib/email/client'
+import { pausedArchiveExpiry } from '@/lib/archive/latest'
 import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
 import {
     sendAgentIdleEmail,
@@ -336,6 +337,8 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             // one thing worth re-checking, and it makes the whole email false.
             if (!snapshot.subscriptionCancelAt) return { skip: 'cancellation withdrawn' }
             const endsAt = snapshot.subscriptionCancelAt
+            // Cancelled during its pause, the workspace is already archived: kept until that archive expires.
+            const archiveExpiry = snapshot.pauseStartsAt && snapshot.pauseStartsAt <= now ? await pausedArchiveExpiry(supabase, candidate.workspaceId) : null
             const boardUrl = await banner('working')
             return {
                 send: () =>
@@ -348,7 +351,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         // sees at a glance.
                         daysLeft: daysUntil(endsAt, now),
                         // A paid account is archived as soon as its subscription is over.
-                        keptUntilLabel: keptUntilLabel(endsAt, locale),
+                        keptUntilLabel: archiveExpiry ? emailDateLabel(archiveExpiry, locale) : keptUntilLabel(endsAt, locale),
                         billingUrl,
                         boardUrl,
                     }),
@@ -458,6 +461,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             // The plan may have been cancelled or lapsed since the request: a reminder about a
             // renewal that will not happen is the one thing this email must never say.
             if (!snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return { skip: 'no longer renewing' }
+            if (workspace?.pause_ends_at && Date.parse(workspace.pause_ends_at) > now.getTime()) return { skip: 'paused' }
             if (!workspace?.current_period_end) return { skip: 'no renewal date' }
             const renewsAt = new Date(workspace.current_period_end)
             if (renewsAt <= now) return { skip: 'renewal already passed' }

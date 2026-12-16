@@ -1,6 +1,7 @@
 import { planPriceCents } from '@/ee/lib/billing/plans'
-import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY, PAUSE_MONTHS, PAUSE_STARTS_AT_METADATA_KEY, RETENTION_CLAIMED_METADATA_KEY, TRIAL_DAYS_OFFER, cancelFlowPhase, paidLeftCents, pauseWindow, reminderDate, retentionOfferFor, type CancelComeback, type CancelPhase, type CancelReason, type CancelReasonCheck, type PauseMonths, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
+import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY, PAUSE_MONTHS, PAUSE_STARTS_AT_METADATA_KEY, RETENTION_CLAIMED_METADATA_KEY, TRIAL_DAYS_OFFER, cancelFlowPhase, paidLeftCents, PAUSE_RESUMES_BEFORE_RENEWAL_MS, pauseWindow, reminderDate, retentionOfferFor, type CancelComeback, type CancelPhase, type CancelReason, type CancelReasonCheck, type PauseMonths, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
+import { pausedArchiveExpiry } from '@/lib/archive/latest'
 import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
 import { BOX_DELETION_GRACE_MS } from '@/ee/lib/billing/grace'
 import { stripeTimestampIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
@@ -77,7 +78,12 @@ function offerOf(cancellable: CancellableSubscription): CancelFlowOffer | null {
         return days > 0 ? { kind, days, endsAt: new Date(endsAt.getTime() + days * DAY_MS).toISOString() } : null
     }
     if (kind !== 'pause') return null
-    return { kind, startsAt: endsAt.toISOString(), options: PAUSE_MONTHS.map(months => ({ months, endsAt: pauseWindow(endsAt, months).endsAt.toISOString() })) }
+    return { kind, startsAt: endsAt.toISOString(), options: PAUSE_MONTHS.map(months => ({ months, endsAt: pauseWindow(endsAt, months, anchorDayOf(subscription)).endsAt.toISOString() })) }
+}
+
+// The day of the month the subscription renews on.
+function anchorDayOf(subscription: Stripe.Subscription): number | undefined {
+    return subscription.billing_cycle_anchor ? new Date(subscription.billing_cycle_anchor * 1000).getUTCDate() : undefined
 }
 
 function periodStartOf(subscription: Stripe.Subscription): Date | null {
@@ -87,22 +93,32 @@ function periodStartOf(subscription: Stripe.Subscription): Date | null {
 
 export async function getCancelFlowState(): Promise<CancelFlowState> {
     const cancellable = await requireCancellableSubscription()
-    const { subscription, phase, endsAt } = cancellable
+    const { workspaceId, subscription, phase, endsAt } = cancellable
     if (subscription.cancel_at_period_end) throw new AppError('alreadyCancelling')
 
     const now = new Date()
     const monthlyCents = planPeriodCents(subscription)
     const periodStart = periodStartOf(subscription)
+    // Cancelled during its pause, a workspace is already archived: its data is kept until that archive
+    // expires, and the period running was never billed.
+    const paused = pauseStarted(subscription, now)
+    const archiveExpiry = paused ? await pausedArchiveExpiry(createServiceRoleClient(), workspaceId) : null
 
     return {
         now: now.toISOString(),
         phase,
         endsAt: endsAt.toISOString(),
-        keptUntil: new Date(endsAt.getTime() + (phase === 'trial' ? BOX_DELETION_GRACE_MS : 0) + ARCHIVE_RETENTION_DAYS * DAY_MS).toISOString(),
+        keptUntil: (archiveExpiry ?? new Date(endsAt.getTime() + (phase === 'trial' ? BOX_DELETION_GRACE_MS : 0) + ARCHIVE_RETENTION_DAYS * DAY_MS)).toISOString(),
         reminderAt: reminderDate(phase, endsAt, now)?.toISOString() ?? null,
-        paidLeftCents: phase === 'paid' && periodStart ? paidLeftCents(monthlyCents, periodStart, endsAt, now) : 0,
+        paidLeftCents: phase === 'paid' && periodStart && !paused ? paidLeftCents(monthlyCents, periodStart, endsAt, now) : 0,
         offer: offerOf(cancellable),
     }
+}
+
+// The pause of the cancel flow, once the period paid before it is over.
+function pauseStarted(subscription: Stripe.Subscription, now: Date): boolean {
+    const startsAt = subscription.metadata?.[PAUSE_STARTS_AT_METADATA_KEY]
+    return !!subscription.pause_collection && !!startsAt && Date.parse(startsAt) <= now.getTime()
 }
 
 // Cancels at the end of the period, never on the spot: a paying customer keeps what they paid for,
@@ -164,17 +180,18 @@ export async function claimRetentionOffer(months?: PauseMonths): Promise<Retenti
     }
 
     if (!months || !PAUSE_MONTHS.includes(months)) throw new AppError('offerUnavailable')
-    const pause = pauseWindow(endsAt, months)
+    const pause = pauseWindow(endsAt, months, anchorDayOf(subscription))
+    const resumesAt = new Date(pause.endsAt.getTime() - PAUSE_RESUMES_BEFORE_RENEWAL_MS)
     const released = await releasePendingSwitch(subscription)
     await stripe.subscriptions.update(
         released.id,
         {
-            pause_collection: { behavior: 'void', resumes_at: Math.floor(pause.endsAt.getTime() / 1000) },
+            pause_collection: { behavior: 'void', resumes_at: Math.floor(resumesAt.getTime() / 1000) },
             metadata: { [RETENTION_CLAIMED_METADATA_KEY]: new Date().toISOString(), [PAUSE_STARTS_AT_METADATA_KEY]: pause.startsAt.toISOString() },
         },
         { idempotencyKey: `retention-offer:${released.id}` },
     )
-    await writePause(workspaceId, { pause_starts_at: pause.startsAt.toISOString(), pause_ends_at: pause.endsAt.toISOString() })
+    await writePause(workspaceId, { pause_starts_at: pause.startsAt.toISOString(), pause_ends_at: resumesAt.toISOString() })
     return offer.kind
 }
 
@@ -185,13 +202,20 @@ async function writePause(workspaceId: number, pause: Pick<Database['public']['T
     if (error) throw error
 }
 
-// "Resume now" from the paused board: Stripe bills again from the next renewal, and the teardown
-// brings the machine back on its next sweep, or at once through the webhook's restore request.
-export async function resumePausedSubscription(): Promise<void> {
+// "Resume now". Before the pause starts, the period already paid simply runs on. Once it has started,
+// the plan starts a new month today and is billed for it, like any renewal: the card is charged at
+// once, and a declined charge takes the usual road of a failed payment. The teardown brings the
+// machine back on its next sweep, or at once through the webhook's restore request.
+export async function resumePausedSubscription(now = new Date()): Promise<void> {
     const { workspaceId, subscription } = await requireEditablePlanSubscription()
     if (!subscription.pause_collection) return
 
-    await stripe.subscriptions.update(subscription.id, { pause_collection: '', metadata: { [PAUSE_STARTS_AT_METADATA_KEY]: '' } })
+    const started = pauseStarted(subscription, now)
+    await stripe.subscriptions.update(subscription.id, {
+        pause_collection: '',
+        metadata: { [PAUSE_STARTS_AT_METADATA_KEY]: '' },
+        ...(started ? { billing_cycle_anchor: 'now' as const, proration_behavior: 'none' as const } : {}),
+    })
     await writePause(workspaceId, { pause_starts_at: null, pause_ends_at: null })
 }
 

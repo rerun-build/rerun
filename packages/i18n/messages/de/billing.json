@@ -1026,7 +1026,8 @@
                 "change": "Größe ändern",
                 "locked": {
                     "pastDue": "Bezahle zuerst die abgelehnte Rechnung.",
-                    "canceling": "Setze Pro fort, um die Maschine zu ändern."
+                    "canceling": "Setze Pro fort, um die Maschine zu ändern.",
+                    "paused": "Setze Pro fort, um die Maschine zu ändern."
                 },
                 "from": "{size} ab {date}",
                 "usage": {
@@ -1093,7 +1094,8 @@
             "yourRenewal": "deiner Verlängerung",
             "locked": {
                 "pastDue": "Bezahle die abgelehnte Rechnung, bevor du deine Abrechnung änderst.",
-                "canceling": "Setze Pro fort, bevor du deine Abrechnung änderst."
+                "canceling": "Setze Pro fort, bevor du deine Abrechnung änderst.",
+                "paused": "Setze Pro fort, bevor du deine Abrechnung änderst."
             },
             "success": {
                 "proTitle": "Willkommen bei Pro",
@@ -1167,7 +1169,8 @@
             "yourRenewal": "zu deiner Verlängerung",
             "locked": {
                 "pastDue": "Bezahle die abgelehnte Rechnung, bevor du deine Slots änderst.",
-                "canceling": "Setze Pro fort, bevor du deine Slots änderst."
+                "canceling": "Setze Pro fort, bevor du deine Slots änderst.",
+                "paused": "Setze Pro fort, bevor du deine Slots änderst."
             },
             "success": {
                 "title": "Slots aktualisiert",
@@ -1263,7 +1266,8 @@
         "lifetimeTrialReason": "Deine App-Testphase läuft noch. Wähle eine Maschinengröße, sobald sie endet.",
         "locked": {
             "pastDue": "Bezahle zuerst die abgelehnte Rechnung.",
-            "canceling": "Setze Pro fort, um die Maschine zu ändern."
+            "canceling": "Setze Pro fort, um die Maschine zu ändern.",
+            "paused": "Setze Pro fort, um die Maschine zu ändern."
         },
         "yourRenewal": "deiner Verlängerung",
         "tooFull": "Deine Maschine belegt {used} GB, zu viel für {size} GB.",

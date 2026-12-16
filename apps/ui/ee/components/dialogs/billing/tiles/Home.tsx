@@ -110,7 +110,7 @@ function PlanMachineTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
             giftedStorageGib={state.giftedStorageGib}
             machine={state.machine}
             pending={pending ? { size: pending, date: state.periodEnd ? billingDate(state.periodEnd, locale) : '' } : null}
-            lockedReason={state.status === 'past_due' ? t('locked.pastDue') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined}
+            lockedReason={state.status === 'past_due' ? t('locked.pastDue') : state.paused ? t('locked.paused') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined}
             onChange={() => go('machine')}
         />
     )

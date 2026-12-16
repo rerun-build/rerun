@@ -456,6 +456,7 @@
     "taxIdInvalid": "هذا الرقم غير صالح لـ {country}.",
     "noActiveSubscription": "لا يوجد اشتراك نشط. اشترك أولًا.",
     "subscriptionNotActive": "اشتراكك غير نشط.",
+    "subscriptionPaused": "خطتك متوقفة مؤقتًا. استأنف Pro قبل تغييرها.",
     "noPlanSubscription": "لم يُعثر على اشتراك في خطة.",
     "invalidAddonQuantity": "كمية الإضافة غير صالحة.",
     "invalidMachineSize": "حجم الجهاز غير صالح.",
