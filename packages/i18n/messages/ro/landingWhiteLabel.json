@@ -13,7 +13,6 @@
             "more": "sau<openrouter></openrouter><opencode></opencode>și cu modele open-source precum<ollama></ollama>"
         }
     },
-    "partner": "Deveniți partener",
     "control": {
         "title": "O consolă <fade>pentru toți clienții dumneavoastră.</fade>",
         "lead": "Platforma dumneavoastră AI white label vine cu o consolă: vedeți toți clienții dintr-o privire, decideți ce poate face fiecare și pe ce AI rulează.",
@@ -387,7 +386,7 @@
             "perMonth": "/lună",
             "total": "<total></total> pe lună pentru {count, plural, one {# client} few {# clienți} other {# de clienți}}",
             "totalAtLeast": "<total></total> pe lună pentru {count, plural, one {# client} few {# clienți} other {# de clienți}}, apoi {price} pentru fiecare în plus",
-            "start": "Începeți perioada de probă gratuită",
+            "start": "Încercați gratuit",
             "included": {
                 "label": "Ce primiți",
                 "brand": "<b>URL-ul, culorile și logoul dumneavoastră</b>: clienții nu văd niciodată Rerun",

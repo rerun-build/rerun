@@ -13,7 +13,6 @@
             "more": "hoặc<openrouter></openrouter><opencode></opencode>và các model mã nguồn mở như<ollama></ollama>"
         }
     },
-    "partner": "Trở thành đối tác",
     "control": {
         "title": "Một console <fade>cho mọi khách hàng của bạn.</fade>",
         "lead": "Nền tảng AI white label của bạn đi kèm một console: xem mọi khách hàng trong nháy mắt, quyết định mỗi khách được làm gì và chạy trên AI nào.",

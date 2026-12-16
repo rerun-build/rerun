@@ -13,7 +13,6 @@
             "more": "或<openrouter></openrouter><opencode></opencode>以及開源模型，例如<ollama></ollama>"
         }
     },
-    "partner": "成為合作夥伴",
     "control": {
         "title": "一個控制台，<fade>管理您的所有客戶。</fade>",
         "lead": "您的白牌 AI 平台內建控制台：一眼看清每位客戶，決定每位客戶能做什麼、使用哪種 AI。",

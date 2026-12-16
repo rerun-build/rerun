@@ -13,7 +13,6 @@
             "more": "또는<openrouter></openrouter><opencode></opencode>그리고 오픈소스 모델, 예를 들어<ollama></ollama>"
         }
     },
-    "partner": "파트너 되기",
     "control": {
         "title": "하나의 콘솔로 <fade>모든 고객을 관리하세요.</fade>",
         "lead": "화이트 라벨 AI 플랫폼에는 콘솔이 함께 제공돼요. 모든 고객을 한눈에 보고, 고객마다 할 수 있는 일과 쓰는 AI를 정하세요.",

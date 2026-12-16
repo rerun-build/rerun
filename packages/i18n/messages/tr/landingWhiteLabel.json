@@ -13,7 +13,6 @@
             "more": "veya<openrouter></openrouter><opencode></opencode>ve açık kaynak modellerle, örneğin<ollama></ollama>"
         }
     },
-    "partner": "İş ortağı olun",
     "control": {
         "title": "Tüm müşterileriniz için <fade>tek bir konsol.</fade>",
         "lead": "Beyaz etiketli AI platformunuz bir konsolla gelir: her müşteriyi tek bakışta görün, her birinin neler yapabileceğine ve hangi AI üzerinde çalışacağına siz karar verin.",

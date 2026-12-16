@@ -13,7 +13,6 @@
             "more": "のサブスクリプションで動きます。<openrouter></openrouter><opencode></opencode>や<ollama></ollama>などのオープンソースモデルにも対応。"
         }
     },
-    "partner": "パートナーになる",
     "control": {
         "title": "すべてのクライアントを<fade>1つのコンソールで。</fade>",
         "lead": "ホワイトラベルAIプラットフォームにはコンソールが付いています。全クライアントの状況をひと目で確認し、それぞれができることと使うAIを決められます。",
