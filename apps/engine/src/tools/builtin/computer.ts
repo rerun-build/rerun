@@ -7,7 +7,7 @@ import { tool, type ToolSet } from 'ai'
 import { desktopAppSchema, errorMessage, VAULT_ENV_KEY_RE, type DesktopApp } from '@rerun/contracts'
 import { z } from 'zod'
 import type { LoadedConnection } from '../../connections/types.js'
-import type { AgentConfig } from '../../agents/types.js'
+import { opensToolImages, type AgentConfig } from '../../agents/types.js'
 import type { Provider } from '@rerun/contracts'
 import { openDesktopApp } from '../../desktop/apps.js'
 import { ControlRefusal, captureScreen, click, controlScreen, drag, movePointer, pressKeys, scroll, typeText, type ScreenControl, type Screenshot } from '../../desktop/control.js'
@@ -72,7 +72,7 @@ export function offersComputer(config: AgentConfig): boolean {
 // Decided on the model the run uses, not on the agent's setting: driving a screen means reading its
 // screenshots, and an OpenCode model without vision never gets them.
 export function runOffersComputer(config: AgentConfig, provider: Provider, model: string, connection?: LoadedConnection | null): boolean {
-    return offersComputer(config) && modelSeesImages(provider, model, connection)
+    return offersComputer(config) && modelSeesImages(provider, model, connection) && opensToolImages(provider, config, false)
 }
 
 // One screen per agent and runs of one agent can overlap (a chat, a schedule, a call from another

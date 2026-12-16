@@ -13,6 +13,19 @@ export const BRIDGE_SERVER_NAME = 'rerun'
 // Rerun's tools reach them bridged as an MCP server rather than through the AI SDK `tools` param.
 export const CLI_PROVIDERS = new Set<Provider>(['claude', 'codex', 'antigravity'])
 
+// Antigravity's own `read_file` asks no permission and reads whatever the engine's user can, past the
+// root of the fs tools and the block an outside text is wrapped in. Only a run that already has the
+// shell, and with it the whole machine, keeps it; the others see a picture through vision_analyze.
+export function keepsAgyFileReader(config: Pick<AgentConfig, 'tools' | 'readOnly'>, readOnly: boolean): boolean {
+    return config.tools.shell && !readOnly && !config.readOnly
+}
+
+// Whether a picture a tool returns reaches the run's model: Antigravity sets it aside in a file that
+// only its `read_file` opens.
+export function opensToolImages(provider: Provider, config: Pick<AgentConfig, 'tools' | 'readOnly'>, readOnly: boolean): boolean {
+    return provider !== 'antigravity' || keepsAgyFileReader(config, readOnly)
+}
+
 export type LoadedAgent = {
     id: string
     config: AgentConfig

@@ -1,5 +1,6 @@
 import { ANTIGRAVITY_LIMIT, ANTIGRAVITY_MODEL_NOT_IN_PLAN, ANTIGRAVITY_VERIFY_ACCOUNT, agyCliModel, antigravityQuotaGroup, effortFor, modelContextWindow, type ContextOccupancy, type ReasoningEffort } from '@rerun/contracts'
 import type { ToolSet } from 'ai'
+import { setTimeout as wait } from 'node:timers/promises'
 import { ensureAgyAuth } from '../connections/agy-auth.js'
 import { recordAgySession } from '../connections/agy-account.js'
 import { antigravityPlanLimits } from '../connections/agy-plan-limits.js'
@@ -29,7 +30,8 @@ export type AntigravityModelOptions = {
     agentId: string
     system?: string
     effort?: ReasoningEffort | null
-    readOnly?: boolean
+    // Antigravity's own `read_file` stays (see `keepsAgyFileReader`); without it the run has none of its tools.
+    fileReader?: boolean
     tools?: ToolSet
     mcpServers?: RunMcpServer[]
     screenshots?: ScreenshotLookup
@@ -96,7 +98,7 @@ async function agyFailureSentence(failure: AgyFailure, connection: LoadedConnect
 // valid"): the sign-in is only taken as refused once it has failed again over half a minute.
 const AUTH_RECHECK_DELAYS_MS = [5_000, 10_000, 20_000]
 
-async function newSessionRechecked(open: () => Promise<AcpSession>, delays: readonly number[]): Promise<AcpSession> {
+async function newSessionRechecked(open: () => Promise<AcpSession>, delays: readonly number[], signal?: AbortSignal): Promise<AcpSession> {
     for (let attempt = 0; ; attempt++) {
         try {
             return await open()
@@ -105,7 +107,7 @@ async function newSessionRechecked(open: () => Promise<AcpSession>, delays: read
             if (!refused) throw error
             const delay = delays[attempt]
             if (delay === undefined) throw new AntigravityError('Antigravity sign-in refused (401): sign in to the Google account again in AI providers.')
-            await new Promise(resolve => setTimeout(resolve, delay))
+            await wait(delay, undefined, { signal })
         }
     }
 }
@@ -293,7 +295,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
     let bridge: Promise<AgyBridge> | null = null
     let occupancy: ContextOccupancy | undefined
     const tools = options.tools && Object.keys(options.tools).length > 0 ? options.tools : undefined
-    const agent: AgyAgent = options.readOnly ? 'rerun-readonly' : 'rerun'
+    const agent: AgyAgent = options.fileReader ? 'rerun' : 'rerun-readonly'
 
     const servers = async (): Promise<AcpMcpServer[]> => {
         const relayed = agyMcpServers(options.mcpServers ?? [])
@@ -322,7 +324,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
                 logger.info({ agent: agentId, session: resumeId }, 'antigravity session gone, starting a new one from the transcript')
             }
         }
-        const session = await newSessionRechecked(() => host.newSession(mcpServers, meta), options.authRecheckDelaysMs ?? AUTH_RECHECK_DELAYS_MS)
+        const session = await newSessionRechecked(() => host.newSession(mcpServers, meta), options.authRecheckDelaysMs ?? AUTH_RECHECK_DELAYS_MS, callOptions.abortSignal)
         if (connection) recordAgySession(connection.id, session)
         return { session, resumed: false, servers: mcpServers }
     }
@@ -334,8 +336,11 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
         const system = options.system ?? (promptSystem(callOptions.prompt as Prompt) || undefined)
         const { session, resumed, servers: mcpServers } = await openSession(host, callOptions, system)
         const sessionId = session.sessionId
+        // A run stopped while its session opened: the signal fired before anyone listened, and would
+        // never reach Antigravity, which would run the whole turn.
         try {
             await chooseModel(host, session, model, options.effort)
+            callOptions.abortSignal?.throwIfAborted()
         } catch (error) {
             await host.closeSession(sessionId)
             throw error

@@ -652,8 +652,10 @@ would also sign the person out of Antigravity on their own computer.
 A run goes through `agy acp`, one process per connection (closed after 5 minutes without a session),
 over the Agent Client Protocol:
 
-- The process runs as a custom agent with none of Antigravity's own tools but `read_file` (a read-only
-  run: none at all), in an empty folder, so no `AGENTS.md` of anyone's becomes a second prompt. The
+- The process runs as a custom agent with none of Antigravity's own tools but `read_file`, in an empty
+  folder, so no `AGENTS.md` of anyone's becomes a second prompt. `read_file` asks no permission and reads
+  whatever the engine's user can, so only a coworker that has the shell keeps it: a read-only run, a
+  coworker without the shell and every one-shot call run with none of Antigravity's tools. The
   run's prompt is appended (`_meta.antigravity.systemPrompt.append`), Rerun's tools are served to it on
   an MCP server over loopback HTTP behind a token of the run (`eagerMcpServers: ["rerun"]`, so the model
   sees them as `mcp_rerun_<tool>`), and the coworker's servers go through the engine's relays, reached
@@ -661,7 +663,9 @@ over the Agent Client Protocol:
 - Antigravity cuts a tool call at 180 s: a Rerun tool still running at 165 s answers with an id and goes
   on, and `tool_result_wait` waits for its result. A result past 10 KiB would be set aside where the
   model cannot read it: Rerun's are cut below 9,000 bytes and saved whole, read on with
-  `tool_result_read`. An image a tool returns is opened by the model with `read_file`.
+  `tool_result_read`. An image a tool returns is opened by the model with `read_file`; a run without it
+  is sent to `vision_analyze`, which hands the picture to the model in its prompt, and is not offered the
+  computer tools.
 - A conversation keeps its session: the next message resumes it (`session/resume`) and sends only
   itself. A session gone (an engine restart, a compaction, a turn on another model) starts again from
   the conversation written as text.

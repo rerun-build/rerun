@@ -64,11 +64,6 @@ export function agyInstalled(): boolean {
     return existsSync(agyPath())
 }
 
-export function installedAgyVersion(): string | null {
-    if (env().RERUN_AGY_PATH) return existsSync(env().RERUN_AGY_PATH!) ? AGY_VERSION : null
-    return existsSync(installedAgyPath()) ? AGY_VERSION : null
-}
-
 function sha256Of(file: string): Promise<string> {
     return new Promise((resolveHash, reject) => {
         const hash = createHash('sha256')

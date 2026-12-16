@@ -116,6 +116,23 @@ describe('connecting a Google AI plan', () => {
         expect(onSignedIn).toHaveBeenCalledWith('cnx-agy')
     })
 
+    // A code pasted with no link open had nowhere to go: the field emptied without a word.
+    it('holds the code field until a link is open, and again once a code was refused', async () => {
+        render()
+        const field = () => container.querySelector('input')!
+        expect(field().disabled).toBe(true)
+        expect(button('Paste')!.disabled).toBe(true)
+
+        await signIn()
+        expect(field().disabled).toBe(false)
+        expect(button('Paste')!.disabled).toBe(false)
+
+        actions.finishAntigravitySignInAction.mockResolvedValueOnce(REFUSED)
+        await paste('bad-code')
+        expect(field().disabled).toBe(true)
+        expect(button('Paste')!.disabled).toBe(true)
+    })
+
     it('lets the previous link go when a new one is asked for', async () => {
         render()
         await signIn()

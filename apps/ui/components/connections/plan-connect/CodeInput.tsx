@@ -4,6 +4,7 @@ import { useRef, useState, type ClipboardEvent } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ClipboardPasteIcon } from '@/lib/icons'
 
 import { StepError } from './step-bits'
@@ -14,13 +15,15 @@ export type CodeFlow = { phase: 'idle' | 'waiting' | 'checking' | 'connected'; e
 export type CodeInputCopy = { placeholder: string; checking: string; accepted: string; paste: string; pasteHint: string }
 
 // A code pasted straight in goes out at once; one typed waits for Enter or a blur. `keepsPaste` names
-// what a paste must leave in the field instead (a Claude token, checked before it goes).
-export function CodeInput({ flow, copy, keepsPaste }: { flow: CodeFlow; copy: CodeInputCopy; keepsPaste?: (text: string) => boolean }) {
+// what a paste must leave in the field instead (a Claude token, checked before it goes). `lockedReason`
+// holds the field while a code would have nowhere to go (no link open yet, or one that ran out).
+export function CodeInput({ flow, copy, keepsPaste, lockedReason }: { flow: CodeFlow; copy: CodeInputCopy; keepsPaste?: (text: string) => boolean; lockedReason?: string }) {
     const [value, setValue] = useState('')
     const [pasteRefused, setPasteRefused] = useState(false)
     const field = useRef<HTMLInputElement>(null)
     const busy = flow.phase === 'checking'
     const linked = flow.phase === 'connected'
+    const held = busy || linked || lockedReason !== undefined
 
     // Emptied whatever the answer: a refused code left in the field would go out again on the next blur.
     const submit = async (text: string) => {
@@ -47,15 +50,17 @@ export function CodeInput({ flow, copy, keepsPaste }: { flow: CodeFlow; copy: Co
 
     return (
         <div className="flex flex-col gap-1.5">
-            <div className="flex gap-2">
-                <div className="min-w-0 flex-1">
-                    <Input ref={field} hideRequired type="password" value={value} onChange={event => setValue(event.target.value)} onPaste={pasteIntoField} onKeyDown={event => event.key === 'Enter' && void submit(value)} onBlur={() => void submit(value)} disabled={busy || linked} placeholder={busy ? copy.checking : linked ? copy.accepted : copy.placeholder} className="h-8 w-full font-mono text-xs" />
+            <TooltipDisabledReason reason={lockedReason} className="flex w-full">
+                <div className="flex w-full gap-2">
+                    <div className="min-w-0 flex-1">
+                        <Input ref={field} hideRequired type="password" value={value} onChange={event => setValue(event.target.value)} onPaste={pasteIntoField} onKeyDown={event => event.key === 'Enter' && void submit(value)} onBlur={() => void submit(value)} disabled={held} placeholder={busy ? copy.checking : linked ? copy.accepted : copy.placeholder} className="h-8 w-full font-mono text-xs" />
+                    </div>
+                    <Button type="button" variant={flow.phase === 'waiting' ? 'default' : 'outline'} onMouseDown={event => event.preventDefault()} onClick={pasteFromClipboard} disabled={held} className="gap-1.5">
+                        <ClipboardPasteIcon />
+                        {copy.paste}
+                    </Button>
                 </div>
-                <Button type="button" variant={flow.phase === 'waiting' ? 'default' : 'outline'} onMouseDown={event => event.preventDefault()} onClick={pasteFromClipboard} disabled={busy || linked} className="gap-1.5">
-                    <ClipboardPasteIcon />
-                    {copy.paste}
-                </Button>
-            </div>
+            </TooltipDisabledReason>
             {pasteRefused && !flow.error && <p className="text-[11px] text-muted-foreground">{copy.pasteHint}</p>}
             <StepError error={flow.error} />
         </div>

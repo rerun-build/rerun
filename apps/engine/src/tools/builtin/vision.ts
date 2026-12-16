@@ -6,6 +6,7 @@ import { tool, type ModelMessage, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { resolveInWorkspace } from '../sandbox.js'
 import { CLI_PROVIDERS, modelFor, type ModelOverride } from '../../agents/providers.js'
+import { opensToolImages } from '../../agents/types.js'
 import { modelSeesImages, opencodeVisionModel } from '../../agents/opencode.js'
 import { grokVisionModel } from '../../agents/grok.js'
 import { ensureCliAuth } from '../../connections/cli-auth.js'
@@ -52,8 +53,11 @@ async function downscaleForVision(image: Buffer): Promise<{ image: Buffer; media
     return { image: reduced, mediaType: 'image/webp' }
 }
 
+// Claude Code and Codex open the file with a reader of their own. Antigravity takes the picture in the
+// prompt: the call runs with none of its tools.
 async function imageMessages(ctx: RunContext, target: string, prompt: string): Promise<ModelMessage[]> {
-    if (CLI_PROVIDERS.has(ctx.agent.resolved.provider)) {
+    const { provider } = ctx.agent.resolved
+    if (CLI_PROVIDERS.has(provider) && provider !== 'antigravity') {
         return [{ role: 'user', content: `Open the image file at ${target} with your file reader, then answer about what it shows and nothing else.\n\n${prompt}` }]
     }
     const sent = await downscaleForVision(await readFile(target))
@@ -89,7 +93,7 @@ async function openImageForModel(ctx: RunContext, target: string, path: string, 
 }
 
 export function runSeesImages(ctx: RunContext): boolean {
-    return modelSeesImages(ctx.provider, ctx.model, ctx.agent.resolved?.connection)
+    return modelSeesImages(ctx.provider, ctx.model, ctx.agent.resolved?.connection) && opensToolImages(ctx.provider, ctx.agent.config, !!ctx.readOnly)
 }
 
 export function imagesForModel(ctx: RunContext) {

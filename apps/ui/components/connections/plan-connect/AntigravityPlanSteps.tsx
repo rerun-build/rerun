@@ -41,7 +41,7 @@ export function AntigravityPlanSteps({ auth, lastStep }: { auth: AntigravitySign
                 },
                 {
                     title: t('pasteStep'),
-                    body: <CodeInput flow={{ ...auth, phase: phase === 'expired' ? 'idle' : phase }} copy={{ placeholder: t('codePlaceholder'), checking: t('checkingCode'), accepted: t('codeAccepted'), paste: t('paste'), pasteHint: t('pasteHint') }} />,
+                    body: <CodeInput flow={{ ...auth, phase: phase === 'expired' ? 'idle' : phase }} copy={{ placeholder: t('codePlaceholder'), checking: t('checkingCode'), accepted: t('codeAccepted'), paste: t('paste'), pasteHint: t('pasteHint') }} lockedReason={opened ? undefined : t('signInStep')} />,
                 },
                 last,
             ]}

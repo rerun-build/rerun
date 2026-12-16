@@ -16,9 +16,11 @@ export type AgySessionListener = {
 }
 
 // The agent `agy` runs every session of a process as. Rerun's prompt and tools replace Antigravity's
-// own (`excludeDefaultComponents`); `read_file` alone stays, the one way the model sees an image a
+// own (`excludeDefaultComponents`). `rerun` keeps `read_file`, the one way the model sees an image a
 // Rerun tool returned, which Antigravity saves to a file instead of passing it on (measured on 1.5.32).
-// A read-only run (a check-in, a read-only coworker) reads nothing beyond what Rerun's tools give it.
+// It asks no permission and reads whatever the engine's user can: only a run that already has the
+// shell gets it (`keepsAgyFileReader`). `rerun-readonly` has none of Antigravity's tools: a read-only
+// run, a coworker without the shell and every one-shot call read nothing beyond what Rerun's tools give.
 export type AgyAgent = 'rerun' | 'rerun-readonly'
 
 const AGENT_FILES: Record<AgyAgent, string> = {
@@ -33,7 +35,7 @@ const AGENT_FILES: Record<AgyAgent, string> = {
         'Follow the instructions that come after this section. When a tool result says it saved an image to a file, open that file with read_file to see it.',
         '',
     ].join('\n'),
-    'rerun-readonly': ['---', 'name: rerun-readonly', 'description: A coworker of Rerun, reading only.', 'tools: []', 'excludeDefaultComponents: true', '---', '# Rerun', 'Follow the instructions that come after this section.', ''].join('\n'),
+    'rerun-readonly': ['---', 'name: rerun-readonly', 'description: A coworker of Rerun, with none of the tools of Antigravity.', 'tools: []', 'excludeDefaultComponents: true', '---', '# Rerun', 'Follow the instructions that come after this section.', ''].join('\n'),
 }
 
 // A process stays up this long once its last session is closed: the next message of a chat finds it warm.

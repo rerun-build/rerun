@@ -34,7 +34,7 @@ import { googleFetch } from './google-fetch.js'
 import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endpoint-wire.js'
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
 import { agentProcessEnv } from './process-env.js'
-import { BRIDGE_SERVER_NAME, CLI_PROVIDERS, type LoadedAgent } from './types.js'
+import { BRIDGE_SERVER_NAME, CLI_PROVIDERS, keepsAgyFileReader, type LoadedAgent } from './types.js'
 import { HUB_ROUTES, hubBaseUrl, hubCallerHeaders } from '../runtime/hub-fetch.js'
 import { COMPACTION_TRIGGER_RATIO } from '../runtime/compaction/config.js'
 
@@ -427,8 +427,9 @@ function pairFor(agent: LoadedAgent, override?: ModelOverride): { provider: Prov
 // and exits — nothing to dispose. A run that streams must use `resolveModel` instead.
 export function modelFor(agent: LoadedAgent, override?: ModelOverride, tools?: ToolSet, mcpServers?: McpServer[], options?: CliModelOptions): LanguageModel {
     const { provider, model } = pairFor(agent, override)
-    // A session of its own, closed with the call: nothing of a run, neither its tools nor its thread.
-    if (provider === 'antigravity') return antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system: options?.system, readOnly: options?.readOnly }).model
+    // A session of its own, closed with the call: nothing of a run, neither its tools nor its thread,
+    // and none of Antigravity's own either.
+    if (provider === 'antigravity') return antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system: options?.system }).model
     if (provider === 'grok') {
         const grok = grokLanguageModel(agent.resolved.connection, model, oneShotSessionId(agent, options))
         return wrapLanguageModel({ model: grok.model, middleware: grok.middleware })
@@ -472,7 +473,7 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
     // Antigravity runs the whole turn in its CLI, Rerun's tools bridged to it over MCP, the thread
     // resumed from one message to the next (`cliThreadToResume`).
     if (provider === 'antigravity') {
-        const agy = antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system, effort, readOnly: readOnly || agent.config.readOnly, tools, mcpServers, screenshots, runSignal: call ? undefined : runSignal })
+        const agy = antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system, effort, fileReader: keepsAgyFileReader(agent.config, !!readOnly), tools, mcpServers, screenshots, runSignal: call ? undefined : runSignal })
         return { model: wrapLanguageModel({ model: agy.model, middleware: [replies.middleware, cardTags, guard] }), close: agy.close, contextUsage: agy.contextUsage, quickReplies: replies.read }
     }
     if (provider === 'claude') {

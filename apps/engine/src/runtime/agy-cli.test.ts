@@ -10,7 +10,7 @@ const { createHash } = await import('node:crypto')
 const { existsSync } = await import('node:fs')
 const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { c: tarCreate } = await import('tar')
-const { AGY_SHA256, AGY_VERSION, AgyUnavailableError, agyAcpArgs, agyAsset, agyProcessEnv, ensureAgyInstalled, installedAgyPath, installedAgyVersion, updateInstalledAgy } = await import('./agy-cli.js')
+const { AGY_SHA256, AGY_VERSION, AgyUnavailableError, agyAcpArgs, agyAsset, agyProcessEnv, ensureAgyInstalled, installedAgyPath, updateInstalledAgy } = await import('./agy-cli.js')
 const { agyToolsDir } = await import('../config/paths.js')
 
 const asset = agyAsset()!
@@ -73,12 +73,10 @@ describe('ensureAgyInstalled', () => {
         const archive = await archiveOf('#!/bin/sh\necho 1.5.32\n')
         AGY_SHA256[asset] = archive.sha256
         const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(new Uint8Array(archive.bytes)))
-        expect(installedAgyVersion()).toBeNull()
         const path = await ensureAgyInstalled()
         expect(path).toBe(installedAgyPath())
         expect(String(fetchMock.mock.calls[0]![0])).toBe(`https://github.com/google-antigravity/antigravity-cli/releases/download/${AGY_VERSION}/agy_cli_${asset}.tar.gz`)
         expect(await readFile(path, 'utf8')).toContain('echo 1.5.32')
-        expect(installedAgyVersion()).toBe(AGY_VERSION)
         await ensureAgyInstalled()
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })

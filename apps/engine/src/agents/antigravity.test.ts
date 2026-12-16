@@ -59,7 +59,7 @@ afterAll(() => stopAllAgyHosts())
 
 describe('a turn on Antigravity', () => {
     it('streams the thought, the calls already run, the answer, the usage and the session it ran on', async () => {
-        const agy = antigravityLanguageModel({ connection, model: 'agy/gemini-4-neon', agentId: 'agent-1', system: 'You are Ana.', effort: 'xhigh' })
+        const agy = antigravityLanguageModel({ connection, model: 'agy/gemini-4-neon', agentId: 'agent-1', system: 'You are Ana.', effort: 'xhigh', fileReader: true })
         const parts = await partsOf(agy.model, [userTurn('Echo ping')])
         expect(parts.map(part => part.type)).toEqual([
             'stream-start',
@@ -156,11 +156,38 @@ describe('a turn on Antigravity', () => {
         await agy.close()
     })
 
-    it('runs a read-only run as the agent with no tool of its own', async () => {
+    it('runs as the agent with none of the tools of Antigravity, unless the run keeps its file reader', async () => {
         fake.set({ acp: { turn: [] } })
-        const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-ro' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1', readOnly: true })
-        await partsOf(agy.model, [userTurn('Hello')])
-        expect(fake.received()[0]).toMatchObject({ argv: expect.arrayContaining(['--agent', 'rerun-readonly']) })
+        // Each process writes its command line once; the session a turn closes behind it lands later.
+        const started = () => fake.received().flatMap(message => ('argv' in message ? [message.argv] : []))
+        const bare = antigravityLanguageModel({ connection: { ...connection, id: 'agy-bare' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
+        await partsOf(bare.model, [userTurn('Hello')])
+        expect(started()).toEqual([expect.arrayContaining(['--agent', 'rerun-readonly'])])
+
+        const reader = antigravityLanguageModel({ connection: { ...connection, id: 'agy-reader' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1', fileReader: true })
+        await partsOf(reader.model, [userTurn('Hello')])
+        expect(started()).toEqual([expect.arrayContaining(['--agent', 'rerun-readonly']), expect.arrayContaining(['--agent', 'rerun'])])
+    })
+
+    // The signal fired before the turn listened to it: without the check Antigravity ran the whole turn.
+    it('sends no prompt for a run stopped while its session opened, and closes the session', async () => {
+        const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-stopped' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
+        const stopped = new AbortController()
+        stopped.abort()
+        await expect(agy.model.doStream({ prompt: [userTurn('Hello')], abortSignal: stopped.signal } as never)).rejects.toThrow()
+        expect(sent('session/new')).toHaveLength(1)
+        expect(sent('session/prompt')).toHaveLength(0)
+        expect(sent('session/close')).toHaveLength(1)
+    })
+
+    it('stops waiting for a refused sign-in to come back once the run is stopped', async () => {
+        fake.set({ acp: { authRequired: true } })
+        const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-auth-stopped' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1', authRecheckDelaysMs: [60_000] })
+        const stopped = new AbortController()
+        const opening = agy.model.doStream({ prompt: [userTurn('Hello')], abortSignal: stopped.signal } as never)
+        setTimeout(() => stopped.abort(), 300)
+        await expect(opening).rejects.toThrow()
+        expect(sent('session/new')).toHaveLength(1)
     })
 
     it('answers a one-shot call whole, its object out of a code fence', async () => {

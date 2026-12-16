@@ -16,13 +16,12 @@ import {
     startClaudeSignIn,
     startCodexSignIn,
     startGrokSignIn,
-    ConnectionInputError,
     storeGrokSignIn,
     updateAiConnection,
     updateAiConnectionKeys,
     type AiConnectionsList,
 } from '@/app/api/_services/ai-connection.service'
-import { cancelAntigravitySignIn, finishAntigravitySignIn, startAntigravitySignIn } from '@/app/api/_services/antigravity-sign-in.service'
+import { cancelAntigravitySignIn, finishAntigravitySignIn, openedAntigravitySignIn, startAntigravitySignIn } from '@/app/api/_services/antigravity-sign-in.service'
 import { NoPlanError } from '@/app/api/_services/capacity.service'
 import { readModelPins, setModelPin } from '@/app/api/_services/model-pins.service'
 import type { ClaudeOAuthStart } from '@/lib/engine/claude-oauth'
@@ -281,22 +280,12 @@ function previousSignInId(ticket: string, userId: string, workspaceId: number): 
     }
 }
 
-// A ticket past its life is a sign-in the machine has let go of too: the screen offers a new link.
-function openedAntigravityTicket(ticket: string, userId: string, workspaceId: number): string {
-    try {
-        return openAntigravitySignIn(ticket, userId, workspaceId).signInId
-    } catch (err) {
-        if (err instanceof Error && /expired/i.test(err.message)) throw new ConnectionInputError('antigravitySignInExpired')
-        throw err
-    }
-}
-
 export async function finishAntigravitySignInAction(input: AntigravitySignInFinishInput): Promise<({ ok: true; connectionId: string }) | ({ ok: false } & ActionRefusal)> {
     try {
         await requireFeatureContext('aiProviders')
         const { workspace, userId } = await requireAdminContext('adminOnlyAiProviders')
         const { ticket, code, connectionId, name } = antigravitySignInFinishInputSchema.parse(input)
-        const signInId = openedAntigravityTicket(ticket, userId, workspace.id)
+        const signInId = openedAntigravitySignIn(ticket, userId, workspace.id)
         return { ok: true, connectionId: await finishAntigravitySignIn(workspace.id, { signInId, code, connectionId, name }) }
     } catch (err) {
         return { ok: false, ...refusalOf(err, 'signInDidNotGoThrough') }

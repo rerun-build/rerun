@@ -6,6 +6,7 @@ import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { findScreenWindow, screenKeysLeavingTheWindow, screenKeysRefusal, type RemoteComputerView, type RemoteScreenAction, type RemoteScreenEndReason, type RemoteScreenWindow } from '@rerun/contracts'
 import { modelSeesImages } from '../../agents/opencode.js'
+import { opensToolImages } from '../../agents/types.js'
 import { productName } from '../../brand/brand.js'
 import { comparableView } from '../../desktop/control.js'
 import { newId } from '../../lib/ids.js'
@@ -159,7 +160,7 @@ const SESSION_ENDING_CODES: Partial<Record<string, RemoteScreenEndReason>> = { t
 const blockedByRun = new WeakMap<RunContext, Map<string, Refusal>>()
 
 export function offersRemoteScreen(ctx: RunContext): boolean {
-    return modelSeesImages(ctx.provider, ctx.model, ctx.agent.resolved?.connection)
+    return modelSeesImages(ctx.provider, ctx.model, ctx.agent.resolved?.connection) && opensToolImages(ctx.provider, ctx.agent.config, !!ctx.readOnly)
 }
 
 export function remoteScreenTools(ctx: RunContext): ToolSet {

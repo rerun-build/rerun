@@ -17,7 +17,7 @@ export class AcpRequestError extends Error {
     }
 }
 
-export class AcpClosedError extends Error {
+class AcpClosedError extends Error {
     constructor(readonly detail: string) {
         super(`Antigravity stopped: ${detail}`)
         this.name = 'AcpClosedError'

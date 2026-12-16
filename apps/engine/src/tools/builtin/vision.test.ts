@@ -99,6 +99,16 @@ describe('vision_analyze', () => {
         expect(model.prompts).toHaveLength(0)
     })
 
+    // The call runs with none of Antigravity's tools: a file it is told to open would stay shut.
+    it('hands Antigravity the picture itself, not a file to open', async () => {
+        await png('small.png', 400, 300)
+        const ctx = { ...ctxWith(), agent: { id: agentId, resolved: { provider: 'antigravity', model: 'agy/gemini-4-hydrogen' } } }
+
+        await analyze(ctx, 'chat-uploads/small.png')
+
+        expect(sentImage().mediaType).toBe('image/png')
+    })
+
     it('gives up on a model that never answers', async () => {
         await png('slow.png', 400, 300)
         model.hang = true
@@ -200,6 +210,23 @@ describe('fs_read on an image', () => {
 
         expect(await read(ctx, 'chat-uploads/small.png')).toEqual({ image: 'chat-uploads/small.png', imagePath: resolve(uploads, 'small.png'), next: 'Open imagePath with view_image to see it.' })
         expect(ctx.screenshots).toBeUndefined()
+    })
+
+    const agyCtx = (shell: boolean, readOnly = false) => ({ ...runCtx('antigravity', 'agy/gemini-4-hydrogen'), readOnly, agent: { id: agentId, resolved: { provider: 'antigravity', model: 'agy/gemini-4-hydrogen', connection: null }, config: { tools: { shell }, readOnly: false } } }) as unknown as RunContext
+
+    it('points Antigravity at the file for its own read_file, on a coworker that has the shell', async () => {
+        await png('small.png', 40, 30)
+
+        expect(await read(agyCtx(true), 'chat-uploads/small.png')).toEqual({ image: 'chat-uploads/small.png', imagePath: resolve(uploads, 'small.png'), next: 'Open imagePath with read_file to see it.' })
+    })
+
+    // Without the shell, or reading only, the run has none of Antigravity's tools: nothing opens the file.
+    it('sends a run on Antigravity without its read_file to vision_analyze', async () => {
+        await png('small.png', 40, 30)
+
+        expect(await read(agyCtx(false), 'chat-uploads/small.png')).toBe('This model cannot see images. Ask vision_analyze about chat-uploads/small.png instead.')
+        expect(await read(agyCtx(true, true), 'chat-uploads/small.png')).toBe('This model cannot see images. Ask vision_analyze about chat-uploads/small.png instead.')
+        expect(filesystemTools(agyCtx(false)).fs_read.description).toMatch(/ask vision_analyze about it/)
     })
 
     it('sends a model that cannot see to vision_analyze', async () => {

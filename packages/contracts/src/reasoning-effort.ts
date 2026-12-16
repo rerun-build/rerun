@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { Provider } from './agent.js'
+import { agyCliModel } from './antigravity.js'
 
 // How long a model thinks before it answers, from the lightest level to the deepest. No level at all
 // (null) leaves the provider's own default, and the request exactly as it was before the setting
@@ -64,7 +65,7 @@ const MEDIUM_TO_HIGH: readonly ReasoningEffort[] = ['medium', 'high']
 // is listed once per level it takes (`gemini-4-neon-xhigh`). Argon from the slugs of `agy models` on
 // Ultra; GPT-OSS lists none.
 function antigravityEfforts(model: string): readonly ReasoningEffort[] {
-    const cli = model.replace(/^agy\//, '')
+    const cli = agyCliModel(model)
     if (cli.startsWith('gemini-4-neon') || cli.startsWith('gemini-4-hydrogen')) return LOW_TO_XHIGH
     if (cli.startsWith('gemini-4-argon')) return MEDIUM_TO_HIGH
     if (cli.startsWith('gpt-oss')) return NONE
