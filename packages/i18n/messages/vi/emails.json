@@ -42,11 +42,11 @@
         "workspaceInvite": "Bạn được mời vào {workspaceName} trên {brand}",
         "appNotice": "{appName}: cần bạn xử lý",
         "budgetExhausted": "{workspace} đã hết credit {brand}",
-        "onboardingResume": "Bạn chưa thiết lập xong {brand}",
+        "onboardingResume": "Hoàn tất thiết lập {brand} của bạn, chúng tôi đã nhớ bạn rồi",
         "agentRecommendations": "{count, plural, other {# coworker {brand} phù hợp với {company}}}",
         "agentIdle": "{agentName} đã sẵn sàng nhưng chưa chạy lần nào",
-        "teamInvite": "Mời nhóm của bạn vào {workspaceName}",
-        "automateAgent": "Để {agentName} làm việc mỗi ngày, không cần bạn",
+        "teamInvite": "Mời đồng nghiệp vào {workspaceName} miễn phí ({brand})",
+        "automateAgent": "Để coworker của bạn tự chạy, không cần bạn",
         "trialStarted": "Bản dùng thử {brand} {trialDays} ngày của bạn đã bắt đầu",
         "trialEnding": "{daysLeft, plural, =1 {Bản dùng thử {brand} của bạn kết thúc vào ngày mai} other {Bản dùng thử {brand} của bạn kết thúc sau # ngày}}",
         "trialFinalNoticeCard": "Gói {brand} của bạn bắt đầu sau 2 giờ",
@@ -66,20 +66,21 @@
         "machineDisk": "Ổ đĩa của {workspace} đã đầy {percent}",
         "runAlert": "Cảnh báo: {sentence}",
         "workspacePaused": "Workspace {brand} của bạn đã tạm dừng, mọi thứ được giữ lại đến {keptUntil}",
-        "connectAi": "Kết nối AI của bạn để {agentName} bắt tay vào việc",
-        "connectTool": "Kết nối một công cụ làm việc để {agentName} làm việc ở nơi bạn làm việc",
+        "connectAi": "Kết nối AI của bạn với {brand} (Claude, ChatGPT...)",
+        "connectTool": "Kết nối {tool} với {brand} để các coworker làm việc ngay bên trong",
         "moreTime": "Cần thêm thời gian? Nhận thêm {count} ngày",
-        "cardAbandonedReminder": "Workspace {brand} của bạn đang chờ bạn",
-        "cardAbandonedCardless": "Bắt đầu dùng thử {brand}, không cần thẻ",
+        "cardAbandonedReminder": "Chưa xong? Chúng tôi có quà cho bạn",
+        "cardAbandonedCardless": "Dùng thử {brand} miễn phí {days} ngày, không cần thẻ",
         "pauseResuming": "{daysLeft, plural, =1 {Workspace {brand} của bạn quay lại vào ngày mai} other {Workspace {brand} của bạn quay lại vào {date}}}",
         "switchToYearly": "Tiết kiệm {percent}% khi dùng {brand} với gói năm",
         "referralInvite": "Tặng bạn bè một tháng {brand}, bạn cũng nhận một tháng",
         "usageReview": "{months} tháng với {brand}: các coworker của bạn đã làm gì",
         "usageDrop": "Các coworker {brand} của bạn đã làm gì trong tháng này",
-        "agencyWhiteLabelIntro": "Coworker AI cho khách hàng của bạn, dưới thương hiệu của chính bạn",
+        "agencyWhiteLabelIntro": "Làm quen với {brand} White Label: bán AI agent cho khách hàng của bạn",
         "agencyWhiteLabelFollowup": "Đừng dựng lại agent AI cho từng khách hàng nữa",
-        "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} dưới thương hiệu của chính bạn",
-        "trustpilotInvite": "{brand} dùng có ổn với bạn không?",
+        "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} White Label có phù hợp với bạn không?",
+        "trustpilotInvite": "Phản hồi của bạn về {brand} sẽ giúp chúng tôi rất nhiều",
+        "connectToolAny": "Kết nối LinkedIn và WhatsApp với {brand} để các coworker làm việc ngay bên trong",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -384,7 +385,7 @@
     },
     "connectAi": {
         "preview": "Các coworker chạy trên AI của chính bạn, không lo hết credit",
-        "heading": "Kết nối AI của bạn",
+        "heading": "Kết nối gói đăng ký AI của bạn (Claude, ChatGPT...)",
         "body": "Nếu chưa kết nối AI riêng, <strong>{agentName}</strong> và các coworker khác sẽ dùng credit {brand} của bạn và dừng khi hết.",
         "how": "Kết nối gói Claude, ChatGPT hoặc Grok của bạn, hoặc một API key: chỉ mất 2 phút và không bị tính phí.",
         "button": "Kết nối AI của tôi",
@@ -404,13 +405,13 @@
     },
     "connectTool": {
         "preview": "Coworker của bạn làm việc trong chính các công cụ của bạn, kể cả khi máy tính tắt",
-        "headingNamed": "Kết nối {tool} với {agentName}",
+        "headingNamed": "Kết nối {tool} với workspace của bạn",
         "heading": "Kết nối một công cụ làm việc với {agentName}",
         "bodyNamed": "Khi {tool} đã được kết nối, <strong>{agentName}</strong> sẽ làm việc trong đó thay bạn: phân loại, trả lời và theo dõi, kể cả khi máy tính tắt.",
         "body": "Kết nối LinkedIn hoặc WhatsApp để <strong>{agentName}</strong> có thể tìm khách hàng hoặc trả lời tin nhắn thay bạn, kể cả khi máy tính tắt.",
         "button": "Kết nối công cụ",
         "video": "<video>Xem cách tạo coworker chuyên tiếp cận khách hàng</video>.",
-        "dayOnUs": "Kết nối một công cụ làm việc sẽ được tặng thêm một ngày dùng thử miễn phí."
+        "dayOnUs": "Kết nối một công cụ sẽ cộng thêm 1 ngày vào bản dùng thử miễn phí của bạn."
     },
     "moreTime": {
         "preview": "Thêm {count} ngày dùng thử, chỉ một cú nhấp",
@@ -422,16 +423,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Các coworker của bạn chỉ còn cách một bước",
-            "headingNamed": "{firstName}, workspace của bạn đang chờ",
-            "heading": "Workspace của bạn đang chờ",
+            "headingNamed": "Bản dùng thử {brand} {days} ngày đang chờ bạn",
+            "heading": "Bản dùng thử {brand} {days} ngày đang chờ bạn",
             "body": "Câu trả lời của bạn đã được lưu và workspace đã sẵn sàng: hãy bắt đầu bản dùng thử {days} ngày và Chief of Staff sẽ cùng bạn tạo những coworker đầu tiên.",
-            "button": "Bắt đầu dùng thử",
+            "button": "Bắt đầu dùng thử miễn phí",
             "footnote": "Chúng tôi sẽ gửi email cho bạn trước ngày trừ tiền đầu tiên một ngày, và bạn hủy chỉ với một cú nhấp trong Thanh toán."
         },
         "cardless": {
             "preview": "{days} ngày để thử, không cần thẻ",
-            "headingNamed": "{firstName}, thử mà không cần thẻ",
-            "heading": "Thử mà không cần thẻ",
+            "headingNamed": "Dùng thử {brand} {days} ngày, không cần thẻ",
+            "heading": "Dùng thử {brand} {days} ngày, không cần thẻ",
             "body": "Bắt đầu ngay bản dùng thử {days} ngày, không cần thẻ: Chief of Staff sẽ cùng bạn tạo những coworker đầu tiên, và sẽ không bị trừ khoản nào.",
             "button": "Bắt đầu dùng thử không cần thẻ",
             "footnote": "Liên kết có hiệu lực 7 ngày, chỉ dành cho workspace của bạn. Khi bản dùng thử kết thúc, hãy thêm thẻ để các coworker của bạn tiếp tục chạy."
@@ -491,7 +492,7 @@
         "runs": "Trong 30 ngày qua, các coworker của bạn đã hoàn thành <strong>{count, plural, other {# lượt chạy}}</strong> trong lúc bạn bận việc khác.",
         "idea": "Một ý tưởng cho coworker tiếp theo: <strong>{title}</strong>. {line}.",
         "button": {
-            "idea": "Thiết lập",
+            "idea": "Thiết lập trong ứng dụng",
             "open": "Mở {brand}"
         }
     },
@@ -500,7 +501,7 @@
             "preview": "White label: mỗi khách hàng một workspace, dưới thương hiệu của bạn",
             "heading": "Coworker của bạn, cho khách hàng của bạn, dưới thương hiệu của bạn",
             "headingNamed": "{firstName}, coworker của bạn cho khách hàng của bạn, dưới thương hiệu của bạn",
-            "body": "Với white label, mỗi khách hàng của bạn có một workspace riêng cùng các coworker, dưới tên và logo của bạn. Bắt đầu từ 5 workspace khách hàng, không dùng thử.",
+            "body": "Với white label, mỗi khách hàng của bạn có một workspace riêng cùng các coworker, dưới tên và logo của bạn. Bắt đầu từ 5 workspace khách hàng, có dùng thử miễn phí.",
             "video": "<video>Xem: agent AI white label dưới thương hiệu của chính bạn</video>"
         },
         "followup": {
@@ -514,10 +515,10 @@
             "preview": "Nếu bạn từng tạo coworker cho khách hàng",
             "heading": "Trước khi bạn đi: {brand} dưới thương hiệu của chính bạn",
             "headingNamed": "{firstName}, trước khi bạn đi: {brand} dưới thương hiệu của chính bạn",
-            "body": "Nếu bạn từng tạo coworker cho khách hàng, white label cho mỗi người một workspace riêng, dưới tên và logo của bạn. Bắt đầu từ 5 workspace khách hàng, không dùng thử.",
+            "body": "Nếu bạn đã bán AI cho khách hàng, white label cho mỗi người một workspace riêng, dưới tên và logo của bạn. Bắt đầu từ 5 workspace khách hàng, có dùng thử miễn phí.",
             "video": "<video>Xem: agent AI white label dưới thương hiệu của chính bạn</video>"
         },
-        "button": "Xem white label",
+        "button": "Xem {brand} White Label",
         "footnote": "Muốn trao đổi trước? <call>Đặt một cuộc gọi</call>, không bắt buộc."
     },
     "trustpilotInvite": {
@@ -526,6 +527,6 @@
         "headingNamed": "{firstName}, {brand} dùng có ổn với bạn không?",
         "body": "Dù bạn nghĩ gì, một đánh giá trên Trustpilot cho các nhóm sau biết điều cần mong đợi, và cho chúng tôi biết cần sửa gì. Chỉ mất hai phút.",
         "button": "Viết đánh giá",
-        "footnote": "Chúng tôi chỉ hỏi mỗi khách hàng một lần, ở cùng một thời điểm của gói, và đọc mọi đánh giá."
+        "footnote": "Chỉ mất hai phút, và chúng tôi đọc mọi đánh giá."
     }
 }

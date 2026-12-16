@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Verifica il tuo numero di telefono",
-                "description": "Ricevi su WhatsApp i risultati dei tuoi coworker e le loro richieste di approvazione durante la prova.",
-                "descriptionUnblock": "Il tuo coworker ti avvisa su WhatsApp appena ha finito o gli serve il tuo ok."
+                "description": "Ti mandiamo qualche consiglio su WhatsApp per sfruttare al meglio la prova, e il link all'app mobile.",
+                "descriptionUnblock": "Il tuo coworker ti scrive su WhatsApp quando gli manca qualcosa per partire, come la tua AI o uno strumento da collegare."
             },
             "ai_provider": {
                 "title": "Collega il tuo abbonamento AI",

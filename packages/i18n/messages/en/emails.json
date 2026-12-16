@@ -9,7 +9,7 @@
         "agentIdle.createdYesterday": "Value of the \"Created\" row of a table: how long ago a coworker was created.",
         "agentIdle.createdDaysAgo": "Value of the \"Created\" row of a table: how long ago a coworker was created. Never 1, which reads createdYesterday.",
         "automateAgent.periods": "Used as {period} in automateAgent.body: \"in the last week\".",
-        "trialStarted.perMonth": "{price} is an amount with its currency (\"$49\").",
+        "trialStarted.perMonth": "{price} is an amount with its currency (\"$29\").",
         "runFailed": "Email sent when a coworker's run broke. The heading is both the subject and the title; the error follows in a bubble.",
         "accountSignedOut": "Email to the admins of a workspace when the AI account its coworkers run on stopped working. {account} is a provider (\"Claude\", \"ChatGPT\", \"OpenAI\"), {coworkers} an already formatted list of names, {workspace} the workspace's name.",
         "accountSignedOut.app": "The same email for an app of the Vault (HubSpot, a custom MCP server) whose sign-in was lost or whose server refused a test. {account} is the app's name.",
@@ -20,7 +20,9 @@
         "subjects.paymentFailed": "{days} is how many days the workspace keeps running before it pauses: 1 for a first charge, 3 to 7 for a customer who has paid before.",
         "subjects.organizationBillingWelcome": "{organization} is the name of the agency's organization, kept as is. {date} is a day, \"28 February 2027\".",
         "trialEnding.card": "Sent the day before a trial with a card on file turns into the paid plan. {when} is a date and a time with its zone, like '12 March, 14:00 UTC'. {amount} is a price with its currency, like '$29.00'.",
-        "founderNote": "A plain-text note from Théo, co-founder, a day into the trial. Written in his own voice: in French it uses \"tu\" on purpose, unlike the rest of the app. Keep it short and personal, and keep \"Templates\" as the button is named in the app."
+        "founderNote": "A plain-text note from Théo, co-founder, a day into the trial. Written in his own voice: in French it uses \"tu\" on purpose, unlike the rest of the app. Keep it short and personal, and keep \"Templates\" as the button is named in the app.",
+        "subjects.connectToolAny": "Subject of the \"connect a tool\" email when the person ticked no tool at sign-up: it names LinkedIn and WhatsApp.",
+        "agencyWhiteLabel.button": "\"White Label\" is the product name, kept in English."
     },
     "common": {
         "footer": {
@@ -65,11 +67,11 @@
         "workspaceInvite": "You're invited to {workspaceName} on {brand}",
         "appNotice": "{appName}: action needed",
         "budgetExhausted": "{workspace} is out of {brand} credits",
-        "onboardingResume": "Your {brand} setup isn't finished",
+        "onboardingResume": "Finish your {brand} setup, we already miss you",
         "agentRecommendations": "{count, plural, one {# {brand} coworker that fits {company}} other {# {brand} coworkers that fit {company}}}",
         "agentIdle": "{agentName} is ready, but hasn't run yet",
-        "teamInvite": "Bring your team into {workspaceName}",
-        "automateAgent": "Let {agentName} work every day, without you",
+        "teamInvite": "Invite your colleagues to {workspaceName} for free ({brand})",
+        "automateAgent": "Let your coworker work on autopilot, without you",
         "trialStarted": "Your {trialDays}-day {brand} trial is active",
         "trialEnding": "{daysLeft, plural, =1 {Your {brand} trial ends tomorrow} other {Your {brand} trial ends in # days}}",
         "trialFinalNoticeCard": "Your {brand} plan starts in 2 hours",
@@ -91,20 +93,21 @@
         "machineDisk": "The disk of {workspace} is {percent} full",
         "runAlert": "Alert: {sentence}",
         "workspacePaused": "Your {brand} workspace is paused, everything is kept until {keptUntil}",
-        "connectAi": "Plug in your AI and {agentName} gets to work",
-        "connectTool": "Connect a work tool and {agentName} works where you work",
+        "connectAi": "Plug in your AI to {brand} (Claude, ChatGPT...)",
+        "connectTool": "Connect {tool} to {brand} so your coworkers can work inside it",
         "moreTime": "Need more time? Take {count} more days",
-        "cardAbandonedReminder": "Your {brand} workspace is waiting for you",
-        "cardAbandonedCardless": "Start your {brand} trial, no card needed",
+        "cardAbandonedReminder": "Didn't finish? We have a gift for you",
+        "cardAbandonedCardless": "Your {days}-day {brand} free trial, no card needed",
         "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}",
         "switchToYearly": "Save {percent}% on {brand} with the yearly plan",
         "referralInvite": "Give a friend a month of {brand}, get one too",
         "usageReview": "{months} months of {brand}: what your coworkers did",
         "usageDrop": "What your {brand} coworkers did this month",
-        "agencyWhiteLabelIntro": "Run AI coworkers for your clients, under your own brand",
+        "agencyWhiteLabelIntro": "Meet {brand} White Label: sell AI agents to your clients",
         "agencyWhiteLabelFollowup": "Stop rebuilding AI agents for every client",
-        "agencyWhiteLabelCancelled": "Before you go: {brand} under your own brand",
-        "trustpilotInvite": "How is {brand} working for you?"
+        "agencyWhiteLabelCancelled": "Before you go: could {brand} White Label be a fit?",
+        "trustpilotInvite": "Your feedback on {brand} would help us a ton",
+        "connectToolAny": "Connect LinkedIn and WhatsApp to {brand} so your coworkers can work inside them"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -407,7 +410,7 @@
     },
     "connectAi": {
         "preview": "Your coworkers run on your own AI, with no credit to run out",
-        "heading": "Plug in your AI",
+        "heading": "Plug in your AI subscription (Claude, ChatGPT...)",
         "body": "Without an AI of your own plugged in, <strong>{agentName}</strong> and your other coworkers run on your {brand} credits, and stop when they run out.",
         "how": "Plug in your Claude, ChatGPT or Grok subscription, or an API key: it takes 2 minutes, and nothing is charged.",
         "button": "Plug in my AI",
@@ -427,13 +430,13 @@
     },
     "connectTool": {
         "preview": "Your coworker works in your own tools, even when your computer is off",
-        "headingNamed": "Connect {tool} to {agentName}",
+        "headingNamed": "Connect {tool} to your workspace",
         "heading": "Connect a work tool to {agentName}",
         "bodyNamed": "Once {tool} is connected, <strong>{agentName}</strong> works in it for you: it sorts, answers and follows up, even when your computer is off.",
         "body": "Connect LinkedIn or WhatsApp and <strong>{agentName}</strong> can prospect for you or answer your messages, even when your computer is off.",
         "button": "Connect a tool",
         "video": "<video>See how to build an outreach coworker</video>.",
-        "dayOnUs": "Connecting a work tool adds a free day to your trial."
+        "dayOnUs": "Connecting a tool adds 1 more day to your free trial."
     },
     "moreTime": {
         "preview": "{count} more days of trial, in one click",
@@ -445,16 +448,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Your coworkers are one step away",
-            "headingNamed": "{firstName}, your workspace is waiting",
-            "heading": "Your workspace is waiting",
+            "headingNamed": "Your {days}-day {brand} trial is waiting for you",
+            "heading": "Your {days}-day {brand} trial is waiting for you",
             "body": "Your answers are saved and your workspace is ready: start your {days}-day trial and your Chief of Staff builds your first coworkers with you.",
-            "button": "Start my trial",
+            "button": "Start my free trial",
             "footnote": "We email you the day before the first charge, and you cancel in one click from Billing."
         },
         "cardless": {
             "preview": "{days} days to try it, without a card",
-            "headingNamed": "{firstName}, try it without a card",
-            "heading": "Try it without a card",
+            "headingNamed": "Try {brand} for {days} days, no card needed",
+            "heading": "Try {brand} for {days} days, no card needed",
             "body": "Start your {days}-day trial now, no card needed: your Chief of Staff builds your first coworkers with you, and nothing is charged.",
             "button": "Start my trial without a card",
             "footnote": "The link works for 7 days, only for your workspace. At the end of the trial, add a card to keep your coworkers running."
@@ -514,7 +517,7 @@
         "runs": "Over the last 30 days your coworkers finished <strong>{count, plural, one {# run} other {# runs}}</strong>, while you were busy with the rest.",
         "idea": "An idea for the next one: <strong>{title}</strong>. {line}.",
         "button": {
-            "idea": "Set it up",
+            "idea": "Set it up in the app",
             "open": "Open {brand}"
         }
     },
@@ -523,7 +526,7 @@
             "preview": "The white label: a workspace for each client, under your brand",
             "heading": "Your coworkers, for your clients, under your brand",
             "headingNamed": "{firstName}, your coworkers for your clients, under your brand",
-            "body": "With the white label, each of your clients gets a workspace of their own, with its coworkers, under your name and your logo. It starts from 5 client workspaces, without a trial.",
+            "body": "With the white label, each of your clients gets a workspace of their own, with its coworkers, under your name and your logo. It starts from 5 client workspaces, with a free trial.",
             "video": "<video>Watch: White label AI agents under your own brand</video>"
         },
         "followup": {
@@ -537,10 +540,10 @@
             "preview": "If you were building coworkers for clients",
             "heading": "Before you go: {brand} under your own brand",
             "headingNamed": "{firstName}, before you go: {brand} under your own brand",
-            "body": "If you were building coworkers for clients, the white label gives each of them a workspace of their own, under your name and your logo. It starts from 5 client workspaces, without a trial.",
+            "body": "If you were selling AI to clients, the white label gives each of them a workspace of their own, under your name and your logo. It starts from 5 client workspaces, with a free trial.",
             "video": "<video>Watch: White label AI agents under your own brand</video>"
         },
-        "button": "See the white label",
+        "button": "See {brand} White Label",
         "footnote": "Want to talk it through first? <call>Book a call</call>, it is optional."
     },
     "trustpilotInvite": {
@@ -549,6 +552,6 @@
         "headingNamed": "{firstName}, how is {brand} working for you?",
         "body": "Whatever you think of it, a review on Trustpilot tells the next teams what to expect, and tells us what to fix. It takes two minutes.",
         "button": "Write a review",
-        "footnote": "We ask every customer once, at the same point of their plan, and read every review."
+        "footnote": "It takes two minutes, and we read every review."
     }
 }

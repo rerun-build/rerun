@@ -37,7 +37,7 @@ import {
     type TrialSummary,
     type UsageHighlight,
 } from '@rerun/emails'
-import { RERUN_BRAND, type Brand } from '@rerun/contracts'
+import { RERUN_BRAND, TRIAL_DAYS, type Brand } from '@rerun/contracts'
 import { emailTranslator, type EmailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { brandAppUrl } from '@/lib/brand/urls'
@@ -142,7 +142,7 @@ export function sendAutomateAgentEmail(
     recipient: Recipient,
     input: { agentName: string; scheduleUrl: string; boardUrl?: string },
 ): Promise<SendEmailResult> {
-    const subject = translatorFor(recipient)('subjects.automateAgent', { agentName: input.agentName })
+    const subject = translatorFor(recipient)('subjects.automateAgent')
     return deliver(recipient, 'automate_agent', subject, React.createElement(AutomateAgent, { ...input, ...frameOf(recipient) }))
 }
 
@@ -151,12 +151,12 @@ export function sendTrialStartedEmail(recipient: Recipient, input: { workspaceNa
 }
 
 export function sendConnectAiEmail(recipient: Recipient, input: { agentName: string; connectUrl: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {
-    return deliver(recipient, 'connect_ai', translatorFor(recipient)('subjects.connectAi', { agentName: input.agentName }), React.createElement(ConnectAi, { ...input, ...frameOf(recipient) }))
+    return deliver(recipient, 'connect_ai', translatorFor(recipient)('subjects.connectAi'), React.createElement(ConnectAi, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendCardAbandonedEmail(recipient: Recipient, input: { variant: 'reminder' | 'cardless'; firstName: string | null; actionUrl: string }): Promise<SendEmailResult> {
     const key = input.variant === 'reminder' ? 'card_abandoned_1h' : 'card_abandoned_24h'
-    const subject = translatorFor(recipient)(input.variant === 'reminder' ? 'subjects.cardAbandonedReminder' : 'subjects.cardAbandonedCardless')
+    const subject = input.variant === 'reminder' ? translatorFor(recipient)('subjects.cardAbandonedReminder') : translatorFor(recipient)('subjects.cardAbandonedCardless', { days: TRIAL_DAYS })
     return deliver(recipient, key, subject, React.createElement(CardAbandoned, { ...input, ...frameOf(recipient) }))
 }
 
@@ -165,7 +165,7 @@ export function sendMoreTimeEmail(recipient: Recipient, input: { agentName: stri
 }
 
 export function sendConnectToolEmail(recipient: Recipient, input: { agentName: string; toolName?: string; connectUrl: string; videoUrl?: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {
-    return deliver(recipient, 'connect_tool', translatorFor(recipient)('subjects.connectTool', { agentName: input.agentName }), React.createElement(ConnectTool, { ...input, ...frameOf(recipient) }))
+    return deliver(recipient, 'connect_tool', input.toolName ? translatorFor(recipient)('subjects.connectTool', { tool: input.toolName }) : translatorFor(recipient)('subjects.connectToolAny'), React.createElement(ConnectTool, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendWorkspacePausedEmail(recipient: Recipient, input: { workspaceName: string | null; pausedLabel: string; keptUntilLabel: string; billingUrl: string; boardUrl?: string }): Promise<SendEmailResult> {

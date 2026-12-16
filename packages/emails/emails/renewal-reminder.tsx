@@ -13,7 +13,7 @@ export interface RenewalReminderProps {
   /** "29 October", preformatted. */
   renewsLabel: string;
   daysLeft: number;
-  /** "$49.00", preformatted. Left out when Stripe could not quote the invoice. */
+  /** "$29.00", preformatted. Left out when Stripe could not quote the invoice. */
   amountLabel?: string;
   billingUrl: string;
   /** A capture of the workspace's board, signed by the sender. Without it the usual banner shows. */
@@ -81,7 +81,7 @@ RenewalReminder.PreviewProps = {
   workspaceName: "Acme",
   renewsLabel: "29 October",
   daysLeft: 7,
-  amountLabel: "$49.00",
+  amountLabel: "$29.00",
   billingUrl: "https://app.rerun.build/?billing=1",
   appUrl: "https://app.rerun.build",
 } satisfies RenewalReminderProps;

@@ -16,13 +16,13 @@ export const TRIAL_AND_BILLING_PREVIEWS: EmailPreview[] = [
   {
     id: "trial-started/default",
     group: "Trial started",
-    label: "Seven days",
+    label: "Five days",
     element: (
       <TrialStarted
         workspaceName="Acme"
         trialDays={5}
         trialEndsLabel="12 March"
-        monthlyPriceLabel="$49"
+        monthlyPriceLabel="$29"
         includedLabel="4 coworkers and 350 credits"
         workspaceUrl={APP_URL}
         appUrl={APP_URL}
@@ -298,7 +298,7 @@ export const TRIAL_AND_BILLING_PREVIEWS: EmailPreview[] = [
         workspaceName="Acme"
         renewsLabel="29 October"
         daysLeft={7}
-        amountLabel="$49.00"
+        amountLabel="$29.00"
         billingUrl={BILLING_URL}
         appUrl={APP_URL}
       />

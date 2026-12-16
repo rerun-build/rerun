@@ -1008,9 +1008,9 @@
         }
     },
     "phonePrompt": {
-        "title": "Je coworkers op WhatsApp",
-        "description": "Ontvang tijdens je proefperiode de resultaten van je coworkers en hun goedkeuringsverzoeken op WhatsApp.",
+        "title": "Hulp via WhatsApp tijdens je proefperiode",
+        "description": "We sturen je een paar tips via WhatsApp om het meeste uit je proefperiode te halen, plus de link naar de mobiele app.",
         "later": "Later",
-        "descriptionUnblock": "Je coworker laat het je via WhatsApp weten zodra hij klaar is of je akkoord nodig heeft, zodat hij tijdens je proefperiode nooit blijft wachten."
+        "descriptionUnblock": "Je coworker stuurt je een bericht via WhatsApp als er iets ontbreekt om te starten, zoals je AI of een tool om te koppelen."
     }
 }

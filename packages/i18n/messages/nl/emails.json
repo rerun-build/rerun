@@ -42,11 +42,11 @@
         "workspaceInvite": "Je bent uitgenodigd voor {workspaceName} op {brand}",
         "appNotice": "{appName}: actie nodig",
         "budgetExhausted": "{workspace} heeft geen {brand}-tegoed meer",
-        "onboardingResume": "Je {brand}-setup is nog niet af",
+        "onboardingResume": "Rond je {brand}-setup af, we missen je nu al",
         "agentRecommendations": "{count, plural, one {# {brand}-coworker die past bij {company}} other {# {brand}-coworkers die passen bij {company}}}",
         "agentIdle": "{agentName} staat klaar, maar heeft nog niet gedraaid",
-        "teamInvite": "Haal je team naar {workspaceName}",
-        "automateAgent": "Laat {agentName} elke dag werken, zonder jou",
+        "teamInvite": "Nodig je collega's gratis uit voor {workspaceName} ({brand})",
+        "automateAgent": "Laat je coworker op de automatische piloot werken, zonder jou",
         "trialStarted": "Je {brand}-proefperiode van {trialDays} dagen is actief",
         "trialEnding": "{daysLeft, plural, =1 {Je {brand}-proefperiode eindigt morgen} other {Je {brand}-proefperiode eindigt over # dagen}}",
         "trialFinalNoticeCard": "Je {brand}-abonnement start over 2 uur",
@@ -66,20 +66,21 @@
         "machineDisk": "De schijf van {workspace} is voor {percent} vol",
         "runAlert": "Waarschuwing: {sentence}",
         "workspacePaused": "Je {brand}-workspace is gepauzeerd, alles blijft bewaard tot {keptUntil}",
-        "connectAi": "Koppel je AI en {agentName} gaat aan de slag",
-        "connectTool": "Koppel een werktool en {agentName} werkt waar jij werkt",
+        "connectAi": "Koppel je AI aan {brand} (Claude, ChatGPT...)",
+        "connectTool": "Koppel {tool} aan {brand} zodat je coworkers erin kunnen werken",
         "moreTime": "Meer tijd nodig? Neem {count} extra dagen",
-        "cardAbandonedReminder": "Je {brand}-workspace wacht op je",
-        "cardAbandonedCardless": "Start je {brand}-proefperiode, zonder kaart",
+        "cardAbandonedReminder": "Niet afgemaakt? We hebben een cadeautje voor je",
+        "cardAbandonedCardless": "Je gratis proefperiode van {days} dagen voor {brand}, zonder kaart",
         "pauseResuming": "{daysLeft, plural, =1 {Je {brand}-workspace is morgen terug} other {Je {brand}-workspace is terug op {date}}}",
         "switchToYearly": "Bespaar {percent}% op {brand} met het jaarplan",
         "referralInvite": "Geef een vriend een maand {brand} en krijg er zelf ook een",
         "usageReview": "{months} maanden {brand}: wat je coworkers deden",
         "usageDrop": "Wat je {brand}-coworkers deze maand deden",
-        "agencyWhiteLabelIntro": "AI-coworkers voor je klanten, onder je eigen merk",
+        "agencyWhiteLabelIntro": "Maak kennis met {brand} White Label: verkoop AI-agents aan je klanten",
         "agencyWhiteLabelFollowup": "Stop met het opnieuw bouwen van AI-agents voor elke klant",
-        "agencyWhiteLabelCancelled": "Voor je gaat: {brand} onder je eigen merk",
-        "trustpilotInvite": "Hoe bevalt {brand} je?",
+        "agencyWhiteLabelCancelled": "Voordat je gaat: past {brand} White Label bij je?",
+        "trustpilotInvite": "Je feedback over {brand} zou ons enorm helpen",
+        "connectToolAny": "Koppel LinkedIn en WhatsApp aan {brand} zodat je coworkers erin kunnen werken",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -384,7 +385,7 @@
     },
     "connectAi": {
         "preview": "Je coworkers draaien op je eigen AI, zonder tegoed dat opraakt",
-        "heading": "Koppel je AI",
+        "heading": "Koppel je AI-abonnement (Claude, ChatGPT...)",
         "body": "Zonder eigen AI gekoppeld draaien <strong>{agentName}</strong> en je andere coworkers op je {brand}-tegoed en stoppen ze zodra dat op is.",
         "how": "Koppel je Claude-, ChatGPT- of Grok-abonnement of een API-sleutel: het kost 2 minuten en er wordt niets in rekening gebracht.",
         "button": "Mijn AI koppelen",
@@ -404,13 +405,13 @@
     },
     "connectTool": {
         "preview": "Je coworker werkt in je eigen tools, ook als je computer uit staat",
-        "headingNamed": "Koppel {tool} aan {agentName}",
+        "headingNamed": "Koppel {tool} aan je workspace",
         "heading": "Koppel een werktool aan {agentName}",
         "bodyNamed": "Zodra {tool} gekoppeld is, werkt <strong>{agentName}</strong> er voor je in: sorteert, antwoordt en volgt op, ook als je computer uit staat.",
         "body": "Koppel LinkedIn of WhatsApp en <strong>{agentName}</strong> kan voor je prospecteren of je berichten beantwoorden, ook als je computer uit staat.",
         "button": "Koppel een tool",
         "video": "<video>Zie hoe je een outreach-coworker bouwt</video>.",
-        "dayOnUs": "Als je een werktool koppelt, krijg je een gratis dag bij je proefperiode."
+        "dayOnUs": "Een tool koppelen geeft je 1 extra dag gratis proefperiode."
     },
     "moreTime": {
         "preview": "{count} extra dagen proefperiode, met één klik",
@@ -422,16 +423,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Je coworkers zijn nog maar één stap verwijderd",
-            "headingNamed": "{firstName}, je workspace wacht op je",
-            "heading": "Je workspace wacht op je",
+            "headingNamed": "Je proefperiode van {days} dagen voor {brand} wacht op je",
+            "heading": "Je proefperiode van {days} dagen voor {brand} wacht op je",
             "body": "Je antwoorden zijn bewaard en je workspace staat klaar: start je proefperiode van {days} dagen en je Chief of Staff bouwt samen met jou je eerste coworkers.",
-            "button": "Start mijn proefperiode",
+            "button": "Start mijn gratis proefperiode",
             "footnote": "We mailen je de dag vóór de eerste afschrijving, en je zegt met één klik op via Facturatie."
         },
         "cardless": {
             "preview": "{days} dagen om te proberen, zonder kaart",
-            "headingNamed": "{firstName}, probeer het zonder kaart",
-            "heading": "Probeer het zonder kaart",
+            "headingNamed": "Probeer {brand} {days} dagen, zonder kaart",
+            "heading": "Probeer {brand} {days} dagen, zonder kaart",
             "body": "Start nu je proefperiode van {days} dagen, zonder kaart: je Chief of Staff bouwt samen met jou je eerste coworkers, en er wordt niets afgeschreven.",
             "button": "Start mijn proefperiode zonder kaart",
             "footnote": "De link werkt 7 dagen, alleen voor je workspace. Voeg aan het einde van de proefperiode een kaart toe, zodat je coworkers blijven draaien."
@@ -491,7 +492,7 @@
         "runs": "In de afgelopen 30 dagen rondden je coworkers <strong>{count, plural, one {# run} other {# runs}}</strong> af, terwijl jij met de rest bezig was.",
         "idea": "Een idee voor de volgende: <strong>{title}</strong>. {line}.",
         "button": {
-            "idea": "Instellen",
+            "idea": "Stel het in de app in",
             "open": "{brand} openen"
         }
     },
@@ -500,7 +501,7 @@
             "preview": "De white label: een workspace per klant, onder je merk",
             "heading": "Je coworkers, voor je klanten, onder je merk",
             "headingNamed": "{firstName}, je coworkers voor je klanten, onder je merk",
-            "body": "Met de white label krijgt elk van je klanten een eigen workspace met eigen coworkers, onder je naam en je logo. Het start vanaf 5 klantworkspaces, zonder proefperiode.",
+            "body": "Met de white label krijgt elk van je klanten een eigen workspace met eigen coworkers, onder je naam en je logo. Het start vanaf 5 klantworkspaces, met een gratis proefperiode.",
             "video": "<video>Bekijk: white label AI-agents onder je eigen merk</video>"
         },
         "followup": {
@@ -514,10 +515,10 @@
             "preview": "Als je coworkers voor klanten bouwde",
             "heading": "Voor je gaat: {brand} onder je eigen merk",
             "headingNamed": "{firstName}, voor je gaat: {brand} onder je eigen merk",
-            "body": "Als je coworkers voor klanten bouwde, geeft de white label elk van hen een eigen workspace, onder je naam en je logo. Het start vanaf 5 klantworkspaces, zonder proefperiode.",
+            "body": "Als je AI aan klanten verkocht, geeft de white label elk van hen een eigen workspace, onder je naam en je logo. Het start vanaf 5 klantworkspaces, met een gratis proefperiode.",
             "video": "<video>Bekijk: white label AI-agents onder je eigen merk</video>"
         },
-        "button": "Bekijk de white label",
+        "button": "Bekijk {brand} White Label",
         "footnote": "Wil je er eerst over praten? <call>Plan een gesprek</call>, het is optioneel."
     },
     "trustpilotInvite": {
@@ -526,6 +527,6 @@
         "headingNamed": "{firstName}, hoe bevalt {brand} je?",
         "body": "Wat je er ook van vindt: een review op Trustpilot vertelt de volgende teams wat ze kunnen verwachten, en ons wat we moeten verbeteren. Het kost twee minuten.",
         "button": "Schrijf een review",
-        "footnote": "We vragen het elke klant één keer, op hetzelfde punt van het plan, en we lezen elke review."
+        "footnote": "Het kost twee minuten en we lezen elke review."
     }
 }

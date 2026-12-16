@@ -13,7 +13,7 @@ export interface TrialStartedProps {
   trialDays: number;
   /** "12 March", preformatted. */
   trialEndsLabel: string;
-  /** "$49", preformatted. */
+  /** "$29", preformatted. */
   monthlyPriceLabel: string;
   /** "4 coworkers and 350 credits", what the trial holds. */
   includedLabel: string;
@@ -87,7 +87,7 @@ TrialStarted.PreviewProps = {
   workspaceName: "Acme",
   trialDays: 5,
   trialEndsLabel: "12 March",
-  monthlyPriceLabel: "$49",
+  monthlyPriceLabel: "$29",
   includedLabel: "4 coworkers and 350 credits",
   workspaceUrl: "https://app.rerun.build",
   appUrl: "https://app.rerun.build",

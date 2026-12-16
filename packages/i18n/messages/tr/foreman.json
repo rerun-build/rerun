@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Telefon numaranızı doğrulayın",
-                "description": "Deneme süreniz boyunca coworker'larınızın sonuçlarını ve onay isteklerini WhatsApp'tan alın.",
-                "descriptionUnblock": "Coworker'ınız işi bittiğinde veya onayınıza ihtiyaç duyduğunda size WhatsApp'tan haber verir."
+                "description": "Denemenizden en iyi şekilde yararlanmanız için WhatsApp'ta birkaç ipucu ve mobil uygulamanın bağlantısını gönderiyoruz.",
+                "descriptionUnblock": "Coworker'ınız başlamak için bir şey eksik olduğunda, örneğin yapay zekanız ya da bağlanacak bir araç, size WhatsApp'tan yazar."
             },
             "ai_provider": {
                 "title": "Yapay zeka aboneliğinizi bağlayın",

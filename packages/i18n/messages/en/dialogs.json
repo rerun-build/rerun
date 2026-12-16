@@ -1100,9 +1100,9 @@
         }
     },
     "phonePrompt": {
-        "title": "Get your coworkers on WhatsApp",
-        "description": "Get your coworkers' results and approval requests on WhatsApp during your trial.",
+        "title": "Get help on WhatsApp during your trial",
+        "description": "We send you a few tips on WhatsApp to get the most out of your trial, and the link to the mobile app.",
         "later": "Later",
-        "descriptionUnblock": "Your coworker pings you on WhatsApp as soon as it's done or needs your OK, so it never sits waiting during your trial."
+        "descriptionUnblock": "Your coworker messages you on WhatsApp when it's missing something to get going, like your AI or a tool to connect."
     }
 }

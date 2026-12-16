@@ -1008,9 +1008,9 @@
         }
     },
     "phonePrompt": {
-        "title": "Vos coworkers sur WhatsApp",
-        "description": "Recevez sur WhatsApp les résultats de vos coworkers et leurs demandes d'accord pendant votre essai.",
+        "title": "Votre essai accompagné sur WhatsApp",
+        "description": "On vous envoie sur WhatsApp quelques conseils pour bien profiter de votre essai, et le lien de l'app mobile.",
         "later": "Plus tard",
-        "descriptionUnblock": "Votre coworker vous prévient sur WhatsApp dès qu'il a fini ou qu'il attend votre accord, pour ne pas rester bloqué pendant votre essai."
+        "descriptionUnblock": "Votre coworker vous écrit sur WhatsApp quand il lui manque quelque chose pour avancer, comme votre IA ou un outil à connecter."
     }
 }

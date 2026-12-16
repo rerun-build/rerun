@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "電話番号を認証",
-                "description": "トライアル期間中、コワーカーの成果と承認リクエストを WhatsApp で受け取れます。",
-                "descriptionUnblock": "コワーカーは作業が終わったときや承認が必要なときにすぐ WhatsApp でお知らせします。"
+                "description": "トライアルを活用できるよう、WhatsAppでいくつかのヒントとモバイルアプリへのリンクをお送りします。",
+                "descriptionUnblock": "コワーカーは、AIや接続するツールなど、始めるのに足りないものがあるとWhatsAppでメッセージを送ります。"
             },
             "ai_provider": {
                 "title": "AIサブスクリプションを接続",

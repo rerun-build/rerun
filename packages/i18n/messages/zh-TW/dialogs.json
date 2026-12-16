@@ -1008,9 +1008,9 @@
         }
     },
     "phonePrompt": {
-        "title": "在 WhatsApp 上聯絡您的同事",
-        "description": "試用期間，在 WhatsApp 上接收您的同事的工作成果和核准請求。",
+        "title": "試用期間在 WhatsApp 獲得協助",
+        "description": "我們會透過 WhatsApp 傳送一些小技巧，幫您充分運用試用，並附上行動應用程式的連結。",
         "later": "稍後",
-        "descriptionUnblock": "您的同事一完成工作或需要您核准，就會透過 WhatsApp 通知您，試用期間不會因等待而停滯。"
+        "descriptionUnblock": "當您的同事缺少開始所需的東西時，例如您的 AI 或要連結的工具，會透過 WhatsApp 聯絡您。"
     }
 }

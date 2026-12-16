@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Vérifiez votre numéro de téléphone",
-                "description": "Recevez sur WhatsApp les résultats de vos coworkers et leurs demandes d'accord pendant votre essai.",
-                "descriptionUnblock": "Votre coworker vous prévient sur WhatsApp dès qu'il a fini ou qu'il attend votre accord."
+                "description": "On vous envoie sur WhatsApp quelques conseils pour bien profiter de votre essai, et le lien de l'app mobile.",
+                "descriptionUnblock": "Votre coworker vous écrit sur WhatsApp quand il lui manque quelque chose pour avancer, comme votre IA ou un outil à connecter."
             },
             "ai_provider": {
                 "title": "Branchez votre abonnement IA",

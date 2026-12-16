@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Xác minh số điện thoại",
-                "description": "Nhận kết quả của các coworker và yêu cầu phê duyệt của họ qua WhatsApp trong thời gian dùng thử.",
-                "descriptionUnblock": "Coworker của bạn báo cho bạn qua WhatsApp ngay khi xong việc hoặc cần bạn đồng ý."
+                "description": "Chúng tôi gửi bạn vài mẹo qua WhatsApp để tận dụng tối đa bản dùng thử, kèm liên kết đến ứng dụng di động.",
+                "descriptionUnblock": "Coworker của bạn nhắn cho bạn qua WhatsApp khi thiếu thứ gì đó để bắt đầu, như AI của bạn hoặc một công cụ cần kết nối."
             },
             "ai_provider": {
                 "title": "Kết nối gói AI của bạn",

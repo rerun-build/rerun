@@ -27,7 +27,7 @@ export default function CardAbandoned({ variant, firstName, actionUrl, appUrl, u
   const t = emailTranslator(locale, brand?.name);
   return (
     <Layout preview={t(`cardAbandoned.${variant}.preview`, { days: TRIAL_DAYS })} hero={{ scene: "onboarding-resume" }} appUrl={appUrl} unsubscribeUrl={unsubscribeUrl} locale={locale} brand={brand}>
-      <Heading style={text.heading}>{firstName ? t(`cardAbandoned.${variant}.headingNamed`, { firstName }) : t(`cardAbandoned.${variant}.heading`)}</Heading>
+      <Heading style={text.heading}>{firstName ? t(`cardAbandoned.${variant}.headingNamed`, { firstName, days: TRIAL_DAYS }) : t(`cardAbandoned.${variant}.heading`, { days: TRIAL_DAYS })}</Heading>
       <Text style={text.paragraph}>{t(`cardAbandoned.${variant}.body`, { days: TRIAL_DAYS })}</Text>
       <Section style={cta}>
         <Button brand={brand} href={actionUrl}>{t(`cardAbandoned.${variant}.button`)}</Button>

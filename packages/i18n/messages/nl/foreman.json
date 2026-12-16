@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Verifieer je telefoonnummer",
-                "description": "Ontvang tijdens je proefperiode de resultaten van je coworkers en hun goedkeuringsverzoeken op WhatsApp.",
-                "descriptionUnblock": "Je coworker laat het je via WhatsApp weten zodra hij klaar is of je akkoord nodig heeft."
+                "description": "We sturen je een paar tips via WhatsApp om het meeste uit je proefperiode te halen, plus de link naar de mobiele app.",
+                "descriptionUnblock": "Je coworker stuurt je een bericht via WhatsApp als er iets ontbreekt om te starten, zoals je AI of een tool om te koppelen."
             },
             "ai_provider": {
                 "title": "Koppel je AI-abonnement",

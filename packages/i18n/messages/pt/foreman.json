@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Verifique seu número de telefone",
-                "description": "Receba no WhatsApp os resultados dos seus coworkers e os pedidos de aprovação durante o seu teste.",
-                "descriptionUnblock": "Seu coworker avisa você no WhatsApp assim que termina ou precisa da sua aprovação."
+                "description": "Enviamos algumas dicas no WhatsApp para você aproveitar ao máximo seu teste, e o link do app mobile.",
+                "descriptionUnblock": "Seu coworker manda mensagem no WhatsApp quando falta algo para começar, como sua IA ou uma ferramenta para conectar."
             },
             "ai_provider": {
                 "title": "Conecte sua assinatura de IA",

@@ -1008,9 +1008,9 @@
         }
     },
     "phonePrompt": {
-        "title": "I tuoi coworker su WhatsApp",
-        "description": "Ricevi su WhatsApp i risultati dei tuoi coworker e le loro richieste di approvazione durante la prova.",
+        "title": "Assistenza su WhatsApp durante la prova",
+        "description": "Ti mandiamo qualche consiglio su WhatsApp per sfruttare al meglio la prova, e il link all'app mobile.",
         "later": "Più tardi",
-        "descriptionUnblock": "Il tuo coworker ti avvisa su WhatsApp appena ha finito o gli serve il tuo ok, così durante la prova non resta mai in attesa."
+        "descriptionUnblock": "Il tuo coworker ti scrive su WhatsApp quando gli manca qualcosa per partire, come la tua AI o uno strumento da collegare."
     }
 }

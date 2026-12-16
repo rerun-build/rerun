@@ -42,11 +42,11 @@
         "workspaceInvite": "{brand}'da {workspaceName} çalışma alanına davet edildiniz",
         "appNotice": "{appName}: işlem gerekiyor",
         "budgetExhausted": "{workspace} çalışma alanının {brand} kredisi bitti",
-        "onboardingResume": "{brand} kurulumunuz tamamlanmadı",
+        "onboardingResume": "{brand} kurulumunuzu tamamlayın, sizi şimdiden özledik",
         "agentRecommendations": "{count, plural, one {{company} için uygun # {brand} coworker} other {{company} için uygun # {brand} coworker}}",
         "agentIdle": "{agentName} hazır ama henüz çalışmadı",
-        "teamInvite": "{workspaceName} için ekibinizi davet edin",
-        "automateAgent": "{agentName} her gün siz olmadan çalışsın",
+        "teamInvite": "Çalışma arkadaşlarınızı {workspaceName} alanına ücretsiz davet edin ({brand})",
+        "automateAgent": "Coworker'ınız siz olmadan otopilotta çalışsın",
         "trialStarted": "{trialDays} günlük {brand} denemeniz etkin",
         "trialEnding": "{daysLeft, plural, =1 {{brand} denemeniz yarın bitiyor} other {{brand} denemeniz # gün içinde bitiyor}}",
         "trialFinalNoticeCard": "{brand} planınız 2 saat içinde başlıyor",
@@ -66,20 +66,21 @@
         "machineDisk": "{workspace} çalışma alanının diski {percent} oranında dolu",
         "runAlert": "Uyarı: {sentence}",
         "workspacePaused": "{brand} çalışma alanınız duraklatıldı, her şey {keptUntil} tarihine kadar saklanır",
-        "connectAi": "Yapay zekanızı bağlayın, {agentName} işe koyulsun",
-        "connectTool": "Bir iş aracı bağlayın, {agentName} siz nerede çalışıyorsanız orada çalışsın",
+        "connectAi": "Yapay zekanızı {brand} ürününe bağlayın (Claude, ChatGPT...)",
+        "connectTool": "{tool} aracını {brand} ürününe bağlayın, coworker'larınız içinde çalışsın",
         "moreTime": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha alın",
-        "cardAbandonedReminder": "{brand} çalışma alanınız sizi bekliyor",
-        "cardAbandonedCardless": "{brand} denemenizi başlatın, kart gerekmez",
+        "cardAbandonedReminder": "Bitiremediniz mi? Size bir hediyemiz var",
+        "cardAbandonedCardless": "{brand} {days} günlük ücretsiz deneme, kart gerekmez",
         "pauseResuming": "{daysLeft, plural, =1 {{brand} çalışma alanınız yarın geri dönüyor} other {{brand} çalışma alanınız {date} tarihinde geri dönüyor}}",
         "switchToYearly": "Yıllık planla {brand}'da %{percent} tasarruf edin",
         "referralInvite": "Bir arkadaşınıza bir ay {brand} hediye edin, siz de bir ay kazanın",
         "usageReview": "{months} aylık {brand}: coworker'larınız neler yaptı",
         "usageDrop": "{brand} coworker'larınız bu ay neler yaptı",
-        "agencyWhiteLabelIntro": "Müşterileriniz için yapay zeka coworker'ları, kendi markanız altında",
+        "agencyWhiteLabelIntro": "{brand} White Label ile tanışın: müşterilerinize yapay zeka ajanı satın",
         "agencyWhiteLabelFollowup": "Her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın",
-        "agencyWhiteLabelCancelled": "Ayrılmadan önce: kendi markanız altında {brand}",
-        "trustpilotInvite": "{brand} sizin için nasıl gidiyor?",
+        "agencyWhiteLabelCancelled": "Ayrılmadan önce: {brand} White Label size uygun olabilir mi?",
+        "trustpilotInvite": "{brand} hakkındaki geri bildiriminiz bize çok yardımcı olur",
+        "connectToolAny": "LinkedIn ve WhatsApp'ı {brand} ürününe bağlayın, coworker'larınız içlerinde çalışsın",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -384,7 +385,7 @@
     },
     "connectAi": {
         "preview": "Coworker'larınız kendi yapay zekanızla çalışır, biten kredi olmaz",
-        "heading": "Yapay zekanızı bağlayın",
+        "heading": "Yapay zeka aboneliğinizi bağlayın (Claude, ChatGPT...)",
         "body": "Kendi yapay zekanız bağlı değilse <strong>{agentName}</strong> ve diğer coworker'larınız {brand} kredilerinizle çalışır ve krediler bitince durur.",
         "how": "Claude, ChatGPT veya Grok aboneliğinizi ya da bir API anahtarını bağlayın: 2 dakika sürer ve hiçbir ücret alınmaz.",
         "button": "Yapay zekamı bağla",
@@ -404,13 +405,13 @@
     },
     "connectTool": {
         "preview": "Coworker'ınız bilgisayarınız kapalıyken bile kendi araçlarınızda çalışır",
-        "headingNamed": "{tool} aracını {agentName} ile bağlayın",
+        "headingNamed": "{tool} aracını çalışma alanınıza bağlayın",
         "heading": "{agentName} için bir iş aracı bağlayın",
         "bodyNamed": "{tool} bağlandığında <strong>{agentName}</strong> sizin yerinize onda çalışır: sıralar, yanıtlar ve takip eder, bilgisayarınız kapalıyken bile.",
         "body": "LinkedIn veya WhatsApp'ı bağlayın; <strong>{agentName}</strong> sizin için müşteri arayabilir ya da mesajlarınızı yanıtlayabilir, bilgisayarınız kapalıyken bile.",
         "button": "Bir araç bağlayın",
         "video": "<video>Müşteri erişimi yapan bir coworker'ı nasıl oluşturacağınızı görün</video>.",
-        "dayOnUs": "Bir iş aracı bağlamak deneme sürenize bir ücretsiz gün ekler."
+        "dayOnUs": "Bir araç bağlamak ücretsiz denemenize 1 gün daha ekler."
     },
     "moreTime": {
         "preview": "{count} gün daha deneme, tek tıkla",
@@ -422,16 +423,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Coworker'larınız bir adım uzakta",
-            "headingNamed": "{firstName}, çalışma alanınız sizi bekliyor",
-            "heading": "Çalışma alanınız sizi bekliyor",
+            "headingNamed": "{brand} {days} günlük denemeniz sizi bekliyor",
+            "heading": "{brand} {days} günlük denemeniz sizi bekliyor",
             "body": "Yanıtlarınız kaydedildi ve çalışma alanınız hazır: {days} günlük denemenizi başlatın, Chief of Staff'ınız ilk coworker'larınızı sizinle birlikte oluştursun.",
-            "button": "Denememi başlat",
+            "button": "Ücretsiz denememi başlat",
             "footnote": "İlk tahsilattan bir gün önce size e-posta göndeririz, Faturalandırma'dan tek tıkla iptal edersiniz."
         },
         "cardless": {
             "preview": "Kartsız denemek için {days} gün",
-            "headingNamed": "{firstName}, kartsız deneyin",
-            "heading": "Kartsız deneyin",
+            "headingNamed": "{brand} ürününü {days} gün deneyin, kart gerekmez",
+            "heading": "{brand} ürününü {days} gün deneyin, kart gerekmez",
             "body": "{days} günlük denemenizi şimdi başlatın, kart gerekmez: Chief of Staff'ınız ilk coworker'larınızı sizinle birlikte oluşturur ve hiçbir ücret alınmaz.",
             "button": "Denememi kartsız başlat",
             "footnote": "Bağlantı 7 gün geçerlidir ve yalnızca çalışma alanınız içindir. Deneme sonunda coworker'larınızın çalışmaya devam etmesi için bir kart ekleyin."
@@ -491,7 +492,7 @@
         "runs": "Son 30 günde siz diğer işlerle uğraşırken coworker'larınız <strong>{count, plural, one {# çalıştırmayı} other {# çalıştırmayı}}</strong> tamamladı.",
         "idea": "Bir sonraki için fikir: <strong>{title}</strong>. {line}.",
         "button": {
-            "idea": "Kur",
+            "idea": "Uygulamada kurun",
             "open": "{brand}'ı aç"
         }
     },
@@ -500,7 +501,7 @@
             "preview": "White label: her müşteri için bir çalışma alanı, markanız altında",
             "heading": "Coworker'larınız, müşterileriniz için, markanız altında",
             "headingNamed": "{firstName}, coworker'larınız müşterileriniz için, markanız altında",
-            "body": "White label ile her müşterinizin coworker'larıyla birlikte kendi çalışma alanı olur, sizin adınız ve logonuz altında. 5 müşteri çalışma alanından başlar, deneme yoktur.",
+            "body": "White label ile her müşterinizin coworker'larıyla birlikte kendi çalışma alanı olur, sizin adınız ve logonuz altında. 5 müşteri çalışma alanından başlar, ücretsiz denemeyle.",
             "video": "<video>İzleyin: Kendi markanız altında white label yapay zeka ajanları</video>"
         },
         "followup": {
@@ -514,10 +515,10 @@
             "preview": "Müşteriler için coworker kuruyorsanız",
             "heading": "Ayrılmadan önce: kendi markanız altında {brand}",
             "headingNamed": "{firstName}, ayrılmadan önce: kendi markanız altında {brand}",
-            "body": "Müşteriler için coworker kuruyorsanız, white label her birine sizin adınız ve logonuz altında kendi çalışma alanını verir. 5 müşteri çalışma alanından başlar, deneme yoktur.",
+            "body": "Müşterilere yapay zeka satıyorsanız, white label her birine kendi çalışma alanını verir, sizin adınız ve logonuz altında. 5 müşteri çalışma alanından başlar, ücretsiz denemeyle.",
             "video": "<video>İzleyin: Kendi markanız altında white label yapay zeka ajanları</video>"
         },
-        "button": "White label'ı gör",
+        "button": "{brand} White Label'ı görün",
         "footnote": "Önce konuşmak ister misiniz? <call>Görüşme ayarlayın</call>, isteğe bağlıdır."
     },
     "trustpilotInvite": {
@@ -526,6 +527,6 @@
         "headingNamed": "{firstName}, {brand} sizin için nasıl gidiyor?",
         "body": "Ne düşünürseniz düşünün, Trustpilot'taki bir yorum sonraki ekiplere ne bekleyeceklerini, bize de neyi düzeltmemiz gerektiğini söyler. İki dakika sürer.",
         "button": "Yorum yaz",
-        "footnote": "Her müşteriye, planının aynı noktasında bir kez soruyoruz ve her yorumu okuyoruz."
+        "footnote": "İki dakika sürer ve her yorumu okuyoruz."
     }
 }

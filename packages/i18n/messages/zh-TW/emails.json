@@ -42,11 +42,11 @@
         "workspaceInvite": "您受邀加入 {brand} 上的 {workspaceName}",
         "appNotice": "{appName}：需要您處理",
         "budgetExhausted": "{workspace} 的 {brand} 點數已用完",
-        "onboardingResume": "您的 {brand} 設定尚未完成",
+        "onboardingResume": "完成 {brand} 的設定吧，我們已經想您了",
         "agentRecommendations": "{count, plural, other {# 位適合 {company} 的 {brand} 同事}}",
         "agentIdle": "{agentName} 已準備就緒，但尚未執行",
-        "teamInvite": "邀請您的團隊加入 {workspaceName}",
-        "automateAgent": "讓 {agentName} 每天工作，不用您操心",
+        "teamInvite": "免費邀請同事加入 {workspaceName}（{brand}）",
+        "automateAgent": "讓您的同事自動運作，無需您在場",
         "trialStarted": "您的 {trialDays} 天 {brand} 試用已啟用",
         "trialEnding": "{daysLeft, plural, =1 {您的 {brand} 試用將於明天結束} other {您的 {brand} 試用將於 # 天後結束}}",
         "trialFinalNoticeCard": "您的 {brand} 方案將於 2 小時後開始",
@@ -66,20 +66,21 @@
         "machineDisk": "{workspace} 的磁碟已使用 {percent}",
         "runAlert": "提醒：{sentence}",
         "workspacePaused": "您的 {brand} 工作區已暫停，所有內容將保留至 {keptUntil}",
-        "connectAi": "接上您的 AI，{agentName} 就能開工",
-        "connectTool": "接上一個工作工具，{agentName} 就在您工作的地方工作",
+        "connectAi": "把您的 AI 接入 {brand} (Claude, ChatGPT...)",
+        "connectTool": "把 {tool} 連結到 {brand}，讓您的同事在其中工作",
         "moreTime": "需要更多時間？再領取 {count} 天",
-        "cardAbandonedReminder": "您的 {brand} 工作區正在等您",
-        "cardAbandonedCardless": "開始您的 {brand} 試用，不需信用卡",
+        "cardAbandonedReminder": "還沒完成嗎？我們為您準備了一份禮物",
+        "cardAbandonedCardless": "{brand} {days} 天免費試用，不需信用卡",
         "pauseResuming": "{daysLeft, plural, =1 {您的 {brand} 工作區明天回來} other {您的 {brand} 工作區將於 {date} 回來}}",
         "switchToYearly": "年付方案，{brand} 可省 {percent}%",
         "referralInvite": "送朋友一個月 {brand}，您也能得到一個月",
         "usageReview": "{months} 個月的 {brand}：您的同事做了什麼",
         "usageDrop": "本月您的 {brand} 同事做了什麼",
-        "agencyWhiteLabelIntro": "為您的客戶提供 AI 同事，用您自己的品牌",
+        "agencyWhiteLabelIntro": "認識 {brand} White Label：向您的客戶銷售 AI 代理",
         "agencyWhiteLabelFollowup": "別再為每個客戶重新建立 AI 代理",
-        "agencyWhiteLabelCancelled": "離開之前：用您自己的品牌使用 {brand}",
-        "trustpilotInvite": "{brand} 用得怎麼樣？",
+        "agencyWhiteLabelCancelled": "離開之前：{brand} White Label 適合您嗎？",
+        "trustpilotInvite": "您對 {brand} 的意見對我們幫助很大",
+        "connectToolAny": "把 LinkedIn 和 WhatsApp 連結到 {brand}，讓您的同事在其中工作",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
         "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束"
     },
@@ -384,7 +385,7 @@
     },
     "connectAi": {
         "preview": "您的同事使用您自己的 AI 運作，不會用完點數",
-        "heading": "接上您的 AI",
+        "heading": "接入您的 AI 訂閱 (Claude, ChatGPT...)",
         "body": "沒有接上您自己的 AI 時，<strong>{agentName}</strong> 和您的其他同事會使用您的 {brand} 點數，點數用完就會停止。",
         "how": "接上您的 Claude、ChatGPT 或 Grok 訂閱方案，或一組 API 金鑰：只需 2 分鐘，不會產生任何費用。",
         "button": "接上我的 AI",
@@ -404,13 +405,13 @@
     },
     "connectTool": {
         "preview": "即使您的電腦關機，您的同事也會在您自己的工具裡工作",
-        "headingNamed": "把 {tool} 接上 {agentName}",
+        "headingNamed": "把 {tool} 連結到您的工作區",
         "heading": "為 {agentName} 接上一個工作工具",
         "bodyNamed": "接上 {tool} 後，<strong>{agentName}</strong> 會在其中替您工作：整理、回覆和跟進，即使您的電腦關機。",
         "body": "接上 LinkedIn 或 WhatsApp，<strong>{agentName}</strong> 就能替您開發客戶或回覆訊息，即使您的電腦關機。",
         "button": "接上工具",
         "video": "<video>看看如何建立一個負責客戶開發的同事</video>。",
-        "dayOnUs": "接上一個工作工具，試用期可額外增加一天。"
+        "dayOnUs": "連結工具可為您的免費試用增加 1 天。"
     },
     "moreTime": {
         "preview": "多 {count} 天試用，一鍵搞定",
@@ -422,16 +423,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "您的同事只差一步",
-            "headingNamed": "{firstName}，您的工作區正在等您",
-            "heading": "您的工作區正在等您",
+            "headingNamed": "您的 {days} 天 {brand} 試用正在等您",
+            "heading": "您的 {days} 天 {brand} 試用正在等您",
             "body": "您的回答已儲存，工作區已就緒：開始 {days} 天試用，您的 Chief of Staff 會與您一起建立第一批同事。",
-            "button": "開始我的試用",
+            "button": "開始免費試用",
             "footnote": "首次扣款前一天我們會寄信給您，您可在「帳單」中一鍵取消。"
         },
         "cardless": {
             "preview": "{days} 天試用，不需信用卡",
-            "headingNamed": "{firstName}，不需信用卡也能試用",
-            "heading": "不需信用卡也能試用",
+            "headingNamed": "免費試用 {brand} {days} 天，不需信用卡",
+            "heading": "免費試用 {brand} {days} 天，不需信用卡",
             "body": "立即開始 {days} 天試用，不需信用卡：您的 Chief of Staff 會與您一起建立第一批同事，不會產生任何扣款。",
             "button": "不需信用卡，開始我的試用",
             "footnote": "連結 7 天內有效，僅限您的工作區。試用結束後，請新增信用卡，讓您的同事繼續運作。"
@@ -491,7 +492,7 @@
         "runs": "過去 30 天裡，在您忙別的事時，您的同事完成了 <strong>{count, plural, other {# 次執行}}</strong>。",
         "idea": "下一位的想法：<strong>{title}</strong>。{line}。",
         "button": {
-            "idea": "去設定",
+            "idea": "在應用程式中設定",
             "open": "開啟 {brand}"
         }
     },
@@ -500,7 +501,7 @@
             "preview": "白標：每個客戶一個工作區，用您的品牌",
             "heading": "您的同事，服務您的客戶，用您的品牌",
             "headingNamed": "{firstName}，您的同事服務您的客戶，用您的品牌",
-            "body": "有了白標，您的每個客戶都有自己的工作區和同事，使用您的名稱和標誌。從 5 個客戶工作區起，沒有試用。",
+            "body": "有了白標，您的每個客戶都有自己的工作區和同事，使用您的名稱和標誌。從 5 個客戶工作區起，含免費試用。",
             "video": "<video>觀看：用您自己的品牌提供白標 AI 代理</video>"
         },
         "followup": {
@@ -514,10 +515,10 @@
             "preview": "如果您曾為客戶建立同事",
             "heading": "離開之前：用您自己的品牌使用 {brand}",
             "headingNamed": "{firstName}，離開之前：用您自己的品牌使用 {brand}",
-            "body": "如果您曾為客戶建立同事，白標會為每個客戶提供自己的工作區，使用您的名稱和標誌。從 5 個客戶工作區起，沒有試用。",
+            "body": "如果您向客戶銷售過 AI，白標會為每個客戶提供專屬工作區，使用您的名稱和標誌。從 5 個客戶工作區起，含免費試用。",
             "video": "<video>觀看：用您自己的品牌提供白標 AI 代理</video>"
         },
-        "button": "查看白標",
+        "button": "查看 {brand} White Label",
         "footnote": "想先聊聊？<call>預約通話</call>，完全自願。"
     },
     "trustpilotInvite": {
@@ -526,6 +527,6 @@
         "headingNamed": "{firstName}，{brand} 用得怎麼樣？",
         "body": "無論您怎麼想，在 Trustpilot 上的一則評價都能告訴後來的團隊會遇到什麼，也告訴我們該改進什麼。只需兩分鐘。",
         "button": "撰寫評價",
-        "footnote": "我們在每位客戶方案的同一時間點只詢問一次，並且會閱讀每一則評價。"
+        "footnote": "只需兩分鐘，我們會閱讀每一則評價。"
     }
 }

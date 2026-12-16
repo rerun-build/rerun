@@ -42,11 +42,11 @@
         "workspaceInvite": "أنت مدعو إلى {workspaceName} على {brand}",
         "appNotice": "{appName}: مطلوب إجراء",
         "budgetExhausted": "نفد رصيد {brand} في {workspace}",
-        "onboardingResume": "إعداد {brand} الخاص بك لم يكتمل",
+        "onboardingResume": "أكمل إعداد {brand}، اشتقنا إليك",
         "agentRecommendations": "{count, plural, zero {لا زملاء من {brand} يناسبون {company}} one {زميل واحد من {brand} يناسب {company}} two {زميلان من {brand} يناسبان {company}} few {# زملاء من {brand} يناسبون {company}} many {# زميلًا من {brand} يناسبون {company}} other {# زميل من {brand} يناسبون {company}}}",
         "agentIdle": "{agentName} جاهز، لكنه لم يعمل بعد",
-        "teamInvite": "أحضر فريقك إلى {workspaceName}",
-        "automateAgent": "دع {agentName} يعمل كل يوم، من دونك",
+        "teamInvite": "ادعُ زملاءك إلى {workspaceName} مجانًا ({brand})",
+        "automateAgent": "دع زميلك يعمل بالطيار الآلي، من دونك",
         "trialStarted": "تجربة {brand} لمدة {trialDays} أيام مفعّلة",
         "trialEnding": "{daysLeft, plural, =1 {تنتهي تجربة {brand} غدًا} zero {تنتهي تجربة {brand} اليوم} one {تنتهي تجربة {brand} غدًا} two {تنتهي تجربة {brand} خلال يومين} few {تنتهي تجربة {brand} خلال # أيام} many {تنتهي تجربة {brand} خلال # يومًا} other {تنتهي تجربة {brand} خلال # يوم}}",
         "trialFinalNoticeCard": "تبدأ خطة {brand} الخاصة بك خلال ساعتين",
@@ -66,20 +66,21 @@
         "machineDisk": "قرص {workspace} ممتلئ بنسبة {percent}",
         "runAlert": "تنبيه: {sentence}",
         "workspacePaused": "مساحة العمل الخاصة بك في {brand} متوقفة، وكل شيء محفوظ حتى {keptUntil}",
-        "connectAi": "اربط ذكاءك الاصطناعي ليبدأ {agentName} العمل",
-        "connectTool": "اربط أداة عمل ليعمل {agentName} حيث تعمل أنت",
+        "connectAi": "اربط ذكاءك الاصطناعي بـ{brand} (Claude, ChatGPT...)",
+        "connectTool": "اربط {tool} بـ{brand} ليعمل زملاؤك داخله",
         "moreTime": "تحتاج وقتًا أكثر؟ خذ {count} أيام إضافية",
-        "cardAbandonedReminder": "مساحة عمل {brand} الخاصة بك في انتظارك",
-        "cardAbandonedCardless": "ابدأ تجربة {brand}، بدون بطاقة",
+        "cardAbandonedReminder": "لم تكمل؟ لدينا هدية لك",
+        "cardAbandonedCardless": "تجربة {brand} المجانية لمدة {days} أيام، بدون بطاقة",
         "pauseResuming": "{daysLeft, plural, =1 {تعود مساحة عمل {brand} الخاصة بك غدًا} other {تعود مساحة عمل {brand} الخاصة بك في {date}}}",
         "switchToYearly": "وفّر {percent}% على {brand} مع الخطة السنوية",
         "referralInvite": "أهدِ صديقًا شهرًا من {brand} واحصل أنت أيضًا على شهر",
         "usageReview": "{months} أشهر مع {brand}: ماذا فعل زملاؤك",
         "usageDrop": "ماذا فعل زملاؤك في {brand} هذا الشهر",
-        "agencyWhiteLabelIntro": "زملاء بالذكاء الاصطناعي لعملائك، تحت علامتك التجارية",
+        "agencyWhiteLabelIntro": "تعرّف على {brand} White Label: بع وكلاء الذكاء الاصطناعي لعملائك",
         "agencyWhiteLabelFollowup": "توقف عن إعادة بناء وكلاء الذكاء الاصطناعي لكل عميل",
-        "agencyWhiteLabelCancelled": "قبل أن تغادر: {brand} تحت علامتك التجارية",
-        "trustpilotInvite": "كيف يسير {brand} معك؟",
+        "agencyWhiteLabelCancelled": "قبل أن تغادر: هل يناسبك {brand} White Label؟",
+        "trustpilotInvite": "رأيك في {brand} سيساعدنا كثيرًا",
+        "connectToolAny": "اربط LinkedIn وWhatsApp بـ{brand} ليعمل زملاؤك داخلهما",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -384,7 +385,7 @@
     },
     "connectAi": {
         "preview": "يعمل زملاؤك بذكائك الاصطناعي الخاص، دون رصيد ينفد",
-        "heading": "اربط ذكاءك الاصطناعي",
+        "heading": "اربط اشتراكك في الذكاء الاصطناعي (Claude, ChatGPT...)",
         "body": "من دون ذكاء اصطناعي خاص بك، يعمل <strong>{agentName}</strong> وبقية زملائك برصيد {brand} الخاص بك، ويتوقفون عندما ينفد.",
         "how": "اربط اشتراكك في Claude أو ChatGPT أو Grok، أو مفتاح API: يستغرق ذلك دقيقتين ولا يُحتسب أي رسوم.",
         "button": "اربط ذكائي الاصطناعي",
@@ -404,13 +405,13 @@
     },
     "connectTool": {
         "preview": "يعمل زميلك في أدواتك الخاصة، حتى عندما يكون حاسوبك مطفأ",
-        "headingNamed": "اربط {tool} بـ{agentName}",
+        "headingNamed": "اربط {tool} بمساحة عملك",
         "heading": "اربط أداة عمل بـ{agentName}",
         "bodyNamed": "بعد ربط {tool}، يعمل <strong>{agentName}</strong> فيه نيابةً عنك: يرتب ويرد ويتابع، حتى عندما يكون حاسوبك مطفأ.",
         "body": "اربط LinkedIn أو WhatsApp ويستطيع <strong>{agentName}</strong> البحث عن عملاء لك أو الرد على رسائلك، حتى عندما يكون حاسوبك مطفأ.",
         "button": "اربط أداة",
         "video": "<video>شاهد كيف تبني زميلًا للتواصل مع العملاء المحتملين</video>.",
-        "dayOnUs": "ربط أداة عمل يضيف يومًا مجانيًا إلى تجربتك."
+        "dayOnUs": "ربط أداة يضيف يومًا آخر إلى تجربتك المجانية."
     },
     "moreTime": {
         "preview": "{count} أيام إضافية من التجربة، بنقرة واحدة",
@@ -422,16 +423,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "زملاؤك على بعد خطوة واحدة",
-            "headingNamed": "{firstName}، مساحة عملك في انتظارك",
-            "heading": "مساحة عملك في انتظارك",
+            "headingNamed": "تجربة {brand} لمدة {days} أيام في انتظارك",
+            "heading": "تجربة {brand} لمدة {days} أيام في انتظارك",
             "body": "إجاباتك محفوظة ومساحة عملك جاهزة: ابدأ تجربتك لمدة {days} أيام ويبني معك Chief of Staff أول زملائك.",
-            "button": "ابدأ تجربتي",
+            "button": "ابدأ تجربتي المجانية",
             "footnote": "نراسلك قبل أول خصم بيوم، وتلغي بنقرة واحدة من الفوترة."
         },
         "cardless": {
             "preview": "{days} أيام للتجربة، بدون بطاقة",
-            "headingNamed": "{firstName}، جرّب بدون بطاقة",
-            "heading": "جرّب بدون بطاقة",
+            "headingNamed": "جرّب {brand} لمدة {days} أيام، بدون بطاقة",
+            "heading": "جرّب {brand} لمدة {days} أيام، بدون بطاقة",
             "body": "ابدأ تجربتك لمدة {days} أيام الآن، بدون بطاقة: يبني معك Chief of Staff أول زملائك، ولا يُخصم أي مبلغ.",
             "button": "ابدأ تجربتي بدون بطاقة",
             "footnote": "يعمل الرابط لمدة 7 أيام، ولمساحة عملك فقط. عند انتهاء التجربة، أضف بطاقة ليواصل زملاؤك العمل."
@@ -491,7 +492,7 @@
         "runs": "خلال آخر 30 يومًا، أنهى زملاؤك <strong>{count, plural, zero {# تشغيل} one {تشغيلًا واحدًا} two {تشغيلين} few {# عمليات تشغيل} many {# تشغيلًا} other {# تشغيل}}</strong> بينما كنت منشغلًا بباقي الأمور.",
         "idea": "فكرة للزميل التالي: <strong>{title}</strong>. {line}.",
         "button": {
-            "idea": "إعداده",
+            "idea": "أعدّه في التطبيق",
             "open": "فتح {brand}"
         }
     },
@@ -500,7 +501,7 @@
             "preview": "العلامة البيضاء: مساحة عمل لكل عميل، تحت علامتك التجارية",
             "heading": "زملاؤك، لعملائك، تحت علامتك التجارية",
             "headingNamed": "{firstName}، زملاؤك لعملائك، تحت علامتك التجارية",
-            "body": "مع العلامة البيضاء، يحصل كل عميل من عملائك على مساحة عمل خاصة به مع زملائه، باسمك وشعارك. تبدأ من 5 مساحات عمل للعملاء، دون فترة تجريبية.",
+            "body": "مع العلامة البيضاء، يحصل كل عميل من عملائك على مساحة عمل خاصة به مع زملائه، باسمك وشعارك. تبدأ من 5 مساحات عمل للعملاء، مع فترة تجريبية مجانية.",
             "video": "<video>شاهد: وكلاء ذكاء اصطناعي بعلامة بيضاء تحت علامتك التجارية</video>"
         },
         "followup": {
@@ -514,10 +515,10 @@
             "preview": "إذا كنت تبني زملاء للعملاء",
             "heading": "قبل أن تغادر: {brand} تحت علامتك التجارية",
             "headingNamed": "{firstName}، قبل أن تغادر: {brand} تحت علامتك التجارية",
-            "body": "إذا كنت تبني زملاء للعملاء، فإن العلامة البيضاء تمنح كل عميل مساحة عمل خاصة به، باسمك وشعارك. تبدأ من 5 مساحات عمل للعملاء، دون فترة تجريبية.",
+            "body": "إذا كنت تبيع الذكاء الاصطناعي لعملائك، فإن العلامة البيضاء تمنح كل عميل مساحة عمل خاصة به، باسمك وشعارك. تبدأ من 5 مساحات عمل للعملاء، مع فترة تجريبية مجانية.",
             "video": "<video>شاهد: وكلاء ذكاء اصطناعي بعلامة بيضاء تحت علامتك التجارية</video>"
         },
-        "button": "عرض العلامة البيضاء",
+        "button": "عرض {brand} White Label",
         "footnote": "هل تفضّل التحدث أولًا؟ <call>احجز مكالمة</call>، وهي اختيارية."
     },
     "trustpilotInvite": {
@@ -526,6 +527,6 @@
         "headingNamed": "{firstName}، كيف يسير {brand} معك؟",
         "body": "مهما كان رأيك، فإن تقييمًا على Trustpilot يخبر الفرق التالية بما تتوقعه، ويخبرنا بما يجب إصلاحه. يستغرق دقيقتين.",
         "button": "اكتب تقييمًا",
-        "footnote": "نسأل كل عميل مرة واحدة فقط، في النقطة نفسها من خطته، ونقرأ كل تقييم."
+        "footnote": "يستغرق دقيقتين، ونقرأ كل تقييم."
     }
 }

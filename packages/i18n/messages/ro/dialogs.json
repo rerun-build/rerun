@@ -1008,9 +1008,9 @@
         }
     },
     "phonePrompt": {
-        "title": "Coworkerii dumneavoastră pe WhatsApp",
-        "description": "Primiți pe WhatsApp rezultatele coworkerilor și cererile lor de aprobare pe durata perioadei de probă.",
+        "title": "Primiți ajutor pe WhatsApp în timpul probei",
+        "description": "Vă trimitem pe WhatsApp câteva sfaturi ca să folosiți la maximum proba, plus linkul către aplicația mobilă.",
         "later": "Mai târziu",
-        "descriptionUnblock": "Coworkerul dumneavoastră vă anunță pe WhatsApp imediat ce termină sau are nevoie de acordul dumneavoastră, ca să nu rămână în așteptare pe durata perioadei de probă."
+        "descriptionUnblock": "Coworkerul dumneavoastră vă scrie pe WhatsApp când îi lipsește ceva ca să înceapă, precum AI-ul dumneavoastră sau un instrument de conectat."
     }
 }

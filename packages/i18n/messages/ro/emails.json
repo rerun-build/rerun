@@ -42,11 +42,11 @@
         "workspaceInvite": "Sunteți invitat în {workspaceName} pe {brand}",
         "appNotice": "{appName}: acțiune necesară",
         "budgetExhausted": "{workspace} a rămas fără credite {brand}",
-        "onboardingResume": "Configurarea {brand} nu este finalizată",
+        "onboardingResume": "Finalizați configurarea {brand}, ne este deja dor de dumneavoastră",
         "agentRecommendations": "{count, plural, one {# coworker {brand} potrivit pentru {company}} few {# coworkeri {brand} potriviți pentru {company}} other {# de coworkeri {brand} potriviți pentru {company}}}",
         "agentIdle": "{agentName} este pregătit, dar nu a rulat încă",
-        "teamInvite": "Aduceți-vă echipa în {workspaceName}",
-        "automateAgent": "Lăsați {agentName} să lucreze în fiecare zi, fără dumneavoastră",
+        "teamInvite": "Invitați-vă colegii în {workspaceName}, gratuit ({brand})",
+        "automateAgent": "Lăsați coworkerul dumneavoastră să lucreze pe pilot automat, fără dumneavoastră",
         "trialStarted": "Perioada de probă {brand} de {trialDays, plural, one {# zi} few {# zile} other {# de zile}} este activă",
         "trialEnding": "{daysLeft, plural, =1 {Perioada de probă {brand} se încheie mâine} one {Perioada de probă {brand} se încheie în # zi} few {Perioada de probă {brand} se încheie în # zile} other {Perioada de probă {brand} se încheie în # de zile}}",
         "trialFinalNoticeCard": "Planul {brand} începe în 2 ore",
@@ -66,20 +66,21 @@
         "machineDisk": "Discul pentru {workspace} este plin în proporție de {percent}",
         "runAlert": "Alertă: {sentence}",
         "workspacePaused": "Spațiul dumneavoastră de lucru {brand} este pus pe pauză, totul este păstrat până pe {keptUntil}",
-        "connectAi": "Conectați-vă AI-ul și {agentName} se apucă de treabă",
-        "connectTool": "Conectați un instrument de lucru și {agentName} lucrează unde lucrați dumneavoastră",
+        "connectAi": "Conectați-vă AI-ul la {brand} (Claude, ChatGPT...)",
+        "connectTool": "Conectați {tool} la {brand} ca să lucreze coworkerii dumneavoastră în el",
         "moreTime": "Aveți nevoie de mai mult timp? Luați încă {count} zile",
-        "cardAbandonedReminder": "Spațiul dumneavoastră de lucru {brand} vă așteaptă",
-        "cardAbandonedCardless": "Începeți proba {brand}, fără card",
+        "cardAbandonedReminder": "Nu ați terminat? Avem un cadou pentru dumneavoastră",
+        "cardAbandonedCardless": "Proba gratuită de {days} zile {brand}, fără card",
         "pauseResuming": "{daysLeft, plural, =1 {Spațiul dumneavoastră de lucru {brand} revine mâine} other {Spațiul dumneavoastră de lucru {brand} revine pe {date}}}",
         "switchToYearly": "Economisiți {percent}% la {brand} cu planul anual",
         "referralInvite": "Oferiți unui prieten o lună de {brand} și primiți și dumneavoastră una",
         "usageReview": "{months} luni de {brand}: ce au făcut coworkerii dumneavoastră",
         "usageDrop": "Ce au făcut luna aceasta coworkerii dumneavoastră din {brand}",
-        "agencyWhiteLabelIntro": "Coworkeri AI pentru clienții dumneavoastră, sub propriul brand",
+        "agencyWhiteLabelIntro": "Descoperiți {brand} White Label: vindeți agenți AI clienților dumneavoastră",
         "agencyWhiteLabelFollowup": "Nu mai recreați agenți AI pentru fiecare client",
-        "agencyWhiteLabelCancelled": "Înainte să plecați: {brand} sub propriul brand",
-        "trustpilotInvite": "Cum vă merge cu {brand}?",
+        "agencyWhiteLabelCancelled": "Înainte să plecați: ar putea {brand} White Label să vi se potrivească?",
+        "trustpilotInvite": "Părerea dumneavoastră despre {brand} ne-ar ajuta enorm",
+        "connectToolAny": "Conectați LinkedIn și WhatsApp la {brand} ca să lucreze coworkerii dumneavoastră în ele",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -384,7 +385,7 @@
     },
     "connectAi": {
         "preview": "Coworkerii dumneavoastră rulează pe propriul AI, fără credite care se epuizează",
-        "heading": "Conectați-vă AI-ul",
+        "heading": "Conectați-vă abonamentul AI (Claude, ChatGPT...)",
         "body": "Fără un AI propriu conectat, <strong>{agentName}</strong> și ceilalți coworkeri ai dumneavoastră folosesc creditele {brand} și se opresc când acestea se epuizează.",
         "how": "Conectați abonamentul Claude, ChatGPT sau Grok, ori o cheie API: durează 2 minute și nu se percepe nimic.",
         "button": "Conectez AI-ul meu",
@@ -404,13 +405,13 @@
     },
     "connectTool": {
         "preview": "Coworkerul dumneavoastră lucrează în instrumentele dumneavoastră, chiar și cu computerul oprit",
-        "headingNamed": "Conectați {tool} la {agentName}",
+        "headingNamed": "Conectați {tool} la spațiul dumneavoastră de lucru",
         "heading": "Conectați un instrument de lucru la {agentName}",
         "bodyNamed": "Odată conectat {tool}, <strong>{agentName}</strong> lucrează în el pentru dumneavoastră: sortează, răspunde și urmărește, chiar și cu computerul oprit.",
         "body": "Conectați LinkedIn sau WhatsApp, iar <strong>{agentName}</strong> poate prospecta pentru dumneavoastră sau răspunde la mesaje, chiar și cu computerul oprit.",
         "button": "Conectați un instrument",
         "video": "<video>Vedeți cum creați un coworker pentru prospectare</video>.",
-        "dayOnUs": "Conectarea unui instrument de lucru adaugă o zi gratuită la perioada de probă."
+        "dayOnUs": "Conectarea unui instrument adaugă încă 1 zi la proba gratuită."
     },
     "moreTime": {
         "preview": "Încă {count} zile de probă, dintr-un clic",
@@ -422,16 +423,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Coworkerii dumneavoastră sunt la un pas",
-            "headingNamed": "{firstName}, spațiul dumneavoastră de lucru vă așteaptă",
-            "heading": "Spațiul dumneavoastră de lucru vă așteaptă",
+            "headingNamed": "Proba de {days} zile {brand} vă așteaptă",
+            "heading": "Proba de {days} zile {brand} vă așteaptă",
             "body": "Răspunsurile dumneavoastră sunt salvate, iar spațiul de lucru este pregătit: începeți proba de {days} zile și Chief of Staff creează împreună cu dumneavoastră primii coworkeri.",
-            "button": "Începeți proba",
+            "button": "Începeți proba gratuită",
             "footnote": "Vă trimitem un e-mail cu o zi înainte de prima debitare, iar anularea se face dintr-un clic din Facturare."
         },
         "cardless": {
             "preview": "{days} zile de probă, fără card",
-            "headingNamed": "{firstName}, încercați fără card",
-            "heading": "Încercați fără card",
+            "headingNamed": "Încercați {brand} timp de {days} zile, fără card",
+            "heading": "Încercați {brand} timp de {days} zile, fără card",
             "body": "Începeți acum proba de {days} zile, fără card: Chief of Staff creează împreună cu dumneavoastră primii coworkeri, și nu se debitează nimic.",
             "button": "Începeți proba fără card",
             "footnote": "Linkul este valabil 7 zile, doar pentru spațiul dumneavoastră de lucru. La sfârșitul probei, adăugați un card pentru ca coworkerii dumneavoastră să lucreze în continuare."
@@ -491,7 +492,7 @@
         "runs": "În ultimele 30 de zile, coworkerii dumneavoastră au terminat <strong>{count, plural, one {# rulare} few {# rulări} other {# de rulări}}</strong>, cât timp v-ați ocupat de restul.",
         "idea": "O idee pentru următorul: <strong>{title}</strong>. {line}.",
         "button": {
-            "idea": "Configurați-l",
+            "idea": "Configurați în aplicație",
             "open": "Deschideți {brand}"
         }
     },
@@ -500,7 +501,7 @@
             "preview": "White label: un spațiu de lucru pentru fiecare client, sub brandul dumneavoastră",
             "heading": "Coworkerii dumneavoastră, pentru clienții dumneavoastră, sub brandul dumneavoastră",
             "headingNamed": "{firstName}, coworkerii dumneavoastră pentru clienții dumneavoastră, sub brandul dumneavoastră",
-            "body": "Cu white label, fiecare dintre clienții dumneavoastră primește un spațiu de lucru propriu, cu coworkerii lui, sub numele și logoul dumneavoastră. Începe de la 5 spații de lucru pentru clienți, fără perioadă de probă.",
+            "body": "Cu white label, fiecare dintre clienții dumneavoastră primește un spațiu de lucru propriu, cu coworkerii lui, sub numele și logoul dumneavoastră. Începe de la 5 spații de lucru pentru clienți, cu probă gratuită.",
             "video": "<video>Priviți: agenți AI white label sub propriul brand</video>"
         },
         "followup": {
@@ -514,10 +515,10 @@
             "preview": "Dacă ați creat coworkeri pentru clienți",
             "heading": "Înainte să plecați: {brand} sub propriul brand",
             "headingNamed": "{firstName}, înainte să plecați: {brand} sub propriul brand",
-            "body": "Dacă ați creat coworkeri pentru clienți, white label oferă fiecăruia un spațiu de lucru propriu, sub numele și logoul dumneavoastră. Începe de la 5 spații de lucru pentru clienți, fără perioadă de probă.",
+            "body": "Dacă vindeați AI clienților, white label oferă fiecăruia un spațiu de lucru propriu, sub numele și logoul dumneavoastră. Începe de la 5 spații de lucru pentru clienți, cu probă gratuită.",
             "video": "<video>Priviți: agenți AI white label sub propriul brand</video>"
         },
-        "button": "Descoperiți white label",
+        "button": "Vedeți {brand} White Label",
         "footnote": "Preferați să discutăm mai întâi? <call>Programați un apel</call>, este opțional."
     },
     "trustpilotInvite": {
@@ -526,6 +527,6 @@
         "headingNamed": "{firstName}, cum vă merge cu {brand}?",
         "body": "Indiferent ce părere aveți, o recenzie pe Trustpilot le spune următoarelor echipe la ce să se aștepte, iar nouă ne spune ce să reparăm. Durează două minute.",
         "button": "Scrieți o recenzie",
-        "footnote": "Îi întrebăm pe toți clienții o singură dată, în același moment al planului, și citim fiecare recenzie."
+        "footnote": "Durează două minute și citim fiecare recenzie."
     }
 }

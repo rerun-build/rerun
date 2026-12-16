@@ -1008,9 +1008,9 @@
         }
     },
     "phonePrompt": {
-        "title": "Coworker'larınız WhatsApp'ta",
-        "description": "Deneme süreniz boyunca coworker'larınızın sonuçlarını ve onay isteklerini WhatsApp'tan alın.",
+        "title": "Denemeniz sırasında WhatsApp'ta yardım alın",
+        "description": "Denemenizden en iyi şekilde yararlanmanız için WhatsApp'ta birkaç ipucu ve mobil uygulamanın bağlantısını gönderiyoruz.",
         "later": "Daha sonra",
-        "descriptionUnblock": "Coworker'ınız işi bittiğinde veya onayınıza ihtiyaç duyduğunda size WhatsApp'tan haber verir; böylece deneme süreniz boyunca hiç beklemede kalmaz."
+        "descriptionUnblock": "Coworker'ınız başlamak için bir şey eksik olduğunda, örneğin yapay zekanız ya da bağlanacak bir araç, size WhatsApp'tan yazar."
     }
 }

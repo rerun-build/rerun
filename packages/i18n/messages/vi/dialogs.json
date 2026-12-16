@@ -1008,9 +1008,9 @@
         }
     },
     "phonePrompt": {
-        "title": "Coworker của bạn trên WhatsApp",
-        "description": "Nhận kết quả của các coworker và yêu cầu phê duyệt của họ qua WhatsApp trong thời gian dùng thử.",
+        "title": "Nhận trợ giúp qua WhatsApp khi dùng thử",
+        "description": "Chúng tôi gửi bạn vài mẹo qua WhatsApp để tận dụng tối đa bản dùng thử, kèm liên kết đến ứng dụng di động.",
         "later": "Để sau",
-        "descriptionUnblock": "Coworker của bạn báo cho bạn qua WhatsApp ngay khi xong việc hoặc cần bạn đồng ý, để không bao giờ phải chờ trong thời gian dùng thử."
+        "descriptionUnblock": "Coworker của bạn nhắn cho bạn qua WhatsApp khi thiếu thứ gì đó để bắt đầu, như AI của bạn hoặc một công cụ cần kết nối."
     }
 }

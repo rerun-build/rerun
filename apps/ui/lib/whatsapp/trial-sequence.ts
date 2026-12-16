@@ -206,21 +206,16 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             return trialNeedsYourOkMessage({ ...voice, imageUrl: board(ctx, { [run.agent_id]: 'waiting_human' }), action, path: `?notification=${run.id}` })
         }
         case 'trial_connect_ai':
-        case 'trial_invite_team': {
-            const coworker = ctx.team[0]
-            if (!coworker) return null
-            const build = key === 'trial_connect_ai' ? trialConnectAiMessage : trialInviteTeamMessage
-            return build({ ...voice, imageUrl: board(ctx, {}), coworker: coworker.name, path: key === 'trial_connect_ai' ? '?panel=ai_providers' : '?members=1' })
-        }
+            return trialConnectAiMessage({ language: ctx.language, imageUrl: board(ctx, {}), path: '?panel=ai_providers' })
+        case 'trial_invite_team':
+            return trialInviteTeamMessage({ language: ctx.language, imageUrl: board(ctx, {}), path: '?members=1' })
         case 'trial_connect_channels': {
-            const coworker = ctx.team[0]
-            if (!coworker) return null
             const words = fallbackWords(ctx.language)
             const { data } = await selectMaybeSingle(ctx.supabase, 'workspace_onboarding', ['answers'] as const, { workspace_id: ctx.workspaceId })
-            const tool = firstWorkTool(data?.answers) ?? words.aWorkTool
-            const { context } = await ideaContext(ctx)
-            const action = (await workActionPhrase(context, tool, ctx.language)) ?? words.aWorkAction
-            return trialConnectChannelsMessage({ ...voice, imageUrl: board(ctx, {}), coworker: coworker.name, tool, action, path: '?panel=vault' })
+            const tool = firstWorkTool(data?.answers)
+            const action = tool && (await workActionPhrase((await ideaContext(ctx)).context, tool, ctx.language))
+            const named = tool && action ? { tool, action } : { tool: words.aWorkTool, action: words.aWorkAction }
+            return trialConnectChannelsMessage({ language: ctx.language, imageUrl: board(ctx, {}), ...named, path: '?panel=vault' })
         }
         case 'trial_more_time': {
             const coworker = ctx.team[0]

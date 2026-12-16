@@ -42,11 +42,11 @@
         "workspaceInvite": "Vous êtes invité à rejoindre {workspaceName} sur {brand}",
         "appNotice": "{appName} : action requise",
         "budgetExhausted": "{workspace} n'a plus de crédits {brand}",
-        "onboardingResume": "Votre configuration {brand} n'est pas terminée",
+        "onboardingResume": "Terminez votre configuration {brand}, vous nous manquez déjà",
         "agentRecommendations": "{count, plural, one {# coworker {brand} adapté à {company}} other {# coworkers {brand} adaptés à {company}}}",
         "agentIdle": "{agentName} est prêt, mais ne s'est pas encore lancé",
-        "teamInvite": "Faites entrer votre équipe dans {workspaceName}",
-        "automateAgent": "Laissez {agentName} travailler chaque jour, sans vous",
+        "teamInvite": "Invitez gratuitement vos collègues dans {workspaceName} ({brand})",
+        "automateAgent": "Laissez votre coworker travailler en pilote automatique, sans vous",
         "trialStarted": "Votre essai {brand} de {trialDays} jours est actif",
         "trialEnding": "{daysLeft, plural, =1 {Votre essai {brand} se termine demain} other {Votre essai {brand} se termine dans # jours}}",
         "trialFinalNoticeCard": "Votre abonnement {brand} démarre dans 2 heures",
@@ -66,20 +66,21 @@
         "machineDisk": "Le disque de {workspace} est plein à {percent}",
         "runAlert": "Alerte : {sentence}",
         "workspacePaused": "Votre workspace {brand} est en pause, tout est conservé jusqu'au {keptUntil}",
-        "connectAi": "Connectez votre IA et {agentName} se met au travail",
-        "connectTool": "Connectez un outil de travail et {agentName} travaille là où vous travaillez",
+        "connectAi": "Connectez votre IA à {brand} (Claude, ChatGPT...)",
+        "connectTool": "Connectez {tool} à {brand} pour que vos coworkers y travaillent",
         "moreTime": "Besoin de plus de temps ? Prenez {count} jours de plus",
-        "cardAbandonedReminder": "Votre workspace {brand} vous attend",
-        "cardAbandonedCardless": "Démarrez votre essai {brand}, sans carte",
+        "cardAbandonedReminder": "Vous n'avez pas terminé ? On a un cadeau pour vous",
+        "cardAbandonedCardless": "Votre essai gratuit {brand} de {days} jours, sans carte",
         "pauseResuming": "{daysLeft, plural, =1 {Votre workspace {brand} revient demain} other {Votre workspace {brand} revient le {date}}}",
         "switchToYearly": "Économisez {percent} % sur {brand} avec le plan annuel",
         "referralInvite": "Offrez un mois de {brand} à un ami, et recevez-en un aussi",
         "usageReview": "{months} mois de {brand} : ce que vos coworkers ont fait",
         "usageDrop": "Ce que vos coworkers {brand} ont fait ce mois-ci",
-        "agencyWhiteLabelIntro": "Des coworkers IA pour vos clients, sous votre propre marque",
+        "agencyWhiteLabelIntro": "Découvrez {brand} White Label : vendez des agents IA à vos clients",
         "agencyWhiteLabelFollowup": "Arrêtez de recréer des agents IA pour chaque client",
-        "agencyWhiteLabelCancelled": "Avant de partir : {brand} sous votre propre marque",
-        "trustpilotInvite": "Que pensez-vous de {brand} ?",
+        "agencyWhiteLabelCancelled": "Avant de partir : {brand} White Label pourrait vous convenir ?",
+        "trustpilotInvite": "Votre avis sur {brand} nous aiderait énormément",
+        "connectToolAny": "Connectez LinkedIn et WhatsApp à {brand} pour que vos coworkers y travaillent",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -384,7 +385,7 @@
     },
     "connectAi": {
         "preview": "Vos coworkers tournent sur votre propre IA, sans crédit qui s'épuise",
-        "heading": "Connectez votre IA",
+        "heading": "Connectez votre abonnement IA (Claude, ChatGPT...)",
         "body": "Sans IA à vous connectée, <strong>{agentName}</strong> et vos autres coworkers utilisent vos crédits {brand} et s'arrêtent quand ils sont épuisés.",
         "how": "Connectez votre abonnement Claude, ChatGPT ou Grok, ou une clé API : cela prend 2 minutes, et rien n'est facturé.",
         "button": "Connecter mon IA",
@@ -404,13 +405,13 @@
     },
     "connectTool": {
         "preview": "Votre coworker travaille dans vos propres outils, même quand votre ordinateur est éteint",
-        "headingNamed": "Connectez {tool} à {agentName}",
+        "headingNamed": "Connectez {tool} à votre workspace",
         "heading": "Connectez un outil de travail à {agentName}",
         "bodyNamed": "Une fois {tool} connecté, <strong>{agentName}</strong> y travaille pour vous : il trie, répond et relance, même quand votre ordinateur est éteint.",
         "body": "Connectez LinkedIn ou WhatsApp et <strong>{agentName}</strong> peut prospecter pour vous ou répondre à vos messages, même quand votre ordinateur est éteint.",
         "button": "Connecter un outil",
         "video": "<video>Voyez comment créer un coworker de prospection</video>.",
-        "dayOnUs": "Connecter un outil de travail ajoute un jour gratuit à votre essai."
+        "dayOnUs": "Connecter un outil ajoute 1 jour de plus à votre essai gratuit."
     },
     "moreTime": {
         "preview": "{count} jours d'essai de plus, en un clic",
@@ -422,16 +423,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Vos coworkers sont à un pas",
-            "headingNamed": "{firstName}, votre workspace vous attend",
-            "heading": "Votre workspace vous attend",
+            "headingNamed": "{days} jours d'essai de {brand} vous attendent",
+            "heading": "{days} jours d'essai de {brand} vous attendent",
             "body": "Vos réponses sont enregistrées et votre workspace est prêt : démarrez votre essai de {days} jours et votre Chief of Staff construit avec vous vos premiers coworkers.",
-            "button": "Démarrer mon essai",
+            "button": "Démarrer mon essai gratuit",
             "footnote": "Nous vous écrivons la veille du premier prélèvement, et vous résiliez en un clic depuis Facturation."
         },
         "cardless": {
             "preview": "{days} jours pour l'essayer, sans carte",
-            "headingNamed": "{firstName}, essayez sans carte",
-            "heading": "Essayez sans carte",
+            "headingNamed": "Essayez {brand} {days} jours, sans carte",
+            "heading": "Essayez {brand} {days} jours, sans carte",
             "body": "Démarrez dès maintenant votre essai de {days} jours, sans carte : votre Chief of Staff construit avec vous vos premiers coworkers, et rien n'est prélevé.",
             "button": "Démarrer mon essai sans carte",
             "footnote": "Le lien fonctionne 7 jours, uniquement pour votre workspace. À la fin de l'essai, ajoutez une carte pour que vos coworkers continuent de tourner."
@@ -491,7 +492,7 @@
         "runs": "Ces 30 derniers jours, vos coworkers ont terminé <strong>{count, plural, one {# exécution} other {# exécutions}}</strong> pendant que vous vous occupiez du reste.",
         "idea": "Une idée pour le prochain : <strong>{title}</strong>. {line}.",
         "button": {
-            "idea": "Le configurer",
+            "idea": "Le configurer dans l'app",
             "open": "Ouvrir {brand}"
         }
     },
@@ -500,7 +501,7 @@
             "preview": "Le white label : un workspace par client, sous votre marque",
             "heading": "Vos coworkers, pour vos clients, sous votre marque",
             "headingNamed": "{firstName}, vos coworkers pour vos clients, sous votre marque",
-            "body": "Avec le white label, chacun de vos clients a son propre workspace, avec ses coworkers, sous votre nom et votre logo. Il démarre à 5 workspaces clients, sans essai.",
+            "body": "Avec le white label, chacun de vos clients a son propre workspace, avec ses coworkers, sous votre nom et votre logo. Il démarre à 5 workspaces clients, avec un essai gratuit.",
             "video": "<video>À voir : des agents IA en white label sous votre propre marque</video>"
         },
         "followup": {
@@ -514,10 +515,10 @@
             "preview": "Si vous créiez des coworkers pour des clients",
             "heading": "Avant de partir : {brand} sous votre propre marque",
             "headingNamed": "{firstName}, avant de partir : {brand} sous votre propre marque",
-            "body": "Si vous créiez des coworkers pour des clients, le white label donne à chacun son propre workspace, sous votre nom et votre logo. Il démarre à 5 workspaces clients, sans essai.",
+            "body": "Si vous vendiez de l'IA à des clients, le white label donne à chacun son propre workspace, sous votre nom et votre logo. Il démarre à 5 workspaces clients, avec un essai gratuit.",
             "video": "<video>À voir : des agents IA en white label sous votre propre marque</video>"
         },
-        "button": "Voir le white label",
+        "button": "Voir {brand} White Label",
         "footnote": "Envie d'en parler d'abord ? <call>Réservez un appel</call>, c'est facultatif."
     },
     "trustpilotInvite": {
@@ -526,6 +527,6 @@
         "headingNamed": "{firstName}, que pensez-vous de {brand} ?",
         "body": "Quel que soit votre avis, un avis sur Trustpilot dit aux prochaines équipes à quoi s'attendre, et à nous ce qu'il faut corriger. Cela prend deux minutes.",
         "button": "Écrire un avis",
-        "footnote": "Nous le demandons une seule fois à chaque client, au même moment de son plan, et nous lisons chaque avis."
+        "footnote": "Cela prend deux minutes, et nous lisons chaque avis."
     }
 }

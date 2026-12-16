@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Bestätige deine Telefonnummer",
-                "description": "Erhalte während deiner Testphase die Ergebnisse deiner Coworker und ihre Freigabeanfragen auf WhatsApp.",
-                "descriptionUnblock": "Dein Coworker meldet sich auf WhatsApp, sobald er fertig ist oder dein OK braucht."
+                "description": "Wir schicken dir ein paar Tipps per WhatsApp, damit du das Meiste aus deiner Testphase holst, und den Link zur mobilen App.",
+                "descriptionUnblock": "Dein Coworker schreibt dir auf WhatsApp, wenn ihm etwas zum Starten fehlt, etwa deine KI oder ein Tool zum Verbinden."
             },
             "ai_provider": {
                 "title": "Verbinde dein KI-Abo",

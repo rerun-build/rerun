@@ -42,11 +42,11 @@
         "workspaceInvite": "הוזמנת ל-{workspaceName} ב-{brand}",
         "appNotice": "{appName}: נדרשת פעולה",
         "budgetExhausted": "קרדיטי {brand} של {workspace} נגמרו",
-        "onboardingResume": "ההגדרה של {brand} עדיין לא הסתיימה",
+        "onboardingResume": "סיים את ההגדרה של {brand}, כבר התגעגענו אליך",
         "agentRecommendations": "{count, plural, one {עמית {brand} אחד שמתאים ל-{company}} two {שני עמיתי {brand} שמתאימים ל-{company}} other {# עמיתי {brand} שמתאימים ל-{company}}}",
         "agentIdle": "{agentName} מוכן, אבל עוד לא רץ",
-        "teamInvite": "להביא את הצוות שלך ל-{workspaceName}",
-        "automateAgent": "תן ל-{agentName} לעבוד כל יום, בלעדיך",
+        "teamInvite": "הזמן את הקולגות שלך ל-{workspaceName} בחינם ({brand})",
+        "automateAgent": "תן לעמית שלך לעבוד על טייס אוטומטי, בלעדיך",
         "trialStarted": "ניסיון {brand} של {trialDays} ימים פעיל",
         "trialEnding": "{daysLeft, plural, =1 {ניסיון {brand} שלך מסתיים מחר} one {ניסיון {brand} שלך מסתיים מחר} two {ניסיון {brand} שלך מסתיים בעוד יומיים} other {ניסיון {brand} שלך מסתיים בעוד # ימים}}",
         "trialFinalNoticeCard": "תוכנית {brand} שלך מתחילה בעוד שעתיים",
@@ -66,20 +66,21 @@
         "machineDisk": "הדיסק של {workspace} מלא ב-{percent}",
         "runAlert": "התרעה: {sentence}",
         "workspacePaused": "סביבת העבודה שלך ב-{brand} מושהית, הכול נשמר עד {keptUntil}",
-        "connectAi": "לחבר את ה-AI שלך, ו-{agentName} מתחיל לעבוד",
-        "connectTool": "חבר כלי עבודה, ו-{agentName} יעבוד איפה שאתה עובד",
+        "connectAi": "חבר את ה-AI שלך ל-{brand} (Claude, ChatGPT...)",
+        "connectTool": "חבר את {tool} ל-{brand} כדי שהעמיתים שלך יעבדו בתוכו",
         "moreTime": "צריך עוד זמן? קח עוד {count} ימים",
-        "cardAbandonedReminder": "סביבת העבודה שלך ב-{brand} מחכה לך",
-        "cardAbandonedCardless": "התחל את הניסיון שלך ב-{brand}, בלי כרטיס",
+        "cardAbandonedReminder": "לא סיימת? יש לנו מתנה בשבילך",
+        "cardAbandonedCardless": "ניסיון חינם של {days} ימים ב-{brand}, בלי כרטיס",
         "pauseResuming": "{daysLeft, plural, =1 {סביבת העבודה שלך ב-{brand} חוזרת מחר} other {סביבת העבודה שלך ב-{brand} חוזרת ב-{date}}}",
         "switchToYearly": "חסוך {percent}% ב-{brand} עם התוכנית השנתית",
         "referralInvite": "תן לחבר חודש של {brand}, וקבל גם אתה חודש",
         "usageReview": "{months} חודשים של {brand}: מה העמיתים שלך עשו",
         "usageDrop": "מה העמיתים שלך ב-{brand} עשו החודש",
-        "agencyWhiteLabelIntro": "עמיתי AI ללקוחות שלך, תחת המותג שלך",
+        "agencyWhiteLabelIntro": "הכר את {brand} White Label: מכור סוכני AI ללקוחות שלך",
         "agencyWhiteLabelFollowup": "תפסיק לבנות מחדש סוכני AI לכל לקוח",
-        "agencyWhiteLabelCancelled": "לפני שאתה הולך: {brand} תחת המותג שלך",
-        "trustpilotInvite": "איך {brand} עובד בשבילך?",
+        "agencyWhiteLabelCancelled": "לפני שאתה הולך: האם {brand} White Label מתאים לך?",
+        "trustpilotInvite": "המשוב שלך על {brand} יעזור לנו מאוד",
+        "connectToolAny": "חבר את LinkedIn ואת WhatsApp ל-{brand} כדי שהעמיתים שלך יעבדו בתוכם",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -384,7 +385,7 @@
     },
     "connectAi": {
         "preview": "העמיתים שלך עובדים עם ה-AI שלך, בלי קרדיטים שנגמרים",
-        "heading": "לחבר את ה-AI שלך",
+        "heading": "חבר את מנוי ה-AI שלך (Claude, ChatGPT...)",
         "body": "בלי AI משלך מחובר, <strong>{agentName}</strong> ושאר העמיתים שלך עובדים על הקרדיטים של {brand} ונעצרים כשהם נגמרים.",
         "how": "חבר את מנוי ה-Claude, ה-ChatGPT או ה-Grok שלך, או מפתח API: זה לוקח 2 דקות ולא מחייבים אותך בכלום.",
         "button": "לחבר את ה-AI שלי",
@@ -404,13 +405,13 @@
     },
     "connectTool": {
         "preview": "העמית שלך עובד בכלים שלך, גם כשהמחשב כבוי",
-        "headingNamed": "חבר את {tool} ל-{agentName}",
+        "headingNamed": "חבר את {tool} לסביבת העבודה שלך",
         "heading": "חבר כלי עבודה ל-{agentName}",
         "bodyNamed": "אחרי ש-{tool} מחובר, <strong>{agentName}</strong> עובד בו בשבילך: ממיין, עונה ועוקב, גם כשהמחשב שלך כבוי.",
         "body": "חבר את LinkedIn או WhatsApp, ו-<strong>{agentName}</strong> יכול לאתר לקוחות בשבילך או לענות להודעות שלך, גם כשהמחשב שלך כבוי.",
         "button": "חבר כלי",
         "video": "<video>ראה איך בונים עמית לפנייה ללקוחות</video>.",
-        "dayOnUs": "חיבור כלי עבודה מוסיף יום חינם לתקופת הניסיון."
+        "dayOnUs": "חיבור כלי מוסיף עוד יום אחד לניסיון החינם שלך."
     },
     "moreTime": {
         "preview": "{count} ימי ניסיון נוספים, בלחיצה אחת",
@@ -422,16 +423,16 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "העמיתים שלך במרחק צעד אחד",
-            "headingNamed": "{firstName}, סביבת העבודה שלך מחכה",
-            "heading": "סביבת העבודה שלך מחכה",
+            "headingNamed": "ניסיון של {days} ימים ב-{brand} מחכה לך",
+            "heading": "ניסיון של {days} ימים ב-{brand} מחכה לך",
             "body": "התשובות שלך שמורות וסביבת העבודה שלך מוכנה: התחל את ניסיון {days} הימים שלך וה-Chief of Staff שלך בונה איתך את העמיתים הראשונים שלך.",
-            "button": "התחל את הניסיון שלי",
+            "button": "להתחיל את ניסיון החינם",
             "footnote": "נשלח לך מייל יום לפני החיוב הראשון, ואפשר לבטל בלחיצה אחת מ-Billing."
         },
         "cardless": {
             "preview": "{days} ימים לנסות, בלי כרטיס",
-            "headingNamed": "{firstName}, נסה בלי כרטיס",
-            "heading": "נסה בלי כרטיס",
+            "headingNamed": "נסה את {brand} למשך {days} ימים, בלי כרטיס",
+            "heading": "נסה את {brand} למשך {days} ימים, בלי כרטיס",
             "body": "התחל עכשיו את ניסיון {days} הימים שלך, בלי כרטיס: ה-Chief of Staff שלך בונה איתך את העמיתים הראשונים שלך, ושום דבר לא מחויב.",
             "button": "התחל את הניסיון שלי בלי כרטיס",
             "footnote": "הקישור תקף ל-7 ימים, רק לסביבת העבודה שלך. בסוף הניסיון, הוסף כרטיס כדי שהעמיתים שלך ימשיכו לעבוד."
@@ -491,7 +492,7 @@
         "runs": "ב-30 הימים האחרונים העמיתים שלך סיימו <strong>{count, plural, one {הרצה אחת} two {שתי הרצות} other {# הרצות}}</strong>, בזמן שאתה היית עסוק בשאר.",
         "idea": "רעיון לעמית הבא: <strong>{title}</strong>. {line}.",
         "button": {
-            "idea": "להגדרה",
+            "idea": "להגדיר באפליקציה",
             "open": "פתיחת {brand}"
         }
     },
@@ -500,7 +501,7 @@
             "preview": "התווית הלבנה: סביבת עבודה לכל לקוח, תחת המותג שלך",
             "heading": "העמיתים שלך, ללקוחות שלך, תחת המותג שלך",
             "headingNamed": "{firstName}, העמיתים שלך ללקוחות שלך, תחת המותג שלך",
-            "body": "עם התווית הלבנה, לכל אחד מהלקוחות שלך יש סביבת עבודה משלו עם העמיתים שלו, תחת השם והלוגו שלך. היא מתחילה מ-5 סביבות עבודה של לקוחות, בלי תקופת ניסיון.",
+            "body": "עם התווית הלבנה, לכל אחד מהלקוחות שלך יש סביבת עבודה משלו עם העמיתים שלו, תחת השם והלוגו שלך. היא מתחילה מ-5 סביבות עבודה של לקוחות, עם ניסיון חינם.",
             "video": "<video>צפה: סוכני AI בתווית לבנה תחת המותג שלך</video>"
         },
         "followup": {
@@ -514,10 +515,10 @@
             "preview": "אם בנית עמיתים ללקוחות",
             "heading": "לפני שאתה הולך: {brand} תחת המותג שלך",
             "headingNamed": "{firstName}, לפני שאתה הולך: {brand} תחת המותג שלך",
-            "body": "אם בנית עמיתים ללקוחות, התווית הלבנה נותנת לכל אחד מהם סביבת עבודה משלו, תחת השם והלוגו שלך. היא מתחילה מ-5 סביבות עבודה של לקוחות, בלי תקופת ניסיון.",
+            "body": "אם מכרת AI ללקוחות, התווית הלבנה נותנת לכל אחד מהם סביבת עבודה משלו, תחת השם והלוגו שלך. היא מתחילה מ-5 סביבות עבודה של לקוחות, עם ניסיון חינם.",
             "video": "<video>צפה: סוכני AI בתווית לבנה תחת המותג שלך</video>"
         },
-        "button": "לצפייה בתווית הלבנה",
+        "button": "לצפייה ב-{brand} White Label",
         "footnote": "רוצה לדבר על זה קודם? <call>קבע שיחה</call>, זה לא חובה."
     },
     "trustpilotInvite": {
@@ -526,6 +527,6 @@
         "headingNamed": "{firstName}, איך {brand} עובד בשבילך?",
         "body": "לא משנה מה דעתך, ביקורת ב-Trustpilot אומרת לצוותים הבאים למה לצפות, ואומרת לנו מה לתקן. זה לוקח שתי דקות.",
         "button": "כתיבת ביקורת",
-        "footnote": "אנחנו שואלים כל לקוח פעם אחת, באותה נקודה של התוכנית שלו, וקוראים כל ביקורת."
+        "footnote": "זה לוקח שתי דקות, ואנחנו קוראים כל ביקורת."
     }
 }

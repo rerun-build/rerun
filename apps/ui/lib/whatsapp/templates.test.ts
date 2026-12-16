@@ -4,6 +4,9 @@ import {
     accessEndsRecapMessage,
     paymentFailedMessage,
     teamLabel,
+    trialConnectAiMessage,
+    trialConnectChannelsMessage,
+    trialInviteTeamMessage,
     trialAnythingBlockingMessage,
     trialFirstJobDoneMessage,
     trialIdeaForYouMessage,
@@ -52,6 +55,9 @@ describe('WhatsApp template builders', () => {
         [trialAnythingBlockingMessage({ imageUrl: IMAGE, firstName: 'L', lastDay: 'd', path: 'w' }), 'rerun_trial_anything_blocking', 'marketing', ['first_name', 'last_day'], true],
         [trialNeedsYourOkMessage({ imageUrl: IMAGE, firstName: 'L', action: 'a', path: 'w' }), 'rerun_trial_needs_your_ok', 'marketing', ['first_name', 'action'], true],
         [trialWeekRecapMessage({ imageUrl: IMAGE, firstName: 'L', taskCount: 9, path: 'w' }), 'rerun_trial_week_recap', 'marketing', ['first_name', 'task_count'], true],
+        [trialConnectAiMessage({ imageUrl: IMAGE, path: 'w' }), 'rerun_trial_connect_ai', 'marketing', undefined, true],
+        [trialConnectChannelsMessage({ imageUrl: IMAGE, tool: 'Slack', action: 'a', path: 'w' }), 'rerun_trial_connect_channels', 'marketing', ['tool', 'action'], true],
+        [trialInviteTeamMessage({ imageUrl: IMAGE, path: 'w' }), 'rerun_trial_invite_team', 'marketing', undefined, true],
     ])('declares what %o needs', (message, slug, category, names, hasImage) => {
         expect(message.slug).toBe(slug)
         expect(message.category).toBe(category)

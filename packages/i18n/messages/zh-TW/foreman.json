@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "驗證您的手機號碼",
-                "description": "試用期間，在 WhatsApp 上接收您的同事的工作成果和核准請求。",
-                "descriptionUnblock": "您的同事一完成工作或需要您核准，就會透過 WhatsApp 通知您。"
+                "description": "我們會透過 WhatsApp 傳送一些小技巧，幫您充分運用試用，並附上行動應用程式的連結。",
+                "descriptionUnblock": "當您的同事缺少開始所需的東西時，例如您的 AI 或要連結的工具，會透過 WhatsApp 聯絡您。"
             },
             "ai_provider": {
                 "title": "接上您的 AI 訂閱方案",

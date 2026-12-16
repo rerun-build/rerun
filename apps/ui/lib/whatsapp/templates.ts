@@ -94,8 +94,8 @@ const FALLBACK_WORDS: Record<WhatsAppLanguage, FallbackWords> = {
         others: count => `${count} ${count === 1 ? 'other' : 'others'}`,
         yourBusiness: 'your business',
         neverChatted: 'you signed up',
-        aWorkTool: 'your LinkedIn or your WhatsApp',
-        aWorkAction: 'reply to your messages and follow up with your contacts',
+        aWorkTool: 'LinkedIn and WhatsApp',
+        aWorkAction: 'prospect and answer your messages',
     },
     fr: {
         greeting: 'Salut',
@@ -104,8 +104,8 @@ const FALLBACK_WORDS: Record<WhatsAppLanguage, FallbackWords> = {
         others: count => `${count} ${count === 1 ? 'autre' : 'autres'}`,
         yourBusiness: 'ton entreprise',
         neverChatted: 'ton inscription',
-        aWorkTool: 'ton LinkedIn ou ton WhatsApp',
-        aWorkAction: 'répondre à tes messages et relancer tes contacts',
+        aWorkTool: 'LinkedIn et WhatsApp',
+        aWorkAction: 'prospecter et répondre à tes messages',
     },
     'pt-BR': {
         greeting: 'Oi',
@@ -114,8 +114,8 @@ const FALLBACK_WORDS: Record<WhatsAppLanguage, FallbackWords> = {
         others: count => `${count} ${count === 1 ? 'outro' : 'outros'}`,
         yourBusiness: 'sua empresa',
         neverChatted: 'seu cadastro',
-        aWorkTool: 'seu LinkedIn ou seu WhatsApp',
-        aWorkAction: 'responder às suas mensagens e acompanhar seus contatos',
+        aWorkTool: 'LinkedIn e WhatsApp',
+        aWorkAction: 'prospectar e responder às suas mensagens',
     },
 }
 
@@ -172,16 +172,24 @@ export function trialNeedsYourOkMessage(input: CoworkerVoice & { action: string 
     return voiced('trial_needs_your_ok', input, { action: input.action })
 }
 
-export function trialConnectAiMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
-    return voiced('trial_connect_ai', input, { coworker: input.coworker })
+// The three nudges of the first trial days speak for the product, not as a coworker: no name to
+// open on, only the tool and what it would do in the second one.
+type TrialNudge = { imageUrl: string; path: string; language?: WhatsAppLanguage }
+
+function nudge(key: WhatsAppTemplateKey, input: TrialNudge, body?: Record<string, string>): WhatsAppMessage {
+    return build(key, { language: templateLanguage(key, input.language ?? 'en'), imageUrl: input.imageUrl, body, path: input.path })
 }
 
-export function trialConnectChannelsMessage(input: CoworkerVoice & { coworker: string; tool: string; action: string }): WhatsAppMessage {
-    return voiced('trial_connect_channels', input, { coworker: input.coworker, tool: input.tool, action: input.action })
+export function trialConnectAiMessage(input: TrialNudge): WhatsAppMessage {
+    return nudge('trial_connect_ai', input)
 }
 
-export function trialInviteTeamMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
-    return voiced('trial_invite_team', input, { coworker: input.coworker })
+export function trialConnectChannelsMessage(input: TrialNudge & { tool: string; action: string }): WhatsAppMessage {
+    return nudge('trial_connect_channels', input, { tool: input.tool, action: input.action })
+}
+
+export function trialInviteTeamMessage(input: TrialNudge): WhatsAppMessage {
+    return nudge('trial_invite_team', input)
 }
 
 // `path` is the signed link that adds the days: one tap, no sign-in.

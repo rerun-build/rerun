@@ -76,8 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Verificați numărul de telefon",
-                "description": "Primiți pe WhatsApp rezultatele coworkerilor și cererile lor de aprobare pe durata perioadei de probă.",
-                "descriptionUnblock": "Coworkerul dumneavoastră vă anunță pe WhatsApp imediat ce termină sau are nevoie de acordul dumneavoastră."
+                "description": "Vă trimitem pe WhatsApp câteva sfaturi ca să folosiți la maximum proba, plus linkul către aplicația mobilă.",
+                "descriptionUnblock": "Coworkerul dumneavoastră vă scrie pe WhatsApp când îi lipsește ceva ca să înceapă, precum AI-ul dumneavoastră sau un instrument de conectat."
             },
             "ai_provider": {
                 "title": "Conectați abonamentul AI",
