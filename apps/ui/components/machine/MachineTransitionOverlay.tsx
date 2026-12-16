@@ -24,8 +24,9 @@ const RESTORE_STEPS: readonly Exclude<RestoreStage, 'waiting' | 'failed'>[] = ['
 
 const STAGE_POLL_MS = 4000
 
+// A long month: the sentences end on the date, and a short one ends on its own period in fr, de, nl, pt ("15 janv..").
 export function formatKeptUntil(date: Date, locale: string): string {
-    return formatDate(date, locale, { month: 'short', day: 'numeric' })
+    return formatDate(date, locale, { month: 'long', day: 'numeric' })
 }
 
 // The card in the middle of the board while the workspace's machine is away: the one place that says

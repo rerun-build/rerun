@@ -9,8 +9,9 @@ export type CancelOutcome = 'cancelled' | 'claimed' | 'reminded'
 
 export const COMEBACK_OPTIONS: readonly CancelComeback[] = ['coming_back', 'maybe', 'not_coming_back']
 
-export function shortDate(iso: string, locale: string): string {
-    return formatDate(iso, locale, { month: 'short', day: 'numeric' })
+// A long month: the sentences end on the date, and a short one ends on its own period in fr, de, nl, pt ("18 déc..").
+export function dayMonth(iso: string, locale: string): string {
+    return formatDate(iso, locale, { month: 'long', day: 'numeric' })
 }
 
 export function daysBetween(fromIso: string, toIso: string): number {

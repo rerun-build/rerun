@@ -31,7 +31,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
 import { CancelNote, DaysLeftCard, SunkCard, type IconType, type SunkStat } from './CancelFlowCards'
 import { CancelTimeline, type CancelMilestone } from './CancelTimeline'
-import { CANCEL_STEPS, COMEBACK_OPTIONS, daysBetween, shortDate, type CancelOutcome, type CancelStep } from './cancel-flow-copy'
+import { CANCEL_STEPS, COMEBACK_OPTIONS, daysBetween, dayMonth, type CancelOutcome, type CancelStep } from './cancel-flow-copy'
 
 type BillingT = ReturnType<typeof useTranslations<'billing'>>
 
@@ -106,9 +106,9 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
     const reasonMissing = !comment.trim() ? t('cancel.reason.missingComment') : !comeback ? t('cancel.reason.missingComeback') : undefined
 
     const trial = state.phase === 'trial'
-    const endsOn = shortDate(state.endsAt, locale)
-    const keptUntil = shortDate(state.keptUntil, locale)
-    const reminderOn = state.reminderAt ? shortDate(state.reminderAt, locale) : null
+    const endsOn = dayMonth(state.endsAt, locale)
+    const keptUntil = dayMonth(state.keptUntil, locale)
+    const reminderOn = state.reminderAt ? dayMonth(state.reminderAt, locale) : null
     const offer = state.offer
     const offerCopy = offer ? offerCopyOf(t, offer, endsOn, locale, pausedFor) : null
     // A paying customer is offered the same thing whatever the reason; a trial is answered by it.
@@ -372,7 +372,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
                             <div className="flex flex-col gap-2">
                                 {offer.options.map((option, index) => (
                                     <Button key={option.months} size="lg" variant={index === 0 ? 'default' : 'outline'} highlight={index === 0} className="w-full" disabled={busy} onClick={() => void claim(option.months)}>
-                                        {t('cancel.offer.pause.claim', { count: option.months, date: shortDate(option.endsAt, locale) })}
+                                        {t('cancel.offer.pause.claim', { count: option.months, date: dayMonth(option.endsAt, locale) })}
                                     </Button>
                                 ))}
                             </div>
@@ -421,7 +421,7 @@ type OfferCopy = { headline: string; terms: string; claimLabel: string; claimedT
 // `pausedFor` is the pause taken, once it is: the dates of the outcome are the ones of that pause.
 function offerCopyOf(t: BillingT, offer: NonNullable<CancelFlowState['offer']>, endsOn: string, locale: string, pausedFor: PauseMonths | null): OfferCopy {
     if (offer.kind === 'trial_days') {
-        const newEnd = shortDate(offer.endsAt, locale)
+        const newEnd = dayMonth(offer.endsAt, locale)
         return {
             headline: t('cancel.offer.trialDays.headline', { count: offer.days }),
             terms: t('cancel.offer.trialDays.terms', { date: newEnd, endsOn }),
@@ -431,9 +431,9 @@ function offerCopyOf(t: BillingT, offer: NonNullable<CancelFlowState['offer']>, 
         }
     }
 
-    const startsOn = shortDate(offer.startsAt, locale)
+    const startsOn = dayMonth(offer.startsAt, locale)
     const taken = offer.options.find(option => option.months === pausedFor) ?? offer.options[0]
-    const backOn = shortDate(taken.endsAt, locale)
+    const backOn = dayMonth(taken.endsAt, locale)
     return {
         headline: t('cancel.offer.pause.headline'),
         terms: t('cancel.offer.pause.terms', { startsOn }),

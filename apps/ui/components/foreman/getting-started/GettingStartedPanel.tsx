@@ -108,7 +108,7 @@ function StepRow({ step, done, highlighted, reward, onStep, onSkip }: { step: Ge
                 <span className="pt-px">{done ? <GlassStatus size="md" /> : <IconBadge tone="neutral" glow={false} />}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className={cn('text-sm transition-colors duration-300', skippable ? 'break-words' : 'truncate', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{title}</span>
+                        <span className={cn('min-w-0 text-sm break-words transition-colors duration-300', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{title}</span>
                         <DayBadge reward={reward} done={done} />
                     </span>
                     {!done && <span className="text-xs text-muted-foreground">{description}</span>}

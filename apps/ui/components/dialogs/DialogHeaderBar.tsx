@@ -19,12 +19,12 @@ const ROLL = {
 }
 const ROLL_TRANSITION = { duration: 0.32, ease: [0.22, 1, 0.36, 1] } as const
 
-// The old page rolls out while the new one rolls in, in the same box: the box never changes size.
+// The old page rolls out while the new one rolls in, in the same box.
 function Roll({ rollKey, direction, delay = 0, className, children }: { rollKey: string; direction: number; delay?: number; className?: string; children: ReactNode }) {
     return (
         <span className={cn('relative block overflow-hidden', className)}>
             <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-                <motion.span key={rollKey} custom={direction} variants={ROLL} initial="enter" animate="center" exit="exit" transition={{ ...ROLL_TRANSITION, delay }} className="block truncate">
+                <motion.span key={rollKey} custom={direction} variants={ROLL} initial="enter" animate="center" exit="exit" transition={{ ...ROLL_TRANSITION, delay }} className="block break-words">
                     {children}
                 </motion.span>
             </AnimatePresence>
@@ -45,8 +45,8 @@ function Roll({ rollKey, direction, delay = 0, className, children }: { rollKey:
 //
 // A dialog with sub-pages navigates from this header: it passes `page` (the page's key and depth,
 // 0 on the first page), and on a sub-page `onBack` with the page's icon, title and description. The
-// body carries no header of its own. The band then keeps one height on every page: title and
-// description hold one line each, and they roll up or down with the direction of travel.
+// body carries no header of its own. Title and description wrap rather than
+// cut a sentence short, and they roll up or down with the direction of travel.
 export function DialogHeaderBar({
     icon,
     title,
