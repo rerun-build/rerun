@@ -198,8 +198,10 @@ const holdersOf = (ctx: Pick<VaultContext, 'byEngineId'>, item: VaultItemSummary
     item.sharedWithAll ? 'All coworkers' : item.agentIds.map(id => ctx.byEngineId.get(id)?.name ?? id).join(', ') || 'No coworker'
 
 // `by`: who added it when the context's actor names only the workspace (a coworker's own install).
-export function recordVaultAdded(ctx: VaultContext, item: VaultItemSummary, by: AuditAuthor = auditByOf(ctx.actor)) {
-    markWorkToolConnected(ctx.actor.workspaceId)
+// `workTool`: whether it is a tool connected for the getting-started list: an entry still waiting for
+// its form or its sign-in is not, nor an app installed on its own with nothing typed.
+export function recordVaultAdded(ctx: VaultContext, item: VaultItemSummary, by: AuditAuthor = auditByOf(ctx.actor), workTool = item.status === 'active') {
+    if (workTool) markWorkToolConnected(ctx.actor.workspaceId)
     try {
         void recordAudit(ctx.actor.workspaceId, by, { action: 'vaultAppAdded', target: vaultAuditTarget(item), after: holdersOf(ctx, item), box: null })
     } catch (err) {

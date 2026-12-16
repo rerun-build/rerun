@@ -5,11 +5,15 @@ import type { GettingStartedItem } from '@/lib/onboarding/getting-started'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { resolveWorkspaceOwner } from './workspace-owner.service'
 import { extendTrial } from '@rerun/cloud/billing.server'
-import { grantGettingStartedRewards, markGettingStarted, markWorkToolConnected, reportGettingStartedSteps, skipGettingStartedStep } from './getting-started.service'
+import { catchUpEngineSteps, grantGettingStartedRewards, markGettingStarted, markWorkToolConnected, reportGettingStartedSteps, skipGettingStartedStep } from './getting-started.service'
+import { findWorkspaceEngine } from './workspace-engine.service'
+import { supportsVault } from '@/lib/engine/client'
+import { listVaultItems } from '@/lib/engine/vault-client'
 import { withServiceRole } from '@/test/service-role'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
-vi.mock('@/lib/engine/client', () => ({ listConnections: vi.fn(), listSchedules: vi.fn() }))
+vi.mock('@/lib/engine/client', () => ({ listConnections: vi.fn(), listSchedules: vi.fn(), supportsVault: vi.fn() }))
+vi.mock('@/lib/engine/vault-client', () => ({ listVaultItems: vi.fn() }))
 vi.mock('./workspace-engine.service', () => ({ authenticateEngineToken: vi.fn(), findWorkspaceEngine: vi.fn() }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('@rerun/cloud/billing.server', () => ({ extendTrial: vi.fn(), subscriptionHasCard: vi.fn() }))
@@ -187,5 +191,29 @@ describe('markWorkToolConnected', () => {
         withServiceRole(db)
         markWorkToolConnected(WORKSPACE_ID)
         await vi.waitFor(() => expect(db.writes('workspace_getting_started').filter(write => write.method === 'upsert')).toEqual([expect.objectContaining({ payload: [{ workspace_id: WORKSPACE_ID, item: 'work_tool' }] })]))
+    })
+})
+
+describe('catchUpEngineSteps', () => {
+    const DONE_ELSEWHERE = new Set<GettingStartedItem>(['ai_provider', 'schedule'])
+
+    beforeEach(() => {
+        vi.mocked(findWorkspaceEngine).mockResolvedValue({ conn: { host: 'box' } } as never)
+        vi.mocked(supportsVault).mockResolvedValue(true)
+    })
+
+    it('counts an app of the Vault connected before the step existed', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([{ status: 'active' }] as never)
+        expect(await catchUpEngineSteps(db.client, WORKSPACE_ID, DONE_ELSEWHERE)).toEqual(['work_tool'])
+    })
+
+    it('does not count an entry still waiting for its form or its sign-in', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([{ status: 'needs_auth' }, { status: 'needs_config' }] as never)
+        expect(await catchUpEngineSteps(db.client, WORKSPACE_ID, DONE_ELSEWHERE)).toEqual([])
+    })
+
+    it('reads nothing once the step is done', async () => {
+        expect(await catchUpEngineSteps(db.client, WORKSPACE_ID, new Set<GettingStartedItem>([...DONE_ELSEWHERE, 'work_tool']))).toEqual([])
+        expect(findWorkspaceEngine).not.toHaveBeenCalled()
     })
 })

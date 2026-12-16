@@ -6,7 +6,8 @@ import { RERUN_CONNECTION_ID } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { isSubscriptionEntitled } from '@rerun/cloud/billing'
 import { extendTrial, subscriptionHasCard } from '@rerun/cloud/billing.server'
-import { listConnections, listSchedules } from '@/lib/engine/client'
+import { listConnections, listSchedules, supportsVault } from '@/lib/engine/client'
+import { listVaultItems } from '@/lib/engine/vault-client'
 import { GETTING_STARTED_EVENT_STEP, type EngineConnection, type EngineCreatedEvent } from '@/lib/engine/types'
 import { DAYS_PER_STEP, GETTING_STARTED_ITEMS, REWARDED_STEPS, rewardItemOf, rewardsOf, type GettingStartedItem, type GettingStartedRewards, type GettingStartedStepId, type RewardedStepId } from '@/lib/onboarding/getting-started'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
@@ -131,23 +132,35 @@ async function hasSchedule(supabase: ServiceRoleClient, conn: EngineConnection, 
     return lists.some(list => list.length > 0)
 }
 
+async function hasConnectedVaultApp(conn: EngineConnection): Promise<boolean> {
+    if (!(await supportsVault(conn))) return false
+    const items = await listVaultItems(conn, undefined, { signal: AbortSignal.timeout(ENGINE_CHECK_TIMEOUT_MS) })
+    return items.some(item => item.status === 'active')
+}
+
 /**
  * What lives on the machine and happened before it could tell the hub: a box that has not taken
- * the update yet, or a provider plugged in before the checklist existed. Anything that fails reads
- * as not done; the next board load asks again.
+ * the update yet, or a provider plugged in (an app of the Vault connected) before the checklist
+ * counted it. Anything that fails reads as not done; the next board load asks again.
  */
 export async function catchUpEngineSteps(supabase: ServiceRoleClient, workspaceId: number, items: ReadonlySet<GettingStartedItem>): Promise<GettingStartedItem[]> {
     const wantsProvider = !items.has('ai_provider')
     const wantsSchedule = !items.has('schedule')
-    if (!wantsProvider && !wantsSchedule) return []
+    const wantsWorkTool = !items.has('work_tool')
+    if (!wantsProvider && !wantsSchedule && !wantsWorkTool) return []
 
     const engine = await findWorkspaceEngine(workspaceId)
     if (!engine) return []
 
-    const [provider, schedule] = await Promise.all([wantsProvider ? hasOwnProvider(engine.conn).catch(() => false) : false, wantsSchedule ? hasSchedule(supabase, engine.conn, workspaceId).catch(() => false) : false])
+    const [provider, schedule, workTool] = await Promise.all([
+        wantsProvider ? hasOwnProvider(engine.conn).catch(() => false) : false,
+        wantsSchedule ? hasSchedule(supabase, engine.conn, workspaceId).catch(() => false) : false,
+        wantsWorkTool ? hasConnectedVaultApp(engine.conn).catch(() => false) : false,
+    ])
     const found: GettingStartedItem[] = []
     if (provider) found.push('ai_provider')
     if (schedule) found.push('schedule')
+    if (workTool) found.push('work_tool')
     return found
 }
 

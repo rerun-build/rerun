@@ -24,9 +24,9 @@ const keysSchema = z.object({ keys: z.array(z.string()) })
 const itemPath = (id: string) => `/vault/${encodeURIComponent(id)}`
 
 // `agentId` (the box's own id of a coworker) narrows the list to what that coworker draws on.
-export async function listVaultItems(conn: EngineConnection, agentId?: string): Promise<VaultItemSummary[]> {
+export async function listVaultItems(conn: EngineConnection, agentId?: string, init: RequestInit = {}): Promise<VaultItemSummary[]> {
     const query = agentId ? `?agent=${encodeURIComponent(agentId)}` : ''
-    return request(conn, `/vault${query}`, { method: 'GET' }, d => itemListSchema.parse(d).items)
+    return request(conn, `/vault${query}`, { ...init, method: 'GET' }, d => itemListSchema.parse(d).items)
 }
 
 export async function getVaultItem(conn: EngineConnection, id: string): Promise<VaultItemSummary> {
