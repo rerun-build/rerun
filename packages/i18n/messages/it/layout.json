@@ -267,6 +267,7 @@
         "scan": "Inquadra con la fotocamera del telefono",
         "qrLabel": "Codice QR per scaricare l'app mobile",
         "appStore": "App Store",
+        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

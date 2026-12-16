@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "Există o aplicație Android?",
-                    "answer": "Da. Rerun este în App Store pentru iPhone și iPad și în Google Play pentru Android. Ambele deschid același spațiu de lucru ca aplicația web, iar un mesaj trimis dintr-una apare în cealaltă."
+                    "answer": "Da. Rerun este în App Store pentru iPhone și iPad (în UE pe TestFlight) și în Google Play pentru Android. Ambele deschid același spațiu de lucru ca aplicația web, iar un mesaj trimis dintr-una apare în cealaltă."
                 },
                 "2": {
                     "question": "Pot aproba ceva fără să deschid aplicația?",

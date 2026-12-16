@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "Gibt es eine Android-App?",
-                    "answer": "Ja. Rerun ist im App Store für iPhone und iPad und bei Google Play für Android. Beide öffnen denselben Workspace wie die Web-App, und eine Nachricht von einem Gerät erscheint auf dem anderen."
+                    "answer": "Ja. Rerun ist im App Store für iPhone und iPad (in der EU bei TestFlight) und bei Google Play für Android. Beide öffnen denselben Workspace wie die Web-App, und eine Nachricht von einem Gerät erscheint auf dem anderen."
                 },
                 "2": {
                     "question": "Kann ich etwas freigeben, ohne die App zu öffnen?",

@@ -492,7 +492,7 @@
             },
             "phone": {
                 "question": "スマートフォンからRerunを使えますか？",
-                "answer": "はい。RerunにはApp StoreとGoogle Playで配信している専用アプリがあります。ボード、会話、承認を、小さな画面向けに設計しています。"
+                "answer": "はい。RerunにはApp Store（EUではTestFlight）とGoogle Playで配信している専用アプリがあります。ボード、会話、承認を、小さな画面向けに設計しています。"
             },
             "billing": {
                 "question": "料金の仕組みは？人数ごとに支払いますか？",

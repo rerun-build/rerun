@@ -267,6 +267,7 @@
         "scan": "Scanați cu camera telefonului",
         "qrLabel": "Cod QR pentru descărcarea aplicației mobile",
         "appStore": "App Store",
+        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

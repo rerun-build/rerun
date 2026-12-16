@@ -267,6 +267,7 @@
         "scan": "用手机相机扫描",
         "qrLabel": "下载移动应用的二维码",
         "appStore": "App Store",
+        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

@@ -492,7 +492,7 @@
             },
             "phone": {
                 "question": "Posso usare Rerun dal telefono?",
-                "answer": "Sì. Rerun ha una sua app su App Store e Google Play: la board, le conversazioni e le approvazioni, pensate per uno schermo piccolo."
+                "answer": "Sì. Rerun ha una sua app su App Store (TestFlight nell'UE) e Google Play: la board, le conversazioni e le approvazioni, pensate per uno schermo piccolo."
             },
             "billing": {
                 "question": "Come funziona la fatturazione? Si paga per persona?",

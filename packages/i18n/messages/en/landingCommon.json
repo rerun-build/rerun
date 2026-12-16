@@ -521,6 +521,7 @@
     "app": {
         "download": "Download app",
         "appStore": "Download on the App Store",
+        "testFlight": "Get it on TestFlight",
         "playStore": "Get it on Google Play",
         "menu": "macOS, Windows and Linux",
         "desktop": "Desktop app",

@@ -267,6 +267,7 @@
         "scan": "Відскануйте камерою телефона",
         "qrLabel": "QR-код для завантаження мобільного застосунку",
         "appStore": "App Store",
+        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

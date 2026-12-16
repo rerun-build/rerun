@@ -267,6 +267,7 @@
         "scan": "امسحه بكاميرا هاتفك",
         "qrLabel": "رمز QR لتنزيل تطبيق الجوال",
         "appStore": "App Store",
+        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

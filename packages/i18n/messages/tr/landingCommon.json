@@ -496,6 +496,7 @@
     "app": {
         "download": "Uygulamayı indir",
         "appStore": "App Store'dan indirin",
+        "testFlight": "TestFlight'tan indirin",
         "playStore": "Google Play'den alın",
         "menu": "macOS, Windows ve Linux",
         "desktop": "Masaüstü uygulaması",

@@ -492,7 +492,7 @@
             },
             "phone": {
                 "question": "Pot folosi Rerun de pe telefon?",
-                "answer": "Da. Rerun are propria aplicație în App Store și Google Play: panoul, conversațiile și aprobările, gândite pentru un ecran mic."
+                "answer": "Da. Rerun are propria aplicație în App Store (în UE pe TestFlight) și Google Play: panoul, conversațiile și aprobările, gândite pentru un ecran mic."
             },
             "billing": {
                 "question": "Cum funcționează facturarea? Plătesc per persoană?",

@@ -496,6 +496,7 @@
     "app": {
         "download": "App laden",
         "appStore": "Laden im App Store",
+        "testFlight": "Bei TestFlight laden",
         "playStore": "Jetzt bei Google Play",
         "menu": "macOS, Windows und Linux",
         "desktop": "Desktop-App",

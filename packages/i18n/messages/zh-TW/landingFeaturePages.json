@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "有 Android App 嗎？",
-                    "answer": "有。Rerun 已在 App Store 上架 iPhone 和 iPad 版，在 Google Play 上架 Android 版。兩者開啟的都是與網頁版相同的工作區，從其中一處傳送的訊息會出現在另一處。"
+                    "answer": "有。Rerun 已在 App Store 上架 iPhone 和 iPad 版（歐盟地區透過 TestFlight），在 Google Play 上架 Android 版。兩者開啟的都是與網頁版相同的工作區，從其中一處傳送的訊息會出現在另一處。"
                 },
                 "2": {
                     "question": "不開啟 App 也能核准嗎？",

@@ -492,7 +492,7 @@
             },
             "phone": {
                 "question": "Tôi có dùng Rerun từ điện thoại được không?",
-                "answer": "Có. Rerun có ứng dụng riêng trên App Store và Google Play: bảng, các cuộc trò chuyện và các phê duyệt, được thiết kế cho màn hình nhỏ."
+                "answer": "Có. Rerun có ứng dụng riêng trên App Store (TestFlight tại EU) và Google Play: bảng, các cuộc trò chuyện và các phê duyệt, được thiết kế cho màn hình nhỏ."
             },
             "billing": {
                 "question": "Thanh toán hoạt động thế nào? Tôi có trả theo từng người không?",

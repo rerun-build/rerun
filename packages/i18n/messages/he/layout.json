@@ -267,6 +267,7 @@
         "scan": "לסרוק במצלמה של הטלפון",
         "qrLabel": "קוד QR להורדת האפליקציה לנייד",
         "appStore": "App Store",
+        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

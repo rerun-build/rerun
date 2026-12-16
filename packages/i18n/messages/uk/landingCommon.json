@@ -496,6 +496,7 @@
     "app": {
         "download": "Завантажити застосунок",
         "appStore": "Завантажте в App Store",
+        "testFlight": "Завантажте в TestFlight",
         "playStore": "Завантажте з Google Play",
         "menu": "macOS, Windows і Linux",
         "desktop": "Десктопний застосунок",

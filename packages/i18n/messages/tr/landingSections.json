@@ -492,7 +492,7 @@
             },
             "phone": {
                 "question": "Rerun'ı telefonumdan kullanabilir miyim?",
-                "answer": "Evet. Rerun'ın App Store ve Google Play'de kendi uygulaması var: pano, konuşmalar ve onaylar, küçük ekran için tasarlandı."
+                "answer": "Evet. Rerun'ın App Store (AB'de TestFlight) ve Google Play'de kendi uygulaması var: pano, konuşmalar ve onaylar, küçük ekran için tasarlandı."
             },
             "billing": {
                 "question": "Faturalandırma nasıl işliyor? Kişi başına mı ödüyorum?",
