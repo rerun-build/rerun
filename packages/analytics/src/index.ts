@@ -111,6 +111,9 @@ export type AiConnectionProps = { provider: string; method: AiConnectionMethod; 
 // `workspaces`: how many client workspaces the end of the trial bills.
 export type WhiteLabelTrialProps = { organization_id: string; subscription_id: string; workspaces: number }
 
+// Where the white label page's button sits: its hero, the price card, the steps, the top bar.
+export type WhiteLabelCtaPlacement = 'hero' | 'pricing' | 'steps' | 'nav'
+
 export interface AnalyticsEventMap {
     account_created: { method: SignupMethod } & Attribution
     // The card form opening. The lifecycle events below come from the webhook, so this is the only
@@ -137,6 +140,14 @@ export interface AnalyticsEventMap {
     white_label_trial_converted: WhiteLabelTrialProps
     white_label_trial_canceled: WhiteLabelTrialProps
     white_label_trial_failed: WhiteLabelTrialProps
+    // The way to it, from the landing to Stripe (RER-1272). `workspaces` on the click is the count picked
+    // on the price card, absent elsewhere. `created` on the form is an account born on the way to it.
+    white_label_cta_clicked: { placement: WhiteLabelCtaPlacement; workspaces?: number; locale: string }
+    white_label_start_viewed: { account: 'signed_in' | 'created' }
+    white_label_start_submitted: { workspaces: number; trial: boolean }
+    // A Checkout of the white label that expired unpaid. `organization_id` is an ended organization
+    // renewing; without it, an agency that never opened one.
+    white_label_checkout_abandoned: { checkout_session_id: string; workspaces: number; organization_id?: string }
     // A subscription that opens directly on `active`, without a trial. The trial path emits
     // `trial_started` then `trial_converted` instead.
     subscription_started: SubscriptionLifecycleProps

@@ -18,8 +18,11 @@ vi.mock('@rerun/cloud/testimonials', () => ({
 const actions = vi.hoisted(() => ({ checkOrganizationSlugAction: vi.fn(), startOrganizationAction: vi.fn(), readOrganizationCheckoutAction: vi.fn() }))
 vi.mock('@/ee/actions/organization-billing.actions', () => actions)
 
+const analytics = vi.hoisted(() => ({ identifyPerson: vi.fn(), track: vi.fn(), getCookie: vi.fn() }))
+vi.mock('@rerun/analytics/client', () => analytics)
+
 const { StartView } = await import('./StartView')
-const { StartDoneScreen, StartDoneView } = await import('./StartScreens')
+const { StartDoneScreen, StartDoneView, StartScreen } = await import('./StartScreens')
 
 mountsConsoleView()
 const input = (id: string) => document.getElementById(id) as HTMLInputElement
@@ -138,6 +141,29 @@ describe('the white label sign-up', () => {
         await act(async () => (document.querySelector('[role="checkbox"]') as HTMLButtonElement).click())
         await act(async () => (document.getElementById('white-label-start') as HTMLFormElement).requestSubmit())
         expect(text()).toContain('This address is already taken.')
+    })
+
+    it('names the person and tells the funnel the form was seen, then sent', async () => {
+        vi.useFakeTimers()
+        analytics.getCookie.mockReturnValue('email')
+        actions.checkOrganizationSlugAction.mockResolvedValue({ ok: true, availability: 'available' })
+        actions.startOrganizationAction.mockResolvedValue({ ok: false, error: 'taken', code: 'organizationSlugTaken' })
+        await render(<StartScreen initial={{ name: 'Studio', slug: 'studio', workspaces: 12, trial: true }} canceled={false} rootDomain="rerun.work" email="founder@studio.test" closeHref="/" />)
+        expect(analytics.identifyPerson).toHaveBeenCalledWith('founder@studio.test', expect.objectContaining({ email: 'founder@studio.test' }))
+        expect(analytics.track).toHaveBeenCalledWith('white_label_start_viewed', { account: 'created' })
+        await act(async () => vi.advanceTimersByTimeAsync(400))
+        await act(async () => (document.querySelector('[role="checkbox"]') as HTMLButtonElement).click())
+        await act(async () => (document.getElementById('white-label-start') as HTMLFormElement).requestSubmit())
+        expect(analytics.track).toHaveBeenCalledWith('white_label_start_submitted', { workspaces: 12, trial: true }, { leavingPage: true })
+        expect(actions.startOrganizationAction).toHaveBeenCalled()
+    })
+
+    it('tells an account that was already signed in apart from one born on the way', async () => {
+        vi.clearAllMocks()
+        analytics.getCookie.mockReturnValue(undefined)
+        await render(<StartScreen initial={{ name: '', slug: '', workspaces: 10, trial: true }} canceled={false} rootDomain={null} email={null} closeHref="/" />)
+        expect(analytics.identifyPerson).not.toHaveBeenCalled()
+        expect(analytics.track).toHaveBeenCalledWith('white_label_start_viewed', { account: 'signed_in' })
     })
 
     it('waits for the organization, then says when it takes long', async () => {

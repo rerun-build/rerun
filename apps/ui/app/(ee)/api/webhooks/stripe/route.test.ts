@@ -8,7 +8,7 @@ import {
     markSubscriptionPastDue,
     stampFirstPlanPayment,
 } from '@/ee/services/billing'
-import { reportPlanInvoicePaid, reportSubscriptionCancelRequested } from '@/ee/services/billing-analytics.service'
+import { reportPlanInvoicePaid, reportSubscriptionCancelRequested, reportWhiteLabelCheckoutAbandoned } from '@/ee/services/billing-analytics.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'
 import { recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
@@ -37,7 +37,7 @@ vi.mock('@/ee/services/billing', () => ({
     markSubscriptionPastDue: vi.fn(),
     stampFirstPlanPayment: vi.fn(),
 }))
-vi.mock('@/ee/services/billing-analytics.service', () => ({ reportPlanInvoicePaid: vi.fn(), reportSubscriptionCancelRequested: vi.fn() }))
+vi.mock('@/ee/services/billing-analytics.service', () => ({ reportPlanInvoicePaid: vi.fn(), reportSubscriptionCancelRequested: vi.fn(), reportWhiteLabelCheckoutAbandoned: vi.fn() }))
 vi.mock('@/app/api/_services/getting-started.service', () => ({ markPaymentMethodAdded: vi.fn() }))
 vi.mock('@/ee/services/trial-card.service', () => ({ enforceTrialCardClaim: vi.fn() }))
 vi.mock('@/ee/services/credit-purchase.service', async importOriginal => ({
@@ -223,6 +223,21 @@ describe('checkout.session.completed', () => {
         expect(stripe.subscriptions.retrieve).toHaveBeenCalledWith('sub_plan')
         expect(applySubscriptionToWorkspace).not.toHaveBeenCalled()
         expect(adoptCheckoutPaymentMethodAsDefault).not.toHaveBeenCalled()
+    })
+})
+
+describe('checkout.session.expired', () => {
+    it('reports the white label checkout left unpaid', async () => {
+        const session = { id: 'cs_org', mode: 'subscription', status: 'expired', metadata: { kind: 'organization_subscription', user_id: 'u1', name: 'Acme', slug: 'acme', workspaces: '12', terms_version: '1' } }
+        const res = await deliver('checkout.session.expired', session)
+        expect(res.status).toBe(200)
+        expect(reportWhiteLabelCheckoutAbandoned).toHaveBeenCalledWith(expect.objectContaining({ id: 'cs_org' }))
+    })
+
+    it('ignores any other checkout that expired', async () => {
+        const res = await deliver('checkout.session.expired', { id: 'cs_plan', mode: 'subscription', status: 'expired', metadata: { workspace_id: '7', plan: 'base' } })
+        expect(res.status).toBe(200)
+        expect(reportWhiteLabelCheckoutAbandoned).not.toHaveBeenCalled()
     })
 })
 

@@ -8,7 +8,7 @@ import {
     PLAN_CARD_SETUP_KIND,
     stampFirstPlanPayment,
 } from '@/ee/services/billing'
-import { reportPlanInvoicePaid, reportSubscriptionCancelRequested } from '@/ee/services/billing-analytics.service'
+import { reportPlanInvoicePaid, reportSubscriptionCancelRequested, reportWhiteLabelCheckoutAbandoned } from '@/ee/services/billing-analytics.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'
 import { isCreditCheckoutSession, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
@@ -105,6 +105,11 @@ export async function POST(req: Request) {
                     await applySubscriptionToWorkspace(settled)
                     await adoptCheckoutPaymentMethodAsDefault(session, settled)
                 }
+                break
+            }
+            case 'checkout.session.expired': {
+                const session = event.data.object
+                if (isOrganizationCheckoutSession(session)) await reportWhiteLabelCheckoutAbandoned(session)
                 break
             }
             // Stripe orders neither this event nor the checkout one, so the card check hangs off

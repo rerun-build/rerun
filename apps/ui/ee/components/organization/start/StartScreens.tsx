@@ -1,5 +1,7 @@
 'use client'
 
+import { SIGNUP_INTENT_COOKIE } from '@rerun/analytics'
+import { getCookie, identifyPerson, track } from '@rerun/analytics/client'
 import { Logo } from '@rerun/ui/logo'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
@@ -10,6 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { checkOrganizationSlugAction, readOrganizationCheckoutAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { CONSOLE_HOME, startWithoutTrialPath } from '@/ee/lib/organizations/console-routes'
+import { isAdminEmail } from '@/lib/auth/admin-emails'
 import { ClockIcon, InfoIcon, XIcon } from '@/lib/icons'
 
 import { StartView, type StartValues } from './StartView'
@@ -17,6 +20,14 @@ import { StartView, type StartValues } from './StartView'
 type StartScreenProps = { initial: StartValues; canceled: boolean; rootDomain: string | null; email: string | null; closeHref: string }
 
 export function StartScreen(props: StartScreenProps) {
+    const { email } = props
+    // The page has no session provider: it names the person itself, which merges the visitor of the
+    // landing into the account, under the email the payment is told by too. The intent cookie is
+    // only read, the console still needs it to report the account born.
+    useEffect(() => {
+        if (email) identifyPerson(email, { email, is_internal: isAdminEmail(email) })
+        track('white_label_start_viewed', { account: getCookie(SIGNUP_INTENT_COOKIE) ? 'created' : 'signed_in' })
+    }, [email])
     return (
         <StartView
             {...props}
@@ -25,6 +36,7 @@ export function StartScreen(props: StartScreenProps) {
                 return result.ok ? result.availability : null
             }}
             onStart={async values => {
+                track('white_label_start_submitted', { workspaces: values.workspaces, trial: values.trial }, { leavingPage: true })
                 const result = await startOrganizationAction(values)
                 if (result.ok) window.location.assign(result.url)
                 return result

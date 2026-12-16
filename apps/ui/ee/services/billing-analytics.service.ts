@@ -1,7 +1,7 @@
 import { BASE_PLAN_SLUG, perMonthCents } from '@/ee/lib/billing/plans'
 import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY } from '@/ee/lib/billing/cancel-flow'
 import { isTemplateSubscription, stripeTimestampIso } from '@/ee/lib/billing/marketplace'
-import { seatsOfSubscription } from '@/ee/lib/billing/white-label'
+import { readOrganizationCheckoutMetadata, seatsOfSubscription, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
 import { intervalOfItems, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import { resolveWorkspaceMemberEmail, resolveWorkspaceOwner, type WorkspaceOwner } from '@/app/api/_services/workspace-owner.service'
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
@@ -9,7 +9,7 @@ import type { BillingPeriod, SubscriptionLifecycleProps } from '@rerun/analytics
 import { foremanClientSchema, type ForemanClient } from '@rerun/contracts'
 import type Stripe from 'stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectCount, selectMany } from '@/supabase/supabase-helpers'
+import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { PLAN_LIMIT_REASON } from '@/lib/board/types'
 import { findWorkspaceId } from './billing'
 
@@ -220,7 +220,15 @@ export async function reportPlanInvoicePaid(invoice: Stripe.Invoice): Promise<vo
 
 export type WhiteLabelTrialEvent = 'white_label_trial_started' | 'white_label_trial_converted' | 'white_label_trial_canceled' | 'white_label_trial_failed'
 
-// Told under the account of its first owner, once per subscription and event.
+// The web identifies a person by email: the server events of the white label go under the same one,
+// so the landing, the form and the payment read as one person. An account without one is not told.
+async function accountEmail(userId: string): Promise<string | null> {
+    const { data, error } = await createServiceRoleClient().auth.admin.getUserById(userId)
+    if (error) throw error
+    return data.user?.email ?? null
+}
+
+// Told under the email of its first owner, once per subscription and event.
 export async function reportWhiteLabelTrial(event: WhiteLabelTrialEvent, organizationId: string, subscription: Stripe.Subscription): Promise<void> {
     try {
         const supabase = createServiceRoleClient()
@@ -228,8 +236,43 @@ export async function reportWhiteLabelTrial(event: WhiteLabelTrialEvent, organiz
         if (error) throw new Error(error.message)
         const ownerId = owners?.[0]?.user_id
         if (!ownerId) return
-        await captureServer(ownerId, event, { organization_id: organizationId, subscription_id: subscription.id, workspaces: seatsOfSubscription(subscription) }, { uuid: deterministicUuid(`${event}:${subscription.id}`) })
+        const email = await accountEmail(ownerId)
+        if (!email) return
+        await captureServer(email, event, { organization_id: organizationId, subscription_id: subscription.id, workspaces: seatsOfSubscription(subscription) }, { uuid: deterministicUuid(`${event}:${subscription.id}`) })
     } catch (err) {
         console.error('[billing analytics] white label trial capture failed', event, err)
+    }
+}
+
+// A Checkout left for another one that was paid is no abandon: the organization it would open exists,
+// or the one it renews runs again. A renewal is read first: its account already owns the ended one.
+async function paidSinceExpiry(meta: OrganizationCheckoutMetadata): Promise<boolean> {
+    const supabase = createServiceRoleClient()
+    if (meta.organizationId) {
+        const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['ended_at'] as const, { id: meta.organizationId })
+        if (error) throw new Error(error.message)
+        return !!data && !data.ended_at
+    }
+    const { data, error } = await selectMany(supabase, 'organization_members', ['organization_id'] as const, { user_id: meta.userId, role: 'owner' }, undefined, 1)
+    if (error) throw new Error(error.message)
+    return (data?.length ?? 0) > 0
+}
+
+// A Checkout of the white label that Stripe let expire unpaid, under the email of the account that
+// opened it.
+export async function reportWhiteLabelCheckoutAbandoned(session: Stripe.Checkout.Session): Promise<void> {
+    try {
+        const meta = readOrganizationCheckoutMetadata(session.metadata)
+        if (!meta || (await paidSinceExpiry(meta))) return
+        const email = await accountEmail(meta.userId)
+        if (!email) return
+        await captureServer(
+            email,
+            'white_label_checkout_abandoned',
+            { checkout_session_id: session.id, workspaces: meta.workspaces, ...(meta.organizationId ? { organization_id: meta.organizationId } : {}) },
+            { uuid: deterministicUuid(`white_label_checkout_abandoned:${session.id}`) },
+        )
+    } catch (err) {
+        console.error('[billing analytics] white label checkout abandon capture failed', err)
     }
 }
