@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>Đã dùng {used}/{total, plural, other {# slot}}</b>, {description}",
         "subscriberTrial": "slot đầu tiên miễn phí đến {date}, sau đó {price}",
-        "workspaceTrial": "0 $ trong thời gian dùng thử, sau đó tính cùng gói của bạn",
+        "workspaceTrial": "0 $ trong thời gian dùng thử, sau đó {price} mỗi slot, cộng thêm vào gói Pro của bạn ({planPrice})",
         "paid": "{price} mỗi slot, tính cùng gói của bạn",
         "lifetime": "{price} mỗi slot, tính theo tháng",
         "lifetimeTrial": "miễn phí trong thời gian dùng thử, sau đó {price} mỗi slot",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "0 $ trong thời gian dùng thử",
-            "detail": "Sau đó {price} mỗi tài khoản, tính cùng gói của bạn"
+            "detail": "Sau đó {price} mỗi tài khoản, cộng thêm vào gói Pro của bạn ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "Sau đó {price} mỗi tài khoản, tính theo tháng"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "Sau đó {price} mỗi coworker, tính cùng gói của bạn",
-            "workspaceTrial": "Sau đó {price} mỗi coworker, tính cùng gói của bạn",
+            "workspaceTrial": "Sau đó {price} mỗi coworker, cộng thêm vào gói Pro của bạn ({planPrice})",
             "lifetimeTrial": "Sau đó {price} mỗi coworker, tính theo tháng",
             "buySlot": "{price} mỗi coworker"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "Đăng nhập lại bằng {label}",
         "subscriberTrial": "Miễn phí {days} ngày, sau đó {price}",
-        "workspaceTrial": "0 $ trong thời gian dùng thử, sau đó {price} cùng gói của bạn",
+        "workspaceTrial": "0 $ khi dùng thử, sau đó {price} + gói Pro ({planPrice})",
+        "lifetimeTrial": "0 $ khi dùng thử, sau đó {price}",
         "default": "Tài khoản mà các coworker dùng để làm việc"
     },
     "addSlot": {

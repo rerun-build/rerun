@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { PLAN_PRICES_CENTS, TRIAL_DAYS } from '@rerun/contracts'
+import { PLAN_PRICES_CENTS, TRIAL_DAYS, basePriceCents } from '@rerun/contracts'
 import { assertAgentAccess, assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
@@ -22,7 +22,7 @@ import { appDefinition, linkupApp } from '@/lib/apps/registry'
 import { canRemoveSlot, type ConnectAllowance } from '@/lib/apps/slots'
 import { SLOT_PAUSE_REASONS, subscriberTrialOpen } from '@/lib/apps/slots-sync'
 import { addPaidSlot, addTrialSlot, slotQuantity } from '@/lib/apps/stripe-slots'
-import { APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, type AppConnectionStatus, type AppSlug } from '@/lib/apps/types'
+import { APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, type AppConnectionStatus, type AppSlug, type AppsOverview } from '@/lib/apps/types'
 import { subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import {
     adoptPendingLifetimeAddonsSubscription,
@@ -81,45 +81,6 @@ function slotsInUseOf(state: SlotState): number {
     return Math.max(0, occupying - (subscriberTrialOpen(state.app) ? 1 : 0))
 }
 
-export type AppConnectionView = {
-    id: string
-    label: string | null
-    status: AppConnectionStatus
-    pauseReason: string | null
-    pausedUntil: string | null
-    createdAt: string
-    agents: { id: string; name: string }[]
-}
-
-export type AppsOverview = {
-    slug: AppSlug
-    name: string
-    stripeSlots: number
-    heldSlots: number
-    slotPriceCents: number
-    interval: 'monthly' | 'yearly'
-    workspaceTrialing: boolean
-    subscribed: boolean
-    // A lifetime workspace with no slots subscription yet: its next slot is bought through Checkout,
-    // with `slotsCheckoutTrialDays` free when it is its first one.
-    slotsCheckout: boolean
-    slotsCheckoutTrialDays: number
-    // Lifetime: slots are given back from the app, and every one ends with the period once the last
-    // is given back.
-    lifetime: boolean
-    // The accounts are given by the organization that runs the workspace: no price, nothing to buy.
-    managed: boolean
-    slotsEndAt: string | null
-    paused: boolean
-    subscriberTrialEndsAt: string | null
-    allowance: ConnectAllowance
-    // The accounts a paid slot holds: the subscriber trial's and the ones paused for want of a slot
-    // are not on the bill, so they do not hold the billing dialog's "−" back.
-    slotsInUse: number
-    canRemoveSlot: boolean
-    connections: AppConnectionView[]
-}
-
 export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
     const { workspace, supabase } = await requireWorkspaceContext()
     const state = await readSlotState(supabase, workspace.id, slug)
@@ -137,6 +98,7 @@ export async function getAppsOverview(slug: AppSlug): Promise<AppsOverview> {
         stripeSlots: state.stripeSlots,
         heldSlots: state.app?.slots ?? state.stripeSlots,
         slotPriceCents: PLAN_PRICES_CENTS[interval][appDefinition(slug).addonKey],
+        planPriceCents: basePriceCents(interval),
         interval,
         workspaceTrialing: state.workspaceTrialing,
         subscribed: state.entitled,

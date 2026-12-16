@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>{total, plural, other {#枠}}中{used}枠を使用</b>、{description}",
         "subscriberTrial": "1枠目は{date}まで無料、その後{price}",
-        "workspaceTrial": "トライアル中は$0、その後はプランと一緒に請求",
+        "workspaceTrial": "トライアル中は$0、その後はProプラン（{planPrice}）に1枠{price}を追加",
         "paid": "1枠{price}、プランと一緒に請求",
         "lifetime": "1枠{price}、毎月請求",
         "lifetimeTrial": "トライアル中は無料、その後1枠{price}",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "トライアル中は$0",
-            "detail": "その後1アカウントにつき{price}、プランと一緒に請求"
+            "detail": "その後1アカウントにつき{price}、Proプラン（{planPrice}）に追加"
         },
         "lifetimeTrial": {
             "detail": "その後1アカウントにつき{price}、毎月請求"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "その後コワーカー1人につき{price}、プランと一緒に請求",
-            "workspaceTrial": "その後コワーカー1人につき{price}、プランと一緒に請求",
+            "workspaceTrial": "その後コワーカー1人につき{price}、Proプラン（{planPrice}）に追加",
             "lifetimeTrial": "その後コワーカー1人につき{price}、毎月請求",
             "buySlot": "コワーカー1人につき{price}"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "{label}として再度サインイン",
         "subscriberTrial": "{days}日間無料、その後{price}",
-        "workspaceTrial": "トライアル中は$0、その後はプランと一緒に{price}",
+        "workspaceTrial": "トライアル中は$0、その後{price} + Proプラン（{planPrice}）",
+        "lifetimeTrial": "トライアル中は$0、その後{price}",
         "default": "コワーカーが使用するアカウント"
     },
     "addSlot": {

@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>已使用 {used} / {total, plural, other {# 個名額}}</b>，{description}",
         "subscriberTrial": "第一個名額在 {date} 前免費，之後為 {price}",
-        "workspaceTrial": "試用期間 $0，之後隨您的方案計費",
+        "workspaceTrial": "試用期間 $0，之後每個 {price}，另加您的 Pro 方案（{planPrice}）",
         "paid": "每個 {price}，隨您的方案計費",
         "lifetime": "每個 {price}，按月計費",
         "lifetimeTrial": "試用期間免費，之後每個 {price}",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "試用期間 $0",
-            "detail": "之後每個帳號 {price}，隨您的方案計費"
+            "detail": "之後每個帳號 {price}，另加您的 Pro 方案（{planPrice}）"
         },
         "lifetimeTrial": {
             "detail": "之後每個帳號 {price}，按月計費"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "之後每位同事 {price}，隨您的方案計費",
-            "workspaceTrial": "之後每位同事 {price}，隨您的方案計費",
+            "workspaceTrial": "之後每位同事 {price}，另加您的 Pro 方案（{planPrice}）",
             "lifetimeTrial": "之後每位同事 {price}，按月計費",
             "buySlot": "每位同事 {price}"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "以 {label} 重新登入",
         "subscriberTrial": "免費 {days} 天，之後為 {price}",
-        "workspaceTrial": "試用期間 $0，之後隨您的方案收取 {price}",
+        "workspaceTrial": "試用期間 $0，之後 {price} + Pro 方案（{planPrice}）",
+        "lifetimeTrial": "試用期間 $0，之後 {price}",
         "default": "您的同事代表您使用的帳號"
     },
     "addSlot": {

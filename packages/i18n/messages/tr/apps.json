@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>{used} / {total, plural, one {# yer} other {# yer}} kullanılıyor</b>, {description}",
         "subscriberTrial": "ilki {date} tarihine kadar ücretsiz, sonra {price}",
-        "workspaceTrial": "denemeniz boyunca $0, sonrasında planınızla faturalandırılır",
+        "workspaceTrial": "denemeniz boyunca $0, sonra Pro planınıza ({planPrice}) ek olarak her biri {price}",
         "paid": "her biri {price}, planınızla faturalandırılır",
         "lifetime": "her biri {price}, aylık faturalandırılır",
         "lifetimeTrial": "denemeniz boyunca ücretsiz, sonra her biri {price}",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "Denemeniz boyunca $0",
-            "detail": "Sonra hesap başına {price}, planınızla faturalandırılır"
+            "detail": "Sonra hesap başına {price}, Pro planınıza ({planPrice}) ek olarak"
         },
         "lifetimeTrial": {
             "detail": "Sonra hesap başına {price}, aylık faturalandırılır"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "Sonra coworker başına {price}, planınızla faturalandırılır",
-            "workspaceTrial": "Sonra coworker başına {price}, planınızla faturalandırılır",
+            "workspaceTrial": "Sonra coworker başına {price}, Pro planınıza ({planPrice}) ek olarak",
             "lifetimeTrial": "Sonra coworker başına {price}, aylık faturalandırılır",
             "buySlot": "Coworker başına {price}"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "{label} olarak yeniden giriş yapın",
         "subscriberTrial": "{days} gün ücretsiz, sonra {price}",
-        "workspaceTrial": "Denemeniz boyunca $0, sonra planınızla {price}",
+        "workspaceTrial": "Denemeniz boyunca $0, sonra {price} + Pro planı ({planPrice})",
+        "lifetimeTrial": "Denemeniz boyunca $0, sonra {price}",
         "default": "Coworker'larınızın kullanacağı hesap"
     },
     "addSlot": {

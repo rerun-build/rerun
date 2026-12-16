@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>נוצלו {used} מתוך {total, plural, one {משבצת אחת} two {2 משבצות} other {# משבצות}}</b>, {description}",
         "subscriberTrial": "הראשונה בחינם עד {date}, ואז {price}",
-        "workspaceTrial": "$0 בתקופת הניסיון, ולאחר מכן בחיוב עם התוכנית שלך",
+        "workspaceTrial": "$0 בתקופת הניסיון, ואז {price} לכל אחת בנוסף לתוכנית Pro שלך ({planPrice})",
         "paid": "{price} לכל אחת, בחיוב עם התוכנית שלך",
         "lifetime": "{price} לכל אחת, בחיוב חודשי",
         "lifetimeTrial": "בחינם בתקופת הניסיון, ואז {price} לכל אחת",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "$0 בתקופת הניסיון",
-            "detail": "לאחר מכן {price} לחשבון, בחיוב עם התוכנית שלך"
+            "detail": "לאחר מכן {price} לחשבון, בנוסף לתוכנית Pro שלך ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "לאחר מכן {price} לחשבון, בחיוב חודשי"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "לאחר מכן {price} לכל עמית, בחיוב יחד עם התוכנית שלך",
-            "workspaceTrial": "לאחר מכן {price} לכל עמית, בחיוב יחד עם התוכנית שלך",
+            "workspaceTrial": "לאחר מכן {price} לכל עמית, בנוסף לתוכנית Pro שלך ({planPrice})",
             "lifetimeTrial": "לאחר מכן {price} לכל עמית, בחיוב חודשי",
             "buySlot": "{price} לכל עמית"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "להתחבר שוב בתור {label}",
         "subscriberTrial": "בחינם למשך {days} ימים, ואז {price}",
-        "workspaceTrial": "$0 בתקופת הניסיון, ואז {price} עם התוכנית שלך",
+        "workspaceTrial": "$0 בתקופת הניסיון, ואז {price} + תוכנית Pro ({planPrice})",
+        "lifetimeTrial": "$0 בתקופת הניסיון, ואז {price}",
         "default": "החשבון שבו העמיתים שלך פועלים"
     },
     "addSlot": {

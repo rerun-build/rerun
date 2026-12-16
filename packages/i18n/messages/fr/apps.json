@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>{used} sur {total, plural, one {# emplacement utilisé} other {# emplacements utilisés}}</b>, {description}",
         "subscriberTrial": "le premier offert jusqu’au {date}, puis {price}",
-        "workspaceTrial": "0 $ pendant votre essai, facturé avec votre plan ensuite",
+        "workspaceTrial": "0 $ pendant votre essai, puis {price} chacun en plus de votre plan Pro ({planPrice})",
         "paid": "{price} chacun, facturé avec votre plan",
         "lifetime": "{price} chacun, facturé chaque mois",
         "lifetimeTrial": "gratuits pendant votre essai, puis {price} chacun",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "0 $ pendant votre essai",
-            "detail": "Puis {price} par compte, facturé avec votre plan"
+            "detail": "Puis {price} par compte, en plus de votre plan Pro ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "Puis {price} par compte, facturé chaque mois"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "Puis {price} par coworker, facturé avec votre plan",
-            "workspaceTrial": "Puis {price} par coworker, facturé avec votre plan",
+            "workspaceTrial": "Puis {price} par coworker, en plus de votre plan Pro ({planPrice})",
             "lifetimeTrial": "Puis {price} par coworker, facturé chaque mois",
             "buySlot": "{price} par coworker"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "Reconnectez-vous en tant que {label}",
         "subscriberTrial": "Gratuit pendant {days} jours, puis {price}",
-        "workspaceTrial": "0 $ pendant votre essai, puis {price} avec votre plan",
+        "workspaceTrial": "0 $ pendant votre essai, puis {price} + plan Pro ({planPrice})",
+        "lifetimeTrial": "0 $ pendant votre essai, puis {price}",
         "default": "Le compte avec lequel vos coworkers agissent"
     },
     "addSlot": {

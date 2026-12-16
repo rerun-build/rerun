@@ -3,7 +3,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { AppsOverview } from '@/app/api/_services/apps.service'
+import type { AppsOverview } from '@/lib/apps/types'
 
 vi.mock('@/hooks/useCatalogServices', () => ({ useCatalogServices: () => ({ resolved: new Map() }) }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useIsWorkspaceAdmin: () => true }))
@@ -19,6 +19,7 @@ const overview = (slug: AppsOverview['slug']): AppsOverview => ({
     stripeSlots: 1,
     heldSlots: 0,
     slotPriceCents: 1900,
+    planPriceCents: 2900,
     interval: 'monthly',
     workspaceTrialing: false,
     subscribed: true,
@@ -241,6 +242,121 @@ describe('LinkedIn Pro dialog', () => {
         show({ kind: 'checkpoint', connectionId: 'c1', checkpointType: 'sms', sentTo: 'phone number ending with 23' })
         expect(title()).toContain('Confirm it is you')
         expect(backButtons().map(button => button.getAttribute('aria-label'))).toEqual(['Back to Connect LinkedIn'])
+    })
+})
+
+// A workspace on its trial may never have seen what the plan costs: every price of a slot names the
+// plan it comes on top of, or "$9 after the trial" reads as the whole bill (RER-1255).
+describe('A paid app during the workspace trial', () => {
+    const trial = (slug: AppsOverview['slug']): AppsOverview => ({ ...overview(slug), stripeSlots: 0, slotPriceCents: 900, workspaceTrialing: true, allowance: 'workspace_trial_slot' })
+    const connection = { id: 'c1', label: 'Léa', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [] }
+    const showLinkedin = (screen: Parameters<typeof LinkedinProDialogView>[0]['screen'], shown: AppsOverview) =>
+        act(() =>
+            root.render(
+                <LinkedinProDialogView open {...handlers} overview={shown} screen={screen} pending={null} error={null} defaultCountry="FR" onSubmitCredentials={noop} onSubmitCode={noop} onResend={noop} />
+            )
+        )
+    const text = () => document.body.textContent ?? ''
+
+    it('adds the slot to the plan and names the plan on the intro', () => {
+        showLinkedin({ kind: 'accounts' }, trial('linkedin'))
+        expect(text()).toContain('$0 during your trial')
+        expect(text()).toContain('Then $9/mo per account, on top of your Pro plan ($29/mo)')
+    })
+
+    it('names the plan on the sign-in step', () => {
+        showLinkedin({ kind: 'connect', reconnect: null }, trial('linkedin'))
+        expect(text()).toContain('$0 during your trial, then $9/mo + Pro plan ($29/mo)')
+    })
+
+    it('names the plan under the accounts, over a yearly plan too', () => {
+        showLinkedin({ kind: 'accounts' }, { ...trial('linkedin'), interval: 'yearly', slotPriceCents: 10800, planPriceCents: 27600, stripeSlots: 1, allowance: 'buy_slot', connections: [connection] })
+        expect(text()).toContain('$0 during your trial, then $108/yr each on top of your Pro plan ($276/yr)')
+    })
+
+    it('says the same for WhatsApp Pro', () => {
+        act(() =>
+            root.render(
+                <WhatsappProDialogView open {...handlers} overview={trial('whatsapp')} screen={{ kind: 'accounts' }} pending={null} error={null} defaultCountry="FR" defaultMethod="qr" onSubmitNumber={noop} onNewCode={noop} onSwitchMethod={noop} />
+            )
+        )
+        expect(text()).toContain('Then $9/mo per account, on top of your Pro plan ($29/mo)')
+    })
+
+    it('prices Slack Pro per coworker, on top of the plan', async () => {
+        const { SlackProDialogView } = await import('./SlackProDialogView')
+        act(() =>
+            root.render(
+                <SlackProDialogView
+                    open
+                    {...handlers}
+                    overview={{ ...trial('slack'), slotPriceCents: 300 }}
+                    teamName="Acme"
+                    tokenReady
+                    candidates={[]}
+                    screen={{ kind: 'accounts' }}
+                    pending={null}
+                    error={null}
+                    onRenewToken={noop}
+                    onSubmitToken={noop}
+                    onPick={noop}
+                />
+            )
+        )
+        expect(text()).toContain('Then $3/mo per coworker, on top of your Pro plan ($29/mo)')
+    })
+
+    // A lifetime workspace on the trial of its slots subscription reads the same allowance, with no Pro plan.
+    describe('of a lifetime workspace', () => {
+        const lifetimeTrial = (slug: AppsOverview['slug']): AppsOverview => ({ ...trial(slug), lifetime: true })
+        const showWhatsapp = (screen: Parameters<typeof WhatsappProDialogView>[0]['screen']) =>
+            act(() =>
+                root.render(
+                    <WhatsappProDialogView open {...handlers} overview={lifetimeTrial('whatsapp')} screen={screen} pending={null} error={null} defaultCountry="FR" defaultMethod="qr" onSubmitNumber={noop} onNewCode={noop} onSwitchMethod={noop} />
+                )
+            )
+
+        it('bills the slot monthly on the intro, without a Pro plan', () => {
+            showWhatsapp({ kind: 'accounts' })
+            expect(text()).toContain('Then $9/mo per account, billed monthly')
+            expect(text()).not.toContain('Pro plan')
+        })
+
+        it('names no Pro plan on the sign-in step', () => {
+            showWhatsapp({ kind: 'connect', reconnect: null })
+            expect(text()).toContain('$0 during your trial, then $9/mo')
+            expect(text()).not.toContain('Pro plan')
+        })
+
+        it('prices Slack Pro per coworker, billed monthly', async () => {
+            const { SlackProDialogView } = await import('./SlackProDialogView')
+            act(() =>
+                root.render(
+                    <SlackProDialogView
+                        open
+                        {...handlers}
+                        overview={{ ...lifetimeTrial('slack'), slotPriceCents: 300 }}
+                        teamName="Acme"
+                        tokenReady
+                        candidates={[]}
+                        screen={{ kind: 'accounts' }}
+                        pending={null}
+                        error={null}
+                        onRenewToken={noop}
+                        onSubmitToken={noop}
+                        onPick={noop}
+                    />
+                )
+            )
+            expect(text()).toContain('Then $3/mo per coworker, billed monthly')
+            expect(text()).not.toContain('Pro plan')
+        })
+    })
+
+    it('keeps the price of a paid workspace as it was', () => {
+        showLinkedin({ kind: 'accounts' }, { ...overview('linkedin'), slotPriceCents: 900, stripeSlots: 2, allowance: 'buy_slot', connections: [connection] })
+        expect(text()).toContain('$9/mo each, billed with your plan')
+        expect(text()).not.toContain('Pro plan')
     })
 })
 

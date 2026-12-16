@@ -23,7 +23,6 @@ import {
     submitAppCheckpoint,
     type AddSlotOutcome,
     type AgentAppAccount,
-    type AppsOverview,
     type ConnectOutcome,
 } from '@/app/api/_services/apps.service'
 import { addSenderRoute, getSenderRouting, getWhatsappChats, removeSenderRoute, setChatAccess, setSenderRouteAgent, setUnlistedRoute, type SenderRoutingView, type UnlistedRoute } from '@/app/api/_services/sender-routes.service'
@@ -34,7 +33,7 @@ import { isLinkupSlug } from '@/lib/apps/registry'
 import { refreshTokenIn } from '@/lib/apps/slack/token-input'
 import { addCoworkerToSlack, connectSlackWorkspace, getSlackWorkspace, removeCoworkerFromSlack, type AddToSlackOutcome, type SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
-import { APP_SLUGS, isOrganizationAppSlug, type AppSlug } from '@/lib/apps/types'
+import { APP_SLUGS, isOrganizationAppSlug, type AppSlug, type AppsOverview } from '@/lib/apps/types'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 
 type Result<T> = { ok: true; value: T } | (ActionFailure & { reason?: AppActionError['reason'] })

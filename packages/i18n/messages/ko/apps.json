@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>{total, plural, other {슬롯 #개}} 중 {used}개 사용</b>, {description}",
         "subscriberTrial": "첫 슬롯은 {date}까지 무료, 이후 {price}",
-        "workspaceTrial": "체험 중 $0, 이후 요금제와 함께 청구",
+        "workspaceTrial": "체험 중 $0, 이후 Pro 요금제({planPrice})에 개당 {price} 추가",
         "paid": "개당 {price}, 요금제와 함께 청구",
         "lifetime": "개당 {price}, 매달 청구",
         "lifetimeTrial": "체험 중 무료, 이후 개당 {price}",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "체험 중 $0",
-            "detail": "이후 계정당 {price}, 요금제와 함께 청구"
+            "detail": "이후 계정당 {price}, Pro 요금제({planPrice})에 추가"
         },
         "lifetimeTrial": {
             "detail": "이후 계정당 {price}, 매달 청구"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "이후 동료당 {price}, 플랜과 함께 청구",
-            "workspaceTrial": "이후 동료당 {price}, 플랜과 함께 청구",
+            "workspaceTrial": "이후 동료당 {price}, Pro 요금제({planPrice})에 추가",
             "lifetimeTrial": "이후 동료당 {price}, 매월 청구",
             "buySlot": "동료당 {price}"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "{label} 계정으로 다시 로그인",
         "subscriberTrial": "{days}일 무료, 이후 {price}",
-        "workspaceTrial": "체험 중 $0, 이후 요금제와 함께 {price}",
+        "workspaceTrial": "체험 중 $0, 이후 {price} + Pro 요금제({planPrice})",
+        "lifetimeTrial": "체험 중 $0, 이후 {price}",
         "default": "동료가 사용할 계정"
     },
     "addSlot": {

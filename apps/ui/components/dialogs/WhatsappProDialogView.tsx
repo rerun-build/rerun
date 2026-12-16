@@ -1,7 +1,7 @@
 'use client'
 
 import type { CountryCode } from 'libphonenumber-js/min'
-import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
+import type { AppConnectionView, AppsOverview } from '@/lib/apps/types'
 import type { SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
 import { SuccessScreen, connectHint } from '@/components/apps/PaidAppViews'
 import { WhatsappAccessMirror } from '@/components/apps/WhatsappChatAccess'

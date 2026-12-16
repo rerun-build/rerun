@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>已使用 {used} / {total, plural, other {# 个名额}}</b>，{description}",
         "subscriberTrial": "第一个免费至 {date}，之后 {price}",
-        "workspaceTrial": "试用期内 $0，之后随套餐计费",
+        "workspaceTrial": "试用期内 $0，之后每个 {price}，另加您的 Pro 套餐（{planPrice}）",
         "paid": "每个 {price}，随套餐计费",
         "lifetime": "每个 {price}，按月计费",
         "lifetimeTrial": "试用期内免费，之后每个 {price}",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "试用期内 $0",
-            "detail": "之后每个账号 {price}，随套餐计费"
+            "detail": "之后每个账号 {price}，另加您的 Pro 套餐（{planPrice}）"
         },
         "lifetimeTrial": {
             "detail": "之后每个账号 {price}，按月计费"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "之后每位同事 {price}，随您的套餐计费",
-            "workspaceTrial": "之后每位同事 {price}，随您的套餐计费",
+            "workspaceTrial": "之后每位同事 {price}，另加您的 Pro 套餐（{planPrice}）",
             "lifetimeTrial": "之后每位同事 {price}，按月计费",
             "buySlot": "每位同事 {price}"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "以 {label} 重新登录",
         "subscriberTrial": "免费 {days} 天，之后 {price}",
-        "workspaceTrial": "试用期内 $0，之后随套餐 {price}",
+        "workspaceTrial": "试用期内 $0，之后 {price} + Pro 套餐（{planPrice}）",
+        "lifetimeTrial": "试用期内 $0，之后 {price}",
         "default": "您的同事用来操作的账号"
     },
     "addSlot": {

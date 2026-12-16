@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>{used} من {total, plural, zero {# خانة} one {خانة واحدة} two {خانتين} few {# خانات} many {# خانة} other {# خانة}} مستخدمة</b>، {description}",
         "subscriberTrial": "الأولى مجانية حتى {date}، ثم {price}",
-        "workspaceTrial": "$0 خلال فترتك التجريبية، ثم تُفوتر مع خطتك",
+        "workspaceTrial": "$0 خلال فترتك التجريبية، ثم {price} لكل خانة إضافةً إلى خطة Pro الخاصة بك ({planPrice})",
         "paid": "{price} لكل خانة، تُفوتر مع خطتك",
         "lifetime": "{price} لكل خانة، تُفوتر شهريًا",
         "lifetimeTrial": "مجانية خلال فترتك التجريبية، ثم {price} لكل خانة",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "$0 خلال فترتك التجريبية",
-            "detail": "ثم {price} لكل حساب، تُفوتر مع خطتك"
+            "detail": "ثم {price} لكل حساب، إضافةً إلى خطة Pro الخاصة بك ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "ثم {price} لكل حساب، تُفوتر شهريًا"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "ثم {price} لكل زميل، تُفوتر مع خطتك",
-            "workspaceTrial": "ثم {price} لكل زميل، تُفوتر مع خطتك",
+            "workspaceTrial": "ثم {price} لكل زميل، إضافةً إلى خطة Pro الخاصة بك ({planPrice})",
             "lifetimeTrial": "ثم {price} لكل زميل، تُفوتر شهريًا",
             "buySlot": "{price} لكل زميل"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "سجّل الدخول مجددًا باسم {label}",
         "subscriberTrial": "مجانًا لمدة {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}، ثم {price}",
-        "workspaceTrial": "$0 خلال فترتك التجريبية، ثم {price} مع خطتك",
+        "workspaceTrial": "$0 خلال فترتك التجريبية، ثم {price} + خطة Pro ({planPrice})",
+        "lifetimeTrial": "$0 خلال فترتك التجريبية، ثم {price}",
         "default": "الحساب الذي يعمل به زملاؤك"
     },
     "addSlot": {

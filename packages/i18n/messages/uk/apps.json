@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>Використано {used} з {total, plural, one {# слота} few {# слотів} many {# слотів} other {# слота}}</b>, {description}",
         "subscriberTrial": "перший безкоштовно до {date}, потім {price}",
-        "workspaceTrial": "$0 під час пробного періоду, потім оплата разом із планом",
+        "workspaceTrial": "$0 під час пробного періоду, потім {price} за кожен на додачу до плану Pro ({planPrice})",
         "paid": "{price} за кожен, оплата разом із планом",
         "lifetime": "{price} за кожен, оплата щомісяця",
         "lifetimeTrial": "безкоштовно під час пробного періоду, потім {price} за кожен",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "$0 під час пробного періоду",
-            "detail": "Потім {price} за акаунт, оплата разом із планом"
+            "detail": "Потім {price} за акаунт, на додачу до плану Pro ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "Потім {price} за акаунт, оплата щомісяця"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "Потім {price} за колегу, оплата разом із вашим планом",
-            "workspaceTrial": "Потім {price} за колегу, оплата разом із вашим планом",
+            "workspaceTrial": "Потім {price} за колегу, на додачу до плану Pro ({planPrice})",
             "lifetimeTrial": "Потім {price} за колегу, щомісячна оплата",
             "buySlot": "{price} за колегу"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "Увійдіть знову як {label}",
         "subscriberTrial": "Безкоштовно {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}, потім {price}",
-        "workspaceTrial": "$0 під час пробного періоду, потім {price} з планом",
+        "workspaceTrial": "$0 під час пробного періоду, потім {price} + план Pro ({planPrice})",
+        "lifetimeTrial": "$0 під час пробного періоду, потім {price}",
         "default": "Акаунт, від імені якого діють колеги"
     },
     "addSlot": {

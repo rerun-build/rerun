@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
+import type { AppConnectionView, AppsOverview } from '@/lib/apps/types'
 import { SuccessScreen } from '@/components/apps/PaidAppViews'
 import { SLACK_PRESENTATION, SlackAllowScreen, SlackPickScreen, SlackTokenScreen, type SlackCandidate } from '@/components/apps/SlackProViews'
 import { PaidAppAccountsStep, PaidAppDialogFrame, isPaidAppIntro } from '@/components/dialogs/PaidAppDialogFrame'

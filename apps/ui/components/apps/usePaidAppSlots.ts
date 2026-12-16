@@ -4,9 +4,8 @@ import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { addAppSlotAction, removeAppSlotAction } from '@/app/api/_actions/apps.actions'
-import type { AppsOverview } from '@/app/api/_services/apps.service'
 import { useErrorText } from '@/hooks/useErrorText'
-import type { AppSlug } from '@/lib/apps/types'
+import type { AppSlug, AppsOverview } from '@/lib/apps/types'
 import { randomUuid } from '@/lib/random-uuid'
 
 type SlotHandlers = {

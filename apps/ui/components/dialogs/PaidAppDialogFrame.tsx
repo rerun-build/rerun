@@ -1,13 +1,12 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
 import { AccountsScreen, AccountsSkeleton, AppIcon, IntroScreen, type AppPresentation } from '@/components/apps/PaidAppViews'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { PanelSteps } from '@/components/ui/panel-steps'
-import type { AppSlug } from '@/lib/apps/types'
+import type { AppConnectionView, AppSlug, AppsOverview } from '@/lib/apps/types'
 
 export type PaidAppHeader = { title: ReactNode; description?: ReactNode; onBack?: () => void; backLabel?: string }
 

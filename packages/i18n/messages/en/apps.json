@@ -4,7 +4,7 @@
         "linkedToRerun": "Accessible label of a picture of the app's logo linked to Rerun's. {provider} is the app's brand (LinkedIn, WhatsApp).",
         "slots.footer": "Footer of the list of accounts. {description} is one of the slots.* sentences, starting lower case.",
         "slots.subscriberTrial": "Starts lower case: it follows a comma in slots.footer.",
-        "slots.workspaceTrial": "Starts lower case: it follows a comma in slots.footer.",
+        "slots.workspaceTrial": "Starts lower case: it follows a comma in slots.footer. {planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
         "slots.paid": "Starts lower case: it follows a comma in slots.footer.",
         "accounts.status.needsReconnect": "Badge of an account the app signed out.",
         "accounts.freeSlot": "Title of an empty, already paid place for one more account.",
@@ -15,7 +15,11 @@
         "linkedin.code.where.sentTo": "{sentTo} is where LinkedIn sent the code, as LinkedIn words it (\"email\", \"phone\").",
         "linkedin.code.description": "{where} is one of the linkedin.code.where.* phrases.",
         "whatsapp.link.onPhone": "{phone} is the phone number being linked.",
-        "slotPrice.monthly": "Price of one account slot per month. {price} is already formatted (\"$9\").",
+        "slotPrice.monthly": "A price per month: one account slot, or the plan itself. {price} is already formatted (\"$9\").",
+        "offer.workspaceTrial.detail": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
+        "offer.perCoworker.workspaceTrial": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
+        "connectHint.workspaceTrial": "{planPrice} is the price of the Pro plan with its period (\"$29/mo\"), {price} the price of one slot (\"$9/mo\"): the slot is billed on top of the plan once the trial ends.",
+        "connectHint.lifetimeTrial": "A lifetime workspace during the trial of its slots subscription: it has no Pro plan, so none is named. {price} is the price of one slot with its period (\"$9/mo\").",
         "managed.slots": "End of the sentence \"2 of 3 slots used, given by {organization}\". {organization} is the agency that runs the client workspace and gives it its WhatsApp/LinkedIn accounts and its Slack slots.",
         "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account.",
         "managed.askMoreCoworker": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a Slack Pro slot, which lets one more coworker join the workspace's Slack.",
@@ -39,7 +43,7 @@
     "slots": {
         "footer": "<b>{used} of {total, plural, one {# slot} other {# slots}} used</b>, {description}",
         "subscriberTrial": "first one free until {date}, then {price}",
-        "workspaceTrial": "$0 during your trial, billed with your plan after",
+        "workspaceTrial": "$0 during your trial, then {price} each on top of your Pro plan ({planPrice})",
         "paid": "{price} each, billed with your plan",
         "lifetime": "{price} each, billed monthly",
         "lifetimeTrial": "free during your trial, then {price} each",
@@ -52,7 +56,7 @@
         },
         "workspaceTrial": {
             "headline": "$0 during your trial",
-            "detail": "Then {price} per account, billed with your plan"
+            "detail": "Then {price} per account, on top of your Pro plan ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "Then {price} per account, billed monthly"
@@ -72,7 +76,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "Then {price} per coworker, billed with your plan",
-            "workspaceTrial": "Then {price} per coworker, billed with your plan",
+            "workspaceTrial": "Then {price} per coworker, on top of your Pro plan ({planPrice})",
             "lifetimeTrial": "Then {price} per coworker, billed monthly",
             "buySlot": "{price} per coworker"
         }
@@ -80,7 +84,8 @@
     "connectHint": {
         "reconnect": "Sign in again as {label}",
         "subscriberTrial": "Free for {days} days, then {price}",
-        "workspaceTrial": "$0 during your trial, then {price} with your plan",
+        "workspaceTrial": "$0 during your trial, then {price} + Pro plan ({planPrice})",
+        "lifetimeTrial": "$0 during your trial, then {price}",
         "default": "The account your coworkers act with"
     },
     "addSlot": {

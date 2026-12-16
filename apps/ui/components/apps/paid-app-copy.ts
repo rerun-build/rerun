@@ -1,7 +1,7 @@
 import { TRIAL_DAYS, formatAmount } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import type { useTranslations } from 'next-intl'
-import type { AppsOverview } from '@/app/api/_services/apps.service'
+import type { AppsOverview } from '@/lib/apps/types'
 import { appInfo } from '@/lib/apps/catalog'
 
 // What the paid app screens say about a workspace's slots: their price, what is offered, why nothing
@@ -9,8 +9,17 @@ import { appInfo } from '@/lib/apps/catalog'
 
 export type AppsTranslator = ReturnType<typeof useTranslations<'apps'>>
 
+function pricePerInterval(t: AppsTranslator, cents: number, interval: AppsOverview['interval']): string {
+    return t(interval === 'yearly' ? 'slotPrice.yearly' : 'slotPrice.monthly', { price: formatAmount(cents, 'usd') })
+}
+
 export function slotPriceLabel(t: AppsTranslator, overview: Pick<AppsOverview, 'slotPriceCents' | 'interval'>): string {
-    return t(overview.interval === 'yearly' ? 'slotPrice.yearly' : 'slotPrice.monthly', { price: formatAmount(overview.slotPriceCents, 'usd') })
+    return pricePerInterval(t, overview.slotPriceCents, overview.interval)
+}
+
+// A workspace on its trial may never have seen what the plan costs: the slot's price names it too.
+export function planPriceLabel(t: AppsTranslator, overview: Pick<AppsOverview, 'planPriceCents' | 'interval'>): string {
+    return pricePerInterval(t, overview.planPriceCents, overview.interval)
 }
 
 function shortDate(iso: string, locale: string) {
@@ -46,7 +55,7 @@ export function slotsDescription(t: AppsTranslator, overview: AppsOverview, loca
     if (overview.slotsEndAt) return t('slots.lifetimeEnding', { date: shortDate(overview.slotsEndAt, locale) })
     if (overview.lifetime) return overview.workspaceTrialing ? t('slots.lifetimeTrial', { price: slotPriceLabel(t, overview) }) : t('slots.lifetime', { price: slotPriceLabel(t, overview) })
     if (overview.subscriberTrialEndsAt) return t('slots.subscriberTrial', { date: shortDate(overview.subscriberTrialEndsAt, locale), price: slotPriceLabel(t, overview) })
-    if (overview.workspaceTrialing && overview.stripeSlots > 0) return t('slots.workspaceTrial')
+    if (overview.workspaceTrialing && overview.stripeSlots > 0) return t('slots.workspaceTrial', { price: slotPriceLabel(t, overview), planPrice: planPriceLabel(t, overview) })
     return t('slots.paid', { price: slotPriceLabel(t, overview) })
 }
 
@@ -59,12 +68,14 @@ export function offer(t: AppsTranslator, overview: AppsOverview, locale: string,
     const price = slotPriceLabel(t, overview)
     // A Slack Pro slot holds a coworker, not an account of someone's.
     const perCoworker = overview.slug === 'slack'
-    const thenPrice = (plan: 'subscriberTrial' | 'workspaceTrial' | 'lifetimeTrial') => (perCoworker ? t(`offer.perCoworker.${plan}`, { price }) : t(`offer.${plan}.detail`, { price }))
+    const thenPrice = (plan: 'subscriberTrial' | 'lifetimeTrial') => (perCoworker ? t(`offer.perCoworker.${plan}`, { price }) : t(`offer.${plan}.detail`, { price }))
     const slotPrice = perCoworker ? t('offer.perCoworker.buySlot', { price }) : t('offer.buySlot.headline', { price })
     if (overview.slotsCheckoutTrialDays > 0) return { headline: t('offer.subscriberTrial.headline', { days: overview.slotsCheckoutTrialDays }), detail: thenPrice('lifetimeTrial') }
     if (overview.lifetime && overview.allowance === 'buy_slot') return { headline: slotPrice, detail: t('offer.lifetimeSlot.detail') }
     if (overview.allowance === 'subscriber_trial') return { headline: t('offer.subscriberTrial.headline', { days: TRIAL_DAYS }), detail: thenPrice('subscriberTrial') }
-    if (overview.allowance === 'workspace_trial_slot') return { headline: t('offer.workspaceTrial.headline'), detail: thenPrice('workspaceTrial') }
+    // A lifetime workspace is on the trial of its slots subscription, not of a Pro plan it does not have.
+    if (overview.allowance === 'workspace_trial_slot' && overview.lifetime) return { headline: t('offer.workspaceTrial.headline'), detail: thenPrice('lifetimeTrial') }
+    if (overview.allowance === 'workspace_trial_slot') return { headline: t('offer.workspaceTrial.headline'), detail: t(perCoworker ? 'offer.perCoworker.workspaceTrial' : 'offer.workspaceTrial.detail', { price, planPrice: planPriceLabel(t, overview) }) }
     if (overview.allowance === 'free_slot') return { headline: t('offer.freeSlot.headline'), detail: freeSlotDetail(t, overview, locale) }
     return { headline: slotPrice, detail: t('offer.buySlot.detail') }
 }

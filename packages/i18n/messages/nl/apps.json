@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>{used} van {total, plural, one {# plek} other {# plekken}} in gebruik</b>, {description}",
         "subscriberTrial": "de eerste gratis tot {date}, daarna {price}",
-        "workspaceTrial": "$0 tijdens je proefperiode, daarna gefactureerd met je abonnement",
+        "workspaceTrial": "$0 tijdens je proefperiode, daarna {price} per stuk bovenop je Pro-abonnement ({planPrice})",
         "paid": "{price} per stuk, gefactureerd met je abonnement",
         "lifetime": "{price} per stuk, maandelijks gefactureerd",
         "lifetimeTrial": "gratis tijdens je proefperiode, daarna {price} per stuk",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "$0 tijdens je proefperiode",
-            "detail": "Daarna {price} per account, gefactureerd met je abonnement"
+            "detail": "Daarna {price} per account, bovenop je Pro-abonnement ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "Daarna {price} per account, maandelijks gefactureerd"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "Daarna {price} per coworker, gefactureerd met je abonnement",
-            "workspaceTrial": "Daarna {price} per coworker, gefactureerd met je abonnement",
+            "workspaceTrial": "Daarna {price} per coworker, bovenop je Pro-abonnement ({planPrice})",
             "lifetimeTrial": "Daarna {price} per coworker, maandelijks gefactureerd",
             "buySlot": "{price} per coworker"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "Log opnieuw in als {label}",
         "subscriberTrial": "{days} dagen gratis, daarna {price}",
-        "workspaceTrial": "$0 tijdens je proefperiode, daarna {price} met je abonnement",
+        "workspaceTrial": "$0 tijdens je proefperiode, daarna {price} + Pro-abonnement ({planPrice})",
+        "lifetimeTrial": "$0 tijdens je proefperiode, daarna {price}",
         "default": "Het account waarmee je coworkers werken"
     },
     "addSlot": {

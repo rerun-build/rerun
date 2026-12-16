@@ -1,6 +1,6 @@
 'use client'
 
-import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
+import type { AppConnectionView, AppsOverview } from '@/lib/apps/types'
 import { CheckpointScreen, ConnectScreen, LINKEDIN_PRESENTATION, type ApprovalWait, type LinkedinCredentials } from '@/components/apps/LinkedinProViews'
 import { SuccessScreen, connectHint } from '@/components/apps/PaidAppViews'
 import { PaidAppAccountsStep, PaidAppDialogFrame, isPaidAppIntro } from '@/components/dialogs/PaidAppDialogFrame'

@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>Занято {used} из {total, plural, one {# слота} few {# слотов} many {# слотов} other {# слота}}</b>, {description}",
         "subscriberTrial": "первый бесплатно до {date}, затем {price}",
-        "workspaceTrial": "0 $ в пробный период, затем оплата вместе с тарифом",
+        "workspaceTrial": "0 $ в пробный период, затем по {price} за слот сверх тарифа Pro ({planPrice})",
         "paid": "по {price} за слот, оплата вместе с тарифом",
         "lifetime": "по {price} за слот, оплата помесячно",
         "lifetimeTrial": "бесплатно в пробный период, затем по {price} за слот",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "0 $ в пробный период",
-            "detail": "Затем {price} за аккаунт, оплата вместе с тарифом"
+            "detail": "Затем {price} за аккаунт, сверх тарифа Pro ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "Затем {price} за аккаунт, оплата помесячно"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "Затем {price} за коллегу, оплата вместе с тарифом",
-            "workspaceTrial": "Затем {price} за коллегу, оплата вместе с тарифом",
+            "workspaceTrial": "Затем {price} за коллегу, сверх тарифа Pro ({planPrice})",
             "lifetimeTrial": "Затем {price} за коллегу, оплата помесячно",
             "buySlot": "{price} за коллегу"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "Войдите снова как {label}",
         "subscriberTrial": "Бесплатно на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}, затем {price}",
-        "workspaceTrial": "0 $ в пробный период, затем {price} с тарифом",
+        "workspaceTrial": "0 $ в пробный период, затем {price} + тариф Pro ({planPrice})",
+        "lifetimeTrial": "0 $ в пробный период, затем {price}",
         "default": "Аккаунт, от имени которого работают ваши коллеги"
     },
     "addSlot": {

@@ -5,7 +5,6 @@ import { TRIAL_DAYS } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import { BorderBeam } from '@rerun/ui'
 import { Badge } from '@rerun/ui/primitives'
-import type { AppConnectionView, AppsOverview } from '@/app/api/_services/apps.service'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -18,12 +17,12 @@ import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { appInfo } from '@/lib/apps/catalog'
-import type { AppSlug } from '@/lib/apps/types'
+import type { AppConnectionView, AppSlug, AppsOverview } from '@/lib/apps/types'
 import { ArrowRightIcon, CheckIcon, LogOutIcon, PlusIcon, UsersIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { cn } from '@/lib/utils'
 import { AppRerunLink } from './AppRerunLink'
-import { blockedReason, freeSlotHint, managedAskMore, offer, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, type AppsTranslator } from './paid-app-copy'
+import { blockedReason, freeSlotHint, managedAskMore, offer, planPriceLabel, slotPriceLabel, slotsDescription, slotTotal, workspaceBlockedReason, type AppsTranslator } from './paid-app-copy'
 
 // The screens every paid app shares in its dialog: what it does before the first account, the
 // accounts and slots, the drilled-in page header, the success. Each app adds its own sign-in.
@@ -60,7 +59,8 @@ function ConnectHint({ overview, reconnectLabel }: { overview: AppsOverview | nu
     const t = useTranslations('apps')
     if (reconnectLabel) return t('connectHint.reconnect', { label: reconnectLabel })
     if (overview?.allowance === 'subscriber_trial') return t('connectHint.subscriberTrial', { days: TRIAL_DAYS, price: slotPriceLabel(t, overview) })
-    if (overview?.allowance === 'workspace_trial_slot') return t('connectHint.workspaceTrial', { price: slotPriceLabel(t, overview) })
+    if (overview?.allowance === 'workspace_trial_slot' && overview.lifetime) return t('connectHint.lifetimeTrial', { price: slotPriceLabel(t, overview) })
+    if (overview?.allowance === 'workspace_trial_slot') return t('connectHint.workspaceTrial', { price: slotPriceLabel(t, overview), planPrice: planPriceLabel(t, overview) })
     return t('connectHint.default')
 }
 

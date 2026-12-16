@@ -17,7 +17,7 @@
     "slots": {
         "footer": "<b>{used} din {total, plural, one {# loc folosit} few {# locuri folosite} other {# de locuri folosite}}</b>, {description}",
         "subscriberTrial": "primul gratuit până la {date}, apoi {price}",
-        "workspaceTrial": "$0 în perioada de probă, apoi facturat cu planul dvs.",
+        "workspaceTrial": "$0 în perioada de probă, apoi {price} fiecare, pe lângă planul dvs. Pro ({planPrice})",
         "paid": "{price} fiecare, facturat cu planul dvs.",
         "lifetime": "{price} fiecare, facturat lunar",
         "lifetimeTrial": "gratuit în perioada de probă, apoi {price} fiecare",
@@ -30,7 +30,7 @@
         },
         "workspaceTrial": {
             "headline": "$0 în perioada de probă",
-            "detail": "Apoi {price} pe cont, facturat cu planul dvs."
+            "detail": "Apoi {price} pe cont, pe lângă planul dvs. Pro ({planPrice})"
         },
         "lifetimeTrial": {
             "detail": "Apoi {price} pe cont, facturat lunar"
@@ -50,7 +50,7 @@
         },
         "perCoworker": {
             "subscriberTrial": "Apoi {price} per coworker, facturat împreună cu planul dumneavoastră",
-            "workspaceTrial": "Apoi {price} per coworker, facturat împreună cu planul dumneavoastră",
+            "workspaceTrial": "Apoi {price} per coworker, pe lângă planul dvs. Pro ({planPrice})",
             "lifetimeTrial": "Apoi {price} per coworker, facturat lunar",
             "buySlot": "{price} per coworker"
         }
@@ -58,7 +58,8 @@
     "connectHint": {
         "reconnect": "Conectați-vă din nou ca {label}",
         "subscriberTrial": "Gratuit timp de {days} zile, apoi {price}",
-        "workspaceTrial": "$0 în perioada de probă, apoi {price} cu planul dvs.",
+        "workspaceTrial": "$0 în perioada de probă, apoi {price} + planul Pro ({planPrice})",
+        "lifetimeTrial": "$0 în perioada de probă, apoi {price}",
         "default": "Contul cu care acționează coworkerii dvs."
     },
     "addSlot": {
