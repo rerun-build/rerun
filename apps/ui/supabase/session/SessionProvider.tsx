@@ -22,7 +22,7 @@ import { track, readAttribution, getCookie, identifyPerson, joinWorkspaceGroup, 
 import { experimentProperties, readExperimentCookie, STALE_EXPERIMENT_PROPERTIES } from '@rerun/analytics/experiments'
 import { SIGNUP_INTENT_COOKIE, prefixedAttribution, type SignupMethod } from '@rerun/analytics'
 import { reportAffiliateSignup } from '@rerun/contracts'
-import { clearSessionHintCookie, reportAdConversion } from '@rerun/contracts/browser'
+import { adEventId, clearSessionHintCookie, reportAdConversion } from '@rerun/contracts/browser'
 import posthog from 'posthog-js'
 import { useRouter } from 'next/navigation'
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
@@ -320,7 +320,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         // The only moment an affiliate can be credited: the referral cookie is still there, and
         // this effect is the one place that knows the account is new rather than merely signed in.
         reportAffiliateSignup({ email: authUser.email, externalUserId: authUser.id })
-        reportAdConversion({ event: 'CompleteRegistration' })
+        reportAdConversion({ event: 'CompleteRegistration', eventId: adEventId.registration(authUser.id) })
         setSharedCookie('rr_signup_at', String(Date.now()))
         deleteSharedCookie(SIGNUP_INTENT_COOKIE)
     }, [session?.user?.id, signedUpAt])

@@ -17,8 +17,9 @@ import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 // every write goes through the service role, so the browser holds no write on public.users at all
 // (an INSERT it could make would let it plant its row on any workspace before this ran). The `id`
 // comes from the verified auth user, which is what auth.uid() would have tied it to.
-// Answers whether the account is now provisioned and its signup stamped, null when something
-// failed and the next request has to try again.
+// Answers whether the account is now provisioned and its signup stamped, and whether it was born on
+// this very call (`created`, true once in an account's life); null when something failed and the next
+// request has to try again.
 //
 // `locale` is the language of the request (the visitor's cookie, else the browser): a workspace born
 // on it has its coworkers write in that language when they work on their own.
@@ -35,7 +36,7 @@ export async function provisionUser(
     supabase: SupabaseClient<Database>,
     user: User,
     { locale = DEFAULT_LOCALE, ownWorkspace = 'full', referralCode, attribution }: { locale?: Locale; ownWorkspace?: 'full' | 'bare'; referralCode?: string | null; attribution?: AttributionTouches | null } = {},
-): Promise<{ signedUp: boolean } | null> {
+): Promise<{ signedUp: boolean; created: boolean } | null> {
     const existingUser = await selectMaybeSingle(supabase, 'users', ['id', 'workspace_id', 'signed_up_at'] as const, { id: user.id })
 
     // Only a query that came back clean can be read as "this user has no row yet". A failed read
@@ -48,7 +49,7 @@ export async function provisionUser(
     }
 
     if (existingUser.data) {
-        return { signedUp: await stampSignup(user, existingUser.data.signed_up_at, existingUser.data.workspace_id) }
+        return { signedUp: await stampSignup(user, existingUser.data.signed_up_at, existingUser.data.workspace_id), created: false }
     }
 
     const serviceSupabase = createServiceRoleClient()
@@ -90,7 +91,7 @@ export async function provisionUser(
     // An account is born signed up: its allowance comes with it.
     if (ownWorkspace === 'full') await grantRerunTopup(workspace.id, SIGNUP_BUDGET_MICROS)
     if (referralCode) await attachReferral(user.id, workspace.id, referralCode)
-    return { signedUp: true }
+    return { signedUp: true, created: true }
 }
 
 // A row left without its stamp, by an account that was an anonymous visitor once and signed up in

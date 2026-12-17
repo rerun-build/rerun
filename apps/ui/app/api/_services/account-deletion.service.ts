@@ -101,6 +101,7 @@ async function erasePersonalData(admin: Client, userId: string) {
         admin.from('sign_in_codes').delete().eq('user_id', userId),
         admin.from('user_presence').delete().eq('user_id', userId),
         admin.from('user_active_days').delete().eq('user_id', userId),
+        admin.from('ad_click_contexts').delete().eq('user_id', userId),
         admin.from('open_chats').delete().eq('user_id', userId),
         admin.from('open_chat_states').delete().eq('user_id', userId),
         admin

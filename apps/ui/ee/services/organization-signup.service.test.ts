@@ -1,5 +1,6 @@
 import type Stripe from 'stripe'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { whiteLabelMonthlyCents } from '@rerun/contracts'
 
 import { CLIENT, NORDLYS, organizationRow, organizationWorld, OWNER, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
 import type { FakeStripe } from '@/ee/test/stripe-fake'
@@ -29,6 +30,7 @@ vi.mock('@/lib/email/recipient', async () => {
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: async () => 'en' }))
 vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'fr' }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.test' }))
+vi.mock('@/ee/services/billing-ad-conversions.service', () => ({ reportWhiteLabelTrialAdConversion: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
 vi.mock('@rerun/cloud/organizations.server', () => ({
     announceNewOrganization: mocks.announce,
@@ -235,7 +237,7 @@ describe('the checkout', () => {
     beforeEach(() => mocks.stripe.checkout.sessions.create.mockResolvedValue({ id: 'cs_new', client_secret: 'cs_new_secret' }))
 
     it('renders the payment in the page, for the workspaces asked at the white label price, with the account in it', async () => {
-        expect(await signup.createOrganizationCheckout({ name: ' Studio Nova ', workspaces: 12, trial: true, color: null, icon: null })).toEqual({ clientSecret: 'cs_new_secret', sessionId: 'cs_new' })
+        expect(await signup.createOrganizationCheckout({ name: ' Studio Nova ', workspaces: 12, trial: true, color: null, icon: null })).toEqual({ clientSecret: 'cs_new_secret', sessionId: 'cs_new', adConversion: { event: 'InitiateCheckout', eventId: 'chk_cs_new', value: whiteLabelMonthlyCents(12) / 100, currency: 'USD', contentIds: [expect.any(String)] } })
         const params = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
         expect(params).toMatchObject({
             mode: 'subscription',

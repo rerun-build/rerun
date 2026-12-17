@@ -19,12 +19,30 @@ export function callPixelWhenLoaded<Pixel>(pixel: () => Pixel | undefined, call:
     attempt()
 }
 
-export type AdConversion =
-    | { event: 'CompleteRegistration' }
-    | { event: 'StartTrial' }
-    | { event: 'Subscribe'; value: number; currency: 'USD' }
+// One id per conversion, built the same way in the browser and on the server: Meta keeps one of the
+// two copies of an event that share it.
+export const adEventId = {
+    registration: (userId: string) => `reg_${userId}`,
+    checkout: (checkoutSessionId: string) => `chk_${checkoutSessionId}`,
+    trial: (subscriptionId: string) => `trial_${subscriptionId}`,
+    subscription: (subscriptionId: string) => `sub_${subscriptionId}`,
+    invoice: (invoiceId: string) => `inv_${invoiceId}`,
+}
 
-type MetaPixel = (command: 'track', event: AdConversion['event'], parameters?: Record<string, unknown>) => void
+type SignupKind = 'self_serve' | 'white_label'
+
+export type AdConversion =
+    | { event: 'CompleteRegistration'; eventId: string; contentName?: SignupKind }
+    | { event: 'InitiateCheckout'; eventId: string; value: number; currency: 'USD'; contentIds?: string[] }
+    | { event: 'StartTrial'; eventId: string; value: number; currency: 'USD' }
+
+// The fields of Meta's manual advanced matching: the pixel hashes them itself.
+export type MetaPixelUserData = { em?: string; external_id?: string }
+
+type MetaPixel = {
+    (command: 'track', event: AdConversion['event'], parameters: Record<string, unknown>, options: { eventID: string }): void
+    (command: 'init', pixelId: string, userData?: MetaPixelUserData): void
+}
 
 declare global {
     interface Window {
@@ -32,11 +50,46 @@ declare global {
     }
 }
 
+// What the server knows of the person behind a conversion, to let Meta match it to an ad click. The
+// email and the id go out hashed; the rest is what their browser showed when they signed up, or on
+// the request itself.
+export type AdMatchUser = {
+    userId: string
+    email: string | null
+    fbp: string | null
+    fbc: string | null
+    clientIp: string | null
+    userAgent: string | null
+}
+
+// A conversion the server reports on its own (Rerun Cloud's Conversions API). `Subscribe` and
+// `Purchase` only exist here: a payment is seen by the Stripe webhook, never by a browser.
+export type ServerAdConversion = {
+    conversion: AdConversion | { event: 'Subscribe' | 'Purchase'; eventId: string; value: number; currency: 'USD' }
+    user: AdMatchUser
+    eventTime: Date
+    sourceUrl: string
+}
+
+// Meta's own names for the parameters, the ones the server sends in `custom_data` too.
+export function adConversionParameters(conversion: ServerAdConversion['conversion']): Record<string, unknown> {
+    switch (conversion.event) {
+        case 'CompleteRegistration':
+            return conversion.contentName ? { content_name: conversion.contentName } : {}
+        case 'InitiateCheckout':
+            return { value: conversion.value, currency: conversion.currency, ...(conversion.contentIds ? { content_ids: conversion.contentIds } : {}) }
+        case 'StartTrial':
+        case 'Subscribe':
+        case 'Purchase':
+            return { value: conversion.value, currency: conversion.currency }
+    }
+}
+
 // Rerun Cloud loads the Meta pixel on the app (`@rerun/cloud/support`); a self-hosted install never
 // does, so this is a no-op there.
-export function reportAdConversion({ event, ...parameters }: AdConversion): void {
+export function reportAdConversion(conversion: AdConversion): void {
     callPixelWhenLoaded(
         () => window.fbq,
-        fbq => fbq('track', event, parameters),
+        fbq => fbq('track', conversion.event, adConversionParameters(conversion), { eventID: conversion.eventId }),
     )
 }

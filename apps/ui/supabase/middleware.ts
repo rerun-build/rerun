@@ -2,23 +2,27 @@ import type { Database } from '@/app/api/database.types'
 import { provisionUser } from '@/app/api/_services/user-provisioning.service'
 import type { HostSite } from '@/lib/brand/site'
 import { REFERRAL_COOKIE, REFERRAL_PATH } from '@/ee/lib/billing/referral'
+import { agencyOfferOf } from '@/ee/lib/organizations/agency-offer'
+import { START_PATH } from '@/ee/lib/organizations/console-routes'
+import { forgetRefusedAdClick, reportSignupConversion, requestAdContext } from '@/lib/ads/server-conversions'
+import { realEmail } from '@/lib/auth/placeholder-email'
 import { joinOrganization, reachesBeyondOrganization } from '@rerun/cloud/organizations.server'
 import { internalPath } from '@/lib/auth/internal-path'
 import { callerUserAgent } from '@/lib/auth/two-step/devices'
 import { asksSecondStep, awaitsSecondStep, hasTwoStep, sessionLevel, tokenHasTwoStep, TWO_STEP_PATH } from '@/lib/auth/two-step/gate'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { requestHost, requestProtocol } from '@/lib/request-host'
+import { requestHost, requestOrigin, requestProtocol } from '@/lib/request-host'
 import { MOVED_PARAM } from '@/lib/brand/host-paths'
 import { MCP_AUTHORIZE_PATH, MCP_ORGANIZATION_AUTHORIZE_PATH } from '@/lib/mcp/connect'
 import { MOBILE_APP_PATH } from '@/lib/mobile-app'
 import { LAST_WORKSPACE_COOKIE } from '@/lib/workspace/host-workspace'
 import { routes } from '@/lib/routes'
-import { DESKTOP_AUTH_PATH, SESSION_HINT_COOKIE, SESSION_HINT_MAX_AGE, SESSION_HINT_VALUE, parseSessionHintCookie, sharedCookieDomain } from '@rerun/contracts'
+import { adEventId, DESKTOP_AUTH_PATH, SESSION_HINT_COOKIE, SESSION_HINT_MAX_AGE, SESSION_HINT_VALUE, parseSessionHintCookie, sharedCookieDomain } from '@rerun/contracts'
 import { createServerClient } from '@supabase/ssr'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { LOCALE_COOKIE, resolveLocale } from '@rerun/i18n'
 import { ATTRIBUTION_COOKIE, LAST_ATTRIBUTION_COOKIE, attributionTouches, parseAttribution } from '@rerun/analytics'
-import { NextResponse, type NextRequest } from 'next/server'
+import { after, NextResponse, type NextRequest } from 'next/server'
 
 // Every page of the app needs an account. These are the ones a visitor without a session may open:
 // the sign-in itself, and the doors that bring someone to it with something to join (a workspace or a
@@ -185,11 +189,25 @@ async function worksElsewhere(userId: string, organizationId: string): Promise<b
 async function provision(request: NextRequest, supabase: SupabaseClient<Database>, user: User, site: HostSite): Promise<Provisioned> {
     const locale = resolveLocale({ cookie: request.cookies.get(LOCALE_COOKIE)?.value, acceptLanguage: request.headers.get('accept-language') })
     if (site.kind === 'organization') return joinOrganization(user, site.organizationId, { locale })
-    return provisionUser(supabase, user, {
+    const provisioned = await provisionUser(supabase, user, {
         locale,
         referralCode: request.cookies.get(REFERRAL_COOKIE)?.value,
         attribution: attributionTouches(parseAttribution(request.cookies.get(ATTRIBUTION_COOKIE)?.value), parseAttribution(request.cookies.get(LAST_ATTRIBUTION_COOKIE)?.value)),
     })
+    if (provisioned?.created) reportSignup(request, user)
+    return provisioned
+}
+
+// The one request an account is born on: the ads are told after the response, under the id its
+// browser uses. An agency signs in on its way to the white label's form, which it names.
+function reportSignup(request: NextRequest, user: User): void {
+    const context = requestAdContext(request.headers, request.cookies)
+    if (!context) return
+    const agency = request.nextUrl.pathname === START_PATH || agencyOfferOf(request.nextUrl.searchParams.get('next')) !== null
+    const conversion = { event: 'CompleteRegistration', eventId: adEventId.registration(user.id), contentName: agency ? 'white_label' : 'self_serve' } as const
+    // The address the visitor typed: `nextUrl` carries the one Next listens on, behind the proxy.
+    const sourceUrl = `${requestOrigin(request.headers)}${request.nextUrl.pathname}${request.nextUrl.search}`
+    after(() => reportSignupConversion({ id: user.id, email: realEmail(user.email) }, context, conversion, sourceUrl))
 }
 
 export async function updateSession(request: NextRequest, site: HostSite = { kind: 'rerun' }) {
@@ -272,6 +290,8 @@ export async function updateSession(request: NextRequest, site: HostSite = { kin
             provisioned = await provision(request, supabase, user, site)
         }
     }
+
+    if (user && isPageLoad(request)) forgetRefusedAdClick(request.cookies, user.id)
 
     // After every auth call, never before: `setAll` rebuilds `supabaseResponse` from scratch on a
     // token refresh, and a cookie written earlier would go down with the old object. Both early

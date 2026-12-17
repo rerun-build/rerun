@@ -2,6 +2,7 @@
 
 import { SIGNUP_INTENT_COOKIE } from '@rerun/analytics'
 import { getCookie, identifyPerson, track } from '@rerun/analytics/client'
+import { reportAdConversion } from '@rerun/contracts/browser'
 import { Logo } from '@rerun/ui/logo'
 import { useCheckout } from '@stripe/react-stripe-js/checkout'
 import { useTranslations } from 'next-intl'
@@ -54,6 +55,7 @@ export function StartScreen(props: StartScreenProps) {
                 if (session?.key === key) return { ok: true }
                 const result = await startOrganizationAction(startForm(values, look))
                 if (!result.ok) return result
+                reportAdConversion(result.adConversion)
                 track('white_label_start_submitted', { workspaces: values.workspaces, trial: values.trial, logo: !!look.icon, color: colorChoice(look.color) })
                 setLoaded(null)
                 setSession({ key, clientSecret: result.clientSecret, sessionId: result.sessionId })

@@ -8,8 +8,10 @@ import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { isTemplateSubscription } from '@/ee/lib/billing/marketplace'
 import { isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
 import { trialArm } from '@/ee/lib/billing/trial-experiment'
-import { basePriceId, stripe } from '@/ee/lib/billing/stripe'
-import { TRIAL_DAYS, type ForemanClient } from '@rerun/contracts'
+import { basePriceId, idOf, stripe } from '@/ee/lib/billing/stripe'
+import { checkoutConversion, planTrialConversion } from '@/ee/lib/billing/ad-conversions'
+import { reportPlanTrialAdConversion } from '@/ee/services/billing-ad-conversions.service'
+import { TRIAL_DAYS, planPriceCents, type ForemanClient } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { AppError } from '@/lib/i18n/action-error'
@@ -150,6 +152,7 @@ export async function startCardlessTrialFor(workspaceId: number, client: Foreman
     )
 
     await applySubscriptionToWorkspace(subscription)
+    await reportPlanTrialAdConversion(subscription)
     return isSubscriptionEntitled(subscription.status)
 }
 
@@ -160,7 +163,8 @@ export const CARD_TRIAL_SELECTION: FullPlanSelection = { quantities: ZERO_QUANTI
 const CARD_TRIAL_METADATA_KEY = 'card_trial'
 export const TERMS_ACCEPTED_METADATA_KEY = 'terms_accepted_at'
 
-export type PlanCheckoutSession = { clientSecret: string; sessionId: string; trial: boolean }
+// `adConversion` is the opened checkout, told to the ads by the browser and by the server under one id.
+export type PlanCheckoutSession = { clientSecret: string; sessionId: string; trial: boolean; adConversion: ReturnType<typeof checkoutConversion> }
 
 // The plan Checkout, rendered by the app itself (`ui_mode: 'elements'`): the Payment Element sits in
 // the dialog's own column, under the dialog's own summary and button. Stripe still creates the
@@ -175,10 +179,12 @@ export async function createPlanCheckoutSession(requested: PlanSelection): Promi
     assertValidSelection(selection)
     const params = await basePlanCheckoutParams()
     const trial = !!params.subscription_data?.trial_period_days
+    const sold = trial ? CARD_TRIAL_SELECTION : selection
+    const lineItems = planLineItems(sold)
 
     const checkout = await stripe.checkout.sessions.create({
         ...params,
-        line_items: planLineItems(trial ? CARD_TRIAL_SELECTION : selection),
+        line_items: lineItems,
         metadata: { ...params.metadata, ...(trial ? { [CARD_TRIAL_METADATA_KEY]: '1' } : {}) },
         // The address is what the tax is computed from, so the dialog always renders the address form.
         billing_address_collection: 'required',
@@ -188,7 +194,8 @@ export async function createPlanCheckoutSession(requested: PlanSelection): Promi
     })
 
     if (!checkout.client_secret) throw new Error('Stripe did not return a checkout secret')
-    return { clientSecret: checkout.client_secret, sessionId: checkout.id, trial }
+    const adConversion = checkoutConversion(checkout.id, planPriceCents(sold.quantities, sold.interval, sold.machineSize), lineItems.map(item => item.price))
+    return { clientSecret: checkout.client_secret, sessionId: checkout.id, trial, adConversion }
 }
 
 async function requireOpenPlanSession(sessionId: string): Promise<Stripe.Checkout.Session> {
@@ -227,7 +234,9 @@ export async function acceptPlanTerms(sessionId: string): Promise<void> {
 // entitlement, so this is a read: `pending` means it has not landed yet, and `trial_refused` is the
 // one outcome where a completed checkout leaves the workspace with nothing (enforceTrialCardClaim
 // cancels a trial started on a card that already had one).
-export type CheckoutOutcome = { state: 'entitled' | 'trial_refused' | 'pending' }
+// A trial that just started carries its conversion, so the browser tells the ads under the id the
+// webhook uses.
+export type CheckoutOutcome = { state: 'entitled'; trialConversion?: ReturnType<typeof planTrialConversion> } | { state: 'trial_refused' | 'pending' }
 
 export async function readCheckoutOutcome(sessionId: string): Promise<CheckoutOutcome> {
     const workspaceId = await requireWorkspaceId()
@@ -236,7 +245,10 @@ export async function readCheckoutOutcome(sessionId: string): Promise<CheckoutOu
 
     const supabase = createServiceRoleClient()
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['subscription_status', 'trial_ends_at'] as const, { id: workspaceId })
-    if (isSubscriptionEntitled(workspace?.subscription_status)) return { state: 'entitled' }
+    if (isSubscriptionEntitled(workspace?.subscription_status)) {
+        const subscriptionId = idOf(session.subscription)
+        return workspace?.subscription_status === 'trialing' && subscriptionId ? { state: 'entitled', trialConversion: planTrialConversion(subscriptionId) } : { state: 'entitled' }
+    }
 
     // A trial that was refused for card reuse is cancelled the moment it is created, and the
     // workspace is stamped as having spent its trial. Session complete plus trial spent plus no

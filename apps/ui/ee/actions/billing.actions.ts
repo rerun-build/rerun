@@ -2,6 +2,7 @@
 
 import type { Database } from '@/app/api/database.types'
 import { actorFromContext } from '@/app/api/_auth/access'
+import { reportRequestConversion } from '@/lib/ads/server-conversions'
 import { refuseManagedSession, refuseManagedWorkspace } from '@/app/api/_auth/managed-workspace'
 import { requireAdminContext, requireWorkspaceContext, requireWorkspaceId, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import {
@@ -250,7 +251,9 @@ export async function requestRenewalReminderAction(): Promise<{ ok: true; remind
 export async function createPlanCheckoutAction(selection: PlanSelection): Promise<({ ok: true } & PlanCheckoutSession) | ActionFailure> {
     try {
         await requireBuyer()
-        return { ok: true, ...(await createPlanCheckoutSession(planSelectionSchema.parse(selection))) }
+        const session = await createPlanCheckoutSession(planSelectionSchema.parse(selection))
+        await reportRequestConversion(session.adConversion)
+        return { ok: true, ...session }
     } catch (err) {
         return failureOf(err, 'startCheckoutFailed')
     }

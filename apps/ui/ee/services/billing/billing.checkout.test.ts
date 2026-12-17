@@ -3,7 +3,7 @@ import { m, WORKSPACE_ID, useDb, sub, resetBillingMocks } from './billing.harnes
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { fakeSupabase } from '@/test/supabase-fake'
-import { TRIAL_DAYS } from '@rerun/contracts'
+import { TRIAL_DAYS, ZERO_QUANTITIES, planPriceCents } from '@rerun/contracts'
 import { acceptPlanTerms, checkoutPaymentMethodId, completeCardSetupSession, createPlanCardSetupSession, createPlanCheckoutSession, updatePlanCheckoutSession, readCheckoutOutcome, syncStripeCustomerEmail } from '@/ee/services/billing'
 
 beforeEach(resetBillingMocks)
@@ -19,6 +19,12 @@ describe('readCheckoutOutcome', () => {
         useDb({ row: { subscription_status: 'trialing', trial_ends_at: '2026-10-01T00:00:00Z' } })
         vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValue({ status: 'complete', metadata: { workspace_id: '7' } } as never)
         await expect(readCheckoutOutcome('cs_1')).resolves.toEqual({ state: 'entitled' })
+    })
+
+    it('hands a trial that just started its conversion, under the id the webhook reports it', async () => {
+        useDb({ row: { subscription_status: 'trialing', trial_ends_at: '2026-10-01T00:00:00Z' } })
+        vi.mocked(stripe.checkout.sessions.retrieve).mockResolvedValue({ status: 'complete', subscription: 'sub_9', metadata: { workspace_id: '7' } } as never)
+        await expect(readCheckoutOutcome('cs_1')).resolves.toEqual({ state: 'entitled', trialConversion: { event: 'StartTrial', eventId: 'trial_sub_9', value: planPriceCents(ZERO_QUANTITIES, 'monthly') / 100, currency: 'USD' } })
     })
 
     it('reports a trial refused for a reused card', async () => {
@@ -67,7 +73,11 @@ describe('createPlanCheckoutSession', () => {
 
     it('sells the selection in the app-rendered mode, billed today once the trial is spent', async () => {
         useDb({ row: { stripe_customer_id: 'cus_1', trial_ends_at: '2026-01-01', subscription_status: 'canceled' } })
-        await expect(createPlanCheckoutSession({ quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'yearly' })).resolves.toEqual({ clientSecret: 'secret_1', sessionId: 'cs_1', trial: false })
+        const quantities = { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }
+        const created = await createPlanCheckoutSession({ quantities, interval: 'yearly' })
+        expect(created).toMatchObject({ clientSecret: 'secret_1', sessionId: 'cs_1', trial: false })
+        expect(created.adConversion).toMatchObject({ event: 'InitiateCheckout', eventId: 'chk_cs_1', value: planPriceCents(quantities, 'yearly') / 100, currency: 'USD' })
+        expect(created.adConversion.contentIds).toEqual(vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]!.line_items!.map(item => item.price))
 
         const params = vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]!
         expect(params).toMatchObject({

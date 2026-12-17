@@ -48,6 +48,8 @@ vi.mock('../billing-analytics.service', () => ({
     reportTrialConverted: m.reportTrialConverted,
     reportTrialPaymentFailed: m.reportTrialPaymentFailed,
 }))
+// The ads are told of a trial best effort, beside the sync: nothing a billing test reads.
+vi.mock('@/ee/services/billing-ad-conversions.service', () => ({ reportPlanTrialAdConversion: vi.fn() }))
 vi.mock('@rerun/cloud/engines', () => ({ requestBoxRestore: m.requestBoxRestore, readMachine: m.readMachine, applyMachineSize: m.applyMachineSize }))
 vi.mock('@/app/api/_services/waitlist.service', () => ({ resolveEngineWaitlist: m.resolveEngineWaitlist }))
 vi.mock('@/ee/lib/billing/trial-experiment', async importOriginal => {

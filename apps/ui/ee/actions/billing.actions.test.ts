@@ -25,6 +25,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOrigi
 vi.mock('@/app/api/_auth/ownership', () => ({ requireAdminContext: vi.fn(), requireWorkspaceId: vi.fn() }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: async () => ({ workspace: { id: 42, organization_id: null } }) }))
 vi.mock('@/app/api/_services/getting-started.service', () => ({ markPaymentMethodAdded: vi.fn() }))
+vi.mock('@/lib/ads/server-conversions', () => ({ reportRequestConversion: vi.fn() }))
 vi.mock('@/ee/services/billing', () => ({
     PLAN_CARD_SETUP_KIND: 'plan_card_setup',
     acceptPlanTerms: vi.fn(),
@@ -121,9 +122,11 @@ describe('confirmCardSetupAction', () => {
     })
 })
 
+const CHECKOUT_CONVERSION = { event: 'InitiateCheckout' as const, eventId: 'chk_cs_1', value: 29, currency: 'USD' as const, contentIds: ['price_base'] }
+
 describe('the thin billing actions', () => {
     const cases: [string, () => Promise<unknown>, () => void, unknown][] = [
-        ['createPlanCheckoutAction', () => createPlanCheckoutAction(SELECTION), () => vi.mocked(billing.createPlanCheckoutSession).mockResolvedValue({ clientSecret: 'sec', sessionId: 'cs_1', trial: false }), { ok: true, clientSecret: 'sec', sessionId: 'cs_1', trial: false }],
+        ['createPlanCheckoutAction', () => createPlanCheckoutAction(SELECTION), () => vi.mocked(billing.createPlanCheckoutSession).mockResolvedValue({ clientSecret: 'sec', sessionId: 'cs_1', trial: false, adConversion: CHECKOUT_CONVERSION }), { ok: true, clientSecret: 'sec', sessionId: 'cs_1', trial: false, adConversion: CHECKOUT_CONVERSION }],
         ['updatePlanCheckoutAction', () => updatePlanCheckoutAction('cs_1', SELECTION), () => vi.mocked(billing.updatePlanCheckoutSession).mockResolvedValue(undefined), { ok: true }],
         ['acceptPlanTermsAction', () => acceptPlanTermsAction('cs_1'), () => vi.mocked(billing.acceptPlanTerms).mockResolvedValue(undefined), { ok: true }],
         ['createPlanCardSetupAction', () => createPlanCardSetupAction(), () => vi.mocked(billing.createPlanCardSetupSession).mockResolvedValue({ clientSecret: 'sec', sessionId: 'cs_1' }), { ok: true, clientSecret: 'sec', sessionId: 'cs_1' }],

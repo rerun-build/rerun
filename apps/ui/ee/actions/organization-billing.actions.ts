@@ -17,6 +17,7 @@ import {
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
 import { resizeOrganizationWorkspace } from '@/ee/services/organization-machines.service'
 import { acceptOrganizationTerms, createOrganizationCheckout, readOrganizationCheckout, type CheckoutReturn, type OrganizationCheckoutSession } from '@/ee/services/organization-signup.service'
+import { reportRequestConversion } from '@/lib/ads/server-conversions'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 
 type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
@@ -48,10 +49,12 @@ async function attempt<T extends object>(work: () => Promise<T>, fallback: Error
 
 // name, workspaces, trial, and the look picked before paying: color, and `icon` when one was given.
 export async function startOrganizationAction(formData: FormData): Promise<Result<OrganizationCheckoutSession>> {
-    return attempt(() => {
+    return attempt(async () => {
         const form = z.instanceof(FormData).parse(formData)
         const field = (key: string) => form.get(key)
-        return createOrganizationCheckout(startSchema.parse({ name: field('name'), workspaces: field('workspaces'), trial: field('trial'), color: field('color') || null, icon: field('icon') || null }))
+        const session = await createOrganizationCheckout(startSchema.parse({ name: field('name'), workspaces: field('workspaces'), trial: field('trial'), color: field('color') || null, icon: field('icon') || null }))
+        await reportRequestConversion(session.adConversion)
+        return session
     })
 }
 

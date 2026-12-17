@@ -19,6 +19,8 @@ const mocks = vi.hoisted(() => ({
     selectMaybeSingle: vi.fn(),
     joinOrganization: vi.fn(),
     reachesBeyond: vi.fn(),
+    reportSignupConversion: vi.fn(),
+    forgetRefusedAdClick: vi.fn(),
 }))
 
 // The JWT the request carries says what the auth server would: same refresh, same user.
@@ -48,8 +50,19 @@ vi.mock('./serviceRole', () => ({ createServiceRoleClient: () => ({ from: () => 
 
 vi.mock('./supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle }))
 vi.mock('@rerun/cloud/organizations.server', () => ({ joinOrganization: mocks.joinOrganization, reachesBeyondOrganization: mocks.reachesBeyond }))
+vi.mock('@/app/api/_services/user-provisioning.service', async importOriginal => {
+    const real = await importOriginal<typeof import('@/app/api/_services/user-provisioning.service')>()
+    return { provisionUser: vi.fn(real.provisionUser) }
+})
+vi.mock('@/lib/ads/server-conversions', () => ({
+    requestAdContext: () => ({ fbp: null, fbc: null, clientIp: null, userAgent: null }),
+    reportSignupConversion: mocks.reportSignupConversion,
+    forgetRefusedAdClick: mocks.forgetRefusedAdClick,
+}))
+vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: (task: () => unknown) => task() }))
 
 const { isPublicPath, provisioningNeeded, updateSession } = await import('./middleware')
+const { provisionUser } = await import('@/app/api/_services/user-provisioning.service')
 
 const DOCUMENT = { 'sec-fetch-dest': 'document' }
 // What a navigation looks like from a browser older than Sec-Fetch-Dest (Safari before 16.4).
@@ -69,6 +82,8 @@ describe('updateSession', () => {
         mocks.level.mockReset().mockResolvedValue({ data: { currentLevel: 'aal1' } })
         mocks.refreshSession.mockReset().mockResolvedValue({ data: {}, error: null })
         mocks.updateUserById.mockReset().mockResolvedValue({ data: {}, error: null })
+        mocks.reportSignupConversion.mockReset()
+        mocks.forgetRefusedAdClick.mockReset()
         getClaims.mockClear()
         mocks.selectMaybeSingle.mockReset().mockResolvedValue({ data: { id: 'user-1', workspace_id: 'workspace-1', signed_up_at: '2026-01-01T00:00:00Z' }, error: null })
     })
@@ -112,6 +127,24 @@ describe('updateSession', () => {
             expect(mocks.selectMaybeSingle).toHaveBeenCalledTimes(1)
             expect(response.cookies.get('rerun-provisioned')?.value).toBe('user-1.1')
             expect(response.cookies.get('rerun-provisioned')?.httpOnly).toBe(true)
+        })
+
+        it("tells the ads of an account born on this request under the address the visitor typed, not the one Next listens on", async () => {
+            mocks.getUser.mockResolvedValue({ data: { user: { id: 'user-1', is_anonymous: false, email: 'ada@example.com' } } })
+            vi.mocked(provisionUser).mockResolvedValueOnce({ signedUp: true, created: true })
+
+            await updateSession(new NextRequest('http://localhost:3000/board?tab=1', { method: 'POST', headers: { host: 'app.rerun.build' } }))
+
+            expect(mocks.reportSignupConversion).toHaveBeenCalledWith(expect.anything(), expect.anything(), expect.objectContaining({ eventId: 'reg_user-1', contentName: 'self_serve' }), 'https://app.rerun.build/board?tab=1')
+        })
+
+        it('forgets the ad click of a signed-in person on a page load', async () => {
+            mocks.getUser.mockResolvedValue({ data: { user: { id: 'user-1', is_anonymous: false } } })
+
+            const request = new NextRequest('https://app.rerun.build/board', { headers: { ...DOCUMENT, cookie: 'rerun-provisioned=user-1.1; rerun-consent=v1:denied:1' } })
+            await updateSession(request)
+
+            expect(mocks.forgetRefusedAdClick).toHaveBeenCalledWith(request.cookies, 'user-1')
         })
 
         it('leaves no cookie when the provisioning read failed, so the next request tries again', async () => {

@@ -9,6 +9,7 @@ import {
     stampFirstPlanPayment,
 } from '@/ee/services/billing'
 import { reportPlanInvoicePaid, reportSubscriptionCancelRequested, reportWhiteLabelCheckoutAbandoned } from '@/ee/services/billing-analytics.service'
+import { reportPlanPaymentAdConversions, reportPlanTrialAdConversion } from '@/ee/services/billing-ad-conversions.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'
 import { recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
@@ -38,6 +39,7 @@ vi.mock('@/ee/services/billing', () => ({
     stampFirstPlanPayment: vi.fn(),
 }))
 vi.mock('@/ee/services/billing-analytics.service', () => ({ reportPlanInvoicePaid: vi.fn(), reportSubscriptionCancelRequested: vi.fn(), reportWhiteLabelCheckoutAbandoned: vi.fn() }))
+vi.mock('@/ee/services/billing-ad-conversions.service', () => ({ reportOrganizationPaymentAdConversions: vi.fn(), reportPlanPaymentAdConversions: vi.fn(), reportPlanTrialAdConversion: vi.fn() }))
 vi.mock('@/app/api/_services/getting-started.service', () => ({ markPaymentMethodAdded: vi.fn() }))
 vi.mock('@/ee/services/trial-card.service', () => ({ enforceTrialCardClaim: vi.fn() }))
 vi.mock('@/ee/services/credit-purchase.service', async importOriginal => ({
@@ -209,6 +211,7 @@ describe('checkout.session.completed', () => {
         expect(enforceTrialCardClaim).toHaveBeenCalledWith(planSubscription, expect.objectContaining({ id: 'cs_1' }))
         expect(applySubscriptionToWorkspace).toHaveBeenCalledWith(settled)
         expect(adoptCheckoutPaymentMethodAsDefault).toHaveBeenCalledWith(expect.objectContaining({ id: 'cs_1' }), settled)
+        expect(reportPlanTrialAdConversion).toHaveBeenCalledWith(settled)
         const order = [enforceTrialCardClaim, applySubscriptionToWorkspace, adoptCheckoutPaymentMethodAsDefault].map(fn => vi.mocked(fn).mock.invocationCallOrder[0])
         expect(order).toEqual([...order].sort((a, b) => a - b))
     })
@@ -223,6 +226,7 @@ describe('checkout.session.completed', () => {
         expect(stripe.subscriptions.retrieve).toHaveBeenCalledWith('sub_plan')
         expect(applySubscriptionToWorkspace).not.toHaveBeenCalled()
         expect(adoptCheckoutPaymentMethodAsDefault).not.toHaveBeenCalled()
+        expect(reportPlanTrialAdConversion).not.toHaveBeenCalled()
     })
 })
 
@@ -344,9 +348,9 @@ describe('customer.subscription.*', () => {
 })
 
 describe('invoice.*', () => {
-    it('records a credit purchase, reports the payment, stamps the first payment and rewards a referral, in that order', async () => {
+    it('records a credit purchase, reports the payment to analytics and the ads, stamps the first payment and rewards a referral, in that order', async () => {
         await deliver('invoice.paid', { id: 'in_1' })
-        const fns = [recordCreditInvoice, reportPlanInvoicePaid, stampFirstPlanPayment, rewardReferral]
+        const fns = [recordCreditInvoice, reportPlanInvoicePaid, reportPlanPaymentAdConversions, stampFirstPlanPayment, rewardReferral]
         for (const fn of fns) expect(fn).toHaveBeenCalledWith(expect.objectContaining({ id: 'in_1' }))
         const order = fns.map(fn => vi.mocked(fn).mock.invocationCallOrder[0])
         expect(order).toEqual([...order].sort((a, b) => a - b))

@@ -29,7 +29,7 @@ beforeEach(() => {
 
 describe('provisionUser', () => {
     it('stamps a row left without its signup, with the allowance, once', async () => {
-        expect(await provisionUser(existing(null).client, account)).toEqual({ signedUp: true })
+        expect(await provisionUser(existing(null).client, account)).toEqual({ signedUp: true, created: false })
 
         expect(grantRerunTopup).toHaveBeenCalledTimes(1)
     })
@@ -37,8 +37,8 @@ describe('provisionUser', () => {
     it('asks no account for a phone number as it signs up', async () => {
         service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
 
-        expect(await provisionUser(fakeSupabase().client, account)).toEqual({ signedUp: true })
-        expect(await provisionUser(existing(null).client, account)).toEqual({ signedUp: true })
+        expect(await provisionUser(fakeSupabase().client, account)).toEqual({ signedUp: true, created: true })
+        expect(await provisionUser(existing(null).client, account)).toEqual({ signedUp: true, created: false })
 
         expect(payloads(service)).toEqual([])
     })
@@ -47,7 +47,7 @@ describe('provisionUser', () => {
         service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
         const request = fakeSupabase()
 
-        expect(await provisionUser(request.client, account)).toEqual({ signedUp: true })
+        expect(await provisionUser(request.client, account)).toEqual({ signedUp: true, created: true })
 
         expect(service.writes('users').map(write => write.payload)).toEqual([expect.objectContaining({ signed_up_at: expect.any(String) })])
         expect(grantRerunTopup).toHaveBeenCalledWith(7, expect.any(Number))

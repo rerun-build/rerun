@@ -9,6 +9,7 @@ import {
     stampFirstPlanPayment,
 } from '@/ee/services/billing'
 import { reportPlanInvoicePaid, reportSubscriptionCancelRequested, reportWhiteLabelCheckoutAbandoned } from '@/ee/services/billing-analytics.service'
+import { reportOrganizationPaymentAdConversions, reportPlanPaymentAdConversions, reportPlanTrialAdConversion } from '@/ee/services/billing-ad-conversions.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { enforceTrialCardClaim } from '@/ee/services/trial-card.service'
 import { isCreditCheckoutSession, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase } from '@/ee/services/credit-purchase.service'
@@ -110,6 +111,7 @@ export async function POST(req: Request) {
                     if (!settled) break
                     await applySubscriptionToWorkspace(settled)
                     await adoptCheckoutPaymentMethodAsDefault(session, settled)
+                    await reportPlanTrialAdConversion(settled)
                 }
                 break
             }
@@ -175,10 +177,14 @@ export async function POST(req: Request) {
             case 'invoice.paid': {
                 const invoice = event.data.object
                 if (await recordAppsPackInvoice(invoice)) break
-                if (await recordOrganizationInvoice(invoice, 'paid')) break
+                if (await recordOrganizationInvoice(invoice, 'paid')) {
+                    await reportOrganizationPaymentAdConversions(invoice)
+                    break
+                }
                 await runEach([
                     () => recordCreditInvoice(invoice),
                     () => reportPlanInvoicePaid(invoice),
+                    () => reportPlanPaymentAdConversions(invoice),
                     // The only place a real charge is observed, and therefore the only place the
                     // "this workspace has paid" guardrail can be stamped.
                     () => stampFirstPlanPayment(invoice),

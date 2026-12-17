@@ -1,11 +1,12 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isSelfServeWorkspaceCount, normalizeHex, TRIAL_DAYS, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES } from '@rerun/contracts'
+import { isSelfServeWorkspaceCount, normalizeHex, TRIAL_DAYS, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelMonthlyCents } from '@rerun/contracts'
 import { isLocale, type Locale } from '@rerun/i18n'
 import type Stripe from 'stripe'
 
 import { UnauthenticatedError } from '@/app/api/_auth/errors'
 import type { Database } from '@/app/api/database.types'
+import { checkoutConversion } from '@/ee/lib/billing/ad-conversions'
 import { isAppsPackSubscription } from '@/ee/lib/billing/apps-pack'
 import { WHITE_LABEL_TERMS_VERSION } from '@/ee/lib/billing/consent'
 import { stopBilling } from '@/ee/lib/billing/stop-billing'
@@ -16,6 +17,7 @@ import { START_DONE_PATH } from '@/ee/lib/organizations/console-routes'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
 import { slugProblem, suggestSlug } from '@/ee/lib/organizations/slugs'
 import { checkoutPaymentMethodId, recordTermsAccepted, TERMS_ACCEPTED_METADATA_KEY } from '@/ee/services/billing'
+import { reportWhiteLabelTrialAdConversion } from '@/ee/services/billing-ad-conversions.service'
 import { reportWhiteLabelTrial } from '@/ee/services/billing-analytics.service'
 import { noticeOrganizationTrialStarted, welcomeOrganization } from '@/ee/services/organization-billing-notices.service'
 import { resyncOrganizationItems } from '@/ee/services/organization-items.service'
@@ -84,7 +86,7 @@ function assertStart({ name, workspaces }: Pick<OrganizationStart, 'name' | 'wor
     if (!isSelfServeWorkspaceCount(workspaces)) throw new AppError('organizationWorkspaceCount', { min: WHITE_LABEL_MIN_WORKSPACES, max: WHITE_LABEL_SELF_SERVE_MAX })
 }
 
-export type OrganizationCheckoutSession = { clientSecret: string; sessionId: string }
+export type OrganizationCheckoutSession = { clientSecret: string; sessionId: string; adConversion: ReturnType<typeof checkoutConversion> }
 
 // The Checkout of a new organization, with its free trial unless the agency asked for none. Refused to
 // an account that already owns one: its console is where it grows. The renewal of an ended organization
@@ -128,7 +130,7 @@ export async function createOrganizationCheckout(start: OrganizationStart): Prom
         return_url: `${origin}${START_DONE_PATH}?session_id={CHECKOUT_SESSION_ID}`,
     })
     if (!checkout.client_secret) throw new Error('Stripe did not return a checkout secret')
-    return { clientSecret: checkout.client_secret, sessionId: checkout.id }
+    return { clientSecret: checkout.client_secret, sessionId: checkout.id, adConversion: checkoutConversion(checkout.id, whiteLabelMonthlyCents(input.workspaces), [whiteLabelPriceId()]) }
 }
 
 // The agency ticked the terms on the page: the time lands on the session, read back by the delivery.
@@ -325,7 +327,10 @@ export async function deliverOrganizationCheckout(session: Stripe.Checkout.Sessi
         if (!owned) console.error('[organizations] a paid organization has no owner: the account that paid is gone', { organizationId: opened.organizationId, session: session.id })
         const trialEndsAt = subscription.status === 'trialing' && subscription.trial_end ? new Date(subscription.trial_end * 1000).toISOString() : null
         await afterOpening(supabase, opened.organizationId, meta, session, owned, trialEndsAt)
-        if (trialEndsAt) await reportWhiteLabelTrial('white_label_trial_started', opened.organizationId, subscription)
+        if (trialEndsAt) {
+            await reportWhiteLabelTrial('white_label_trial_started', opened.organizationId, subscription)
+            await reportWhiteLabelTrialAdConversion(subscription)
+        }
     }
     return { organizationId: opened.organizationId, ownerUserId: meta.userId }
 }

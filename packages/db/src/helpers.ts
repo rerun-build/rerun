@@ -67,6 +67,7 @@ type TableWithoutId = { [T in TableName]: 'id' extends keyof TableRow<T> ? never
 // The primary key of every relation without an `id` column, which a page is ordered by. The map is
 // typed from the Database type, so a new table without an `id` fails the typecheck until it is listed.
 const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & string)[] } = {
+    ad_click_contexts: ['user_id'],
     app_build_days: ['day', 'platform', 'build', 'user_id'],
     app_connection_agents: ['agent_id', 'connection_id'],
     app_usage_counters: ['scope', 'action', 'period'],
