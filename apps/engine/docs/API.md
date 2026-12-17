@@ -110,7 +110,8 @@ version the folder is at against the one this build takes it to.
   run, `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
-  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `vault`, `vault.rename` (a
+  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `connections.azure` (Azure connections, their deployments probed on
+creation), `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `messages.page`
@@ -432,10 +433,11 @@ once makes it available to every agent, and each agent points at one through `co
 Several connections can share a provider, which is the point: one Claude subscription per person.
 
 `provider` is one of `rerun`, `anthropic`, `claude`, `codex`, `openai`, `google`, `openrouter`,
-`opencode`, `custom`, `grok`, `antigravity` (`providerSchema` in `packages/contracts/src/agent.ts`). `claude` and
+`opencode`, `custom`, `grok`, `antigravity`, `azure` (`providerSchema` in `packages/contracts/src/agent.ts`). `claude` and
 `codex` are the Claude and ChatGPT subscriptions, run through the Claude Code and Codex CLIs; `grok`
 is the Grok subscription, run in the engine's own loop (see Grok connections below); `antigravity` is
-a Google AI plan, run through Antigravity's CLI (see Antigravity connections below).
+a Google AI plan, run through Antigravity's CLI (see Antigravity connections below); `azure` is a
+Microsoft Azure AI Foundry resource of the customer's, on its key (see Azure connections below).
 
 Credentials live in `connections/<id>/.env` (chmod 600) and are **never returned** by any
 endpoint. A Codex connection also owns `connections/<id>/.codex/`, so the agents sharing a
@@ -684,6 +686,37 @@ over the Agent Client Protocol:
   verified → "Google needs to verify this account" and Google's link, a model with no room → a retry,
   a 429 with room left in the plan → a refusal never retried, a sign-in refused (`-32000`) → "Antigravity
   sign-in refused (401)" once it failed again at 5, 10 and 20 seconds.
+
+### Azure connections
+
+`provider: "azure"` is a Microsoft Azure AI Foundry resource, paid on the customer's Azure bill. The
+connection keeps the resource's key in `.env` (`AZURE_API_KEY`) and its one host in `baseUrl`
+(`https://<resource>.services.ai.azure.com`, which serves `/openai/v1` and `/anthropic/v1`). Its models
+are the resource's deployments, by name, and `azure` describes them:
+
+```json
+{
+  "deployments": { "gpt-5.4-mini": { "format": "openai", "model": "gpt-5.4-mini", "requestsPerMinute": 200, "tokensPerMinute": 200000 } },
+  "unavailable": [{ "model": "claude-sonnet-5-5", "reason": "quota" }],
+  "resource": { "subscriptionId": "…", "resourceGroup": "rerun", "account": "rerun-1a2b3c4d", "region": "swedencentral" }
+}
+```
+
+- `format` is how a run speaks to the deployment: `anthropic` (Claude, Anthropic Messages at
+  `/anthropic/v1`, the key as `x-api-key`, output capped at 32k tokens), `openai` (OpenAI's models, the
+  Responses API at `/openai/v1`, the key as a bearer, `store: false`), `chat` (the others, chat
+  completions, Responses when a model asks for it). Caching, reasoning and screenshots follow it.
+- `POST /connections` and `PATCH /connections/:id` probe every name of `models` that `deployments` does
+  not describe yet, with the key: Anthropic's route, then chat completions (`max_completion_tokens: 16`),
+  which gives the model and the `x-ratelimit-limit-*` of the deployment. A missing deployment answers
+  `400 { error: "Azure resource has no deployment \`<name>\`" }`, a refused key
+  `400 { error: "Azure refused the key of this resource: …" }`, and nothing is written.
+- `unavailable` and `resource` are what the hub's Microsoft sign-in recorded; the engine only keeps them.
+- A run's refusals are rewritten: a `401` becomes `Azure refused the key of this resource: …` (and marks
+  the connection `credentialRejected`), a `404 DeploymentNotFound` becomes
+  ``Azure resource has no deployment `<name>` `` (`modelNotInPlan`), the content filter and "Data
+  retention required" become `Provider returned error: …`. A `429` is waited out as `retry-after-ms`
+  asks, as on a custom connection.
 
 ### Custom connections
 

@@ -68,6 +68,17 @@ The models behind the Chief of Staff and its helpers run on `OPENROUTER_API_KEY`
 
 The Rerun models themselves are set in code, not in `.env`: see [AI models](/self-host/models#the-rerun-models).
 
+### Microsoft Azure
+
+To let an admin add [Microsoft Azure](/self-host/models#microsoft-azure) by signing in with Microsoft, register an app of your own in Microsoft Entra: **Accounts in any organizational directory** (multi-tenant), a **Web** redirect URI `<NEXT_PUBLIC_APP_URL>/api/oauth/azure/callback`, the delegated permission **Azure Service Management › user_impersonation**, and a client secret. Without it, Microsoft Azure is added with the endpoint and key of a resource.
+
+| Variable | Required | Default | What it does |
+| --- | --- | --- | --- |
+| `RERUN_AZURE_CLIENT_ID` | Optional | empty | The Application (client) ID of your Entra app. Shows **Sign in with Microsoft** when set with the secret. |
+| `RERUN_AZURE_CLIENT_SECRET` | Optional | empty | A client secret of that app. |
+| `RERUN_AZURE_AUTHORITY` | Optional | `https://login.microsoftonline.com` | The sign-in address, for Azure Government or Azure China. |
+| `RERUN_AZURE_ARM_URL` | Optional | `https://management.azure.com` | The Resource Manager address, for Azure Government or Azure China. |
+
 ## Admins
 
 | Variable | Required | Default | What it does |

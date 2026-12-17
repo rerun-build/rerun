@@ -76,7 +76,7 @@ Click the model pill in the message box to change the model. The picker lists:
 - **Workspace default**, with the model it stands for. A check on the left marks it when the coworker follows it.
 - **Pinned**, the models you pinned, whatever their provider. See [Pin your models to the top](#pin-your-models-to-the-top).
 - One group per AI connection of the workspace, under its name, with what is left of its credit or of its plan beside it. A brain at the end of each row rates the model's intelligence: the more of its four lines are lit, from the bottom up, the more capable the model. Hover it for the level (**Light**, **Balanced**, **Smart** or **Smartest**, out of 6).
-- **Add a provider**, to connect a **Subscription** (**Claude Pro or Max**, **ChatGPT Plus or Pro**, **SuperGrok**, **Google AI Pro or Ultra**) or an **API key** (Anthropic, OpenAI, Google, OpenRouter, or a **Custom endpoint** for your own model), and **Manage connections**.
+- **Add a provider**, to connect a **Subscription** (**Claude Pro or Max**, **ChatGPT Plus or Pro**, **SuperGrok**, **Google AI Pro or Ultra**) or an **API key** (Anthropic, OpenAI, Google, OpenRouter, **Microsoft Azure**, or a **Custom endpoint** for your own model), and **Manage connections**.
 
 When you create a coworker, the model on the left of **Next**, under its name, is the one it runs by default, its first message included. Leave it on the workspace default and the coworker follows the workspace's default model. The list is the same as in the chat, and you can still change the model afterwards.
 
@@ -129,6 +129,10 @@ Each level goes to the provider under the same name, in the field its API or com
 | | GPT-OSS 120B | none | |
 | Google key | Gemini | Low, Medium, High | `thinkingLevel` of the Gemini API |
 | OpenRouter | Claude (except Haiku 4.5), OpenAI and Google models | Low, Medium, High | `reasoning.effort` of the OpenRouter request |
+| Microsoft Azure | a deployment named after GPT-5.6, GPT-6 and later | Low, Medium, High, Extra high, Max | `reasoning.effort` of the Responses API |
+| | a deployment named after GPT-5 to GPT-5.5 | Low, Medium, High | the same |
+| | a deployment named after Claude | as on an Anthropic key | `effort` of the Anthropic API |
+| | any other deployment | none | |
 | Custom endpoint | every model | Low, Medium, High | `reasoning_effort` over the OpenAI chat format, `reasoning.effort` over the Responses API |
 
 The **Rerun** models and OpenCode have no **Reasoning** levels: they run at the level their provider picks.

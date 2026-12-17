@@ -196,6 +196,20 @@ See [Grok](/self-host/models#grok).
 
 See [Google AI](/self-host/models#google-ai).
 
+## A coworker on Microsoft Azure stops, or Microsoft Azure does not connect
+
+- **Connection signed out**: Azure turned the resource's key away. It was regenerated, or your organization switched keys off on its resources. Open the connection in **AI providers** and paste the resource's **Key 1** again; Rerun has no mode without a key.
+- **"This model isn't available"** on a deployment: the resource no longer has a deployment by that name. Pick another model, or add the deployment again in Azure AI Foundry.
+- **"The model could not answer"**, quoting Azure's content management policy: Azure's content filter turned the message down. Another try is turned down the same way.
+- A deployment reached its limit: the coworker waits as long as Azure asks, then carries on. The connection's page shows what each deployment may send a minute; raise it in Azure AI Foundry, under **Quota**.
+- **No quota yet** on a model: the subscription has no quota for it in the region. **Ask for quota** opens Microsoft's form; a new subscription has none for GPT-5.5 and later, GPT-6.x and Claude.
+- **"Your organization asks its admin to approve"**: the tenant keeps the consent to its admin. Send them the link from the message, or add Microsoft Azure with the endpoint and key of a resource.
+- **"This account cannot create resources in this subscription"**: the account needs the Contributor role on the subscription, or pick another one.
+- **Sign in with Microsoft** missing: the server has no Entra app. See [Microsoft Azure](/self-host/configuration#microsoft-azure), or use the endpoint and key.
+- **Microsoft Azure** missing from **API keys**: the engine is older than Microsoft Azure. Update it.
+
+See [Microsoft Azure](/self-host/models#microsoft-azure).
+
 ## A coworker on Claude stops on "Model not in your Claude plan"
 
 The Claude plan does not serve the model picked: a **1M** variant (such as **Opus 4.6 1M**) that it only serves with usage credits turned on, or a model it does not include, such as Fable. Click **Switch** and pick a model without **1M** (Opus 5.5, Sonnet 5.5, Sonnet 4.6…), or turn on usage credits in your Claude settings. The plan itself is not spent, so the coworker does not move to your backup models nor to the Rerun credit.
@@ -214,7 +228,7 @@ The Chief of Staff runs on the workspace's engine, on the model picked for it li
 
 ## "MOBILE_OAUTH_TICKET_SECRET is not configured on this server."
 
-You clicked to sign in to an app by OAuth: a catalog app, an MCP server, a Composio app, Facebook or Typeform. Every one of those sign-ins needs this secret. Run `node scripts/self-host-check.mjs` again: it generates it when it is empty. Then run `docker compose up -d`.
+You clicked to sign in to an app by OAuth: a catalog app, an MCP server, a Composio app, Facebook, Typeform or Microsoft Azure. Every one of those sign-ins needs this secret. Run `node scripts/self-host-check.mjs` again: it generates it when it is empty. Then run `docker compose up -d`.
 
 ## Sign in with GitHub or Asana fails
 
