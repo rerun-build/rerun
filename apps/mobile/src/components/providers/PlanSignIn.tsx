@@ -7,6 +7,7 @@ import { useTranslations } from 'use-intl'
 import { AppText } from '@/components/ui/AppText'
 import { TONES } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { GlassStatus } from '@/components/ui/GlassStatus'
 import { Icon } from '@/components/ui/Icon'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
 import { TextField } from '@/components/ui/TextField'
@@ -320,10 +321,17 @@ function StuckHint({ expired, workspacePlan }: { expired: boolean; workspacePlan
     )
 }
 
-export type GrokPhase = 'idle' | 'starting' | 'waiting' | 'connected'
+export type DeviceCodeProvider = 'grok' | 'kimi'
+export type DeviceCodePhase = 'idle' | 'starting' | 'waiting' | 'connected'
 
-type GrokSignInProps = {
-    phase: GrokPhase
+const DEVICE_CODE_SCREENS = {
+    grok: { title: 'Grok', open: 'grok.openXai' },
+    kimi: { title: 'Kimi', open: 'kimi.openKimi' },
+} as const
+
+type DeviceCodeSignInProps = {
+    provider: DeviceCodeProvider
+    phase: DeviceCodePhase
     pending: { userCode: string; verificationUrl: string } | null
     expired: boolean
     error: string | null
@@ -332,62 +340,64 @@ type GrokSignInProps = {
     onBack: () => void
 }
 
-// The web's GrokPlanSteps: get a code, approve it on xAI's page. Nothing to switch on first, unlike
-// ChatGPT: xAI takes a code from any account it signs in.
-export function GrokSignIn({ phase, pending, expired, error, onGetCode, ending, onBack }: GrokSignInProps) {
+// The web's GrokPlanSteps and KimiPlanSteps: get a code, approve it on the provider's page. Nothing to
+// switch on first, unlike ChatGPT: xAI and Kimi take a code from any account they sign in.
+export function DeviceCodeSignIn({ provider, phase, pending, expired, error, onGetCode, ending, onBack }: DeviceCodeSignInProps) {
     const theme = useTheme()
-    const t = useTranslations('mobileProviders.grok')
+    const t = useTranslations('mobileProviders')
     const tEnding = useTranslations('mobileProviders.ending')
-    const [copied, setCopied] = useState(false)
+    const [copiedAt, setCopiedAt] = useState(0)
+    const screen = DEVICE_CODE_SCREENS[provider]
     const linked = phase === 'connected'
     const waiting = phase === 'waiting' && pending !== null
 
     const copy = () => {
         if (!pending) return
         Clipboard.setStringAsync(pending.userCode)
-        setCopied(true)
-        setTimeout(() => setCopied(false), 2000)
+        const at = Date.now()
+        setCopiedAt(at)
+        setTimeout(() => setCopiedAt(current => (current === at ? 0 : current)), 2000)
     }
 
     return (
-        <SheetFrame title="Grok" onBack={onBack}>
+        <SheetFrame title={screen.title} onBack={onBack}>
             <StepTrack
                 at={linked ? 2 : waiting ? 1 : 0}
                 done={linked ? 3 : waiting ? 1 : 0}
                 steps={[
                     {
-                        title: t('codeStep'),
+                        title: t(`${provider}.codeStep`),
                         body:
                             linked || waiting ? null : (
                                 <View style={{ gap: spacing.sm }}>
                                     <View style={{ alignSelf: 'flex-start' }}>
-                                        <Button label={phase === 'starting' ? t('gettingCode') : expired || error ? t('getNewCode') : t('getCode')} icon={<ProviderLogo provider="grok" size={16} color={theme.primaryForeground} />} onPress={onGetCode} loading={phase === 'starting'} />
+                                        <Button label={phase === 'starting' ? t(`${provider}.gettingCode`) : expired || error ? t(`${provider}.getNewCode`) : t(`${provider}.getCode`)} icon={<ProviderLogo provider={provider} size={16} color={theme.primaryForeground} />} onPress={onGetCode} loading={phase === 'starting'} />
                                     </View>
                                     <AppText variant="footnote" tone="muted">
-                                        {expired ? t('expired') : t('plans')}
+                                        {expired ? t(`${provider}.expired`) : t(`${provider}.plans`)}
                                     </AppText>
                                     <ErrorLine error={error} />
                                 </View>
                             ),
                     },
                     {
-                        title: t('approveStep'),
+                        title: t(`${provider}.approveStep`),
                         // The code stays in sight here: the step that handed it out is folded once it is done.
                         body: waiting ? (
                             <View style={{ gap: spacing.md }}>
-                                <Pressable onPress={copy} accessibilityRole="button" accessibilityLabel={t('copyCode')} testID="grok-code" style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderRadius: radius.md, borderCurve: 'continuous', paddingVertical: spacing.md, paddingLeft: spacing.lg, paddingRight: spacing.md, backgroundColor: pressed ? theme.secondary : theme.muted })}>
+                                <Pressable onPress={copy} accessibilityRole="button" accessibilityLabel={t(`${provider}.copyCode`)} testID={`${provider}-code`} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, borderRadius: radius.md, borderCurve: 'continuous', paddingVertical: spacing.md, paddingLeft: spacing.lg, paddingRight: spacing.md, backgroundColor: pressed ? theme.secondary : theme.muted })}>
                                     <AppText numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2} style={{ flex: 1, fontFamily: fonts.mono, fontSize: 22, lineHeight: 28, letterSpacing: 4, color: theme.foreground, writingDirection: 'ltr' }}>
                                         {pending.userCode}
                                     </AppText>
-                                    <Icon name={copied ? 'check' : 'copy'} size={17} color={theme.foreground} />
+                                    {copiedAt ? <GlassStatus size="xs" animated replayKey={copiedAt} /> : <Icon name="copy" size={17} color={theme.foreground} />}
                                 </Pressable>
                                 <View style={{ alignSelf: 'flex-start' }}>
-                                    <Button label={t('openXai')} symbol="arrow-up-right" variant="outline" onPress={() => WebBrowser.openBrowserAsync(pending.verificationUrl)} />
+                                    <Button label={t(screen.open)} symbol="arrow-up-right" variant="outline" onPress={() => WebBrowser.openBrowserAsync(pending.verificationUrl)} />
                                 </View>
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                                     <ActivityIndicator size="small" color={theme.mutedForeground} />
                                     <AppText variant="footnote" tone="muted" style={{ flex: 1 }}>
-                                        {t('enterHint')}
+                                        {t(`${provider}.enterHint`)}
                                     </AppText>
                                 </View>
                             </View>

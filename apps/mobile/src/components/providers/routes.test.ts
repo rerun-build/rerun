@@ -7,11 +7,12 @@ jest.mock('@/api/client', () => ({ hub: jest.fn() }))
 
 describe('how a connection is put back on its feet', () => {
     // OpenCode is listed with the plans, but it is a key: "Sign in again" would add a second connection.
-    it('signs in again only on Claude, ChatGPT, Grok and Google AI, and pastes a new key everywhere else', () => {
+    it('signs in again only on Claude, ChatGPT, Grok, Google AI and Kimi, and pastes a new key everywhere else', () => {
         expect(signsIn('claude')).toBe(true)
         expect(signsIn('codex')).toBe(true)
         expect(signsIn('grok')).toBe(true)
         expect(signsIn('antigravity')).toBe(true)
+        expect(signsIn('kimi')).toBe(true)
         for (const provider of ['opencode', 'anthropic', 'openai', 'google', 'openrouter']) expect(signsIn(provider)).toBe(false)
     })
 
@@ -23,6 +24,10 @@ describe('how a connection is put back on its feet', () => {
     // Without its own entry a Grok connection fell through to Google's mark.
     it('shows Grok under its own mark', () => {
         expect(logoOf('grok')).toBe('grok')
+    })
+
+    it("shows a Kimi Code plan under Moonshot's mark", () => {
+        expect(logoOf('kimi')).toBe('kimi')
     })
 
     // A Google AI plan wears the Gemini mark, not the Google API's.

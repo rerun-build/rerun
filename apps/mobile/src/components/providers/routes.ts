@@ -12,8 +12,8 @@ export function leave() {
     else router.replace('/')
 }
 
-// OpenCode is sold as a plan but connected with a key: only Claude, ChatGPT, Grok and Google AI sign in again,
-// every other provider gets a new key pasted over the one turned away.
+// OpenCode is sold as a plan but connected with a key: only Claude, ChatGPT, Grok, Google AI and Kimi sign in
+// again, every other provider gets a new key pasted over the one turned away.
 export function signsIn(provider: string): boolean {
-    return provider === 'claude' || provider === 'codex' || provider === 'grok' || provider === 'antigravity'
+    return provider === 'claude' || provider === 'codex' || provider === 'grok' || provider === 'antigravity' || provider === 'kimi'
 }

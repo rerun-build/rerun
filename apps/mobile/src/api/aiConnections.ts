@@ -11,6 +11,9 @@ import {
     type GrokSignInPoll,
     type GrokSignInPollInput,
     type GrokSignInStart,
+    type KimiSignInPoll,
+    type KimiSignInPollInput,
+    type KimiSignInStart,
     type AntigravitySignInFinishInput,
     type AntigravitySignInStart,
     type UpdateConnectionInput,
@@ -70,6 +73,15 @@ export async function startGrokSignIn(caller: Caller): Promise<GrokSignInStart> 
 // The hub stores the approval itself: what comes back is the connection, never a token.
 export async function pollGrokSignIn(caller: Caller, input: GrokSignInPollInput): Promise<GrokSignInPoll> {
     return hub(mobileApi.pollGrokSignIn, { ...caller, body: input })
+}
+
+export async function startKimiSignIn(caller: Caller): Promise<KimiSignInStart> {
+    return hub(mobileApi.startKimiSignIn, caller)
+}
+
+// The machine stores the approval itself, as for Grok: what comes back is the connection.
+export async function pollKimiSignIn(caller: Caller, input: KimiSignInPollInput): Promise<KimiSignInPoll> {
+    return hub(mobileApi.pollKimiSignIn, { ...caller, body: input })
 }
 
 // The machine runs Google's sign-in: the app opens the link, then sends the code Google shows. The

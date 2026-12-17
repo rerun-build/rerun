@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react-native'
 
-import { AntigravitySignIn } from './PlanSignIn'
+import { AntigravitySignIn, DeviceCodeSignIn } from './PlanSignIn'
 
 jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn(), replace: jest.fn(), canGoBack: () => true } }))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
@@ -20,5 +20,28 @@ describe('the Google AI sign-in of the app', () => {
     it('says why the link could not be had', async () => {
         await render(<AntigravitySignIn {...props} phase="idle" error="This machine could not start Google's sign-in." />)
         expect(screen.getByText("This machine could not start Google's sign-in.")).toBeTruthy()
+    })
+})
+
+describe('the device code sign-ins of the app', () => {
+    const waiting = { phase: 'waiting' as const, pending: { userCode: 'ABCD-1234', verificationUrl: 'https://www.kimi.com/code/authorize_device' }, expired: false, error: null, onGetCode: jest.fn(), ending: { kind: 'reconnect' as const }, onBack: jest.fn() }
+
+    it("keeps Kimi's code in sight with a link to Kimi's page while it waits", async () => {
+        await render(<DeviceCodeSignIn provider="kimi" {...waiting} />)
+        expect(screen.getByTestId('kimi-code')).toBeTruthy()
+        expect(screen.getByText('ABCD-1234')).toBeTruthy()
+        expect(screen.getByText('Open Kimi')).toBeTruthy()
+    })
+
+    it('offers a new code once the last one ran out, on the same screen as Grok', async () => {
+        await render(<DeviceCodeSignIn provider="kimi" {...waiting} phase="idle" pending={null} expired />)
+        expect(screen.getByText('Get a new code')).toBeTruthy()
+        expect(screen.getByText('That code ran out. Get a new one.')).toBeTruthy()
+    })
+
+    it("still sends Grok to xAI's page", async () => {
+        await render(<DeviceCodeSignIn provider="grok" {...waiting} />)
+        expect(screen.getByTestId('grok-code')).toBeTruthy()
+        expect(screen.getByText('Open xAI')).toBeTruthy()
     })
 })

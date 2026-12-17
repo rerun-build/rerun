@@ -1,19 +1,19 @@
 import type { AiConnectionMethod } from '@rerun/analytics'
-import { claudeTokenIssue, GROK_SLOW_DOWN_STEP_MS, type AddableProvider, type AiConnectionsView, type AntigravitySignInStart, type ClaudeSignInStart, type CodexSignInStart, type GrokSignInStart } from '@rerun/contracts'
+import { claudeTokenIssue, GROK_SLOW_DOWN_STEP_MS, type AddableProvider, type AiConnectionsView, type AntigravitySignInStart, type ClaudeSignInStart, type CodexSignInStart, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart } from '@rerun/contracts'
 import * as Clipboard from 'expo-clipboard'
 import * as WebBrowser from 'expo-web-browser'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'use-intl'
 
 import { ApiError, type Caller } from '@/api/client'
-import { createAiConnection, finishAntigravitySignIn, finishClaudeSignIn, pollCodexSignIn, pollGrokSignIn, replaceAiConnectionKey, startAntigravitySignIn, startClaudeSignIn, startCodexSignIn, startGrokSignIn, updateAiConnection } from '@/api/aiConnections'
+import { createAiConnection, finishAntigravitySignIn, finishClaudeSignIn, pollCodexSignIn, pollGrokSignIn, pollKimiSignIn, replaceAiConnectionKey, startAntigravitySignIn, startClaudeSignIn, startCodexSignIn, startGrokSignIn, startKimiSignIn, updateAiConnection } from '@/api/aiConnections'
 import { messageOf, useAiConnections } from '@/data/useAiConnections'
 import { track } from '@/lib/analytics'
 import * as Haptics from '@/lib/haptics'
 
 import { ApiKeyForm } from './ApiKeyForm'
 import { leave } from './routes'
-import { AntigravitySignIn, ChatGptSignIn, ClaudeSignIn, GrokSignIn, type AntigravityPhase, type ChatGptPhase, type ClaudePhase, type GrokPhase, type SignInEnding } from './PlanSignIn'
+import { AntigravitySignIn, ChatGptSignIn, ClaudeSignIn, DeviceCodeSignIn, type AntigravityPhase, type ChatGptPhase, type ClaudePhase, type DeviceCodePhase, type DeviceCodeProvider, type SignInEnding } from './PlanSignIn'
 
 // OpenAI refuses the code on its own page while the setting is off, and the app only ever sees the
 // wait go on: past this, the wait is more likely that than a slow user.
@@ -214,21 +214,26 @@ export function ChatGptConnect({ reconnectId }: { reconnectId: string | null }) 
 }
 
 // `reconnectId` replaces the key of a connection its provider turned away rather than adding one.
-// The web's Grok sign-in: a code typed on xAI's page while the hub polls and stores the connection
-// itself. A refusal of the moment (a hub out of reach) is polled through, so an approval given
-// meanwhile still lands, up to this many in a row; xAI's own answers end the wait.
-const GROK_FINAL_REFUSALS: ReadonlySet<string> = new Set(['grokSignInDenied', 'grokSignInExpired', 'grokSignInNotStored', 'noMachine', 'workspaceRestoring', 'grokNeedsUpdate', 'signInOtherProvider'])
-const GROK_MAX_FAILED_POLLS = 6
+// The web's Grok and Kimi sign-ins: a code typed on the provider's page while the hub polls and the
+// connection is stored without the app. A refusal of the moment (a hub out of reach) is polled through,
+// so an approval given meanwhile still lands, up to this many in a row; the provider's own answers end
+// the wait. Only xAI asks to slow down.
+const DEVICE_CODE_SIGN_INS: Record<DeviceCodeProvider, { start: (caller: Caller) => Promise<GrokSignInStart>; poll: (caller: Caller, input: GrokSignInPollInput) => Promise<GrokSignInPoll>; finalRefusals: ReadonlySet<string> }> = {
+    grok: { start: startGrokSignIn, poll: pollGrokSignIn, finalRefusals: new Set(['grokSignInDenied', 'grokSignInExpired', 'grokSignInNotStored', 'noMachine', 'workspaceRestoring', 'grokNeedsUpdate', 'signInOtherProvider']) },
+    kimi: { start: startKimiSignIn, poll: pollKimiSignIn, finalRefusals: new Set(['kimiSignInExpired', 'kimiAccountAlreadyConnected', 'kimiRuntimeUnavailable', 'noMachine', 'workspaceRestoring', 'kimiNeedsUpdate', 'signInOtherProvider']) },
+}
+const DEVICE_CODE_MAX_FAILED_POLLS = 6
 
-export function GrokConnect({ reconnectId }: { reconnectId: string | null }) {
+export function DeviceCodeConnect({ provider, reconnectId }: { provider: DeviceCodeProvider; reconnectId: string | null }) {
     const { view, caller } = useAiConnections()
     const surface: Surface = reconnectId ? 'reconnect' : 'add_provider'
+    const signIn = DEVICE_CODE_SIGN_INS[provider]
     const [pending, setPending] = useState<GrokSignInStart | null>(null)
     const [starting, setStarting] = useState(false)
     const [connectionId, setConnectionId] = useState<string | null>(null)
     const [expired, setExpired] = useState(false)
     const [error, setError] = useState<string | null>(null)
-    const ending = useEnding('grok', connectionId, Boolean(reconnectId), view, caller)
+    const ending = useEnding(provider, connectionId, Boolean(reconnectId), view, caller)
     const reconnectRef = useRef(reconnectId)
     const t = useTranslations('mobileProviders.connect')
 
@@ -238,15 +243,15 @@ export function GrokConnect({ reconnectId }: { reconnectId: string | null }) {
         setError(null)
         setExpired(false)
         try {
-            const next = await startGrokSignIn(caller)
+            const next = await signIn.start(caller)
             setPending(next)
-            // The code is what the person types on xAI's page: it is on the clipboard as the page opens.
+            // The code is what the person types on the provider's page: it is on the clipboard as the page opens.
             await Clipboard.setStringAsync(next.userCode).catch(() => undefined)
             WebBrowser.openBrowserAsync(next.verificationUrl)
         } catch (err) {
             const message = messageOf(err, t('startFailed'))
             setError(message)
-            track('ai_connection_failed', { provider: 'grok', method: 'oauth', surface, reason: 'start_failed', error: message.slice(0, 200) })
+            track('ai_connection_failed', { provider, method: 'oauth', surface, reason: 'start_failed', error: message.slice(0, 200) })
         } finally {
             setStarting(false)
         }
@@ -265,22 +270,22 @@ export function GrokConnect({ reconnectId }: { reconnectId: string | null }) {
             if (Date.now() > pending.expiresAt) {
                 setPending(null)
                 setExpired(true)
-                track('ai_connection_failed', { provider: 'grok', method: 'oauth', surface, reason: 'code_expired' })
+                track('ai_connection_failed', { provider, method: 'oauth', surface, reason: 'code_expired' })
                 return
             }
-            let answer: Awaited<ReturnType<typeof pollGrokSignIn>>
+            let answer: GrokSignInPoll
             try {
-                answer = await pollGrokSignIn(caller, { ticket: pending.ticket, connectionId: reconnectRef.current ?? undefined })
+                answer = await signIn.poll(caller, { ticket: pending.ticket, connectionId: reconnectRef.current ?? undefined })
             } catch (err) {
                 if (cancelled) return
-                const final = err instanceof ApiError && err.status < 500 && (err.status === 403 || GROK_FINAL_REFUSALS.has(err.code ?? ''))
-                if (!final && ++failedInARow < GROK_MAX_FAILED_POLLS) {
+                const final = err instanceof ApiError && err.status < 500 && (err.status === 403 || signIn.finalRefusals.has(err.code ?? ''))
+                if (!final && ++failedInARow < DEVICE_CODE_MAX_FAILED_POLLS) {
                     timer = setTimeout(poll, interval)
                     return
                 }
                 setPending(null)
                 setError(messageOf(err, t('startFailed')))
-                track('ai_connection_failed', { provider: 'grok', method: 'oauth', surface, reason: 'device_auth_failed', error: messageOf(err, '').slice(0, 200) })
+                track('ai_connection_failed', { provider, method: 'oauth', surface, reason: 'device_auth_failed', error: messageOf(err, '').slice(0, 200) })
                 return
             }
             if (cancelled) return
@@ -292,7 +297,7 @@ export function GrokConnect({ reconnectId }: { reconnectId: string | null }) {
             }
             setPending(null)
             setConnectionId(answer.connectionId)
-            connected('grok', 'oauth', surface)
+            connected(provider, 'oauth', surface)
             if (reconnectRef.current) leave()
         }
 
@@ -301,11 +306,11 @@ export function GrokConnect({ reconnectId }: { reconnectId: string | null }) {
             cancelled = true
             clearTimeout(timer)
         }
-    }, [pending, caller, surface, t])
+    }, [pending, caller, surface, t, provider, signIn])
 
-    const phase: GrokPhase = connectionId ? 'connected' : pending ? 'waiting' : starting ? 'starting' : 'idle'
+    const phase: DeviceCodePhase = connectionId ? 'connected' : pending ? 'waiting' : starting ? 'starting' : 'idle'
     const shown = pending ? { userCode: pending.userCode, verificationUrl: pending.verificationUrl } : null
-    return <GrokSignIn phase={phase} pending={shown} expired={expired} error={error} onGetCode={getCode} ending={ending} onBack={() => leave()} />
+    return <DeviceCodeSignIn provider={provider} phase={phase} pending={shown} expired={expired} error={error} onGetCode={getCode} ending={ending} onBack={() => leave()} />
 }
 
 // A refusal after which the code can only go to a new link: the machine has let the sign-in go.
@@ -385,7 +390,7 @@ export function AntigravityConnect({ reconnectId }: { reconnectId: string | null
     return <AntigravitySignIn phase={phase} error={error} code={code} onCode={setCode} onOpenGoogle={open} onPaste={paste} onSubmit={() => submit(code)} ending={ending} onBack={() => leave()} />
 }
 
-export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity'>; reconnectId?: string | null }) {
+export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'kimi'>; reconnectId?: string | null }) {
     const { view, caller } = useAiConnections()
     const entry = view?.addable.find(candidate => candidate.provider === provider)
     const [name, setName] = useState<string | null>(null)
