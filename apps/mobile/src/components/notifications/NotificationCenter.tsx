@@ -13,7 +13,7 @@ import { translatorFor } from '@/i18n/translator'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-export type CoworkerOption = { id: string; name: string }
+type CoworkerOption = { id: string; name: string }
 
 export const SCOPE_SYMBOLS: Record<NotificationScope, IconName> = {
     everything: 'users',
