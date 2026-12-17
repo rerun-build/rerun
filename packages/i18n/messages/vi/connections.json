@@ -187,7 +187,8 @@
         "deleteFailed": "Không thể xóa kết nối",
         "defaultFailed": "Không thể đổi model mặc định",
         "backupsFailed": "Không thể lưu các model dự phòng",
-        "routesFailed": "Không thể lưu các tuyến"
+        "routesFailed": "Không thể lưu các tuyến",
+        "smartRoutingForAllFailed": "Không thể chuyển các coworker sang định tuyến thông minh"
     },
     "addProvider": {
         "addKey": "Thêm khóa"
@@ -368,6 +369,14 @@
             "when": "Khi tin nhắn đầu tiên…",
             "toggle": "Tự động định tuyến",
             "autoLead": "Gửi mỗi cuộc trò chuyện đến đúng model",
+            "forAll": "Dùng cho mọi coworker",
+            "forAllNoRoute": "Hãy thêm một tuyến trước",
+            "forAllTitle": "Định tuyến thông minh cho mọi coworker?",
+            "forAllDescription": "Mỗi coworker giữ model của mình làm dự phòng.",
+            "forAllConfirm": "Dùng cho tất cả",
+            "forAllDone": "{count, plural, other {# coworker}} đã dùng định tuyến thông minh",
+            "forAllAlready": "Mọi coworker đều đã dùng định tuyến thông minh",
+            "forAllFailed": "{count, plural, other {# coworker}} chưa chuyển được sang định tuyến thông minh: {names}",
             "groupLight": "Nhẹ hơn · {model}",
             "groupStrong": "Mạnh hơn · {model}"
         },

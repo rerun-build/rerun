@@ -26,6 +26,7 @@ export const FOREMAN_MCP_TOOL_NAMES = [
     'list_ai_connections',
     'set_default_model',
     'set_backup_models',
+    'enable_smart_routing_for_all',
     'list_skills',
     'get_skill',
     'upsert_skill',
@@ -255,7 +256,7 @@ function describeTabs<T extends string>(tabs: readonly T[], labels: Record<T, st
 }
 
 const openSettingsDescription = (panels: readonly SettingsPanel[]): string =>
-    `Open one of the account panels in front of the user, over the board. Call it rather than describing where to click, whenever the answer lives in one of them: ${panels.includes('billing') ? 'a question about the plan or the invoice, ' : ''}a teammate to invite, notifications to turn down, a key to issue. The panels: ${describeTabs(panels, SETTINGS_PANEL_LABELS, SETTINGS_PANEL_HINTS)}. You only open them, you cannot change anything inside: the user sets it themselves, so say one line and wait rather than narrating the steps. The one exception is what coworkers run on and their backup models, which you set yourself with update_agent, set_default_model and set_backup_models; ai_providers is only where a subscription or a key is added, reconnected or removed.${panels.includes('billing') ? ' What a plan costs or allows is a search_docs answer.' : ''}`
+    `Open one of the account panels in front of the user, over the board. Call it rather than describing where to click, whenever the answer lives in one of them: ${panels.includes('billing') ? 'a question about the plan or the invoice, ' : ''}a teammate to invite, notifications to turn down, a key to issue. The panels: ${describeTabs(panels, SETTINGS_PANEL_LABELS, SETTINGS_PANEL_HINTS)}. You only open them, you cannot change anything inside: the user sets it themselves, so say one line and wait rather than narrating the steps. The one exception is what coworkers run on, their backup models and Smart routing, which you set yourself with update_agent, set_default_model, set_backup_models and enable_smart_routing_for_all; ai_providers is only where a subscription or a key is added, reconnected or removed, and where the user sets the routes of Smart routing.${panels.includes('billing') ? ' What a plan costs or allows is a search_docs answer.' : ''}`
 
 // The onboarding half of the belt: the gestes a first arrival needs, none of which the MCP server
 // carries. They are dispatched onto what the app already does (the company reader, the users row,

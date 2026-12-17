@@ -287,6 +287,8 @@
     "browserSettingNeedsUpdate": "Máy của workspace bạn chưa thể thay đổi cách trình duyệt xử lý cookie. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "backupsNeedUpdate": "Máy của workspace bạn chưa thể giữ model dự phòng cho từng coworker. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "smartRoutingNeedsUpdate": "Máy của workspace bạn chưa thể định tuyến model. Bản cập nhật tiếp theo sẽ làm được.",
+    "smartRoutingNoRoute": "Hãy bật định tuyến thông minh và thêm một tuyến trước",
+    "smartRoutingForAllFailed": "Không thể chuyển các coworker sang định tuyến thông minh",
     "readOnlyNeedsUpdate": "Máy của workspace bạn chưa thể giới hạn coworker ở chế độ chỉ đọc. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "describeSchedule": "Mô tả thời điểm tác vụ cần chạy",
     "scheduleNotUnderstood": "Không hiểu lịch này. Hãy thử diễn đạt lại.",

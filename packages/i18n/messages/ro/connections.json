@@ -187,7 +187,8 @@
         "deleteFailed": "Conexiunea nu a putut fi ștearsă",
         "defaultFailed": "Modelul implicit nu a putut fi schimbat",
         "backupsFailed": "Modelele de rezervă nu au putut fi salvate",
-        "routesFailed": "Rutele nu au putut fi salvate"
+        "routesFailed": "Rutele nu au putut fi salvate",
+        "smartRoutingForAllFailed": "Coworkerii nu au putut fi trecuți pe rutarea inteligentă"
     },
     "addProvider": {
         "addKey": "Adăugați cheia"
@@ -368,6 +369,14 @@
             "when": "Când primul mesaj…",
             "toggle": "Rutare automată",
             "autoLead": "Trimite fiecare chat la modelul potrivit",
+            "forAll": "Pentru toți coworkerii",
+            "forAllNoRoute": "Adăugați întâi o rută",
+            "forAllTitle": "Rutare inteligentă pentru toți coworkerii?",
+            "forAllDescription": "Fiecare își păstrează modelul ca rezervă.",
+            "forAllConfirm": "Pentru toți",
+            "forAllDone": "{count, plural, one {# coworker folosește} few {# coworkeri folosesc} other {# de coworkeri folosesc}} acum rutarea inteligentă",
+            "forAllAlready": "Toți coworkerii folosesc deja rutarea inteligentă",
+            "forAllFailed": "{count, plural, one {# coworker nu a trecut} few {# coworkeri nu au trecut} other {# de coworkeri nu au trecut}} pe rutarea inteligentă: {names}",
             "groupLight": "Mai ușor · {model}",
             "groupStrong": "Mai puternic · {model}"
         },

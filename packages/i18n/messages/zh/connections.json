@@ -187,7 +187,8 @@
         "deleteFailed": "删除连接失败",
         "defaultFailed": "更改默认模型失败",
         "backupsFailed": "保存备用模型失败",
-        "routesFailed": "无法保存路由"
+        "routesFailed": "无法保存路由",
+        "smartRoutingForAllFailed": "无法将同事切换到智能路由"
     },
     "addProvider": {
         "addKey": "添加密钥"
@@ -368,6 +369,14 @@
             "when": "当第一条消息……",
             "toggle": "自动路由",
             "autoLead": "将每个对话交给合适的模型",
+            "forAll": "用于所有同事",
+            "forAllNoRoute": "请先添加一条路由",
+            "forAllTitle": "为所有同事开启智能路由？",
+            "forAllDescription": "每位同事保留自己的模型作为备用。",
+            "forAllConfirm": "全部使用",
+            "forAllDone": "{count, plural, other {# 位同事}}已使用智能路由",
+            "forAllAlready": "所有同事都已使用智能路由",
+            "forAllFailed": "{count, plural, other {# 位同事}}未能切换到智能路由：{names}",
             "groupLight": "较轻 · {model}",
             "groupStrong": "较强 · {model}"
         },

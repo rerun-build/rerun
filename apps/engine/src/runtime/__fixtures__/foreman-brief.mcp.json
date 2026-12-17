@@ -97,7 +97,7 @@
                     },
                     "provider": {
                         "type": "string",
-                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok: instead of connectionId, only while the workspace has one connection of that provider."
+                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok | antigravity: instead of connectionId, only while the workspace has one connection of that provider."
                     },
                     "model": {
                         "type": [
@@ -183,7 +183,7 @@
                     },
                     "provider": {
                         "type": "string",
-                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok: instead of connectionId, only while the workspace has one connection of that provider."
+                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok | antigravity: instead of connectionId, only while the workspace has one connection of that provider."
                     },
                     "model": {
                         "type": [
@@ -279,7 +279,7 @@
         },
         {
             "name": "list_ai_connections",
-            "description": "The AI connections of the workspace, which is what every coworker runs on: the subscriptions (Claude, ChatGPT, Grok, OpenCode) and API keys plugged into it, plus the keyless Rerun one. For each: its `id`, the name the user gave it (often the account email), its provider, the models it serves, whether it is signed in, and whether it holds the workspace default. `default` is the connection and model every coworker that picked nothing runs on. `backups` is the workspace chain: the models a run moves to, in order, once its subscription hits its usage limit or its model fails, for every coworker without a chain of its own, then the Rerun credit when `creditLastResort` is on. Read this before changing what a coworker runs on, and whenever the user names a subscription or an account: the id is the only way to tell two accounts of the same provider apart. Connections are added and removed by the user, in AI providers. When none matches the subscription or account the user named, say which exist rather than picking the closest.",
+            "description": "The AI connections of the workspace, which is what every coworker runs on: the subscriptions (Claude, ChatGPT, Grok, Google AI, OpenCode) and API keys plugged into it, plus the keyless Rerun one. For each: its `id`, the name the user gave it (often the account email), its provider, the models it serves, whether it is signed in, and whether it holds the workspace default. `default` is the connection and model every coworker that picked nothing runs on. `backups` is the workspace chain: the models a run moves to, in order, once its subscription hits its usage limit or its model fails, for every coworker without a chain of its own, then the Rerun credit when `creditLastResort` is on. Read this before changing what a coworker runs on, and whenever the user names a subscription or an account: the id is the only way to tell two accounts of the same provider apart. Connections are added and removed by the user, in AI providers. When none matches the subscription or account the user named, say which exist rather than picking the closest.",
             "inputSchema": {
                 "type": "object",
                 "properties": {}
@@ -343,6 +343,16 @@
                 "required": [
                     "backups"
                 ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
+            "name": "enable_smart_routing_for_all",
+            "description": "Put every coworker of the workspace on Smart routing at once: each conversation then picks its model from its first message, among the workspace's routes. Each coworker keeps its model, which becomes the fallback of the conversations no route fits, and its own routes if it has some. Admins only. The workspace needs Smart routing switched on with at least one route: when it is refused for that, tell the user and open ai_providers, where the routes are set. A coworker leaves Smart routing again when update_agent gives it a model. The response says how many were `switched`, how many were `alreadyOn`, and names the ones that `failed`.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {}
             },
             "kind": "hub",
             "serial": false
@@ -1807,7 +1817,7 @@
         },
         {
             "name": "list_brain_skills",
-            "description": "List the skills of the Brain: one shared copy each, kept in one place. `audience` says who uses it: `wholeWorkspace` true for every coworker, otherwise the Boxes (every coworker in them, the ones added later included) and the coworkers named, with their ids and names.",
+            "description": "List the skills of the Brain: one shared copy each, kept in one place. `audience` says who uses it: `wholeWorkspace` true for every coworker, otherwise the Boxes (every coworker in them, the ones added later included) and the coworkers named, with their ids and names. `editors` lists the coworkers an admin let change its content (an admin chooses them in the Brain); they never change who uses it nor delete it.",
             "inputSchema": {
                 "type": "object",
                 "properties": {}
@@ -2259,11 +2269,12 @@
         },
         {
             "name": "models",
-            "description": "What the coworkers run on: AI connections, models, the default and the backups. For any question or change of a model, a subscription or an AI provider.",
+            "description": "What the coworkers run on: AI connections, models, the default, the backups and Smart routing. For any question or change of a model, a subscription or an AI provider.",
             "tools": [
                 "list_ai_connections",
                 "set_default_model",
-                "set_backup_models"
+                "set_backup_models",
+                "enable_smart_routing_for_all"
             ]
         },
         {

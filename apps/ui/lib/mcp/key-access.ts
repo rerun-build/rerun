@@ -38,6 +38,7 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     list_ai_connections: read('coworkers'),
     set_default_model: write('coworkers'),
     set_backup_models: write('coworkers'),
+    enable_smart_routing_for_all: write('coworkers'),
     delete_agent: write('coworkers'),
     list_skills: read('coworkers'),
     get_skill: read('coworkers'),

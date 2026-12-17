@@ -109,6 +109,7 @@
         "list_ai_connections": "Список AI-провайдерів",
         "set_default_model": "Модель за замовчуванням",
         "set_backup_models": "Задати резервні моделі",
+        "enable_smart_routing_for_all": "Розумна маршрутизація для всіх",
         "list_skills": "Список навичок",
         "get_skill": "Прочитати навичку",
         "upsert_skill": "Записати навичку",

@@ -268,7 +268,8 @@
         "deleteFailed": "Failed to delete the connection",
         "defaultFailed": "Failed to change the default model",
         "backupsFailed": "Failed to save the backup models",
-        "routesFailed": "Failed to save the routes"
+        "routesFailed": "Failed to save the routes",
+        "smartRoutingForAllFailed": "Failed to put the coworkers on Smart routing"
     },
     "addProvider": {
         "addKey": "Add key"
@@ -449,6 +450,14 @@
             "when": "When the first message…",
             "toggle": "Auto routing",
             "autoLead": "Sends each chat to the right model",
+            "forAll": "Use for all coworkers",
+            "forAllNoRoute": "Add a route first",
+            "forAllTitle": "Smart routing for every coworker?",
+            "forAllDescription": "Each keeps its model as fallback.",
+            "forAllConfirm": "Use for all",
+            "forAllDone": "{count, plural, one {# coworker} other {# coworkers}} now on Smart routing",
+            "forAllAlready": "Every coworker is already on Smart routing",
+            "forAllFailed": "{count, plural, one {# coworker} other {# coworkers}} stayed off Smart routing: {names}",
             "groupLight": "Lighter · {model}",
             "groupStrong": "Stronger · {model}"
         },

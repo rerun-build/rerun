@@ -187,7 +187,8 @@
         "deleteFailed": "Impossibile eliminare la connessione",
         "defaultFailed": "Impossibile cambiare il modello predefinito",
         "backupsFailed": "Impossibile salvare i modelli di riserva",
-        "routesFailed": "Impossibile salvare le regole"
+        "routesFailed": "Impossibile salvare le regole",
+        "smartRoutingForAllFailed": "Impossibile passare i coworker allo smart routing"
     },
     "addProvider": {
         "addKey": "Aggiungi chiave"
@@ -368,6 +369,14 @@
             "when": "Quando il primo messaggio…",
             "toggle": "Instradamento automatico",
             "autoLead": "Manda ogni chat al modello giusto",
+            "forAll": "Usa per tutti i coworker",
+            "forAllNoRoute": "Aggiungi prima una regola",
+            "forAllTitle": "Smart routing per tutti i coworker?",
+            "forAllDescription": "Ognuno tiene il proprio modello come riserva.",
+            "forAllConfirm": "Usa per tutti",
+            "forAllDone": "{count, plural, one {# coworker ora usa} other {# coworker ora usano}} lo smart routing",
+            "forAllAlready": "Tutti i coworker usano già lo smart routing",
+            "forAllFailed": "{count, plural, one {# coworker non è passato} other {# coworker non sono passati}} allo smart routing: {names}",
             "groupLight": "Più leggeri · {model}",
             "groupStrong": "Più potenti · {model}"
         },

@@ -3,9 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { NO_BOX_BACKUPS, NO_BOX_ROUTES } from '@rerun/contracts'
 
-const mocks = vi.hoisted(() => ({ getAgent: vi.fn(), listConnections: vi.fn(), patchAgent: vi.fn(), resolveRunTarget: vi.fn() }))
+const mocks = vi.hoisted(() => ({ getAgent: vi.fn(), listConnections: vi.fn(), patchAgent: vi.fn(), resolveRunTarget: vi.fn(), supportsModelRoutes: vi.fn(), selectMany: vi.fn(), emitCoworkerChange: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
-vi.mock('@/lib/engine/client', () => ({ getAgent: mocks.getAgent, listConnections: mocks.listConnections, patchAgent: mocks.patchAgent }))
+vi.mock('@/lib/engine/client', () => ({ getAgent: mocks.getAgent, listConnections: mocks.listConnections, patchAgent: mocks.patchAgent, supportsModelRoutes: mocks.supportsModelRoutes }))
+vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ host: 'box' })) }))
+vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
+vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: mocks.selectMany }))
+vi.mock('@/lib/webhooks/hub-events', () => ({ emitCoworkerChange: mocks.emitCoworkerChange }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
 const readModelPins = vi.hoisted(() => vi.fn())
 vi.mock('@/app/api/_services/model-pins.service', () => ({ readModelPins }))
@@ -18,7 +22,7 @@ vi.mock('@rerun/cloud/billing', async () => ({
     rerunCreditTotalMicros: (await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')).rerunCreditTotalMicros,
 }))
 
-const { readAgentModels, setAgentModel } = await import('./agent-model.service')
+const { enableSmartRoutingForAllCoworkers, readAgentModels, setAgentModel } = await import('./agent-model.service')
 
 const ctx = { userId: 'u1', role: 'member', boxScope: 'all', workspace: { id: 7, subscription_status: 'active' } } as unknown as WorkspaceContext
 const actor = { kind: 'user', userId: 'u1', workspaceId: 7, role: 'member', boxScope: 'all' }
@@ -118,5 +122,55 @@ describe('agent models', () => {
         expect(mocks.getAgent).toHaveBeenCalledWith({ host: 'box' }, 'foreman')
         await setAgentModel(ctx, 'foreman', { connectionId: 'claude', model: 'claude-opus-5-5' })
         expect(mocks.patchAgent).toHaveBeenCalledWith({ host: 'box' }, 'foreman', { connectionId: 'claude', provider: 'claude-code', model: 'claude-opus-5-5' })
+    })
+})
+
+describe('Smart routing for every coworker', () => {
+    const admin = { ...actor, role: 'admin' } as never
+    const ROUTES = { enabled: true, routes: [{ id: 'r1', name: 'Code', description: 'asks for code', examples: [], pick: { connectionId: 'claude', model: 'claude-opus-5-5' }, effort: null, template: null }] }
+    const detailOf = (smartRouting: boolean) => ({ config: { connectionId: 'claude', model: 'claude-opus-5-5', smartRouting } })
+
+    beforeEach(() => {
+        Object.values(mocks).forEach(mock => mock.mockReset())
+        mocks.supportsModelRoutes.mockResolvedValue(true)
+        mocks.listConnections.mockResolvedValue({ connections: [], default: null, backups: NO_BOX_BACKUPS, routes: ROUTES })
+        mocks.selectMany.mockResolvedValue({
+            data: [
+                { id: 'a1', name: 'Ada', engine_agent_id: 'eng-1' },
+                { id: 'a2', name: 'Bob', engine_agent_id: 'eng-2' },
+                { id: 'a3', name: 'Cy', engine_agent_id: 'eng-3' },
+                { id: 'a4', name: 'Dee', engine_agent_id: null },
+            ],
+        })
+        mocks.getAgent.mockImplementation(async (_conn: unknown, id: string) => detailOf(id === 'eng-2'))
+    })
+
+    it('switches on only the field, keeping each model as its fallback, and counts those already on', async () => {
+        mocks.patchAgent.mockImplementation(async (_conn: unknown, id: string) => {
+            if (id === 'eng-3') throw new Error('engine down')
+        })
+        expect(await enableSmartRoutingForAllCoworkers(admin, 7)).toEqual({ switched: 1, alreadyOn: 1, failed: ['Cy'] })
+        expect(mocks.selectMany).toHaveBeenCalledWith({}, 'agents', ['id', 'name', 'engine_agent_id'], { workspace_id: 7, kind: 'coworker' })
+        expect(mocks.patchAgent.mock.calls.map(call => call[2])).toEqual([{ smartRouting: true }, { smartRouting: true }])
+        expect(mocks.patchAgent).not.toHaveBeenCalledWith(expect.anything(), 'eng-2', expect.anything())
+        expect(mocks.emitCoworkerChange).toHaveBeenCalledTimes(1)
+    })
+
+    it('leaves it to admins', async () => {
+        await expect(enableSmartRoutingForAllCoworkers(actor as never, 7)).rejects.toMatchObject({ name: 'AccessDeniedError' })
+        expect(mocks.patchAgent).not.toHaveBeenCalled()
+    })
+
+    it('refuses an engine older than Smart routing', async () => {
+        mocks.supportsModelRoutes.mockResolvedValue(false)
+        await expect(enableSmartRoutingForAllCoworkers(admin, 7)).rejects.toMatchObject({ code: 'smartRoutingNeedsUpdate' })
+    })
+
+    it('refuses while the workspace switch is off or no route can be picked', async () => {
+        mocks.listConnections.mockResolvedValue({ connections: [], default: null, backups: NO_BOX_BACKUPS, routes: { ...ROUTES, enabled: false } })
+        await expect(enableSmartRoutingForAllCoworkers(admin, 7)).rejects.toMatchObject({ code: 'smartRoutingNoRoute' })
+        mocks.listConnections.mockResolvedValue({ connections: [], default: null, backups: NO_BOX_BACKUPS, routes: { enabled: true, routes: [{ ...ROUTES.routes[0], description: ' ' }] } })
+        await expect(enableSmartRoutingForAllCoworkers(admin, 7)).rejects.toMatchObject({ code: 'smartRoutingNoRoute' })
+        expect(mocks.patchAgent).not.toHaveBeenCalled()
     })
 })

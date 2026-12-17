@@ -187,7 +187,8 @@
         "deleteFailed": "接続を削除できませんでした",
         "defaultFailed": "デフォルトモデルを変更できませんでした",
         "backupsFailed": "バックアップモデルを保存できませんでした",
-        "routesFailed": "ルートを保存できませんでした"
+        "routesFailed": "ルートを保存できませんでした",
+        "smartRoutingForAllFailed": "コワーカーをスマートルーティングに切り替えられませんでした"
     },
     "addProvider": {
         "addKey": "キーを追加"
@@ -368,6 +369,14 @@
             "when": "最初のメッセージが…",
             "toggle": "自動ルーティング",
             "autoLead": "各チャットを最適なモデルに振り分けます",
+            "forAll": "すべてのコワーカーに使う",
+            "forAllNoRoute": "先にルートを追加してください",
+            "forAllTitle": "すべてのコワーカーをスマートルーティングにしますか？",
+            "forAllDescription": "各コワーカーは自分のモデルを代替として保ちます。",
+            "forAllConfirm": "すべてに使う",
+            "forAllDone": "{count, plural, other {# 人のコワーカー}}がスマートルーティングになりました",
+            "forAllAlready": "すべてのコワーカーがすでにスマートルーティングです",
+            "forAllFailed": "{count, plural, other {# 人のコワーカー}}をスマートルーティングにできませんでした: {names}",
             "groupLight": "軽量 · {model}",
             "groupStrong": "高性能 · {model}"
         },

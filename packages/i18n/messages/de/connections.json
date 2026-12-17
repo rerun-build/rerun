@@ -187,7 +187,8 @@
         "deleteFailed": "Verbindung konnte nicht gelöscht werden",
         "defaultFailed": "Standardmodell konnte nicht geändert werden",
         "backupsFailed": "Ausweichmodelle konnten nicht gespeichert werden",
-        "routesFailed": "Routen konnten nicht gespeichert werden"
+        "routesFailed": "Routen konnten nicht gespeichert werden",
+        "smartRoutingForAllFailed": "Die Coworker konnten nicht auf intelligentes Routing umgestellt werden"
     },
     "addProvider": {
         "addKey": "Schlüssel hinzufügen"
@@ -368,6 +369,14 @@
             "when": "Wenn die erste Nachricht…",
             "toggle": "Automatisches Routing",
             "autoLead": "Schickt jeden Chat an das passende Modell",
+            "forAll": "Für alle Coworker",
+            "forAllNoRoute": "Füge zuerst eine Route hinzu",
+            "forAllTitle": "Intelligentes Routing für alle Coworker?",
+            "forAllDescription": "Jeder behält sein Modell als Ausweichmodell.",
+            "forAllConfirm": "Für alle",
+            "forAllDone": "{count, plural, one {# Coworker nutzt} other {# Coworker nutzen}} jetzt intelligentes Routing",
+            "forAllAlready": "Alle Coworker nutzen bereits intelligentes Routing",
+            "forAllFailed": "{count, plural, one {# Coworker nutzt} other {# Coworker nutzen}} noch kein intelligentes Routing: {names}",
             "groupLight": "Leichter · {model}",
             "groupStrong": "Stärker · {model}"
         },

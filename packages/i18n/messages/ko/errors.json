@@ -287,6 +287,8 @@
     "browserSettingNeedsUpdate": "워크스페이스의 머신은 아직 브라우저의 쿠키 처리 방식을 바꿀 수 없어요. 다음 업데이트 후 가능해요.",
     "backupsNeedUpdate": "워크스페이스의 머신은 아직 동료별 백업 모델을 보관할 수 없어요. 다음 업데이트 후 가능해요.",
     "smartRoutingNeedsUpdate": "워크스페이스의 머신이 아직 모델을 라우팅할 수 없어요. 다음 업데이트 후에 가능해요.",
+    "smartRoutingNoRoute": "먼저 스마트 라우팅을 켜고 라우트를 추가하세요",
+    "smartRoutingForAllFailed": "동료를 스마트 라우팅으로 전환하지 못했어요",
     "readOnlyNeedsUpdate": "워크스페이스의 머신은 아직 동료를 읽기만 하도록 제한할 수 없어요. 다음 업데이트 후 가능해요.",
     "describeSchedule": "작업을 언제 실행할지 설명하세요",
     "scheduleNotUnderstood": "일정을 이해하지 못했어요. 다르게 말해 보세요.",

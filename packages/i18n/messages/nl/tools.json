@@ -109,6 +109,7 @@
         "list_ai_connections": "AI-providers tonen",
         "set_default_model": "Standaardmodel instellen",
         "set_backup_models": "Reservemodellen instellen",
+        "enable_smart_routing_for_all": "Slimme routering voor iedereen",
         "list_skills": "Skills tonen",
         "get_skill": "Skill lezen",
         "upsert_skill": "Skill schrijven",

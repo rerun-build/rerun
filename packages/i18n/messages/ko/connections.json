@@ -187,7 +187,8 @@
         "deleteFailed": "연결을 삭제하지 못했어요",
         "defaultFailed": "기본 모델을 바꾸지 못했어요",
         "backupsFailed": "백업 모델을 저장하지 못했어요",
-        "routesFailed": "라우트를 저장하지 못했어요"
+        "routesFailed": "라우트를 저장하지 못했어요",
+        "smartRoutingForAllFailed": "동료를 스마트 라우팅으로 전환하지 못했어요"
     },
     "addProvider": {
         "addKey": "키 추가"
@@ -368,6 +369,14 @@
             "when": "첫 메시지가…",
             "toggle": "자동 라우팅",
             "autoLead": "대화마다 알맞은 모델로 보내요",
+            "forAll": "모든 동료에게 사용",
+            "forAllNoRoute": "먼저 라우트를 추가하세요",
+            "forAllTitle": "모든 동료에게 스마트 라우팅을 사용할까요?",
+            "forAllDescription": "각자 자기 모델을 대체 모델로 유지해요.",
+            "forAllConfirm": "모두에게 사용",
+            "forAllDone": "동료 {count, plural, other {#명}}이 이제 스마트 라우팅을 사용해요",
+            "forAllAlready": "모든 동료가 이미 스마트 라우팅을 사용 중이에요",
+            "forAllFailed": "동료 {count, plural, other {#명}}이 스마트 라우팅으로 전환되지 않았어요: {names}",
             "groupLight": "가벼운 모델 · {model}",
             "groupStrong": "강력한 모델 · {model}"
         },

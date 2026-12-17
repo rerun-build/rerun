@@ -109,6 +109,7 @@
         "list_ai_connections": "AIプロバイダー一覧",
         "set_default_model": "デフォルトモデルを設定",
         "set_backup_models": "バックアップモデルを設定",
+        "enable_smart_routing_for_all": "すべてにスマートルーティング",
         "list_skills": "スキル一覧",
         "get_skill": "スキルを読み込み",
         "upsert_skill": "スキルを書き込み",

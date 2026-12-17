@@ -287,6 +287,8 @@
     "browserSettingNeedsUpdate": "Mașina spațiului de lucru nu poate încă schimba modul în care browserul gestionează cookie-urile. Va putea după următoarea actualizare.",
     "backupsNeedUpdate": "Mașina spațiului dumneavoastră de lucru nu poate încă păstra modele de rezervă pentru fiecare coworker. Va putea după următoarea actualizare.",
     "smartRoutingNeedsUpdate": "Mașina spațiului dumneavoastră de lucru nu poate încă ruta modelele. Va putea după următoarea actualizare.",
+    "smartRoutingNoRoute": "Activați întâi rutarea inteligentă și adăugați o rută",
+    "smartRoutingForAllFailed": "Coworkerii nu au putut fi trecuți pe rutarea inteligentă",
     "readOnlyNeedsUpdate": "Mașina spațiului de lucru nu poate încă limita un coworker la citire. Va putea după următoarea actualizare.",
     "describeSchedule": "Descrieți când ar trebui să ruleze sarcina",
     "scheduleNotUnderstood": "Programarea nu a putut fi înțeleasă. Încercați să o reformulați.",

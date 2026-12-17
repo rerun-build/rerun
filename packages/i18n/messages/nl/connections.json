@@ -187,7 +187,8 @@
         "deleteFailed": "Kon de verbinding niet verwijderen",
         "defaultFailed": "Kon het standaardmodel niet wijzigen",
         "backupsFailed": "Kon de reservemodellen niet opslaan",
-        "routesFailed": "Kon de routes niet opslaan"
+        "routesFailed": "Kon de routes niet opslaan",
+        "smartRoutingForAllFailed": "De coworkers konden niet op slimme routering worden gezet"
     },
     "addProvider": {
         "addKey": "Sleutel toevoegen"
@@ -368,6 +369,14 @@
             "when": "Als het eerste bericht…",
             "toggle": "Automatische routering",
             "autoLead": "Stuurt elke chat naar het juiste model",
+            "forAll": "Voor alle coworkers",
+            "forAllNoRoute": "Voeg eerst een route toe",
+            "forAllTitle": "Slimme routering voor alle coworkers?",
+            "forAllDescription": "Elke coworker houdt zijn model als reserve.",
+            "forAllConfirm": "Voor iedereen",
+            "forAllDone": "{count, plural, one {# coworker gebruikt} other {# coworkers gebruiken}} nu slimme routering",
+            "forAllAlready": "Alle coworkers gebruiken al slimme routering",
+            "forAllFailed": "{count, plural, one {# coworker staat} other {# coworkers staan}} nog niet op slimme routering: {names}",
             "groupLight": "Lichter · {model}",
             "groupStrong": "Sterker · {model}"
         },

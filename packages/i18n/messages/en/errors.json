@@ -387,6 +387,8 @@
     "browserSettingNeedsUpdate": "Your workspace's machine can't change how its browser handles cookies yet. It can with its next update.",
     "backupsNeedUpdate": "Your workspace's machine can't keep backup models per coworker yet. It can with its next update.",
     "smartRoutingNeedsUpdate": "Your workspace's machine can't route models yet. It can with its next update.",
+    "smartRoutingNoRoute": "Switch on Smart routing and add a route first",
+    "smartRoutingForAllFailed": "Failed to put the coworkers on Smart routing",
     "readOnlyNeedsUpdate": "Your workspace's machine can't keep a coworker to reading yet. It can with its next update.",
     "describeSchedule": "Describe when the task should run",
     "scheduleNotUnderstood": "Couldn't understand that schedule. Try rephrasing.",

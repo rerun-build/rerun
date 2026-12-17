@@ -1,6 +1,8 @@
 'use server'
 
+import { actorFromContext } from '@/app/api/_auth/access'
 import { requireAdminContext, requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { enableSmartRoutingForAllCoworkers, type SmartRoutingForAll } from '@/app/api/_services/agent-model.service'
 import {
     claudeKeysFromCode,
     codexKeysWhenApproved,
@@ -130,6 +132,16 @@ export async function setRoutesAction(input: BoxRoutes): Promise<Result> {
         return { success: true }
     } catch (err) {
         return refused(err, 'setRoutesFailed')
+    }
+}
+
+export async function enableSmartRoutingForAllAction(): Promise<({ success: true } & SmartRoutingForAll) | Refusal> {
+    try {
+        await requireFeatureContext('aiProviders')
+        const ctx = await requireAdminContext('adminOnlyAiProviders')
+        return { success: true, ...(await enableSmartRoutingForAllCoworkers(actorFromContext(ctx), ctx.workspace.id)) }
+    } catch (err) {
+        return refused(err, 'smartRoutingForAllFailed')
     }
 }
 

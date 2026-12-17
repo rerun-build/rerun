@@ -187,7 +187,8 @@
         "deleteFailed": "Bağlantı silinemedi",
         "defaultFailed": "Varsayılan model değiştirilemedi",
         "backupsFailed": "Yedek modeller kaydedilemedi",
-        "routesFailed": "Rotalar kaydedilemedi"
+        "routesFailed": "Rotalar kaydedilemedi",
+        "smartRoutingForAllFailed": "Coworker’lar akıllı yönlendirmeye geçirilemedi"
     },
     "addProvider": {
         "addKey": "Anahtar ekle"
@@ -368,6 +369,14 @@
             "when": "İlk mesaj…",
             "toggle": "Otomatik yönlendirme",
             "autoLead": "Her sohbeti doğru modele gönderir",
+            "forAll": "Tüm coworker’lar için kullan",
+            "forAllNoRoute": "Önce bir rota ekleyin",
+            "forAllTitle": "Tüm coworker’lar için akıllı yönlendirme?",
+            "forAllDescription": "Her biri kendi modelini yedek olarak tutar.",
+            "forAllConfirm": "Hepsi için kullan",
+            "forAllDone": "{count, plural, one {# coworker} other {# coworker}} artık akıllı yönlendirmede",
+            "forAllAlready": "Tüm coworker’lar zaten akıllı yönlendirmede",
+            "forAllFailed": "{count, plural, one {# coworker} other {# coworker}} akıllı yönlendirmeye geçemedi: {names}",
             "groupLight": "Daha hafif · {model}",
             "groupStrong": "Daha güçlü · {model}"
         },

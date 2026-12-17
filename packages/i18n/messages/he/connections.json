@@ -187,7 +187,8 @@
         "deleteFailed": "מחיקת החיבור נכשלה",
         "defaultFailed": "שינוי מודל ברירת המחדל נכשל",
         "backupsFailed": "שמירת מודלי הגיבוי נכשלה",
-        "routesFailed": "לא ניתן היה לשמור את הנתיבים"
+        "routesFailed": "לא ניתן היה לשמור את הנתיבים",
+        "smartRoutingForAllFailed": "לא ניתן היה להעביר את העמיתים לניתוב חכם"
     },
     "addProvider": {
         "addKey": "להוסיף מפתח"
@@ -368,6 +369,14 @@
             "when": "כשההודעה הראשונה…",
             "toggle": "ניתוב אוטומטי",
             "autoLead": "שולח כל שיחה למודל המתאים",
+            "forAll": "לכל העמיתים",
+            "forAllNoRoute": "קודם צריך להוסיף נתיב",
+            "forAllTitle": "ניתוב חכם לכל העמיתים?",
+            "forAllDescription": "כל אחד שומר את המודל שלו כגיבוי.",
+            "forAllConfirm": "לכולם",
+            "forAllDone": "{count, plural, one {עמית אחד עבר} other {# עמיתים עברו}} לניתוב חכם",
+            "forAllAlready": "כל העמיתים כבר בניתוב חכם",
+            "forAllFailed": "{count, plural, one {עמית אחד לא עבר} other {# עמיתים לא עברו}} לניתוב חכם: {names}",
             "groupLight": "קל יותר · {model}",
             "groupStrong": "חזק יותר · {model}"
         },

@@ -287,6 +287,8 @@
     "browserSettingNeedsUpdate": "Çalışma alanınızın makinesi henüz tarayıcısının çerezleri nasıl ele aldığını değiştiremiyor. Bir sonraki güncellemeyle yapabilecek.",
     "backupsNeedUpdate": "Çalışma alanınızın makinesi henüz coworker başına yedek model tutamıyor. Bir sonraki güncellemeyle tutabilecek.",
     "smartRoutingNeedsUpdate": "Çalışma alanınızın makinesi henüz modelleri yönlendiremiyor. Bir sonraki güncellemeyle yönlendirebilecek.",
+    "smartRoutingNoRoute": "Önce akıllı yönlendirmeyi açın ve bir rota ekleyin",
+    "smartRoutingForAllFailed": "Coworker’lar akıllı yönlendirmeye geçirilemedi",
     "readOnlyNeedsUpdate": "Çalışma alanınızın makinesi henüz bir coworker'ı yalnızca okumayla sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
     "describeSchedule": "Görevin ne zaman çalışacağını açıklayın",
     "scheduleNotUnderstood": "Bu zamanlama anlaşılamadı. Farklı ifade etmeyi deneyin.",

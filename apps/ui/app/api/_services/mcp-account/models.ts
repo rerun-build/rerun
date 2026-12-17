@@ -5,6 +5,7 @@ import { setBoxBackups as engineSetBoxBackups, setBoxDefault as engineSetBoxDefa
 import { mcpArg, parseArgs } from '@/lib/mcp/args'
 import { connectionModels, readModelPin } from '@/lib/mcp/model-pin'
 
+import { enableSmartRoutingForAllCoworkers } from '../agent-model.service'
 import { getWorkspaceConnection } from '../workspace-engine.service'
 import type { AccountToolHandler } from './context'
 import { readBackupChain, workspaceBackupsView } from './model-pin'
@@ -49,4 +50,6 @@ export const modelTools: Record<string, AccountToolHandler> = {
         const saved = await listConnections(conn)
         return { backups: workspaceBackupsView(saved.backups, saved.connections) }
     },
+
+    enable_smart_routing_for_all: async ({ actor, workspaceId }) => enableSmartRoutingForAllCoworkers(actor, workspaceId),
 }

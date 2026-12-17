@@ -51,4 +51,10 @@ export const MODEL_TOOL_DEFS = [
             required: ['backups'],
         },
     },
+    {
+        name: 'enable_smart_routing_for_all',
+        description:
+            "Put every coworker of the workspace on Smart routing at once: each conversation then picks its model from its first message, among the workspace's routes. Each coworker keeps its model, which becomes the fallback of the conversations no route fits, and its own routes if it has some. Admins only. The workspace needs Smart routing switched on with at least one route: when it is refused for that, tell the user and open ai_providers, where the routes are set. A coworker leaves Smart routing again when update_agent gives it a model. The response says how many were `switched`, how many were `alreadyOn`, and names the ones that `failed`.",
+        inputSchema: { type: 'object', properties: {} },
+    },
 ] as const

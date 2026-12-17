@@ -118,6 +118,7 @@
         "list_ai_connections": "List AI Providers",
         "set_default_model": "Set Default Model",
         "set_backup_models": "Set Backup Models",
+        "enable_smart_routing_for_all": "Smart Routing for All",
         "list_skills": "List Skills",
         "get_skill": "Read Skill",
         "upsert_skill": "Write Skill",

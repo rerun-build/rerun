@@ -187,7 +187,8 @@
         "deleteFailed": "Impossible de supprimer la connexion",
         "defaultFailed": "Impossible de changer le modèle par défaut",
         "backupsFailed": "Impossible d’enregistrer les modèles de secours",
-        "routesFailed": "Impossible d’enregistrer les routes"
+        "routesFailed": "Impossible d’enregistrer les routes",
+        "smartRoutingForAllFailed": "Impossible de passer les coworkers en routage intelligent"
     },
     "addProvider": {
         "addKey": "Ajouter la clé"
@@ -368,6 +369,14 @@
             "when": "Quand le premier message…",
             "toggle": "Routage automatique",
             "autoLead": "Envoie chaque conversation au bon modèle",
+            "forAll": "Pour tous les coworkers",
+            "forAllNoRoute": "Ajoutez d’abord une route",
+            "forAllTitle": "Routage intelligent pour tous les coworkers ?",
+            "forAllDescription": "Chacun garde son modèle en repli.",
+            "forAllConfirm": "Pour tous",
+            "forAllDone": "{count, plural, one {# coworker passé} other {# coworkers passés}} en routage intelligent",
+            "forAllAlready": "Tous les coworkers sont déjà en routage intelligent",
+            "forAllFailed": "{count, plural, one {# coworker n’est pas passé} other {# coworkers ne sont pas passés}} en routage intelligent : {names}",
             "groupLight": "Plus léger · {model}",
             "groupStrong": "Plus puissant · {model}"
         },

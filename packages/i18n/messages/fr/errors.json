@@ -287,6 +287,8 @@
     "browserSettingNeedsUpdate": "La machine de votre workspace ne peut pas encore changer la façon dont son navigateur gère les cookies. Elle le pourra après sa prochaine mise à jour.",
     "backupsNeedUpdate": "La machine de votre workspace ne peut pas encore garder des modèles de secours par coworker. Elle le pourra après sa prochaine mise à jour.",
     "smartRoutingNeedsUpdate": "La machine de votre workspace ne peut pas encore router les modèles. Elle le pourra après sa prochaine mise à jour.",
+    "smartRoutingNoRoute": "Activez le routage intelligent et ajoutez d’abord une route",
+    "smartRoutingForAllFailed": "Impossible de passer les coworkers en routage intelligent",
     "readOnlyNeedsUpdate": "La machine de votre workspace ne peut pas encore limiter un coworker à la lecture. Elle le pourra après sa prochaine mise à jour.",
     "describeSchedule": "Décrivez quand la tâche doit tourner",
     "scheduleNotUnderstood": "Impossible de comprendre ce planning. Essayez de reformuler.",

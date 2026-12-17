@@ -187,7 +187,8 @@
         "deleteFailed": "تعذّر حذف الاتصال",
         "defaultFailed": "تعذّر تغيير النموذج الافتراضي",
         "backupsFailed": "تعذّر حفظ النماذج الاحتياطية",
-        "routesFailed": "تعذّر حفظ المسارات"
+        "routesFailed": "تعذّر حفظ المسارات",
+        "smartRoutingForAllFailed": "تعذّر نقل الزملاء إلى التوجيه الذكي"
     },
     "addProvider": {
         "addKey": "أضف مفتاحًا"
@@ -368,6 +369,14 @@
             "when": "إذا كانت الرسالة الأولى…",
             "toggle": "التوجيه التلقائي",
             "autoLead": "يرسل كل محادثة إلى النموذج المناسب",
+            "forAll": "استخدامه لكل الزملاء",
+            "forAllNoRoute": "أضف مسارًا أولًا",
+            "forAllTitle": "التوجيه الذكي لكل الزملاء؟",
+            "forAllDescription": "يحتفظ كل زميل بنموذجه كنموذج احتياطي.",
+            "forAllConfirm": "استخدامه للجميع",
+            "forAllDone": "{count, plural, zero {لا زملاء} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}} على التوجيه الذكي الآن",
+            "forAllAlready": "كل الزملاء على التوجيه الذكي بالفعل",
+            "forAllFailed": "{count, plural, zero {لا زملاء} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}} لم ينتقل إلى التوجيه الذكي: {names}",
             "groupLight": "أخف · {model}",
             "groupStrong": "أقوى · {model}"
         },

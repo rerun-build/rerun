@@ -110,6 +110,7 @@
         "list_ai_connections": "Elenca provider AI",
         "set_default_model": "Imposta modello base",
         "set_backup_models": "Imposta i modelli di riserva",
+        "enable_smart_routing_for_all": "Smart routing per tutti",
         "list_skills": "Elenca skill",
         "get_skill": "Leggi skill",
         "upsert_skill": "Scrivi skill",

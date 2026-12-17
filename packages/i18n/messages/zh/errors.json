@@ -287,6 +287,8 @@
     "browserSettingNeedsUpdate": "您工作区的机器暂时无法更改其浏览器处理 Cookie 的方式，下次更新后即可。",
     "backupsNeedUpdate": "您工作区的机器暂时无法为每位同事单独保存备用模型，下次更新后即可。",
     "smartRoutingNeedsUpdate": "您工作区的机器暂时无法路由模型，下次更新后即可。",
+    "smartRoutingNoRoute": "请先开启智能路由并添加一条路由",
+    "smartRoutingForAllFailed": "无法将同事切换到智能路由",
     "readOnlyNeedsUpdate": "您工作区的机器暂时无法将同事限制为只读，下次更新后即可。",
     "describeSchedule": "请描述任务应在何时运行",
     "scheduleNotUnderstood": "无法理解该计划，请换种说法。",

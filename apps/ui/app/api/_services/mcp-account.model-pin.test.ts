@@ -2,7 +2,7 @@ import type { ReasoningEffort } from '@rerun/contracts'
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { createSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsModelRoutes, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import type { BoxConnection, EngineAgentDetail } from '@/lib/engine/types'
 
 import { renameAgent } from './agent.service'
@@ -311,6 +311,14 @@ describe('dispatchAccountTool, backup models', () => {
         const member = { kind: 'user', userId: 'u', workspaceId: WORKSPACE_ID, role: 'member', boxScope: null, organizationStaff: false } as never
         await expect(dispatchAccountTool(member, 'set_backup_models', { backups: OWN })).rejects.toThrow()
         expect(setBoxBackups).not.toHaveBeenCalled()
+    })
+
+    it('puts every coworker on Smart routing for an admin only, once the workspace has a route', async () => {
+        const member = { kind: 'user', userId: 'u', workspaceId: WORKSPACE_ID, role: 'member', boxScope: null, organizationStaff: false } as never
+        await expect(dispatchAccountTool(member, 'enable_smart_routing_for_all', {})).rejects.toThrow(/Only an admin/)
+        vi.mocked(supportsModelRoutes).mockResolvedValue(true)
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'enable_smart_routing_for_all', {})).rejects.toThrow(/add a route first/)
+        expect(patchAgent).not.toHaveBeenCalled()
     })
 })
 
