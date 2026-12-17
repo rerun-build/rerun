@@ -121,6 +121,20 @@ describe('the whole catalog', () => {
         expect(body).toContain('Never ask them to add a login to each client account.')
     })
 
+    // Bid strategies counted noise the customer had to clean up by hand in Google Ads (RER-1359).
+    it('lets a coworker change an existing Google Ads conversion action once the user approved it', () => {
+        const googleAds = catalog.find(manifest => manifest.slug === 'google-ads')
+        const allowedTools = googleAds?.authMethods[0].composio?.allowedTools ?? []
+        expect(allowedTools).toContain('GOOGLEADS_MUTATE_CONVERSION_ACTIONS')
+        const body = googleAds?.skills[0]?.body ?? ''
+        expect(body).toContain('FROM conversion_action')
+        expect(body).toContain('call `request_approval` with one approval per action')
+        expect(body).toMatch(/## Conversion actions[\s\S]*`validate_only: true` first[\s\S]*## Never without an explicit go-ahead/)
+        expect(body).toContain('Never create one.')
+        const namedTools = googleAds?.skills.flatMap(skill => skill.body.match(/GOOGLEADS_[A-Z0-9_]+/g) ?? []) ?? []
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     // cob-shopify-mcp ships a whole fulfillment order at a time; Rerun's fork takes the lines to ship (RER-981).
     it('lets a coworker ship a Shopify order, whole or line by line, with the scopes it needs asked at connection', () => {
         const shopify = catalog.find(manifest => manifest.slug === 'shopify')

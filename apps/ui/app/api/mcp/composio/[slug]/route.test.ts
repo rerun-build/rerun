@@ -286,6 +286,49 @@ describe('POST /api/mcp/composio/[slug]', () => {
         })
     })
 
+    describe('the conversion actions of Google Ads', () => {
+        const googleAds = serviceManifestSchema.parse({
+            slug: 'google-ads',
+            name: 'Google Ads',
+            authMethods: [{ id: 'composio', kind: 'composio', composio: { toolkit: 'googleads', authConfigId: 'ac_1', allowedTools: ['GOOGLEADS_SEARCH_GAQL', 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS'] } }],
+        })
+        const mutate = (operations: unknown[]) => ({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS', arguments: { customer_id: '7994573397', operations } } })
+
+        beforeEach(() => vi.mocked(loadManifest).mockResolvedValue(googleAds))
+
+        it('tells every coworker, with the tool, to ask before changing one and never to create one', async () => {
+            vi.mocked(listToolkitTools).mockResolvedValue([
+                { slug: 'GOOGLEADS_SEARCH_GAQL', name: 'Search', description: 'Run one page of a GAQL search.', inputParameters: {} },
+                { slug: 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS', name: 'Mutate', description: 'Create, update, or remove conversion actions.', inputParameters: {} },
+            ])
+
+            const body = await (await POST(request({ jsonrpc: '2.0', id: 2, method: 'tools/list' }), context('google-ads'))).json()
+
+            const [search, conversions] = body.result.tools
+            expect(search.description).toBe('Run one page of a GAQL search.')
+            expect(conversions.description).toMatch(/^Create, update, or remove conversion actions\. /)
+            expect(conversions.description).toContain('never create one')
+            expect(conversions.description).toContain('call request_approval with one approval per action')
+            expect(conversions.description).toContain('confirm it a second time')
+        })
+
+        it('refuses to create a conversion action before Google Ads is called', async () => {
+            const result = (await (await POST(request(mutate([{ update: { resource_name: 'customers/7994573397/conversionActions/1', primary_for_goal: false } }, { create: { name: 'Lead' } }])), context('google-ads'))).json()).result
+
+            expect(result.isError).toBe(true)
+            expect(JSON.parse(result.content[0].text).error).toContain('Nothing was created')
+            expect(executeTool).not.toHaveBeenCalled()
+        })
+
+        it('changes an existing conversion action', async () => {
+            const operations = [{ update: { resource_name: 'customers/7994573397/conversionActions/1', primary_for_goal: false }, update_mask: 'primary_for_goal' }]
+
+            await POST(request(mutate(operations)), context('google-ads'))
+
+            expect(executeTool).toHaveBeenCalledWith('rerun', 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS', composioUserId('agent-own'), { customer_id: '7994573397', operations })
+        })
+    })
+
     describe('a Composio account that is not connected', () => {
         const NO_ACCOUNT = 'No connected account found for user local_agent_agent-own and toolkit gmail'
         const conn: EngineConnection = { baseUrl: 'https://box.test', apiKey: 'k' }

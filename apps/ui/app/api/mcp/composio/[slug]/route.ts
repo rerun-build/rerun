@@ -118,6 +118,19 @@ function googleAdsManagerRefusalMessage(customerId: unknown): string {
     )
 }
 
+// A coworker keeps the skill copied when it installed Google Ads, so the rule on conversion actions
+// reaches the coworkers installed before it only through the tool itself (RER-1359).
+const GOOGLE_ADS_CONVERSION_ACTIONS = 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS'
+
+function toolDescription(toolkit: string, tool: string, description: string): string {
+    if (toolkit !== 'googleads' || tool !== GOOGLE_ADS_CONVERSION_ACTIONS) return description
+    return `${description} Change existing conversion actions only: never create one. Before any change, call request_approval with one approval per action (its name, the current value and the new one), then apply only what the user approved. A remove cannot be undone: confirm it a second time.`
+}
+
+function createsConversionAction(toolkit: string, tool: string, args: Record<string, unknown>): boolean {
+    return toolkit === 'googleads' && tool === GOOGLE_ADS_CONVERSION_ACTIONS && Array.isArray(args.operations) && args.operations.some(operation => isRecord(operation) && operation.create != null)
+}
+
 // A 403 on a scope only sends the user back to sign in when signing in again can fix it: the account
 // is the caller's own, of this app, and lacks a permission the app asks for. A tool wanting one the
 // app never asks for would otherwise loop through Connect forever.
@@ -270,7 +283,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             const tools = await listToolkitTools(await composioProjectOf(engine.workspaceId), toolkit)
             const allowed = allowedTools?.length ? tools.filter(t => allowedTools.includes(t.slug)) : tools
             if (allowedTools?.length && allowed.length === 0) console.warn(`[composio:${slug}] allowedTools filtered out every ${toolkit} tool`)
-            return rpcResult(id, { tools: allowed.map(t => ({ name: t.slug, description: t.description, inputSchema: withFilePaths(t.inputParameters) })) })
+            return rpcResult(id, { tools: allowed.map(t => ({ name: t.slug, description: toolDescription(toolkit, t.slug, t.description), inputSchema: withFilePaths(t.inputParameters) })) })
         } catch (err) {
             const message = err instanceof Error ? err.message : 'Composio is unavailable'
             console.error(`[composio:${slug}] tools/list failed:`, message)
@@ -326,6 +339,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             out.error ? failure(out.error) : toolError(id, toolFailureMessage(manifest.name, out.data))
 
         try {
+            if (createsConversionAction(toolkit, name, args)) return toolError(id, 'Nothing was created: change an existing conversion action instead, by its resource_name.')
             // Checked before any attachment is uploaded, since a refused sender sends nothing.
             const sender = requestedGmailSender(name, args)
             if (sender) {
