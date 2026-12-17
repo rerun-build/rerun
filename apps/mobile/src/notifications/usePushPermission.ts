@@ -8,7 +8,8 @@ import { pushAvailable, pushPermission, pushSyncSnapshot, registerDevice, subscr
 // Read again each time the app comes back, the person may have just flipped it in the phone's settings. Left
 // unknown where push is not offered, so nothing asks to turn it on. `on` is whether this phone rings for the
 // open workspace (RER-840), shared with every screen and with the launch that registers the token: the hub
-// is asked again only for a workspace it has not answered for, after a failure, or once the phone allows push.
+// is asked again only for a workspace it has not answered for, after a failure, once the phone allows push,
+// or until it learns whether this phone has a token: allowed in the phone's settings, push needs no restart (RER-1286).
 export function usePushPermission() {
     const { session, me } = useAuth()
     const [status, setStatus] = useState<PermissionStatus | null>(null)
@@ -21,7 +22,7 @@ export function usePushPermission() {
     const syncIfNeeded = useEffectEvent((permission: PermissionStatus, justAllowed: boolean) => {
         if (!caller || permission !== 'granted') return
         const known = pushSyncSnapshot()
-        if (justAllowed || known.failed || known.workspaceId !== caller.workspaceId) registerDevice(caller).catch(() => {})
+        if (justAllowed || known.failed || known.workspaceId !== caller.workspaceId || (known.on === null && !known.loading && !known.tokenless)) registerDevice(caller).catch(() => {})
     })
 
     useEffect(() => {

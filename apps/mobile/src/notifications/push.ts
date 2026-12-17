@@ -85,9 +85,11 @@ async function allowedPushToken(): Promise<string | null> {
 }
 
 // Whether this phone rings for a workspace (RER-840), one copy for every screen that shows it and for the
-// launch that registers the token. `on` is null where the phone has no token to give.
-type PushSync = { workspaceId: number | null; on: boolean | null; loading: boolean; failed: boolean }
-const NO_SYNC: PushSync = { workspaceId: null, on: null, loading: false, failed: false }
+// launch that registers the token. `on` is null where the phone has no token to give. `tokenless`: the
+// last sync had nothing to ask for (a simulator, or allowed with no token from Expo), asking again would
+// only flash the skeleton.
+type PushSync = { workspaceId: number | null; on: boolean | null; tokenless: boolean; loading: boolean; failed: boolean }
+const NO_SYNC: PushSync = { workspaceId: null, on: null, tokenless: false, loading: false, failed: false }
 let pushSync = NO_SYNC
 const pushListeners = new Set<() => void>()
 // The calls to the hub go out one after the other, and a refresh answering while a toggle is on its way
@@ -111,16 +113,17 @@ export function pushSyncSnapshot(): PushSync {
     return pushSync
 }
 
-async function syncDevice(caller: Caller, push: boolean | undefined): Promise<boolean | null> {
-    if (!pushAvailable) return null
+async function syncDevice(caller: Caller, push: boolean | undefined): Promise<Pick<PushSync, 'on' | 'tokenless'>> {
+    if (!pushAvailable) return { on: null, tokenless: false }
     await registerPushCategories()
-    if (!Device.isDevice) return null
+    if (!Device.isDevice) return { on: null, tokenless: true }
     await createAndroidChannels()
-    const token = await allowedPushToken()
-    if (!token) return null
+    if ((await pushPermission()) !== 'granted') return { on: null, tokenless: false }
+    const token = await expoPushToken()
+    if (!token) return { on: null, tokenless: true }
     const { on } = await hub(mobileApi.syncDevicePush, { ...caller, body: { token, platform: clientPlatform, appVersion: `${Application.nativeApplicationVersion ?? '0.0.0'} (${appBuild})`, ...(push === undefined ? {} : { push }) } })
     registeredToken = token
-    return on
+    return { on, tokenless: false }
 }
 
 // Registered on every launch once allowed: Expo can rotate the token, and the hub keeps the last
@@ -140,8 +143,8 @@ export async function registerDevice(caller: Caller, push?: boolean): Promise<bo
     const run = syncQueue.then(() => syncDevice(caller, push))
     syncQueue = run.catch(() => {})
     try {
-        const on = await run
-        if (last()) setPushSync({ on, loading: false, failed: false })
+        const { on, tokenless } = await run
+        if (last()) setPushSync({ on, tokenless, loading: false, failed: false })
         return on
     } catch (error) {
         if (last()) setPushSync(toggle ? { on: before } : { loading: false, failed: true })
