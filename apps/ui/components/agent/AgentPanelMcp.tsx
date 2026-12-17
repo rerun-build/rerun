@@ -3,7 +3,7 @@
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { getAgentDetailAction, patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
 import { addVaultMcpAction } from '@/app/api/_actions/vault.actions'
-import type { AddVaultMcpInput } from '@/app/api/_services/vault-install.service'
+import type { AddVaultMcpInput } from '@/lib/vault/types'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
 import { McpServerEditor } from '@/components/agent/McpServerEditor'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'

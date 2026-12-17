@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import type { VaultListing } from '@rerun/contracts'
 
 import { listVaultAction, vaultPaidAccountsAction } from '@/app/api/_actions/vault.actions'
-import type { VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
+import type { VaultPaidAccount } from '@/lib/vault/types'
 import { useErrorText } from '@/hooks/useErrorText'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 

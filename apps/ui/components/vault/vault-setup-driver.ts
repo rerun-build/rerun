@@ -1,7 +1,7 @@
 'use client'
 
 import { addVaultServiceAction, markVaultEntryAuthorizedAction, reconfigureVaultServiceAction } from '@/app/api/_actions/vault.actions'
-import type { VaultAddResult } from '@/app/api/_services/vault-install.service'
+import type { VaultAddResult } from '@/lib/vault/types'
 import type { ServiceSetupDriver } from '@/components/services/service-setup-driver'
 import type { InstallResult } from '@/lib/services/types'
 

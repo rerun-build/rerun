@@ -1,6 +1,6 @@
 import { mcpPlaceholderNames } from '@rerun/contracts'
 
-import type { AddVaultMcpInput } from '@/app/api/_services/vault-install.service'
+import type { AddVaultMcpInput } from '@/lib/vault/types'
 import type { Pair } from '@/components/ui/pair-rows'
 import { argsHaveSecret, externalizeUrl, hasRef } from '@/lib/engine/mcp-secrets'
 import type { EngineMcpServer } from '@/lib/engine/types'

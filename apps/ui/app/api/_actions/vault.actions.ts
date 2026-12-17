@@ -2,9 +2,10 @@
 
 import type { CoworkerVault, VaultCoworker, VaultItemHealth, VaultItemSummary, VaultListing } from '@rerun/contracts'
 
-import { addTestedVaultMcp, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, vaultCatalog, vaultPopularApps, type AddVaultMcpInput, type EditVaultMcpInput, type AddVaultSecretInput, type AddVaultServiceInput, type VaultAddResult, type VaultCatalogApp } from '@/app/api/_services/vault-install.service'
+import { addTestedVaultMcp, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, vaultCatalog, vaultPopularApps, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
+import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp, VaultPaidAccount } from '@/lib/vault/types'
 import { requireLightSessionActor } from '@/app/api/_auth/access'
-import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts, type VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
+import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from '@/app/api/_services/vault-apps.service'
 import { isAppSlug } from '@/lib/apps/types'
 import {
     attachVaultEntry,

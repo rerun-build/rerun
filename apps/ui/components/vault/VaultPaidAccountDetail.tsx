@@ -8,7 +8,7 @@ import type { VaultListing } from '@rerun/contracts'
 
 import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
 import { attachVaultPaidAccountAction, detachVaultPaidAccountAction } from '@/app/api/_actions/vault.actions'
-import type { VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
+import type { VaultPaidAccount } from '@/lib/vault/types'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { PanelScroller } from '@/components/ui/panel-list'

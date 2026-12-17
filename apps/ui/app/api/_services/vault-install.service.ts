@@ -16,7 +16,8 @@ import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 import { nextServiceInstance } from '@/lib/services/instances'
 import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
-import type { AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget } from '@/lib/services/types'
+import type { AuthMethodSummary } from '@/lib/services/types'
+import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp } from '@/lib/vault/types'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { vaultServerName } from '@/lib/vault/server-name'
 import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, recordVaultAdded, requireAdmin, rethrowConflict, vaultContext } from './vault.service'
@@ -26,11 +27,6 @@ import { composioProjectOf } from '@/lib/composio/project'
 import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
 import type { EngineConnection } from '@/lib/engine/types'
-
-export type VaultAddResult =
-    | { status: 'installed'; item: VaultItemSummary; test?: ConnectionTest }
-    | { status: 'needs_config'; item: VaultItemSummary; authMethods: AuthMethodSummary[]; authMethodId: string }
-    | { status: 'needs_auth'; item: VaultItemSummary; oauth?: OAuthTarget; managed?: ManagedTarget; composio?: ComposioTarget }
 
 export type AddVaultServiceInput = {
     slug: string
@@ -141,9 +137,6 @@ export async function reconfigureVaultService(itemId: string, values: Record<str
     return resultOf(item, toAuthMethodSummaries(manifest), test)
 }
 
-// `paidApp`: a paid app (LinkedIn Pro, WhatsApp Pro), connected in its own window rather than in the Vault's form.
-export type VaultCatalogApp = { slug: string; name: string; icon: string | null; category: string; summary: string; multiInstance: boolean; thirdParty: boolean; authMethods: AuthMethodSummary[]; paidApp?: AppSlug }
-
 const CATALOG_COLUMNS = ['slug', 'name', 'icon', 'category', 'summary', 'manifest'] as const
 
 type CatalogRow = { slug: string; name: string; icon: string | null; category: string; summary: string; manifest: unknown }
@@ -252,29 +245,6 @@ export async function saveSecretsToVault(target: SecretVaultTarget, values: Reco
     return addVaultMcp({ name: target.name ?? 'MCP server', url: server.url, headers, query, agentIds, sharedWithAll }, actor)
 }
 
-export type AddVaultMcpInput = {
-    name: string
-    // A remote server, or a command the box starts.
-    url?: string
-    // Left out, the engine reads it from the address (`/sse` or not).
-    transport?: 'sse' | 'http'
-    command?: string
-    args?: string[]
-    // The linked computer the command starts on, by id; null or left out on add, the workspace's
-    // machine. Left out on edit, the server keeps the one it had.
-    runsOn?: string | null
-    // Headers and environment variables whose values are secrets: kept in the entry's `.env`, the
-    // server only names them.
-    headers?: Array<{ name: string; value: string }>
-    env?: Array<{ name: string; value: string }>
-    // Parameters of the address that carry a key (`?api_key=…`): kept in the entry's `.env` like a
-    // header, the address only names them.
-    query?: Array<{ name: string; value: string }>
-    agentIds?: string[]
-    // Admins only.
-    sharedWithAll?: boolean
-}
-
 function entryVariable(server: string, key: string): string {
     return `VAULT_${server}_${key}`.toUpperCase().replace(/[^A-Z0-9_]/g, '_').slice(0, 120)
 }
@@ -362,8 +332,6 @@ export async function addTestedVaultMcp(input: AddVaultMcpInput, actor?: Actor):
     recordVaultAdded(ctx, item)
     return { item, test }
 }
-
-export type EditVaultMcpInput = Omit<AddVaultMcpInput, 'agentIds' | 'sharedWithAll' | 'query'>
 
 type McpServerOf = VaultItemSummary['mcpServers'][number]
 

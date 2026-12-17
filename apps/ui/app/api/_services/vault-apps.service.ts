@@ -7,6 +7,7 @@ import { assertAgentAccess, requireLightSessionActor, visibleSpaceIds, type Acto
 import { appInfo } from '@/lib/apps/catalog'
 import { isLinkupSlug } from '@/lib/apps/registry'
 import { APP_SLUGS, SLOT_HOLDING_STATUSES, type AppConnectionStatus, type AppSlug } from '@/lib/apps/types'
+import type { VaultPaidAccount } from '@/lib/vault/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { attachAgentToConnection, detachAgentFromConnection } from './apps.service'
@@ -15,18 +16,6 @@ import { installService, uninstallService } from './services.service'
 // The accounts of the paid apps (LinkedIn Pro, WhatsApp Pro), as the Vault lists them. They already
 // belong to the workspace, in Supabase, with their slots and their bill: the Vault only shows them and
 // attaches coworkers to them through the paid apps' own path, nothing about them moves.
-
-export type VaultPaidAccount = {
-    slug: AppSlug
-    name: string
-    serviceSlug: string
-    connectionId: string
-    label: string | null
-    status: AppConnectionStatus
-    // The hub's ids of the coworkers acting with this account that the caller can see.
-    agentIds: string[]
-    hiddenAgents: number
-}
 
 export async function vaultPaidAccounts(actor?: Actor): Promise<VaultPaidAccount[]> {
     const resolved = actor ?? (await requireLightSessionActor())

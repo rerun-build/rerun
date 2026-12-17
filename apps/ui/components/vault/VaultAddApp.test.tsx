@@ -2,7 +2,7 @@
 import { act, createElement, type ReactNode, type RefObject } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { VaultCatalogApp } from '@/app/api/_services/vault-install.service'
+import type { VaultCatalogApp } from '@/lib/vault/types'
 
 // The size of the production catalog on 11/12/2026, when the Add page of the Vault froze the app
 // (RER-1004).

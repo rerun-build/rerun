@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 
 import { vaultPopularAppsAction } from '@/app/api/_actions/vault.actions'
-import type { VaultCatalogApp } from '@/app/api/_services/vault-install.service'
+import type { VaultCatalogApp } from '@/lib/vault/types'
 import { AddButton } from '@/components/connections/AiProvidersPanel'
 import { Icon } from '@/components/ui/icon'
 import { PANEL_CARD, PANEL_CARD_INTERACTIVE } from '@/components/ui/panel-row'
