@@ -38,7 +38,7 @@ function AlertDialogOverlay({
     <AlertDialogPrimitive.Overlay
       data-slot="alert-dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+        "fixed inset-0 z-50 bg-black/10 duration-(--motion-base) ease-standard supports-backdrop-filter:backdrop-blur-xs data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
         className
       )}
       {...props}
@@ -62,7 +62,7 @@ function AlertDialogContent({
         className={cn(
           // Under sm this is a bottom sheet rather than a centered card. It stays a plain CSS
           // restyle instead of a vaul drawer: a destructive confirmation must not be swipeable.
-          "group/alert-dialog-content fixed inset-x-0 bottom-[var(--consent-inset)] z-50 grid max-h-[calc(96dvh_-_var(--consent-inset))] w-full gap-4 overflow-auto rounded-t-2xl bg-popover p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none",
+          "group/alert-dialog-content fixed inset-x-0 bottom-[var(--consent-inset)] z-50 grid max-h-[calc(96dvh_-_var(--consent-inset))] w-full gap-4 overflow-auto rounded-t-2xl bg-popover p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-popover-foreground ring-1 ring-foreground/10 duration-(--motion-base) ease-standard outline-none",
           "sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-h-[calc(100dvh-2rem)] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl sm:p-4 data-[size=default]:sm:max-w-sm data-[size=lg]:sm:max-w-md data-[size=sm]:sm:max-w-xs",
           "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-4 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-bottom-4",
           "data-[state=open]:sm:slide-in-from-bottom-0 data-[state=open]:sm:zoom-in-95 data-[state=closed]:sm:slide-out-to-bottom-0 data-[state=closed]:sm:zoom-out-95",

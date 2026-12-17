@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import type { CSSProperties } from 'react'
 
 import { cn } from '../cn'
+import { TRANSITION } from '../motion/tokens'
 
 // Read on the theme variables rather than `--color-*`, which are frozen at `:root` and wrong inside a
 // `.dark` island. `ink` is the glyph: the brand colour is too dark to read on its own tint in the dark
@@ -22,7 +23,7 @@ const TONES: Record<GlassStatusTone, { color: string; ink: string }> = {
 const TILE =
     'bg-(--glass)/10 ring-(--glass)/45 shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_1px_2px_rgb(0_0_0/0.08)] dark:bg-(--glass)/14 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_3px_rgb(0_0_0/0.4)]'
 
-const DRAW = { duration: 0.32, ease: 'easeOut' } as const
+const DRAW = TRANSITION.slow
 
 /**
  * The one way Rerun says how something went: a small glass tile, tinted by the status. Still by default;
@@ -62,7 +63,7 @@ export function GlassStatus({
             aria-hidden={label ? undefined : true}
             initial={play ? { opacity: 0, scale: 0.85 } : false}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
+            transition={TRANSITION.base}
             style={colors}
             className={cn('relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 backdrop-blur-sm ring-inset', TILE, className)}
         >
@@ -91,7 +92,7 @@ export function GlassStatus({
                         fill="currentColor"
                         initial={play ? { opacity: 0 } : false}
                         animate={{ opacity: 1 }}
-                        transition={{ duration: 0.15, delay: 0.1 + (strokes.length + index) * 0.1 }}
+                        transition={{ ...TRANSITION.fast, delay: 0.1 + (strokes.length + index) * 0.1 }}
                     />
                 ))}
             </svg>

@@ -3,21 +3,22 @@
 import { AnimatePresence, motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { useUiDirection } from '../locale'
+import { DISTANCE, TRANSITION } from '../motion/tokens'
 
 // Step transitions slide in the direction of travel (forward → in from the reading end, back → in from
 // its start) so moving between steps reads as motion rather than an abrupt swap.
-export const STEP_TRANSITION = { duration: 0.16, ease: [0.22, 1, 0.36, 1] } as const
+export const STEP_TRANSITION = TRANSITION.fast
 
 const bodyVariants = {
-    enter: (dir: number) => ({ opacity: 0, x: dir * 20 }),
+    enter: (dir: number) => ({ opacity: 0, x: dir * DISTANCE.slide }),
     center: { opacity: 1, x: 0 },
-    exit: (dir: number) => ({ opacity: 0, x: dir * -20 }),
+    exit: (dir: number) => ({ opacity: 0, x: dir * -DISTANCE.slide }),
 }
 
 const headerVariants = {
-    enter: (dir: number) => ({ opacity: 0, y: dir * 6 }),
+    enter: (dir: number) => ({ opacity: 0, y: dir * DISTANCE.rise }),
     center: { opacity: 1, y: 0 },
-    exit: (dir: number) => ({ opacity: 0, y: dir * -6 }),
+    exit: (dir: number) => ({ opacity: 0, y: dir * -DISTANCE.rise }),
 }
 
 const VARIANTS = { body: bodyVariants, header: headerVariants }
