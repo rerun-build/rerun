@@ -83,6 +83,7 @@
         },
         "needsPlan": "Доступно після початку пробного періоду",
         "apiKeys": "API-ключі й MCP",
+        "webhooks": "Вебхуки",
         "settings": "Налаштування",
         "members": "Учасники",
         "brain": "Brain",
@@ -98,8 +99,7 @@
         "admin": "Адмін",
         "adminPanel": "Панель адміністратора",
         "account": "Акаунт",
-        "signOut": "Вийти",
-        "webhooks": "Вебхуки"
+        "signOut": "Вийти"
     },
     "update": {
         "reload": "Оновити",
@@ -187,13 +187,13 @@
             "billing": "Оплата",
             "ai_providers": "ШІ-провайдери",
             "api_keys": "API-ключі й MCP",
+            "webhooks": "Вебхуки",
             "company_brain": "Brain компанії",
             "shared_files": "Спільні файли",
             "account": "Акаунт",
             "notifications": "Сповіщення",
             "shortcuts": "Гарячі клавіші",
-            "whats_new": "Що нового",
-            "webhooks": "Вебхуки"
+            "whats_new": "Що нового"
         },
         "sources": {
             "all": "Усе",
@@ -273,7 +273,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "Отримати мобільний застосунок",
-        "cornerTitle": "Ваші колеги у вашому телефоні",
+        "cornerTitle": "Завантажити застосунок",
         "scanShort": "Відскануйте телефоном",
         "action": "Отримати застосунок",
         "dismiss": "Не зараз"

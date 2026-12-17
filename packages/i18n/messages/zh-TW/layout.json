@@ -83,6 +83,7 @@
         },
         "needsPlan": "免費試用開始後即可使用",
         "apiKeys": "API 金鑰與 MCP",
+        "webhooks": "Webhook",
         "settings": "設定",
         "members": "成員",
         "brain": "Brain",
@@ -98,8 +99,7 @@
         "admin": "管理",
         "adminPanel": "管理後台",
         "account": "帳號",
-        "signOut": "登出",
-        "webhooks": "Webhook"
+        "signOut": "登出"
     },
     "update": {
         "reload": "重新載入",
@@ -187,13 +187,13 @@
             "billing": "帳務",
             "ai_providers": "AI 供應商",
             "api_keys": "API 金鑰與 MCP",
+            "webhooks": "Webhook",
             "company_brain": "公司 Brain",
             "shared_files": "共用檔案",
             "account": "帳號",
             "notifications": "通知",
             "shortcuts": "鍵盤快捷鍵",
-            "whats_new": "最新消息",
-            "webhooks": "Webhook"
+            "whats_new": "最新消息"
         },
         "sources": {
             "all": "全部",
@@ -273,7 +273,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "下載行動版 App",
-        "cornerTitle": "您的同事，就在手機上",
+        "cornerTitle": "下載 App",
         "scanShort": "用手機掃描",
         "action": "下載 App",
         "dismiss": "以後再說"

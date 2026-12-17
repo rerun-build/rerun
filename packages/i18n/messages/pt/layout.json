@@ -83,6 +83,7 @@
         },
         "needsPlan": "Disponível assim que seu teste grátis começar",
         "apiKeys": "Chaves de API e MCP",
+        "webhooks": "Webhooks",
         "settings": "Configurações",
         "members": "Membros",
         "brain": "Brain",
@@ -92,14 +93,13 @@
         "vaultSignedOut": "Um app do Vault está desconectado",
         "computers": "Computadores",
         "servers": "Servidores",
+        "inviteFriends": "Convidar amigos",
+        "freeMonth": "Mês grátis",
         "newWorkspace": "Novo workspace",
         "admin": "Admin",
         "adminPanel": "Painel de admin",
         "account": "Conta",
-        "signOut": "Sair",
-        "inviteFriends": "Convidar amigos",
-        "freeMonth": "Mês grátis",
-        "webhooks": "Webhooks"
+        "signOut": "Sair"
     },
     "update": {
         "reload": "Recarregar",
@@ -187,13 +187,13 @@
             "billing": "Cobrança",
             "ai_providers": "Provedores de IA",
             "api_keys": "Chaves de API e MCP",
+            "webhooks": "Webhooks",
             "company_brain": "Brain da empresa",
             "shared_files": "Arquivos compartilhados",
             "account": "Conta",
             "notifications": "Notificações",
             "shortcuts": "Atalhos de teclado",
-            "whats_new": "Novidades",
-            "webhooks": "Webhooks"
+            "whats_new": "Novidades"
         },
         "sources": {
             "all": "Tudo",
@@ -273,7 +273,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "Baixar o app para celular",
-        "cornerTitle": "Seus coworkers, no seu celular",
+        "cornerTitle": "Baixar o app",
         "scanShort": "Escaneie com o celular",
         "action": "Baixar o app",
         "dismiss": "Agora não"

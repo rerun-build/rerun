@@ -83,6 +83,7 @@
         },
         "needsPlan": "זמין כשתקופת הניסיון החינמית שלך מתחילה",
         "apiKeys": "מפתחות API ו-MCP",
+        "webhooks": "וובהוקים",
         "settings": "הגדרות",
         "members": "חברים",
         "brain": "Brain",
@@ -98,8 +99,7 @@
         "admin": "ניהול",
         "adminPanel": "לוח ניהול",
         "account": "חשבון",
-        "signOut": "להתנתק",
-        "webhooks": "וובהוקים"
+        "signOut": "להתנתק"
     },
     "update": {
         "reload": "לרענן",
@@ -187,13 +187,13 @@
             "billing": "חיוב",
             "ai_providers": "ספקי AI",
             "api_keys": "מפתחות API ו-MCP",
+            "webhooks": "וובהוקים",
             "company_brain": "Company Brain",
             "shared_files": "קבצים משותפים",
             "account": "חשבון",
             "notifications": "התראות",
             "shortcuts": "קיצורי מקלדת",
-            "whats_new": "מה חדש",
-            "webhooks": "וובהוקים"
+            "whats_new": "מה חדש"
         },
         "sources": {
             "all": "הכול",
@@ -273,7 +273,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "להוריד את האפליקציה לנייד",
-        "cornerTitle": "העמיתים שלך, בטלפון שלך",
+        "cornerTitle": "הורדת האפליקציה",
         "scanShort": "לסרוק בטלפון",
         "action": "להוריד את האפליקציה",
         "dismiss": "לא עכשיו"

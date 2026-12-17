@@ -326,7 +326,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "Get the mobile app",
-        "cornerTitle": "Your coworkers, on your phone",
+        "cornerTitle": "Download the app",
         "scanShort": "Scan with your phone",
         "action": "Get the app",
         "dismiss": "Not now"

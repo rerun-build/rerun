@@ -83,6 +83,7 @@
         },
         "needsPlan": "Ücretsiz denemeniz başladığında kullanılabilir",
         "apiKeys": "API anahtarları ve MCP",
+        "webhooks": "Webhook'lar",
         "settings": "Ayarlar",
         "members": "Üyeler",
         "brain": "Brain",
@@ -92,14 +93,13 @@
         "vaultSignedOut": "Vault'taki bir uygulamanın oturumu kapalı",
         "computers": "Bilgisayarlar",
         "servers": "Sunucular",
+        "inviteFriends": "Arkadaşlarını davet et",
+        "freeMonth": "Ücretsiz ay",
         "newWorkspace": "Yeni çalışma alanı",
         "admin": "Yönetici",
         "adminPanel": "Yönetim paneli",
         "account": "Hesap",
-        "signOut": "Oturumu kapat",
-        "inviteFriends": "Arkadaşlarını davet et",
-        "freeMonth": "Ücretsiz ay",
-        "webhooks": "Webhook'lar"
+        "signOut": "Oturumu kapat"
     },
     "update": {
         "reload": "Yeniden yükle",
@@ -187,13 +187,13 @@
             "billing": "Faturalandırma",
             "ai_providers": "Yapay zeka sağlayıcıları",
             "api_keys": "API anahtarları ve MCP",
+            "webhooks": "Webhook'lar",
             "company_brain": "Şirket Brain'i",
             "shared_files": "Paylaşılan dosyalar",
             "account": "Hesap",
             "notifications": "Bildirimler",
             "shortcuts": "Klavye kısayolları",
-            "whats_new": "Yenilikler",
-            "webhooks": "Webhook'lar"
+            "whats_new": "Yenilikler"
         },
         "sources": {
             "all": "Tümü",
@@ -273,7 +273,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "Mobil uygulamayı edinin",
-        "cornerTitle": "Coworker'larınız telefonunuzda",
+        "cornerTitle": "Uygulamayı indir",
         "scanShort": "Telefonunuzla tarayın",
         "action": "Uygulamayı edinin",
         "dismiss": "Şimdi değil"

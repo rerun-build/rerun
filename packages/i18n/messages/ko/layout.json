@@ -83,6 +83,7 @@
         },
         "needsPlan": "무료 체험을 시작하면 사용할 수 있어요",
         "apiKeys": "API 키 및 MCP",
+        "webhooks": "웹훅",
         "settings": "설정",
         "members": "멤버",
         "brain": "브레인",
@@ -98,8 +99,7 @@
         "admin": "관리자",
         "adminPanel": "관리자 패널",
         "account": "계정",
-        "signOut": "로그아웃",
-        "webhooks": "웹훅"
+        "signOut": "로그아웃"
     },
     "update": {
         "reload": "새로고침",
@@ -187,13 +187,13 @@
             "billing": "결제",
             "ai_providers": "AI 제공업체",
             "api_keys": "API 키 및 MCP",
+            "webhooks": "웹훅",
             "company_brain": "회사 브레인",
             "shared_files": "공유 파일",
             "account": "계정",
             "notifications": "알림",
             "shortcuts": "키보드 단축키",
-            "whats_new": "새로운 기능",
-            "webhooks": "웹훅"
+            "whats_new": "새로운 기능"
         },
         "sources": {
             "all": "전체",
@@ -273,7 +273,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "모바일 앱 받기",
-        "cornerTitle": "휴대폰 속 내 동료",
+        "cornerTitle": "앱 다운로드",
         "scanShort": "휴대폰으로 스캔하세요",
         "action": "앱 받기",
         "dismiss": "나중에"

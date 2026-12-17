@@ -83,6 +83,7 @@
         },
         "needsPlan": "Disponibil după începerea probei gratuite",
         "apiKeys": "Chei API și MCP",
+        "webhooks": "Webhook-uri",
         "settings": "Setări",
         "members": "Membri",
         "brain": "Brain",
@@ -98,8 +99,7 @@
         "admin": "Administrare",
         "adminPanel": "Panou de administrare",
         "account": "Cont",
-        "signOut": "Deconectați-vă",
-        "webhooks": "Webhook-uri"
+        "signOut": "Deconectați-vă"
     },
     "update": {
         "reload": "Reîncărcați",
@@ -187,13 +187,13 @@
             "billing": "Facturare",
             "ai_providers": "Furnizori AI",
             "api_keys": "Chei API și MCP",
+            "webhooks": "Webhook-uri",
             "company_brain": "Brain al companiei",
             "shared_files": "Fișiere partajate",
             "account": "Cont",
             "notifications": "Notificări",
             "shortcuts": "Scurtături de tastatură",
-            "whats_new": "Noutăți",
-            "webhooks": "Webhook-uri"
+            "whats_new": "Noutăți"
         },
         "sources": {
             "all": "Toate",
@@ -273,7 +273,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "Descărcați aplicația mobilă",
-        "cornerTitle": "Coworkerii dvs., pe telefon",
+        "cornerTitle": "Descarcă aplicația",
         "scanShort": "Scanați cu telefonul",
         "action": "Descărcați aplicația",
         "dismiss": "Nu acum"

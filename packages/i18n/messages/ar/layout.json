@@ -83,6 +83,7 @@
         },
         "needsPlan": "متاح بمجرد بدء تجربتك المجانية",
         "apiKeys": "مفاتيح API و MCP",
+        "webhooks": "خطافات الويب",
         "settings": "الإعدادات",
         "members": "الأعضاء",
         "brain": "Brain",
@@ -98,8 +99,7 @@
         "admin": "الإدارة",
         "adminPanel": "لوحة الإدارة",
         "account": "الحساب",
-        "signOut": "تسجيل الخروج",
-        "webhooks": "خطافات الويب"
+        "signOut": "تسجيل الخروج"
     },
     "update": {
         "reload": "إعادة التحميل",
@@ -187,13 +187,13 @@
             "billing": "الفوترة",
             "ai_providers": "مزوّدو الذكاء الاصطناعي",
             "api_keys": "مفاتيح API و MCP",
+            "webhooks": "خطافات الويب",
             "company_brain": "Brain الشركة",
             "shared_files": "الملفات المشتركة",
             "account": "الحساب",
             "notifications": "الإشعارات",
             "shortcuts": "اختصارات لوحة المفاتيح",
-            "whats_new": "ما الجديد",
-            "webhooks": "خطافات الويب"
+            "whats_new": "ما الجديد"
         },
         "sources": {
             "all": "الكل",
@@ -273,7 +273,7 @@
     },
     "mobileAppNudge": {
         "menuTitle": "احصل على تطبيق الجوال",
-        "cornerTitle": "زملاؤك، على هاتفك",
+        "cornerTitle": "تنزيل التطبيق",
         "scanShort": "امسحه بهاتفك",
         "action": "احصل على التطبيق",
         "dismiss": "ليس الآن"
