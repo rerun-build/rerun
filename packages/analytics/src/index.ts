@@ -384,6 +384,17 @@ export interface AnalyticsEventMap {
     api_key_created: { type: 'read_only' | 'full' | 'custom' }
     agent_import_prepared: { source: string }
 
+    // A section of a landing page, once per pageview, the first time half of it (or half of the screen)
+    // shows. `order` is its rank on the page from 1, `page` the path without its locale.
+    section_viewed: { section: string; order: number; page: string }
+    // One stretch of that section on screen ending: scrolled away, tab hidden, page left. A section
+    // seen twice sends two, so its time on screen is the sum over the pageview. `page` is the page it
+    // was seen on: after a client-side navigation the event leaves once the URL already shows the next.
+    section_left: { section: string; page: string; ms_visible: number }
+    // Every call to action of the landing. `cta_id` names the button, `section` where it sits;
+    // `destination` is the link without its query, so neither UTM nor a prompt rides along.
+    cta_clicked: { cta_id: string; section: string | null; page: string; destination: string | null; label: string }
+
     // Exposure to the test, the first step of every funnel split by arm.
     experiment_viewed: ExperimentExposure
     // The prompt is truncated at the source: it is free text, and matters mostly for what it says
