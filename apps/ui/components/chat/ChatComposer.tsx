@@ -25,7 +25,7 @@ import { useComposerDraft } from '@/hooks/useComposerDraft'
 import { useComposerLinks } from '@/hooks/useComposerLinks'
 import { useFileUploads, type UploadItem, type UploadTarget } from '@/hooks/useFileUploads'
 import type { SideQuestionController } from '@/hooks/useSideQuestion'
-import { useVoiceMessage } from '@/hooks/useVoiceMessage'
+import { useVoiceMessage, type VoiceTake } from '@/hooks/useVoiceMessage'
 import { appendAttachmentsRef, buildAttachmentsRef, CHAT_ATTACHMENTS_DIR, uniqueAttachmentName } from '@/lib/chat/attachments-marker'
 import type { ComposerMention } from '@/lib/chat/composer-links'
 import type { QueuedMessage } from '@/lib/chat/queued-message'
@@ -397,36 +397,38 @@ export function ChatComposer({
     const clearAttachmentChipsRef = useRef<() => void>(() => {})
 
     // The attachments ride along with the recording, after its voice marker, the same way they
-    // follow a typed message.
+    // follow a typed message. A dictation is a question on the side, and carries none.
     const sendVoiceMessage = useCallback(
-        async (voiceText: string) => {
+        async (voiceText: string, take: VoiceTake) => {
+            if (take === 'dictation') return side?.ask(voiceText)
             const messageText = await appendUploadedAttachments(voiceText, Object.keys(attachmentUploads).length)
             deliver(messageText)
             clearAttachmentChipsRef.current()
             setAttachmentUploads({})
             uploads.clearFinished()
         },
-        [appendUploadedAttachments, attachmentUploads, deliver, uploads]
+        [appendUploadedAttachments, attachmentUploads, deliver, uploads, side]
     )
 
     const voice = useVoiceMessage({ target: uploadTarget, dir: CHAT_ATTACHMENTS_DIR, onSend: sendVoiceMessage })
     const { start: startVoice, finish: finishVoice, retry: retryVoice, discard: discardVoice } = voice
 
     const startVoiceMessage = useCallback(() => {
-        if (gate && !gate.ready) {
-            gate.onBlocked()
-            return
-        }
+        if (sideMode) return void startVoice('dictation')
+        if (gate && !gate.ready) return gate.onBlocked()
         void startVoice()
-    }, [gate, startVoice])
+    }, [gate, startVoice, sideMode])
 
     // The microphone shows whenever nothing is typed, and a run in flight keeps its Stop button. It
     // takes the send button's place only when there is genuinely nothing to send: attachments alone
     // are a valid message, so with them it sits next to Send and the recording carries them along.
     const composerHasContent = !composerEmpty || Object.keys(attachmentUploads).length > 0 || !!quote
     const recording = voice.status !== 'idle'
-    const voiceControlsVisible = voiceEnabled && !sideMode && (recording || (!gate?.disabledReason && composerEmpty && status === 'ready' && !uploading && !busy))
-    const submitVisible = !recording && !(voiceControlsVisible && !composerHasContent)
+    // On the side, the question can be spoken too, run or no run.
+    const idleVoice = composerEmpty && !uploading && !gate?.disabledReason && (sideMode || (status === 'ready' && !busy))
+    const voiceControlsVisible = voiceEnabled && (recording || idleVoice)
+    const micReplacesSend = voiceControlsVisible && !composerHasContent && !busy
+    const submitVisible = !recording && !micReplacesSend
 
     return (
         <>
@@ -540,14 +542,14 @@ export function ChatComposer({
                         {voiceControlsVisible && (
                             <VoiceComposerControls
                                 status={voice.status}
-                                besideSend={submitVisible}
+                                besideSend={!micReplacesSend}
                                 onStart={startVoiceMessage}
                                 onFinish={() => void finishVoice()}
                                 onRetry={retryVoice}
                                 onDiscard={discardVoice}
                             />
                         )}
-                        <ComposerSend status={status} busy={busy} uploading={uploading} hasContent={composerHasContent} sideMode={sideMode} submitVisible={submitVisible} onStop={onStop} disabledReason={gate?.disabledReason} />
+                        <ComposerSend status={status} busy={busy} uploading={uploading} hasContent={composerHasContent} sideMode={sideMode && !recording} submitVisible={submitVisible} onStop={onStop} disabledReason={gate?.disabledReason} />
                     </div>
                 </PromptInputFooter>
             </PromptInput>

@@ -6,7 +6,7 @@ import { MemberAvatar } from '@rerun/ui/inbox'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { PromptInputButton } from '@/components/ai-elements/prompt-input'
 import { ComputerHandle, ComputerStatusBadge, OsTile } from '@/components/computers/ComputerBits'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import type { ComputerStatus } from '@/lib/computers/types'
 import { LockIcon, MessageCircleQuestionIcon } from '@/lib/icons'
@@ -31,8 +31,8 @@ export type MentionTrigger = '@' | '/' | '#'
 
 const MENTION_TRIGGERS: readonly MentionTrigger[] = ['@', '/', '#']
 
-/** The symbols a composer serves, and what types one at the caret from its footer's `@`. */
-export type MentionCommands = { triggers: readonly MentionTrigger[]; onPick: (trigger: MentionTrigger) => void }
+/** The symbols a composer serves, and what types one at the caret from its footer's `@`, with the commands it runs above them. */
+export type MentionCommands = { triggers: readonly MentionTrigger[]; onPick: (trigger: MentionTrigger) => void; actions: readonly MentionSlashCommand[] }
 
 const COMMAND_KEY = { '@': 'coworker', '/': 'skill', '#': 'computer' } as const
 
@@ -221,18 +221,44 @@ export function useMentionAutocomplete(
     )
 
     const menu: ReactNode = open ? <MentionMenu trigger={mention.trigger} items={items} listRead={listRead} highlight={active} people={mention.trigger === '@' ? people : null} onHover={setHighlight} onPick={pick} /> : null
-    const commands = useMemo<MentionCommands>(() => ({ triggers, onPick: insertTrigger }), [triggers, insertTrigger])
+    // Picked from the footer's `@`, a command hands the field back, as a symbol does: its menu keeps the focus off the trigger.
+    const commands = useMemo<MentionCommands>(
+        () => ({
+            triggers,
+            onPick: insertTrigger,
+            actions: slashCommands.map(command => ({
+                ...command,
+                run: () => {
+                    inputRef.current?.focus()
+                    command.run()
+                },
+            })),
+        }),
+        [triggers, insertTrigger, slashCommands]
+    )
 
     return { inputRef, menu, tokens, commands, textareaProps: { onChange, onSelect, onKeyDown } }
 }
 
-function CommandGlyph({ trigger }: { trigger: MentionTrigger }) {
-    return <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-muted font-mono text-sm text-foreground">{trigger}</span>
+function CommandGlyph({ children }: { children: ReactNode }) {
+    return <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-muted font-mono text-sm text-foreground">{children}</span>
+}
+
+function CommandItem({ glyph, title, description, onSelect }: { glyph: ReactNode; title: ReactNode; description: string; onSelect: () => void }) {
+    return (
+        <DropdownMenuItem onSelect={onSelect} className="items-start gap-2.5 py-2">
+            <CommandGlyph>{glyph}</CommandGlyph>
+            <span className="min-w-0">
+                <span className="block text-sm text-foreground">{title}</span>
+                <span className="block text-xs text-muted-foreground">{description}</span>
+            </span>
+        </DropdownMenuItem>
+    )
 }
 
 // The `@` of the composer's footer: its symbols, each with what it does, for whoever has not guessed
 // them. Picking one types it, which opens its menu.
-export function MentionCommandsButton({ commands: { triggers, onPick } }: { commands: MentionCommands }) {
+export function MentionCommandsButton({ commands: { triggers, onPick, actions } }: { commands: MentionCommands }) {
     const t = useTranslations('chat.mentions')
     return (
         <DropdownMenu modal={false}>
@@ -242,14 +268,23 @@ export function MentionCommandsButton({ commands: { triggers, onPick } }: { comm
                 </PromptInputButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="end" className="w-72" onCloseAutoFocus={e => e.preventDefault()}>
+                {actions.map(action => (
+                    <CommandItem
+                        key={action.token}
+                        glyph={<MessageCircleQuestionIcon className="size-4" />}
+                        title={
+                            <>
+                                {action.name}
+                                <span className="ms-1.5 font-mono text-xs text-muted-foreground">/{action.token}</span>
+                            </>
+                        }
+                        description={action.description}
+                        onSelect={action.run}
+                    />
+                ))}
+                {actions.length > 0 && <DropdownMenuSeparator />}
                 {triggers.map(trigger => (
-                    <DropdownMenuItem key={trigger} onSelect={() => onPick(trigger)} className="items-start gap-2.5 py-2">
-                        <CommandGlyph trigger={trigger} />
-                        <span className="min-w-0">
-                            <span className="block text-sm text-foreground">{t(`${COMMAND_KEY[trigger]}.action`)}</span>
-                            <span className="block text-xs text-muted-foreground">{t(`${COMMAND_KEY[trigger]}.description`)}</span>
-                        </span>
-                    </DropdownMenuItem>
+                    <CommandItem key={trigger} glyph={trigger} title={t(`${COMMAND_KEY[trigger]}.action`)} description={t(`${COMMAND_KEY[trigger]}.description`)} onSelect={() => onPick(trigger)} />
                 ))}
             </DropdownMenuContent>
         </DropdownMenu>
@@ -296,7 +331,7 @@ function MentionMenu({ trigger, items, listRead, highlight, people, onHover, onP
     return (
         <div className="absolute bottom-full start-0 end-0 z-50 mb-1 overflow-hidden rounded-md border border-border bg-popover text-popover-foreground shadow-md">
             <div className={cn('flex items-center gap-2.5 border-b border-border px-3 py-2', commandSections && 'hidden')}>
-                <CommandGlyph trigger={trigger} />
+                <CommandGlyph>{trigger}</CommandGlyph>
                 <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-foreground">{peopleSections ? t('coworkersAndPeople') : trigger === '@' ? t('coworkers') : trigger === '#' ? t('computers') : t('skills')}</p>
                     <p className="truncate text-xs text-muted-foreground">{peopleSections ? t('coworker.descriptionWithPeople') : t(`${COMMAND_KEY[trigger]}.description`)}</p>

@@ -2,7 +2,7 @@
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { MentionAgent, MentionPeople, MentionTrigger } from './MentionAutocomplete'
+import type { MentionAgent, MentionCommands, MentionPeople, MentionSlashCommand, MentionTrigger } from './MentionAutocomplete'
 
 // The composer told only its symbols: `@`, `/` and `#` now open a menu that says what each does,
 // and a bare symbol with nothing behind it says so instead of showing nothing.
@@ -11,7 +11,7 @@ vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: () => null }))
 vi.mock('@rerun/ui/foreman', () => ({ Orb: () => null }))
 vi.mock('@/components/computers/ComputerBits', () => ({ ComputerHandle: () => null, ComputerStatusBadge: () => null, OsTile: () => null }))
 
-const { useMentionAutocomplete } = await import('./MentionAutocomplete')
+const { useMentionAutocomplete, MentionCommandsButton } = await import('./MentionAutocomplete')
 
 const AGENTS: MentionAgent[] = [{ id: 'scout', name: 'Scout', handle: 'scout' }]
 const SKILLS = [{ slug: 'weekly-report', name: 'Weekly report' }]
@@ -20,11 +20,18 @@ let container: HTMLDivElement
 let root: Root
 const written: string[] = []
 
-type HarnessProps = { agents?: MentionAgent[]; skills?: typeof SKILLS | null; computers?: [] | null; triggers?: MentionTrigger[]; people?: MentionPeople | null }
+type HarnessProps = { agents?: MentionAgent[]; skills?: typeof SKILLS | null; computers?: [] | null; triggers?: MentionTrigger[]; people?: MentionPeople | null; slashCommands?: MentionSlashCommand[] }
 
-function Harness({ agents = AGENTS, skills = SKILLS, computers = [], triggers, people = null }: HarnessProps) {
-    const { menu, inputRef, textareaProps, commands } = useMentionAutocomplete(agents, skills, text => written.push(text), computers, undefined, triggers, undefined, people)
-    return createElement('div', null, menu, createElement('textarea', { ref: inputRef, ...textareaProps }), createElement('button', { type: 'button', onClick: () => commands.onPick('/') }))
+function Harness({ agents = AGENTS, skills = SKILLS, computers = [], triggers, people = null, slashCommands }: HarnessProps) {
+    const { menu, inputRef, textareaProps, commands } = useMentionAutocomplete(agents, skills, text => written.push(text), computers, undefined, triggers, slashCommands, people)
+    return createElement(
+        'div',
+        null,
+        menu,
+        createElement('textarea', { ref: inputRef, ...textareaProps }),
+        createElement('button', { type: 'button', onClick: () => commands.onPick('/') }),
+        createElement('button', { type: 'button', 'data-action': '', onClick: () => commands.actions[0]?.run() })
+    )
 }
 
 function mount(props: HarnessProps = {}) {
@@ -111,6 +118,15 @@ describe('useMentionAutocomplete', () => {
         expect(menuText()).toContain('Weekly report')
     })
 
+    it('hands the field back when a command is picked from the footer', () => {
+        const run = vi.fn()
+        mount({ slashCommands: [{ token: 'btw', name: 'Ask on the side', description: 'Quick question', run }] })
+        expect(document.activeElement).not.toBe(field())
+        act(() => (container.querySelector('[data-action]') as HTMLButtonElement).click())
+        expect(document.activeElement).toBe(field())
+        expect(run).toHaveBeenCalledOnce()
+    })
+
     it('leaves a symbol the composer does not serve as plain text', () => {
         mount({ triggers: ['@', '#'] })
         type('Run /')
@@ -182,5 +198,35 @@ describe('useMentionAutocomplete', () => {
             press('Enter')
             expect(field().value).toBe('@bruno ')
         })
+    })
+})
+
+describe('MentionCommandsButton', () => {
+    function openMenu(commands: MentionCommands) {
+        act(() => root.render(createElement(MentionCommandsButton, { commands })))
+        const trigger = container.querySelector('button') as HTMLButtonElement
+        act(() => {
+            trigger.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, pointerType: 'mouse' }))
+        })
+        return [...document.body.querySelectorAll('[role="menuitem"]')] as HTMLElement[]
+    }
+
+    it('heads the menu with the composer commands, above the symbols, and runs one when picked', () => {
+        const run = vi.fn()
+        const onPick = vi.fn()
+        const items = openMenu({ triggers: ['@', '/'], onPick, actions: [{ token: 'btw', name: 'Ask on the side', description: 'Quick question', run }] })
+
+        expect(items.map(item => item.textContent)).toEqual([expect.stringContaining('Ask on the side/btw'), expect.stringContaining('Mention a coworker'), expect.stringContaining('Use a skill')])
+        expect(document.body.querySelectorAll('[role="separator"]')).toHaveLength(1)
+
+        act(() => items[0].click())
+        expect(run).toHaveBeenCalledOnce()
+        expect(onPick).not.toHaveBeenCalled()
+    })
+
+    it('shows the symbols alone when the composer has no command', () => {
+        const items = openMenu({ triggers: ['@'], onPick: vi.fn(), actions: [] })
+        expect(items).toHaveLength(1)
+        expect(document.body.querySelectorAll('[role="separator"]')).toHaveLength(0)
     })
 })
