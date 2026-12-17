@@ -26,6 +26,7 @@ vi.mock('@/lib/chat/start-chat', () => ({
 }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun', appUrl: 'https://app.rerun.test' })) }))
 vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: vi.fn(async () => ({ runId: 'run-2' })) }))
+vi.mock('@/app/api/_services/approver.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/approver.service')>()), approverOnlyRefusal: async (approver: { name: string }) => ({ error: `Only ${approver.name} can answer this approval.` }) }))
 vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn(async (workspaceId: number, userId: string) => ({ kind: 'user', userId, workspaceId, role: 'admin', boxScope: 'all' })) }))
 
 beforeAll(() => {
@@ -145,6 +146,14 @@ describe('handleSlackEvent', () => {
         await handleSlackEvent(database(), connection(), mention)
         expect(calls('reactions.add').map(call => call.name)).toEqual(['eyes', 'hourglass_flowing_sand'])
         expect(calls('chat.postMessage')[0].text).toContain('still working')
+        expect(ensureSessionRow).not.toHaveBeenCalled()
+    })
+
+    it('says who answers an approval the conversation waits on, instead of a failure', async () => {
+        vi.mocked(startChat).mockResolvedValue(Response.json({ code: 'approver_only', approver: { id: 'user-can', name: 'Can' } }, { status: 403 }))
+        await handleSlackEvent(database(), connection(), mention)
+        expect(calls('reactions.add').map(call => call.name)).toEqual(['eyes', 'hourglass_flowing_sand'])
+        expect(calls('chat.postMessage')[0].text).toBe('Only Can can answer this approval.')
         expect(ensureSessionRow).not.toHaveBeenCalled()
     })
 

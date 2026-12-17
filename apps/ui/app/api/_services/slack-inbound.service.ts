@@ -1,12 +1,13 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { agentKindPolicy, FOREMAN_AGENT_ID, type MessageAuthor, reportBestEffortFailure } from '@rerun/contracts'
+import { agentKindPolicy, FOREMAN_AGENT_ID, type Approver, type MessageAuthor, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { memberActor } from '@/app/api/_auth/access'
 import { ApiError } from '@/lib/api-error'
 import { ensureSessionRow } from '@/app/api/_services/chat.service'
 import { NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { replyAs } from '@/app/api/_services/reply.service'
+import { approverOnlyRefusal, refusedForApprover, startPastDepartedApprover } from '@/app/api/_services/approver.service'
 import { recordSessionParticipant } from '@/app/api/_services/notification-audience.service'
 import { memberIdsByEmail } from '@/app/api/_services/member-emails.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
@@ -215,12 +216,16 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
 
     let res: Response
     let archived = false
+    let awaited: Approver | null = null
     try {
         const conn = await getWorkspaceConnection(connection.workspace_id)
-        res = await startChat(conn, agent.engine_agent_id, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, callableAgentIds: await callableFromSlack(supabase, connection.workspace_id, agent.space_id) }, QUEUED_RETRY_DELAYS_MS)
+        const callableAgentIds = await callableFromSlack(supabase, connection.workspace_id, agent.space_id)
+        const engineAgentId = agent.engine_agent_id
+        res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, callableAgentIds }, QUEUED_RETRY_DELAYS_MS))
         archived = await refusedAsArchived(res)
+        awaited = await refusedForApprover(res)
         discardBody(res)
-        if (!res.ok && res.status !== 409) throw new Error(`The engine refused the Slack message: ${res.status}`)
+        if (!res.ok && res.status !== 409 && !awaited) throw new Error(`The engine refused the Slack message: ${res.status}`)
     } catch (err) {
         // Slack does not deliver an event again once it was answered: the person hears it failed.
         console.error('[apps:slack] could not start the coworker', err)
@@ -233,6 +238,12 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     // nothing follows.
     if (archived) {
         await postInThread(botToken, event.channel, replyThread, archivedAnswer(brandName), decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
+        return
+    }
+    // The conversation waits on an approval addressed to someone else: only they answer it.
+    if (awaited) {
+        await react(botToken, event.channel, event.ts, 'hourglass_flowing_sand')
+        await postInThread(botToken, event.channel, replyThread, (await approverOnlyRefusal(awaited)).error, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
     if (res.status === 409) {

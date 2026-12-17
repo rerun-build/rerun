@@ -14,6 +14,7 @@ export {
     supportsBrowserAllowedSites,
     supportsBrowserFreshSession,
     supportsBrowserKeepConsentBanners,
+    supportsApprover,
     supportsAgentBackups,
     supportsModelRoutes,
     supportsReadOnly,

@@ -30,6 +30,7 @@ import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
+import { approvalsAddressedToOthers } from '@/app/api/_services/approver.service'
 
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,
 // whether a run finished since the caller last opened it, and what a waiting one asks. Under « Only
@@ -256,14 +257,12 @@ export async function listPendingCards(actor: Actor): Promise<PendingCard[]> {
     return cards.filter(card => card !== null)
 }
 
-// Acknowledging without answering, the same write the board store makes behind « Mark as read ».
-// `'all'` empties what the caller reaches, which is what the button of that name promises even when
-// the list it sits above only showed a page. The agent filter is what scopes the write; the
-// status filter is the race guard: a conversation back in `working` between the render and the tap
-// belongs to its run.
+// « Mark as read » without answering: `'all'` empties what the caller reaches past the page its list showed, but an
+// approval waiting on another member stays in their « Needs you ». The status filter keeps a run's own conversation.
 export async function markSessionsHandled(ctx: WorkspaceContext, sessionIds: string[] | 'all'): Promise<void> {
     const supabase = createServiceRoleClient()
     const [agentIds, chief] = await Promise.all([reachableAgents(ctx).then(agents => agents.map(a => a.id)), selectMaybeSingle(supabase, 'agents', ['id'] as const, { workspace_id: ctx.workspace.id, kind: 'foreman' })])
+    const theirs = await approvalsAddressedToOthers(supabase, agentIds, sessionIds, ctx.userId)
     const handled = (agentId: string[] | string, owner?: string) => {
         let update = supabase
             .from('sessions')
@@ -272,6 +271,7 @@ export async function markSessionsHandled(ctx: WorkspaceContext, sessionIds: str
             .in('status', [...ATTENTION_STATUSES])
         if (owner) update = update.eq('owner_user_id', owner)
         if (sessionIds !== 'all') update = update.in('id', sessionIds)
+        if (theirs.length) update = update.not('id', 'in', `(${theirs.join(',')})`)
         return update.select('id')
     }
     if (agentIds.length) await handled(agentIds)

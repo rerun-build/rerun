@@ -6,6 +6,7 @@ import {
     ENGINE_CAPABILITY_BRAIN_SEARCH,
     ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES,
     ENGINE_CAPABILITY_BROWSER_FRESH_SESSION,
+    ENGINE_CAPABILITY_APPROVER,
     ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS,
     ENGINE_CAPABILITY_READ_ONLY,
     ENGINE_CAPABILITY_COWORKER_INTRO,
@@ -133,6 +134,8 @@ const CAPABILITY_CHECKS = {
     supportsBrowserKeepConsentBanners: ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS,
     // The coworker's browser may open each visit without cookies: an older box drops the setting without a word.
     supportsBrowserFreshSession: ENGINE_CAPABILITY_BROWSER_FRESH_SESSION,
+    // The coworker addresses its approvals to `approver`: an older box drops the setting without a word.
+    supportsApprover: ENGINE_CAPABILITY_APPROVER,
     // The coworker keeps a backup chain of its own: an older box drops it from the PATCH without a word.
     supportsAgentBackups: ENGINE_CAPABILITY_AGENT_BACKUPS,
     // Smart routing: the workspace's routes, a coworker's own, and a route picked per conversation.
@@ -191,6 +194,7 @@ export const {
     supportsBrowserAllowedSites,
     supportsBrowserKeepConsentBanners,
     supportsBrowserFreshSession,
+    supportsApprover,
     supportsAgentBackups,
     supportsModelRoutes,
     supportsReadOnly,

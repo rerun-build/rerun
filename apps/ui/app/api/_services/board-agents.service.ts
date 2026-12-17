@@ -1,5 +1,6 @@
 import { actorFromContext, assertAgentAccess, isAdminActor, spaceAccessMap, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import { heldApprover } from '@/app/api/_services/approver.service'
 import { findIdleSessions, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { NOT_ARCHIVED, ownerFilterOf } from '@/app/api/_services/session-history.service'
 import { fetchLiveSessions, sweepZombieSessions } from '@/lib/board/live-sessions'
@@ -56,7 +57,11 @@ export async function readAgentView(ctx: WorkspaceContext, agentId: string): Pro
 
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
     const [detail, lastError] = await Promise.all([engineGetAgent(conn, engineAgentId), readLastError(ctx, accessed.id, ownerFilterOf(accessed, caller))])
-    return { agent, detail, locked: false, lastError }
+    // An approver who left, or no longer reaches the Box, answers nothing: the app reads the cards they
+    // held as everyone's, which the engine makes them once the setting is cleared. A failed check keeps the
+    // setting as it is: the engine still guards the card.
+    const approver = await heldApprover(conn, engineAgentId, detail.config.approver).catch(() => detail.config.approver)
+    return { agent, detail: approver === detail.config.approver ? detail : { ...detail, config: { ...detail.config, approver } }, locked: false, lastError }
 }
 
 // The look a coworker wears as it is saved, sticker and free colour included: what a phone's editor

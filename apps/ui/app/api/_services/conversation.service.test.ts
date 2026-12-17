@@ -6,6 +6,7 @@ import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/owner
 import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
 import { cancelRun, deleteSession, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived, supportsSessionArchive } from '@/lib/engine/client'
+import { approvalsAddressedToOthers } from '@/app/api/_services/approver.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { fakeSupabase } from '@/test/supabase-fake'
@@ -141,6 +142,18 @@ describe('markSessionsHandled', () => {
         await markSessionsHandled(memberCtx, 'all')
 
         expect(db.writes('sessions')[0].filters[0].args).toEqual(['agent_id', ['a']])
+    })
+
+    it("leaves an approval waiting on another member in their « Needs you »", async () => {
+        const db = fakeSupabase()
+        withServiceRole(db)
+        vi.mocked(selectMany).mockResolvedValueOnce({ data: [{ id: 'a' }], error: null } as never)
+        vi.mocked(approvalsAddressedToOthers).mockResolvedValueOnce(['waits-on-can'])
+
+        await markSessionsHandled(ctx, 'all')
+
+        expect(approvalsAddressedToOthers).toHaveBeenCalledWith(expect.anything(), ['a'], 'all', 'admin')
+        expect(db.writes('sessions')[0].filters.map(call => [call.method, ...call.args])).toContainEqual(['not', 'id', 'in', '(waits-on-can)'])
     })
 
     it('writes nothing when the workspace has no agent', async () => {

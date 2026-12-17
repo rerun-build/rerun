@@ -16,6 +16,7 @@ import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
+import { approverOnlyRefusal, refusedForApprover, startPastDepartedApprover } from '../approver.service'
 import { ensureSessionRow, resolveAgentTarget } from '../chat.service'
 import { recordSessionParticipant } from '../notification-audience.service'
 import type { AccountToolHandler } from './context'
@@ -108,8 +109,13 @@ export const runTools: Record<string, AccountToolHandler> = {
         if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
 
         if (continued && (await conversationArchivedOn(agentId, continued))) throw new Error(ARCHIVED_CONVERSATION)
-        const res = await startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', callableAgentIds, ...(privateSetup ? { privateSetup } : {}) }, null)
+        const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', callableAgentIds, ...(privateSetup ? { privateSetup } : {}) }, null))
         if (await refusedAsArchived(res)) throw new Error(ARCHIVED_CONVERSATION)
+        const awaited = await refusedForApprover(res)
+        if (awaited) {
+            discardBody(res)
+            throw new Error(`${(await approverOnlyRefusal(awaited)).error} They answer the card with answer_card; nothing else goes into this conversation until then.`)
+        }
         if (!res.ok) throw new Error(`The coworker could not be reached: ${res.status} ${await res.text().catch(() => '')}`.trim())
 
         const runId = res.headers.get('x-run-id')

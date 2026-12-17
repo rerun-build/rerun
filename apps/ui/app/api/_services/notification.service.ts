@@ -1,5 +1,5 @@
 import { after } from 'next/server'
-import { agentAddress, agentKindOfEngineId, agentKindPolicy, FOREMAN_AGENT_ID, isScheduledSource, ORGANIZATION_AUTHOR_ID, parseCoworkerLook, RERUN_BUDGET_ERROR_CODE, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type AgentKind, type Brand, type CoworkerLook } from '@rerun/contracts'
+import { agentAddress, agentKindOfEngineId, approvalApproverId, isRecord, agentKindPolicy, FOREMAN_AGENT_ID, isScheduledSource, ORGANIZATION_AUTHOR_ID, parseCoworkerLook, RERUN_BUDGET_ERROR_CODE, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type AgentKind, type Brand, type CoworkerLook } from '@rerun/contracts'
 
 import { memberActor } from '@/app/api/_auth/access'
 import { membersReachingBox } from '@/app/api/_auth/box-reach'
@@ -99,7 +99,8 @@ export async function recordNotification(token: string, payload: NotificationPay
     const address = agent ? agentAddress(agent) : null
 
     const audience = await resolveAudience(supabase, engine.workspaceId, agent ? { ...agent, address: agentAddress(agent) } : null, notification)
-    const recipients = computeRecipients(audience.event, audience.members)
+    // An approval addressed to one member is theirs alone: no follower, no one else in the chat.
+    const recipients: NotificationRecipients = audience.approverId ? { [audience.approverId]: 'mine' } : computeRecipients(audience.event, audience.members)
 
     const { data: stored, error } = await supabase.from('notifications').insert<NotificationInsert>({
         workspace_id: engine.workspaceId,
@@ -332,7 +333,7 @@ async function retitleAutomatedRun(supabase: ServiceRoleClient, agentId: string 
     }
 }
 
-type Audience = { event: RoutedEvent; source: SessionSource | null; members: RoutedMember[]; conversationId: string | null }
+type Audience = { event: RoutedEvent; source: SessionSource | null; members: RoutedMember[]; conversationId: string | null; approverId: string | null }
 
 // Who the notification is about: the member who started the run, whoever wrote in its conversation,
 // and the source that tells a cron from a chat. Every id is checked against the workspace members
@@ -393,7 +394,10 @@ async function resolveAudience(supabase: ServiceRoleClient, workspaceId: number,
 
     const slug = notification.metadata?.scheduleSlug ?? notification.metadata?.triggerSlug
     const event: RoutedEvent = { agentId: agent?.address ?? null, kind: notification.kind, source, authorId, participantIds, taskSlug: typeof slug === 'string' ? slug : null }
-    return { event, source, members: await withOwnerFollow(workspaceId, event, members), conversationId: session?.id ?? null }
+    // A member who left, or no longer reaches the Box, leaves the card to the usual routing.
+    const addressedTo = notification.kind === 'approval' && isRecord(notification.metadata?.input) ? approvalApproverId(notification.metadata.input) : null
+    const approverId = addressedTo && memberIds.has(addressedTo) ? addressedTo : null
+    return { event, source, members: await withOwnerFollow(workspaceId, event, members), conversationId: session?.id ?? null, approverId }
 }
 
 // A cron written before authors were recorded reaches the owner, who keeps following it from then on.

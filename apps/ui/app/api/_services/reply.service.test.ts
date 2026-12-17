@@ -7,6 +7,7 @@ const engineChat = vi.fn()
 let status = 'awaiting_approval'
 let claimed = true
 let transcript: { role: string; parts: unknown[] }[] = []
+let connWorkspaceId: number | undefined
 
 vi.mock('@/app/api/_auth/access', () => ({ actorFromContext: () => ({ kind: 'user', userId: 'me', workspaceId: 7 }), callableEngineAgentIds: async () => undefined }))
 vi.mock('@/app/api/_services/me.service', () => ({ messageAuthorOf: () => ({ id: 'me' }) }))
@@ -15,7 +16,7 @@ vi.mock('@/app/api/_services/chat.service', () => ({
         if (id === 'elsewhere') throw new AuthorizationError('sessionNotFound')
         return { sessionId: id, agentId: 'agent-1', engineSessionId: 'engine-session' }
     }),
-    resolveAgentTarget: async () => ({ engineAgentId: 'engine-agent', conn: { baseUrl: 'https://engine.test', apiKey: null } }),
+    resolveAgentTarget: async () => ({ engineAgentId: 'engine-agent', conn: { baseUrl: 'https://engine.test', apiKey: null, workspaceId: connWorkspaceId } }),
     recordMessageSent: vi.fn(),
     claimWaitingSession: vi.fn(async () => claimed),
     updateSessionStatus: vi.fn(),
@@ -29,6 +30,7 @@ vi.mock('@/lib/chat/start-chat', () => ({
 }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: async () => ({ data: { status } }) }))
+vi.mock('@/app/api/_auth/workspace-members', () => ({ selectWorkspaceMembers: async () => ({ data: null, error: { message: 'timeout' } }) }))
 
 const { replyAs, replyToConversation } = await import('./reply.service')
 const { claimWaitingSession, getExistingSession, recordMessageSent, updateSessionStatus } = await import('@/app/api/_services/chat.service')
@@ -49,6 +51,7 @@ describe('replyToConversation', () => {
         status = 'awaiting_approval'
         transcript = approvalCard('call-1')
         claimed = true
+        connWorkspaceId = undefined
         vi.mocked(updateSessionStatus).mockClear()
         engineChat.mockReset().mockImplementation(async () => started())
         vi.mocked(recordMessageSent).mockClear()
@@ -82,6 +85,14 @@ describe('replyToConversation', () => {
     it('gives the card back when the engine did not take the answer', async () => {
         engineChat.mockImplementation(async () => new Response('down', { status: 502 }))
         expect((await refusalOf(replyToConversation(ctx, 'conv-1', { action: 'approve', toolCallId: 'call-1' }))).status).toBe(502)
+        expect(updateSessionStatus).toHaveBeenCalledWith('conv-1', 'awaiting_approval')
+        expect(recordMessageSent).not.toHaveBeenCalled()
+    })
+
+    it('gives the card back when an approver who may have left cannot be checked', async () => {
+        connWorkspaceId = 7
+        engineChat.mockImplementation(async () => Response.json({ code: 'approver_only', approver: { id: 'user-can', name: 'Can' } }, { status: 403 }))
+        await expect(replyToConversation(ctx, 'conv-1', { action: 'approve', toolCallId: 'call-1' })).rejects.toThrow('timeout')
         expect(updateSessionStatus).toHaveBeenCalledWith('conv-1', 'awaiting_approval')
         expect(recordMessageSent).not.toHaveBeenCalled()
     })

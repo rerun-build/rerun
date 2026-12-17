@@ -390,6 +390,7 @@ describe('engine capabilities', () => {
         ['supportsForemanCheckins', contracts.ENGINE_CAPABILITY_FOREMAN_CHECKINS],
         ['supportsForemanCheckinsClear', contracts.ENGINE_CAPABILITY_FOREMAN_CHECKINS_CLEAR],
         ['supportsRemoteComputers', contracts.ENGINE_CAPABILITY_REMOTE_COMPUTERS],
+        ['supportsApprover', contracts.ENGINE_CAPABILITY_APPROVER],
     ]
 
     it.each(CHECK_OF_CAPABILITY)('%s answers for its own capability and no other', async (check, capability) => {
@@ -406,6 +407,7 @@ describe('engine capabilities', () => {
             [
                 'supportsAgentBackups',
                 'supportsAntigravity',
+                'supportsApprover',
                 'supportsAutomationEffort',
                 'supportsBrainSearch',
                 'supportsBrowserAllowedSites',
