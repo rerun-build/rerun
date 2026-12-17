@@ -6,6 +6,7 @@ import { notFound, redirect } from 'next/navigation'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { StartDoneScreen } from '@/ee/components/organization/start/StartScreens'
 import { CONSOLE_HOME, START_PATH, startWithoutTrialPath } from '@/ee/lib/organizations/console-routes'
+import { startExitHref } from '@/ee/lib/organizations/start-exit.server'
 import { readOrganizationCheckout } from '@/ee/services/organization-signup.service'
 import { getBrand } from '@/lib/brand/server'
 import { AppError } from '@/lib/i18n/action-error'
@@ -34,5 +35,5 @@ export default async function StartDonePage({ searchParams }: { searchParams: Pr
     }
     if (outcome.state === 'ready') redirect(CONSOLE_HOME)
     const retryHref = outcome.state === 'trialUsed' ? startWithoutTrialPath(outcome.workspaces) : outcome.state === 'canceled' && outcome.workspaces ? `${START_PATH}?workspaces=${outcome.workspaces}` : START_PATH
-    return <StartDoneScreen sessionId={sessionId} initial={outcome.state} retryHref={retryHref} closeHref={routes.home} />
+    return <StartDoneScreen sessionId={sessionId} initial={outcome.state} retryHref={retryHref} closeHref={await startExitHref()} />
 }

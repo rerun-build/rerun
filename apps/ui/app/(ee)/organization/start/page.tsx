@@ -7,6 +7,7 @@ import { UnauthenticatedError } from '@/app/api/_auth/errors'
 import { OwnedView, StartScreen } from '@/ee/components/organization/start/StartScreens'
 import { DEFAULT_START_WORKSPACES } from '@/ee/lib/organizations/agency-offer'
 import { START_PATH } from '@/ee/lib/organizations/console-routes'
+import { startExitHref } from '@/ee/lib/organizations/start-exit.server'
 import { ownedOrganization, requireStartingAccount } from '@/ee/services/organization-signup.service'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
 import { getBrand } from '@/lib/brand/server'
@@ -38,14 +39,14 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
         redirect(`${routes.auth}?next=${encodeURIComponent(back)}`)
     }
 
-    const owned = await ownedOrganization(createServiceRoleClient(), account.userId)
-    if (owned) return <OwnedView name={owned.name} closeHref={routes.home} />
+    const [owned, closeHref] = await Promise.all([ownedOrganization(createServiceRoleClient(), account.userId), startExitHref()])
+    if (owned) return <OwnedView name={owned.name} closeHref={closeHref} />
     return (
         <StartScreen
             initial={{ name: one(search.name).slice(0, 60), workspaces: Number(one(search.workspaces)) || DEFAULT_START_WORKSPACES, trial: one(search.trial) !== '0' }}
             rootDomain={organizationRootDomain()}
             email={account.email}
-            closeHref={routes.home}
+            closeHref={closeHref}
         />
     )
 }
