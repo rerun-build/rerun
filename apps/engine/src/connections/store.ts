@@ -40,10 +40,11 @@ async function writeConfig(id: string, config: ConnectionConfig): Promise<void> 
     await rename(tmp, target)
 }
 
-// A custom endpoint has no default address to fall back on: without one it would read as a
-// connection that can never be reached.
+// A custom endpoint and an Azure resource have no default address to fall back on: without one they
+// would read as a connection that can never be reached.
 function assertCustomHasBaseUrl(config: ConnectionConfig): void {
     if (config.provider === 'custom' && !config.baseUrl) throw badRequest('A custom connection needs a base URL')
+    if (config.provider === 'azure' && !config.baseUrl) throw badRequest('A Microsoft Azure connection needs the address of its resource')
 }
 
 // A header fetch refuses would fail every run of the connection, long after it was saved.
@@ -66,6 +67,7 @@ export async function createConnection(input: CreateConnectionInput, id = newId(
         contextWindow: input.contextWindow,
         vision: input.vision,
         wire: input.wire,
+        azure: input.azure,
         createdAt: nowIso(),
     })
     assertCustomHasBaseUrl(config)

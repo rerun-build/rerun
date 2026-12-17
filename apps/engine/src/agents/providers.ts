@@ -29,6 +29,7 @@ import { openrouterStreamRetryMiddleware } from './openrouter-stream-retry.js'
 import { opencodeLanguageModel } from './opencode.js'
 import { grokLanguageModel } from './grok.js'
 import { antigravityLanguageModel } from './antigravity.js'
+import { azureAnthropicModel, azureTarget } from './azure.js'
 import { customEndpointFetch } from './custom-endpoint-fetch.js'
 import { googleFetch } from './google-fetch.js'
 import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endpoint-wire.js'
@@ -360,7 +361,7 @@ function openrouterCompatibleOptions(agent: LoadedAgent, provider: 'rerun' | 'op
 // Any server that speaks the OpenAI chat format, at the address its owner gave. Nothing of
 // OpenRouter's dialect is added to the request: a strict server answers an unknown field with a 400.
 // The SDK refuses to build without a key, and a local server ignores the header it puts it in.
-function customOptions(agent: LoadedAgent): Parameters<typeof createOpenAI>[0] {
+function customOptions(agent: LoadedAgent): NonNullable<Parameters<typeof createOpenAI>[0]> {
     return {
         apiKey: connectionEnv(agent)[CONNECTION_TOKEN_KEY.custom] || 'none',
         headers: customHeadersOf(connectionEnv(agent)),
@@ -372,12 +373,25 @@ function customOptions(agent: LoadedAgent): Parameters<typeof createOpenAI>[0] {
 // The reasoning a DeepSeek or a vLLM server streams back over chat comes as `reasoning_content`, read
 // the way OpenCode's chat models are, without asking for it in the request; MiniMax's, between
 // <think> tags in the answer, by `inlineThinkMiddleware`.
-function customLanguageModel(agent: LoadedAgent, model: string): { model: Parameters<typeof wrapLanguageModel>[0]['model']; middleware: LanguageModelMiddleware[] } {
-    const options = customOptions(agent)
-    if (agent.resolved.connection?.config.wire === 'responses') return { model: createOpenAI(options).responses(model), middleware: customResponsesMiddleware }
+type WrappedModel = { model: Parameters<typeof wrapLanguageModel>[0]['model']; middleware: LanguageModelMiddleware[] }
+
+function openaiCompatibleModel(options: NonNullable<Parameters<typeof createOpenAI>[0]>, model: string, wire: 'chat' | 'responses' | undefined): WrappedModel {
+    if (wire === 'responses') return { model: createOpenAI(options).responses(model), middleware: customResponsesMiddleware }
     const chat = wrapLanguageModel({ model: openaiChat(options).languageModel(model), middleware: [openrouterStreamRetryMiddleware, opencodeChatReasoningMiddleware, ...inlineThinkMiddleware] })
     const responses = wrapLanguageModel({ model: createOpenAI(options).responses(model), middleware: customResponsesMiddleware })
-    return { model: chatThenResponsesModel({ baseUrl: options?.baseURL ?? '', chat, responses }), middleware: [] }
+    return { model: chatThenResponsesModel({ baseUrl: options.baseURL ?? '', chat, responses }), middleware: [] }
+}
+
+function customLanguageModel(agent: LoadedAgent, model: string): WrappedModel {
+    return openaiCompatibleModel(customOptions(agent), model, agent.resolved.connection?.config.wire)
+}
+
+// An Azure deployment, on the format of the model it serves: Claude over Anthropic's Messages, OpenAI's
+// models over Responses, the others over chat (Responses when a model asks for it).
+function azureLanguageModel(agent: LoadedAgent, model: string): WrappedModel {
+    const target = azureTarget(agent.resolved.connection, model)
+    if (target.format === 'anthropic') return azureAnthropicModel(target, model)
+    return openaiCompatibleModel({ apiKey: target.apiKey, baseURL: `${target.host}/openai/v1`, fetch: target.fetch }, model, target.format === 'openai' ? 'responses' : undefined)
 }
 
 // Only the provider the call names is built. Nothing is kept from one call to the next, since a
@@ -440,9 +454,9 @@ export function modelFor(agent: LoadedAgent, override?: ModelOverride, tools?: T
         const opencode = opencodeLanguageModel(agent.resolved.connection, model, oneShotSessionId(agent, options))
         return wrapLanguageModel({ model: opencode.model, middleware: opencode.middleware })
     }
-    if (provider === 'custom') {
-        const custom = customLanguageModel(agent, model)
-        return wrapLanguageModel({ model: custom.model, middleware: custom.middleware })
+    if (provider === 'custom' || provider === 'azure') {
+        const wrapped = provider === 'custom' ? customLanguageModel(agent, model) : azureLanguageModel(agent, model)
+        return wrapLanguageModel({ model: wrapped.model, middleware: wrapped.middleware })
     }
     return registryFor(agent, provider, tools, mcpServers, options).languageModel(`${provider}:${model}`)
 }
@@ -500,9 +514,9 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         const openrouter = openaiChat({ ...openrouterCompatibleOptions(agent, provider), fetch: provider === 'openrouter' ? cacheBreakpointsFetch(withReasoning, agent.promptCacheTtl) : withReasoning })
         return { model: wrapLanguageModel({ model: openrouter.languageModel(model), middleware: [openrouterStreamRetryMiddleware, openrouterReasoningMiddleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
-    if (provider === 'custom') {
-        const custom = customLanguageModel(agent, model)
-        return { model: wrapLanguageModel({ model: custom.model, middleware: [...custom.middleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
+    if (provider === 'custom' || provider === 'azure') {
+        const wrapped = provider === 'custom' ? customLanguageModel(agent, model) : azureLanguageModel(agent, model)
+        return { model: wrapLanguageModel({ model: wrapped.model, middleware: [...wrapped.middleware, replies.middleware, cardTags, guard] }), close: noClose, quickReplies: replies.read }
     }
     // Grok runs in Rerun's own loop too, on the Responses API of its subscription's proxy.
     if (provider === 'grok') {

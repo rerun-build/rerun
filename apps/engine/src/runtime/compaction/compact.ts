@@ -2,7 +2,7 @@ import { customContextWindow } from '../../connections/custom-catalog.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { opencodeModel } from '../../connections/opencode-catalog.js'
 import { generateText, type LanguageModelUsage, type ModelMessage } from 'ai'
-import { COMPACTION_FINISH_REASON, RERUN_MODELS, isContextPart, modelContextWindow, modelPriceStep, rerunTierOf, type ContextOccupancy, type Provider } from '@rerun/contracts'
+import { COMPACTION_FINISH_REASON, CUSTOM_DEFAULT_CONTEXT_WINDOW, RERUN_MODELS, azureModelOf, isContextPart, modelContextWindow, modelPriceStep, rerunTierOf, type ContextOccupancy, type Provider } from '@rerun/contracts'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { workspaceDir } from '../../config/paths.js'
@@ -272,6 +272,8 @@ async function recordCompactionUsage(ctx: RunContext, stepNumber: number, summar
 export function runContextWindow(model: string, provider: Provider, connection?: LoadedConnection | null): number | undefined {
     if (provider === 'opencode') return opencodeModel(model)?.contextWindow ?? modelContextWindow(model, provider)
     if (provider === 'custom') return customContextWindow(connection, model)
+    // An Azure deployment is named freely: the window is the model's it serves.
+    if (provider === 'azure') return modelContextWindow(azureModelOf(connection?.config.azure?.deployments, model)) ?? CUSTOM_DEFAULT_CONTEXT_WINDOW
     // A model of an organization's catalogue carries the window the hub read off OpenRouter.
     if (provider === 'rerun') return modelContextWindow(model, provider) ?? rerunCatalogModel(model)?.contextWindow ?? undefined
     return modelContextWindow(model, provider)

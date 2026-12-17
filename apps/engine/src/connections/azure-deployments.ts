@@ -1,0 +1,87 @@
+import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, CONNECTION_TOKEN_KEY, trimBaseUrl, type AzureConfig, type AzureDeployment, type CreateConnectionInput, type UpdateConnectionInput } from '@rerun/contracts'
+import type { LoadedConnection } from './types.js'
+import { badRequest } from '../lib/errors.js'
+import { refusalMessageOf } from '../lib/refusal-body.js'
+
+// A deployment typed by hand says nothing of the model behind it, and the key alone cannot list
+// them: the engine asks each one, once, on the routes that cost nothing or next to it. Measured on a
+// Foundry resource (17/12/2026): Anthropic's route answers a Claude deployment, `400 unknown_model`
+// for an OpenAI one and `404 api_not_supported` for the others; chat completions answers every
+// non-Claude deployment with the model it runs (`gpt-5.4-mini-2026-03-17`, `grok-4.6`) and its
+// limits in `x-ratelimit-limit-*`. A deployment that does not exist is `404 DeploymentNotFound` on both.
+
+const PROBE_TIMEOUT_MS = 30_000
+
+type Answer = { status: number; text: string; headers: Headers }
+
+async function post(url: string, headers: Record<string, string>, body: unknown, fetcher: typeof fetch): Promise<Answer> {
+    const response = await fetcher(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(PROBE_TIMEOUT_MS), redirect: 'error' })
+    return { status: response.status, text: await response.text(), headers: response.headers }
+}
+
+const answered = (answer: Answer) => answer.status >= 200 && answer.status < 300
+
+const isMissing = (answer: Answer) => answer.status === 404 && /DeploymentNotFound/.test(answer.text)
+
+function refused(answer: Answer, deployment: string): Error | null {
+    if (answer.status === 401 || answer.status === 403) return badRequest(`${AZURE_KEY_REFUSED}: ${refusalMessageOf(answer.text)}`)
+    if (isMissing(answer)) return badRequest(`${AZURE_DEPLOYMENT_MISSING} \`${deployment}\``)
+    return null
+}
+
+function limitsOf(headers: Headers): Pick<AzureDeployment, 'requestsPerMinute' | 'tokensPerMinute'> {
+    const read = (name: string) => {
+        const value = Number.parseInt(headers.get(name) ?? '', 10)
+        return Number.isFinite(value) && value >= 0 ? value : undefined
+    }
+    const requestsPerMinute = read('x-ratelimit-limit-requests')
+    const tokensPerMinute = read('x-ratelimit-limit-tokens')
+    return { ...(requestsPerMinute !== undefined ? { requestsPerMinute } : {}), ...(tokensPerMinute !== undefined ? { tokensPerMinute } : {}) }
+}
+
+// `gpt-5.4-mini-2026-03-17` is the model `gpt-5.4-mini` in a dated version.
+const withoutVersion = (model: string) => model.replace(/-\d{4}-\d{2}-\d{2}$/, '')
+
+const isOpenAiModel = (model: string) => /^(?:gpt-|o\d)/i.test(model)
+
+export async function probeAzureDeployment(baseUrl: string, apiKey: string, deployment: string, fetcher: typeof fetch = fetch): Promise<AzureDeployment> {
+    const host = trimBaseUrl(baseUrl)
+    const anthropic = await post(`${host}/anthropic/v1/messages`, { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' }, { model: deployment, max_tokens: 1, messages: [{ role: 'user', content: 'OK' }] }, fetcher)
+    const anthropicRefusal = refused(anthropic, deployment)
+    if (answered(anthropic)) return { format: 'anthropic', ...limitsOf(anthropic.headers) }
+    if (anthropicRefusal && anthropic.status !== 404) throw anthropicRefusal
+    const chat = await post(`${host}/openai/v1/chat/completions`, { authorization: `Bearer ${apiKey}` }, { model: deployment, max_completion_tokens: 16, messages: [{ role: 'user', content: 'Say OK' }] }, fetcher)
+    const chatRefusal = refused(chat, deployment)
+    if (chatRefusal) throw chatRefusal
+    if (answered(chat)) {
+        const model = withoutVersion(String((JSON.parse(chat.text) as { model?: unknown }).model ?? deployment))
+        return { format: isOpenAiModel(model) ? 'openai' : 'chat', model, ...limitsOf(chat.headers) }
+    }
+    // A model Azure serves over Responses only points there; any other refusal is the model's own, not a missing deployment.
+    return { format: /\/responses\b/.test(chat.text) || isOpenAiModel(deployment) ? 'openai' : 'chat', ...limitsOf(chat.headers) }
+}
+
+async function withProbed(azure: AzureConfig | undefined, models: string[], baseUrl: string, apiKey: string, fetcher: typeof fetch): Promise<AzureConfig | undefined> {
+    const known = azure?.deployments ?? {}
+    const unknown = models.filter(model => !known[model])
+    if (!unknown.length) return azure
+    const probed = await Promise.all(unknown.map(async model => [model, await probeAzureDeployment(baseUrl, apiKey, model, fetcher)] as const))
+    return { unavailable: [], ...azure, deployments: { ...known, ...Object.fromEntries(probed) } }
+}
+
+// The deployments of a new Azure connection the hub did not describe (typed by hand): each is
+// asked what it is, in parallel, before the connection is written. One that is missing, or a key
+// Azure turns away, refuses the whole connection with Azure's reason.
+export async function withProbedAzureDeployments(input: CreateConnectionInput, fetcher: typeof fetch = fetch): Promise<CreateConnectionInput> {
+    if (input.provider !== 'azure') return input
+    const azure = await withProbed(input.azure, input.models, input.baseUrl ?? '', input.keys[CONNECTION_TOKEN_KEY.azure] ?? '', fetcher)
+    return azure === input.azure ? input : { ...input, azure }
+}
+
+// A deployment added to a connection already there is asked the same way, with the key it holds.
+export async function withProbedAzurePatch(current: LoadedConnection, patch: UpdateConnectionInput, fetcher: typeof fetch = fetch): Promise<UpdateConnectionInput> {
+    if (current.config.provider !== 'azure' || !patch.models) return patch
+    const base = patch.azure ?? current.config.azure
+    const azure = await withProbed(base, patch.models, patch.baseUrl ?? current.config.baseUrl ?? '', current.env[CONNECTION_TOKEN_KEY.azure] ?? '', fetcher)
+    return azure === base ? patch : { ...patch, azure }
+}

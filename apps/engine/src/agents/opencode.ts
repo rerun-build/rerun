@@ -11,7 +11,9 @@ import type { LoadedConnection } from '../connections/types.js'
 import { opencodeUserAgent } from '../runtime/build-info.js'
 import { refusalMessageOf, refusalResponse } from '../lib/refusal-body.js'
 import { chatReasoningReplayFetch, chatReasoningReplayMiddleware, MISSING_REASONING } from './chat-reasoning-replay.js'
+import { azureBehaviour, azureSeesImages } from './azure.js'
 import { googleToolSchemaMiddleware } from './google-tool-schema.js'
+import { maxOutputTokensMiddleware } from './max-output-tokens.js'
 import { openrouterStreamRetryMiddleware } from './openrouter-stream-retry.js'
 import { opencodeChatReasoningMiddleware } from './opencode-stream.js'
 
@@ -39,10 +41,12 @@ export function sendsReasoningBack(provider: Provider, model: string): boolean {
     return provider === 'opencode' && opencodeModel(model)?.wire === 'chat'
 }
 
-// The provider a model behaves like: itself, for OpenCode the one its wire format belongs to, and
-// for Grok OpenAI's, whose Responses API its subscription's proxy speaks.
+// The provider a model behaves like: itself, for OpenCode the one its wire format belongs to, for
+// Grok OpenAI's, whose Responses API its subscription's proxy speaks, and for an Azure deployment the
+// one whose format it is spoken to in.
 export function behaviourOf(provider: Provider, model: string): Provider {
     if (provider === 'grok') return 'openai'
+    if (provider === 'azure') return azureBehaviour(model)
     if (provider !== 'opencode') return provider
     return opencodeBehaviour(model) ?? 'openrouter'
 }
@@ -55,6 +59,7 @@ export function modelSeesImages(provider: Provider, model: string, connection?: 
     if (provider === 'custom') return connection?.config.vision === true
     if (provider === 'grok') return grokSeesImages(model)
     if (provider === 'antigravity') return antigravitySeesImages(model)
+    if (provider === 'azure') return azureSeesImages(model, connection)
     if (provider !== 'opencode') return true
     return opencodeModel(model)?.images ?? true
 }
@@ -69,10 +74,6 @@ export function opencodeVisionModel(connection: LoadedConnection | null): string
         .sort((a, b) => Number(b.plan === 'go') - Number(a.plan === 'go') || a.price.input + a.price.output - (b.price.input + b.price.output))
     return seeing[0]?.id ?? null
 }
-
-// The SDK caps an id it does not know at 4096 output tokens, which cuts a file written through a
-// tool call in the middle of its argument.
-const MAX_OUTPUT_TOKENS_CEILING = 32_000
 
 
 const WINDOW_NAME: Record<PlanLimitWindow['kind'], string> = { session: '5-hour', weekly: 'weekly', monthly: 'monthly', model: 'model' }
@@ -122,11 +123,6 @@ export function opencodeFetch({ sessionId, ...context }: RefusalContext & { sess
         return withRewrittenRefusal(await inner(input, { ...init, headers, redirect: 'error' }), context)
     }
 }
-
-const maxOutputTokensMiddleware = (outputLimit: number): LanguageModelMiddleware => ({
-    specificationVersion: 'v3',
-    transformParams: async ({ params }) => ({ ...params, maxOutputTokens: params.maxOutputTokens ?? Math.min(outputLimit, MAX_OUTPUT_TOKENS_CEILING) }),
-})
 
 // Without it the SDK points back at earlier items by reference (`item_reference`), which only
 // OpenAI's own store can resolve.

@@ -56,9 +56,14 @@ export function runEffort(agent: Pick<LoadedAgent, 'config'>, override: ModelOve
 // reason, a list the GPT-6 ids are not on yet. Google's object is whole because the merge is one
 // level deep and would otherwise drop `includeThoughts`. A custom endpoint goes without
 // `forceReasoning` over chat, which would send the system prompt as a `developer` message most such
-// servers do not know: its Responses wire adds it (see custom-endpoint-wire.ts).
-export function effortProviderOptions(provider: Provider, effort: ReasoningEffort | null): ProviderOptions | undefined {
+// servers do not know: its Responses wire adds it (see custom-endpoint-wire.ts). An Azure deployment
+// takes the effort the way the format it is spoken to in does.
+export function effortProviderOptions(provider: Provider, effort: ReasoningEffort | null, model = ''): ProviderOptions | undefined {
     if (!effort) return undefined
+    if (provider === 'azure') {
+        const behaviour = behaviourOf(provider, model)
+        return effortProviderOptions(behaviour === 'openrouter' ? 'custom' : behaviour, effort)
+    }
     switch (provider) {
         case 'anthropic':
             return { anthropic: { effort } }
@@ -79,5 +84,5 @@ export function effortProviderOptions(provider: Provider, effort: ReasoningEffor
 // What every request of a run asks its provider beside the prompt: the cache key, the reasoning and the
 // effort. A summary read from the cache asks the same, or the provider would not read it.
 export function requestProviderOptions(provider: Provider, model: string, effort: ReasoningEffort | null | undefined, cachingOptions: ProviderOptions | undefined): ProviderOptions | undefined {
-    return mergeProviderOptions(mergeProviderOptions(cachingOptions, reasoningProviderOptions(provider, model)), effortProviderOptions(provider, effort ?? null))
+    return mergeProviderOptions(mergeProviderOptions(cachingOptions, reasoningProviderOptions(provider, model)), effortProviderOptions(provider, effort ?? null, model))
 }

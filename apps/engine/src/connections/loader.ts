@@ -10,6 +10,7 @@ import { readPlanLimits } from './plan-limits.js'
 import { opencodeProviderModels } from './opencode-catalog.js'
 import { customDiscoveredModels } from './custom-catalog.js'
 import { knownRerunCatalog } from '../agents/rerun-upstream.js'
+import { noteAzureDeployments } from '../agents/azure.js'
 import { hubLinked } from '../runtime/hub-fetch.js'
 import type { LoadedConnection } from './types.js'
 
@@ -19,7 +20,9 @@ export function connectionExists(id: string): boolean {
 
 // What a connection is, without its keys: readable whether or not the keys can be opened.
 export async function readConnectionConfig(id: string): Promise<ConnectionConfig> {
-    return connectionConfigSchema.parse(JSON.parse(await readFile(connectionConfigPath(id), 'utf8')))
+    const config = connectionConfigSchema.parse(JSON.parse(await readFile(connectionConfigPath(id), 'utf8')))
+    noteAzureDeployments(config)
+    return config
 }
 
 export async function loadConnectionFromDisk(id: string): Promise<LoadedConnection> {

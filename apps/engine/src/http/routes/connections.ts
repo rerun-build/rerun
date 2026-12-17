@@ -20,6 +20,7 @@ import { refreshAgyModels, refreshStaleAgyModels } from '../../connections/agy-m
 import { antigravityPlanLimits } from '../../connections/agy-plan-limits.js'
 import { awaitPendingPlanLimits, refreshStalePlanLimits } from '../../connections/plan-limit-readers.js'
 import { probeConnectionBaseUrl, probeCustomEndpoint, refreshCustomCatalog, refreshStaleCustomCatalogs } from '../../connections/custom-catalog.js'
+import { withProbedAzureDeployments, withProbedAzurePatch } from '../../connections/azure-deployments.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { AgySignInError, cancelAgySignIn, finishAgySignIn, startAgySignIn } from '../../connections/agy-sign-in.js'
 import { AgyUnavailableError } from '../../runtime/agy-cli.js'
@@ -140,7 +141,7 @@ connectionRoutes.post('/probe', async c => {
 })
 
 connectionRoutes.post('/', async c => {
-    const body = createConnectionSchema.parse(await c.req.json())
+    const body = await withProbedAzureDeployments(createConnectionSchema.parse(await c.req.json()))
     const connection = await createConnection(body)
     await readCliModelsBeforeAdopting(connection)
     await adoptBoxDefault(connection)
@@ -151,8 +152,8 @@ connectionRoutes.post('/', async c => {
 connectionRoutes.patch('/:id', async c => {
     const id = c.req.param('id')
     if (!connectionExists(id)) return c.json({ error: 'connection not found' }, 404)
-    const patch = updateConnectionSchema.parse(await c.req.json())
     const current = await getConnection(id)
+    const patch = await withProbedAzurePatch(current, updateConnectionSchema.parse(await c.req.json()))
     if (current.config.provider === 'custom' && patch.baseUrl && trimBaseUrl(patch.baseUrl) !== trimBaseUrl(current.config.baseUrl ?? '')) {
         const { probe, model, keyGiven, headersGiven } = await probeConnectionBaseUrl(current, patch.baseUrl)
         if (probe.problem) return c.json({ error: 'custom endpoint did not answer', probe, model, keyGiven, headersGiven }, 422)
