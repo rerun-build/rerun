@@ -11,6 +11,7 @@ import { NewApiKeyForm } from '@/components/dialogs/NewApiKeyForm'
 import { RevokeApiKeyDialog } from '@/components/dialogs/RevokeApiKeyDialog'
 import { Button } from '@/components/ui/button'
 import { DocsLink } from '@/components/ui/docs-link'
+import { PanelSection } from '@/components/ui/panel-list'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { SkeletonList } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -18,17 +19,8 @@ import { KeyIcon, PlusIcon } from '@/lib/icons'
 import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { track } from '@rerun/analytics/client'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
-
-function SectionTitle({ children, action }: { children: string; action?: ReactNode }) {
-    return (
-        <div className="flex items-center justify-between gap-3 px-1">
-            <h3 className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{children}</h3>
-            {action}
-        </div>
-    )
-}
 
 // The API keys tab of the API & MCP page: how to connect, and the keys. The one key shown in clear
 // goes away with the page, never held for the next opening.
@@ -102,31 +94,29 @@ export function ApiKeysPage() {
                             <SkeletonList rows={3} />
                         ) : (
                             <>
-                                <section className="min-w-0 space-y-2">
-                                    <SectionTitle>{t('connectSection')}</SectionTitle>
+                                <PanelSection label={t('connectSection')} className="min-w-0">
                                     {/* The fresh key takes the snippets' place rather than sitting under the fold:
                                         it is the one thing on screen that cannot be recovered by reopening the page. */}
                                     {createdKey ? <CreatedApiKey value={createdKey} mcpUrl={mcpUrl} onDismiss={() => setCreatedKey(null)} /> : <McpSnippets mcpUrl={mcpUrl} />}
-                                </section>
+                                </PanelSection>
 
-                                <section className="min-w-0 space-y-2">
-                                    <SectionTitle
-                                        action={
-                                            <TooltipDisabledReason reason={adminReason}>
-                                                <Button size="sm" variant="outline" disabled={!!adminReason} onClick={() => setPage('new')}>
-                                                    <PlusIcon />
-                                                    {t('newKey.open')}
-                                                </Button>
-                                            </TooltipDisabledReason>
-                                        }
-                                    >
-                                        {t('keysSection')}
-                                    </SectionTitle>
+                                <PanelSection
+                                    label={t('keysSection')}
+                                    className="min-w-0"
+                                    aside={
+                                        <TooltipDisabledReason reason={adminReason}>
+                                            <Button size="sm" variant="outline" disabled={!!adminReason} onClick={() => setPage('new')}>
+                                                <PlusIcon />
+                                                {t('newKey.open')}
+                                            </Button>
+                                        </TooltipDisabledReason>
+                                    }
+                                >
                                     <ApiKeyList keys={keys} busy={busy} disabledReason={adminReason} onRevoke={setRevoking} />
                                     <div className="flex justify-end px-1">
                                         <DocsLink path="/api/authentication">{t('docsLink')}</DocsLink>
                                     </div>
-                                </section>
+                                </PanelSection>
                             </>
                         )}
                     </div>

@@ -1,14 +1,14 @@
 'use client'
 
 import { storageKindTotals, type MachineStorage, type StorageKindTotal, type StoragePlace, type StorageTarget } from '@rerun/contracts'
-import { PANEL_CARD } from '@rerun/ui/primitives'
+import { PANEL_CARD, PanelSection } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { ChevronRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { ClearButton, Grew, ItemRow, KindDot, KindGlyph, PlaceFace, StorageSectionTitle, usePlaceName, useStorageFormat } from './StorageParts'
+import { ClearButton, Grew, ItemRow, KindDot, KindGlyph, PlaceFace, usePlaceName, useStorageFormat } from './StorageParts'
 
 // The kinds by size, each opening in place on what fills it: the coworkers, then their files.
 export function KindList({ storage, onFree }: { storage: MachineStorage; onFree: (target: StorageTarget) => void }) {
@@ -16,14 +16,13 @@ export function KindList({ storage, onFree }: { storage: MachineStorage; onFree:
     const totals = storageKindTotals(storage)
     const [open, setOpen] = useState<string | null>(null)
     return (
-        <section>
-            <StorageSectionTitle>{t('overview.title')}</StorageSectionTitle>
-            <div className={cn(PANEL_CARD, 'divide-y overflow-hidden')}>
+        <PanelSection label={t('overview.title')}>
+            <div className={cn(PANEL_CARD, 'overflow-hidden')}>
                 {totals.map(total => (
                     <KindRow key={total.kind} total={total} storage={storage} open={open === total.kind} onToggle={() => setOpen(open === total.kind ? null : total.kind)} onFree={onFree} />
                 ))}
             </div>
-        </section>
+        </PanelSection>
     )
 }
 
@@ -34,8 +33,8 @@ function KindRow({ total, storage, open, onToggle, onFree }: { total: StorageKin
     const hint = total.kind === 'coworker' ? t('coworkerCount', { count: total.places.length }) : t(`hints.${total.kind}`)
     const single = total.places.length === 1 ? total.places[0] : null
     return (
-        <div>
-            <button type="button" disabled={locked} onClick={onToggle} aria-expanded={open} className="flex w-full min-w-0 items-center gap-3 px-3 py-2.5 text-start transition-colors hover:bg-accent/40 disabled:hover:bg-transparent">
+        <div className="relative not-first:before:absolute not-first:before:end-0 not-first:before:start-15 not-first:before:top-0 not-first:before:border-t not-first:before:border-border/60">
+            <button type="button" disabled={locked} onClick={onToggle} aria-expanded={open} className="flex w-full min-w-0 items-center gap-3 bg-linear-to-r from-transparent to-transparent px-4 py-3 text-start transition-colors duration-(--motion-fast) ease-standard hover:from-accent/70 disabled:hover:from-transparent">
                 <KindGlyph kind={total.kind} />
                 <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2 text-sm font-medium">
@@ -51,7 +50,7 @@ function KindRow({ total, storage, open, onToggle, onFree }: { total: StorageKin
                 {locked ? <span className="size-4 shrink-0" /> : <ChevronRightIcon className={cn('size-4 shrink-0 text-muted-foreground transition-transform rtl:rotate-180', open && 'rotate-90 rtl:rotate-90')} />}
             </button>
             {open && !locked && (
-                <div className="border-t bg-background/40">
+                <div className="border-t border-border/60 bg-background/40">
                     {total.kind === 'coworker' ? total.places.map(place => <CoworkerLine key={place.id} place={place} onFree={onFree} />) : single ? <PlaceItems place={single} onFree={onFree} /> : total.places.map(place => <PlaceItems key={place.id} place={place} onFree={onFree} />)}
                     <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
                         <Grew bytes={total.grewBytes} />
@@ -72,7 +71,7 @@ function CoworkerLine({ place, onFree }: { place: StoragePlace; onFree: (target:
     const parts = (place.parts ?? []).filter(part => part.bytes > 0).sort((a, b) => b.bytes - a.bytes)
     return (
         <div>
-            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full min-w-0 items-center gap-2.5 px-3 py-2 text-start transition-colors hover:bg-accent/40">
+            <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full min-w-0 items-center gap-2.5 bg-linear-to-r from-transparent to-transparent px-4 py-2 text-start transition-colors duration-(--motion-fast) ease-standard hover:from-accent/70">
                 <PlaceFace place={place} size="xs" />
                 <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm">{placeName(place)}</span>

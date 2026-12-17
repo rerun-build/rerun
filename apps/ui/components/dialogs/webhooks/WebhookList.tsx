@@ -5,6 +5,8 @@ import { Badge, Skeleton, type BadgeTone } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
 import type { WebhookHealth, WebhookView } from '@/app/api/_actions/webhooks.actions'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { Switch } from '@/components/ui/switch'
 
 import { useWorkspaceCoworkers } from './CoworkerSelect'
@@ -33,28 +35,36 @@ export function WebhookList({ webhooks, onOpen, onToggle }: { webhooks: WebhookV
                   .map(coworker => coworker.name)
                   .join(', ')
 
+    if (webhooks.length === 0)
+        return (
+            <WebhookBlock className="space-y-1 p-3">
+                <p className="text-sm">{t('emptyTitle')}</p>
+                <p className="text-sm text-muted-foreground">{t('emptyDescription')}</p>
+            </WebhookBlock>
+        )
+
     return (
-        <WebhookBlock className="divide-y divide-border/60">
-            {webhooks.length === 0 ? (
-                <div className="space-y-1 p-3">
-                    <p className="text-sm">{t('emptyTitle')}</p>
-                    <p className="text-sm text-muted-foreground">{t('emptyDescription')}</p>
-                </div>
-            ) : (
-                webhooks.map(webhook => (
-                    <div key={webhook.id} className="flex items-center gap-2.5 px-3 py-2.5">
-                        <button type="button" onClick={() => onOpen(webhook)} className="min-w-0 flex-1 text-start">
-                            <div className="flex min-w-0 items-center gap-1.5">
-                                <span className="truncate text-sm">{webhook.name}</span>
-                                <HealthBadge webhook={webhook} />
-                            </div>
-                            <span className="block truncate font-mono text-[11px] text-muted-foreground">{t('rowSummary', { host: urlHost(webhook.url) ?? webhook.url, count: webhook.events.length, coworkers: namesOf(webhook.agentIds) })}</span>
-                        </button>
-                        <Switch checked={webhook.enabled} onCheckedChange={enabled => onToggle(webhook, enabled)} aria-label={t('toggle', { name: webhook.name })} className="shrink-0" />
-                    </div>
-                ))
-            )}
-        </WebhookBlock>
+        <PanelList>
+            {webhooks.map(webhook => (
+                <PanelRow
+                    key={webhook.id}
+                    onClick={() => onOpen(webhook)}
+                    title={
+                        <span className="flex min-w-0 items-center gap-1.5">
+                            <span className="truncate">{webhook.name}</span>
+                            <HealthBadge webhook={webhook} />
+                        </span>
+                    }
+                    description={<span className="block truncate font-mono text-[11px]">{t('rowSummary', { host: urlHost(webhook.url) ?? webhook.url, count: webhook.events.length, coworkers: namesOf(webhook.agentIds) })}</span>}
+                    actions={
+                        // The row opens the webhook; its switch only pauses it.
+                        <span className="flex" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
+                            <Switch checked={webhook.enabled} onCheckedChange={enabled => onToggle(webhook, enabled)} aria-label={t('toggle', { name: webhook.name })} />
+                        </span>
+                    }
+                />
+            ))}
+        </PanelList>
     )
 }
 
@@ -63,7 +73,7 @@ export function WebhookListSkeleton({ rows = 3 }: { rows?: number }) {
     return (
         <WebhookBlock className="divide-y divide-border/60">
             {Array.from({ length: rows }).map((_, index) => (
-                <div key={index} className="flex items-center gap-2.5 px-3 py-2.5">
+                <div key={index} className="flex items-center gap-2.5 px-4 py-3">
                     <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex items-center gap-1.5">
                             <Skeleton className="h-3.5 w-24" />
@@ -71,7 +81,7 @@ export function WebhookListSkeleton({ rows = 3 }: { rows?: number }) {
                         </div>
                         <Skeleton className="h-3 w-2/3" />
                     </div>
-                    <Skeleton className="h-5 w-9 shrink-0 rounded-full" />
+                    <Skeleton className="h-[22px] w-10 shrink-0 rounded-full" />
                 </div>
             ))}
         </WebhookBlock>

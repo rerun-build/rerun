@@ -7,15 +7,12 @@ import type { BoxScope } from '@/app/api/_auth/box-scope'
 import { OPTION_LIST_CLASS, OptionWithDescription, useAccessOptions } from '@/components/dialogs/AccessLevelOption'
 import { personLabel, useBoxAccessCopy } from '@/components/dialogs/access-person'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
-import { Group } from '@/components/connections/AiProvidersPanel'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
-import { PanelScroller } from '@/components/ui/panel-list'
-import { PanelRow } from '@/components/ui/panel-row'
+import { PanelList, PanelScroller, PanelSection } from '@/components/ui/panel-list'
+import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton, SkeletonPanelRows } from '@/components/ui/skeleton'
-import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { AuthorProfile } from '@/lib/chat/message-author'
 import { ShieldCheckIcon } from '@/lib/icons'
@@ -59,11 +56,14 @@ export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, 
                 </PanelScroller>
             ) : (
                 <PanelScroller className="space-y-6 p-4">
-                    <Field orientation="row" label={t('sharedField')} helperText={access.boxScope === 'all' ? t('sharedAll') : t('sharedAssigned')}>
-                        <TooltipDisabledReason reason={readOnlyReason}>
-                            <Switch checked={access.boxScope === 'all'} disabled={!!readOnlyReason || busy} onCheckedChange={checked => (checked ? onScopeChange('all') : setConfirmingAssigned(true))} aria-label={t('sharedField')} />
-                        </TooltipDisabledReason>
-                    </Field>
+                    <PanelToggle
+                        title={t('sharedField')}
+                        description={access.boxScope === 'all' ? t('sharedAll') : t('sharedAssigned')}
+                        checked={access.boxScope === 'all'}
+                        disabled={busy}
+                        disabledReason={readOnlyReason}
+                        onCheckedChange={checked => (checked ? onScopeChange('all') : setConfirmingAssigned(true))}
+                    />
                     <ConfirmDialog
                         open={confirmingAssigned}
                         onOpenChange={setConfirmingAssigned}
@@ -74,15 +74,17 @@ export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, 
                         onConfirm={() => onScopeChange('assigned')}
                     />
 
-                    <Group title={t('group')}>
+                    <PanelSection label={t('group')}>
                         {access.boxes.length === 0 ? (
-                            <p className="rounded-md border border-dashed px-3 py-5 text-center text-xs text-muted-foreground">{t('empty')}</p>
+                            <p className="rounded-xl bg-muted/50 px-3 py-5 text-center text-xs text-muted-foreground">{t('empty')}</p>
                         ) : (
-                            access.boxes.map(box => (
-                                <MemberBoxRow key={box.spaceId} box={box} boxScope={access.boxScope} personName={title} readOnlyReason={readOnlyReason} busy={busy} onLevelChange={level => onLevelChange(box, level)} onRestrict={() => onRestrict(box)} />
-                            ))
+                            <PanelList>
+                                {access.boxes.map(box => (
+                                    <MemberBoxRow key={box.spaceId} box={box} boxScope={access.boxScope} personName={title} readOnlyReason={readOnlyReason} busy={busy} onLevelChange={level => onLevelChange(box, level)} onRestrict={() => onRestrict(box)} />
+                                ))}
+                            </PanelList>
                         )}
-                    </Group>
+                    </PanelSection>
                 </PanelScroller>
             )}
         </div>
@@ -181,11 +183,11 @@ function MemberBoxesSkeleton() {
                     <Skeleton className="h-3 w-40" />
                     <Skeleton className="h-3 w-48" />
                 </div>
-                <Skeleton className="h-5 w-9 rounded-full" />
+                <Skeleton className="h-[22px] w-10 rounded-full" />
             </div>
             <div className="space-y-2">
                 <Skeleton className="h-3 w-14" />
-                <SkeletonPanelRows rows={4} className="space-y-1.5 p-0" />
+                <SkeletonPanelRows rows={4} className="p-0" />
             </div>
         </div>
     )

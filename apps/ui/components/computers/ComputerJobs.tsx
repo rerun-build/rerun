@@ -2,7 +2,7 @@
 
 import type { RemoteJob } from '@rerun/contracts'
 import { formatDuration } from '@rerun/i18n/format'
-import { PanelRow } from '@rerun/ui/primitives'
+import { PanelList, PanelRow, PanelSection } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -48,15 +48,14 @@ export function ComputerJobs({ computerId, online }: { computerId: string; onlin
     }
 
     return (
-        <section className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">{t('jobs')}</h3>
-            <div className="space-y-1.5">
+        <PanelSection label={t('jobs')}>
+            <PanelList>
                 {jobs.slice(0, 10).map(job => {
                     const elapsed = formatDuration((job.endedAt ? Date.parse(job.endedAt) : now) - Date.parse(job.startedAt), locale)
                     return (
                         <PanelRow
                             key={job.id}
-                            leading={<TerminalIcon className="size-4 shrink-0 text-muted-foreground" />}
+                            icon={TerminalIcon}
                             title={job.label || job.command}
                             description={<span className="font-mono">{job.command}</span>}
                             footer={[job.author, tJob(`state.${job.state}`), elapsed].filter(Boolean).join(' · ')}
@@ -71,7 +70,7 @@ export function ComputerJobs({ computerId, online }: { computerId: string; onlin
                         />
                     )
                 })}
-            </div>
-        </section>
+            </PanelList>
+        </PanelSection>
     )
 }

@@ -7,9 +7,9 @@ import type { SpaceAccessCoworker, SpaceAccessView } from '@/app/api/_actions/sp
 import { BoxAccessAddPeople } from '@/components/dialogs/BoxAccessAddPeople'
 import { BoxAccessPersonRow } from '@/components/dialogs/BoxAccessPersonRow'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
-import { AddButton, EmptyPitch, Group } from '@/components/connections/AiProvidersPanel'
+import { AddButton, EmptyPitch } from '@/components/connections/AiProvidersPanel'
 import { Field } from '@/components/ui/field'
-import { PanelScroller } from '@/components/ui/panel-list'
+import { PanelList, PanelScroller, PanelSection } from '@/components/ui/panel-list'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton, SkeletonPanelRows } from '@/components/ui/skeleton'
@@ -75,27 +75,29 @@ export function BoxAccessView({ boxName, loading, access, busy, profileOf, onVis
                             </Select>
                         </Field>
 
-                        <Group title={t('people')} addMenu={access.people.length > 0 ? <AddButton label={t('addPeople')} disabled={busy} onClick={() => setPage('add')} /> : undefined}>
+                        <PanelSection label={t('people')} aside={access.people.length > 0 ? <AddButton label={t('addPeople')} disabled={busy} onClick={() => setPage('add')} /> : undefined}>
                             {access.people.length === 0 ? (
                                 <EmptyPitch
                                     text={access.visibility === 'restricted' ? t('emptyRestricted') : t('emptyOpen')}
                                     actions={<AddButton label={t('addPeople')} disabled={busy} onClick={() => setPage('add')} />}
                                 />
                             ) : (
-                                access.people.map(person => (
-                                    <BoxAccessPersonRow
-                                        key={person.userId}
-                                        person={person}
-                                        member={memberOf.get(person.userId)}
-                                        profile={profileOf(person.userId)}
-                                        visibility={access.visibility}
-                                        busy={busy}
-                                        onAccessChange={next => onAccessChange(person.userId, next)}
-                                        onRemove={() => onRemove(person.userId)}
-                                    />
-                                ))
+                                <PanelList>
+                                    {access.people.map(person => (
+                                        <BoxAccessPersonRow
+                                            key={person.userId}
+                                            person={person}
+                                            member={memberOf.get(person.userId)}
+                                            profile={profileOf(person.userId)}
+                                            visibility={access.visibility}
+                                            busy={busy}
+                                            onAccessChange={next => onAccessChange(person.userId, next)}
+                                            onRemove={() => onRemove(person.userId)}
+                                        />
+                                    ))}
+                                </PanelList>
                             )}
-                        </Group>
+                        </PanelSection>
                     </PanelScroller>
                 )}
             </PanelSteps>
@@ -137,7 +139,7 @@ function BoxAccessSkeleton() {
             </div>
             <div className="space-y-2">
                 <Skeleton className="h-3 w-16" />
-                <SkeletonPanelRows rows={3} leading className="space-y-1.5 p-0" />
+                <SkeletonPanelRows rows={3} leading className="p-0" />
             </div>
         </div>
     )

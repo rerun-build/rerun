@@ -112,7 +112,7 @@ async function openDetail(item: ComputerItem, computers: ComputerItem[] = [MBP, 
     await act(async () => row.click())
 }
 
-const screenSwitch = () => container.querySelector<HTMLElement>('#computer-screen')
+const screenSwitch = () => container.querySelector<HTMLElement>('[data-testid="computer-screen"]')
 
 describe('the Screen block of a computer', () => {
     it('offers the switch on the computer the desktop app runs on', async () => {

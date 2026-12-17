@@ -4,7 +4,7 @@ import type { AuditEvent } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import type { ReactNode } from 'react'
 
-import { PANEL_CARD } from '@/components/ui/panel-row'
+import { PANEL_CARD, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { ArrowRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -14,7 +14,7 @@ export function AuditEventDetail({ event }: { event: AuditEvent }) {
     const text = useAuditText()
     const actor = event.actor
     return (
-        <dl className={cn('@container divide-y', PANEL_CARD)}>
+        <dl className={cn('@container overflow-hidden', PANEL_CARD)}>
             <DetailRow label={text.t('detail.who')}>
                 <span className="flex min-w-0 items-center gap-2">
                     <AuditActorAvatar actor={actor} size={24} />
@@ -53,9 +53,11 @@ export function AuditEventDetail({ event }: { event: AuditEvent }) {
 
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
     return (
-        <div className="flex flex-col gap-1 px-3 py-2.5 @sm:flex-row @sm:items-center @sm:gap-4">
-            <dt className="w-24 shrink-0 text-xs text-muted-foreground">{label}</dt>
-            <dd className="min-w-0 flex-1 text-sm">{children}</dd>
+        <div className="group/row ps-4">
+            <div className={cn('flex flex-col gap-1 py-3 pe-4 @sm:flex-row @sm:items-center @sm:gap-4', PANEL_ROW_SEPARATOR)}>
+                <dt className="w-24 shrink-0 text-xs text-muted-foreground">{label}</dt>
+                <dd className="min-w-0 flex-1 text-sm">{children}</dd>
+            </div>
         </div>
     )
 }

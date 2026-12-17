@@ -17,7 +17,7 @@ export function SigningSecret({ secret, onRotate }: { secret: string; onRotate: 
     const [shown, setShown] = useState(false)
     const { copied, copy } = useCopy()
     return (
-        <WebhookBlock className="flex items-center gap-1 py-1 ps-3 pe-1">
+        <WebhookBlock className="flex items-center gap-1 py-1 ps-4 pe-1">
             <span className="min-w-0 flex-1 truncate font-mono text-xs" dir="ltr">
                 {shown ? secret : `${WEBHOOK_SECRET_PREFIX}${'•'.repeat(24)}`}
             </span>

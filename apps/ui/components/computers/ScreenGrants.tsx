@@ -2,7 +2,7 @@
 
 import { screenAppName } from '@rerun/contracts'
 import { messageTime } from '@rerun/i18n/format'
-import { Icon, PanelRow } from '@rerun/ui/primitives'
+import { PanelList, PanelRow } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
@@ -22,12 +22,11 @@ export function ScreenGrants({ grants, reason, onRemove }: ScreenGrantsProps) {
     const locale = useLocale()
     if (grants.length === 0) return null
     return (
-        <div className="space-y-1.5">
+        <PanelList>
             {grants.map(grant => (
                 <PanelRow
                     key={grant.id}
-                    className="p-2.5"
-                    leading={<Icon size="sm" tone="cyan" icon={MonitorIcon} />}
+                    icon={MonitorIcon}
                     title={t('window', { coworker: grant.coworker, app: screenAppName(grant.app) })}
                     description={grant.title || undefined}
                     meta={<span className="text-xs text-muted-foreground">{grant.until ? t('until', { time: messageTime(grant.until, locale) }) : t('always')}</span>}
@@ -40,6 +39,6 @@ export function ScreenGrants({ grants, reason, onRemove }: ScreenGrantsProps) {
                     }
                 />
             ))}
-        </div>
+        </PanelList>
     )
 }

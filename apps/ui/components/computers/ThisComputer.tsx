@@ -2,7 +2,7 @@
 
 import { remoteHandleFromName, type DesktopRemoteComputerState, type DesktopRemoteLink } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
-import { GlassStatus, PanelRow, Skeleton, Stripes } from '@rerun/ui/primitives'
+import { GlassStatus, PanelList, PanelRow, PanelSection, PanelToggle, Skeleton, Stripes } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
@@ -12,13 +12,11 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
-import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/switch'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { ComputerStatus } from '@/lib/computers/types'
 import { desktopShell } from '@/lib/desktop-shell/client'
-import { CheckIcon, ExternalLinkIcon, FolderIcon, MonitorIcon, PlusIcon } from '@/lib/icons'
+import { CheckIcon, ExternalLinkIcon, FolderIcon, MonitorIcon, MousePointer2Icon, PauseIcon, PlusIcon } from '@/lib/icons'
 
 import { AdminCommandsSetting } from './AdminCommands'
 import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile } from './ComputerBits'
@@ -31,7 +29,7 @@ const SCREEN_PERMISSIONS = ['screenRecording', 'accessibility'] as const
 function PermissionRow({ permission, granted, onOpen }: { permission: (typeof SCREEN_PERMISSIONS)[number]; granted: boolean; onOpen: () => void }) {
     const t = useTranslations('computers.thisComputer.screen')
     return (
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-md border bg-muted/20 px-3 py-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-lg bg-background/60 px-3 py-2 text-xs">
             <div className="min-w-40 flex-1">
                 <p className="font-medium text-foreground">{t(`${permission}.label`)}</p>
                 <p className="text-muted-foreground">{t(`${permission}.why`)}</p>
@@ -66,11 +64,8 @@ export function ScreenControlSetting({ state, shell }: { state: DesktopRemoteCom
     const asksPermissions = state.machine.os === 'mac'
     const missing = SCREEN_PERMISSIONS.some(permission => !screen.permissions[permission])
     return (
-        <div className="space-y-2">
-            <Field orientation="row" label={t('label')} helperText={t('hint')} htmlFor="computer-screen">
-                <Switch id="computer-screen" checked={screen.enabled} onCheckedChange={enabled => void shell.setScreen?.(enabled)} />
-            </Field>
-            {screen.enabled && asksPermissions && (
+        <PanelToggle icon={MousePointer2Icon} title={t('label')} description={t('hint')} checked={screen.enabled} onCheckedChange={enabled => void shell.setScreen?.(enabled)} data-testid="computer-screen">
+            {asksPermissions && (
                 <div className="space-y-1.5">
                     {SCREEN_PERMISSIONS.map(permission => (
                         <PermissionRow key={permission} permission={permission} granted={screen.permissions[permission]} onOpen={() => void shell.openScreenPermission?.(permission)} />
@@ -78,7 +73,7 @@ export function ScreenControlSetting({ state, shell }: { state: DesktopRemoteCom
                     {missing && <p className="text-xs text-muted-foreground">{t('missing')}</p>}
                 </div>
             )}
-        </div>
+        </PanelToggle>
     )
 }
 
@@ -119,7 +114,7 @@ export function ThisComputerLinkRow({ onLinkedChange, onLinked }: { onLinkedChan
 
     if (!state || linked !== false) return null
     return (
-        <div className="relative overflow-hidden rounded-md">
+        <div className="relative overflow-hidden rounded-xl">
             <Stripes fade="right" color={BRAND_STRIPES} />
             <PanelRow
                 className="relative"
@@ -177,9 +172,8 @@ export function ThisComputerSection() {
 
     return (
         <div className="space-y-6">
-            <section className="space-y-2">
-                <h3 className="text-sm font-medium text-muted-foreground">{t('heading')}</h3>
-                <div className="space-y-1.5">
+            <PanelSection label={t('heading')}>
+                <PanelList>
                     {here ? (
                         <LinkRow link={here} state={state} />
                     ) : (
@@ -198,24 +192,28 @@ export function ThisComputerSection() {
                     {elsewhere.map(link => (
                         <LinkRow key={link.computerId} link={link} state={state} />
                     ))}
-                </div>
-            </section>
+                </PanelList>
+            </PanelSection>
 
             {!state.secureStorage && state.links.length > 0 && <ComputerNote>{t('noKeychain')}</ComputerNote>}
 
             {state.links.length > 0 && (
                 <>
-                    <Field orientation="row" label={t('pause')} helperText={t('pauseHint')} htmlFor="computer-pause">
-                        <Switch id="computer-pause" checked={state.paused} onCheckedChange={paused => void shell.setPaused(paused)} />
-                    </Field>
-                    <ScreenControlSetting state={state} shell={shell} />
-                    <AdminCommandsHere state={state} shell={shell} />
-                    <Field orientation="row" label={t('folder')} helperText={state.workDir} htmlFor="computer-folder">
-                        <Button id="computer-folder" size="sm" variant="outline" onClick={() => void shell.chooseWorkDir()}>
-                            <FolderIcon className="size-3.5" />
-                            {t('changeFolder')}
-                        </Button>
-                    </Field>
+                    <PanelList>
+                        <PanelToggle icon={PauseIcon} title={t('pause')} description={t('pauseHint')} checked={state.paused} onCheckedChange={paused => void shell.setPaused(paused)} data-testid="computer-pause" />
+                        <ScreenControlSetting state={state} shell={shell} />
+                        <AdminCommandsHere state={state} shell={shell} />
+                        <PanelRow
+                            icon={FolderIcon}
+                            title={t('folder')}
+                            description={<span className="break-all">{state.workDir}</span>}
+                            actions={
+                                <Button size="sm" variant="outline" onClick={() => void shell.chooseWorkDir()}>
+                                    {t('changeFolder')}
+                                </Button>
+                            }
+                        />
+                    </PanelList>
                     {here && (
                         <div>
                             <Button size="sm" variant="destructive" onClick={() => setUnlinking(here)}>

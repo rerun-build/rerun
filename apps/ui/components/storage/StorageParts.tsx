@@ -249,12 +249,3 @@ export function StorageSkeleton() {
         </div>
     )
 }
-
-export function StorageSectionTitle({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
-    return (
-        <div className="mb-2 flex min-h-7 flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-medium text-muted-foreground">{children}</h3>
-            {actions}
-        </div>
-    )
-}

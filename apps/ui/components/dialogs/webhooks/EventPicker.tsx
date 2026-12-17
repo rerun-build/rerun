@@ -7,6 +7,7 @@ import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Checkbox } from '@/components/ui/checkbox'
+import { PANEL_ROW_HOVER, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { ChevronRightIcon, SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -51,39 +52,36 @@ export function EventPicker({ selected, onChange, disabled = false }: { selected
                 </label>
             </div>
 
-            <WebhookBlock className="divide-y divide-border/60">
+            <WebhookBlock>
                 {groups.length === 0 && <p className="p-3 text-sm text-muted-foreground">{t('noMatch', { query })}</p>}
                 {groups.map(group => {
                     const expanded = !!needle || open === group.id
                     const count = group.events.filter(event => selected.includes(event)).length
                     const all = count === group.events.length
                     return (
-                        <div key={group.id}>
-                            <button
-                                type="button"
-                                aria-expanded={expanded}
-                                onClick={() => setOpen(expanded && !needle ? null : group.id)}
-                                className={cn('flex w-full items-center gap-2.5 px-3 py-2.5 text-start transition-colors', expanded ? 'bg-muted/60' : 'hover:bg-muted/30')}
-                            >
-                                <ChevronRightIcon className={cn('size-4 shrink-0 text-muted-foreground transition-transform', expanded ? 'rotate-90' : 'rtl:rotate-180')} />
-                                <span className="min-w-0 flex-1 truncate text-sm font-medium">{group.label}</span>
-                                {count > 0 && (
-                                    <Badge size="xs" tone="brand" glow={false} className="shrink-0">
-                                        {t('groupSelected', { count })}
-                                    </Badge>
-                                )}
-                                <span className="shrink-0 text-xs text-muted-foreground">{t('groupCount', { count: group.events.length })}</span>
+                        <div key={group.id} className="group/row">
+                            <button type="button" aria-expanded={expanded} onClick={() => setOpen(expanded && !needle ? null : group.id)} className={cn('flex w-full items-center ps-4 text-start', expanded ? 'bg-muted/60' : PANEL_ROW_HOVER)}>
+                                <span className={cn('flex min-w-0 flex-1 items-center gap-2.5 py-2.5 pe-3', PANEL_ROW_SEPARATOR)}>
+                                    <ChevronRightIcon className={cn('size-4 shrink-0 text-muted-foreground transition-transform', expanded ? 'rotate-90' : 'rtl:rotate-180')} />
+                                    <span className="min-w-0 flex-1 truncate text-sm font-medium">{group.label}</span>
+                                    {count > 0 && (
+                                        <Badge size="xs" tone="brand" glow={false} className="shrink-0">
+                                            {t('groupSelected', { count })}
+                                        </Badge>
+                                    )}
+                                    <span className="shrink-0 text-xs text-muted-foreground">{t('groupCount', { count: group.events.length })}</span>
+                                </span>
                             </button>
                             {expanded && (
                                 <div className="space-y-0.5 pt-1 pb-2">
                                     {!needle && (
-                                        <label className="flex items-center gap-2.5 py-1.5 ps-9 pe-3">
+                                        <label className="flex items-center gap-2.5 py-1.5 ps-10 pe-3">
                                             <Checkbox size="sm" disabled={disabled} checked={tick(all, count > 0)} onCheckedChange={() => toggleGroup(group.events)} />
                                             <span className="text-sm font-medium">{t('selectGroup', { group: groupName(group.label) })}</span>
                                         </label>
                                     )}
                                     {group.shown.map(event => (
-                                        <label key={event} className="flex items-start gap-2.5 py-1.5 ps-9 pe-3">
+                                        <label key={event} className="flex items-start gap-2.5 py-1.5 ps-10 pe-3">
                                             <Checkbox size="sm" disabled={disabled} checked={selected.includes(event)} onCheckedChange={() => toggle(event)} className="mt-[3px]" />
                                             <span className="min-w-0 flex-1">
                                                 <span className="block font-mono text-[13px] font-semibold break-all">{event}</span>

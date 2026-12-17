@@ -15,7 +15,7 @@ import { WorkspaceInviteRowView, WorkspaceMemberRow } from '@/components/dialogs
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { PanelScroller } from '@/components/ui/panel-list'
+import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { SkeletonList } from '@/components/ui/skeleton'
@@ -128,24 +128,26 @@ function MembersList({ loading, members, invites, currentUserId, currentRole, ma
                     <SkeletonList rows={4} />
                 </div>
             ) : (
-                <PanelScroller className="space-y-1.5 p-4">
-                    {members.map(member => (
-                        <WorkspaceMemberRow
-                            key={member.userId}
-                            member={member}
-                            profile={profileOf(member.userId)}
-                            isSelf={member.userId === currentUserId}
-                            viewerIsAdmin={isAdmin}
-                            isLastAdmin={member.role === 'admin' && adminCount <= 1}
-                            busy={busy}
-                            onRoleChange={role => onRoleChange(member, role)}
-                            onRemove={() => onRemove(member)}
-                            onOpen={isAdmin || member.userId === currentUserId ? () => onOpenMember(member) : undefined}
-                        />
-                    ))}
-                    {invites.map(inv => (
-                        <WorkspaceInviteRowView key={inv.id} invite={inv} viewerIsAdmin={isAdmin} onRevoke={() => onRevoke(inv)} />
-                    ))}
+                <PanelScroller className="p-4">
+                    <PanelList>
+                        {members.map(member => (
+                            <WorkspaceMemberRow
+                                key={member.userId}
+                                member={member}
+                                profile={profileOf(member.userId)}
+                                isSelf={member.userId === currentUserId}
+                                viewerIsAdmin={isAdmin}
+                                isLastAdmin={member.role === 'admin' && adminCount <= 1}
+                                busy={busy}
+                                onRoleChange={role => onRoleChange(member, role)}
+                                onRemove={() => onRemove(member)}
+                                onOpen={isAdmin || member.userId === currentUserId ? () => onOpenMember(member) : undefined}
+                            />
+                        ))}
+                        {invites.map(inv => (
+                            <WorkspaceInviteRowView key={inv.id} invite={inv} viewerIsAdmin={isAdmin} onRevoke={() => onRevoke(inv)} />
+                        ))}
+                    </PanelList>
                 </PanelScroller>
             )}
 

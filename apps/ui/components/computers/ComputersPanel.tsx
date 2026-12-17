@@ -2,9 +2,9 @@
 
 import { activeScreenGrants, isInterpreterProgram, remoteAccessModeSchema, type RemoteAccessMode, type RemoteComputerSettingsPatch } from '@rerun/contracts'
 import { formatBytes, shortRelativeTime } from '@rerun/i18n/format'
-import { PanelRow, Skeleton } from '@rerun/ui/primitives'
+import { PanelList, PanelRow, PanelSection, PanelToggle, Skeleton, SkeletonPanelRows } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { toast } from 'sonner'
 
 import { removeScreenGrantAction, unlinkComputerAction, updateComputerSettingsAction } from '@/app/api/_actions/remote-computers.actions'
@@ -15,7 +15,6 @@ import { Button } from '@/components/ui/button'
 import { PanelScroller } from '@/components/ui/panel-list'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCoworkerOptions } from '@/hooks/useCoworkerOptions'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -75,15 +74,6 @@ export function ComputersPanel({ list, error, onChanged }: PanelProps) {
     )
 }
 
-function Group({ title, children }: { title: string; children: ReactNode }) {
-    return (
-        <section className="space-y-2">
-            <h3 className="flex h-6 items-center text-sm font-medium text-muted-foreground">{title}</h3>
-            <div className="space-y-1.5">{children}</div>
-        </section>
-    )
-}
-
 function ComputerList({ list, onOpen, onChanged }: { list: ComputersList; onOpen: (id: string) => void; onChanged: () => Promise<void> | void }) {
     const t = useTranslations('computers')
     const inDesktopApp = !!desktopShell('remoteComputer')
@@ -104,17 +94,19 @@ function ComputerList({ list, onOpen, onChanged }: { list: ComputersList; onOpen
             {list.engine === 'unreachable' && <ComputerNote tone="neutral">{t('engineUnreachable')}</ComputerNote>}
             {inDesktopApp && (
                 <div className={cn(!offerThisOne && 'hidden')}>
-                    <Group title={t('thisComputer.heading')}>
+                    <PanelSection label={t('thisComputer.heading')}>
                         <ThisComputerLinkRow onLinkedChange={setThisOneLinked} onLinked={onChanged} />
-                    </Group>
+                    </PanelSection>
                 </div>
             )}
             {list.computers.length > 0 && (
-                <Group title={t('linked')}>
-                    {list.computers.map(computer => (
-                        <ComputerRow key={computer.id} computer={computer} onClick={() => onOpen(computer.id)} />
-                    ))}
-                </Group>
+                <PanelSection label={t('linked')}>
+                    <PanelList>
+                        {list.computers.map(computer => (
+                            <ComputerRow key={computer.id} computer={computer} onClick={() => onOpen(computer.id)} />
+                        ))}
+                    </PanelList>
+                </PanelSection>
             )}
             {list.computers.length === 0 && !offerThisOne && thisOneLinked !== null && <EmptyComputers />}
             {!inDesktopApp && (
@@ -164,7 +156,7 @@ function RowStatus({ computer }: { computer: ComputerItem }) {
 function EmptyComputers() {
     const t = useTranslations('computers.empty')
     return (
-        <div className="flex flex-col items-center gap-3 rounded-md border border-dashed px-3 py-8 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-xl bg-muted/50 px-3 py-8 text-center">
             <OsTile os="mac" />
             <div className="space-y-1">
                 <p className="text-sm font-medium">{t('title')}</p>
@@ -184,39 +176,9 @@ function EmptyComputers() {
 
 function ComputersSkeleton() {
     return (
-        <div className="space-y-2 p-4">
-            <Skeleton className="h-3 w-16" />
-            {Array.from({ length: 3 }, (_, i) => (
-                <div key={i} className="flex items-center gap-3 rounded-md border p-3">
-                    <Skeleton className="size-9 rounded-md" />
-                    <div className="flex-1 space-y-1.5">
-                        <Skeleton className="h-3.5 w-28" />
-                        <Skeleton className="h-2.5 w-44" />
-                    </div>
-                    <Skeleton className="h-4 w-14 rounded-full" />
-                </div>
-            ))}
-        </div>
-    )
-}
-
-function DetailBlock({ title, children }: { title: string; children: ReactNode }) {
-    return (
-        <section className="space-y-2">
-            <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
-            {children}
-        </section>
-    )
-}
-
-function SettingRow({ title, description, children }: { title: string; description: string; children: ReactNode }) {
-    return (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <div className="min-w-0 flex-1 space-y-0.5">
-                <p className="text-sm">{title}</p>
-                <p className="text-xs text-muted-foreground">{description}</p>
-            </div>
-            {children}
+        <div className="space-y-2.5 p-4">
+            <Skeleton className="h-3.5 w-16" />
+            <SkeletonPanelRows rows={3} badge leading className="p-0" />
         </div>
     )
 }
@@ -294,40 +256,46 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
 
                 <ComputerJobs computerId={computer.id} online={computer.status !== 'offline'} />
 
-                <DetailBlock title={tDetail('approvals')}>
+                <PanelSection label={tDetail('approvals')}>
                     {settings ? (
                         <div className="space-y-4">
-                            <SettingRow title={tDetail('commands')} description={t(`modes.${mode}.description`)}>
-                                <TooltipDisabledReason reason={reason}>
-                                    <Select
-                                        value={mode}
-                                        onValueChange={value => void save({ mode: value as RemoteAccessMode })}
-                                        disabled={locked}
-                                    >
-                                        <SelectTrigger size="sm" className="w-44 shrink-0" aria-label={tDetail('modeLabel')}>
-                                            <SelectValue>{t(`modes.${mode}.label`)}</SelectValue>
-                                        </SelectTrigger>
-                                        <SelectContent position="popper" align="end" className={OPTION_LIST_CLASS}>
-                                            {remoteAccessModeSchema.options.map(value => (
-                                                <SelectItem key={value} value={value}>
-                                                    <OptionWithDescription label={t(`modes.${value}.label`)} description={t(`modes.${value}.description`)} />
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
-                                </TooltipDisabledReason>
-                            </SettingRow>
-                            <SettingRow title={tDetail('unattended')} description={tDetail('unattendedHint')}>
-                                <TooltipDisabledReason reason={reason}>
-                                    <Switch
-                                        checked={unattended}
-                                        aria-label={tDetail('unattended')}
-                                        onCheckedChange={value => void save({ unattended: value })}
-                                        disabled={locked}
-                                    />
-                                </TooltipDisabledReason>
-                            </SettingRow>
-                            <div className="border-t pt-4">
+                            <PanelList>
+                                <PanelRow
+                                    icon={TerminalIcon}
+                                    title={tDetail('commands')}
+                                    description={t(`modes.${mode}.description`)}
+                                    actions={
+                                        <TooltipDisabledReason reason={reason}>
+                                            <Select
+                                                value={mode}
+                                                onValueChange={value => void save({ mode: value as RemoteAccessMode })}
+                                                disabled={locked}
+                                            >
+                                                <SelectTrigger size="sm" className="w-44 shrink-0" aria-label={tDetail('modeLabel')}>
+                                                    <SelectValue>{t(`modes.${mode}.label`)}</SelectValue>
+                                                </SelectTrigger>
+                                                <SelectContent position="popper" align="end" className={OPTION_LIST_CLASS}>
+                                                    {remoteAccessModeSchema.options.map(value => (
+                                                        <SelectItem key={value} value={value}>
+                                                            <OptionWithDescription label={t(`modes.${value}.label`)} description={t(`modes.${value}.description`)} />
+                                                        </SelectItem>
+                                                    ))}
+                                                </SelectContent>
+                                            </Select>
+                                        </TooltipDisabledReason>
+                                    }
+                                />
+                                <PanelToggle
+                                    icon={MonitorIcon}
+                                    title={tDetail('unattended')}
+                                    description={tDetail('unattendedHint')}
+                                    checked={unattended}
+                                    onCheckedChange={value => void save({ unattended: value })}
+                                    disabled={locked}
+                                    disabledReason={reason}
+                                />
+                            </PanelList>
+                            <div>
                                 <CoworkerApprovals
                                     computerMode={mode}
                                     coworkers={coworkers}
@@ -343,10 +311,10 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                         // What the box follows is unknown while it does not answer: no value is shown rather than a default.
                         <p className="text-xs text-muted-foreground">{t('settingsNeedEngine')}</p>
                     )}
-                </DetailBlock>
+                </PanelSection>
 
                 {mode !== 'ask' && settings && (
-                    <DetailBlock title={tDetail('alwaysAllowed')}>
+                    <PanelSection label={tDetail('alwaysAllowed')}>
                         <div className="flex flex-wrap gap-1.5">
                             {settings.allowedPrograms.length === 0 && settings.allowedFolders.length === 0 && <p className="text-xs text-muted-foreground">{tDetail('nothingAllowed')}</p>}
                             {settings.allowedPrograms.map(program => (
@@ -356,10 +324,10 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                                 <AllowedChip key={folder} icon={FolderIcon} label={folder} reason={reason} onRemove={() => save({ allowedFolders: settings.allowedFolders.filter(item => item !== folder) })} />
                             ))}
                         </div>
-                    </DetailBlock>
+                    </PanelSection>
                 )}
 
-                <DetailBlock title={tDetail('screen')}>
+                <PanelSection label={tDetail('screen')}>
                     <ScreenOfComputer computer={computer} />
                     {settings && (
                         <ScreenGrants
@@ -370,10 +338,10 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                             onRemove={id => void removeGrant(id)}
                         />
                     )}
-                </DetailBlock>
+                </PanelSection>
 
                 {facts && (
-                    <DetailBlock title={tDetail('machine')}>
+                    <PanelSection label={tDetail('machine')}>
                         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-xs">
                             <dt className="text-muted-foreground">{tDetail('system')}</dt>
                             <dd className="truncate">
@@ -403,7 +371,7 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                                 ))}
                             </div>
                         )}
-                    </DetailBlock>
+                    </PanelSection>
                 )}
             </PanelScroller>
 

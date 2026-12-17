@@ -5,9 +5,9 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/switch'
+import { PanelToggle } from '@/components/ui/panel-row'
+import { TerminalIcon } from '@/lib/icons'
 
 type AdminCommandsSettingProps = {
     enabled: boolean
@@ -25,12 +25,9 @@ type AdminCommandsSettingProps = {
 export function AdminCommandsSetting(props: AdminCommandsSettingProps) {
     const t = useTranslations('computers.thisComputer.admin')
     return (
-        <div className="space-y-2">
-            <Field orientation="row" label={t('label')} helperText={t('hint')} htmlFor="computer-admin">
-                <Switch id="computer-admin" checked={props.enabled} onCheckedChange={props.onEnabledChange} />
-            </Field>
-            {props.enabled && <KeychainPassword {...props} />}
-        </div>
+        <PanelToggle icon={TerminalIcon} title={t('label')} description={t('hint')} checked={props.enabled} onCheckedChange={props.onEnabledChange} data-testid="computer-admin">
+            <KeychainPassword {...props} />
+        </PanelToggle>
     )
 }
 
@@ -58,7 +55,7 @@ function KeychainPassword({ passwordSaved, onSavePassword, onForgetPassword }: A
 
     if (passwordSaved && !editing) {
         return (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-muted/20 px-3 py-2 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-background/60 px-3 py-2 text-xs">
                 <span className="flex items-center gap-1.5 text-muted-foreground">
                     <GlassStatus />
                     {t('saved')}

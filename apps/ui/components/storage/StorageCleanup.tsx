@@ -1,7 +1,7 @@
 'use client'
 
 import { largestStorageItems, type MachineStorage, type StorageItem, type StorageKind, type StoragePlace, type StorageTarget } from '@rerun/contracts'
-import { PANEL_CARD } from '@rerun/ui/primitives'
+import { PANEL_CARD, PanelSection } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -10,7 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Segmented } from '@/components/ui/segmented'
 import { cn } from '@/lib/utils'
 
-import { ClearButton, Grew, ItemRow, KindGlyph, StorageSectionTitle, useFreeDisabledReason, useStorageFormat } from './StorageParts'
+import { ClearButton, Grew, ItemRow, KindGlyph, useFreeDisabledReason, useStorageFormat } from './StorageParts'
 
 const FILTERS = ['all', 'coworker', 'shared', 'uploads', 'caches'] as const
 type Filter = (typeof FILTERS)[number]
@@ -29,14 +29,13 @@ export function FreeNow({ storage, onFree }: FreeProps) {
     const freeable = storage.places.filter(place => place.clearable && place.bytes > 0).sort((a, b) => b.bytes - a.bytes)
     if (freeable.length === 0) return null
     return (
-        <section>
-            <StorageSectionTitle>{t('cleanup.freeNow', { size: format.bytes(freeable.reduce((sum, place) => sum + place.bytes, 0)) })}</StorageSectionTitle>
+        <PanelSection label={t('cleanup.freeNow', { size: format.bytes(freeable.reduce((sum, place) => sum + place.bytes, 0)) })}>
             <div className="grid grid-cols-1 gap-2 @md:grid-cols-2 @2xl:grid-cols-3">
                 {freeable.map(place => (
                     <Suggestion key={place.id} place={place} onFree={onFree} />
                 ))}
             </div>
-        </section>
+        </PanelSection>
     )
 }
 
@@ -44,7 +43,7 @@ function Suggestion({ place, onFree }: { place: StoragePlace; onFree: (target: S
     const t = useTranslations('storage')
     const format = useStorageFormat()
     return (
-        <div className={cn(PANEL_CARD, 'flex min-w-0 flex-col gap-3 p-3')}>
+        <div className={cn(PANEL_CARD, 'flex min-w-0 flex-col gap-3 p-4')}>
             <div className="flex min-w-0 items-start gap-2.5">
                 <KindGlyph kind={place.kind} />
                 <div className="min-w-0 flex-1">
@@ -86,9 +85,8 @@ export function LargestFiles({ storage, onFree }: FreeProps) {
 
     return (
         <>
-            <section>
-                <StorageSectionTitle actions={<Segmented variant="compact" options={FILTERS.map(value => ({ value, label: t(`cleanup.filters.${value}`) }))} value={filter} onChange={setFilter} className="max-w-full overflow-x-auto" />}>{t('cleanup.largest')}</StorageSectionTitle>
-                <div className={cn(PANEL_CARD, 'divide-y overflow-hidden')}>
+            <PanelSection label={t('cleanup.largest')} aside={<Segmented variant="compact" options={FILTERS.map(value => ({ value, label: t(`cleanup.filters.${value}`) }))} value={filter} onChange={setFilter} className="max-w-full overflow-x-auto" />}>
+                <div className={cn(PANEL_CARD, 'divide-y divide-border/60 overflow-hidden')}>
                     {items.length === 0 ? (
                         <p className="px-3 py-3 text-sm text-muted-foreground">{t('empty')}</p>
                     ) : (
@@ -99,7 +97,7 @@ export function LargestFiles({ storage, onFree }: FreeProps) {
                         })
                     )}
                 </div>
-            </section>
+            </PanelSection>
             {pickedItems.length > 0 && (
                 <div className="sticky bottom-0 -mx-4 -mb-4 flex flex-wrap items-center justify-between gap-2 border-t bg-background/95 px-4 py-3 backdrop-blur">
                     <span className="text-sm">{t('cleanup.picked', { count: pickedItems.length, size: format.bytes(pickedBytes) })}</span>

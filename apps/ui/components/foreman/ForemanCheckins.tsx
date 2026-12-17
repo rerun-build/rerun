@@ -2,7 +2,7 @@
 
 import type { CheckinEntry, ForemanCheckins as Checkins } from '@rerun/contracts'
 import { shortRelativeTime, shortUntil } from '@rerun/i18n/format'
-import { Skeleton } from '@rerun/ui/primitives'
+import { PanelSection, PanelToggle, Skeleton } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { type ReactNode, useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -12,7 +12,6 @@ import { CardRowButton } from '@/components/agent/sheet/AgentCard'
 import { AgentViewHeader } from '@/components/agent/sheet/AgentView'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
-import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { Play, Sunrise, Trash2Icon } from '@/lib/icons'
@@ -128,12 +127,15 @@ export function ForemanCheckinsScreen({ name, avatar, onBack, onClose }: { name:
 function ForemanCheckinsSkeleton() {
     return (
         <div className="space-y-5 p-4" aria-busy>
-            <div className="flex items-center justify-between gap-3">
-                <div className="space-y-1.5">
-                    <Skeleton className="h-3.5 w-32" />
-                    <Skeleton className="h-3 w-24" />
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-muted/50 px-4 py-3">
+                <div className="flex items-center gap-3">
+                    <Skeleton className="size-10 rounded-lg" />
+                    <div className="space-y-1.5">
+                        <Skeleton className="h-3.5 w-32" />
+                        <Skeleton className="h-3 w-24" />
+                    </div>
                 </div>
-                <Skeleton className="h-5 w-9 rounded-full" />
+                <Skeleton className="h-[22px] w-10 rounded-full" />
             </div>
             <div className="space-y-4">
                 {[0, 1, 2].map(index => (
@@ -167,18 +169,10 @@ export function ForemanCheckinsView({ checkins, running, onEnabledChange, onRunN
 
     return (
         <div className="space-y-5 p-4">
-            <div className="flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                    <p className="text-sm font-medium">{t('toggle')}</p>
-                    <p className="truncate text-xs text-muted-foreground">{status}</p>
-                </div>
-                <TooltipDisabledReason reason={checkins.available ? undefined : t('unavailable')}>
-                    <Switch aria-label={t('toggle')} checked={on} disabled={!checkins.available} onCheckedChange={onEnabledChange} />
-                </TooltipDisabledReason>
-            </div>
-            <section className="space-y-3" aria-label={t('recent')}>
-                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                    <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t('recent')}</h3>
+            <PanelToggle icon={Sunrise} title={t('toggle')} description={status} checked={on} disabledReason={checkins.available ? undefined : t('unavailable')} onCheckedChange={onEnabledChange} />
+            <PanelSection
+                label={t('recent')}
+                aside={
                     <div className="-me-2 flex flex-wrap items-center justify-end gap-1">
                         {clear && <ClearCheckinsButton clear={clear} checkins={checkins.checkins} />}
                         <TooltipDisabledReason reason={on ? undefined : t('switchedOff')}>
@@ -188,9 +182,10 @@ export function ForemanCheckinsView({ checkins, running, onEnabledChange, onRunN
                             </Button>
                         </TooltipDisabledReason>
                     </div>
-                </div>
+                }
+            >
                 {checkins.checkins.length > 0 ? <CheckinTimeline checkins={checkins.checkins} now={now} /> : <p className="text-xs text-muted-foreground">{t('empty')}</p>}
-            </section>
+            </PanelSection>
         </div>
     )
 }

@@ -75,7 +75,7 @@ async function render() {
     await act(async () => root.render(createElement(ThisComputerSection)))
 }
 
-const adminSwitch = () => container.querySelector<HTMLElement>('#computer-admin')
+const adminSwitch = () => container.querySelector<HTMLElement>('[data-testid="computer-admin"]')
 const passwordField = () => container.querySelector<HTMLInputElement>('#computer-admin-password')
 const button = (label: string) => [...container.querySelectorAll('button')].find(element => element.textContent === label) as HTMLButtonElement | undefined
 

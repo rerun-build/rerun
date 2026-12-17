@@ -9,6 +9,7 @@ import { CopyBlock } from '@/components/dialogs/CopyBlock'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
+import { PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { SkeletonList } from '@/components/ui/skeleton'
 import { APP_URL } from '@/lib/app-url'
@@ -20,10 +21,6 @@ import { toast } from 'sonner'
 
 const ENGINE_IMAGE = 'ghcr.io/rerun-build/rerun-engine:latest'
 const POLL_MS = 3000
-
-function SectionTitle({ children }: { children: string }) {
-    return <h3 className="px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">{children}</h3>
-}
 
 function pairCommand(token: string, address: string): string {
     const lines = [
@@ -59,7 +56,7 @@ function ServerRow({ server, onRemove }: { server: WorkspaceServer; onRemove: ()
 
     return (
         <PanelRow
-            leading={<ServerIcon className="size-4 shrink-0 text-muted-foreground" />}
+            icon={ServerIcon}
             title={t('thisWorkspace')}
             meta={meta}
             description={description}
@@ -103,8 +100,7 @@ function Pairing({ onConnected }: { onConnected: () => void }) {
 
     if (manual) {
         return (
-            <section className="min-w-0 space-y-3">
-                <SectionTitle>{t('manualSection')}</SectionTitle>
+            <PanelSection label={t('manualSection')} className="min-w-0">
                 <Input label={t('address')} placeholder="http://192.168.1.20:3000" value={manualUrl} onChange={e => setManualUrl(e.target.value)} />
                 <Input label={t('apiKey')} placeholder={t('apiKeyPlaceholder')} value={manualKey} onChange={e => setManualKey(e.target.value)} type="password" />
                 <div className="flex flex-wrap justify-end gap-2">
@@ -116,14 +112,12 @@ function Pairing({ onConnected }: { onConnected: () => void }) {
                         {t('connect')}
                     </Button>
                 </div>
-            </section>
+            </PanelSection>
         )
     }
 
     return (
-        <section className="min-w-0 space-y-3">
-            <SectionTitle>{t('addSection')}</SectionTitle>
-            <p className="px-1 text-sm text-muted-foreground">{t('addIntro')}</p>
+        <PanelSection label={t('addSection')} description={t('addIntro')} className="min-w-0">
             {token ? (
                 <>
                     <Input
@@ -149,7 +143,7 @@ function Pairing({ onConnected }: { onConnected: () => void }) {
                     </Button>
                 </div>
             )}
-        </section>
+        </PanelSection>
     )
 }
 

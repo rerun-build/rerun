@@ -10,6 +10,7 @@ import { CoworkerAvatar } from '@/components/notifications/settings/CoworkerRule
 import { Button } from '@/components/ui/button'
 import { Combobox } from '@/components/ui/combobox'
 import { Input } from '@/components/ui/input'
+import { PANEL_CARD, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { CoworkerOption } from '@/hooks/useCoworkerOptions'
@@ -68,21 +69,25 @@ export function CoworkerApprovals({ computerMode, coworkers, approvals, onApprov
                 />
             )}
             {listed.length > 0 && (
-                <div className="divide-y rounded-lg border">
+                <div className={cn('overflow-hidden', PANEL_CARD)}>
                     {listed.map(approval => {
                         const coworker = coworkers.find(c => c.id === approval.agentId)!
                         return (
-                            <div key={approval.agentId} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2">
-                                <CoworkerAvatar id={coworker.id} />
-                                <span className="min-w-0 flex-1 truncate text-sm">{coworker.name}</span>
-                                <div className="flex w-full items-center gap-1 sm:ms-auto sm:w-auto">
-                                    <ModeSelect value={approval.mode} onChange={mode => set(approval.agentId, { mode })} label={t('modeFor', { name: coworker.name })} reason={reason} />
-                                    <DurationSelect expiresAt={approval.expiresAt} onChange={duration => set(approval.agentId, { expiresAt: expiryOf(duration) })} label={t('untilFor', { name: coworker.name })} reason={reason} />
-                                    <TooltipDisabledReason reason={reason}>
-                                        <Button variant="ghost" size="icon-sm" className="text-muted-foreground" disabled={!!reason} aria-label={t('remove', { name: coworker.name })} onClick={() => set(approval.agentId, null)}>
-                                            <XIcon />
-                                        </Button>
-                                    </TooltipDisabledReason>
+                            <div key={approval.agentId} className="group/row flex items-start gap-3 ps-4">
+                                <span className="flex h-12 shrink-0 items-center">
+                                    <CoworkerAvatar id={coworker.id} />
+                                </span>
+                                <div className={cn('flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 py-2 pe-3', PANEL_ROW_SEPARATOR)}>
+                                    <span className="flex min-h-8 min-w-0 flex-1 items-center truncate text-sm">{coworker.name}</span>
+                                    <div className="flex w-full items-center gap-1 sm:ms-auto sm:w-auto">
+                                        <ModeSelect value={approval.mode} onChange={mode => set(approval.agentId, { mode })} label={t('modeFor', { name: coworker.name })} reason={reason} />
+                                        <DurationSelect expiresAt={approval.expiresAt} onChange={duration => set(approval.agentId, { expiresAt: expiryOf(duration) })} label={t('untilFor', { name: coworker.name })} reason={reason} />
+                                        <TooltipDisabledReason reason={reason}>
+                                            <Button variant="ghost" size="icon-sm" className="text-muted-foreground" disabled={!!reason} aria-label={t('remove', { name: coworker.name })} onClick={() => set(approval.agentId, null)}>
+                                                <XIcon />
+                                            </Button>
+                                        </TooltipDisabledReason>
+                                    </div>
                                 </div>
                             </div>
                         )

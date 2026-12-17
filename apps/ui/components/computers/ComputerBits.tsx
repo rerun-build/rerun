@@ -1,7 +1,7 @@
 'use client'
 
 import type { RemoteOs } from '@rerun/contracts'
-import { Badge, type BadgeTone } from '@rerun/ui/primitives'
+import { Badge, Icon, type BadgeTone } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
@@ -17,12 +17,7 @@ export function osGlyph(os: RemoteOs) {
 }
 
 export function OsTile({ os, size = 'md' }: { os: RemoteOs; size?: 'sm' | 'md' }) {
-    const Glyph = os === 'linux' ? ServerIcon : MonitorIcon
-    return (
-        <span className={cn('flex shrink-0 items-center justify-center rounded-md border bg-background', size === 'sm' ? 'size-7' : 'size-9')}>
-            <Glyph className={size === 'sm' ? 'size-3.5' : 'size-4.5'} />
-        </span>
-    )
+    return <Icon icon={osGlyph(os)} size={size} />
 }
 
 const STATUS_TONE: Record<ComputerStatus, { tone: BadgeTone; animated?: boolean }> = {
@@ -50,7 +45,7 @@ export function ComputerHandle({ handle, className }: { handle: string; classNam
 }
 
 export function ComputerNote({ tone = 'orange', children }: { tone?: 'orange' | 'neutral'; children: ReactNode }) {
-    return <div className={cn('rounded-md border px-3 py-2.5 text-xs', tone === 'orange' ? 'border-warning/30 bg-warning/5' : 'border-border bg-muted/30')}>{children}</div>
+    return <div className={cn('rounded-xl px-4 py-2.5 text-xs', tone === 'orange' ? 'bg-warning/10' : 'bg-muted/50')}>{children}</div>
 }
 
 export function osLabel(os: RemoteOs): string {
@@ -60,7 +55,7 @@ export function osLabel(os: RemoteOs): string {
 export function AllowedChip({ icon: Glyph, label, reason, warn, removeLabel, onRemove }: { icon: typeof TerminalIcon; label: string; reason: string | undefined; warn?: boolean; removeLabel?: string; onRemove: () => void }) {
     const t = useTranslations('computers.detail')
     return (
-        <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-md border py-0.5 pe-1 ps-2 text-xs', warn ? 'border-warning/30 bg-warning/5' : 'bg-muted/30')} title={warn ? t('interpreterWarning') : undefined}>
+        <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-md py-0.5 pe-1 ps-2 text-xs', warn ? 'bg-warning/10' : 'bg-muted/50')} title={warn ? t('interpreterWarning') : undefined}>
             <Glyph className="size-3 shrink-0 text-muted-foreground" />
             <span className="truncate font-mono">{label}</span>
             <TooltipDisabledReason reason={reason}>

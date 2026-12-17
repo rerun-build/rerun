@@ -111,7 +111,6 @@ export function WorkspaceInviteRowView({ invite, viewerIsAdmin, onRevoke }: { in
     const t = useTranslations('dialogs.members')
     return (
         <PanelRow
-            className="border-dashed bg-transparent"
             leading={<CardAvatar name={invite.email} className="size-8 opacity-60" />}
             title={<span className="text-muted-foreground">{invite.email}</span>}
             description={invite.boxScope === 'assigned' ? t('invite.assignLater') : undefined}

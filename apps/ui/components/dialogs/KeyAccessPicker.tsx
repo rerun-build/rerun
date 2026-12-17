@@ -1,6 +1,8 @@
 'use client'
 
 import { ChoiceCards } from '@/components/ui/choice-cards'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { Segmented } from '@/components/ui/segmented'
 import { TOOL_GROUPS, TOOL_LEVELS, type ApiKeyAccess, type ToolAccess } from '@/lib/mcp/key-access'
 import { useTranslations } from 'next-intl'
@@ -33,14 +35,11 @@ export function KeyAccessPicker({ type, onTypeChange, levels, onLevelsChange }: 
             </div>
 
             {type === 'custom' && (
-                <div className="divide-y divide-border/60 overflow-hidden rounded-lg border border-border/60">
+                <PanelList>
                     {TOOL_GROUPS.map(group => (
-                        <div key={group} className="flex items-center justify-between gap-3 py-1.5 ps-3 pe-1.5">
-                            <span className="truncate text-sm">{t(`groups.${group}`)}</span>
-                            <Segmented variant="compact" label={t(`groups.${group}`)} value={levels[group]} onChange={level => onLevelsChange({ ...levels, [group]: level })} options={TOOL_LEVELS.map(level => ({ value: level, label: tLevel(level) }))} />
-                        </div>
+                        <PanelRow key={group} title={t(`groups.${group}`)} actions={<Segmented variant="compact" label={t(`groups.${group}`)} value={levels[group]} onChange={level => onLevelsChange({ ...levels, [group]: level })} options={TOOL_LEVELS.map(level => ({ value: level, label: tLevel(level) }))} />} />
                     ))}
-                </div>
+                </PanelList>
             )}
         </div>
     )

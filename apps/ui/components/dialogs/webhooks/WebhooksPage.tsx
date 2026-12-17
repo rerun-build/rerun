@@ -24,6 +24,7 @@ import {
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DocsLink } from '@/components/ui/docs-link'
+import { PanelSection } from '@/components/ui/panel-list'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
@@ -35,7 +36,6 @@ import { DeliveryLog } from './DeliveryLog'
 import { EventPicker } from './EventPicker'
 import { NewWebhookForm } from './NewWebhookForm'
 import { SigningSecret } from './SigningSecret'
-import { SectionTitle } from './WebhookBlock'
 import { WebhookList, WebhookListSkeleton } from './WebhookList'
 
 type Page = { key: 'list' } | { key: 'new' } | { key: 'detail'; id: string }
@@ -178,22 +178,20 @@ export function WebhooksPage() {
                             <WebhookListSkeleton rows={4} />
                         )
                     ) : (
-                        <section className="space-y-2">
-                            <SectionTitle
-                                action={
-                                    <Button size="sm" variant="outline" onClick={() => setPage({ key: 'new' })}>
-                                        <PlusIcon />
-                                        {t('new.open')}
-                                    </Button>
-                                }
-                            >
-                                {t('endpointsSection')}
-                            </SectionTitle>
+                        <PanelSection
+                            label={t('endpointsSection')}
+                            aside={
+                                <Button size="sm" variant="outline" onClick={() => setPage({ key: 'new' })}>
+                                    <PlusIcon />
+                                    {t('new.open')}
+                                </Button>
+                            }
+                        >
                             {loading ? <WebhookListSkeleton /> : <WebhookList webhooks={webhooks} onOpen={webhook => openDetail(webhook.id)} onToggle={(webhook, enabled) => void toggle(webhook, enabled)} />}
                             <div className="flex justify-end px-1">
                                 <DocsLink path="/api/outgoing-webhooks">{t('docsLink')}</DocsLink>
                             </div>
-                        </section>
+                        </PanelSection>
                     )}
                 </div>
             </PanelSteps>
@@ -259,33 +257,28 @@ function WebhookDetailPage({
     const [scope, setScope] = useState(webhook.agentIds)
     return (
         <>
-            <section className="space-y-2">
-                <SectionTitle>{t('secretSection')}</SectionTitle>
+            <PanelSection label={t('secretSection')}>
                 <SigningSecret secret={webhook.secret} onRotate={onRotate} />
                 <p className="px-1 text-xs text-muted-foreground">{t('secretHelp', { header: WEBHOOK_SIGNATURE_HEADER })}</p>
-            </section>
-            <section className="space-y-2">
-                <SectionTitle
-                    action={
-                        <Button size="sm" variant="outline" disabled={busy} onClick={onSendTest}>
-                            <SendIcon />
-                            {t('sendTest')}
-                        </Button>
-                    }
-                >
-                    {t('deliveriesSection')}
-                </SectionTitle>
+            </PanelSection>
+            <PanelSection
+                label={t('deliveriesSection')}
+                aside={
+                    <Button size="sm" variant="outline" disabled={busy} onClick={onSendTest}>
+                        <SendIcon />
+                        {t('sendTest')}
+                    </Button>
+                }
+            >
                 {/* Keyed by the newest delivery: one that just arrived opens, like the first one shown. */}
                 <DeliveryLog key={webhook.deliveries[0]?.id ?? 'none'} deliveries={webhook.deliveries} onRedeliver={onRedeliver} />
-            </section>
-            <section className="space-y-2">
-                <SectionTitle>{t('coworkersSection')}</SectionTitle>
+            </PanelSection>
+            <PanelSection label={t('coworkersSection')}>
                 <CoworkerSelect value={scope} onChange={setScope} />
-            </section>
-            <section className="space-y-2">
-                <SectionTitle>{t('eventsSection')}</SectionTitle>
+            </PanelSection>
+            <PanelSection label={t('eventsSection')}>
                 <EventPicker selected={events} onChange={setEvents} />
-            </section>
+            </PanelSection>
             <div className="flex flex-wrap justify-between gap-2 border-t pt-4">
                 <Button variant="ghost" className="text-destructive" disabled={busy} onClick={onDelete}>
                     {t('delete')}

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 
 import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { useBoxViewer, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { ChevronRightIcon, BoxIcon } from '@/lib/icons'
@@ -27,16 +28,18 @@ export function BoxPickerDialog() {
         <Dialog open={request !== null} onOpenChange={open => !open && choose(null)}>
             <DialogContent className="sm:max-w-md">
                 <DialogHeaderBar icon={BoxIcon} title={t('title')} description={t('description')} />
-                <div className="-mx-1 flex max-h-[min(24rem,60dvh)] flex-col gap-1.5 overflow-y-auto px-1">
-                    {boxes.map(({ space, coworkers }) => (
-                        <PanelRow
-                            key={space.id}
-                            title={space.name?.trim() || tAgent('untitledBox')}
-                            description={t('coworkers', { count: coworkers })}
-                            onClick={() => choose(space.id)}
-                            actions={<ChevronRightIcon className="size-4 text-muted-foreground" />}
-                        />
-                    ))}
+                <div className="max-h-[min(24rem,60dvh)] overflow-y-auto">
+                    <PanelList>
+                        {boxes.map(({ space, coworkers }) => (
+                            <PanelRow
+                                key={space.id}
+                                title={space.name?.trim() || tAgent('untitledBox')}
+                                description={t('coworkers', { count: coworkers })}
+                                onClick={() => choose(space.id)}
+                                actions={<ChevronRightIcon className="size-4 text-muted-foreground" />}
+                            />
+                        ))}
+                    </PanelList>
                 </div>
             </DialogContent>
         </Dialog>
