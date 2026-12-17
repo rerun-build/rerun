@@ -4,8 +4,6 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, ensureSessionRow, findGeneralSession, getExistingSession, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { requestTimeZone } from '@/lib/i18n/request-locale'
-import type { Database } from '@/app/api/database.types'
-import { generateSessionTitle } from '@/lib/ai/generate-title'
 import { embedTextShared } from '@/lib/services/embed'
 import { sendTurn } from '@/lib/chat/send-turn'
 import { supportsMessageEdit } from '@/lib/engine/client'
@@ -13,11 +11,10 @@ import { stripAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { isConversationId } from '@/lib/chat/conversation-id'
 import { agentTargetRefusal, COWORKER_UNAVAILABLE } from '@/lib/chat/agent-target-refusal'
 import { installSessionTitle, parseInstallMessage } from '@/lib/chat/install-marker'
-import { seedSessionTitle } from '@/lib/chat/session-title'
+import { nameThreadAfter } from '@/lib/foreman/conversation'
 import { preferredLanguage } from '@/lib/foreman/language'
 import { stripVoiceMarker } from '@/lib/voice/marker'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { bestEffort, FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 import { serverTiming, withServerTiming } from '@/lib/perf/server-timing'
 import { withRequestMemo } from '@/lib/server/request-memo'
@@ -235,13 +232,7 @@ async function send(request: Request) {
             // General keeps its name; a thread is named after what it opens with, unless someone
             // renamed it while the title was being written.
             if (!install && !general && !pickUp) {
-                bestEffort(
-                    generateSessionTitle(sessionTitleSeed).then(async title => {
-                        await createServiceRoleClient().from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ title }).eq('id', rowId).eq('title', seedSessionTitle(sessionTitleSeed))
-                    }),
-                    'session title not written',
-                    { sessionId: rowId },
-                )
+                nameThreadAfter(rowId, sessionTitleSeed)
             }
             return rowId
         },

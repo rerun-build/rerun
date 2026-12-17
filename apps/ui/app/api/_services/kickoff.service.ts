@@ -1,15 +1,12 @@
 import { callableEngineAgentIds, requireLightSessionActor, type Actor } from '@/app/api/_auth/access'
 import { createSessionRow, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { participantIdOf, recordSessionParticipant } from '@/app/api/_services/notification-audience.service'
-import type { Database } from '@/app/api/database.types'
-import { generateSessionTitle } from '@/lib/ai/generate-title'
 import { reformulateKickoff } from '@/lib/ai/reformulate-kickoff'
 import { offersTeamRequests } from '@/lib/brand/connection'
-import { seedSessionTitle } from '@/lib/chat/session-title'
 import { chat, supportsCoworkerIntro } from '@/lib/engine/client'
+import { nameThreadAfter } from '@/lib/foreman/conversation'
 import { turnRulesFor } from '@/lib/workspace/features.server'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { bestEffort, COWORKER_INTRO_MARKER, type MessageAuthor } from '@rerun/contracts'
+import { COWORKER_INTRO_MARKER, type MessageAuthor } from '@rerun/contracts'
 import { discardBody } from '@/lib/net/discard-body'
 
 export type KickoffResult = { ok: true; sessionId: string; runId: string | null } | { ok: false; error: string; agentGone: boolean }
@@ -60,14 +57,7 @@ export async function startKickoff(agentId: string, input: KickoffInput, author:
         if (caller.kind === 'user') await recordSessionParticipant(sessionId, participantIdOf(caller))
         if (intro) return { ok: true, sessionId, runId }
 
-        bestEffort(
-            generateSessionTitle(message).then(async title => {
-                const supabase = createServiceRoleClient()
-                await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ title }).eq('id', sessionId).eq('title', seedSessionTitle(message))
-            }),
-            'session title not written',
-            { sessionId },
-        )
+        nameThreadAfter(sessionId, message)
 
         return { ok: true, sessionId, runId }
     } catch (err) {

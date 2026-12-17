@@ -364,10 +364,22 @@ describe('POST /api/chat', () => {
 
             const [write] = db.writes('sessions')
             expect(write.payload).toEqual({ title: 'Title' })
-            expect(write.filters.map(call => call.args)).toEqual([
+            expect(write.filters.filter(call => call.method === 'eq').map(call => call.args)).toEqual([
                 ['id', 'general-row'],
                 ['title', 'ship it'],
             ])
+        })
+
+        it('keeps the first message as the title when the model writes none', async () => {
+            const db = fakeSupabase()
+            withServiceRole(db)
+            vi.mocked(generateSessionTitle).mockResolvedValueOnce('')
+
+            await settle(POST(request({ sessionId: undefined })))
+            await vi.runAllTimersAsync()
+
+            expect(generateSessionTitle).toHaveBeenCalledWith('ship it')
+            expect(db.writes('sessions')).toEqual([])
         })
     })
 
