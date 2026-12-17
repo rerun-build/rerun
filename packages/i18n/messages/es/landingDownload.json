@@ -2,14 +2,14 @@
     "title": "Descarga la app de escritorio de Rerun",
     "eyebrow": "App de escritorio",
     "headline": "Rerun en tu escritorio",
-    "description": "Tus coworkers en una ventana propia, con notificaciones, un icono en la barra de menús o en la bandeja del sistema, y la pregunta rápida.",
+    "description": "Tus coworkers en su propia ventana, con notificaciones, un icono en la barra de menús o la bandeja del sistema, y Pregunta rápida.",
     "mac": "Descargar para macOS",
     "windows": "Descargar para Windows",
     "linux": "Descargar para Linux",
     "allPlatforms": "Todas las plataformas",
     "alternatives": {
-        "macIntel": "Descargar para un Mac con Intel",
-        "macAppleSilicon": "Descargar para un Mac con Apple Silicon",
+        "macIntel": "Descargar para Mac con Intel",
+        "macAppleSilicon": "Descargar para Mac con Apple Silicon",
         "windowsArm64": "Descargar para Windows en Arm",
         "windowsX64": "Descargar para Windows x64"
     },
@@ -33,7 +33,7 @@
         },
         "linux": {
             "name": "Linux",
-            "requirements": "x64. El AppImage funciona en la mayoría de las distribuciones y se actualiza solo.",
+            "requirements": "x64. El AppImage funciona en casi todas las distribuciones y se actualiza solo.",
             "appImage": "AppImage",
             "deb": ".deb (Debian, Ubuntu)",
             "rpm": ".rpm (Fedora, openSUSE)"
@@ -44,20 +44,20 @@
         "title": "Todo Rerun, a un atajo",
         "notifications": {
             "title": "Notificaciones que te traen de vuelta",
-            "body": "Tus coworkers te avisan en cuanto estás en otra app, y un clic abre la conversación."
+            "body": "Tus coworkers te avisan aunque estés en otra app, y un clic abre la conversación."
         },
         "quickAsk": {
             "title": "Pregunta rápida",
-            "body": "⌘⇧Espacio en un Mac, Ctrl+Mayús+Espacio en Windows y Linux: una pregunta para tu Chief of Staff desde cualquier app, y la respuesta te espera en Rerun."
+            "body": "⌘⇧Espacio en Mac, Ctrl+Mayús+Espacio en Windows y Linux: pregunta a tu Chief of Staff desde cualquier app y la respuesta te espera en Rerun."
         },
         "always": {
             "title": "Siempre en marcha",
-            "body": "Al cerrar la ventana, Rerun queda en la barra de menús o en la bandeja del sistema, con lo que te espera contado en su icono."
+            "body": "Si cierras la ventana, Rerun sigue en la barra de menús o la bandeja del sistema, con el número de pendientes en su icono."
         }
     },
     "section": {
         "title": "Descarga Rerun",
-        "lead": "Tus Coworkers en tu computadora y en tu bolsillo. Conecta ChatGPT, Claude u OpenCode una vez y síguelos desde cualquier lugar.",
+        "lead": "Tus Coworkers en tu ordenador y en tu bolsillo. Conecta ChatGPT, Claude u OpenCode una vez y síguelos desde donde estés.",
         "macMeta": "macOS 13+ · Apple Silicon e Intel",
         "windowsMeta": "Windows 10+ · x64 y Arm",
         "linuxMeta": "x64 · AppImage",

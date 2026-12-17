@@ -2,23 +2,23 @@
     "seo": {
         "metaTitle": "Blog Rerun : guides, comparatifs et actus sur les agents IA",
         "pagedTitle": "Blog Rerun : guides, comparatifs et actus IA (page {page})",
-        "metaDescription": "Des guides pratiques sur les agents IA, des comparatifs honnêtes des outils entre lesquels on hésite, et nos nouveautés, par l'équipe qui développe Rerun.",
+        "metaDescription": "Des guides pratiques sur les agents IA, des comparatifs honnêtes des outils qu’on met en balance, et nos nouveautés, par l’équipe de Rerun.",
         "blogName": "Blog Rerun",
         "home": "Accueil"
     },
     "index": {
-        "eyebrow": "Guides, ingénierie et nouveautés produit",
+        "eyebrow": "Guides, ingénierie et nouveautés",
         "title": "Blog et actualités",
-        "lede": "Comment créer, lancer et suivre des coworkers : guides pratiques, analyses techniques et nouveautés produit de l'équipe derrière Rerun.",
+        "lede": "Créer, lancer et suivre des coworkers : guides pratiques, coulisses techniques et nouveautés de l’équipe Rerun.",
         "empty": "Aucun article pour le moment.",
         "latestLabel": "Récents",
-        "latestTitle": "Les dernières nouvelles de l'équipe.",
-        "latestInCategory": "Les derniers articles : {category}.",
-        "moreArticles": "Plus d'articles.",
+        "latestTitle": "Les dernières nouvelles de l’équipe.",
+        "latestInCategory": "Les derniers : {category}.",
+        "moreArticles": "Plus d’articles.",
         "categoryArticles": "Articles : {category}.",
         "pageLabel": "Page {page}",
         "all": "Tous",
-        "readArticle": "Lire l'article"
+        "readArticle": "Lire l’article"
     },
     "categories": {
         "Product": "Produit",
@@ -32,31 +32,31 @@
         "next": "Suivant"
     },
     "article": {
-        "breadcrumb": "Fil d'Ariane",
+        "breadcrumb": "Fil d’Ariane",
         "blog": "Blog",
         "readingTime": "{minutes} min de lecture",
         "faq": "Questions fréquentes",
-        "writtenBy": "Écrit par",
+        "writtenBy": "Par",
         "backToBlog": "Retour au blog",
         "ctaTitle": "Confiez-le à un coworker",
-        "ctaBody": "Créez-en un en quelques minutes et regardez-le travailler en direct.",
-        "ctaButton": "Commencer gratuitement",
+        "ctaBody": "Créez-en un en minutes et regardez-le travailler en direct.",
+        "ctaButton": "Essayer gratuitement",
         "compare": "Comparer Rerun",
         "compareWith": "Rerun vs {competitor}",
-        "related": "Articles similaires",
+        "related": "À lire aussi",
         "onThisPage": "Sur cette page",
         "shareX": "Rerun sur X",
         "shareLinkedIn": "Rerun sur LinkedIn",
         "copyLink": "Copier le lien",
         "summarizeWith": "Résumer avec",
-        "summarizePrompt": "Résume et analyse les principaux enseignements de {url}",
+        "summarizePrompt": "Résume et analyse les points clés de {url}",
         "copyCode": "Copier le code",
         "prompt": "Prompt",
-        "showFullPrompt": "Afficher le prompt complet",
+        "showFullPrompt": "Voir tout le prompt",
         "collapse": "Réduire"
     },
     "feed": {
         "title": "Blog Rerun",
-        "description": "Guides, notes d'ingénierie et nouveautés produit de l'équipe derrière Rerun."
+        "description": "Guides, notes d’ingénierie et nouveautés de l’équipe Rerun."
     }
 }

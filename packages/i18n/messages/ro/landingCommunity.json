@@ -2,7 +2,7 @@
     "metadata": {
         "layout": {
             "title": "Experți",
-            "description": "Descoperiți dezvoltatori și studiouri de încredere care proiectează, lansează și administrează agenții dumneavoastră AI pe Rerun."
+            "description": "Dezvoltatori și studiouri de încredere care creează și rulează agenți AI pe Rerun."
         },
         "directory": {
             "title": "Angajați cei mai buni experți AI",
@@ -25,7 +25,7 @@
         "becomeExpert": "Deveniți expert",
         "featured": {
             "label": "Recomandați",
-            "title": "Experții pe care merită să-i sunați primii.",
+            "title": "Experții pe care îi sunați primii.",
             "carousel": "experți recomandați"
         },
         "grid": {
@@ -97,7 +97,7 @@
     },
     "hire": {
         "title": "Lucrați cu {name}",
-        "description": "Descrieți-i proiectul. Vă răspunde direct prin e-mail.",
+        "description": "Povestiți-i despre proiect. Vă răspunde direct pe e-mail.",
         "fields": {
             "name": "Numele dumneavoastră",
             "namePlaceholder": "Ada Lovelace",
@@ -111,7 +111,7 @@
         "sending": "Se trimite...",
         "sent": {
             "title": "Cerere trimisă",
-            "description": "{name} vă va răspunde prin e-mail, de obicei în 24 de ore.",
+            "description": "{name} vă răspunde pe e-mail, de obicei în 24 de ore.",
             "close": "Închideți"
         },
         "validation": {
@@ -119,58 +119,58 @@
             "emailRequired": "E-mailul este obligatoriu",
             "emailInvalid": "E-mail invalid",
             "urlProtocol": "Trebuie să înceapă cu http:// sau https://",
-            "messageTooShort": "Spuneți-i expertului ceva mai mult despre proiect",
+            "messageTooShort": "Spuneți-i expertului mai multe despre proiect",
             "messageTooLong": "Mesajul este prea lung"
         },
         "errors": {
             "unavailable": "Acest expert nu mai este disponibil.",
             "invalid": "Verificați formularul și încercați din nou.",
-            "failed": "Ceva nu a funcționat. Încercați din nou."
+            "failed": "Ceva nu a mers. Încercați din nou."
         }
     },
     "program": {
         "hero": {
             "eyebrow": "Program de experți",
-            "title": "Intrați în programul de experți <mark></mark>Rerun",
+            "title": "Intrați în <mark></mark>Rerun Expert Program",
             "promises": {
                 "listed": "Apăreți în directorul de experți și primiți clienți potriviți",
-                "revenue": "Câștigați 20% recurent din fiecare plan al clienților aduși"
+                "revenue": "Câștigați 20% recurent din fiecare client adus"
             },
             "findExpert": "Găsiți un expert",
-            "joined": "Alăturați-vă experților deja listați pe Rerun"
+            "joined": "Alăturați-vă experților din Rerun"
         },
         "showcase": {
             "label": "Directorul",
             "title": "Fiți printre cei mai buni.",
-            "lede": "Persoanele deja listate pe Rerun și profilul pe care clienții îl văd înainte să vă contacteze.",
+            "lede": "Experții deja listați pe Rerun și profilul pe care clienții îl văd înainte de a vă contacta.",
             "carousel": "experți Rerun",
-            "browseAll": "Vedeți toți experții"
+            "browseAll": "Toți experții"
         },
         "cta": {
             "label": "Program de experți",
             "title": "Deveniți expert Rerun",
-            "subtitle": "Aplicați o singură dată. Analizăm manual fiecare cerere, iar un profil potrivit apare în directorul de experți."
+            "subtitle": "Aplicați o dată. Citim manual fiecare cerere, iar un profil potrivit intră în directorul de experți."
         },
         "valueProps": {
             "badge": "De ce Rerun",
             "title": "De ce freelancerii și studiourile construiesc pe Rerun.",
-            "subtitle": "Livrați coworkerul, clientul îl ține în funcțiune. Fără infrastructură de închiriat, fără documente de predare necitite.",
+            "subtitle": "Dumneavoastră livrați coworkerul, clientul îl ține în funcțiune. Fără infrastructură de închiriat, fără documente de predare necitite.",
             "cells": {
                 "ship": {
                     "title": "Livrați în zile, nu în luni",
-                    "desc": "Porniți de la coworkeri gata de lucru și peste {connectorCount} de aplicații, fiecare la un clic distanță. Nimic de configurat înainte de prima demonstrație."
+                    "desc": "Porniți de la coworkeri gata de lucru și peste {connectorCount} de aplicații, la un clic distanță. Nimic de pregătit înainte de prima demonstrație."
                 },
                 "harness": {
                     "title": "Construiți cadrul, nu doar promptul",
-                    "desc": "Alegeți exact ce poate face coworkerul: fișiere, shell, web, memorie, propria bază de date, skill-uri. Fiecare capabilitate este un comutator."
+                    "desc": "Alegeți exact ce poate face coworkerul: fișiere, shell, web, memorie, propria bază de date, skill-uri. Fiecare capacitate e un comutator."
                 },
                 "board": {
                     "title": "Livrați un panou viu, nu un istoric de chat",
-                    "desc": "Rulări, cost, rată de succes și ce necesită un om, în timp real pe panou. Clientul vede munca în desfășurare fără să vă ceară noutăți."
+                    "desc": "Rulări, cost, rată de succes și ce cere un om, live pe panou. Clientul vede munca fără să vă ceară noutăți."
                 },
                 "handoff": {
                     "title": "Predați fără să țineți de mână",
-                    "desc": "Înainte de orice acțiune sensibilă, coworkerul se oprește și îl întreabă pe client. Acesta aprobă din aplicație sau din Slack, așa că nu rămâneți la nesfârșit în buclă."
+                    "desc": "Înainte de orice acțiune sensibilă, coworkerul se oprește și îl întreabă pe client. Aprobă din aplicație sau din Slack, iar voi nu rămâneți în buclă la nesfârșit."
                 },
                 "running": {
                     "title": "Continuă să lucreze după ce plecați",
@@ -178,29 +178,29 @@
                 },
                 "improving": {
                     "title": "Coworkerul livrat devine tot mai bun",
-                    "desc": "Notează ce învață despre client, așa că munca livrată devine mai precisă de la sine, în loc să se învechească."
+                    "desc": "Notează ce învață despre client, așa că munca livrată se ascute singură în loc să se învechească."
                 }
             }
         },
         "benefits": {
             "badge": "Ce primiți",
             "title": "Creșteți mai repede ca expert Rerun.",
-            "subtitle": "O singură cerere, două moduri de a fi plătit pentru munca pe care o faceți deja.",
+            "subtitle": "O cerere, două moduri de a fi plătit pentru munca pe care o faceți deja.",
             "items": {
                 "listed": {
                     "title": "Apăreți în directorul de experți",
-                    "desc": "Un profil public pe care clienții îl găsesc, îl filtrează după competență și buget și vă contactează cu un clic. Fiecare cerere ajunge direct în inboxul dumneavoastră."
+                    "desc": "Un profil public pe care clienții îl răsfoiesc, îl filtrează după competență și buget și îl contactează cu un clic. Fiecare cerere ajunge direct în inboxul dumneavoastră."
                 },
                 "revenue": {
                     "title": "Câștigați 20% din fiecare client adus",
-                    "desc": "Când un client pe care l-ați adus se abonează, câștigați 20% din planul său Rerun, în fiecare lună, cât timp rămâne."
+                    "desc": "Când un client adus de dumneavoastră se abonează, primiți 20% din planul lui Rerun, în fiecare lună, cât timp rămâne."
                 }
             }
         },
         "perks": {
             "badge": "Avantajul de expert",
             "title": "Ce primește fiecare expert Rerun.",
-            "subtitle": "Un singur nivel, fără puncte de adunat. Iată ce se schimbă din ziua în care cererea vă este acceptată.",
+            "subtitle": "Un singur nivel, fără puncte de strâns. Iată ce se schimbă din ziua în care cererea vă este acceptată.",
             "regular": {
                 "title": "Cont obișnuit",
                 "subtitle": "Orice utilizator Rerun"
@@ -212,13 +212,13 @@
             "rows": {
                 "directory": {
                     "label": "Listare în director",
-                    "regular": "Nelistat, clienții nu vă pot găsi",
-                    "expert": "Un profil public, indexat și filtrabil de clienți"
+                    "regular": "Nelistat, clienții nu vă găsesc",
+                    "expert": "Profil public, indexat și filtrabil de clienți"
                 },
                 "matching": {
                     "label": "Potrivire cu clienți",
                     "regular": "Vă căutați singur clienții",
-                    "expert": "Cereri trimise către dumneavoastră după competență și buget"
+                    "expert": "Cereri direcționate către dumneavoastră după competență și buget"
                 },
                 "revenue": {
                     "label": "Partajarea veniturilor",
@@ -227,18 +227,18 @@
                 },
                 "community": {
                     "label": "Comunitate",
-                    "regular": "Documentația și inboxul comun de asistență",
+                    "regular": "Documentația și inboxul comun de suport",
                     "expert": "Un canal privat și o linie directă cu echipa"
                 },
                 "earlyAccess": {
                     "label": "Acces anticipat",
-                    "regular": "Funcționalitățile la lansarea publică",
-                    "expert": "Funcționalități și modele noi înainte de lansarea publică"
+                    "regular": "Funcții la lansarea publică",
+                    "expert": "Funcții și modele noi înainte de lansarea publică"
                 },
                 "coMarketing": {
                     "label": "Co-marketing",
                     "regular": "Niciunul",
-                    "expert": "Profiluri recomandate, studii de caz și sprijin la lansare"
+                    "expert": "Profiluri promovate, studii de caz și sprijin la lansare"
                 }
             }
         },
@@ -246,7 +246,7 @@
             "button": "Aplicați ca expert",
             "sent": {
                 "title": "Cerere primită",
-                "description": "Analizăm manual fiecare cerere. Dacă se potrivește, profilul dvs. apare în directorul de experți.",
+                "description": "Citim manual fiecare cerere. Dacă se potrivește, profilul dumneavoastră intră în directorul de experți.",
                 "close": "Închideți"
             },
             "title": "Aplicați la programul de experți",
@@ -277,9 +277,9 @@
                 "urlProtocol": "Trebuie să înceapă cu http:// sau https://"
             },
             "errors": {
-                "alreadyApplied": "Acest e-mail este deja înregistrat. Vă vom contacta.",
+                "alreadyApplied": "Acest e-mail e deja înregistrat. Vă contactăm noi.",
                 "invalid": "Verificați formularul și încercați din nou.",
-                "failed": "Ceva nu a funcționat. Încercați din nou."
+                "failed": "Ceva nu a mers. Încercați din nou."
             }
         }
     },
@@ -334,7 +334,7 @@
         },
         "hitl": {
             "agent": "Margo · Recuperare facturi",
-            "question": "Două facturi de la acme.com au o întârziere de 20 de zile. Cum să le urmăresc?",
+            "question": "Două facturi de la acme.com sunt restante de 20 de zile. Cum le urmăresc?",
             "options": {
                 "remind": "Trimit un memento ferm la billing@acme.com",
                 "call": "Sun mai întâi persoana lor de la plăți",

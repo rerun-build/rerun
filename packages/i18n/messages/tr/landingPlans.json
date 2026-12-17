@@ -2,15 +2,15 @@
     "hero": {
         "crumb": "Fiyatlandırma",
         "title": "Ayda {price}. Tüm coworker'lar dahil.",
-        "lede": "Sınırsız coworker ve kullanıcı, bulutta size özel bir makine ve her ay Rerun kredisi içeren tek bir plan. {trialDays} gün ücretsiz deneyin."
+        "lede": "Sınırsız coworker ve kullanıcı, bulutta size özel makine, her ay Rerun kredisi: tek plan. {trialDays} gün ücretsiz deneyin."
     },
-    "faqSub": "Faturayla ilgili herkesin sorduğu her şey. Sorunuz burada yoksa kurucular hemen aşağıda.",
+    "faqSub": "Faturayla ilgili herkesin sorduğu her şey. Sorunuz yoksa kurucular hemen aşağıda.",
     "plans": {
         "billingPeriod": "Faturalandırma dönemi",
         "monthly": "Aylık",
         "yearly": "Yıllık",
         "discount": "-{percent}",
-        "save": "{percent} tasarruf",
+        "save": "%{percent} kazanın",
         "recommended": "Önerilen",
         "included": "Dahil",
         "rowIncluded": "Dahil",
@@ -21,9 +21,9 @@
             "enterprise": "Kurumsal"
         },
         "lines": {
-            "trial": "İlk coworker'larınızı işe koyun ve neler yaptıklarını görün.",
-            "pro": "İşletmenizin ihtiyaç duyduğu tüm coworker'lar, her gün çalışır.",
-            "enterprise": "Kendine özgü gereksinimleri olan kuruluşlar için."
+            "trial": "İlk coworker'larınızı işe koyun, neler yaptığını görün.",
+            "pro": "İşinizin ihtiyaç duyduğu tüm coworker'lar, her gün iş başında.",
+            "enterprise": "Kendi gereksinimleri olan kuruluşlar için."
         },
         "rows": {
             "coworkers": {
@@ -43,8 +43,8 @@
             "cta": "Ücretsiz denemeyi başlatın"
         },
         "pro": {
-            "monthlyNote": "aylık, her ay faturalandırılır",
-            "yearlyNote": "aylık, yıllık {total} faturalandırılır",
+            "monthlyNote": "aylık, her ay faturalanır",
+            "yearlyNote": "aylık, yılda {total} faturalanır",
             "cta": "Başlayın"
         },
         "enterprise": {
@@ -60,68 +60,68 @@
     },
     "credits": {
         "title": "Rerun kredisi nedir?",
-        "lead": "Normalde ayrı bir araca ödeyeceğiniz veriler, Rerun'a yerleşik ve kullandıkça ödenir. Her birine ayrı abonelik yok: coworker'ınız işin gerektirdiğini arar ve yalnızca onun için öder.",
+        "lead": "Normalde ayrı bir araca ödeyeceğiniz veri, Rerun'da yerleşik ve kullandıkça ödenir. Her biri için abonelik yok: coworker'ınız işin gerektirdiğini arar, yalnızca onu öder.",
         "items": {
             "leads": {
-                "title": "Müşteri adayları",
-                "body": "İş e-postaları, telefon numaraları ve şirket verileriyle potansiyel müşteriler.",
+                "title": "Adaylar",
+                "body": "İş e-postaları, telefon numaraları ve şirket verileriyle aday kişiler.",
                 "insteadOf": "FullEnrich, Clay"
             },
             "seo": {
                 "title": "SEO",
-                "body": "Arama hacimleri, anahtar kelime fikirleri ve backlink'ler, Google sonuçları ve yerel işletmeler.",
+                "body": "Arama hacimleri, anahtar kelime fikirleri, backlink'ler, Google sonuçları ve yerel işletmeler.",
                 "insteadOf": "Semrush, Ahrefs"
             },
             "social": {
                 "title": "Sosyal medya",
-                "body": "LinkedIn, TikTok, Instagram, X, YouTube, Facebook ve Reddit'teki herkese açık profiller ve paylaşımlar.",
-                "insteadOf": "bir veri kazıma aracı"
+                "body": "LinkedIn, TikTok, Instagram, X, YouTube, Facebook ve Reddit'te herkese açık profiller ve paylaşımlar.",
+                "insteadOf": "bir kazıma aracı"
             }
         },
         "instead": "<name>{tools}</name> yerine",
         "sources": "Kaynaklar: {sources}",
-        "note": "Pro ayda {monthlyCredits} kredi içerir; {packCredits} kredi daha {packPrice}. Coworker'ınız maliyeti gösterir ve harcamadan önce sorar."
+        "note": "Pro ayda {monthlyCredits} kredi içerir, {packCredits} kredi daha {packPrice}. Coworker'ınız maliyeti gösterir, harcamadan önce sorar."
     },
     "faq": {
         "1": {
             "question": "Rerun'ı kullanmak için kredi öder miyim?",
-            "answer": "Hayır. Plan Rerun'ın kendisini kapsar: coworker'larınız, uygulamaları, belleği, skill'leri, rutinleri ve her çalıştırma. Krediler yalnızca Rerun modelleri ve ücretli veri içindir. Kendi Claude veya ChatGPT planınızla ya da API anahtarınızla çalışan bir coworker hiç kredi harcamaz."
+            "answer": "Hayır. Plan Rerun'ın kendisini kapsar: coworker'larınız, uygulamaları, belleği, skill'leri, rutinleri, her çalıştırma. Krediler yalnızca Rerun modelleri ve ücretli veri içindir. Kendi Claude ya da ChatGPT planınızla veya API anahtarınızla çalışan coworker hiç kredi harcamaz."
         },
         "2": {
             "question": "Kredim biterse ne olur?",
-            "answer": "Kendi yapay zekanızla çalışan coworker'lar çalışmaya devam eder. Rerun modellerindekiler ve ücretli veri, bir sonraki ayın {monthlyCredits} kredisini ya da süresi hiç dolmayan, {packPrice} fiyatlı {packCredits} kredilik bir paketi bekler."
+            "answer": "Kendi yapay zekanızla çalışan coworker'lar sürer. Rerun modellerindekiler ve ücretli veri, bir sonraki ayın {monthlyCredits} kredisini ya da süresi dolmayan {packPrice} fiyatlı {packCredits} kredilik paketi bekler."
         },
         "3": {
             "question": "Krediler sonraki aya devreder mi?",
-            "answer": "Pro'nun aylık kredileri her ay sıfırlanır; kalanlar devretmez. Paket kredilerinin süresi hiç dolmaz, deneme kredilerinin de: kalanları Pro başladığında devreder."
+            "answer": "Pro'nun aylık kredileri her ay sıfırlanır, kalan devretmez. Paket kredilerinin süresi dolmaz, deneme kredilerinin de: kalanı Pro başlayınca devreder."
         },
         "4": {
             "question": "Coworker başına mı, kullanıcı başına mı öderim?",
-            "answer": "Hayır. Pro'da sınırsız coworker ve sınırsız kullanıcı vardır. Yalnızca deneme sürümü aynı anda sınırlı sayıda coworker çalıştırır."
+            "answer": "Hayır. Pro'da coworker da kullanıcı da sınırsız. Yalnızca deneme, aynı anda sınırlı sayıda coworker çalıştırır."
         },
         "5": {
             "question": "Ücretsiz deneme var mı?",
-            "answer": "Evet, aynı anda çalışan {trialAgents} coworker ve {trialCredits} krediyle {trialDays} gün. Deneme bir kartla başlar ve bugün {free} tahsil edilir. {trialDays}. günden önce iptal ederseniz hiçbir şey ödemezsiniz."
+            "answer": "Evet: {trialDays} gün, aynı anda {trialAgents} coworker ve {trialCredits} kredi. Deneme kartla başlar, bugün {free} çekilir. {trialDays}. günden önce iptal ederseniz hiçbir şey ödemezsiniz."
         },
         "6": {
             "question": "Hangi uygulamalar ücretli?",
-            "answer": "Üç uygulama ücretlidir ve planınızla aynı faturada yer alır: hesap başına ayda {linkedinPrice} ile LinkedIn Pro, numara başına ayda {whatsappPrice} ile WhatsApp Pro ve Slack'e eklenen coworker başına ayda {slackPrice} ile Slack Pro. Kütüphanedeki diğer tüm uygulamalar dahildir."
+            "answer": "Üç uygulama ücretlidir, planınızla aynı faturada: hesap başına ayda {linkedinPrice} LinkedIn Pro, numara başına ayda {whatsappPrice} WhatsApp Pro ve Slack'e eklenen coworker başına ayda {slackPrice} Slack Pro. Kütüphanedeki diğer tüm uygulamalar dahildir."
         },
         "7": {
             "question": "Şablonlar dahil mi?",
             "answer": "Evet. Kütüphanedeki tüm şablonlar planınıza dahildir."
         },
         "8": {
-            "question": "Görev ya da çalıştırma başına ücret alıyor musunuz?",
-            "answer": "Hayır. Coworker'larınız aynı fiyata her gün her saat çalışabilir. Çalıştırmalar asla sayılmaz."
+            "question": "Görev ya da çalıştırma başına mı ücret?",
+            "answer": "Hayır. Coworker'larınız aynı fiyata her saat, her gün çalışabilir. Çalıştırmalar sayılmaz."
         },
         "9": {
-            "question": "İstediğim zaman iptal edebilir miyim?",
-            "answer": "Evet, Faturalandırma'dan. Coworker'larınız ödediğiniz dönemin sonuna kadar çalışmaya devam eder, ardından geri dönmeniz ihtimaline karşı çalışma alanı 90 gün saklanır."
+            "question": "İstediğimde iptal edebilir miyim?",
+            "answer": "Evet, Faturalandırma'dan. Coworker'larınız ödediğiniz dönemin sonuna kadar çalışır, ardından dönmeniz ihtimaline karşı çalışma alanı 90 gün saklanır."
         },
         "10": {
             "question": "Vergiler fiyata dahil mi?",
-            "answer": "Fiyatlar vergi hariç gösterilir. Ülkenize uygulanıyorsa KDV ya da satış vergisi ödeme sırasında eklenir. Faturalarınız için KDV numaranızı veya vergi kimlik numaranızı Faturalandırma'ya ekleyin."
+            "answer": "Fiyatlar vergi hariçtir. Ülkenize uygulanıyorsa KDV ya da satış vergisi ödemede eklenir. Faturalarınız için KDV ya da vergi numaranızı Faturalandırma'ya ekleyin."
         }
     }
 }

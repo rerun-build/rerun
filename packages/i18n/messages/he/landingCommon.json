@@ -162,7 +162,7 @@
         "starOnGithub": "כוכב ב-GitHub",
         "login": "להתחבר",
         "download": "להוריד",
-        "openWebApp": "לפתוח את אפליקציית הרשת",
+        "openWebApp": "לפתוח אפליקציית רשת",
         "browseAll": {
             "label": "לעיין בכל התבניות",
             "description": "כל הספרייה, כל הקטגוריות בעמוד אחד."
@@ -360,7 +360,7 @@
     "github": {
         "star": "כוכב",
         "ariaStar": "לתת כוכב ל-Rerun ב-GitHub",
-        "ariaCount": "Rerun ב-GitHub, {count, plural, one {כוכב אחד} two {שני כוכבים} other {# כוכבים}}"
+        "ariaCount": "Rerun ב-GitHub, {count} כוכבים"
     },
     "heroCta": "להתחיל עכשיו בחינם",
     "finalCta": {
@@ -426,7 +426,7 @@
             "acceptableUse": "שימוש מותר",
             "privacy": "מדיניות פרטיות",
             "cookies": "מדיניות עוגיות",
-            "dpa": "הסכם עיבוד נתונים",
+            "dpa": "DPA",
             "partnerTerms": "תנאי White Label"
         },
         "copyright": "© {year} Rerun מאת {legalName}. כל הזכויות שמורות.",
@@ -458,12 +458,12 @@
     "notFound": {
         "homeAria": "דף הבית של Rerun",
         "title": "העמוד הזה יצא מהתסריט.",
-        "body": "העמוד שחיפשת לא קיים או שהועבר. בוא נחזיר אותך למסלול.",
+        "body": "העמוד שחיפשת לא קיים או שזז. נחזיר אותך למסלול.",
         "back": "חזרה לדף הבית"
     },
     "crash": {
         "title": "משהו השתבש.",
-        "body": "בעמוד הזה אירעה שגיאה לא צפויה. טען אותו מחדש כדי להמשיך מאיפה שעצרת.",
+        "body": "אירעה שגיאה בעמוד. טען מחדש כדי להמשיך מאיפה שעצרת.",
         "reload": "לטעון מחדש",
         "back": "חזרה לדף הבית"
     },

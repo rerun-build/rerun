@@ -2,16 +2,16 @@
     "seo": {
         "title": "Preços",
         "headline": "Um plano. Tudo incluído.",
-        "description": "Um plano Rerun a partir de {price} por mês: agentes, usuários e execuções ilimitados, sua própria máquina privada e todos os apps. {trialDays} dias grátis.",
+        "description": "Um plano Rerun a partir de {price} por mês: agentes, usuários e execuções ilimitados, máquina privada só sua e todos os apps. {trialDays} dias grátis.",
         "breadcrumbHome": "Início"
     },
     "hero": {
         "eyebrow": "Preços",
-        "description": "Teste o Rerun grátis por {trialDays} dias. Depois escolha quantos Coworkers você precisa e convide toda a sua equipe."
+        "description": "Teste o Rerun grátis por {trialDays} dias. Depois escolha quantos Coworkers quer e convide a equipe toda."
     },
     "price": {
         "perMonth": "/mês",
-        "perMonthBilledYearly": "/mês, cobrado {total}/ano",
+        "perMonthBilledYearly": "/mês, {total}/ano",
         "once": "uma vez"
     },
     "billing": {
@@ -23,31 +23,31 @@
     "tiers": {
         "trial": {
             "name": "Teste grátis",
-            "description": "Coloque seus primeiros Coworkers para trabalhar e veja o que eles sabem fazer.",
-            "control": "Um cartão inicia o teste e nada é cobrado por {trialDays} dias. Cancele antes e você não paga nada.",
-            "cta": "Comece seu teste grátis de {trialDays} dias",
+            "description": "Ponha seus primeiros Coworkers para trabalhar e veja o que fazem.",
+            "control": "O cartão inicia o teste e nada é cobrado por {trialDays} dias. Cancele antes e não paga nada.",
+            "cta": "Teste grátis por {trialDays} dias",
             "featuresLabel": "O teste grátis inclui",
             "features": {
                 "agents": "<b>Até {agents} Coworkers</b> para delegar suas primeiras tarefas",
-                "seats": "<b>Usuários ilimitados</b> para testar com sua equipe",
+                "seats": "<b>Usuários ilimitados</b> para testar com a equipe",
                 "credits": "<b>{credits, plural, one {# crédito grátis} other {# créditos grátis}}</b> para experimentar",
                 "models": "Os mesmos <b>modelos inteligentes</b> do Pro",
-                "privacy": "Seus dados ficam em um <b>workspace privado e seguro</b>",
-                "apps": "<b>Mais de {connectors} apps e MCPs</b> onde seus Coworkers podem trabalhar",
-                "byom": "Conecte sua <b>própria assinatura de IA</b> ou chave de API"
+                "privacy": "Seus dados num <b>workspace privado e seguro</b>",
+                "apps": "<b>+ de {connectors} apps e MCPs</b> para seus Coworkers trabalharem",
+                "byom": "Conecte <b>sua assinatura de IA</b> ou chave de API"
             }
         },
         "pro": {
             "name": "Pro",
-            "description": "Para equipes que colocam Coworkers para trabalhar todos os dias.",
+            "description": "Para times que põem Coworkers para trabalhar todo dia.",
             "cta": "Começar",
             "featuresLabel": "Tudo do Teste grátis, mais",
             "features": {
-                "coworkers": "<b>Coworkers ilimitados</b> trabalhando para você, lado a lado",
-                "seats": "<b>Usuários ilimitados</b>, sem cobrança por usuário",
-                "team": "Gerencie seus Coworkers com <b>toda a sua equipe</b>",
+                "coworkers": "<b>Coworkers ilimitados</b> trabalhando por você, lado a lado",
+                "seats": "<b>Usuários ilimitados</b>, sem taxa por usuário",
+                "team": "Gerencie seus Coworkers com <b>a equipe toda</b>",
                 "credits": "<b>{credits, plural, one {# crédito por nossa conta} other {# créditos por nossa conta}}</b>, todo mês",
-                "autopilot": "Coloque seu negócio no <b>piloto automático</b>"
+                "autopilot": "Ponha seu negócio no <b>piloto automático</b>"
             },
             "creditsNote": "Recarregue quando quiser"
         }
@@ -55,7 +55,7 @@
     "socialApps": {
         "label": "Complementos",
         "caption": "Acesso total à sua conta, como você.",
-        "lede": "Tudo o que você faz à mão, seus Coworkers podem fazer.",
+        "lede": "Tudo o que você faz à mão, seus Coworkers fazem.",
         "details": "O que o {app} permite aos seus Coworkers",
         "add": "Adicionar {app}",
         "price": "<b>+{price}</b>/mês",
@@ -63,7 +63,7 @@
             "linkedin_slot": {
                 "search": "Buscar pessoas, ler perfis",
                 "invite": "Enviar e aceitar convites",
-                "message": "Enviar mensagens, ler todas as conversas",
+                "message": "Enviar mensagens, ler conversas",
                 "post": "Publicar, comentar e reagir"
             },
             "whatsapp_slot": {
@@ -75,71 +75,71 @@
     },
     "enterprise": {
         "name": "Enterprise",
-        "description": "Para grandes organizações com requisitos próprios",
+        "description": "Para grandes organizações com exigências próprias",
         "features": {
             "everything": "Tudo do Rerun",
             "infrastructure": "Infraestrutura sob medida",
-            "infrastructureDetail": "Dedicada ou auto-hospedada: seus Coworkers rodam onde sua organização precisa.",
+            "infrastructureDetail": "Dedicada ou auto-hospedada: seus Coworkers rodam onde a sua organização precisar.",
             "support": "Suporte dedicado",
             "sso": "SSO",
             "sla": "SLA"
         },
         "cta": "Falar com vendas",
-        "ctaNote": "Preço sob medida para sua organização"
+        "ctaNote": "Preço sob medida para a sua organização"
     },
     "plan": {
-        "tagline": "Tudo o que você precisa para colocar Coworkers para trabalhar",
+        "tagline": "Tudo para pôr Coworkers para trabalhar",
         "from": "A partir de",
         "flexible": "Adicione Coworkers ou créditos quando precisar.",
-        "cta": "Comece seu teste grátis",
-        "trialNote": "Teste grátis de {trialDays} dias · cartão obrigatório, {free} hoje",
+        "cta": "Comece o teste grátis",
+        "trialNote": "{trialDays} dias grátis · cartão obrigatório, {free} hoje",
         "included": "Incluído",
         "alsoIncluded": "Também incluído",
         "features": {
             "coworkers": {
                 "label": "Coworkers ilimitados",
-                "caption": "Quantos Coworkers você precisar, rodando lado a lado, cada um com sua função e suas ferramentas."
+                "caption": "Quantos Coworkers precisar, lado a lado, cada um com sua função e suas ferramentas."
             },
             "machine": {
                 "label": "Sua própria máquina",
-                "caption": "Um computador privado na nuvem onde vive cada Coworker do seu workspace, compartilhando arquivos e dados. Só seu."
+                "caption": "Um computador privado na nuvem onde moram todos os Coworkers do workspace, com seus arquivos e dados. Só seu."
             },
             "seats": {
                 "label": "Usuários ilimitados",
-                "caption": "Toda a sua equipe no mesmo workspace, sem cobrança por usuário."
+                "caption": "A equipe toda no mesmo workspace, sem taxa por usuário."
             },
             "byoAi": {
-                "label": "Use sua própria IA",
-                "caption": "Opcional: sua própria chave, assinatura ou modelo local."
+                "label": "Traga a sua IA",
+                "caption": "Opcional: sua chave, assinatura ou modelo local."
             },
             "apps": {
-                "label": "Mais de {connectors} apps",
-                "caption": "Todas as suas ferramentas prontas para conectar, além de qualquer MCP ou API."
+                "label": "+ de {connectors} apps",
+                "caption": "Suas ferramentas prontas para conectar, mais qualquer MCP ou API."
             },
             "delegate": {
                 "label": "Delegue qualquer tarefa",
-                "caption": "Passe adiante o trabalho repetitivo. Seus Coworkers cuidam disso 24 horas por dia."
+                "caption": "Passe o trabalho repetitivo adiante. Seus Coworkers cuidam dele 24 horas por dia."
             },
             "invite": {
                 "label": "Convide sua equipe",
-                "caption": "Compartilhe seu workspace e criem seus Coworkers juntos."
+                "caption": "Compartilhe o workspace e montem seus Coworkers juntos."
             }
         }
     },
     "addons": {
         "label": "Complementos",
-        "title": "Cresça uma peça de cada vez.",
-        "lede": "Não é outro nível. Pegue mais quando precisar.",
+        "title": "Cresça uma peça por vez.",
+        "lede": "Nada de outro plano. Leve mais quando precisar.",
         "items": {
             "machine_medium": {
                 "title": "Máquina média",
                 "unit": "{vcpus} vCPU, {memory} GB de memória, {disk} GB de disco",
-                "caption": "Para um workspace cujos Coworkers enchem o disco ou abrem muitos navegadores. Substitui a máquina pequena incluída."
+                "caption": "Para workspaces cujos Coworkers lotam o disco ou abrem muitos navegadores. Troca a máquina pequena incluída."
             },
             "machine_large": {
                 "title": "Máquina grande",
                 "unit": "{vcpus} vCPU, {memory} GB de memória, {disk} GB de disco",
-                "caption": "Para muitos Coworkers ao mesmo tempo, vídeo e trabalho com dados."
+                "caption": "Para muitos Coworkers juntos, vídeo e trabalho com dados."
             },
             "storage_pack": {
                 "title": "Armazenamento extra",
@@ -148,105 +148,105 @@
             },
             "credit_pack": {
                 "title": "Créditos Rerun",
-                "unit": "+{credits, plural, one {# crédito} other {# créditos}}, sem expiração",
-                "caption": "Mais créditos para os modelos que hospedamos, além do plano. Pagos uma vez."
+                "unit": "+{credits, plural, one {# crédito} other {# créditos}}, sem expirar",
+                "caption": "Mais créditos para os modelos que hospedamos, além do plano. Pago uma vez."
             }
         }
     },
     "comparison": {
         "badge": "Comparação",
-        "title": "Por que as pessoas mudam para o Rerun.",
+        "title": "Por que as pessoas trocam pelo Rerun.",
         "compareWith": "Compare o Rerun com",
-        "fullComparison": "Leia a comparação completa Rerun vs {competitor}",
+        "fullComparison": "Veja a comparação completa Rerun vs {competitor}",
         "allComparisons": "Todas as comparações",
         "alsoCompared": "Também comparado",
         "versus": "Rerun vs {competitor}"
     },
     "faq": {
-        "label": "Perguntas sobre preços",
-        "title": "Perguntas sobre a cobrança.",
+        "label": "FAQ de preços",
+        "title": "Dúvidas sobre a cobrança.",
         "items": {
             "basePlan": {
-                "question": "O que o plano básico inclui?",
-                "answer": "Coworkers ilimitados, sua própria máquina privada na nuvem, usuários ilimitados e {credits, plural, one {# crédito} other {# créditos}} todo mês, além de todos os apps, todos os templates e execuções ilimitadas. Nenhum recurso fica bloqueado atrás de um nível superior."
+                "question": "O que vem no plano base?",
+                "answer": "Coworkers ilimitados, sua própria máquina privada na nuvem, usuários ilimitados e {credits, plural, one {# crédito} other {# créditos}} por mês, mais todos os apps, todos os templates e execuções ilimitadas. Nenhum recurso preso em plano superior."
             },
             "trial": {
                 "question": "Tem teste grátis?",
-                "answer": "Sim, {trialDays} dias com {agents} coworkers e {trialCredits, plural, one {# crédito} other {# créditos}}. O cartão é obrigatório, {free} é cobrado hoje e o plano começa no dia {trialDays}. Você monta sua primeira equipe, vê ela trabalhar e decide depois. Cancele antes do fim do teste e nada é cobrado."
+                "answer": "Sim: {trialDays} dias com {agents} coworkers e {trialCredits, plural, one {# crédito} other {# créditos}}. Pede-se o cartão, hoje você paga {free}, e o plano começa no dia {trialDays}. Monte seu primeiro time, veja ele trabalhar e decida depois. Cancele antes do fim do teste e nada é cobrado."
             },
             "perTask": {
                 "question": "Vocês cobram por tarefa ou por execução?",
-                "answer": "Não. Seus Coworkers podem rodar todas as horas de todos os dias pelo mesmo preço fixo, não importa quantos você crie. As execuções nunca são contadas."
+                "answer": "Não. Seus Coworkers rodam a qualquer hora, todos os dias, pelo mesmo preço fixo, não importa quantos você crie. Execuções nunca são contadas."
             },
             "ownAi": {
-                "question": "Posso usar minha própria assinatura de IA ou chaves de API?",
-                "answer": "Sim. Conecte sua assinatura do Claude ou do ChatGPT, suas próprias chaves de API ou um modelo local, e os modelos não custam nada do nosso lado. Os créditos incluídos estão aí para quando você preferir não fazer isso."
+                "question": "Posso usar minha assinatura de IA ou minhas chaves de API?",
+                "answer": "Pode. Conecte sua assinatura do Claude ou do ChatGPT, suas chaves de API ou um modelo local, e os modelos não custam nada do nosso lado. Os créditos incluídos ficam para quando você preferir."
             },
             "whereRun": {
                 "question": "Onde meus Coworkers rodam de verdade?",
-                "answer": "No seu próprio computador privado na nuvem, um por workspace, onde seus Coworkers vivem e seus dados ficam. Dentro dele você os organiza em Boxes, por equipe, por cliente ou por projeto, quantos quiser."
+                "answer": "No seu próprio computador privado na nuvem, um por workspace, onde seus Coworkers vivem e seus dados ficam. Lá dentro você os organiza em Boxes, por time, cliente ou projeto, quantas quiser."
             },
             "addons": {
-                "question": "Como funcionam os complementos?",
-                "answer": "Não são outro plano. Uma máquina maior e o armazenamento extra são cobrados todo mês com o plano. Os créditos Rerun são pagos uma vez e nunca expiram: compre mais quando precisar."
+                "question": "Como funcionam os adicionais?",
+                "answer": "Não são outro plano. Uma máquina maior e mais armazenamento entram na cobrança mensal do plano. Os créditos Rerun são pagos uma vez e nunca expiram: compre mais quando precisar."
             },
             "removeAddon": {
-                "question": "O que acontece quando removo um complemento?",
-                "answer": "Você mantém o que pagou até o fim do período de cobrança, e o valor menor vale a partir da próxima fatura. Nada é cortado no meio do mês."
+                "question": "O que acontece se eu remover um adicional?",
+                "answer": "Você usa o que pagou até o fim do período, e o valor menor vale a partir da próxima fatura. Nada é cortado no meio do mês."
             },
             "cancel": {
-                "question": "Posso cancelar a qualquer momento?",
-                "answer": "Sim, com um clique nas suas configurações de cobrança, sem aviso prévio e sem precisar mandar e-mail para ninguém. Nossa política de reembolso explica o resto."
+                "question": "Posso cancelar quando quiser?",
+                "answer": "Pode, com um clique nas configurações de cobrança, sem aviso prévio e sem mandar e-mail a ninguém. O resto está na nossa política de reembolso."
             },
             "taxes": {
-                "question": "Os impostos estão incluídos no preço?",
-                "answer": "Os preços são mostrados sem impostos. O IVA ou imposto sobre vendas, quando se aplica ao seu país, é calculado e adicionado no checkout."
+                "question": "Os impostos estão incluídos?",
+                "answer": "Os preços não incluem impostos. IVA ou imposto sobre vendas, quando valer no seu país, é calculado e somado no checkout."
             },
             "enterprise": {
-                "question": "Vocês oferecem preço Enterprise?",
-                "answer": "Sim. Infraestrutura dedicada ou auto-hospedada, SSO, um SLA e suporte dedicado, com preço para a sua organização. Fale com a gente em help@rerun.build."
+                "question": "Vocês têm preço Enterprise?",
+                "answer": "Temos. Infraestrutura dedicada ou auto-hospedada, SSO, SLA e suporte dedicado, com preço sob medida. Fale com a gente: help@rerun.build."
             }
         }
     },
     "lifetime": {
         "seo": {
-            "title": "Oferta vitalícia do Rerun",
-            "description": "Pague {price} uma vez e fique com o Rerun para sempre: coworkers e colegas ilimitados na sua própria máquina privada, com a sua própria IA."
+            "title": "Rerun Vitalício",
+            "description": "Pague {price} uma vez e fique com o Rerun para sempre: coworkers e colegas ilimitados na sua máquina privada, com a sua própria IA."
         },
         "eyebrow": "Oferta vitalícia",
         "headline": "Rerun para sempre, pago uma vez",
-        "description": "Coworkers e colegas ilimitados na sua própria máquina privada. Um único pagamento, sem assinatura.",
+        "description": "Coworkers e colegas ilimitados na sua máquina privada. Um pagamento, zero assinatura.",
         "price": {
-            "once": "uma única vez",
-            "instead": "em vez de <s>{monthly} por mês</s>"
+            "once": "uma vez só",
+            "instead": "em vez de <s>{monthly}/mês</s>"
         },
-        "cta": "Garantir acesso vitalício",
+        "cta": "Quero o acesso vitalício",
         "tiers": {
             "label": "Preços",
-            "title": "Pago em {months, plural, one {# mês} other {# meses}}",
-            "lede": "O plano mensal custa {monthly} por mês. A oferta vitalícia custa {price}, uma única vez.",
+            "title": "Se paga em {months, plural, one {# mês} other {# meses}}",
+            "lede": "O plano mensal custa {monthly} por mês. O vitalício, {price}, uma vez.",
             "pro": {
                 "description": "Pague todo mês, enquanto usar o Rerun.",
-                "control": "São {yearly} por ano, e {threeYears} em 3 anos.",
+                "control": "São {yearly} por ano e {threeYears} em 3 anos.",
                 "featuresLabel": "O Pro inclui"
             },
             "lifetime": {
                 "name": "Vitalício",
                 "description": "Pague uma vez e fique com o Rerun para sempre.",
-                "control": "Pago em {months, plural, one {# mês} other {# meses}}. Nada a renovar.",
-                "featuresLabel": "A oferta vitalícia inclui",
+                "control": "Se paga em {months, plural, one {# mês} other {# meses}}. Nada a renovar.",
+                "featuresLabel": "O vitalício inclui",
                 "features": {
-                    "coworkers": "<b>Coworkers ilimitados</b> trabalhando para você, lado a lado",
-                    "seats": "<b>Assentos ilimitados</b>, sem taxa por usuário",
-                    "machine": "Sua própria <b>máquina privada</b>, rodando dia e noite",
-                    "ownAi": "Sua própria IA: <b>uma chave de API</b> ou <b>sua assinatura do ChatGPT</b>",
-                    "noCredits": "Crédito do Rerun <b>não incluído</b>"
+                    "coworkers": "<b>Coworkers ilimitados</b> trabalhando por você, lado a lado",
+                    "seats": "<b>Usuários ilimitados</b>, sem taxa por pessoa",
+                    "machine": "Sua <b>máquina privada</b>, ligada 24 horas",
+                    "ownAi": "Sua IA: <b>uma chave de API</b> ou <b>sua assinatura do ChatGPT</b>",
+                    "noCredits": "Crédito Rerun <b>não incluído</b>"
                 }
             }
         },
         "plan": {
             "label": "Incluído",
-            "title": "Sua IA, sua equipe, sua agenda"
+            "title": "Sua IA, seu time, sua agenda"
         },
         "steps": {
             "label": "Como funciona",
@@ -256,50 +256,50 @@
                 "body": "Finalize no Stripe em menos de um minuto."
             },
             "code": {
-                "title": "Receba seu código",
-                "body": "Ele aparece logo após o pagamento e chega no seu e-mail."
+                "title": "Pegue seu código",
+                "body": "Ele aparece após o pagamento e chega no seu e-mail."
             },
             "redeem": {
                 "title": "Resgate",
-                "body": "Entre, cole o código e seu workspace passa para o plano vitalício."
+                "body": "Entre, cole o código e seu workspace vira vitalício."
             }
         },
         "faq": {
             "label": "FAQ",
-            "title": "Perguntas",
+            "title": "Dúvidas",
             "subscribed": {
-                "question": "Já pago um plano mensal. Posso mudar?",
-                "answer": "Sim. Escreva para help@rerun.build antes de resgatar seu código, e passamos seu workspace para o plano vitalício."
+                "question": "Já pago o plano mensal. Posso trocar?",
+                "answer": "Pode. Escreva para help@rerun.build antes de resgatar o código e passamos seu workspace para o vitalício."
             },
             "workspaces": {
                 "question": "Um código libera vários workspaces?",
-                "answer": "Um código muda um único workspace. Compre um código para cada workspace."
+                "answer": "Um código libera um workspace. Compre um código por workspace."
             },
             "ownAi": {
                 "question": "Com qual IA meus coworkers trabalham?",
-                "answer": "Com a sua: uma chave de API do provedor que você escolher, ou sua assinatura do ChatGPT. O crédito do Rerun não faz parte da oferta."
+                "answer": "A sua: uma chave de API do provedor que você escolher ou sua assinatura do ChatGPT. O crédito Rerun não entra na oferta."
             },
             "notIncluded": {
                 "question": "O que não está incluído?",
-                "answer": "O crédito do Rerun, a IA que cobramos por uso. Seus coworkers rodam com sua própria chave de API ou sua assinatura do ChatGPT."
+                "answer": "O crédito Rerun, a IA que cobramos por uso. Seus coworkers rodam com sua chave de API ou sua assinatura do ChatGPT."
             },
             "updates": {
-                "question": "Eu recebo as novidades?",
-                "answer": "Sim. Um workspace vitalício roda o mesmo Rerun que todos os outros workspaces, atualizações incluídas."
+                "question": "Recebo as novidades?",
+                "answer": "Sim. Um workspace vitalício roda o mesmo Rerun dos demais, atualizações incluídas."
             }
         }
     },
     "offer": {
         "seo": {
             "title": "Oferta Rerun {partner}: {months} meses por {price}",
-            "description": "Quem é membro de {partner} leva os primeiros {months} meses de Rerun por {price}: coworkers de IA na sua própria máquina privada. Depois, {monthly} por mês."
+            "description": "Membros de {partner} levam os primeiros {months} meses de Rerun por {price}: coworkers de IA na sua máquina privada. Depois, {monthly} por mês."
         },
         "pair": "{partner} e Rerun",
         "headline": {
             "lead": "Contrate <keep><chip>Coworkers</chip> de IA</keep>",
             "tail": "{months} meses por {price}."
         },
-        "description": "Eles cuidam do seu negócio 24 horas por dia, na sua própria máquina privada.",
+        "description": "Eles tocam seu negócio 24 horas por dia, na sua máquina privada.",
         "price": {
             "terms": "por {months} meses",
             "instead": "em vez de <s>{regular}</s>"
@@ -314,29 +314,29 @@
             },
             "account": {
                 "title": "Crie sua conta",
-                "body": "Cadastre-se logo após o pagamento: o plano chega ao seu workspace."
+                "body": "Cadastre-se logo após o pagamento: o plano cai no seu workspace."
             },
             "work": {
-                "title": "Coloque seus coworkers para trabalhar",
-                "body": "Escolha coworkers da biblioteca ou crie os seus. Eles trabalham 24 horas por dia."
+                "title": "Ponha seus coworkers para trabalhar",
+                "body": "Escolha coworkers da biblioteca ou crie os seus. Eles trabalham 24 horas."
             }
         },
         "faq": {
             "after": {
                 "question": "O que acontece depois de {months} meses?",
-                "answer": "Seu plano renova por {monthly} por mês no cartão usado no pagamento. Cancele em Faturamento antes disso e você não será cobrado de novo."
+                "answer": "Seu plano renova por {monthly} por mês no cartão usado no pagamento. Cancele em Faturamento antes e não há nova cobrança."
             },
             "cancel": {
                 "question": "Posso cancelar?",
-                "answer": "Sim, a qualquer momento, em Faturamento no app. Seu plano continua ativo até o fim do período pago."
+                "answer": "Pode, quando quiser, em Faturamento no app. O plano segue ativo até o fim do período pago."
             },
             "included": {
                 "question": "O que está incluído?",
-                "answer": "O plano mensal completo: coworkers e colegas de equipe ilimitados na sua própria máquina privada, com o crédito Rerun do plano todo mês."
+                "answer": "O plano mensal completo: coworkers e colegas ilimitados na sua máquina privada, com o crédito Rerun do plano todo mês."
             },
             "subscribed": {
                 "question": "Já pago o Rerun. Posso usar a oferta?",
-                "answer": "A oferta inicia uma nova assinatura. Escreva para help@rerun.build e a gente resolve."
+                "answer": "A oferta abre uma nova assinatura. Escreva para help@rerun.build e a gente resolve."
             }
         }
     }

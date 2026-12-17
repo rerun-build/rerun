@@ -15,29 +15,29 @@
                 "1": "Unbegrenzte Coworker",
                 "2": "Unbegrenzte Plätze",
                 "3": "Eine private Maschine in der Cloud",
-                "4": "{monthlyCredits} Rerun-Credits pro Monat",
+                "4": "{monthlyCredits} Rerun-Credits im Monat",
                 "5": "{connectors}+ Apps",
                 "6": "Deine eigene KI ohne Aufpreis"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro und Slack Pro sind kostenpflichtige Apps, weitere Credits gibt es in Paketen zu {packCredits} für {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro und Slack Pro sind kostenpflichtige Apps. Weitere Credits gibt es in Paketen zu {packCredits} für {packPrice}.",
             "cta": "Tarife ansehen"
         },
         "faq": {
             "1": {
-                "question": "Stecken alle diese Funktionen in einem Tarif?",
-                "answer": "Ja. Pro hat jede Funktion dieser Seite, mit unbegrenzten Coworkern und Plätzen und {monthlyCredits} Rerun-Credits pro Monat. Nur LinkedIn Pro, WhatsApp Pro, Slack Pro und zusätzliche Credits werden separat berechnet."
+                "question": "Stecken alle Funktionen in einem Tarif?",
+                "answer": "Ja. Pro hat jede Funktion dieser Seite, mit unbegrenzten Coworkern und Plätzen und {monthlyCredits} Rerun-Credits im Monat. Nur LinkedIn Pro, WhatsApp Pro, Slack Pro und zusätzliche Credits kosten extra."
             },
             "2": {
                 "question": "Kann ich sie vor dem Bezahlen testen?",
-                "answer": "Ja. Die {trialDays}-tägige Testphase schaltet jede Funktion frei, mit {trialAgents} gleichzeitig laufenden Coworkern und ohne Limit bei den Plätzen."
+                "answer": "Ja. Die Testphase von {trialDays} Tagen schaltet jede Funktion frei, mit {trialAgents} gleichzeitig laufenden Coworkern und ohne Limit bei den Plätzen."
             },
             "3": {
                 "question": "Muss ich jede Funktion einrichten?",
-                "answer": "Nein. Der Chief of Staff baut deine Coworker mit Apps, Skills und Routinen aus dem, was du ihm sagst. Du verbindest deine Konten, wenn ein Coworker danach fragt."
+                "answer": "Nein. Der Chief of Staff baut deine Coworker samt Apps, Skills und Routinen aus dem, was du ihm sagst. Deine Konten verbindest du, wenn ein Coworker danach fragt."
             },
             "4": {
-                "question": "Kann ich Rerun auf meinen eigenen Servern betreiben?",
-                "answer": "Ja. Rerun ist Open Source unter AGPL-3.0 und läuft mit Docker auf deinem eigenen Server. Eine selbst gehostete Installation hat Coworker, Gedächtnis, Skills, Routinen und Apps, aber nicht, was nur ein gehosteter Dienst bietet: die enthaltenen Credits, LinkedIn Pro, WhatsApp Pro und kostenpflichtige Daten."
+                "question": "Kann ich Rerun auf eigenen Servern betreiben?",
+                "answer": "Ja. Rerun ist Open Source unter AGPL-3.0 und läuft mit Docker auf deinem Server. Selbst gehostet bekommst du Coworker, Gedächtnis, Skills, Routinen und Apps, nicht aber, was nur ein gehosteter Dienst bietet: enthaltene Credits, LinkedIn Pro, WhatsApp Pro und kostenpflichtige Daten."
             }
         }
     },
@@ -49,8 +49,8 @@
         "howItWorks": "So funktioniert es",
         "worksWith": {
             "title": "Funktioniert mit",
-            "leadWithApps": "Die Apps, in denen er arbeitet, und die Funktionen, mit denen er zusammenspielt.",
-            "lead": "Die Funktionen, mit denen er zusammenspielt."
+            "leadWithApps": "Apps, in denen er arbeitet, und Funktionen, die er nutzt.",
+            "lead": "Funktionen, mit denen er zusammenspielt."
         },
         "templates": {
             "lead": "Fertige Coworker aus der Bibliothek, in einer Minute installiert.",
@@ -61,10 +61,10 @@
         "coworkers": {
             "crumb": "Coworker",
             "title": "Stell einen KI-Coworker ein, keinen Workflow.",
-            "lede": "Gib ihm einen Job in einem Satz. Er bekommt eigenes Gedächtnis, eigene Skills, Apps und einen eigenen Computer, läuft nach eigenem Zeitplan und sagt dir, was er getan hat.",
+            "lede": "Gib ihm einen Job in einem Satz. Er bekommt Gedächtnis, Skills, Apps und einen eigenen Computer, läuft nach Zeitplan und sagt dir, was er getan hat.",
             "metaTitle": "KI-Coworker: KI-Agenten, die einen Job übernehmen",
             "metaDescription": "Ein Rerun-Coworker ist ein KI-Agent für einen Job, mit eigenem Gedächtnis, Skills, Apps und Cloud-Computer. Er läuft nach Zeitplan und berichtet.",
-            "caption": "Ein Coworker bei der Arbeit auf seinem eigenen Bildschirm, dann sagt er, was er gerade getan hat.",
+            "caption": "Ein Coworker bei der Arbeit auf seinem Bildschirm, dann sagt er, was er getan hat.",
             "plate": {
                 "name": "Vertriebler",
                 "job": "Findet jeden Morgen neue Leads"
@@ -80,14 +80,14 @@
                 },
                 "2": {
                     "title": "Er richtet sich selbst ein",
-                    "body": "Er schreibt seine Soul, seine Skills und seinen Zeitplan und zeigt dann für jede App, bei der du dich anmelden sollst, eine Karte.",
+                    "body": "Er schreibt Soul, Skills und Zeitplan und zeigt dir für jede App, die eine Anmeldung braucht, eine Karte.",
                     "ui": {
                         "2": "Anmelden"
                     }
                 },
                 "3": {
                     "title": "Er arbeitet und berichtet",
-                    "body": "Jede Ausführung hinterlässt einen Thread mit dem, was er getan hat. Er hält an und fragt, wenn er dich braucht, und merkt sich jede Korrektur.",
+                    "body": "Jede Ausführung hinterlässt einen Thread mit allem, was er getan hat. Braucht er dich, fragt er nach. Jede Korrektur merkt er sich.",
                     "ui": {
                         "1": "Threads",
                         "2": "Automatisierungen",
@@ -95,19 +95,19 @@
                     }
                 }
             },
-            "abilitiesTitle": "Was jeder Coworker mitbringt.",
+            "abilitiesTitle": "Das bringt jeder Coworker mit.",
             "abilities": {
                 "memory": {
                     "title": "Eigenes Gedächtnis",
-                    "line": "Er schreibt dauerhafte Fakten auf und ruft sie später ab. Korrigiere ihn einmal, und er merkt sich die Korrektur."
+                    "line": "Er schreibt dauerhafte Fakten auf und ruft sie später ab. Korrigiere ihn einmal, und er merkt es sich."
                 },
                 "skills": {
                     "title": "Eigene Skills",
-                    "line": "Schriftliche Abläufe, die er nur öffnet, wenn eine Aufgabe passt. So bleibt sein Prompt kurz, auch wenn er mehr lernt."
+                    "line": "Schriftliche Abläufe, die er nur öffnet, wenn eine Aufgabe passt. Sein Prompt bleibt kurz, auch wenn er mehr lernt."
                 },
                 "computer": {
                     "title": "Eigener Computer",
-                    "line": "Ein Bildschirm in der Cloud mit Browser, Dateien und Terminal. Sieh ihm live zu oder übernimm die Steuerung."
+                    "line": "Ein Bildschirm in der Cloud mit Browser, Dateien und Terminal. Sieh live zu oder übernimm die Steuerung."
                 },
                 "routines": {
                     "title": "Eigene Routinen",
@@ -118,23 +118,23 @@
             "faq": {
                 "1": {
                     "question": "Was ist ein KI-Coworker?",
-                    "answer": "Ein Agent, den du für einen Job einstellst, statt einen Workflow zu zeichnen. Er hat einen Namen, eine Soul, die sagt, wofür er zuständig ist, eigenes Gedächtnis, eigene Skills, Dateien und Datenbank, die Apps, die er braucht, und seine Routinen. Er erledigt den Job Ausführung für Ausführung und protokolliert jeden Schritt."
+                    "answer": "Ein Agent, den du für einen Job einstellst, statt einen Workflow zu zeichnen. Er hat einen Namen, eine Soul, die sagt, wofür er zuständig ist, eigenes Gedächtnis, Skills, Dateien und Datenbank, die Apps, die er braucht, und Routinen. Er erledigt den Job Ausführung für Ausführung und protokolliert jeden Schritt."
                 },
                 "2": {
                     "question": "Muss ich Prompts oder Code schreiben?",
-                    "answer": "Nein. Beschreib den Job in einfachen Worten, und der Coworker schreibt seine Soul, seine Skills und seinen Zeitplan selbst. Alles, was er eingerichtet hat, bleibt auf seiner Karte les- und bearbeitbar: Einstellungen, Skills, Routinen und Apps."
+                    "answer": "Nein. Beschreib den Job in einfachen Worten, Soul, Skills und Zeitplan schreibt der Coworker selbst. Alles bleibt auf seiner Karte les- und bearbeitbar: Einstellungen, Skills, Routinen und Apps."
                 },
                 "3": {
                     "question": "Wie viele Coworker kann ich haben?",
-                    "answer": "So viele, wie du brauchst: Pro hat kein Limit. In der {trialDays}-tägigen Testphase laufen {trialAgents} gleichzeitig, die anderen werden gebaut und warten ausgeschaltet, bis Pro startet."
+                    "answer": "So viele, wie du brauchst: Pro hat kein Limit. In der Testphase von {trialDays} Tagen laufen {trialAgents} gleichzeitig, die anderen werden gebaut und warten ausgeschaltet, bis Pro startet."
                 },
                 "4": {
                     "question": "Kann ich einen Coworker nach der Einrichtung ändern?",
-                    "answer": "Ja. Bearbeite seine Soul in den Einstellungen, schalte eine Fähigkeit ab, die er nicht nutzen soll, wechsle sein Modell pro Unterhaltung oder lass ihn seine eigenen Anweisungen umschreiben. Änderungen gelten ab seiner nächsten Ausführung."
+                    "answer": "Ja. Bearbeite seine Soul in den Einstellungen, schalte Fähigkeiten ab, die er nicht nutzen soll, wechsle sein Modell pro Unterhaltung oder lass ihn seine Anweisungen selbst umschreiben. Änderungen gelten ab der nächsten Ausführung."
                 },
                 "5": {
-                    "question": "Kann ich einen Coworker kopieren, der gut funktioniert?",
-                    "answer": "Ja. Duplizieren kopiert ihn in denselben Workspace, mit Skills, Erinnerungen, Dateien, Apps und Routinen. Teilen erzeugt einen Link für jemanden außerhalb des Workspace: Schlüssel, verbundene Konten und Chatverlauf werden nie mitgegeben."
+                    "question": "Kann ich einen guten Coworker kopieren?",
+                    "answer": "Ja. Duplizieren kopiert ihn in denselben Workspace, mit Skills, Erinnerungen, Dateien, Apps und Routinen. Teilen erzeugt einen Link für Leute außerhalb des Workspace: Schlüssel, verbundene Konten und Chatverlauf bleiben immer zurück."
                 }
             },
             "docsLabel": "Lies, was ein Coworker ist"
@@ -145,15 +145,15 @@
             "lede": "Sag, was du brauchst, und er briefet den richtigen Coworker oder baut einen. Er meldet sich von selbst, beantwortet deinen Posteingang, sobald du ihm sagst wie, und trägt den Namen, den du ihm gibst.",
             "metaTitle": "Chief of Staff: Der Manager deines KI-Teams",
             "metaDescription": "Der Rerun Chief of Staff baut dein KI-Team, briefet den richtigen Coworker, meldet sich täglich und beantwortet Fragen in deinem Namen.",
-            "caption": "Halte die Leertaste und sag, was du brauchst: Der Chief of Staff briefet den Coworker, der es übernimmt.",
+            "caption": "Leertaste halten, sagen, was du brauchst: Der Chief of Staff briefet den Coworker, der es übernimmt.",
             "plate": {
                 "name": "Texter",
                 "job": "Entwirft die Posts für Montag"
             },
             "steps": {
                 "1": {
-                    "title": "Erzähl ihm von deinem Unternehmen",
-                    "body": "Beim Onboarding liest er deine Website, füllt das Brain und schlägt ein Starterteam für deine Art von Unternehmen vor.",
+                    "title": "Erzähl ihm von deinem Business",
+                    "body": "Beim Onboarding liest er deine Website, füllt das Brain und schlägt ein Starterteam für dein Business vor.",
                     "ui": {
                         "1": "acme.com",
                         "2": "Weiter"
@@ -161,7 +161,7 @@
                 },
                 "2": {
                     "title": "Frag in einfachen Worten",
-                    "body": "Klick seinen Orb, drück ⌘K oder halte die Leertaste. Er baut einen Coworker, schickt einem passenden eine Aufgabe und verfolgt die Ausführung.",
+                    "body": "Klick auf seinen Orb, drück ⌘K oder halte die Leertaste. Er baut einen Coworker, schickt dem richtigen eine Aufgabe und verfolgt die Ausführung.",
                     "ui": {
                         "3": "Was lief letzte Nacht?"
                     }
@@ -176,46 +176,46 @@
                     }
                 }
             },
-            "abilitiesTitle": "Was er für dich tut.",
+            "abilitiesTitle": "Das tut er für dich.",
             "abilities": {
                 "team": {
                     "title": "Er baut dein Team",
-                    "line": "Er schreibt Soul, Skills und Zeitplan jedes Coworkers, platziert ihn in einer Box und installiert Vorlagen aus der Bibliothek."
+                    "line": "Er schreibt Soul, Skills und Zeitplan jedes Coworkers, setzt ihn in eine Box und installiert Vorlagen aus der Bibliothek."
                 },
                 "voice": {
-                    "title": "Leertaste halten und sprechen",
+                    "title": "Leertaste halten, sprechen",
                     "line": "Halte auf dem Board die Leertaste, sag, was du brauchst, und lass los. In der Desktop-App erreicht ihn Quick ask aus jeder App."
                 },
                 "inbox": {
                     "title": "Er beantwortet deinen Posteingang",
-                    "line": "Sag ihm, was er antworten soll, und er beantwortet die Fragen, Freigaben und Skill-Vorschläge deiner Coworker in deinem Namen."
+                    "line": "Sag ihm, was er antworten soll, und er beantwortet Fragen, Freigaben und Skill-Vorschläge deiner Coworker in deinem Namen."
                 },
                 "check-ins": {
                     "title": "Tägliche Check-ins",
-                    "line": "Er liest die Ausführungen, das Brain und die gemeinsamen Daten, ändert nichts und schreibt nur, wenn es sich lohnt."
+                    "line": "Er liest Ausführungen, Brain und gemeinsame Daten, ändert nichts und schreibt nur, wenn es sich lohnt."
                 }
             },
             "templatesTitle": "Gib ihm ein Team zum Leiten.",
             "faq": {
                 "1": {
                     "question": "Was ist der Chief of Staff?",
-                    "answer": "Der Assistent, den jeder Workspace mitbringt. Er kennt jeden Coworker, was jeder tut und woran er arbeitet. Er baut neue, briefet sie, erklärt eine gescheiterte Ausführung, pflegt das Brain mit dir und beantwortet Fragen zu Rerun aus der Doku."
+                    "answer": "Der Assistent, den jeder Workspace mitbringt. Er kennt jeden Coworker, seine Aufgabe und woran er arbeitet. Er baut neue, briefet sie, erklärt eine gescheiterte Ausführung, pflegt das Brain mit dir und beantwortet Fragen zu Rerun aus der Doku."
                 },
                 "2": {
-                    "question": "Ist das dasselbe wie der Coworker-Manager?",
+                    "question": "Ist das der Coworker-Manager?",
                     "answer": "Ja. Der Coworker-Manager heißt jetzt Chief of Staff und kann mehr: Er baut dein erstes Team, meldet sich von selbst und beantwortet deinen Posteingang. Gleiche Seite, gleicher Platz in einer Ecke des Boards."
                 },
                 "3": {
                     "question": "Kann ich ihm einen Namen geben?",
-                    "answer": "Ja. Er bietet früh in einer Unterhaltung an, einen anzunehmen, und ein Admin kann ihn auf seiner Karte ändern. Der Name gehört zum Workspace: Jedes Mitglied sieht ihn in der Liste, im Chat und in den Shortcuts. Leere das Feld, um zu Chief of Staff zurückzukehren."
+                    "answer": "Ja. Er schlägt früh in einer Unterhaltung einen vor, und ein Admin kann ihn auf seiner Karte ändern. Der Name gehört dem Workspace: Alle Mitglieder sehen ihn in Liste, Chat und Shortcuts. Leere das Feld, um zu Chief of Staff zurückzukehren."
                 },
                 "4": {
                     "question": "Was passiert bei einem Check-in?",
-                    "answer": "Einmal am Tag, in deinen Arbeitszeiten, liest er deine Coworker, ihre Ausführungen, das Brain und die gemeinsamen Daten. Er ändert nichts. Braucht dich etwas, öffnet er einen Thread mit dem, was er gesehen hat, und einem Vorschlag, und schickt ihn auf dein Handy."
+                    "answer": "Einmal am Tag, in deinen Arbeitszeiten, liest er Coworker, Ausführungen, Brain und gemeinsame Daten. Er ändert nichts. Braucht dich etwas, öffnet er einen Thread mit dem, was er gesehen hat, und einem Vorschlag, und schickt ihn aufs Handy."
                 },
                 "5": {
                     "question": "Gibt er ohne mich etwas frei?",
-                    "answer": "Nur, was du ihm zu beantworten aufgetragen hast. Vor einer Freigabe von Ausgaben holt er in seinem Chat dein Ja ein, und er tippt nie einen Schlüssel, meldet sich nie in einer App an und übernimmt nie in deinem Namen einen Browser: Das bleibt bei dir."
+                    "answer": "Nur, was du ihm zu beantworten aufgetragen hast. Für Ausgaben holt er in seinem Chat dein Ja ein. Er tippt nie einen Schlüssel, meldet sich nie in einer App an und übernimmt nie in deinem Namen einen Browser: Das bleibt bei dir."
                 }
             },
             "docsLabel": "Doku zum Chief of Staff lesen"
@@ -223,10 +223,10 @@
         "coworkers-work-together": {
             "crumb": "Zusammenarbeit",
             "title": "Deine Coworker geben sich Arbeit weiter.",
-            "lede": "Einer findet die Leads, der nächste schreibt sie an, ein dritter legt sie in deinem CRM ab. Sie rufen sich per Handle auf und arbeiten mit denselben Tabellen, Dateien und demselben Brain.",
+            "lede": "Einer findet die Leads, der nächste schreibt sie an, ein dritter legt sie im CRM ab. Sie rufen sich per Handle und arbeiten mit denselben Tabellen, Dateien und demselben Brain.",
             "metaTitle": "KI-Coworker, die sich Arbeit weitergeben",
-            "metaDescription": "Rerun-Coworker rufen sich per @Handle auf, geben Funde weiter und teilen eine Datenbank, einen Ordner und ein Brain. Du liest die Kette an einem Ort.",
-            "caption": "Drei Coworker reichen denselben Job weiter, auf einem Board.",
+            "metaDescription": "Rerun-Coworker rufen sich per @Handle, geben Funde weiter und teilen eine Datenbank, einen Ordner und ein Brain. Die Kette liest du an einem Ort.",
+            "caption": "Drei Coworker reichen einen Job weiter, auf einem Board.",
             "plate": {
                 "name": "Lead-Scout",
                 "job": "Findet Leads für den Vertriebler"
@@ -234,22 +234,22 @@
             "steps": {
                 "1": {
                     "title": "Gib jedem seine Rolle",
-                    "body": "Stell pro Schritt einen Coworker ein oder installiere eine Team-Vorlage. Jede Soul sagt, wofür er zuständig ist und an wen er Arbeit weitergibt.",
+                    "body": "Stell pro Schritt einen Coworker ein oder installiere eine Team-Vorlage. Jede Soul sagt, wofür er zuständig ist und an wen er übergibt.",
                     "ui": {
                         "1": "Vorlagen",
                         "2": "Kostenlos nutzen"
                     }
                 },
                 "2": {
-                    "title": "Sie rufen sich gegenseitig auf",
-                    "body": "Ein Coworker schreibt dem nächsten per @Handle, was er gefunden hat. Der Angerufene erfährt, wer ihn ruft.",
+                    "title": "Sie rufen sich gegenseitig",
+                    "body": "Ein Coworker schreibt dem nächsten per @Handle, was er gefunden hat. Der Gerufene erfährt, wer ruft.",
                     "ui": {
                         "2": "@sales_rep"
                     }
                 },
                 "3": {
                     "title": "Die Kette lesen",
-                    "body": "Jede Übergabe öffnet einen Thread beim Coworker, der sie erhält, gelistet unter Alle, mit der Anfrage und der Antwort.",
+                    "body": "Jede Übergabe öffnet beim Empfänger einen Thread unter Alle, mit Anfrage und Antwort.",
                     "ui": {
                         "1": "Threads",
                         "2": "Alle"
@@ -260,53 +260,53 @@
             "abilities": {
                 "handles": {
                     "title": "Aufruf per @Handle",
-                    "line": "Tippe @, um einen Coworker zu erwähnen. Benennst du einen um, ziehen alle @Handles in den Souls, Skills und Routinen der anderen mit."
+                    "line": "Tippe @, um einen Coworker zu erwähnen. Benennst du einen um, ziehen alle @Handles in Souls, Skills und Routinen der anderen mit."
                 },
                 "shared-db": {
                     "title": "Eine gemeinsame Datenbank",
-                    "line": "Jeder Coworker des Workspace liest und schreibt dieselben Tabellen und denselben Ordner, in welcher Box er auch sitzt."
+                    "line": "Jeder Coworker des Workspace liest und schreibt dieselben Tabellen und denselben Ordner, egal in welcher Box."
                 },
                 "brain": {
                     "title": "Ein Brain",
-                    "line": "Sie lesen dieselben Seiten über dein Unternehmen, also muss nichts zweimal erklärt werden."
+                    "line": "Sie lesen dieselben Seiten über dein Unternehmen. Nichts muss zweimal erklärt werden."
                 },
                 "team": {
                     "title": "Sie sehen einander",
-                    "line": "Ein Coworker kann Status, Routinen und letzte Ausführungen der anderen lesen, ohne etwas daran zu ändern."
+                    "line": "Ein Coworker liest Status, Routinen und letzte Ausführungen der anderen, ohne etwas zu ändern."
                 }
             },
-            "templatesTitle": "Teams, in denen sich mehrere Coworker einen Job teilen.",
+            "templatesTitle": "Teams, in denen mehrere Coworker einen Job teilen.",
             "faq": {
                 "1": {
-                    "question": "Wie gibt ein Coworker Arbeit an einen anderen weiter?",
-                    "answer": "Er schreibt dem anderen per @Handle, so wie du es tun würdest, und gibt weiter, was er gefunden hat. Der andere arbeitet in einem eigenen Thread und antwortet. Ein Coworker, der durch das Ende eines Jobs geweckt wird, macht von dort aus weiter."
+                    "question": "Wie gibt ein Coworker Arbeit weiter?",
+                    "answer": "Er schreibt dem anderen per @Handle, so wie du, und gibt weiter, was er gefunden hat. Der andere arbeitet in einem eigenen Thread und antwortet. Ein Coworker, den das Ende eines Jobs weckt, macht dort weiter."
                 },
                 "2": {
                     "question": "Muss ich die Kette selbst verdrahten?",
                     "answer": "Nein. Schreib in jede Soul, wofür sie zuständig ist und wer als Nächstes kommt, oder bitte den Chief of Staff, das Team einzurichten. Er weiß, wer was erledigt, und briefet den Richtigen."
                 },
                 "3": {
-                    "question": "Wo bewahren sie auf, was sie teilen?",
-                    "answer": "In der gemeinsamen Datenbank und im gemeinsamen Ordner, beide im Brain, für jeden Coworker des Workspace. Jeder hat außerdem eine eigene Datenbank und einen eigenen Ordner, damit seine Arbeit von der der anderen getrennt bleibt."
+                    "question": "Wo liegt, was sie teilen?",
+                    "answer": "In der gemeinsamen Datenbank und im gemeinsamen Ordner, beide im Brain, für jeden Coworker des Workspace. Jeder hat zusätzlich eine eigene Datenbank und einen eigenen Ordner, damit seine Arbeit getrennt bleibt."
                 },
                 "4": {
-                    "question": "Kann ein Coworker eine große Aufgabe aufteilen?",
-                    "answer": "Ja. Mit eingeschaltetem Delegieren gibt er in sich geschlossene Teilaufgaben an Wegwerf-Sub-Coworker weiter, die in seinem Ordner an seinen Dateien arbeiten, und sammelt ein, was sie zurückbringen."
+                    "question": "Kann ein Coworker große Aufgaben aufteilen?",
+                    "answer": "Ja. Mit Delegieren gibt er abgeschlossene Teilaufgaben an Wegwerf-Sub-Coworker weiter, die in seinem Ordner an seinen Dateien arbeiten. Was sie bringen, sammelt er ein."
                 },
                 "5": {
-                    "question": "Ist das ein Builder für Multi-Agent-Workflows?",
-                    "answer": "Es löst dasselbe Problem ohne Canvas. Es gibt keine Knoten zu pflegen: Du stellst Coworker für Jobs ein, und die Arbeit wandert zwischen ihnen wie in einem Team."
+                    "question": "Ist das ein Multi-Agent-Workflow-Builder?",
+                    "answer": "Es löst dasselbe Problem ohne Canvas. Keine Knoten zu pflegen: Du stellst Coworker für Jobs ein, und die Arbeit wandert zwischen ihnen wie in einem Team."
                 }
             },
-            "docsLabel": "Lies, wie Coworker Daten teilen"
+            "docsLabel": "Wie Coworker Daten teilen"
         },
         "second-brain": {
             "crumb": "Second Brain",
-            "title": "Ein Second Brain für dein Unternehmen.",
-            "lede": "Was du verkaufst, an wen, zu welchem Preis und in welchem Ton, einmal aufgeschrieben in Seiten, die jeder Coworker vor der Arbeit liest. Aus deiner Website befüllt, mit dir aktuell gehalten.",
-            "metaTitle": "Ein Second Brain, das deine KI-Coworker lesen",
+            "title": "Ein Second Brain für dein Business.",
+            "lede": "Was du verkaufst, an wen, zu welchem Preis und in welchem Ton: einmal aufgeschrieben, von jedem Coworker vor der Arbeit gelesen. Aus deiner Website befüllt, mit dir aktuell gehalten.",
+            "metaTitle": "Ein Second Brain für deine KI-Coworker",
             "metaDescription": "Das Rerun Brain hält Angebot, Markt und Ton in Seiten, die jeder Coworker liest. Dateien importieren, Vorschläge prüfen, Versionen wiederherstellen.",
-            "caption": "Das Brain auf der Unternehmensseite, mit dem wartenden Vorschlag eines Coworkers.",
+            "caption": "Das Brain auf der Unternehmensseite, mit einem Vorschlag, der auf Prüfung wartet.",
             "plate": {
                 "name": "Texter",
                 "job": "Schreibt in deinem Ton"
@@ -314,7 +314,7 @@
             "steps": {
                 "1": {
                     "title": "Aus deiner Website befüllen",
-                    "body": "Gib deine Website ein und klick auf Von meiner Website füllen. Seiten zu Unternehmen, Angebot, Markt und Ton erscheinen in Minuten, mit Quellen.",
+                    "body": "Gib deine Website ein, klick auf Von meiner Website füllen. Seiten zu Unternehmen, Angebot, Markt und Ton entstehen in Minuten, mit Quellen.",
                     "ui": {
                         "1": "Brain",
                         "2": "acme.com",
@@ -323,7 +323,7 @@
                 },
                 "2": {
                     "title": "Importier, was du hast",
-                    "body": "Zieh Dateien, ein .zip oder einen ganzen Ordner hinein. Ein .zip wird mit seinen Ordnern entpackt und unter der gewählten Box und den Tags abgelegt.",
+                    "body": "Zieh Dateien, ein .zip oder einen ganzen Ordner hinein. Ein .zip wird samt Ordnern entpackt und unter der gewählten Box und den Tags abgelegt.",
                     "ui": {
                         "1": "Importieren",
                         "2": "Ordner wählen",
@@ -332,7 +332,7 @@
                 },
                 "3": {
                     "title": "Prüf, was sie vorschlagen",
-                    "body": "Findet ein Coworker einen neuen Fakt, schlägt er ihn vor. Klick auf Prüfen, sieh dir Vorher und Nachher an, dann Annehmen oder Verwerfen.",
+                    "body": "Findet ein Coworker einen neuen Fakt, schlägt er ihn vor. Klick auf Prüfen, sieh Vorher und Nachher an, dann Annehmen oder Verwerfen.",
                     "ui": {
                         "1": "Prüfen",
                         "2": "Annehmen",
@@ -343,54 +343,54 @@
             "abilitiesTitle": "Einmal geschrieben, von jedem Coworker gelesen.",
             "abilities": {
                 "pages": {
-                    "title": "Seiten, die du direkt bearbeitest",
-                    "line": "Tippe / für Blöcke und [[ für einen Link auf eine andere Seite. Es speichert beim Tippen, und jedes Mitglied kann bearbeiten."
+                    "title": "Seiten direkt bearbeiten",
+                    "line": "Tippe / für Blöcke und [[ für einen Link auf eine andere Seite. Es speichert beim Tippen, jedes Mitglied kann bearbeiten."
                 },
                 "import": {
                     "title": ".zip-Dateien und Ordner",
-                    "line": "Ein Import behält die Struktur eines Ordners oder .zip und lässt die Dateien weg, die ein Mac hinzufügt."
+                    "line": "Ein Import behält die Struktur eines Ordners oder .zip und lässt Dateien weg, die ein Mac dazugibt."
                 },
                 "history": {
-                    "title": "Jede Version bleibt erhalten",
+                    "title": "Jede Version bleibt",
                     "line": "Der Versionsverlauf zeigt, wer was geändert hat: ein Mensch, ein Coworker oder der Website-Import. Stell jede Version wieder her."
                 },
                 "boxes": {
                     "title": "Nach Box abgelegt",
-                    "line": "Die Seiten eines Teams kommen für dessen Coworker zuerst. Das Ablegen verbirgt nichts: Alle können weiterhin alles lesen."
+                    "line": "Die Seiten eines Teams kommen für dessen Coworker zuerst. Ablegen verbirgt nichts: Alle können weiter alles lesen."
                 }
             },
             "templatesTitle": "Coworker, die wie du klingen müssen.",
             "faq": {
                 "1": {
                     "question": "Was kommt ins Brain?",
-                    "answer": "Was du einem neuen Mitarbeiter erzählen würdest: was du verkaufst und zu welchem Preis, wer kauft, dein Team, dein Ton, deine Tools und deine Prioritäten, dazu Seiten zu Kunden, Wettbewerbern, Produkten und Entscheidungen. Es enthält auch den gemeinsamen Ordner und die gemeinsame Datenbank."
+                    "answer": "Was du einer neuen Kollegin erzählen würdest: was du zu welchem Preis verkaufst, wer kauft, dein Team, dein Ton, deine Tools, deine Prioritäten, dazu Seiten zu Kunden, Wettbewerbern, Produkten und Entscheidungen. Auch der gemeinsame Ordner und die gemeinsame Datenbank liegen hier."
                 },
                 "2": {
-                    "question": "Kann ich meine vorhandenen Dokumente importieren?",
-                    "answer": "Ja. Zieh Dateien, ein .zip-Archiv oder einen Ordner in den Bereich Dateien oder in eine Box. Ein .zip wird in einen nach ihm benannten Ordner entpackt, seine Ordner bleiben erhalten. Du siehst die Liste und kannst eine Datei entfernen, bevor du auf Importieren klickst."
+                    "question": "Kann ich vorhandene Dokumente importieren?",
+                    "answer": "Ja. Zieh Dateien, ein .zip-Archiv oder einen Ordner in den Bereich Dateien oder in eine Box. Ein .zip wird in einen gleichnamigen Ordner entpackt, seine Ordner bleiben erhalten. Vor dem Klick auf Importieren siehst du die Liste und kannst Dateien entfernen."
                 },
                 "3": {
-                    "question": "Kann ein Coworker eine Seite von allein ändern?",
-                    "answer": "Nein. Ein Fakt, den er selbst findet, wird zu einem Vorschlag, den du annimmst oder verwirfst, und eine verworfene Änderung wird nie wieder vorgeschlagen. Ein Fakt, den du ihm im Chat sagst, wird sofort geschrieben, mit Rückgängig."
+                    "question": "Ändert ein Coworker Seiten von allein?",
+                    "answer": "Nein. Was er selbst findet, wird ein Vorschlag, den du annimmst oder verwirfst, und eine verworfene Änderung kommt nie wieder. Was du ihm im Chat sagst, wird sofort geschrieben, mit Rückgängig."
                 },
                 "4": {
                     "question": "Was, wenn eine Seite überschrieben wird?",
-                    "answer": "Jede Änderung bleibt erhalten. Öffne den Versionsverlauf im Menü Mehr der Seite, wähle eine Version und klick auf Diese Version wiederherstellen. Die aktuelle Version bleibt im Verlauf."
+                    "answer": "Jede Änderung bleibt erhalten. Öffne den Versionsverlauf im Menü Mehr der Seite, wähle eine Version und klick auf Diese Version wiederherstellen. Die aktuelle bleibt im Verlauf."
                 },
                 "5": {
-                    "question": "Wie unterscheidet sich das Brain vom Gedächtnis eines Coworkers?",
-                    "answer": "Das Brain ist, was der ganze Workspace über das Unternehmen weiß. Das Gedächtnis eines Coworkers enthält Fakten zu seiner eigenen Arbeit und verblasst, wenn es niemand nutzt. Was ein Mensch im Brain geschrieben oder bestätigt hat, geht dem Gedächtnis vor."
+                    "question": "Brain oder Gedächtnis eines Coworkers?",
+                    "answer": "Das Brain ist, was der ganze Workspace über das Unternehmen weiß. Das Gedächtnis eines Coworkers hält Fakten zu seiner eigenen Arbeit und verblasst, wenn es keiner nutzt. Was ein Mensch im Brain geschrieben oder bestätigt hat, geht vor."
                 }
             },
             "docsLabel": "Brain-Doku lesen"
         },
         "computer-use": {
             "crumb": "Computernutzung",
-            "title": "Jeder Coworker arbeitet auf seinem eigenen Bildschirm.",
-            "lede": "Hat eine App keine API, öffnet dein Coworker sie in einem echten Browser auf seinem Cloud-Computer und klickt sich durch. Sieh ihm live zu und übernimm, wann du willst.",
-            "metaTitle": "Computernutzung: Ein KI-Agent mit eigenem Bildschirm",
-            "metaDescription": "Ein Rerun-Coworker hat einen Cloud-Computer mit Browser und Terminal. Er klickt sich durch Seiten ohne API und tippt Passwörter, die das Modell nie sieht.",
-            "caption": "Ein echter Browser auf dem eigenen Bildschirm des Coworkers, in deinem Konto angemeldet.",
+            "title": "Jeder Coworker arbeitet auf eigenem Bildschirm.",
+            "lede": "Hat eine App keine API, öffnet dein Coworker sie in einem echten Browser auf seinem Cloud-Computer und klickt sich durch. Sieh live zu und übernimm, wann du willst.",
+            "metaTitle": "Computernutzung: KI-Agent mit eigenem Bildschirm",
+            "metaDescription": "Jeder Rerun-Coworker hat einen Cloud-Computer mit Browser, Terminal. Er klickt sich durch Seiten ohne API und tippt Passwörter, die das Modell nie sieht.",
+            "caption": "Ein echter Browser auf dem Bildschirm des Coworkers, in deinem Konto angemeldet.",
             "plate": {
                 "name": "Ausschreibungsjäger",
                 "job": "Prüft täglich Ausschreibungsportale"
@@ -398,11 +398,11 @@
             "steps": {
                 "1": {
                     "title": "Er öffnet seinen Browser",
-                    "body": "Braucht eine Aufgabe eine Seite ohne API, öffnet er seinen Browser und klickt, tippt und scrollt wie ein Mensch."
+                    "body": "Braucht eine Aufgabe eine Seite ohne API, öffnet er den Browser und klickt, tippt und scrollt wie ein Mensch."
                 },
                 "2": {
-                    "title": "Du schaust zu oder übernimmst",
-                    "body": "Das Vorschaubild auf seiner Karte zeigt seinen Bildschirm live. Klick darauf, um den Desktop zu öffnen, dann Steuerung übernehmen.",
+                    "title": "Zuschauen oder übernehmen",
+                    "body": "Das Vorschaubild auf seiner Karte zeigt den Bildschirm live. Klick darauf, um den Desktop zu öffnen, dann auf Steuerung übernehmen.",
                     "ui": {
                         "1": "Sein Computer",
                         "2": "Desktop von Ausschreibungsjäger",
@@ -410,8 +410,8 @@
                     }
                 },
                 "3": {
-                    "title": "Er überlässt dir das Schwierige",
-                    "body": "Bei einer Anmeldung oder einem Captcha fragt er dich: Browser öffnen, den Schritt erledigen, auf Fertig klicken. Danach macht er weiter.",
+                    "title": "Das Knifflige gibt er dir",
+                    "body": "Bei Anmeldung oder Captcha fragt er dich: Browser öffnen, Schritt erledigen, auf Fertig klicken. Dann macht er weiter.",
                     "ui": {
                         "1": "Browser öffnen",
                         "2": "Fertig"
@@ -421,61 +421,61 @@
             "abilitiesTitle": "Ein eigener Computer, in der Cloud.",
             "abilities": {
                 "desktop": {
-                    "title": "Ein vollständiger Desktop",
-                    "line": "Browser, Dateimanager und Terminal auf einem eigenen Bildschirm der Maschine deines Workspace."
+                    "title": "Ein voller Desktop",
+                    "line": "Browser, Dateimanager und Terminal auf eigenem Bildschirm, auf der Maschine deines Workspace."
                 },
                 "take-control": {
                     "title": "Steuerung übernehmen",
-                    "line": "Steuere seinen Bildschirm jederzeit selbst. Der Coworker findet danach, was du dort getan hast."
+                    "line": "Steuere seinen Bildschirm jederzeit selbst. Der Coworker sieht danach, was du getan hast."
                 },
                 "secrets": {
                     "title": "Passwörter ungesehen getippt",
-                    "line": "Er tippt ein gespeichertes Geheimnis über seinen Variablennamen: Der Wert geht in die Seite, nie zum Modell."
+                    "line": "Er tippt ein gespeichertes Geheimnis über seinen Variablennamen: Der Wert geht in die Seite, nie ans Modell."
                 },
                 "session": {
                     "title": "Einmal angemeldet",
-                    "line": "Wo du dich anmeldest, bleibt im Browser dieses Coworkers, bereit für seine nächsten Ausführungen."
+                    "line": "Deine Anmeldungen bleiben im Browser dieses Coworkers, bereit für die nächsten Ausführungen."
                 }
             },
-            "templatesTitle": "Coworker, die dahin gehen, wohin keine API führt.",
+            "templatesTitle": "Coworker, die hingehen, wo keine API hinführt.",
             "faq": {
                 "1": {
                     "question": "Was ist Computernutzung?",
-                    "answer": "Ein Coworker sieht und steuert seinen eigenen Bildschirm: Er klickt, tippt und scrollt in seinem Browser, seinen Dateien und seinem Terminal. So nutzt er ein Portal ohne API, füllt Formulare aus und liest Ergebnisse wie ein Mensch."
+                    "answer": "Ein Coworker sieht und steuert seinen Bildschirm: Er klickt, tippt und scrollt in Browser, Dateien und Terminal. So nutzt er Portale ohne API, füllt Formulare aus und liest Ergebnisse wie ein Mensch."
                 },
                 "2": {
                     "question": "Kann ich zusehen, was er tut?",
-                    "answer": "Ja. Das Vorschaubild auf seiner Karte zeigt den Bildschirm live, während er arbeitet. Klick darauf, um den Desktop in einem Fenster zu öffnen, oder auf Steuerung übernehmen, um selbst zu steuern, und lass ihn dann weitermachen."
+                    "answer": "Ja. Das Vorschaubild auf seiner Karte zeigt den Bildschirm live. Klick darauf, um den Desktop im Fenster zu öffnen, oder auf Steuerung übernehmen, um selbst zu steuern. Dann lass ihn weitermachen."
                 },
                 "3": {
                     "question": "Wie meldet er sich in meinen Konten an?",
-                    "answer": "Er bittet dich um eine Runde am Bildschirm: Browser öffnen öffnet seinen Browser für dich, du meldest dich an oder löst das Captcha und klickst auf Fertig. Wo du dich angemeldet hast, bleibt im Browser dieses Coworkers."
+                    "answer": "Er bittet dich ans Steuer: Browser öffnen zeigt dir seinen Browser, du meldest dich an oder löst das Captcha, dann klickst du auf Fertig. Deine Anmeldung bleibt im Browser dieses Coworkers."
                 },
                 "4": {
-                    "question": "Sieht die KI die Passwörter, die sie tippt?",
-                    "answer": "Nein. Ein Geheimnis liegt auf der Maschine deines Workspace unter einem Variablennamen. Der Coworker tippt es über diesen Namen in eine Seite, und der Wert gelangt nie in die Unterhaltung oder zum Modell."
+                    "question": "Sieht die KI getippte Passwörter?",
+                    "answer": "Nein. Ein Geheimnis liegt auf der Maschine deines Workspace unter einem Variablennamen. Der Coworker tippt es über diesen Namen in die Seite, der Wert gelangt nie in die Unterhaltung oder ans Modell."
                 },
                 "5": {
                     "question": "Teilen sich meine Coworker einen Computer?",
-                    "answer": "Sie teilen sich die Maschine des Workspace, und jeder bekommt einen eigenen Bildschirm, einen eigenen Browser mit eigenen Anmeldungen, einen eigenen Ordner und eine eigene Datenbank."
+                    "answer": "Sie teilen sich die Maschine des Workspace. Jeder hat einen eigenen Bildschirm, einen eigenen Browser mit eigenen Anmeldungen, einen eigenen Ordner und eine eigene Datenbank."
                 }
             },
-            "docsLabel": "Lies über seinen Computer"
+            "docsLabel": "Mehr zu seinem Computer"
         },
         "your-computer": {
             "crumb": "Dein Computer",
-            "title": "Leih deinen eigenen Computer deinen Coworkern.",
-            "lede": "Verbinde deinen Mac oder PC über die Desktop-App. Nenn ihn im Chat mit # beim Namen, und deine Coworker führen dort Befehle aus, lesen Dateien und starten lange Jobs, mit deinem Ja.",
+            "title": "Leih deinen Computer deinen Coworkern.",
+            "lede": "Verbinde Mac oder PC über die Desktop-App. Nenn ihn im Chat mit #, und deine Coworker führen dort Befehle aus, lesen Dateien und starten lange Jobs, mit deinem Ja.",
             "metaTitle": "Deinen Computer mit KI-Coworkern verbinden",
             "metaDescription": "Verbinde Mac, Windows oder Linux mit Rerun. Nenn den Rechner im Chat mit #, und deine Coworker führen dort Befehle und lange Jobs aus, mit deinem Ja.",
-            "caption": "Kodiere die Rohmaterialien von Tag 2 auf #studio-pc: Der Befehl wartet auf Erlauben.",
+            "caption": "Kodiere das Rohmaterial von Tag 2 auf #studio-pc: Der Befehl wartet auf Erlauben.",
             "plate": {
                 "name": "Videoeditor",
-                "job": "Schneidet das Rohmaterial auf deinem Mac"
+                "job": "Schneidet Rohmaterial auf deinem Mac"
             },
             "steps": {
                 "1": {
-                    "title": "Über die Desktop-App verbinden",
+                    "title": "In der Desktop-App verbinden",
                     "body": "Installiere die Desktop-App, öffne dein Konto, dann Desktop-App. Klick unter Dieser Computer auf Verbinden und gib ihm einen Namen.",
                     "ui": {
                         "1": "Konto",
@@ -486,14 +486,14 @@
                 },
                 "2": {
                     "title": "Mit # benennen",
-                    "body": "Tippe # ins Nachrichtenfeld und wähle den Computer: #studio-pc landet in deiner Nachricht, damit der Coworker die Maschine kennt.",
+                    "body": "Tippe # ins Nachrichtenfeld und wähle den Computer: #studio-pc landet in deiner Nachricht, so kennt der Coworker die Maschine.",
                     "ui": {
                         "2": "#studio-pc"
                     }
                 },
                 "3": {
-                    "title": "Den Befehl freigeben",
-                    "body": "Die Karte zeigt den Befehl und seinen Ordner. Erlaube ihn einmal, erlaube das Programm immer oder lehne ab.",
+                    "title": "Befehl freigeben",
+                    "body": "Die Karte zeigt Befehl und Ordner. Einmal erlauben, das Programm immer erlauben oder ablehnen.",
                     "ui": {
                         "1": "Erlauben",
                         "2": "ffmpeg immer erlauben",
@@ -501,46 +501,46 @@
                     }
                 }
             },
-            "abilitiesTitle": "Ein Paar Hände auf deiner eigenen Maschine.",
+            "abilitiesTitle": "Zwei Hände auf deiner Maschine.",
             "abilities": {
                 "jobs": {
                     "title": "Lange Jobs",
                     "line": "Renderings, Trainings und große Downloads laufen als Jobs, bis zu {remoteMaxJobs} gleichzeitig. Der Coworker wacht mit dem Ergebnis auf."
                 },
                 "files": {
-                    "title": "Deine Dateien bleiben, wo sie sind",
-                    "line": "Er liest nur, was er braucht, dort, wo die Datei liegt, und fragt vorher außerhalb deines Arbeitsordners."
+                    "title": "Deine Dateien bleiben liegen",
+                    "line": "Er liest nur, was er braucht, dort, wo die Datei liegt, und fragt außerhalb deines Arbeitsordners vorher."
                 },
                 "approvals": {
                     "title": "Drei Freigabemodi",
-                    "line": "Fragen, dann merken (Standard), Immer fragen oder Vollzugriff. sudo nur, wenn du es erlaubst, nie ein Löschen der Festplatte."
+                    "line": "Fragen, dann merken (Standard), Immer fragen oder Vollzugriff. sudo nur mit deinem Okay, nie ein Löschen der Festplatte."
                 },
                 "pause": {
                     "title": "Pause mit einem Klick",
-                    "line": "Pause, in der App oder ihrem Tray-Symbol, stoppt alles, was dort läuft, und lehnt neue Arbeit ab, bis du fortsetzt."
+                    "line": "Pause, in der App oder im Tray-Symbol, stoppt alles, was dort läuft, und lehnt neue Arbeit ab, bis du fortsetzt."
                 }
             },
             "templatesTitle": "Coworker, die deine Maschine brauchen.",
             "faq": {
                 "1": {
-                    "question": "Warum meinen eigenen Computer verbinden?",
-                    "answer": "Für Arbeit, die auf deine Maschine gehört: Videoschnitt, deine GPU, lokale Modelle, Dateien, die zu groß zum Verschieben sind. Der Coworker bleibt in der Cloud, und dein Computer führt nur aus, worum er gebeten wird, solange die Desktop-App läuft."
+                    "question": "Warum meinen Computer verbinden?",
+                    "answer": "Für Arbeit, die auf deine Maschine gehört: Videoschnitt, deine GPU, lokale Modelle, Dateien, die zu groß zum Verschieben sind. Der Coworker bleibt in der Cloud, dein Computer führt nur aus, worum er gebeten wird, solange die Desktop-App läuft."
                 },
                 "2": {
-                    "question": "Was darf ein Coworker ohne Nachfrage ausführen?",
-                    "answer": "Im Standardmodus nur die Programme, bei denen du auf Immer erlauben geklickt hast. Jedes neue Programm fragt, ebenso ein Pfad außerhalb deines Arbeitsordners, und Orte mit Geheimnissen fragen immer, auch bei Vollzugriff."
+                    "question": "Was führt ein Coworker ohne Nachfrage aus?",
+                    "answer": "Im Standardmodus nur Programme, bei denen du auf Immer erlauben geklickt hast. Jedes neue Programm fragt, ebenso Pfade außerhalb deines Arbeitsordners. Orte mit Geheimnissen fragen immer, auch bei Vollzugriff."
                 },
                 "3": {
                     "question": "Welche Computer kann ich verbinden?",
-                    "answer": "Jeden Computer, auf dem die Desktop-App läuft: einen Mac mit macOS 13 oder neuer, einen PC mit Windows 10 oder neuer (in Beta) oder einen Linux-x64-Rechner."
+                    "answer": "Jeden, auf dem die Desktop-App läuft: einen Mac mit macOS 13 oder neuer, einen PC mit Windows 10 oder neuer (Beta) oder einen Linux-x64-Rechner."
                 },
                 "4": {
-                    "question": "Was passiert, wenn mein Laptop in den Ruhezustand geht?",
-                    "answer": "Ein laufender Job hält den Computer wach, aber ein geschlossener Deckel schickt ihn trotzdem schlafen: Der Job läuft weiter, wenn er aufwacht. Schließt du das Fenster der App, laufen die Jobs weiter; beendest du die App, stoppen sie, nachdem sie dich gefragt hat."
+                    "question": "Was, wenn mein Laptop schläft?",
+                    "answer": "Ein laufender Job hält den Computer wach, ein geschlossener Deckel schickt ihn trotzdem schlafen: Der Job läuft nach dem Aufwachen weiter. Schließt du das App-Fenster, laufen Jobs weiter. Beendest du die App, stoppen sie, nach einer Rückfrage."
                 },
                 "5": {
-                    "question": "Können meine Teammitglieder meinen Computer nutzen?",
-                    "answer": "Jeder im Workspace kann einen verbundenen Computer über seine Coworker nutzen, und jedes neue Programm fragt weiter nach einem Ja. Ein Admin oder die Person, die ihn verbunden hat, ändert seine Einstellungen oder entfernt ihn, was alles auf einmal stoppt."
+                    "question": "Kann mein Team meinen Computer nutzen?",
+                    "answer": "Jeder im Workspace kann einen verbundenen Computer über seine Coworker nutzen, jedes neue Programm fragt weiter nach einem Ja. Ein Admin oder die Person, die ihn verbunden hat, ändert die Einstellungen oder entfernt ihn, und alles stoppt sofort."
                 }
             },
             "docsLabel": "Computer-Doku lesen"
@@ -548,10 +548,10 @@
         "tools": {
             "crumb": "Tools",
             "title": "Mit {connectors}+ Tools verbunden.",
-            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, dein LinkedIn, dein WhatsApp und jeder MCP-Server, auf den du ihn zeigst. Einmal anmelden, und jeder Coworker, den du auswählst, kann es nutzen.",
+            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, dein LinkedIn, dein WhatsApp und jeder MCP-Server, auf den du zeigst. Einmal anmelden, und jeder Coworker deiner Wahl nutzt es.",
             "metaTitle": "{connectors}+ Tools und Integrationen inklusive",
-            "metaDescription": "Deine Coworker erreichen Gmail, Slack, Stripe, HubSpot, Shopify und {connectors}+ Tools, dazu jeden MCP-Server. Einmal anmelden, keine Gebühr pro App.",
-            "caption": "Die Apps, die ein Coworker öffnen kann, und die {connectors}+, die er darüber hinaus erreicht.",
+            "metaDescription": "Deine Coworker erreichen Gmail, Slack, Stripe, HubSpot, Shopify und {connectors}+ weitere Tools, dazu jeden MCP-Server. Einmal anmelden, keine Gebühr pro App.",
+            "caption": "Die Apps, die ein Coworker öffnet, und die {connectors}+, die er darüber hinaus erreicht.",
             "plate": {
                 "name": "Support-Agent",
                 "job": "Antwortet aus Gmail und Shopify"
@@ -575,8 +575,8 @@
                     }
                 },
                 "3": {
-                    "title": "Er nutzt sie bei der nächsten Ausführung",
-                    "body": "Die App bringt ihre Tools und einen Skill zu deren Nutzung mit. Ein großer Satz an Tools wird nur geladen, wenn eine Aufgabe ihn braucht.",
+                    "title": "Ab der nächsten Ausführung im Einsatz",
+                    "body": "Die App bringt ihre Tools und einen Skill zur Nutzung mit. Große Tool-Sets laden nur, wenn eine Aufgabe sie braucht.",
                     "ui": {
                         "1": "Installiert",
                         "2": "Skills"
@@ -586,51 +586,51 @@
             "abilitiesTitle": "Deine Tools, einmal verbunden.",
             "abilities": {
                 "library": {
-                    "title": "Eine Bibliothek von Apps",
+                    "title": "Eine Bibliothek voller Apps",
                     "line": "Fertige Apps für E-Mail, Kalender, CRMs, Zahlungen, Shops, Laufwerke und Anzeigen, jede mit eigenem Skill."
                 },
                 "mcp": {
                     "title": "Jeder MCP-Server",
-                    "line": "Registriere einen Server per HTTP, SSE oder lokalem Befehl, mit seinen Headern und Variablen. Seine Tools werden eingebunden."
+                    "line": "Registriere einen Server per HTTP, SSE oder lokalem Befehl, samt Headern und Variablen. Seine Tools werden eingebunden."
                 },
                 "linkedin-whatsapp": {
                     "title": "LinkedIn & WhatsApp Pro",
-                    "line": "Akquiriere über dein LinkedIn, antworte von deiner WhatsApp-Nummer. Eine Antwort weckt den Coworker. {linkedinPrice} pro Monat und Konto."
+                    "line": "Akquiriere über dein LinkedIn, antworte von deiner WhatsApp-Nummer. Eine Antwort weckt den Coworker. {linkedinPrice} im Monat pro Konto."
                 },
                 "included": {
                     "title": "Im Tarif enthalten",
-                    "line": "Jede andere App der Bibliothek, mehrere Konten pro App, ohne Gebühr pro App und ohne Gebühr pro Ausführung."
+                    "line": "Jede andere App der Bibliothek, mehrere Konten pro App, ohne Gebühr pro App oder Ausführung."
                 }
             },
             "templatesTitle": "Coworker, die in deinen Apps leben.",
             "faq": {
                 "1": {
                     "question": "Welche Tools stecken in den {connectors}+?",
-                    "answer": "Die Bibliothek enthält die Apps, auf denen ein Unternehmen läuft: Gmail und Outlook, die Kalender, Slack, CRMs wie HubSpot, Stripe, Shopify, Notion, die Laufwerke und die Werbeplattformen. Gehostete MCP-Server erreichen den Rest."
+                    "answer": "Die Bibliothek hat die Apps, auf denen ein Unternehmen läuft: Gmail und Outlook, Kalender, Slack, CRMs wie HubSpot, Stripe, Shopify, Notion, Laufwerke und Werbeplattformen. Gehostete MCP-Server decken den Rest ab."
                 },
                 "2": {
-                    "question": "Was, wenn mein Tool nicht in der Bibliothek ist?",
+                    "question": "Und wenn mein Tool fehlt?",
                     "answer": "Registriere seinen MCP-Server selbst im Tab MCP oder klick unter der Bibliothek auf App anfragen. Hat es gar keine API, öffnet der Coworker es auf seinem eigenen Bildschirm und klickt sich durch."
                 },
                 "3": {
                     "question": "Kosten verbundene Apps extra?",
-                    "answer": "Nein. Jede App der Bibliothek ist im Tarif enthalten, ebenso jeder MCP-Server oder jede API, die du selbst einbindest. Nur LinkedIn Pro, WhatsApp Pro und Slack Pro werden separat verkauft, pro verbundenem Konto oder pro Coworker in Slack."
+                    "answer": "Nein. Jede App der Bibliothek steckt im Tarif, ebenso jeder MCP-Server oder jede API, die du selbst einbindest. Nur LinkedIn Pro, WhatsApp Pro und Slack Pro gibt es extra, pro verbundenem Konto oder pro Coworker in Slack."
                 },
                 "4": {
                     "question": "Was kosten LinkedIn Pro und WhatsApp Pro?",
-                    "answer": "Jedes verbundene Konto belegt einen Platz: {linkedinPrice} pro Monat für LinkedIn Pro, {whatsappPrice} pro Monat für WhatsApp Pro, auf derselben Rechnung wie dein Tarif, egal wie viele Coworker es nutzen. In der Testphase kostet ein Platz pro App nichts, bis Pro startet."
+                    "answer": "Jedes verbundene Konto belegt einen Platz: {linkedinPrice} im Monat für LinkedIn Pro, {whatsappPrice} im Monat für WhatsApp Pro, auf derselben Rechnung wie dein Tarif, egal wie viele Coworker es nutzen. In der Testphase kostet ein Platz pro App nichts, bis Pro startet."
                 },
                 "5": {
-                    "question": "Ist mein LinkedIn-Konto gefährdet?",
-                    "answer": "Jedes Konto hat ein empfohlenes Tagestempo für Einladungen und Profilaufrufe. Darüber hinaus tut der Coworker weiter, was du verlangst, und warnt dich einmal. Bittet LinkedIn selbst das Konto, langsamer zu machen, nutzen Coworker es einen Tag lang nicht."
+                    "question": "Ist mein LinkedIn-Konto in Gefahr?",
+                    "answer": "Jedes Konto hat ein empfohlenes Tagestempo für Einladungen und Profilaufrufe. Darüber macht der Coworker weiter und warnt dich einmal. Bremst LinkedIn selbst das Konto, lassen Coworker es einen Tag lang ruhen."
                 },
                 "6": {
                     "question": "Kann ein Coworker eine API ohne App aufrufen?",
-                    "answer": "Ja. Er fragt den Schlüssel über ein maskiertes Formular ab und ruft die API dann von seiner Maschine aus auf, wobei er den Schlüssel als $'{VARIABLE_NAME}' benennt. Der Wert wird zur Laufzeit aufgelöst und erreicht nie das Modell."
+                    "answer": "Ja. Er fragt den Schlüssel in einem maskierten Formular ab und ruft die API von seiner Maschine aus auf, den Schlüssel nennt er $'{VARIABLE_NAME}'. Der Wert wird erst zur Laufzeit aufgelöst und erreicht nie das Modell."
                 },
                 "7": {
                     "question": "Bekommt jeder Coworker jede App?",
-                    "answer": "Nur die, die du auswählst. Eine App liegt im Vault: Schalte sie für die Coworker ein, die sie brauchen, oder für Jeden Coworker. Eine App, die von einem Coworker aus installiert wird, ist nur für diesen Coworker eingeschaltet."
+                    "answer": "Nur die, die du wählst. Eine App liegt im Vault: Schalte sie für die Coworker ein, die sie brauchen, oder für Jeden Coworker. Eine App, die du von einem Coworker aus installierst, gilt nur für ihn."
                 }
             },
             "docsLabel": "Apps-Doku lesen"
@@ -638,7 +638,7 @@
         "lead-data": {
             "crumb": "Lead- & SEO-Daten",
             "title": "E-Mails, Telefonnummern und Rankings auf Abruf.",
-            "lede": "Dein Coworker findet Interessenten mit ihren Geschäfts-E-Mails und Telefonnummern, prüft Suchvolumen und Backlinks und zahlt aus deinen Rerun-Credits, sobald du die Kosten freigibst.",
+            "lede": "Dein Coworker findet Interessenten samt Geschäfts-E-Mail und Telefonnummer, prüft Suchvolumen und Backlinks und zahlt aus deinen Rerun-Credits, sobald du die Kosten freigibst.",
             "metaTitle": "Lead-Anreicherung und SEO-Daten für KI-Agenten",
             "metaDescription": "Rerun-Coworker kaufen Geschäfts-E-Mails, Telefonnummern, Suchvolumen und Backlinks mit Rerun-Credits, nach deiner Freigabe. Oder nutze Apollo oder Prospeo.",
             "caption": "Die Geschätzte Summe in Credits, dann Einmal freigeben, Immer erlauben oder Nicht jetzt.",
@@ -648,7 +648,7 @@
             },
             "steps": {
                 "1": {
-                    "title": "Frag nach den Daten",
+                    "title": "Frag nach Daten",
                     "body": "Sag dem Coworker, wen du erreichen willst: eine Rolle, eine Branche, eine Stadt. Oder frag nach den Keywords, für die ein Wettbewerber rankt.",
                     "ui": {
                         "1": "@lead_researcher",
@@ -656,8 +656,8 @@
                     }
                 },
                 "2": {
-                    "title": "Die Kosten freigeben",
-                    "body": "Bevor er kauft, zeigt er die Geschätzte Summe in Credits und was dir bleibt. Einmal freigeben oder Immer erlauben.",
+                    "title": "Kosten freigeben",
+                    "body": "Vor dem Kauf zeigt er die Geschätzte Summe in Credits und was dir bleibt. Einmal freigeben oder Immer erlauben.",
                     "ui": {
                         "1": "Einmal freigeben",
                         "2": "Immer erlauben",
@@ -665,18 +665,18 @@
                     }
                 },
                 "3": {
-                    "title": "Die Zeilen holen",
-                    "body": "Was er gekauft hat, behält er in seiner Datenbank und zeigt es als Tabelle im Chat, bereit für den nächsten Coworker.",
+                    "title": "Zeilen holen",
+                    "body": "Was er gekauft hat, bleibt in seiner Datenbank und erscheint als Tabelle im Chat, bereit für den nächsten Coworker.",
                     "ui": {
                         "1": "Datenbank"
                     }
                 }
             },
-            "abilitiesTitle": "Live-Daten, bezahlt pro Abruf.",
+            "abilitiesTitle": "Live-Daten, pro Abruf bezahlt.",
             "abilities": {
                 "leads": {
                     "title": "Leads mit Kontakten",
-                    "line": "Interessenten mit Geschäfts-E-Mails, Telefonnummern und Firmendaten."
+                    "line": "Interessenten mit Geschäfts-E-Mail, Telefonnummer und Firmendaten."
                 },
                 "seo": {
                     "title": "SEO-Daten",
@@ -691,38 +691,38 @@
                     "line": "Verbinde Apollo, Prospeo oder Clay aus der Bibliothek, und der Coworker arbeitet dort mit deinem eigenen Tarif."
                 }
             },
-            "templatesTitle": "Coworker, die mit frischen Daten arbeiten.",
+            "templatesTitle": "Coworker mit frischen Daten.",
             "faq": {
                 "1": {
-                    "question": "Wie werden kostenpflichtige Daten abgerechnet?",
-                    "answer": "Jeder Abruf wird aus deinen Rerun-Credits bezahlt. Pro enthält jeden Monat {monthlyCredits} Credits, und ein Paket mit {packCredits} Credits kostet {packPrice}, verfällt nie und wird angezapft, sobald die Credits des Monats aufgebraucht sind."
+                    "question": "Wie werden bezahlte Daten abgerechnet?",
+                    "answer": "Jeder Abruf geht von deinen Rerun-Credits ab. Pro enthält jeden Monat {monthlyCredits} Credits. Ein Paket mit {packCredits} Credits kostet {packPrice}, verfällt nie und kommt dran, sobald die Credits des Monats aufgebraucht sind."
                 },
                 "2": {
                     "question": "Gibt ein Coworker Credits ohne Nachfrage aus?",
-                    "answer": "Standardmäßig nicht. Er zeigt die geschätzten Kosten und wartet auf dein Ja. Immer erlauben oder Ohne Nachfrage ausgeben in seinen Fähigkeiten lässt geplante Ausführungen Daten kaufen, während du weg bist. Schalte es jederzeit wieder aus."
+                    "answer": "Standardmäßig nicht. Er zeigt die geschätzten Kosten und wartet auf dein Ja. Mit Immer erlauben oder Ohne Nachfrage ausgeben in seinen Fähigkeiten kaufen geplante Ausführungen auch ein, wenn du weg bist. Schalte es jederzeit wieder aus."
                 },
                 "3": {
                     "question": "Kann ich mein eigenes Apollo-, Clay- oder Prospeo-Konto nutzen?",
-                    "answer": "Ja. Apollo, Prospeo und Clay sind Apps der Bibliothek: Verbinde dein Konto einmal, und der Coworker arbeitet darüber, mit deinem Tarif bei diesem Anbieter, ohne Rerun-Credits auszugeben."
+                    "answer": "Ja. Apollo, Prospeo und Clay sind Apps der Bibliothek: Verbinde dein Konto einmal, und der Coworker arbeitet darüber, mit deinem Tarif beim Anbieter und ohne Rerun-Credits."
                 },
                 "4": {
                     "question": "Kostet das Lesen von LinkedIn-Profilen Credits?",
-                    "answer": "Nicht mit LinkedIn Pro: Der Coworker liest LinkedIn zuerst mit deinem Konto, ohne Credits. Er kauft LinkedIn-Daten nur für das, was dein Konto nicht lesen kann, oder wenn das Konto sein Tagestempo überschritten hat, und sagt dir warum."
+                    "answer": "Nicht mit LinkedIn Pro: Der Coworker liest LinkedIn zuerst mit deinem Konto, ohne Credits. LinkedIn-Daten kauft er nur, was dein Konto nicht lesen kann oder wenn es sein Tagestempo erreicht hat, und sagt dir warum."
                 },
                 "5": {
-                    "question": "Gibt es kostenpflichtige Daten bei einer selbst gehosteten Installation?",
-                    "answer": "Nein. Ein selbst gehostetes Rerun verkauft keine Daten. Füg dort Anbieter wie Apollo oder Semrush als Apps oder MCP-Server hinzu, mit deinen eigenen API-Schlüsseln."
+                    "question": "Bezahlte Daten bei Selbst-Hosting?",
+                    "answer": "Nein. Ein selbst gehostetes Rerun verkauft keine Daten. Füg Anbieter wie Apollo oder Semrush dort als Apps oder MCP-Server hinzu, mit deinen eigenen API-Schlüsseln."
                 }
             },
-            "docsLabel": "Doku zu kostenpflichtigen Daten lesen"
+            "docsLabel": "Doku zu bezahlten Daten lesen"
         },
         "desktop-app": {
             "crumb": "Desktop-App",
-            "title": "Deine Coworker, ein Shortcut entfernt.",
-            "lede": "Rerun für macOS, Windows und Linux. Drück ⌘⇧Space in einer beliebigen App, um deinen Chief of Staff zu fragen, und halte deine Coworker in einem Dock am Bildschirmrand.",
+            "title": "Deine Coworker, einen Shortcut entfernt.",
+            "lede": "Rerun für macOS, Windows und Linux. Drück ⌘⇧Space in jeder App, um deinen Chief of Staff zu fragen, und halte deine Coworker in einem Dock am Bildschirmrand.",
             "metaTitle": "Desktop-App für Mac, Windows und Linux",
             "metaDescription": "Die Rerun-Desktop-App öffnet Quick ask aus jeder App mit ⌘⇧Space, nimmt Fragen per Sprache an und hält ein Dock deiner Coworker am Bildschirmrand.",
-            "caption": "Quick ask über einer anderen App und das Dock der Coworker am Bildschirmrand.",
+            "caption": "Quick ask über einer anderen App und das Coworker-Dock am Bildschirmrand.",
             "plate": {
                 "name": "Posteingangs-Assistent",
                 "job": "Sortiert jeden Morgen deine E-Mails"
@@ -730,7 +730,7 @@
             "steps": {
                 "1": {
                     "title": "Laden und anmelden",
-                    "body": "Hol dir Rerun von rerun.build/download, dann Mit Google anmelden oder Mit Apple anmelden. Die App aktualisiert sich selbst.",
+                    "body": "Hol dir Rerun auf rerun.build/download, dann Mit Google anmelden oder Mit Apple anmelden. Die App aktualisiert sich selbst.",
                     "ui": {
                         "1": "Mit Google anmelden",
                         "2": "Mit Apple anmelden"
@@ -738,13 +738,13 @@
                 },
                 "2": {
                     "title": "⌘⇧Space drücken",
-                    "body": "Tipp in einer beliebigen App eine Frage an deinen Chief of Staff und drück Enter. Oder halte die Leertaste im leeren Feld und sprich.",
+                    "body": "Tipp in jeder App eine Frage an deinen Chief of Staff und drück Enter. Oder halte die Leertaste im leeren Feld und sprich.",
                     "ui": {
                         "2": "Frag deinen Chief of Staff…"
                     }
                 },
                 "3": {
-                    "title": "Aus dem Dock antworten",
+                    "title": "Im Dock antworten",
                     "body": "Ein Buddy pro Coworker am Bildschirmrand. Beantworte eine Frage, gib frei oder antworte, ohne deine App zu verlassen.",
                     "ui": {
                         "1": "Alle Benachrichtigungen",
@@ -757,22 +757,22 @@
             "abilities": {
                 "quick-ask": {
                     "title": "Quick ask",
-                    "line": "⌘⇧Space auf dem Mac, Strg Umschalt Leertaste unter Windows und Linux. Nimm in den Einstellungen ein anderes Kürzel auf."
+                    "line": "⌘⇧Space auf dem Mac, Strg Umschalt Leertaste unter Windows und Linux. Ein anderes Kürzel nimmst du in den Einstellungen auf."
                 },
                 "voice": {
                     "title": "Quick ask per Sprache",
-                    "line": "⌥⇧Space öffnet Quick ask zum Zuhören. Sprich laut, und es wird gesendet, sobald es ausgeschrieben ist."
+                    "line": "⌥⇧Space öffnet Quick ask im Zuhörmodus. Sprich laut, und es geht raus, sobald es getippt dasteht."
                 },
                 "dock": {
                     "title": "Das Coworker-Dock",
-                    "line": "Jeder Buddy zeigt, ob sein Coworker arbeitet, wartet, gescheitert ist oder ruht, mit der Zahl dessen, was er für dich hat."
+                    "line": "Jeder Buddy zeigt, ob sein Coworker arbeitet, wartet, gescheitert ist oder ruht, samt Zahl dessen, was er für dich hat."
                 },
                 "notifications": {
                     "title": "Native Benachrichtigungen",
-                    "line": "Sie kommen an, sobald du in einer anderen App bist, mit einer Zahl am Dock-Symbol deines Macs."
+                    "line": "Sie kommen an, sobald du in einer anderen App bist, mit Zähler am Dock-Symbol deines Macs."
                 }
             },
-            "templatesTitle": "Coworker, die ins Dock gehören.",
+            "templatesTitle": "Coworker fürs Dock.",
             "faq": {
                 "1": {
                     "question": "Auf welchen Systemen läuft die Desktop-App?",
@@ -784,15 +784,15 @@
                 },
                 "3": {
                     "question": "Kann ich das Quick-ask-Kürzel ändern?",
-                    "answer": "Ja. Klick in deinem Konto unter Desktop-App auf das Quick-ask-Kürzel und drück die gewünschten Tasten. Es braucht ⌘, ⌥ oder ⌃ (Strg oder Alt unter Windows und Linux). Drück stattdessen ⌫, um Quick ask auszuschalten."
+                    "answer": "Ja. Klick in deinem Konto unter Desktop-App auf das Quick-ask-Kürzel und drück die gewünschten Tasten. Es braucht ⌘, ⌥ oder ⌃ (Strg oder Alt unter Windows und Linux). Mit ⌫ schaltest du Quick ask aus."
                 },
                 "4": {
                     "question": "Ist sie anders als die Web-App?",
-                    "answer": "Es ist dieselbe App, gleichzeitig aktualisiert, plus was ein Browser-Tab nicht kann: Quick ask, das Coworker-Dock, Systembenachrichtigungen, mehrere Fenster und das Verbinden dieses Computers mit deinem Workspace."
+                    "answer": "Es ist dieselbe App, gleichzeitig aktualisiert, plus alles, was ein Browser-Tab nicht kann: Quick ask, das Coworker-Dock, Systembenachrichtigungen, mehrere Fenster und die Verbindung dieses Computers mit deinem Workspace."
                 },
                 "5": {
-                    "question": "Funktioniert sie mit einem selbst gehosteten Rerun?",
-                    "answer": "Ja. Klick auf dem Mac im Rerun-Menü oder unter Windows und Linux im Menü Datei auf Server ändern… und gib die Adresse deines Servers ein. Mit Rerun Cloud verwenden kommst du zurück."
+                    "question": "Läuft sie mit einem selbst gehosteten Rerun?",
+                    "answer": "Ja. Klick auf dem Mac im Rerun-Menü, unter Windows und Linux im Menü Datei auf Server ändern… und gib die Adresse deines Servers ein. Mit Rerun Cloud verwenden bringt dich zurück."
                 }
             },
             "docsLabel": "Desktop-App-Doku lesen"
@@ -800,10 +800,10 @@
         "mobile-app": {
             "crumb": "Mobile App",
             "title": "Deine Coworker in der Hosentasche.",
-            "lede": "Rerun für iPhone, iPad und Android. Antworte einem Coworker direkt aus der Benachrichtigung, verfolge dein Team per Widget und sprich unterwegs mit deinem Chief of Staff.",
+            "lede": "Rerun für iPhone, iPad und Android. Antworte einem Coworker direkt aus der Benachrichtigung, behalte dein Team per Widget im Blick und sprich unterwegs mit deinem Chief of Staff.",
             "metaTitle": "Mobile App für iPhone, iPad und Android",
-            "metaDescription": "Die Rerun-App für iPhone, iPad und Android: Chatte mit deinen Coworkern, gib per Benachrichtigung frei und folge ihnen in Widget und Live Activity.",
-            "caption": "Eine Freigabe, per Face ID aus der Benachrichtigung beantwortet, die App noch geschlossen.",
+            "metaDescription": "Die Rerun-App für iPhone, iPad und Android: Chatte mit deinen Coworkern, gib per Benachrichtigung frei und verfolge sie in Widget und Live Activity.",
+            "caption": "Eine Freigabe per Face ID aus der Benachrichtigung, die App bleibt zu.",
             "plate": {
                 "name": "Bestellmanager",
                 "job": "Meldet verspätete Lieferungen"
@@ -811,7 +811,7 @@
             "steps": {
                 "1": {
                     "title": "Mit deinem Konto anmelden",
-                    "body": "Mach weiter mit Apple, Google, deinem Telefon oder deiner E-Mail. Dein Workspace, deine Coworker und Unterhaltungen sind schon da.",
+                    "body": "Weiter mit Apple, Google, Telefonnummer oder E-Mail. Dein Workspace, deine Coworker und Unterhaltungen sind schon da.",
                     "ui": {
                         "1": "Weiter mit Apple",
                         "2": "Weiter mit Google"
@@ -819,7 +819,7 @@
                 },
                 "2": {
                     "title": "Benachrichtigungen einschalten",
-                    "body": "Wähl unter Einstellungen > Benachrichtigungen, was dich erreicht. Ein Coworker, der dich braucht, sendet einen Push.",
+                    "body": "Wähl unter Einstellungen > Benachrichtigungen, was dich erreicht. Braucht dich ein Coworker, schickt er einen Push.",
                     "ui": {
                         "1": "Einstellungen",
                         "2": "Benachrichtigungen",
@@ -827,8 +827,8 @@
                     }
                 },
                 "3": {
-                    "title": "Aus dem Push antworten",
-                    "body": "Halte ihn gedrückt für Freigeben, Ablehnen, Antworten oder Erwidern. Auf dem iPhone bestätigt Face ID, und die App bleibt geschlossen.",
+                    "title": "Direkt im Push antworten",
+                    "body": "Halte ihn gedrückt für Freigeben, Ablehnen, Antworten oder Erwidern. Auf dem iPhone bestätigt Face ID, die App bleibt zu.",
                     "ui": {
                         "1": "Freigeben",
                         "2": "Ablehnen",
@@ -841,60 +841,60 @@
             "abilities": {
                 "widget": {
                     "title": "Das Widget Dein Team",
-                    "line": "Auf dem Home- oder Sperrbildschirm: wer dich braucht oder dein Team bei der Arbeit. Auch auf Android."
+                    "line": "Auf Home- oder Sperrbildschirm: wer dich braucht oder dein Team bei der Arbeit. Auch auf Android."
                 },
                 "live-activity": {
                     "title": "Live Activity",
-                    "line": "Auf dem iPhone zeigen Sperrbildschirm und Dynamic Island, wer arbeitet und wie lange."
+                    "line": "Auf dem iPhone zeigen Sperrbildschirm und Dynamic Island, wer arbeitet und seit wann."
                 },
                 "reply": {
                     "title": "Aus der Benachrichtigung antworten",
-                    "line": "Gib Ausgaben frei, beantworte eine Frage oder antworte auf eine erledigte Aufgabe direkt aus dem Push."
+                    "line": "Gib Ausgaben frei, beantworte Fragen oder antworte auf erledigte Aufgaben direkt im Push."
                 },
                 "chat": {
                     "title": "Nachrichten, Fotos, Sprache",
-                    "line": "Sende eine Nachricht, ein Foto, eine Datei oder eine Sprachnachricht und nutze @, / und # wie im Web."
+                    "line": "Schick Nachricht, Foto, Datei oder Sprachnachricht und nutze @, / und # wie im Web."
                 }
             },
-            "templatesTitle": "Coworker, nach denen du vom Handy aus siehst.",
+            "templatesTitle": "Coworker, nach denen du vom Handy aus schaust.",
             "faq": {
                 "1": {
                     "question": "Gibt es eine Android-App?",
-                    "answer": "Ja. Rerun ist im App Store für iPhone und iPad (in der EU bei TestFlight) und bei Google Play für Android. Beide öffnen denselben Workspace wie die Web-App, und eine Nachricht von einem Gerät erscheint auf dem anderen."
+                    "answer": "Ja. Rerun ist im App Store für iPhone und iPad (in der EU über TestFlight) und bei Google Play für Android. Beide öffnen denselben Workspace wie die Web-App, und eine Nachricht von einem Gerät erscheint auf dem anderen."
                 },
                 "2": {
-                    "question": "Kann ich etwas freigeben, ohne die App zu öffnen?",
+                    "question": "Kann ich freigeben, ohne die App zu öffnen?",
                     "answer": "Auf dem iPhone ja: Halte die Benachrichtigung gedrückt, tippe auf Freigeben, Ablehnen, Antworten oder Erwidern, und Face ID bestätigt. Auf Android entsperren die Buttons das Handy und öffnen Rerun. Eine App zum Verbinden oder ein Schlüssel öffnet immer die App."
                 },
                 "3": {
                     "question": "Was zeigt das Widget?",
-                    "answer": "Auf dem Homescreen, wer dich braucht (klein) oder dein Team bei der Arbeit (mittel). Auf dem Sperrbildschirm eine Zeile über der Uhr, drei Zeilen darunter oder das Gesicht dessen, der wartet. Ein Tipp öffnet die Unterhaltung."
+                    "answer": "Auf dem Homescreen, wer dich braucht (klein) oder dein Team bei der Arbeit (mittel). Auf dem Sperrbildschirm eine Zeile über der Uhr, drei darunter oder das Gesicht dessen, der wartet. Ein Tipp öffnet die Unterhaltung."
                 },
                 "4": {
-                    "question": "Was kann ich auf dem Handy nicht tun?",
-                    "answer": "Einstellungen, die einen größeren Bildschirm brauchen, etwa die Abrechnung, bleiben in der Web-App. Der Rest ist da: Unterhaltungen, Freigaben, Dateien, Apps, Routinen, die Modellauswahl und deine Benachrichtigungseinstellungen."
+                    "question": "Was geht auf dem Handy nicht?",
+                    "answer": "Einstellungen, die einen größeren Bildschirm brauchen, etwa die Abrechnung, bleiben in der Web-App. Der Rest ist da: Unterhaltungen, Freigaben, Dateien, Apps, Routinen, Modellauswahl und Benachrichtigungseinstellungen."
                 },
                 "5": {
                     "question": "Kann ich die Testphase vom Handy aus starten?",
-                    "answer": "Ja. Eine in der mobilen App gestartete Testphase braucht keine Karte: Sie läuft {trialDays} Tage und endet danach, außer du hinterlegst eine."
+                    "answer": "Ja. Eine in der mobilen App gestartete Testphase braucht keine Karte: Sie läuft {trialDays} Tage und endet dann, außer du hinterlegst eine."
                 }
             },
             "docsLabel": "Mobile-App-Doku lesen"
         },
         "runs-24-7": {
             "crumb": "Läuft rund um die Uhr",
-            "title": "Läuft rund um die Uhr, auf einer eigenen Maschine.",
+            "title": "Rund um die Uhr, auf eigener Maschine.",
             "lede": "Dein Workspace bekommt eine eigene private Maschine in der Cloud. Deine Coworker laufen nach Zeitplan und bei Ereignissen, ob dein Laptop offen ist oder nicht.",
-            "metaTitle": "KI-Agenten, die 24/7 auf einer privaten Maschine laufen",
+            "metaTitle": "KI-Agenten, die 24/7 auf privater Maschine laufen",
             "metaDescription": "Jeder Rerun-Workspace läuft auf eigener Maschine in der Cloud. Coworker starten per Zeitplan, Webhook oder LinkedIn-/WhatsApp-Antwort, ohne Laptop.",
-            "caption": "Derselbe Workspace um 7 Uhr und um 3 Uhr nachts: Die Ausführung passiert in beiden Fällen.",
+            "caption": "Derselbe Workspace um 7 Uhr und um 3 Uhr nachts: Die Ausführung läuft so oder so.",
             "plate": {
                 "name": "Uptime-Monitor",
                 "job": "Prüft stündlich deine Websites"
             },
             "steps": {
                 "1": {
-                    "title": "Beschreib den Zeitplan",
+                    "title": "Zeitplan beschreiben",
                     "body": "Klick in seinen Routinen auf Neu und tipp jeden Werktag um 8 Uhr oder morgen um 15 Uhr. Daraus wird ein Zeitplan in deiner Zeitzone.",
                     "ui": {
                         "1": "Routinen",
@@ -904,7 +904,7 @@
                     }
                 },
                 "2": {
-                    "title": "Oder gib ihm einen Webhook",
+                    "title": "Oder per Webhook",
                     "body": "Erstelle einen Trigger, kopiere seine Webhook-URL und füg sie in Stripe oder einem anderen Dienst ein. Jeder Aufruf startet eine Ausführung mit der Payload.",
                     "ui": {
                         "1": "Trigger",
@@ -913,7 +913,7 @@
                     }
                 },
                 "3": {
-                    "title": "Lies die Ausführung am Morgen",
+                    "title": "Morgens nachlesen",
                     "body": "Jede automatische Ausführung öffnet ihren eigenen Thread. Braucht sie dich um 3 Uhr nachts, pausiert sie und wartet auf deine Antwort.",
                     "ui": {
                         "1": "Automatisierungen",
@@ -925,15 +925,15 @@
             "abilities": {
                 "machine": {
                     "title": "Eine eigene Maschine",
-                    "line": "Von jedem anderen Konto isoliert, hält sie die Dateien, Datenbanken, Sitzungen und Bildschirme deiner Coworker."
+                    "line": "Von jedem anderen Konto isoliert, hält sie Dateien, Datenbanken, Sitzungen und Bildschirme deiner Coworker."
                 },
                 "europe": {
                     "title": "Europa oder Nordamerika",
-                    "line": "Die Maschine deines Workspace steht in einem Rechenzentrum in Europa oder Nordamerika, und dort arbeiten deine Coworker mit deinen Daten."
+                    "line": "Die Maschine deines Workspace steht in einem Rechenzentrum in Europa oder Nordamerika. Dort arbeiten deine Coworker mit deinen Daten."
                 },
                 "schedules": {
                     "title": "Zeitpläne in einfachen Worten",
-                    "line": "Wiederkehrend oder einmalig, in der Zeitzone deiner Wahl, jeder mit eigenem Modell, wenn ein nächtlicher Job weniger kosten soll."
+                    "line": "Wiederkehrend oder einmalig, in deiner Zeitzone, jeder mit eigenem Modell, wenn ein Nachtjob weniger kosten soll."
                 },
                 "webhooks": {
                     "title": "Webhooks und Weckrufe",
@@ -943,24 +943,24 @@
             "templatesTitle": "Coworker, die arbeiten, während du schläfst.",
             "faq": {
                 "1": {
-                    "question": "Muss mein Computer eingeschaltet bleiben?",
-                    "answer": "Nein. Deine Coworker laufen auf der Maschine deines Workspace in der Cloud, nicht auf deinem Laptop. Klapp ihn zu, flieg irgendwohin, und die Ausführung am Montagmorgen findet trotzdem statt."
+                    "question": "Muss mein Computer an bleiben?",
+                    "answer": "Nein. Deine Coworker laufen auf der Maschine deines Workspace in der Cloud, nicht auf deinem Laptop. Klapp ihn zu, flieg irgendwohin: Die Ausführung am Montagmorgen findet trotzdem statt."
                 },
                 "2": {
                     "question": "Wo stehen die Server?",
-                    "answer": "In einem Rechenzentrum in Europa oder Nordamerika. Jeder Workspace hat dort eine private Maschine, isoliert von jedem anderen Konto, und dort arbeiten deine Coworker und behalten, was sie zwischen den Ausführungen brauchen."
+                    "answer": "In einem Rechenzentrum in Europa oder Nordamerika. Jeder Workspace hat dort eine private Maschine, isoliert von jedem anderen Konto. Dort arbeiten deine Coworker und behalten, was sie zwischen den Ausführungen brauchen."
                 },
                 "3": {
                     "question": "Erinnert sich eine geplante Ausführung an die letzte?",
-                    "answer": "Jede Ausführung öffnet einen frischen Thread. Übertragen werden das Gedächtnis des Coworkers und seine Datenbank, eine Aufgabe, die wissen muss, wo sie aufgehört hat, schreibt es also dort auf."
+                    "answer": "Jede Ausführung öffnet einen frischen Thread. Bleiben tun das Gedächtnis des Coworkers und seine Datenbank. Wer wissen muss, wo er aufgehört hat, schreibt es dort auf."
                 },
                 "4": {
-                    "question": "Kann ich eine Routine testen, bevor sie live geht?",
-                    "answer": "Ja. Testlauf startet die Aufgabe sofort, auch wenn sie ausgeschaltet ist, und lässt ihren Zeitplan unberührt."
+                    "question": "Kann ich eine Routine vor dem Start testen?",
+                    "answer": "Ja. Testlauf startet die Aufgabe sofort, auch wenn sie aus ist, und lässt ihren Zeitplan unberührt."
                 },
                 "5": {
                     "question": "Was, wenn eine Webhook-URL durchsickert?",
-                    "answer": "Die URL ist die Zugangsberechtigung, also klick auf Geheimnis erneuern: Die alte URL funktioniert sofort nicht mehr, und du fügst die neue überall dort ein, von wo der Trigger aufgerufen wird."
+                    "answer": "Die URL ist der Zugang, also klick auf Geheimnis erneuern: Die alte URL ist sofort tot, und die neue fügst du überall ein, von wo der Trigger aufgerufen wird."
                 }
             },
             "docsLabel": "Automatisierungs-Doku lesen"
@@ -968,10 +968,10 @@
         "human-in-the-loop": {
             "crumb": "Mensch im Loop",
             "title": "Autonom, bis er ein Ja braucht.",
-            "lede": "Dein Coworker arbeitet allein und hält vor allem Folgenreichen an: einem Versand, einer Ausgabe, einem Befehl. Er fragt in einer Karte, wartet, und jeder im Team kann antworten.",
+            "lede": "Dein Coworker arbeitet allein und hält vor allem Folgenreichen an: Versand, Ausgabe, Befehl. Er fragt in einer Karte, wartet, und jeder im Team kann antworten.",
             "metaTitle": "Mensch im Loop: Dein KI-Agent fragt zuerst",
             "metaDescription": "Ein Rerun-Coworker hält vor folgenreichen Aktionen an, fragt in einer Karte nach und wartet. Antworte per Inbox, Desktop-Dock oder Push aufs Handy.",
-            "caption": "Freigabe erforderlich: drei Erinnerungen zum Senden, Freigeben oder Nicht jetzt bei jeder.",
+            "caption": "Freigabe erforderlich: drei Erinnerungen, jeweils Freigeben oder Nicht jetzt.",
             "plate": {
                 "name": "Mahnassistent",
                 "job": "Sendet Zahlungserinnerungen"
@@ -987,15 +987,15 @@
                 },
                 "2": {
                     "title": "Du antwortest von überall",
-                    "body": "Aus dem Chat, der Inbox, dem Desktop-Dock oder einem Push aufs Handy. Jeder, der seine Box nutzen darf, kann antworten.",
+                    "body": "Im Chat, in der Inbox, im Desktop-Dock oder per Push aufs Handy. Jeder, der seine Box nutzen darf, kann antworten.",
                     "ui": {
                         "1": "Braucht dich",
                         "2": "Unterhaltung öffnen"
                     }
                 },
                 "3": {
-                    "title": "Er macht dort weiter, wo er aufgehört hat",
-                    "body": "Gib frei, und die Ausführung geht mit deiner Antwort weiter. Erklären lehnt mit einem Grund ab, den der Coworker liest.",
+                    "title": "Er macht da weiter, wo er stand",
+                    "body": "Gib frei, und die Ausführung läuft mit deiner Antwort weiter. Erklären lehnt ab, mit einem Grund, den der Coworker liest.",
                     "ui": {
                         "1": "Freigeben",
                         "2": "Erklären",
@@ -1003,389 +1003,389 @@
                     }
                 }
             },
-            "abilitiesTitle": "Die Wege, eine Entscheidung zurückzugeben.",
+            "abilitiesTitle": "Wie er Entscheidungen zurückgibt.",
             "abilities": {
                 "approvals": {
                     "title": "Freigaben pro Eintrag",
-                    "line": "Jede Aktion mit den Details dahinter: das Ziel, der Befehl oder das Diff. Freigeben oder Nicht jetzt bei jeder."
+                    "line": "Jede Aktion mit ihren Details: Ziel, Befehl oder Diff. Freigeben oder Nicht jetzt, jeweils einzeln."
                 },
                 "questions": {
                     "title": "Fragen mit Antworten",
-                    "line": "Antwortvorschläge als Buttons, Etwas anderes für eine eigene Antwort, eine Sprachantwort oder angehängte Dateien."
+                    "line": "Antwortvorschläge als Buttons, Etwas anderes für eine eigene Antwort, per Sprache oder mit Dateien."
                 },
                 "inbox": {
                     "title": "Eine Inbox",
-                    "line": "Alles, was auf dich wartet, von jedem Coworker, beantwortet, ohne die Unterhaltung zu öffnen."
+                    "line": "Alles, was auf dich wartet, von jedem Coworker, beantwortet ohne die Unterhaltung zu öffnen."
                 },
                 "spend": {
                     "title": "Ausgaben warten auf dich",
-                    "line": "Kostenpflichtige Daten warten auf dein Ja zu den geschätzten Kosten, und Ausgaben erlauben in der Abrechnung stoppt jede Credit-Ausgabe."
+                    "line": "Bezahlte Daten warten auf dein Ja zu den geschätzten Kosten, und Ausgaben erlauben in der Abrechnung stoppt jede Credit-Ausgabe."
                 }
             },
-            "templatesTitle": "Coworker, die du an der kurzen Leine halten willst.",
+            "templatesTitle": "Coworker an der kurzen Leine.",
             "faq": {
                 "1": {
                     "question": "Wofür hält ein Coworker an?",
-                    "answer": "Credits ausgeben wartet auf eine Freigabe, sofern du es nicht erlaubst. Für alles andere sagt seine Soul, was als folgenreich gilt, etwa an einen Kunden senden, Datensätze löschen oder veröffentlichen, du bestimmst also, wie viel Spielraum er hat."
+                    "answer": "Credits ausgeben braucht eine Freigabe, außer du erlaubst es. Alles andere regelt seine Soul: Sie sagt, was folgenreich ist, etwa an einen Kunden senden, Datensätze löschen oder veröffentlichen. Du bestimmst, wie viel Spielraum er hat."
                 },
                 "2": {
-                    "question": "Who can answer a request?",
-                    "answer": "Anyone who can use the Coworker’s Box. Seats cost nothing, so the person who should decide can be the one who decides."
+                    "question": "Wer kann eine Anfrage beantworten?",
+                    "answer": "Jeder, der die Box des Coworkers nutzen darf. Plätze kosten nichts, also entscheidet, wer entscheiden sollte."
                 },
                 "3": {
-                    "question": "What happens if nobody answers?",
-                    "answer": "The run waits, and the thread keeps its Needs you badge. A run started at 3am pauses the same way and resumes from your answer whenever you give it. Nothing is skipped because nobody was watching."
+                    "question": "Was, wenn niemand antwortet?",
+                    "answer": "Die Ausführung wartet, und der Thread behält sein Braucht-dich-Badge. Eine Ausführung um 3 Uhr nachts pausiert genauso und macht mit deiner Antwort weiter, wann immer sie kommt. Nichts wird übersprungen, nur weil keiner hinsah."
                 },
                 "4": {
-                    "question": "Can the Chief of Staff answer for me?",
-                    "answer": "Yes, once you tell it what to say. It answers questions, approvals and skill proposals in your name, the way the inbox does, and asks you first before approving a spend."
+                    "question": "Kann der Chief of Staff für mich antworten?",
+                    "answer": "Ja, sobald du ihm sagst, was er sagen soll. Er beantwortet Fragen, Freigaben und Skill-Vorschläge in deinem Namen, wie die Inbox, und fragt dich vorher, bevor er eine Ausgabe freigibt."
                 },
                 "5": {
-                    "question": "Can I turn a kind of pause off?",
-                    "answer": "Yes. Each pause comes from a capability, like Ask you questions or Request approval. Switch it off in the Coworker’s Capabilities and it can no longer pause that way."
+                    "question": "Kann ich eine Art Pause ausschalten?",
+                    "answer": "Ja. Jede Pause kommt aus einer Fähigkeit, etwa Dir Fragen stellen oder Freigabe anfordern. Schalte sie in den Fähigkeiten des Coworkers aus, und er pausiert so nicht mehr."
                 }
             },
-            "docsLabel": "Read the Human in the loop docs"
+            "docsLabel": "Doku zu Mensch im Loop lesen"
         },
         "bring-your-own-ai": {
-            "crumb": "Bring your own AI",
-            "title": "Run your Coworkers on the AI you pay for.",
-            "lede": "Plug in your Claude or ChatGPT plan, an API key or your own model. Or run on the Rerun model, paid from the credits of your plan. Switch without rewriting a Coworker.",
-            "metaTitle": "Bring Your Own AI: Claude, ChatGPT or a Key",
-            "metaDescription": "Run Rerun Coworkers on your Claude or ChatGPT plan, an Anthropic, OpenAI, Google or OpenRouter key, or your own model, with backups when a plan runs out.",
-            "caption": "Claude limit reached: the Coworker carries on with its backup, same conversation.",
+            "crumb": "Eigene KI mitbringen",
+            "title": "Deine Coworker auf der KI, die du bezahlst.",
+            "lede": "Verbinde dein Claude- oder ChatGPT-Abo, einen API-Schlüssel oder dein eigenes Modell. Oder nutze das Rerun-Modell, bezahlt aus den Credits deines Tarifs. Wechseln, ohne einen Coworker umzubauen.",
+            "metaTitle": "Eigene KI: Claude, ChatGPT oder ein Schlüssel",
+            "metaDescription": "Rerun-Coworker mit deinem Claude- oder ChatGPT-Abo, Schlüsseln von Anthropic, OpenAI, Google, OpenRouter oder eigenem Modell, mit Backups.",
+            "caption": "Claude-Limit erreicht: Der Coworker macht mit seinem Backup weiter, im selben Gespräch.",
             "plate": {
-                "name": "Developer",
-                "job": "Turns tickets into pull requests"
+                "name": "Entwickler",
+                "job": "Macht aus Tickets Pull Requests"
             },
             "steps": {
                 "1": {
-                    "title": "Open AI providers",
-                    "body": "From the workspace pill, click AI providers. Add subscription signs in to Claude or ChatGPT once; Add API key takes a key.",
+                    "title": "KI-Anbieter öffnen",
+                    "body": "Klick in der Workspace-Pille auf KI-Anbieter. Abo hinzufügen meldet dich einmal bei Claude oder ChatGPT an, API-Schlüssel hinzufügen nimmt einen Schlüssel.",
                     "ui": {
                         "1": "Acme",
-                        "2": "AI providers",
-                        "3": "Add subscription",
-                        "4": "Add API key"
+                        "2": "KI-Anbieter",
+                        "3": "Abo hinzufügen",
+                        "4": "API-Schlüssel hinzufügen"
                     }
                 },
                 "2": {
-                    "title": "Pick the model",
-                    "body": "Set the workspace default, or click the model pill in any chat. The star saves it as that Coworker’s default.",
+                    "title": "Modell wählen",
+                    "body": "Leg das Standardmodell des Workspace fest oder klick in einem Chat auf die Modell-Pille. Der Stern speichert es als Standard dieses Coworkers.",
                     "ui": {
-                        "1": "Default model",
-                        "2": "Change",
+                        "1": "Standardmodell",
+                        "2": "Ändern",
                         "3": "Opus 5.5"
                     }
                 },
                 "3": {
-                    "title": "Add a backup",
-                    "body": "Unter Backups fügst du die Modelle hinzu, auf die gewechselt wird, wenn ein Abo sein Limit erreicht oder ein Modell ausfällt. Der Coworker macht im selben Chat weiter.",
+                    "title": "Backup hinzufügen",
+                    "body": "Füg unter Backups die Modelle hinzu, auf die gewechselt wird, wenn ein Abo sein Limit erreicht oder ein Modell ausfällt. Der Coworker macht im selben Chat weiter.",
                     "ui": {
-                        "1": "AI providers",
+                        "1": "KI-Anbieter",
                         "2": "Backups",
-                        "3": "Add backup"
+                        "3": "Backup hinzufügen"
                     }
                 }
             },
-            "abilitiesTitle": "Your models, your bill.",
+            "abilitiesTitle": "Deine Modelle, deine Rechnung.",
             "abilities": {
                 "subscriptions": {
-                    "title": "Your subscription",
-                    "line": "Claude Pro or Max, ChatGPT Plus or Pro. The model then costs nothing on the Rerun side."
+                    "title": "Dein Abo",
+                    "line": "Claude Pro oder Max, ChatGPT Plus oder Pro. Das Modell kostet auf Rerun-Seite dann nichts."
                 },
                 "keys": {
-                    "title": "Your API keys",
-                    "line": "Anthropic, OpenAI, Google or OpenRouter, or a custom endpoint that speaks the OpenAI chat format."
+                    "title": "Deine API-Schlüssel",
+                    "line": "Anthropic, OpenAI, Google oder OpenRouter, oder ein eigener Endpoint im OpenAI-Chat-Format."
                 },
                 "backups": {
-                    "title": "Backup models",
-                    "line": "Bis zu {maxBackups} Backups, der Reihe nach versucht, wenn ein Abo sein Limit erreicht oder ein Modell ausfällt."
+                    "title": "Backup-Modelle",
+                    "line": "Bis zu {maxBackups} Backups, der Reihe nach probiert, wenn ein Abo sein Limit erreicht oder ein Modell ausfällt."
                 },
                 "reasoning": {
-                    "title": "Reasoning effort",
-                    "line": "Default, Low, Medium or High for each model, saved with it as a Coworker’s default."
+                    "title": "Denkaufwand",
+                    "line": "Standard, Niedrig, Mittel oder Hoch pro Modell, gespeichert als Standard eines Coworkers."
                 }
             },
-            "templatesTitle": "Coworkers that do the heavy thinking.",
+            "templatesTitle": "Coworker für schwere Denkarbeit.",
             "faq": {
                 "1": {
-                    "question": "Can I use my Claude or ChatGPT subscription?",
-                    "answer": "Yes. Under AI providers, click Add subscription and sign in to Claude Pro or Max, or ChatGPT Plus or Pro. Coworkers on it spend no Rerun credits. Connecting one needs an active plan or a running trial."
+                    "question": "Kann ich mein Claude- oder ChatGPT-Abo nutzen?",
+                    "answer": "Ja. Klick unter KI-Anbieter auf Abo hinzufügen und melde dich bei Claude Pro oder Max oder ChatGPT Plus oder Pro an. Coworker darauf verbrauchen keine Rerun-Credits. Verbinden geht mit aktivem Tarif oder laufender Testphase."
                 },
                 "2": {
-                    "question": "Can I run an open-source or self-hosted model?",
-                    "answer": "Yes, through a Custom endpoint: any server that speaks the OpenAI chat format, at an address your workspace’s machine can reach. OpenRouter also carries open models on your own key."
+                    "question": "Kann ich ein Open-Source- oder selbst gehostetes Modell nutzen?",
+                    "answer": "Ja, über einen Custom Endpoint: jeder Server im OpenAI-Chat-Format, unter einer Adresse, die die Maschine deines Workspace erreicht. OpenRouter bietet auch offene Modelle mit deinem eigenen Schlüssel."
                 },
                 "3": {
-                    "question": "What happens when my plan hits its limit?",
-                    "answer": "The Coworker carries on with the first backup in your list, in the same conversation, and a line says which model took over. Once the plan resets, it goes back. Rerun credit as last resort stays off unless you turn it on."
+                    "question": "Was passiert, wenn mein Abo sein Limit erreicht?",
+                    "answer": "Der Coworker macht mit dem ersten Backup deiner Liste weiter, im selben Gespräch, und eine Zeile nennt das neue Modell. Nach dem Reset des Abos wechselt er zurück. Rerun-Guthaben als letzte Reserve bleibt aus, bis du es einschaltest."
                 },
                 "4": {
-                    "question": "What is reasoning effort?",
-                    "answer": "How long a model thinks before it answers: Default, Low, Medium or High, from the settings icon on its row in the picker. It is there for Claude, OpenAI and Google models; the Rerun model runs at the level its provider picks."
+                    "question": "Was ist Denkaufwand?",
+                    "answer": "Wie lange ein Modell nachdenkt, bevor es antwortet: Standard, Niedrig, Mittel oder Hoch, über das Einstellungssymbol in seiner Zeile der Auswahl. Es gilt für Claude-, OpenAI- und Google-Modelle; das Rerun-Modell läuft auf der Stufe, die sein Anbieter wählt."
                 },
                 "5": {
-                    "question": "What do Rerun credits pay for?",
-                    "answer": "The Rerun model and paid data. Pro includes {monthlyCredits} credits every month. A Coworker on your own key or subscription costs nothing on the Rerun side."
+                    "question": "Wofür zahlen Rerun-Credits?",
+                    "answer": "Für das Rerun-Modell und bezahlte Daten. Pro enthält jeden Monat {monthlyCredits} Credits. Ein Coworker mit eigenem Schlüssel oder Abo kostet auf Rerun-Seite nichts."
                 }
             },
-            "docsLabel": "Read the model docs"
+            "docsLabel": "Modell-Doku lesen"
         },
         "security": {
-            "crumb": "Security",
-            "title": "Your data, backed up and kept apart.",
-            "lede": "Jeder Workspace läuft auf einer privaten Maschine, die jede Nacht gesichert und verschlüsselt wird. Schlüssel erreichen das Modell nie, Ausgaben haben einen Schalter, und der Code ist Open Source.",
-            "metaTitle": "Security: Backups, Secrets and Open Source",
+            "crumb": "Sicherheit",
+            "title": "Deine Daten, gesichert und getrennt.",
+            "lede": "Jeder Workspace läuft auf einer privaten Maschine, jede Nacht gesichert und verschlüsselt. Schlüssel erreichen das Modell nie, Ausgaben haben einen Schalter, der Code ist Open Source.",
+            "metaTitle": "Sicherheit: Backups, Geheimnisse und Open Source",
             "metaDescription": "Rerun sichert jeden bezahlten Workspace nachts verschlüsselt, getrennt von seiner Maschine. Geheimnisse erreichen das Modell nie. Code unter AGPL-3.0.",
-            "caption": "A masked form: the key goes to the machine, the Coworker only learns its name.",
+            "caption": "Ein maskiertes Formular: Der Schlüssel geht an die Maschine, der Coworker erfährt nur seinen Namen.",
             "plate": {
-                "name": "Payroll Clerk",
-                "job": "Checks payroll before cut-off"
+                "name": "Lohnbuchhalter",
+                "job": "Prüft die Lohnabrechnung vor Stichtag"
             },
             "steps": {
                 "1": {
-                    "title": "A machine of your own",
-                    "body": "Dein Workspace läuft auf einer privaten Maschine, isoliert von jedem anderen Konto. Nichts wird zwischen Workspaces ausgetauscht."
+                    "title": "Eine eigene Maschine",
+                    "body": "Dein Workspace läuft auf einer privaten Maschine, isoliert von jedem anderen Konto. Nichts wandert zwischen Workspaces."
                 },
                 "2": {
-                    "title": "Keys in masked forms",
-                    "body": "When a Coworker needs a key, it opens a masked form. The value goes to the machine and never enters the chat.",
+                    "title": "Schlüssel in maskierten Formularen",
+                    "body": "Braucht ein Coworker einen Schlüssel, öffnet er ein maskiertes Formular. Der Wert geht an die Maschine und nie in den Chat.",
                     "ui": {
-                        "1": "Credential needed",
-                        "2": "Paste the value",
-                        "3": "Save"
+                        "1": "Zugangsdaten nötig",
+                        "2": "Wert einfügen",
+                        "3": "Speichern"
                     }
                 },
                 "3": {
-                    "title": "Backed up every night",
-                    "body": "Each night the machine of a paid workspace is backed up, encrypted and stored away from it. We restore on request."
+                    "title": "Jede Nacht gesichert",
+                    "body": "Jede Nacht wird die Maschine eines bezahlten Workspace gesichert, verschlüsselt und getrennt von ihr abgelegt. Wir stellen auf Anfrage wieder her."
                 }
             },
-            "abilitiesTitle": "What keeps your workspace safe.",
+            "abilitiesTitle": "Was deinen Workspace schützt.",
             "abilities": {
                 "backups": {
-                    "title": "Nightly encrypted backups",
-                    "line": "Coworkers, memories, skills, files, databases and the Vault, taken during the night of your time zone."
+                    "title": "Nächtliche verschlüsselte Backups",
+                    "line": "Coworker, Erinnerungen, Skills, Dateien, Datenbanken und der Vault, gesichert in der Nacht deiner Zeitzone."
                 },
                 "secrets": {
-                    "title": "Secrets the model never sees",
-                    "line": "The Coworker gets a variable name and uses $'{NAME}': the value resolves on the machine at run time."
+                    "title": "Geheimnisse, die das Modell nie sieht",
+                    "line": "Der Coworker bekommt einen Variablennamen und nutzt $'{NAME}': Der Wert wird erst zur Laufzeit auf der Maschine aufgelöst."
                 },
                 "spending": {
-                    "title": "Allow spending",
-                    "line": "One switch in Billing stops all spending of Rerun credits. Coworkers on your own AI keep working."
+                    "title": "Ausgaben erlauben",
+                    "line": "Ein Schalter in der Abrechnung stoppt jede Ausgabe von Rerun-Credits. Coworker mit eigener KI arbeiten weiter."
                 },
                 "open-source": {
-                    "title": "Open source, AGPL-3.0",
-                    "line": "Read the code Rerun Cloud runs, or host it yourself on your own server with Docker."
+                    "title": "Open Source, AGPL-3.0",
+                    "line": "Lies den Code, den Rerun Cloud betreibt, oder hoste ihn selbst auf deinem Server mit Docker."
                 }
             },
-            "templatesTitle": "Coworkers that handle sensitive work.",
+            "templatesTitle": "Coworker für heikle Arbeit.",
             "faq": {
                 "1": {
-                    "question": "Where is my data stored?",
-                    "answer": "Auf der privaten Maschine deines Workspace, isoliert von jedem anderen Konto. Zugangsdaten bleiben auf dieser Maschine: Die Datenbank von Rerun speichert nur den Namen jeder Variable, nie den Wert."
+                    "question": "Wo liegen meine Daten?",
+                    "answer": "Auf der privaten Maschine deines Workspace, isoliert von jedem anderen Konto. Zugangsdaten bleiben dort: Die Datenbank von Rerun speichert nur den Namen jeder Variable, nie den Wert."
                 },
                 "2": {
-                    "question": "How are backups handled?",
-                    "answer": "Each night of your time zone, Rerun backs up the machine of every paid workspace, encrypted and stored away from it. A Coworker in the middle of a run is never cut off. If something goes wrong, write to help@rerun.build and we restore it."
+                    "question": "Wie laufen die Backups?",
+                    "answer": "Jede Nacht deiner Zeitzone sichert Rerun die Maschine jedes bezahlten Workspace, verschlüsselt und getrennt von ihr abgelegt. Ein Coworker mitten in einer Ausführung wird nie unterbrochen. Geht etwas schief, schreib an help@rerun.build, und wir stellen wieder her."
                 },
                 "3": {
-                    "question": "Is a key I give a Coworker sent to the model?",
-                    "answer": "No. It goes through a masked form straight to the machine, and the Coworker only learns which variable was filled. Never paste a secret in the chat itself: the conversation is stored and sent to the model."
+                    "question": "Geht ein Schlüssel, den ich einem Coworker gebe, ans Modell?",
+                    "answer": "Nein. Er läuft über ein maskiertes Formular direkt an die Maschine, und der Coworker erfährt nur, welche Variable gefüllt wurde. Füg nie ein Geheimnis in den Chat ein: Die Unterhaltung wird gespeichert und ans Modell gesendet."
                 },
                 "4": {
-                    "question": "Can a Coworker spend money on its own?",
-                    "answer": "Paid data waits for your yes on an estimated cost, unless you allow a Coworker to spend without asking. The Allow spending switch in Billing stops every credit spend at once, for the Rerun model and for paid data."
+                    "question": "Kann ein Coworker von sich aus Geld ausgeben?",
+                    "answer": "Bezahlte Daten warten auf dein Ja zu den geschätzten Kosten, außer du erlaubst einem Coworker, ohne Nachfrage auszugeben. Der Schalter Ausgaben erlauben in der Abrechnung stoppt sofort jede Credit-Ausgabe, für das Rerun-Modell wie für bezahlte Daten."
                 },
                 "5": {
-                    "question": "Can I read the code or host it myself?",
-                    "answer": "Yes. Rerun is open source under AGPL-3.0: the same product Rerun Cloud runs, for you to host on your own server, with no plan, no credit and no limit on Coworkers or seats."
+                    "question": "Kann ich den Code lesen oder selbst hosten?",
+                    "answer": "Ja. Rerun ist Open Source unter AGPL-3.0: dasselbe Produkt wie Rerun Cloud, zum Hosten auf deinem eigenen Server, ohne Tarif, ohne Credits und ohne Grenze für Coworker oder Plätze."
                 }
             },
-            "docsLabel": "Read about backups"
+            "docsLabel": "Mehr zu Backups lesen"
         },
         "workspaces": {
-            "crumb": "Workspaces & team",
-            "title": "A workspace per business, your team for free.",
-            "lede": "Each business, client or brand gets its own workspace: its own Coworkers, apps, Brain and machine. Invite your whole team at no extra cost, and choose who reaches each Box.",
-            "metaTitle": "Workspaces and Free Team Seats",
-            "metaDescription": "One Rerun account holds a workspace per business, each with its own Coworkers, apps and Brain. Invite your team for free and set who reaches each Box.",
-            "caption": "The workspace switcher, and the whole team on the same board.",
+            "crumb": "Workspaces & Team",
+            "title": "Ein Workspace pro Firma, dein Team gratis.",
+            "lede": "Jede Firma, jeder Kunde, jede Marke bekommt einen eigenen Workspace: eigene Coworker, Apps, eigenes Brain, eigene Maschine. Lade dein ganzes Team ohne Aufpreis ein und bestimme, wer welche Box erreicht.",
+            "metaTitle": "Workspaces und kostenlose Team-Plätze",
+            "metaDescription": "Ein Rerun-Konto hält einen Workspace pro Firma, jeweils mit eigenen Coworkern, Apps und Brain. Team gratis einladen, Zugriff pro Box steuern.",
+            "caption": "Der Workspace-Wechsler, und das ganze Team auf demselben Board.",
             "plate": {
-                "name": "Client Reporter",
-                "job": "Sends each client a weekly report"
+                "name": "Kunden-Reporter",
+                "job": "Sendet jedem Kunden einen Wochenbericht"
             },
             "steps": {
                 "1": {
-                    "title": "Create a workspace",
-                    "body": "Open the pill in the top left corner and create one. It opens on its own onboarding, with a machine of its own.",
+                    "title": "Workspace erstellen",
+                    "body": "Öffne die Pille oben links und erstelle einen. Er startet mit eigenem Onboarding und eigener Maschine.",
                     "ui": {
                         "1": "Acme",
-                        "2": "New workspace",
-                        "3": "e.g. Acme Inc.",
-                        "4": "Create workspace"
+                        "2": "Neuer Workspace",
+                        "3": "z. B. Acme GmbH",
+                        "4": "Workspace erstellen"
                     }
                 },
                 "2": {
-                    "title": "Invite your team",
-                    "body": "In Members, type an email and pick the Boxes they reach: All Boxes, or None, assign later. Then click Invite.",
+                    "title": "Team einladen",
+                    "body": "Tipp unter Mitglieder eine E-Mail und wähl die Boxes, die sie erreichen: Alle Boxes oder Keine, später zuweisen. Dann auf Einladen klicken.",
                     "ui": {
-                        "1": "Members",
-                        "2": "teammate@rerun.build",
-                        "3": "All Boxes",
-                        "4": "Invite"
+                        "1": "Mitglieder",
+                        "2": "kollege@rerun.build",
+                        "3": "Alle Boxes",
+                        "4": "Einladen"
                     }
                 },
                 "3": {
-                    "title": "Set access by Box",
-                    "body": "Right-click a Box, then Manage access: everyone, or only selected people, each with Can use or Can manage.",
+                    "title": "Zugriff pro Box",
+                    "body": "Rechtsklick auf eine Box, dann Zugriff verwalten: alle oder nur ausgewählte Personen, jeweils mit Kann nutzen oder Kann verwalten.",
                     "ui": {
-                        "1": "Manage access",
-                        "2": "Only selected people",
-                        "3": "Can manage"
+                        "1": "Zugriff verwalten",
+                        "2": "Nur ausgewählte Personen",
+                        "3": "Kann verwalten"
                     }
                 }
             },
-            "abilitiesTitle": "Kept apart, shared by the team.",
+            "abilitiesTitle": "Getrennt, vom Team geteilt.",
             "abilities": {
                 "boundary": {
-                    "title": "A hard boundary",
-                    "line": "Nothing crosses workspaces: not a Coworker, not the shared database, not an API key."
+                    "title": "Eine harte Grenze",
+                    "line": "Nichts wandert zwischen Workspaces: kein Coworker, keine geteilte Datenbank, kein API-Schlüssel."
                 },
                 "boxes": {
-                    "title": "Boxes inside each one",
-                    "line": "Group Coworkers by team, client or project. A Box is free, and moving a Coworker keeps everything it has."
+                    "title": "Boxes in jedem Workspace",
+                    "line": "Gruppiere Coworker nach Team, Kunde oder Projekt. Eine Box ist gratis, und ein umgezogener Coworker behält alles."
                 },
                 "seats": {
-                    "title": "Seats at no cost",
-                    "line": "Neither Pro nor the trial limits seats. Adding a colleague does not change the bill."
+                    "title": "Plätze ohne Kosten",
+                    "line": "Weder Pro noch die Testphase begrenzen Plätze. Ein Kollege mehr ändert die Rechnung nicht."
                 },
                 "roles": {
-                    "title": "Admins and members",
-                    "line": "Admins run billing, members and AI providers. Members use the Coworkers of the Boxes they reach."
+                    "title": "Admins und Mitglieder",
+                    "line": "Admins verwalten Abrechnung, Mitglieder und KI-Anbieter. Mitglieder nutzen die Coworker der Boxes, die sie erreichen."
                 }
             },
-            "templatesTitle": "Coworkers the whole team leans on.",
+            "templatesTitle": "Coworker, auf die sich das Team stützt.",
             "faq": {
                 "1": {
-                    "question": "How much does an extra seat cost?",
-                    "answer": "Nothing. Neither Pro nor the trial limits seats, so invite the whole team, including the people who only answer a question once a week."
+                    "question": "Was kostet ein zusätzlicher Platz?",
+                    "answer": "Nichts. Weder Pro noch die Testphase begrenzen Plätze, also lade das ganze Team ein, auch wer nur einmal pro Woche eine Frage beantwortet."
                 },
                 "2": {
-                    "question": "When should I use several workspaces?",
-                    "answer": "When the businesses share nothing: an agency with one per client, a founder with a company and a side project. For one business with several teams, use Boxes inside one workspace instead."
+                    "question": "Wann nehme ich mehrere Workspaces?",
+                    "answer": "Wenn die Firmen nichts teilen: eine Agentur mit einem Workspace pro Kunde, ein Gründer mit Firma und Nebenprojekt. Für eine Firma mit mehreren Teams nimm Boxes in einem Workspace."
                 },
                 "3": {
-                    "question": "Does each workspace need its own plan?",
-                    "answer": "Yes. A workspace is one plan, one machine and one set of members, which is what keeps it apart from the others. Switch between them from the pill in the top left corner."
+                    "question": "Braucht jeder Workspace einen eigenen Tarif?",
+                    "answer": "Ja. Ein Workspace ist ein Tarif, eine Maschine und ein Satz Mitglieder, und genau das hält ihn von den anderen getrennt. Gewechselt wird über die Pille oben links."
                 },
                 "4": {
-                    "question": "Can I keep a Box private?",
-                    "answer": "Yes. Right-click it, pick Manage access, then Only selected people. Can use chats with its Coworkers and sees their work; Can manage also edits, moves and deletes them. Admins always reach every Box."
+                    "question": "Kann ich eine Box privat halten?",
+                    "answer": "Ja. Rechtsklick, Zugriff verwalten, dann Nur ausgewählte Personen. Kann nutzen chattet mit ihren Coworkern und sieht ihre Arbeit; Kann verwalten bearbeitet, verschiebt und löscht sie auch. Admins erreichen immer jede Box."
                 },
                 "5": {
-                    "question": "Can a colleague talk to a Coworker I hired?",
-                    "answer": "Yes, if they can use its Box. A Coworker belongs to the workspace, not to the person who created it: anyone with access can give it work, read what it did and answer its questions."
+                    "question": "Kann ein Kollege mit meinem Coworker sprechen?",
+                    "answer": "Ja, wenn er seine Box nutzen darf. Ein Coworker gehört zum Workspace, nicht zu seinem Ersteller: Wer Zugriff hat, kann ihm Arbeit geben, nachlesen, was er getan hat, und seine Fragen beantworten."
                 }
             },
-            "docsLabel": "Read the Teams and workspaces docs"
+            "docsLabel": "Doku zu Teams und Workspaces lesen"
         }
     },
     "mocks": {
         "bringYourOwnAi": {
-            "ask": "Turn ticket 214 into a pull request",
-            "readIssue": "GitHub · Read issue #214",
-            "createBranch": "GitHub · Create branch",
-            "switch": "Claude limit reached · GPT-6 Sol until 4:40 PM",
-            "openPullRequest": "GitHub · Open pull request",
-            "pullRequest": "#215 Fix the rounding of VAT on credit notes",
-            "reply": "Picked up where I was: pull request #215 is open, and the tests are green.",
+            "ask": "Mach aus Ticket 214 einen Pull Request",
+            "readIssue": "GitHub · Issue #214 lesen",
+            "createBranch": "GitHub · Branch erstellen",
+            "switch": "Claude-Limit erreicht · GPT-6 Sol bis 16:40",
+            "openPullRequest": "GitHub · Pull Request öffnen",
+            "pullRequest": "#215 MwSt-Rundung bei Gutschriften korrigieren",
+            "reply": "Da weiter, wo ich stand: Pull Request #215 ist offen, die Tests sind grün.",
             "providers": {
-                "title": "AI providers",
-                "description": "The plans and API keys your coworkers run on."
+                "title": "KI-Anbieter",
+                "description": "Abos und API-Schlüssel, auf denen deine Coworker laufen."
             },
-            "defaultModel": "Default model",
-            "defaultModelDescription": "Via Claude. Coworkers with no model of their own run on it.",
-            "change": "Change",
+            "defaultModel": "Standardmodell",
+            "defaultModelDescription": "Über Claude. Coworker ohne eigenes Modell laufen darauf.",
+            "change": "Ändern",
             "backups": "Backups",
-            "addBackup": "Add backup",
-            "backupMeta": "1st · via ChatGPT",
-            "lastResort": "Rerun credit as last resort",
-            "lastResortDescription": "Only when every plan is out"
+            "addBackup": "Backup hinzufügen",
+            "backupMeta": "1. · über ChatGPT",
+            "lastResort": "Rerun-Guthaben als letzte Reserve",
+            "lastResortDescription": "Nur wenn alle Abos leer sind"
         },
         "desktopApp": {
             "menubarApp": "Numbers",
-            "menubarItems": "File Edit Insert Table Format",
-            "menubarClock": "Tue 9:41",
-            "sheetTitle": "Q3 plan",
+            "menubarItems": "Ablage Bearbeiten Einsetzen Tabelle Format",
+            "menubarClock": "Di. 9:41",
+            "sheetTitle": "Plan Q3",
             "quickAsk": {
-                "placeholder": "Ask your Chief of Staff…",
-                "hint": "Enter to send, Esc to close",
-                "holdToTalk": "Hold <key>Space</key> to talk",
-                "send": "Send"
+                "placeholder": "Frag deinen Chief of Staff…",
+                "hint": "Enter zum Senden, Esc zum Schließen",
+                "holdToTalk": "<key>Leertaste</key> halten zum Sprechen",
+                "send": "Senden"
             },
             "bubble": {
-                "status": "needs your go",
-                "message": "Marc asks for slots next week. Send him the three I picked?"
+                "status": "braucht dein Go",
+                "message": "Marc fragt nach Terminen nächste Woche. Soll ich ihm die drei gewählten schicken?"
             }
         },
         "leadData": {
-            "intro": "I found {people, plural, one {# decision-maker} other {# decision-makers}} at the companies on your list. Their work emails and phone numbers are paid data, so I need your go first.",
-            "title": "Work emails and phone numbers of {people, plural, one {# decision-maker} other {# decision-makers}}",
+            "intro": "Ich habe {people, plural, one {# Entscheider} other {# Entscheider}} in den Firmen deiner Liste gefunden. Ihre Geschäfts-E-Mails und Telefonnummern sind bezahlte Daten, dafür brauche ich erst dein Go.",
+            "title": "Geschäfts-E-Mails und Telefonnummern von {people, plural, one {# Entscheider} other {# Entscheidern}}",
             "lines": {
-                "1": "Finding emails",
-                "2": "Finding phone numbers"
+                "1": "E-Mails suchen",
+                "2": "Telefonnummern suchen"
             },
-            "total": "Estimated total",
-            "credits": "{count, plural, one {credit} other {credits}}",
-            "notNow": "Not now",
-            "alwaysAllow": "Always allow",
-            "approveOnce": "Approve once"
+            "total": "Geschätzte Summe",
+            "credits": "{count, plural, one {Credit} other {Credits}}",
+            "notNow": "Nicht jetzt",
+            "alwaysAllow": "Immer erlauben",
+            "approveOnce": "Einmal freigeben"
         },
         "mobileApp": {
-            "now": "now",
-            "pushTitle": "Late shipments · Needs approval",
-            "pushBody": "3 orders will ship 2 days late. Email the 3 customers with the new date before they ask?",
+            "now": "jetzt",
+            "pushTitle": "Verspätete Lieferungen · Freigabe nötig",
+            "pushBody": "3 Bestellungen kommen 2 Tage später. Die 3 Kunden mit neuem Datum mailen, bevor sie fragen?",
             "actions": {
-                "1": "Approve",
-                "2": "Deny",
-                "3": "Open"
+                "1": "Freigeben",
+                "2": "Ablehnen",
+                "3": "Öffnen"
             },
             "faceId": "Face ID"
         },
         "security": {
-            "ask": "To check the March payroll before the cut-off, I need to read the export in your payroll tool.",
+            "ask": "Um die März-Lohnabrechnung vor dem Stichtag zu prüfen, muss ich den Export in deinem Lohntool lesen.",
             "form": {
-                "title": "Credential needed",
-                "description": "I only read the payroll export, nothing is changed.",
-                "label": "Payroll API key",
-                "helper": "Settings > Developers > API keys · Stored as {key}",
-                "whereToFind": "Where to find it",
-                "note": "Stored on your engine as a coworker variable. Never sent to the model.",
-                "skip": "Skip",
-                "save": "Save"
+                "title": "Zugangsdaten nötig",
+                "description": "Ich lese nur den Lohnexport, nichts wird geändert.",
+                "label": "API-Schlüssel Lohnabrechnung",
+                "helper": "Einstellungen > Entwickler > API-Schlüssel · Gespeichert als {key}",
+                "whereToFind": "Wo finde ich ihn?",
+                "note": "Gespeichert auf deiner Engine als Coworker-Variable. Nie ans Modell gesendet.",
+                "skip": "Überspringen",
+                "save": "Speichern"
             },
             "receipt": {
-                "title": "Keys",
-                "meta": "1 of 1 stored",
-                "label": "Payroll API key",
-                "stored": "Stored",
-                "note": "Stored on the Box. The coworker only sees the names."
+                "title": "Schlüssel",
+                "meta": "1 von 1 gespeichert",
+                "label": "API-Schlüssel Lohnabrechnung",
+                "stored": "Gespeichert",
+                "note": "In der Box gespeichert. Der Coworker sieht nur die Namen."
             },
-            "runCommand": "Run a command",
-            "reply": "Read the March export: 42 payslips, 2 changed since February."
+            "runCommand": "Befehl ausführen",
+            "reply": "März-Export gelesen: 42 Gehaltsabrechnungen, 2 seit Februar geändert."
         },
         "yourComputer": {
-            "ask": "<computer></computer> encode the rushes of day 2 for the editor",
-            "reply": "46 clips in day-2. I start with the first one to check the settings, then run the others as a job.",
-            "cardTitle": "Run a command on <computer></computer>",
-            "purpose": "Encode the first clip of day 2 as a ProRes proxy for the editor.",
+            "ask": "<computer></computer> kodiere die Rushes von Tag 2 für den Cutter",
+            "reply": "46 Clips in day-2. Ich starte mit dem ersten, prüfe die Einstellungen und schicke den Rest als Job.",
+            "cardTitle": "Befehl auf <computer></computer> ausführen",
+            "purpose": "Ersten Clip von Tag 2 als ProRes-Proxy für den Cutter kodieren.",
             "folder": "In {folder}",
-            "deny": "Deny",
-            "alwaysAllow": "Always allow {program}",
-            "allow": "Allow"
+            "deny": "Ablehnen",
+            "alwaysAllow": "{program} immer erlauben",
+            "allow": "Erlauben"
         }
     }
 }

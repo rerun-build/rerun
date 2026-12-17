@@ -2,10 +2,10 @@
     "metadata": {
         "layout": {
             "title": "Uzmanlar",
-            "description": "Rerun'da yapay zeka ajanlarınızı tasarlayacak, yayına alacak ve yürütecek güvenilir geliştiricileri ve stüdyoları keşfedin."
+            "description": "Rerun'da yapay zeka ajanlarınızı kuracak güvenilir geliştiricileri bulun."
         },
         "directory": {
-            "title": "En iyi yapay zeka uzmanlarını işe alın",
+            "title": "En İyi Yapay Zeka Uzmanlarını Bulun",
             "description": "Sonuç veren yapay zeka ajanları kuran onaylı geliştiriciler, serbest çalışanlar ve stüdyolarla çalışın. Rerun uzmanlarını beceri ve konuma göre bulun."
         },
         "program": {
@@ -149,16 +149,16 @@
         "cta": {
             "label": "Uzman programı",
             "title": "Rerun uzmanı olun",
-            "subtitle": "Bir kez başvurun. Her başvuruyu elle inceliyoruz ve uygun bir profil uzman dizininde yayınlanır."
+            "subtitle": "Bir kez başvurun. Her başvuruyu elle inceleriz, uygun profil uzman dizininde yayına girer."
         },
         "valueProps": {
             "badge": "Neden Rerun",
-            "title": "Serbest çalışanlar ve stüdyolar neden Rerun ile çalışıyor.",
+            "title": "Serbest çalışanlar ve stüdyolar neden Rerun'da kuruyor.",
             "subtitle": "Siz coworker'ı teslim edersiniz, müşteri onu çalıştırmaya devam eder. Kiralanacak altyapı yok, kimsenin okumadığı devir belgesi yok.",
             "cells": {
                 "ship": {
                     "title": "Aylarda değil, günlerde teslim edin",
-                    "desc": "Kullanıma hazır coworker'lar ve {connectorCount}+ uygulamayla, her biri tek tıkla başlayın. İlk demonuzdan önce kurulacak bir şey yok."
+                    "desc": "Hazır coworker'lar ve {connectorCount}+ uygulamayla, her biri tek tıkla başlayın. İlk demodan önce kurulacak hiçbir şey yok."
                 },
                 "harness": {
                     "title": "Yalnızca prompt'u değil, tüm düzeneği kurun",
@@ -166,19 +166,19 @@
                 },
                 "board": {
                     "title": "Sohbet geçmişi değil, canlı bir pano teslim edin",
-                    "desc": "Çalıştırmalar, maliyet, başarı oranı ve insan gerektiren işler panoda canlı. Müşteriniz durum sormak için size yazmadan işin yapıldığını görür."
+                    "desc": "Çalıştırmalar, maliyet, başarı oranı ve insan bekleyen işler panoda canlı. Müşteriniz durum sormadan işin ilerlediğini görür."
                 },
                 "handoff": {
                     "title": "Elinden tutmadan devredin",
-                    "desc": "Hassas bir işten önce coworker durur ve müşterinize sorar. Müşteri uygulamadan veya Slack'ten onaylar, böylece döngüde sonsuza dek siz kalmazsınız."
+                    "desc": "Hassas bir işten önce coworker durur ve müşterinize sorar. Müşteri uygulamadan ya da Slack'ten onaylar, döngüde sonsuza dek siz kalmazsınız."
                 },
                 "running": {
                     "title": "Siz gittikten sonra da çalışır",
-                    "desc": "Coworker'lar müşterinin kendi makinesinde, bir zamanlamayla veya bir tetikleyiciyle 7/24 çalışır. Bekçilik yok, gece 2'de acil arama yok."
+                    "desc": "Coworker'lar müşterinin kendi makinesinde 7/24 çalışır, zamanlamayla ya da tetikleyiciyle. Bekçilik yok, gece 2'de acil arama yok."
                 },
                 "improving": {
                     "title": "Teslim ettiğiniz coworker gelişmeye devam eder",
-                    "desc": "Müşteri hakkında öğrendiklerini not eder, böylece teslim ettiğiniz iş eskimek yerine kendiliğinden keskinleşir."
+                    "desc": "Müşteri hakkında öğrendiklerini not eder. Teslim ettiğiniz iş eskimez, kendiliğinden keskinleşir."
                 }
             }
         },
@@ -189,11 +189,11 @@
             "items": {
                 "listed": {
                     "title": "Uzman dizininde yer alın",
-                    "desc": "Müşterilerin göz attığı, beceri ve bütçeye göre filtrelediği ve tek tıkla iletişime geçtiği herkese açık bir profil. Gelen her talep doğrudan gelen kutunuza düşer."
+                    "desc": "Müşterilerin gezip beceri ve bütçeye göre filtrelediği, tek tıkla ulaştığı herkese açık profil. Gelen her talep doğrudan gelen kutunuza düşer."
                 },
                 "revenue": {
                     "title": "Getirdiğiniz her müşteriden %20 kazanın",
-                    "desc": "Sisteme aldığınız bir müşteri abone olduğunda, kaldığı sürece her ay Rerun planının %20'sini kazanırsınız."
+                    "desc": "Getirdiğiniz müşteri abone olduğunda, kaldığı sürece her ay Rerun planının %20'sini kazanırsınız."
                 }
             }
         },
@@ -217,7 +217,7 @@
                 },
                 "matching": {
                     "label": "Müşteri eşleştirme",
-                    "regular": "Müşteri adaylarınızı kendiniz ararsınız",
+                    "regular": "Adayları kendiniz ararsınız",
                     "expert": "Gelen talepler beceri ve bütçeye göre size yönlendirilir"
                 },
                 "revenue": {
@@ -246,7 +246,7 @@
             "button": "Uzman olarak başvurun",
             "sent": {
                 "title": "Başvuru alındı",
-                "description": "Her başvuruyu elle inceliyoruz. Uygun olursa profiliniz uzman dizininde yayınlanır.",
+                "description": "Her başvuruyu elle inceleriz. Uygunsa profiliniz uzman dizininde yayına girer.",
                 "close": "Kapat"
             },
             "title": "Uzman Programı'na başvurun",
@@ -347,12 +347,12 @@
             "permission": {
                 "label": "E-posta gönder",
                 "message": "Ödeme hatırlatmasını billing@acme.com adresine gönder",
-                "preview": "Konu: Fatura #1042: ödeme gecikti\n\nMerhaba, #1042 numaralı faturanın (230 $) son ödeme tarihi 20 Ağustos'tu."
+                "preview": "Konu: Fatura #1042: ödeme gecikti\n\nMerhaba, #1042 numaralı faturanın (230 $) vadesi 20 Ağustos'tu."
             },
             "resume": {
                 "question": "Muhasebe sorumlusu aranıyor · hatırlatma sırada",
                 "approval": "İade gönderildi · müşteri bilgilendirildi",
-                "permission": "E-posta billing@acme.com adresine gönderildi"
+                "permission": "E-posta billing@acme.com'a gönderildi"
             }
         },
         "monitor": {
@@ -450,7 +450,7 @@
                         "3": "- Her faturada sipariş numarası zorunlu",
                         "4": "- Faturalar Dana'ya değil, ap@acme.co adresine gider",
                         "5": "## Kişiler",
-                        "6": "- Operasyonu Dana Reyes yönetir, bir gün içinde yanıt verir",
+                        "6": "- Operasyonu Dana Reyes yönetir, bir günde yanıtlar",
                         "7": "- Üst düzey konular COO'ları üzerinden gider"
                     }
                 },

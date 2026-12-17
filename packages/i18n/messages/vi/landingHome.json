@@ -1,16 +1,16 @@
 {
     "hero": {
         "title": {
-            "lead": "Gặp gỡ <keep>các <chip>coworker</chip> AI</keep>",
+            "lead": "Gặp <keep>coworker <chip>AI</chip></keep>",
             "tail": "Giỏi hơn con người."
         },
-        "subtitle": "Chatbot chỉ bảo bạn phải làm gì. Các coworker AI hoàn thành công việc. Kết nối LLM bạn đang trả tiền vào Rerun và giao việc cho họ.",
-        "cta": "Dùng thử 5 ngày với {price}",
+        "subtitle": "Chatbot chỉ bảo bạn làm gì. Coworker AI làm xong việc. Cắm LLM bạn đang trả tiền vào Rerun rồi giao việc.",
+        "cta": "Dùng thử 5 ngày chỉ {price}",
         "productHuntAlt": "Ủng hộ Rerun trên Product Hunt",
-        "trust": "Hơn {count, number} người dùng tin tưởng Rerun cho công việc kinh doanh",
+        "trust": "Hơn {count, number} người dùng tin Rerun cho việc kinh doanh",
         "pillLeads": {
             "jobs": "Thuê một",
-            "tasks": "Thuê một coworker để",
+            "tasks": "Thuê coworker để",
             "sectors": "Rerun cho"
         },
         "tiles": {
@@ -22,12 +22,12 @@
             "tour-social": {
                 "job": "Quản lý cộng đồng",
                 "pill": "Quản lý cộng đồng",
-                "task": "Đăng bài lên mạng xã hội"
+                "task": "Đăng mạng xã hội"
             },
             "tour-docs": {
                 "job": "Chăm sóc khách hàng",
                 "pill": "Chăm sóc khách hàng",
-                "task": "Trả lời email của bạn"
+                "task": "Trả lời email"
             },
             "tour-invoices": {
                 "job": "Trợ lý điều hành",
@@ -35,15 +35,15 @@
                 "task": "Lo việc hành chính"
             },
             "tour-watch": {
-                "job": "Chuyên viên phân tích thị trường",
+                "job": "Phân tích thị trường",
                 "pill": "Phân tích thị trường",
                 "task": "Theo dõi đối thủ"
             },
             "tour-writer": {
-                "job": "Chuyên viên content marketing"
+                "job": "Content marketer"
             },
             "tour-desk": {
-                "job": "Chuyên viên phân tích doanh thu"
+                "job": "Phân tích doanh thu"
             }
         },
         "boxes": {
@@ -52,58 +52,58 @@
             "tour-ops": "Hành chính"
         },
         "handoffs": {
-            "handoff-marketing-sales": "Bài đăng hôm qua mang về 14 yêu cầu. Bốn người để lại email công việc.",
-            "handoff-marketing-ops": "Case study của Acme lên sóng thứ Năm. Hóa đơn của họ đã về chưa?"
+            "handoff-marketing-sales": "Bài hôm qua mang về 14 yêu cầu. Bốn người để lại email công việc.",
+            "handoff-marketing-ops": "Case study của Acme lên sóng thứ Năm. Hóa đơn của họ về chưa?"
         },
         "sources": {
-            "lead": "Hoạt động với gói đăng ký bạn đang trả tiền",
-            "router": "hoặc bất kỳ model nào khác, qua<router></router>"
+            "lead": "Dùng chung gói bạn đang trả tiền",
+            "router": "hoặc model nào khác, qua<router></router>"
         },
         "tools": {
-            "title": "Các <chip>coworker</chip> làm việc với công cụ của bạn.",
+            "title": "<chip>Coworker</chip> làm việc với công cụ của bạn.",
             "count": "Hơn {count, number} tích hợp"
         },
         "screen": {
             "hint": {
-                "tap": "Chạm vào một coworker để xem họ làm việc",
-                "click": "Nhấp vào một coworker để xem họ làm việc, hoặc hỏi Chief of Staff của bạn"
+                "tap": "Chạm vào coworker để xem nó làm việc",
+                "click": "Nhấp vào coworker để xem nó làm việc, hoặc hỏi Chief of Staff"
             },
-            "inboxSettings": "Tùy chọn: có trong workspace của riêng bạn",
+            "inboxSettings": "Tùy chọn: có trong workspace của bạn",
             "useCases": {
                 "find-leads": {
                     "label": "Tìm lead",
                     "ask": "Tìm các công ty SaaS ở Pháp vừa bắt đầu tuyển nhân viên bán hàng.",
-                    "request": "Còn 26 công ty sau khi loại những công ty đã có trong HubSpot. Tôi nên xếp hạng họ thế nào?"
+                    "request": "Còn 26 công ty sau khi loại những nơi đã có trong HubSpot. Xếp hạng thế nào đây?"
                 },
                 "post-on-social": {
-                    "label": "Đăng lên mạng xã hội",
-                    "ask": "Biến bài blog tuần này thành các bài đăng cho X và Instagram.",
+                    "label": "Đăng mạng xã hội",
+                    "ask": "Biến bài blog tuần này thành bài đăng cho X và Instagram.",
                     "request": "Hai câu mở đầu cho chuỗi bài. Câu nào giống giọng bạn hơn?"
                 },
                 "reply-to-customers": {
                     "label": "Trả lời khách hàng",
-                    "ask": "Mỗi sáng hãy xem hộp thư hỗ trợ và soạn sẵn những gì có thể.",
+                    "ask": "Mỗi sáng xem hộp thư hỗ trợ và soạn sẵn những gì soạn được.",
                     "request": "Gửi 31 phản hồi đã soạn"
                 },
                 "handle-admin": {
                     "label": "Lo việc hành chính",
-                    "ask": "Đối soát hóa đơn mỗi đêm. Chỉ đánh thức tôi khi bạn bị kẹt.",
-                    "request": "Ba hóa đơn không đối soát được qua đêm, tổng cộng 4.210 đô la. Acme và Northwind đều có thẻ hết hạn, nên tôi không thử thu tiền lại được nếu chưa có phương thức thanh toán mới."
+                    "ask": "Đối soát hóa đơn mỗi đêm. Chỉ gọi tôi khi bị kẹt.",
+                    "request": "Ba hóa đơn không khớp qua đêm, tổng 4.210 đô la. Thẻ của Acme và Northwind đều hết hạn, nên tôi chưa thu lại được khi chưa có phương thức thanh toán mới."
                 },
                 "track-sales": {
                     "label": "Theo dõi doanh số",
-                    "ask": "Theo dõi doanh thu và báo tôi khi có biến động thật sự.",
-                    "request": "Đăng hai tài khoản đang tụt lên #sales"
+                    "ask": "Theo dõi doanh thu và báo tôi khi có biến động thật.",
+                    "request": "Đăng hai khách đang tụt lên #sales"
                 },
                 "watch-competitors": {
                     "label": "Theo dõi đối thủ",
-                    "ask": "Báo tôi khi ba đối thủ của chúng ta thay đổi điều gì quan trọng.",
-                    "request": "Bạn muốn nhận những thay đổi như vậy ngay khi tôi thấy, hay gom lại?"
+                    "ask": "Báo tôi khi ba đối thủ đổi điều gì quan trọng.",
+                    "request": "Thay đổi kiểu này, bạn muốn nhận ngay hay gom lại?"
                 },
                 "create-content": {
                     "label": "Tạo nội dung",
-                    "ask": "Viết bài tuần này cho từ khóa mà chúng ta gần lên thứ hạng nhất.",
-                    "request": "“Agent orchestration” đang ở vị trí 11 với 2.400 lượt tìm mỗi tháng. Viết lại bài hiện có, hay viết bài mới?"
+                    "ask": "Viết bài tuần này cho từ khóa mà chúng ta gần lên hạng nhất.",
+                    "request": "“Agent orchestration” đứng hạng 11 với 2.400 lượt tìm mỗi tháng. Viết lại bài hiện có hay viết bài mới?"
                 }
             },
             "scripts": {
@@ -111,15 +111,15 @@
                     "steps": {
                         "1": "Đang đọc tin tuyển dụng trên LinkedIn",
                         "2": "Đang đối chiếu với ICP của bạn",
-                        "3": "Đang kiểm tra CRM của bạn"
+                        "3": "Đang kiểm tra CRM"
                     },
-                    "say": "62 tin tuyển dụng thu về 26 công ty, sau khi tôi loại những nơi bạn đã làm việc cùng.",
+                    "say": "62 tin tuyển dụng còn 26 công ty, sau khi loại những nơi bạn đã làm việc cùng.",
                     "checks": {
                         "linkedin": "Đã đọc 62 tin tuyển dụng",
-                        "apollo": "Đã làm giàu dữ liệu 38 công ty",
+                        "apollo": "Bổ sung dữ liệu 38 công ty",
                         "hubspot": "Loại 12 · đã là của bạn"
                     },
-                    "found": "26 công ty, top 3 phù hợp nhất",
+                    "found": "26 công ty, top 3 hợp nhất",
                     "cards": {
                         "forma": {
                             "name": "Forma",
@@ -129,7 +129,7 @@
                         "northstar": {
                             "name": "Northstar",
                             "meta": "Giám đốc bán hàng",
-                            "line": "Lập đội bán hàng tại Paris"
+                            "line": "Mở đội bán hàng ở Paris"
                         },
                         "arc-labs": {
                             "name": "Arc Labs",
@@ -137,27 +137,27 @@
                             "line": "Đang tuyển 3 SDR"
                         }
                     },
-                    "relay": "Hai giờ trước, Northstar đã giảm gói cơ bản xuống 59 đô la. Đáng để mở lời bằng điều này.",
-                    "reply": "Top 3 trông ổn. Đưa họ vào HubSpot và chạy việc này mỗi thứ Hai.",
+                    "relay": "Hai giờ trước, Northstar hạ gói cơ bản xuống 59 đô la. Đáng để mở lời bằng điều đó.",
+                    "reply": "Top 3 ổn. Đưa họ vào HubSpot và chạy mỗi thứ Hai.",
                     "routine": "Mỗi thứ Hai lúc 9:00, chỉ tên mới"
                 },
                 "post-on-social": {
                     "steps": {
                         "1": "Đang đọc bài viết tuần này",
                         "2": "Đang vẽ 5 slide carousel",
-                        "3": "Đang xếp hàng cả hai bài đăng"
+                        "3": "Đang xếp lịch cả hai bài"
                     },
-                    "say": "Một bài viết, hai bài đăng: chuỗi bài cho X hôm nay, carousel năm slide vào 9:00 ngày mai.",
+                    "say": "Một bài viết, hai bài đăng: chuỗi bài cho X hôm nay, carousel năm slide 9:00 sáng mai.",
                     "checks": {
                         "canva": "Đã thiết kế 5 slide",
-                        "buffer": "Đã lên lịch 2 bài đăng"
+                        "buffer": "Đã lên lịch 2 bài"
                     },
                     "found": "2 bài đăng, chờ bạn duyệt",
                     "cards": {
                         "x": {
                             "name": "Chuỗi bài trên X",
                             "meta": "Hôm nay",
-                            "line": "Mở đầu bằng 20 ticket ai cũng lặp lại"
+                            "line": "Mở bằng 20 ticket ai cũng lặp lại"
                         },
                         "instagram": {
                             "name": "Instagram",
@@ -165,51 +165,51 @@
                             "line": "5 slide, mỗi slide một ý"
                         }
                     },
-                    "relay": "Bài viết đã lên sóng một giờ trước. Tôi lấy carousel thẳng từ đó.",
-                    "reply": "Cả hai đều tốt. Làm vậy sau mỗi bài viết.",
-                    "routine": "Sau mỗi bài viết bạn xuất bản"
+                    "relay": "Bài viết lên sóng một giờ trước. Tôi lấy carousel thẳng từ đó.",
+                    "reply": "Cả hai đều tốt. Sau mỗi bài viết cứ làm vậy.",
+                    "routine": "Sau mỗi bài bạn xuất bản"
                 },
                 "reply-to-customers": {
                     "steps": {
                         "1": "Đang đọc 34 cuộc trao đổi chưa đọc",
-                        "2": "Đang tra cứu tài liệu hướng dẫn",
-                        "3": "Đang xem lại những gì chúng ta đã trả lời trước đây"
+                        "2": "Đang tra tài liệu hướng dẫn",
+                        "3": "Đang xem lại các câu trả lời cũ"
                     },
-                    "say": "31 trong 34 đã được soạn từ các câu trả lời chúng ta từng gửi, và ba cái này cần bạn.",
+                    "say": "31 trong 34 cuộc đã soạn từ các câu trả lời từng gửi, còn ba cuộc cần bạn.",
                     "checks": {
-                        "gmail": "Đã đọc 34 cuộc trao đổi · soạn 31",
+                        "gmail": "Đã đọc 34 cuộc · soạn 31",
                         "notion": "Khớp 19 tài liệu hướng dẫn",
-                        "intercom": "Dùng lại 7 cuộc trò chuyện cũ"
+                        "intercom": "Dùng lại 7 cuộc cũ"
                     },
-                    "found": "3 cuộc trao đổi cần bạn",
+                    "found": "3 cuộc cần bạn",
                     "cards": {
                         "refund": {
                             "name": "Hoàn tiền #1042",
-                            "meta": "Đã chờ 2 ngày",
-                            "line": "Khoản thu bị khiếu nại, ngoài chính sách"
+                            "meta": "Chờ 2 ngày",
+                            "line": "Khoản bị khiếu nại, ngoài chính sách"
                         },
                         "renewal": {
                             "name": "Gia hạn hợp đồng",
-                            "meta": "Đã chờ 1 ngày",
-                            "line": "Yêu cầu SLA riêng"
+                            "meta": "Chờ 1 ngày",
+                            "line": "Đòi SLA riêng"
                         },
                         "export": {
                             "name": "Xuất dữ liệu",
-                            "meta": "Đã chờ 4 giờ",
+                            "meta": "Chờ 4 giờ",
                             "line": "Câu chữ pháp lý, tôi không đoán"
                         }
                     },
-                    "relay": "Khoản hoàn tiền #1042 chưa về ngân hàng, nên hãy giữ lại cho đến khi tôi xử lý xong.",
-                    "reply": "Gửi 31 cái đó đi. Ba cái này tôi tự xử lý.",
-                    "routine": "Mỗi sáng lúc 7:30, chỉ những ca khó"
+                    "relay": "Khoản hoàn #1042 chưa về ngân hàng, nên giữ lại đến khi tôi xử lý xong.",
+                    "reply": "Gửi 31 cuộc đó đi. Ba cuộc này tôi tự lo.",
+                    "routine": "Mỗi sáng 7:30, chỉ ca khó"
                 },
                 "handle-admin": {
                     "steps": {
-                        "1": "Đang kiểm tra 148 hóa đơn đã thanh toán",
+                        "1": "Đang kiểm tra 148 hóa đơn đã trả",
                         "2": "Đang đối chiếu với ngân hàng",
                         "3": "Đang lưu từng biên lai"
                     },
-                    "say": "Cả 148 biên lai đã được lưu, chỉ ba hóa đơn không đối soát được, tổng cộng 4.210 đô la.",
+                    "say": "Đã lưu cả 148 biên lai, chỉ ba hóa đơn không khớp, tổng 4.210 đô la.",
                     "checks": {
                         "stripe": "Đã đối soát 148 hóa đơn",
                         "mercury": "Khớp 141 giao dịch chuyển khoản",
@@ -220,30 +220,30 @@
                         "acme": {
                             "name": "Acme",
                             "meta": "#1042",
-                            "line": "Thẻ hết hạn, tôi không thử thu tiền lại được"
+                            "line": "Thẻ hết hạn, tôi chưa thu lại được"
                         },
                         "northwind": {
                             "name": "Northwind",
                             "meta": "#1057",
-                            "line": "Thẻ đã hết hạn, cần một thẻ mới"
+                            "line": "Thẻ hết hạn, cần thẻ mới"
                         },
                         "halden": {
                             "name": "Halden Group",
                             "meta": "#1061",
-                            "line": "Khoản chuyển khoản thiếu $120"
+                            "line": "Chuyển khoản thiếu $120"
                         }
                     },
-                    "relay": "Khoản thiếu $120 của Halden là phí ngân hàng của họ, không phải thanh toán thiếu. Có thể đóng an toàn.",
-                    "reply": "Vậy đóng Halden đi. Mỗi đêm nhắc hai khoản còn lại.",
-                    "routine": "Mỗi đêm lúc 2:00, chỉ đánh thức bạn khi bị kẹt"
+                    "relay": "$120 thiếu của Halden là phí ngân hàng của họ, không phải trả thiếu. Đóng được rồi.",
+                    "reply": "Vậy đóng Halden. Mỗi đêm nhắc hai khoản còn lại.",
+                    "routine": "Mỗi đêm 2:00, chỉ gọi bạn khi kẹt"
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "Cộng doanh thu 30 ngày qua",
-                        "2": "Đọc 54 deal đang mở",
-                        "3": "Cập nhật bảng doanh thu"
+                        "1": "Đang cộng doanh thu 30 ngày qua",
+                        "2": "Đang đọc 54 deal đang mở",
+                        "3": "Đang cập nhật bảng doanh thu"
                     },
-                    "say": "Doanh thu tăng 11% so với tháng trước, đạt $482k, nhưng hai trong năm deal lớn nhất của bạn đã bị tụt lại.",
+                    "say": "Doanh thu tháng tăng 11%, đạt $482k, nhưng hai trong năm deal lớn nhất đã tụt lại.",
                     "checks": {
                         "stripe": "$482k trong 30 ngày",
                         "hubspot": "Đã đọc 54 deal đang mở",
@@ -254,12 +254,12 @@
                         "halden": {
                             "name": "Halden Group",
                             "meta": "$84,000",
-                            "line": "Lùi về Đề xuất, đã quá ngày chốt"
+                            "line": "Lùi về Đề xuất, quá ngày chốt"
                         },
                         "vessel": {
                             "name": "Vessel",
                             "meta": "$61,500",
-                            "line": "Rơi từ Chốt deal xuống Đàm phán"
+                            "line": "Rớt từ Chốt deal xuống Đàm phán"
                         },
                         "petra": {
                             "name": "Petra",
@@ -267,17 +267,17 @@
                             "line": "Tiến lên, từ Đề xuất sang Chốt deal"
                         }
                     },
-                    "relay": "Petra tiến lên vì VP Sales của họ đã trả lời hôm qua. Tôi đã đặt lịch cuộc gọi.",
-                    "reply": "Tốt. Nhắn tôi vào các ngày trong tuần khi có gì thay đổi.",
-                    "routine": "Mỗi ngày làm việc lúc 8:00, chỉ khi có thay đổi"
+                    "relay": "Petra tiến lên vì VP Sales của họ trả lời hôm qua. Tôi đã đặt lịch gọi.",
+                    "reply": "Tốt. Ngày thường có gì thay đổi thì nhắn tôi.",
+                    "routine": "Mỗi ngày làm việc 8:00, chỉ khi có thay đổi"
                 },
                 "watch-competitors": {
                     "steps": {
-                        "1": "Kiểm tra lại 3 trang giá",
-                        "2": "Tìm các sản phẩm mới ra mắt",
-                        "3": "So sánh 212 khoảng trống từ khóa"
+                        "1": "Đang kiểm tra lại 3 trang giá",
+                        "2": "Đang tìm sản phẩm mới ra mắt",
+                        "3": "Đang so 212 khoảng trống từ khóa"
                     },
-                    "say": "Chỉ một trong ba bên có thay đổi, và đó lại là thay đổi gây thiệt hại cho bạn: giá của Northstar.",
+                    "say": "Chỉ một trong ba bên đổi, và là bên đau nhất: giá của Northstar.",
                     "checks": {
                         "firecrawl": "Đã thu thập 3 trang giá",
                         "producthunt": "Tìm thấy 1 lần ra mắt",
@@ -301,8 +301,8 @@
                             "line": "Không có thay đổi, giá giữ nguyên"
                         }
                     },
-                    "relay": "Tôi đang viết lại trang giá của chúng ta so với mức $59 của họ. Bản nháp xong trong tối nay.",
-                    "reply": "Báo tôi trong vòng một giờ khi giá thay đổi.",
+                    "relay": "Tôi đang viết lại trang giá so với mức $59 của họ. Tối nay có bản nháp.",
+                    "reply": "Giá đổi thì báo tôi trong vòng một giờ.",
                     "routine": "Giá trong vòng một giờ, còn lại vào thứ Sáu"
                 },
                 "create-content": {
@@ -311,7 +311,7 @@
                         "2": "Mở 3 kết quả hàng đầu",
                         "3": "Viết lại bài đăng"
                     },
-                    "say": "Tôi đã viết lại bài chúng ta có sẵn, thay vì viết một bài mới sẽ xếp hạng sau nó.",
+                    "say": "Tôi viết lại bài đã có, thay vì viết bài mới sẽ xếp sau nó.",
                     "checks": {
                         "searchConsole": "Đã đọc 1.204 truy vấn",
                         "firecrawl": "Đã mở 3 kết quả hàng đầu",
@@ -330,8 +330,8 @@
                             "line": "Dựa trên 3 câu hỏi mà trang một trả lời"
                         }
                     },
-                    "relay": "Northstar bắt đầu xếp hạng từ khóa đó hai ngày trước. Đáng để viết lại.",
-                    "reply": "Đăng đi. Thứ Ba hàng tuần làm tương tự.",
+                    "relay": "Northstar mới lên hạng từ khóa đó hai ngày trước. Đáng viết lại.",
+                    "reply": "Đăng đi. Mỗi thứ Ba làm tiếp như vậy.",
                     "routine": "Mỗi thứ Ba lúc 10:00, từ khóa gần nhất"
                 }
             },
@@ -340,7 +340,7 @@
                 "routineCreated": "Đã tạo tác vụ định kỳ · {routine}",
                 "relayFrom": "Tin nhắn từ {agent}",
                 "wantTitle": "Muốn có một coworker như {name}?",
-                "wantBody": "Của riêng bạn, trên chính các ứng dụng của bạn, dùng thử 5 ngày với {price}.",
+                "wantBody": "Chạy trên chính ứng dụng của bạn, dùng thử 5 ngày với {price}.",
                 "start": "Bắt đầu với coworker này"
             },
             "panel": {
@@ -356,22 +356,22 @@
                     "prompt": "Hiện đang chạy việc gì?",
                     "tool": "Liệt kê coworker",
                     "toolResult": "{count} coworker",
-                    "answer": "**3 coworker** đang làm việc. {writer} đang soạn bài viết của tuần này, {research} đang bổ sung thông tin cho 40 lead mới, và {invoices} đang xử lý các hóa đơn quá hạn."
+                    "answer": "**3 coworker** đang làm việc. {writer} đang soạn bài tuần này, {research} đang bổ sung 40 lead mới, {invoices} đang xử lý hóa đơn quá hạn."
                 },
                 "waiting": {
                     "prompt": "Ai đang chờ tôi?",
                     "tool": "Đọc hộp thư",
                     "toolResult": "{count} đang mở",
                     "answer": "**{count, plural, other {# coworker}}** đang chờ bạn. Lâu nhất là {name}: {message}",
-                    "empty": "Hiện không có ai. Hộp thư trống và mọi coworker đều đang làm việc hoặc đã xong."
+                    "empty": "Không ai cả. Hộp thư trống, mọi coworker đang làm hoặc đã xong."
                 },
                 "handoff": {
-                    "prompt": "Nhờ {writer} hướng dẫn {social}",
-                    "ask": "Nhờ {writer} hướng dẫn {social} về bài viết của tuần này.",
-                    "plan": "Bài viết là việc của {writer} và đăng bài là việc của {social}. Tôi bàn giao thay vì tự viết lại.",
+                    "prompt": "Nhờ {writer} giao việc cho {social}",
+                    "ask": "Nhờ {writer} giao việc cho {social} về bài viết tuần này.",
+                    "plan": "Bài viết là việc của {writer}, đăng bài là việc của {social}. Tôi giao lại thay vì tự viết.",
                     "tool": "Nhắn {writer}",
                     "toolResult": "đã gửi",
-                    "answer": "Xong. {writer} đang chuyển bản nháp cho {social}, người sẽ biến nó thành một bài đăng LinkedIn và một thread trên X."
+                    "answer": "Xong. {writer} đang chuyển bản nháp cho {social}, người sẽ biến nó thành bài LinkedIn và thread trên X."
                 },
                 "routines": {
                     "chase-overdue": {
@@ -420,8 +420,8 @@
             }
         },
         "lines": {
-            "plans": "Kết nối <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> hoặc <opencode>OpenCode</opencode> và để các Coworker hoàn thành mọi công việc.",
-            "team": "Mời đội của bạn miễn phí và bắt đầu làm việc cùng nhau."
+            "plans": "Kết nối <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> hoặc <opencode>OpenCode</opencode> để các Coworker xong mọi việc.",
+            "team": "Mời cả đội miễn phí và cùng làm việc."
         }
     },
     "cases": {
@@ -451,19 +451,19 @@
         "traits": {
             "delivers": {
                 "title": "Họ làm xong việc thật.",
-                "body": "Kết nối với hơn {count, number} công cụ và cả dữ liệu mà ChatGPT hay Claude không với tới được."
+                "body": "Nối với hơn {count, number} công cụ và dữ liệu mà ChatGPT hay Claude không với tới."
             },
             "tools": {
                 "title": "Làm việc trên máy tính như con người",
-                "body": "Nó mở ứng dụng của bạn trên màn hình riêng và tự bấm qua từng bước, kể cả những ứng dụng không có cách kết nối nào."
+                "body": "Nó mở ứng dụng trên màn hình riêng và tự bấm từng bước, kể cả ứng dụng không kết nối được."
             },
             "always": {
                 "title": "Chạy 24/7 trên máy riêng",
-                "body": "Ban đêm, cuối tuần, gập laptop: nó vẫn chạy. Máy của bạn có thể tắt, máy của nó thì không."
+                "body": "Đêm, cuối tuần, laptop gập: nó vẫn chạy. Máy bạn có thể tắt, máy của nó thì không."
             },
             "asks": {
-                "title": "Tự chủ, cho đến khi cần một cái gật đầu",
-                "body": "Nó tự chạy và dừng lại trước mọi việc quan trọng. Ai trong đội cũng có thể đồng ý."
+                "title": "Tự chủ, đến khi cần bạn gật đầu",
+                "body": "Nó tự chạy và dừng trước mọi việc hệ trọng. Ai trong đội cũng có thể gật đầu."
             },
             "together": {
                 "title": "Các coworker làm việc cùng nhau",
@@ -499,23 +499,23 @@
                 "fit": "Lý do phù hợp",
                 "rows": {
                     "alvera": {
-                        "company": "Alvera Vận tải",
-                        "contact": "Camille Perrin · Giám đốc vận hành",
+                        "company": "Alvera Logistics",
+                        "contact": "Camille Perrin · COO",
                         "fit": "Cùng quy mô, cùng công nghệ"
                     },
                     "northbay": {
-                        "company": "Northbay Vận chuyển",
-                        "contact": "Tom Vasquez · Trưởng bộ phận vận hành",
+                        "company": "Northbay Freight",
+                        "contact": "Tom Vasquez · Head of Ops",
                         "fit": "Vừa chuyển sang Shopify"
                     },
                     "kerio": {
                         "company": "Kerio Supply",
                         "contact": "Lena Haas · Phụ trách cung ứng",
-                        "fit": "Vừa gọi vốn 4 triệu € hồi tháng Một"
+                        "fit": "Gọi vốn 4 triệu € hồi tháng Một"
                     },
                     "portside": {
-                        "company": "Tập đoàn Portside",
-                        "contact": "Marc Dubreuil · Giám đốc tài chính",
+                        "company": "Portside Group",
+                        "contact": "Marc Dubreuil · CFO",
                         "fit": "Vừa rời một đối thủ"
                     },
                     "mairon": {
@@ -525,7 +525,7 @@
                     }
                 }
             },
-            "reply": "50 lead đã có trong HubSpot, chọn dựa trên 42 deal đã chốt của bạn. 47 lead có email công việc tôi đã kiểm tra. Ba lead còn lại tôi để trống thay vì đoán."
+            "reply": "50 lead đã có trong HubSpot, chọn theo 42 deal đã chốt của bạn. 47 lead có email công việc tôi đã kiểm tra. 3 lead còn lại tôi để trống chứ không đoán."
         },
         "tools": {
             "windowTitle": "Hộp thư đến - Gmail - Chromium",
@@ -607,7 +607,7 @@
                 "nova": "Nhân viên hỗ trợ"
             },
             "lines": {
-                "prep": "Đang soạn bản tóm tắt 9 giờ sáng của bạn",
+                "prep": "Đang soạn bản tóm tắt 9 giờ cho bạn",
                 "tickets": "Đã trả lời 12 ticket",
                 "ready": "Bản tóm tắt của bạn đã sẵn sàng"
             },
@@ -667,18 +667,18 @@
     },
     "jobs": {
         "title": "Giao cho mỗi <chip>coworker</chip> <end>một công việc.</end>",
-        "lead": "Coworker là các agent AI được thiết kế cho mọi loại hình kinh doanh. Hãy bắt đầu với công việc bạn sẽ giao cho một nhân viên mới."
+        "lead": "Coworker là agent AI cho mọi loại hình kinh doanh. Bắt đầu từ việc bạn sẽ giao cho nhân viên mới."
     },
     "abilities": {
         "title": "Mỗi <chip>coworker</chip> đều độc lập.",
         "items": {
             "memory": {
                 "title": "Bộ nhớ riêng",
-                "line": "Nó nhớ những gì bạn đã nói một lần: khách hàng của bạn, giọng văn của bạn, những điều không được lặp lại."
+                "line": "Nó nhớ những gì bạn nói một lần: khách hàng, giọng văn, điều không được lặp lại."
             },
             "skills": {
                 "title": "Skill riêng",
-                "line": "Các bước của công việc, được viết ra. Dạy nó một skill mới và lần nào nó cũng làm đúng như vậy."
+                "line": "Các bước của công việc, được viết ra. Dạy nó một skill mới, lần nào nó cũng làm y như vậy."
             },
             "apps": {
                 "title": "Ứng dụng riêng",
@@ -686,7 +686,7 @@
             },
             "computer": {
                 "title": "Máy tính riêng",
-                "line": "Một màn hình riêng trên đám mây, để mở ứng dụng của bạn và bấm qua từng bước như một con người."
+                "line": "Một màn hình riêng trên đám mây để mở ứng dụng và bấm từng bước như người thật."
             }
         },
         "card": {

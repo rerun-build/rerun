@@ -26,12 +26,12 @@
             },
             "tour-docs": {
                 "job": "Kundensupport",
-                "pill": "Support-Mitarbeiter",
+                "pill": "Support",
                 "task": "Deine E-Mails beantworten"
             },
             "tour-invoices": {
                 "job": "Assistenz der GF",
-                "pill": "Assistent der Geschäftsführung",
+                "pill": "Assistenz",
                 "task": "Die Verwaltung erledigen"
             },
             "tour-watch": {
@@ -277,7 +277,7 @@
                         "2": "Suche nach neuen Launches",
                         "3": "Vergleiche 212 Keyword-Lücken"
                     },
-                    "say": "Nur einer der drei hat sich bewegt, und zwar der, der dich etwas kostet: die Preise von Northstar.",
+                    "say": "Nur einer von dreien hat sich bewegt, und der kostet dich: Northstars Preise.",
                     "checks": {
                         "firecrawl": "3 Preisseiten gecrawlt",
                         "producthunt": "1 Launch gefunden",
@@ -302,7 +302,7 @@
                         }
                     },
                     "relay": "Ich schreibe unsere Preisseite schon gegen ihre 59 $ um. Entwurf bis heute Abend.",
-                    "reply": "Sag mir binnen einer Stunde, wenn Preise sich ändern.",
+                    "reply": "Sag Bescheid, wenn sich Preise ändern, binnen einer Stunde.",
                     "routine": "Preise binnen einer Stunde, der Rest am Freitag"
                 },
                 "create-content": {
@@ -311,7 +311,7 @@
                         "2": "Öffne die Top 3 Ergebnisse",
                         "3": "Schreibe den Post um"
                     },
-                    "say": "Ich habe den bestehenden Post umgeschrieben, statt einen neuen zu starten, der dahinter ranken würde.",
+                    "say": "Ich habe den vorhandenen Post umgeschrieben, statt einen neuen zu starten, der dahinter landet.",
                     "checks": {
                         "searchConsole": "1.204 Suchanfragen gelesen",
                         "firecrawl": "Top 3 Ergebnisse geöffnet",
@@ -327,11 +327,11 @@
                         "rewrite": {
                             "name": "Die Neufassung",
                             "meta": "1.850 Wörter",
-                            "line": "Baut auf den 3 Fragen auf, die Seite eins beantwortet"
+                            "line": "Aufgebaut auf den 3 Fragen von Seite eins"
                         }
                     },
-                    "relay": "Northstar rankt seit zwei Tagen auf dieses Keyword. Die Neufassung lohnt sich.",
-                    "reply": "Veröffentliche es. Dasselbe jeden Dienstag.",
+                    "relay": "Northstar rankt seit zwei Tagen für dieses Keyword. Die Neufassung lohnt sich.",
+                    "reply": "Veröffentlichen. Jeden Dienstag dasselbe.",
                     "routine": "Jeden Dienstag um 10:00, das nächstliegende Keyword"
                 }
             },
@@ -340,7 +340,7 @@
                 "routineCreated": "Routine erstellt · {routine}",
                 "relayFrom": "Nachricht von {agent}",
                 "wantTitle": "Willst du einen Coworker wie {name}?",
-                "wantBody": "Deiner, mit deinen eigenen Apps, 5 Tage testen für {price}.",
+                "wantBody": "Deiner, mit deinen Apps. 5 Tage testen für {price}.",
                 "start": "Mit diesem Coworker starten"
             },
             "panel": {
@@ -356,22 +356,22 @@
                     "prompt": "Was läuft gerade?",
                     "tool": "Coworker auflisten",
                     "toolResult": "{count} Coworker",
-                    "answer": "**3 Coworker** arbeiten gerade. Der {writer} entwirft den Artikel dieser Woche, der {research} reichert 40 neue Leads an, und der {invoices} geht überfällige Rechnungen durch."
+                    "answer": "**3 Coworker** arbeiten gerade. Der {writer} schreibt den Artikel der Woche, der {research} reichert 40 neue Leads an, und der {invoices} geht überfällige Rechnungen durch."
                 },
                 "waiting": {
                     "prompt": "Wer wartet auf mich?",
                     "tool": "Posteingang lesen",
                     "toolResult": "{count} offen",
                     "answer": "**{count, plural, one {# Coworker wartet} other {# Coworker warten}}** auf dich. Am längsten wartet der {name}: {message}",
-                    "empty": "Gerade niemand. Der Posteingang ist leer und jeder Coworker arbeitet oder ist fertig."
+                    "empty": "Gerade niemand. Posteingang leer, jeder Coworker arbeitet oder ist fertig."
                 },
                 "handoff": {
                     "prompt": "Lass den {writer} den {social} briefen",
                     "ask": "Lass den {writer} den {social} zum Artikel dieser Woche briefen.",
-                    "plan": "Der Artikel ist die Arbeit des {writer}, das Posten die des {social}. Ich übergebe ihn, statt ihn selbst umzuschreiben.",
+                    "plan": "Der Artikel ist Sache des {writer}, das Posten Sache des {social}. Ich übergebe, statt selbst umzuschreiben.",
                     "tool": "{writer} schreiben",
                     "toolResult": "gesendet",
-                    "answer": "Erledigt. Der {writer} gibt seinen Entwurf an den {social} weiter, der daraus einen LinkedIn-Post und einen Thread für X macht."
+                    "answer": "Erledigt. Der {writer} gibt seinen Entwurf an den {social} weiter, der daraus einen LinkedIn-Post und einen X-Thread macht."
                 },
                 "routines": {
                     "chase-overdue": {
@@ -421,7 +421,7 @@
         },
         "lines": {
             "plans": "Verbinde <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> oder <opencode>OpenCode</opencode> und lass Coworker jede Aufgabe erledigen.",
-            "team": "Lade dein Team kostenlos ein und legt gemeinsam los."
+            "team": "Lade dein Team kostenlos ein, dann legt ihr gemeinsam los."
         }
     },
     "cases": {
@@ -451,23 +451,23 @@
         "traits": {
             "delivers": {
                 "title": "Sie erledigen echte Arbeit.",
-                "body": "Verbunden mit {count, number}+ Tools und den Daten, an die ChatGPT oder Claude von Haus aus nicht herankommen."
+                "body": "Verbunden mit {count, number}+ Tools und Daten, die ChatGPT oder Claude von Haus aus nie sehen."
             },
             "tools": {
                 "title": "Er arbeitet am Computer, wie ein Mensch",
-                "body": "Er öffnet deine Apps auf seinem eigenen Bildschirm und klickt sich durch, auch durch solche ohne Schnittstelle."
+                "body": "Er öffnet deine Apps auf seinem eigenen Bildschirm und klickt sich durch, auch wenn es keine Schnittstelle gibt."
             },
             "always": {
                 "title": "Rund um die Uhr, auf eigener Maschine",
-                "body": "Nachts, am Wochenende, Laptop zu: Er läuft weiter. Deiner ist aus, seine Maschine nie."
+                "body": "Nachts, am Wochenende, Laptop zu: Er läuft weiter. Dein Rechner ist aus, seiner nie."
             },
             "asks": {
                 "title": "Autonom, bis er ein Ja braucht",
-                "body": "Er arbeitet allein und stoppt vor allem, was Folgen hat. Jeder im Team kann zustimmen."
+                "body": "Er arbeitet allein und hält vor allem Folgenreichen an. Jeder im Team kann zustimmen."
             },
             "together": {
                 "title": "Coworker arbeiten zusammen",
-                "body": "Einer findet die Leads, der nächste schreibt ihnen, ein dritter trägt sie in dein CRM ein."
+                "body": "Einer findet die Leads, der nächste schreibt sie an, ein dritter trägt sie ins CRM ein."
             }
         },
         "subjectJob": "Buchhalter",
@@ -479,7 +479,7 @@
                     "elapsed": "6s"
                 },
                 "screen": {
-                    "label": "312 Firmen geprüft, die 50 ähnlichsten behalten",
+                    "label": "312 Firmen geprüft, die 50 passendsten behalten",
                     "elapsed": "1m 12s"
                 },
                 "verify": {
@@ -525,7 +525,7 @@
                     }
                 }
             },
-            "reply": "50 Leads in HubSpot, ausgewählt anhand deiner 42 gewonnenen Deals. 47 haben eine von mir geprüfte Firmen-E-Mail. Die drei, die ich nicht prüfen konnte, habe ich leer gelassen, statt zu raten."
+            "reply": "50 Leads in HubSpot, ausgewählt nach deinen 42 gewonnenen Deals. Bei 47 habe ich die Firmen-E-Mail geprüft. Die übrigen drei habe ich leer gelassen, statt zu raten."
         },
         "tools": {
             "windowTitle": "Posteingang - Gmail - Chromium",
@@ -603,7 +603,7 @@
             "box": "Betrieb",
             "desks": {
                 "invoices": "Buchhalter",
-                "inbox": "Assistenz der GF",
+                "inbox": "Assistenz der Geschäftsführung",
                 "nova": "Support-Agent"
             },
             "lines": {
@@ -667,14 +667,14 @@
     },
     "jobs": {
         "title": "Gib jedem <chip>Coworker</chip> <end>einen Job.</end>",
-        "lead": "Coworker sind KI-Agenten für jedes Business. Fang mit dem Job an, den du einem neuen Mitarbeiter geben würdest."
+        "lead": "Coworker sind KI-Agenten für jedes Business. Starte mit dem Job, den du einer neuen Kraft geben würdest."
     },
     "abilities": {
         "title": "Jeder <chip>Coworker</chip> ist eigenständig.",
         "items": {
             "memory": {
                 "title": "Eigenes Gedächtnis",
-                "line": "Er behält, was du ihm einmal gesagt hast: deine Kunden, deinen Ton, was er nicht noch mal tun soll."
+                "line": "Er merkt sich, was du ihm einmal gesagt hast: deine Kunden, deinen Ton, was er nie wieder tun soll."
             },
             "skills": {
                 "title": "Eigene Skills",
@@ -686,7 +686,7 @@
             },
             "computer": {
                 "title": "Eigener Computer",
-                "line": "Ein eigener Bildschirm in der Cloud, auf dem er deine Apps öffnet und sich durchklickt wie ein Mensch."
+                "line": "Ein eigener Bildschirm in der Cloud, auf dem er deine Apps öffnet und klickt wie ein Mensch."
             }
         },
         "card": {
@@ -715,7 +715,7 @@
     },
     "everywhere": {
         "title": "Dein Workspace, in der Cloud und überall.",
-        "lead": "Deine Coworker arbeiten rund um die Uhr auf ihrer eigenen Maschine, auch bei zugeklapptem Laptop. Sieh ihnen von jedem Bildschirm aus zu.",
+        "lead": "Deine Coworker arbeiten rund um die Uhr auf eigener Maschine, auch bei zugeklapptem Laptop. Sieh ihnen von jedem Bildschirm aus zu.",
         "local": "Lieber selbst betreiben? Rerun ist Open Source. <link>Selbst hosten</link>",
         "web": "Web",
         "scene": {
@@ -728,6 +728,6 @@
     },
     "tools": {
         "title": "<chip>Coworker</chip> arbeiten mit deinen Tools, <even>sogar mit den internen.</even>",
-        "count": "{count, number}+ Integrationen, <own>und deine eigenen Tools über MCP oder API.</own>"
+        "count": "{count, number}+ Integrationen, <own>plus deine eigenen Tools per MCP oder API.</own>"
     }
 }

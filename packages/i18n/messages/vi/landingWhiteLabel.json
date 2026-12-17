@@ -1,10 +1,10 @@
 {
     "metaTitle": "Nền tảng AI agent white label cho agency",
-    "metaDescription": "Nền tảng AI white label cho agency: xây AI agent một lần, triển khai cho mọi khách hàng dưới thương hiệu của bạn và quản lý tất cả từ một console.",
+    "metaDescription": "Nền tảng AI white label cho agency: xây AI agent một lần, triển khai cho mọi khách hàng dưới thương hiệu của bạn, quản lý tất cả từ một console.",
     "hero": {
         "lead": "Nền tảng <keep>AI <chip>agent</chip></keep> white label",
         "tail": "dành cho agency.",
-        "first": "Trao cho mỗi khách hàng AI agent riêng, trong một ứng dụng mang thương hiệu và tên miền của bạn.",
+        "first": "Mỗi khách hàng có AI agent riêng, trong ứng dụng mang thương hiệu và tên miền của bạn.",
         "video": "AI agent white label mang thương hiệu của riêng bạn, Rerun Academy #3",
         "play": "Phát video",
         "productHuntAlt": "Rerun White Label - Bán coworker AI cho khách hàng của bạn, dưới thương hiệu của bạn | Product Hunt",
@@ -15,10 +15,10 @@
     },
     "control": {
         "title": "Một console <fade>cho mọi khách hàng của bạn.</fade>",
-        "lead": "Nền tảng AI white label của bạn đi kèm một console: xem mọi khách hàng trong nháy mắt, quyết định mỗi khách được làm gì và chạy trên AI nào.",
+        "lead": "Nền tảng AI white label của bạn có sẵn một console: thấy mọi khách hàng trong nháy mắt, quyết định mỗi khách được làm gì và chạy trên AI nào.",
         "console": {
             "title": "Quản lý mọi khách hàng trong một không gian",
-            "body": "Hết credit, lời mời chưa được chấp nhận, một máy cần kiểm tra: bạn thấy trước khách hàng và xử lý chỉ với một cú nhấp.",
+            "body": "Hết credit, lời mời chưa được nhận, một máy cần kiểm tra: bạn thấy trước khách và xử lý chỉ một cú nhấp.",
             "mock": {
                 "title": "Workspace",
                 "count": "{count} trên {max}",
@@ -34,7 +34,7 @@
         },
         "growth": {
             "title": "Giá giảm dần khi bạn lớn mạnh",
-            "body": "Thêm một workspace mỗi lần bạn ký thêm khách hàng: mỗi workspace làm giảm giá của tất cả workspace còn lại, xuống tới {floor}.",
+            "body": "Mỗi lần ký thêm khách, thêm một workspace: mỗi workspace làm giảm giá của tất cả các workspace còn lại, xuống tới {floor}.",
             "mock": {
                 "label": "Giá mỗi workspace khách hàng",
                 "axis": "Workspace khách hàng",
@@ -43,7 +43,7 @@
         },
         "access": {
             "title": "Quyết định mỗi khách hàng được làm gì",
-            "body": "Một khách chỉ trò chuyện với các agent bạn đã xây, khách khác tự xây agent của mình. Bật hoặc tắt từng tính năng, cho mọi khách hàng hoặc cho riêng một khách.",
+            "body": "Khách này chỉ trò chuyện với agent bạn xây, khách kia tự xây agent riêng. Bật hoặc tắt từng tính năng, cho mọi khách hoặc cho riêng một khách.",
             "mock": {
                 "title": "Quyền truy cập",
                 "everyClient": "Mọi khách hàng",
@@ -60,7 +60,7 @@
         },
         "models": {
             "title": "Để khách hàng chọn model họ muốn",
-            "body": "Claude, GPT, Gemini, Grok hoặc các model mã nguồn mở: bạn dựng danh mục trên khóa OpenRouter của mình, mỗi khách hàng chọn từ đó, trong giới hạn hằng tháng do bạn đặt.",
+            "body": "Claude, GPT, Gemini, Grok hoặc model mã nguồn mở: bạn dựng danh mục trên khóa OpenRouter của mình, mỗi khách chọn từ đó, trong giới hạn hằng tháng bạn đặt.",
             "mock": {
                 "catalog": "Danh mục của bạn",
                 "paidBy": "Trên khóa OpenRouter của bạn",
@@ -72,15 +72,15 @@
     },
     "customize": {
         "title": "Một ứng dụng trông như <fade>thương hiệu của bạn.</fade>",
-        "lead": "Tên, màu sắc, tên miền của bạn: khách hàng mở sản phẩm của bạn, không bao giờ là của chúng tôi.",
+        "lead": "Tên, màu sắc, tên miền của bạn: khách mở sản phẩm của bạn, không bao giờ là của chúng tôi.",
         "theme": {
             "title": "Tùy chỉnh 100%",
-            "body": "Tên, biểu tượng và màu sắc của bạn ở chế độ sáng và tối, phông chữ, độ bo của mọi góc, thậm chí cả CSS riêng: ứng dụng của khách hàng trông như chính bạn xây nên."
+            "body": "Tên, biểu tượng và màu của bạn ở chế độ sáng và tối, phông chữ, độ bo mọi góc, cả CSS riêng: ứng dụng của khách trông như chính bạn xây."
         }
     },
     "library": {
         "title": "Xây một agent một lần, <fade>thả vào mọi khách hàng.</fade>",
-        "lead": "Giữ những agent tốt nhất trong một thư viện. Mở một khách hàng mới, kéo vào những agent họ cần: mỗi agent xuất hiện trên bảng của khách đó cùng skill, tệp và tác vụ định kỳ, rồi bắt tay vào việc với ứng dụng và dữ liệu riêng của khách.",
+        "lead": "Giữ những agent tốt nhất trong một thư viện. Mở một khách mới, kéo vào những agent họ cần: mỗi agent hiện trên bảng của khách đó cùng skill, tệp và tác vụ định kỳ, rồi bắt tay vào việc với ứng dụng và dữ liệu riêng của khách.",
         "mock": {
             "title": "Thư viện",
             "search": "Tìm mẫu",
@@ -117,21 +117,21 @@
         "items": {
             "connect": {
                 "title": "Đặt thương hiệu của bạn lên",
-                "body": "Đăng ký và console của bạn mở sau vài giây. Thêm logo, màu sắc và tên miền riêng."
+                "body": "Đăng ký và console mở sau vài giây. Thêm logo, màu sắc và tên miền riêng."
             },
             "hire": {
                 "title": "Thêm khách hàng đầu tiên",
-                "body": "Tạo workspace của khách, mời quản trị viên, rồi kéo các agent từ thư viện của bạn vào bảng của họ."
+                "body": "Tạo workspace cho khách, mời quản trị viên, rồi kéo agent từ thư viện vào bảng của họ."
             },
             "run": {
                 "title": "Vận hành mọi khách hàng từ một nơi",
-                "body": "Credit, mức sử dụng, nhân sự và cảnh báo của từng khách hàng trong một console. Bạn tính tiền công việc mỗi tháng."
+                "body": "Credit, mức dùng, nhân sự và cảnh báo của từng khách trong một console. Bạn tính tiền công việc mỗi tháng."
             }
         }
     },
     "reviews": {
-        "title": "Các agency đã vận hành khách hàng của họ trên Rerun.",
-        "lead": "Điều các agency và nhóm nhỏ đã xây với Rerun, bằng lời của chính họ: đánh giá công khai từ AppSumo và Trustpilot.",
+        "title": "Các agency đã vận hành khách hàng trên Rerun.",
+        "lead": "Điều các agency và nhóm nhỏ đã xây với Rerun, bằng lời của họ: đánh giá công khai trên AppSumo và Trustpilot.",
         "rating": "{rating}/5 trên AppSumo, từ {count} đánh giá",
         "users": "{count}+ người dùng",
         "stars": "Đánh giá {rating} trên 5",
@@ -142,7 +142,7 @@
         "open": "Đọc đánh giá trên {source}"
     },
     "faq": {
-        "sub": "Mọi điều các agency đã hỏi chúng tôi trước khi bán AI agent đầu tiên, trả lời thẳng thắn. Nếu câu hỏi của bạn chưa có ở đây, những người sáng lập ở ngay bên dưới.",
+        "sub": "Mọi điều các agency đã hỏi trước khi bán AI agent đầu tiên, trả lời thẳng. Chưa thấy câu hỏi của bạn? Những người sáng lập ở ngay bên dưới.",
         "categories": {
             "offer": "Gói dịch vụ",
             "pricing": "Giá và thanh toán",
@@ -154,51 +154,51 @@
         "items": {
             "what": {
                 "question": "Rerun white label là gì?",
-                "answer": "Một nền tảng AI white label: Rerun dưới thương hiệu của bạn, trên tên miền của bạn, với giao diện và logo của bạn. Mỗi khách hàng có workspace riêng và AI agent riêng, còn bạn quản lý tất cả từ một console."
+                "answer": "Một nền tảng AI white label: Rerun dưới thương hiệu, tên miền, giao diện và logo của bạn. Mỗi khách có workspace và AI agent riêng, còn bạn quản lý tất cả từ một console."
             },
             "who": {
                 "question": "Dành cho ai?",
-                "answer": "Các agency AI, freelancer AI và chuyên gia tư vấn bán AI agent cho khách hàng như một dịch vụ: tìm khách hàng, trợ lý điều hành, hỗ trợ, mạng xã hội, quản lý dự án, hoặc bất kỳ công việc nào bạn xây."
+                "answer": "Agency AI, freelancer AI và chuyên gia tư vấn bán AI agent cho khách như một dịch vụ: tìm khách hàng, trợ lý điều hành, hỗ trợ, mạng xã hội, quản lý dự án, hay bất kỳ việc gì bạn xây."
             },
             "custom": {
                 "question": "Nó khác gì việc xây agent tùy chỉnh?",
-                "answer": "Với Hermes, OpenClaw hay mã tự viết, mỗi khách hàng là một bản cài đặt mới phải lưu trữ và giữ cho chạy, thường dùng nhóm Telegram hoặc WhatsApp làm ứng dụng của họ. Ở đây bạn xây agent một lần, cài vào bất kỳ khách hàng nào, và Rerun vận hành nó cho bạn, 24/7."
+                "answer": "Với Hermes, OpenClaw hay mã tự viết, mỗi khách là một bản cài mới phải lưu trữ và giữ cho chạy, thường dùng nhóm Telegram hoặc WhatsApp làm ứng dụng. Ở đây bạn xây agent một lần, cài vào bất kỳ khách nào, và Rerun vận hành nó cho bạn, 24/7."
             },
             "start": {
                 "question": "Tôi bắt đầu thế nào?",
-                "answer": "Cho chúng tôi biết bạn có bao nhiêu khách hàng, từ {min} đến {max}, rồi đăng ký: tổ chức của bạn mở ngay, sẵn sàng cho thương hiệu và khách hàng đầu tiên. Trên {max}, hãy viết cho chúng tôi và ta cùng thiết lập."
+                "answer": "Cho chúng tôi biết bạn có bao nhiêu khách, từ {min} đến {max}, rồi đăng ký: tổ chức của bạn mở ngay, sẵn sàng cho thương hiệu và khách đầu tiên. Trên {max}, hãy viết cho chúng tôi để cùng thiết lập."
             },
             "trial": {
                 "question": "Tôi có dùng thử trước khi đăng ký được không?",
-                "answer": "Có: miễn phí {days} ngày với một workspace khách hàng, cần có thẻ. Sẽ không bị tính phí trước khi hết thời gian dùng thử, và bạn có thể hủy trước đó từ bảng điều khiển. Khi hết dùng thử, các workspace khách hàng bạn đã chọn được tính phí hằng tháng, hoặc ngay lập tức nếu bạn thanh toán sớm hơn để mở tất cả."
+                "answer": "Có: miễn phí {days} ngày với một workspace khách hàng, cần có thẻ. Không bị tính phí trước khi hết dùng thử, và bạn hủy được từ console. Hết dùng thử, các workspace bạn chọn tính phí hằng tháng, hoặc ngay nếu bạn trả sớm để mở tất cả."
             },
             "oneClient": {
                 "question": "Tôi có thể bắt đầu với một khách hàng không?",
-                "answer": "White label bắt đầu từ {min} workspace khách hàng, {minTotal} mỗi tháng. Với ít khách hơn, bạn vẫn trả cho {min}, và có thể dùng phần còn dư cho nhóm của bạn hoặc để demo. Không ràng buộc: bạn dừng lúc nào cũng được."
+                "answer": "White label bắt đầu từ {min} workspace khách hàng, {minTotal} mỗi tháng. Ít khách hơn bạn vẫn trả cho {min}, và dùng phần dư cho nhóm của mình hoặc để demo. Không ràng buộc: dừng lúc nào cũng được."
             },
             "support": {
                 "question": "Tôi được hỗ trợ gì khi thiết lập?",
-                "answer": "Tài liệu Organizations bao quát mọi màn hình của console, và yêu cầu của bạn được xử lý trước. Không có cam kết thời gian phản hồi: SLA bằng văn bản đi kèm hợp đồng Enterprise, theo báo giá."
+                "answer": "Tài liệu Organizations bao quát mọi màn hình của console, và yêu cầu của bạn được xử lý trước. Không cam kết thời gian phản hồi: SLA bằng văn bản đi kèm hợp đồng Enterprise, theo báo giá."
             },
             "cost": {
                 "question": "White label giá bao nhiêu?",
-                "answer": "Tùy vào số khách hàng bạn chạy trên đó. Hãy đặt một cuộc gọi với những người sáng lập và chúng tôi sẽ báo giá cho bạn."
+                "answer": "Tùy số khách hàng bạn chạy trên đó. Hãy đặt một cuộc gọi với những người sáng lập, chúng tôi sẽ báo giá."
             },
             "seats": {
                 "question": "Giá tính theo người dùng hay theo workspace?",
-                "answer": "Theo workspace khách hàng, không bao giờ theo người dùng. Khách hàng mời bao nhiêu người tùy ý, miễn phí, và nhóm của bạn không tính vào số thành viên của họ."
+                "answer": "Theo workspace khách hàng, không bao giờ theo người dùng. Khách mời bao nhiêu người tùy ý, miễn phí, và nhóm của bạn không tính vào số thành viên của họ."
             },
             "covers": {
                 "question": "Giá của một workspace gồm những gì?",
-                "answer": "Mọi thứ một workspace Rerun Pro có, trên một máy riêng (2 vCPU, 8 GB bộ nhớ, 20 GB ổ đĩa, lớn hơn nếu khách hàng cần): agent và thành viên không giới hạn, sao lưu hằng đêm, chống prompt injection, chuyển giọng nói thành văn bản. Không gồm credit AI."
+                "answer": "Mọi thứ của một workspace Rerun Pro, trên một máy riêng (2 vCPU, 8 GB bộ nhớ, 20 GB ổ đĩa, lớn hơn nếu khách cần): agent và thành viên không giới hạn, sao lưu hằng đêm, chống prompt injection, chuyển giọng nói thành văn bản. Không gồm credit AI."
             },
             "ai": {
                 "question": "Ai trả tiền cho AI?",
-                "answer": "Bạn chọn cho từng workspace. Khách hàng cắm gói ChatGPT, Claude hoặc Grok của chính họ; hoặc bạn mua credit Rerun một lần, không đăng ký, không hết hạn, rồi chia cho các workspace; hoặc bạn đặt khóa OpenRouter của mình sau danh mục model riêng. Giá white label không gồm credit."
+                "answer": "Bạn chọn cho từng workspace. Khách cắm gói ChatGPT, Claude hoặc Grok của chính họ; hoặc bạn mua credit Rerun một lần, không đăng ký, không hết hạn, rồi chia cho các workspace; hoặc bạn đặt khóa OpenRouter của mình sau danh mục model riêng. Giá white label không gồm credit."
             },
             "cap": {
-                "question": "Tôi có giới hạn được mức chi cho AI của từng khách hàng không?",
-                "answer": "Có. Với credit Rerun, một workspace chỉ tiêu phần bạn đã cấp: bạn có thể cấp thêm hoặc thu hồi bớt, và nhận email khi một workspace hết. Với khóa OpenRouter của bạn, bạn đặt giới hạn hằng tháng cho từng workspace."
+                "question": "Tôi giới hạn chi AI của từng khách được không?",
+                "answer": "Có. Với credit Rerun, workspace chỉ tiêu phần bạn cấp: bạn cấp thêm hoặc thu hồi bớt, và nhận email khi hết. Với khóa OpenRouter của bạn, bạn đặt giới hạn hằng tháng cho từng workspace."
             },
             "commitment": {
                 "question": "Có ràng buộc hay phí thiết lập không?",
@@ -206,31 +206,31 @@
             },
             "change": {
                 "question": "Chuyện gì xảy ra khi tôi thêm hoặc bớt một khách hàng?",
-                "answer": "Tăng số lượng, các workspace thêm được tính phí ngay hôm đó, cho số ngày còn lại trong tháng. Giảm số lượng, số mới áp dụng từ hóa đơn kế tiếp, không hoàn tiền cho tháng hiện tại, và không bao giờ thấp hơn {min} hay thấp hơn số workspace bạn đang chạy. Workspace đã lưu trữ không được tính."
+                "answer": "Tăng số lượng, các workspace thêm tính phí ngay hôm đó, cho số ngày còn lại trong tháng. Giảm số lượng, số mới áp dụng từ hóa đơn kế tiếp, không hoàn tiền tháng này, và không thấp hơn {min} hay số workspace bạn đang chạy. Workspace đã lưu trữ không tính."
             },
             "bill": {
                 "question": "Tôi tính tiền khách hàng thế nào?",
-                "answer": "Bạn tự đặt giá và tự tính tiền khách hàng. Rerun tính tiền bạn, không bao giờ tính khách của bạn, và họ không bao giờ thấy bạn trả bao nhiêu. Bạn có thể gắn trang thanh toán riêng vào ứng dụng."
+                "answer": "Bạn tự đặt giá và tự tính tiền khách. Rerun tính tiền bạn, không bao giờ tính khách của bạn, và họ không thấy bạn trả bao nhiêu. Bạn có thể gắn trang thanh toán riêng vào ứng dụng."
             },
             "late": {
                 "question": "Một khách hàng trả chậm hoặc tạm ngưng một tháng. Tôi làm gì?",
-                "answer": "Lưu trữ workspace của họ. Không có gì bị xóa, chỗ của họ được giải phóng cho khách khác trong lúc đó, và bạn tự khôi phục khi họ quay lại."
+                "answer": "Lưu trữ workspace của họ. Không gì bị xóa, chỗ của họ được nhường cho khách khác trong lúc đó, và bạn tự khôi phục khi họ quay lại."
             },
             "more": {
                 "question": "Nếu tôi có hơn {max} khách hàng thì sao?",
-                "answer": "Hãy viết cho chúng tôi. Trên {max} workspace khách hàng, chúng tôi thống nhất với bạn một mức giá theo khối lượng, và có thể chạy khách hàng của bạn trên một máy chủ dành riêng cho bạn."
+                "answer": "Hãy viết cho chúng tôi. Trên {max} workspace khách hàng, chúng tôi thống nhất giá theo khối lượng với bạn, và có thể chạy khách của bạn trên một máy chủ dành riêng."
             },
             "cancel": {
                 "question": "Tôi hủy thế nào?",
-                "answer": "Từ console của bạn, bất cứ lúc nào. White label vẫn hoạt động đến hết tháng bạn đã trả, phần này không được hoàn tiền. Sau đó các workspace được lưu trữ và giữ 90 ngày, bạn nhận email 14 ngày trước khi có gì bị xóa, và đăng ký lại sẽ khôi phục mọi thứ."
+                "answer": "Từ console, bất cứ lúc nào. White label vẫn chạy đến hết tháng bạn đã trả, phần này không hoàn tiền. Sau đó các workspace được lưu trữ và giữ 90 ngày, bạn nhận email 14 ngày trước khi có gì bị xóa, và đăng ký lại sẽ khôi phục mọi thứ."
             },
             "brand": {
                 "question": "Tôi dùng được tên miền, màu sắc và logo riêng không?",
-                "answer": "Được. Khách hàng đăng nhập trên địa chỉ của bạn, như app.youragency.com, với tên, logo và giao diện của bạn, và mã đăng nhập cùng lời mời đến từ tên miền email của chính bạn."
+                "answer": "Được. Khách đăng nhập trên địa chỉ của bạn, như app.youragency.com, với tên, logo và giao diện của bạn, còn mã đăng nhập và lời mời đến từ tên miền email của bạn."
             },
             "domain": {
                 "question": "Tên miền riêng hoạt động thế nào?",
-                "answer": "Tổ chức của bạn có sẵn một địa chỉ kết thúc bằng teamhq.cloud, một tên miền trung lập không bao giờ nhắc đến Rerun. Bạn có thể thêm tới 10 địa chỉ của riêng mình, mỗi địa chỉ là một tên miền phụ như app.youragency.com, với hai bản ghi DNS mà console cung cấp. Rerun lo phần HTTPS."
+                "answer": "Tổ chức của bạn có sẵn một địa chỉ đuôi teamhq.cloud, tên miền trung lập không bao giờ nhắc đến Rerun. Bạn thêm được tới 10 địa chỉ riêng, mỗi cái là một tên miền phụ như app.youragency.com, với hai bản ghi DNS mà console cung cấp. Rerun lo phần HTTPS."
             },
             "visible": {
                 "question": "Tên Rerun có hiện ở đâu không?",
@@ -238,14 +238,14 @@
             },
             "theme": {
                 "question": "Tôi tùy chỉnh giao diện được đến đâu?",
-                "answer": "Đến tận cùng. Trình chỉnh giao diện đặt mọi màu ở chế độ sáng và tối, phông chữ (phông Google hoặc tệp của bạn), độ bo của góc và nút, cùng CSS riêng. Giao diện từ shadcn hoặc tweakcn nhập vào nguyên trạng. Nó áp dụng trên trình duyệt, ứng dụng máy tính và email."
+                "answer": "Đến tận cùng. Trình chỉnh giao diện đặt mọi màu ở chế độ sáng và tối, phông chữ (phông Google hoặc tệp của bạn), độ bo của góc và nút, cùng CSS riêng. Giao diện shadcn hoặc tweakcn nhập vào nguyên trạng, và áp dụng trên trình duyệt, ứng dụng máy tính và email."
             },
             "emails": {
                 "question": "Email gửi cho khách hàng của tôi đến từ địa chỉ nào?",
-                "answer": "Xác minh một tên miền phụ gửi thư bằng ba bản ghi DNS, và mã đăng nhập cùng lời mời sẽ được gửi từ hey@ tên miền đó, dưới tên của bạn. Cho đến khi thiết lập xong, chúng được gửi từ một địa chỉ teamhq.cloud dùng chung."
+                "answer": "Xác minh một tên miền phụ gửi thư bằng ba bản ghi DNS, mã đăng nhập và lời mời sẽ gửi từ hey@ tên miền đó, dưới tên của bạn. Chưa thiết lập thì chúng gửi từ một địa chỉ teamhq.cloud dùng chung."
             },
             "mobile": {
-                "question": "Khách hàng của tôi có ứng dụng di động không?",
+                "question": "Khách của tôi có ứng dụng di động không?",
                 "answer": "Có, theo hai cách. Workspace của họ mở trong trình duyệt điện thoại tại địa chỉ của bạn, với thương hiệu của bạn, và có thể thêm vào màn hình chính. Họ cũng có thể cài ứng dụng Rerun cho iPhone hoặc Android, chọn \"Dùng máy chủ của riêng bạn\" và nhập địa chỉ của bạn: ứng dụng đó vẫn mang tên và nhân vật của Rerun. Một ứng dụng trên cửa hàng dưới tên của bạn là tùy chọn trả phí, theo báo giá."
             },
             "languages": {
@@ -258,23 +258,23 @@
             },
             "manage": {
                 "question": "Tôi quản lý được mọi khách hàng từ một nơi không?",
-                "answer": "Được. Một console liệt kê mọi workspace khách hàng, những workspace cần bạn nhất ở đầu: hết credit, đầy ổ đĩa, một máy cần kiểm tra, một lời mời chưa được chấp nhận. Nhóm của bạn mở được bất kỳ workspace nào mà không xuất hiện trong danh sách thành viên của nó."
+                "answer": "Được. Một console liệt kê mọi workspace khách hàng, workspace cần bạn nhất nằm trên cùng: hết credit, đầy ổ đĩa, máy cần kiểm tra, lời mời chưa được nhận. Nhóm của bạn mở được bất kỳ workspace nào mà không hiện trong danh sách thành viên."
             },
             "access": {
-                "question": "Tôi kiểm soát được mỗi khách hàng làm được gì không?",
-                "answer": "Được, từng tính năng một. Bắt đầu từ Toàn quyền, Tiêu chuẩn hoặc Chỉ sử dụng, rồi bật hoặc tắt thanh toán, nhà cung cấp AI, lựa chọn model, lời mời, xây agent, ứng dụng, tác vụ định kỳ, khóa API và nhiều hơn nữa. Đặt cho mọi khách hàng, hoặc cho một workspace cài đặt riêng."
+                "question": "Tôi kiểm soát mỗi khách làm được gì không?",
+                "answer": "Được, từng tính năng. Bắt đầu từ Toàn quyền, Tiêu chuẩn hoặc Chỉ sử dụng, rồi bật hoặc tắt thanh toán, nhà cung cấp AI, chọn model, lời mời, xây agent, ứng dụng, tác vụ định kỳ, khóa API và hơn nữa. Đặt cho mọi khách, hoặc cho riêng một workspace."
             },
             "tiers": {
                 "question": "Tôi bán được nhiều gói với tính năng khác nhau không?",
-                "answer": "Được, bằng cài đặt Quyền truy cập: cấp cho mỗi workspace các tính năng của gói khách hàng đã mua. Số agent không có mức trần: tắt việc tạo agent cho một khách hàng và cài các agent mà gói của họ bao gồm."
+                "answer": "Được, bằng cài đặt Quyền truy cập: cấp cho mỗi workspace các tính năng của gói khách đã mua. Số agent không có mức trần: tắt việc tạo agent cho một khách và cài các agent mà gói của họ gồm."
             },
             "hide": {
                 "question": "Tôi ẩn được cách xây agent của mình không?",
-                "answer": "Được. Đặt một workspace ẩn phần thiết lập agent: khách hàng trò chuyện với chúng nhưng không mở được hướng dẫn, skill hay công cụ, và các agent được dặn không tiết lộ. Như mọi chỉ dẫn đưa cho AI, nó bảo vệ công sức của bạn nhưng không phải là ổ khóa tuyệt đối."
+                "answer": "Được. Đặt workspace ẩn phần thiết lập agent: khách trò chuyện với agent nhưng không mở được hướng dẫn, skill hay công cụ, và agent được dặn không tiết lộ. Như mọi chỉ dẫn cho AI, nó bảo vệ công sức của bạn nhưng không phải ổ khóa tuyệt đối."
             },
             "team": {
                 "question": "Khách hàng của tôi mời được nhóm của họ không?",
-                "answer": "Được, bao nhiêu đồng nghiệp tùy ý, không tốn thêm phí. Bất kỳ ai trong nhóm của họ đều có thể trả lời một agent đang chờ."
+                "answer": "Được, bao nhiêu đồng nghiệp tùy ý, không tốn thêm. Ai trong nhóm của họ cũng trả lời được một agent đang chờ."
             },
             "roles": {
                 "question": "Có những vai trò và quyền nào?",
@@ -282,27 +282,27 @@
             },
             "waiting": {
                 "question": "Ai được báo khi một agent chờ câu trả lời?",
-                "answer": "Các thành viên của workspace khách hàng đó, trong hộp thư và trên điện thoại của họ. Nhóm của bạn không được báo thay họ: console cho bạn thấy điều gì đang chặn một workspace, như credit hay máy của nó."
+                "answer": "Các thành viên của workspace khách hàng đó, trong hộp thư và trên điện thoại. Nhóm của bạn không được báo thay họ: console cho bạn thấy điều gì đang chặn một workspace, như credit hay máy."
             },
             "models": {
                 "question": "Tôi chọn được model AI cho từng khách hàng không?",
-                "answer": "Được. Trên khóa OpenRouter của bạn, dựng một danh mục model với tên mà khách hàng đọc, rồi chọn cho mỗi workspace các model nó được dùng, model mặc định và giới hạn chi tiêu hằng tháng. Với credit Rerun, khách hàng chọn trong các mức Nhanh, Cân bằng và Thông minh. Bạn cũng có thể bỏ quyền chọn model của một khách hàng."
+                "answer": "Được. Trên khóa OpenRouter của bạn, dựng danh mục model với tên mà khách đọc, rồi chọn cho mỗi workspace các model được dùng, model mặc định và giới hạn chi tiêu hằng tháng. Với credit Rerun, khách chọn trong các mức Nhanh, Cân bằng và Thông minh. Bạn cũng có thể bỏ quyền chọn model của một khách."
             },
             "move": {
                 "question": "Một workspace Rerun có sẵn chuyển vào tổ chức của tôi được không?",
-                "answer": "Được. Hãy nhờ chúng tôi và chúng tôi chuyển nó, cùng agent, dữ liệu và credit của nó."
+                "answer": "Được. Nhờ chúng tôi, chúng tôi chuyển cùng agent, dữ liệu và credit của nó."
             },
             "leave": {
                 "question": "Chuyện gì xảy ra khi một khách hàng rời đi?",
-                "answer": "Lưu trữ hoặc xóa workspace của họ: chỗ của họ được giải phóng ngay. Bạn có thể xuất tệp, bảng và skill của họ, và chúng tôi xuất trọn bộ khi được yêu cầu. Để bàn giao workspace cho khách hàng trên gói Rerun riêng của họ, hãy viết cho chúng tôi."
+                "answer": "Lưu trữ hoặc xóa workspace của họ: chỗ được nhường ngay. Bạn xuất được tệp, bảng và skill của họ, và chúng tôi xuất trọn bộ khi được yêu cầu. Muốn bàn giao workspace cho khách trên gói Rerun riêng của họ, hãy viết cho chúng tôi."
             },
             "limits": {
                 "question": "Có giới hạn số agent hay số lượt chạy mỗi khách hàng không?",
-                "answer": "Không có hạn mức. Một workspace chạy bao nhiêu agent tùy máy của nó chịu được, và máy có thể được nâng lớn hơn. Các giới hạn còn lại là của gói hoặc khóa AI đứng sau."
+                "answer": "Không hạn mức. Workspace chạy bao nhiêu agent tùy máy chịu được, và máy có thể nâng lên. Giới hạn còn lại là của gói hoặc khóa AI đứng sau."
             },
             "reuse": {
-                "question": "Tôi dùng lại một agent cho nhiều khách hàng được không?",
-                "answer": "Được. Lưu nó vào thư viện cùng hướng dẫn, skill, tệp, tác vụ định kỳ và công cụ (mật khẩu và khóa không bao giờ đi kèm), rồi cài vào bất kỳ khách hàng nào, hoặc để các khách hàng được chọn tự cài. Mỗi lần cài là một bản sao: cập nhật agent trong thư viện không làm đổi những khách hàng đã có nó."
+                "question": "Dùng lại một agent cho nhiều khách được không?",
+                "answer": "Được. Lưu nó vào thư viện cùng hướng dẫn, skill, tệp, tác vụ định kỳ và công cụ (mật khẩu và khóa không bao giờ đi kèm), rồi cài vào bất kỳ khách nào, hoặc để khách được chọn tự cài. Mỗi lần cài là một bản sao: cập nhật agent trong thư viện không đổi những khách đã có nó."
             },
             "subscriptions": {
                 "question": "Một khách hàng chạy bằng gói ChatGPT, Claude hay Grok của chính họ được không?",
@@ -310,7 +310,7 @@
             },
             "allowed": {
                 "question": "Các nhà cung cấp AI có cho phép không?",
-                "answer": "Rerun kết nối qua công cụ chính thức của từng nhà cung cấp, đăng nhập vào tài khoản của người sở hữu gói. Mỗi nhà cung cấp đặt điều khoản và giới hạn riêng, và chúng tôi không thể trả lời thay họ: khách hàng muốn chắc chắn có thể chạy bằng khóa API hoặc credit Rerun."
+                "answer": "Rerun kết nối qua công cụ chính thức của từng nhà cung cấp, đăng nhập vào tài khoản của người sở hữu gói. Mỗi nhà cung cấp tự đặt điều khoản và giới hạn, chúng tôi không thể trả lời thay họ: khách muốn chắc chắn có thể chạy bằng khóa API hoặc credit Rerun."
             },
             "providers": {
                 "question": "Có dùng được với OpenRouter hay nhà cung cấp khác không?",
@@ -318,27 +318,27 @@
             },
             "openSource": {
                 "question": "Agent chạy được trên model mã nguồn mở như Ollama không?",
-                "answer": "Được. OpenRouter có các model mã nguồn mở như Llama, Mistral, DeepSeek và Qwen. Một model bạn tự lưu trữ, chẳng hạn trên Ollama, kết nối như một endpoint tùy chỉnh, miễn là truy cập được địa chỉ của nó từ internet: máy của khách hàng nằm trên đám mây, không phải trên máy tính của bạn."
+                "answer": "Được. OpenRouter có model mã nguồn mở như Llama, Mistral, DeepSeek và Qwen. Model bạn tự lưu trữ, chẳng hạn trên Ollama, kết nối như endpoint tùy chỉnh, miễn là địa chỉ của nó truy cập được từ internet: máy của khách nằm trên đám mây, không phải trên máy tính của bạn."
             },
             "tools": {
                 "question": "Các agent làm việc với những công cụ nào?",
-                "answer": "Các ứng dụng trong thư viện Rerun kết nối chỉ với một cú nhấp, và mọi công cụ có API hoặc máy chủ MCP đều thêm được. Với công cụ không có cả hai, agent dùng trình duyệt riêng của nó, như một người thật."
+                "answer": "Ứng dụng trong thư viện Rerun kết nối chỉ một cú nhấp, và mọi công cụ có API hoặc máy chủ MCP đều thêm được. Với công cụ không có cả hai, agent dùng trình duyệt riêng, như một người thật."
             },
             "approvals": {
                 "question": "Agent có dừng trước một hành động nhạy cảm không?",
-                "answer": "Có. Agent tự làm việc và chỉ chờ cái gật đầu ở những chỗ quan trọng. Rerun luôn hỏi trước khi chi tiền cho dữ liệu trả phí, trước khi chạy lệnh trên một máy tính đã liên kết và trước khi xuất bản một trang. Với phần còn lại, như một khoản thanh toán, một email gửi khách hàng hay một thao tác xóa, bạn ghi trong hướng dẫn của agent điều gì phải chờ phê duyệt. Nhóm của khách hàng phê duyệt trong ứng dụng hoặc trên điện thoại."
+                "answer": "Có. Agent tự làm việc và chỉ chờ cái gật đầu ở chỗ quan trọng. Rerun luôn hỏi trước khi chi tiền cho dữ liệu trả phí, trước khi chạy lệnh trên máy tính đã liên kết và trước khi xuất bản một trang. Với phần còn lại, như thanh toán, email gửi khách hay thao tác xóa, bạn ghi trong hướng dẫn của agent điều gì phải chờ duyệt. Nhóm của khách duyệt trong ứng dụng hoặc trên điện thoại."
             },
             "api": {
                 "question": "Có API không?",
-                "answer": "Có. Một REST API và một máy chủ MCP cho phép mã của bạn hoặc các AI agent của bạn tạo workspace của khách hàng cùng nhân sự và agent chỉ trong một lệnh gọi, cấp credit, đặt những gì nó được làm và theo dõi mức chi tiêu, kèm webhook cho những gì xảy ra bên trong."
+                "answer": "Có. REST API và máy chủ MCP cho phép mã của bạn hoặc AI agent của bạn tạo workspace của khách cùng nhân sự và agent chỉ trong một lệnh gọi, cấp credit, đặt quyền hạn và theo dõi chi tiêu, kèm webhook cho mọi việc xảy ra bên trong."
             },
             "machine": {
                 "question": "Mỗi khách hàng có máy riêng không?",
-                "answer": "Có. Mỗi workspace khách hàng chạy trên một máy riêng mà không khách nào khác dùng chung, với tệp, cơ sở dữ liệu và mật khẩu riêng. Bên trong một workspace, Boxes chỉ gom nhóm các agent và không cách ly gì cả: vì vậy mỗi khách hàng có một workspace riêng."
+                "answer": "Có. Mỗi workspace khách hàng chạy trên một máy riêng, không khách nào dùng chung, với tệp, cơ sở dữ liệu và mật khẩu riêng. Trong một workspace, Boxes chỉ gom nhóm agent và không cách ly gì: vì vậy mỗi khách có một workspace riêng."
             },
             "where": {
                 "question": "Dữ liệu được lưu ở đâu?",
-                "answer": "Trên các máy riêng trong trung tâm dữ liệu ở Liên minh châu Âu (Đức, Phần Lan và Pháp), Canada và Hoa Kỳ, và máy của khách hàng có thể đặt ở bất kỳ nơi nào trong số đó. Tài khoản nằm trong một cơ sở dữ liệu ở Frankfurt, và bản sao lưu được giữ ở Đức. Các model AI truy cập qua credit Rerun chạy ở Hoa Kỳ."
+                "answer": "Trên các máy riêng trong trung tâm dữ liệu ở Liên minh châu Âu (Đức, Phần Lan và Pháp), Canada và Hoa Kỳ, và máy của khách có thể đặt ở bất kỳ nơi nào trong số đó. Tài khoản nằm trong cơ sở dữ liệu ở Frankfurt, bản sao lưu giữ ở Đức. Model AI truy cập qua credit Rerun chạy ở Hoa Kỳ."
             },
             "gdpr": {
                 "question": "Nó tuân thủ GDPR thế nào?",
@@ -349,72 +349,72 @@
                 "answer": "Các kết nối được mã hóa, bản sao lưu cơ sở dữ liệu và kho lưu trữ của từng máy cũng vậy. Ổ đĩa mà máy của khách hàng chạy trên đó không được mã hóa khi lưu trữ. Mật khẩu và khóa khách hàng lưu trong Vault không bao giờ rời khỏi máy của họ và không bao giờ hiển thị lại. Rerun chưa có chứng nhận SOC 2 hay ISO 27001."
             },
             "training": {
-                "question": "Nhà cung cấp AI có huấn luyện trên dữ liệu của khách hàng tôi không?",
-                "answer": "Credit Rerun đi qua tài khoản OpenRouter của Rerun, được đặt để chỉ tới các nhà cung cấp không huấn luyện model trên những gì họ nhận. Với gói đăng ký hoặc khóa của riêng bạn, điều khoản của nhà cung cấp đó được áp dụng."
+                "question": "Nhà cung cấp AI có huấn luyện trên dữ liệu khách tôi không?",
+                "answer": "Credit Rerun đi qua tài khoản OpenRouter của Rerun, chỉ tới các nhà cung cấp không dùng dữ liệu bạn gửi để huấn luyện model. Với gói đăng ký hoặc khóa riêng, áp dụng điều khoản của nhà cung cấp đó."
             },
             "backups": {
-                "question": "Các workspace có được sao lưu không?",
-                "answer": "Mỗi đêm. Bản sao lưu được mã hóa và lưu cách xa máy, giữ 7 ngày, bản của Chủ nhật giữ 4 tuần, và chúng tôi khôi phục một bản khi được yêu cầu."
+                "question": "Workspace có được sao lưu không?",
+                "answer": "Mỗi đêm. Bản sao lưu được mã hóa, lưu tách khỏi máy, giữ 7 ngày, riêng bản Chủ nhật giữ 4 tuần. Cần là chúng tôi khôi phục ngay."
             },
             "twoStep": {
-                "question": "Đăng nhập hai bước có chạy trên tên miền của tôi không?",
-                "answer": "Có: ứng dụng xác thực và mã dự phòng hoạt động trên tên miền riêng của bạn. Passkey thì chưa."
+                "question": "Đăng nhập hai bước chạy được trên tên miền của tôi?",
+                "answer": "Có: ứng dụng xác thực và mã dự phòng chạy trên tên miền riêng của bạn. Passkey thì chưa."
             },
             "closes": {
                 "question": "Nếu Rerun đóng cửa thì sao?",
-                "answer": "Chúng tôi sẽ báo trước và đưa bạn bản xuất đầy đủ của mọi workspace. Mã nguồn của Rerun là mã nguồn mở, nên nền tảng các agent của bạn chạy trên đó không biến mất cùng chúng tôi."
+                "answer": "Chúng tôi báo trước và gửi bạn bản xuất đầy đủ của mọi workspace. Mã nguồn Rerun là mã nguồn mở, nên nền tảng chạy agent của bạn không biến mất cùng chúng tôi."
             },
             "selfHost": {
-                "question": "Tôi tự lưu trữ white label được không?",
-                "answer": "Rerun là mã nguồn mở và miễn phí để tự lưu trữ, nhưng tổ chức và white label chạy trên Rerun Cloud. White label tự lưu trữ theo giấy phép thương mại là khả thi, theo báo giá: hãy viết cho chúng tôi."
+                "question": "Tôi tự host white label được không?",
+                "answer": "Rerun là mã nguồn mở, tự host miễn phí, nhưng tổ chức và white label chạy trên Rerun Cloud. White label tự host theo giấy phép thương mại thì có, theo báo giá: hãy nhắn cho chúng tôi."
             }
         }
     },
     "pricing": {
         "title": "Giá white label, theo từng khách hàng.",
-        "lead": "Càng chạy nhiều khách hàng, mỗi khách càng rẻ. Chọn số lượng bạn có và bắt đầu dùng thử miễn phí: {days} ngày với một workspace khách hàng, không tính phí trước khi hết dùng thử.",
-        "costAnswer": "Giá theo mỗi workspace khách hàng, tính hằng tháng, từ {min} workspace: {start} mỗi workspace ở mức {min}, giảm {firstStep} cho mỗi workspace bạn thêm cho đến {breakPrice} ở mức {breakAt}, rồi giảm {secondStep} cho mỗi workspace thêm nữa, xuống còn {floor} từ {floorFrom}. Mọi workspace đều trả giá của số lượng bạn đạt tới: {exampleCount} workspace giá {examplePrice} mỗi workspace, {exampleTotal} mỗi tháng.",
+        "lead": "Càng nhiều khách hàng, mỗi khách càng rẻ. Chọn số lượng của bạn và dùng thử miễn phí: {days} ngày với một workspace khách hàng, không tính phí trước khi hết hạn dùng thử.",
+        "costAnswer": "Giá tính theo từng workspace khách hàng, thu hằng tháng, từ {min} workspace: {start} mỗi workspace ở mức {min}, giảm {firstStep} cho mỗi workspace thêm vào cho đến {breakPrice} ở mức {breakAt}, rồi giảm {secondStep} cho mỗi workspace nữa, xuống {floor} từ {floorFrom}. Mọi workspace đều trả giá của số lượng bạn đạt tới: {exampleCount} workspace là {examplePrice} mỗi workspace, tổng {exampleTotal} mỗi tháng.",
         "card": {
             "title": "White label",
-            "line": "Rerun dưới thương hiệu của bạn, một workspace cho mỗi khách hàng.",
+            "line": "Rerun mang thương hiệu của bạn, mỗi khách hàng một workspace.",
             "question": "Bạn có bao nhiêu khách hàng?",
-            "rule": "Mỗi khách hàng bạn thêm làm giảm giá của tất cả: giảm {firstStep} cho đến {breakAt} khách hàng, rồi giảm {secondStep}, tối thiểu {floor}.",
+            "rule": "Thêm một khách hàng, giá của tất cả đều giảm: bớt {firstStep} đến {breakAt} khách hàng, rồi bớt {secondStep}, thấp nhất {floor}.",
             "valueText": "{count, plural, other {# khách hàng}}",
             "valueTextAtLeast": "{count, plural, other {từ # khách hàng trở lên}}",
             "perWorkspace": "Mỗi workspace khách hàng",
             "save": "Tiết kiệm {percent}",
             "perMonth": "/tháng",
             "total": "<total></total> mỗi tháng cho {count, plural, other {# khách hàng}}",
-            "totalAtLeast": "<total></total> mỗi tháng cho {count, plural, other {# khách hàng}}, rồi {price} cho mỗi khách hàng thêm",
-            "start": "Bắt đầu dùng thử miễn phí",
+            "totalAtLeast": "<total></total> mỗi tháng cho {count, plural, other {# khách hàng}}, thêm mỗi khách {price}",
+            "start": "Dùng thử miễn phí",
             "included": {
                 "label": "Bạn nhận được",
-                "brand": "<b>URL, màu sắc và logo của bạn</b>: khách hàng không bao giờ thấy Rerun",
-                "library": "<b>Một thư viện agent</b>, thả vào bất kỳ khách hàng nào",
-                "control": "<b>Quyền truy cập và model AI</b> đặt theo từng khách hàng",
-                "cloud": "<b>Được lưu trữ sẵn</b>, chạy 24/7 trên đám mây",
-                "clients": "<b>Mọi khách hàng</b> quản lý từ một nơi"
+                "brand": "<b>URL, màu sắc và logo của bạn</b>: khách hàng không thấy Rerun",
+                "library": "<b>Một thư viện agent</b>, dùng cho mọi khách hàng",
+                "control": "<b>Quyền truy cập và model AI</b> đặt riêng từng khách",
+                "cloud": "<b>Host sẵn cho bạn</b>, chạy 24/7 trên đám mây",
+                "clients": "<b>Mọi khách hàng</b> quản lý ở một nơi"
             },
             "talk": "Trao đổi với nhóm",
-            "orTalk": "Hoặc đặt một cuộc gọi ngắn với những người sáng lập"
+            "orTalk": "Hoặc đặt cuộc gọi ngắn với founder"
         }
     },
     "yourBrand": "Thương hiệu của bạn",
     "clients": {
         "dental": "Phòng khám nha khoa",
         "realEstate": "Công ty bất động sản",
-        "fitness": "Phòng tập thể hình",
+        "fitness": "Phòng gym",
         "law": "Văn phòng luật"
     },
     "workspace": {
-        "title": "Mỗi khách hàng có <fade>một workspace riêng.</fade>",
-        "lead": "Không phải một thư mục trong tài khoản của bạn: một workspace thật, với nhóm riêng, máy riêng và bộ nhớ riêng. Đây là thứ mỗi khách hàng của bạn mở ra.",
+        "title": "Mỗi khách hàng có <fade>workspace riêng.</fade>",
+        "lead": "Không phải một thư mục trong tài khoản của bạn: một workspace thật, có nhóm riêng, máy riêng, bộ nhớ riêng. Đây là thứ mỗi khách hàng của bạn mở ra.",
         "team": {
             "title": "Cả nhóm của họ, mỗi người một vai trò",
-            "body": "Khách hàng mời bao nhiêu người tùy ý, không tốn thêm phí. Quản trị viên điều hành workspace, thành viên sử dụng nó, và mỗi Box cho biết ai được dùng agent của nó và ai được quản lý.",
+            "body": "Khách hàng mời bao nhiêu người tùy ý, không tốn thêm phí. Quản trị viên điều hành workspace, thành viên sử dụng, và mỗi Box quy định ai được dùng agent, ai được quản lý.",
             "mock": {
                 "title": "Thành viên",
-                "free": "Không tính phí theo người dùng",
+                "free": "Không tính phí theo người",
                 "invite": "Mời qua email",
                 "send": "Mời",
                 "admin": "Quản trị viên",
@@ -424,55 +424,55 @@
                 "sales": "Bán hàng",
                 "support": "Hỗ trợ",
                 "finance": "Tài chính",
-                "manage": "Có thể quản lý",
-                "use": "Có thể dùng",
+                "manage": "Được quản lý",
+                "use": "Được dùng",
                 "noAccess": "Không có quyền"
             }
         },
         "machine": {
-            "title": "Một máy riêng cho mỗi khách hàng",
-            "body": "Mỗi workspace chạy trên máy riêng của nó trên đám mây. Tệp, cơ sở dữ liệu và mật khẩu của nó không bao giờ nằm cạnh của khách hàng khác.",
+            "title": "Mỗi khách hàng một máy riêng",
+            "body": "Mỗi workspace chạy trên máy riêng trên đám mây. Tệp, cơ sở dữ liệu và mật khẩu của nó không bao giờ nằm cạnh dữ liệu của khách hàng khác.",
             "mock": {
                 "specs": "{cpu} vCPU · {memory} GB · {disk} GB",
                 "private": "Riêng tư"
             }
         },
         "approval": {
-            "title": "Phê duyệt trước các hành động nhạy cảm",
-            "body": "Agent tự làm việc và chỉ dừng ở chỗ quan trọng: trước một khoản thanh toán, một email gửi khách hàng hay một thao tác xóa, chúng chờ khách hàng gật đầu, trong ứng dụng hoặc trên điện thoại.",
+            "title": "Duyệt trước mọi hành động nhạy cảm",
+            "body": "Agent tự làm và chỉ dừng ở chỗ quan trọng: trước một khoản thanh toán, một email gửi khách hay một thao tác xóa, chúng chờ khách hàng đồng ý, ngay trong ứng dụng hoặc trên điện thoại.",
             "mock": {
                 "action": "Gửi nhắc thanh toán cho 12 khách hàng",
                 "detail": "12 hóa đơn, trễ hơn 30 ngày\nTổng: $8,460"
             }
         },
         "runs": {
-            "title": "Công việc chạy mỗi tuần",
-            "body": "Agent bắt đầu mỗi sáng, mỗi thứ Hai hoặc khi một ứng dụng gọi: công việc định kỳ mà khách hàng trả tiền cho bạn mỗi tháng."
+            "title": "Việc chạy đều mỗi tuần",
+            "body": "Agent khởi động mỗi sáng, mỗi thứ Hai hoặc khi một ứng dụng gọi: công việc định kỳ mà khách hàng trả tiền cho bạn mỗi tháng."
         },
         "also": {
             "brain": {
                 "title": "Một Brain",
-                "body": "Doanh nghiệp của khách hàng là gì, bán gì và giọng điệu ra sao, mọi agent của họ đều biết."
+                "body": "Doanh nghiệp của khách làm gì, bán gì, nói giọng nào: mọi agent đều biết."
             },
             "vault": {
                 "title": "Một Vault",
-                "body": "Khách hàng đăng nhập vào ứng dụng của mình một lần và chọn agent nào được dùng chúng."
+                "body": "Khách hàng đăng nhập ứng dụng một lần và chọn agent nào được dùng."
             },
             "backups": {
                 "title": "Sao lưu hằng đêm",
-                "body": "Được mã hóa, lưu cách xa máy, khôi phục khi được yêu cầu."
+                "body": "Mã hóa, lưu tách khỏi máy, khôi phục khi cần."
             },
             "audit": {
                 "title": "Nhật ký kiểm toán",
-                "body": "Ai đã đổi một vai trò, phê duyệt một yêu cầu hay mở Vault, lưu trong một năm."
+                "body": "Ai đổi vai trò, duyệt yêu cầu hay mở Vault, lưu một năm."
             },
             "twoStep": {
                 "title": "Đăng nhập hai bước",
-                "body": "Ứng dụng xác thực và mã dự phòng, trên tên miền riêng của bạn."
+                "body": "Ứng dụng xác thực và mã dự phòng, trên tên miền của bạn."
             },
             "languages": {
                 "title": "{count} ngôn ngữ",
-                "body": "Mỗi người đọc ứng dụng bằng ngôn ngữ của mình, kể cả các ngôn ngữ viết từ phải sang trái."
+                "body": "Mỗi người đọc ứng dụng bằng tiếng của mình, cả ngôn ngữ viết từ phải sang trái."
             }
         }
     }

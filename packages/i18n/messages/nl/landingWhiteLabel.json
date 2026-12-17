@@ -33,7 +33,7 @@
             }
         },
         "growth": {
-            "title": "Een prijs die zakt naarmate je groeit",
+            "title": "Een prijs die daalt naarmate je groeit",
             "body": "Voeg een workspace toe zodra je een klant binnenhaalt: elke extra workspace verlaagt de prijs van alle andere, tot {floor}.",
             "mock": {
                 "label": "Prijs per klantworkspace",
@@ -88,7 +88,7 @@
             "agents": {
                 "receptionist": "Receptionist",
                 "reports": "Rapportschrijver",
-                "invoices": "Factuurachtervolger",
+                "invoices": "Factuurnajager",
                 "content": "Contentschrijver",
                 "leads": "Leadzoeker"
             }
@@ -178,11 +178,11 @@
             },
             "support": {
                 "question": "Welke hulp krijg ik bij het opzetten?",
-                "answer": "De documentatie over organisaties beschrijft elk scherm van de console, en jouw verzoeken worden als eerste behandeld. Er is geen gegarandeerde reactietijd: een schriftelijke SLA hoort bij een Enterprise-overeenkomst, op offerte."
+                "answer": "De documentatie over organisaties beschrijft elk scherm van de console, en jouw verzoeken gaan voor. Geen gegarandeerde reactietijd: een schriftelijke SLA hoort bij een Enterprise-overeenkomst, op offerte."
             },
             "cost": {
                 "question": "Hoeveel kost de white label?",
-                "answer": "Dat hangt af van hoeveel klanten je erop laat draaien. Plan een gesprek met de oprichters en we geven je een prijs."
+                "answer": "Dat hangt af van het aantal klanten dat je erop laat draaien. Plan een gesprek met de oprichters en we geven je een prijs."
             },
             "seats": {
                 "question": "Geldt de prijs per gebruiker of per workspace?",
@@ -222,7 +222,7 @@
             },
             "cancel": {
                 "question": "Hoe zeg ik op?",
-                "answer": "Vanuit je console, op elk moment. De white label blijft aan tot het einde van de maand die je betaalde, die niet wordt terugbetaald. Je workspaces worden daarna gearchiveerd en 90 dagen bewaard, je krijgt 14 dagen voordat er iets wordt verwijderd een e-mail, en als je je opnieuw abonneert, wordt alles hersteld."
+                "answer": "Altijd, vanuit je console. De white label blijft aan tot het einde van de betaalde maand (niet terugbetaald). Je workspaces worden gearchiveerd en 90 dagen bewaard, je krijgt 14 dagen voor een verwijdering een e-mail, en opnieuw abonneren herstelt alles."
             },
             "brand": {
                 "question": "Kan ik mijn eigen domein, kleuren en logo gebruiken?",
@@ -350,11 +350,11 @@
             },
             "training": {
                 "question": "Trainen de AI-providers op de data van mijn klanten?",
-                "answer": "Rerun-tegoed loopt via het OpenRouter-account van Rerun, ingesteld om alleen providers te bereiken die hun modellen niet trainen op wat ze ontvangen. Bij een eigen abonnement of sleutel gelden de voorwaarden van die provider."
+                "answer": "Rerun-tegoed loopt via het OpenRouter-account van Rerun, dat alleen providers bereikt die hun modellen niet trainen op jouw data. Met een eigen abonnement of sleutel gelden de voorwaarden van die provider."
             },
             "backups": {
-                "question": "Worden de workspaces geback-upt?",
-                "answer": "Elke nacht. Back-ups zijn versleuteld en los van de machine opgeslagen, 7 dagen bewaard, die van zondag 4 weken, en we herstellen er op verzoek een."
+                "question": "Is er een back-up van de workspaces?",
+                "answer": "Elke nacht. Back-ups zijn versleuteld en los van de machine bewaard: 7 dagen, die van zondag 4 weken. Op verzoek herstellen we er een."
             },
             "twoStep": {
                 "question": "Werkt inloggen in twee stappen op mijn domein?",
@@ -362,38 +362,38 @@
             },
             "closes": {
                 "question": "Wat als Rerun stopt?",
-                "answer": "We waarschuwen je vooraf en geven je een volledige export van elke workspace. De code van Rerun is open source, dus waar je agents op draaien, verdwijnt niet met ons."
+                "answer": "Dan waarschuwen we je vooraf en krijg je een volledige export van elke workspace. De code van Rerun is open source, dus waar je agents op draaien verdwijnt niet met ons."
             },
             "selfHost": {
                 "question": "Kan ik de white label zelf hosten?",
-                "answer": "Rerun is open source en gratis zelf te hosten, maar organisaties en de white label draaien op Rerun Cloud. Een zelf gehoste white label onder een commerciële licentie is op offerte mogelijk: schrijf ons."
+                "answer": "Rerun is open source en gratis zelf te hosten, maar organisaties en de white label draaien op Rerun Cloud. Zelf hosten onder een commerciële licentie kan op offerte: stuur ons een bericht."
             }
         }
     },
     "pricing": {
         "title": "White label-prijzen, per klant.",
-        "lead": "Hoe meer klanten je erop laat draaien, hoe minder elke klant kost. Kies hoeveel je er hebt en start je gratis proefperiode: {days} dagen met één klantworkspace, niets afgeschreven vóór het einde.",
-        "costAnswer": "Een prijs per klantworkspace, maandelijks gefactureerd, vanaf {min} workspaces: {start} per stuk bij {min}, {firstStep} minder voor elke workspace die je toevoegt tot {breakPrice} bij {breakAt}, daarna {secondStep} minder voor elke extra workspace, tot {floor} vanaf {floorFrom}. Elke workspace betaalt de prijs van het aantal dat je bereikt: {exampleCount} workspaces kosten {examplePrice} per stuk, {exampleTotal} per maand.",
+        "lead": "Hoe meer klanten, hoe minder elke klant kost. Kies je aantal en start je gratis proef: {days} dagen met één klantworkspace, niets afgeschreven voor het einde.",
+        "costAnswer": "Een prijs per klantworkspace, maandelijks gefactureerd, vanaf {min} workspaces: {start} per stuk bij {min}, daarna {firstStep} minder per extra workspace tot {breakPrice} bij {breakAt}, en dan {secondStep} minder per workspace tot {floor} vanaf {floorFrom}. Elke workspace betaalt de prijs van het aantal dat je haalt: {exampleCount} workspaces kosten {examplePrice} per stuk, {exampleTotal} per maand.",
         "card": {
             "title": "White label",
-            "line": "Rerun onder jouw merk, een workspace voor elk van je klanten.",
+            "line": "Rerun onder jouw merk, een workspace per klant.",
             "question": "Hoeveel klanten heb je?",
-            "rule": "Elke klant die je toevoegt verlaagt de prijs voor alle klanten: {firstStep} minder tot {breakAt} klanten, daarna {secondStep} minder, nooit onder {floor}.",
+            "rule": "Elke klant erbij verlaagt de prijs voor allemaal: {firstStep} minder tot {breakAt} klanten, daarna {secondStep} minder, nooit onder {floor}.",
             "valueText": "{count, plural, one {# klant} other {# klanten}}",
             "valueTextAtLeast": "{count, plural, one {#+ klant} other {#+ klanten}}",
             "perWorkspace": "Per klantworkspace",
             "save": "Bespaar {percent}",
             "perMonth": "/maand",
             "total": "<total></total> per maand voor {count, plural, one {# klant} other {# klanten}}",
-            "totalAtLeast": "<total></total> per maand voor {count, plural, one {# klant} other {# klanten}}, daarna {price} voor elke extra klant",
-            "start": "Mijn gratis proefperiode starten",
+            "totalAtLeast": "<total></total> per maand voor {count, plural, one {# klant} other {# klanten}}, daarna {price} per extra klant",
+            "start": "Start gratis proef",
             "included": {
                 "label": "Wat je krijgt",
-                "brand": "<b>Jouw url, kleuren en logo</b>: je klanten zien Rerun nooit",
-                "library": "<b>Eén bibliotheek met agents</b>, bij elke klant neer te zetten",
+                "brand": "<b>Jouw url, kleuren en logo</b>: klanten zien Rerun nooit",
+                "library": "<b>Eén bibliotheek met agents</b>, bij elke klant te plaatsen",
                 "control": "<b>Toegang en AI-modellen</b> per klant ingesteld",
                 "cloud": "<b>Voor je gehost</b>, 24/7 draaiend in de cloud",
-                "clients": "<b>Elke klant</b> beheerd vanaf één plek"
+                "clients": "<b>Elke klant</b> beheerd op één plek"
             },
             "talk": "Praat met het team",
             "orTalk": "Of plan een kort gesprek met de oprichters"
@@ -408,13 +408,13 @@
     },
     "workspace": {
         "title": "Elke klant krijgt <fade>een eigen workspace.</fade>",
-        "lead": "Geen map in je account: een echte workspace, met een eigen team, een eigen machine en een eigen geheugen. Dit is wat elk van je klanten opent.",
+        "lead": "Geen map in je account, maar een echte workspace met eigen team, eigen machine en eigen geheugen. Dit opent elke klant.",
         "team": {
-            "title": "Het hele team, elk met een rol",
-            "body": "Een klant nodigt zoveel mensen uit als hij wil, zonder extra kosten. Beheerders runnen de workspace, leden gebruiken hem, en elke Box bepaalt wie haar agents mag gebruiken en wie ze mag beheren.",
+            "title": "Een heel team, elk met een rol",
+            "body": "Een klant nodigt zoveel mensen uit als hij wil, zonder extra kosten. Beheerders runnen de workspace, leden gebruiken hem, en elke Box bepaalt wie haar agents gebruikt en wie ze beheert.",
             "mock": {
                 "title": "Leden",
-                "free": "Geen plek om te betalen",
+                "free": "Geen plek te betalen",
                 "invite": "Uitnodigen via e-mail",
                 "send": "Uitnodigen",
                 "admin": "Beheerder",
@@ -430,16 +430,16 @@
             }
         },
         "machine": {
-            "title": "Een privémachine voor elke klant",
-            "body": "Elke workspace draait op zijn eigen machine in de cloud. Zijn bestanden, zijn databases en zijn wachtwoorden staan nooit naast die van een andere klant.",
+            "title": "Een eigen machine per klant",
+            "body": "Elke workspace draait op een eigen machine in de cloud. Bestanden, databases en wachtwoorden staan nooit naast die van een andere klant.",
             "mock": {
                 "specs": "{cpu} vCPU · {memory} GB · {disk} GB",
                 "private": "Privé"
             }
         },
         "approval": {
-            "title": "Goedkeuring vóór gevoelige acties",
-            "body": "Agents werken zelfstandig en stoppen alleen waar het ertoe doet: vóór een betaling, een e-mail aan klanten of een verwijdering wachten ze op het akkoord van de klant, in de app of op een telefoon.",
+            "title": "Akkoord vóór gevoelige acties",
+            "body": "Agents werken zelfstandig en stoppen alleen waar het telt: vóór een betaling, een e-mail aan klanten of een verwijdering wachten ze op het akkoord van de klant, in de app of op de telefoon.",
             "mock": {
                 "action": "Betaalherinneringen sturen naar 12 klanten",
                 "detail": "12 facturen, 30+ dagen te laat\nTotaal: $8,460"
@@ -447,7 +447,7 @@
         },
         "runs": {
             "title": "Werk dat elke week draait",
-            "body": "Agents starten elke ochtend, elke maandag of wanneer een app ze aanroept: terugkerend werk waarvoor je klanten je elke maand betalen."
+            "body": "Agents starten elke ochtend, elke maandag of zodra een app ze aanroept: terugkerend werk waar je klanten je elke maand voor betalen."
         },
         "also": {
             "brain": {
@@ -460,7 +460,7 @@
             },
             "backups": {
                 "title": "Nachtelijke back-ups",
-                "body": "Versleuteld en los van de machine bewaard, op verzoek hersteld."
+                "body": "Versleuteld, los van de machine bewaard, op verzoek hersteld."
             },
             "audit": {
                 "title": "Een auditlog",

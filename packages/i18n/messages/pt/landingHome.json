@@ -88,7 +88,7 @@
                 "handle-admin": {
                     "label": "Cuidar do administrativo",
                     "ask": "Concilie as faturas toda noite. Só me acorde quando travar.",
-                    "request": "Três faturas não foram conciliadas durante a noite, US$ 4.210 no total. Acme e Northwind estão com cartões vencidos, então não consigo tentar a cobrança de novo sem uma nova forma de pagamento."
+                    "request": "Três faturas não fecharam durante a noite, US$ 4.210 no total. Acme e Northwind estão com cartões vencidos, então não posso cobrar de novo sem uma nova forma de pagamento."
                 },
                 "track-sales": {
                     "label": "Acompanhar vendas",
@@ -277,7 +277,7 @@
                         "2": "Procurando lançamentos",
                         "3": "Comparando 212 palavras-chave"
                     },
-                    "say": "Só um dos três mudou, e é o que pesa para você: o preço da Northstar.",
+                    "say": "Só um dos três mexeu, e é o que pesa: o preço da Northstar.",
                     "checks": {
                         "firecrawl": "3 páginas de preço rastreadas",
                         "producthunt": "1 lançamento encontrado",
@@ -311,7 +311,7 @@
                         "2": "Abrindo os 3 primeiros resultados",
                         "3": "Reescrevendo o post"
                     },
-                    "say": "Reescrevi o post que já temos, em vez de começar um novo que ficaria atrás dele.",
+                    "say": "Reescrevi o post que já temos, em vez de criar outro que ficaria atrás dele.",
                     "checks": {
                         "searchConsole": "1.204 buscas lidas",
                         "firecrawl": "3 primeiros resultados abertos",
@@ -363,12 +363,12 @@
                     "tool": "Ler a caixa de entrada",
                     "toolResult": "{count} em aberto",
                     "answer": "**{count, plural, one {# coworker está} other {# coworkers estão}}** esperando por você. O mais antigo é o {name}: {message}",
-                    "empty": "Ninguém agora. A caixa de entrada está vazia e todos os coworkers estão trabalhando ou terminaram."
+                    "empty": "Ninguém agora. Caixa de entrada vazia, todos os coworkers trabalhando ou já terminaram."
                 },
                 "handoff": {
                     "prompt": "Peça ao {writer} para passar o briefing ao {social}",
                     "ask": "Peça ao {writer} para passar ao {social} o briefing do artigo desta semana.",
-                    "plan": "O artigo é trabalho do {writer} e postar é com o {social}. Eu repasso em vez de reescrever eu mesmo.",
+                    "plan": "O artigo é do {writer}, postar é do {social}. Repasso em vez de reescrever eu mesmo.",
                     "tool": "Mensagem para {writer}",
                     "toolResult": "enviada",
                     "answer": "Feito. O {writer} está passando o rascunho para o {social}, que vai transformá-lo em um post no LinkedIn e um thread no X."
@@ -459,11 +459,11 @@
             },
             "always": {
                 "title": "Ele roda 24/7, na própria máquina",
-                "body": "Noites, fins de semana, notebook fechado: ele continua rodando. O seu desliga, a máquina dele nunca."
+                "body": "Noite, fim de semana, notebook fechado: ele segue rodando. O seu desliga, a máquina dele nunca."
             },
             "asks": {
                 "title": "Autônomo, até precisar de um sim",
-                "body": "Ele roda sozinho e para antes de qualquer coisa importante. Qualquer pessoa da equipe pode dizer sim."
+                "body": "Ele roda sozinho e para antes de qualquer decisão importante. Qualquer pessoa da equipe pode dar o sim."
             },
             "together": {
                 "title": "Coworkers trabalham juntos",
@@ -525,7 +525,7 @@
                     }
                 }
             },
-            "reply": "50 leads no HubSpot, escolhidos com base nos seus 42 negócios ganhos. 47 têm um e-mail corporativo que eu verifiquei. Os três que não consegui, deixei em branco em vez de chutar."
+            "reply": "50 leads no HubSpot, escolhidos a partir dos seus 42 negócios ganhos. 47 têm e-mail corporativo verificado. Nos outros três deixei em branco, sem chutar."
         },
         "tools": {
             "windowTitle": "Caixa de entrada - Gmail - Chromium",
@@ -678,7 +678,7 @@
             },
             "skills": {
                 "title": "Skills próprias",
-                "line": "Os passos do trabalho dele, por escrito. Ensine um novo e ele faz sempre do mesmo jeito."
+                "line": "Os passos do trabalho dele, por escrito. Ensine um novo e ele faz sempre igual."
             },
             "apps": {
                 "title": "Apps próprios",
@@ -686,7 +686,7 @@
             },
             "computer": {
                 "title": "Computador próprio",
-                "line": "Uma tela só dele na nuvem, para abrir seus apps e clicar neles como uma pessoa."
+                "line": "Uma tela só dele na nuvem, para abrir seus apps e clicar como uma pessoa."
             }
         },
         "card": {

@@ -2,9 +2,9 @@
     "hero": {
         "crumb": "價格",
         "title": "每月 {price}。所有同事都包含。",
-        "lede": "一個方案，同事與席次不限，附贈您專屬的雲端機器，每月還有 Rerun 點數。免費試用 {trialDays} 天。"
+        "lede": "一個方案，同事與席次不限，附專屬雲端機器，每月還送 Rerun 點數。免費試用 {trialDays} 天。"
     },
-    "faqSub": "大家對帳單的所有疑問都在這裡。找不到您的問題，創辦人就在下方。",
+    "faqSub": "帳單的疑問都在這裡。沒找到，創辦人就在下方。",
     "plans": {
         "billingPeriod": "計費週期",
         "monthly": "月繳",
@@ -60,7 +60,7 @@
     },
     "credits": {
         "title": "什麼是 Rerun 點數？",
-        "lead": "您原本要另外付費給專用工具的資料，現在內建在 Rerun 中，用多少付多少。不必再訂閱每一項：您的同事會查詢工作所需的資料，只為此付費。",
+        "lead": "原本要另付專用工具的資料，現在內建在 Rerun，用多少付多少。不必再逐項訂閱：同事查詢工作所需，只為此付費。",
         "items": {
             "leads": {
                 "title": "潛在客戶",
@@ -74,7 +74,7 @@
             },
             "social": {
                 "title": "社群",
-                "body": "LinkedIn、TikTok、Instagram、X、YouTube、Facebook 和 Reddit 上的公開檔案與貼文。",
+                "body": "LinkedIn、TikTok、Instagram、X、YouTube、Facebook、Reddit 的公開貼文。",
                 "insteadOf": "爬蟲工具"
             }
         },
@@ -117,7 +117,7 @@
         },
         "9": {
             "question": "可以隨時取消嗎？",
-            "answer": "可以，在「帳務」中取消。您的同事會繼續執行到已付費期間結束，之後工作區會保存 90 天，方便您回來。"
+            "answer": "可以，在「帳務」取消。同事會執行到已付費期間結束，之後工作區保存 90 天，方便您回來。"
         },
         "10": {
             "question": "價格含稅嗎？",

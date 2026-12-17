@@ -5,7 +5,7 @@
         "headline": "İşinize uygun coworker'ları bulun.",
         "description": "Ajanslar, serbest çalışanlar, e-ticaret, gayrimenkul, startup'lar, SaaS, hukuk ve işe alım: her birinin önce işe aldığı sekiz coworker ve nedenleri.",
         "gridLabel": "{count, plural, one {# sektör} other {# sektör}}",
-        "gridTitle": "Gerçekte yaptığınız işten başlayın.",
+        "gridTitle": "İşinizden başlayın.",
         "gridLede": "Her sayfa, o sektörün önce işe aldığı sekiz coworker ile açılır."
     },
     "page": {
@@ -15,7 +15,7 @@
         "wallLede": "Her biri kütüphanedeki bir şablon: kurun, uygulamalarını bağlayın, çalışmaya başlasın.",
         "painsLabel": "Neden zorlanıyorsunuz",
         "proofLabel": "Neden işe yarıyor",
-        "proofTitle": "Bir coworker'ın sohbet penceresinde olmayan özellikleri.",
+        "proofTitle": "Coworker'da olan, sohbet penceresinde olmayan.",
         "faqLabel": "SSS",
         "faqTitle": "Rerun ile {industry}: sorularınız.",
         "othersLabel": "Diğer sektörler",
@@ -27,7 +27,7 @@
         "agencies": {
             "crumb": "Ajanslar",
             "title": "Ajanslar için yapay zeka coworker'ları.",
-            "lede": "Her müşteride tekrar eden işler (müşteri bulma, SEO denetimleri, haftalık müşteri raporu, ödenmemiş faturanın takibi), bunları kendi araçlarınızda yapıp size rapor veren coworker'lara devredin.",
+            "lede": "Her müşteride tekrarlanan işler (müşteri bulma, SEO denetimi, haftalık rapor, ödenmemiş fatura takibi), kendi araçlarınızda çalışıp size rapor veren coworker'lara.",
             "metaTitle": "Ajanslar için AI ajanları: satış, SEO, müşteri raporu",
             "metaDescription": "Ajanslar her müşteride aynı işi tekrarlar. Müşteri bulma, SEO denetimi, sosyal medya, müşteri raporları ve ödenmemiş faturalar için coworker'lar.",
             "wallTitle": "Bir ajansın önce işe alacağı sekiz coworker.",
@@ -36,14 +36,14 @@
             "pains": {
                 "1": {
                     "title": "İki teslimat arasında yeni iş",
-                    "body": "Bir proje geciktiğinde ilk aksayan şey müşteri bulmaktır. Bir coworker, hafta sakin olsa da olmasa da listeyi oluşturmaya ve yazmaya devam eder."
+                    "body": "Proje gecikince ilk aksayan şey müşteri bulmadır. Bir coworker, hafta sakin de olsa yoğun da olsa listeyi çıkarıp yazmaya devam eder."
                 },
                 "2": {
                     "title": "Aynı rapor, on iki müşteri için",
-                    "body": "Rakamlar çekilir, yorumlanır ve gönderilir, her müşteri için bir sunum. İş her ay aynıdır ve kimse yapmak istemez."
+                    "body": "Rakamlar çekilir, yorumlanır, gönderilir; müşteri başına bir sunum. İş her ay aynı ve kimse yapmak istemiyor."
                 },
                 "3": {
-                    "title": "Kimsenin takip etmeye cesaret edemediği faturalar",
+                    "title": "Kimsenin kovalamadığı faturalar",
                     "body": "31. günde gitmesi gereken hatırlatma 60. günde gider. Bir coworker onu 31. günde, sizin ifadelerinizle gönderir."
                 }
             },
@@ -53,19 +53,19 @@
                     "answer": "Evet, tutmalısınız da. Her müşteriye kendi çalışma alanını verin: kendi coworker'ları, kendi bağlı uygulamaları, kendi Brain'i. Bir hesaptan diğerine hiçbir şey geçmez ve köşedeki etiketten geçiş yaparsınız."
                 },
                 "2": {
-                    "question": "İşler bizim gibi mi görünecek, yoksa bir robot gibi mi?",
+                    "question": "Bizim gibi mi konuşacak, robot gibi mi?",
                     "answer": "Üslubunuz, teklifiniz ve kurallarınız çalışma alanının Brain'inde durur ve her coworker yazmadan önce bunları okur. Bir müşteri çalışma alanında bu, sizin değil müşterinin üslubudur."
                 },
                 "3": {
-                    "question": "Müşteri başına mı yoksa kişi başına mı ödüyorum?",
-                    "answer": "İkisi de değil. Plan çalışma alanını kapsar ve kullanıcılar ücretsizdir; böylece tüm ekip, isterseniz müşteri de, coworker'ların ne yaptığını okuyabilir ve biri soru sorduğunda yanıt verebilir."
+                    "question": "Müşteri başına mı, kişi başına mı ödüyorum?",
+                    "answer": "Hiçbiri. Plan çalışma alanını kapsar, kullanıcılar ücretsizdir. Tüm ekip, isterseniz müşteri de, coworker'ların yaptıklarını okuyabilir ve biri sorduğunda yanıtlayabilir."
                 }
             }
         },
         "freelancers": {
             "crumb": "Serbest çalışanlar",
-            "title": "Serbest çalışanlar için yapay zeka coworker'ları.",
-            "lede": "Hem teslimatı yapan, hem satış ekibi, hem de muhasebe departmanı sizsiniz. Son ikisini, siz bir müşteri projesindeyken çalışan coworker'lara devredin.",
+            "title": "Serbest çalışanlar için AI coworker'lar.",
+            "lede": "Teslimat da, satış da, muhasebe de sizsiniz. Son ikisini, siz müşteri projesindeyken çalışan coworker'lara devredin.",
             "metaTitle": "Serbest çalışanlar için AI ajanları: satış, e-posta, fatura",
             "metaDescription": "Teslimat, satış ve muhasebe sizsiniz. Müşteri bulma, gelen kutusu, takipler, faturalar ve içerik için yapay zeka coworker'larını işe alın.",
             "wallTitle": "Akşamlarınızı size geri veren sekiz coworker.",
@@ -78,7 +78,7 @@
                 },
                 "2": {
                     "title": "Takip edilmeyen faturalar",
-                    "body": "Bir müşteriye borcunu hatırlatmak hep yarına ertelenen iştir. Bunu zamanında bir coworker'a göndertmenin hiçbir maliyeti yok."
+                    "body": "Müşteriye borcunu hatırlatmak hep yarına kalan iştir. Bir coworker'ın zamanında göndermesi size hiçbir şeye mal olmaz."
                 },
                 "3": {
                     "title": "Günde beş kez okuduğunuz bir gelen kutusu",
@@ -88,11 +88,11 @@
             "faq": {
                 "1": {
                     "question": "Tek bir kişi için buna değer mi?",
-                    "answer": "Tam da bunun için tasarlandı: işe almak mantıklı olsaydı bir serbest çalışanın işe alacağı işler: yarım gün müşteri bulma, bir saat faturalama, gelen kutusu. Tek bir plan hepsini kapsar."
+                    "answer": "Tam da bunun için yapıldı: işe almak mantıklı olsaydı tutacağınız işler. Yarım gün müşteri arama, bir saat faturalama, gelen kutusu. Tek plan hepsini kapsar."
                 },
                 "2": {
                     "question": "Dizüstü bilgisayarım kapalıyken çalışır mı?",
-                    "answer": "Evet. Coworker'larınız bir bulut makinesinde çalışır. Pazartesi sabahı çalıştırması, masanızda, bir müşteriyle ya da uzakta olsanız da gerçekleşir."
+                    "answer": "Evet. Coworker'larınız bulutta bir makinede çalışır. Pazartesi sabahı çalıştırması, masanızda da olsanız, müşteride de, yolda da yapılır."
                 },
                 "3": {
                     "question": "Sormadan benim adıma bir şeyler gönderebilir mi?",
@@ -103,7 +103,7 @@
         "ecommerce": {
             "crumb": "E-ticaret",
             "title": "E-ticaret için yapay zeka coworker'ları.",
-            "lede": "Mağazanızın bu hafta ne yaptığı, neyin tükenmek üzere olduğu, hangi sepetlerin kurtarılabileceği ve rakiplerinizin ne değiştirdiği: her gün okunur, gereği yapılır ve size tek bir mesajla bildirilir.",
+            "lede": "Mağazanızın bu haftası, tükenmek üzere olan ürünler, kurtarılabilir sepetler, rakiplerin yeni hamleleri: her gün okunur, gereği yapılır, tek mesajla size bildirilir.",
             "metaTitle": "E-ticaret için AI ajanları: sipariş, stok, sepet, rakipler",
             "metaDescription": "Mağazanızı her hafta okuyan, düşük stoğu erken yakalayan, terk edilen sepetleri kurtaran, rakip fiyatlarını izleyen yapay zeka coworker'larını işe alın.",
             "wallTitle": "Hiç kapanmayan bir mağaza için sekiz coworker.",
@@ -126,10 +126,10 @@
             "faq": {
                 "1": {
                     "question": "Shopify'a ve diğer araçlarıma bağlanır mı?",
-                    "answer": "Shopify, Stripe, e-posta platformunuz, reklam hesaplarınız, tablolarınız ve 3.000'den fazla başka araç. API'si olmayan bir yönetim paneline bile ulaşılabilir: coworker onu kendi ekranında açar ve tıklayarak ilerler."
+                    "answer": "Shopify, Stripe, e-posta platformunuz, reklam hesaplarınız, tablolarınız ve 3.000'den fazla araç daha. API'si olmayan bir yönetim paneline de ulaşır: coworker onu kendi ekranında açıp içinde tıklar."
                 },
                 "2": {
-                    "question": "Bir coworker fiyatları kendi başına değiştirebilir veya kampanya gönderebilir mi?",
+                    "question": "Fiyat değiştirebilir veya kampanyayı kendi başına gönderebilir mi?",
                     "answer": "Harcama kilitlidir: bir onay olmadan reklam ya da başka bir şey satın alamaz. Gerisine siz karar verirsiniz: kampanyanın taslağını hazırlayıp göndermeyi size bıraksın ya da kendisi gönderip rapor versin."
                 },
                 "3": {
@@ -158,7 +158,7 @@
                 },
                 "3": {
                     "title": "Hiç iletişime geçmediğiniz mülk sahipleri",
-                    "body": "Sinyaller herkese açık: süresi dolan ilanlar, miras süreçleri, uzun süre piyasada kalan mülkler. Bir coworker bunları her hafta okur ve kimin aranacağını sıralar."
+                    "body": "Sinyaller açık: süresi dolan ilanlar, miras süreçleri, uzun süredir satılmayanlar. Bir coworker bunları her hafta okur ve kimin aranacağını sıralar."
                 }
             },
             "faq": {
@@ -167,7 +167,7 @@
                     "answer": "CRM'inizin bir API'si veya MCP sunucusu varsa bağlanır. İkisi de olmayan eski bir portalsa, coworker onu kendi ekranında açar ve sizin yapacağınız gibi doldurur."
                 },
                 "2": {
-                    "question": "Müşteri adaylarına benim adıma yanıt verebilir mi?",
+                    "question": "Adayları benim adıma yanıtlayabilir mi?",
                     "answer": "Evet, ne kadar ileri gideceğini siz belirlersiniz: yalnızca taslak ya da gönder ve randevu al. Her iki durumda da yazışma okunabilir kalır ve emin olmadığı her şey size gelir."
                 },
                 "3": {
@@ -178,8 +178,8 @@
         },
         "startups": {
             "crumb": "Startup'lar",
-            "title": "Startup'lar için yapay zeka coworker'ları.",
-            "lede": "On beş kişinin işini yapan beş kişi. Henüz kadro açamadığınız işler için coworker'ları işe alın: planlanan demolar, okunan satış hattı, hazırlanan lansman, pazartesi gelen kutunuzda metrikler.",
+            "title": "Startup'lar için AI coworker'lar.",
+            "lede": "On beş kişinin işini yapan beş kişi. Henüz kadro açamayacağınız işler için coworker'lar tutun: demolar planlanır, satış hattı okunur, lansman hazırlanır, metrikler pazartesi gelen kutunuzda.",
             "metaTitle": "Startup'lar için AI ajanları: satış, lansman, metrikler",
             "metaDescription": "Küçük bir ekip her iş için işe alım yapamaz. Demo planlayan, satış hattını okuyan, lansmanı hazırlayan ve pazartesi metrikleri raporlayan coworker'lar.",
             "wallTitle": "Henüz işe alamadığınız roller için sekiz coworker.",
@@ -187,7 +187,7 @@
             "painsTitle": "Küçük bir ekibin yetişemedikleri.",
             "pains": {
                 "1": {
-                    "title": "Kimsenin sahiplenmediği roller",
+                    "title": "Sahibi olmayan roller",
                     "body": "Outbound, sürüm notları, haftalık rakamlar. Herkes önemli olduklarında hemfikir ve kimsenin bunlara ayıracak bir günü yok."
                 },
                 "2": {
@@ -216,8 +216,8 @@
         },
         "saas": {
             "crumb": "SaaS",
-            "title": "SaaS ekipleri için yapay zeka coworker'ları.",
-            "lede": "Yalnızca bir şey bozulduğunda okuduğunuz sinyaller (önemli bir hesapta düşen kullanım, beş talepte aynı istek, standup'tan önce biriken hatalar), bunları her gün okuyup size getiren coworker'lar tarafından takip edilir.",
+            "title": "SaaS ekipleri için AI coworker'lar.",
+            "lede": "Bir şey bozulunca okuduğunuz sinyaller (önemli hesapta düşen kullanım, beş talepte aynı istek, standup öncesi biriken hatalar), her gün okunup size getirilir.",
             "metaTitle": "SaaS için AI ajanları: churn, geri bildirim, sürüm, metrik",
             "metaDescription": "Churn riskindeki hesapları bulan, geri bildirimleri temalara ayıran, hata raporlarını sınıflandıran, sürüm notları yazan ve metrik raporlayan coworker'lar.",
             "wallTitle": "Ürün ve gelir işleri için sekiz coworker.",
@@ -240,22 +240,22 @@
             "faq": {
                 "1": {
                     "question": "Kullanım ve faturalama verilerimizi nereden okur?",
-                    "answer": "Zaten kullandığınız araçlardan: Stripe, veritabanınız veya veri ambarınız, ürün analitiğiniz, destek masanız. Bunları bir kez bağlarsınız ve çalışma alanındaki her coworker okuyabilir."
+                    "answer": "Zaten kullandığınız araçlardan: Stripe, veritabanı veya veri ambarı, ürün analitiği, destek masası. Bir kez bağlarsınız, çalışma alanındaki her coworker okur."
                 },
                 "2": {
                     "question": "Sorun takip aracımıza yazabilir mi?",
                     "answer": "Evet. Bir hatayı sınıflandırmak; onu tekilleştirmek, bağlamı eklemek ve ekibinizin gerçekten baktığı yere kaydetmek demektir: Linear, Jira, GitHub, Notion."
                 },
                 "3": {
-                    "question": "Verilerimiz bir modeli eğitmek için kullanılıyor mu?",
-                    "answer": "Hayır. Çalışma alanınız kendine ait bir makinede çalışır ve coworker'larınızın okudukları orada kalır. Zaten ödediğiniz Claude veya ChatGPT planını da bağlayabilir, mevcut model ilişkinizi koruyabilirsiniz."
+                    "question": "Verilerimiz model eğitiminde kullanılır mı?",
+                    "answer": "Hayır. Çalışma alanınız kendi makinesinde çalışır, coworker'larınızın okudukları orada kalır. Zaten ödediğiniz Claude veya ChatGPT planını da bağlayabilirsiniz."
                 }
             }
         },
         "legal": {
             "crumb": "Hukuk ve uyum",
             "title": "Hukuk ve uyum için yapay zeka coworker'ları.",
-            "lede": "Kimsenin vakit bulamadığı okumalar: kendi kurallarınıza göre kontrol edilen sözleşmeler, çıkarılan yükümlülükler ve bildirim tarihleri, açıklanan mevzuat değişiklikleri, toplanan denetim kanıtları. Son onay her zaman bir insanda.",
+            "lede": "Kimsenin vakit bulamadığı okumalar: kurallarınıza göre kontrol edilen sözleşmeler, çıkarılan yükümlülükler ve bildirim tarihleri, açıklanan mevzuat değişiklikleri, toplanan denetim kanıtları. Son imza her zaman bir insanda.",
             "metaTitle": "Hukuk ve uyum için AI ajanları: sözleşme ve denetim",
             "metaDescription": "Sözleşmeleri kurallarınıza göre inceleyen, yükümlülükleri ve yenileme tarihlerini çıkaran, mevzuatı izleyen ve denetim kanıtı toplayan coworker'lar.",
             "wallTitle": "Kimsenin zamanında okumadığı evraklar için sekiz coworker.",
@@ -263,7 +263,7 @@
             "painsTitle": "Riskin gerçekte bulunduğu yer.",
             "pains": {
                 "1": {
-                    "title": "Bir hafta kaçırılan bildirim süresi",
+                    "title": "Bir hafta geç kalınan bildirim süresi",
                     "body": "Madde dokuzuncu sayfadaydı ve tarih kimsenin takviminde yoktu. Bir coworker tüm yenileme tarihlerini çıkarır ve süre dolmadan sizi uyarır."
                 },
                 "2": {
@@ -282,7 +282,7 @@
                 },
                 "2": {
                     "question": "Belgeler nerede duruyor?",
-                    "answer": "Coworker'ın, verdiğiniz erişimle okuduğu kendi sürücülerinizde ve araçlarınızda. Çalışma alanınızın kendi makinesinde çalışır ve dosyalar çalışma alanınızın içinde kalır."
+                    "answer": "Kendi sürücülerinizde ve araçlarınızda; coworker verdiğiniz erişimle okur. Çalışma alanınızın kendi makinesinde çalışır, dosyalar çalışma alanınızda kalır."
                 },
                 "3": {
                     "question": "Kendi madde standartlarımızı tanımlayabilir miyiz?",

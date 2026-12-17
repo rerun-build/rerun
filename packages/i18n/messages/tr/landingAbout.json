@@ -3,12 +3,12 @@
     "metaDescription": "Rerun, ChatGPT veya Claude planınızla çalışan yapay zeka coworker'lar geliştirir. Açık kaynak, Lüksemburg'da Reunit SA tarafından işletilir.",
     "eyebrow": "Hakkında",
     "headline": "İşe almak istediğimiz coworker'ları geliştiriyoruz.",
-    "lede": "Rerun, ekiplere satış, destek, pazarlama ve yönetim işleri için yapay zeka coworker'lar sağlar. Kendi uygulamalarınızda, ChatGPT veya Claude planınızla, dahil krediler ya da kendi API anahtarınızla çalışırlar.",
+    "lede": "Rerun, ekiplere satış, destek, pazarlama ve yönetim için yapay zeka coworker'lar verir. Kendi uygulamalarınızda, ChatGPT veya Claude planınızla, dahil kredilerle ya da kendi API anahtarınızla çalışırlar.",
     "mission": {
         "label": "Neden Rerun",
         "title": "İş akışı değil, işin kendisini devredin.",
-        "first": "Çoğu yapay zeka aracı sizden bir akış şeması çizmenizi ya da bir sohbetin başında oturmanızı ister. Coworker ise bir işi üstlenir: ekibinizin yazdıklarını okur, uygulamalarınızı kendi ekranında açar, bir takvime göre çalışır ve önemli bir adımdan önce durup size sorar.",
-        "second": "Küçük bir ekip bu yardımı dakikalar içinde işe alabilmeli, herkesi ek ücret ödemeden davet edebilmeli ve dizüstü bilgisayar kapalıyken de çalışmaya devam ettirebilmeli."
+        "first": "Çoğu yapay zeka aracı akış şeması çizmenizi ya da sohbet başında beklemenizi ister. Coworker ise işi üstlenir: ekibinizin yazdıklarını okur, uygulamalarınızı kendi ekranında açar, takvimle çalışır ve önemli bir adımdan önce size sorar.",
+        "second": "Küçük bir ekip bu yardımı dakikalar içinde tutabilmeli, herkesi ek ücret ödemeden davet edebilmeli ve dizüstü kapalıyken de çalıştırmayı sürdürebilmeli."
     },
     "principles": {
         "label": "Nasıl geliştirildi",

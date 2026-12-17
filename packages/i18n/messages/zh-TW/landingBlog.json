@@ -1,15 +1,15 @@
 {
     "seo": {
-        "metaTitle": "Rerun 部落格：AI 智慧體指南、產品比較與產品動態",
-        "pagedTitle": "Rerun 部落格：AI 智慧體指南、產品比較與產品動態（第 {page} 頁）",
-        "metaDescription": "AI 智慧體實用指南、對常見工具的客觀比較，以及我們的最新發布，來自 Rerun 團隊。",
+        "metaTitle": "Rerun 部落格：AI 代理指南、工具比較與產品動態",
+        "pagedTitle": "Rerun 部落格：AI 代理指南、工具比較與產品動態（第 {page} 頁）",
+        "metaDescription": "AI 代理實用指南、常見工具的誠實比較，以及我們的最新發布，出自 Rerun 團隊。",
         "blogName": "Rerun 部落格",
         "home": "首頁"
     },
     "index": {
         "eyebrow": "指南、工程與產品動態",
         "title": "部落格與動態",
-        "lede": "如何建立、執行和監督同事：來自 Rerun 團隊的實用指南、工程深度文章和產品動態。",
+        "lede": "如何建立、執行與監督同事：Rerun 團隊的實用指南、工程深度文與產品動態。",
         "empty": "這裡還沒有文章。",
         "latestLabel": "最新",
         "latestTitle": "團隊的最新內容。",

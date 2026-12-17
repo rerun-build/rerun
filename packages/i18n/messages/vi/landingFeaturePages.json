@@ -1,43 +1,43 @@
 {
     "hub": {
         "crumb": "Tính năng",
-        "title": "Mọi thứ một coworker cần để làm tốt việc.",
-        "lede": "Bộ nhớ, skill, ứng dụng và một chiếc máy riêng. Đây là những gì mỗi coworker có sẵn, và cách bạn giữ quyền kiểm soát.",
+        "title": "Mọi thứ coworker cần để làm tốt việc.",
+        "lede": "Bộ nhớ, skill, ứng dụng và một máy riêng. Mỗi coworker có sẵn những gì, và bạn kiểm soát ra sao.",
         "metaTitle": "Tính năng: mọi thứ coworker AI có sẵn",
-        "metaDescription": "Bộ nhớ, skill, ứng dụng và máy riêng: mọi tính năng của coworker Rerun, từ Chief of Staff đến bảo mật, và cách bạn giữ quyền kiểm soát.",
+        "metaDescription": "Bộ nhớ, skill, ứng dụng và máy riêng: mọi tính năng của coworker Rerun, từ Chief of Staff đến bảo mật, cùng cách bạn giữ quyền kiểm soát.",
         "all": {
             "title": "Mọi tính năng",
-            "lead": "{count, plural, other {# tính năng}}, chia làm bốn nhóm: coworker của bạn là ai, họ làm việc ra sao, bạn theo dõi họ ở đâu và giữ quyền kiểm soát thế nào."
+            "lead": "{count, plural, other {# tính năng}}, bốn nhóm: coworker là ai, làm việc ra sao, theo dõi ở đâu, kiểm soát thế nào."
         },
         "included": {
             "title": "Có trong Pro",
             "lines": {
                 "1": "Coworker không giới hạn",
-                "2": "Chỗ ngồi không giới hạn",
+                "2": "Thành viên không giới hạn",
                 "3": "Một máy riêng trên đám mây",
                 "4": "{monthlyCredits} credit Rerun mỗi tháng",
                 "5": "Hơn {connectors} ứng dụng",
                 "6": "AI của riêng bạn, không tốn thêm"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro và Slack Pro là ứng dụng trả phí, và credit thêm được bán theo gói {packCredits} với giá {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro và Slack Pro là ứng dụng trả phí; credit thêm bán theo gói {packCredits} giá {packPrice}.",
             "cta": "Xem các gói"
         },
         "faq": {
             "1": {
-                "question": "Tất cả các tính năng này có trong một gói không?",
-                "answer": "Có. Pro có mọi tính năng trên trang này, với coworker và chỗ ngồi không giới hạn và {monthlyCredits} credit Rerun mỗi tháng. Chỉ LinkedIn Pro, WhatsApp Pro, Slack Pro và credit thêm được tính phí riêng."
+                "question": "Tất cả tính năng này nằm trong một gói?",
+                "answer": "Có. Pro có mọi tính năng trên trang này, cùng coworker và thành viên không giới hạn, {monthlyCredits} credit Rerun mỗi tháng. Chỉ LinkedIn Pro, WhatsApp Pro, Slack Pro và credit thêm tính phí riêng."
             },
             "2": {
-                "question": "Tôi có thể thử trước khi trả tiền không?",
-                "answer": "Có. Bản dùng thử {trialDays} ngày mở mọi tính năng, với {trialAgents} coworker chạy cùng lúc và không giới hạn chỗ ngồi."
+                "question": "Tôi thử trước khi trả tiền được không?",
+                "answer": "Được. Bản dùng thử {trialDays} ngày mở mọi tính năng, chạy {trialAgents} coworker cùng lúc, thành viên không giới hạn."
             },
             "3": {
-                "question": "Tôi có phải thiết lập từng tính năng không?",
-                "answer": "Không. Chief of Staff dựng các coworker của bạn cùng ứng dụng, skill và tác vụ định kỳ dựa trên những gì bạn nói. Bạn chỉ kết nối tài khoản khi một coworker yêu cầu."
+                "question": "Tôi có phải cài đặt từng tính năng không?",
+                "answer": "Không. Chief of Staff dựng coworker cùng ứng dụng, skill và tác vụ định kỳ từ những gì bạn nói. Bạn chỉ kết nối tài khoản khi coworker cần."
             },
             "4": {
-                "question": "Tôi có thể chạy Rerun trên máy chủ của mình không?",
-                "answer": "Có. Rerun là mã nguồn mở theo AGPL-3.0 và chạy trên máy chủ của bạn bằng Docker. Bản tự host có coworker, bộ nhớ, skill, tác vụ định kỳ và ứng dụng, nhưng không có những gì chỉ dịch vụ được host mới cung cấp: credit đi kèm, LinkedIn Pro, WhatsApp Pro và dữ liệu trả phí."
+                "question": "Tôi chạy Rerun trên máy chủ riêng được không?",
+                "answer": "Được. Rerun là mã nguồn mở theo AGPL-3.0, chạy trên máy chủ của bạn bằng Docker. Bản tự host có coworker, bộ nhớ, skill, tác vụ định kỳ và ứng dụng, nhưng không có phần chỉ dịch vụ host mới có: credit đi kèm, LinkedIn Pro, WhatsApp Pro và dữ liệu trả phí."
             }
         }
     },
@@ -49,22 +49,22 @@
         "howItWorks": "Cách hoạt động",
         "worksWith": {
             "title": "Hoạt động cùng",
-            "leadWithApps": "Các ứng dụng nó làm việc trong đó, và các tính năng đi cùng nó.",
+            "leadWithApps": "Các ứng dụng nó làm việc trong đó, và các tính năng đi cùng.",
             "lead": "Các tính năng đi cùng nó."
         },
         "templates": {
-            "lead": "Các coworker làm sẵn từ thư viện, cài đặt trong một phút.",
+            "lead": "Coworker làm sẵn từ thư viện, cài trong một phút.",
             "cta": "Duyệt thư viện"
         }
     },
     "items": {
         "coworkers": {
             "crumb": "Coworker",
-            "title": "Thuê một coworker AI, không phải một workflow.",
-            "lede": "Giao việc chỉ trong một câu. Nó có bộ nhớ, skill, ứng dụng và máy riêng, chạy theo lịch của chính nó và báo lại cho bạn những gì đã làm.",
-            "metaTitle": "Coworker AI: AI agent biết nhận việc",
-            "metaDescription": "Coworker Rerun là một AI agent được thuê cho một việc, có bộ nhớ, skill, ứng dụng và máy tính đám mây riêng. Chạy theo lịch và báo lại mỗi lần.",
-            "caption": "Một coworker làm việc trên màn hình riêng, rồi nói lại những gì vừa làm.",
+            "title": "Thuê một coworker AI, không phải workflow.",
+            "lede": "Giao việc trong một câu. Nó có bộ nhớ, skill, ứng dụng và máy riêng, chạy theo lịch của mình và báo lại những gì đã làm.",
+            "metaTitle": "Coworker AI: agent AI nhận việc",
+            "metaDescription": "Coworker Rerun là AI agent được thuê cho một việc, có bộ nhớ, skill, ứng dụng và máy tính đám mây riêng. Chạy theo lịch, lần nào cũng báo lại.",
+            "caption": "Một coworker làm việc trên màn hình riêng, rồi báo lại vừa làm gì.",
             "plate": {
                 "name": "Nhân viên bán hàng",
                 "job": "Tìm lead mới mỗi sáng"
@@ -72,7 +72,7 @@
             "steps": {
                 "1": {
                     "title": "Mô tả công việc",
-                    "body": "Nói với Chief of Staff bạn cần gì trong một câu, hoặc cài một coworker làm sẵn từ thư viện mẫu.",
+                    "body": "Nói với Chief of Staff bạn cần gì trong một câu, hoặc cài coworker làm sẵn từ thư viện mẫu.",
                     "ui": {
                         "2": "Tạo giúp tôi một coworker mới",
                         "3": "Mẫu"
@@ -87,7 +87,7 @@
                 },
                 "3": {
                     "title": "Nó làm việc và báo lại",
-                    "body": "Mỗi lượt chạy để lại một luồng ghi những gì nó đã làm. Nó dừng lại hỏi khi cần bạn, và nhớ từng lần bạn chỉnh.",
+                    "body": "Mỗi lượt chạy để lại một luồng ghi việc đã làm. Nó dừng hỏi khi cần bạn, và nhớ từng lần bạn chỉnh.",
                     "ui": {
                         "1": "Luồng",
                         "2": "Tự động hóa",
@@ -95,65 +95,65 @@
                     }
                 }
             },
-            "abilitiesTitle": "Mọi coworker đều có sẵn.",
+            "abilitiesTitle": "Coworker nào cũng có sẵn.",
             "abilities": {
                 "memory": {
                     "title": "Bộ nhớ riêng",
-                    "line": "Nó ghi lại những điều lâu dài và nhớ lại sau này. Chỉnh một lần là nó nhớ lần chỉnh đó."
+                    "line": "Nó ghi lại điều cần nhớ lâu và nhớ lại sau. Chỉnh một lần là nhớ mãi."
                 },
                 "skills": {
                     "title": "Skill riêng",
-                    "line": "Các quy trình được viết ra, chỉ mở khi có tác vụ phù hợp, nên prompt của nó vẫn gọn dù nó học thêm."
+                    "line": "Quy trình viết sẵn, chỉ mở khi tác vụ khớp, nên prompt vẫn gọn dù nó học thêm."
                 },
                 "computer": {
                     "title": "Máy tính riêng",
-                    "line": "Một màn hình trên đám mây với trình duyệt, tệp và terminal. Xem trực tiếp, hoặc tự tay điều khiển."
+                    "line": "Một màn hình trên đám mây có trình duyệt, tệp và terminal. Xem trực tiếp, hoặc tự điều khiển."
                 },
                 "routines": {
                     "title": "Tác vụ định kỳ riêng",
-                    "line": "Một lịch viết bằng lời thường, như mỗi ngày làm việc lúc 8 giờ sáng, hoặc một webhook mà dịch vụ khác gọi."
+                    "line": "Lịch viết bằng lời thường, như mỗi ngày làm việc lúc 8 giờ sáng, hoặc webhook dịch vụ khác gọi."
                 }
             },
-            "templatesTitle": "Các coworker bạn có thể thuê ngay hôm nay.",
+            "templatesTitle": "Coworker bạn thuê được ngay hôm nay.",
             "faq": {
                 "1": {
                     "question": "Coworker AI là gì?",
-                    "answer": "Một agent bạn thuê cho một việc, thay vì một workflow bạn vẽ ra. Nó có tên, một soul nói rõ nó phụ trách gì, bộ nhớ, skill, tệp và cơ sở dữ liệu riêng, các ứng dụng nó cần và tác vụ định kỳ của nó. Nó làm việc đó hết lượt này đến lượt khác và ghi lại từng bước."
+                    "answer": "Một agent bạn thuê cho một việc, thay vì một workflow bạn vẽ. Nó có tên, một soul nói rõ nó phụ trách gì, bộ nhớ, skill, tệp và cơ sở dữ liệu riêng, các ứng dụng cần dùng và tác vụ định kỳ. Nó làm việc đó lượt này qua lượt khác và ghi lại từng bước."
                 },
                 "2": {
                     "question": "Tôi có cần viết prompt hay code không?",
-                    "answer": "Không. Mô tả công việc bằng lời thường và coworker tự viết soul, skill và lịch của mình. Mọi thứ nó thiết lập đều đọc và sửa được trên thẻ của nó: Cài đặt, Skill, Tác vụ định kỳ và Ứng dụng."
+                    "answer": "Không. Mô tả công việc bằng lời thường, coworker tự viết soul, skill và lịch. Mọi thứ nó thiết lập đều đọc và sửa được trên thẻ của nó: Cài đặt, Skill, Tác vụ định kỳ và Ứng dụng."
                 },
                 "3": {
                     "question": "Tôi có thể có bao nhiêu coworker?",
-                    "answer": "Bao nhiêu tùy bạn cần: Pro không giới hạn. Bản dùng thử {trialDays} ngày chạy {trialAgents} coworker cùng lúc, các coworker còn lại được dựng sẵn và chờ ở trạng thái tắt cho đến khi Pro bắt đầu."
+                    "answer": "Tùy bạn cần: Pro không giới hạn. Bản dùng thử {trialDays} ngày chạy {trialAgents} coworker cùng lúc, số còn lại được dựng sẵn và chờ ở trạng thái tắt đến khi Pro bắt đầu."
                 },
                 "4": {
-                    "question": "Tôi có thể thay đổi coworker sau khi thiết lập xong không?",
-                    "answer": "Có. Chỉnh soul của nó trong Cài đặt, tắt một khả năng nó không nên dùng, đổi model theo từng cuộc trò chuyện, hoặc nhờ nó tự viết lại hướng dẫn. Thay đổi áp dụng từ lượt chạy kế tiếp."
+                    "question": "Thiết lập xong tôi còn sửa coworker được không?",
+                    "answer": "Được. Sửa soul trong Cài đặt, tắt khả năng nó không nên dùng, đổi model theo từng cuộc trò chuyện, hoặc nhờ nó tự viết lại hướng dẫn. Thay đổi có hiệu lực từ lượt chạy kế tiếp."
                 },
                 "5": {
-                    "question": "Tôi có thể sao chép một coworker làm tốt không?",
-                    "answer": "Có. Nhân bản sẽ sao chép nó vào cùng workspace cùng skill, ký ức, tệp, ứng dụng và tác vụ định kỳ. Chia sẻ tạo một liên kết cho người ngoài workspace: khóa, tài khoản đã kết nối và lịch sử chat không bao giờ đi kèm."
+                    "question": "Tôi sao chép được coworker làm tốt không?",
+                    "answer": "Được. Nhân bản sao chép nó vào cùng workspace, kèm skill, ký ức, tệp, ứng dụng và tác vụ định kỳ. Chia sẻ tạo liên kết cho người ngoài workspace: khóa, tài khoản đã kết nối và lịch sử chat không bao giờ đi kèm."
                 }
             },
             "docsLabel": "Đọc coworker là gì"
         },
         "chief-of-staff": {
             "crumb": "Chief of Staff",
-            "title": "Một Chief of Staff điều hành đội AI của bạn.",
-            "lede": "Nói bạn cần gì, nó giao việc cho đúng coworker, hoặc dựng một coworker mới. Nó tự kiểm tra định kỳ, trả lời hộp thư của bạn khi bạn nói cách trả lời, và dùng cái tên bạn đặt cho nó.",
-            "metaTitle": "Chief of Staff: người quản lý đội AI của bạn",
-            "metaDescription": "Chief of Staff của Rerun dựng đội coworker AI, giao việc cho đúng người, kiểm tra mỗi ngày, thay bạn trả lời câu hỏi của họ, bằng chữ hoặc giọng nói.",
+            "title": "Chief of Staff điều hành đội AI của bạn.",
+            "lede": "Nói bạn cần gì, nó giao việc cho đúng coworker hoặc dựng một coworker mới. Nó tự kiểm tra định kỳ, trả lời hộp thư khi bạn chỉ cách, và mang tên bạn đặt.",
+            "metaTitle": "Chief of Staff: quản lý đội AI của bạn",
+            "metaDescription": "Chief of Staff của Rerun dựng đội coworker AI, giao việc đúng người, kiểm tra mỗi ngày, thay bạn trả lời câu hỏi của họ, bằng chữ hoặc giọng nói.",
             "caption": "Giữ Space, nói bạn cần gì: Chief of Staff giao việc cho coworker phụ trách.",
             "plate": {
                 "name": "Người viết nội dung",
-                "job": "Soạn các bài đăng cho thứ Hai"
+                "job": "Soạn bài đăng cho thứ Hai"
             },
             "steps": {
                 "1": {
-                    "title": "Kể cho nó về doanh nghiệp của bạn",
-                    "body": "Trong lúc onboarding, nó đọc website của bạn, điền vào Brain và đề xuất một đội khởi đầu cho loại hình doanh nghiệp của bạn.",
+                    "title": "Kể cho nó về doanh nghiệp",
+                    "body": "Khi onboarding, nó đọc website của bạn, điền Brain và đề xuất đội khởi đầu cho loại hình doanh nghiệp của bạn.",
                     "ui": {
                         "1": "acme.com",
                         "2": "Tiếp tục"
@@ -161,14 +161,14 @@
                 },
                 "2": {
                     "title": "Hỏi bằng lời thường",
-                    "body": "Nhấp vào quả cầu của nó, nhấn ⌘K hoặc giữ Space. Nó dựng một coworker, gửi tác vụ đến đúng người và theo dõi lượt chạy.",
+                    "body": "Nhấp quả cầu của nó, nhấn ⌘K hoặc giữ Space. Nó dựng coworker, gửi tác vụ đến đúng người và theo dõi lượt chạy.",
                     "ui": {
                         "3": "Đêm qua đã chạy gì?"
                     }
                 },
                 "3": {
                     "title": "Để nó tự kiểm tra",
-                    "body": "Nó tự xem workspace của bạn. Khi có việc đáng để bạn dành thời gian, nó mở một luồng với một bước tiếp theo.",
+                    "body": "Nó tự xem workspace. Khi có việc đáng để bạn bận tâm, nó mở một luồng với một bước tiếp theo.",
                     "ui": {
                         "1": "Tự kiểm tra định kỳ",
                         "2": "Chung",
@@ -179,62 +179,62 @@
             "abilitiesTitle": "Nó làm gì cho bạn.",
             "abilities": {
                 "team": {
-                    "title": "Nó dựng đội của bạn",
-                    "line": "Nó viết soul, skill và lịch của từng coworker, đặt vào một Box và cài các mẫu từ thư viện."
+                    "title": "Nó dựng đội cho bạn",
+                    "line": "Nó viết soul, skill và lịch cho từng coworker, đặt vào một Box và cài mẫu từ thư viện."
                 },
                 "voice": {
                     "title": "Giữ Space và nói",
-                    "line": "Trên bảng, giữ Space, nói bạn cần gì rồi thả ra. Trong ứng dụng desktop, Quick ask gọi được nó từ mọi ứng dụng."
+                    "line": "Trên board, giữ Space, nói bạn cần gì rồi thả. Trong ứng dụng máy tính, Quick ask gọi nó từ mọi ứng dụng."
                 },
                 "inbox": {
-                    "title": "Nó trả lời hộp thư của bạn",
-                    "line": "Nói nó cần trả lời thế nào và nó thay bạn trả lời câu hỏi, yêu cầu phê duyệt và đề xuất skill của các coworker."
+                    "title": "Nó trả lời hộp thư",
+                    "line": "Nói nó cần đáp thế nào, nó thay bạn trả lời câu hỏi, yêu cầu phê duyệt và đề xuất skill của coworker."
                 },
                 "check-ins": {
                     "title": "Kiểm tra hằng ngày",
-                    "line": "Nó đọc các lượt chạy, Brain và dữ liệu dùng chung, không thay đổi gì, và chỉ ghi khi có điều đáng ghi."
+                    "line": "Nó đọc các lượt chạy, Brain và dữ liệu dùng chung, không đổi gì, và chỉ ghi khi đáng ghi."
                 }
             },
             "templatesTitle": "Giao cho nó một đội để điều hành.",
             "faq": {
                 "1": {
                     "question": "Chief of Staff là gì?",
-                    "answer": "Trợ lý đi kèm với mọi workspace. Nó biết từng coworker, việc mỗi người làm và việc họ đang xử lý. Nó tạo coworker mới, giao việc cho họ, giải thích một lượt chạy bị lỗi, cùng bạn giữ Brain và trả lời các câu hỏi về Rerun dựa trên tài liệu."
+                    "answer": "Trợ lý đi kèm mọi workspace. Nó biết từng coworker, việc mỗi người làm và đang xử lý. Nó dựng coworker mới, giao việc, giải thích lượt chạy lỗi, cùng bạn giữ Brain và trả lời câu hỏi về Rerun từ tài liệu."
                 },
                 "2": {
-                    "question": "Có phải là Coworker manager không?",
-                    "answer": "Đúng vậy. Coworker manager nay được gọi là Chief of Staff, và làm được nhiều hơn: dựng đội đầu tiên của bạn, tự động hỏi thăm tình hình và trả lời hộp thư của bạn. Cùng một trang, cùng vị trí ở góc board."
+                    "question": "Có phải Coworker manager không?",
+                    "answer": "Đúng. Coworker manager nay là Chief of Staff, và làm nhiều hơn: dựng đội đầu tiên, tự kiểm tra định kỳ và trả lời hộp thư của bạn. Cùng trang, cùng vị trí ở góc board."
                 },
                 "3": {
-                    "question": "Tôi có thể đặt tên cho nó không?",
-                    "answer": "Có. Nó sẽ đề nghị chọn một cái tên ngay từ đầu cuộc trò chuyện, và quản trị viên có thể đổi tên trên thẻ của nó. Tên này thuộc về workspace: mọi thành viên đều thấy nó trong danh sách, chat và phím tắt. Xóa trống ô nhập để quay về Chief of Staff."
+                    "question": "Tôi đặt tên cho nó được không?",
+                    "answer": "Được. Nó đề nghị chọn tên ngay đầu cuộc trò chuyện, và quản trị viên đổi được trên thẻ của nó. Tên thuộc về workspace: mọi thành viên thấy nó trong danh sách, chat và phím tắt. Xóa trống ô để về lại Chief of Staff."
                 },
                 "4": {
-                    "question": "Điều gì xảy ra trong một lần hỏi thăm?",
-                    "answer": "Mỗi ngày một lần, trong giờ làm việc của bạn, nó đọc các coworker, các lượt chạy, Brain và dữ liệu dùng chung. Nó không thay đổi gì. Nếu có việc cần bạn, nó mở một cuộc trò chuyện kèm những gì đã thấy và một bước đề xuất, rồi gửi đến điện thoại của bạn."
+                    "question": "Một lần kiểm tra diễn ra thế nào?",
+                    "answer": "Mỗi ngày một lần, trong giờ làm việc của bạn, nó đọc các coworker, lượt chạy, Brain và dữ liệu dùng chung. Nó không đổi gì. Nếu có việc cần bạn, nó mở một cuộc trò chuyện kèm điều đã thấy và một bước đề xuất, rồi gửi đến điện thoại của bạn."
                 },
                 "5": {
-                    "question": "Nó có tự duyệt mọi thứ mà không cần tôi không?",
-                    "answer": "Chỉ những việc bạn đã dặn nó xử lý. Nó sẽ xin bạn đồng ý trong chat trước khi duyệt một khoản chi, và không bao giờ tự nhập khóa, đăng nhập vào app hay tiếp quản trình duyệt thay bạn: những việc đó luôn thuộc về bạn."
+                    "question": "Nó có tự duyệt khi không có tôi không?",
+                    "answer": "Chỉ những gì bạn dặn nó xử lý. Nó xin bạn đồng ý trong chat trước khi duyệt khoản chi, và không bao giờ tự nhập khóa, đăng nhập ứng dụng hay tiếp quản trình duyệt thay bạn: những việc đó luôn của bạn."
                 }
             },
-            "docsLabel": "Đọc tài liệu về Chief of Staff"
+            "docsLabel": "Đọc tài liệu Chief of Staff"
         },
         "coworkers-work-together": {
             "crumb": "Làm việc cùng nhau",
-            "title": "Các coworker của bạn chuyển việc cho nhau.",
-            "lede": "Một người tìm khách hàng tiềm năng, người tiếp theo viết thư cho họ, người thứ ba ghi họ vào CRM của bạn. Họ gọi nhau bằng handle và làm việc trên cùng các bảng, file và Brain.",
+            "title": "Coworker của bạn chuyển việc cho nhau.",
+            "lede": "Một người tìm lead, người kế tiếp viết thư cho họ, người thứ ba ghi họ vào CRM. Họ gọi nhau bằng handle và làm việc trên cùng bảng, tệp và Brain.",
             "metaTitle": "Coworker AI chuyển việc cho nhau",
-            "metaDescription": "Các coworker Rerun gọi nhau bằng @handle, chuyển tiếp kết quả và dùng chung một cơ sở dữ liệu, một thư mục, một Brain. Bạn xem cả chuỗi ở một nơi.",
-            "caption": "Ba coworker chuyển cùng một công việc xuống chuỗi, trên một board.",
+            "metaDescription": "Coworker Rerun gọi nhau bằng @handle, chuyển kết quả và dùng chung một cơ sở dữ liệu, một thư mục, một Brain. Bạn đọc cả chuỗi ở một nơi.",
+            "caption": "Ba coworker chuyền một công việc xuống chuỗi, trên một board.",
             "plate": {
                 "name": "Lead Scout",
-                "job": "Tìm khách hàng tiềm năng cho Sales Rep"
+                "job": "Tìm lead cho Sales Rep"
             },
             "steps": {
                 "1": {
                     "title": "Giao phần việc cho từng người",
-                    "body": "Thuê một coworker cho mỗi bước, hoặc cài một mẫu theo đội. Mỗi soul nói rõ nó phụ trách gì và chuyển việc cho ai.",
+                    "body": "Thuê một coworker cho mỗi bước, hoặc cài mẫu theo đội. Mỗi soul nói rõ nó phụ trách gì và chuyển việc cho ai.",
                     "ui": {
                         "1": "Mẫu",
                         "2": "Dùng miễn phí"
@@ -242,79 +242,79 @@
                 },
                 "2": {
                     "title": "Họ gọi nhau",
-                    "body": "Một coworker nhắn cho người kế tiếp qua @handle kèm những gì đã tìm được. Người được gọi biết ai đang gọi mình.",
+                    "body": "Coworker nhắn người kế tiếp qua @handle kèm kết quả đã tìm được. Người được gọi biết ai đang gọi.",
                     "ui": {
                         "2": "@sales_rep"
                     }
                 },
                 "3": {
                     "title": "Đọc cả chuỗi",
-                    "body": "Mỗi lần chuyển việc mở một cuộc trò chuyện trên coworker nhận việc, nằm trong mục Tất cả, kèm điều đã được yêu cầu và kết quả nhận lại.",
+                    "body": "Mỗi lần chuyển việc mở một cuộc trò chuyện trên coworker nhận việc, nằm trong Tất cả, kèm điều được nhờ và kết quả trả về.",
                     "ui": {
                         "1": "Cuộc trò chuyện",
                         "2": "Tất cả"
                     }
                 }
             },
-            "abilitiesTitle": "Một đội, một bộ bảng dữ liệu.",
+            "abilitiesTitle": "Một đội, một bộ bảng.",
             "abilities": {
                 "handles": {
                     "title": "Gọi bằng @handle",
-                    "line": "Gõ @ để nhắc một coworker. Đổi tên một người và mọi @handle trong soul, skill và tác vụ định kỳ của những người khác sẽ tự cập nhật theo."
+                    "line": "Gõ @ để nhắc một coworker. Đổi tên một người, mọi @handle trong soul, skill và tác vụ định kỳ của người khác tự cập nhật theo."
                 },
                 "shared-db": {
-                    "title": "Một cơ sở dữ liệu dùng chung",
-                    "line": "Mọi coworker của workspace đều đọc và ghi cùng các bảng và thư mục, dù thuộc Box nào."
+                    "title": "Một cơ sở dữ liệu chung",
+                    "line": "Mọi coworker của workspace đọc và ghi cùng các bảng và thư mục, thuộc Box nào cũng vậy."
                 },
                 "brain": {
                     "title": "Một Brain",
-                    "line": "Họ đọc cùng các trang về công ty của bạn, nên không phải giải thích hai lần."
+                    "line": "Họ đọc cùng các trang về công ty bạn, nên không phải giải thích hai lần."
                 },
                 "team": {
-                    "title": "Họ nhìn thấy nhau",
-                    "line": "Một coworker có thể đọc trạng thái, tác vụ định kỳ và các lượt chạy gần đây của người khác, mà không thay đổi gì."
+                    "title": "Họ thấy nhau",
+                    "line": "Coworker đọc được trạng thái, tác vụ định kỳ và lượt chạy gần đây của người khác, không đổi được gì."
                 }
             },
-            "templatesTitle": "Những đội mà nhiều coworker chia nhau công việc.",
+            "templatesTitle": "Những đội nhiều coworker chia nhau việc.",
             "faq": {
                 "1": {
-                    "question": "Một coworker chuyển việc cho coworker khác như thế nào?",
-                    "answer": "Nó nhắn cho người kia qua @handle, giống như bạn làm, và chuyển tiếp những gì đã tìm được. Người kia làm việc trong một cuộc trò chuyện riêng và trả lời lại. Một coworker được đánh thức khi một công việc kết thúc sẽ tiếp tục từ đó."
+                    "question": "Coworker chuyển việc cho nhau thế nào?",
+                    "answer": "Nó nhắn người kia qua @handle như bạn vẫn làm, kèm kết quả đã tìm được. Người kia làm trong một cuộc trò chuyện riêng rồi trả lời lại. Coworker được đánh thức khi một việc kết thúc sẽ làm tiếp từ đó."
                 },
                 "2": {
-                    "question": "Tôi có phải tự nối chuỗi này không?",
-                    "answer": "Không. Hãy viết trong mỗi soul việc nó phụ trách và ai là người tiếp theo, hoặc nhờ Chief of Staff thiết lập đội. Nó biết ai lo việc gì và giao việc đúng người."
+                    "question": "Tôi có phải tự nối chuỗi không?",
+                    "answer": "Không. Viết trong mỗi soul việc nó phụ trách và ai đến sau, hoặc nhờ Chief of Staff lập đội. Nó biết ai lo việc gì và giao đúng người."
                 },
                 "3": {
-                    "question": "Họ lưu những gì dùng chung ở đâu?",
-                    "answer": "Trong cơ sở dữ liệu dùng chung và thư mục dùng chung, cả hai nằm trong Brain, chung cho mọi coworker của workspace. Mỗi coworker còn có một cơ sở dữ liệu và một thư mục của riêng mình, để tách công việc của nó khỏi công việc của những coworker khác."
+                    "question": "Họ lưu phần dùng chung ở đâu?",
+                    "answer": "Trong cơ sở dữ liệu và thư mục dùng chung, cả hai nằm trong Brain, chung cho mọi coworker của workspace. Mỗi coworker còn có cơ sở dữ liệu và thư mục riêng, để việc của nó không lẫn với người khác."
                 },
                 "4": {
-                    "question": "Một coworker có thể chia nhỏ một nhiệm vụ lớn không?",
-                    "answer": "Có. Khi bật Delegate, nó giao các nhiệm vụ con độc lập cho các coworker phụ dùng một lần, làm việc trong thư mục và trên file của chính nó, rồi tổng hợp kết quả họ mang về."
+                    "question": "Coworker chia nhỏ được việc lớn không?",
+                    "answer": "Được. Khi bật Delegate, nó giao các việc con độc lập cho coworker phụ dùng một lần, làm trong thư mục và trên tệp của chính nó, rồi gom kết quả họ mang về."
                 },
                 "5": {
-                    "question": "Đây có phải công cụ dựng quy trình đa agent không?",
-                    "answer": "Nó giải quyết cùng vấn đề đó mà không cần canvas. Không có node nào để bảo trì: bạn thuê coworker cho từng việc, và công việc luân chuyển giữa họ như trong một đội thật."
+                    "question": "Đây có phải công cụ dựng workflow đa agent không?",
+                    "answer": "Cùng bài toán, không cần canvas. Không có node nào để bảo trì: bạn thuê coworker cho từng việc, và việc chuyển giữa họ như trong một đội thật."
                 }
             },
-            "docsLabel": "Đọc cách các coworker chia sẻ dữ liệu"
+            "docsLabel": "Đọc cách coworker chia sẻ dữ liệu"
         },
         "second-brain": {
             "crumb": "Second brain",
-            "title": "Một second brain cho doanh nghiệp của bạn.",
-            "lede": "Bạn bán gì, cho ai, giá bao nhiêu và bằng giọng điệu nào, viết một lần trong các trang mà mọi coworker đọc trước khi làm việc. Được điền từ website của bạn, luôn cập nhật cùng bạn.",
-            "metaTitle": "Second brain để coworker AI của bạn đọc",
-            "metaDescription": "Brain của Rerun lưu sản phẩm, thị trường và giọng điệu của bạn trong các trang mọi coworker đọc. Nhập file và .zip, duyệt đề xuất, khôi phục phiên bản.",
-            "caption": "Brain mở trang công ty của bạn, với một đề xuất của coworker đang chờ.",
+            "title": "Second brain cho doanh nghiệp của bạn.",
+            "lede": "Bạn bán gì, cho ai, giá bao nhiêu, giọng nào: viết một lần trong các trang mọi coworker đọc trước khi làm việc. Điền từ website của bạn, luôn cập nhật cùng bạn.",
+            "metaTitle": "Second brain để coworker AI đọc",
+            "metaDescription": "Brain của Rerun lưu sản phẩm, thị trường và giọng điệu của bạn trong các trang mọi coworker đọc. Nhập tệp và .zip, duyệt đề xuất, khôi phục mọi phiên bản.",
+            "caption": "Brain mở trang công ty, với một đề xuất của coworker đang chờ.",
             "plate": {
                 "name": "Copywriter",
-                "job": "Viết đúng giọng của bạn"
+                "job": "Viết đúng giọng bạn"
             },
             "steps": {
                 "1": {
                     "title": "Điền từ website của bạn",
-                    "body": "Nhập website của bạn và nhấn Điền từ website của tôi. Các trang về công ty, sản phẩm, thị trường và giọng điệu xuất hiện sau vài phút, kèm nguồn.",
+                    "body": "Nhập website rồi nhấn Điền từ website của tôi. Trang công ty, sản phẩm, thị trường và giọng điệu hiện ra sau vài phút, kèm nguồn.",
                     "ui": {
                         "1": "Brain",
                         "2": "acme.com",
@@ -322,17 +322,17 @@
                     }
                 },
                 "2": {
-                    "title": "Nhập những gì bạn đã có",
-                    "body": "Thả file, một file .zip hoặc cả thư mục. File .zip được giải nén cùng các thư mục, rồi lưu vào Box và thẻ bạn chọn.",
+                    "title": "Nhập những gì bạn có",
+                    "body": "Thả tệp, một tệp .zip hoặc cả thư mục. Tệp .zip được giải nén cùng thư mục con, lưu vào Box và thẻ bạn chọn.",
                     "ui": {
                         "1": "Nhập",
                         "2": "Chọn thư mục",
-                        "3": "Nhập 12 file"
+                        "3": "Nhập 12 tệp"
                     }
                 },
                 "3": {
                     "title": "Duyệt những gì họ đề xuất",
-                    "body": "Khi một coworker tìm thấy thông tin mới, nó sẽ đề xuất. Nhấn Xem lại, đọc bản trước và sau, rồi Chấp nhận hoặc Bỏ qua.",
+                    "body": "Khi coworker tìm ra thông tin mới, nó đề xuất. Nhấn Xem lại, đọc bản trước và sau, rồi Chấp nhận hoặc Bỏ qua.",
                     "ui": {
                         "1": "Xem lại",
                         "2": "Chấp nhận",
@@ -340,69 +340,69 @@
                     }
                 }
             },
-            "abilitiesTitle": "Viết một lần, mọi coworker đều đọc.",
+            "abilitiesTitle": "Viết một lần, mọi coworker đọc.",
             "abilities": {
                 "pages": {
-                    "title": "Các trang chỉnh sửa trực tiếp",
-                    "line": "Gõ / để chèn khối và [[ để liên kết đến trang khác. Tự động lưu khi bạn gõ, và mọi thành viên đều có thể chỉnh sửa."
+                    "title": "Trang sửa trực tiếp",
+                    "line": "Gõ / để chèn khối, [[ để liên kết trang khác. Tự lưu khi bạn gõ, mọi thành viên đều sửa được."
                 },
                 "import": {
-                    "title": "File .zip và thư mục",
-                    "line": "Khi nhập, cây thư mục của thư mục hoặc file .zip được giữ nguyên, và các file do Mac tự thêm sẽ bị bỏ qua."
+                    "title": "Tệp .zip và thư mục",
+                    "line": "Khi nhập, cây của thư mục hoặc tệp .zip được giữ nguyên, còn tệp Mac tự thêm thì bỏ qua."
                 },
                 "history": {
-                    "title": "Giữ lại mọi phiên bản",
-                    "line": "Lịch sử phiên bản cho thấy ai đã đổi gì: một người, một coworker hay lần nhập từ website. Khôi phục bất kỳ phiên bản nào."
+                    "title": "Giữ mọi phiên bản",
+                    "line": "Lịch sử phiên bản cho biết ai đổi gì: một người, một coworker hay lần nhập từ website. Khôi phục phiên bản nào cũng được."
                 },
                 "boxes": {
                     "title": "Sắp xếp theo Box",
-                    "line": "Các trang của mỗi đội được ưu tiên cho coworker của đội đó. Việc sắp xếp không che giấu gì: ai cũng vẫn đọc được tất cả."
+                    "line": "Trang của mỗi đội ưu tiên cho coworker của đội đó. Sắp xếp không giấu gì: ai cũng đọc được tất cả."
                 }
             },
-            "templatesTitle": "Những coworker cần nói đúng giọng của bạn.",
+            "templatesTitle": "Những coworker cần nói giống bạn.",
             "faq": {
                 "1": {
-                    "question": "Brain chứa những gì?",
-                    "answer": "Những gì bạn sẽ nói với một nhân viên mới: bạn bán gì và giá bao nhiêu, ai mua, đội ngũ của bạn, giọng điệu, công cụ và ưu tiên của bạn, cùng các trang về khách hàng, đối thủ, sản phẩm và các quyết định. Brain cũng chứa thư mục dùng chung và cơ sở dữ liệu dùng chung."
+                    "question": "Brain chứa gì?",
+                    "answer": "Những gì bạn sẽ nói với nhân viên mới: bán gì, giá bao nhiêu, ai mua, đội ngũ, giọng điệu, công cụ và ưu tiên, cùng các trang về khách hàng, đối thủ, sản phẩm và quyết định. Brain cũng chứa thư mục và cơ sở dữ liệu dùng chung."
                 },
                 "2": {
-                    "question": "Tôi có thể nhập các tài liệu đã có không?",
-                    "answer": "Có. Hãy thả tệp, một tệp nén .zip hoặc một thư mục vào mục Tệp hoặc vào một Box. Tệp .zip sẽ được giải nén vào một thư mục mang tên của nó, giữ nguyên các thư mục bên trong. Bạn thấy danh sách và có thể xóa một tệp trước khi nhấp Nhập."
+                    "question": "Tôi nhập được tài liệu đã có không?",
+                    "answer": "Được. Thả tệp, tệp nén .zip hoặc thư mục vào mục Tệp hay vào một Box. Tệp .zip được giải nén vào thư mục mang tên nó, giữ các thư mục bên trong. Bạn thấy danh sách và xóa được tệp trước khi nhấp Nhập."
                 },
                 "3": {
-                    "question": "Coworker có thể tự sửa một trang không?",
-                    "answer": "Không. Một thông tin coworker tự tìm thấy sẽ trở thành một đề xuất để bạn Chấp nhận hoặc Bỏ qua, và thay đổi đã bị bỏ qua sẽ không bao giờ được đề xuất lại. Thông tin bạn nói trong chat được ghi lại ngay, kèm nút Hoàn tác."
+                    "question": "Coworker tự sửa trang được không?",
+                    "answer": "Không. Thông tin nó tự tìm ra trở thành đề xuất để bạn Chấp nhận hoặc Bỏ qua, và thay đổi đã bỏ qua không được đề xuất lại. Thông tin bạn nói trong chat được ghi ngay, kèm Hoàn tác."
                 },
                 "4": {
-                    "question": "Nếu một trang bị ghi đè thì sao?",
-                    "answer": "Mọi thay đổi đều được lưu lại. Mở Lịch sử phiên bản từ menu Thêm của trang, chọn một phiên bản rồi nhấp Khôi phục phiên bản này. Phiên bản hiện tại vẫn nằm trong lịch sử."
+                    "question": "Nếu trang bị ghi đè thì sao?",
+                    "answer": "Mọi thay đổi đều được lưu. Mở Lịch sử phiên bản từ menu Thêm của trang, chọn một phiên bản rồi nhấp Khôi phục phiên bản này. Phiên bản hiện tại vẫn nằm trong lịch sử."
                 },
                 "5": {
-                    "question": "Brain khác gì với bộ nhớ của coworker?",
-                    "answer": "Brain là những gì cả workspace biết về công ty. Bộ nhớ của coworker chứa thông tin về công việc của riêng nó, và mờ dần khi không ai dùng đến. Những gì một người đã viết hoặc xác nhận trong Brain luôn được ưu tiên hơn bộ nhớ."
+                    "question": "Brain khác bộ nhớ coworker thế nào?",
+                    "answer": "Brain là những gì cả workspace biết về công ty. Bộ nhớ coworker chứa thông tin về việc của riêng nó, và mờ dần khi không ai dùng. Điều một người đã viết hoặc xác nhận trong Brain luôn thắng bộ nhớ."
                 }
             },
-            "docsLabel": "Đọc tài liệu về Brain"
+            "docsLabel": "Đọc tài liệu Brain"
         },
         "computer-use": {
             "crumb": "Điều khiển máy tính",
             "title": "Mỗi coworker làm việc trên màn hình riêng.",
-            "lede": "Khi một ứng dụng không có API, coworker của bạn mở nó trong một trình duyệt thật trên máy tính đám mây của riêng mình và nhấp qua từng bước. Xem trực tiếp, và tiếp quản bất cứ lúc nào bạn muốn.",
+            "lede": "Khi ứng dụng không có API, coworker mở nó trong trình duyệt thật trên máy tính đám mây của mình và nhấp qua từng bước. Xem trực tiếp, tiếp quản bất cứ lúc nào.",
             "metaTitle": "Điều khiển máy tính: agent AI có màn hình riêng",
-            "metaDescription": "Mỗi coworker Rerun có một máy tính đám mây với trình duyệt và terminal. Nó nhấp qua các trang không có API, và gõ mật khẩu mà model không bao giờ thấy.",
-            "caption": "Một trình duyệt thật trên màn hình riêng của coworker, đã đăng nhập vào tài khoản của bạn.",
+            "metaDescription": "Mỗi coworker Rerun có máy tính đám mây với trình duyệt và terminal. Nó nhấp qua các trang không có API, và gõ mật khẩu mà model không bao giờ thấy.",
+            "caption": "Trình duyệt thật trên màn hình riêng của coworker, đã đăng nhập tài khoản của bạn.",
             "plate": {
                 "name": "Bid Hunter",
-                "job": "Kiểm tra các cổng đấu thầu mỗi ngày"
+                "job": "Kiểm tra cổng đấu thầu mỗi ngày"
             },
             "steps": {
                 "1": {
-                    "title": "Nó mở trình duyệt của mình",
-                    "body": "Khi một tác vụ cần một trang không có API, nó mở trình duyệt rồi nhấp, gõ và cuộn như một con người."
+                    "title": "Nó mở trình duyệt",
+                    "body": "Khi việc cần một trang không có API, nó mở trình duyệt rồi nhấp, gõ, cuộn như người thật."
                 },
                 "2": {
                     "title": "Bạn xem hoặc tiếp quản",
-                    "body": "Ảnh thu nhỏ trên thẻ của nó hiện màn hình trực tiếp. Nhấp vào để mở desktop, rồi nhấp Tiếp quản để tự điều khiển.",
+                    "body": "Ảnh thu nhỏ trên thẻ của nó hiện màn hình trực tiếp. Nhấp để mở desktop, rồi Tiếp quản để tự điều khiển.",
                     "ui": {
                         "1": "Máy tính của nó",
                         "2": "Desktop của Bid Hunter",
@@ -410,8 +410,8 @@
                     }
                 },
                 "3": {
-                    "title": "Nó giao cho bạn phần khó",
-                    "body": "Với bước đăng nhập hoặc captcha, nó hỏi bạn: Mở trình duyệt, làm bước đó, nhấp Xong. Nó sẽ tiếp tục từ đó.",
+                    "title": "Nó giao bạn phần khó",
+                    "body": "Gặp bước đăng nhập hay captcha, nó hỏi bạn: Mở trình duyệt, làm bước đó, nhấp Xong. Rồi nó làm tiếp.",
                     "ui": {
                         "1": "Mở trình duyệt",
                         "2": "Xong"
@@ -421,53 +421,53 @@
             "abilitiesTitle": "Một máy tính riêng, trên đám mây.",
             "abilities": {
                 "desktop": {
-                    "title": "Một desktop đầy đủ",
-                    "line": "Trình duyệt, trình quản lý tệp và terminal, trên một màn hình riêng nằm trong máy chủ của workspace."
+                    "title": "Desktop đầy đủ",
+                    "line": "Trình duyệt, trình quản lý tệp và terminal, trên màn hình riêng nằm trong máy của workspace."
                 },
                 "take-control": {
                     "title": "Tiếp quản",
-                    "line": "Tự điều khiển màn hình của nó bất cứ lúc nào. Sau đó coworker sẽ biết bạn đã làm gì ở đó."
+                    "line": "Tự điều khiển màn hình của nó bất cứ lúc nào. Sau đó coworker sẽ biết bạn đã làm gì."
                 },
                 "secrets": {
-                    "title": "Mật khẩu được gõ mà không ai thấy",
-                    "line": "Nó gõ một bí mật đã lưu theo tên biến: giá trị đi thẳng vào trang, không bao giờ đến model."
+                    "title": "Mật khẩu gõ mà không ai thấy",
+                    "line": "Nó gõ bí mật đã lưu theo tên biến: giá trị đi thẳng vào trang, không bao giờ đến model."
                 },
                 "session": {
                     "title": "Đăng nhập một lần",
-                    "line": "Những gì bạn đăng nhập sẽ được giữ trong trình duyệt của coworker đó, sẵn sàng cho các lượt chạy tiếp theo."
+                    "line": "Thứ bạn đăng nhập được giữ trong trình duyệt của coworker đó, sẵn cho các lượt chạy sau."
                 }
             },
-            "templatesTitle": "Các coworker đến được nơi không API nào tới được.",
+            "templatesTitle": "Coworker đến nơi không API nào tới được.",
             "faq": {
                 "1": {
                     "question": "Điều khiển máy tính là gì?",
-                    "answer": "Một coworker nhìn thấy và điều khiển màn hình riêng của nó: nhấp, gõ và cuộn trong trình duyệt, tệp và terminal của mình. Đó là cách nó dùng một cổng thông tin không có API, điền biểu mẫu và đọc kết quả như một con người."
+                    "answer": "Coworker nhìn thấy và điều khiển màn hình riêng: nhấp, gõ, cuộn trong trình duyệt, tệp và terminal của mình. Nhờ vậy nó dùng được cổng thông tin không có API, điền biểu mẫu và đọc kết quả như người thật."
                 },
                 "2": {
-                    "question": "Tôi có xem được nó đang làm gì không?",
-                    "answer": "Có. Ảnh thu nhỏ trên thẻ của nó hiện màn hình trực tiếp khi nó làm việc. Nhấp vào để mở desktop trong một cửa sổ, hoặc nhấp Tiếp quản để tự điều khiển, rồi để nó tiếp tục."
+                    "question": "Tôi xem được nó đang làm gì không?",
+                    "answer": "Được. Ảnh thu nhỏ trên thẻ của nó hiện màn hình trực tiếp khi nó làm việc. Nhấp để mở desktop trong cửa sổ, hoặc Tiếp quản để tự điều khiển, rồi để nó làm tiếp."
                 },
                 "3": {
-                    "question": "Nó đăng nhập vào tài khoản của tôi bằng cách nào?",
-                    "answer": "Nó xin bạn một lượt trên màn hình: Mở trình duyệt sẽ mở trình duyệt của nó cho bạn, bạn đăng nhập hoặc giải captcha, rồi nhấp Xong. Những gì bạn đăng nhập sẽ được giữ trong trình duyệt của coworker đó."
+                    "question": "Nó đăng nhập tài khoản của tôi thế nào?",
+                    "answer": "Nó xin bạn một lượt trên màn hình: Mở trình duyệt mở trình duyệt của nó cho bạn, bạn đăng nhập hoặc giải captcha, rồi nhấp Xong. Thứ bạn đăng nhập được giữ trong trình duyệt của coworker đó."
                 },
                 "4": {
-                    "question": "AI có thấy mật khẩu mà nó gõ không?",
-                    "answer": "Không. Một bí mật được lưu trên máy chủ của workspace dưới một tên biến. Coworker gõ nó vào trang theo tên đó, và giá trị không bao giờ vào cuộc trò chuyện hay đến model."
+                    "question": "AI có thấy mật khẩu nó gõ không?",
+                    "answer": "Không. Bí mật được lưu trên máy của workspace dưới một tên biến. Coworker gõ nó vào trang theo tên đó, và giá trị không bao giờ vào cuộc trò chuyện hay đến model."
                 },
                 "5": {
-                    "question": "Các coworker của tôi có dùng chung một máy tính không?",
-                    "answer": "Họ dùng chung máy chủ của workspace, và mỗi coworker có màn hình riêng, trình duyệt riêng với các phiên đăng nhập riêng, thư mục riêng và cơ sở dữ liệu riêng."
+                    "question": "Các coworker dùng chung một máy tính không?",
+                    "answer": "Họ dùng chung máy của workspace, và mỗi coworker có màn hình, trình duyệt với phiên đăng nhập, thư mục và cơ sở dữ liệu riêng."
                 }
             },
             "docsLabel": "Tìm hiểu về máy tính của nó"
         },
         "your-computer": {
             "crumb": "Máy tính của bạn",
-            "title": "Cho các coworker mượn máy tính của bạn.",
-            "lede": "Liên kết Mac hoặc PC của bạn từ ứng dụng desktop. Gọi tên nó bằng # trong chat, và các coworker sẽ chạy lệnh, đọc tệp và bắt đầu các tác vụ dài ở đó, khi bạn đồng ý.",
-            "metaTitle": "Liên kết máy tính riêng với các coworker AI",
-            "metaDescription": "Liên kết máy Mac, Windows hoặc Linux của bạn với Rerun. Gọi nó bằng # trong chat để các coworker chạy lệnh và tác vụ dài trên đó, khi bạn đồng ý.",
+            "title": "Cho coworker mượn máy tính của bạn.",
+            "lede": "Liên kết Mac hoặc PC từ ứng dụng desktop. Gọi tên máy bằng # trong chat, coworker sẽ chạy lệnh, đọc tệp và khởi chạy tác vụ dài ở đó, khi bạn đồng ý.",
+            "metaTitle": "Liên kết máy riêng với coworker AI",
+            "metaDescription": "Liên kết máy Mac, Windows hoặc Linux với Rerun. Gọi tên bằng # trong chat để coworker chạy lệnh và tác vụ dài trên đó, khi bạn đồng ý.",
             "caption": "Mã hóa phim thô ngày 2 trên #studio-pc: lệnh chờ bạn nhấp Cho phép.",
             "plate": {
                 "name": "Video Editor",
@@ -476,7 +476,7 @@
             "steps": {
                 "1": {
                     "title": "Liên kết từ ứng dụng desktop",
-                    "body": "Cài ứng dụng desktop, mở tài khoản của bạn, rồi vào Ứng dụng desktop. Trong Máy tính này, nhấp Liên kết và đặt tên cho máy.",
+                    "body": "Cài ứng dụng desktop, mở tài khoản, rồi vào Ứng dụng desktop. Trong Máy tính này, nhấp Liên kết và đặt tên cho máy.",
                     "ui": {
                         "1": "Tài khoản",
                         "2": "Ứng dụng desktop",
@@ -486,13 +486,13 @@
                 },
                 "2": {
                     "title": "Gọi tên bằng #",
-                    "body": "Gõ # trong ô tin nhắn và chọn máy tính: #studio-pc sẽ nằm trong tin nhắn của bạn, để coworker biết đó là máy nào.",
+                    "body": "Gõ # trong ô tin nhắn và chọn máy: #studio-pc nằm trong tin nhắn, để coworker biết máy nào.",
                     "ui": {
                         "2": "#studio-pc"
                     }
                 },
                 "3": {
-                    "title": "Phê duyệt lệnh",
+                    "title": "Duyệt lệnh",
                     "body": "Thẻ hiện lệnh và thư mục của nó. Cho phép một lần, Luôn cho phép chương trình, hoặc Từ chối.",
                     "ui": {
                         "1": "Cho phép",
@@ -505,53 +505,53 @@
             "abilities": {
                 "jobs": {
                     "title": "Tác vụ dài",
-                    "line": "Render, huấn luyện và tải xuống lớn chạy như các tác vụ, tối đa {remoteMaxJobs} cùng lúc. Coworker thức dậy cùng kết quả."
+                    "line": "Render, huấn luyện và tải lớn chạy như tác vụ, tối đa {remoteMaxJobs} cùng lúc. Coworker thức dậy kèm kết quả."
                 },
                 "files": {
-                    "title": "Tệp của bạn ở yên chỗ cũ",
-                    "line": "Nó chỉ đọc những gì cần, ngay tại nơi tệp nằm, và hỏi trước khi ra ngoài thư mục làm việc của bạn."
+                    "title": "Tệp ở yên chỗ cũ",
+                    "line": "Nó chỉ đọc phần cần, ngay chỗ tệp nằm, và hỏi trước khi ra ngoài thư mục làm việc."
                 },
                 "approvals": {
                     "title": "Ba chế độ phê duyệt",
-                    "line": "Hỏi rồi ghi nhớ (mặc định), Hỏi mỗi lần, hoặc Toàn quyền truy cập. Chỉ sudo khi bạn cho phép, không bao giờ xóa sạch ổ đĩa."
+                    "line": "Hỏi rồi nhớ (mặc định), Hỏi mỗi lần, hoặc Toàn quyền truy cập. Sudo chỉ khi bạn cho phép, không bao giờ xóa sạch ổ đĩa."
                 },
                 "pause": {
-                    "title": "Tạm dừng chỉ với một cú nhấp",
-                    "line": "Tạm dừng, trong ứng dụng hoặc ở biểu tượng khay hệ thống, sẽ dừng mọi thứ đang chạy ở đó và từ chối việc mới cho đến khi bạn tiếp tục."
+                    "title": "Tạm dừng một cú nhấp",
+                    "line": "Tạm dừng, trong ứng dụng hoặc ở biểu tượng khay, dừng mọi thứ đang chạy ở đó và từ chối việc mới cho đến khi bạn tiếp tục."
                 }
             },
-            "templatesTitle": "Các coworker cần máy của bạn.",
+            "templatesTitle": "Coworker cần máy của bạn.",
             "faq": {
                 "1": {
-                    "question": "Vì sao nên liên kết máy tính của tôi?",
-                    "answer": "Cho những việc thuộc về máy của bạn: dựng video, GPU của bạn, model cục bộ, tệp quá lớn để di chuyển. Coworker vẫn ở trên đám mây, và máy tính của bạn chỉ chạy những gì được yêu cầu, khi ứng dụng desktop đang chạy."
+                    "question": "Vì sao liên kết máy tính của tôi?",
+                    "answer": "Cho việc thuộc về máy bạn: dựng video, GPU, model cục bộ, tệp quá lớn để chuyển. Coworker vẫn ở trên đám mây, máy bạn chỉ chạy điều được yêu cầu, khi ứng dụng desktop đang chạy."
                 },
                 "2": {
-                    "question": "Coworker chạy được gì mà không cần hỏi?",
-                    "answer": "Ở chế độ mặc định, chỉ những chương trình bạn đã nhấp Luôn cho phép. Mỗi chương trình mới đều hỏi, đường dẫn ngoài thư mục làm việc cũng vậy, và những nơi lưu bí mật luôn hỏi, kể cả ở chế độ Toàn quyền truy cập."
+                    "question": "Coworker tự chạy được gì mà không hỏi?",
+                    "answer": "Ở chế độ mặc định, chỉ chương trình bạn đã nhấp Luôn cho phép. Chương trình mới đều hỏi, đường dẫn ngoài thư mục làm việc cũng vậy, và nơi lưu bí mật luôn hỏi, kể cả khi Toàn quyền truy cập."
                 },
                 "3": {
-                    "question": "Tôi liên kết được những máy tính nào?",
-                    "answer": "Mọi máy tính chạy ứng dụng desktop: Mac dùng macOS 13 trở lên, PC dùng Windows 10 trở lên (bản beta), hoặc máy Linux x64."
+                    "question": "Tôi liên kết được máy nào?",
+                    "answer": "Mọi máy chạy ứng dụng desktop: Mac dùng macOS 13 trở lên, PC dùng Windows 10 trở lên (beta), hoặc máy Linux x64."
                 },
                 "4": {
-                    "question": "Chuyện gì xảy ra khi laptop của tôi chuyển sang chế độ ngủ?",
-                    "answer": "Một tác vụ đang chạy giữ máy luôn thức, nhưng gập nắp vẫn khiến máy ngủ: tác vụ sẽ tiếp tục khi máy thức dậy. Đóng cửa sổ ứng dụng thì tác vụ vẫn chạy; thoát ứng dụng sẽ dừng chúng, sau khi hỏi bạn."
+                    "question": "Laptop chuyển sang chế độ ngủ thì sao?",
+                    "answer": "Tác vụ đang chạy giữ máy thức, nhưng gập nắp vẫn khiến máy ngủ: tác vụ chạy tiếp khi máy thức. Đóng cửa sổ ứng dụng thì tác vụ vẫn chạy; thoát ứng dụng sẽ dừng chúng, sau khi hỏi bạn."
                 },
                 "5": {
-                    "question": "Đồng đội của tôi có dùng được máy tính của tôi không?",
-                    "answer": "Mọi người trong workspace đều có thể dùng máy tính đã liên kết thông qua các coworker của mình, và mỗi chương trình mới vẫn phải được bạn đồng ý. Quản trị viên, hoặc người đã liên kết, có thể đổi cài đặt hoặc gỡ máy, và mọi thứ sẽ dừng ngay lập tức."
+                    "question": "Đồng đội dùng được máy của tôi không?",
+                    "answer": "Mọi người trong workspace đều dùng được máy đã liên kết qua coworker của mình, và chương trình mới vẫn cần một lời đồng ý. Quản trị viên, hoặc người đã liên kết, đổi cài đặt hoặc gỡ máy, và mọi thứ dừng ngay."
                 }
             },
-            "docsLabel": "Đọc tài liệu về Máy tính"
+            "docsLabel": "Đọc tài liệu Máy tính"
         },
         "tools": {
             "crumb": "Công cụ",
-            "title": "Kết nối với hơn {connectors} công cụ.",
-            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, LinkedIn và WhatsApp của bạn, cùng bất kỳ MCP server nào bạn trỏ tới. Đăng nhập một lần, mọi coworker bạn chọn đều dùng được.",
-            "metaTitle": "Hơn {connectors} công cụ và tích hợp, đã bao gồm",
-            "metaDescription": "Coworker truy cập Gmail, Slack, Stripe, HubSpot, Shopify và hơn {connectors} công cụ khác, cùng MCP server hay API. Đăng nhập một lần, không phí theo ứng dụng.",
-            "caption": "Những ứng dụng coworker có thể mở, và hơn {connectors} công cụ nó chạm tới ngoài đó.",
+            "title": "Kết nối hơn {connectors} công cụ.",
+            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, LinkedIn và WhatsApp của bạn, cùng mọi máy chủ MCP bạn trỏ tới. Đăng nhập một lần, coworker nào bạn chọn cũng dùng được.",
+            "metaTitle": "Hơn {connectors} công cụ và tích hợp, đã gồm",
+            "metaDescription": "Coworker truy cập Gmail, Slack, Stripe, HubSpot, Shopify và hơn {connectors} công cụ khác, cùng mọi máy chủ MCP hay API. Đăng nhập một lần, không phí riêng.",
+            "caption": "Các ứng dụng coworker mở được, và hơn {connectors} công cụ nó chạm tới ngoài đó.",
             "plate": {
                 "name": "Nhân viên hỗ trợ",
                 "job": "Trả lời từ Gmail và Shopify"
@@ -559,7 +559,7 @@
             "steps": {
                 "1": {
                     "title": "Chọn ứng dụng",
-                    "body": "Mở màn hình Ứng dụng của coworker và tìm trong thư viện, hoặc chỉ cần nêu tên dịch vụ trong chat.",
+                    "body": "Mở màn hình Ứng dụng của coworker rồi tìm trong thư viện, hoặc nêu tên dịch vụ trong chat.",
                     "ui": {
                         "1": "Ứng dụng",
                         "2": "Thư viện",
@@ -568,15 +568,15 @@
                 },
                 "2": {
                     "title": "Đăng nhập một lần",
-                    "body": "Đăng nhập, hoặc dán khóa vào một biểu mẫu được ẩn. Tài khoản được lưu vào Vault, sẵn sàng cho các coworker khác của bạn.",
+                    "body": "Đăng nhập, hoặc dán khóa vào biểu mẫu ẩn. Tài khoản vào Vault, sẵn cho các coworker khác.",
                     "ui": {
                         "2": "Kết nối",
                         "3": "Vault"
                     }
                 },
                 "3": {
-                    "title": "Dùng ngay ở lượt chạy tiếp theo",
-                    "body": "Ứng dụng mang theo các công cụ của nó và một skill hướng dẫn cách dùng. Bộ công cụ lớn chỉ được tải khi tác vụ cần đến.",
+                    "title": "Dùng ngay lượt chạy sau",
+                    "body": "Ứng dụng mang theo công cụ của nó và một skill hướng dẫn cách dùng. Bộ công cụ lớn chỉ tải khi tác vụ cần.",
                     "ui": {
                         "1": "Đã cài đặt",
                         "2": "Skill"
@@ -587,60 +587,60 @@
             "abilities": {
                 "library": {
                     "title": "Thư viện ứng dụng",
-                    "line": "Ứng dụng dựng sẵn cho email, lịch, CRM, thanh toán, cửa hàng, ổ đĩa và quảng cáo, mỗi ứng dụng có skill riêng."
+                    "line": "Ứng dụng dựng sẵn cho email, lịch, CRM, thanh toán, cửa hàng, ổ đĩa và quảng cáo, mỗi cái có skill riêng."
                 },
                 "mcp": {
-                    "title": "Mọi MCP server",
-                    "line": "Đăng ký một server qua HTTP, SSE hoặc lệnh cục bộ, kèm header và biến của nó. Các công cụ của server sẽ được gộp vào."
+                    "title": "Mọi máy chủ MCP",
+                    "line": "Đăng ký máy chủ qua HTTP, SSE hoặc lệnh cục bộ, kèm header và biến. Công cụ của nó được gộp vào."
                 },
                 "linkedin-whatsapp": {
                     "title": "LinkedIn & WhatsApp Pro",
-                    "line": "Tìm khách hàng tiềm năng từ LinkedIn của bạn, trả lời từ số WhatsApp của bạn. Một phản hồi sẽ đánh thức coworker. {linkedinPrice} một tháng cho mỗi tài khoản."
+                    "line": "Tìm khách trên LinkedIn của bạn, trả lời từ số WhatsApp của bạn. Có phản hồi là coworker thức dậy. {linkedinPrice}/tháng mỗi tài khoản."
                 },
                 "included": {
-                    "title": "Đã bao gồm trong gói",
-                    "line": "Mọi ứng dụng khác trong thư viện, nhiều tài khoản cho mỗi ứng dụng, không phí theo ứng dụng và không phí theo lượt chạy."
+                    "title": "Có sẵn trong gói",
+                    "line": "Mọi ứng dụng còn lại trong thư viện, nhiều tài khoản mỗi ứng dụng, không phí theo ứng dụng, không phí theo lượt chạy."
                 }
             },
-            "templatesTitle": "Các coworker sống trong ứng dụng của bạn.",
+            "templatesTitle": "Coworker sống ngay trong ứng dụng của bạn.",
             "faq": {
                 "1": {
-                    "question": "Hơn {connectors} công cụ gồm những gì?",
-                    "answer": "Thư viện có những ứng dụng một doanh nghiệp vận hành: Gmail và Outlook, các loại lịch, Slack, CRM như HubSpot, Stripe, Shopify, Notion, ổ đĩa và các nền tảng quảng cáo. Các MCP server được host sẽ lo phần còn lại."
+                    "question": "{connectors}+ công cụ gồm những gì?",
+                    "answer": "Thư viện có các ứng dụng doanh nghiệp dùng hằng ngày: Gmail, Outlook, lịch, Slack, CRM như HubSpot, Stripe, Shopify, Notion, ổ đĩa và nền tảng quảng cáo. Phần còn lại đã có máy chủ MCP được host sẵn."
                 },
                 "2": {
-                    "question": "Nếu công cụ của tôi không có trong thư viện thì sao?",
-                    "answer": "Bạn có thể tự đăng ký MCP server của nó từ tab MCP, hoặc nhấp Yêu cầu một ứng dụng bên dưới thư viện. Nếu nó hoàn toàn không có API, coworker sẽ mở nó trên màn hình riêng và tự thao tác."
+                    "question": "Công cụ của tôi không có trong thư viện thì sao?",
+                    "answer": "Tự đăng ký máy chủ MCP của nó ở tab MCP, hoặc bấm Yêu cầu một ứng dụng bên dưới thư viện. Nếu nó không có API, coworker sẽ mở nó trên màn hình riêng và tự bấm."
                 },
                 "3": {
                     "question": "Ứng dụng đã kết nối có tốn thêm phí không?",
-                    "answer": "Không. Mọi ứng dụng trong thư viện đều nằm trong gói, MCP server hoặc API bạn tự kết nối cũng vậy. Chỉ LinkedIn Pro, WhatsApp Pro và Slack Pro bán riêng, theo từng tài khoản đã kết nối hoặc từng coworker được thêm vào Slack."
+                    "answer": "Không. Mọi ứng dụng trong thư viện đều nằm trong gói, cả máy chủ MCP hay API bạn tự nối. Chỉ LinkedIn Pro, WhatsApp Pro và Slack Pro bán riêng, tính theo tài khoản kết nối hoặc theo coworker đưa vào Slack."
                 },
                 "4": {
                     "question": "LinkedIn Pro và WhatsApp Pro giá bao nhiêu?",
-                    "answer": "Mỗi tài khoản đã kết nối chiếm một suất: {linkedinPrice} một tháng cho LinkedIn Pro, {whatsappPrice} một tháng cho WhatsApp Pro, trên cùng hóa đơn với gói của bạn, bất kể có bao nhiêu coworker dùng. Trong thời gian dùng thử, một suất cho mỗi ứng dụng miễn phí cho đến khi Pro bắt đầu."
+                    "answer": "Mỗi tài khoản kết nối chiếm một suất: {linkedinPrice}/tháng cho LinkedIn Pro, {whatsappPrice}/tháng cho WhatsApp Pro, ghi chung hóa đơn với gói, dù bao nhiêu coworker dùng. Khi dùng thử, mỗi ứng dụng một suất miễn phí cho đến khi Pro bắt đầu."
                 },
                 "5": {
-                    "question": "Tài khoản LinkedIn của tôi có bị rủi ro không?",
-                    "answer": "Mỗi tài khoản có mức khuyến nghị hằng ngày cho lời mời và lượt xem hồ sơ. Vượt mức đó, coworker vẫn làm theo yêu cầu của bạn và cảnh báo bạn một lần. Nếu chính LinkedIn yêu cầu tài khoản chậm lại, các coworker sẽ ngừng dùng nó trong một ngày."
+                    "question": "Tài khoản LinkedIn của tôi có rủi ro không?",
+                    "answer": "Mỗi tài khoản có nhịp khuyến nghị mỗi ngày cho lời mời và lượt xem hồ sơ. Vượt nhịp đó, coworker vẫn làm theo ý bạn và báo bạn một lần. Nếu chính LinkedIn yêu cầu tài khoản chậm lại, coworker nghỉ dùng nó một ngày."
                 },
                 "6": {
-                    "question": "Coworker có thể gọi một API không có ứng dụng không?",
-                    "answer": "Có. Nó hỏi khóa qua một biểu mẫu được ẩn, rồi gọi API từ máy của mình, gọi tên khóa là $'{VARIABLE_NAME}'. Giá trị được giải quyết khi chạy và không bao giờ đến model."
+                    "question": "Coworker có gọi được API không có ứng dụng không?",
+                    "answer": "Có. Nó xin khóa qua biểu mẫu được ẩn, rồi gọi API từ máy của mình, gọi khóa bằng $'{VARIABLE_NAME}'. Giá trị chỉ được giải khi chạy và không bao giờ đến model."
                 },
                 "7": {
-                    "question": "Mọi coworker có nhận được mọi ứng dụng không?",
-                    "answer": "Chỉ những ứng dụng bạn chọn. Ứng dụng nằm trong Vault: bật nó cho những coworker cần, hoặc cho Mọi coworker. Một ứng dụng được cài từ một coworker chỉ được bật cho coworker đó."
+                    "question": "Coworker nào cũng có mọi ứng dụng sao?",
+                    "answer": "Chỉ những ứng dụng bạn chọn. Ứng dụng nằm trong Vault: bật cho coworker cần dùng, hoặc cho Mọi coworker. Ứng dụng cài từ một coworker chỉ bật cho coworker đó."
                 }
             },
-            "docsLabel": "Đọc tài liệu về Ứng dụng"
+            "docsLabel": "Đọc tài liệu Ứng dụng"
         },
         "lead-data": {
             "crumb": "Dữ liệu lead & SEO",
-            "title": "Email, số điện thoại và thứ hạng theo yêu cầu.",
-            "lede": "Coworker của bạn tìm khách hàng tiềm năng kèm email công việc và số điện thoại, kiểm tra lượng tìm kiếm và backlink, và trả bằng credit Rerun của bạn sau khi bạn duyệt chi phí.",
-            "metaTitle": "Làm giàu dữ liệu lead và dữ liệu SEO cho AI agent",
-            "metaDescription": "Coworker Rerun mua email công việc, số điện thoại, lượng tìm kiếm và backlink bằng credit Rerun sau khi bạn duyệt chi phí. Hoặc dùng Apollo, Prospeo.",
+            "title": "Email, số điện thoại, thứ hạng: có ngay.",
+            "lede": "Coworker tìm khách tiềm năng kèm email công việc và số điện thoại, kiểm tra lượng tìm kiếm và backlink, rồi trả bằng credit Rerun sau khi bạn duyệt chi phí.",
+            "metaTitle": "Làm giàu lead và dữ liệu SEO cho AI agent",
+            "metaDescription": "Coworker Rerun mua email công việc, số điện thoại, lượng tìm kiếm, backlink bằng credit Rerun sau khi bạn duyệt chi phí. Hoặc dùng Apollo, Prospeo.",
             "caption": "Tổng ước tính theo credit, rồi Duyệt một lần, Luôn cho phép hoặc Để sau.",
             "plate": {
                 "name": "Nhà nghiên cứu lead",
@@ -649,7 +649,7 @@
             "steps": {
                 "1": {
                     "title": "Yêu cầu dữ liệu",
-                    "body": "Cho coworker biết bạn muốn tiếp cận ai: một chức danh, một ngành, một thành phố. Hoặc hỏi những từ khóa đối thủ đang xếp hạng.",
+                    "body": "Nói bạn muốn tiếp cận ai: một chức danh, một ngành, một thành phố. Hoặc hỏi từ khóa đối thủ đang xếp hạng.",
                     "ui": {
                         "1": "@lead_researcher",
                         "2": "Nha sĩ ở Lyon"
@@ -657,7 +657,7 @@
                 },
                 "2": {
                     "title": "Duyệt chi phí",
-                    "body": "Trước khi mua, nó hiển thị Tổng ước tính theo credit và số bạn còn lại. Duyệt một lần, hoặc Luôn cho phép.",
+                    "body": "Trước khi mua, nó hiện Tổng ước tính theo credit và số bạn còn lại. Duyệt một lần, hoặc Luôn cho phép.",
                     "ui": {
                         "1": "Duyệt một lần",
                         "2": "Luôn cho phép",
@@ -665,18 +665,18 @@
                     }
                 },
                 "3": {
-                    "title": "Nhận các dòng dữ liệu",
-                    "body": "Nó lưu những gì đã mua vào cơ sở dữ liệu của mình và hiển thị dưới dạng bảng trong chat, sẵn sàng cho coworker tiếp theo.",
+                    "title": "Nhận dữ liệu",
+                    "body": "Nó lưu dữ liệu đã mua vào cơ sở dữ liệu riêng và hiện thành bảng trong chat, sẵn cho coworker kế tiếp.",
                     "ui": {
                         "1": "Cơ sở dữ liệu"
                     }
                 }
             },
-            "abilitiesTitle": "Dữ liệu trực tiếp, trả theo từng lượt gọi.",
+            "abilitiesTitle": "Dữ liệu sống, trả theo lượt gọi.",
             "abilities": {
                 "leads": {
-                    "title": "Lead kèm thông tin liên hệ",
-                    "line": "Khách hàng tiềm năng kèm email công việc, số điện thoại và dữ liệu công ty."
+                    "title": "Lead kèm liên hệ",
+                    "line": "Khách tiềm năng kèm email công việc, số điện thoại và dữ liệu công ty."
                 },
                 "seo": {
                     "title": "Dữ liệu SEO",
@@ -687,45 +687,45 @@
                     "line": "Hồ sơ và bài đăng công khai trên LinkedIn, TikTok, Instagram, X, YouTube, Facebook và Reddit."
                 },
                 "own-accounts": {
-                    "title": "Hoặc tài khoản của chính bạn",
-                    "line": "Kết nối Apollo, Prospeo hoặc Clay từ thư viện, và coworker sẽ làm việc trên gói của chính bạn ở đó."
+                    "title": "Hoặc tài khoản của bạn",
+                    "line": "Kết nối Apollo, Prospeo hoặc Clay từ thư viện, coworker sẽ chạy trên gói của bạn ở đó."
                 }
             },
-            "templatesTitle": "Các coworker chạy trên dữ liệu mới.",
+            "templatesTitle": "Coworker chạy bằng dữ liệu tươi.",
             "faq": {
                 "1": {
-                    "question": "Dữ liệu trả phí được tính thế nào?",
-                    "answer": "Mỗi lượt gọi được trả bằng credit Rerun của bạn. Pro bao gồm {monthlyCredits} credit mỗi tháng, và một gói {packCredits} credit giá {packPrice}, không bao giờ hết hạn và được dùng sau khi credit của tháng đã hết."
+                    "question": "Dữ liệu trả phí tính tiền thế nào?",
+                    "answer": "Mỗi lượt gọi trừ vào credit Rerun của bạn. Pro có sẵn {monthlyCredits} credit mỗi tháng, còn gói {packCredits} credit giá {packPrice}, không hết hạn và chỉ dùng sau khi credit tháng cạn."
                 },
                 "2": {
                     "question": "Coworker có tiêu credit mà không hỏi không?",
-                    "answer": "Mặc định là không. Nó hiển thị chi phí ước tính và chờ bạn đồng ý. Luôn cho phép, hoặc Chi tiêu không cần hỏi trong Khả năng của nó, cho phép các lượt chạy theo lịch mua dữ liệu khi bạn vắng mặt. Bạn có thể tắt lại bất cứ lúc nào."
+                    "answer": "Mặc định là không. Nó hiện chi phí ước tính và chờ bạn gật đầu. Luôn cho phép, hoặc Chi tiêu không cần hỏi trong Khả năng của nó, để các lượt chạy theo lịch mua dữ liệu khi bạn vắng mặt. Tắt lại bất cứ lúc nào."
                 },
                 "3": {
-                    "question": "Tôi có thể dùng tài khoản Apollo, Clay hoặc Prospeo của mình không?",
-                    "answer": "Có. Apollo, Prospeo và Clay là các ứng dụng trong thư viện: kết nối tài khoản một lần và coworker sẽ làm việc qua đó, trên gói của bạn với nhà cung cấp đó, mà không tiêu credit Rerun."
+                    "question": "Tôi dùng được tài khoản Apollo, Clay hay Prospeo không?",
+                    "answer": "Được. Apollo, Prospeo và Clay là ứng dụng trong thư viện: kết nối tài khoản một lần, coworker làm việc qua đó, theo gói của bạn với nhà cung cấp, không tốn credit Rerun."
                 },
                 "4": {
                     "question": "Đọc hồ sơ LinkedIn có tốn credit không?",
-                    "answer": "Không với LinkedIn Pro: coworker đọc LinkedIn bằng tài khoản của bạn trước, không tốn credit. Nó chỉ mua dữ liệu LinkedIn cho những gì tài khoản của bạn không đọc được, hoặc khi tài khoản đã vượt mức hằng ngày, và cho bạn biết lý do."
+                    "answer": "Không với LinkedIn Pro: coworker đọc LinkedIn bằng tài khoản của bạn trước, không tốn credit. Nó chỉ mua dữ liệu LinkedIn khi tài khoản không đọc được, hoặc đã quá nhịp hằng ngày, và nói rõ lý do."
                 },
                 "5": {
                     "question": "Bản tự host có dữ liệu trả phí không?",
-                    "answer": "Không. Rerun tự host không bán dữ liệu. Hãy thêm các nhà cung cấp như Apollo hoặc Semrush ở đó dưới dạng ứng dụng hoặc MCP server, với API key của riêng bạn."
+                    "answer": "Không. Rerun tự host không bán dữ liệu. Thêm nhà cung cấp như Apollo hay Semrush dưới dạng ứng dụng hoặc máy chủ MCP, với API key của bạn."
                 }
             },
-            "docsLabel": "Đọc tài liệu về dữ liệu trả phí"
+            "docsLabel": "Đọc tài liệu dữ liệu trả phí"
         },
         "desktop-app": {
             "crumb": "Ứng dụng máy tính",
-            "title": "Các coworker của bạn, chỉ cách một phím tắt.",
-            "lede": "Rerun cho macOS, Windows và Linux. Nhấn ⌘⇧Space trong bất kỳ ứng dụng nào để hỏi Chief of Staff, và giữ các coworker trong một dock ở cạnh màn hình.",
+            "title": "Coworker của bạn, cách đúng một phím tắt.",
+            "lede": "Rerun cho macOS, Windows và Linux. Nhấn ⌘⇧Space ở bất kỳ ứng dụng nào để hỏi Chief of Staff, và để coworker nằm trong dock ở rìa màn hình.",
             "metaTitle": "Ứng dụng máy tính cho Mac, Windows và Linux",
-            "metaDescription": "Ứng dụng desktop Rerun mở Quick ask từ mọi app bằng ⌘⇧Space, nhận câu hỏi bằng giọng nói và giữ một dock coworker ở rìa màn hình.",
-            "caption": "Quick ask phủ lên một app khác, và dock coworker ở rìa màn hình.",
+            "metaDescription": "Ứng dụng desktop Rerun mở Quick ask từ mọi app bằng ⌘⇧Space, nhận câu hỏi bằng giọng nói và giữ dock coworker ở rìa màn hình.",
+            "caption": "Quick ask phủ trên app khác, và dock coworker ở rìa màn hình.",
             "plate": {
                 "name": "Trợ lý hộp thư",
-                "job": "Phân loại email của bạn mỗi sáng"
+                "job": "Phân loại email mỗi sáng"
             },
             "steps": {
                 "1": {
@@ -738,14 +738,14 @@
                 },
                 "2": {
                     "title": "Nhấn ⌘⇧Space",
-                    "body": "Trong bất kỳ app nào, gõ câu hỏi cho Chief of Staff của bạn và nhấn Enter. Hoặc giữ Space ở ô trống và nói.",
+                    "body": "Ở bất kỳ app nào, gõ câu hỏi cho Chief of Staff rồi nhấn Enter. Hoặc giữ Space ở ô trống và nói.",
                     "ui": {
                         "2": "Hỏi Chief of Staff của bạn…"
                     }
                 },
                 "3": {
                     "title": "Trả lời từ dock",
-                    "body": "Mỗi coworker một buddy ở rìa màn hình. Trả lời câu hỏi, duyệt hoặc phản hồi mà không cần rời app đang dùng.",
+                    "body": "Mỗi coworker một buddy ở rìa màn hình. Trả lời, duyệt hoặc phản hồi mà không rời app đang dùng.",
                     "ui": {
                         "1": "Tất cả thông báo",
                         "2": "Trả lời Trợ lý hộp thư",
@@ -753,57 +753,57 @@
                     }
                 }
             },
-            "abilitiesTitle": "Những gì một tab trình duyệt không làm được.",
+            "abilitiesTitle": "Những gì tab trình duyệt không làm được.",
             "abilities": {
                 "quick-ask": {
                     "title": "Quick ask",
-                    "line": "⌘⇧Space trên Mac, Ctrl Shift Space trên Windows và Linux. Ghi phím tắt khác trong phần cài đặt."
+                    "line": "⌘⇧Space trên Mac, Ctrl Shift Space trên Windows và Linux. Đổi phím tắt khác trong cài đặt."
                 },
                 "voice": {
                     "title": "Quick ask bằng giọng nói",
-                    "line": "⌥⇧Space mở Quick ask ở chế độ nghe. Hỏi thành tiếng, và câu hỏi được gửi ngay khi chuyển xong thành văn bản."
+                    "line": "⌥⇧Space mở Quick ask ở chế độ nghe. Hỏi thành tiếng, câu hỏi tự gửi ngay khi chuyển thành chữ."
                 },
                 "dock": {
                     "title": "Dock coworker",
-                    "line": "Mỗi buddy cho biết coworker của nó đang làm việc, đang chờ, bị lỗi hay đang nghỉ, kèm số việc dành cho bạn."
+                    "line": "Mỗi buddy cho thấy coworker đang làm, đang chờ, bị lỗi hay đang nghỉ, kèm số việc dành cho bạn."
                 },
                 "notifications": {
                     "title": "Thông báo gốc",
-                    "line": "Thông báo đến ngay khi bạn đang ở app khác, kèm số đếm trên biểu tượng Dock của Mac."
+                    "line": "Đến ngay khi bạn đang ở app khác, kèm số đếm trên biểu tượng Dock của Mac."
                 }
             },
-            "templatesTitle": "Những coworker đáng giữ trong dock.",
+            "templatesTitle": "Coworker đáng giữ trong dock.",
             "faq": {
                 "1": {
                     "question": "Ứng dụng desktop chạy trên hệ điều hành nào?",
-                    "answer": "macOS 13 trở lên trên Apple Silicon hoặc Intel, Windows 10 trở lên trên x64 hoặc Arm (bản beta), và Linux x64 dưới dạng AppImage, .deb hoặc .rpm. Ứng dụng tự cập nhật."
+                    "answer": "macOS 13 trở lên trên Apple Silicon hoặc Intel, Windows 10 trở lên trên x64 hoặc Arm (beta), và Linux x64 dạng AppImage, .deb hoặc .rpm. Ứng dụng tự cập nhật."
                 },
                 "2": {
                     "question": "Quick ask làm gì?",
-                    "answer": "Nó mở một ô nhập cho Chief of Staff của bạn ngay trên app bạn đang dùng. Gõ rồi nhấn Enter, hoặc giữ Space để nói, và ứng dụng mở ra đúng câu trả lời."
+                    "answer": "Nó mở một ô nhập cho Chief of Staff ngay trên app bạn đang dùng. Gõ rồi nhấn Enter, hoặc giữ Space để nói, ứng dụng sẽ mở đúng câu trả lời."
                 },
                 "3": {
-                    "question": "Tôi có đổi được phím tắt Quick ask không?",
-                    "answer": "Có. Trong tài khoản của bạn, ở mục Ứng dụng desktop, nhấp vào phím tắt Quick ask và nhấn tổ hợp phím bạn muốn. Cần có ⌘, ⌥ hoặc ⌃ (Ctrl hoặc Alt trên Windows và Linux). Nhấn ⌫ để tắt Quick ask."
+                    "question": "Tôi đổi được phím tắt Quick ask không?",
+                    "answer": "Được. Trong tài khoản, mục Ứng dụng desktop, bấm vào phím tắt Quick ask và nhấn tổ hợp phím bạn muốn. Cần có ⌘, ⌥ hoặc ⌃ (Ctrl hay Alt trên Windows và Linux). Nhấn ⌫ để tắt Quick ask."
                 },
                 "4": {
                     "question": "Nó có khác ứng dụng web không?",
-                    "answer": "Đó là cùng một ứng dụng, cập nhật cùng lúc, cộng thêm những gì một tab trình duyệt không làm được: Quick ask, dock coworker, thông báo hệ thống, nhiều cửa sổ và liên kết máy tính này với workspace của bạn."
+                    "answer": "Cùng một ứng dụng, cập nhật cùng lúc, thêm những thứ tab trình duyệt không làm được: Quick ask, dock coworker, thông báo hệ thống, nhiều cửa sổ và liên kết máy tính này với workspace."
                 },
                 "5": {
-                    "question": "Nó có dùng được với Rerun tự lưu trữ không?",
-                    "answer": "Có. Nhấp Change Server… trong menu Rerun trên Mac, hoặc menu File trên Windows và Linux, rồi nhập địa chỉ máy chủ của bạn. Use Rerun Cloud sẽ đưa bạn quay lại."
+                    "question": "Nó chạy được với Rerun tự host không?",
+                    "answer": "Được. Bấm Change Server… trong menu Rerun trên Mac, hoặc menu File trên Windows và Linux, rồi nhập địa chỉ máy chủ của bạn. Use Rerun Cloud đưa bạn quay lại."
                 }
             },
             "docsLabel": "Đọc tài liệu ứng dụng desktop"
         },
         "mobile-app": {
             "crumb": "Ứng dụng di động",
-            "title": "Các coworker trong túi của bạn.",
-            "lede": "Rerun cho iPhone, iPad và Android. Trả lời coworker ngay từ thông báo, theo dõi đội của bạn qua widget và trò chuyện với Chief of Staff khi di chuyển.",
+            "title": "Coworker nằm trong túi bạn.",
+            "lede": "Rerun cho iPhone, iPad và Android. Trả lời coworker ngay từ thông báo, theo dõi đội qua widget và trò chuyện với Chief of Staff khi di chuyển.",
             "metaTitle": "Ứng dụng di động cho iPhone, iPad và Android",
-            "metaDescription": "Ứng dụng Rerun cho iPhone, iPad và Android: chat với coworker, duyệt từ thông báo và theo dõi họ qua widget và Live Activity.",
-            "caption": "Một yêu cầu duyệt được trả lời từ thông báo bằng Face ID, ứng dụng vẫn đóng.",
+            "metaDescription": "Ứng dụng Rerun cho iPhone, iPad và Android: chat với coworker, duyệt từ thông báo và theo dõi qua widget và Live Activity.",
+            "caption": "Duyệt ngay từ thông báo bằng Face ID, khi ứng dụng vẫn đóng.",
             "plate": {
                 "name": "Quản lý đơn hàng",
                 "job": "Báo các đơn giao trễ"
@@ -811,7 +811,7 @@
             "steps": {
                 "1": {
                     "title": "Đăng nhập bằng tài khoản của bạn",
-                    "body": "Tiếp tục với Apple, Google, số điện thoại hoặc email. Workspace, coworker và các cuộc trò chuyện của bạn đã có sẵn.",
+                    "body": "Tiếp tục với Apple, Google, số điện thoại hoặc email. Workspace, coworker và các cuộc trò chuyện đã ở đó sẵn.",
                     "ui": {
                         "1": "Tiếp tục với Apple",
                         "2": "Tiếp tục với Google"
@@ -819,7 +819,7 @@
                 },
                 "2": {
                     "title": "Bật thông báo",
-                    "body": "Trong Tùy chọn > Thông báo, chọn những gì bạn muốn nhận. Coworker cần bạn sẽ gửi một thông báo đẩy.",
+                    "body": "Trong Tùy chọn > Thông báo, chọn thứ bạn muốn nhận. Coworker cần bạn sẽ gửi thông báo đẩy.",
                     "ui": {
                         "1": "Tùy chọn",
                         "2": "Thông báo",
@@ -827,8 +827,8 @@
                     }
                 },
                 "3": {
-                    "title": "Trả lời từ thông báo đẩy",
-                    "body": "Chạm và giữ để chọn Duyệt, Từ chối, Trả lời hoặc Phản hồi. Trên iPhone, Face ID xác nhận và ứng dụng vẫn đóng.",
+                    "title": "Trả lời từ thông báo",
+                    "body": "Chạm giữ để chọn Duyệt, Từ chối, Trả lời hoặc Phản hồi. Trên iPhone, Face ID xác nhận và ứng dụng vẫn đóng.",
                     "ui": {
                         "1": "Duyệt",
                         "2": "Từ chối",
@@ -837,46 +837,46 @@
                     }
                 }
             },
-            "abilitiesTitle": "Được thiết kế cho màn hình nhỏ.",
+            "abilitiesTitle": "Sinh ra cho màn hình nhỏ.",
             "abilities": {
                 "widget": {
                     "title": "Widget Your crew",
-                    "line": "Trên màn hình chính hoặc màn hình khóa: ai đang cần bạn, hoặc đội của bạn đang làm việc. Android cũng có."
+                    "line": "Trên màn hình chính hoặc màn hình khóa: ai đang cần bạn, hoặc đội đang làm việc. Android cũng có."
                 },
                 "live-activity": {
-                    "title": "Hoạt động trực tiếp",
-                    "line": "Trên iPhone, màn hình khóa và Dynamic Island cho thấy ai đang làm việc và đã bao lâu."
+                    "title": "Live Activity",
+                    "line": "Trên iPhone, màn hình khóa và Dynamic Island cho thấy ai đang làm và đã bao lâu."
                 },
                 "reply": {
                     "title": "Phản hồi từ thông báo",
-                    "line": "Duyệt một khoản chi, trả lời một câu hỏi hoặc phản hồi một việc đã xong ngay từ thông báo đẩy."
+                    "line": "Duyệt một khoản chi, trả lời một câu hỏi hay phản hồi việc đã xong ngay từ thông báo đẩy."
                 },
                 "chat": {
                     "title": "Tin nhắn, ảnh, giọng nói",
-                    "line": "Gửi tin nhắn, ảnh, tệp hoặc tin nhắn thoại, và dùng @, / và # như trên web."
+                    "line": "Gửi tin nhắn, ảnh, tệp hoặc tin thoại, và dùng @, / và # như trên web."
                 }
             },
-            "templatesTitle": "Những coworker bạn kiểm tra từ điện thoại.",
+            "templatesTitle": "Coworker bạn kiểm tra từ điện thoại.",
             "faq": {
                 "1": {
                     "question": "Có ứng dụng Android không?",
-                    "answer": "Có. Rerun có trên App Store cho iPhone và iPad (trên TestFlight tại EU), và trên Google Play cho Android. Cả hai mở cùng một workspace với ứng dụng web, và tin nhắn gửi từ bên này sẽ hiện ở bên kia."
+                    "answer": "Có. Rerun có trên App Store cho iPhone và iPad (TestFlight tại EU) và trên Google Play cho Android. Cả hai mở cùng workspace với ứng dụng web, tin gửi từ bên này hiện ngay ở bên kia."
                 },
                 "2": {
-                    "question": "Tôi có duyệt được mà không cần mở ứng dụng không?",
-                    "answer": "Trên iPhone thì được: chạm và giữ thông báo, nhấn Duyệt, Từ chối, Trả lời hoặc Phản hồi, rồi Face ID xác nhận. Trên Android, các nút sẽ mở khóa điện thoại và mở Rerun. Một ứng dụng cần kết nối hoặc một khóa luôn mở ứng dụng."
+                    "question": "Tôi duyệt được mà không cần mở ứng dụng không?",
+                    "answer": "Trên iPhone thì được: chạm giữ thông báo, nhấn Duyệt, Từ chối, Trả lời hoặc Phản hồi, rồi Face ID xác nhận. Trên Android, các nút sẽ mở khóa điện thoại và mở Rerun. Ứng dụng cần kết nối hoặc khóa thì luôn mở ứng dụng."
                 },
                 "3": {
                     "question": "Widget hiển thị gì?",
-                    "answer": "Trên màn hình chính: ai đang cần bạn (cỡ nhỏ) hoặc đội của bạn đang làm việc (cỡ vừa). Trên màn hình khóa: một dòng phía trên đồng hồ, ba dòng bên dưới, hoặc gương mặt người đang chờ. Chạm một cái là mở cuộc trò chuyện."
+                    "answer": "Màn hình chính: ai đang cần bạn (cỡ nhỏ) hoặc đội đang làm việc (cỡ vừa). Màn hình khóa: một dòng trên đồng hồ, ba dòng bên dưới, hoặc gương mặt người đang chờ. Chạm một cái là mở cuộc trò chuyện."
                 },
                 "4": {
-                    "question": "Tôi không làm được gì trên điện thoại?",
-                    "answer": "Các cài đặt cần màn hình lớn hơn, như thanh toán, nằm ở ứng dụng web. Phần còn lại đều có: cuộc trò chuyện, yêu cầu duyệt, tệp, ứng dụng, tác vụ định kỳ, bộ chọn model và cài đặt thông báo."
+                    "question": "Điện thoại không làm được gì?",
+                    "answer": "Các cài đặt cần màn hình lớn, như thanh toán, nằm ở ứng dụng web. Còn lại đều có: trò chuyện, duyệt, tệp, ứng dụng, tác vụ định kỳ, chọn model và cài đặt thông báo."
                 },
                 "5": {
-                    "question": "Tôi có bắt đầu dùng thử từ điện thoại được không?",
-                    "answer": "Có. Bản dùng thử bắt đầu từ ứng dụng di động không cần thẻ: chạy trong {trialDays} ngày và dừng khi hết hạn trừ khi bạn thêm thẻ."
+                    "question": "Tôi bắt đầu dùng thử từ điện thoại được không?",
+                    "answer": "Được. Bản dùng thử bắt đầu từ ứng dụng di động không cần thẻ: chạy {trialDays} ngày rồi dừng, trừ khi bạn thêm thẻ."
                 }
             },
             "docsLabel": "Đọc tài liệu ứng dụng di động"
@@ -884,28 +884,28 @@
         "runs-24-7": {
             "crumb": "Chạy 24/7",
             "title": "Chạy 24/7, trên máy riêng.",
-            "lede": "Workspace của bạn có một máy riêng trên đám mây. Các coworker chạy theo lịch và theo sự kiện, dù laptop của bạn mở hay không.",
+            "lede": "Workspace của bạn có một máy riêng trên đám mây. Coworker chạy theo lịch và theo sự kiện, laptop mở hay đóng đều vậy.",
             "metaTitle": "Agent AI chạy 24/7 trên máy riêng",
-            "metaDescription": "Mỗi workspace Rerun chạy trên máy riêng trên đám mây. Coworker khởi động theo lịch, webhook và phản hồi LinkedIn hay WhatsApp, kể cả khi laptop đóng.",
+            "metaDescription": "Mỗi workspace Rerun chạy trên máy riêng trên đám mây. Coworker khởi động theo lịch, webhook và phản hồi LinkedIn, WhatsApp, kể cả khi laptop đóng.",
             "caption": "Cùng một workspace lúc 7 giờ sáng và 3 giờ sáng: lượt chạy vẫn diễn ra.",
             "plate": {
                 "name": "Giám sát uptime",
-                "job": "Kiểm tra các website của bạn mỗi giờ"
+                "job": "Kiểm tra website mỗi giờ"
             },
             "steps": {
                 "1": {
                     "title": "Mô tả lịch chạy",
-                    "body": "Trong Tác vụ định kỳ của nó, nhấp Mới và gõ mỗi ngày trong tuần lúc 8 giờ sáng hoặc ngày mai lúc 3 giờ chiều. Nó trở thành một lịch chạy theo múi giờ của bạn.",
+                    "body": "Trong Tác vụ định kỳ của nó, bấm Mới và gõ mỗi ngày trong tuần lúc 8 giờ sáng hoặc ngày mai lúc 3 giờ chiều. Thế là thành lịch theo múi giờ bạn.",
                     "ui": {
                         "1": "Tác vụ định kỳ",
                         "2": "Mới",
-                        "3": "mỗi ngày trong tuần lúc 8 giờ sáng",
+                        "3": "mỗi ngày trong tuần lúc 8 giờ",
                         "4": "Tạo tác vụ"
                     }
                 },
                 "2": {
                     "title": "Hoặc cho nó một webhook",
-                    "body": "Tạo một trigger, sao chép URL webhook và dán vào Stripe hoặc bất kỳ dịch vụ nào. Mỗi lệnh gọi khởi động một lượt chạy kèm payload.",
+                    "body": "Tạo trigger, sao chép URL webhook và dán vào Stripe hay dịch vụ nào đó. Mỗi lệnh gọi khởi động một lượt chạy kèm payload.",
                     "ui": {
                         "1": "Trigger",
                         "2": "Tạo trigger",
@@ -913,54 +913,54 @@
                     }
                 },
                 "3": {
-                    "title": "Đọc lượt chạy vào buổi sáng",
-                    "body": "Mỗi lượt chạy tự động mở một cuộc trò chuyện riêng. Nếu cần bạn lúc 3 giờ sáng, nó tạm dừng và chờ câu trả lời của bạn.",
+                    "title": "Sáng ra đọc kết quả",
+                    "body": "Mỗi lượt chạy tự động mở một cuộc trò chuyện riêng. Nếu cần bạn lúc 3 giờ sáng, nó tạm dừng và chờ bạn trả lời.",
                     "ui": {
                         "1": "Tự động hóa",
                         "2": "Cần bạn"
                     }
                 }
             },
-            "abilitiesTitle": "Luôn bật, không cần laptop của bạn.",
+            "abilitiesTitle": "Luôn bật, không cần laptop.",
             "abilities": {
                 "machine": {
                     "title": "Một máy riêng",
-                    "line": "Được cô lập khỏi mọi tài khoản khác, máy giữ tệp, cơ sở dữ liệu, phiên làm việc và màn hình của các coworker của bạn."
+                    "line": "Tách biệt khỏi mọi tài khoản khác, máy giữ tệp, cơ sở dữ liệu, phiên làm việc và màn hình của coworker."
                 },
                 "europe": {
                     "title": "Châu Âu hoặc Bắc Mỹ",
-                    "line": "Máy của workspace nằm trong trung tâm dữ liệu ở châu Âu hoặc Bắc Mỹ, và đó là nơi các coworker của bạn làm việc trên dữ liệu của bạn."
+                    "line": "Máy của workspace nằm trong trung tâm dữ liệu ở châu Âu hoặc Bắc Mỹ, nơi coworker làm việc trên dữ liệu của bạn."
                 },
                 "schedules": {
-                    "title": "Lịch chạy bằng lời thường",
-                    "line": "Lặp lại hoặc chạy một lần, theo múi giờ bạn chọn, mỗi lịch có model riêng khi một việc ban đêm nên tốn ít hơn."
+                    "title": "Lịch bằng lời thường",
+                    "line": "Lặp lại hoặc một lần, theo múi giờ bạn chọn, mỗi lịch một model riêng khi việc ban đêm nên rẻ hơn."
                 },
                 "webhooks": {
                     "title": "Webhook và đánh thức",
-                    "line": "Một URL công khai mà dịch vụ khác gọi tới, hoặc một phản hồi trên LinkedIn hay WhatsApp đánh thức coworker."
+                    "line": "Một URL công khai cho dịch vụ khác gọi, hoặc một phản hồi LinkedIn, WhatsApp đánh thức coworker."
                 }
             },
-            "templatesTitle": "Các coworker làm việc khi bạn ngủ.",
+            "templatesTitle": "Coworker làm việc khi bạn ngủ.",
             "faq": {
                 "1": {
-                    "question": "Máy tính của tôi có cần luôn bật không?",
-                    "answer": "Không. Các coworker của bạn chạy trên máy của workspace trên đám mây, không phải trên laptop. Hãy gập máy, bay đi đâu đó, và lượt chạy sáng thứ Hai vẫn diễn ra."
+                    "question": "Máy tính của tôi có phải luôn bật không?",
+                    "answer": "Không. Coworker chạy trên máy của workspace trên đám mây, không phải laptop. Gập máy, bay đi đâu đó, lượt chạy sáng thứ Hai vẫn diễn ra."
                 },
                 "2": {
                     "question": "Máy chủ nằm ở đâu?",
-                    "answer": "Trong trung tâm dữ liệu ở châu Âu hoặc Bắc Mỹ. Mỗi workspace có một máy riêng ở đó, được cô lập khỏi mọi tài khoản khác, và đó là nơi các coworker của bạn làm việc và giữ những gì cần thiết giữa các lượt chạy."
+                    "answer": "Trong trung tâm dữ liệu ở châu Âu hoặc Bắc Mỹ. Mỗi workspace có một máy riêng ở đó, tách biệt khỏi mọi tài khoản khác. Coworker làm việc và giữ mọi thứ cần dùng giữa các lượt chạy ngay trên máy này."
                 },
                 "3": {
-                    "question": "Một lượt chạy theo lịch có nhớ lượt trước không?",
-                    "answer": "Mỗi lượt chạy mở một cuộc trò chuyện mới. Thứ được giữ lại là bộ nhớ và cơ sở dữ liệu của coworker, nên một tác vụ cần biết mình đã dừng ở đâu sẽ ghi lại ở đó."
+                    "question": "Lượt chạy theo lịch có nhớ lượt trước không?",
+                    "answer": "Mỗi lượt chạy mở một cuộc trò chuyện mới. Cái được giữ lại là bộ nhớ và cơ sở dữ liệu của coworker, nên tác vụ cần biết mình dừng ở đâu sẽ ghi lại ở đó."
                 },
                 "4": {
-                    "question": "Tôi có thể thử một tác vụ định kỳ trước khi chạy thật không?",
-                    "answer": "Có. Chạy thử sẽ kích hoạt tác vụ ngay lập tức, kể cả khi nó đang tắt, và không đụng đến lịch của nó."
+                    "question": "Tôi thử tác vụ định kỳ trước khi chạy thật được không?",
+                    "answer": "Được. Chạy thử kích hoạt tác vụ ngay, kể cả khi đang tắt, và không đụng đến lịch của nó."
                 },
                 "5": {
                     "question": "Nếu URL webhook bị lộ thì sao?",
-                    "answer": "URL chính là thông tin xác thực, nên hãy bấm Đổi bí mật: URL cũ ngừng hoạt động ngay, và bạn dán URL mới vào nơi trigger được gọi."
+                    "answer": "URL chính là thông tin xác thực, nên hãy bấm Đổi bí mật: URL cũ ngừng ngay, bạn dán URL mới vào nơi gọi trigger."
                 }
             },
             "docsLabel": "Đọc tài liệu Tự động hóa"
@@ -968,10 +968,10 @@
         "human-in-the-loop": {
             "crumb": "Con người trong vòng lặp",
             "title": "Tự chủ, cho đến khi cần một cái gật đầu.",
-            "lede": "Coworker của bạn tự làm việc và dừng lại trước mọi việc quan trọng: gửi đi, chi tiền, chạy lệnh. Nó hỏi trong một thẻ, chờ, và bất kỳ ai trong nhóm cũng có thể trả lời.",
+            "lede": "Coworker tự làm việc và dừng trước mọi việc hệ trọng: gửi đi, chi tiền, chạy lệnh. Nó hỏi trong một thẻ, rồi chờ, và ai trong đội cũng trả lời được.",
             "metaTitle": "Con người trong vòng lặp: AI agent hỏi trước",
-            "metaDescription": "Coworker Rerun dừng lại trước các hành động quan trọng, hỏi trong một thẻ và chờ. Trả lời từ hộp thư, dock máy tính hoặc thông báo đẩy trên điện thoại.",
-            "caption": "Cần phê duyệt: ba lời nhắc để gửi, mỗi lời có Phê duyệt hoặc Để sau.",
+            "metaDescription": "Coworker Rerun dừng trước hành động hệ trọng, hỏi trong một thẻ và chờ. Trả lời từ hộp thư, dock máy tính hoặc thông báo đẩy trên điện thoại.",
+            "caption": "Cần phê duyệt: ba lời nhắc chờ gửi, mỗi lời có Phê duyệt hoặc Để sau.",
             "plate": {
                 "name": "Nhắc hóa đơn",
                 "job": "Gửi lời nhắc thanh toán"
@@ -979,23 +979,23 @@
             "steps": {
                 "1": {
                     "title": "Nó dừng lại và hỏi",
-                    "body": "Trước một bước quan trọng, nó hiển thị một thẻ: một câu hỏi, một phê duyệt, một khoản chi hoặc một lần đăng nhập. Cuộc trò chuyện hiện Cần bạn.",
+                    "body": "Trước bước hệ trọng, nó hiện một thẻ: câu hỏi, phê duyệt, khoản chi hoặc đăng nhập. Cuộc trò chuyện hiện Cần bạn.",
                     "ui": {
                         "1": "Cần phê duyệt",
                         "2": "Cần bạn"
                     }
                 },
                 "2": {
-                    "title": "Bạn trả lời từ bất cứ đâu",
-                    "body": "Từ chat, hộp thư, dock máy tính hoặc thông báo đẩy trên điện thoại. Ai dùng được Box của nó đều có thể trả lời.",
+                    "title": "Trả lời từ bất cứ đâu",
+                    "body": "Từ chat, hộp thư, dock máy tính hoặc thông báo đẩy trên điện thoại. Ai dùng được Box của nó đều trả lời được.",
                     "ui": {
                         "1": "Cần bạn",
                         "2": "Mở cuộc trò chuyện"
                     }
                 },
                 "3": {
-                    "title": "Nó tiếp tục từ chỗ đã dừng",
-                    "body": "Phê duyệt và lượt chạy tiếp tục từ câu trả lời của bạn. Giải thích để từ chối kèm lý do mà coworker sẽ đọc.",
+                    "title": "Dừng ở đâu, làm tiếp ở đó",
+                    "body": "Phê duyệt và lượt chạy đi tiếp từ câu trả lời của bạn. Giải thích để từ chối kèm lý do coworker sẽ đọc.",
                     "ui": {
                         "1": "Phê duyệt",
                         "2": "Giải thích",
@@ -1003,15 +1003,15 @@
                     }
                 }
             },
-            "abilitiesTitle": "Các cách nó trả quyết định lại cho bạn.",
+            "abilitiesTitle": "Cách nó trao quyết định lại cho bạn.",
             "abilities": {
                 "approvals": {
                     "title": "Phê duyệt từng mục",
-                    "line": "Mỗi hành động kèm chi tiết phía sau: đối tượng, lệnh hoặc diff. Phê duyệt hoặc Để sau cho từng cái."
+                    "line": "Mỗi hành động kèm chi tiết phía sau: đối tượng, lệnh hoặc diff. Phê duyệt hoặc Để sau cho từng việc."
                 },
                 "questions": {
-                    "title": "Câu hỏi kèm câu trả lời",
-                    "line": "Câu trả lời gợi ý dưới dạng nút, Khác để tự gõ, trả lời bằng giọng nói hoặc đính kèm tệp."
+                    "title": "Câu hỏi kèm đáp án",
+                    "line": "Đáp án gợi ý dạng nút, Khác để tự gõ, trả lời bằng giọng nói hoặc đính kèm tệp."
                 },
                 "inbox": {
                     "title": "Một hộp thư",
@@ -1019,41 +1019,41 @@
                 },
                 "spend": {
                     "title": "Chi tiêu chờ bạn",
-                    "line": "Dữ liệu trả phí chờ bạn đồng ý với chi phí ước tính, và Cho phép chi tiêu trong Thanh toán sẽ chặn mọi khoản chi credit."
+                    "line": "Dữ liệu trả phí chờ bạn đồng ý với chi phí ước tính, và Cho phép chi tiêu trong Thanh toán chặn mọi khoản chi credit."
                 }
             },
-            "templatesTitle": "Các coworker bạn muốn giữ trong tầm kiểm soát.",
+            "templatesTitle": "Coworker bạn muốn giữ trong tầm tay.",
             "faq": {
                 "1": {
                     "question": "Coworker dừng lại vì những gì?",
-                    "answer": "Chi credit phải chờ phê duyệt trừ khi bạn cho phép. Với phần còn lại, soul của nó nói điều gì được coi là quan trọng, như gửi cho khách hàng, xóa bản ghi hoặc xuất bản, nên bạn quyết định nó được tự do đến đâu."
+                    "answer": "Chi credit phải chờ phê duyệt, trừ khi bạn cho phép. Với phần còn lại, soul của nó nói điều gì là hệ trọng, như gửi cho khách, xóa bản ghi hay xuất bản, nên bạn quyết định nó được tự do đến đâu."
                 },
                 "2": {
-                    "question": "Ai có thể trả lời một yêu cầu?",
-                    "answer": "Bất kỳ ai dùng được Box của coworker. Ghế không tốn phí, nên người cần quyết định chính là người quyết định."
+                    "question": "Ai trả lời được một yêu cầu?",
+                    "answer": "Bất kỳ ai dùng được Box của coworker. Thêm chỗ không tốn phí, nên người cần quyết định chính là người quyết định."
                 },
                 "3": {
-                    "question": "Điều gì xảy ra nếu không ai trả lời?",
-                    "answer": "Lượt chạy chờ, và cuộc trò chuyện giữ huy hiệu Cần bạn. Một lượt chạy bắt đầu lúc 3 giờ sáng cũng tạm dừng như vậy và tiếp tục từ câu trả lời của bạn bất cứ khi nào bạn đưa ra. Không có gì bị bỏ qua chỉ vì không ai theo dõi."
+                    "question": "Nếu không ai trả lời thì sao?",
+                    "answer": "Lượt chạy chờ, và cuộc trò chuyện giữ huy hiệu Cần bạn. Lượt chạy lúc 3 giờ sáng cũng tạm dừng như vậy và đi tiếp từ câu trả lời của bạn lúc nào bạn trả lời. Không gì bị bỏ qua chỉ vì không ai trông."
                 },
                 "4": {
-                    "question": "Chief of Staff có thể trả lời thay tôi không?",
-                    "answer": "Có, khi bạn đã nói với nó cần trả lời gì. Nó trả lời câu hỏi, phê duyệt và đề xuất skill nhân danh bạn, như hộp thư vẫn làm, và hỏi bạn trước khi phê duyệt một khoản chi."
+                    "question": "Chief of Staff trả lời thay tôi được không?",
+                    "answer": "Được, khi bạn đã nói nó cần trả lời gì. Nó trả lời câu hỏi, phê duyệt và đề xuất skill nhân danh bạn, như hộp thư vẫn làm, và hỏi bạn trước khi duyệt một khoản chi."
                 },
                 "5": {
-                    "question": "Tôi có thể tắt một loại tạm dừng không?",
-                    "answer": "Có. Mỗi lần tạm dừng đến từ một khả năng, như Đặt câu hỏi cho bạn hoặc Yêu cầu phê duyệt. Hãy tắt nó trong Khả năng của coworker và nó sẽ không thể tạm dừng theo cách đó nữa."
+                    "question": "Tôi tắt được một kiểu tạm dừng không?",
+                    "answer": "Được. Mỗi lần tạm dừng đến từ một khả năng, như Đặt câu hỏi cho bạn hoặc Yêu cầu phê duyệt. Tắt nó trong Khả năng của coworker là nó không thể dừng kiểu đó nữa."
                 }
             },
             "docsLabel": "Đọc tài liệu Con người trong vòng lặp"
         },
         "bring-your-own-ai": {
             "crumb": "Mang AI của riêng bạn",
-            "title": "Chạy các coworker của bạn trên AI bạn đang trả tiền.",
-            "lede": "Kết nối gói Claude hoặc ChatGPT, khóa API hoặc model của riêng bạn. Hoặc chạy trên model Rerun, trả bằng credit của gói. Chuyển đổi mà không phải viết lại coworker.",
+            "title": "Chạy coworker trên AI bạn đang trả tiền.",
+            "lede": "Cắm gói Claude hoặc ChatGPT, khóa API hay model của riêng bạn. Hoặc chạy model Rerun, trả bằng credit của gói. Đổi qua lại mà không phải viết lại coworker.",
             "metaTitle": "Mang AI của bạn: Claude, ChatGPT hoặc khóa API",
-            "metaDescription": "Chạy coworker Rerun trên gói Claude hoặc ChatGPT, khóa Anthropic, OpenAI, Google hay OpenRouter, hoặc model riêng, kèm dự phòng khi gói hết hạn mức.",
-            "caption": "Đã chạm giới hạn Claude: coworker tiếp tục với model dự phòng, cùng một cuộc trò chuyện.",
+            "metaDescription": "Chạy coworker Rerun trên gói Claude hoặc ChatGPT, khóa Anthropic, OpenAI, Google hay OpenRouter, hoặc model riêng, có dự phòng khi gói hết hạn mức.",
+            "caption": "Chạm giới hạn Claude: coworker đi tiếp với model dự phòng, cùng một cuộc trò chuyện.",
             "plate": {
                 "name": "Developer",
                 "job": "Biến ticket thành pull request"
@@ -1061,7 +1061,7 @@
             "steps": {
                 "1": {
                     "title": "Mở nhà cung cấp AI",
-                    "body": "Từ nút workspace, bấm Nhà cung cấp AI. Thêm gói đăng ký để đăng nhập Claude hoặc ChatGPT một lần; Thêm khóa API để nhập một khóa.",
+                    "body": "Từ nút workspace, bấm Nhà cung cấp AI. Thêm gói đăng ký để đăng nhập Claude hoặc ChatGPT một lần; Thêm khóa API để nhập khóa.",
                     "ui": {
                         "1": "Acme",
                         "2": "Nhà cung cấp AI",
@@ -1079,8 +1079,8 @@
                     }
                 },
                 "3": {
-                    "title": "Thêm một model dự phòng",
-                    "body": "Trong Dự phòng, thêm các model để chuyển sang khi một gói chạm giới hạn hoặc một model gặp lỗi. Coworker tiếp tục trong cùng cuộc chat.",
+                    "title": "Thêm model dự phòng",
+                    "body": "Trong Dự phòng, thêm các model để chuyển sang khi gói chạm giới hạn hoặc model lỗi. Coworker đi tiếp trong cùng cuộc chat.",
                     "ui": {
                         "1": "Nhà cung cấp AI",
                         "2": "Dự phòng",
@@ -1096,38 +1096,38 @@
                 },
                 "keys": {
                     "title": "Khóa API của bạn",
-                    "line": "Anthropic, OpenAI, Google hoặc OpenRouter, hoặc một endpoint tùy chỉnh dùng định dạng chat của OpenAI."
+                    "line": "Anthropic, OpenAI, Google hoặc OpenRouter, hay endpoint tùy chỉnh dùng định dạng chat của OpenAI."
                 },
                 "backups": {
                     "title": "Model dự phòng",
-                    "line": "Tối đa {maxBackups} model dự phòng, thử lần lượt khi một gói chạm giới hạn hoặc một model gặp lỗi."
+                    "line": "Tối đa {maxBackups} model dự phòng, thử lần lượt khi gói chạm giới hạn hoặc model lỗi."
                 },
                 "reasoning": {
-                    "title": "Mức độ suy luận",
-                    "line": "Mặc định, Thấp, Trung bình hoặc Cao cho từng model, được lưu cùng model làm mặc định của một coworker."
+                    "title": "Mức suy luận",
+                    "line": "Mặc định, Thấp, Trung bình hoặc Cao cho từng model, lưu kèm làm mặc định của coworker."
                 }
             },
-            "templatesTitle": "Các coworker lo phần suy luận nặng.",
+            "templatesTitle": "Coworker lo phần suy luận nặng.",
             "faq": {
                 "1": {
-                    "question": "Tôi có thể dùng gói Claude hoặc ChatGPT của mình không?",
-                    "answer": "Có. Trong mục Nhà cung cấp AI, hãy nhấp Thêm gói đăng ký và đăng nhập vào Claude Pro hoặc Max, hoặc ChatGPT Plus hoặc Pro. Các coworker dùng gói này không tốn credit của Rerun. Để kết nối cần một gói đang hoạt động hoặc đang dùng thử."
+                    "question": "Tôi dùng được gói Claude hoặc ChatGPT của mình không?",
+                    "answer": "Được. Trong Nhà cung cấp AI, bấm Thêm gói đăng ký và đăng nhập Claude Pro hoặc Max, hay ChatGPT Plus hoặc Pro. Coworker chạy trên đó không tốn credit Rerun. Để kết nối cần có gói đang hoạt động hoặc đang dùng thử."
                 },
                 "2": {
-                    "question": "Tôi có thể chạy model mã nguồn mở hoặc tự lưu trữ không?",
-                    "answer": "Có, thông qua Custom endpoint: bất kỳ máy chủ nào dùng định dạng chat của OpenAI, tại một địa chỉ mà máy của workspace có thể truy cập. OpenRouter cũng có các model mở dùng key của riêng bạn."
+                    "question": "Tôi chạy được model mã nguồn mở hoặc tự host không?",
+                    "answer": "Được, qua Custom endpoint: mọi máy chủ dùng định dạng chat của OpenAI, ở địa chỉ máy của workspace truy cập được. OpenRouter cũng có model mở, dùng khóa của riêng bạn."
                 },
                 "3": {
-                    "question": "Chuyện gì xảy ra khi gói của tôi chạm giới hạn?",
-                    "answer": "Coworker tiếp tục với model dự phòng đầu tiên trong danh sách của bạn, trong cùng cuộc trò chuyện, và một dòng cho biết model nào đã tiếp quản. Khi gói được đặt lại, nó quay về model cũ. Credit của Rerun làm phương án cuối cùng vẫn tắt trừ khi bạn bật."
+                    "question": "Gói của tôi chạm giới hạn thì sao?",
+                    "answer": "Coworker đi tiếp với model dự phòng đầu tiên trong danh sách, ngay trong cuộc trò chuyện đó, và một dòng cho biết model nào tiếp quản. Gói được đặt lại là nó quay về. Credit Rerun làm phương án cuối vẫn tắt, trừ khi bạn bật."
                 },
                 "4": {
-                    "question": "Mức độ suy luận là gì?",
-                    "answer": "Thời gian một model suy nghĩ trước khi trả lời: Mặc định, Thấp, Trung bình hoặc Cao, từ biểu tượng cài đặt trên dòng của nó trong bộ chọn. Tùy chọn này có cho các model Claude, OpenAI và Google; model Rerun chạy ở mức do nhà cung cấp của nó chọn."
+                    "question": "Mức suy luận là gì?",
+                    "answer": "Thời gian model suy nghĩ trước khi trả lời: Mặc định, Thấp, Trung bình hoặc Cao, từ biểu tượng cài đặt trên dòng của nó trong bộ chọn. Có cho model Claude, OpenAI và Google; model Rerun chạy ở mức do nhà cung cấp của nó chọn."
                 },
                 "5": {
-                    "question": "Credit của Rerun dùng để trả cho những gì?",
-                    "answer": "Model Rerun và dữ liệu trả phí. Pro gồm {monthlyCredits} credit mỗi tháng. Một coworker dùng key hoặc gói đăng ký của riêng bạn không tốn gì ở phía Rerun."
+                    "question": "Credit Rerun trả cho những gì?",
+                    "answer": "Model Rerun và dữ liệu trả phí. Pro có sẵn {monthlyCredits} credit mỗi tháng. Coworker dùng khóa hoặc gói đăng ký của bạn không tốn gì phía Rerun."
                 }
             },
             "docsLabel": "Đọc tài liệu về model"
@@ -1135,10 +1135,10 @@
         "security": {
             "crumb": "Bảo mật",
             "title": "Dữ liệu của bạn, được sao lưu và tách biệt.",
-            "lede": "Mỗi workspace chạy trên một máy riêng, được sao lưu và mã hóa mỗi đêm. Key không bao giờ đến được model, chi tiêu có công tắc, và mã nguồn là mã nguồn mở.",
+            "lede": "Mỗi workspace chạy trên máy riêng, sao lưu và mã hóa mỗi đêm. Khóa không bao giờ đến model, chi tiêu có công tắc, và mã nguồn mở.",
             "metaTitle": "Bảo mật: sao lưu, bí mật và mã nguồn mở",
-            "metaDescription": "Rerun sao lưu mỗi workspace trả phí hằng đêm, được mã hóa, tách khỏi máy riêng của nó. Bí mật không đến được model, và mã nguồn là AGPL-3.0.",
-            "caption": "Một biểu mẫu được che: key đi đến máy, coworker chỉ biết tên của nó.",
+            "metaDescription": "Rerun sao lưu mỗi workspace trả phí hằng đêm, có mã hóa, tách khỏi máy riêng của nó. Bí mật không đến model, và mã nguồn là AGPL-3.0.",
+            "caption": "Biểu mẫu được che: khóa đi thẳng đến máy, coworker chỉ biết tên của nó.",
             "plate": {
                 "name": "Nhân viên bảng lương",
                 "job": "Kiểm tra bảng lương trước hạn chốt"
@@ -1146,11 +1146,11 @@
             "steps": {
                 "1": {
                     "title": "Một máy riêng của bạn",
-                    "body": "Workspace của bạn chạy trên một máy riêng, tách biệt với mọi tài khoản khác. Không có gì đi xuyên giữa các workspace."
+                    "body": "Workspace chạy trên máy riêng, tách biệt khỏi mọi tài khoản khác. Không gì đi xuyên giữa các workspace."
                 },
                 "2": {
-                    "title": "Key trong biểu mẫu được che",
-                    "body": "Khi một coworker cần key, nó mở một biểu mẫu được che. Giá trị đi đến máy và không bao giờ vào chat.",
+                    "title": "Khóa trong biểu mẫu được che",
+                    "body": "Khi coworker cần khóa, nó mở một biểu mẫu được che. Giá trị đi thẳng đến máy và không bao giờ vào chat.",
                     "ui": {
                         "1": "Cần thông tin xác thực",
                         "2": "Dán giá trị",
@@ -1159,68 +1159,68 @@
                 },
                 "3": {
                     "title": "Sao lưu mỗi đêm",
-                    "body": "Mỗi đêm, máy của một workspace trả phí được sao lưu, mã hóa và lưu tách khỏi nó. Chúng tôi khôi phục khi bạn yêu cầu."
+                    "body": "Mỗi đêm, máy của workspace trả phí được sao lưu, mã hóa và cất xa nó. Bạn cần là chúng tôi khôi phục."
                 }
             },
-            "abilitiesTitle": "Những gì giữ workspace của bạn an toàn.",
+            "abilitiesTitle": "Những gì giữ workspace an toàn.",
             "abilities": {
                 "backups": {
-                    "title": "Sao lưu mã hóa hằng đêm",
-                    "line": "Coworker, bộ nhớ, skill, tệp, cơ sở dữ liệu và Vault, được sao lưu trong đêm theo múi giờ của bạn."
+                    "title": "Sao lưu mã hóa mỗi đêm",
+                    "line": "Coworker, bộ nhớ, skill, tệp, cơ sở dữ liệu và Vault, sao lưu trong đêm theo múi giờ của bạn."
                 },
                 "secrets": {
-                    "title": "Bí mật mà model không bao giờ thấy",
-                    "line": "Coworker nhận một tên biến và dùng $'{NAME}': giá trị được giải mã trên máy tại thời điểm chạy."
+                    "title": "Bí mật model không bao giờ thấy",
+                    "line": "Coworker nhận tên biến và dùng $'{NAME}': giá trị chỉ được giải trên máy lúc chạy."
                 },
                 "spending": {
                     "title": "Cho phép chi tiêu",
-                    "line": "Một công tắc trong Thanh toán dừng mọi khoản chi credit của Rerun. Các coworker dùng AI của riêng bạn vẫn làm việc."
+                    "line": "Một công tắc trong Thanh toán dừng mọi khoản chi credit Rerun. Coworker dùng AI của bạn vẫn làm việc."
                 },
                 "open-source": {
                     "title": "Mã nguồn mở, AGPL-3.0",
-                    "line": "Đọc mã mà Rerun Cloud đang chạy, hoặc tự lưu trữ trên máy chủ của bạn bằng Docker."
+                    "line": "Đọc mã Rerun Cloud đang chạy, hoặc tự host trên máy chủ của bạn bằng Docker."
                 }
             },
-            "templatesTitle": "Các coworker xử lý công việc nhạy cảm.",
+            "templatesTitle": "Coworker xử lý việc nhạy cảm.",
             "faq": {
                 "1": {
-                    "question": "Dữ liệu của tôi được lưu ở đâu?",
-                    "answer": "Trên máy riêng của workspace, tách biệt với mọi tài khoản khác. Thông tin xác thực ở lại trên máy đó: cơ sở dữ liệu của Rerun chỉ giữ tên của mỗi biến, không bao giờ giữ giá trị."
+                    "question": "Dữ liệu của tôi lưu ở đâu?",
+                    "answer": "Trên máy riêng của workspace, tách biệt khỏi mọi tài khoản khác. Thông tin xác thực ở lại máy đó: cơ sở dữ liệu của Rerun chỉ giữ tên từng biến, không bao giờ giữ giá trị."
                 },
                 "2": {
-                    "question": "Việc sao lưu được xử lý như thế nào?",
-                    "answer": "Mỗi đêm theo múi giờ của bạn, Rerun sao lưu máy của mọi workspace trả phí, được mã hóa và lưu tách khỏi nó. Một coworker đang chạy dở không bao giờ bị ngắt. Nếu có sự cố, hãy viết cho help@rerun.build và chúng tôi sẽ khôi phục."
+                    "question": "Sao lưu hoạt động thế nào?",
+                    "answer": "Mỗi đêm theo múi giờ của bạn, Rerun sao lưu máy của mọi workspace trả phí, có mã hóa và cất xa nó. Coworker đang chạy dở không bao giờ bị ngắt. Nếu có sự cố, viết cho help@rerun.build và chúng tôi sẽ khôi phục."
                 },
                 "3": {
-                    "question": "Key tôi đưa cho coworker có được gửi đến model không?",
-                    "answer": "Không. Nó đi qua một biểu mẫu được che thẳng đến máy, và coworker chỉ biết biến nào đã được điền. Đừng bao giờ dán bí mật vào chính cuộc trò chuyện: cuộc trò chuyện được lưu và gửi đến model."
+                    "question": "Khóa tôi đưa cho coworker có gửi đến model không?",
+                    "answer": "Không. Nó đi qua biểu mẫu được che thẳng đến máy, coworker chỉ biết biến nào đã được điền. Đừng dán bí mật vào chính cuộc trò chuyện: nội dung chat được lưu và gửi đến model."
                 },
                 "4": {
-                    "question": "Một coworker có thể tự chi tiền không?",
-                    "answer": "Dữ liệu trả phí chờ bạn đồng ý dựa trên chi phí ước tính, trừ khi bạn cho phép một coworker chi tiêu mà không cần hỏi. Công tắc Cho phép chi tiêu trong Thanh toán dừng mọi khoản chi credit cùng lúc, cho model Rerun và cho dữ liệu trả phí."
+                    "question": "Coworker có tự chi tiền được không?",
+                    "answer": "Dữ liệu trả phí chờ bạn đồng ý với chi phí ước tính, trừ khi bạn cho phép coworker chi không cần hỏi. Công tắc Cho phép chi tiêu trong Thanh toán dừng ngay mọi khoản chi credit, cho model Rerun lẫn dữ liệu trả phí."
                 },
                 "5": {
-                    "question": "Tôi có thể đọc mã nguồn hoặc tự lưu trữ không?",
-                    "answer": "Có. Rerun là mã nguồn mở theo AGPL-3.0: cùng sản phẩm mà Rerun Cloud đang chạy, để bạn tự lưu trữ trên máy chủ của mình, không cần gói, không cần credit và không giới hạn coworker hay chỗ ngồi."
+                    "question": "Tôi đọc được mã nguồn hoặc tự host không?",
+                    "answer": "Được. Rerun là mã nguồn mở theo AGPL-3.0: cùng sản phẩm Rerun Cloud đang chạy, để bạn tự host trên máy chủ của mình, không cần gói, không credit, không giới hạn coworker hay thành viên."
                 }
             },
             "docsLabel": "Đọc về sao lưu"
         },
         "workspaces": {
             "crumb": "Workspace và đội nhóm",
-            "title": "Mỗi doanh nghiệp một workspace, đội của bạn miễn phí.",
-            "lede": "Mỗi doanh nghiệp, khách hàng hay thương hiệu có workspace riêng: coworker, ứng dụng, Brain và máy riêng. Mời cả đội không tốn thêm phí, và chọn ai được truy cập mỗi Box.",
-            "metaTitle": "Workspace và chỗ ngồi miễn phí cho đội nhóm",
-            "metaDescription": "Một tài khoản Rerun có một workspace cho mỗi doanh nghiệp, mỗi nơi có coworker, ứng dụng và Brain riêng. Mời đội miễn phí và đặt ai được truy cập mỗi Box.",
+            "title": "Mỗi doanh nghiệp một workspace, đội bạn dùng miễn phí.",
+            "lede": "Mỗi doanh nghiệp, khách hàng hay thương hiệu có workspace riêng: coworker, ứng dụng, Brain và máy riêng. Mời cả đội không tốn thêm phí, và chọn ai vào được từng Box.",
+            "metaTitle": "Workspace và chỗ cho đội nhóm miễn phí",
+            "metaDescription": "Một tài khoản Rerun chứa một workspace cho mỗi doanh nghiệp, mỗi nơi có coworker, ứng dụng và Brain riêng. Mời đội miễn phí, đặt ai vào được từng Box.",
             "caption": "Bộ chuyển workspace, và cả đội trên cùng một board.",
             "plate": {
                 "name": "Người báo cáo khách hàng",
-                "job": "Gửi báo cáo hằng tuần cho từng khách hàng"
+                "job": "Gửi mỗi khách một báo cáo tuần"
             },
             "steps": {
                 "1": {
-                    "title": "Tạo một workspace",
-                    "body": "Mở nút ở góc trên bên trái và tạo một workspace. Nó mở bằng phần onboarding riêng, với một máy riêng.",
+                    "title": "Tạo workspace",
+                    "body": "Mở nút ở góc trên bên trái và tạo mới. Nó mở bằng phần onboarding riêng, với một máy riêng.",
                     "ui": {
                         "1": "Acme",
                         "2": "Workspace mới",
@@ -1230,7 +1230,7 @@
                 },
                 "2": {
                     "title": "Mời đội của bạn",
-                    "body": "Trong Thành viên, nhập một email và chọn các Boxes họ được truy cập: Tất cả Boxes, hoặc Không có, gán sau. Sau đó nhấp Mời.",
+                    "body": "Trong Thành viên, nhập email và chọn Box họ vào được: Tất cả Boxes, hoặc Không có, gán sau. Rồi bấm Mời.",
                     "ui": {
                         "1": "Thành viên",
                         "2": "teammate@rerun.build",
@@ -1239,8 +1239,8 @@
                     }
                 },
                 "3": {
-                    "title": "Đặt quyền truy cập theo Box",
-                    "body": "Nhấp chuột phải vào một Box, rồi chọn Quản lý quyền truy cập: mọi người, hoặc chỉ những người được chọn, mỗi người có quyền Có thể dùng hoặc Có thể quản lý.",
+                    "title": "Đặt quyền theo Box",
+                    "body": "Nhấp chuột phải vào Box, chọn Quản lý quyền truy cập: mọi người, hoặc người được chọn, với quyền Có thể dùng hoặc Có thể quản lý.",
                     "ui": {
                         "1": "Quản lý quyền truy cập",
                         "2": "Chỉ người được chọn",
@@ -1248,49 +1248,49 @@
                     }
                 }
             },
-            "abilitiesTitle": "Tách biệt, nhưng đội cùng chia sẻ.",
+            "abilitiesTitle": "Tách biệt, nhưng cả đội dùng chung.",
             "abilities": {
                 "boundary": {
                     "title": "Ranh giới cứng",
-                    "line": "Không có gì đi xuyên giữa các workspace: không coworker, không cơ sở dữ liệu dùng chung, không API key."
+                    "line": "Không gì đi xuyên giữa các workspace: không coworker, không cơ sở dữ liệu chung, không API key."
                 },
                 "boxes": {
-                    "title": "Boxes trong mỗi workspace",
-                    "line": "Nhóm các coworker theo đội, khách hàng hoặc dự án. Một Box miễn phí, và chuyển một coworker vẫn giữ nguyên mọi thứ của nó."
+                    "title": "Boxes trong từng workspace",
+                    "line": "Nhóm coworker theo đội, khách hàng hoặc dự án. Box miễn phí, và chuyển coworker vẫn giữ nguyên mọi thứ của nó."
                 },
                 "seats": {
-                    "title": "Chỗ ngồi không tốn phí",
-                    "line": "Cả Pro lẫn bản dùng thử đều không giới hạn chỗ ngồi. Thêm một đồng nghiệp không làm thay đổi hóa đơn."
+                    "title": "Thêm người, không tốn phí",
+                    "line": "Pro lẫn bản dùng thử đều không giới hạn chỗ. Thêm đồng nghiệp, hóa đơn không đổi."
                 },
                 "roles": {
                     "title": "Quản trị viên và thành viên",
-                    "line": "Quản trị viên lo thanh toán, thành viên và nhà cung cấp AI. Thành viên dùng các coworker của những Boxes họ được truy cập."
+                    "line": "Quản trị viên lo thanh toán, thành viên và nhà cung cấp AI. Thành viên dùng coworker của các Boxes họ vào được."
                 }
             },
-            "templatesTitle": "Các coworker cả đội cùng dựa vào.",
+            "templatesTitle": "Coworker cả đội cùng tin dùng.",
             "faq": {
                 "1": {
-                    "question": "Thêm một chỗ ngồi tốn bao nhiêu?",
-                    "answer": "Không tốn gì. Cả Pro lẫn bản dùng thử đều không giới hạn chỗ ngồi, nên hãy mời cả đội, kể cả những người chỉ trả lời một câu hỏi mỗi tuần."
+                    "question": "Thêm một người tốn bao nhiêu?",
+                    "answer": "Không tốn gì. Pro lẫn bản dùng thử đều không giới hạn chỗ, nên cứ mời cả đội, kể cả người chỉ trả lời một câu mỗi tuần."
                 },
                 "2": {
-                    "question": "Khi nào tôi nên dùng nhiều workspace?",
-                    "answer": "Khi các doanh nghiệp không chia sẻ gì: một agency mỗi khách hàng một workspace, một nhà sáng lập có công ty và một dự án phụ. Với một doanh nghiệp có nhiều đội, hãy dùng Boxes trong một workspace."
+                    "question": "Khi nào nên dùng nhiều workspace?",
+                    "answer": "Khi các doanh nghiệp không chung gì với nhau: agency mỗi khách một workspace, nhà sáng lập có công ty và một dự án phụ. Một doanh nghiệp nhiều đội thì dùng Boxes trong một workspace."
                 },
                 "3": {
                     "question": "Mỗi workspace có cần gói riêng không?",
-                    "answer": "Có. Một workspace là một gói, một máy và một nhóm thành viên, đó là điều giữ nó tách biệt với các workspace khác. Chuyển giữa chúng từ nút ở góc trên bên trái."
+                    "answer": "Có. Một workspace là một gói, một máy và một nhóm thành viên, nhờ vậy nó tách biệt với các workspace khác. Chuyển qua lại từ nút ở góc trên bên trái."
                 },
                 "4": {
-                    "question": "Tôi có thể giữ một Box ở chế độ riêng tư không?",
-                    "answer": "Có. Nhấp chuột phải vào Box, chọn Quản lý quyền truy cập, rồi Chỉ những người được chọn. Quyền Có thể sử dụng cho phép chat với các coworker của Box và xem công việc của họ; Có thể quản lý còn cho phép sửa, di chuyển và xóa. Quản trị viên luôn truy cập được mọi Box."
+                    "question": "Tôi giữ một Box riêng tư được không?",
+                    "answer": "Được. Nhấp chuột phải vào Box, chọn Quản lý quyền truy cập, rồi Chỉ người được chọn. Có thể dùng cho phép chat với coworker của Box và xem việc họ làm; Có thể quản lý còn cho phép sửa, chuyển và xóa. Quản trị viên luôn vào được mọi Box."
                 },
                 "5": {
-                    "question": "Đồng nghiệp có thể trò chuyện với coworker tôi đã thuê không?",
-                    "answer": "Có, nếu họ dùng được Box của coworker đó. Một coworker thuộc về workspace, không thuộc về người tạo ra nó: bất kỳ ai có quyền truy cập đều có thể giao việc, đọc những gì nó đã làm và trả lời câu hỏi của nó."
+                    "question": "Đồng nghiệp trò chuyện được với coworker tôi thuê không?",
+                    "answer": "Được, nếu họ dùng được Box của nó. Coworker thuộc về workspace, không thuộc về người tạo ra nó: ai có quyền đều giao việc được, đọc được việc nó làm và trả lời câu hỏi của nó."
                 }
             },
-            "docsLabel": "Đọc tài liệu về Nhóm và workspace"
+            "docsLabel": "Đọc tài liệu Nhóm và workspace"
         }
     },
     "mocks": {
@@ -1298,22 +1298,22 @@
             "ask": "Biến ticket 214 thành pull request",
             "readIssue": "GitHub · Đọc issue #214",
             "createBranch": "GitHub · Tạo branch",
-            "switch": "Đã chạm giới hạn Claude · GPT-6 Sol đến 4:40 PM",
+            "switch": "Chạm giới hạn Claude · GPT-6 Sol đến 4:40 PM",
             "openPullRequest": "GitHub · Mở pull request",
             "pullRequest": "#215 Sửa cách làm tròn VAT trên phiếu ghi có",
-            "reply": "Đã tiếp tục từ chỗ đang dở: pull request #215 đã mở, và các bài kiểm thử đều đạt.",
+            "reply": "Đã làm tiếp từ chỗ dở: pull request #215 đã mở, test đều xanh.",
             "providers": {
                 "title": "Nhà cung cấp AI",
-                "description": "Các gói và API key mà coworker của bạn chạy trên đó."
+                "description": "Các gói và API key coworker của bạn chạy trên đó."
             },
             "defaultModel": "Model mặc định",
-            "defaultModelDescription": "Qua Claude. Các coworker không có model riêng sẽ chạy trên model này.",
+            "defaultModelDescription": "Qua Claude. Coworker không có model riêng sẽ chạy trên model này.",
             "change": "Đổi",
             "backups": "Dự phòng",
             "addBackup": "Thêm dự phòng",
             "backupMeta": "Thứ 1 · qua ChatGPT",
             "lastResort": "Credit Rerun làm phương án cuối",
-            "lastResortDescription": "Chỉ khi mọi gói đều hết"
+            "lastResortDescription": "Chỉ khi mọi gói đã hết"
         },
         "desktopApp": {
             "menubarApp": "Numbers",
@@ -1328,11 +1328,11 @@
             },
             "bubble": {
                 "status": "cần bạn đồng ý",
-                "message": "Marc hỏi lịch trống tuần sau. Gửi cho anh ấy ba khung giờ tôi đã chọn nhé?"
+                "message": "Marc hỏi lịch trống tuần sau. Gửi anh ấy ba khung giờ tôi chọn nhé?"
             }
         },
         "leadData": {
-            "intro": "Tôi đã tìm thấy {people, plural, other {# người ra quyết định}} tại các công ty trong danh sách của bạn. Email công việc và số điện thoại của họ là dữ liệu trả phí, nên tôi cần bạn đồng ý trước.",
+            "intro": "Tôi tìm được {people, plural, other {# người ra quyết định}} tại các công ty trong danh sách. Email công việc và số điện thoại của họ là dữ liệu trả phí, nên tôi cần bạn đồng ý trước.",
             "title": "Email công việc và số điện thoại của {people, plural, other {# người ra quyết định}}",
             "lines": {
                 "1": "Tìm email",
@@ -1347,7 +1347,7 @@
         "mobileApp": {
             "now": "bây giờ",
             "pushTitle": "Giao hàng trễ · Cần duyệt",
-            "pushBody": "3 đơn hàng sẽ giao trễ 2 ngày. Gửi email cho 3 khách hàng kèm ngày mới trước khi họ hỏi?",
+            "pushBody": "3 đơn sẽ giao trễ 2 ngày. Gửi email cho 3 khách kèm ngày mới trước khi họ hỏi?",
             "actions": {
                 "1": "Duyệt",
                 "2": "Từ chối",
@@ -1356,32 +1356,32 @@
             "faceId": "Face ID"
         },
         "security": {
-            "ask": "Để kiểm tra bảng lương tháng 3 trước hạn chót, tôi cần đọc bản xuất trong công cụ tính lương của bạn.",
+            "ask": "Để kiểm tra bảng lương tháng 3 trước hạn chót, tôi cần đọc bản xuất trong công cụ lương của bạn.",
             "form": {
                 "title": "Cần thông tin xác thực",
-                "description": "Tôi chỉ đọc bản xuất bảng lương, không thay đổi gì.",
+                "description": "Tôi chỉ đọc bản xuất bảng lương, không đổi gì.",
                 "label": "API key bảng lương",
                 "helper": "Cài đặt > Nhà phát triển > API key · Lưu dưới tên {key}",
                 "whereToFind": "Tìm ở đâu",
-                "note": "Được lưu trên engine của bạn như một biến của coworker. Không bao giờ gửi cho model.",
+                "note": "Lưu trên engine của bạn thành biến của coworker. Không bao giờ gửi cho model.",
                 "skip": "Bỏ qua",
                 "save": "Lưu"
             },
             "receipt": {
                 "title": "Khóa",
-                "meta": "Đã lưu 1 trên 1",
+                "meta": "Đã lưu 1/1",
                 "label": "API key bảng lương",
                 "stored": "Đã lưu",
-                "note": "Được lưu trên Box. Coworker chỉ thấy tên."
+                "note": "Lưu trên Box. Coworker chỉ thấy tên."
             },
             "runCommand": "Chạy một lệnh",
-            "reply": "Đã đọc bản xuất tháng 3: 42 phiếu lương, 2 phiếu thay đổi so với tháng 2."
+            "reply": "Đã đọc bản xuất tháng 3: 42 phiếu lương, 2 phiếu đổi so với tháng 2."
         },
         "yourComputer": {
-            "ask": "<computer></computer> mã hóa các cảnh quay thô ngày 2 cho biên tập viên",
-            "reply": "Có 46 clip trong day-2. Tôi bắt đầu với clip đầu tiên để kiểm tra cài đặt, rồi chạy các clip còn lại như một tác vụ.",
+            "ask": "<computer></computer> mã hóa cảnh quay thô ngày 2 cho biên tập viên",
+            "reply": "Ngày 2 có 46 clip. Tôi chạy clip đầu để kiểm tra cài đặt, rồi chạy phần còn lại thành một tác vụ.",
             "cardTitle": "Chạy một lệnh trên <computer></computer>",
-            "purpose": "Mã hóa clip đầu tiên của ngày 2 thành bản proxy ProRes cho biên tập viên.",
+            "purpose": "Mã hóa clip đầu ngày 2 thành proxy ProRes cho biên tập viên.",
             "folder": "Trong {folder}",
             "deny": "Từ chối",
             "alwaysAllow": "Luôn cho phép {program}",

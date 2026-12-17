@@ -15,16 +15,16 @@
     },
     "control": {
         "title": "Una console <fade>per tutti i tuoi clienti.</fade>",
-        "lead": "La tua piattaforma AI white label include una console: vedi ogni cliente a colpo d'occhio e decidi cosa può fare ciascuno e con quale AI lavora.",
+        "lead": "La tua piattaforma AI white label include una console: vedi ogni cliente a colpo d'occhio e decidi cosa può fare e con quale AI lavora.",
         "console": {
-            "title": "Gestisci ogni cliente in un unico spazio",
-            "body": "Crediti finiti, un invito ancora in attesa, una macchina da controllare: lo vedi prima del tuo cliente e lo risolvi con un clic.",
+            "title": "Ogni cliente in un solo spazio",
+            "body": "Crediti finiti, un invito in attesa, una macchina da controllare: lo vedi prima del cliente e lo risolvi con un clic.",
             "mock": {
                 "title": "Workspace",
                 "count": "{count} di {max}",
                 "search": "Trova un workspace",
                 "new": "Nuovo workspace",
-                "outOfCredit": "Senza credito, i coworker sono in pausa",
+                "outOfCredit": "Senza credito, coworker in pausa",
                 "lowCredit": "{days, plural, one {Credito per # altro giorno} other {Credito per altri # giorni}}",
                 "invite": "In attesa di {email}",
                 "credit": "{amount} crediti, {days, plural, one {# giorno} other {# giorni}}",
@@ -33,8 +33,8 @@
             }
         },
         "growth": {
-            "title": "Un prezzo che scende man mano che cresci",
-            "body": "Aggiungi un workspace ogni volta che firmi un cliente: ognuno abbassa il prezzo di tutti gli altri, fino a {floor}.",
+            "title": "Un prezzo che scende mentre cresci",
+            "body": "Aggiungi un workspace a ogni cliente che firmi: ognuno abbassa il prezzo di tutti gli altri, fino a {floor}.",
             "mock": {
                 "label": "Prezzo per workspace cliente",
                 "axis": "Workspace cliente",
@@ -43,7 +43,7 @@
         },
         "access": {
             "title": "Decidi cosa può fare ogni cliente",
-            "body": "Un cliente parla solo con gli agenti che hai creato tu, un altro crea i suoi. Attiva o disattiva ogni funzione, per tutti i clienti o per uno solo.",
+            "body": "Un cliente parla solo con gli agenti che hai creato, un altro crea i suoi. Attiva o disattiva ogni funzione, per tutti i clienti o per uno solo.",
             "mock": {
                 "title": "Accessi",
                 "everyClient": "Tutti i clienti",
@@ -59,7 +59,7 @@
             }
         },
         "models": {
-            "title": "Lascia che i tuoi clienti scelgano il modello che vogliono",
+            "title": "Fai scegliere ai clienti il modello che vogliono",
             "body": "Claude, GPT, Gemini, Grok o modelli open source: costruisci il catalogo sulla tua chiave OpenRouter, ogni cliente sceglie da lì, entro il limite mensile che imposti.",
             "mock": {
                 "catalog": "Il tuo catalogo",
@@ -75,12 +75,12 @@
         "lead": "Il tuo nome, i tuoi colori, il tuo dominio: i tuoi clienti aprono il tuo prodotto, mai il nostro.",
         "theme": {
             "title": "Personalizzabile al 100%",
-            "body": "Il tuo nome, il tuo marchio e i tuoi colori in chiaro e scuro, i tuoi font, la forma di ogni angolo, persino il tuo CSS: l'app dei tuoi clienti sembra costruita da te."
+            "body": "Il tuo nome, il tuo marchio e i tuoi colori in chiaro e scuro, i tuoi font, la forma di ogni angolo, persino il tuo CSS: l'app dei clienti sembra costruita da te."
         }
     },
     "library": {
         "title": "Crea un agente una volta, <fade>mettilo in ogni cliente.</fade>",
-        "lead": "Tieni i tuoi agenti migliori in un'unica libreria. Apri un nuovo cliente, trascina quelli che gli servono: ognuno arriva sulla sua board con skill, file e routine, e si mette al lavoro sulle app e sui dati di quel cliente.",
+        "lead": "Tieni i tuoi agenti migliori in un'unica libreria. Apri un nuovo cliente, trascina quelli che gli servono: ognuno arriva sulla sua board con skill, file e routine e si mette al lavoro sulle app e sui dati di quel cliente.",
         "mock": {
             "title": "Libreria",
             "search": "Cerca template",
@@ -117,14 +117,14 @@
         "items": {
             "connect": {
                 "title": "Metti il tuo brand",
-                "body": "Abbonati e la tua console si apre in pochi secondi. Aggiungi il logo, i colori e il tuo dominio."
+                "body": "Abbonati e la console si apre in pochi secondi. Aggiungi logo, colori e dominio."
             },
             "hire": {
                 "title": "Aggiungi il tuo primo cliente",
-                "body": "Crea il suo workspace, invita il suo admin, poi trascina i tuoi agenti sulla sua board dalla tua libreria."
+                "body": "Crea il suo workspace, invita il suo admin, poi trascina i tuoi agenti sulla sua board dalla libreria."
             },
             "run": {
-                "title": "Gestisci ogni cliente da un unico posto",
+                "title": "Gestisci ogni cliente da un posto solo",
                 "body": "Credito, utilizzo, persone e avvisi di ogni cliente in un'unica console. Tu fatturi il lavoro ogni mese."
             }
         }
@@ -142,7 +142,7 @@
         "open": "Leggi la recensione su {source}"
     },
     "faq": {
-        "sub": "Tutto ciò che le agenzie ci hanno chiesto prima di vendere il loro primo agente AI, con risposte chiare. Se la tua domanda non c'è, i fondatori sono qui sotto.",
+        "sub": "Tutto ciò che le agenzie ci hanno chiesto prima di vendere il primo agente AI, con risposte chiare. Se la tua domanda non c'è, i fondatori sono qui sotto.",
         "categories": {
             "offer": "L'offerta",
             "pricing": "Prezzi e fatturazione",
@@ -162,7 +162,7 @@
             },
             "custom": {
                 "question": "In cosa è diverso dal creare agenti su misura?",
-                "answer": "Con Hermes, OpenClaw o codice custom, ogni cliente significa una nuova configurazione da ospitare e tenere in vita, spesso con un gruppo Telegram o WhatsApp come app. Qui crei un agente una volta, lo installi in qualsiasi cliente e Rerun lo fa girare per te, 24 ore su 24."
+                "answer": "Con Hermes, OpenClaw o codice custom, ogni cliente è una nuova configurazione da ospitare e tenere in vita, spesso con un gruppo Telegram o WhatsApp come app. Qui crei un agente una volta, lo installi in qualsiasi cliente e Rerun lo fa girare per te, 24 ore su 24."
             },
             "start": {
                 "question": "Come si comincia?",
@@ -170,83 +170,83 @@
             },
             "trial": {
                 "question": "Posso provarlo prima di abbonarmi?",
-                "answer": "Sì: {days} giorni gratis con un workspace cliente, carta richiesta. Non viene addebitato nulla prima della fine della prova e puoi disdire prima dalla tua console. Alla fine, i workspace cliente che hai scelto vengono fatturati ogni mese, o subito se paghi prima per aprirli tutti."
+                "answer": "Sì: {days} giorni gratis con un workspace cliente, carta richiesta. Non paghi nulla prima della fine della prova e puoi disdire prima dalla console. Alla fine, i workspace cliente scelti vengono fatturati ogni mese, o subito se paghi prima per aprirli tutti."
             },
             "oneClient": {
                 "question": "Posso partire con un solo cliente?",
-                "answer": "Il white label parte da {min} workspace cliente, {minTotal} al mese. Con meno clienti paghi comunque {min}, e puoi usare quelli in più per il tuo team o per le demo. Non c'è nessun impegno: smetti quando vuoi."
+                "answer": "Il white label parte da {min} workspace cliente, {minTotal} al mese. Con meno clienti paghi comunque {min}, e i workspace in più li usi per il tuo team o per le demo. Nessun impegno: smetti quando vuoi."
             },
             "support": {
                 "question": "Che aiuto ricevo per la configurazione?",
-                "answer": "La documentazione Organizations copre ogni schermata della console e le tue richieste vengono gestite per prime. Non c'è un tempo di risposta garantito: uno SLA scritto è previsto in un accordo Enterprise, su preventivo."
+                "answer": "La documentazione Organizations copre ogni schermata della console e le tue richieste hanno la precedenza. Non c'è un tempo di risposta garantito: uno SLA scritto è previsto in un accordo Enterprise, su preventivo."
             },
             "cost": {
                 "question": "Quanto costa il white label?",
-                "answer": "Dipende da quanti clienti ci gestisci. Prenota una call con i fondatori e ti daremo un prezzo."
+                "answer": "Dipende da quanti clienti ci gestisci. Prenota una call con i fondatori e ti diamo un prezzo."
             },
             "seats": {
                 "question": "Il prezzo è per posto o per workspace?",
-                "answer": "Per workspace cliente, mai per posto. Un cliente invita quante persone vuole gratis e il tuo team non conta tra i suoi membri."
+                "answer": "Per workspace cliente, mai per posto. Un cliente invita quante persone vuole gratis, e il tuo team non conta tra i suoi membri."
             },
             "covers": {
                 "question": "Cosa copre il prezzo di un workspace?",
-                "answer": "Tutto ciò che ha un workspace Rerun Pro, su una macchina privata tutta sua (2 vCPU, 8 GB di memoria, 20 GB di disco, più grande se un cliente ne ha bisogno): agenti e membri illimitati, backup notturni, protezione dalla prompt injection, trascrizione vocale. Non include nessun credito AI."
+                "answer": "Tutto ciò che offre un workspace Rerun Pro, su una macchina privata tutta sua (2 vCPU, 8 GB di memoria, 20 GB di disco, più grande se serve): agenti e membri illimitati, backup notturni, protezione dalla prompt injection, trascrizione vocale. Nessun credito AI incluso."
             },
             "ai": {
                 "question": "Chi paga l'AI?",
-                "answer": "Scegli tu per ogni workspace. Il cliente collega il proprio abbonamento ChatGPT, Claude o Grok; oppure acquisti credito Rerun una volta sola, senza abbonamento e senza scadenza, e lo distribuisci ai tuoi workspace; oppure metti la tua chiave OpenRouter dietro il tuo catalogo di modelli. Il prezzo del white label non include crediti."
+                "answer": "Scegli tu per ogni workspace. Il cliente collega il proprio abbonamento ChatGPT, Claude o Grok; oppure compri credito Rerun una sola volta, senza abbonamento e senza scadenza, e lo distribuisci ai tuoi workspace; oppure metti la tua chiave OpenRouter dietro il tuo catalogo di modelli. Il prezzo del white label non include crediti."
             },
             "cap": {
                 "question": "Posso limitare quanto ogni cliente spende in AI?",
-                "answer": "Sì. Con il credito Rerun, un workspace spende ciò che gli hai dato e non di più: puoi darne altro o riprenderne un po', e ricevi un'email quando uno finisce. Con la tua chiave OpenRouter, imposti un limite mensile per ogni workspace."
+                "answer": "Sì. Con il credito Rerun, un workspace spende ciò che gli hai dato e non di più: puoi darne altro o riprenderne un po', e ricevi un'email quando uno finisce. Con la tua chiave OpenRouter, imposti un limite mensile per workspace."
             },
             "commitment": {
                 "question": "C'è un impegno o un costo di attivazione?",
-                "answer": "No. Il white label è fatturato mensilmente, senza periodo minimo e senza costi di attivazione."
+                "answer": "No. Il white label è fatturato ogni mese, senza periodo minimo e senza costi di attivazione."
             },
             "change": {
                 "question": "Cosa succede quando aggiungo o tolgo un cliente?",
-                "answer": "Se aumenti il numero, i workspace in più vengono addebitati lo stesso giorno, per i giorni rimanenti del mese. Se lo riduci, il nuovo numero vale dalla fattura successiva, senza rimborso per il mese in corso, mai sotto {min} né sotto i workspace che gestisci. Un workspace archiviato non conta."
+                "answer": "Se aumenti il numero, i workspace in più vengono addebitati lo stesso giorno, per i giorni rimasti del mese. Se lo riduci, il nuovo numero vale dalla fattura successiva, senza rimborso per il mese in corso, mai sotto {min} né sotto i workspace che gestisci. Un workspace archiviato non conta."
             },
             "bill": {
                 "question": "Come fatturo i miei clienti?",
-                "answer": "Stabilisci tu il tuo prezzo e fatturi tu i tuoi clienti. Rerun fattura te, mai loro, e loro non vedono mai quanto paghi. Puoi collegare dall'app la tua pagina di pagamento."
+                "answer": "Stabilisci tu il prezzo e fatturi tu i tuoi clienti. Rerun fattura te, mai loro, e loro non vedono mai quanto paghi. Puoi collegare dall'app la tua pagina di pagamento."
             },
             "late": {
-                "question": "Un cliente paga in ritardo o si ferma per un mese. Cosa posso fare?",
-                "answer": "Archivia il suo workspace. Non viene eliminato nulla, nel frattempo il suo posto è libero per un altro cliente e lo ripristini tu quando il cliente torna."
+                "question": "Un cliente paga in ritardo o si ferma per un mese. Che fare?",
+                "answer": "Archivia il suo workspace. Non si elimina nulla, intanto il suo posto è libero per un altro cliente, e lo ripristini tu quando il cliente torna."
             },
             "more": {
                 "question": "E se ho più di {max} clienti?",
-                "answer": "Scrivici. Oltre {max} workspace cliente concordiamo con te un prezzo a volume e possiamo gestire i tuoi clienti su un server dedicato a te."
+                "answer": "Scrivici. Oltre {max} workspace cliente concordiamo con te un prezzo a volume e possiamo far girare i tuoi clienti su un server dedicato."
             },
             "cancel": {
                 "question": "Come annullo?",
-                "answer": "Dalla tua console, in qualsiasi momento. Il white label resta attivo fino alla fine del mese pagato, che non viene rimborsato. I tuoi workspace vengono poi archiviati e conservati per 90 giorni, ricevi un'email 14 giorni prima che venga eliminato qualcosa e riabbonandoti ripristini tutto."
+                "answer": "Dalla console, quando vuoi. Il white label resta attivo fino alla fine del mese pagato, che non viene rimborsato. I workspace vengono poi archiviati e conservati per 90 giorni, ricevi un'email 14 giorni prima che venga eliminato qualcosa e, riabbonandoti, ripristini tutto."
             },
             "brand": {
-                "question": "Posso usare il mio dominio, i miei colori e il mio logo?",
-                "answer": "Sì. I tuoi clienti accedono a un indirizzo tuo, come app.tuaagenzia.com, con il tuo nome, il tuo logo e il tuo tema, e i codici di accesso e gli inviti arrivano dal tuo dominio email."
+                "question": "Posso usare il mio dominio, colori e logo?",
+                "answer": "Sì. I tuoi clienti accedono a un indirizzo tuo, come app.tuaagenzia.com, con il tuo nome, logo e tema, e i codici di accesso e gli inviti arrivano dal tuo dominio email."
             },
             "domain": {
                 "question": "Come funziona il mio dominio?",
-                "answer": "La tua organizzazione include un indirizzo che finisce in teamhq.cloud, un dominio neutro che non nomina mai Rerun. Puoi aggiungere fino a 10 indirizzi tuoi, ognuno un sottodominio come app.tuaagenzia.com, con due record DNS che ti dà la console. Rerun gestisce l'HTTPS."
+                "answer": "La tua organizzazione include un indirizzo che finisce in teamhq.cloud, un dominio neutro che non nomina mai Rerun. Puoi aggiungere fino a 10 indirizzi tuoi, ognuno un sottodominio come app.tuaagenzia.com, con due record DNS forniti dalla console. Rerun gestisce l'HTTPS."
             },
             "visible": {
                 "question": "Il nome Rerun compare da qualche parte?",
-                "answer": "Il tuo nome, la tua icona, il tuo colore, i tuoi link (supporto, centro assistenza, termini, privacy, pagamento), le immagini degli agenti e lo sfondo del loro computer sono tutti tuoi. Rerun compare ancora in un solo posto: l'app mobile. L'indirizzo con cui parti, le pagine che i tuoi clienti pubblicano e le email inviate prima che tu configuri il tuo dominio di invio usano tutti domini neutri, e le app si collegano tramite schermate che non nominano mai Rerun."
+                "answer": "Il tuo nome, la tua icona, il tuo colore, i tuoi link (supporto, centro assistenza, termini, privacy, pagamento), le immagini degli agenti e lo sfondo del loro computer sono tuoi. Rerun compare ancora in un solo posto: l'app mobile. L'indirizzo di partenza, le pagine che i clienti pubblicano e le email inviate prima di configurare il tuo dominio di invio usano domini neutri, e le app si collegano con schermate che non nominano mai Rerun."
             },
             "theme": {
                 "question": "Quanto posso personalizzare l'aspetto?",
-                "answer": "Fino in fondo. L'editor del tema imposta ogni colore in chiaro e scuro, i font (un font Google o un tuo file), la forma di angoli e pulsanti e il tuo CSS. Un tema di shadcn o tweakcn si importa così com'è. Si applica nel browser, nell'app desktop e nelle email."
+                "answer": "Fino in fondo. L'editor del tema imposta ogni colore in chiaro e scuro, i font (un font Google o un tuo file), la forma di angoli e pulsanti e il tuo CSS. Un tema di shadcn o tweakcn si importa così com'è. Vale nel browser, nell'app desktop e nelle email."
             },
             "emails": {
                 "question": "Da quale indirizzo partono le email ai miei clienti?",
-                "answer": "Verifica un sottodominio di invio con tre record DNS e i codici di accesso e gli inviti partono da hey@ quel dominio, con il tuo nome. Finché non è configurato, partono da un indirizzo condiviso teamhq.cloud."
+                "answer": "Verifica un sottodominio di invio con tre record DNS e i codici di accesso e gli inviti partono da hey@ quel dominio, con il tuo nome. Finché non è pronto, partono da un indirizzo condiviso teamhq.cloud."
             },
             "mobile": {
                 "question": "I miei clienti hanno un'app mobile?",
-                "answer": "Sì, in due modi. Il loro workspace si apre nel browser del telefono al tuo indirizzo, con il tuo brand, e si può aggiungere alla schermata Home. Possono anche installare l'app Rerun per iPhone o Android, scegliere \"Use your own server\" e inserire il tuo indirizzo: quell'app porta ancora il nome e i personaggi di Rerun. Un'app negli store con il tuo nome è un'opzione a pagamento, su preventivo."
+                "answer": "Sì, in due modi. Il loro workspace si apre nel browser del telefono al tuo indirizzo, con il tuo brand, e si può aggiungere alla schermata Home. Possono anche installare l'app Rerun per iPhone o Android, scegliere «Use your own server» e inserire il tuo indirizzo: quell'app porta ancora il nome e i personaggi di Rerun. Un'app negli store con il tuo nome è un'opzione a pagamento, su preventivo."
             },
             "languages": {
                 "question": "Quali lingue parla l'app?",
@@ -258,19 +258,19 @@
             },
             "manage": {
                 "question": "Posso gestire tutti i miei clienti da un unico posto?",
-                "answer": "Sì. Una console elenca ogni workspace cliente, per primi quelli che hanno bisogno di te: credito finito, disco pieno, una macchina da controllare, un invito non ancora accettato. Il tuo team apre qualsiasi workspace senza comparire nell'elenco dei suoi membri."
+                "answer": "Sì. Una console elenca ogni workspace cliente, per primi quelli che hanno bisogno di te: credito finito, disco pieno, una macchina da controllare, un invito non ancora accettato. Il tuo team apre qualsiasi workspace senza comparire tra i suoi membri."
             },
             "access": {
                 "question": "Posso controllare cosa può fare ogni cliente?",
-                "answer": "Sì, funzione per funzione. Parti da Accesso completo, Standard o Solo uso, poi attiva o disattiva fatturazione, provider AI, scelta del modello, inviti, creazione di agenti, app, routine, chiavi API e altro. Impostalo per tutti i clienti, oppure dai a un workspace le sue impostazioni."
+                "answer": "Sì, funzione per funzione. Parti da Accesso completo, Standard o Solo uso, poi attiva o disattiva fatturazione, provider AI, scelta del modello, inviti, creazione di agenti, app, routine, chiavi API e altro. Vale per tutti i clienti, oppure dai a un workspace le sue impostazioni."
             },
             "tiers": {
                 "question": "Posso vendere più piani con funzioni diverse?",
-                "answer": "Sì, con le impostazioni di Accesso: dai a ogni workspace le funzioni del piano che il suo cliente ha acquistato. Non c'è un limite numerico agli agenti: disattiva la creazione di agenti per un cliente e installa gli agenti inclusi nel suo piano."
+                "answer": "Sì, con le impostazioni di Accesso: dai a ogni workspace le funzioni del piano acquistato dal cliente. Non c'è un tetto numerico agli agenti: disattiva la creazione di agenti per un cliente e installa gli agenti inclusi nel suo piano."
             },
             "hide": {
                 "question": "Posso nascondere come sono fatti i miei agenti?",
-                "answer": "Sì. Imposta un workspace in modo che nasconda la configurazione dei suoi agenti: i tuoi clienti ci parlano ma non possono aprirne le istruzioni, le skill o gli strumenti, e agli agenti viene detto di non rivelarli. Come ogni istruzione data a un'AI, protegge il tuo lavoro senza essere un blocco assoluto."
+                "answer": "Sì. Imposta un workspace in modo che nasconda la configurazione dei suoi agenti: i clienti ci parlano ma non possono aprirne istruzioni, skill o strumenti, e gli agenti ricevono l'ordine di non rivelarli. Come ogni istruzione data a un'AI, protegge il tuo lavoro senza essere un blocco assoluto."
             },
             "team": {
                 "question": "I miei clienti possono invitare il loro team?",
@@ -278,15 +278,15 @@
             },
             "roles": {
                 "question": "Che ruoli e permessi ci sono?",
-                "answer": "In un workspace cliente, un admin gestisce membri e impostazioni, e un membro usa gli agenti dei Boxes a cui accede, con \"Can use\" o \"Can manage\" su ogni Box. Nella tua organizzazione, un owner fa tutto e un admin gestisce workspace, membri e credito. Un cliente non può rimuovere un membro: lo fai tu per lui."
+                "answer": "In un workspace cliente, un admin gestisce membri e impostazioni, e un membro usa gli agenti dei Boxes a cui accede, con «Can use» o «Can manage» su ogni Box. Nella tua organizzazione, un owner fa tutto e un admin gestisce workspace, membri e credito. Un cliente non può rimuovere un membro: lo fai tu per lui."
             },
             "waiting": {
                 "question": "Chi viene avvisato quando un agente aspetta una risposta?",
-                "answer": "I membri del workspace di quel cliente, nella loro posta in arrivo e sul telefono. Il tuo team non riceve notifiche al loro posto: la console ti mostra cosa blocca un workspace, come il credito o la sua macchina."
+                "answer": "I membri del workspace di quel cliente, nella posta in arrivo e sul telefono. Il tuo team non riceve notifiche al loro posto: la console ti mostra cosa blocca un workspace, come il credito o la sua macchina."
             },
             "models": {
                 "question": "Posso scegliere i modelli AI di ogni cliente?",
-                "answer": "Sì. Con la tua chiave OpenRouter, costruisci un catalogo di modelli con i nomi che leggono i tuoi clienti, poi scegli per ogni workspace i modelli che può usare, il modello predefinito e un limite di spesa mensile. Con il credito Rerun, i tuoi clienti scelgono tra i livelli Fast, Balanced e Smart. Puoi anche togliere a un cliente la scelta del modello."
+                "answer": "Sì. Con la tua chiave OpenRouter, costruisci un catalogo di modelli con i nomi che leggono i clienti, poi scegli per ogni workspace i modelli che può usare, il modello predefinito e un limite di spesa mensile. Con il credito Rerun, i clienti scelgono tra i livelli Fast, Balanced e Smart. Puoi anche togliere al cliente la scelta del modello."
             },
             "move": {
                 "question": "Un workspace Rerun esistente può passare nella mia organizzazione?",
@@ -294,23 +294,23 @@
             },
             "leave": {
                 "question": "Cosa succede quando un cliente se ne va?",
-                "answer": "Archivia o elimina il suo workspace: il suo posto si libera subito. Puoi esportare i suoi file, le tabelle e le skill, e su richiesta facciamo un'esportazione completa. Per passare il workspace al cliente con un suo piano Rerun, scrivici."
+                "answer": "Archivia o elimina il suo workspace: il posto si libera subito. Puoi esportare file, tabelle e skill, e su richiesta facciamo un'esportazione completa. Per passare il workspace al cliente con un suo piano Rerun, scrivici."
             },
             "limits": {
                 "question": "C'è un limite di agenti o esecuzioni per cliente?",
-                "answer": "Nessuna quota. Un workspace fa girare tanti agenti quanti ne regge la sua macchina, e la macchina si può ingrandire. Gli unici limiti rimasti sono quelli del piano AI o della chiave che c'è dietro."
+                "answer": "Nessuna quota. Un workspace fa girare tanti agenti quanti ne regge la sua macchina, e la macchina si può ingrandire. Restano solo i limiti del piano AI o della chiave che c'è dietro."
             },
             "reuse": {
                 "question": "Posso riutilizzare un agente in più clienti?",
-                "answer": "Sì. Salvalo nella tua libreria con le sue istruzioni, skill, file, routine e strumenti (password e chiavi non viaggiano mai), poi installalo in qualsiasi cliente, oppure lascia che i clienti scelti lo installino da soli. Ogni installazione è una copia: aggiornare quello nella tua libreria non cambia i clienti che lo hanno già."
+                "answer": "Sì. Salvalo nella libreria con istruzioni, skill, file, routine e strumenti (password e chiavi non viaggiano mai), poi installalo in qualsiasi cliente, oppure lascia che i clienti scelti lo installino da soli. Ogni installazione è una copia: aggiornare quello della libreria non cambia i clienti che lo hanno già."
             },
             "subscriptions": {
                 "question": "Un cliente può usare il proprio abbonamento ChatGPT, Claude o Grok?",
-                "answer": "Sì, quando lasci attivi i provider AI per lui: ChatGPT Plus o Pro, Claude Pro o Max, SuperGrok e OpenCode Go si collegano con un accesso. Rerun non impone limiti suoi, valgono solo i limiti di utilizzo del piano."
+                "answer": "Sì, se lasci attivi i provider AI: ChatGPT Plus o Pro, Claude Pro o Max, SuperGrok e OpenCode Go si collegano con un accesso. Rerun non impone limiti suoi, valgono solo quelli di utilizzo del piano."
             },
             "allowed": {
                 "question": "I provider AI lo permettono?",
-                "answer": "Rerun si collega tramite gli strumenti ufficiali di ogni provider, con l'accesso all'account di chi possiede il piano. Ogni provider stabilisce i suoi termini e limiti e noi non possiamo rispondere per loro: un cliente che vuole zero dubbi può usare una chiave API o il credito Rerun."
+                "answer": "Rerun si collega tramite gli strumenti ufficiali di ogni provider, con l'accesso all'account di chi possiede il piano. Ogni provider stabilisce termini e limiti suoi e noi non possiamo risponderne: un cliente che non vuole dubbi può usare una chiave API o il credito Rerun."
             },
             "providers": {
                 "question": "Funziona con OpenRouter o un altro provider?",
@@ -322,19 +322,19 @@
             },
             "tools": {
                 "question": "Con quali strumenti lavorano gli agenti?",
-                "answer": "Le app della libreria Rerun si collegano con un clic e si può aggiungere qualsiasi strumento con un'API o un server MCP. Per uno strumento che non ha né l'una né l'altro, l'agente usa il proprio browser, come farebbe una persona."
+                "answer": "Le app della libreria Rerun si collegano con un clic e si può aggiungere qualsiasi strumento con un'API o un server MCP. Per uno strumento senza né l'una né l'altro, l'agente usa il proprio browser, come farebbe una persona."
             },
             "approvals": {
                 "question": "Gli agenti si fermano prima di un'azione delicata?",
-                "answer": "Sì. Gli agenti portano avanti il lavoro da soli e aspettano un via libera solo dove conta. Rerun chiede sempre prima di spendere per dati a pagamento, prima di eseguire un comando su un computer collegato e prima di pubblicare una pagina. Per il resto, come un pagamento, un'email ai clienti o un'eliminazione, indichi tu nelle istruzioni dell'agente cosa aspetta un'approvazione. Il team del cliente approva nell'app o da telefono."
+                "answer": "Sì. Gli agenti portano avanti il lavoro da soli e aspettano un via libera solo dove conta. Rerun chiede sempre prima di spendere per dati a pagamento, di eseguire un comando su un computer collegato e di pubblicare una pagina. Per il resto, come un pagamento, un'email ai clienti o un'eliminazione, indichi nelle istruzioni dell'agente cosa aspetta un'approvazione. Il team del cliente approva nell'app o da telefono."
             },
             "api": {
                 "question": "C'è un'API?",
-                "answer": "Sì. Un'API REST e un server MCP permettono al tuo codice o ai tuoi agenti AI di creare in una sola chiamata il workspace di un cliente con le sue persone e i suoi agenti, dargli credito, impostare cosa può fare e seguire cosa spende, con webhook per ciò che succede al suo interno."
+                "answer": "Sì. Un'API REST e un server MCP permettono al tuo codice o ai tuoi agenti AI di creare in una sola chiamata il workspace di un cliente con persone e agenti, dargli credito, impostare cosa può fare e seguire cosa spende, con webhook per ciò che succede al suo interno."
             },
             "machine": {
                 "question": "Ogni cliente ha la sua macchina?",
-                "answer": "Sì. Ogni workspace cliente gira su una macchina privata che nessun altro cliente condivide, con i suoi file, database e password. All'interno di un workspace, i Boxes raggruppano solo gli agenti e non isolano nulla: per questo ogni cliente ha un workspace tutto suo."
+                "answer": "Sì. Ogni workspace cliente gira su una macchina privata che nessun altro cliente condivide, con file, database e password suoi. All'interno di un workspace, i Boxes raggruppano solo gli agenti e non isolano nulla: per questo ogni cliente ha un workspace tutto suo."
             },
             "where": {
                 "question": "Dove sono ospitati i dati?",
@@ -349,12 +349,12 @@
                 "answer": "Le connessioni sono cifrate, così come i backup del database e gli archivi di ogni macchina. Il disco su cui lavora la macchina di un cliente non è cifrato a riposo. Le password e le chiavi che un cliente salva nel suo Vault non lasciano mai la sua macchina e non vengono mai mostrate di nuovo. Rerun non ha ancora una certificazione SOC 2 o ISO 27001."
             },
             "training": {
-                "question": "I provider AI addestrano i modelli sui dati dei miei clienti?",
-                "answer": "Il credito Rerun passa dall'account OpenRouter di Rerun, impostato per raggiungere solo provider che non addestrano i propri modelli su ciò che ricevono. Con un abbonamento o una chiave tua, valgono i termini di quel provider."
+                "question": "I provider AI addestrano i modelli sui dati dei clienti?",
+                "answer": "Il credito Rerun passa dall'account OpenRouter di Rerun, configurato per usare solo provider che non addestrano i modelli su ciò che ricevono. Con un abbonamento o una chiave tua valgono i termini di quel provider."
             },
             "backups": {
-                "question": "Viene fatto il backup dei workspace?",
-                "answer": "Ogni notte. I backup sono cifrati e conservati lontano dalla macchina, tenuti 7 giorni, quello della domenica per 4 settimane, e ne ripristiniamo uno su richiesta."
+                "question": "I workspace hanno un backup?",
+                "answer": "Ogni notte. Backup cifrati e lontani dalla macchina: 7 giorni, quello della domenica 4 settimane. Ne ripristiniamo uno su richiesta."
             },
             "twoStep": {
                 "question": "L'accesso in due passaggi funziona sul mio dominio?",
@@ -362,23 +362,23 @@
             },
             "closes": {
                 "question": "E se Rerun chiude?",
-                "answer": "Ti avviseremmo in anticipo e ti daremmo un'esportazione completa di ogni workspace. Il codice di Rerun è open source, quindi ciò su cui girano i tuoi agenti non sparisce con noi."
+                "answer": "Ti avviseremmo in anticipo e ti daremmo un'esportazione completa di ogni workspace. Rerun è open source: ciò su cui girano i tuoi agenti non sparisce con noi."
             },
             "selfHost": {
-                "question": "Posso ospitare il white label da solo?",
-                "answer": "Rerun è open source e gratuito da installare sul proprio server, ma le organizzazioni e il white label girano su Rerun Cloud. Un white label self-hosted con licenza commerciale è possibile su preventivo: scrivici."
+                "question": "Posso ospitare il white label da me?",
+                "answer": "Rerun è open source e gratuito da ospitare, ma organizzazioni e white label girano su Rerun Cloud. Un white label self-hosted con licenza commerciale è possibile su preventivo: scrivici."
             }
         }
     },
     "pricing": {
-        "title": "Prezzi del white label, per cliente.",
-        "lead": "Più clienti gestisci, meno costa ciascuno. Scegli quanti ne hai e inizia la tua prova gratuita: {days} giorni con un workspace cliente, nulla addebitato prima della fine.",
+        "title": "Prezzi white label, per cliente.",
+        "lead": "Più clienti gestisci, meno costa ciascuno. Scegli quanti ne hai e inizia la prova gratuita: {days} giorni con un workspace cliente, nulla addebitato prima della fine.",
         "costAnswer": "Un prezzo per workspace cliente, fatturato mensilmente, da {min} workspace: {start} ciascuno a {min}, {firstStep} in meno per ogni workspace che aggiungi fino a {breakPrice} a {breakAt}, poi {secondStep} in meno per ognuno in più, fino a {floor} da {floorFrom}. Ogni workspace paga il prezzo del numero che raggiungi: {exampleCount} workspace costano {examplePrice} ciascuno, {exampleTotal} al mese.",
         "card": {
             "title": "White label",
-            "line": "Rerun con il tuo brand, un workspace per ognuno dei tuoi clienti.",
+            "line": "Rerun con il tuo brand, un workspace per ogni cliente.",
             "question": "Quanti clienti hai?",
-            "rule": "Ogni cliente che aggiungi abbassa il prezzo di tutti: {firstStep} in meno fino a {breakAt} clienti, poi {secondStep} in meno, con un minimo di {floor}.",
+            "rule": "Ogni cliente che aggiungi abbassa il prezzo di tutti: {firstStep} in meno fino a {breakAt} clienti, poi {secondStep} in meno, minimo {floor}.",
             "valueText": "{count, plural, one {# cliente} other {# clienti}}",
             "valueTextAtLeast": "{count, plural, one {#+ cliente} other {#+ clienti}}",
             "perWorkspace": "Per workspace cliente",
@@ -386,14 +386,14 @@
             "perMonth": "/mese",
             "total": "<total></total> al mese per {count, plural, one {# cliente} other {# clienti}}",
             "totalAtLeast": "<total></total> al mese per {count, plural, one {# cliente} other {# clienti}}, poi {price} per ognuno in più",
-            "start": "Inizia la mia prova gratuita",
+            "start": "Inizia la prova gratuita",
             "included": {
                 "label": "Cosa ottieni",
-                "brand": "<b>Il tuo URL, i tuoi colori e il tuo logo</b>: i tuoi clienti non vedono mai Rerun",
-                "library": "<b>Un'unica libreria di agenti</b>, da mettere in qualsiasi cliente",
+                "brand": "<b>Il tuo URL, i tuoi colori, il tuo logo</b>: i clienti non vedono Rerun",
+                "library": "<b>Una libreria di agenti</b>, da usare in ogni cliente",
                 "control": "<b>Accessi e modelli AI</b> impostati cliente per cliente",
-                "cloud": "<b>Ospitato per te</b>, attivo 24 ore su 24 nel cloud",
-                "clients": "<b>Ogni cliente</b> gestito da un unico posto"
+                "cloud": "<b>Ospitato da noi</b>, attivo 24/7 nel cloud",
+                "clients": "<b>Ogni cliente</b> gestito da un solo posto"
             },
             "talk": "Parla con il team",
             "orTalk": "Oppure prenota una breve call con i fondatori"
@@ -408,10 +408,10 @@
     },
     "workspace": {
         "title": "Ogni cliente ha <fade>un workspace tutto suo.</fade>",
-        "lead": "Non una cartella nel tuo account: un vero workspace, con il suo team, la sua macchina e la sua memoria. È ciò che apre ognuno dei tuoi clienti.",
+        "lead": "Non una cartella nel tuo account: un vero workspace, con il suo team, la sua macchina e la sua memoria. È ciò che apre ogni tuo cliente.",
         "team": {
             "title": "Tutto il suo team, ognuno con un ruolo",
-            "body": "Un cliente invita quante persone vuole, senza costi in più. Gli admin gestiscono il workspace, i membri lo usano e ogni Box dice chi può usare i suoi agenti e chi può gestirli.",
+            "body": "Un cliente invita chi vuole, senza costi extra. Gli admin gestiscono il workspace, i membri lo usano e ogni Box dice chi può usare i suoi agenti e chi può gestirli.",
             "mock": {
                 "title": "Membri",
                 "free": "Nessun posto da pagare",
@@ -431,7 +431,7 @@
         },
         "machine": {
             "title": "Una macchina privata per ogni cliente",
-            "body": "Ogni workspace gira sulla sua macchina nel cloud. I suoi file, i suoi database e le sue password non stanno mai accanto a quelli di un altro cliente.",
+            "body": "Ogni workspace gira sulla sua macchina nel cloud. File, database e password non finiscono mai accanto a quelli di un altro cliente.",
             "mock": {
                 "specs": "{cpu} vCPU · {memory} GB · {disk} GB",
                 "private": "Privata"
@@ -439,7 +439,7 @@
         },
         "approval": {
             "title": "Approvazione prima delle azioni delicate",
-            "body": "Gli agenti lavorano da soli e si fermano solo dove conta: prima di un pagamento, di un'email ai clienti o di un'eliminazione aspettano il via libera del cliente, nell'app o da telefono.",
+            "body": "Gli agenti lavorano da soli e si fermano solo dove serve: prima di un pagamento, di un'email ai clienti o di un'eliminazione aspettano il via libera del cliente, nell'app o da telefono.",
             "mock": {
                 "action": "Invia solleciti di pagamento a 12 clienti",
                 "detail": "12 fatture, oltre 30 giorni di ritardo\nTotal: $8,460"
@@ -447,7 +447,7 @@
         },
         "runs": {
             "title": "Lavoro che gira ogni settimana",
-            "body": "Gli agenti partono ogni mattina, ogni lunedì o quando una app li chiama: lavoro ricorrente che i tuoi clienti ti pagano ogni mese."
+            "body": "Gli agenti partono ogni mattina, ogni lunedì o quando li chiama un'app: lavoro ricorrente che i tuoi clienti ti pagano ogni mese."
         },
         "also": {
             "brain": {
@@ -460,11 +460,11 @@
             },
             "backups": {
                 "title": "Backup notturni",
-                "body": "Cifrati e conservati lontano dalla macchina, ripristinati su richiesta."
+                "body": "Cifrati, lontani dalla macchina, ripristinati su richiesta."
             },
             "audit": {
                 "title": "Un registro di controllo",
-                "body": "Chi ha cambiato un ruolo, approvato una richiesta o aperto il Vault, conservato per un anno."
+                "body": "Chi ha cambiato un ruolo, approvato una richiesta o aperto il Vault, per un anno."
             },
             "twoStep": {
                 "title": "Accesso in due passaggi",
@@ -472,7 +472,7 @@
             },
             "languages": {
                 "title": "{count} lingue",
-                "body": "Ognuno legge l'app nella propria, compresa la scrittura da destra a sinistra."
+                "body": "Ognuno legge l'app nella sua, anche da destra a sinistra."
             }
         }
     }

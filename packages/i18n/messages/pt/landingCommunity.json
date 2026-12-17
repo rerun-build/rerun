@@ -2,15 +2,15 @@
     "metadata": {
         "layout": {
             "title": "Especialistas",
-            "description": "Encontre criadores e estúdios de confiança para projetar, lançar e operar seus agentes de IA no Rerun."
+            "description": "Criadores e estúdios de confiança para projetar, lançar e operar seus agentes de IA no Rerun."
         },
         "directory": {
-            "title": "Contrate os melhores especialistas em IA",
-            "description": "Trabalhe com criadores, freelancers e estúdios avaliados que criam e operam agentes de IA que entregam. Encontre especialistas Rerun por skill e local."
+            "title": "Contrate os melhores experts em IA",
+            "description": "Criadores, freelancers e estúdios avaliados que montam agentes de IA que entregam. Veja especialistas Rerun por skill e local."
         },
         "program": {
             "title": "Seja um especialista Rerun",
-            "description": "Entre no Rerun Expert Program: apareça no diretório, seja indicado a clientes e ganhe 20% recorrentes em cada cliente que trouxer."
+            "description": "Entre no Rerun Expert Program: apareça no diretório, receba clientes e ganhe 20% recorrentes em cada plano que trouxer."
         }
     },
     "jsonLd": {
@@ -20,12 +20,12 @@
     "directory": {
         "eyebrow": "{count, plural, one {# especialista avaliado} other {# especialistas avaliados}}",
         "title": "Encontre seu especialista em IA",
-        "description": "Criadores e estúdios avaliados que montam seus sistemas mais complexos, com Coworkers ligados a cada ferramenta e processo do seu negócio.",
+        "description": "Criadores e estúdios avaliados que montam seus sistemas mais complexos, com coworkers ligados a cada ferramenta e processo do seu negócio.",
         "joinAside": "Junte-se aos especialistas já listados no Rerun",
         "becomeExpert": "Seja um especialista",
         "featured": {
             "label": "Destaques",
-            "title": "Os especialistas que valem a primeira ligação.",
+            "title": "Os especialistas que valem a primeira call.",
             "carousel": "especialistas em destaque"
         },
         "grid": {
@@ -72,7 +72,7 @@
         "segment": "{label}: {value}",
         "any": "qualquer",
         "clear": "Limpar",
-        "noResults": "Nenhum resultado",
+        "noResults": "Nada encontrado",
         "skills": {
             "agent-design": "Design de agentes",
             "workflow-automation": "Automação de fluxos",
@@ -105,22 +105,22 @@
             "emailPlaceholder": "voce@empresa.com",
             "website": "Site da empresa",
             "message": "Mensagem",
-            "messagePlaceholder": "O que você está construindo e com o que precisa de ajuda?"
+            "messagePlaceholder": "O que você está criando e do que precisa?"
         },
         "submit": "Enviar pedido",
         "sending": "Enviando...",
         "sent": {
             "title": "Pedido enviado",
-            "description": "{name} vai responder por e-mail. Geralmente em até 24 horas.",
+            "description": "{name} responde por e-mail, em geral em até 24 horas.",
             "close": "Fechar"
         },
         "validation": {
-            "nameRequired": "O nome é obrigatório",
-            "emailRequired": "O e-mail é obrigatório",
+            "nameRequired": "Informe seu nome",
+            "emailRequired": "Informe seu e-mail",
             "emailInvalid": "E-mail inválido",
             "urlProtocol": "Deve começar com http:// ou https://",
             "messageTooShort": "Conte um pouco mais sobre seu projeto",
-            "messageTooLong": "A mensagem é longa demais"
+            "messageTooLong": "Mensagem longa demais"
         },
         "errors": {
             "unavailable": "Este especialista não está mais disponível.",
@@ -133,74 +133,74 @@
             "eyebrow": "Programa de especialistas",
             "title": "Entre no <mark></mark>Rerun Expert Program",
             "promises": {
-                "listed": "Apareça no diretório de especialistas e seja indicado a clientes",
-                "revenue": "Ganhe 20% recorrentes em cada plano de cliente que você trouxer"
+                "listed": "Entre no diretório e seja indicado a clientes",
+                "revenue": "Ganhe 20% recorrentes por cada plano de cliente que trouxer"
             },
             "findExpert": "Encontrar um especialista",
-            "joined": "Junte-se aos especialistas já listados no Rerun"
+            "joined": "Junte-se aos especialistas do Rerun"
         },
         "showcase": {
             "label": "O diretório",
-            "title": "Esteja entre os melhores talentos.",
-            "lede": "Quem já está listado no Rerun, e o perfil que os clientes veem antes de entrar em contato.",
+            "title": "Entre para o time dos melhores.",
+            "lede": "Quem já está no Rerun e o perfil que os clientes veem antes de chamar.",
             "carousel": "Especialistas Rerun",
             "browseAll": "Ver todos os especialistas"
         },
         "cta": {
             "label": "Programa de especialistas",
             "title": "Seja um especialista Rerun",
-            "subtitle": "Candidate-se uma vez. Analisamos cada candidatura à mão, e um perfil que combina entra no diretório de especialistas."
+            "subtitle": "Candidate-se uma vez. Lemos cada candidatura à mão e, se o perfil combinar, ele entra no diretório."
         },
         "valueProps": {
             "badge": "Por que o Rerun",
             "title": "Por que freelancers e estúdios constroem no Rerun.",
-            "subtitle": "Você entrega o Coworker, o cliente o mantém rodando. Nenhuma infraestrutura para alugar, nenhum documento de passagem que ninguém lê.",
+            "subtitle": "Você entrega o Coworker, o cliente o mantém rodando. Sem infraestrutura para alugar, sem manual que ninguém lê.",
             "cells": {
                 "ship": {
                     "title": "Entregue em dias, não em meses",
-                    "desc": "Comece com Coworkers prontos para rodar e mais de {connectorCount} apps, um clique cada. Nada para provisionar antes da primeira demo."
+                    "desc": "Parta de Coworkers prontos e de mais de {connectorCount} apps, a um clique de cada. Nada a provisionar antes da primeira demo."
                 },
                 "harness": {
                     "title": "Construa o harness, não só o prompt",
-                    "desc": "Escolha exatamente o que o Coworker pode fazer: arquivos, shell, web, memória, seu próprio banco de dados, skills. Cada capacidade é um botão."
+                    "desc": "Escolha o que o Coworker pode fazer: arquivos, shell, web, memória, banco de dados próprio, skills. Cada capacidade é um interruptor."
                 },
                 "board": {
-                    "title": "Entregue um quadro ao vivo, não um log de chat",
-                    "desc": "Execuções, custo, taxa de sucesso e o que precisa de uma pessoa, ao vivo no quadro. Seu cliente vê o trabalho acontecendo sem pedir status para você."
+                    "title": "Entregue um quadro ao vivo, não um log",
+                    "desc": "Execuções, custo, taxa de sucesso e o que precisa de uma pessoa, ao vivo no quadro. Seu cliente acompanha o trabalho sem pedir status."
                 },
                 "handoff": {
-                    "title": "Entregue sem ficar segurando a mão",
-                    "desc": "Antes de qualquer ação sensível, o Coworker para e pergunta ao seu cliente. Ele aprova pelo app ou pelo Slack, então você não fica no circuito para sempre."
+                    "title": "Passe o bastão sem segurar a mão",
+                    "desc": "Antes de qualquer ação sensível, o Coworker para e pergunta ao cliente. Ele aprova pelo app ou pelo Slack, e você sai do circuito."
                 },
                 "running": {
-                    "title": "Continua rodando depois que você sai",
-                    "desc": "Os Coworkers rodam 24/7 na máquina do próprio cliente, por agenda ou por gatilho. Sem babá, sem ligação de emergência às 2h."
+                    "title": "Segue rodando depois que você sai",
+                    "desc": "Os Coworkers rodam 24/7 na máquina do cliente, por agenda ou gatilho. Sem babá, sem chamado às 2h da manhã."
                 },
                 "improving": {
-                    "title": "O Coworker que você entregou continua melhorando",
-                    "desc": "Ele anota o que aprende sobre o cliente, então o trabalho que você entregou fica mais afiado sozinho em vez de envelhecer mal."
+                    "title": "O Coworker entregue só melhora",
+                    "desc": "Ele anota o que aprende sobre o cliente, então o trabalho que você entregou fica mais afiado em vez de envelhecer mal."
                 }
             }
         },
         "benefits": {
             "badge": "O que você ganha",
             "title": "Cresça mais rápido como especialista Rerun.",
-            "subtitle": "Uma candidatura, duas formas de ser pago pelo trabalho que você já faz.",
+            "subtitle": "Uma candidatura, duas formas de ganhar com o trabalho que você já faz.",
             "items": {
                 "listed": {
-                    "title": "Apareça no diretório de especialistas",
-                    "desc": "Um perfil público que os clientes navegam, filtram por skill e orçamento e contatam em um clique. Cada briefing que chega cai direto na sua caixa de entrada."
+                    "title": "Entre no diretório de especialistas",
+                    "desc": "Um perfil público que os clientes exploram, filtram por skill e orçamento e contatam em um clique. Cada briefing cai direto na sua caixa de entrada."
                 },
                 "revenue": {
-                    "title": "Ganhe 20% de cada cliente que você trouxer",
-                    "desc": "Quando um cliente que você trouxe assina, você ganha 20% do plano Rerun dele, todo mês, enquanto ele ficar."
+                    "title": "Ganhe 20% de cada cliente que trouxer",
+                    "desc": "Quando um cliente seu assina, você recebe 20% do plano Rerun dele, todo mês, enquanto ele ficar."
                 }
             }
         },
         "perks": {
             "badge": "Vantagem de especialista",
             "title": "O que todo especialista Rerun ganha.",
-            "subtitle": "Um único nível, nada de pontos para acumular. Veja o que muda no dia em que sua candidatura é aceita.",
+            "subtitle": "Um único nível, sem pontos para acumular. Veja o que muda no dia em que você é aceito.",
             "regular": {
                 "title": "Conta comum",
                 "subtitle": "Qualquer usuário do Rerun"
@@ -212,33 +212,33 @@
             "rows": {
                 "directory": {
                     "label": "Presença no diretório",
-                    "regular": "Fora do diretório, clientes não encontram você",
-                    "expert": "Um perfil público, indexado e filtrável pelos clientes"
+                    "regular": "Fora do diretório, ninguém acha você",
+                    "expert": "Perfil público, indexado e filtrável pelos clientes"
                 },
                 "matching": {
                     "label": "Indicação de clientes",
-                    "regular": "Você mesmo busca seus leads",
-                    "expert": "Briefings recebidos e direcionados a você por skill e orçamento"
+                    "regular": "Você corre atrás dos seus leads",
+                    "expert": "Briefings direcionados a você por skill e orçamento"
                 },
                 "revenue": {
                     "label": "Divisão de receita",
                     "regular": "Nenhuma",
-                    "expert": "20% recorrentes nos planos dos clientes que você trouxer"
+                    "expert": "20% recorrentes nos planos dos clientes que trouxer"
                 },
                 "community": {
                     "label": "Comunidade",
-                    "regular": "Documentação e a caixa de suporte compartilhada",
-                    "expert": "Um canal privado e uma linha direta com a equipe"
+                    "regular": "Docs e a caixa de suporte compartilhada",
+                    "expert": "Canal privado e linha direta com o time"
                 },
                 "earlyAccess": {
                     "label": "Acesso antecipado",
-                    "regular": "Recursos quando são lançados ao público",
-                    "expert": "Novos recursos e modelos antes do lançamento público"
+                    "regular": "Novidades só no lançamento público",
+                    "expert": "Recursos e modelos novos antes de todo mundo"
                 },
                 "coMarketing": {
                     "label": "Co-marketing",
                     "regular": "Nenhum",
-                    "expert": "Perfis em destaque, estudos de caso e apoio nos lançamentos"
+                    "expert": "Perfil em destaque, estudos de caso e apoio nos lançamentos"
                 }
             }
         },
@@ -246,11 +246,11 @@
             "button": "Quero ser especialista",
             "sent": {
                 "title": "Candidatura recebida",
-                "description": "Analisamos cada candidatura à mão. Se combinar, seu perfil entra no diretório de especialistas.",
+                "description": "Lemos cada candidatura à mão. Se combinar, seu perfil entra no diretório de especialistas.",
                 "close": "Fechar"
             },
             "title": "Candidate-se ao Expert Program",
-            "description": "Conte quem você é. Analisamos cada candidatura à mão.",
+            "description": "Conte quem você é. Lemos cada candidatura à mão.",
             "fields": {
                 "name": "Nome ou estúdio",
                 "namePlaceholder": "Ada Lovelace",
@@ -270,14 +270,14 @@
             "submit": "Enviar candidatura",
             "sending": "Enviando...",
             "validation": {
-                "nameRequired": "O nome é obrigatório",
-                "emailRequired": "O e-mail é obrigatório",
+                "nameRequired": "Informe seu nome",
+                "emailRequired": "Informe seu e-mail",
                 "emailInvalid": "E-mail inválido",
-                "locationTooLong": "A localização é longa demais",
+                "locationTooLong": "Localização longa demais",
                 "urlProtocol": "Deve começar com http:// ou https://"
             },
             "errors": {
-                "alreadyApplied": "Este e-mail já está registrado. Vamos responder em breve.",
+                "alreadyApplied": "Este e-mail já está registrado. Logo respondemos.",
                 "invalid": "Confira o formulário e tente de novo.",
                 "failed": "Algo deu errado. Tente de novo."
             }
@@ -288,11 +288,11 @@
             "capabilities": {
                 "filesystem": {
                     "label": "Ler e gravar arquivos",
-                    "blurb": "Trabalha com arquivos do seu workspace"
+                    "blurb": "Mexe nos arquivos do workspace"
                 },
                 "shell": {
                     "label": "Executar comandos",
-                    "blurb": "Executa comandos na sua Box"
+                    "blurb": "Roda comandos na própria Box"
                 },
                 "web": {
                     "label": "Navegar na web",
@@ -300,7 +300,7 @@
                 },
                 "memory": {
                     "label": "Lembrar das coisas",
-                    "blurb": "Salva e recupera informações"
+                    "blurb": "Guarda e recupera informações"
                 },
                 "db": {
                     "label": "Acessar dados",
@@ -316,25 +316,25 @@
                 },
                 "schedule": {
                     "label": "Agendar tarefas",
-                    "blurb": "Planeja trabalho para depois"
+                    "blurb": "Planeja o trabalho para depois"
                 },
                 "callAgent": {
                     "label": "Trabalhar com outros coworkers",
-                    "blurb": "Delega a colegas"
+                    "blurb": "Delega aos colegas"
                 },
                 "askUser": {
                     "label": "Fazer perguntas a você",
-                    "blurb": "Pausa para perguntar com opções de resposta"
+                    "blurb": "Pausa e pergunta, com opções de resposta"
                 },
                 "requestApproval": {
                     "label": "Pedir aprovação",
-                    "blurb": "Pausa até você dar o sinal verde"
+                    "blurb": "Espera o seu sinal verde"
                 }
             }
         },
         "hitl": {
             "agent": "Margo · Cobrança de faturas",
-            "question": "Duas faturas da acme.com estão 20 dias atrasadas. Como devo cobrá-las?",
+            "question": "Duas faturas da acme.com estão 20 dias atrasadas. Como devo cobrar?",
             "options": {
                 "remind": "Enviar um lembrete firme para billing@acme.com",
                 "call": "Ligar antes para o financeiro",
@@ -350,7 +350,7 @@
                 "preview": "Assunto: Fatura #1042: pagamento em atraso\n\nOlá, a fatura #1042 ($230) venceu em 20 de agosto."
             },
             "resume": {
-                "question": "Ligando para o contato do financeiro · lembrete na fila",
+                "question": "Ligando para o financeiro · lembrete na fila",
                 "approval": "Reembolso enviado · cliente avisado",
                 "permission": "E-mail enviado para billing@acme.com"
             }
@@ -402,7 +402,7 @@
                 },
                 "lead": {
                     "source": "Novo e-mail de um lead",
-                    "action": "Jules está escrevendo uma resposta"
+                    "action": "Jules está redigindo a resposta"
                 },
                 "payment": {
                     "source": "Um pagamento acabou de falhar",
@@ -429,15 +429,15 @@
             "cards": {
                 "invoiceChasing": {
                     "name": "Cobrança de faturas",
-                    "description": "Cobrar faturas atrasadas sem desgastar o cliente.",
+                    "description": "Cobrar faturas atrasadas sem queimar o cliente.",
                     "lines": {
                         "1": "## Procedimento",
                         "2": "1. Puxar as faturas em aberto do Stripe todo dia",
-                        "3": "2. Enviar um primeiro lembrete 7 dias após o vencimento",
-                        "4": "3. Escalar para o responsável pela conta após 2 tentativas",
+                        "3": "2. Enviar o 1º lembrete 7 dias após o vencimento",
+                        "4": "3. Escalar ao responsável após 2 tentativas",
                         "5": "4. Registrar cada contato no histórico do CRM",
                         "6": "## Exceções",
-                        "7": "- Nunca cobrar uma fatura abaixo de $50",
+                        "7": "- Nunca cobrar fatura abaixo de $50",
                         "8": "- Ler references/tone.md antes de escalar"
                     }
                 },
@@ -447,23 +447,23 @@
                     "lines": {
                         "1": "## Cobrança",
                         "2": "- Paga por volta do dia 30, às vezes depois",
-                        "3": "- Toda fatura exige um número de pedido de compra",
-                        "4": "- As faturas vão para ap@acme.co, não para a Dana",
+                        "3": "- Toda fatura exige número de pedido de compra",
+                        "4": "- Faturas vão para ap@acme.co, não para a Dana",
                         "5": "## Pessoas",
-                        "6": "- Dana Reyes cuida das operações, responde em um dia",
+                        "6": "- Dana Reyes cuida das operações e responde em um dia",
                         "7": "- Escalonamentos passam pelo COO"
                     }
                 },
                 "emailTone": {
                     "name": "Tom dos e-mails",
-                    "description": "Como o usuário quer que os leads sejam abordados.",
+                    "description": "Como o usuário quer abordar os leads.",
                     "lines": {
                         "1": "## Voz",
                         "2": "- Inglês, formal, sem emoji",
                         "3": "- Assinar como o fundador, não como assistente",
                         "4": "- Menos de 120 palavras",
                         "5": "## Momento",
-                        "6": "- Fazer follow-up duas vezes e parar",
+                        "6": "- Dois follow-ups e parar",
                         "7": "- Enviar assim que o rascunho estiver pronto"
                     }
                 }
@@ -482,7 +482,7 @@
                 "learned": {
                     "label": "Aprendido",
                     "text": "Escalonamentos da Acme passam pelo COO",
-                    "after": "3. Escalar para o COO após 2 tentativas"
+                    "after": "3. Escalar ao COO após 2 tentativas"
                 }
             }
         }

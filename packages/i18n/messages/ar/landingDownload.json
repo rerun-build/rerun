@@ -27,7 +27,7 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 أو أحدث، x64 وArm.",
-            "warning": "تطبيق Windows غير موقّع بعد. إذا عرض Windows رسالة \"قام Windows بحماية الكمبيوتر\"، فانقر على \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".",
+            "warning": "تطبيق Windows غير موقّع بعد. إذا ظهرت رسالة \"قام Windows بحماية الكمبيوتر\"، انقر \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".",
             "x64": "x64",
             "arm64": "Arm"
         },
@@ -48,11 +48,11 @@
         },
         "quickAsk": {
             "title": "السؤال السريع",
-            "body": "⌘⇧Space على Mac، وCtrl+Shift+Space على Windows وLinux: سؤال لـ Chief of Staff من أي تطبيق، والإجابة تنتظرك في Rerun."
+            "body": "⌘⇧Space على Mac، وCtrl+Shift+Space على Windows وLinux: اسأل Chief of Staff من أي تطبيق، وتنتظرك الإجابة في Rerun."
         },
         "always": {
             "title": "يعمل دائمًا",
-            "body": "إغلاق النافذة يُبقي Rerun في شريط القوائم أو علبة النظام، مع عدد ما ينتظرك على أيقونته."
+            "body": "إغلاق النافذة يُبقي Rerun في شريط القوائم أو علبة النظام، وعلى أيقونته عدد ما ينتظرك."
         }
     },
     "section": {

@@ -15,7 +15,7 @@
         "other": "Altele"
     },
     "connectors": {
-        "none": "Nu necesită aplicații",
+        "none": "Fără aplicații",
         "label": "Aplicații: {apps}"
     }
 }

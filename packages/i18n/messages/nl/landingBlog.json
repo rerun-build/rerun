@@ -1,15 +1,15 @@
 {
     "seo": {
-        "metaTitle": "Rerun Blog: gidsen over AI-agents, vergelijkingen en nieuws",
-        "pagedTitle": "Rerun Blog: gidsen over AI-agents, vergelijkingen en nieuws (pagina {page})",
-        "metaDescription": "Praktische gidsen over AI-agents, eerlijke vergelijkingen van tools die mensen tegen elkaar afwegen, en wat we uitbrengen, van het team achter Rerun.",
+        "metaTitle": "Rerun-blog: AI-agentgidsen, vergelijkingen en nieuws",
+        "pagedTitle": "Rerun-blog: AI-agentgidsen, vergelijkingen en nieuws (pagina {page})",
+        "metaDescription": "Praktische gidsen over AI-agents, eerlijke vergelijkingen van tools en wat we uitbrengen, van het team achter Rerun.",
         "blogName": "Rerun-blog",
         "home": "Home"
     },
     "index": {
         "eyebrow": "Gidsen, engineering en productnieuws",
         "title": "Blog en updates",
-        "lede": "Hoe je coworkers bouwt, laat draaien en volgt: praktische gidsen, technische verdiepingen en productnieuws van het team achter Rerun.",
+        "lede": "Coworkers bouwen, laten draaien en volgen: praktische gidsen, technische verdieping en productnieuws van het team achter Rerun.",
         "empty": "Hier staan nog geen artikelen.",
         "latestLabel": "Nieuw",
         "latestTitle": "Het laatste nieuws van het team.",
@@ -34,12 +34,12 @@
     "article": {
         "breadcrumb": "Kruimelpad",
         "blog": "Blog",
-        "readingTime": "{minutes} min leestijd",
+        "readingTime": "{minutes} min lezen",
         "faq": "Veelgestelde vragen",
         "writtenBy": "Geschreven door",
         "backToBlog": "Terug naar de blog",
         "ctaTitle": "Zet er een coworker op",
-        "ctaBody": "Bouw er in een paar minuten een en zie hem live aan het werk.",
+        "ctaBody": "Bouw er in minuten een en zie hem live aan het werk.",
         "ctaButton": "Gratis beginnen",
         "compare": "Rerun vergelijken",
         "compareWith": "Rerun vs {competitor}",
@@ -49,7 +49,7 @@
         "shareLinkedIn": "Rerun op LinkedIn",
         "copyLink": "Link kopiëren",
         "summarizeWith": "Samenvatten met",
-        "summarizePrompt": "Vat de belangrijkste inzichten van {url} samen en analyseer ze",
+        "summarizePrompt": "Vat {url} samen en analyseer de belangrijkste inzichten",
         "copyCode": "Code kopiëren",
         "prompt": "Prompt",
         "showFullPrompt": "Hele prompt tonen",

@@ -93,7 +93,7 @@
         "useCases": {
             "findLeads": {
                 "label": "Müşteri adayı bulun",
-                "description": "İş ilanları, çalışan sayısı ve CRM'iniz, karşılaştırılmış."
+                "description": "İş ilanları, kadro ve CRM'iniz, çaprazlanmış."
             },
             "trackSales": {
                 "label": "Satışları takip edin",
@@ -105,7 +105,7 @@
             },
             "watchCompetitors": {
                 "label": "Rakipleri izleyin",
-                "description": "Fiyatları, lansmanları, sizin anahtar kelime açıklarınız."
+                "description": "Fiyatları, lansmanları, sizdeki anahtar kelime boşlukları."
             },
             "createContent": {
                 "label": "İçerik üretin",
@@ -117,7 +117,7 @@
             },
             "replyCustomers": {
                 "label": "Müşterilere yanıt verin",
-                "description": "Okunmamış konuşmalar sıralanır ve sizin üslubunuzla yanıtlanır."
+                "description": "Okunmamışlar ayıklanır, sizin üslubunuzla yanıtlanır."
             },
             "triageInbox": {
                 "label": "Gelen kutunuzu ayıklayın",
@@ -129,13 +129,13 @@
             },
             "trackOrders": {
                 "label": "Siparişlerinizi takip edin",
-                "description": "Gecikenler tespit edilir, önce müşterileriniz bilgilendirilir."
+                "description": "Gecikenler bulunur, müşteri önce haberdar olur."
             }
         },
         "community": {
             "experts": {
                 "label": "Uzmanlar",
-                "description": "Onaylı coworker geliştiricilerine göz atın ve onları işe alın."
+                "description": "Onaylı coworker geliştiricilerine göz atın, işe alın."
             },
             "discord": {
                 "label": "Discord",
@@ -145,7 +145,7 @@
         "resources": {
             "docs": {
                 "label": "Dokümantasyon",
-                "description": "Coworker'larınızı oluşturun, bağlayın ve yayına alın."
+                "description": "Coworker'larınızı kurun, bağlayın, yayına alın."
             },
             "blog": {
                 "label": "Blog",
@@ -308,7 +308,7 @@
         "useCasePages": {
             "find-leads": {
                 "label": "Müşteri adayı bulun",
-                "description": "İş ilanları, çalışan sayısı ve CRM'iniz, karşılaştırılmış."
+                "description": "İş ilanları, kadro ve CRM'iniz, çaprazlanmış."
             },
             "track-sales": {
                 "label": "Satışları takip edin",
@@ -320,7 +320,7 @@
             },
             "watch-competitors": {
                 "label": "Rakipleri izleyin",
-                "description": "Fiyatları, lansmanları, sizin anahtar kelime açıklarınız."
+                "description": "Fiyatları, lansmanları, sizdeki anahtar kelime boşlukları."
             },
             "create-content": {
                 "label": "İçerik üretin",
@@ -332,7 +332,7 @@
             },
             "reply-to-customers": {
                 "label": "Müşterilere yanıt verin",
-                "description": "Okunmamış konuşmalar sıralanır ve sizin üslubunuzla yanıtlanır."
+                "description": "Okunmamışlar ayıklanır, sizin üslubunuzla yanıtlanır."
             },
             "triage-inbox": {
                 "label": "Gelen kutunuzu ayıklayın",
@@ -344,7 +344,7 @@
             },
             "track-orders": {
                 "label": "Siparişlerinizi takip edin",
-                "description": "Gecikenler tespit edilir, önce müşterileriniz bilgilendirilir."
+                "description": "Gecikenler bulunur, müşteri önce haberdar olur."
             },
             "chase-invoices": {
                 "label": "Faturaların peşine düşün",
@@ -426,7 +426,7 @@
             "acceptableUse": "Kabul Edilebilir Kullanım",
             "privacy": "Gizlilik Politikası",
             "cookies": "Çerez Politikası",
-            "dpa": "Veri İşleme Sözleşmesi",
+            "dpa": "DPA",
             "partnerTerms": "White Label Şartları"
         },
         "copyright": "© {year} Rerun, {legalName}. Tüm hakları saklıdır.",

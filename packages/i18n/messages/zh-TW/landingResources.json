@@ -1,12 +1,12 @@
 {
     "metadata": {
         "title": "橫幅材質",
-        "description": "為您的 Rerun 專家個人檔案提供免費橫幅材質：下載現成的背景圖，一分鐘內就能加到您的公開專家頁面。"
+        "description": "為您的 Rerun 專家檔案準備的免費橫幅材質：下載現成背景，一分鐘內加到公開專家頁面。"
     },
     "banners": {
         "eyebrow": "專家專用",
         "title": "橫幅材質",
-        "description": "我們為 Rerun 專家個人檔案使用的一系列流體玻璃材質。可免費下載，隨您自由使用。",
+        "description": "我們用在 Rerun 專家檔案的流體玻璃材質。免費下載，隨意使用。",
         "download": "下載",
         "downloadFile": "下載 {file}",
         "alts": {

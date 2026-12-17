@@ -1,15 +1,15 @@
 {
     "seo": {
-        "metaTitle": "Blog da Rerun: guias, comparativos e novidades de IA",
-        "pagedTitle": "Blog da Rerun: guias, comparativos e novidades de IA (página {page})",
-        "metaDescription": "Guias práticos sobre agentes de IA, comparativos honestos das ferramentas que as pessoas colocam lado a lado e o que lançamos, da equipe que cria a Rerun.",
-        "blogName": "Blog da Rerun",
+        "metaTitle": "Blog do Rerun: guias de IA, comparativos e novidades",
+        "pagedTitle": "Blog do Rerun: guias de agentes de IA, comparativos e novidades (página {page})",
+        "metaDescription": "Guias práticos de agentes de IA, comparativos honestos das ferramentas do mercado e o que lançamos, pela equipe que cria o Rerun.",
+        "blogName": "Blog do Rerun",
         "home": "Início"
     },
     "index": {
         "eyebrow": "Guias, engenharia e novidades do produto",
         "title": "Blog e novidades",
-        "lede": "Como criar, executar e acompanhar coworkers: guias práticos, análises técnicas e novidades do produto da equipe por trás da Rerun.",
+        "lede": "Como criar, rodar e acompanhar coworkers: guias práticos, bastidores técnicos e novidades da equipe do Rerun.",
         "empty": "Ainda não há artigos aqui.",
         "latestLabel": "Recentes",
         "latestTitle": "As últimas da equipe.",
@@ -39,9 +39,9 @@
         "writtenBy": "Escrito por",
         "backToBlog": "Voltar ao blog",
         "ctaTitle": "Coloque um coworker nisso",
-        "ctaBody": "Crie um em minutos e veja ele trabalhar ao vivo.",
+        "ctaBody": "Crie um em minutos e veja trabalhando ao vivo.",
         "ctaButton": "Comece grátis",
-        "compare": "Comparar a Rerun",
+        "compare": "Comparar o Rerun",
         "compareWith": "Rerun vs {competitor}",
         "related": "Artigos relacionados",
         "onThisPage": "Nesta página",
@@ -56,7 +56,7 @@
         "collapse": "Recolher"
     },
     "feed": {
-        "title": "Blog da Rerun",
-        "description": "Guias, notas de engenharia e novidades do produto da equipe por trás da Rerun."
+        "title": "Blog do Rerun",
+        "description": "Guias, notas de engenharia e novidades da equipe do Rerun."
     }
 }

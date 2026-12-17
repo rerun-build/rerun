@@ -33,7 +33,7 @@
             },
             "human-in-the-loop": {
                 "label": "Umano nel loop",
-                "description": "Chiedono prima di fare qualsiasi cosa importante."
+                "description": "Chiedono prima di ogni azione importante."
             },
             "runs-24-7": {
                 "label": "Attivi 24/7, nel cloud",
@@ -101,7 +101,7 @@
             },
             "runAds": {
                 "label": "Gestisci le tue ads",
-                "description": "Spesa letta ogni giorno, quelle in perdita messe in pausa."
+                "description": "Spesa letta ogni giorno, le campagne in perdita in pausa."
             },
             "watchCompetitors": {
                 "label": "Osserva i concorrenti",
@@ -228,7 +228,7 @@
             },
             "human-in-the-loop": {
                 "label": "Umano nel loop",
-                "description": "Chiedono prima di fare qualsiasi cosa importante."
+                "description": "Chiedono prima di ogni azione importante."
             },
             "bring-your-own-ai": {
                 "label": "Porta la tua AI",
@@ -316,7 +316,7 @@
             },
             "run-ads": {
                 "label": "Gestisci le tue ads",
-                "description": "Spesa letta ogni giorno, quelle in perdita messe in pausa."
+                "description": "Spesa letta ogni giorno, le campagne in perdita in pausa."
             },
             "watch-competitors": {
                 "label": "Osserva i concorrenti",

@@ -1,7 +1,7 @@
 {
     "site": {
         "title": "Rerun：运行在您的 ChatGPT 或 Claude 套餐上的 AI 员工",
-        "description": "雇佣负责销售、客服、营销和行政的 AI 员工。他们使用您的 ChatGPT 或 Claude 套餐、附赠积分或您的 API 密钥运行。免费试用 {trialDays} 天。"
+        "description": "雇用负责销售、客服、营销和行政的 AI 员工。他们使用您的 ChatGPT 或 Claude 套餐、内含积分或 API 密钥。免费试用 {trialDays} 天。"
     },
     "nav": {
         "items": {
@@ -17,31 +17,31 @@
         "features": {
             "coworkers": {
                 "label": "同事",
-                "description": "交给它一项工作，它会把完成的成果交回来。"
+                "description": "交给它一项工作，成果带回来。"
             },
             "coworker-manager": {
                 "label": "同事管理器",
-                "description": "说出您的需求，它会通知合适的同事。"
+                "description": "说出需求，由它交给合适的同事。"
             },
             "computer-use": {
                 "label": "电脑操作",
-                "description": "它像真人一样在您的应用里工作。"
+                "description": "像真人一样在您的应用里干活。"
             },
             "tools": {
                 "label": "内含 {count}+ 种工具",
-                "description": "Gmail、Stripe、HubSpot 以及任何 MCP 服务器。"
+                "description": "Gmail、Stripe、HubSpot 和任意 MCP。"
             },
             "human-in-the-loop": {
                 "label": "人工把关",
-                "description": "做任何重要的事之前，他们都会先问您。"
+                "description": "重要的事，先问过您。"
             },
             "runs-24-7": {
                 "label": "全天候运行，在云端",
-                "description": "夜晚、周末、合上电脑：它照样运行。"
+                "description": "夜晚、周末、合上电脑，照常运行。"
             },
             "second-brain": {
                 "label": "第二大脑",
-                "description": "它了解您的产品、您的市场和您的语气。"
+                "description": "它懂您的产品、市场和语气。"
             },
             "workspaces": {
                 "label": "工作区",
@@ -49,7 +49,7 @@
             },
             "invite-your-team": {
                 "label": "邀请整个团队",
-                "description": "所有人都在同一个看板上，无需额外费用。"
+                "description": "人人加入，零额外费用，共用一个看板。"
             },
             "coworkers-work-together": {
                 "label": "同事协同工作",
@@ -63,7 +63,7 @@
             },
             "freelancers": {
                 "label": "自由职业",
-                "description": "您一直没时间处理的后台事务。"
+                "description": "您一直没空做的后台事务。"
             },
             "ecommerce": {
                 "label": "电商",
@@ -184,11 +184,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "同事",
-                "description": "交给它一项工作，它把完成的成果交回来。"
+                "description": "交给它一项工作，成果带回来。"
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "说出您的需求，它会给合适的同事布置任务。"
+                "description": "说出需求，它给合适的同事布置任务。"
             },
             "coworkers-work-together": {
                 "label": "同事协同工作",
@@ -196,11 +196,11 @@
             },
             "second-brain": {
                 "label": "第二大脑",
-                "description": "您的产品、市场和语气，集中在一处。"
+                "description": "您的产品、市场和语气，集中一处。"
             },
             "computer-use": {
                 "label": "电脑操作",
-                "description": "它像真人一样在您的应用里工作。"
+                "description": "像真人一样在您的应用里干活。"
             },
             "your-computer": {
                 "label": "您自己的电脑",
@@ -208,7 +208,7 @@
             },
             "tools": {
                 "label": "{connectors}+ 种工具",
-                "description": "Gmail、Stripe、LinkedIn、WhatsApp 以及任何 MCP 服务器。"
+                "description": "Gmail、Stripe、LinkedIn、WhatsApp 和任何 MCP。"
             },
             "lead-data": {
                 "label": "潜在客户与 SEO 数据",
@@ -224,15 +224,15 @@
             },
             "runs-24-7": {
                 "label": "全天候运行，在云端",
-                "description": "定时任务和 Webhook，合上电脑也照样运行。"
+                "description": "定时任务和 Webhook，合上电脑照样运行。"
             },
             "human-in-the-loop": {
                 "label": "人工把关",
-                "description": "做任何重要的事之前，他们都会先问您。"
+                "description": "重要的事，先问过您。"
             },
             "bring-your-own-ai": {
                 "label": "自带 AI",
-                "description": "您的 Claude 或 ChatGPT 套餐，或您自己的 API 密钥。"
+                "description": "您的 Claude 或 ChatGPT 套餐，或自有 API 密钥。"
             },
             "security": {
                 "label": "安全",
@@ -240,7 +240,7 @@
             },
             "workspaces": {
                 "label": "工作区与团队",
-                "description": "每项业务一个工作区，整个团队免费加入。"
+                "description": "每项业务一个工作区，全团队免费。"
             }
         },
         "industryPages": {
@@ -250,7 +250,7 @@
             },
             "freelancers": {
                 "label": "自由职业",
-                "description": "您一直没时间处理的后台事务。"
+                "description": "您一直没空做的后台事务。"
             },
             "ecommerce": {
                 "label": "电商",
@@ -381,7 +381,7 @@
     "footer": {
         "ctaTitle": "您的第一位同事<br></br>只需三分钟",
         "ctaButton": "免费开始",
-        "tagline": "让同事来完成您的工作。构建他们，看着他们工作，一切尽在掌握。",
+        "tagline": "把工作交给同事。构建它们，看它们干活，一切尽在掌握。",
         "productHuntAlt": "Rerun - 真正动手干活的开源 AI 同事 | Product Hunt",
         "columns": {
             "features": "功能",
@@ -429,7 +429,7 @@
             "dpa": "数据处理协议",
             "partnerTerms": "白标条款"
         },
-        "copyright": "© {year} Rerun，由 {legalName} 出品。保留所有权利。",
+        "copyright": "© {year} Rerun，{legalName}。保留所有权利。",
         "language": "语言",
         "categories": {
             "agencies": "代理机构",
@@ -458,12 +458,12 @@
     "notFound": {
         "homeAria": "Rerun 首页",
         "title": "这个页面跑偏了。",
-        "body": "您要找的页面不存在或已移动。我们带您回到正轨。",
+        "body": "您要找的页面不存在或已搬家。我们带您回去。",
         "back": "返回首页"
     },
     "crash": {
         "title": "出了点问题。",
-        "body": "此页面遇到了意外错误。重新加载即可从中断处继续。",
+        "body": "此页面出错了。重新加载即可继续。",
         "reload": "重新加载",
         "back": "返回首页"
     },
@@ -471,7 +471,7 @@
         "default": {
             "line1": "让 AI 帮您",
             "line2": "完成任务",
-            "accent": "即使在您睡觉时。"
+            "accent": "连您睡觉时也不停。"
         },
         "experts": {
             "line1": "雇佣最好的",

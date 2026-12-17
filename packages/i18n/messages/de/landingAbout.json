@@ -1,18 +1,18 @@
 {
-    "metaTitle": "Über Rerun: das Unternehmen hinter deinen KI-Coworkern",
+    "metaTitle": "Über Rerun: das Team hinter deinen KI-Coworkern",
     "metaDescription": "Rerun baut KI-Coworker, die mit deinem ChatGPT- oder Claude-Abo laufen. Open Source, selbst hostbar, betrieben von Reunit SA in Luxemburg.",
     "eyebrow": "Über uns",
     "headline": "Wir bauen die Coworker, die wir selbst einstellen wollten.",
-    "lede": "Rerun gibt einem Team KI-Coworker für Vertrieb, Support, Marketing und Verwaltung. Sie arbeiten in deinen eigenen Apps, mit deinem ChatGPT- oder Claude-Abo, dem enthaltenen Guthaben oder deinem eigenen API-Schlüssel.",
+    "lede": "Rerun gibt Teams KI-Coworker für Vertrieb, Support, Marketing und Admin. Sie arbeiten in deinen Apps, mit deinem ChatGPT- oder Claude-Abo, inklusive Guthaben oder eigenem API-Schlüssel.",
     "mission": {
         "label": "Warum Rerun",
-        "title": "Gib die Arbeit ab, nicht einen Workflow.",
-        "first": "Die meisten KI-Tools verlangen ein Flussdiagramm oder dass du im Chat sitzen bleibst. Ein Coworker übernimmt stattdessen eine Aufgabe: Er liest, was dein Team aufgeschrieben hat, öffnet deine Apps auf seinem eigenen Bildschirm, arbeitet nach Plan und fragt nach, bevor er etwas tut, das Folgen hat.",
-        "second": "Ein kleines Team sollte diese Hilfe in Minuten einstellen, alle ohne Aufpreis einladen und sie bei zugeklapptem Laptop weiterlaufen lassen können."
+        "title": "Gib Arbeit ab, keinen Workflow.",
+        "first": "Die meisten KI-Tools wollen ein Flussdiagramm oder dein Dauerchatten. Ein Coworker übernimmt stattdessen einen Job: Er liest, was dein Team notiert hat, öffnet deine Apps auf eigenem Bildschirm, arbeitet nach Zeitplan und fragt nach, bevor etwas Folgen hat.",
+        "second": "Ein kleines Team sollte diese Hilfe in Minuten einstellen, alle ohne Aufpreis einladen und sie auch bei zugeklapptem Laptop weiterlaufen lassen können."
     },
     "principles": {
         "label": "Wie es gebaut ist",
-        "title": "Drei Entscheidungen, zu denen wir stehen.",
+        "title": "Drei Prinzipien, zu denen wir stehen.",
         "items": {
             "machine": {
                 "title": "Eine Maschine pro Workspace",
@@ -20,11 +20,11 @@
             },
             "openSource": {
                 "title": "Open Source",
-                "body": "Rerun ist Open Source unter der AGPL-3.0-Lizenz. Lies den Code, verfolge jede Änderung oder hoste es auf deinem eigenen Server."
+                "body": "Rerun ist Open Source unter AGPL-3.0. Lies den Code, verfolge jede Änderung oder hoste es selbst."
             },
             "yourModel": {
                 "title": "Dein Modell, dein Abo",
-                "body": "Coworker laufen mit dem ChatGPT- oder Claude-Abo, das du schon bezahlst, mit dem Guthaben eines Plans oder mit deinem eigenen API-Schlüssel."
+                "body": "Coworker laufen mit deinem ChatGPT- oder Claude-Abo, dem Guthaben deines Plans oder deinem eigenen API-Schlüssel."
             }
         }
     },

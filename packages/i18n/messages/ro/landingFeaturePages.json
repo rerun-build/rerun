@@ -1,8 +1,8 @@
 {
     "hub": {
         "crumb": "Funcționalități",
-        "title": "Tot ce îi trebuie unui coworker ca să-și facă treaba.",
-        "lede": "Memorie, skill-uri, aplicații și un computer propriu. Iată cu ce vine fiecare coworker și cum păstrați controlul asupra lui.",
+        "title": "Tot ce-i trebuie unui coworker ca să-și facă treaba.",
+        "lede": "Memorie, skill-uri, aplicații și un computer propriu. Iată cu ce vine fiecare coworker și cum rămâneți în control.",
         "metaTitle": "Funcționalități: tot ce primește un coworker AI",
         "metaDescription": "Memorie, skill-uri, aplicații și un computer propriu: tot ce primește un coworker Rerun, de la Chief of Staff la securitate, și cum păstrați controlul.",
         "all": {
@@ -17,14 +17,14 @@
                 "3": "O mașină privată în cloud",
                 "4": "{monthlyCredits} credite Rerun pe lună",
                 "5": "{connectors}+ aplicații",
-                "6": "Propriul AI, fără cost suplimentar"
+                "6": "AI-ul dumneavoastră, fără cost în plus"
             },
             "extras": "LinkedIn Pro, WhatsApp Pro și Slack Pro sunt aplicații plătite, iar creditele suplimentare vin în pachete de {packCredits} la {packPrice}.",
             "cta": "Vedeți planurile"
         },
         "faq": {
             "1": {
-                "question": "Sunt toate aceste funcționalități într-un singur plan?",
+                "question": "Sunt toate funcțiile într-un singur plan?",
                 "answer": "Da. Pro include toate funcționalitățile de pe această pagină, cu coworkeri și locuri nelimitate și {monthlyCredits} credite Rerun pe lună. Doar LinkedIn Pro, WhatsApp Pro, Slack Pro și creditele suplimentare se facturează separat."
             },
             "2": {
@@ -33,11 +33,11 @@
             },
             "3": {
                 "question": "Trebuie să configurez fiecare funcționalitate?",
-                "answer": "Nu. Chief of Staff vă construiește coworkerii, cu aplicațiile, skill-urile și rutinele lor, pornind de la ce îi spuneți. Vă conectați conturile atunci când un coworker vi le cere."
+                "answer": "Nu. Chief of Staff vă construiește coworkerii, cu aplicații, skill-uri și rutine, după ce îi spuneți. Vă conectați conturile când un coworker le cere."
             },
             "4": {
                 "question": "Pot rula Rerun pe propriile servere?",
-                "answer": "Da. Rerun este open source sub licența AGPL-3.0 și rulează pe propriul server cu Docker. O instalare self-hosted are coworkerii, memoria, skill-urile, rutinele și aplicațiile, dar nu și ce oferă doar un serviciu găzduit: creditele incluse, LinkedIn Pro, WhatsApp Pro și datele plătite."
+                "answer": "Da. Rerun este open source sub AGPL-3.0 și rulează pe propriul server cu Docker. O instalare self-hosted are coworkerii, memoria, skill-urile, rutinele și aplicațiile, dar nu ce oferă doar serviciul găzduit: creditele incluse, LinkedIn Pro, WhatsApp Pro și datele plătite."
             }
         }
     },
@@ -49,8 +49,8 @@
         "howItWorks": "Cum funcționează",
         "worksWith": {
             "title": "Funcționează cu",
-            "leadWithApps": "Aplicațiile în care lucrează și funcționalitățile cu care se completează.",
-            "lead": "Funcționalitățile cu care se completează."
+            "leadWithApps": "Aplicațiile în care lucrează și funcțiile cu care se completează.",
+            "lead": "Funcțiile cu care se completează."
         },
         "templates": {
             "lead": "Coworkeri gata făcuți din bibliotecă, instalați într-un minut.",
@@ -61,10 +61,10 @@
         "coworkers": {
             "crumb": "Coworkeri",
             "title": "Angajați un coworker AI, nu un flux de lucru.",
-            "lede": "Descrieți-i postul într-o frază. Primește memorie, skill-uri, aplicații și un computer propriu, lucrează după propriul program și vă spune ce a făcut.",
-            "metaTitle": "Coworkeri AI: agenți AI care au un post",
+            "lede": "Dați-i postul într-o frază. Primește memorie, skill-uri, aplicații și computer propriu, lucrează după programul lui și vă spune ce a făcut.",
+            "metaTitle": "Coworkeri AI: agenți cu un post al lor",
             "metaDescription": "Un coworker Rerun este un agent AI angajat pentru un post, cu memorie, skill-uri, aplicații și computer în cloud. Lucrează după program și raportează.",
-            "caption": "Un coworker la lucru pe propriul ecran, apoi spunând ce tocmai a făcut.",
+            "caption": "Un coworker la lucru pe propriul ecran, apoi spunând ce a făcut.",
             "plate": {
                 "name": "Agent de vânzări",
                 "job": "Găsește clienți noi în fiecare dimineață"
@@ -72,15 +72,15 @@
             "steps": {
                 "1": {
                     "title": "Descrieți postul",
-                    "body": "Spuneți-i lui Chief of Staff de ce aveți nevoie într-o frază sau instalați un coworker gata făcut din biblioteca de șabloane.",
+                    "body": "Spuneți-i lui Chief of Staff într-o frază de ce aveți nevoie sau instalați un coworker gata făcut din biblioteca de șabloane.",
                     "ui": {
-                        "2": "Creează-mi un coworker nou",
+                        "2": "Creați-mi un coworker nou",
                         "3": "Șabloane"
                     }
                 },
                 "2": {
                     "title": "Se configurează singur",
-                    "body": "Își scrie sufletul, skill-urile și programul, apoi afișează câte un card pentru fiecare aplicație în care trebuie să vă conectați.",
+                    "body": "Își scrie sufletul, skill-urile și programul, apoi arată câte un card pentru fiecare aplicație în care trebuie să vă conectați.",
                     "ui": {
                         "2": "Conectați-vă"
                     }
@@ -99,11 +99,11 @@
             "abilities": {
                 "memory": {
                     "title": "Memorie proprie",
-                    "line": "Notează faptele durabile și și le amintește mai târziu. Corectați-l o dată și va ține minte corectura."
+                    "line": "Notează faptele durabile și le reamintește mai târziu. Corectați-l o dată și ține minte."
                 },
                 "skills": {
                     "title": "Skill-uri proprii",
-                    "line": "Proceduri scrise pe care le deschide doar când o sarcină se potrivește, astfel încât promptul rămâne scurt pe măsură ce învață."
+                    "line": "Proceduri scrise, deschise doar când o sarcină se potrivește, ca promptul să rămână scurt pe măsură ce învață."
                 },
                 "computer": {
                     "title": "Computer propriu",
@@ -111,30 +111,30 @@
                 },
                 "routines": {
                     "title": "Rutine proprii",
-                    "line": "Un program în cuvinte simple, de exemplu în fiecare zi lucrătoare la 8, sau un webhook apelat de alt serviciu."
+                    "line": "Un program în cuvinte simple, ca în fiecare zi lucrătoare la 8, sau un webhook apelat de alt serviciu."
                 }
             },
             "templatesTitle": "Coworkeri pe care îi puteți angaja azi.",
             "faq": {
                 "1": {
                     "question": "Ce este un coworker AI?",
-                    "answer": "Un agent pe care îl angajați pentru un post, în locul unui flux de lucru pe care îl desenați. Are un nume, un suflet care spune de ce răspunde, propria memorie, skill-uri, fișiere și bază de date, aplicațiile de care are nevoie și rutinele sale. Își face treaba rulare după rulare și înregistrează fiecare pas."
+                    "answer": "Un agent angajat pentru un post, în loc de un flux de lucru desenat de dumneavoastră. Are un nume, un suflet care spune ce îi aparține, memorie, skill-uri, fișiere și bază de date proprii, aplicațiile și rutinele de care are nevoie. Își face treaba rulare după rulare și notează fiecare pas."
                 },
                 "2": {
                     "question": "Trebuie să scriu prompturi sau cod?",
-                    "answer": "Nu. Descrieți postul în cuvinte simple, iar coworkerul își scrie singur sufletul, skill-urile și programul. Tot ce a configurat rămâne lizibil și editabil pe cardul său: Setări, Skill-uri, Rutine și Aplicații."
+                    "answer": "Nu. Descrieți postul în cuvinte simple, iar coworkerul își scrie sufletul, skill-urile și programul. Tot ce a configurat rămâne lizibil și editabil pe cardul său: Setări, Skill-uri, Rutine și Aplicații."
                 },
                 "3": {
                     "question": "Câți coworkeri pot avea?",
-                    "answer": "Câți aveți nevoie: Pro nu are limită. Perioada de probă de {trialDays} zile rulează {trialAgents} simultan, iar ceilalți sunt construiți și așteaptă, opriți, până pornește Pro."
+                    "answer": "Câți aveți nevoie: Pro nu are limită. Proba de {trialDays} zile rulează {trialAgents} simultan, ceilalți sunt construiți și așteaptă, opriți, până pornește Pro."
                 },
                 "4": {
                     "question": "Pot modifica un coworker după ce este configurat?",
-                    "answer": "Da. Editați-i sufletul în Setări, dezactivați o capacitate pe care nu are de ce s-o folosească, schimbați-i modelul pentru fiecare conversație sau cereți-i să-și rescrie instrucțiunile. Modificările se aplică la următoarea rulare."
+                    "answer": "Da. Editați-i sufletul în Setări, dezactivați o capacitate pe care n-ar avea de ce s-o folosească, schimbați modelul pentru fiecare conversație sau cereți-i să-și rescrie instrucțiunile. Modificările se aplică la următoarea rulare."
                 },
                 "5": {
                     "question": "Pot copia un coworker care funcționează bine?",
-                    "answer": "Da. Duplicare îl copiază în același spațiu de lucru, cu skill-urile, amintirile, fișierele, aplicațiile și rutinele sale. Partajare creează un link pentru cineva din afara spațiului de lucru: cheile, conturile conectate și istoricul conversațiilor nu sunt transmise niciodată."
+                    "answer": "Da. Duplicare îl copiază în același spațiu de lucru, cu skill-uri, amintiri, fișiere, aplicații și rutine. Partajare creează un link pentru cineva din afara spațiului: cheile, conturile conectate și istoricul conversațiilor nu pleacă niciodată odată cu el."
                 }
             },
             "docsLabel": "Citiți ce este un coworker"
@@ -142,10 +142,10 @@
         "chief-of-staff": {
             "crumb": "Chief of Staff",
             "title": "Un Chief of Staff care vă conduce echipa AI.",
-            "lede": "Spuneți de ce aveți nevoie și instruiește coworkerul potrivit sau construiește unul. Verifică singur situația, răspunde în inboxul dumneavoastră după cum îi spuneți și poartă numele pe care i-l dați.",
+            "lede": "Spuneți ce vă trebuie și instruiește coworkerul potrivit sau construiește unul. Verifică singur situația, vă răspunde în inbox după ce-i spuneți cum și poartă numele pe care i-l dați.",
             "metaTitle": "Chief of Staff: managerul echipei dumneavoastră AI",
-            "metaDescription": "Chief of Staff din Rerun vă formează echipa de coworkeri AI, îl instruiește pe cel potrivit, verifică zilnic și le răspunde în locul dumneavoastră.",
-            "caption": "Țineți apăsat Space, spuneți de ce aveți nevoie: Chief of Staff îl instruiește pe coworkerul care se ocupă.",
+            "metaDescription": "Chief of Staff din Rerun vă formează echipa de coworkeri AI, îl instruiește pe cel potrivit, verifică zilnic și răspunde pentru dvs., în text sau voce.",
+            "caption": "Țineți apăsat Space, spuneți ce vă trebuie: Chief of Staff instruiește coworkerul care se ocupă.",
             "plate": {
                 "name": "Redactor de conținut",
                 "job": "Pregătește postările pentru luni"
@@ -153,7 +153,7 @@
             "steps": {
                 "1": {
                     "title": "Prezentați-vă afacerea",
-                    "body": "La configurarea inițială, vă citește site-ul, completează Brain și propune o echipă de pornire potrivită pentru tipul dumneavoastră de afacere.",
+                    "body": "La configurarea inițială, vă citește site-ul, completează Brain și propune o echipă de start pentru tipul dumneavoastră de afacere.",
                     "ui": {
                         "1": "acme.com",
                         "2": "Continuați"
@@ -168,7 +168,7 @@
                 },
                 "3": {
                     "title": "Lăsați-l să verifice",
-                    "body": "Se uită singur prin spațiul dumneavoastră de lucru. Când ceva merită timpul dumneavoastră, deschide o conversație cu un singur pas următor.",
+                    "body": "Se uită singur prin spațiul de lucru. Când ceva merită timpul dumneavoastră, deschide o conversație cu un singur pas următor.",
                     "ui": {
                         "1": "Verificări proactive",
                         "2": "General",
@@ -180,53 +180,53 @@
             "abilities": {
                 "team": {
                     "title": "Vă construiește echipa",
-                    "line": "Scrie sufletul, skill-urile și programul fiecărui coworker, îl plasează într-un Box și instalează șabloane din bibliotecă."
+                    "line": "Scrie sufletul, skill-urile și programul fiecărui coworker, îl pune într-un Box și instalează șabloane din bibliotecă."
                 },
                 "voice": {
                     "title": "Țineți apăsat Space și vorbiți",
-                    "line": "Pe panou, țineți apăsat Space, spuneți de ce aveți nevoie și eliberați. În aplicația desktop, Quick ask îl apelează din orice aplicație."
+                    "line": "Pe panou, țineți apăsat Space, spuneți ce vă trebuie și eliberați. În aplicația desktop, Quick ask îl cheamă din orice aplicație."
                 },
                 "inbox": {
                     "title": "Vă răspunde în inbox",
-                    "line": "Spuneți-i ce să răspundă și va răspunde în numele dumneavoastră la întrebările, aprobările și propunerile de skill-uri ale coworkerilor."
+                    "line": "Spuneți-i ce să zică și răspunde în numele dumneavoastră la întrebările, aprobările și propunerile de skill-uri ale coworkerilor."
                 },
                 "check-ins": {
                     "title": "Verificări zilnice",
-                    "line": "Citește rulările, Brain și datele partajate, nu modifică nimic și scrie doar când ceva merită."
+                    "line": "Citește rulările, Brain și datele comune, nu schimbă nimic și scrie doar când merită."
                 }
             },
             "templatesTitle": "Dați-i o echipă de condus.",
             "faq": {
                 "1": {
                     "question": "Ce este Chief of Staff?",
-                    "answer": "Asistentul cu care vine fiecare spațiu de lucru. Cunoaște fiecare coworker, ce face fiecare și la ce lucrează. Construiește coworkeri noi, îi instruiește, explică o rulare eșuată, ține Brain la zi împreună cu dumneavoastră și răspunde la întrebări despre Rerun pe baza documentației."
+                    "answer": "Asistentul cu care vine orice spațiu de lucru. Cunoaște fiecare coworker, ce face și la ce lucrează. Construiește coworkeri noi, îi instruiește, explică o rulare eșuată, ține Brain la zi împreună cu dumneavoastră și răspunde la întrebări despre Rerun din documentație."
                 },
                 "2": {
                     "question": "Este același lucru cu managerul de coworkeri?",
-                    "answer": "Da. Managerul de coworkeri se numește acum Chief of Staff și face mai mult: vă construiește prima echipă, verifică singur situația și vă răspunde în inbox. Aceeași pagină, același loc, într-un colț al panoului."
+                    "answer": "Da. Managerul de coworkeri se numește acum Chief of Staff și face mai mult: vă construiește prima echipă, verifică singur situația și răspunde în inbox. Aceeași pagină, același loc, într-un colț al panoului."
                 },
                 "3": {
                     "question": "Îi pot da un nume?",
-                    "answer": "Da. Se oferă să-și aleagă unul la începutul unei conversații, iar un administrator îl poate schimba pe cardul său. Numele aparține spațiului de lucru: fiecare membru îl vede în listă, în chat și în comenzile rapide. Goliți câmpul pentru a reveni la Chief of Staff."
+                    "answer": "Da. Se oferă să-și aleagă unul la începutul unei conversații, iar un administrator îl poate schimba pe cardul său. Numele aparține spațiului de lucru: toți membrii îl văd în listă, în chat și în scurtături. Goliți câmpul pentru a reveni la Chief of Staff."
                 },
                 "4": {
                     "question": "Ce se întâmplă în timpul unei verificări?",
-                    "answer": "O dată pe zi, în programul dumneavoastră de lucru, citește coworkerii, rulările lor, Brain și datele partajate. Nu modifică nimic. Dacă ceva are nevoie de dumneavoastră, deschide o conversație cu ce a observat și un pas sugerat și v-o trimite pe telefon."
+                    "answer": "O dată pe zi, în programul dumneavoastră, citește coworkerii, rulările lor, Brain și datele comune. Nu schimbă nimic. Dacă ceva are nevoie de dumneavoastră, deschide o conversație cu ce a văzut și un pas sugerat, apoi o trimite pe telefon."
                 },
                 "5": {
                     "question": "Va aproba lucruri fără mine?",
-                    "answer": "Doar ce i-ați spus să răspundă. Vă cere acordul în chat înainte să aprobe o cheltuială și nu introduce niciodată o cheie, nu se conectează la o aplicație și nu preia controlul unui browser în numele dumneavoastră: acestea rămân la dumneavoastră."
+                    "answer": "Doar ce i-ați spus să răspundă. Vă cere acordul în chat înainte de o cheltuială și nu tastează niciodată o cheie, nu se conectează la o aplicație și nu preia un browser în numele dumneavoastră: acestea rămân la dumneavoastră."
                 }
             },
             "docsLabel": "Citiți documentația Chief of Staff"
         },
         "coworkers-work-together": {
             "crumb": "Lucru în echipă",
-            "title": "Coworkerii își predau munca unii altora.",
-            "lede": "Unul găsește clienții potențiali, următorul le scrie, al treilea îi înregistrează în CRM. Se apelează după handle și lucrează din aceleași tabele, fișiere și Brain.",
+            "title": "Coworkerii vă predau munca unii altora.",
+            "lede": "Unul găsește clienții, următorul le scrie, al treilea îi trece în CRM. Se cheamă după handle și lucrează din aceleași tabele, fișiere și Brain.",
             "metaTitle": "Coworkeri AI care își predau munca unii altora",
-            "metaDescription": "Coworkerii Rerun se apelează după @handle, transmit ce au găsit și împart o bază de date, un dosar și un Brain. Citiți tot lanțul într-un singur loc.",
-            "caption": "Trei coworkeri care își transmit aceeași sarcină de la unul la altul, pe un singur panou.",
+            "metaDescription": "Coworkerii Rerun se cheamă după @handle, transmit ce au găsit și împart o bază de date, un dosar și un Brain. Citiți tot lanțul într-un singur loc.",
+            "caption": "Trei coworkeri își pasează aceeași sarcină, pe un singur panou.",
             "plate": {
                 "name": "Cercetaș de clienți",
                 "job": "Caută clienți pentru vânzări"
@@ -234,22 +234,22 @@
             "steps": {
                 "1": {
                     "title": "Dați fiecăruia rolul său",
-                    "body": "Angajați câte un coworker pentru fiecare etapă sau instalați un șablon de echipă. Fiecare suflet spune de ce răspunde și cui predă munca.",
+                    "body": "Angajați câte un coworker pentru fiecare etapă sau instalați un șablon de echipă. Fiecare suflet spune ce îi aparține și cui predă munca.",
                     "ui": {
                         "1": "Șabloane",
                         "2": "Folosiți gratuit"
                     }
                 },
                 "2": {
-                    "title": "Se apelează între ei",
-                    "body": "Un coworker îi scrie următorului după @handle, cu ce a găsit. Cel apelat află cine îl apelează.",
+                    "title": "Se cheamă între ei",
+                    "body": "Un coworker îi scrie următorului după @handle, cu ce a găsit. Cel chemat află cine îl cheamă.",
                     "ui": {
                         "2": "@sales_rep"
                     }
                 },
                 "3": {
                     "title": "Citiți lanțul",
-                    "body": "Fiecare predare deschide o conversație la coworkerul care o primește, listată la Toate, cu ce s-a cerut și ce s-a primit înapoi.",
+                    "body": "Fiecare predare deschide o conversație la coworkerul care o primește, listată la Toate, cu ce s-a cerut și ce a revenit.",
                     "ui": {
                         "1": "Conversații",
                         "2": "Toate"
@@ -259,16 +259,16 @@
             "abilitiesTitle": "O echipă, aceleași tabele.",
             "abilities": {
                 "handles": {
-                    "title": "Apeluri după @handle",
+                    "title": "Chemare după @handle",
                     "line": "Tastați @ pentru a menționa un coworker. Redenumiți-l și fiecare @handle din sufletele, skill-urile și rutinele celorlalți se actualizează."
                 },
                 "shared-db": {
                     "title": "O bază de date comună",
-                    "line": "Fiecare coworker din spațiul de lucru citește și scrie în aceleași tabele și același dosar, indiferent de Box-ul în care se află."
+                    "line": "Fiecare coworker din spațiul de lucru citește și scrie în aceleași tabele și același dosar, în orice Box ar sta."
                 },
                 "brain": {
                     "title": "Un singur Brain",
-                    "line": "Citesc aceleași pagini despre compania dumneavoastră, așa că nimic nu trebuie explicat de două ori."
+                    "line": "Citesc aceleași pagini despre compania dumneavoastră, deci nimic nu se explică de două ori."
                 },
                 "team": {
                     "title": "Se văd unii pe alții",
@@ -279,34 +279,34 @@
             "faq": {
                 "1": {
                     "question": "Cum îi predă un coworker munca altuia?",
-                    "answer": "Îi scrie celuilalt după @handle, așa cum ați face și dumneavoastră, și îi transmite ce a găsit. Celălalt lucrează într-o conversație proprie și răspunde. Un coworker trezit la finalul unei sarcini continuă de acolo."
+                    "answer": "Îi scrie celuilalt după @handle, ca dumneavoastră, și îi transmite ce a găsit. Celălalt lucrează într-o conversație proprie și răspunde. Un coworker trezit la finalul unei sarcini continuă de acolo."
                 },
                 "2": {
                     "question": "Trebuie să leg singur lanțul?",
-                    "answer": "Nu. Scrieți în fiecare suflet de ce răspunde și cine urmează sau cereți-i lui Chief of Staff să configureze echipa. Știe cine se ocupă de ce și îl instruiește pe cel potrivit."
+                    "answer": "Nu. Scrieți în fiecare suflet ce îi aparține și cine urmează sau cereți-i lui Chief of Staff să configureze echipa. Știe cine se ocupă de ce și îl instruiește pe cel potrivit."
                 },
                 "3": {
                     "question": "Unde păstrează ce împart?",
-                    "answer": "În baza de date comună și în dosarul comun, ambele sub Brain, comune tuturor coworkerilor din spațiul de lucru. Fiecare are și o bază de date și un dosar propriu, ca munca lui să rămână separată de a celorlalți."
+                    "answer": "În baza de date comună și în dosarul comun, ambele sub Brain, ale tuturor coworkerilor din spațiul de lucru. Fiecare are și o bază de date și un dosar propriu, ca munca să-i rămână separată."
                 },
                 "4": {
                     "question": "Poate un coworker să împartă o sarcină mare?",
-                    "answer": "Da. Cu Delegare activat, predă subsarcini de sine stătătoare unor sub-coworkeri temporari care lucrează în dosarul său, pe fișierele sale, și adună ce aduc înapoi."
+                    "answer": "Da. Cu Delegare activat, dă subsarcini de sine stătătoare unor sub-coworkeri temporari care lucrează în dosarul și pe fișierele lui, apoi adună ce aduc înapoi."
                 },
                 "5": {
                     "question": "Este un constructor de fluxuri multi-agent?",
-                    "answer": "Rezolvă aceeași problemă fără o planșă. Nu există noduri de întreținut: angajați coworkeri pentru posturi, iar munca circulă între ei așa cum circulă într-o echipă."
+                    "answer": "Rezolvă aceeași problemă fără planșă. Niciun nod de întreținut: angajați coworkeri pentru posturi, iar munca circulă între ei ca într-o echipă."
                 }
             },
             "docsLabel": "Citiți cum împart coworkerii datele"
         },
         "second-brain": {
             "crumb": "Al doilea creier",
-            "title": "Un al doilea creier pentru afacerea dumneavoastră.",
-            "lede": "Ce vindeți, cui, la ce preț și pe ce ton, scris o singură dată în pagini pe care fiecare coworker le citește înainte să lucreze. Completat din site-ul dumneavoastră, ținut la zi împreună cu dumneavoastră.",
+            "title": "Un al doilea creier pentru firmă.",
+            "lede": "Ce vindeți, cui, la ce preț și pe ce ton, scris o dată în pagini pe care orice coworker le citește înainte să lucreze. Completat din site, ținut la zi împreună cu dumneavoastră.",
             "metaTitle": "Un al doilea creier citit de coworkerii AI",
-            "metaDescription": "Brain din Rerun păstrează oferta, piața și tonul dumneavoastră în pagini citite de fiecare coworker. Importați fișiere și .zip, revizuiți, restaurați.",
-            "caption": "Brain deschis pe pagina companiei dumneavoastră, cu o propunere a unui coworker în așteptare.",
+            "metaDescription": "Brain din Rerun ține oferta, piața și tonul firmei în pagini citite de orice coworker. Importați fișiere și .zip, revizuiți propuneri, restaurați versiuni.",
+            "caption": "Brain deschis la pagina companiei, cu o propunere de la un coworker în așteptare.",
             "plate": {
                 "name": "Copywriter",
                 "job": "Scrie pe tonul dumneavoastră"
@@ -323,7 +323,7 @@
                 },
                 "2": {
                     "title": "Importați ce aveți",
-                    "body": "Trageți fișiere, un .zip sau un dosar întreg. Un .zip este dezarhivat cu dosarele sale și clasat în Box-ul și sub etichetele alese.",
+                    "body": "Trageți fișiere, un .zip sau un dosar întreg. Un .zip se dezarhivează cu dosarele lui și se clasează în Box-ul și sub etichetele alese.",
                     "ui": {
                         "1": "Importați",
                         "2": "Alegeți un dosar",
@@ -332,7 +332,7 @@
                 },
                 "3": {
                     "title": "Revizuiți ce propun",
-                    "body": "Când un coworker găsește o informație nouă, o propune. Faceți clic pe Revizuiți, citiți înainte și după, apoi Acceptați sau Respingeți.",
+                    "body": "Când un coworker află ceva nou, propune. Faceți clic pe Revizuiți, citiți înainte și după, apoi Acceptați sau Respingeți.",
                     "ui": {
                         "1": "Revizuiți",
                         "2": "Acceptați",
@@ -344,42 +344,42 @@
             "abilities": {
                 "pages": {
                     "title": "Pagini editate direct",
-                    "line": "Tastați / pentru blocuri și [[ pentru a lega altă pagină. Se salvează pe măsură ce scrieți și orice membru poate edita."
+                    "line": "Tastați / pentru blocuri și [[ pentru a lega altă pagină. Se salvează în timp ce scrieți, iar orice membru poate edita."
                 },
                 "import": {
                     "title": "Fișiere .zip și dosare",
-                    "line": "Un import păstrează structura unui dosar sau a unui .zip și lasă deoparte fișierele adăugate de un Mac."
+                    "line": "Un import păstrează structura unui dosar sau a unui .zip și lasă deoparte fișierele adăugate de Mac."
                 },
                 "history": {
                     "title": "Fiecare versiune păstrată",
-                    "line": "Istoricul versiunilor arată cine a schimbat ce: o persoană, un coworker sau importul din site. Restaurați orice versiune."
+                    "line": "Istoricul arată cine a schimbat ce: o persoană, un coworker sau importul din site. Restaurați orice versiune."
                 },
                 "boxes": {
                     "title": "Clasat pe Box",
-                    "line": "Paginile fiecărei echipe apar primele pentru coworkerii ei. Clasarea nu ascunde nimic: toți pot citi în continuare totul."
+                    "line": "Paginile fiecărei echipe apar primele pentru coworkerii ei. Clasarea nu ascunde nimic: toți citesc tot."
                 }
             },
             "templatesTitle": "Coworkeri care trebuie să sune ca dumneavoastră.",
             "faq": {
                 "1": {
                     "question": "Ce intră în Brain?",
-                    "answer": "Ce i-ați spune unui angajat nou: ce vindeți și la ce preț, cine cumpără, echipa, tonul, instrumentele și prioritățile dumneavoastră, plus pagini despre clienți, concurenți, produse și decizii. Conține și dosarul comun și baza de date comună."
+                    "answer": "Ce i-ați spune unui angajat nou: ce vindeți și la ce preț, cine cumpără, echipa, tonul, instrumentele, prioritățile, plus pagini despre clienți, concurenți, produse și decizii. Mai ține dosarul comun și baza de date comună."
                 },
                 "2": {
                     "question": "Pot importa documentele pe care le am deja?",
-                    "answer": "Da. Trageți fișiere, o arhivă .zip sau un dosar în secțiunea Fișiere sau într-un Box. Un .zip este dezarhivat într-un dosar cu numele lui, păstrându-i dosarele. Vedeți lista și puteți elimina un fișier înainte să faceți clic pe Importați."
+                    "answer": "Da. Trageți fișiere, o arhivă .zip sau un dosar în secțiunea Fișiere ori într-un Box. Un .zip se dezarhivează într-un dosar cu numele lui, cu dosarele păstrate. Vedeți lista și puteți scoate un fișier înainte de Importați."
                 },
                 "3": {
                     "question": "Poate un coworker să modifice singur o pagină?",
-                    "answer": "Nu. O informație găsită de el devine o propunere pe care o acceptați sau o respingeți, iar o modificare respinsă nu mai este propusă niciodată. O informație pe care i-o spuneți în chat este scrisă imediat, cu Anulare."
+                    "answer": "Nu. Ce află singur devine o propunere pe care o acceptați sau o respingeți, iar o modificare respinsă nu mai revine. Ce-i spuneți în chat se scrie imediat, cu Anulare."
                 },
                 "4": {
                     "question": "Ce se întâmplă dacă o pagină este suprascrisă?",
-                    "answer": "Fiecare modificare este păstrată. Deschideți Istoricul versiunilor din meniul Mai multe al paginii, alegeți o versiune și faceți clic pe Restaurați această versiune. Versiunea curentă rămâne în istoric."
+                    "answer": "Fiecare modificare e păstrată. Deschideți Istoricul versiunilor din meniul Mai multe al paginii, alegeți o versiune și faceți clic pe Restaurați această versiune. Versiunea curentă rămâne în istoric."
                 },
                 "5": {
                     "question": "Prin ce diferă Brain de memoria unui coworker?",
-                    "answer": "Brain este ceea ce știe întregul spațiu de lucru despre companie. Memoria unui coworker păstrează informații despre propria muncă și se estompează când nimic nu o folosește. Ce a scris sau a confirmat o persoană în Brain are prioritate față de memorie."
+                    "answer": "Brain este ce știe întregul spațiu de lucru despre companie. Memoria unui coworker ține faptele propriei munci și se estompează când nu e folosită. Ce a scris sau confirmat o persoană în Brain are prioritate față de memorie."
                 }
             },
             "docsLabel": "Citiți documentația Brain"
@@ -387,9 +387,9 @@
         "computer-use": {
             "crumb": "Utilizarea computerului",
             "title": "Fiecare coworker lucrează pe propriul ecran.",
-            "lede": "Când o aplicație nu are API, coworkerul o deschide într-un browser real pe propriul computer în cloud și navighează prin ea. Urmăriți-l în direct și preluați controlul oricând doriți.",
+            "lede": "Când o aplicație n-are API, coworkerul o deschide într-un browser real, pe propriul computer în cloud, și dă clic prin ea. Urmăriți-l în direct și preluați controlul oricând.",
             "metaTitle": "Utilizarea computerului: un agent AI cu propriul ecran",
-            "metaDescription": "Fiecare coworker Rerun are un computer în cloud cu browser și terminal. Navighează pe site-uri fără API și tastează parole pe care modelul nu le vede.",
+            "metaDescription": "Fiecare coworker Rerun are un computer în cloud cu browser și terminal. Dă clic prin site-uri fără API și tastează parole pe care modelul nu le vede.",
             "caption": "Un browser real pe ecranul coworkerului, conectat la contul dumneavoastră.",
             "plate": {
                 "name": "Vânător de licitații",
@@ -398,7 +398,7 @@
             "steps": {
                 "1": {
                     "title": "Își deschide browserul",
-                    "body": "Când o sarcină cere un site fără API, își deschide browserul și face clic, tastează și derulează ca un om."
+                    "body": "Când o sarcină cere un site fără API, își deschide browserul și dă clic, tastează și derulează ca un om."
                 },
                 "2": {
                     "title": "Urmăriți sau preluați",
@@ -441,33 +441,33 @@
             "faq": {
                 "1": {
                     "question": "Ce este utilizarea computerului?",
-                    "answer": "Un coworker își vede și își folosește propriul ecran: face clic, tastează și derulează în browser, în fișiere și în terminal. Așa folosește un portal fără API, completând formulare și citind rezultate ca un om."
+                    "answer": "Un coworker își vede și își conduce propriul ecran: dă clic, tastează și derulează în browser, în fișiere și în terminal. Așa folosește un portal fără API, completând formulare și citind rezultate ca un om."
                 },
                 "2": {
                     "question": "Pot urmări ce face?",
-                    "answer": "Da. Miniatura de pe cardul său arată ecranul în direct cât timp lucrează. Faceți clic pe ea pentru a deschide desktopul într-o fereastră sau pe Preluați controlul pentru a-l folosi chiar dumneavoastră, apoi lăsați-l să continue."
+                    "answer": "Da. Miniatura de pe card arată ecranul în direct cât lucrează. Faceți clic pe ea ca să deschideți desktopul într-o fereastră sau pe Preluați controlul ca să-l conduceți dumneavoastră, apoi lăsați-l să continue."
                 },
                 "3": {
                     "question": "Cum se conectează la conturile mele?",
-                    "answer": "Vă cere ecranul pentru o clipă: Deschideți browserul vă deschide browserul său, vă conectați sau rezolvați captcha-ul, apoi faceți clic pe Gata. Conturile la care v-ați conectat rămân în browserul acelui coworker."
+                    "answer": "Vă cere ecranul pentru o clipă: Deschideți browserul îi deschide browserul, vă conectați sau rezolvați captcha, apoi faceți clic pe Gata. Conturile la care v-ați conectat rămân în browserul acelui coworker."
                 },
                 "4": {
                     "question": "Vede AI-ul parolele pe care le tastează?",
-                    "answer": "Nu. Un secret este stocat pe mașina spațiului dumneavoastră de lucru, sub un nume de variabilă. Coworkerul îl tastează într-o pagină după acel nume, iar valoarea nu intră niciodată în conversație și nu ajunge la model."
+                    "answer": "Nu. Un secret e stocat pe mașina spațiului de lucru, sub un nume de variabilă. Coworkerul îl tastează în pagină după acel nume, iar valoarea nu intră niciodată în conversație și nu ajunge la model."
                 },
                 "5": {
                     "question": "Coworkerii mei împart un singur computer?",
-                    "answer": "Împart mașina spațiului de lucru, iar fiecare primește propriul ecran, propriul browser cu propriile conectări, propriul dosar și propria bază de date."
+                    "answer": "Împart mașina spațiului de lucru, dar fiecare are ecranul, browserul cu conectările lui, dosarul și baza de date proprii."
                 }
             },
             "docsLabel": "Citiți despre computerul său"
         },
         "your-computer": {
             "crumb": "Computerul dumneavoastră",
-            "title": "Împrumutați-le coworkerilor propriul computer.",
-            "lede": "Conectați-vă Mac-ul sau PC-ul din aplicația desktop. Numiți-l cu # în chat, iar coworkerii rulează comenzi, citesc fișiere și pornesc sarcini lungi acolo, cu acordul dumneavoastră.",
-            "metaTitle": "Conectați-vă computerul la coworkerii AI",
-            "metaDescription": "Conectați la Rerun un Mac sau un PC cu Windows ori Linux. Numiți-l cu # în chat, iar coworkerii vor rula pe el comenzi și sarcini lungi, cu aprobare.",
+            "title": "Împrumutați-le coworkerilor computerul dumneavoastră.",
+            "lede": "Legați-vă Mac-ul sau PC-ul din aplicația desktop. Numiți-l cu # în chat, iar coworkerii rulează comenzi, citesc fișiere și pornesc sarcini lungi acolo, cu acordul dumneavoastră.",
+            "metaTitle": "Legați-vă computerul la coworkerii AI",
+            "metaDescription": "Legați la Rerun Mac, Windows sau Linux. Numiți-l cu # în chat, iar coworkerii rulează pe el comenzi și sarcini lungi, cu acordul dvs..",
             "caption": "Codează filmările brute din ziua 2 pe #studio-pc: comanda așteaptă Permiteți.",
             "plate": {
                 "name": "Editor video",
@@ -475,25 +475,25 @@
             },
             "steps": {
                 "1": {
-                    "title": "Conectați-l din aplicația desktop",
-                    "body": "Instalați aplicația desktop, deschideți contul, apoi Aplicația desktop. La Acest computer, faceți clic pe Conectați și dați-i un nume.",
+                    "title": "Legați-l din aplicația desktop",
+                    "body": "Instalați aplicația desktop, deschideți contul, apoi Aplicația desktop. La Acest computer, faceți clic pe Legați și dați-i un nume.",
                     "ui": {
                         "1": "Cont",
                         "2": "Aplicația desktop",
                         "3": "Acest computer",
-                        "4": "Conectați"
+                        "4": "Legați"
                     }
                 },
                 "2": {
                     "title": "Numiți-l cu #",
-                    "body": "Tastați # în caseta de mesaj și alegeți computerul: #studio-pc intră în mesaj, așa că coworkerul știe ce mașină să folosească.",
+                    "body": "Tastați # în caseta de mesaj și alegeți computerul: #studio-pc intră în mesaj, iar coworkerul știe ce mașină să folosească.",
                     "ui": {
                         "2": "#studio-pc"
                     }
                 },
                 "3": {
                     "title": "Aprobați comanda",
-                    "body": "Cardul arată comanda și dosarul ei. Permiteți-o o dată, Permiteți mereu programul sau Refuzați.",
+                    "body": "Cardul arată comanda și dosarul ei. Permiteți o dată, Permiteți mereu programul sau Refuzați.",
                     "ui": {
                         "1": "Permiteți",
                         "2": "Permiteți mereu ffmpeg",
@@ -505,42 +505,42 @@
             "abilities": {
                 "jobs": {
                     "title": "Sarcini lungi",
-                    "line": "Randările, antrenările și descărcările mari rulează ca sarcini, până la {remoteMaxJobs} simultan. Coworkerul se trezește cu rezultatul."
+                    "line": "Randările, antrenările și descărcările mari rulează ca sarcini, până la {remoteMaxJobs} simultan. Coworkerul se întoarce cu rezultatul."
                 },
                 "files": {
                     "title": "Fișierele rămân pe loc",
-                    "line": "Citește doar ce îi trebuie, acolo unde se află fișierul, și întreabă mai întâi în afara dosarului de lucru."
+                    "line": "Citește doar ce-i trebuie, de unde se află fișierul, și întreabă întâi dacă iese din dosarul de lucru."
                 },
                 "approvals": {
                     "title": "Trei moduri de aprobare",
-                    "line": "Întreabă, apoi reține (implicit), Întreabă de fiecare dată sau Acces complet. sudo doar dacă îl permiți, niciodată ștergerea discului."
+                    "line": "Întreabă, apoi reține (implicit), Întreabă de fiecare dată sau Acces complet. sudo doar dacă permiteți, niciodată ștergerea discului."
                 },
                 "pause": {
                     "title": "Pauză dintr-un clic",
                     "line": "Pauză, în aplicație sau din pictograma ei, oprește tot ce rulează acolo și refuză munca nouă până reluați."
                 }
             },
-            "templatesTitle": "Coworkeri care au nevoie de mașina dumneavoastră.",
+            "templatesTitle": "Coworkeri care au nevoie de mașina dvs.",
             "faq": {
                 "1": {
-                    "question": "De ce să-mi conectez propriul computer?",
-                    "answer": "Pentru munca ce își are locul pe mașina dumneavoastră: montaj video, placa grafică, modele locale, fișiere prea mari pentru a fi mutate. Coworkerul rămâne în cloud, iar computerul rulează doar ce i se cere, cât timp aplicația desktop este pornită."
+                    "question": "De ce să-mi leg computerul?",
+                    "answer": "Pentru munca ce-și are locul pe mașina dumneavoastră: montaj video, placa grafică, modele locale, fișiere prea mari de mutat. Coworkerul rămâne în cloud, iar computerul rulează doar ce i se cere, cât timp aplicația desktop e pornită."
                 },
                 "2": {
                     "question": "Ce poate rula un coworker fără să întrebe?",
-                    "answer": "În modul implicit, doar programele pentru care ați făcut clic pe Permiteți mereu. Fiecare program nou cere acordul, la fel o cale din afara dosarului de lucru, iar locurile unde stau secretele cer mereu acordul, chiar și cu Acces complet."
+                    "answer": "În modul implicit, doar programele pentru care ați dat Permiteți mereu. Orice program nou cere acordul, la fel o cale din afara dosarului de lucru, iar locurile unde stau secretele cer mereu, chiar și cu Acces complet."
                 },
                 "3": {
-                    "question": "Ce computere pot conecta?",
+                    "question": "Ce computere pot lega?",
                     "answer": "Orice computer care rulează aplicația desktop: un Mac cu macOS 13 sau mai nou, un PC cu Windows 10 sau mai nou (în beta) sau o mașină Linux x64."
                 },
                 "4": {
                     "question": "Ce se întâmplă când laptopul intră în repaus?",
-                    "answer": "O sarcină în curs ține computerul treaz, dar un capac închis îl pune totuși în repaus: sarcina continuă la trezire. Închiderea ferestrei aplicației lasă sarcinile să ruleze; ieșirea din aplicație le oprește, după ce vă întreabă."
+                    "answer": "O sarcină în curs ține computerul treaz, dar un capac închis îl adoarme totuși: sarcina continuă la trezire. Închiderea ferestrei lasă sarcinile să ruleze; ieșirea din aplicație le oprește, după ce vă întreabă."
                 },
                 "5": {
                     "question": "Pot colegii mei să-mi folosească computerul?",
-                    "answer": "Oricine din spațiul de lucru poate folosi un computer conectat prin coworkerii săi, iar fiecare program nou cere în continuare acordul. Un administrator sau persoana care l-a conectat îi schimbă setările sau îl elimină, ceea ce oprește totul imediat."
+                    "answer": "Oricine din spațiul de lucru poate folosi un computer legat prin coworkerii săi, iar fiecare program nou cere în continuare acordul. Un administrator sau cel care l-a legat îi schimbă setările sau îl scoate, ceea ce oprește totul imediat."
                 }
             },
             "docsLabel": "Citiți documentația Computere"
@@ -548,7 +548,7 @@
         "tools": {
             "crumb": "Instrumente",
             "title": "Conectat la peste {connectors} de instrumente.",
-            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, contul dumneavoastră LinkedIn și WhatsApp, plus orice server MCP indicați. Conectați-vă o dată și fiecare coworker ales îl poate folosi.",
+            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, LinkedIn-ul și WhatsApp-ul dumneavoastră, plus orice server MCP indicat. Conectați-vă o dată, iar orice coworker ales îl poate folosi.",
             "metaTitle": "Peste {connectors} de instrumente și integrări, incluse",
             "metaDescription": "Coworkerii ajung la Gmail, Slack, Stripe, HubSpot, Shopify și peste {connectors} de alte instrumente, plus orice server MCP sau API. Fără taxă pe aplicație.",
             "caption": "Aplicațiile pe care le deschide un coworker și peste {connectors} de altele la care ajunge.",
@@ -559,7 +559,7 @@
             "steps": {
                 "1": {
                     "title": "Alegeți aplicația",
-                    "body": "Deschideți ecranul Aplicații al coworkerului și căutați în bibliotecă sau pur și simplu numiți serviciul în chat.",
+                    "body": "Deschideți ecranul Aplicații al coworkerului și căutați în bibliotecă sau numiți serviciul în chat.",
                     "ui": {
                         "1": "Aplicații",
                         "2": "Bibliotecă",
@@ -576,14 +576,14 @@
                 },
                 "3": {
                     "title": "O folosește la următoarea rulare",
-                    "body": "Aplicația aduce instrumentele sale și un skill despre cum să le folosească. Un set mare de instrumente se încarcă doar când o sarcină are nevoie de el.",
+                    "body": "Aplicația aduce instrumentele ei și un skill despre cum să le folosească. Un set mare de instrumente se încarcă doar când o sarcină îl cere.",
                     "ui": {
                         "1": "Instalate",
                         "2": "Skill-uri"
                     }
                 }
             },
-            "abilitiesTitle": "Instrumentele dumneavoastră, conectate o dată.",
+            "abilitiesTitle": "Instrumentele, conectate o dată.",
             "abilities": {
                 "library": {
                     "title": "O bibliotecă de aplicații",
@@ -591,56 +591,56 @@
                 },
                 "mcp": {
                     "title": "Orice server MCP",
-                    "line": "Înregistrați un server prin HTTP, SSE sau o comandă locală, cu antetele și variabilele sale. Instrumentele lui se adaugă."
+                    "line": "Înregistrați un server prin HTTP, SSE sau o comandă locală, cu antete și variabile. Instrumentele lui se adaugă."
                 },
                 "linkedin-whatsapp": {
                     "title": "LinkedIn și WhatsApp Pro",
-                    "line": "Prospectați din LinkedIn-ul dumneavoastră, răspundeți de pe numărul de WhatsApp. Un răspuns trezește coworkerul. {linkedinPrice} pe lună per cont."
+                    "line": "Prospectați din LinkedIn, răspundeți de pe numărul dumneavoastră de WhatsApp. Un răspuns trezește coworkerul. {linkedinPrice} pe lună per cont."
                 },
                 "included": {
                     "title": "Incluse în plan",
-                    "line": "Toate celelalte aplicații din bibliotecă, mai multe conturi per aplicație, fără taxă pe aplicație și fără taxă pe rulare."
+                    "line": "Toate celelalte aplicații din bibliotecă, mai multe conturi per aplicație, fără taxă pe aplicație, fără taxă pe rulare."
                 }
             },
-            "templatesTitle": "Coworkeri care trăiesc în aplicațiile dumneavoastră.",
+            "templatesTitle": "Coworkeri care trăiesc în aplicațiile dvs.",
             "faq": {
                 "1": {
-                    "question": "Ce instrumente intră în cele peste {connectors}?",
-                    "answer": "Biblioteca are aplicațiile pe care funcționează o afacere: Gmail și Outlook, calendarele, Slack, CRM-uri precum HubSpot, Stripe, Shopify, Notion, spațiile de stocare și platformele de reclame. Serverele MCP găzduite ajung la restul."
+                    "question": "Ce instrumente intră în cele {connectors}+?",
+                    "answer": "Biblioteca are aplicațiile pe care merge o afacere: Gmail și Outlook, calendarele, Slack, CRM-uri ca HubSpot, Stripe, Shopify, Notion, spațiile de stocare și platformele de reclame. Serverele MCP găzduite acoperă restul."
                 },
                 "2": {
-                    "question": "Ce fac dacă instrumentul meu nu este în bibliotecă?",
-                    "answer": "Înregistrați singur serverul MCP din fila MCP sau faceți clic pe Solicitați o aplicație sub bibliotecă. Dacă nu are deloc API, coworkerul îl deschide pe propriul ecran și navighează prin el."
+                    "question": "Dacă instrumentul meu nu e în bibliotecă?",
+                    "answer": "Înregistrați singur serverul MCP din fila MCP sau apăsați Solicitați o aplicație sub bibliotecă. Fără API deloc, coworkerul o deschide pe ecranul său și face clic prin ea."
                 },
                 "3": {
-                    "question": "Costă în plus aplicațiile conectate?",
-                    "answer": "Nu. Toate aplicațiile din bibliotecă sunt incluse în plan, la fel orice server MCP sau API pe care îl conectați singur. Doar LinkedIn Pro, WhatsApp Pro și Slack Pro se vând separat, per cont conectat sau per coworker adăugat în Slack."
+                    "question": "Aplicațiile conectate costă în plus?",
+                    "answer": "Nu. Toate aplicațiile din bibliotecă sunt în plan, la fel orice server MCP sau API conectat de dvs. Doar LinkedIn Pro, WhatsApp Pro și Slack Pro se vând separat, per cont conectat sau per coworker adăugat în Slack."
                 },
                 "4": {
                     "question": "Cât costă LinkedIn Pro și WhatsApp Pro?",
-                    "answer": "Fiecare cont conectat ocupă un loc: {linkedinPrice} pe lună pentru LinkedIn Pro, {whatsappPrice} pe lună pentru WhatsApp Pro, pe aceeași factură ca planul, oricâți coworkeri l-ar folosi. În perioada de probă, un loc per aplicație nu costă nimic până pornește Pro."
+                    "answer": "Fiecare cont conectat ocupă un loc: {linkedinPrice} pe lună pentru LinkedIn Pro, {whatsappPrice} pe lună pentru WhatsApp Pro, pe aceeași factură cu planul, oricâți coworkeri îl folosesc. În perioada de probă, un loc per aplicație e gratuit până începe Pro."
                 },
                 "5": {
-                    "question": "Este contul meu LinkedIn în pericol?",
-                    "answer": "Fiecare cont are un ritm zilnic recomandat de invitații și vizualizări de profil. Peste el, coworkerul face în continuare ce îi cereți și vă avertizează o dată. Dacă LinkedIn însuși cere contului să încetinească, coworkerii nu îl mai folosesc timp de o zi."
+                    "question": "Contul meu LinkedIn e în pericol?",
+                    "answer": "Fiecare cont are un ritm zilnic recomandat de invitații și vizualizări de profil. Peste el, coworkerul face tot ce cereți și vă avertizează o dată. Dacă LinkedIn cere contului să încetinească, coworkerii îl lasă în pace o zi."
                 },
                 "6": {
-                    "question": "Poate un coworker să apeleze un API care nu are aplicație?",
+                    "question": "Poate un coworker să apeleze un API fără aplicație?",
                     "answer": "Da. Cere cheia printr-un formular mascat, apoi apelează API-ul de pe mașina sa, numind cheia $'{VARIABLE_NAME}'. Valoarea se rezolvă la rulare și nu ajunge niciodată la model."
                 },
                 "7": {
                     "question": "Primește fiecare coworker toate aplicațiile?",
-                    "answer": "Doar pe cele alese de dumneavoastră. O aplicație stă în Vault: activați-o pentru coworkerii care au nevoie de ea sau pentru Toți coworkerii. O aplicație instalată de la un coworker este activată doar pentru acel coworker."
+                    "answer": "Doar pe cele alese de dvs. O aplicație stă în Vault: activați-o pentru coworkerii care au nevoie de ea sau pentru Toți coworkerii. Una instalată de la un coworker se activează doar pentru el."
                 }
             },
             "docsLabel": "Citiți documentația Aplicații"
         },
         "lead-data": {
             "crumb": "Date despre clienți și SEO",
-            "title": "E-mailuri, numere de telefon și poziționări la cerere.",
-            "lede": "Coworkerul găsește clienți potențiali cu e-mailurile și numerele lor de serviciu, verifică volumele de căutare și backlinkurile și plătește din creditele Rerun după ce aprobați costul.",
-            "metaTitle": "Date despre clienți și date SEO pentru agenți AI",
-            "metaDescription": "Coworkerii Rerun cumpără e-mailuri, telefoane, volume de căutare și backlinkuri pe credite Rerun, după aprobarea costului. Sau folosiți Apollo ori Prospeo.",
+            "title": "E-mailuri, telefoane și poziții în căutări, la cerere.",
+            "lede": "Coworkerul găsește prospecți cu e-mailul și telefonul de serviciu, verifică volume de căutare și backlinkuri și plătește din creditele Rerun după ce aprobați costul.",
+            "metaTitle": "Date despre clienți și SEO pentru agenți AI",
+            "metaDescription": "Coworkerii Rerun cumpără e-mailuri, telefoane, volume de căutare și backlinkuri pe credite Rerun, după ce aprobați costul. Sau folosiți Apollo ori Prospeo.",
             "caption": "Totalul estimat în credite, apoi Aprobați o dată, Permiteți mereu sau Nu acum.",
             "plate": {
                 "name": "Cercetător de clienți",
@@ -657,7 +657,7 @@
                 },
                 "2": {
                     "title": "Aprobați costul",
-                    "body": "Înainte să cumpere, afișează Totalul estimat în credite și cât vă rămâne. Aprobați o dată sau Permiteți mereu.",
+                    "body": "Înainte să cumpere, arată Totalul estimat în credite și cât vă rămâne. Aprobați o dată sau Permiteți mereu.",
                     "ui": {
                         "1": "Aprobați o dată",
                         "2": "Permiteți mereu",
@@ -666,7 +666,7 @@
                 },
                 "3": {
                     "title": "Primiți rândurile",
-                    "body": "Păstrează ce a cumpărat în baza sa de date și le afișează ca tabel în chat, gata pentru următorul coworker.",
+                    "body": "Păstrează ce a cumpărat în baza sa de date și le arată ca tabel în chat, gata pentru următorul coworker.",
                     "ui": {
                         "1": "Bază de date"
                     }
@@ -676,7 +676,7 @@
             "abilities": {
                 "leads": {
                     "title": "Clienți cu date de contact",
-                    "line": "Clienți potențiali cu e-mailurile și numerele de telefon de serviciu și datele companiei."
+                    "line": "Prospecți cu e-mail și telefon de serviciu și datele companiei."
                 },
                 "seo": {
                     "title": "Date SEO",
@@ -687,39 +687,39 @@
                     "line": "Profiluri și postări publice pe LinkedIn, TikTok, Instagram, X, YouTube, Facebook și Reddit."
                 },
                 "own-accounts": {
-                    "title": "Sau propriile conturi",
-                    "line": "Conectați Apollo, Prospeo sau Clay din bibliotecă, iar coworkerul lucrează acolo pe planul dumneavoastră."
+                    "title": "Sau conturile dvs.",
+                    "line": "Conectați Apollo, Prospeo sau Clay din bibliotecă, iar coworkerul lucrează acolo pe planul dvs."
                 }
             },
-            "templatesTitle": "Coworkeri care lucrează cu date proaspete.",
+            "templatesTitle": "Coworkeri care lucrează pe date proaspete.",
             "faq": {
                 "1": {
                     "question": "Cum se facturează datele plătite?",
-                    "answer": "Fiecare apel se plătește din creditele Rerun. Pro include {monthlyCredits} de credite în fiecare lună, iar un pachet de {packCredits} de credite costă {packPrice}, nu expiră niciodată și se folosește după ce creditele lunii s-au terminat."
+                    "answer": "Fiecare apel se plătește din creditele Rerun. Pro include {monthlyCredits} de credite pe lună, iar un pachet de {packCredits} de credite costă {packPrice}, nu expiră niciodată și se consumă după ce se termină creditele lunii."
                 },
                 "2": {
-                    "question": "Va cheltui un coworker credite fără să întrebe?",
-                    "answer": "Nu, implicit. Afișează costul estimat și așteaptă acordul dumneavoastră. Permiteți mereu sau Cheltuiește fără să întrebe din Capacitățile sale le permite rulărilor programate să cumpere date cât lipsiți. Le puteți dezactiva oricând."
+                    "question": "Cheltuiește un coworker credite fără să întrebe?",
+                    "answer": "Nu, implicit. Arată costul estimat și așteaptă un da. Permiteți mereu sau Cheltuiește fără să întrebe, din Capacitățile sale, lasă rulările programate să cumpere date cât lipsiți. Le opriți oricând."
                 },
                 "3": {
                     "question": "Pot folosi propriul cont Apollo, Clay sau Prospeo?",
-                    "answer": "Da. Apollo, Prospeo și Clay sunt aplicații din bibliotecă: vă conectați contul o dată și coworkerul lucrează prin el, pe planul dumneavoastră la acel furnizor, fără să cheltuiască credite Rerun."
+                    "answer": "Da. Apollo, Prospeo și Clay sunt aplicații din bibliotecă: conectați contul o dată și coworkerul lucrează prin el, pe planul dvs. la acel furnizor, fără credite Rerun."
                 },
                 "4": {
                     "question": "Citirea profilurilor LinkedIn costă credite?",
-                    "answer": "Nu cu LinkedIn Pro: coworkerul citește LinkedIn mai întâi cu contul dumneavoastră, fără credite. Cumpără date LinkedIn doar pentru ce nu poate citi contul sau după ce contul și-a depășit ritmul zilnic și vă spune de ce."
+                    "answer": "Nu cu LinkedIn Pro: coworkerul citește întâi LinkedIn cu contul dvs., fără credite. Cumpără date LinkedIn doar pentru ce contul nu poate citi sau după ce a depășit ritmul zilnic, și vă spune de ce."
                 },
                 "5": {
                     "question": "Există date plătite într-o instalare self-hosted?",
-                    "answer": "Nu. Un Rerun self-hosted nu vinde date. Adăugați acolo furnizori precum Apollo sau Semrush ca aplicații sau servere MCP, cu propriile chei API."
+                    "answer": "Nu. Un Rerun self-hosted nu vinde date. Adăugați acolo furnizori ca Apollo sau Semrush, ca aplicații sau servere MCP, cu propriile chei API."
                 }
             },
             "docsLabel": "Citiți documentația datelor plătite"
         },
         "desktop-app": {
             "crumb": "Aplicația desktop",
-            "title": "Coworkerii dumneavoastră, la o comandă rapidă distanță.",
-            "lede": "Rerun pentru macOS, Windows și Linux. Apăsați ⌘⇧Space în orice aplicație pentru a-l întreba pe Chief of Staff și țineți coworkerii într-o bară la marginea ecranului.",
+            "title": "Coworkerii dvs., la o scurtătură distanță.",
+            "lede": "Rerun pentru macOS, Windows și Linux. Apăsați ⌘⇧Space în orice aplicație ca să-l întrebați pe Chief of Staff și țineți coworkerii într-o bară la marginea ecranului.",
             "metaTitle": "Aplicație desktop pentru Mac, Windows și Linux",
             "metaDescription": "Aplicația desktop Rerun deschide Quick ask din orice aplicație cu ⌘⇧Space, primește întrebări vocale și ține coworkerii într-o bară la marginea ecranului.",
             "caption": "Quick ask peste altă aplicație și bara de coworkeri la marginea ecranului.",
@@ -730,7 +730,7 @@
             "steps": {
                 "1": {
                     "title": "Descărcați și conectați-vă",
-                    "body": "Descărcați Rerun de pe rerun.build/download, apoi Conectați-vă cu Google sau Conectați-vă cu Apple. Aplicația se actualizează singură.",
+                    "body": "Luați Rerun de la rerun.build/download, apoi Conectați-vă cu Google sau cu Apple. Aplicația se actualizează singură.",
                     "ui": {
                         "1": "Conectați-vă cu Google",
                         "2": "Conectați-vă cu Apple"
@@ -738,14 +738,14 @@
                 },
                 "2": {
                     "title": "Apăsați ⌘⇧Space",
-                    "body": "În orice aplicație, tastați o întrebare pentru Chief of Staff și apăsați Enter. Sau țineți apăsat Space în câmpul gol și vorbiți.",
+                    "body": "În orice aplicație, scrieți o întrebare pentru Chief of Staff și apăsați Enter. Sau țineți Space în câmpul gol și vorbiți.",
                     "ui": {
                         "2": "Întrebați-l pe Chief of Staff…"
                     }
                 },
                 "3": {
                     "title": "Răspundeți din bară",
-                    "body": "Câte un avatar pentru fiecare coworker, la marginea ecranului. Răspundeți la o întrebare, aprobați sau răspundeți fără să ieșiți din aplicație.",
+                    "body": "Câte un avatar pe coworker, la marginea ecranului. Răspundeți, aprobați sau replicați fără să ieșiți din aplicație.",
                     "ui": {
                         "1": "Toate notificările",
                         "2": "Răspuns pentru Asistent inbox",
@@ -753,19 +753,19 @@
                     }
                 }
             },
-            "abilitiesTitle": "Ce nu poate face o filă de browser.",
+            "abilitiesTitle": "Ce nu poate o filă de browser.",
             "abilities": {
                 "quick-ask": {
                     "title": "Quick ask",
-                    "line": "⌘⇧Space pe Mac, Ctrl Shift Space pe Windows și Linux. Înregistrați altă comandă rapidă în setări."
+                    "line": "⌘⇧Space pe Mac, Ctrl Shift Space pe Windows și Linux. Alegeți altă scurtătură în setări."
                 },
                 "voice": {
                     "title": "Quick ask vocal",
-                    "line": "⌥⇧Space deschide Quick ask în modul de ascultare. Întrebați cu voce tare, iar întrebarea pleacă imediat ce este transcrisă."
+                    "line": "⌥⇧Space deschide Quick ask direct în ascultare. Întrebați cu voce tare și pleacă imediat ce e transcrisă."
                 },
                 "dock": {
                     "title": "Bara de coworkeri",
-                    "line": "Fiecare avatar arată dacă coworkerul său lucrează, așteaptă, a eșuat sau se odihnește, cu numărul elementelor pe care le are pentru dumneavoastră."
+                    "line": "Fiecare avatar arată dacă coworkerul lucrează, așteaptă, a eșuat sau se odihnește, plus câte are pentru dvs."
                 },
                 "notifications": {
                     "title": "Notificări native",
@@ -776,30 +776,30 @@
             "faq": {
                 "1": {
                     "question": "Pe ce sisteme rulează aplicația desktop?",
-                    "answer": "macOS 13 sau mai nou pe Apple Silicon sau Intel, Windows 10 sau mai nou pe x64 sau Arm (în beta) și Linux x64 ca AppImage, .deb sau .rpm. Se actualizează singură."
+                    "answer": "macOS 13 sau mai nou, pe Apple Silicon sau Intel, Windows 10 sau mai nou, pe x64 sau Arm (beta), și Linux x64 ca AppImage, .deb sau .rpm. Se actualizează singură."
                 },
                 "2": {
                     "question": "Ce face Quick ask?",
-                    "answer": "Deschide un câmp pentru Chief of Staff peste orice aplicație în care vă aflați. Tastați și apăsați Enter sau țineți apăsat Space pentru a vorbi, iar aplicația se deschide la răspuns."
+                    "answer": "Deschide un câmp pentru Chief of Staff peste orice aplicație. Scrieți și apăsați Enter, sau țineți Space ca să vorbiți, iar aplicația se deschide la răspuns."
                 },
                 "3": {
-                    "question": "Pot schimba comanda rapidă Quick ask?",
-                    "answer": "Da. În cont, la Aplicația desktop, faceți clic pe comanda rapidă Quick ask și apăsați tastele dorite. Trebuie să conțină ⌘, ⌥ sau ⌃ (Ctrl sau Alt pe Windows și Linux). Apăsați ⌫ pentru a dezactiva Quick ask."
+                    "question": "Pot schimba scurtătura Quick ask?",
+                    "answer": "Da. În cont, la Aplicația desktop, apăsați scurtătura Quick ask și tastați combinația dorită. Cere ⌘, ⌥ sau ⌃ (Ctrl sau Alt pe Windows și Linux). Apăsați ⌫ ca să dezactivați Quick ask."
                 },
                 "4": {
-                    "question": "Este diferită de aplicația web?",
-                    "answer": "Este aceeași aplicație, actualizată în același timp, plus ce nu poate face o filă de browser: Quick ask, bara de coworkeri, notificările de sistem, mai multe ferestre și conectarea acestui computer la spațiul de lucru."
+                    "question": "Diferă de aplicația web?",
+                    "answer": "E aceeași aplicație, actualizată odată cu ea, plus ce nu poate o filă de browser: Quick ask, bara de coworkeri, notificările de sistem, mai multe ferestre și legarea acestui computer la spațiul de lucru."
                 },
                 "5": {
-                    "question": "Funcționează cu un Rerun self-hosted?",
-                    "answer": "Da. Faceți clic pe Schimbați serverul… în meniul Rerun pe Mac sau în meniul Fișier pe Windows și Linux și introduceți adresa serverului. Folosiți Rerun Cloud vă readuce înapoi."
+                    "question": "Merge cu un Rerun self-hosted?",
+                    "answer": "Da. Apăsați Schimbați serverul… în meniul Rerun pe Mac sau în meniul Fișier pe Windows și Linux și introduceți adresa serverului. Folosiți Rerun Cloud vă readuce."
                 }
             },
             "docsLabel": "Citiți documentația desktop"
         },
         "mobile-app": {
             "crumb": "Aplicația mobilă",
-            "title": "Coworkerii dumneavoastră în buzunar.",
+            "title": "Coworkerii dvs., în buzunar.",
             "lede": "Rerun pentru iPhone, iPad și Android. Răspundeți unui coworker din notificare, urmăriți-vă echipa dintr-un widget și vorbiți cu Chief of Staff din mers.",
             "metaTitle": "Aplicație mobilă pentru iPhone, iPad și Android",
             "metaDescription": "Aplicația Rerun pentru iPhone, iPad și Android: discutați cu coworkerii, aprobați din notificare și urmăriți-i într-un widget și o Activitate live.",
@@ -819,7 +819,7 @@
                 },
                 "2": {
                     "title": "Activați notificările",
-                    "body": "În Preferințe > Notificări, alegeți ce vă parvine. Un coworker care are nevoie de dumneavoastră trimite o notificare push.",
+                    "body": "În Preferințe > Notificări, alegeți ce ajunge la dvs. Un coworker care are nevoie de dvs. trimite un push.",
                     "ui": {
                         "1": "Preferințe",
                         "2": "Notificări",
@@ -837,11 +837,11 @@
                     }
                 }
             },
-            "abilitiesTitle": "Gândită pentru ecranul mic.",
+            "abilitiesTitle": "Făcută pentru ecranul mic.",
             "abilities": {
                 "widget": {
-                    "title": "Widgetul Echipa dumneavoastră",
-                    "line": "Pe ecranul principal sau pe ecranul de blocare: cine are nevoie de dumneavoastră sau echipa la lucru. Și pe Android."
+                    "title": "Widgetul Echipa dvs.",
+                    "line": "Pe ecranul principal sau pe cel de blocare: cine are nevoie de dvs. sau echipa la treabă. Și pe Android."
                 },
                 "live-activity": {
                     "title": "Activitate live",
@@ -849,34 +849,34 @@
                 },
                 "reply": {
                     "title": "Răspuns din notificare",
-                    "line": "Aprobați o cheltuială, răspundeți la o întrebare sau la o sarcină încheiată direct din notificare."
+                    "line": "Aprobați o cheltuială, răspundeți la o întrebare sau la o sarcină încheiată direct din push."
                 },
                 "chat": {
-                    "title": "Mesaje, fotografii, voce",
-                    "line": "Trimiteți un mesaj, o fotografie, un fișier sau un mesaj vocal și folosiți @, / și # ca pe web."
+                    "title": "Mesaje, poze, voce",
+                    "line": "Trimiteți un mesaj, o poză, un fișier sau un mesaj vocal și folosiți @, / și # ca pe web."
                 }
             },
-            "templatesTitle": "Coworkeri pe care îi urmăriți de pe telefon.",
+            "templatesTitle": "Coworkeri pe care îi verificați de pe telefon.",
             "faq": {
                 "1": {
-                    "question": "Există o aplicație Android?",
-                    "answer": "Da. Rerun este în App Store pentru iPhone și iPad (în UE pe TestFlight) și în Google Play pentru Android. Ambele deschid același spațiu de lucru ca aplicația web, iar un mesaj trimis dintr-una apare în cealaltă."
+                    "question": "Există aplicație Android?",
+                    "answer": "Da. Rerun e în App Store pentru iPhone și iPad (în UE, pe TestFlight) și în Google Play pentru Android. Ambele deschid același spațiu de lucru ca aplicația web, iar un mesaj trimis dintr-una apare în cealaltă."
                 },
                 "2": {
-                    "question": "Pot aproba ceva fără să deschid aplicația?",
+                    "question": "Pot aproba fără să deschid aplicația?",
                     "answer": "Pe iPhone, da: țineți apăsat pe notificare, atingeți Aprobați, Refuzați, Răspundeți sau Replicați, iar Face ID confirmă. Pe Android, butoanele deblochează telefonul și deschid Rerun. O aplicație de conectat sau o cheie deschide mereu aplicația."
                 },
                 "3": {
                     "question": "Ce arată widgetul?",
-                    "answer": "Pe ecranul principal, cine are nevoie de dumneavoastră (mic) sau echipa la lucru (mediu). Pe ecranul de blocare, un rând deasupra ceasului, trei rânduri sub el sau chipul celui care așteaptă. O atingere deschide conversația."
+                    "answer": "Pe ecranul principal, cine are nevoie de dvs. (mic) sau echipa la treabă (mediu). Pe ecranul de blocare, un rând deasupra ceasului, trei sub el sau chipul celui care așteaptă. O atingere deschide conversația."
                 },
                 "4": {
                     "question": "Ce nu pot face pe telefon?",
-                    "answer": "Setările care cer un ecran mai mare, precum facturarea, rămân în aplicația web. Restul este acolo: conversații, aprobări, fișiere, aplicații, rutine, selectorul de model și setările de notificare."
+                    "answer": "Setările care cer un ecran mai mare, ca facturarea, rămân în aplicația web. Restul e acolo: conversații, aprobări, fișiere, aplicații, rutine, selectorul de model și setările de notificare."
                 },
                 "5": {
-                    "question": "Pot începe perioada de probă de pe telefon?",
-                    "answer": "Da. O perioadă de probă începută din aplicația mobilă nu cere card: durează {trialDays} zile și se oprește la final dacă nu adăugați unul."
+                    "question": "Pot începe proba de pe telefon?",
+                    "answer": "Da. O probă pornită din aplicația mobilă nu cere card: ține {trialDays} zile și se oprește la final, dacă nu adăugați unul."
                 }
             },
             "docsLabel": "Citiți documentația mobilă"
@@ -884,9 +884,9 @@
         "runs-24-7": {
             "crumb": "Rulează 24/7",
             "title": "Rulează 24/7, pe propria mașină.",
-            "lede": "Spațiul dumneavoastră de lucru primește propria mașină privată în cloud. Coworkerii rulează după program și la evenimente, fie că laptopul este deschis, fie că nu.",
+            "lede": "Spațiul dvs. de lucru are propria mașină privată în cloud. Coworkerii rulează după program și la evenimente, cu laptopul deschis sau nu.",
             "metaTitle": "Agenți AI care rulează 24/7 pe o mașină privată",
-            "metaDescription": "Fiecare spațiu de lucru Rerun are propria mașină privată în cloud. Coworkerii pornesc după program, la webhookuri și la răspunsuri LinkedIn sau WhatsApp.",
+            "metaDescription": "Fiecare spațiu de lucru Rerun rulează pe propria mașină privată în cloud. Coworkerii pornesc la program, webhookuri și răspunsuri LinkedIn sau WhatsApp.",
             "caption": "Același spațiu de lucru la 7 dimineața și la 3 noaptea: rularea are loc oricum.",
             "plate": {
                 "name": "Monitor de disponibilitate",
@@ -895,7 +895,7 @@
             "steps": {
                 "1": {
                     "title": "Descrieți programul",
-                    "body": "În Rutinele sale, faceți clic pe Nouă și tastați în fiecare zi lucrătoare la 8:00 sau mâine la 15:00. Devine un program în fusul dumneavoastră orar.",
+                    "body": "În Rutinele sale, apăsați Nouă și scrieți în fiecare zi lucrătoare la 8:00 sau mâine la 15:00. Devine un program în fusul dvs. orar.",
                     "ui": {
                         "1": "Rutine",
                         "2": "Nouă",
@@ -914,26 +914,26 @@
                 },
                 "3": {
                     "title": "Citiți rularea dimineața",
-                    "body": "Fiecare rulare automată își deschide propria conversație. Dacă are nevoie de dumneavoastră la 3 noaptea, se oprește și așteaptă răspunsul.",
+                    "body": "Fiecare rulare automată își deschide propria conversație. Dacă are nevoie de dvs. la 3 noaptea, se oprește și așteaptă răspunsul.",
                     "ui": {
                         "1": "Automatizări",
                         "2": "Vă așteaptă"
                     }
                 }
             },
-            "abilitiesTitle": "Mereu pornit, fără laptopul dumneavoastră.",
+            "abilitiesTitle": "Mereu pornit, fără laptopul dvs.",
             "abilities": {
                 "machine": {
                     "title": "O mașină proprie",
-                    "line": "Izolată de orice alt cont, păstrează fișierele, bazele de date, sesiunile și ecranele coworkerilor."
+                    "line": "Izolată de orice alt cont, ține fișierele, bazele de date, sesiunile și ecranele coworkerilor."
                 },
                 "europe": {
                     "title": "Europa sau America de Nord",
-                    "line": "Mașina spațiului de lucru se află într-un centru de date din Europa sau America de Nord și acolo lucrează coworkerii cu datele dumneavoastră."
+                    "line": "Mașina spațiului dvs. de lucru stă într-un centru de date din Europa sau America de Nord, iar acolo lucrează coworkerii cu datele dvs."
                 },
                 "schedules": {
                     "title": "Programe în cuvinte simple",
-                    "line": "Recurente sau unice, în fusul orar ales, fiecare cu propriul model când o sarcină de noapte trebuie să coste mai puțin."
+                    "line": "Recurente sau unice, în fusul orar ales, fiecare cu modelul ei când o sarcină de noapte trebuie să coste mai puțin."
                 },
                 "webhooks": {
                     "title": "Webhookuri și treziri",
@@ -944,23 +944,23 @@
             "faq": {
                 "1": {
                     "question": "Trebuie să-mi las computerul pornit?",
-                    "answer": "Nu. Coworkerii rulează pe mașina spațiului de lucru din cloud, nu pe laptopul dumneavoastră. Închideți-l, plecați undeva cu avionul, iar rularea de luni dimineață are loc oricum."
+                    "answer": "Nu. Coworkerii rulează pe mașina spațiului dvs. de lucru din cloud, nu pe laptop. Închideți-l, plecați cu avionul, iar rularea de luni dimineață are loc oricum."
                 },
                 "2": {
                     "question": "Unde sunt serverele?",
-                    "answer": "Într-un centru de date din Europa sau America de Nord. Fiecare spațiu de lucru are acolo o mașină privată, izolată de orice alt cont, iar acolo lucrează coworkerii și păstrează ce le trebuie între rulări."
+                    "answer": "Într-un centru de date din Europa sau America de Nord. Fiecare spațiu de lucru are acolo o mașină privată, izolată de orice alt cont, unde coworkerii lucrează și păstrează ce le trebuie între rulări."
                 },
                 "3": {
-                    "question": "O rulare programată își amintește de cea anterioară?",
-                    "answer": "Fiecare rulare deschide o conversație nouă. Ce se transmite mai departe sunt memoria și baza de date a coworkerului, așa că o sarcină care trebuie să știe unde a rămas notează acolo."
+                    "question": "O rulare programată își amintește de cea dinainte?",
+                    "answer": "Fiecare rulare deschide o conversație nouă. Se păstrează memoria coworkerului și baza lui de date, așa că o sarcină care trebuie să știe unde a rămas notează acolo."
                 },
                 "4": {
-                    "question": "Pot testa o rutină înainte să fie activă?",
-                    "answer": "Da. Rulare de test pornește sarcina imediat, chiar dacă este dezactivată, și nu îi atinge programul."
+                    "question": "Pot testa o rutină înainte să pornească?",
+                    "answer": "Da. Rulare de test pornește sarcina pe loc, chiar dezactivată, fără să-i atingă programul."
                 },
                 "5": {
                     "question": "Ce fac dacă un URL de webhook se scurge?",
-                    "answer": "URL-ul este cheia de acces, așa că faceți clic pe Rotiți secretul: vechiul URL nu mai funcționează imediat, iar pe cel nou îl lipiți oriunde este apelat declanșatorul."
+                    "answer": "URL-ul este cheia de acces, așa că apăsați Rotiți secretul: vechiul URL nu mai merge imediat, iar pe cel nou îl lipiți oriunde e apelat declanșatorul."
                 }
             },
             "docsLabel": "Citiți documentația Automatizări"
@@ -968,10 +968,10 @@
         "human-in-the-loop": {
             "crumb": "Supraveghere umană",
             "title": "Autonom, până are nevoie de un da.",
-            "lede": "Coworkerul lucrează singur și se oprește înainte de orice acțiune importantă: o trimitere, o cheltuială, o comandă. Întreabă într-un singur card, așteaptă, iar oricine din echipă poate răspunde.",
-            "metaTitle": "Supraveghere umană: agentul AI întreabă mai întâi",
-            "metaDescription": "Un coworker Rerun se oprește înaintea acțiunilor importante, întreabă într-un card și așteaptă. Răspundeți din inbox, din bara desktop sau de pe telefon.",
-            "caption": "Aprobare necesară: trei mementouri de trimis, cu Aprobați sau Nu acum pentru fiecare.",
+            "lede": "Coworkerul lucrează singur și se oprește înainte de orice pas cu urmări: o trimitere, o cheltuială, o comandă. Întreabă într-un singur card, așteaptă, iar oricine din echipă poate răspunde.",
+            "metaTitle": "Supraveghere umană: agentul AI întreabă întâi",
+            "metaDescription": "Un coworker Rerun se oprește înaintea acțiunilor cu urmări, întreabă într-un card și așteaptă. Răspundeți din inbox, din bara desktop sau dintr-un push.",
+            "caption": "Aprobare necesară: trei mementouri de trimis, cu Aprobați sau Nu acum la fiecare.",
             "plate": {
                 "name": "Urmăritor de facturi",
                 "job": "Trimite mementouri de plată"
@@ -979,7 +979,7 @@
             "steps": {
                 "1": {
                     "title": "Se oprește și întreabă",
-                    "body": "Înaintea unui pas important, afișează un card: o întrebare, o aprobare, o cheltuială sau o conectare. Conversația este marcată Vă așteaptă.",
+                    "body": "Înaintea unui pas cu urmări, arată un card: o întrebare, o aprobare, o cheltuială sau o conectare. Conversația spune Vă așteaptă.",
                     "ui": {
                         "1": "Aprobare necesară",
                         "2": "Vă așteaptă"
@@ -987,7 +987,7 @@
                 },
                 "2": {
                     "title": "Răspundeți de oriunde",
-                    "body": "Din chat, din inbox, din bara desktop sau dintr-o notificare pe telefon. Oricine are acces la Box-ul său poate răspunde.",
+                    "body": "Din chat, inbox, bara desktop sau dintr-un push pe telefon. Oricine are acces la Box-ul său poate răspunde.",
                     "ui": {
                         "1": "Vă așteaptă",
                         "2": "Deschideți conversația"
@@ -995,7 +995,7 @@
                 },
                 "3": {
                     "title": "Continuă de unde s-a oprit",
-                    "body": "Aprobați și rularea continuă pornind de la răspunsul dumneavoastră. Explicați refuză cererea cu un motiv pe care coworkerul îl citește.",
+                    "body": "Aprobați și rularea merge mai departe pe răspunsul dvs. Explicați refuză cu un motiv pe care coworkerul îl citește.",
                     "ui": {
                         "1": "Aprobați",
                         "2": "Explicați",
@@ -1003,15 +1003,15 @@
                     }
                 }
             },
-            "abilitiesTitle": "Cum vă lasă decizia dumneavoastră.",
+            "abilitiesTitle": "Cum vă dă decizia înapoi.",
             "abilities": {
                 "approvals": {
                     "title": "Aprobări pe element",
-                    "line": "Fiecare acțiune cu detaliile din spate: ținta, comanda sau diferențele. Aprobați sau Nu acum pentru fiecare."
+                    "line": "Fiecare acțiune cu detaliile din spate: ținta, comanda sau diferențele. Aprobați sau Nu acum, pe rând."
                 },
                 "questions": {
                     "title": "Întrebări cu răspunsuri",
-                    "line": "Răspunsuri sugerate sub formă de butoane, Altceva pentru a scrie propriul răspuns, un răspuns vocal sau fișiere atașate."
+                    "line": "Răspunsuri sugerate ca butoane, Altceva ca să scrieți al dvs., un răspuns vocal sau fișiere atașate."
                 },
                 "inbox": {
                     "title": "Un singur inbox",
@@ -1019,49 +1019,49 @@
                 },
                 "spend": {
                     "title": "Cheltuielile vă așteaptă",
-                    "line": "Datele plătite așteaptă acordul dumneavoastră pentru costul estimat, iar Permiteți cheltuielile din Facturare oprește orice cheltuială de credite."
+                    "line": "Datele plătite așteaptă un da pentru costul estimat, iar Permiteți cheltuielile din Facturare oprește orice cheltuială de credite."
                 }
             },
-            "templatesTitle": "Coworkeri pe care vreți să-i țineți din scurt.",
+            "templatesTitle": "Coworkeri pe care îi țineți din scurt.",
             "faq": {
                 "1": {
                     "question": "Pentru ce se oprește un coworker?",
-                    "answer": "Cheltuirea creditelor așteaptă o aprobare, dacă nu o permiteți. Pentru rest, sufletul său spune ce contează ca acțiune importantă, de exemplu trimiterea către un client, ștergerea înregistrărilor sau publicarea, așa că decideți cât de multă libertate are."
+                    "answer": "Cheltuirea creditelor așteaptă o aprobare, dacă nu o permiteți. Pentru rest, sufletul său spune ce contează ca pas cu urmări, ca trimiterea către un client, ștergerea înregistrărilor sau publicarea, deci voi decideți cât de lungă e lesa."
                 },
                 "2": {
                     "question": "Cine poate răspunde unei cereri?",
-                    "answer": "Oricine are acces la Box-ul coworkerului. Locurile nu costă nimic, așa că persoana care trebuie să decidă poate fi chiar cea care decide."
+                    "answer": "Oricine are acces la Box-ul coworkerului. Locurile nu costă nimic, așa că decide chiar cine trebuie să decidă."
                 },
                 "3": {
                     "question": "Ce se întâmplă dacă nu răspunde nimeni?",
-                    "answer": "Rularea așteaptă, iar conversația își păstrează eticheta Vă așteaptă. O rulare pornită la 3 noaptea se oprește la fel și reia de la răspunsul dumneavoastră oricând îl dați. Nimic nu este sărit pentru că nu era nimeni atent."
+                    "answer": "Rularea așteaptă, iar conversația își păstrează insigna Vă așteaptă. O rulare pornită la 3 noaptea se oprește la fel și reia de la răspunsul dvs., oricând îl dați. Nimic nu e sărit pentru că nu se uita nimeni."
                 },
                 "4": {
                     "question": "Poate Chief of Staff să răspundă în locul meu?",
-                    "answer": "Da, după ce îi spuneți ce să răspundă. Răspunde la întrebări, aprobări și propuneri de skill-uri în numele dumneavoastră, la fel ca inboxul, și vă întreabă mai întâi înainte să aprobe o cheltuială."
+                    "answer": "Da, după ce îi spuneți ce să zică. Răspunde la întrebări, aprobări și propuneri de skill-uri în numele dvs., ca inboxul, și vă întreabă întâi înainte să aprobe o cheltuială."
                 },
                 "5": {
-                    "question": "Pot dezactiva un tip de pauză?",
-                    "answer": "Da. Fiecare pauză vine dintr-o capacitate, precum Vă pune întrebări sau Cere aprobare. Dezactivați-o în Capacitățile coworkerului și nu se mai poate opri în acel fel."
+                    "question": "Pot opri un tip de pauză?",
+                    "answer": "Da. Fiecare pauză vine dintr-o capacitate, ca Vă pune întrebări sau Cere aprobare. Dezactivați-o în Capacitățile coworkerului și nu se mai oprește așa."
                 }
             },
             "docsLabel": "Citiți documentația supravegherii umane"
         },
         "bring-your-own-ai": {
             "crumb": "Propriul AI",
-            "title": "Rulați coworkerii pe AI-ul pe care îl plătiți.",
-            "lede": "Conectați abonamentul Claude sau ChatGPT, o cheie API sau propriul model. Sau folosiți modelul Rerun, plătit din creditele planului. Schimbați fără să rescrieți vreun coworker.",
+            "title": "Coworkerii dvs., pe AI-ul pe care îl plătiți.",
+            "lede": "Conectați abonamentul Claude sau ChatGPT, o cheie API sau propriul model. Sau mergeți pe modelul Rerun, plătit din creditele planului. Schimbați fără să rescrieți vreun coworker.",
             "metaTitle": "Propriul AI: Claude, ChatGPT sau o cheie API",
-            "metaDescription": "Rulați coworkerii Rerun pe abonamentul Claude sau ChatGPT, pe o cheie Anthropic, OpenAI, Google, OpenRouter sau pe propriul model, cu rezerve la limită.",
-            "caption": "Limita Claude atinsă: coworkerul continuă cu modelul de rezervă, în aceeași conversație.",
+            "metaDescription": "Rulați coworkerii Rerun pe abonamentul Claude sau ChatGPT, pe o cheie Anthropic, OpenAI, Google, OpenRouter ori pe propriul model, cu rezerve la limită.",
+            "caption": "Limita Claude atinsă: coworkerul continuă cu rezerva, în aceeași conversație.",
             "plate": {
                 "name": "Dezvoltator",
-                "job": "Transformă tichetele în pull requesturi"
+                "job": "Face din tichete pull requesturi"
             },
             "steps": {
                 "1": {
                     "title": "Deschideți Furnizori AI",
-                    "body": "Din meniul spațiului de lucru, faceți clic pe Furnizori AI. Adăugați abonament vă conectează o dată la Claude sau ChatGPT; Adăugați cheie API primește o cheie.",
+                    "body": "Din meniul spațiului de lucru, apăsați Furnizori AI. Adăugați abonament vă conectează o dată la Claude sau ChatGPT; Adăugați cheie API primește o cheie.",
                     "ui": {
                         "1": "Acme",
                         "2": "Furnizori AI",
@@ -1071,7 +1071,7 @@
                 },
                 "2": {
                     "title": "Alegeți modelul",
-                    "body": "Setați modelul implicit al spațiului de lucru sau faceți clic pe model în orice chat. Steaua îl salvează ca model implicit al acelui coworker.",
+                    "body": "Setați modelul implicit al spațiului de lucru sau apăsați pe model în orice chat. Steaua îl salvează ca implicit al acelui coworker.",
                     "ui": {
                         "1": "Model implicit",
                         "2": "Schimbați",
@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Adăugați o rezervă",
-                    "body": "La Rezerve, adăugați modelele de folosit când un plan își atinge limita sau un model eșuează. Coworkerul continuă în același chat.",
+                    "body": "La Rezerve, adăugați modelele de folosit când un plan își atinge limita sau un model cade. Coworkerul continuă în același chat.",
                     "ui": {
                         "1": "Furnizori AI",
                         "2": "Rezerve",
@@ -1088,65 +1088,65 @@
                     }
                 }
             },
-            "abilitiesTitle": "Modelele și factura dumneavoastră.",
+            "abilitiesTitle": "Modelele și factura dvs.",
             "abilities": {
                 "subscriptions": {
-                    "title": "Abonamentul dumneavoastră",
-                    "line": "Claude Pro sau Max, ChatGPT Plus sau Pro. Modelul nu mai costă apoi nimic în Rerun."
+                    "title": "Abonamentul dvs.",
+                    "line": "Claude Pro sau Max, ChatGPT Plus sau Pro. Modelul nu mai costă nimic în Rerun."
                 },
                 "keys": {
-                    "title": "Cheile API proprii",
-                    "line": "Anthropic, OpenAI, Google sau OpenRouter ori un endpoint personalizat care folosește formatul de chat OpenAI."
+                    "title": "Cheile dvs. API",
+                    "line": "Anthropic, OpenAI, Google sau OpenRouter ori un endpoint propriu în formatul de chat OpenAI."
                 },
                 "backups": {
                     "title": "Modele de rezervă",
-                    "line": "Până la {maxBackups} rezerve, încercate în ordine când un plan își atinge limita sau un model eșuează."
+                    "line": "Până la {maxBackups} rezerve, încercate pe rând când un plan își atinge limita sau un model cade."
                 },
                 "reasoning": {
                     "title": "Efort de raționament",
-                    "line": "Implicit, Scăzut, Mediu sau Ridicat pentru fiecare model, salvat împreună cu el ca setare implicită a unui coworker."
+                    "line": "Implicit, Scăzut, Mediu sau Ridicat pentru fiecare model, salvat odată cu el ca implicit al unui coworker."
                 }
             },
             "templatesTitle": "Coworkeri care gândesc din greu.",
             "faq": {
                 "1": {
                     "question": "Pot folosi abonamentul Claude sau ChatGPT?",
-                    "answer": "Da. La Furnizori AI, faceți clic pe Adăugați abonament și conectați-vă la Claude Pro sau Max ori la ChatGPT Plus sau Pro. Coworkerii care îl folosesc nu cheltuiesc credite Rerun. Conectarea cere un plan activ sau o perioadă de probă în curs."
+                    "answer": "Da. La Furnizori AI, apăsați Adăugați abonament și conectați-vă la Claude Pro sau Max ori ChatGPT Plus sau Pro. Coworkerii pe el nu cheltuiesc credite Rerun. Conectarea cere un plan activ sau o probă în curs."
                 },
                 "2": {
                     "question": "Pot rula un model open source sau self-hosted?",
-                    "answer": "Da, printr-un Endpoint personalizat: orice server care folosește formatul de chat OpenAI, la o adresă accesibilă mașinii spațiului de lucru. OpenRouter oferă și modele deschise, cu propria cheie."
+                    "answer": "Da, printr-un Endpoint personalizat: orice server în formatul de chat OpenAI, la o adresă pe care mașina spațiului de lucru o poate atinge. OpenRouter oferă și modele deschise, pe cheia dvs."
                 },
                 "3": {
                     "question": "Ce se întâmplă când planul își atinge limita?",
-                    "answer": "Coworkerul continuă cu prima rezervă din listă, în aceeași conversație, iar un rând arată ce model a preluat. După resetarea planului, revine. Creditul Rerun ca ultimă soluție rămâne dezactivat dacă nu îl activați."
+                    "answer": "Coworkerul continuă cu prima rezervă din listă, în aceeași conversație, iar un rând spune ce model a preluat. La resetarea planului, revine. Creditul Rerun ca ultimă soluție rămâne oprit dacă nu îl porniți."
                 },
                 "4": {
                     "question": "Ce este efortul de raționament?",
-                    "answer": "Cât timp gândește un model înainte să răspundă: Implicit, Scăzut, Mediu sau Ridicat, din pictograma de setări de pe rândul său din selector. Este disponibil pentru modelele Claude, OpenAI și Google; modelul Rerun rulează la nivelul ales de furnizorul său."
+                    "answer": "Cât gândește un model înainte să răspundă: Implicit, Scăzut, Mediu sau Ridicat, din pictograma de setări de pe rândul său în selector. Există pentru modelele Claude, OpenAI și Google; modelul Rerun rulează la nivelul ales de furnizorul său."
                 },
                 "5": {
-                    "question": "Pentru ce se plătește cu creditele Rerun?",
-                    "answer": "Modelul Rerun și datele plătite. Pro include {monthlyCredits} de credite în fiecare lună. Un coworker pe propria cheie sau propriul abonament nu costă nimic în Rerun."
+                    "question": "Pentru ce plătesc creditele Rerun?",
+                    "answer": "Pentru modelul Rerun și datele plătite. Pro include {monthlyCredits} de credite pe lună. Un coworker pe propria cheie sau propriul abonament nu costă nimic în Rerun."
                 }
             },
             "docsLabel": "Citiți documentația modelelor"
         },
         "security": {
             "crumb": "Securitate",
-            "title": "Datele dumneavoastră, salvate și ținute separat.",
-            "lede": "Fiecare spațiu de lucru rulează pe o mașină privată, salvată și criptată în fiecare noapte. Cheile nu ajung niciodată la model, cheltuielile au un comutator, iar codul este open source.",
+            "title": "Datele dvs., salvate și ținute separat.",
+            "lede": "Fiecare spațiu de lucru rulează pe o mașină privată, salvată și criptată în fiecare noapte. Cheile nu ajung la model, cheltuielile au un comutator, iar codul e open source.",
             "metaTitle": "Securitate: backupuri, secrete și open source",
-            "metaDescription": "Rerun face backup criptat în fiecare noapte fiecărui spațiu de lucru plătit, separat de mașina sa privată. Secretele nu ajung la model. Cod AGPL-3.0.",
-            "caption": "Un formular mascat: cheia ajunge pe mașină, coworkerul află doar numele ei.",
+            "metaDescription": "Rerun face noaptea backup criptat fiecărui spațiu de lucru plătit, departe de mașina sa privată. Secretele nu ajung la model. Cod AGPL-3.0.",
+            "caption": "Un formular mascat: cheia ajunge pe mașină, coworkerul îi află doar numele.",
             "plate": {
                 "name": "Contabil de salarii",
                 "job": "Verifică salariile înainte de termen"
             },
             "steps": {
                 "1": {
-                    "title": "O mașină doar a dumneavoastră",
-                    "body": "Spațiul de lucru rulează pe o mașină privată, izolată de orice alt cont. Nimic nu trece dintr-un spațiu de lucru în altul."
+                    "title": "O mașină doar a dvs.",
+                    "body": "Spațiul dvs. de lucru rulează pe o mașină privată, izolată de orice alt cont. Nimic nu trece dintr-un spațiu în altul."
                 },
                 "2": {
                     "title": "Chei în formulare mascate",
@@ -1159,14 +1159,14 @@
                 },
                 "3": {
                     "title": "Backup în fiecare noapte",
-                    "body": "În fiecare noapte, mașina unui spațiu de lucru plătit este salvată, criptată și stocată separat de ea. O restaurăm la cerere."
+                    "body": "În fiecare noapte, mașina unui spațiu de lucru plătit e salvată, criptată și stocată departe de ea. O restaurăm la cerere."
                 }
             },
             "abilitiesTitle": "Ce vă ține spațiul de lucru în siguranță.",
             "abilities": {
                 "backups": {
                     "title": "Backupuri criptate în fiecare noapte",
-                    "line": "Coworkeri, amintiri, skill-uri, fișiere, baze de date și Vault, salvate în timpul nopții, după fusul dumneavoastră orar."
+                    "line": "Coworkeri, amintiri, skill-uri, fișiere, baze de date și Vault, salvate în noaptea fusului dvs. orar."
                 },
                 "secrets": {
                     "title": "Secrete pe care modelul nu le vede",
@@ -1178,40 +1178,40 @@
                 },
                 "open-source": {
                     "title": "Open source, AGPL-3.0",
-                    "line": "Citiți codul pe care îl rulează Rerun Cloud sau găzduiți-l chiar dumneavoastră, pe propriul server, cu Docker."
+                    "line": "Citiți codul pe care rulează Rerun Cloud sau găzduiți-l singur, pe propriul server, cu Docker."
                 }
             },
-            "templatesTitle": "Coworkeri care se ocupă de lucruri sensibile.",
+            "templatesTitle": "Coworkeri pentru lucruri sensibile.",
             "faq": {
                 "1": {
                     "question": "Unde îmi sunt stocate datele?",
-                    "answer": "Pe mașina privată a spațiului de lucru, izolată de orice alt cont. Datele de acces rămân pe acea mașină: baza de date Rerun păstrează doar numele fiecărei variabile, niciodată valoarea."
+                    "answer": "Pe mașina privată a spațiului dvs. de lucru, izolată de orice alt cont. Datele de acces rămân pe acea mașină: baza de date Rerun păstrează doar numele fiecărei variabile, niciodată valoarea."
                 },
                 "2": {
                     "question": "Cum se fac backupurile?",
-                    "answer": "În fiecare noapte, după fusul dumneavoastră orar, Rerun face backup mașinii fiecărui spațiu de lucru plătit, criptat și stocat separat de ea. Un coworker aflat în mijlocul unei rulări nu este întrerupt niciodată. Dacă ceva nu merge bine, scrieți la help@rerun.build și o restaurăm."
+                    "answer": "În fiecare noapte a fusului dvs. orar, Rerun face backup mașinii fiecărui spațiu de lucru plătit, criptat și stocat departe de ea. Un coworker aflat în mijlocul unei rulări nu e întrerupt niciodată. Dacă ceva nu merge, scrieți la help@rerun.build și restaurăm."
                 },
                 "3": {
-                    "question": "O cheie dată unui coworker este trimisă modelului?",
-                    "answer": "Nu. Trece printr-un formular mascat direct pe mașină, iar coworkerul află doar ce variabilă a fost completată. Nu lipiți niciodată un secret direct în chat: conversația este stocată și trimisă modelului."
+                    "question": "O cheie dată unui coworker ajunge la model?",
+                    "answer": "Nu. Trece printr-un formular mascat direct pe mașină, iar coworkerul află doar ce variabilă a fost completată. Nu lipiți niciodată un secret în chat: conversația e stocată și trimisă modelului."
                 },
                 "4": {
                     "question": "Poate un coworker să cheltuiască bani singur?",
-                    "answer": "Datele plătite așteaptă acordul dumneavoastră pentru un cost estimat, dacă nu permiteți unui coworker să cheltuiască fără să întrebe. Comutatorul Permiteți cheltuielile din Facturare oprește imediat orice cheltuială de credite, pentru modelul Rerun și pentru datele plătite."
+                    "answer": "Datele plătite așteaptă un da pentru un cost estimat, dacă nu îi permiteți unui coworker să cheltuiască fără să întrebe. Comutatorul Permiteți cheltuielile din Facturare oprește pe loc orice cheltuială de credite, pentru modelul Rerun și pentru datele plătite."
                 },
                 "5": {
-                    "question": "Pot citi codul sau îl pot găzdui eu?",
-                    "answer": "Da. Rerun este open source sub licența AGPL-3.0: același produs pe care îl rulează Rerun Cloud, pe care îl puteți găzdui pe propriul server, fără plan, fără credite și fără limită de coworkeri sau locuri."
+                    "question": "Pot citi codul sau îl pot găzdui singur?",
+                    "answer": "Da. Rerun e open source sub AGPL-3.0: același produs pe care îl rulează Rerun Cloud, de găzduit pe propriul server, fără plan, fără credite și fără limită de coworkeri sau locuri."
                 }
             },
             "docsLabel": "Citiți despre backupuri"
         },
         "workspaces": {
             "crumb": "Spații de lucru și echipă",
-            "title": "Un spațiu de lucru pentru fiecare afacere, echipa gratuit.",
-            "lede": "Fiecare afacere, client sau brand primește propriul spațiu de lucru: proprii coworkeri, aplicații, Brain și mașină. Invitați toată echipa fără cost suplimentar și alegeți cine are acces la fiecare Box.",
+            "title": "Un spațiu de lucru per afacere, echipa gratis.",
+            "lede": "Fiecare afacere, client sau brand are propriul spațiu de lucru: proprii coworkeri, aplicații, Brain și mașină. Invitați toată echipa fără costuri în plus și alegeți cine ajunge la fiecare Box.",
             "metaTitle": "Spații de lucru și locuri gratuite în echipă",
-            "metaDescription": "Un cont Rerun are câte un spațiu de lucru pe afacere, cu coworkeri, aplicații și Brain proprii. Invitați echipa gratuit și setați accesul la fiecare Box.",
+            "metaDescription": "Un cont Rerun ține câte un spațiu de lucru per afacere, cu coworkeri, aplicații și Brain proprii. Invitați echipa gratis și setați accesul la fiecare Box.",
             "caption": "Selectorul de spații de lucru și toată echipa pe același panou.",
             "plate": {
                 "name": "Raportor pentru clienți",
@@ -1220,7 +1220,7 @@
             "steps": {
                 "1": {
                     "title": "Creați un spațiu de lucru",
-                    "body": "Deschideți meniul din colțul din stânga sus și creați unul. Se deschide cu propria configurare inițială și propria mașină.",
+                    "body": "Deschideți meniul din colțul stânga sus și creați unul. Pornește cu propria configurare inițială și propria mașină.",
                     "ui": {
                         "1": "Acme",
                         "2": "Spațiu de lucru nou",
@@ -1230,7 +1230,7 @@
                 },
                 "2": {
                     "title": "Invitați echipa",
-                    "body": "La Membri, tastați un e-mail și alegeți Boxes la care are acces: Toate Boxes sau Niciunul, atribuiți mai târziu. Apoi faceți clic pe Invitați.",
+                    "body": "La Membri, tastați un e-mail și alegeți Boxes la care ajunge: Toate Boxes sau Niciunul, atribuiți mai târziu. Apoi apăsați Invitați.",
                     "ui": {
                         "1": "Membri",
                         "2": "coleg@rerun.build",
@@ -1240,7 +1240,7 @@
                 },
                 "3": {
                     "title": "Setați accesul pe Box",
-                    "body": "Faceți clic dreapta pe un Box, apoi Gestionați accesul: toată lumea sau doar persoanele selectate, fiecare cu Poate folosi sau Poate gestiona.",
+                    "body": "Clic dreapta pe un Box, apoi Gestionați accesul: toată lumea sau doar persoanele alese, fiecare cu Poate folosi sau Poate gestiona.",
                     "ui": {
                         "1": "Gestionați accesul",
                         "2": "Doar persoanele selectate",
@@ -1251,43 +1251,43 @@
             "abilitiesTitle": "Separate între ele, comune echipei.",
             "abilities": {
                 "boundary": {
-                    "title": "O graniță strictă",
-                    "line": "Nimic nu trece dintr-un spațiu de lucru în altul: nici un coworker, nici baza de date comună, nici o cheie API."
+                    "title": "O graniță fermă",
+                    "line": "Nimic nu trece dintr-un spațiu de lucru în altul: nici coworker, nici baza de date comună, nici cheie API."
                 },
                 "boxes": {
                     "title": "Boxes în fiecare",
-                    "line": "Grupați coworkerii pe echipă, client sau proiect. Un Box este gratuit, iar mutarea unui coworker îi păstrează tot ce are."
+                    "line": "Grupați coworkerii pe echipă, client sau proiect. Un Box e gratuit, iar un coworker mutat își păstrează tot ce are."
                 },
                 "seats": {
                     "title": "Locuri fără cost",
-                    "line": "Nici Pro, nici perioada de probă nu limitează locurile. Adăugarea unui coleg nu schimbă factura."
+                    "line": "Nici Pro, nici proba nu limitează locurile. Un coleg în plus nu schimbă factura."
                 },
                 "roles": {
                     "title": "Administratori și membri",
-                    "line": "Administratorii gestionează facturarea, membrii și furnizorii AI. Membrii folosesc coworkerii din Boxes la care au acces."
+                    "line": "Administratorii gestionează facturarea, membrii și furnizorii AI. Membrii folosesc coworkerii din Boxes la care ajung."
                 }
             },
-            "templatesTitle": "Coworkeri pe care se bazează toată echipa.",
+            "templatesTitle": "Coworkeri pe care se sprijină toată echipa.",
             "faq": {
                 "1": {
                     "question": "Cât costă un loc în plus?",
-                    "answer": "Nimic. Nici Pro, nici perioada de probă nu limitează locurile, așa că invitați toată echipa, inclusiv persoanele care doar răspund la o întrebare o dată pe săptămână."
+                    "answer": "Nimic. Nici Pro, nici proba nu limitează locurile, așa că invitați toată echipa, inclusiv oamenii care răspund o dată pe săptămână la o întrebare."
                 },
                 "2": {
-                    "question": "Când să folosesc mai multe spații de lucru?",
-                    "answer": "Când afacerile nu au nimic în comun: o agenție cu câte unul pentru fiecare client, un fondator cu o companie și un proiect secundar. Pentru o singură afacere cu mai multe echipe, folosiți mai degrabă Boxes într-un singur spațiu de lucru."
+                    "question": "Când folosesc mai multe spații de lucru?",
+                    "answer": "Când afacerile nu au nimic în comun: o agenție cu câte unul per client, un fondator cu o companie și un proiect secundar. Pentru o afacere cu mai multe echipe, folosiți Boxes într-un singur spațiu de lucru."
                 },
                 "3": {
-                    "question": "Fiecare spațiu de lucru are nevoie de propriul plan?",
-                    "answer": "Da. Un spațiu de lucru înseamnă un plan, o mașină și un set de membri, ceea ce îl ține separat de celelalte. Treceți de la unul la altul din meniul din colțul din stânga sus."
+                    "question": "Fiecare spațiu de lucru cere propriul plan?",
+                    "answer": "Da. Un spațiu de lucru e un plan, o mașină și un set de membri, ceea ce îl ține separat de celelalte. Treceți de la unul la altul din meniul din colțul stânga sus."
                 },
                 "4": {
-                    "question": "Pot păstra un Box privat?",
-                    "answer": "Da. Faceți clic dreapta pe el, alegeți Gestionați accesul, apoi Doar persoanele selectate. Poate folosi discută cu coworkerii săi și le vede munca; Poate gestiona îi și editează, mută și șterge. Administratorii au mereu acces la fiecare Box."
+                    "question": "Pot ține un Box privat?",
+                    "answer": "Da. Clic dreapta pe el, Gestionați accesul, apoi Doar persoanele selectate. Poate folosi vorbește cu coworkerii săi și le vede munca; Poate gestiona îi și editează, mută și șterge. Administratorii ajung mereu la fiecare Box."
                 },
                 "5": {
                     "question": "Poate un coleg să vorbească cu un coworker angajat de mine?",
-                    "answer": "Da, dacă are acces la Box-ul său. Un coworker aparține spațiului de lucru, nu persoanei care l-a creat: oricine are acces îi poate da de lucru, poate citi ce a făcut și îi poate răspunde la întrebări."
+                    "answer": "Da, dacă ajunge la Box-ul său. Un coworker aparține spațiului de lucru, nu celui care l-a creat: oricine are acces îi poate da de lucru, citi ce a făcut și răspunde la întrebări."
                 }
             },
             "docsLabel": "Citiți documentația Echipe și spații de lucru"
@@ -1301,7 +1301,7 @@
             "switch": "Limita Claude atinsă · GPT-6 Sol până la 16:40",
             "openPullRequest": "GitHub · Deschide pull request",
             "pullRequest": "#215 Corectează rotunjirea TVA pe facturile de stornare",
-            "reply": "Am continuat de unde rămăsesem: pull requestul #215 este deschis, iar testele trec.",
+            "reply": "Am luat-o de unde rămăsesem: pull requestul #215 e deschis, iar testele trec.",
             "providers": {
                 "title": "Furnizori AI",
                 "description": "Planurile și cheile API pe care rulează coworkerii."
@@ -1332,7 +1332,7 @@
             }
         },
         "leadData": {
-            "intro": "Am găsit {people, plural, one {# decident} few {# decidenți} other {# de decidenți}} la companiile din lista dumneavoastră. E-mailurile și telefoanele de serviciu sunt date plătite, așa că am nevoie mai întâi de acordul dumneavoastră.",
+            "intro": "Am găsit {people, plural, one {# decident} few {# decidenți} other {# de decidenți}} la companiile din lista dvs. E-mailurile și telefoanele de serviciu sunt date plătite, deci am nevoie întâi de acordul dvs.",
             "title": "E-mailuri și telefoane de serviciu pentru {people, plural, one {# decident} few {# decidenți} other {# de decidenți}}",
             "lines": {
                 "1": "Căutare e-mailuri",
@@ -1347,7 +1347,7 @@
         "mobileApp": {
             "now": "acum",
             "pushTitle": "Livrări întârziate · Necesită aprobare",
-            "pushBody": "3 comenzi vor fi expediate cu 2 zile întârziere. Le scriu celor 3 clienți cu noua dată înainte să întrebe?",
+            "pushBody": "3 comenzi pleacă cu 2 zile întârziere. Le scriu celor 3 clienți cu noua dată înainte să întrebe?",
             "actions": {
                 "1": "Aprobați",
                 "2": "Refuzați",
@@ -1359,11 +1359,11 @@
             "ask": "Ca să verific salariile din martie înainte de termen, trebuie să citesc exportul din aplicația de salarizare.",
             "form": {
                 "title": "Date de acces necesare",
-                "description": "Citesc doar exportul de salarii, nu se modifică nimic.",
+                "description": "Citesc doar exportul de salarii, nu modific nimic.",
                 "label": "Cheie API salarizare",
                 "helper": "Setări > Dezvoltatori > Chei API · Stocată ca {key}",
                 "whereToFind": "Unde o găsiți",
-                "note": "Stocată pe mașina dumneavoastră ca variabilă a coworkerului. Nu este trimisă niciodată modelului.",
+                "note": "Stocată pe mașina dumneavoastră, ca variabilă a coworkerului. Modelul nu o vede.",
                 "skip": "Omiteți",
                 "save": "Salvați"
             },
@@ -1375,11 +1375,11 @@
                 "note": "Stocată în Box. Coworkerul vede doar numele."
             },
             "runCommand": "Rulează o comandă",
-            "reply": "Am citit exportul din martie: 42 de fluturași de salariu, 2 modificați față de februarie."
+            "reply": "Exportul din martie citit: 42 de fluturași, 2 modificați față de februarie."
         },
         "yourComputer": {
             "ask": "<computer></computer> codează filmările brute din ziua 2 pentru montaj",
-            "reply": "46 de clipuri în day-2. Încep cu primul ca să verific setările, apoi le rulez pe celelalte ca sarcină.",
+            "reply": "46 de clipuri în day-2. Încep cu primul, ca să verific setările, apoi le rulez pe restul ca sarcină.",
             "cardTitle": "Rulează o comandă pe <computer></computer>",
             "purpose": "Codează primul clip din ziua 2 ca proxy ProRes pentru montaj.",
             "folder": "În {folder}",

@@ -2,15 +2,15 @@
     "metadata": {
         "layout": {
             "title": "Experts",
-            "description": "Trouvez des builders et des studios de confiance pour concevoir, livrer et faire tourner vos agents IA sur Rerun."
+            "description": "Des builders et studios de confiance pour concevoir, livrer et faire tourner vos agents IA sur Rerun."
         },
         "directory": {
-            "title": "Engagez les meilleurs experts en IA",
-            "description": "Des builders, freelances et studios vérifiés qui créent et font tourner des agents IA efficaces. Trouvez un expert Rerun par compétence et par lieu."
+            "title": "Engagez les meilleurs experts IA",
+            "description": "Des builders, freelances et studios vérifiés qui conçoivent et font tourner des agents IA qui livrent. Trouvez un expert Rerun par compétence et par lieu."
         },
         "program": {
             "title": "Devenez expert Rerun",
-            "description": "Rejoignez le programme Rerun Expert : place dans l'annuaire, mise en relation avec des clients et 20 % récurrents sur chaque client apporté."
+            "description": "Rejoignez le programme Rerun Expert : visibilité dans l’annuaire, mise en relation avec des clients et 20 % récurrents sur chaque forfait apporté."
         }
     },
     "jsonLd": {
@@ -18,10 +18,10 @@
         "experts": "Experts"
     },
     "directory": {
-        "eyebrow": "{count, plural, one {# expert vérifié} other {# experts vérifiés}}",
+        "eyebrow": "{count, plural, one {# expert vérifié} many {# experts vérifiés} other {# experts vérifiés}}",
         "title": "Trouvez votre expert IA",
-        "description": "Des builders et studios vérifiés qui montent vos systèmes les plus complexes, avec des Coworkers branchés sur chaque outil et chaque process de votre activité.",
-        "joinAside": "Rejoignez les experts déjà présents sur Rerun",
+        "description": "Des builders et studios vérifiés montent vos systèmes les plus complexes, avec des coworkers branchés sur chaque outil et chaque process de votre activité.",
+        "joinAside": "Rejoignez les experts déjà sur Rerun",
         "becomeExpert": "Devenir expert",
         "featured": {
             "label": "À la une",
@@ -31,7 +31,7 @@
         "grid": {
             "allLabel": "Tous les experts",
             "resultsLabel": "Résultats",
-            "title": "{count, plural, one {# builder vérifié.} other {# builders et studios vérifiés.}}",
+            "title": "{count, plural, one {# builder vérifié.} many {# builders et studios vérifiés.} other {# builders et studios vérifiés.}}",
             "clear": "Effacer les filtres",
             "empty": "Aucun expert ne correspond à ces filtres."
         }
@@ -83,7 +83,7 @@
             "data-pipelines": "Pipelines de données",
             "chatbots-support": "Chatbots et support",
             "voice-agents": "Agents vocaux",
-            "lead-gen-outreach": "Génération de leads et prospection",
+            "lead-gen-outreach": "Leads et prospection",
             "crm-automation": "Automatisation CRM",
             "web-scraping": "Scraping web",
             "e-commerce-automation": "Automatisation e-commerce",
@@ -97,7 +97,7 @@
     },
     "hire": {
         "title": "Travailler avec {name}",
-        "description": "Présentez votre projet. La réponse arrive directement par e-mail.",
+        "description": "Décrivez votre projet. L'expert répond directement par e-mail.",
         "fields": {
             "name": "Votre nom",
             "namePlaceholder": "Ada Lovelace",
@@ -111,7 +111,7 @@
         "sending": "Envoi...",
         "sent": {
             "title": "Demande envoyée",
-            "description": "{name} vous répondra par e-mail. En général sous 24 heures.",
+            "description": "{name} vous répond par e-mail, en général sous 24 h.",
             "close": "Fermer"
         },
         "validation": {
@@ -119,7 +119,7 @@
             "emailRequired": "L'e-mail est obligatoire",
             "emailInvalid": "E-mail invalide",
             "urlProtocol": "Doit commencer par http:// ou https://",
-            "messageTooShort": "Dites-en un peu plus à l'expert sur votre projet",
+            "messageTooShort": "Dites-en plus à l'expert sur votre projet",
             "messageTooLong": "Message trop long"
         },
         "errors": {
@@ -133,8 +133,8 @@
             "eyebrow": "Programme expert",
             "title": "Rejoignez le programme <mark></mark>Rerun Expert",
             "promises": {
-                "listed": "Apparaissez dans l'annuaire des experts et recevez des clients",
-                "revenue": "Touchez 20 % récurrents sur chaque abonnement client que vous apportez"
+                "listed": "Soyez dans l'annuaire des experts et trouvez des clients",
+                "revenue": "Touchez 20 % récurrents sur chaque client que vous apportez"
             },
             "findExpert": "Trouver un expert",
             "joined": "Rejoignez les experts déjà présents sur Rerun"
@@ -142,65 +142,65 @@
         "showcase": {
             "label": "L'annuaire",
             "title": "Rejoignez les meilleurs talents.",
-            "lede": "Les experts déjà présents sur Rerun, et le profil que les clients voient avant de les contacter.",
+            "lede": "Les experts déjà sur Rerun, et le profil que voient les clients avant de vous écrire.",
             "carousel": "experts Rerun",
             "browseAll": "Voir tous les experts"
         },
         "cta": {
             "label": "Programme expert",
             "title": "Devenez expert Rerun",
-            "subtitle": "Postulez une fois. Nous lisons chaque candidature nous-mêmes, et un profil qui correspond est publié dans l'annuaire des experts."
+            "subtitle": "Postulez une fois. Nous lisons chaque candidature à la main, et un bon profil est publié dans l'annuaire des experts."
         },
         "valueProps": {
             "badge": "Pourquoi Rerun",
-            "title": "Pourquoi les freelances et les studios construisent sur Rerun.",
-            "subtitle": "Vous livrez le Coworker, le client le fait tourner. Aucune infrastructure à louer, aucun document de passation que personne ne lit.",
+            "title": "Pourquoi les freelances et les studios misent sur Rerun.",
+            "subtitle": "Vous livrez le Coworker, le client le fait tourner. Zéro infrastructure à louer, zéro doc de passation que personne ne lit.",
             "cells": {
                 "ship": {
                     "title": "Livrez en jours, pas en mois",
-                    "desc": "Partez de Coworkers prêts à l'emploi et de {connectorCount}+ apps, en un clic chacune. Rien à provisionner avant votre première démo."
+                    "desc": "Partez de Coworkers prêts à tourner et de {connectorCount}+ apps, en un clic chacune. Rien à provisionner avant votre première démo."
                 },
                 "harness": {
-                    "title": "Construisez le harness, pas juste le prompt",
-                    "desc": "Choisissez exactement ce que le Coworker peut faire : fichiers, shell, web, mémoire, sa propre base de données, skills. Chaque capacité est un interrupteur."
+                    "title": "Construisez le harness, pas seulement le prompt",
+                    "desc": "Choisissez ce que le Coworker peut faire : fichiers, shell, web, mémoire, sa base de données, skills. Chaque capacité est un interrupteur."
                 },
                 "board": {
                     "title": "Livrez un tableau en direct, pas un fil de chat",
-                    "desc": "Exécutions, coût, taux de réussite et ce qui attend un humain, en direct sur le tableau. Votre client voit le travail avancer sans vous relancer."
+                    "desc": "Exécutions, coût, taux de réussite, ce qui attend un humain : tout en direct sur le tableau. Votre client voit le travail avancer sans vous demander un point."
                 },
                 "handoff": {
-                    "title": "Passez la main sans rester en renfort",
-                    "desc": "Avant toute action sensible, le Coworker s'arrête et demande à votre client. Il valide depuis l'app ou Slack : vous ne restez pas dans la boucle pour toujours."
+                    "title": "Passez la main sans tenir la main",
+                    "desc": "Avant toute action sensible, le Coworker s'arrête et demande à votre client. Il valide depuis l'app ou Slack : vous n'êtes plus dans la boucle."
                 },
                 "running": {
                     "title": "Il continue de tourner après votre départ",
-                    "desc": "Les Coworkers tournent 24 h/24 sur la machine du client, selon un planning ou un déclencheur. Pas de baby-sitting, pas d'appel d'urgence à 2 h du matin."
+                    "desc": "Les Coworkers tournent 24 h/24 sur la machine du client, selon un planning ou un déclencheur. Pas de baby-sitting, pas d'appel à 2 h du matin."
                 },
                 "improving": {
-                    "title": "Le Coworker que vous avez livré s'améliore",
+                    "title": "Le Coworker livré continue de progresser",
                     "desc": "Il note ce qu'il apprend sur le client : le travail livré s'affine tout seul au lieu de vieillir mal."
                 }
             }
         },
         "benefits": {
             "badge": "Ce que vous obtenez",
-            "title": "Grandissez plus vite comme expert Rerun.",
-            "subtitle": "Une candidature, deux façons d'être payé pour le travail que vous faites déjà.",
+            "title": "Grandissez plus vite avec Rerun Expert.",
+            "subtitle": "Une candidature, deux façons d'être payé pour ce que vous faites déjà.",
             "items": {
                 "listed": {
                     "title": "Apparaissez dans l'annuaire des experts",
-                    "desc": "Un profil public que les clients parcourent, filtrent par compétence et budget, et contactent en un clic. Chaque brief arrive directement dans votre boîte mail."
+                    "desc": "Un profil public que les clients parcourent, filtrent par compétence et budget, et contactent en un clic. Chaque brief arrive dans votre boîte mail."
                 },
                 "revenue": {
                     "title": "Touchez 20 % sur chaque client apporté",
-                    "desc": "Quand un client que vous avez accompagné s'abonne, vous touchez 20 % de son abonnement Rerun, chaque mois, tant qu'il reste."
+                    "desc": "Quand un client que vous avez amené s'abonne, vous touchez 20 % de son abonnement Rerun, chaque mois, tant qu'il reste."
                 }
             }
         },
         "perks": {
             "badge": "Avantage expert",
             "title": "Ce que chaque expert Rerun obtient.",
-            "subtitle": "Un seul niveau, aucun point à accumuler. Voici ce qui change le jour où votre candidature est acceptée.",
+            "subtitle": "Un seul niveau, aucun point à accumuler. Voici ce qui change dès l'acceptation de votre candidature.",
             "regular": {
                 "title": "Compte standard",
                 "subtitle": "Tout utilisateur Rerun"
@@ -212,7 +212,7 @@
             "rows": {
                 "directory": {
                     "label": "Annuaire",
-                    "regular": "Absent de l'annuaire, les clients ne vous trouvent pas",
+                    "regular": "Absent, les clients ne vous trouvent pas",
                     "expert": "Un profil public, indexé et filtrable par les clients"
                 },
                 "matching": {
@@ -227,7 +227,7 @@
                 },
                 "community": {
                     "label": "Communauté",
-                    "regular": "La doc et la boîte de support partagée",
+                    "regular": "La doc et la boîte de support commune",
                     "expert": "Un canal privé et une ligne directe avec l'équipe"
                 },
                 "earlyAccess": {
@@ -246,17 +246,17 @@
             "button": "Postuler comme expert",
             "sent": {
                 "title": "Candidature reçue",
-                "description": "Nous lisons chaque candidature nous-mêmes. Si votre profil correspond, il est publié dans l'annuaire des experts.",
+                "description": "Nous lisons chaque candidature à la main. Si elle convient, votre profil est publié dans l'annuaire des experts.",
                 "close": "Fermer"
             },
             "title": "Postuler au programme Expert",
-            "description": "Dites-nous qui vous êtes. Nous lisons chaque candidature nous-mêmes.",
+            "description": "Dites-nous qui vous êtes. Nous lisons chaque candidature à la main.",
             "fields": {
                 "name": "Nom ou studio",
                 "namePlaceholder": "Ada Lovelace",
                 "email": "E-mail",
                 "emailPlaceholder": "vous@studio.com",
-                "type": "Vous travaillez en tant que",
+                "type": "Vous travaillez comme",
                 "location": "Lieu",
                 "locationPlaceholder": "Paris, France",
                 "website": "Site web ou portfolio",
@@ -362,7 +362,7 @@
             },
             "status": {
                 "title": "Statut des Coworkers",
-                "subtitle": "{count, plural, one {# au travail} other {# au travail}}"
+                "subtitle": "{count} au travail"
             },
             "tokens": {
                 "title": "Tokens consommés",
@@ -373,11 +373,11 @@
                 "subtitle": "24 h glissantes"
             },
             "logs": {
-                "title": "Journal des exécutions",
+                "title": "Logs d’exécution",
                 "subtitle": "Jules · Ventes entrantes"
             },
             "revenue": {
-                "title": "Chiffre signé",
+                "title": "CA signé",
                 "subtitle": "Ce mois-ci"
             },
             "agents": {
@@ -419,7 +419,7 @@
             }
         },
         "memory": {
-            "files": "{count, plural, one {fichier} other {fichiers}}",
+            "files": "{count, plural, one {fichier} many {fichiers} other {fichiers}}",
             "updated": "mis à jour à l'instant",
             "kinds": {
                 "skill": "skill",

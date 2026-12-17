@@ -30,7 +30,7 @@
             "lede": "Dagli un lavoro, le app che gli servono e un orario. Fa il lavoro nei tuoi strumenti e ti riferisce: nessun diagramma da disegnare, nessun prompt da progettare.",
             "metaTitle": "Coworker AI: assumi un agente, non costruire un workflow",
             "metaDescription": "Un coworker di Rerun riceve un lavoro, le tue app e un orario, poi lavora nei tuoi strumenti e ti riferisce. Niente diagrammi, niente prompt engineering.",
-            "stageCaption": "Due coworker al lavoro nella stesso Box, che raccontano cosa hanno appena fatto.",
+            "stageCaption": "Due coworker al lavoro nello stesso Box, che raccontano cosa hanno appena fatto.",
             "points": {
                 "first": {
                     "title": "Ha un lavoro, non un trigger",
@@ -96,7 +96,7 @@
                 "autopilot": {
                     "eyebrow": "Autopilota",
                     "title": "Cosa decide mentre sei via.",
-                    "body": "Scrivi le regole una volta: quanto può approvare, cosa non deve mai inviare, cosa fare quando un coworker ha un dubbio. L'autopilota risponde entro quei limiti così il lavoro si conclude, e tutto quello che ha deciso lo trovi nel thread al tuo ritorno. Quello che esce dalle regole aspetta comunque te."
+                    "body": "Scrivi le regole una volta: quanto può approvare, cosa non deve mai inviare, cosa fare se un coworker ha un dubbio. L'autopilota risponde entro quei limiti, il lavoro si conclude e trovi tutto nel thread al ritorno. Il resto aspetta te."
                 }
             },
             "faq": {
@@ -166,7 +166,7 @@
                 },
                 "second": {
                     "title": "Qualsiasi server MCP",
-                    "body": "Il tuo server interno o uno dei migliaia già ospitati. Indicalo al tuo coworker e userà i suoi strumenti."
+                    "body": "Il tuo server interno o uno dei tanti già ospitati. Indicalo al tuo coworker e userà i suoi strumenti."
                 },
                 "third": {
                     "title": "Incluso, non a consumo",

@@ -17,27 +17,27 @@
         "features": {
             "coworkers": {
                 "label": "Coworkeri",
-                "description": "Îi dați o sarcină, vă aduce munca gata făcută."
+                "description": "Dați-i o sarcină, primiți munca făcută."
             },
             "coworker-manager": {
                 "label": "Manager de coworkeri",
-                "description": "Spuneți ce vă trebuie, el anunță coworkerul potrivit."
+                "description": "Spuneți ce vă trebuie, el alege coworkerul potrivit."
             },
             "computer-use": {
-                "label": "Utilizarea computerului",
-                "description": "Lucrează în aplicațiile dumneavoastră cum ar face-o un om."
+                "label": "Folosirea computerului",
+                "description": "Lucrează în aplicațiile dumneavoastră ca un om."
             },
             "tools": {
                 "label": "{count}+ unelte incluse",
                 "description": "Gmail, Stripe, HubSpot și orice server MCP."
             },
             "human-in-the-loop": {
-                "label": "Omul are ultimul cuvânt",
-                "description": "Întreabă înainte de orice acțiune importantă."
+                "label": "Omul decide",
+                "description": "Întreabă înainte de orice pas important."
             },
             "runs-24-7": {
                 "label": "Rulează 24/7, în cloud",
-                "description": "Noaptea, în weekend, cu laptopul închis: lucrează."
+                "description": "Noaptea, în weekend, cu laptopul închis: tot lucrează."
             },
             "second-brain": {
                 "label": "Al doilea creier",
@@ -49,10 +49,10 @@
             },
             "invite-your-team": {
                 "label": "Invitați toată echipa",
-                "description": "Toată lumea, fără cost suplimentar, pe același panou."
+                "description": "Toți, fără costuri în plus, pe același panou."
             },
             "coworkers-work-together": {
-                "label": "Coworkerii lucrează împreună",
+                "label": "Coworkerii colaborează",
                 "description": "Unul găsește lead-urile, următorul le scrie."
             }
         },
@@ -63,7 +63,7 @@
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "Back office-ul pentru care n-ați avut niciodată timp."
+                "description": "Back office-ul la care nu ați avut timp."
             },
             "ecommerce": {
                 "label": "E-commerce",
@@ -101,7 +101,7 @@
             },
             "runAds": {
                 "label": "Gestionați reclamele",
-                "description": "Cheltuieli verificate zilnic, cele care pierd bani, oprite."
+                "description": "Cheltuieli citite zilnic, reclamele care pierd bani, oprite."
             },
             "watchCompetitors": {
                 "label": "Urmăriți concurența",
@@ -117,15 +117,15 @@
             },
             "replyCustomers": {
                 "label": "Răspundeți clienților",
-                "description": "Mesaje necitite sortate și cu răspuns pe tonul dumneavoastră."
+                "description": "Mesajele necitite, sortate și cu răspuns pe tonul dumneavoastră."
             },
             "triageInbox": {
                 "label": "Sortați inboxul",
-                "description": "Etichetat, răspunsuri pregătite, două pentru dumneavoastră."
+                "description": "Etichetat, răspunsuri gata, două pentru dvs."
             },
             "prepareMeetings": {
                 "label": "Pregătiți întâlnirile",
-                "description": "Un scurt rezumat despre cine întâlniți, înainte de fiecare apel."
+                "description": "Un scurt dosar despre interlocutor, înainte de fiecare apel."
             },
             "trackOrders": {
                 "label": "Urmăriți comenzile",
@@ -152,14 +152,14 @@
                 "description": "Noutăți despre produs, ghiduri și rețete pentru coworkeri."
             }
         },
-        "faq": "Întrebări frecvente",
+        "faq": "Întrebări",
         "solution": "Soluție",
         "trialCta": "Începeți proba la $0",
         "openMenu": "Deschideți meniul",
         "closeMenu": "Închideți meniul",
         "menu": "Meniu",
         "main": "Principal",
-        "starOnGithub": "Stea pe GitHub",
+        "starOnGithub": "Dați o stea pe GitHub",
         "login": "Conectare",
         "download": "Descărcați",
         "openWebApp": "Deschideți aplicația web",
@@ -184,14 +184,14 @@
         "featurePages": {
             "coworkers": {
                 "label": "Coworkeri",
-                "description": "Îi dați o sarcină, vă aduce munca gata făcută."
+                "description": "Dați-i o sarcină, primiți munca făcută."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Spuneți ce vă trebuie, el îi explică sarcina coworkerului potrivit."
+                "description": "Spuneți ce vă trebuie, el dă sarcina coworkerului potrivit."
             },
             "coworkers-work-together": {
-                "label": "Coworkerii lucrează împreună",
+                "label": "Coworkerii colaborează",
                 "description": "Unul găsește lead-urile, următorul le scrie."
             },
             "second-brain": {
@@ -199,8 +199,8 @@
                 "description": "Oferta, piața și tonul dumneavoastră, într-un singur loc."
             },
             "computer-use": {
-                "label": "Utilizarea computerului",
-                "description": "Lucrează în aplicațiile dumneavoastră cum ar face-o un om."
+                "label": "Folosirea computerului",
+                "description": "Lucrează în aplicațiile dumneavoastră ca un om."
             },
             "your-computer": {
                 "label": "Propriul computer",
@@ -227,16 +227,16 @@
                 "description": "Rutine și webhookuri, chiar și cu laptopul închis."
             },
             "human-in-the-loop": {
-                "label": "Omul are ultimul cuvânt",
-                "description": "Întreabă înainte de orice acțiune importantă."
+                "label": "Omul decide",
+                "description": "Întreabă înainte de orice pas important."
             },
             "bring-your-own-ai": {
-                "label": "Folosiți propriul AI",
-                "description": "Planul Claude sau ChatGPT ori propria cheie API."
+                "label": "Propriul AI",
+                "description": "Planul Claude sau ChatGPT, ori propria cheie API."
             },
             "security": {
                 "label": "Securitate",
-                "description": "O mașină privată pentru fiecare spațiu de lucru, backupuri criptate în fiecare noapte."
+                "description": "O mașină privată per spațiu de lucru, backupuri criptate zilnic."
             },
             "workspaces": {
                 "label": "Spații de lucru și echipă",
@@ -250,7 +250,7 @@
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "Back office-ul pentru care n-ați avut niciodată timp."
+                "description": "Back office-ul la care nu ați avut timp."
             },
             "ecommerce": {
                 "label": "E-commerce",
@@ -316,7 +316,7 @@
             },
             "run-ads": {
                 "label": "Gestionați reclamele",
-                "description": "Cheltuieli verificate zilnic, cele care pierd bani, oprite."
+                "description": "Cheltuieli citite zilnic, reclamele care pierd bani, oprite."
             },
             "watch-competitors": {
                 "label": "Urmăriți concurența",
@@ -332,15 +332,15 @@
             },
             "reply-to-customers": {
                 "label": "Răspundeți clienților",
-                "description": "Mesaje necitite sortate și cu răspuns pe tonul dumneavoastră."
+                "description": "Mesajele necitite, sortate și cu răspuns pe tonul dumneavoastră."
             },
             "triage-inbox": {
                 "label": "Sortați inboxul",
-                "description": "Etichetat, răspunsuri pregătite, două pentru dumneavoastră."
+                "description": "Etichetat, răspunsuri gata, două pentru dvs."
             },
             "prepare-meetings": {
                 "label": "Pregătiți întâlnirile",
-                "description": "Un scurt rezumat despre cine întâlniți, înainte de fiecare apel."
+                "description": "Un scurt dosar despre interlocutor, înainte de fiecare apel."
             },
             "track-orders": {
                 "label": "Urmăriți comenzile",
@@ -381,7 +381,7 @@
     "footer": {
         "ctaTitle": "Primul coworker este<br></br>la trei minute distanță",
         "ctaButton": "Începeți gratuit",
-        "tagline": "Lăsați coworkerii să facă munca. Creați-i, priviți-i cum lucrează și păstrați controlul asupra tuturor lucrurilor.",
+        "tagline": "Lăsați coworkerii să muncească. Creați-i, priviți-i lucrând și păstrați controlul.",
         "productHuntAlt": "Rerun - Coworkeri AI open source care chiar fac treaba | Product Hunt",
         "columns": {
             "features": "Funcționalități",
@@ -424,12 +424,12 @@
             "terms": "Termeni și condiții",
             "refunds": "Politica de rambursare",
             "acceptableUse": "Utilizare acceptabilă",
-            "privacy": "Politica de confidențialitate",
+            "privacy": "Confidențialitate",
             "cookies": "Politica de cookie-uri",
             "dpa": "DPA",
             "partnerTerms": "Termeni white label"
         },
-        "copyright": "© {year} Rerun de la {legalName}. Toate drepturile rezervate.",
+        "copyright": "© {year} Rerun de {legalName}. Toate drepturile rezervate.",
         "language": "Limbă",
         "categories": {
             "agencies": "Agenții",
@@ -448,7 +448,7 @@
     "discord": "Intrați pe Discordul nostru",
     "tabNudge": {
         "firstCoworker": "3 min până la primul coworker",
-        "allDay": "Coworkeri care lucrează 24/7 pentru dumneavoastră",
+        "allDay": "Coworkeri activi 24/7 pentru dvs.",
         "welcomeGuest": "Bine ați revenit. Primul coworker este la 3 minute distanță.",
         "welcomeMember": "Bine ați revenit. Coworkerii lucrează în aplicație.",
         "start": "Începeți gratuit",
@@ -457,15 +457,15 @@
     },
     "notFound": {
         "homeAria": "Pagina principală Rerun",
-        "title": "Această pagină a ieșit din scenariu.",
-        "body": "Pagina pe care o căutați nu există sau a fost mutată. Să vă aducem înapoi pe drumul cel bun.",
-        "back": "Înapoi la pagina principală"
+        "title": "Pagina asta a ieșit din scenariu.",
+        "body": "Pagina căutată nu există sau s-a mutat. Vă ducem înapoi.",
+        "back": "Înapoi acasă"
     },
     "crash": {
         "title": "Ceva nu a funcționat.",
-        "body": "Această pagină a întâmpinat o eroare neașteptată. Reîncărcați-o pentru a continua de unde ați rămas.",
+        "body": "Pagina a dat de o eroare neașteptată. Reîncărcați-o și reluați de unde ați rămas.",
         "reload": "Reîncărcați",
-        "back": "Înapoi la pagina principală"
+        "back": "Înapoi acasă"
     },
     "og": {
         "default": {

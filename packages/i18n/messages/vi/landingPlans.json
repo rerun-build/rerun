@@ -1,29 +1,29 @@
 {
     "hero": {
         "crumb": "Bảng giá",
-        "title": "{price}/tháng. Mọi coworker đều có sẵn.",
-        "lede": "Một gói với coworker và chỗ ngồi không giới hạn, máy riêng của bạn trên cloud và credit Rerun mỗi tháng. Dùng thử miễn phí {trialDays} ngày."
+        "title": "{price}/tháng. Đủ mọi coworker.",
+        "lede": "Một gói, coworker và chỗ ngồi không giới hạn, máy riêng trên cloud, credit Rerun mỗi tháng. Dùng thử miễn phí {trialDays} ngày."
     },
-    "faqSub": "Mọi điều mọi người hay hỏi về hóa đơn. Nếu câu hỏi của bạn chưa có ở đây, những người sáng lập ở ngay bên dưới.",
+    "faqSub": "Mọi điều người ta hay hỏi về hóa đơn. Chưa thấy câu của bạn? Những người sáng lập ở ngay bên dưới.",
     "plans": {
         "billingPeriod": "Kỳ thanh toán",
         "monthly": "Hằng tháng",
         "yearly": "Hằng năm",
         "discount": "-{percent}",
         "save": "Tiết kiệm {percent}",
-        "recommended": "Được đề xuất",
-        "included": "Bao gồm",
-        "rowIncluded": "Bao gồm",
-        "rowNotIncluded": "Không bao gồm",
+        "recommended": "Nên chọn",
+        "included": "Có sẵn",
+        "rowIncluded": "Có sẵn",
+        "rowNotIncluded": "Không có",
         "names": {
             "trial": "Dùng thử miễn phí",
             "pro": "Pro",
             "enterprise": "Enterprise"
         },
         "lines": {
-            "trial": "Giao việc cho những coworker đầu tiên và xem chúng làm gì.",
+            "trial": "Giao việc cho những coworker đầu tiên và xem chúng làm được gì.",
             "pro": "Mọi coworker doanh nghiệp bạn cần, làm việc mỗi ngày.",
-            "enterprise": "Dành cho tổ chức có yêu cầu riêng."
+            "enterprise": "Cho tổ chức có yêu cầu riêng."
         },
         "rows": {
             "coworkers": {
@@ -31,97 +31,97 @@
                 "pro": "Coworker không giới hạn",
                 "enterprise": "Coworker không giới hạn"
             },
-            "team": "Mời cả đội miễn phí",
+            "team": "Mời cả đội, miễn phí",
             "own-ai": "Dùng AI của riêng bạn",
-            "devices": "Ứng dụng máy tính và di động",
-            "apps": "Hơn {connectors} ứng dụng, MCP và API",
+            "devices": "App máy tính và di động",
+            "apps": "Hơn {connectors} app, MCP và API",
             "sso": "SSO",
             "sla": "SLA"
         },
         "trial": {
-            "priceNote": "trong {trialDays} ngày, sau đó là Pro",
-            "cta": "Bắt đầu dùng thử miễn phí"
+            "priceNote": "trong {trialDays} ngày, rồi lên Pro",
+            "cta": "Dùng thử miễn phí"
         },
         "pro": {
-            "monthlyNote": "mỗi tháng, thanh toán hằng tháng",
-            "yearlyNote": "mỗi tháng, thanh toán {total} một năm",
+            "monthlyNote": "mỗi tháng, trả theo tháng",
+            "yearlyNote": "mỗi tháng, trả {total} một năm",
             "cta": "Bắt đầu"
         },
         "enterprise": {
             "perks": {
-                "1": "Mọi thứ trong Pro",
+                "1": "Mọi thứ của Pro",
                 "2": "Hạ tầng tùy chỉnh",
                 "3": "Hỗ trợ riêng",
                 "4": "SSO",
                 "5": "SLA"
             },
-            "cta": "Liên hệ bộ phận kinh doanh"
+            "cta": "Liên hệ bán hàng"
         }
     },
     "credits": {
         "title": "Credit Rerun là gì?",
-        "lead": "Dữ liệu mà bạn thường phải trả tiền cho một công cụ riêng, được tích hợp sẵn trong Rerun và tính theo mức dùng. Không còn phải đăng ký từng công cụ: coworker của bạn tra cứu những gì công việc cần, và chỉ trả cho phần đó.",
+        "lead": "Dữ liệu bạn thường phải trả một công cụ riêng, nay có sẵn trong Rerun và tính theo mức dùng. Hết cảnh đăng ký từng công cụ: coworker tra đúng thứ công việc cần, và bạn chỉ trả cho phần đó.",
         "items": {
             "leads": {
-                "title": "Khách hàng tiềm năng",
-                "body": "Khách hàng tiềm năng kèm email công việc, số điện thoại và dữ liệu công ty.",
+                "title": "Khách tiềm năng",
+                "body": "Khách tiềm năng kèm email công việc, số điện thoại và dữ liệu công ty.",
                 "insteadOf": "FullEnrich, Clay"
             },
             "seo": {
                 "title": "SEO",
-                "body": "Lượng tìm kiếm, ý tưởng từ khóa và backlink, kết quả Google và doanh nghiệp địa phương.",
+                "body": "Lượng tìm kiếm, ý tưởng từ khóa, backlink, kết quả Google và doanh nghiệp địa phương.",
                 "insteadOf": "Semrush, Ahrefs"
             },
             "social": {
                 "title": "Mạng xã hội",
                 "body": "Hồ sơ và bài đăng công khai trên LinkedIn, TikTok, Instagram, X, YouTube, Facebook và Reddit.",
-                "insteadOf": "một công cụ thu thập dữ liệu"
+                "insteadOf": "công cụ thu thập dữ liệu"
             }
         },
         "instead": "Thay cho <name>{tools}</name>",
         "sources": "Nguồn: {sources}",
-        "note": "Pro gồm {monthlyCredits} credit mỗi tháng, và {packCredits} credit thêm có giá {packPrice}. Coworker của bạn cho biết chi phí và hỏi trước khi chi tiêu."
+        "note": "Pro gồm {monthlyCredits} credit mỗi tháng, mua thêm {packCredits} credit giá {packPrice}. Coworker báo chi phí và hỏi bạn trước khi chi."
     },
     "faq": {
         "1": {
-            "question": "Tôi có phải trả credit để dùng Rerun không?",
-            "answer": "Không. Gói đã bao gồm chính Rerun: coworker, ứng dụng, bộ nhớ, skill, tác vụ định kỳ và mọi lượt chạy. Credit chỉ dùng để trả cho các model Rerun và dữ liệu trả phí. Coworker dùng gói Claude hoặc ChatGPT hay khóa API của riêng bạn không tốn credit nào."
+            "question": "Dùng Rerun có phải trả credit không?",
+            "answer": "Không. Gói đã gồm chính Rerun: coworker, app, bộ nhớ, skill, tác vụ định kỳ và mọi lượt chạy. Credit chỉ trả cho model Rerun và dữ liệu trả phí. Coworker chạy bằng gói Claude, ChatGPT hay khóa API của riêng bạn thì không tốn credit nào."
         },
         "2": {
-            "question": "Chuyện gì xảy ra khi tôi hết credit?",
-            "answer": "Các coworker dùng AI của riêng bạn vẫn hoạt động. Những coworker dùng model Rerun, cùng dữ liệu trả phí, sẽ chờ đến khi có {monthlyCredits} credit của tháng sau hoặc một gói {packCredits} credit giá {packPrice}, không bao giờ hết hạn."
+            "question": "Hết credit thì sao?",
+            "answer": "Coworker dùng AI của riêng bạn vẫn chạy. Coworker dùng model Rerun và dữ liệu trả phí sẽ chờ {monthlyCredits} credit của tháng sau, hoặc một gói {packCredits} credit giá {packPrice}, không bao giờ hết hạn."
         },
         "3": {
-            "question": "Credit có được cộng dồn sang tháng sau không?",
-            "answer": "Credit hằng tháng của Pro được đặt lại mỗi tháng, nên phần còn lại không chuyển sang. Credit từ gói mua thêm không bao giờ hết hạn, credit dùng thử cũng vậy: phần còn lại sẽ được chuyển sang khi Pro bắt đầu."
+            "question": "Credit có cộng dồn không?",
+            "answer": "Credit hằng tháng của Pro được đặt lại mỗi tháng, phần dư không chuyển sang. Credit từ gói mua thêm không bao giờ hết hạn, credit dùng thử cũng vậy: phần dư sẽ chuyển sang khi Pro bắt đầu."
         },
         "4": {
-            "question": "Tôi trả tiền theo coworker hay theo chỗ ngồi?",
+            "question": "Tôi trả theo coworker hay theo chỗ ngồi?",
             "answer": "Không. Pro có coworker và chỗ ngồi không giới hạn. Chỉ bản dùng thử giới hạn số coworker chạy cùng lúc."
         },
         "5": {
             "question": "Có dùng thử miễn phí không?",
-            "answer": "Có, {trialDays} ngày với {trialAgents} coworker chạy cùng lúc và {trialCredits} credit. Thẻ dùng để bắt đầu dùng thử và hôm nay bạn bị trừ {free}. Hủy trước ngày thứ {trialDays} và bạn không phải trả gì."
+            "answer": "Có, {trialDays} ngày với {trialAgents} coworker chạy cùng lúc và {trialCredits} credit. Thẻ chỉ để bắt đầu dùng thử, hôm nay bạn trả {free}. Hủy trước ngày thứ {trialDays} thì không mất gì."
         },
         "6": {
-            "question": "Những ứng dụng nào phải trả phí?",
-            "answer": "Có ba ứng dụng trả phí, tính chung trên hóa đơn của gói: LinkedIn Pro giá {linkedinPrice} mỗi tháng cho mỗi tài khoản, WhatsApp Pro giá {whatsappPrice} mỗi tháng cho mỗi số và Slack Pro giá {slackPrice} mỗi tháng cho mỗi coworker được thêm vào Slack. Mọi ứng dụng khác trong thư viện đều được bao gồm."
+            "question": "App nào phải trả phí?",
+            "answer": "Ba app trả phí, tính chung hóa đơn với gói: LinkedIn Pro {linkedinPrice} mỗi tháng cho mỗi tài khoản, WhatsApp Pro {whatsappPrice} mỗi tháng cho mỗi số và Slack Pro {slackPrice} mỗi tháng cho mỗi coworker đưa vào Slack. Mọi app khác trong thư viện đều có sẵn."
         },
         "7": {
-            "question": "Các mẫu có được bao gồm không?",
-            "answer": "Có. Mọi mẫu trong thư viện đều được bao gồm trong gói của bạn."
+            "question": "Các mẫu có nằm trong gói không?",
+            "answer": "Có. Mọi mẫu trong thư viện đều nằm trong gói của bạn."
         },
         "8": {
             "question": "Bạn tính phí theo tác vụ hay theo lượt chạy?",
-            "answer": "Không. Coworker của bạn có thể chạy mọi giờ mỗi ngày với cùng một mức giá. Lượt chạy không bao giờ được đếm."
+            "answer": "Không. Coworker chạy mọi giờ mỗi ngày vẫn cùng một giá. Lượt chạy không bao giờ bị đếm."
         },
         "9": {
-            "question": "Tôi có thể hủy bất cứ lúc nào không?",
-            "answer": "Có, trong mục Thanh toán. Coworker của bạn tiếp tục chạy đến hết kỳ đã trả tiền, sau đó workspace được lưu giữ 90 ngày phòng khi bạn quay lại."
+            "question": "Tôi hủy bất cứ lúc nào được không?",
+            "answer": "Được, trong mục Thanh toán. Coworker chạy đến hết kỳ đã trả, sau đó workspace được giữ 90 ngày phòng khi bạn quay lại."
         },
         "10": {
-            "question": "Giá đã bao gồm thuế chưa?",
-            "answer": "Giá hiển thị chưa gồm thuế. VAT hoặc thuế bán hàng, nếu áp dụng ở nước bạn, sẽ được cộng thêm khi thanh toán. Hãy thêm mã số VAT hoặc mã số thuế trong mục Thanh toán để có trên hóa đơn."
+            "question": "Giá đã gồm thuế chưa?",
+            "answer": "Giá hiển thị chưa gồm thuế. VAT hoặc thuế bán hàng, nếu áp dụng ở nước bạn, được cộng khi thanh toán. Thêm mã số VAT hoặc mã số thuế trong mục Thanh toán để có trên hóa đơn."
         }
     }
 }

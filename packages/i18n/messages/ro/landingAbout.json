@@ -7,8 +7,8 @@
     "mission": {
         "label": "De ce Rerun",
         "title": "Delegați munca, nu un flux de lucru.",
-        "first": "Majoritatea instrumentelor AI vă cer să desenați o diagramă sau să stați într-un chat. Un coworker preia în schimb o sarcină: citește ce a notat echipa, vă deschide aplicațiile pe propriul ecran, lucrează după program și se oprește să întrebe înainte de orice acțiune importantă.",
-        "second": "O echipă mică ar trebui să poată angaja acest ajutor în câteva minute, să invite pe toată lumea fără cost suplimentar și să-l lase să lucreze chiar și cu laptopul închis."
+        "first": "Majoritatea uneltelor AI vă cer să desenați o diagramă sau să stați într-un chat. Un coworker preia o sarcină: citește ce a notat echipa, vă deschide aplicațiile pe propriul ecran, lucrează după program și întreabă înainte de orice pas important.",
+        "second": "O echipă mică ar trebui să angajeze acest ajutor în câteva minute, să invite pe toată lumea fără costuri în plus și să-l lase să lucreze cu laptopul închis."
     },
     "principles": {
         "label": "Cum este construit",
@@ -16,11 +16,11 @@
         "items": {
             "machine": {
                 "title": "O mașină per spațiu de lucru",
-                "body": "Fiecare spațiu de lucru primește propria mașină în cloud. Coworkerii lucrează acolo zi și noapte, separat de orice alt client."
+                "body": "Fiecare spațiu de lucru are propria mașină în cloud. Coworkerii lucrează acolo zi și noapte, separat de ceilalți clienți."
             },
             "openSource": {
                 "title": "Open source",
-                "body": "Rerun este open source sub licența AGPL-3.0. Citiți codul, urmăriți fiecare modificare sau găzduiți-l pe propriul server."
+                "body": "Rerun este open source sub licența AGPL-3.0. Citiți codul, urmăriți fiecare modificare sau găzduiți-l pe serverul dumneavoastră."
             },
             "yourModel": {
                 "title": "Modelul și planul dumneavoastră",
@@ -36,7 +36,7 @@
     },
     "contact": {
         "label": "Contact",
-        "title": "Vorbiți cu noi.",
+        "title": "Scrieți-ne.",
         "email": "Întrebări, presă sau parteneriate: <link>help@rerun.build</link>.",
         "links": {
             "docs": "Documentație",

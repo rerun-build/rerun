@@ -1,22 +1,22 @@
 {
-    "title": "Die Rerun-Desktop-App herunterladen",
+    "title": "Rerun Desktop-App herunterladen",
     "eyebrow": "Desktop-App",
     "headline": "Rerun auf deinem Desktop",
-    "description": "Deine Coworker in einem eigenen Fenster, mit Benachrichtigungen, einem Symbol in der Menüleiste oder im Infobereich und der Schnellfrage.",
-    "mac": "Für macOS herunterladen",
-    "windows": "Für Windows herunterladen",
-    "linux": "Für Linux herunterladen",
+    "description": "Deine Coworker im eigenen Fenster, mit Benachrichtigungen, Symbol in Menüleiste oder Infobereich und Schnellfrage.",
+    "mac": "Für macOS laden",
+    "windows": "Für Windows laden",
+    "linux": "Für Linux laden",
     "allPlatforms": "Alle Plattformen",
     "alternatives": {
-        "macIntel": "Für einen Mac mit Intel herunterladen",
-        "macAppleSilicon": "Für einen Mac mit Apple Silicon herunterladen",
-        "windowsArm64": "Für Windows auf Arm herunterladen",
-        "windowsX64": "Für Windows x64 herunterladen"
+        "macIntel": "Für Mac mit Intel laden",
+        "macAppleSilicon": "Für Mac mit Apple Silicon laden",
+        "windowsArm64": "Für Windows auf Arm laden",
+        "windowsX64": "Für Windows x64 laden"
     },
     "beta": "Beta",
-    "webApp": "Rerun läuft auch in deinem Browser: <link>Web-App öffnen</link>.",
+    "webApp": "Rerun läuft auch im Browser: <link>Web-App öffnen</link>.",
     "platforms": {
-        "label": "Herunterladen",
+        "label": "Download",
         "title": "macOS, Windows und Linux",
         "mac": {
             "name": "macOS",
@@ -27,7 +27,7 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 oder neuer, x64 und Arm.",
-            "warning": "Die Windows-App ist noch nicht signiert. Zeigt Windows „Der Computer wurde durch Windows geschützt“, klicke auf Weitere Informationen und dann auf Trotzdem ausführen.",
+            "warning": "Die Windows-App ist noch unsigniert. Zeigt Windows „Der Computer wurde durch Windows geschützt“, klick auf Weitere Informationen, dann Trotzdem ausführen.",
             "x64": "x64",
             "arm64": "Arm"
         },
@@ -40,24 +40,24 @@
         }
     },
     "features": {
-        "label": "Was die App hinzufügt",
-        "title": "Ganz Rerun, nur ein Kürzel entfernt",
+        "label": "Das bringt die App",
+        "title": "Ganz Rerun, einen Shortcut entfernt",
         "notifications": {
-            "title": "Benachrichtigungen, die dich zurückholen",
-            "body": "Deine Coworker erreichen dich, sobald du in einer anderen App bist, und ein Klick öffnet die Unterhaltung."
+            "title": "Benachrichtigungen, die dich holen",
+            "body": "Deine Coworker erreichen dich, auch wenn du in einer anderen App bist. Ein Klick öffnet die Unterhaltung."
         },
         "quickAsk": {
             "title": "Schnellfrage",
-            "body": "⌘⇧Leertaste auf dem Mac, Strg+Umschalt+Leertaste unter Windows und Linux: eine Frage an deinen Chief of Staff aus jeder App, und die Antwort wartet in Rerun."
+            "body": "⌘⇧Leertaste auf dem Mac, Strg+Umschalt+Leertaste unter Windows und Linux: Frag deinen Chief of Staff aus jeder App, die Antwort wartet in Rerun."
         },
         "always": {
             "title": "Immer da",
-            "body": "Beim Schließen des Fensters bleibt Rerun in der Menüleiste oder im Infobereich, mit der Zahl dessen, was auf dich wartet, auf dem Symbol."
+            "body": "Schließt du das Fenster, bleibt Rerun in Menüleiste oder Infobereich, mit der Zahl dessen, was auf dich wartet, auf dem Symbol."
         }
     },
     "section": {
         "title": "Rerun herunterladen",
-        "lead": "Deine Coworker auf dem Computer und in der Hosentasche. Verbinde ChatGPT, Claude oder OpenCode einmal und behalte sie von überall im Blick.",
+        "lead": "Deine Coworker am Computer und in der Hosentasche. Verbinde ChatGPT, Claude oder OpenCode einmal, folge ihnen von überall.",
         "macMeta": "macOS 13+ · Apple Silicon und Intel",
         "windowsMeta": "Windows 10+ · x64 und Arm",
         "linuxMeta": "x64 · AppImage",

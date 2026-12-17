@@ -2,7 +2,7 @@
     "hub": {
         "crumb": "Casos de uso",
         "title": "Los trabajos que hacen los Coworkers cada día.",
-        "lede": "Elige el trabajo que le darías a un nuevo empleado. Cada página muestra una ejecución de la tarea, las apps por las que pasa y lo que te pregunta antes de actuar.",
+        "lede": "Elige el trabajo que le darías a alguien nuevo. Cada página muestra una ejecución, las apps que usa y lo que te pregunta antes de actuar.",
         "metaTitle": "Casos de uso de Coworkers de IA: sus tareas diarias",
         "metaDescription": "Leads, ventas, anuncios, contenido, redes, clientes, bandeja de entrada, reuniones, pedidos, facturas y contratación: cada trabajo, paso a paso.",
         "allTitle": "Todos los casos de uso",
@@ -10,29 +10,29 @@
         "faq": {
             "1": {
                 "question": "¿Puede un Coworker hacer varios de estos trabajos?",
-                "answer": "Sí, pero lo mejor es un trabajo por Coworker: cada uno guarda su propia memoria, skills y rutinas. Los Coworkers se pasan trabajo entre ellos, así que el que encuentra los leads puede dárselos al que les escribe."
+                "answer": "Sí, pero lo mejor es un trabajo por Coworker: cada uno guarda su memoria, skills y rutinas. Se pasan el trabajo entre ellos: el que encuentra los leads se los da al que les escribe."
             },
             "2": {
                 "question": "¿Y si mi trabajo no está en esta lista?",
-                "answer": "Descríbeselo al Chief of Staff con palabras sencillas. Te propone un Coworker para eso y lo crea con las apps, skills y rutinas que el trabajo necesita."
+                "answer": "Cuéntaselo al Chief of Staff con tus palabras. Te propone un Coworker y lo crea con las apps, skills y rutinas que el trabajo necesita."
             },
             "3": {
                 "question": "¿Se ejecuta con mi ordenador apagado?",
-                "answer": "Sí. Cada workspace tiene su propia máquina en la nube, así que las rutinas y los disparadores se ejecutan de noche y en fin de semana, con tu portátil cerrado."
+                "answer": "Sí. Cada workspace tiene su propia máquina en la nube, así que rutinas y disparadores corren de noche y en fin de semana, con tu portátil cerrado."
             },
             "4": {
                 "question": "¿Actuará sin preguntarme?",
-                "answer": "No en nada importante. Un Coworker pregunta antes de enviar, pagar, eliminar o gastar créditos, y tú respondes desde la web, la app de escritorio o el móvil."
+                "answer": "No en lo importante. Un Coworker pregunta antes de enviar, pagar, borrar o gastar créditos, y tú respondes desde la web, el escritorio o el móvil."
             }
         }
     },
     "page": {
         "crumbRoot": "Casos de uso",
         "howItRunsTitle": "Cómo se ejecuta",
-        "howItRunsLead": "Una ejecución del trabajo, tal como se ve en tu chat.",
+        "howItRunsLead": "Una ejecución del trabajo, tal como la ves en tu chat.",
         "appsTitle": "Las apps en las que trabaja",
         "appsLead": "Se conectan una vez con tus propias cuentas. Inicia sesión y trabaja en ellas por su cuenta.",
-        "templatesLead": "Coworkers ya hechos de la biblioteca que ya hacen este trabajo.",
+        "templatesLead": "Coworkers listos de la biblioteca que ya hacen este trabajo.",
         "templatesLink": "Explorar la biblioteca",
         "featuresTitle": "Las funciones que lo hacen posible",
         "industriesTitle": "Dónde es habitual",
@@ -52,7 +52,7 @@
             "metaTitle": "Un Coworker de IA que encuentra leads B2B",
             "metaDescription": "Un Coworker de Rerun lee ofertas de empleo, LinkedIn y tu CRM, elige las empresas que encajan con tu oferta y pregunta antes de gastar o enviar nada.",
             "coworker": {
-                "name": "Representante de ventas",
+                "name": "Ventas",
                 "job": "Encuentra empresas que encajan, cada lunes"
             },
             "thread": {
@@ -76,7 +76,7 @@
             "steps": {
                 "1": {
                     "title": "Cada lunes a las 8:00",
-                    "body": "Una rutina lo despierta en su propia máquina, con tu portátil cerrado o no. Guarda cada nombre en una tabla, así que la semana siguiente trae solo nombres nuevos."
+                    "body": "Una rutina lo despierta en su propia máquina, con tu portátil cerrado o no. Guarda cada nombre en una tabla: la semana siguiente, solo nombres nuevos."
                 },
                 "2": {
                     "title": "LinkedIn, tu CRM, una hoja",
@@ -95,7 +95,7 @@
             "faq": {
                 "1": {
                     "question": "¿De dónde saca los leads?",
-                    "answer": "De ofertas de empleo, páginas de empresas, resultados de Google y LinkedIn, y luego los contrasta con tu propio CRM. Describes a tus mejores clientes una vez, o dejas que lea tus operaciones ganadas, y guarda ese perfil en memoria."
+                    "answer": "De ofertas de empleo, páginas de empresas, resultados de Google y LinkedIn, y luego los contrasta con tu CRM. Describe a tus mejores clientes una vez, o deja que lea tus operaciones ganadas, y guarda ese perfil en memoria."
                 },
                 "2": {
                     "question": "¿Encontrar emails y teléfonos cuesta extra?",
@@ -111,7 +111,7 @@
                 },
                 "5": {
                     "question": "¿Se salta a la gente que ya conocemos?",
-                    "answer": "Sí. Revisa HubSpot, Pipedrive o tu hoja antes de añadir a nadie, y guarda cada empresa que encontró en su base de datos, así que un nombre nunca vuelve dos veces."
+                    "answer": "Sí. Revisa HubSpot, Pipedrive o tu hoja antes de añadir a nadie y guarda cada empresa encontrada en su base de datos, así que ningún nombre vuelve dos veces."
                 }
             }
         },
@@ -165,11 +165,11 @@
             "faq": {
                 "1": {
                     "question": "¿Qué herramientas puede leer?",
-                    "answer": "Stripe, HubSpot, Pipedrive, QuickBooks, Google Sheets, Airtable y el resto de más de {connectors} apps. Una herramienta sin app pero con servidor MCP también sirve, y una sin ninguna de las dos la puede abrir en el navegador de su propio ordenador."
+                    "answer": "Stripe, HubSpot, Pipedrive, QuickBooks, Google Sheets, Airtable y el resto de las {connectors}+ apps. Si solo tiene servidor MCP, también sirve; y si no tiene nada, la abre en el navegador de su propio ordenador."
                 },
                 "2": {
                     "question": "¿Cambiará algo en mi CRM?",
-                    "answer": "Solo cuando se lo pidas. Por defecto, lee. Cuando quieres que cambie una etapa o corrija una fecha de cierre, lista los cambios en una tarjeta de aprobación y no escribe nada hasta que apruebes."
+                    "answer": "Solo si se lo pides. Por defecto, lee. Si quieres que cambie una etapa o corrija una fecha de cierre, lista los cambios en una tarjeta de aprobación y no escribe nada hasta que apruebes."
                 },
                 "3": {
                     "question": "¿Y si una cifra parece incorrecta?",
@@ -197,9 +197,9 @@
             },
             "thread": {
                 "trigger": "Cada día a las 7:00",
-                "work": "Leí 38 conjuntos de anuncios en Meta Ads y 142 pedidos de Shopify. El gasto de ayer fue de 1920 $ para un retorno de 2,4x. Cuatro conjuntos de anuncios perdieron dinero tres días seguidos.",
+                "work": "Leí 38 conjuntos de anuncios en Meta Ads y 142 pedidos de Shopify. El gasto de ayer: 1920 $, retorno de 2,4x. Cuatro conjuntos perdieron dinero tres días seguidos.",
                 "deliverable": {
-                    "title": "Anuncios sobre los que actuar hoy",
+                    "title": "Anuncios para hoy",
                     "rows": {
                         "1": "Pausar · Promo de primavera, amplia · 312 $ gastados, 0 ventas",
                         "2": "Pausar · Retargeting 30 días · retorno de 0,6x",
@@ -343,7 +343,7 @@
                     "rows": {
                         "1": "Palabra clave · orquestación de agentes · posición 11",
                         "2": "Volumen · 2400 búsquedas al mes",
-                        "3": "Borrador · 1850 palabras sobre 3 preguntas que responde la primera página",
+                        "3": "Borrador · 1850 palabras sobre 3 preguntas de la primera página",
                         "4": "Enlaces · 4 enlaces internos, 2 fuentes citadas"
                     }
                 },
@@ -452,7 +452,7 @@
                     "answer": "No, salvo que se lo digas. Cada publicación espera en una tarjeta de aprobación con su texto, su imagen y su hora. Puedes decirle qué respuestas puede enviar solo, y guarda esa regla en memoria."
                 },
                 "3": {
-                    "question": "¿Puede responder comentarios y mensajes directos?",
+                    "question": "¿Responde comentarios y DMs?",
                     "answer": "Sí: comentarios en LinkedIn, Facebook e Instagram, y mensajes directos de Instagram. Redacta con tu tono y te deja los delicados a ti."
                 },
                 "4": {
@@ -607,22 +607,22 @@
         },
         "prepare-meetings": {
             "crumb": "Preparar reuniones",
-            "title": "Tu Coworker te prepara antes de cada reunión.",
-            "lede": "Cada mañana lee tu calendario, busca con quién te reúnes, su empresa y tus últimos emails, y te escribe un resumen corto por llamada.",
+            "title": "Tu Coworker te pone al día antes de cada reunión.",
+            "lede": "Cada mañana lee tu calendario, investiga a quién ves, su empresa y vuestros últimos emails, y te deja un resumen corto por llamada.",
             "metaTitle": "Un Coworker de IA que prepara tus reuniones",
-            "metaDescription": "Un Coworker de Rerun lee tu calendario cada mañana y escribe un resumen de cada persona: quién es, qué os dijisteis, en qué punto está la operación.",
+            "metaDescription": "Un Coworker de Rerun lee tu calendario cada mañana y escribe un resumen de cada persona: quién es, qué os dijisteis y cómo va la operación.",
             "coworker": {
                 "name": "Asistente de ventas",
-                "job": "Escribe un resumen para cada llamada del día"
+                "job": "Prepara un resumen para cada llamada del día"
             },
             "thread": {
                 "trigger": "Cada día laborable a las 7:30",
-                "work": "Encontré 4 reuniones externas hoy. Leí 23 emails anteriores, las 2 operaciones abiertas en HubSpot y los perfiles de LinkedIn de 6 asistentes.",
+                "work": "Hoy hay 4 reuniones externas. Leí 23 emails anteriores, las 2 operaciones abiertas en HubSpot y los perfiles de LinkedIn de 6 asistentes.",
                 "deliverable": {
                     "title": "Resumen · Halden Group, 14:00",
                     "rows": {
-                        "1": "Anna Berg · Head of Ops · entró en marzo",
-                        "2": "Operación · 84 000 $ · de vuelta a Propuesta el viernes",
+                        "1": "Anna Berg · Head of Ops · llegó en marzo",
+                        "2": "Operación · 84 000 $ · vuelve a Propuesta el viernes",
                         "3": "Último email · pidió un SLA a medida",
                         "4": "Preguntar · ¿quién más aprueba el presupuesto?"
                     }
@@ -630,36 +630,36 @@
                 "approval": {
                     "ask": "¿Envío a Anna la agenda y el borrador del SLA antes de la llamada?",
                     "approve": "Enviar la agenda",
-                    "done": "Enviada. Después de la llamada, cuéntame cómo fue y actualizo la operación en HubSpot."
+                    "done": "Enviado. Tras la llamada, cuéntame qué tal fue y actualizo la operación en HubSpot."
                 }
             },
             "steps": {
                 "1": {
                     "title": "Cada día laborable a las 7:30",
-                    "body": "Una rutina lee el calendario del día. Para una llamada reservada hace una hora, pide su resumen en el chat."
+                    "body": "Una rutina lee el calendario del día. Si la llamada se agenda hace una hora, pide su resumen en el chat."
                 },
                 "2": {
                     "title": "Calendario, email, CRM, LinkedIn",
-                    "body": "Lee tu calendario, los emails anteriores con cada asistente, la operación en tu CRM y su perfil público."
+                    "body": "Lee tu calendario, los emails pasados con cada asistente, la operación en tu CRM y su perfil público."
                 },
                 "3": {
                     "title": "Un resumen corto por llamada",
-                    "body": "Quién es, qué os dijisteis la última vez, en qué punto está la operación y las dos preguntas que vale la pena hacer."
+                    "body": "Quién es, qué os dijisteis, cómo va la operación y las dos preguntas que merece la pena hacer."
                 },
                 "4": {
                     "title": "Tú apruebas lo que sale",
-                    "body": "Una agenda, un seguimiento o una actualización del CRM después de la llamada: los redacta y pregunta antes de enviar o guardar."
+                    "body": "Agenda, seguimiento o actualización del CRM tras la llamada: los redacta y pregunta antes de enviar o guardar."
                 }
             },
             "templatesTitle": "Plantillas que preparan tus llamadas",
             "faq": {
                 "1": {
-                    "question": "¿Dónde encuentra información sobre las personas?",
-                    "answer": "En tu email, tu calendario y tu CRM, y luego en fuentes públicas: la web de la empresa, las noticias y LinkedIn. Los perfiles de LinkedIn vienen de datos de pago, o de tu propia cuenta con LinkedIn Pro."
+                    "question": "¿De dónde saca información de las personas?",
+                    "answer": "De tu email, tu calendario y tu CRM, y luego de fuentes públicas: la web de la empresa, las noticias y LinkedIn. Los perfiles de LinkedIn salen de datos de pago o de tu propia cuenta con LinkedIn Pro."
                 },
                 "2": {
                     "question": "¿Puede leer mis notas de reuniones?",
-                    "answer": "Sí. Conecta Granola, Fathom o Fireflies y lee las notas de la última llamada, y después de la siguiente redacta el seguimiento y la actualización del CRM."
+                    "answer": "Sí. Conecta Granola, Fathom o Fireflies y lee las notas de la última llamada. Tras la siguiente, redacta el seguimiento y la actualización del CRM."
                 },
                 "3": {
                     "question": "¿Con qué calendarios funciona?",
@@ -671,46 +671,46 @@
                 },
                 "5": {
                     "question": "¿Un resumen cuesta créditos?",
-                    "answer": "Leer tus propias apps no usa datos de pago. Buscar una persona o una empresa en datos de pago se cobra en créditos de Rerun, y muestra el coste estimado antes de gastar."
+                    "answer": "Leer tus propias apps no gasta datos de pago. Buscar a una persona o empresa en datos de pago se cobra en créditos de Rerun, y te muestra el coste estimado antes de gastar."
                 }
             }
         },
         "track-orders": {
             "crumb": "Seguir pedidos",
-            "title": "Tu Coworker detecta los pedidos con retraso antes que tus clientes.",
-            "lede": "Cada mañana revisa tus pedidos abiertos y su seguimiento, encuentra los atascados y avisa a tus clientes antes de que pregunten.",
+            "title": "Tu Coworker ve los pedidos con retraso antes que tus clientes.",
+            "lede": "Cada mañana repasa tus pedidos abiertos y su seguimiento, encuentra los atascados y avisa a tus clientes antes de que pregunten.",
             "metaTitle": "Un Coworker de IA que sigue tus pedidos de Shopify",
-            "metaDescription": "Un Coworker de Rerun revisa cada mañana tus pedidos abiertos de Shopify, detecta retrasos y direcciones erróneas, y avisa a cada cliente si apruebas.",
+            "metaDescription": "Un Coworker de Rerun revisa cada mañana tus pedidos de Shopify, detecta retrasos y direcciones erróneas y redacta el aviso para tu visto bueno.",
             "coworker": {
                 "name": "Gestor de pedidos",
-                "job": "Revisa cada pedido abierto cada mañana"
+                "job": "Revisa cada mañana los pedidos abiertos"
             },
             "thread": {
                 "trigger": "Cada día a las 8:00",
-                "work": "Revisé 312 pedidos abiertos en Shopify y su seguimiento. 9 van con retraso, 3 tienen una dirección errónea y 2 pedidos contra reembolso no están confirmados.",
+                "work": "Revisé 312 pedidos abiertos en Shopify y su seguimiento. 9 van con retraso, 3 tienen una dirección errónea y 2 contra reembolso sin confirmar.",
                 "deliverable": {
                     "title": "Pedidos que requieren acción",
                     "rows": {
                         "1": "#4821 · Lyon · 6 días en tránsito, paquete atascado",
-                        "2": "#4830 · Berlín · a la dirección le falta el número",
+                        "2": "#4830 · Berlín · falta el número en la dirección",
                         "3": "#4836 · Madrid · contra reembolso, sin confirmar",
                         "4": "8 más con retraso · un mensaje redactado para cada uno"
                     }
                 },
                 "approval": {
-                    "ask": "¿Envío a los 9 clientes con retraso una breve actualización con su nueva fecha de entrega?",
-                    "approve": "Enviar las 9 actualizaciones",
-                    "done": "Enviado. Mañana vuelvo a revisar esos 9 y te digo cuáles siguen sin moverse."
+                    "ask": "¿Envío a los 9 clientes con retraso un aviso breve con su nueva fecha de entrega?",
+                    "approve": "Enviar los 9 avisos",
+                    "done": "Enviado. Mañana vuelvo a mirar esos 9 y te digo cuáles siguen sin moverse."
                 }
             },
             "steps": {
                 "1": {
                     "title": "Cada día a las 8:00",
-                    "body": "Una rutina revisa cada pedido abierto. Apunta un webhook de Shopify hacia él y también revisa cada pedido nuevo en cuanto llega."
+                    "body": "Una rutina repasa cada pedido abierto. Conecta un webhook de Shopify y además revisa cada pedido nuevo en cuanto entra."
                 },
                 "2": {
                     "title": "Shopify, email, WhatsApp",
-                    "body": "Lee pedidos y clientes en Shopify, abre las páginas de seguimiento en su propio navegador y escribe desde Gmail o WhatsApp."
+                    "body": "Lee pedidos y clientes en Shopify, abre el seguimiento en su propio navegador y escribe desde Gmail o WhatsApp."
                 },
                 "3": {
                     "title": "Los pedidos que te necesitan",
@@ -718,46 +718,46 @@
                 },
                 "4": {
                     "title": "Tú apruebas los mensajes",
-                    "body": "Envía actualizaciones, cancela o reembolsa solo cuando dices que sí, con cada pedido listado en la tarjeta."
+                    "body": "Envía avisos, cancela o reembolsa solo cuando dices que sí, con cada pedido listado en la tarjeta."
                 }
             },
             "templatesTitle": "Plantillas que mantienen los pedidos en marcha",
             "faq": {
                 "1": {
                     "question": "¿Con qué tiendas funciona?",
-                    "answer": "Shopify a través de su app, y también Wix o Square. Para otro back office, inicia sesión una vez en el navegador de su propio ordenador y trabaja ahí como lo haría una persona."
+                    "answer": "Con Shopify a través de su app, y también con Wix o Square. Para otro back office, inicia sesión una vez en el navegador de su propio ordenador y trabaja ahí como lo haría una persona."
                 },
                 "2": {
                     "question": "¿Cómo ve dónde está un paquete?",
-                    "answer": "Con los números de seguimiento de tus pedidos: abre la página de seguimiento del transportista en su propio navegador y anota el último escaneo en su base de datos, así la ejecución de mañana sabe qué se movió."
+                    "answer": "Con los números de seguimiento de tus pedidos: abre la página del transportista en su propio navegador y anota el último escaneo en su base de datos, así la ejecución de mañana sabe qué se movió."
                 },
                 "3": {
                     "question": "¿Puede escribir a los clientes por WhatsApp?",
                     "answer": "Sí, con WhatsApp Pro, un complemento de pago de {whatsappPrice}/mes por número. Escribe desde tu número con texto, archivos y notas de voz, y la respuesta de un cliente lo despierta. El email funciona sin él."
                 },
                 "4": {
-                    "question": "¿Puede revisar los pedidos a medida que llegan?",
-                    "answer": "Sí. Añade un disparador webhook al Coworker y pega su URL en los ajustes de webhooks de Shopify: cada pedido nuevo o actualización de envío inicia una ejecución con el pedido adjunto."
+                    "question": "¿Puede revisar los pedidos según llegan?",
+                    "answer": "Sí. Añade un disparador webhook al Coworker y pega su URL en los ajustes de webhooks de Shopify: cada pedido nuevo o cambio de envío inicia una ejecución con el pedido adjunto."
                 },
                 "5": {
                     "question": "¿Cancelará o reembolsará pedidos?",
-                    "answer": "Solo cuando apruebas. Prepara la cancelación o el reembolso con el importe y el motivo, y nada cambia en Shopify hasta que haces clic en Aprobar."
+                    "answer": "Solo si lo apruebas. Prepara la cancelación o el reembolso con el importe y el motivo, y en Shopify no cambia nada hasta que pulsas Aprobar."
                 }
             }
         },
         "chase-invoices": {
             "crumb": "Reclamar facturas",
-            "title": "Tu Coworker reclama las facturas el día que vencen.",
-            "lede": "Cuando una factura vence sin pagar, escribe un recordatorio amable, insiste con la cadencia que definas y concilia cada pago que entra.",
+            "title": "Tu Coworker reclama la factura el mismo día que vence.",
+            "lede": "Cuando una factura vence sin pagar, escribe un recordatorio amable, insiste con la cadencia que fijes y concilia cada pago que entra.",
             "metaTitle": "Un Coworker de IA que reclama facturas vencidas",
             "metaDescription": "Un Coworker de Rerun reclama cada factura vencida con tu tono y tu cadencia, y concilia los pagos que entran. Cada recordatorio espera tu sí.",
             "coworker": {
                 "name": "Gestor de cobros",
-                "job": "Reclama facturas vencidas, concilia pagos"
+                "job": "Reclama facturas vencidas y concilia pagos"
             },
             "thread": {
                 "trigger": "Factura vencida en Stripe",
-                "work": "La factura #1057 a Northwind, de 2400 $, lleva 7 días de retraso. Ningún pago en Stripe y ninguna respuesta al primer recordatorio en Gmail.",
+                "work": "La factura #1057 a Northwind, 2400 $, lleva 7 días de retraso. Sin pago en Stripe y sin respuesta al primer recordatorio en Gmail.",
                 "deliverable": {
                     "title": "Vencidas esta semana",
                     "rows": {
@@ -770,13 +770,13 @@
                 "approval": {
                     "ask": "¿Envío a Northwind un segundo recordatorio con el enlace de pago, con copia a su equipo de contabilidad?",
                     "approve": "Enviar el recordatorio",
-                    "done": "Enviado. Si no entra nada antes del martes, preparo el tercero."
+                    "done": "Enviado. Si el martes no ha entrado nada, preparo el tercero."
                 }
             },
             "steps": {
                 "1": {
                     "title": "El día que vence una factura",
-                    "body": "Un webhook de Stripe lo despierta cuando una factura vence. Para QuickBooks o una hoja, una rutina revisa cada mañana."
+                    "body": "Un webhook de Stripe lo despierta cuando una factura vence. Con QuickBooks o una hoja, una rutina revisa cada mañana."
                 },
                 "2": {
                     "title": "Stripe, tu contabilidad, email",
@@ -784,50 +784,50 @@
                 },
                 "3": {
                     "title": "Un recordatorio por factura",
-                    "body": "Amable primero, más firme después, con el importe, la fecha de vencimiento y el enlace de pago. Los pagos recibidos se concilian."
+                    "body": "Amable al principio, más firme después, con importe, vencimiento y enlace de pago. Los pagos recibidos se concilian."
                 },
                 "4": {
                     "title": "Tú apruebas cada recordatorio",
-                    "body": "Nada llega a un cliente sin tu sí. Una disputa o un pago parcial te llega a ti con los hechos."
+                    "body": "Nada llega a un cliente sin tu sí. Una disputa o un pago parcial te llega con todos los hechos."
                 }
             },
-            "templatesTitle": "Plantillas que te ayudan a cobrar",
+            "templatesTitle": "Plantillas para cobrar",
             "faq": {
                 "1": {
                     "question": "¿Con qué herramientas de facturación funciona?",
-                    "answer": "Stripe, QuickBooks y PayPal a través de sus apps, o una hoja o Airtable si ahí viven tus facturas. Los pagos se concilian con Stripe, Mercury, GoCardless o una exportación bancaria."
+                    "answer": "Con Stripe, QuickBooks y PayPal a través de sus apps, o con una hoja o Airtable si ahí viven tus facturas. Los pagos se concilian con Stripe, Mercury, GoCardless o un extracto bancario."
                 },
                 "2": {
                     "question": "¿Cómo sabe que una factura está vencida?",
-                    "answer": "Pega la URL del webhook del Coworker en Stripe y una factura vencida inicia una ejecución al momento, con la factura adjunta. Sin webhook, una rutina revisa tus facturas cada mañana."
+                    "answer": "Pega la URL del webhook del Coworker en Stripe y una factura vencida inicia una ejecución al instante, con la factura adjunta. Sin webhook, una rutina revisa tus facturas cada mañana."
                 },
                 "3": {
                     "question": "¿Molestará a mis clientes?",
-                    "answer": "Sigue la cadencia que definas, por ejemplo 3, 10 y 20 días después del vencimiento, con tu tono. Cada recordatorio espera tu aprobación, y un cliente que paga o responde sale de la secuencia."
+                    "answer": "Sigue la cadencia que fijes, por ejemplo 3, 10 y 20 días tras el vencimiento, con tu tono. Cada recordatorio espera tu aprobación, y quien paga o responde sale de la secuencia."
                 },
                 "4": {
                     "question": "¿Puede conciliar pagos con facturas?",
-                    "answer": "Sí. Lee los pagos entrantes, los concilia con las facturas abiertas por importe y referencia, y señala los que no cuadran, como una transferencia con 120 $ de menos. Marca una factura como pagada cuando apruebas."
+                    "answer": "Sí. Lee los pagos entrantes, los concilia con las facturas abiertas por importe y referencia, y marca los que no cuadran, como una transferencia con 120 $ de menos. Marca la factura como pagada cuando apruebas."
                 },
                 "5": {
                     "question": "¿Dónde lleva el registro de todo esto?",
-                    "answer": "En su propia base de datos, en la máquina de tu workspace: cada factura, cada recordatorio enviado, cada pago conciliado. Exporta cualquier tabla en CSV o JSON cuando lo necesites."
+                    "answer": "En su propia base de datos, en la máquina de tu workspace: cada factura, cada recordatorio enviado, cada pago conciliado. Exporta cualquier tabla en CSV o JSON cuando quieras."
                 }
             }
         },
         "screen-candidates": {
             "crumb": "Filtrar candidatos",
-            "title": "Tu Coworker filtra candidatos mientras trabajas.",
-            "lede": "Lee cada candidatura según los criterios del puesto, puntúa cada una y te entrega una lista corta con el motivo detrás de cada nombre.",
+            "title": "Tu Coworker filtra candidatos mientras tú trabajas.",
+            "lede": "Lee cada candidatura con los criterios del puesto, puntúa cada una y te entrega una lista corta con el porqué de cada nombre.",
             "metaTitle": "Un Coworker de IA que filtra candidatos",
-            "metaDescription": "Un Coworker de Rerun lee cada candidatura según tus criterios, puntúa cada CV con pruebas y te entrega una lista corta. Tú decides quién sigue.",
+            "metaDescription": "Un Coworker de Rerun lee cada candidatura con tus criterios, puntúa cada CV con pruebas y te da una lista corta. Tú decides quién sigue.",
             "coworker": {
                 "name": "Reclutador",
-                "job": "Lee candidaturas, arma la lista corta"
+                "job": "Lee candidaturas y arma la lista corta"
             },
             "thread": {
                 "trigger": "Haz la lista corta del puesto de Account Executive",
-                "work": "Leí 64 candidaturas y sus CV en Gmail y Drive, y puntué cada una según tus 5 requisitos. 9 cumplen los cinco, 3 destacan.",
+                "work": "Leí 64 candidaturas y sus CV en Gmail y Drive, y puntué cada una con tus 5 imprescindibles. 9 cumplen los cinco, 3 destacan.",
                 "deliverable": {
                     "title": "Lista corta · Account Executive",
                     "rows": {
@@ -840,48 +840,48 @@
                 "approval": {
                     "ask": "¿Invito a los 3 primeros a una primera llamada esta semana, en tus huecos libres del calendario?",
                     "approve": "Invitar a los 3",
-                    "done": "Invitaciones enviadas. Cada llamada entra en tu calendario en cuanto eligen un hueco."
+                    "done": "Invitaciones enviadas. Cada llamada entra en tu calendario en cuanto elijan hueco."
                 }
             },
             "steps": {
                 "1": {
                     "title": "Cuando abres un puesto",
-                    "body": "Pídelo en el chat, o programa una rutina cada viernes para las candidaturas de la semana. El webhook de un formulario puede lanzarlo por candidatura."
+                    "body": "Pídelo en el chat o programa una rutina cada viernes para las candidaturas de la semana. El webhook de un formulario puede lanzarlo por candidatura."
                 },
                 "2": {
                     "title": "Tu bandeja, archivos, calendario",
-                    "body": "Lee las candidaturas en Gmail o tu formulario, los CV en Drive, y tu calendario para proponer horarios de entrevista."
+                    "body": "Lee las candidaturas en Gmail o en tu formulario, los CV en Drive y tu calendario para proponer horas de entrevista."
                 },
                 "3": {
                     "title": "Una lista corta con el porqué",
-                    "body": "Cada candidato se puntúa según los criterios que defines, con las pruebas del CV, para que puedas revisar la clasificación."
+                    "body": "Cada candidato se puntúa con tus criterios y las pruebas del CV, para que puedas comprobar la clasificación."
                 },
                 "4": {
                     "title": "Tú decides quién sigue",
-                    "body": "Redacta invitaciones y rechazos y no envía nada hasta que apruebas. La decisión final es tuya."
+                    "body": "Redacta invitaciones y rechazos y no envía nada hasta que apruebas. La última palabra es tuya."
                 }
             },
-            "templatesTitle": "Plantillas que te ayudan a contratar",
+            "templatesTitle": "Plantillas para contratar",
             "faq": {
                 "1": {
                     "question": "¿Dónde lee las candidaturas?",
-                    "answer": "En Gmail u Outlook, en un formulario como Typeform, Tally o Jotform, o en los archivos que dejas en su carpeta o en Drive. Apunta el webhook de un formulario al Coworker y cada candidatura nueva inicia una ejecución."
+                    "answer": "En Gmail u Outlook, en un formulario como Typeform, Tally o Jotform, o en los archivos que dejas en su carpeta o en Drive. Conecta el webhook de un formulario al Coworker y cada candidatura nueva inicia una ejecución."
                 },
                 "2": {
                     "question": "¿Decide a quién se contrata?",
-                    "answer": "No. Puntúa cada candidatura según los criterios que escribiste y muestra las pruebas. Invitaciones, rechazos y la decisión final esperan tu aprobación."
+                    "answer": "No. Puntúa cada candidatura con los criterios que escribiste y muestra las pruebas. Invitaciones, rechazos y decisión final esperan tu aprobación."
                 },
                 "3": {
                     "question": "¿Cómo mantengo un filtrado justo?",
-                    "answer": "Escribe los criterios del puesto como una skill: qué es obligatorio, qué suma, qué se debe ignorar. Aplica las mismas reglas a cada candidatura y registra el motivo de cada puntuación."
+                    "answer": "Escribe los criterios del puesto como una skill: qué es obligatorio, qué suma, qué se ignora. Aplica las mismas reglas a cada candidatura y registra el motivo de cada puntuación."
                 },
                 "4": {
                     "question": "¿También puede encontrar candidatos?",
-                    "answer": "Sí. Con LinkedIn Pro, un complemento de pago de {linkedinPrice}/mes por cuenta, busca perfiles y escribe a personas desde tu cuenta a un ritmo diario seguro. Los emails de trabajo vienen de datos de pago, en créditos de Rerun, tras tu sí."
+                    "answer": "Sí. Con LinkedIn Pro, un complemento de pago de {linkedinPrice}/mes por cuenta, busca perfiles y escribe desde tu cuenta a un ritmo diario seguro. Los emails de trabajo salen de datos de pago, en créditos de Rerun, tras tu sí."
                 },
                 "5": {
-                    "question": "¿Dónde se guardan los datos de los candidatos?",
-                    "answer": "En la propia base de datos y carpeta del Coworker, en la propia máquina de tu workspace. Elimina las filas o la tabla entera cuando se cierre el puesto."
+                    "question": "¿Dónde se guardan los datos?",
+                    "answer": "En la base de datos y la carpeta del propio Coworker, en la máquina de tu workspace. Borra las filas o la tabla entera cuando se cierre el puesto."
                 }
             }
         }

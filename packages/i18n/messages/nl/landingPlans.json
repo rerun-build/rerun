@@ -4,7 +4,7 @@
         "title": "{price}/maand. Elke Coworker inbegrepen.",
         "lede": "Eén abonnement met onbeperkt Coworkers en gebruikers, je eigen machine in de cloud en elke maand Rerun-credits. Probeer het {trialDays} dagen gratis."
     },
-    "faqSub": "Alles wat mensen vragen over de rekening. Staat jouw vraag er niet bij? De oprichters vind je hieronder.",
+    "faqSub": "Alles wat mensen over de rekening vragen. Staat jouw vraag er niet bij? De oprichters zitten hieronder.",
     "plans": {
         "billingPeriod": "Factuurperiode",
         "monthly": "Maandelijks",
@@ -60,7 +60,7 @@
     },
     "credits": {
         "title": "Wat zijn Rerun-credits?",
-        "lead": "Data waarvoor je normaal een aparte tool betaalt, ingebouwd in Rerun en betaald per gebruik. Geen los abonnement meer voor elke tool: je Coworker zoekt op wat de klus nodig heeft en betaalt alleen daarvoor.",
+        "lead": "Data waarvoor je normaal een aparte tool betaalt, ingebouwd in Rerun en betaald per gebruik. Geen abonnement meer op elke tool: je Coworker zoekt op wat de klus nodig heeft en betaalt alleen daarvoor.",
         "items": {
             "leads": {
                 "title": "Leads",
@@ -80,7 +80,7 @@
         },
         "instead": "In plaats van <name>{tools}</name>",
         "sources": "Bronnen: {sources}",
-        "note": "Pro bevat {monthlyCredits} credits per maand, en {packCredits} extra kosten {packPrice}. Je Coworker toont de kosten en vraagt het eerst voordat hij iets uitgeeft."
+        "note": "Pro bevat {monthlyCredits} credits per maand, {packCredits} extra kosten {packPrice}. Je Coworker toont de kosten en vraagt eerst."
     },
     "faq": {
         "1": {
@@ -93,7 +93,7 @@
         },
         "3": {
             "question": "Schuiven credits door?",
-            "answer": "De maandelijkse credits van Pro worden elke maand opnieuw ingesteld, dus wat over is schuift niet door. Credits uit een pakket verlopen nooit, en de proefcredits ook niet: wat ervan over is, gaat mee als Pro start."
+            "answer": "De maandelijkse credits van Pro gaan elke maand terug naar nul, wat over is schuift niet door. Credits uit een pakket verlopen nooit, en de proefcredits ook niet: wat daarvan over is, gaat mee zodra Pro start."
         },
         "4": {
             "question": "Betaal ik per Coworker of per gebruiker?",
@@ -101,11 +101,11 @@
         },
         "5": {
             "question": "Is er een gratis proefperiode?",
-            "answer": "Ja, {trialDays} dagen met {trialAgents} Coworkers tegelijk en {trialCredits} credits. Je start de proefperiode met een kaart en vandaag wordt {free} afgeschreven. Zeg je op vóór dag {trialDays}, dan betaal je niets."
+            "answer": "Ja, {trialDays} dagen met {trialAgents} Coworkers tegelijk en {trialCredits} credits. Een kaart start de proefperiode en vandaag schrijven we {free} af. Zeg je op vóór dag {trialDays}, dan betaal je niets."
         },
         "6": {
             "question": "Welke apps zijn betaald?",
-            "answer": "Drie apps zijn betaald, op dezelfde factuur als je abonnement: LinkedIn Pro voor {linkedinPrice} per maand per account, WhatsApp Pro voor {whatsappPrice} per maand per nummer en Slack Pro voor {slackPrice} per maand per Coworker in Slack. Alle andere apps uit de bibliotheek zijn inbegrepen."
+            "answer": "Drie apps zijn betaald, op dezelfde factuur als je abonnement: LinkedIn Pro voor {linkedinPrice} per maand per account, WhatsApp Pro voor {whatsappPrice} per maand per nummer en Slack Pro voor {slackPrice} per maand per Coworker in Slack. Alle andere apps uit de bibliotheek zitten erbij."
         },
         "7": {
             "question": "Zijn templates inbegrepen?",
@@ -117,11 +117,11 @@
         },
         "9": {
             "question": "Kan ik altijd opzeggen?",
-            "answer": "Ja, via Facturatie. Je Coworkers blijven draaien tot het einde van de periode waarvoor je betaald hebt, daarna wordt de workspace 90 dagen bewaard voor het geval je terugkomt."
+            "answer": "Ja, via Facturatie. Je Coworkers blijven draaien tot het eind van de betaalde periode, daarna bewaren we de workspace 90 dagen voor als je terugkomt."
         },
         "10": {
             "question": "Zijn belastingen bij de prijs inbegrepen?",
-            "answer": "Prijzen zijn exclusief belasting. Btw of sales tax wordt bij het afrekenen toegevoegd als die voor jouw land geldt. Voeg je btw-nummer of fiscaal nummer toe in Facturatie voor je facturen."
+            "answer": "Prijzen zijn exclusief belasting. Btw of sales tax komt erbij bij het afrekenen als die voor jouw land geldt. Voeg je btw-nummer of fiscaal nummer toe in Facturatie voor je facturen."
         }
     }
 }

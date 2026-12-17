@@ -63,7 +63,7 @@
             },
             "freelancers": {
                 "label": "프리랜서",
-                "description": "늘 시간이 없던 백오피스 업무."
+                "description": "늘 미뤄둔 백오피스 업무."
             },
             "ecommerce": {
                 "label": "이커머스",
@@ -250,7 +250,7 @@
             },
             "freelancers": {
                 "label": "프리랜서",
-                "description": "늘 시간이 없던 백오피스 업무."
+                "description": "늘 미뤄둔 백오피스 업무."
             },
             "ecommerce": {
                 "label": "이커머스",
@@ -364,7 +364,7 @@
     },
     "heroCta": "지금 무료로 시작",
     "finalCta": {
-        "proof": "{count}개 이상의 비즈니스가 Rerun으로 일해요",
+        "proof": "{count}개 이상의 비즈니스가 Rerun 사용",
         "titleLead": "<switch></switch> 요금제로 동료를 채용하세요",
         "titleTail": "<mark>이미 결제하고 있는 그 요금제로.</mark>",
         "steps": {
@@ -381,7 +381,7 @@
     "footer": {
         "ctaTitle": "첫 동료까지<br></br>단 3분",
         "ctaButton": "무료로 시작",
-        "tagline": "동료에게 일을 맡기세요. 만들고, 일하는 모습을 보고, 모든 것을 한눈에 확인하세요.",
+        "tagline": "동료에게 일을 맡기세요. 만들고, 일하는 모습을 지켜보고, 모든 것을 한눈에 확인하세요.",
         "productHuntAlt": "Rerun - 실제로 일하는 오픈 소스 AI 동료 | Product Hunt",
         "columns": {
             "features": "기능",
@@ -458,12 +458,12 @@
     "notFound": {
         "homeAria": "Rerun 홈",
         "title": "이 페이지는 대본을 벗어났어요.",
-        "body": "찾는 페이지가 없거나 이동됐어요. 다시 길을 찾아 드릴게요.",
+        "body": "찾는 페이지가 없거나 옮겨졌어요. 다시 길을 안내할게요.",
         "back": "홈으로 돌아가기"
     },
     "crash": {
         "title": "문제가 발생했어요.",
-        "body": "이 페이지에서 예상치 못한 오류가 발생했어요. 새로고침하면 하던 곳부터 이어갈 수 있어요.",
+        "body": "예상치 못한 오류가 발생했어요. 새로고침하면 이어서 할 수 있어요.",
         "reload": "새로고침",
         "back": "홈으로 돌아가기"
     },

@@ -5,9 +5,9 @@
             "tail": "Mai buni decât oamenii."
         },
         "subtitle": "Chatboții vă spun ce să faceți. Coworkerii AI fac treaba. Conectați la Rerun LLM-ul pe care îl plătiți deja și dați-le de lucru.",
-        "cta": "Încercați 5 zile pentru {price}",
+        "cta": "Încercați 5 zile cu {price}",
         "productHuntAlt": "Susțineți Rerun pe Product Hunt",
-        "trust": "{count, number}+ utilizatori se bazează pe Rerun în afacerea lor",
+        "trust": "Peste {count, number} de utilizatori se bazează pe Rerun în afaceri",
         "pillLeads": {
             "jobs": "Angajați un",
             "tasks": "Angajați un coworker pentru:",
@@ -56,17 +56,17 @@
             "handoff-marketing-ops": "Studiul de caz Acme apare joi. A sosit factura lor?"
         },
         "sources": {
-            "lead": "Funcționează cu abonamentul pe care îl plătiți deja",
+            "lead": "Merge cu abonamentul pe care îl plătiți deja",
             "router": "sau cu orice alt model, prin<router></router>"
         },
         "tools": {
-            "title": "<chip>Coworkerii</chip> lucrează cu instrumentele dumneavoastră.",
+            "title": "<chip>Coworkerii</chip> lucrează cu uneltele dumneavoastră.",
             "count": "Peste {count, number} de integrări"
         },
         "screen": {
             "hint": {
-                "tap": "Atingeți un coworker ca să-l vedeți la lucru",
-                "click": "Faceți clic pe un coworker ca să-l vedeți la lucru sau întrebați-l pe Chief of Staff"
+                "tap": "Atingeți un coworker ca să-l vedeți lucrând",
+                "click": "Clic pe un coworker ca să-l vedeți lucrând sau întrebați Chief of Staff"
             },
             "inboxSettings": "Preferințe: disponibile în propriul spațiu de lucru",
             "useCases": {
@@ -77,33 +77,33 @@
                 },
                 "post-on-social": {
                     "label": "Postați pe social media",
-                    "ask": "Transformați articolul de blog din această săptămână în postări pentru X și Instagram.",
+                    "ask": "Faceți din articolul săptămânii postări pentru X și Instagram.",
                     "request": "Două începuturi pentru thread. Care sună ca dumneavoastră?"
                 },
                 "reply-to-customers": {
                     "label": "Răspundeți clienților",
-                    "ask": "Parcurgeți în fiecare dimineață inboxul de suport și redactați ce puteți.",
+                    "ask": "Parcurgeți inboxul de suport în fiecare dimineață și redactați ce puteți.",
                     "request": "Trimiteți cele 31 de răspunsuri redactate"
                 },
                 "handle-admin": {
                     "label": "Administrativ",
-                    "ask": "Reconciliați facturile în fiecare noapte. Treziți-mă doar când vă blocați.",
-                    "request": "Trei facturi nu s-au reconciliat peste noapte, 4.210 $ în total. Acme și Northwind au amândouă carduri expirate, așa că nu pot reîncerca plata fără o nouă metodă de plată."
+                    "ask": "Reconciliați facturile în fiecare noapte. Treziți-mă doar dacă vă blocați.",
+                    "request": "Trei facturi nu s-au reconciliat peste noapte, 4.210 $ în total. Acme și Northwind au carduri expirate, deci nu pot reîncerca plata fără o nouă metodă de plată."
                 },
                 "track-sales": {
                     "label": "Urmăriți vânzările",
-                    "ask": "Urmăriți veniturile și spuneți-mi când se schimbă ceva cu adevărat.",
-                    "request": "Postați cele două conturi care alunecă în #sales"
+                    "ask": "Țineți ochii pe venituri și spuneți-mi când se mișcă ceva cu adevărat.",
+                    "request": "Postați cele două conturi în scădere în #sales"
                 },
                 "watch-competitors": {
                     "label": "Monitorizați concurența",
                     "ask": "Spuneți-mi când cei trei concurenți ai noștri schimbă ceva important.",
-                    "request": "Vreți astfel de schimbări în clipa în care le văd sau grupate?"
+                    "request": "Vreți astfel de schimbări pe loc sau grupate?"
                 },
                 "create-content": {
                     "label": "Creați conținut",
-                    "ask": "Scrieți articolul săptămânii pe cuvântul-cheie pentru care suntem cel mai aproape de primele poziții.",
-                    "request": "„Agent orchestration” este pe poziția 11, cu 2.400 de căutări pe lună. Rescriu articolul existent sau scriu unul nou?"
+                    "ask": "Scrieți articolul săptămânii pe cuvântul-cheie la care suntem cel mai aproape de primele poziții.",
+                    "request": "„Agent orchestration” e pe poziția 11, cu 2.400 de căutări pe lună. Rescriu articolul existent sau scriu unul nou?"
                 }
             },
             "scripts": {
@@ -116,8 +116,8 @@
                     "say": "Din 62 de anunțuri au rămas 26 de firme, după ce le-am scos pe cele cu care vorbiți deja.",
                     "checks": {
                         "linkedin": "62 de anunțuri citite",
-                        "apollo": "38 de firme îmbogățite",
-                        "hubspot": "12 eliminate · deja ale dumneavoastră"
+                        "apollo": "38 de firme completate",
+                        "hubspot": "12 scoase · deja ale dumneavoastră"
                     },
                     "found": "26 de firme, top 3 după potrivire",
                     "cards": {
@@ -147,7 +147,7 @@
                         "2": "Desenez 5 slide-uri de carusel",
                         "3": "Programez ambele postări"
                     },
-                    "say": "Un articol, două postări: un thread pe X azi și un carusel de cinci slide-uri mâine la 9:00.",
+                    "say": "Un articol, două postări: un thread pe X azi, un carusel de cinci slide-uri mâine la 9:00.",
                     "checks": {
                         "canva": "5 slide-uri create",
                         "buffer": "2 postări programate"
@@ -165,7 +165,7 @@
                             "line": "5 slide-uri, câte o idee pe fiecare"
                         }
                     },
-                    "relay": "Articolul a apărut acum o oră. Am scos caruselul direct din el.",
+                    "relay": "Articolul a apărut acum o oră. Caruselul l-am scos direct din el.",
                     "reply": "Amândouă sunt bune. Faceți asta după fiecare articol.",
                     "routine": "După fiecare articol publicat"
                 },
@@ -175,11 +175,11 @@
                         "2": "Caut în documentația de ajutor",
                         "3": "Verific ce am răspuns înainte"
                     },
-                    "say": "31 din cele 34 sunt redactate pe baza răspunsurilor trimise înainte, iar acestea trei au nevoie de dumneavoastră.",
+                    "say": "31 din cele 34 sunt redactate după răspunsuri trimise deja, iar trei au nevoie de dumneavoastră.",
                     "checks": {
                         "gmail": "34 de conversații citite · 31 redactate",
                         "notion": "19 articole de ajutor potrivite",
-                        "intercom": "7 conversații anterioare refolosite"
+                        "intercom": "7 conversații vechi refolosite"
                     },
                     "found": "3 conversații care vă așteaptă",
                     "cards": {
@@ -199,9 +199,9 @@
                             "line": "Formulare juridică, nu ghicesc"
                         }
                     },
-                    "relay": "Rambursarea pentru #1042 nu a trecut niciodată prin bancă, așa că amânați-o până o închid eu.",
-                    "reply": "Trimiteți-le pe cele 31. Pe acestea trei le preiau eu.",
-                    "routine": "În fiecare dimineață la 7:30, doar cele dificile"
+                    "relay": "Rambursarea pentru #1042 n-a trecut niciodată prin bancă, așa că amânați-o până o închid eu.",
+                    "reply": "Trimiteți-le pe cele 31. Pe aceste trei le preiau eu.",
+                    "routine": "În fiecare dimineață la 7:30, doar cele grele"
                 },
                 "handle-admin": {
                     "steps": {
@@ -209,7 +209,7 @@
                         "2": "Le potrivesc cu banca",
                         "3": "Arhivez fiecare chitanță"
                     },
-                    "say": "Toate cele 148 de chitanțe sunt arhivate și doar trei facturi nu s-au reconciliat, 4.210 $ în total.",
+                    "say": "Toate cele 148 de chitanțe sunt arhivate, iar doar trei facturi nu s-au reconciliat, 4.210 $ în total.",
                     "checks": {
                         "stripe": "148 de facturi reconciliate",
                         "mercury": "141 de transferuri bancare potrivite",
@@ -225,7 +225,7 @@
                         "northwind": {
                             "name": "Northwind",
                             "meta": "#1057",
-                            "line": "Card expirat, e nevoie de un card nou"
+                            "line": "Card expirat, trebuie unul nou"
                         },
                         "halden": {
                             "name": "Halden Group",
@@ -233,8 +233,8 @@
                             "line": "Transferul a venit cu 120 $ mai puțin"
                         }
                     },
-                    "relay": "Diferența de 120 $ de la Halden este comisionul băncii lor, nu o plată incompletă. Se poate închide.",
-                    "reply": "Atunci închideți Halden. Pe celelalte două urmăriți-le în fiecare noapte.",
+                    "relay": "Diferența de 120 $ de la Halden e comisionul băncii lor, nu o plată incompletă. Închideți.",
+                    "reply": "Atunci închideți Halden. Pe celelalte două, în fiecare noapte.",
                     "routine": "În fiecare noapte la 2:00, vă trezesc doar dacă mă blochez"
                 },
                 "track-sales": {
@@ -243,7 +243,7 @@
                         "2": "Citesc 54 de oportunități",
                         "3": "Actualizez foaia de venituri"
                     },
-                    "say": "Veniturile au crescut cu 11% față de luna trecută, la 482.000 $, dar două dintre cele mai mari cinci oportunități au dat înapoi.",
+                    "say": "Veniturile cresc cu 11% pe lună, la 482.000 $, dar două din cele mai mari cinci oportunități au dat înapoi.",
                     "checks": {
                         "stripe": "482.000 $ în 30 de zile",
                         "hubspot": "54 de oportunități citite",
@@ -267,7 +267,7 @@
                             "line": "A avansat, de la Ofertă la Închidere"
                         }
                     },
-                    "relay": "Petra a avansat pentru că VP-ul lor de vânzări a răspuns ieri. Am programat apelul.",
+                    "relay": "Petra a avansat fiindcă VP-ul lor de vânzări a răspuns ieri. Am programat apelul.",
                     "reply": "Bine. Anunțați-mă în zilele lucrătoare când se mișcă ceva.",
                     "routine": "În fiecare zi lucrătoare la 8:00, doar când se mișcă ceva"
                 },
@@ -277,7 +277,7 @@
                         "2": "Caut lansări noi",
                         "3": "Compar 212 diferențe de cuvinte-cheie"
                     },
-                    "say": "Doar unul dintre cei trei s-a mișcat, și tocmai cel care vă costă: prețurile Northstar.",
+                    "say": "Doar unul din trei s-a mișcat, și chiar cel care vă costă: prețurile Northstar.",
                     "checks": {
                         "firecrawl": "3 pagini de prețuri parcurse",
                         "producthunt": "1 lansare găsită",
@@ -301,9 +301,9 @@
                             "line": "Nicio schimbare, prețuri neatinse"
                         }
                     },
-                    "relay": "Rescriu deja pagina noastră de prețuri ca răspuns la cei 59 $ ai lor. Ciorna e gata diseară.",
-                    "reply": "Spuneți-mi în maximum o oră când se schimbă prețurile.",
-                    "routine": "Prețuri în maximum o oră, restul vinerea"
+                    "relay": "Îmi rescriu deja pagina de prețuri împotriva celor 59 $ ai lor. Ciorna, diseară.",
+                    "reply": "Spuneți-mi într-o oră când se schimbă prețurile.",
+                    "routine": "Prețurile într-o oră, restul vinerea"
                 },
                 "create-content": {
                     "steps": {
@@ -311,7 +311,7 @@
                         "2": "Deschid primele 3 rezultate",
                         "3": "Rescriu articolul"
                     },
-                    "say": "Am rescris articolul pe care îl aveam deja, în loc să încep unul nou care s-ar fi clasat în urma lui.",
+                    "say": "Am rescris articolul pe care îl avem deja, în loc să încep unul nou care s-ar clasa în spatele lui.",
                     "checks": {
                         "searchConsole": "1.204 interogări citite",
                         "firecrawl": "primele 3 rezultate deschise",
@@ -330,9 +330,9 @@
                             "line": "Pe baza celor 3 întrebări de pe prima pagină"
                         }
                     },
-                    "relay": "Northstar a început să se claseze pe acest cuvânt-cheie acum două zile. Merită rescris.",
+                    "relay": "Northstar s-a clasat pe acest cuvânt-cheie acum două zile. Merită rescrierea.",
                     "reply": "Publicați-l. La fel în fiecare marți.",
-                    "routine": "În fiecare marți la 10:00, cel mai apropiat cuvânt-cheie"
+                    "routine": "Marți la 10:00, cel mai apropiat cuvânt-cheie"
                 }
             },
             "chat": {
@@ -340,7 +340,7 @@
                 "routineCreated": "Rutină creată · {routine}",
                 "relayFrom": "Mesaj de la {agent}",
                 "wantTitle": "Vreți un coworker ca {name}?",
-                "wantBody": "Al dumneavoastră, cu aplicațiile proprii, 5 zile pentru {price}.",
+                "wantBody": "Al dumneavoastră, 5 zile de probă pentru {price}.",
                 "start": "Începeți cu acest coworker"
             },
             "panel": {
@@ -363,12 +363,12 @@
                     "tool": "Citește inboxul",
                     "toolResult": "deschise: {count}",
                     "answer": "**{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}** vă așteaptă. Cel mai vechi este {name}: {message}",
-                    "empty": "Nimeni deocamdată. Inboxul este gol și fiecare coworker fie lucrează, fie a terminat."
+                    "empty": "Nimeni acum. Inboxul e gol, iar fiecare coworker lucrează sau a terminat."
                 },
                 "handoff": {
                     "prompt": "Cereți-i lui {writer} un brief pentru {social}",
-                    "ask": "Cereți-i lui {writer} să-i facă lui {social} un brief despre articolul săptămânii.",
-                    "plan": "Articolul este treaba lui {writer}, iar postarea este treaba lui {social}. Le transmit sarcina în loc să rescriu eu articolul.",
+                    "ask": "Cereți-i lui {writer} un brief pentru {social} despre articolul săptămânii.",
+                    "plan": "Articolul e treaba lui {writer}, postarea e a lui {social}. Le predau sarcina, nu rescriu eu.",
                     "tool": "Mesaj către {writer}",
                     "toolResult": "trimis",
                     "answer": "Gata. {writer} îi transmite ciorna lui {social}, care o transformă într-o postare LinkedIn și un thread pentru X."
@@ -403,7 +403,7 @@
                         "frequency": "În fiecare săptămână la 8:00"
                     },
                     "churn-review": {
-                        "name": "Analiza lunară a clienților pierduți",
+                        "name": "Analiza lunară a pierderilor",
                         "frequency": "Lunar, pe 1, la 9:00"
                     }
                 }
@@ -413,7 +413,7 @@
                 "inbox": "Inbox",
                 "coworkers": "Coworkeri",
                 "chiefOfStaff": "Chief of Staff",
-                "chiefOfStaffLine": "Întrebați orice despre echipa dumneavoastră",
+                "chiefOfStaffLine": "Întrebați orice despre echipă",
                 "recent": "Recente",
                 "byBox": "După Box",
                 "back": "Înapoi"
@@ -455,11 +455,11 @@
             },
             "tools": {
                 "title": "Lucrează la calculator, ca un om",
-                "body": "Vă deschide aplicațiile pe propriul ecran și navighează prin ele, chiar și prin cele care nu au nicio integrare."
+                "body": "Vă deschide aplicațiile pe propriul ecran și dă clic prin ele, chiar și pe cele fără integrare."
             },
             "always": {
                 "title": "Rulează 24/7, pe propria mașină",
-                "body": "Nopți, weekenduri, laptop închis: tot rulează. Al dumneavoastră e oprit, mașina lui niciodată."
+                "body": "Noaptea, în weekend, cu laptopul închis: tot lucrează. Al dumneavoastră se oprește, mașina lui niciodată."
             },
             "asks": {
                 "title": "Autonom, până are nevoie de un „da”",
@@ -487,7 +487,7 @@
                     "elapsed": "48 s"
                 },
                 "create": {
-                    "label": "50 de lead-uri create, responsabil: dumneavoastră",
+                    "label": "50 de lead-uri create, pe numele dvs.",
                     "elapsed": "19 s"
                 }
             },
@@ -525,7 +525,7 @@
                     }
                 }
             },
-            "reply": "50 de lead-uri în HubSpot, alese pe baza celor 42 de oportunități câștigate. 47 au un e-mail de serviciu verificat. Pe cele trei pe care nu le-am putut verifica le-am lăsat goale, în loc să ghicesc."
+            "reply": "50 de lead-uri în HubSpot, alese după cele 42 de oportunități câștigate. 47 au un e-mail de serviciu verificat. Pe celelalte trei le-am lăsat goale, nu am ghicit."
         },
         "tools": {
             "windowTitle": "Mesaje primite - Gmail - Chromium",
@@ -667,7 +667,7 @@
     },
     "jobs": {
         "title": "Dați fiecărui <chip>coworker</chip> <end>un rol.</end>",
-        "lead": "Coworkerii sunt agenți AI adaptați oricărei afaceri. Începeți cu sarcina pe care i-ați da-o unui angajat nou."
+        "lead": "Coworkerii sunt agenți AI croiți pentru orice afacere. Începeți cu sarcina pe care i-ați da-o unui angajat nou."
     },
     "abilities": {
         "title": "Fiecare <chip>coworker</chip> este independent.",
@@ -678,15 +678,15 @@
             },
             "skills": {
                 "title": "Propriile skill-uri",
-                "line": "Pașii meseriei sale, scriși. Învățați-l unul nou și îl va face la fel de fiecare dată."
+                "line": "Pașii meseriei lui, scriși. Învățați-l unul nou și îl face la fel de fiecare dată."
             },
             "apps": {
                 "title": "Propriile aplicații",
-                "line": "Instrumentele dumneavoastră, adăugate o singură dată: se conectează și lucrează singur în ele."
+                "line": "Instrumentele dumneavoastră, conectate o dată: se conectează și lucrează singur în ele."
             },
             "computer": {
                 "title": "Propriul calculator",
-                "line": "Un ecran propriu în cloud, ca să vă deschidă aplicațiile și să navigheze prin ele ca un om."
+                "line": "Un ecran propriu în cloud, ca să vă deschidă aplicațiile și să dea clic prin ele ca un om."
             }
         },
         "card": {
@@ -715,7 +715,7 @@
     },
     "everywhere": {
         "title": "Spațiul dumneavoastră de lucru, în cloud și oriunde.",
-        "lead": "Coworkerii lucrează 24/7 pe propria mașină, chiar și cu laptopul închis. Urmăriți-i de pe orice ecran.",
+        "lead": "Coworkerii lucrează 24/7 pe propria mașină, chiar cu laptopul închis. Urmăriți-i de pe orice ecran.",
         "local": "Preferați să-l rulați singur? Rerun este open source. <link>Găzduiți-l singur</link>",
         "web": "Web",
         "scene": {

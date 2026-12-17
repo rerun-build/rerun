@@ -16,13 +16,13 @@
     "heroSuggestions": {
         "leads": {
             "title": "Lead-Scraping",
-            "description": "Jeden Morgen eine frische Liste mit Leads.",
+            "description": "Jeden Morgen eine frische Leadliste.",
             "name": "Lead-Finder",
             "kickoff": "Finde jeden Morgen neue Leads und füge sie meiner Liste hinzu"
         },
         "ads": {
             "title": "Anzeigen & Umsatz",
-            "description": "Was du kürzen und was du ausbauen solltest, aus deinen eigenen Zahlen.",
+            "description": "Was weg kann und was wachsen soll, aus deinen eigenen Zahlen.",
             "name": "Ads-Wächter",
             "kickoff": "Behalte Werbebudget und Umsatz im Blick und sag mir, was weg kann"
         },
@@ -34,7 +34,7 @@
         },
         "seo": {
             "title": "SEO-Texter",
-            "description": "Ein Artikel pro Woche, recherchiert, geschrieben und veröffentlicht.",
+            "description": "Jede Woche ein Artikel: recherchiert, geschrieben, veröffentlicht.",
             "name": "SEO-Texter",
             "kickoff": "Schreib und veröffentliche jeden Montag einen Artikel"
         }
@@ -49,15 +49,15 @@
         "cards": {
             "model": {
                 "title": "Bring dein eigenes Modell mit",
-                "body": "Verbinde dein eigenes Claude- oder ChatGPT-Abo, deine API-Schlüssel oder das inklusive Rerun Guthaben."
+                "body": "Verbinde dein Claude- oder ChatGPT-Abo, deine API-Schlüssel oder das enthaltene Rerun-Guthaben."
             },
             "team": {
                 "title": "Für Teams gemacht",
-                "body": "Lade dein ganzes Team kostenlos ein, ohne Zusatzgebühren."
+                "body": "Lade dein ganzes Team gratis ein, ohne Zusatzgebühren."
             },
             "runs": {
                 "title": "Aufgaben und Trigger planen",
-                "body": "Jeden Morgen, jeden Montag oder wenn eine App sich meldet."
+                "body": "Jeden Morgen, jeden Montag oder wenn eine App anklopft."
             }
         },
         "machine": {
@@ -77,25 +77,25 @@
             },
             "anthropic": {
                 "name": "Anthropic",
-                "hint": "Claude-Modelle, pro Token abgerechnet"
+                "hint": "Claude-Modelle, Abrechnung pro Token"
             },
             "openai": {
                 "name": "OpenAI",
-                "hint": "GPT-Modelle, pro Token abgerechnet"
+                "hint": "GPT-Modelle, Abrechnung pro Token"
             },
             "google": {
                 "name": "Google",
-                "hint": "Gemini-Modelle, pro Token abgerechnet"
+                "hint": "Gemini-Modelle, Abrechnung pro Token"
             },
             "openrouter": {
                 "name": "OpenRouter",
-                "hint": "Jedes Modell hinter einem Schlüssel"
+                "hint": "Jedes Modell, ein Schlüssel"
             }
         },
         "composer": "Finde 30 CFOs bei Logistikfirmen in Dubai.",
         "members": {
             "title": "Mitglieder",
-            "lead": "Lade Teammitglieder ein, um in diesem Workspace zusammenzuarbeiten.",
+            "lead": "Lade Teammitglieder ein, in diesem Workspace mitzuarbeiten.",
             "field": "Per E-Mail einladen",
             "action": "Einladen",
             "owner": "Inhaber",
@@ -146,24 +146,24 @@
         },
         "bring": {
             "title": "Nutz die KI, für die du schon zahlst",
-            "body": "Verbinde dein bestehendes Abo von <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> oder <opencode>OpenCode</opencode>, deine API-Schlüssel oder das inklusive Rerun Guthaben."
+            "body": "Verbinde dein <chatgpt>ChatGPT</chatgpt>-, <claude>Claude</claude>- oder <opencode>OpenCode</opencode>-Abo, deine API-Schlüssel oder das enthaltene Rerun-Guthaben."
         }
     },
     "steps": {
         "label": "So geht es los",
-        "title": "Drei einfache Schritte, <br></br>kostenlos starten.",
+        "title": "Drei einfache Schritte, <br></br>gratis starten.",
         "items": {
             "connect": {
                 "title": "Verbinde, wofür du schon zahlst",
-                "body": "Dein Claude- oder ChatGPT-Konto, eine Anmeldung. Oder ein Schlüssel oder das Guthaben, das im Plan enthalten ist."
+                "body": "Dein Claude- oder ChatGPT-Konto, eine Anmeldung. Oder ein Schlüssel, oder das Guthaben aus dem Plan."
             },
             "hire": {
                 "title": "Stell einen Coworker ein",
-                "body": "Wähle einen fertigen aus und beantworte seine Fragen. Oder beschreib den Job in einem Satz."
+                "body": "Wähl einen fertigen und beantworte seine Fragen. Oder beschreib den Job in einem Satz."
             },
             "run": {
                 "title": "Coworker erledigen den Job",
-                "body": "Nach Zeitplan, per Trigger oder auf Abruf, für jede Aufgabe, die du einem Kollegen geben würdest."
+                "body": "Nach Zeitplan, per Trigger oder auf Zuruf, für jede Aufgabe, die du einer Kollegin geben würdest."
             }
         },
         "rail": {
@@ -175,12 +175,12 @@
         },
         "connect": {
             "label": "KI-Anbieter",
-            "description": "Die Abos und API-Schlüssel, mit denen deine Coworker laufen.",
+            "description": "Die Abos und API-Schlüssel, auf denen deine Coworker laufen.",
             "subscriptions": "Deine Abos",
             "keys": "Deine API-Schlüssel",
             "ready": "Bereit",
             "connect": "Verbinden",
-            "connecting": "Wird verbunden",
+            "connecting": "Verbindet",
             "sources": {
                 "chatgpt": {
                     "name": "ChatGPT-Abo",
@@ -192,21 +192,21 @@
                 },
                 "google": {
                     "name": "Google-API-Schlüssel",
-                    "summary": "Gemini-Modelle, pro Token abgerechnet."
+                    "summary": "Gemini-Modelle, Abrechnung pro Token."
                 },
                 "openrouter": {
                     "name": "OpenRouter-API-Schlüssel",
-                    "summary": "Jedes Modell hinter einem Schlüssel."
+                    "summary": "Jedes Modell, ein Schlüssel."
                 },
                 "anthropic": {
                     "name": "Anthropic-API-Schlüssel",
-                    "summary": "Claude-Modelle, pro Token abgerechnet."
+                    "summary": "Claude-Modelle, Abrechnung pro Token."
                 }
             }
         },
         "hire": {
             "label": "Neuer Coworker",
-            "description": "Beschreib den Job oder starte mit einem, der für dich ausgewählt wurde.",
+            "description": "Beschreib den Job oder starte mit einem Vorschlag.",
             "job": "Mahne jede offene Rechnung an und sag mir am Montag, wie es gelaufen ist.",
             "mark": "am Montag",
             "schedule": "jeden Montag",
@@ -261,7 +261,7 @@
             "mess": {
                 "lead": "Zwanzig",
                 "mid": "Coworker.",
-                "tail": "Null Chaos, das du hinterher aufräumen musst."
+                "tail": "Null Chaos zum Hinterheraufräumen."
             },
             "files": {
                 "lead": "Alles",
@@ -271,7 +271,7 @@
             "brief": {
                 "lead": "Richte deinen",
                 "mid": "Workspace einmal ein.",
-                "tail": "Brief nie wieder einen Coworker zweimal."
+                "tail": "Brief nie einen Coworker zweimal."
             },
             "workspace": {
                 "lead": "Ein",
@@ -309,22 +309,22 @@
             "steps": {
                 "boxes": {
                     "tab": "Boxes",
-                    "title": "Organisiere deine Arbeit in Boxes",
+                    "title": "Ordne deine Arbeit in Boxes",
                     "body": "Marketing, Vertrieb, Finanzen, Verwaltung. Eine Box pro Abteilung, Kunde oder Projekt."
                 },
                 "coworkers": {
                     "tab": "Coworker",
                     "title": "Stell die Coworker ein, die du brauchst",
-                    "body": "Outreach, Buchhaltung, Support: Jeder landet in seiner Box, mit eigenem Gedächtnis und eigenen Apps."
+                    "body": "Outreach, Buchhaltung, Support: Jeder zieht in seine Box, mit eigenem Gedächtnis und eigenen Apps."
                 },
                 "brain": {
                     "tab": "Firmen-Brain",
-                    "title": "Ein Brain für das ganze Unternehmen",
+                    "title": "Ein Brain für die ganze Firma",
                     "body": "Dein Angebot, dein Markt, dein Ton. Einmal geschrieben, und jeder Coworker liest es vor jeder Ausführung."
                 },
                 "workspaces": {
                     "tab": "Workspaces",
-                    "title": "Führe mehrere Workspaces gleichzeitig",
+                    "title": "Mehrere Workspaces parallel",
                     "body": "Ein Kunde, eine Marke, ein Nebenprojekt. Jeder behält seine eigenen Coworker und seine eigene Maschine."
                 }
             },
@@ -371,8 +371,8 @@
     },
     "testimonials": {
         "label": "Kunden",
-        "title": "<keep>Ihre <chip>Coworker</chip></keep> sind schon bei der Arbeit.",
-        "sub": "Echte Workspaces, in ihren eigenen Worten.",
+        "title": "<keep>Ihre <chip>Coworker</chip></keep> sind längst am Werk.",
+        "sub": "Echte Workspaces, in eigenen Worten.",
         "role": "{role} bei<org>{company}</org>",
         "carousel": "Kundenstimmen",
         "slide": "{index} von {total}",
@@ -381,11 +381,11 @@
     },
     "faq": {
         "label": "Fragen",
-        "title": "Häufig gestellte <mark>Fragen</mark>.",
-        "sub": "Alles, was Leute fragen, bevor sie ihren ersten Coworker einstellen. Wenn deine Frage nicht dabei ist, die Gründer sind gleich darunter.",
+        "title": "Häufige <mark>Fragen</mark>.",
+        "sub": "Alles, was man vor dem ersten Coworker fragt. Fehlt deine Frage, sind die Gründer gleich darunter.",
         "categories": {
             "general": "Allgemein",
-            "how": "So funktioniert es",
+            "how": "So funktioniert's",
             "features": "Funktionen & Nutzung",
             "billing": "Pläne & Abrechnung"
         },
@@ -396,141 +396,141 @@
         "team": {
             "role": "Mitgründer",
             "title": "Noch eine Frage? <fade>Frag die Gründer.</fade>",
-            "sub": "Wir sind zu zweit und bauen Rerun selbst. Schreib uns eine E-Mail oder frag im Discord.",
-            "email": "Den Gründern schreiben",
+            "sub": "Wir sind zu zweit und bauen Rerun selbst. Schreib uns eine Mail oder frag im Discord.",
+            "email": "Den Gründern mailen",
             "discord": "Dem Discord beitreten"
         },
         "items": {
             "better": {
                 "question": "Warum ist ein Coworker bei derselben Aufgabe besser als Claude oder ChatGPT?",
-                "answer": "Weil ein Chatbot bei der Antwort aufhört. Er schreibt die E-Mail, und du öffnest trotzdem den Tab, kopierst den Text, loggst dich ins alte Portal ein und schickst sie ab. Ein Coworker hat seinen eigenen Computer und deine Apps, also erledigt er diese Schritte selbst, und er legt um 7 Uhr von allein los, ohne dass du etwas öffnest."
+                "answer": "Ein Chatbot hört bei der Antwort auf. Er schreibt die Mail, du öffnest trotzdem den Tab, kopierst den Text, loggst dich ins alte Portal ein und schickst sie ab. Ein Coworker hat seinen eigenen Computer und deine Apps, erledigt diese Schritte selbst und legt um 7 Uhr von allein los, ohne dass du etwas öffnest."
             },
             "flows": {
                 "question": "Was ist anders als bei Zapier, Make oder n8n?",
-                "answer": "Die arbeiten einen festen Ablauf ab, Schritt für Schritt, und brechen, sobald sich eine Seite oder E-Mail ändert. Ein Coworker arbeitet auf ein Ziel hin: Er passt sich an und zeigt dir jeden Schritt."
+                "answer": "Die fahren einen festen Ablauf Schritt für Schritt und brechen, sobald sich eine Seite oder Mail ändert. Ein Coworker arbeitet auf ein Ziel hin, passt sich an und zeigt dir jeden Schritt."
             },
             "start": {
-                "question": "Ich weiß nicht, was ich ihm zuerst geben soll. Wo fange ich an?",
-                "answer": "Nimm das, was du jede Woche wieder machst und ungern tust: das Anmahnen von Rechnungen, das Sortieren des Posteingangs, den Montagsbericht. Die Beispiele auf dieser Seite sind die, die Leute zuerst abgeben."
+                "question": "Ich weiß nicht, was ich zuerst abgeben soll. Wo fange ich an?",
+                "answer": "Nimm, was du jede Woche neu machst und ungern tust: Rechnungen anmahnen, den Posteingang sortieren, den Montagsbericht. Die Beispiele auf dieser Seite geben die meisten zuerst ab."
             },
             "code": {
                 "question": "Muss ich programmieren können?",
-                "answer": "Nein. Beschreib den Job in deinen eigenen Worten oder installiere einen fertigen Coworker. Er schreibt seine Skills selbst und verbindet die Apps, die er braucht."
+                "answer": "Nein. Beschreib den Job in eigenen Worten oder installier einen fertigen Coworker. Er schreibt seine Skills selbst und verbindet die Apps, die er braucht."
             },
             "readyMade": {
-                "question": "Kann ich mit etwas Fertigem anfangen?",
-                "answer": "Ja. Die Bibliothek hat Coworker, die schon für eine Branche gebaut sind: Agenturen, E-Commerce, SaaS, Vertrieb, Recruiting und mehr. Installier einen, verbinde ihn mit deinen eigenen Apps und ändere, was nicht zu deiner Arbeitsweise passt."
+                "question": "Kann ich mit etwas Fertigem starten?",
+                "answer": "Ja. Die Bibliothek bietet Coworker für ganze Branchen: Agenturen, E-Commerce, SaaS, Vertrieb, Recruiting und mehr. Installier einen, verbinde ihn mit deinen Apps und pass an, was nicht zu deiner Arbeitsweise passt."
             },
             "experts": {
                 "question": "Kann jemand meine Coworker für mich einrichten?",
-                "answer": "Ja. Rerun Experten bauen und installieren Coworker beruflich, du kannst sie durchsehen und einen beauftragen. Wir zwei, die Rerun bauen, antworten auch im Discord, kostenlos.",
+                "answer": "Ja. Rerun-Experten bauen und installieren Coworker beruflich: Such dir einen aus und beauftrage ihn. Wir zwei, die Rerun bauen, antworten auch im Discord, gratis.",
                 "link": "Experten"
             },
             "whiteLabel": {
-                "question": "Ich habe eine Agentur. Kann ich Rerun unter meiner Marke verkaufen?",
-                "answer": "Ja. Mit White Label läuft Rerun unter deinem Namen, mit deinem Logo und deiner Domain, mit einem Workspace für jeden deiner Kunden. Schreib den Gründern, und wir richten es ein."
+                "question": "Ich habe eine Agentur. Kann ich Rerun unter eigener Marke verkaufen?",
+                "answer": "Ja. Mit White Label läuft Rerun unter deinem Namen, mit deinem Logo und deiner Domain, mit einem Workspace pro Kunde. Schreib den Gründern, wir richten es ein."
             },
             "safe": {
                 "question": "Sind meine Daten sicher?",
-                "answer": "Dein Workspace hat seine eigene private Maschine, abgeschottet von allen anderen Kunden, und deine Daten bleiben darin. Wir trainieren keine Modelle mit deinen Inhalten, und unser Konto bei den Modellanbietern lässt nur die durch, die damit ebenfalls nicht trainieren."
+                "answer": "Dein Workspace hat seine eigene private Maschine, abgeschottet von allen anderen Kunden, und deine Daten bleiben darin. Wir trainieren keine Modelle mit deinen Inhalten, und unser Konto bei den Modellanbietern lässt nur Anbieter durch, die das ebenfalls nicht tun."
             },
             "setup": {
                 "question": "Was muss ich eigentlich einrichten?",
                 "answer": "Drei Dinge, einmal. Verbinde die Apps, die dein Business schon nutzt, stell einen Coworker ein und sag ihm seinen Job, dann leg fest, wann er laufen soll. Den Rest übernimmt er."
             },
             "howLong": {
-                "question": "Wie lange dauert es, bis mein erster Coworker arbeitet?",
-                "answer": "Ein paar Minuten. Wähle einen fertigen Coworker oder beschreib den Job in deinen eigenen Worten, verbinde ein, zwei Tools, und er legt los."
+                "question": "Wie lange, bis mein erster Coworker arbeitet?",
+                "answer": "Ein paar Minuten. Wähl einen fertigen Coworker oder beschreib den Job in eigenen Worten, verbinde ein, zwei Tools, und er legt los."
             },
             "where": {
                 "question": "Wo laufen meine Coworker eigentlich?",
-                "answer": "Auf ihrer eigenen Maschine in der Cloud, in Europa oder Nordamerika, eine pro Workspace und von allen anderen isoliert. Sie ist immer an, und ihre Dateien, ihr Gedächtnis und ihre Datenbanken bleiben darin."
+                "answer": "Auf einer eigenen Maschine in der Cloud, in Europa oder Nordamerika, eine pro Workspace und von allen anderen isoliert. Sie läuft immer, und Dateien, Gedächtnis und Datenbanken bleiben darin."
             },
             "selfHost": {
                 "question": "Kann ich Rerun selbst hosten?",
-                "answer": "Ja. Rerun ist Open Source unter der AGPL-3.0 und läuft mit Docker auf deinem eigenen Computer oder Server."
+                "answer": "Ja. Rerun ist Open Source unter AGPL-3.0 und läuft mit Docker auf deinem eigenen Rechner oder Server."
             },
             "laptop": {
                 "question": "Läuft es weiter, wenn mein Laptop zu ist?",
-                "answer": "Ja. Deine Coworker leben auf ihrer eigenen Maschine in der Cloud, die nie schläft. Klapp deinen Laptop zu, geh ins Bett: Die Ausführung um 7 Uhr findet trotzdem statt, und das Ergebnis wartet auf dich, wenn du zurückkommst."
+                "answer": "Ja. Deine Coworker leben auf ihrer eigenen Maschine in der Cloud, die nie schläft. Klapp den Laptop zu, geh ins Bett: Die Ausführung um 7 Uhr passiert trotzdem, und das Ergebnis wartet, wenn du zurückkommst."
             },
             "memory": {
-                "question": "Erinnert sich ein Coworker zwischen den Ausführungen an mein Business?",
-                "answer": "Ja, und darin liegt der größte Teil seines Werts. Er behält seine eigenen Dateien, seine eigenen Notizen und das, was er über dein Angebot, deinen Markt und deine Kunden gelernt hat, also weiß er, dass Acme nach 60 Tagen zahlt, ohne dass du es zweimal sagst. Am Montag fängt ein Chatbot bei null an; dein Coworker öffnet die Akte, die er seit Wochen füllt."
+                "question": "Merkt sich ein Coworker mein Business zwischen Ausführungen?",
+                "answer": "Ja, und darin liegt der größte Teil seines Werts. Er behält eigene Dateien, eigene Notizen und alles, was er über dein Angebot, deinen Markt und deine Kunden gelernt hat. So weiß er, dass Acme nach 60 Tagen zahlt, ohne dass du es zweimal sagst. Montags startet ein Chatbot bei null; dein Coworker öffnet die Akte, die er seit Wochen füllt."
             },
             "unwanted": {
                 "question": "Was, wenn ein Coworker etwas tut, das ich nicht wollte?",
-                "answer": "Er hält an und fragt vorher. Vor allem, was Folgen hat, etwa Geld ausgeben, einem Kunden schreiben oder etwas löschen, pausiert er und wartet auf dein Ja. Und jede Ausführung steht auf dem Board, also passiert nichts, was du hinterher nicht sehen kannst."
+                "answer": "Er hält an und fragt zuerst. Vor allem, was Folgen hat, wie Geld ausgeben, einem Kunden mailen oder etwas löschen, pausiert er und wartet auf dein Ja. Und jede Ausführung steht auf dem Board, nichts passiert unbemerkt."
             },
             "tools": {
-                "question": "Welche Tools können meine Coworker nutzen?",
-                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive und {connectors}+ weitere, dazu jeder MCP-Server, und dein Coworker bindet die Tools, die sein Job braucht, selbst an. Er nutzt sogar Tools ohne Connector: Er öffnet sie auf seinem eigenen Computer, so wie du es tun würdest."
+                "question": "Welche Tools nutzen meine Coworker?",
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive und {connectors}+ weitere, dazu jeder MCP-Server. Dein Coworker bindet selbst an, was sein Job braucht. Sogar Tools ohne Connector nutzt er: Er öffnet sie auf seinem eigenen Computer, wie du."
             },
             "together": {
-                "question": "Können Coworker zusammenarbeiten?",
-                "answer": "Ja. Sie geben sich gegenseitig Arbeit weiter: Einer findet die Leads, der nächste schreibt sie an, ein dritter legt das Ergebnis ab. Du fragst einmal, und die Kette läuft, ohne dass du dazwischen stehst."
+                "question": "Arbeiten Coworker zusammen?",
+                "answer": "Ja. Sie reichen sich Arbeit weiter: Einer findet die Leads, der nächste schreibt sie an, ein dritter legt das Ergebnis ab. Du fragst einmal, die Kette läuft ohne dich."
             },
             "team": {
                 "question": "Kann mein ganzes Team es nutzen?",
-                "answer": "Ja, mit so vielen Teammitgliedern, wie du willst, ohne Aufpreis. Alle teilen sich ein Board, jeder kann einem wartenden Coworker antworten, und sein Gedächtnis und seine Skills bleiben im Workspace, wenn jemand geht."
+                "answer": "Ja, mit so vielen Teammitgliedern, wie du willst, ohne Aufpreis. Alle teilen ein Board, jeder kann einem wartenden Coworker antworten, und Gedächtnis und Skills bleiben im Workspace, wenn jemand geht."
             },
             "watch": {
-                "question": "Kann ich ihnen live bei der Arbeit zusehen?",
-                "answer": "Ja, genau darum geht es. Jeder Coworker steht auf einem Board, das sich in Echtzeit aktualisiert, während er arbeitet, mit dem vollständigen Verlauf jeder Ausführung, wenn du die Details willst."
+                "question": "Kann ich live zusehen?",
+                "answer": "Ja, genau das ist die Idee. Jeder Coworker steht auf einem Board, in Echtzeit aktualisiert, mit dem vollen Verlauf jeder Ausführung, wenn du Details willst."
             },
             "takeOver": {
                 "question": "Kann ich mitten in einer Ausführung übernehmen?",
-                "answer": "Ja. Öffne seinen Bildschirm und nimm die Maus: Mach den Login selbst, korrigiere das Feld, das er falsch ausgefüllt hat, und gib dann zurück. Er macht auf dieser Seite weiter."
+                "answer": "Ja. Öffne seinen Bildschirm und nimm die Maus: Log dich selbst ein, korrigiere das falsche Feld, gib zurück. Er macht auf dieser Seite weiter."
             },
             "wrong": {
                 "question": "Woher weiß ich, wenn etwas schiefgeht?",
-                "answer": "Er sagt es dir. Eine fehlgeschlagene Ausführung, eine Frage, eine wartende Freigabe, eine App, die ihre Verbindung verloren hat: Jedes davon hebt den Coworker auf dem Board hervor und erreicht dich per E-Mail oder als Benachrichtigung, je nachdem, worüber du informiert werden willst."
+                "answer": "Er sagt es dir. Eine fehlgeschlagene Ausführung, eine Frage, eine wartende Freigabe, eine App ohne Verbindung: Jedes hebt den Coworker auf dem Board hervor und erreicht dich per E-Mail oder Benachrichtigung, worüber du willst."
             },
             "stuck": {
-                "question": "Was, wenn ein Coworker hängen bleibt, während ich weg bin?",
-                "answer": "Er wartet, und jeder in deinem Team kann ihm antworten. Er macht Sekunden später genau dort weiter, wo er aufgehört hat. Du kannst ihm auch Regeln hinterlassen, nach denen er selbst antwortet, sodass er nur auf die Entscheidungen wartet, die du selbst treffen willst."
+                "question": "Was, wenn ein Coworker hängt, während ich weg bin?",
+                "answer": "Er wartet, und jeder im Team kann antworten. Sekunden später macht er genau dort weiter. Du kannst ihm auch Regeln hinterlassen, damit er selbst antwortet und nur auf Entscheidungen wartet, die du treffen willst."
             },
             "phone": {
-                "question": "Kann ich Rerun auf meinem Handy nutzen?",
-                "answer": "Ja. Rerun hat eine eigene App im App Store (in der EU bei TestFlight) und bei Google Play: Board, Unterhaltungen und Freigaben, gemacht für den kleinen Bildschirm."
+                "question": "Kann ich Rerun auf dem Handy nutzen?",
+                "answer": "Ja. Rerun hat eine eigene App im App Store (in der EU über TestFlight) und bei Google Play: Board, Unterhaltungen und Freigaben, gebaut für den kleinen Bildschirm."
             },
             "billing": {
-                "question": "Wie funktioniert die Abrechnung? Zahle ich pro Person?",
-                "answer": "Nie pro Person. Für {price} im Monat bekommst du unbegrenzt viele Coworker, ihre private Maschine und so viele Teammitglieder im Workspace, wie du willst, ohne Aufpreis. Das Einzige, was mit dir wächst, ist dein Rerun Guthaben. Dieses Guthaben gilt nicht nur für die Modelle, die wir hosten: Es bezahlt auch die Anfragen, die deine Coworker an die {connectors}+ Tools stellen."
+                "question": "Wie wird abgerechnet? Zahle ich pro Person?",
+                "answer": "Nie pro Person. Für {price} im Monat bekommst du unbegrenzt viele Coworker, ihre private Maschine und beliebig viele Teammitglieder im Workspace, ohne Aufpreis. Nur dein Rerun-Guthaben wächst mit dir. Es zahlt nicht nur die Modelle, die wir hosten, sondern auch die Anfragen deiner Coworker an die {connectors}+ Tools."
             },
             "subscription": {
                 "question": "Brauche ich ein Claude- oder ChatGPT-Abo?",
-                "answer": "Nein. Jeder Plan enthält Guthaben für die Modelle, die wir hosten, sodass deine Coworker vom ersten Tag an arbeiten, ohne dass du etwas verbinden musst. Dein eigenes Claude- oder ChatGPT-Abo kannst du anschließen, wenn du schon eins bezahlst: Diese Ausführungen kosten dich dann bei uns nichts, und wir zählen sie nie."
+                "answer": "Nein. Jeder Plan enthält Guthaben für unsere gehosteten Modelle, deine Coworker arbeiten also ab Tag eins, ohne dass du etwas verbindest. Dein eigenes Claude- oder ChatGPT-Abo kannst du anschließen, wenn du schon eins zahlst: Diese Ausführungen kosten bei uns nichts, wir zählen sie nie."
             },
             "models": {
                 "question": "Welche KI-Modelle kann ich nutzen?",
-                "answer": "Claude, ChatGPT, Grok und mehr, und du wählst pro Coworker: das schnelle, günstige Modell zum Sortieren eines Posteingangs, das stärkste für den Job, der sitzen muss."
+                "answer": "Claude, ChatGPT, Grok und mehr, und du wählst pro Coworker: das schnelle, günstige Modell fürs Postfach, das stärkste für den Job, der sitzen muss."
             },
             "data": {
-                "question": "Was kosten die E-Mails, Telefonnummern und anderen Daten?",
-                "answer": "Sie gehen von deinem Rerun Guthaben ab, und eine E-Mail oder Telefonnummer wird nur berechnet, wenn sie gefunden wird. Vor einer Suche sagt dir dein Coworker, was sie kostet, und wartet auf dein Ja. Du musst keinen Datenanbieter abonnieren."
+                "question": "Was kosten E-Mails, Telefonnummern und andere Daten?",
+                "answer": "Sie kommen aus deinem Rerun-Guthaben, und eine E-Mail oder Nummer wird nur berechnet, wenn sie gefunden wird. Vor jeder Suche sagt dir dein Coworker die Kosten und wartet auf dein Ja. Einen Datenanbieter musst du nicht abonnieren."
             },
             "social": {
-                "question": "Sind LinkedIn und WhatsApp enthalten?",
-                "answer": "Das sind kostenpflichtige Add-ons, die du separat buchst. Die Anreicherung von Leads kann auch über dein eigenes Konto bei Apollo, Clay oder Prospeo laufen."
+                "question": "Sind LinkedIn und WhatsApp dabei?",
+                "answer": "Das sind kostenpflichtige Add-ons, separat gebucht. Lead-Anreicherung läuft auch über dein eigenes Apollo-, Clay- oder Prospeo-Konto."
             }
         }
     },
     "foreman": {
         "role": "Dein Chief of Staff",
-        "title": "Lerne deinen neuen Lieblingskollegen kennen.",
+        "title": "Dein neuer Lieblingskollege.",
         "powers": {
             "voice": {
-                "title": "Steuere deine Coworker per Sprache",
-                "detail": "Halte <kbd>Leertaste</kbd> gedrückt und sag, was du brauchst. Er gibt es an den richtigen Coworker weiter."
+                "title": "Steuere Coworker per Sprache",
+                "detail": "Halte <kbd>Leertaste</kbd> und sag, was du brauchst. Er sagt es dem richtigen Coworker."
             },
             "partner": {
                 "title": "Ein proaktiver Partner für dein Business",
-                "detail": "Er handelt, bevor du fragst, über dein ganzes Business und jeden Coworker hinweg."
+                "detail": "Er handelt, bevor du fragst, über dein ganzes Business und alle Coworker."
             },
             "autopilot": {
-                "title": "Setz dein Business auf Autopilot",
-                "detail": "Wenn du weg bist, steuert er deine Coworker und antwortet ihnen nach deinen Regeln."
+                "title": "Dein Business auf Autopilot",
+                "detail": "Wenn du weg bist, steuert er deine Coworker und antwortet nach deinen Regeln."
             }
         },
         "voice": {
@@ -541,10 +541,10 @@
             "space": "Leertaste",
             "prompts": {
                 "lastNight": "Was lief letzte Nacht?",
-                "failed": "Warum ist das fehlgeschlagen?",
+                "failed": "Warum ist das gescheitert?",
                 "build": "Bau mir einen neuen Coworker"
             },
-            "reply": "Bin dran! 🙌 Ich habe deinen Sales Development Rep nach den neuen Leads dieser Woche gefragt. Sie sind bis Mittag in deinem Posteingang.",
+            "reply": "Bin dran! 🙌 Ich habe deinen Sales Development Rep nach den neuen Leads der Woche gefragt. Bis Mittag in deinem Postfach.",
             "open": "Unterhaltung öffnen"
         },
         "partner": {
@@ -558,7 +558,7 @@
         },
         "autopilot": {
             "name": "Autopilot",
-            "answering": "Antwort an {job}...",
+            "answering": "Antwortet {job}...",
             "leftForYou": "Für dich übrig",
             "answered": "Beantwortet",
             "rules": "Antwortet nach deinen Regeln",
@@ -574,7 +574,7 @@
                 },
                 "leads": {
                     "topic": "Neue Leads",
-                    "question": "Den 12 neuen Leads jetzt schreiben?",
+                    "question": "Den 12 neuen Leads jetzt mailen?",
                     "answer": "Ja, mit der April-Vorlage."
                 },
                 "verify": {

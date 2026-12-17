@@ -2,12 +2,12 @@
     "seo": {
         "title": "价格",
         "headline": "一个套餐，包含一切。",
-        "description": "Rerun 套餐每月 {price} 起：不限数量的同事和席位、专属私有机器、所有应用和不限次数的运行。免费试用 {trialDays} 天。",
+        "description": "Rerun 套餐每月 {price} 起：同事和席位不限、专属私有机器、所有应用、运行不限次。免费试用 {trialDays} 天。",
         "breadcrumbHome": "首页"
     },
     "hero": {
         "eyebrow": "价格",
-        "description": "免费试用 Rerun {trialDays} 天。然后选择您需要多少位同事，并邀请整个团队加入。"
+        "description": "免费试用 Rerun {trialDays} 天。再选需要的同事数量，邀请整个团队。"
     },
     "price": {
         "perMonth": "/月",
@@ -23,30 +23,30 @@
     "tiers": {
         "trial": {
             "name": "免费试用",
-            "description": "让您的第一批同事开始工作，看看他们能做什么。",
-            "control": "绑定银行卡即可开始试用，{trialDays} 天内不收取任何费用。在此之前取消，您无需支付任何费用。",
+            "description": "让第一批同事上岗，看看他们能做什么。",
+            "control": "绑卡开始试用，{trialDays} 天内不扣费。期间取消，分文不付。",
             "cta": "开始 {trialDays} 天免费试用",
             "featuresLabel": "免费试用包含",
             "features": {
-                "agents": "<b>最多 {agents} 位同事</b>，交接您的第一批任务",
+                "agents": "<b>最多 {agents} 位同事</b>，接手您的第一批任务",
                 "seats": "<b>不限席位</b>，与团队一起试用",
                 "credits": "<b>免费 {credits, plural, other {# 积分}}</b>，供您试用",
                 "models": "与 Pro 相同的<b>智能模型</b>",
-                "privacy": "您的数据保存在<b>私有、安全的工作区</b>中",
-                "apps": "<b>{connectors}+ 个应用和 MCP</b>，供您的同事使用",
+                "privacy": "您的数据保存在<b>私有、安全的工作区</b>",
+                "apps": "<b>{connectors}+ 个应用和 MCP</b>，供同事使用",
                 "byom": "连接您<b>自己的 AI 订阅</b>或 API 密钥"
             }
         },
         "pro": {
             "name": "Pro",
-            "description": "适合每天让同事投入工作的团队。",
+            "description": "适合天天让同事上岗的团队。",
             "cta": "立即开始",
             "featuresLabel": "包含免费试用的全部内容，另加",
             "features": {
                 "coworkers": "<b>不限数量的同事</b>，并肩为您工作",
-                "seats": "<b>不限席位</b>，无按用户收费",
-                "team": "与<b>整个团队</b>一起管理您的同事",
-                "credits": "每月<b>赠送 {credits, plural, other {# 积分}}</b>",
+                "seats": "<b>不限席位</b>，不按用户收费",
+                "team": "与<b>整个团队</b>一起管理同事",
+                "credits": "每月<b>送您 {credits, plural, other {# 积分}}</b>",
                 "autopilot": "让您的业务进入<b>自动驾驶</b>模式"
             },
             "creditsNote": "随时充值"
@@ -54,9 +54,9 @@
     },
     "socialApps": {
         "label": "附加项",
-        "caption": "完全访问您的账号，就像您本人一样。",
-        "lede": "您手动做的一切，您的同事都能做。",
-        "details": "{app} 让您的同事能做什么",
+        "caption": "完整访问您的账号，如同您本人。",
+        "lede": "您亲手做的事，同事都能做。",
+        "details": "{app} 能让同事做什么",
         "add": "添加 {app}",
         "price": "<b>+{price}</b>/月",
         "can": {
@@ -79,7 +79,7 @@
         "features": {
             "everything": "Rerun 的全部功能",
             "infrastructure": "定制基础设施",
-            "infrastructureDetail": "专属部署或自托管：您的同事在您的组织需要的地方运行。",
+            "infrastructureDetail": "专属部署或自托管：同事在您的组织需要的地方运行。",
             "support": "专属支持",
             "sso": "SSO",
             "sla": "SLA"
@@ -88,74 +88,74 @@
         "ctaNote": "定制价格，为您的组织量身打造"
     },
     "plan": {
-        "tagline": "让同事投入工作所需的一切",
+        "tagline": "让同事上岗所需的一切",
         "from": "起价",
-        "flexible": "随时按需添加同事或积分。",
+        "flexible": "随时按需增加同事或积分。",
         "cta": "开始免费试用",
-        "trialNote": "{trialDays} 天免费试用 · 需绑定银行卡，今天 {free}",
+        "trialNote": "{trialDays} 天免费试用 · 需绑卡，今天 {free}",
         "included": "已包含",
         "alsoIncluded": "同样包含",
         "features": {
             "coworkers": {
                 "label": "不限数量的同事",
-                "caption": "需要多少同事都可以，并行运行，各有各的工作和工具。"
+                "caption": "需要多少都行，并行运行，各有各的工作和工具。"
             },
             "machine": {
                 "label": "专属机器",
-                "caption": "一台云端私有电脑，您工作区的每位同事都在这里工作，共享文件和数据。仅属于您。"
+                "caption": "云端的一台私有电脑，工作区里的每位同事都在这里工作，共享文件和数据。只属于您。"
             },
             "seats": {
                 "label": "不限席位",
-                "caption": "整个团队使用同一个工作区，无按席位收费。"
+                "caption": "整个团队共用一个工作区，不按席位收费。"
             },
             "byoAi": {
                 "label": "自带 AI",
-                "caption": "可选：使用您自己的密钥、订阅或本地模型。"
+                "caption": "可选：用您自己的密钥、订阅或本地模型。"
             },
             "apps": {
                 "label": "{connectors}+ 个应用",
-                "caption": "您的所有工具都可直接连接，还支持任何 MCP 或 API。"
+                "caption": "您的所有工具随时连接，另支持任何 MCP 或 API。"
             },
             "delegate": {
                 "label": "委派任何任务",
-                "caption": "把琐事交出去，您的同事全天候处理。"
+                "caption": "琐事交出去，同事全天候处理。"
             },
             "invite": {
                 "label": "邀请您的队友",
-                "caption": "共享您的工作区，一起打造您的同事。"
+                "caption": "共享工作区，一起打造同事。"
             }
         }
     },
     "addons": {
         "label": "附加项",
         "title": "按需逐步扩展。",
-        "lede": "不是另一个套餐等级，需要时再加。",
+        "lede": "不是又一个套餐档，需要时再加。",
         "items": {
             "machine_medium": {
                 "title": "中型机器",
-                "unit": "{vcpus} vCPU，{memory} GB 内存，{disk} GB 磁盘",
-                "caption": "适合同事会占满磁盘或打开大量浏览器的工作区。替代套餐包含的小型机器。"
+                "unit": "{vcpus} vCPU，{memory} GB 内存，{disk} GB 盘",
+                "caption": "适合同事会占满磁盘或同时开很多浏览器的工作区。替代套餐含的小型机器。"
             },
             "machine_large": {
                 "title": "大型机器",
-                "unit": "{vcpus} vCPU，{memory} GB 内存，{disk} GB 磁盘",
+                "unit": "{vcpus} vCPU，{memory} GB 内存，{disk} GB 盘",
                 "caption": "适合多位同事同时工作，以及视频和数据处理。"
             },
             "storage_pack": {
                 "title": "额外存储",
                 "unit": "每个存储包 +{gb} GB，最多 {max} 个",
-                "caption": "任意规格的机器均可增加磁盘，随套餐计费。"
+                "caption": "任意规格机器都能加磁盘，随套餐计费。"
             },
             "credit_pack": {
                 "title": "Rerun 积分",
                 "unit": "+{credits, plural, other {# 积分}}，永不过期",
-                "caption": "在套餐之外为我们托管的模型增加积分，一次性付费。"
+                "caption": "在套餐之外，为我们托管的模型加积分。一次性付费。"
             }
         }
     },
     "comparison": {
         "badge": "对比",
-        "title": "为什么大家转用 Rerun。",
+        "title": "大家为何转用 Rerun。",
         "compareWith": "将 Rerun 与以下产品对比",
         "fullComparison": "阅读 Rerun 与 {competitor} 的完整对比",
         "allComparisons": "所有对比",
@@ -164,104 +164,104 @@
     },
     "faq": {
         "label": "价格常见问题",
-        "title": "关于账单的问题。",
+        "title": "账单上的疑问。",
         "items": {
             "basePlan": {
                 "question": "基础套餐包含什么？",
-                "answer": "不限数量的同事、一台专属的云端私有机器、不限席位、每月 {credits, plural, other {# 积分}}，以及所有应用、所有模板和不限次数的运行。没有任何功能被锁在更高等级的套餐中。"
+                "answer": "不限数量的同事、一台专属云端机器、不限席位，每月 {credits, plural, other {# 积分}}，另含所有应用、所有模板和不限次数的运行。没有功能被锁在更高档位。"
             },
             "trial": {
                 "question": "有免费试用吗？",
-                "answer": "有，{trialDays} 天，包含 {agents} 位同事和 {trialCredits, plural, other {# 积分}}。需要绑定银行卡，今天收取 {free}，套餐从第 {trialDays} 天开始。您可以先组建第一支团队，看它工作，再做决定。在试用结束前取消，不会产生任何费用。"
+                "answer": "有，{trialDays} 天，含 {agents} 位同事和 {trialCredits, plural, other {# 积分}}。需绑定银行卡，今天只收 {free}，第 {trialDays} 天起按套餐计费。先组建第一支团队，看它干活，再决定。试用结束前取消，一分不收。"
             },
             "perTask": {
-                "question": "按任务或按运行次数收费吗？",
-                "answer": "不。无论您创建多少同事，他们都可以每天每小时运行，价格固定不变。执行次数从不计算。"
+                "question": "按任务或运行次数收费吗？",
+                "answer": "不。无论您创建多少同事，都可以全天候运行，价格固定。从不按执行次数计费。"
             },
             "ownAi": {
                 "question": "我可以使用自己的 AI 订阅或 API 密钥吗？",
-                "answer": "可以。接入您的 Claude 或 ChatGPT 订阅、您自己的 API 密钥或本地模型，我们这边不会收取任何模型费用。如果您不想这样做，可以使用套餐包含的积分。"
+                "answer": "可以。接入您的 Claude 或 ChatGPT 订阅、自己的 API 密钥或本地模型，我们不收模型费用。不想折腾，就用套餐内的积分。"
             },
             "whereRun": {
-                "question": "我的同事实际在哪里运行？",
-                "answer": "在您专属的云端私有电脑上，每个工作区一台，您的同事在这里工作，您的数据也保存在这里。在其中，您可以按团队、客户或项目将他们分组到 Boxes 中，数量不限。"
+                "question": "我的同事在哪里运行？",
+                "answer": "在您专属的云端私有电脑上，每个工作区一台。同事在这里工作，数据也留在这里。您可以按团队、客户或项目，把他们分进任意数量的 Boxes。"
             },
             "addons": {
                 "question": "附加项如何运作？",
-                "answer": "它们不是另一个套餐。更大的机器和额外存储每月随套餐计费。Rerun 积分一次性付费且永不过期：需要时随时购买。"
+                "answer": "附加项不是另一个套餐。更大的机器和额外存储随套餐按月计费。Rerun 积分一次付清，永不过期，随时可买。"
             },
             "removeAddon": {
                 "question": "移除附加项后会怎样？",
-                "answer": "您已付费的内容会保留到计费周期结束，较低的金额从下一张账单开始生效。不会在月中中断任何服务。"
+                "answer": "已付费的部分用到计费周期结束，下一张账单起按较低金额计费。不会月中断服务。"
             },
             "cancel": {
                 "question": "可以随时取消吗？",
-                "answer": "可以，在账单设置中一键取消，无需提前通知，也无需发邮件给任何人。其余事项请参阅我们的退款政策。"
+                "answer": "可以，在账单设置中一键取消，无需提前通知，也不用发邮件。其余请见我们的退款政策。"
             },
             "taxes": {
                 "question": "价格含税吗？",
-                "answer": "所示价格不含税。如果您所在国家适用增值税或销售税，将在结账时计算并加收。"
+                "answer": "所示价格不含税。如适用增值税或销售税，结账时计算并加收。"
             },
             "enterprise": {
-                "question": "你们提供企业版价格吗？",
-                "answer": "提供。专属或自托管的基础设施、SSO、SLA 和专属支持，根据您的组织定价。请通过 help@rerun.build 联系我们。"
+                "question": "有企业版定价吗？",
+                "answer": "有。专属或自托管基础设施、SSO、SLA 和专属支持，按您的组织报价。请联系 help@rerun.build。"
             }
         }
     },
     "lifetime": {
         "seo": {
             "title": "Rerun 终身套餐",
-            "description": "一次性支付 {price}，终身使用 Rerun：在您专属的私有机器上，不限数量的同事和队友，使用您自己的 AI。"
+            "description": "一次付费 {price}，终身使用 Rerun：您专属的私有机器上，同事和队友不限量，搭配您自己的 AI。"
         },
         "eyebrow": "终身套餐",
-        "headline": "一次付费，终身使用 Rerun",
-        "description": "在您专属的私有机器上，不限数量的同事和队友。一次付费，无需订阅。",
+        "headline": "一次付费，Rerun 用一辈子",
+        "description": "同事和队友不限量，运行在您专属的私有机器上。一次付费，无需订阅。",
         "price": {
             "once": "一次性",
-            "instead": "而不是 <s>每月 {monthly}</s>"
+            "instead": "替代 <s>每月 {monthly}</s>"
         },
-        "cta": "获取终身访问权限",
+        "cta": "获取终身权益",
         "tiers": {
             "label": "价格",
-            "title": "{months, plural, other {# 个月}}即可回本",
-            "lede": "月度套餐每月 {monthly}。终身套餐一次性 {price}。",
+            "title": "{months, plural, other {# 个月}}回本",
+            "lede": "月付套餐每月 {monthly}，终身套餐一次 {price}。",
             "pro": {
-                "description": "只要您使用 Rerun，就每月付费。",
+                "description": "用 Rerun 的每个月，都要付费。",
                 "control": "即每年 {yearly}，3 年共 {threeYears}。",
                 "featuresLabel": "Pro 包含"
             },
             "lifetime": {
                 "name": "终身",
-                "description": "一次付费，永久使用 Rerun。",
-                "control": "{months, plural, other {# 个月}}即可回本，无需续订。",
+                "description": "一次付清，永久拥有 Rerun。",
+                "control": "{months, plural, other {# 个月}}回本，无需续费。",
                 "featuresLabel": "终身套餐包含",
                 "features": {
                     "coworkers": "<b>不限数量的同事</b>，并肩为您工作",
-                    "seats": "<b>不限席位</b>，无按用户收费",
-                    "machine": "专属<b>私有机器</b>，全天候运行",
-                    "ownAi": "使用您自己的 AI：<b>API 密钥</b>或<b>您的 ChatGPT 订阅</b>",
+                    "seats": "<b>不限席位</b>，不按人头收费",
+                    "machine": "专属<b>私有机器</b>，全天候在线",
+                    "ownAi": "用您自己的 AI：<b>API 密钥</b>或<b>ChatGPT 订阅</b>",
                     "noCredits": "<b>不含</b> Rerun 积分"
                 }
             }
         },
         "plan": {
             "label": "已包含",
-            "title": "您的 AI、您的团队、您的节奏"
+            "title": "您的 AI，您的团队，您说了算"
         },
         "steps": {
             "label": "使用方式",
-            "title": "三个步骤，两分钟",
+            "title": "三步，两分钟",
             "pay": {
                 "title": "一次付费",
-                "body": "一分钟内在 Stripe 上完成结账。"
+                "body": "在 Stripe 上结账，不到一分钟。"
             },
             "code": {
                 "title": "获取兑换码",
-                "body": "付款后立即显示，并发送到您的邮箱。"
+                "body": "付款后立即显示，同时发到您的邮箱。"
             },
             "redeem": {
                 "title": "兑换",
-                "body": "登录，粘贴兑换码，您的工作区即切换为终身套餐。"
+                "body": "登录，粘贴兑换码，工作区立即升级为终身套餐。"
             }
         },
         "faq": {
@@ -269,43 +269,43 @@
             "title": "问题",
             "subscribed": {
                 "question": "我已经在付月度套餐，可以切换吗？",
-                "answer": "可以。请在兑换前写信至 help@rerun.build，我们会将您的工作区转为终身套餐。"
+                "answer": "可以。兑换前请写信至 help@rerun.build，我们会把您的工作区转为终身套餐。"
             },
             "workspaces": {
                 "question": "一个兑换码可以解锁多个工作区吗？",
-                "answer": "一个兑换码只能切换一个工作区。每个工作区需要购买一个兑换码。"
+                "answer": "一个兑换码对应一个工作区。每个工作区各买一个。"
             },
             "ownAi": {
-                "question": "我的同事使用哪种 AI 运行？",
-                "answer": "您自己的：您所选提供商的 API 密钥，或您的 ChatGPT 订阅。Rerun 积分不包含在此套餐中。"
+                "question": "我的同事用哪种 AI？",
+                "answer": "用您自己的：您所选提供商的 API 密钥，或 ChatGPT 订阅。Rerun 积分不在套餐内。"
             },
             "notIncluded": {
                 "question": "哪些内容不包含在内？",
-                "answer": "Rerun 积分，即我们按用量计费的 AI。您的同事改为使用您自己的 API 密钥或 ChatGPT 订阅运行。"
+                "answer": "Rerun 积分，即我们按用量计费的 AI。同事改用您自己的 API 密钥或 ChatGPT 订阅运行。"
             },
             "updates": {
                 "question": "我能获得新功能吗？",
-                "answer": "能。终身工作区运行的 Rerun 与其他所有工作区相同，包括更新。"
+                "answer": "能。终身工作区与其他工作区运行同一个 Rerun，更新照常。"
             }
         }
     },
     "offer": {
         "seo": {
-            "title": "Rerun {partner} 优惠：{months} 个月仅需 {price}",
-            "description": "{partner} 会员可用 {price} 获得 Rerun 的前 {months} 个月：AI 同事在您专属的私有机器上工作。之后每月 {monthly}。"
+            "title": "Rerun {partner} 优惠：{months} 个月 {price}",
+            "description": "{partner} 会员只需 {price}，即可用 Rerun 头 {months} 个月：AI 同事在您专属的私有机器上工作。之后每月 {monthly}。"
         },
         "pair": "{partner} 与 Rerun",
         "headline": {
-            "lead": "聘请 <keep>AI <chip>同事</chip></keep>",
-            "tail": "{months} 个月仅需 {price}。"
+            "lead": "雇用 <keep>AI <chip>同事</chip></keep>",
+            "tail": "{months} 个月，{price}。"
         },
-        "description": "他们全天候运转您的业务，就在您专属的私有机器上。",
+        "description": "他们全天候替您打理业务，就在您专属的私有机器上。",
         "price": {
             "terms": "{months} 个月",
             "instead": "原价 <s>{regular}</s>"
         },
         "cta": "获取优惠",
-        "then": "之后每月 {monthly}。可随时取消。",
+        "then": "之后每月 {monthly}，可随时取消。",
         "steps": {
             "title": "三步，两分钟",
             "pay": {
@@ -314,7 +314,7 @@
             },
             "account": {
                 "title": "创建账户",
-                "body": "付款后立即注册：套餐会直接加到您的工作区。"
+                "body": "付款后马上注册，套餐直达您的工作区。"
             },
             "work": {
                 "title": "让同事开始工作",
@@ -324,19 +324,19 @@
         "faq": {
             "after": {
                 "question": "{months} 个月之后会怎样？",
-                "answer": "您的套餐将按每月 {monthly} 续订，从您付款所用的银行卡扣款。在此之前于“账单”中取消，就不会再被扣款。"
+                "answer": "套餐按每月 {monthly} 续订，从您付款的银行卡扣款。在此之前到“账单”取消，就不会再扣款。"
             },
             "cancel": {
                 "question": "可以取消吗？",
-                "answer": "可以，随时在应用的“账单”中取消。您的套餐会保持有效，直到已付费周期结束。"
+                "answer": "可以，随时在应用的“账单”中取消。套餐会用到已付费周期结束。"
             },
             "included": {
                 "question": "包含什么？",
-                "answer": "完整的月度套餐：在您专属的私有机器上，不限数量的同事和队友，每月附带套餐的 Rerun 积分。"
+                "answer": "完整的月付套餐：您专属的私有机器上，同事和队友不限量，每月另附套餐内的 Rerun 积分。"
             },
             "subscribed": {
-                "question": "我已经在为 Rerun 付费，可以使用这个优惠吗？",
-                "answer": "此优惠会开启一个新订阅。请写信至 help@rerun.build，我们来处理。"
+                "question": "我已在付费使用 Rerun，能用这个优惠吗？",
+                "answer": "此优惠会开通一个新订阅。请写信至 help@rerun.build，我们来处理。"
             }
         }
     }

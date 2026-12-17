@@ -2,14 +2,14 @@
     "seo": {
         "metaTitle": "Blog Rerun: hướng dẫn AI agent, so sánh và tin sản phẩm",
         "pagedTitle": "Blog Rerun: hướng dẫn AI agent, so sánh và tin sản phẩm (trang {page})",
-        "metaDescription": "Hướng dẫn thực tế về AI agent, so sánh trung thực các công cụ người dùng hay cân nhắc, và những gì chúng tôi ra mắt, từ đội ngũ xây dựng Rerun.",
+        "metaDescription": "Hướng dẫn thực tế về AI agent, so sánh trung thực các công cụ hay được đặt lên bàn cân, và những gì chúng tôi ra mắt, từ đội ngũ xây dựng Rerun.",
         "blogName": "Blog Rerun",
         "home": "Trang chủ"
     },
     "index": {
         "eyebrow": "Hướng dẫn, kỹ thuật và tin sản phẩm",
         "title": "Blog và cập nhật",
-        "lede": "Cách xây dựng, vận hành và theo dõi coworker: hướng dẫn thực tế, bài phân tích kỹ thuật chuyên sâu và tin sản phẩm từ đội ngũ đứng sau Rerun.",
+        "lede": "Cách xây dựng, vận hành và theo dõi coworker: hướng dẫn thực tế, bài kỹ thuật chuyên sâu và tin sản phẩm từ đội ngũ Rerun.",
         "empty": "Chưa có bài viết nào.",
         "latestLabel": "Mới nhất",
         "latestTitle": "Tin mới nhất từ đội ngũ.",
@@ -38,8 +38,8 @@
         "faq": "Câu hỏi thường gặp",
         "writtenBy": "Tác giả",
         "backToBlog": "Quay lại blog",
-        "ctaTitle": "Giao việc cho một coworker",
-        "ctaBody": "Tạo một coworker trong vài phút và xem nó làm việc trực tiếp.",
+        "ctaTitle": "Giao việc cho coworker",
+        "ctaBody": "Tạo một coworker trong vài phút, xem nó làm việc ngay.",
         "ctaButton": "Bắt đầu miễn phí",
         "compare": "So sánh Rerun",
         "compareWith": "Rerun so với {competitor}",

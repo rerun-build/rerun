@@ -32,13 +32,13 @@
         "next": "Successiva"
     },
     "article": {
-        "breadcrumb": "Percorso di navigazione",
+        "breadcrumb": "Percorso",
         "blog": "Blog",
         "readingTime": "{minutes} min di lettura",
         "faq": "Domande frequenti",
         "writtenBy": "Scritto da",
         "backToBlog": "Torna al blog",
-        "ctaTitle": "Affida il lavoro a un coworker",
+        "ctaTitle": "Ci pensa un coworker",
         "ctaBody": "Creane uno in pochi minuti e guardalo lavorare dal vivo.",
         "ctaButton": "Inizia gratis",
         "compare": "Confronta Rerun",

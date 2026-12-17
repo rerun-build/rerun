@@ -2,7 +2,7 @@
     "seo": {
         "title": "Preise",
         "headline": "Ein Tarif. Alles inklusive.",
-        "description": "Ein Rerun-Tarif ab {price} im Monat: unbegrenzt Agenten, Plätze und Ausführungen, deine eigene private Maschine und alle Apps. {trialDays} Tage kostenlos testen.",
+        "description": "Ein Rerun-Tarif ab {price} im Monat: unbegrenzt Agenten, Plätze und Ausführungen, deine eigene private Maschine, alle Apps. {trialDays} Tage kostenlos testen.",
         "breadcrumbHome": "Startseite"
     },
     "hero": {
@@ -24,7 +24,7 @@
         "trial": {
             "name": "Kostenloser Test",
             "description": "Bring deine ersten Coworker an die Arbeit und sieh, was sie können.",
-            "control": "Eine Karte startet den Test, und {trialDays} Tage lang wird nichts abgebucht. Kündigst du vorher, zahlst du nichts.",
+            "control": "Eine Karte startet den Test, {trialDays} Tage lang wird nichts abgebucht. Kündige vorher, und du zahlst nichts.",
             "cta": "{trialDays} Tage kostenlos testen",
             "featuresLabel": "Der kostenlose Test enthält",
             "features": {
@@ -33,7 +33,7 @@
                 "credits": "<b>{credits, plural, one {# Credit} other {# Credits}} gratis</b> zum Ausprobieren",
                 "models": "Dieselben <b>smarten Modelle</b> wie Pro",
                 "privacy": "Deine Daten bleiben in einem <b>privaten, gesicherten Workspace</b>",
-                "apps": "<b>{connectors}+ Apps & MCPs</b>, in denen deine Coworker arbeiten",
+                "apps": "<b>{connectors}+ Apps & MCPs</b> für deine Coworker",
                 "byom": "Verbinde dein <b>eigenes KI-Abo</b> oder deinen API-Schlüssel"
             }
         },
@@ -56,7 +56,7 @@
         "label": "Add-ons",
         "caption": "Voller Zugriff auf dein Konto, genau wie du.",
         "lede": "Alles, was du von Hand machst, können deine Coworker machen.",
-        "details": "Was {app} deinen Coworkern ermöglicht",
+        "details": "Was {app} deinen Coworkern erlaubt",
         "add": "{app} hinzufügen",
         "price": "<b>+{price}</b>/Monat",
         "can": {
@@ -64,7 +64,7 @@
                 "search": "Personen suchen, Profile lesen",
                 "invite": "Einladungen senden und annehmen",
                 "message": "Nachrichten senden, jede Unterhaltung lesen",
-                "post": "Posten, kommentieren und reagieren"
+                "post": "Posten, kommentieren, reagieren"
             },
             "whatsapp_slot": {
                 "send": "Nachrichten, Dateien, Sprachnachrichten senden",
@@ -79,7 +79,7 @@
         "features": {
             "everything": "Alles aus Rerun",
             "infrastructure": "Eigene Infrastruktur",
-            "infrastructureDetail": "Dediziert oder selbst gehostet: Deine Coworker laufen dort, wo deine Organisation sie braucht.",
+            "infrastructureDetail": "Dediziert oder selbst gehostet: Deine Coworker laufen, wo deine Organisation sie braucht.",
             "support": "Dedizierter Support",
             "sso": "SSO",
             "sla": "SLA"
@@ -90,9 +90,9 @@
     "plan": {
         "tagline": "Alles, was du brauchst, um Coworker arbeiten zu lassen",
         "from": "Ab",
-        "flexible": "Füge Coworker oder Guthaben hinzu, wann immer du sie brauchst.",
+        "flexible": "Füge Coworker oder Guthaben hinzu, wann du willst.",
         "cta": "Kostenlos testen",
-        "trialNote": "{trialDays} Tage kostenlos testen · Karte nötig, heute {free}",
+        "trialNote": "{trialDays} Tage kostenlos · Karte nötig, heute {free}",
         "included": "Inklusive",
         "alsoIncluded": "Ebenfalls inklusive",
         "features": {
@@ -102,7 +102,7 @@
             },
             "machine": {
                 "label": "Deine eigene Maschine",
-                "caption": "Ein privater Computer in der Cloud, auf dem jeder Coworker deines Workspace lebt und seine Dateien und Daten teilt. Nur deiner."
+                "caption": "Ein privater Computer in der Cloud, auf dem jeder Coworker deines Workspace lebt und Dateien und Daten teilt. Nur deiner."
             },
             "seats": {
                 "label": "Unbegrenzt viele Plätze",
@@ -110,11 +110,11 @@
             },
             "byoAi": {
                 "label": "Deine eigene KI",
-                "caption": "Optional: dein eigener Schlüssel, dein Abo oder ein lokales Modell."
+                "caption": "Optional: dein Schlüssel, dein Abo oder ein lokales Modell."
             },
             "apps": {
                 "label": "{connectors}+ Apps",
-                "caption": "Alle deine Tools bereit zum Verbinden, dazu jedes MCP oder jede API."
+                "caption": "Alle deine Tools bereit zum Verbinden, dazu jedes MCP und jede API."
             },
             "delegate": {
                 "label": "Jede Aufgabe abgeben",
@@ -122,7 +122,7 @@
             },
             "invite": {
                 "label": "Lade dein Team ein",
-                "caption": "Teile deinen Workspace und baut eure Coworker gemeinsam auf."
+                "caption": "Teile deinen Workspace und baut eure Coworker gemeinsam."
             }
         }
     },
@@ -142,76 +142,76 @@
                 "caption": "Für viele Coworker gleichzeitig, Video und Datenarbeit."
             },
             "storage_pack": {
-                "title": "Zusätzlicher Speicherplatz",
+                "title": "Mehr Speicherplatz",
                 "unit": "+{gb} GB pro Paket, bis zu {max} Pakete",
-                "caption": "Mehr Speicherplatz für jede Maschinengröße, mit dem Tarif abgerechnet."
+                "caption": "Mehr Platz für jede Maschinengröße, mit dem Tarif abgerechnet."
             },
             "credit_pack": {
                 "title": "Rerun-Guthaben",
                 "unit": "+{credits, plural, one {# Credit} other {# Credits}}, verfallen nie",
-                "caption": "Mehr Guthaben für die Modelle, die wir hosten, zusätzlich zum Tarif. Einmal bezahlt."
+                "caption": "Mehr Guthaben für die Modelle, die wir hosten, obendrauf. Einmal bezahlt."
             }
         }
     },
     "comparison": {
         "badge": "Vergleich",
-        "title": "Warum Leute zu Rerun wechseln.",
+        "title": "Darum wechseln Leute zu Rerun.",
         "compareWith": "Vergleiche Rerun mit",
-        "fullComparison": "Den ganzen Vergleich Rerun vs. {competitor} lesen",
+        "fullComparison": "Ganzer Vergleich: Rerun vs. {competitor}",
         "allComparisons": "Alle Vergleiche",
         "alsoCompared": "Ebenfalls verglichen",
         "versus": "Rerun vs. {competitor}"
     },
     "faq": {
-        "label": "FAQ zu den Preisen",
+        "label": "Preis-FAQ",
         "title": "Fragen zur Rechnung.",
         "items": {
             "basePlan": {
-                "question": "Was bekomme ich im Basistarif?",
-                "answer": "Unbegrenzt viele Coworker, deine eigene private Maschine in der Cloud, unbegrenzt viele Plätze und {credits, plural, one {# Credit} other {# Credits}} jeden Monat, dazu alle Apps, alle Vorlagen und unbegrenzt viele Ausführungen. Keine Funktion ist hinter einem höheren Tarif versteckt."
+                "question": "Was steckt im Basistarif?",
+                "answer": "Unbegrenzt Coworker, deine eigene private Maschine in der Cloud, unbegrenzt Plätze und jeden Monat {credits, plural, one {# Credit} other {# Credits}}, dazu alle Apps, alle Vorlagen und unbegrenzt Ausführungen. Nichts ist hinter einem höheren Tarif versteckt."
             },
             "trial": {
                 "question": "Gibt es einen kostenlosen Test?",
-                "answer": "Ja, {trialDays} Tage mit {agents} Coworkern und {trialCredits, plural, one {# Credit} other {# Credits}}. Eine Karte ist nötig, heute werden {free} abgebucht, und der Tarif beginnt an Tag {trialDays}. Du baust dein erstes Team auf, siehst ihm bei der Arbeit zu und entscheidest danach. Kündigst du vor Ende des Tests, wird nichts abgebucht."
+                "answer": "Ja: {trialDays} Tage mit {agents} Coworkern und {trialCredits, plural, one {# Credit} other {# Credits}}. Du hinterlegst eine Karte, heute zahlst du {free}, der Tarif startet an Tag {trialDays}. Du baust dein erstes Team, siehst ihm zu und entscheidest danach. Kündigst du vor Testende, zahlst du nichts."
             },
             "perTask": {
                 "question": "Rechnet ihr pro Aufgabe oder pro Ausführung ab?",
-                "answer": "Nein. Deine Coworker können jede Stunde jedes Tages zum selben Pauschalpreis arbeiten, egal wie viele du baust. Ausführungen werden nie gezählt."
+                "answer": "Nein. Deine Coworker arbeiten jede Stunde jedes Tages zum selben Pauschalpreis, egal wie viele du baust. Ausführungen zählen wir nie."
             },
             "ownAi": {
                 "question": "Kann ich mein eigenes KI-Abo oder meine API-Schlüssel nutzen?",
-                "answer": "Ja. Verbinde dein Claude- oder ChatGPT-Abo, deine eigenen API-Schlüssel oder ein lokales Modell, und die Modelle kosten dich bei uns nichts. Das enthaltene Guthaben ist für den Fall da, dass du das lieber nicht willst."
+                "answer": "Ja. Verbinde dein Claude- oder ChatGPT-Abo, eigene API-Schlüssel oder ein lokales Modell, und die Modelle kosten dich bei uns nichts. Das enthaltene Guthaben ist für alle, die lieber darauf verzichten."
             },
             "whereRun": {
                 "question": "Wo laufen meine Coworker eigentlich?",
-                "answer": "Auf deinem eigenen privaten Computer in der Cloud, einer pro Workspace, wo deine Coworker leben und deine Daten bleiben. Darin ordnest du sie in Boxes, nach Team, nach Kunde oder nach Projekt, so viele du willst."
+                "answer": "Auf deinem eigenen privaten Computer in der Cloud, einer pro Workspace. Dort leben deine Coworker und bleiben deine Daten. Darin ordnest du sie in Boxes, nach Team, Kunde oder Projekt, so viele du willst."
             },
             "addons": {
                 "question": "Wie funktionieren Add-ons?",
-                "answer": "Sie sind kein weiterer Tarif. Eine größere Maschine und zusätzlicher Speicherplatz werden jeden Monat mit dem Tarif abgerechnet. Rerun-Guthaben wird einmal bezahlt und verfällt nie: Kauf mehr, wann immer du es brauchst."
+                "answer": "Sie sind kein weiterer Tarif. Eine größere Maschine und mehr Speicher laufen monatlich mit dem Tarif. Rerun-Guthaben zahlst du einmal, es verfällt nie: Kauf nach, wann du willst."
             },
             "removeAddon": {
                 "question": "Was passiert, wenn ich ein Add-on entferne?",
-                "answer": "Du behältst, was du bezahlt hast, bis zum Ende des Abrechnungszeitraums, und der kleinere Betrag gilt ab der nächsten Rechnung. Nichts wird mitten im Monat abgeschaltet."
+                "answer": "Du behältst es bis zum Ende des Abrechnungszeitraums, ab der nächsten Rechnung gilt der kleinere Betrag. Mitten im Monat wird nichts abgeschaltet."
             },
             "cancel": {
                 "question": "Kann ich jederzeit kündigen?",
-                "answer": "Ja, mit einem Klick in deinen Abrechnungseinstellungen, ohne Kündigungsfrist und ohne jemandem schreiben zu müssen. Unsere Erstattungsrichtlinie regelt den Rest."
+                "answer": "Ja, mit einem Klick in den Abrechnungseinstellungen, ohne Frist und ohne Mail an irgendwen. Den Rest regelt unsere Erstattungsrichtlinie."
             },
             "taxes": {
                 "question": "Sind Steuern im Preis enthalten?",
-                "answer": "Die Preise verstehen sich ohne Steuern. Mehrwertsteuer oder Umsatzsteuer wird, wenn sie für dein Land gilt, an der Kasse berechnet und hinzugefügt."
+                "answer": "Die Preise gelten ohne Steuern. Mehrwert- oder Umsatzsteuer kommt, falls sie in deinem Land anfällt, an der Kasse dazu."
             },
             "enterprise": {
-                "question": "Bietet ihr Enterprise-Preise an?",
-                "answer": "Ja. Dedizierte oder selbst gehostete Infrastruktur, SSO, ein SLA und dedizierter Support, mit Preisen für deine Organisation. Schreib uns an help@rerun.build."
+                "question": "Gibt es Enterprise-Preise?",
+                "answer": "Ja. Dedizierte oder selbst gehostete Infrastruktur, SSO, SLA und eigener Support, zum Preis für deine Organisation. Schreib uns an help@rerun.build."
             }
         }
     },
     "lifetime": {
         "seo": {
             "title": "Rerun Lifetime-Deal",
-            "description": "Zahle einmal {price} und behalte Rerun für immer: unbegrenzt Coworker und Teammitglieder auf deiner eigenen privaten Maschine, mit deiner eigenen KI."
+            "description": "Einmal {price} zahlen, Rerun für immer behalten: unbegrenzt Coworker und Teammitglieder auf deiner eigenen privaten Maschine, mit deiner KI."
         },
         "eyebrow": "Lifetime-Deal",
         "headline": "Rerun für immer, einmal bezahlt",
@@ -223,24 +223,24 @@
         "cta": "Lifetime-Zugang sichern",
         "tiers": {
             "label": "Preise",
-            "title": "Bezahlt sich in {months, plural, one {# Monat} other {# Monaten}}",
-            "lede": "Der Monatsplan kostet {monthly} im Monat. Der Lifetime-Deal kostet {price}, einmalig.",
+            "title": "Nach {months, plural, one {# Monat} other {# Monaten}} bezahlt",
+            "lede": "Der Monatsplan kostet {monthly} im Monat. Der Lifetime-Deal {price}, einmal.",
             "pro": {
-                "description": "Zahle jeden Monat, solange du Rerun nutzt.",
-                "control": "Das sind {yearly} im Jahr und {threeYears} in 3 Jahren.",
+                "description": "Zahl jeden Monat, solange du Rerun nutzt.",
+                "control": "Das sind {yearly} im Jahr, {threeYears} in 3 Jahren.",
                 "featuresLabel": "Pro enthält"
             },
             "lifetime": {
                 "name": "Lifetime",
-                "description": "Einmal zahlen und Rerun für immer behalten.",
-                "control": "Bezahlt sich in {months, plural, one {# Monat} other {# Monaten}}. Nichts zu verlängern.",
+                "description": "Einmal zahlen, Rerun für immer behalten.",
+                "control": "Nach {months, plural, one {# Monat} other {# Monaten}} bezahlt. Nichts zu verlängern.",
                 "featuresLabel": "Lifetime enthält",
                 "features": {
                     "coworkers": "<b>Unbegrenzt Coworker</b>, die Seite an Seite für dich arbeiten",
-                    "seats": "<b>Unbegrenzt Plätze</b>, keine Gebühren pro Nutzer",
+                    "seats": "<b>Unbegrenzt Plätze</b>, keine Gebühr pro Nutzer",
                     "machine": "Deine eigene <b>private Maschine</b>, rund um die Uhr",
                     "ownAi": "Deine eigene KI: <b>ein API-Schlüssel</b> oder <b>dein ChatGPT-Abo</b>",
-                    "noCredits": "Rerun Credits <b>nicht enthalten</b>"
+                    "noCredits": "Rerun-Guthaben <b>nicht enthalten</b>"
                 }
             }
         },
@@ -253,15 +253,15 @@
             "title": "Drei Schritte, zwei Minuten",
             "pay": {
                 "title": "Einmal zahlen",
-                "body": "Bezahle in unter einer Minute über Stripe."
+                "body": "Bezahl in unter einer Minute über Stripe."
             },
             "code": {
-                "title": "Code erhalten",
+                "title": "Code holen",
                 "body": "Er erscheint direkt nach der Zahlung und landet in deinem Postfach."
             },
             "redeem": {
                 "title": "Einlösen",
-                "body": "Melde dich an, füge den Code ein, und dein Workspace wechselt in den Lifetime-Plan."
+                "body": "Anmelden, Code einfügen, und dein Workspace wechselt in den Lifetime-Plan."
             }
         },
         "faq": {
@@ -269,30 +269,30 @@
             "title": "Fragen",
             "subscribed": {
                 "question": "Ich zahle schon einen Monatsplan. Kann ich wechseln?",
-                "answer": "Ja. Schreib an help@rerun.build, bevor du deinen Code einlöst, und wir stellen deinen Workspace auf den Lifetime-Plan um."
+                "answer": "Ja. Schreib an help@rerun.build, bevor du deinen Code einlöst, und wir stellen deinen Workspace um."
             },
             "workspaces": {
                 "question": "Schaltet ein Code mehrere Workspaces frei?",
-                "answer": "Ein Code stellt einen einzigen Workspace um. Kaufe einen Code pro Workspace."
+                "answer": "Ein Code stellt einen Workspace um. Kauf einen Code pro Workspace."
             },
             "ownAi": {
                 "question": "Mit welcher KI arbeiten meine Coworker?",
-                "answer": "Mit deiner eigenen: einem API-Schlüssel des Anbieters deiner Wahl oder deinem ChatGPT-Abo. Rerun Credits sind nicht Teil des Deals."
+                "answer": "Mit deiner eigenen: einem API-Schlüssel des Anbieters deiner Wahl oder deinem ChatGPT-Abo. Rerun-Guthaben gehört nicht zum Deal."
             },
             "notIncluded": {
                 "question": "Was ist nicht enthalten?",
-                "answer": "Rerun Credits, die KI, die wir nach Nutzung abrechnen. Deine Coworker laufen stattdessen mit deinem eigenen API-Schlüssel oder deinem ChatGPT-Abo."
+                "answer": "Rerun-Guthaben, die KI, die wir nach Nutzung abrechnen. Deine Coworker laufen stattdessen mit deinem API-Schlüssel oder ChatGPT-Abo."
             },
             "updates": {
                 "question": "Bekomme ich neue Funktionen?",
-                "answer": "Ja. Ein Lifetime-Workspace läuft auf demselben Rerun wie jeder andere Workspace, Updates inklusive."
+                "answer": "Ja. Ein Lifetime-Workspace läuft auf demselben Rerun wie jeder andere, Updates inklusive."
             }
         }
     },
     "offer": {
         "seo": {
             "title": "Rerun {partner}-Angebot: {months} Monate für {price}",
-            "description": "{partner}-Mitglieder bekommen ihre ersten {months} Monate Rerun für {price}: KI-Coworker auf deiner eigenen privaten Maschine. Danach {monthly} im Monat."
+            "description": "{partner}-Mitglieder zahlen für die ersten {months} Monate Rerun nur {price}: KI-Coworker auf ihrer eigenen privaten Maschine. Danach {monthly} im Monat."
         },
         "pair": "{partner} und Rerun",
         "headline": {
@@ -309,22 +309,22 @@
         "steps": {
             "title": "Drei Schritte, zwei Minuten",
             "pay": {
-                "title": "Zahle {price}",
-                "body": "Bezahle in unter einer Minute über Stripe."
+                "title": "{price} zahlen",
+                "body": "Bezahl in unter einer Minute über Stripe."
             },
             "account": {
-                "title": "Erstelle dein Konto",
-                "body": "Registriere dich direkt nach der Zahlung: Der Plan landet in deinem Workspace."
+                "title": "Konto erstellen",
+                "body": "Registrier dich direkt nach der Zahlung: Der Plan landet in deinem Workspace."
             },
             "work": {
-                "title": "Setze deine Coworker ein",
-                "body": "Wähle Coworker aus der Bibliothek oder baue deine eigenen. Sie arbeiten rund um die Uhr."
+                "title": "Coworker an die Arbeit",
+                "body": "Wähl Coworker aus der Bibliothek oder bau eigene. Sie arbeiten rund um die Uhr."
             }
         },
         "faq": {
             "after": {
                 "question": "Was passiert nach {months} Monaten?",
-                "answer": "Dein Plan verlängert sich für {monthly} im Monat über die Karte, mit der du bezahlt hast. Kündige vorher unter Abrechnung, dann wird nichts mehr abgebucht."
+                "answer": "Dein Plan verlängert sich für {monthly} im Monat über die Karte, mit der du bezahlt hast. Kündige vorher unter Abrechnung, und es wird nichts mehr abgebucht."
             },
             "cancel": {
                 "question": "Kann ich kündigen?",
@@ -335,8 +335,8 @@
                 "answer": "Der komplette Monatsplan: unbegrenzt Coworker und Teammitglieder auf deiner eigenen privaten Maschine, mit dem Rerun-Guthaben des Plans jeden Monat."
             },
             "subscribed": {
-                "question": "Ich zahle schon für Rerun. Kann ich das Angebot nutzen?",
-                "answer": "Das Angebot startet ein neues Abo. Schreibe an help@rerun.build, dann klären wir das."
+                "question": "Ich zahle schon für Rerun. Gilt das Angebot auch für mich?",
+                "answer": "Das Angebot startet ein neues Abo. Schreib an help@rerun.build, dann klären wir das."
             }
         }
     }

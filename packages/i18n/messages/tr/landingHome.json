@@ -1,22 +1,22 @@
 {
     "hero": {
         "title": {
-            "lead": "İşte <keep>AI <chip>Coworker'lar</chip></keep>",
+            "lead": "Tanışın: <keep>AI <chip>Coworker'lar</chip></keep>",
             "tail": "İnsanlardan daha iyi."
         },
-        "subtitle": "Sohbet botları ne yapacağınızı söyler. AI Coworker'lar işi bitirir. Zaten ödediğiniz LLM'i Rerun'a bağlayın ve onlara iş verin.",
-        "cta": "{price} ile 5 günlük denemeyi başlatın",
+        "subtitle": "Sohbet botları ne yapacağınızı söyler. AI Coworker'lar işi bitirir. Zaten ödediğiniz LLM'i Rerun'a bağlayın, onlara iş verin.",
+        "cta": "5 günlük denemeyi {price} ile başlatın",
         "productHuntAlt": "Product Hunt'ta Rerun'ı destekleyin",
-        "trust": "{count, number}+ kullanıcı işleri için Rerun'a güveniyor",
+        "trust": "{count, number}+ kullanıcı işi için Rerun'a güveniyor",
         "pillLeads": {
             "jobs": "İşe alın:",
-            "tasks": "Bir Coworker'a verin:",
+            "tasks": "Coworker'a verin:",
             "sectors": "Rerun, şunlar için:"
         },
         "tiles": {
             "tour-research": {
                 "job": "B2B satış temsilcisi",
-                "pill": "Satış temsilcisi",
+                "pill": "Satış",
                 "task": "Yeni müşteriler bulmak"
             },
             "tour-social": {
@@ -26,7 +26,7 @@
             },
             "tour-docs": {
                 "job": "Müşteri desteği",
-                "pill": "Destek uzmanı",
+                "pill": "Destek",
                 "task": "E-postalarınızı yanıtlamak"
             },
             "tour-invoices": {
@@ -65,15 +65,15 @@
         },
         "screen": {
             "hint": {
-                "tap": "Çalışırken görmek için bir coworker'a dokunun",
-                "click": "Çalışırken görmek için bir coworker'a tıklayın ya da Chief of Staff'ınıza sorun"
+                "tap": "Görmek için bir coworker'a dokunun",
+                "click": "Görmek için bir coworker'a tıklayın ya da Chief of Staff'ınıza sorun"
             },
             "inboxSettings": "Tercihler: Kendi çalışma alanınızda kullanılabilir",
             "useCases": {
                 "find-leads": {
                     "label": "Lead bul",
                     "ask": "Fransa'da satış ekibi işe almaya yeni başlamış SaaS şirketlerini bul.",
-                    "request": "HubSpot'ta zaten olanları çıkarınca 26 şirket kaldı. Nasıl sıralayayım?"
+                    "request": "HubSpot'takileri çıkarınca 26 şirket kaldı. Nasıl sıralayayım?"
                 },
                 "post-on-social": {
                     "label": "Sosyal medyada paylaş",
@@ -82,13 +82,13 @@
                 },
                 "reply-to-customers": {
                     "label": "Müşterilere yanıt ver",
-                    "ask": "Her sabah destek gelen kutusunu gözden geçir ve yapabildiklerinin taslağını hazırla.",
+                    "ask": "Her sabah destek gelen kutusunu tara, yapabildiklerinin taslağını yaz.",
                     "request": "Hazırlanan 31 yanıtı gönder"
                 },
                 "handle-admin": {
                     "label": "İdari işleri yürüt",
                     "ask": "Faturaları her gece mutabakat yap. Beni yalnızca takıldığında uyandır.",
-                    "request": "Gece üç fatura mutabakat edilemedi, toplam 4.210 $. Acme ve Northwind'in kartlarının süresi dolmuş, yeni bir ödeme yöntemi olmadan tahsilatı yeniden deneyemem."
+                    "request": "Gece üç fatura eşleşmedi, toplam 4.210 $. Acme ve Northwind'in kartlarının süresi dolmuş; yeni ödeme yöntemi olmadan tahsilatı yeniden deneyemem."
                 },
                 "track-sales": {
                     "label": "Satışları takip et",
@@ -98,12 +98,12 @@
                 "watch-competitors": {
                     "label": "Rakipleri izle",
                     "ask": "Üç rakibimiz önemli bir şeyi değiştirdiğinde bana haber ver.",
-                    "request": "Bu tür değişiklikleri gördüğüm anda mı istersiniz, yoksa toplu olarak mı?"
+                    "request": "Bu tür değişiklikleri gördüğüm anda mı istersiniz, toplu mu?"
                 },
                 "create-content": {
                     "label": "İçerik üret",
                     "ask": "Bu haftanın makalesini sıralamaya en yakın olduğumuz anahtar kelime üzerine yaz.",
-                    "request": "“Agent orchestration” ayda 2.400 aramayla 11. sırada. Mevcut yazıyı mı yeniden yazayım, yoksa yeni bir yazı mı?"
+                    "request": "“Agent orchestration” ayda 2.400 aramayla 11. sırada. Mevcut yazıyı yeniden mi yazayım, yenisini mi?"
                 }
             },
             "scripts": {
@@ -113,7 +113,7 @@
                         "2": "ICP'nizle eşleştiriliyor",
                         "3": "CRM'iniz kontrol ediliyor"
                     },
-                    "say": "Zaten görüştüğünüz şirketleri çıkarınca 62 iş ilanı 26 şirkete indi.",
+                    "say": "Zaten görüştüğünüz şirketleri çıkarınca 62 ilan 26 şirkete indi.",
                     "checks": {
                         "linkedin": "62 iş ilanı okundu",
                         "apollo": "38 şirket zenginleştirildi",
@@ -133,12 +133,12 @@
                         },
                         "arc-labs": {
                             "name": "Arc Labs",
-                            "meta": "Satış Başkan Yardımcısı",
+                            "meta": "Satış BY",
                             "line": "3 SDR alıyor"
                         }
                     },
                     "relay": "Northstar giriş planını iki saat önce 59 $'a indirdi. Görüşmeyi bununla açmaya değer.",
-                    "reply": "İlk 3 doğru görünüyor. HubSpot'a ekle ve bunu her pazartesi çalıştır.",
+                    "reply": "İlk 3 doğru görünüyor. HubSpot'a ekle, her pazartesi çalıştır.",
                     "routine": "Her pazartesi 09:00, yalnızca yeni isimler"
                 },
                 "post-on-social": {
@@ -147,7 +147,7 @@
                         "2": "5 karusel slaytı çiziliyor",
                         "3": "İki gönderi sıraya alınıyor"
                     },
-                    "say": "Bir makale, iki gönderi: bugün X için bir flood, yarın 09:00'da beş slaytlık bir karusel.",
+                    "say": "Bir makale, iki gönderi: bugün X için flood, yarın 09:00'da beş slaytlık karusel.",
                     "checks": {
                         "canva": "5 slayt tasarlandı",
                         "buffer": "2 gönderi zamanlandı"
@@ -175,7 +175,7 @@
                         "2": "Yardım belgelerine bakılıyor",
                         "3": "Önceki yanıtlarımız kontrol ediliyor"
                     },
-                    "say": "34 iletinin 31'i daha önce gönderdiğimiz yanıtlardan hazırlandı, bu üçü ise size kalıyor.",
+                    "say": "34'ün 31'i eski yanıtlarımızdan hazırlandı, bu üçü size kalıyor.",
                     "checks": {
                         "gmail": "34 dizi okundu · 31 taslak",
                         "notion": "19 yardım belgesi eşleşti",
@@ -199,7 +199,7 @@
                             "line": "Hukuki ifade, tahmin yürütmem"
                         }
                     },
-                    "relay": "#1042 iadesi bankadan hiç geçmedi, ben kapatana kadar onu bekletin.",
+                    "relay": "#1042 iadesi bankadan hiç geçmedi, ben kapatana kadar bekletin.",
                     "reply": "31'ini gönder. Bu üçünü ben hallederim.",
                     "routine": "Her sabah 07:30, yalnızca zor olanlar"
                 },
@@ -209,9 +209,9 @@
                         "2": "Banka hareketleriyle eşleştiriliyor",
                         "3": "Her makbuz dosyalanıyor"
                     },
-                    "say": "148 makbuzun hepsi dosyalandı, yalnızca üç fatura mutabakat edilemedi, toplam 4.210 $.",
+                    "say": "148 makbuzun hepsi dosyalandı, yalnızca üç fatura eşleşmedi, toplam 4.210 $.",
                     "checks": {
-                        "stripe": "148 fatura mutabakat edildi",
+                        "stripe": "148 fatura eşleşti",
                         "mercury": "141 banka havalesi eşleşti",
                         "gmail": "148 makbuz dosyalandı"
                     },
@@ -235,7 +235,7 @@
                     },
                     "relay": "Halden'daki 120 $ fark banka masrafı, eksik ödeme değil. Kapatılabilir.",
                     "reply": "O zaman Halden'ı kapat. Diğer ikisini her gece takip et.",
-                    "routine": "Her gece 02:00, sizi yalnızca takılırsam uyandırırım"
+                    "routine": "Her gece 02:00, yalnızca takılırsam uyandırırım"
                 },
                 "track-sales": {
                     "steps": {
@@ -243,7 +243,7 @@
                         "2": "Açık 54 fırsat okunuyor",
                         "3": "Gelir tablosu güncelleniyor"
                     },
-                    "say": "Gelir aylık bazda %11 arttı, 482 bin $, ama en büyük beş fırsatınızdan ikisi geriye kaydı.",
+                    "say": "Gelir aylık %11 arttı, 482 bin $, ama en büyük beş fırsatınızdan ikisi geri kaydı.",
                     "checks": {
                         "stripe": "30 günde 482 bin $",
                         "hubspot": "Açık 54 fırsat okundu",
@@ -267,7 +267,7 @@
                             "line": "İlerledi, Tekliften Kapanışa"
                         }
                     },
-                    "relay": "Petra ilerledi çünkü satış başkan yardımcıları dün yanıt verdi. Görüşmeyi ayarladım.",
+                    "relay": "Petra'nın satış başkan yardımcısı dün yanıt verdi, o yüzden ilerledi. Görüşmeyi ayarladım.",
                     "reply": "Güzel. Hafta içi bir şey değiştiğinde bana haber ver.",
                     "routine": "Her hafta içi 08:00, yalnızca değişiklik olunca"
                 },
@@ -288,7 +288,7 @@
                         "northstar": {
                             "name": "Northstar",
                             "meta": "2 saat önce",
-                            "line": "Giriş planı 79 $'dan 59 $'a, ücretsiz katman eklendi"
+                            "line": "Giriş planı 79 $'dan 59 $'a, ücretsiz plan eklendi"
                         },
                         "cobalt": {
                             "name": "Cobalt",
@@ -362,7 +362,7 @@
                     "prompt": "Beni kim bekliyor?",
                     "tool": "Gelen kutusunu oku",
                     "toolResult": "{count} açık",
-                    "answer": "**{count, plural, one {# coworker} other {# coworker}}** sizi bekliyor. En eskisi: {name}. {message}",
+                    "answer": "**{count, plural, one {# coworker} other {# coworker}}** sizi bekliyor. En eskisi {name}: {message}",
                     "empty": "Şu anda kimse yok. Gelen kutusu boş ve her coworker ya çalışıyor ya da işini bitirdi."
                 },
                 "handoff": {
@@ -455,11 +455,11 @@
             },
             "tools": {
                 "title": "Bir insan gibi bilgisayarda çalışır",
-                "body": "Uygulamalarınızı kendi ekranında açar ve içlerinde tıklayarak ilerler, hiçbir şeyin bağlanamadığı uygulamalarda bile."
+                "body": "Uygulamalarınızı kendi ekranında açıp içlerinde tıklar; hiçbir şeyin bağlanamadığı uygulamalarda bile."
             },
             "always": {
                 "title": "Kendi makinesinde 7/24 çalışır",
-                "body": "Geceleri, hafta sonları, dizüstünüz kapalıyken: yine çalışır. Sizinki kapalı, onun makinesi asla."
+                "body": "Geceleri, hafta sonları, dizüstünüz kapalıyken bile çalışır. Sizinki kapanır, onun makinesi kapanmaz."
             },
             "asks": {
                 "title": "Onay gerekene kadar otonom",
@@ -483,7 +483,7 @@
                     "elapsed": "1 dk 12 sn"
                 },
                 "verify": {
-                    "label": "47 iş e-postası doğrulandı, hiçbiri tahmin edilmedi",
+                    "label": "47 iş e-postası doğrulandı, tahmin yok",
                     "elapsed": "48 sn"
                 },
                 "create": {
@@ -538,7 +538,7 @@
                     "inbox": "Gelen Kutusu",
                     "starred": "Yıldızlı",
                     "snoozed": "Ertelenenler",
-                    "sent": "Gönderilmiş Postalar",
+                    "sent": "Gönderilenler",
                     "drafts": "Taslaklar"
                 },
                 "threads": {
@@ -667,7 +667,7 @@
     },
     "jobs": {
         "title": "Her <chip>Coworker'a</chip> <end>bir iş verin.</end>",
-        "lead": "Coworker'lar her işletmeye uyum sağlayan AI ajanlarıdır. Yeni bir çalışana vereceğiniz işle başlayın."
+        "lead": "Coworker'lar, her işe göre şekillenen AI ajanlarıdır. Yeni birine vereceğiniz işle başlayın."
     },
     "abilities": {
         "title": "Her <chip>Coworker</chip> bağımsızdır.",

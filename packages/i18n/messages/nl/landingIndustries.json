@@ -27,7 +27,7 @@
         "agencies": {
             "crumb": "Bureaus",
             "title": "AI-Coworkers voor bureaus.",
-            "lede": "Het werk dat bij elke klant terugkomt (de prospectie, de SEO-audits, het wekelijkse klantrapport, het najagen van een onbetaalde factuur), overgedragen aan Coworkers die het in je eigen tools doen en verslag uitbrengen.",
+            "lede": "Het werk dat bij elke klant terugkomt (prospectie, SEO-audits, het wekelijkse klantrapport, het najagen van een onbetaalde factuur), voor Coworkers die het in je eigen tools doen en verslag uitbrengen.",
             "metaTitle": "AI-agents voor bureaus: prospectie, SEO, klantrapportage",
             "metaDescription": "Bureaus doen bij elke klant hetzelfde werk. Huur AI-Coworkers in voor prospectie, SEO-audits, social posts, klantrapporten en onbetaalde facturen.",
             "wallTitle": "Acht Coworkers die een bureau als eerste inhuurt.",
@@ -50,7 +50,7 @@
             "faq": {
                 "1": {
                     "question": "Kan ik elke klant apart houden?",
-                    "answer": "Ja, en dat is ook verstandig. Geef elke klant een eigen workspace: eigen Coworkers, eigen gekoppelde apps, een eigen brein. Niets gaat van de ene klant naar de andere, en je wisselt via het label in de hoek."
+                    "answer": "Ja, en dat moet je doen. Geef elke klant een eigen workspace: eigen Coworkers, eigen apps, eigen brein. Niets lekt van de ene klant naar de andere, wisselen doe je via het label in de hoek."
                 },
                 "2": {
                     "question": "Klinkt het werk als wij, of als een robot?",
@@ -58,7 +58,7 @@
                 },
                 "3": {
                     "question": "Betaal ik per klant of per persoon?",
-                    "answer": "Geen van beide. Het abonnement dekt de workspace en gebruikers zijn gratis, dus het hele team, en de klant als je die erbij wilt, kan lezen wat de Coworkers deden en antwoorden als er een iets vraagt."
+                    "answer": "Geen van beide. Het abonnement dekt de workspace en gebruikers zijn gratis: het hele team, en de klant als je wilt, leest wat de Coworkers deden en antwoordt als er een iets vraagt."
                 }
             }
         },
@@ -88,7 +88,7 @@
             "faq": {
                 "1": {
                     "question": "Is dit de moeite waard voor één persoon?",
-                    "answer": "Daar is het juist voor gebouwd: het werk waarvoor een freelancer iemand zou inhuren als dat zin had: een halve dag prospectie, een uur facturen, de inbox. Eén abonnement dekt het allemaal."
+                    "answer": "Daar is het voor gebouwd: het werk waarvoor een freelancer iemand zou inhuren als dat kon: een halve dag prospectie, een uur facturen, de inbox. Eén abonnement dekt alles."
                 },
                 "2": {
                     "question": "Werkt het terwijl mijn laptop dicht is?",
@@ -141,7 +141,7 @@
         "real-estate": {
             "crumb": "Vastgoed",
             "title": "AI-Coworkers voor vastgoed.",
-            "lede": "Eigenaren die waarschijnlijk verkopen, aanvragen binnen minuten beantwoord, woningteksten geschreven terwijl de bezichtiging nog vers is, huurwoningen die zichzelf opvolgen. Het werk dat de week van een makelaar vult, gedaan door Coworkers.",
+            "lede": "Eigenaren die waarschijnlijk verkopen, aanvragen binnen minuten beantwoord, woningteksten geschreven zolang de bezichtiging vers is, verhuur die zichzelf opvolgt. Het werk dat de week van een makelaar vult, gedaan door Coworkers.",
             "metaTitle": "AI-agents voor vastgoed: verkopers, leads, woningteksten",
             "metaDescription": "Huur AI-Coworkers in die verkoopklare eigenaren vinden, elke aanvraag kwalificeren, de woningtekst schrijven, prijzen onderbouwen en je verhuur opvolgen.",
             "wallTitle": "Acht Coworkers voor een kantoor dat geen lead mist.",
@@ -172,7 +172,7 @@
                 },
                 "3": {
                     "question": "Zijn de marktgegevens betrouwbaar?",
-                    "answer": "Een Coworker noemt wat hij gebruikte. Hij maakt de vergelijking op basis van de aanbiedingen en transacties die hij echt las, en je ziet de bronnen naast het bedrag in plaats van een getal uit het niets."
+                    "answer": "Een Coworker noemt zijn bronnen. Hij bouwt de vergelijking op de aanbiedingen en transacties die hij echt las, en je ziet de bronnen naast het bedrag, geen getal uit het niets."
                 }
             }
         },
@@ -202,7 +202,7 @@
             "faq": {
                 "1": {
                     "question": "Hoe snel is een Coworker nuttig?",
-                    "answer": "Binnen minuten, als je met een template begint: je koppelt zijn apps, controleert zijn planning en hij draait. Er een bouwen vanuit je eigen beschrijving duurt ongeveer zo lang als het werk opschrijven."
+                    "answer": "Binnen minuten, met een template: apps koppelen, planning checken en hij draait. Zelf bouwen vanuit je eigen beschrijving duurt ongeveer zo lang als het werk opschrijven."
                 },
                 "2": {
                     "question": "Kan het hele team het gebruiken?",
@@ -217,7 +217,7 @@
         "saas": {
             "crumb": "SaaS",
             "title": "AI-Coworkers voor SaaS-teams.",
-            "lede": "De signalen die je pas leest als er iets kapotgaat (gebruik dat daalt bij een belangrijke klant, hetzelfde verzoek in vijf tickets, bugs die zich opstapelen voor de standup), elke dag gelezen door Coworkers die ze naar je toe brengen.",
+            "lede": "De signalen die je pas leest als er iets kapotgaat (dalend gebruik bij een sleutelklant, hetzelfde verzoek in vijf tickets, bugs die zich opstapelen voor de standup), elke dag gelezen door Coworkers die ze naar jou brengen.",
             "metaTitle": "AI-agents voor SaaS: churnrisico, feedback, releases",
             "metaDescription": "Huur AI-Coworkers in die klanten met churnrisico signaleren, feedback in thema's bundelen, bugmeldingen triëren, release notes schrijven en cijfers melden.",
             "wallTitle": "Acht Coworkers voor het product- en omzetwerk.",
@@ -240,7 +240,7 @@
             "faq": {
                 "1": {
                     "question": "Waar leest het onze gebruiks- en factuurdata uit?",
-                    "answer": "Uit de tools die je al gebruikt: Stripe, je database of datawarehouse, je productanalytics, je supportdesk. Je koppelt ze één keer en elke Coworker in de workspace kan ze lezen."
+                    "answer": "Uit de tools die je al gebruikt: Stripe, je database of warehouse, je productanalytics, je supportdesk. Je koppelt ze één keer, elke Coworker in de workspace leest mee."
                 },
                 "2": {
                     "question": "Kan het in onze issuetracker schrijven?",
@@ -248,22 +248,22 @@
                 },
                 "3": {
                     "question": "Wordt onze data gebruikt voor training?",
-                    "answer": "Nee. Je workspace draait op een eigen machine, en wat je Coworkers lezen blijft daar. Je kunt ook het Claude- of ChatGPT-abonnement koppelen waar je al voor betaalt, en je huidige afspraken met het model houden."
+                    "answer": "Nee. Je workspace draait op een eigen machine en wat je Coworkers lezen blijft daar. Gebruik je al een Claude- of ChatGPT-abonnement? Koppel het, dan houd je je huidige afspraken met het model."
                 }
             }
         },
         "legal": {
             "crumb": "Juridisch en compliance",
             "title": "AI-Coworkers voor juridisch en compliance.",
-            "lede": "Het leeswerk waar niemand tijd voor heeft: contracten getoetst aan je eigen regels, verplichtingen en opzegtermijnen eruit gehaald, nieuwe regelgeving uitgelegd, auditbewijs verzameld. Altijd ter goedkeuring door een mens.",
+            "lede": "Het leeswerk waar niemand tijd voor heeft: contracten getoetst aan je regels, verplichtingen en opzegdata eruit gehaald, regelgeving uitgelegd, auditbewijs verzameld. Altijd ter goedkeuring door een mens.",
             "metaTitle": "AI-agents voor juridisch en compliance: contracten, audits",
-            "metaDescription": "Huur AI-Coworkers in die contracten aan je regels toetsen, verplichtingen en verlengdata eruit halen, regelgeving volgen en auditbewijs verzamelen.",
+            "metaDescription": "Neem AI-Coworkers aan die contracten aan je regels toetsen, verplichtingen en verlengdata ophalen, regelgeving volgen en auditbewijs verzamelen.",
             "wallTitle": "Acht Coworkers voor het papierwerk dat niemand op tijd leest.",
             "templatesLink": "Templates voor juridisch en compliance",
             "painsTitle": "Waar het risico echt zit.",
             "pains": {
                 "1": {
-                    "title": "Een opzegtermijn die je een week miste",
+                    "title": "Een opzegtermijn een week te laat",
                     "body": "De clausule stond op pagina negen en de datum stond in niemands agenda. Een Coworker haalt elke verlengdatum eruit en waarschuwt je voordat de termijn ingaat."
                 },
                 "2": {
@@ -278,11 +278,11 @@
             "faq": {
                 "1": {
                     "question": "Geeft een Coworker juridisch advies?",
-                    "answer": "Nee. Hij leest, haalt eruit en markeert, en alles wat hij maakt is geschreven om door een bevoegd persoon te laten controleren. Hij zegt waar in het document elk punt vandaan komt, zodat je het in seconden kunt checken."
+                    "answer": "Nee. Hij leest, haalt eruit en markeert, en alles is bedoeld voor controle door een bevoegd persoon. Bij elk punt staat waar het vandaan komt, dus je checkt het in seconden."
                 },
                 "2": {
                     "question": "Waar staan de documenten?",
-                    "answer": "In je eigen drives en tools, die de Coworker leest met de toegang die jij hem geeft. Hij werkt op de eigen machine van je workspace, en de bestanden blijven in je workspace."
+                    "answer": "In je eigen drives en tools, die de Coworker leest met de toegang die jij geeft. Hij werkt op de eigen machine van je workspace, de bestanden blijven daar."
                 },
                 "3": {
                     "question": "Kunnen we onze eigen clausulestandaarden vastleggen?",
@@ -295,7 +295,7 @@
             "title": "AI-Coworkers voor recruitment en HR.",
             "lede": "Elke sollicitatie op dezelfde manier aan de functie getoetst, gesprekken voorbereid vanuit het cv, nabesprekingen omgezet in een besluit, en geen kandidaat zonder antwoord.",
             "metaTitle": "AI-agents voor recruitment: screening, gesprekken, opvolging",
-            "metaDescription": "Huur AI-Coworkers in die elke sollicitatie aan de functie toetsen, cv's met bewijs samenvatten, gesprekken voorbereiden en kandidaten op de hoogte houden.",
+            "metaDescription": "Neem AI-Coworkers aan die sollicitaties aan de functie toetsen, cv's met bewijs samenvatten, gesprekken voorbereiden en kandidaten op de hoogte houden.",
             "wallTitle": "Acht Coworkers voor een wervingsproces dat zijn beloftes nakomt.",
             "templatesLink": "Recruitmenttemplates",
             "painsTitle": "Waar een wervingsproces stil valt.",

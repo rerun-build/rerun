@@ -27,13 +27,13 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10以降、x64とArmに対応。",
-            "warning": "Windowsアプリはまだ署名されていません。「WindowsによってPCが保護されました」と表示された場合は、「詳細情報」をクリックしてから「実行」をクリックしてください。",
+            "warning": "Windowsアプリはまだ未署名です。「WindowsによってPCが保護されました」と出たら、「詳細情報」から「実行」をクリックしてください。",
             "x64": "x64",
             "arm64": "Arm"
         },
         "linux": {
             "name": "Linux",
-            "requirements": "x64対応。AppImageはほとんどのディストリビューションで動作し、自動で更新されます。",
+            "requirements": "x64。AppImageはほとんどのディストリビューションで動き、自動更新されます。",
             "appImage": "AppImage",
             "deb": ".deb（Debian、Ubuntu）",
             "rpm": ".rpm（Fedora、openSUSE）"
@@ -44,20 +44,20 @@
         "title": "Rerunのすべてを、ショートカットひとつで",
         "notifications": {
             "title": "見逃さない通知",
-            "body": "ほかのアプリを使っていても、コワーカーからの連絡がすぐに届きます。クリックすると会話が開きます。"
+            "body": "ほかのアプリを使っていても、コワーカーからすぐ連絡が届き、クリックすれば会話が開きます。"
         },
         "quickAsk": {
             "title": "クイック質問",
-            "body": "Macでは⌘⇧Space、WindowsとLinuxではCtrl+Shift+Space：どのアプリからでもChief of Staffに質問でき、回答はRerunで待っています。"
+            "body": "Macは⌘⇧Space、WindowsとLinuxはCtrl+Shift+Space：どのアプリからでもChief of Staffに質問でき、答えはRerunで待っています。"
         },
         "always": {
             "title": "常に起動",
-            "body": "ウィンドウを閉じてもRerunはメニューバーやシステムトレイに残り、対応待ちの件数がアイコンに表示されます。"
+            "body": "ウィンドウを閉じてもRerunはメニューバーやシステムトレイに常駐し、アイコンに対応待ちの件数が出ます。"
         }
     },
     "section": {
         "title": "Rerunをダウンロード",
-        "lead": "コワーカーをパソコンにもポケットにも。ChatGPT、Claude、OpenCodeを一度つなげば、どこからでも様子を確認できます。",
+        "lead": "コワーカーを、パソコンにもポケットにも。ChatGPT、Claude、OpenCodeを一度つなげば、どこからでも見守れます。",
         "macMeta": "macOS 13以降 · Apple SiliconとIntel",
         "windowsMeta": "Windows 10以降 · x64とArm",
         "linuxMeta": "x64 · AppImage",

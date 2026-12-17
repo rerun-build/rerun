@@ -2,9 +2,9 @@
     "hero": {
         "crumb": "Tarifs",
         "title": "{price}/mois. Tous les Coworkers inclus.",
-        "lede": "Une seule offre avec Coworkers et sièges illimités, votre propre machine dans le cloud et des crédits Rerun chaque mois. Essayez-la gratuitement pendant {trialDays} jours."
+        "lede": "Une seule offre : Coworkers et sièges illimités, votre propre machine dans le cloud, des crédits Rerun chaque mois. Essai gratuit de {trialDays} jours."
     },
-    "faqSub": "Tout ce que l’on nous demande sur la facture. Si votre question n’y est pas, les fondateurs sont juste en dessous.",
+    "faqSub": "Tout ce que l’on demande sur la facture. Pas votre question ? Les fondateurs sont juste en dessous.",
     "plans": {
         "billingPeriod": "Période de facturation",
         "monthly": "Mensuel",
@@ -22,8 +22,8 @@
         },
         "lines": {
             "trial": "Mettez vos premiers Coworkers au travail et voyez ce qu’ils font.",
-            "pro": "Tous les Coworkers dont votre entreprise a besoin, au travail chaque jour.",
-            "enterprise": "Pour les organisations qui ont leurs propres exigences."
+            "pro": "Tous les Coworkers qu’il vous faut, au travail chaque jour.",
+            "enterprise": "Pour les organisations aux exigences propres."
         },
         "rows": {
             "coworkers": {
@@ -32,7 +32,7 @@
                 "enterprise": "Coworkers illimités"
             },
             "team": "Invitez toute votre équipe gratuitement",
-            "own-ai": "Apportez votre propre IA",
+            "own-ai": "Votre propre IA",
             "devices": "App desktop et mobile",
             "apps": "{connectors}+ apps, MCP et API",
             "sso": "SSO",
@@ -43,13 +43,13 @@
             "cta": "Démarrer l’essai gratuit"
         },
         "pro": {
-            "monthlyNote": "par mois, facturé mensuellement",
+            "monthlyNote": "par mois, facturé au mois",
             "yearlyNote": "par mois, facturé {total} par an",
             "cta": "Démarrer"
         },
         "enterprise": {
             "perks": {
-                "1": "Tout ce qui est dans Pro",
+                "1": "Tout Pro",
                 "2": "Infrastructure sur mesure",
                 "3": "Support dédié",
                 "4": "SSO",
@@ -60,11 +60,11 @@
     },
     "credits": {
         "title": "Que sont les crédits Rerun ?",
-        "lead": "Des données que l’on paie d’ordinaire à un outil dédié, intégrées à Rerun et payées à l’usage. Fini l’abonnement à chacun : votre Coworker cherche ce dont la tâche a besoin, et ne paie que cela.",
+        "lead": "Des données qu’on paie d’ordinaire à un outil dédié, intégrées à Rerun et payées à l’usage. Fini un abonnement par outil : votre Coworker cherche ce que la tâche demande, et ne paie que cela.",
         "items": {
             "leads": {
                 "title": "Leads",
-                "body": "Des prospects avec leurs e-mails pro, leurs numéros de téléphone et les données de leur entreprise.",
+                "body": "Des prospects avec e-mails pro, numéros de téléphone et données d’entreprise.",
                 "insteadOf": "FullEnrich, Clay"
             },
             "seo": {
@@ -84,28 +84,28 @@
     },
     "faq": {
         "1": {
-            "question": "Dois-je payer des crédits pour utiliser Rerun ?",
-            "answer": "Non. L’offre couvre Rerun lui-même : vos Coworkers, leurs apps, la mémoire, les skills, les routines et chaque exécution. Les crédits ne paient que les modèles Rerun et les données payantes. Un Coworker qui utilise votre propre abonnement Claude ou ChatGPT, ou votre clé API, n’en dépense aucun."
+            "question": "Faut-il des crédits pour utiliser Rerun ?",
+            "answer": "Non. L’offre couvre Rerun lui-même : vos Coworkers, leurs apps, la mémoire, les skills, les routines et chaque exécution. Les crédits ne paient que les modèles Rerun et les données payantes. Un Coworker sur votre propre abonnement Claude ou ChatGPT, ou votre clé API, n’en dépense aucun."
         },
         "2": {
             "question": "Que se passe-t-il quand je n’ai plus de crédits ?",
-            "answer": "Les Coworkers sur votre propre IA continuent de travailler. Ceux qui utilisent les modèles Rerun, ainsi que les données payantes, attendent les {monthlyCredits} crédits du mois suivant ou un pack de {packCredits} à {packPrice}, qui n’expire jamais."
+            "answer": "Les Coworkers sur votre propre IA continuent de travailler. Ceux sur les modèles Rerun, et les données payantes, attendent les {monthlyCredits} crédits du mois suivant ou un pack de {packCredits} à {packPrice}, qui n’expire jamais."
         },
         "3": {
             "question": "Les crédits sont-ils reportés ?",
-            "answer": "Les crédits mensuels de Pro sont réinitialisés chaque mois : ce qu’il reste n’est pas reporté. Les crédits d’un pack n’expirent jamais, pas plus que ceux de l’essai : ce qu’il en reste est reporté au début de Pro."
+            "answer": "Les crédits mensuels de Pro repartent à zéro chaque mois : le reste n’est pas reporté. Les crédits d’un pack n’expirent jamais, ni ceux de l’essai : ce qu’il en reste passe sur Pro au démarrage."
         },
         "4": {
-            "question": "Est-ce que je paie par Coworker ou par siège ?",
+            "question": "Je paie par Coworker ou par siège ?",
             "answer": "Non. Pro offre des Coworkers et des sièges illimités. Seul l’essai limite le nombre de Coworkers actifs en même temps."
         },
         "5": {
             "question": "Y a-t-il un essai gratuit ?",
-            "answer": "Oui, {trialDays} jours avec {trialAgents} Coworkers actifs en même temps et {trialCredits} crédits. Une carte lance l’essai et {free} est débité aujourd’hui. Annulez avant le jour {trialDays} et vous ne payez rien."
+            "answer": "Oui : {trialDays} jours avec {trialAgents} Coworkers actifs en même temps et {trialCredits} crédits. Une carte lance l’essai et {free} est débité aujourd’hui. Annulez avant le jour {trialDays}, vous ne payez rien."
         },
         "6": {
             "question": "Quelles apps sont payantes ?",
-            "answer": "Trois apps sont payantes, sur la même facture que votre offre : LinkedIn Pro à {linkedinPrice} par mois et par compte, WhatsApp Pro à {whatsappPrice} par mois et par numéro, et Slack Pro à {slackPrice} par mois et par Coworker ajouté à Slack. Toutes les autres apps de la bibliothèque sont incluses."
+            "answer": "Trois apps sont payantes, sur la même facture que votre offre : LinkedIn Pro à {linkedinPrice} par mois et par compte, WhatsApp Pro à {whatsappPrice} par mois et par numéro, Slack Pro à {slackPrice} par mois et par Coworker ajouté à Slack. Toutes les autres apps de la bibliothèque sont incluses."
         },
         "7": {
             "question": "Les templates sont-ils inclus ?",
@@ -113,15 +113,15 @@
         },
         "8": {
             "question": "Facturez-vous par tâche ou par exécution ?",
-            "answer": "Non. Vos Coworkers peuvent tourner à toute heure, tous les jours, pour le même prix. Les exécutions ne sont jamais comptées."
+            "answer": "Non. Vos Coworkers peuvent tourner à toute heure, tous les jours, au même prix. Les exécutions ne sont jamais comptées."
         },
         "9": {
             "question": "Puis-je résilier à tout moment ?",
-            "answer": "Oui, depuis Facturation. Vos Coworkers continuent de tourner jusqu’à la fin de la période payée, puis le workspace est conservé 90 jours au cas où vous reviendriez."
+            "answer": "Oui, depuis Facturation. Vos Coworkers tournent jusqu’à la fin de la période payée, puis le workspace est conservé 90 jours au cas où vous reviendriez."
         },
         "10": {
             "question": "Les taxes sont-elles comprises dans le prix ?",
-            "answer": "Les prix s’affichent hors taxes. La TVA ou la taxe de vente, quand elle s’applique à votre pays, s’ajoute au paiement. Renseignez votre numéro de TVA ou d’identification fiscale dans Facturation pour vos factures."
+            "answer": "Les prix s’affichent hors taxes. TVA ou taxe de vente, si votre pays y est soumis, s’ajoute au paiement. Ajoutez votre numéro de TVA ou d’identification fiscale dans Facturation pour vos factures."
         }
     }
 }

@@ -16,7 +16,7 @@
         "painsLabel": "Vì sao đau đầu",
         "proofLabel": "Vì sao hiệu quả",
         "proofTitle": "Những gì coworker có mà khung chat không có.",
-        "faqLabel": "Câu hỏi thường gặp",
+        "faqLabel": "Hỏi đáp",
         "faqTitle": "{industry} trên Rerun, các câu hỏi của bạn.",
         "othersLabel": "Ngành khác",
         "othersTitle": "Chưa đúng nghề của bạn?",
@@ -40,7 +40,7 @@
                 },
                 "2": {
                     "title": "Cùng một báo cáo, nhân với mười hai khách hàng",
-                    "body": "Lấy số liệu, nhận xét và gửi đi, mỗi khách hàng một bản trình bày. Việc giống hệt nhau mỗi tháng và không ai muốn làm."
+                    "body": "Lấy số liệu, nhận xét, gửi đi, mỗi khách một bản. Việc y hệt mỗi tháng và không ai muốn làm."
                 },
                 "3": {
                     "title": "Hóa đơn không ai dám nhắc",
@@ -78,7 +78,7 @@
                 },
                 "2": {
                     "title": "Hóa đơn không ai nhắc",
-                    "body": "Nhắc khách hàng rằng họ còn nợ bạn là việc bạn cứ để đến ngày mai. Để một coworker gửi đúng hạn thì không tốn gì cả."
+                    "body": "Nhắc khách trả tiền là việc bạn cứ để mai. Để coworker gửi đúng hạn thì chẳng tốn gì."
                 },
                 "3": {
                     "title": "Một hộp thư bạn đọc năm lần mỗi ngày",
@@ -209,7 +209,7 @@
                     "answer": "Có, và không tốn thêm gì: chỗ ngồi miễn phí. Mọi người thấy cùng một board, có thể giao việc cho coworker và có thể trả lời khi nó cần một cái gật đầu."
                 },
                 "3": {
-                    "question": "Nó có thay thế các công cụ tự động hóa của chúng tôi không?",
+                    "question": "Nó có thay công cụ tự động hóa của ta không?",
                     "answer": "Nó thay thế những cái bạn cứ phải bảo trì. Coworker được giao việc, không được vẽ thành một luồng, nên một trường mới hay một cột đổi tên không làm nó hỏng như một sơ đồ node."
                 }
             }
@@ -240,91 +240,91 @@
             "faq": {
                 "1": {
                     "question": "Nó đọc dữ liệu sử dụng và thanh toán của chúng tôi từ đâu?",
-                    "answer": "Từ những công cụ bạn đang dùng: Stripe, cơ sở dữ liệu hoặc kho dữ liệu, phân tích sản phẩm, bộ phận hỗ trợ. Bạn kết nối một lần và mọi coworker trong workspace đều đọc được."
+                    "answer": "Từ những công cụ bạn đang dùng: Stripe, cơ sở dữ liệu hoặc kho dữ liệu, phân tích sản phẩm, hệ thống hỗ trợ. Kết nối một lần, mọi coworker trong workspace đều đọc được."
                 },
                 "2": {
-                    "question": "Nó có ghi được vào công cụ theo dõi issue của chúng tôi không?",
-                    "answer": "Có. Phân loại một bug nghĩa là loại trùng, thêm ngữ cảnh và đưa nó vào nơi nhóm bạn thực sự xem: Linear, Jira, GitHub, Notion."
+                    "question": "Nó ghi được vào issue tracker không?",
+                    "answer": "Có. Phân loại bug là loại trùng, thêm ngữ cảnh và ghi vào nơi nhóm bạn thực sự xem: Linear, Jira, GitHub, Notion."
                 },
                 "3": {
-                    "question": "Dữ liệu của chúng tôi có được dùng để huấn luyện model không?",
-                    "answer": "Không. Workspace của bạn chạy trên máy riêng, và những gì coworker đọc đều ở lại trong đó. Bạn cũng có thể kết nối gói Claude hoặc ChatGPT đã trả tiền và giữ nguyên mối quan hệ với nhà cung cấp model của mình."
+                    "question": "Dữ liệu có dùng để huấn luyện model?",
+                    "answer": "Không. Workspace chạy trên máy riêng, những gì coworker đọc ở lại trong đó. Bạn cũng có thể dùng gói Claude hoặc ChatGPT đã mua và giữ nguyên nhà cung cấp model của mình."
                 }
             }
         },
         "legal": {
             "crumb": "Pháp lý và tuân thủ",
             "title": "Coworker AI cho pháp lý và tuân thủ.",
-            "lede": "Phần đọc không ai có thời gian: hợp đồng được đối chiếu với quy tắc của chính bạn, nghĩa vụ và ngày thông báo được trích xuất, thay đổi quy định được giải thích, bằng chứng kiểm toán được thu thập. Luôn để con người ký duyệt.",
+            "lede": "Phần đọc không ai có thời gian: hợp đồng đối chiếu với quy tắc của bạn, nghĩa vụ và ngày thông báo được trích xuất, thay đổi quy định được giải thích, bằng chứng kiểm toán được gom đủ. Luôn để con người ký duyệt.",
             "metaTitle": "Agent AI cho pháp lý và tuân thủ: hợp đồng, kiểm toán",
             "metaDescription": "Thuê coworker AI xem hợp đồng theo quy tắc của bạn, trích xuất nghĩa vụ và ngày gia hạn, theo dõi thay đổi quy định và thu thập bằng chứng kiểm toán.",
-            "wallTitle": "Tám coworker cho giấy tờ mà không ai đọc kịp.",
+            "wallTitle": "Tám coworker lo giấy tờ không ai kịp đọc.",
             "templatesLink": "Mẫu pháp lý và tuân thủ",
             "painsTitle": "Rủi ro thực sự nằm ở đâu.",
             "pains": {
                 "1": {
                     "title": "Một thời hạn thông báo bị lỡ một tuần",
-                    "body": "Điều khoản nằm ở trang chín và ngày đó không có trong lịch của ai. Coworker lấy ra mọi ngày gia hạn và cảnh báo bạn trước khi hết thời hạn."
+                    "body": "Điều khoản nằm ở trang chín, ngày đó không có trong lịch của ai. Coworker lấy ra mọi ngày gia hạn và báo bạn trước hạn."
                 },
                 "2": {
                     "title": "Hợp đồng được ký mà không đọc lần hai",
-                    "body": "Đội kinh doanh cần nó từ hôm qua. Coworker đọc nó theo quy tắc của chính bạn và chỉ đánh dấu những gì đáng để bạn dành thời gian."
+                    "body": "Đội kinh doanh cần nó từ hôm qua. Coworker đọc theo quy tắc của bạn và chỉ đánh dấu phần đáng để bạn xem."
                 },
                 "3": {
                     "title": "Một đợt kiểm toán tốn thời gian đi tìm tài liệu",
-                    "body": "Bằng chứng có đó, nằm trong sáu ổ đĩa và một hộp thư. Coworker tìm ra, đặt tên và gắn nó vào từng yêu cầu."
+                    "body": "Bằng chứng có đó, rải trong sáu ổ đĩa và một hộp thư. Coworker tìm ra, đặt tên và gắn vào từng yêu cầu."
                 }
             },
             "faq": {
                 "1": {
                     "question": "Coworker có đưa ra tư vấn pháp lý không?",
-                    "answer": "Không. Nó đọc, trích xuất và đánh dấu, và mọi kết quả đều được viết để một người có chuyên môn xem xét. Nó cho bạn biết mỗi điểm đến từ đâu trong tài liệu để bạn kiểm tra trong vài giây."
+                    "answer": "Không. Nó đọc, trích xuất và đánh dấu, mọi kết quả đều để người có chuyên môn xem lại. Mỗi điểm ghi rõ nằm ở đâu trong tài liệu, kiểm tra trong vài giây."
                 },
                 "2": {
                     "question": "Tài liệu nằm ở đâu?",
-                    "answer": "Trong ổ đĩa và công cụ của chính bạn, mà coworker đọc bằng quyền truy cập bạn cấp. Nó làm việc trên máy riêng của workspace, và các tệp vẫn nằm trong workspace của bạn."
+                    "answer": "Trong ổ đĩa và công cụ của bạn, coworker đọc bằng quyền bạn cấp. Nó làm việc trên máy riêng của workspace, tệp không rời khỏi workspace."
                 },
                 "3": {
-                    "question": "Chúng tôi có thể đưa tiêu chuẩn điều khoản riêng vào không?",
-                    "answer": "Có. Lập trường, ranh giới đỏ và cách diễn đạt dự phòng của bạn được đưa vào brain của workspace, và coworker xem xét theo đó thay vì một danh sách kiểm tra chung chung."
+                    "question": "Đưa được chuẩn điều khoản riêng vào không?",
+                    "answer": "Có. Lập trường, giới hạn đỏ và cách diễn đạt dự phòng của bạn nằm trong brain của workspace, coworker xem xét theo đó thay vì một danh sách chung chung."
                 }
             }
         },
         "recruiting": {
             "crumb": "Tuyển dụng và nhân sự",
             "title": "Coworker AI cho tuyển dụng và nhân sự.",
-            "lede": "Mỗi hồ sơ được đọc theo vị trí bằng cùng một cách, buổi phỏng vấn được chuẩn bị từ CV, buổi đánh giá được chuyển thành quyết định, và không ứng viên nào bị bỏ không có câu trả lời.",
+            "lede": "Mỗi hồ sơ được đọc theo vị trí bằng cùng một thước đo, phỏng vấn chuẩn bị từ CV, buổi đánh giá thành quyết định, và không ứng viên nào bị bỏ lơ.",
             "metaTitle": "Agent AI cho tuyển dụng: sàng lọc, phỏng vấn, theo dõi",
             "metaDescription": "Thuê coworker AI sàng lọc mọi hồ sơ theo vị trí, tóm tắt CV kèm bằng chứng, chuẩn bị phỏng vấn và cập nhật tình trạng cho ứng viên.",
-            "wallTitle": "Tám coworker cho một quy trình tuyển dụng biết giữ lời.",
+            "wallTitle": "Tám coworker cho quy trình tuyển dụng biết giữ lời.",
             "templatesLink": "Mẫu tuyển dụng",
-            "painsTitle": "Nơi quy trình tuyển dụng bị im lặng.",
+            "painsTitle": "Nơi quy trình tuyển dụng im bặt.",
             "pains": {
                 "1": {
                     "title": "Hai trăm hồ sơ, một buổi chiều",
-                    "body": "Năm mươi hồ sơ cuối chỉ được ba mươi giây mỗi hồ sơ. Coworker đọc tất cả theo cùng một tiêu chí và cho thấy bằng chứng của nó."
+                    "body": "Năm mươi hồ sơ cuối chỉ được ba mươi giây mỗi hồ sơ. Coworker đọc tất cả theo cùng tiêu chí và đưa ra bằng chứng."
                 },
                 "2": {
                     "title": "Ứng viên không bao giờ nhận được phản hồi",
-                    "body": "Không phải do thiếu lịch sự, mà do khối lượng. Coworker cập nhật cho mọi ứng viên ở mọi giai đoạn, bằng lời của bạn."
+                    "body": "Không phải thiếu lịch sự, mà do quá tải. Coworker cập nhật cho mọi ứng viên ở mọi vòng, bằng lời của bạn."
                 },
                 "3": {
                     "title": "Những bản nhận xét không bao giờ thành quyết định",
-                    "body": "Bốn bộ ghi chú theo bốn định dạng. Một coworker biến chúng thành bằng chứng, các câu hỏi còn bỏ ngỏ và bản so sánh với vị trí tuyển dụng."
+                    "body": "Bốn bộ ghi chú, bốn định dạng. Coworker biến chúng thành bằng chứng, câu hỏi còn bỏ ngỏ và bảng so sánh với vị trí."
                 }
             },
             "faq": {
                 "1": {
                     "question": "Coworker có quyết định ai được tuyển không?",
-                    "answer": "Không. Nó đọc theo các tiêu chí bạn đã viết và cho thấy bằng chứng đằng sau từng điểm, kể cả những gì nó không xác minh được. Danh sách rút gọn chỉ là một bản đánh giá, và quyết định vẫn thuộc về đội của bạn."
+                    "answer": "Không. Nó đọc theo tiêu chí bạn viết và chỉ ra bằng chứng cho từng điểm, kể cả điều nó chưa xác minh được. Danh sách rút gọn chỉ là một bản đọc, quyết định vẫn là của đội bạn."
                 },
                 "2": {
                     "question": "Dữ liệu ứng viên được xử lý như thế nào?",
-                    "answer": "Nó đọc hồ sơ ứng tuyển trong các công cụ bạn kết nối, và làm việc trên một máy thuộc về workspace của bạn. Không có gì được sao chép vào một kho dùng chung."
+                    "answer": "Nó đọc hồ sơ trong các công cụ bạn kết nối, làm việc trên máy thuộc workspace của bạn. Không gì được sao chép vào kho dùng chung."
                 },
                 "3": {
-                    "question": "Nó có ghi vào ATS của chúng tôi được không?",
-                    "answer": "Nếu ATS của bạn có API hoặc máy chủ MCP thì được. Nếu không, coworker sẽ mở nó trên màn hình riêng và điền thông tin như một con người."
+                    "question": "Nó ghi được vào ATS không?",
+                    "answer": "Có, nếu ATS có API hoặc máy chủ MCP. Nếu không, coworker mở nó trên màn hình riêng và điền như một người thật."
                 }
             }
         }

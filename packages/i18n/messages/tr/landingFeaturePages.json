@@ -2,12 +2,12 @@
     "hub": {
         "crumb": "Özellikler",
         "title": "Bir Coworker'ın işi yapmak için ihtiyaç duyduğu her şey.",
-        "lede": "Bellek, skill'ler, uygulamalar ve kendine ait bir bilgisayar. Her Coworker'ın sunduğu her şey ve kontrolü nasıl elinizde tuttuğunuz burada.",
+        "lede": "Bellek, skill'ler, uygulamalar ve kendine ait bir bilgisayar. Her Coworker'ın neyle geldiği ve kontrolün nasıl sizde kaldığı burada.",
         "metaTitle": "Özellikler: bir yapay zeka Coworker'ının sunduğu her şey",
-        "metaDescription": "Bellek, skill'ler, uygulamalar ve kendi bilgisayarı: Chief of Staff'tan güvenliğe, bir Rerun Coworker'ının tüm özellikleri ve kontrolü nasıl korursunuz.",
+        "metaDescription": "Bellek, skill'ler, uygulamalar ve kendi bilgisayarı: Chief of Staff'tan güvenliğe, Rerun Coworker'ının tüm özellikleri ve kontrol sizde.",
         "all": {
             "title": "Tüm özellikler",
-            "lead": "{count, plural, one {# özellik} other {# özellik}}, dört grupta: Coworker'larınız kim, nasıl çalışırlar, onları nereden takip edersiniz ve kontrolü nasıl korursunuz."
+            "lead": "{count, plural, one {# özellik} other {# özellik}}, dört grupta: Coworker'larınız kim, nasıl çalışır, onları nereden izlersiniz, kontrol nasıl sizde kalır."
         },
         "included": {
             "title": "Pro'ya dahil",
@@ -19,25 +19,25 @@
                 "5": "{connectors}+ uygulama",
                 "6": "Kendi yapay zekanız, ek ücret olmadan"
             },
-            "extras": "LinkedIn Pro, WhatsApp Pro ve Slack Pro ücretli uygulamalardır; ek krediler {packCredits} kredilik paketlerle {packPrice} fiyatına alınır.",
+            "extras": "LinkedIn Pro, WhatsApp Pro ve Slack Pro ücretli uygulamadır; ek krediler {packCredits} kredilik paketlerle {packPrice}.",
             "cta": "Planları görün"
         },
         "faq": {
             "1": {
                 "question": "Bu özelliklerin hepsi tek bir planda mı?",
-                "answer": "Evet. Pro, bu sayfadaki tüm özellikleri sınırsız Coworker, sınırsız kullanıcı ve ayda {monthlyCredits} Rerun kredisiyle sunar. Yalnızca LinkedIn Pro, WhatsApp Pro, Slack Pro ve ek krediler ayrıca faturalandırılır."
+                "answer": "Evet. Pro, bu sayfadaki tüm özellikleri sunar: sınırsız Coworker ve kullanıcı, ayda {monthlyCredits} Rerun kredisi. Yalnızca LinkedIn Pro, WhatsApp Pro, Slack Pro ve ek krediler ayrı faturalanır."
             },
             "2": {
                 "question": "Ödemeden önce deneyebilir miyim?",
-                "answer": "Evet. {trialDays} günlük deneme tüm özellikleri açar; aynı anda {trialAgents} Coworker çalışır ve kullanıcı sayısında sınır yoktur."
+                "answer": "Evet. {trialDays} günlük deneme tüm özellikleri açar; aynı anda {trialAgents} Coworker çalışır, kullanıcı sınırı yok."
             },
             "3": {
                 "question": "Her özelliği tek tek kurmam gerekiyor mu?",
-                "answer": "Hayır. Chief of Staff, anlattıklarınızdan yola çıkarak Coworker'larınızı uygulamaları, skill'leri ve rutinleriyle birlikte kurar. Hesaplarınızı, bir Coworker istediğinde bağlarsınız."
+                "answer": "Hayır. Chief of Staff, anlattıklarınızdan Coworker'larınızı uygulamaları, skill'leri ve rutinleriyle kurar. Hesaplarınızı Coworker istediğinde bağlarsınız."
             },
             "4": {
-                "question": "Rerun'u kendi sunucularımda çalıştırabilir miyim?",
-                "answer": "Evet. Rerun, AGPL-3.0 lisanslı açık kaynaktır ve Docker ile kendi sunucunuzda çalışır. Kendi barındırdığınız kurulumda Coworker'lar, bellek, skill'ler, rutinler ve uygulamalar vardır; yalnızca barındırılan bir hizmetin sunabildikleri yoktur: dahil krediler, LinkedIn Pro, WhatsApp Pro ve ücretli veriler."
+                "question": "Rerun'u kendi sunucumda çalıştırabilir miyim?",
+                "answer": "Evet. Rerun AGPL-3.0 lisanslı açık kaynaktır ve Docker ile kendi sunucunuzda çalışır. Kendi barındırdığınız kurulumda Coworker'lar, bellek, skill'ler, rutinler ve uygulamalar vardır; yalnızca barındırılan hizmete özgü olanlar yoktur: dahil krediler, LinkedIn Pro, WhatsApp Pro ve ücretli veriler."
             }
         }
     },
@@ -60,10 +60,10 @@
     "items": {
         "coworkers": {
             "crumb": "Coworker'lar",
-            "title": "İş akışı değil, bir yapay zeka Coworker'ı işe alın.",
-            "lede": "Ona tek cümleyle bir iş verin. Kendi belleği, skill'leri, uygulamaları ve bilgisayarı olur; kendi programıyla çalışır ve ne yaptığını size anlatır.",
+            "title": "İş akışı değil, yapay zeka Coworker'ı işe alın.",
+            "lede": "Ona tek cümleyle bir iş verin. Kendi belleği, skill'leri, uygulamaları ve bilgisayarı olur, kendi programıyla çalışır, ne yaptığını size anlatır.",
             "metaTitle": "Yapay zeka Coworker'ları: bir işi üstlenen ajanlar",
-            "metaDescription": "Rerun Coworker'ı tek bir iş için alınan bir yapay zeka ajanıdır: kendi belleği, skill'leri, uygulamaları ve bulut bilgisayarı vardır. Programla çalışır.",
+            "metaDescription": "Rerun Coworker'ı tek iş için işe alınan yapay zeka ajanı: kendi belleği, skill'leri, uygulamaları, bulut bilgisayarı var. Zamanlamayla çalışır, raporlar.",
             "caption": "Kendi ekranında çalışan, sonra az önce ne yaptığını anlatan bir Coworker.",
             "plate": {
                 "name": "Satış Temsilcisi",
@@ -72,7 +72,7 @@
             "steps": {
                 "1": {
                     "title": "İşi anlatın",
-                    "body": "Chief of Staff'ınıza neye ihtiyacınız olduğunu tek cümleyle söyleyin ya da şablon kütüphanesinden hazır bir Coworker kurun.",
+                    "body": "Chief of Staff'ınıza ne istediğinizi tek cümleyle söyleyin ya da şablon kitaplığından hazır bir Coworker kurun.",
                     "ui": {
                         "2": "Bana yeni bir coworker oluştur",
                         "3": "Şablonlar"
@@ -80,14 +80,14 @@
                 },
                 "2": {
                     "title": "Kendini kurar",
-                    "body": "Soul'unu, skill'lerini ve programını yazar, ardından giriş yapmanız gereken her uygulama için bir kart gösterir.",
+                    "body": "Soul'unu, skill'lerini ve programını yazar, sonra giriş yapmanız gereken her uygulama için bir kart gösterir.",
                     "ui": {
                         "2": "Giriş yap"
                     }
                 },
                 "3": {
                     "title": "Çalışır ve rapor verir",
-                    "body": "Her çalıştırma, ne yaptığını anlatan bir konu bırakır. Size ihtiyaç duyduğunda durup sorar ve her düzeltmeyi hatırlar.",
+                    "body": "Her çalıştırma, yaptıklarını anlatan bir konu bırakır. Size ihtiyaç duyunca durup sorar, her düzeltmeyi hatırlar.",
                     "ui": {
                         "1": "Konular",
                         "2": "Otomasyonlar",
@@ -118,23 +118,23 @@
             "faq": {
                 "1": {
                     "question": "Yapay zeka Coworker'ı nedir?",
-                    "answer": "Çizdiğiniz bir iş akışı yerine tek bir iş için işe aldığınız bir ajan. Bir adı, neden sorumlu olduğunu söyleyen bir soul'u, kendi belleği, skill'leri, dosyaları ve veritabanı, ihtiyaç duyduğu uygulamalar ve rutinleri vardır. O işi her çalıştırmada yeniden yapar ve her adımı kaydeder."
+                    "answer": "Çizdiğiniz iş akışı yerine tek bir iş için işe aldığınız ajan. Adı, neyin sorumlusu olduğunu söyleyen soul'u, kendi belleği, skill'leri, dosyaları, veritabanı, uygulamaları ve rutinleri var. O işi her çalıştırmada yapar, her adımı kaydeder."
                 },
                 "2": {
                     "question": "Prompt ya da kod yazmam gerekiyor mu?",
-                    "answer": "Hayır. İşi sade sözlerle anlatın, Coworker kendi soul'unu, skill'lerini ve programını yazar. Kurduğu her şey kartında okunabilir ve düzenlenebilir kalır: Ayarlar, Skill'ler, Rutinler ve Uygulamalar."
+                    "answer": "Hayır. İşi sade sözlerle anlatın, Coworker soul'unu, skill'lerini ve programını kendisi yazar. Kurduğu her şey kartında okunur ve düzenlenir: Ayarlar, Skill'ler, Rutinler, Uygulamalar."
                 },
                 "3": {
                     "question": "Kaç Coworker'ım olabilir?",
-                    "answer": "İhtiyacınız kadar: Pro'da sınır yok. {trialDays} günlük deneme aynı anda {trialAgents} Coworker çalıştırır; diğerleri kurulur ve Pro başlayana kadar kapalı bekler."
+                    "answer": "İhtiyacınız kadar: Pro'da sınır yok. {trialDays} günlük deneme aynı anda {trialAgents} Coworker çalıştırır, diğerleri kurulur ve Pro başlayana kadar kapalı bekler."
                 },
                 "4": {
                     "question": "Kurulduktan sonra bir Coworker'ı değiştirebilir miyim?",
-                    "answer": "Evet. Soul'unu Ayarlar'da düzenleyin, ihtiyacı olmayan bir yeteneği kapatın, modelini sohbet başına değiştirin ya da kendi talimatlarını yeniden yazmasını isteyin. Değişiklikler bir sonraki çalıştırmada geçerli olur."
+                    "answer": "Evet. Soul'unu Ayarlar'da düzenleyin, kullanmaması gereken bir yeteneği kapatın, modelini sohbet başına değiştirin ya da talimatlarını kendisinin yeniden yazmasını isteyin. Değişiklik sonraki çalıştırmada geçerli olur."
                 },
                 "5": {
                     "question": "İyi çalışan bir Coworker'ı kopyalayabilir miyim?",
-                    "answer": "Evet. Çoğalt, onu skill'leri, anıları, dosyaları, uygulamaları ve rutinleriyle aynı çalışma alanına kopyalar. Paylaş, çalışma alanı dışındaki biri için bir bağlantı oluşturur: anahtarlar, bağlı hesaplar ve sohbet geçmişi asla onunla gitmez."
+                    "answer": "Evet. Çoğalt, onu skill'leri, anıları, dosyaları, uygulamaları ve rutinleriyle aynı çalışma alanına kopyalar. Paylaş, çalışma alanı dışındaki biri için bağlantı oluşturur: anahtarlar, bağlı hesaplar ve sohbet geçmişi onunla gitmez."
                 }
             },
             "docsLabel": "Coworker nedir, okuyun"
@@ -142,18 +142,18 @@
         "chief-of-staff": {
             "crumb": "Chief of Staff",
             "title": "Yapay zeka ekibinizi yöneten bir Chief of Staff.",
-            "lede": "Ne istediğinizi söyleyin, işi doğru Coworker'a aktarır ya da yenisini kurar. Kendiliğinden durumu kontrol eder, nasıl yapacağını söylediğinizde gelen kutunuzu yanıtlar ve ona verdiğiniz adı alır.",
+            "lede": "Ne istediğinizi söyleyin, işi doğru Coworker'a verir ya da yenisini kurar. Kendiliğinden kontrol eder, nasıl yanıtlayacağını söyleyince gelen kutunuzu yanıtlar, verdiğiniz adı taşır.",
             "metaTitle": "Chief of Staff: yapay zeka ekibinizin yöneticisi",
-            "metaDescription": "Rerun Chief of Staff yapay zeka ekibinizi kurar, işi doğru Coworker'a verir, her gün kontrol eder, sorularını sizin adınıza yazılı ya da sesli yanıtlar.",
-            "caption": "Space'i basılı tutun, ne istediğinizi söyleyin: Chief of Staff işi ilgili Coworker'a aktarır.",
+            "metaDescription": "Rerun Chief of Staff yapay zeka ekibinizi kurar, işi doğru Coworker'a verir, her gün kontrol eder, sorularını sizin adınıza yazıyla ya da sesle yanıtlar.",
+            "caption": "Space'i basılı tutun, ne istediğinizi söyleyin: Chief of Staff işi ilgili Coworker'a verir.",
             "plate": {
                 "name": "İçerik Yazarı",
-                "job": "Pazartesi gönderilerinin taslağını hazırlar"
+                "job": "Pazartesi gönderilerini taslaklar"
             },
             "steps": {
                 "1": {
                     "title": "Ona işinizi anlatın",
-                    "body": "İlk kurulumda web sitenizi okur, Brain'i doldurur ve işletme türünüze uygun bir başlangıç ekibi önerir.",
+                    "body": "İlk kurulumda web sitenizi okur, Brain'i doldurur ve işinize uygun bir başlangıç ekibi önerir.",
                     "ui": {
                         "1": "acme.com",
                         "2": "Devam et"
@@ -161,14 +161,14 @@
                 },
                 "2": {
                     "title": "Sade sözlerle isteyin",
-                    "body": "Küresine tıklayın, ⌘K'ya basın ya da Space'i basılı tutun. Bir Coworker kurar, görevi doğru olana gönderir ve çalıştırmayı takip eder.",
+                    "body": "Küresine tıklayın, ⌘K'ya basın ya da Space'i basılı tutun. Coworker kurar, görevi doğru olana yollar, çalıştırmayı izler.",
                     "ui": {
                         "3": "Dün gece ne çalıştı?"
                     }
                 },
                 "3": {
-                    "title": "Durumu kendisi kontrol etsin",
-                    "body": "Çalışma alanınıza kendiliğinden bakar. Vaktinizi hak eden bir şey olduğunda, tek bir sonraki adımla bir konu açar.",
+                    "title": "Kendisi kontrol etsin",
+                    "body": "Çalışma alanınıza kendiliğinden bakar. Zamanınızı hak eden bir şey olunca tek bir sonraki adımla konu açar.",
                     "ui": {
                         "1": "Kendi kendine check-in yapsın",
                         "2": "Genel",
@@ -180,42 +180,42 @@
             "abilities": {
                 "team": {
                     "title": "Ekibinizi kurar",
-                    "line": "Her Coworker'ın soul'unu, skill'lerini ve programını yazar, onu bir Box'a yerleştirir ve kütüphaneden şablon kurar."
+                    "line": "Her Coworker'ın soul'unu, skill'lerini ve programını yazar, bir Box'a yerleştirir, kitaplıktan şablon kurar."
                 },
                 "voice": {
                     "title": "Space'i basılı tutun ve konuşun",
-                    "line": "Panoda Space'i basılı tutun, ne istediğinizi söyleyin ve bırakın. Masaüstü uygulamasında Hızlı soru ile her uygulamadan ona ulaşırsınız."
+                    "line": "Panoda Space'i basılı tutun, ne istediğinizi söyleyin, bırakın. Masaüstü uygulamasında Hızlı soru, her uygulamadan ona ulaştırır."
                 },
                 "inbox": {
                     "title": "Gelen kutunuzu yanıtlar",
-                    "line": "Ne diyeceğini ona söyleyin; Coworker'larınızın sorularını, onay isteklerini ve skill önerilerini sizin adınıza yanıtlar."
+                    "line": "Ne diyeceğini söyleyin; Coworker'larınızın sorularını, onaylarını ve skill önerilerini sizin adınıza yanıtlar."
                 },
                 "check-ins": {
                     "title": "Günlük check-in'ler",
-                    "line": "Çalıştırmaları, Brain'i ve paylaşılan verileri okur, hiçbir şeyi değiştirmez ve yalnızca değecek bir şey olduğunda yazar."
+                    "line": "Çalıştırmaları, Brain'i ve ortak verileri okur, hiçbir şeyi değiştirmez, yalnızca değecek bir şey varsa yazar."
                 }
             },
             "templatesTitle": "Ona yönetecek bir ekip verin.",
             "faq": {
                 "1": {
                     "question": "Chief of Staff nedir?",
-                    "answer": "Her çalışma alanıyla gelen asistan. Her Coworker'ı, her birinin ne yaptığını ve ne üzerinde çalıştığını bilir. Yenilerini kurar, onlara işi aktarır, başarısız bir çalıştırmayı açıklar, Brain'i sizinle birlikte günceller ve Rerun hakkındaki soruları dokümanlardan yanıtlar."
+                    "answer": "Her çalışma alanıyla gelen asistan. Her Coworker'ı, ne yaptığını ve neyle uğraştığını bilir. Yenilerini kurar, onlara iş verir, başarısız çalıştırmayı açıklar, Brain'i sizinle birlikte tutar, Rerun sorularını dokümanlardan yanıtlar."
                 },
                 "2": {
                     "question": "Coworker yöneticisiyle aynı şey mi?",
-                    "answer": "Evet. Coworker yöneticisinin adı artık Chief of Staff ve daha fazlasını yapıyor: ilk ekibinizi kurar, kendiliğinden check-in yapar ve gelen kutunuzu yanıtlar. Aynı sayfa, panonun bir köşesinde aynı yer."
+                    "answer": "Evet. Coworker yöneticisinin adı artık Chief of Staff ve daha fazlasını yapıyor: ilk ekibinizi kurar, kendiliğinden kontrol eder, gelen kutunuzu yanıtlar. Aynı sayfa, panonun köşesinde aynı yer."
                 },
                 "3": {
                     "question": "Ona bir ad verebilir miyim?",
-                    "answer": "Evet. Bir sohbetin başında bir ad almayı önerir, bir yönetici de adı kartından değiştirebilir. Ad çalışma alanına aittir: her üye onu listede, sohbette ve kısayollarda görür. Chief of Staff adına dönmek için alanı boşaltın."
+                    "answer": "Evet. Sohbetin başında bir ad almayı önerir, yönetici de kartından değiştirebilir. Ad çalışma alanınındır: her üye onu listede, sohbette ve kısayollarda görür. Chief of Staff'a dönmek için alanı boşaltın."
                 },
                 "4": {
                     "question": "Bir check-in sırasında ne olur?",
-                    "answer": "Günde bir kez, çalışma saatlerinizde Coworker'larınızı, çalıştırmalarını, Brain'i ve paylaşılan verileri okur. Hiçbir şeyi değiştirmez. Size gereken bir şey varsa, gördüklerini ve önerdiği tek adımı içeren bir konu açar ve telefonunuza gönderir."
+                    "answer": "Günde bir kez, çalışma saatlerinizde Coworker'larınızı, çalıştırmalarını, Brain'i ve ortak verileri okur. Hiçbir şeyi değiştirmez. Size gereken bir şey varsa gördüğünü ve önerdiği tek adımı içeren bir konu açıp telefonunuza gönderir."
                 },
                 "5": {
                     "question": "Benim yerime bir şeyleri onaylar mı?",
-                    "answer": "Yalnızca yanıtlamasını söylediğiniz şeyleri. Bir harcamayı onaylamadan önce sohbetinde sizden onay ister; sizin adınıza asla anahtar yazmaz, bir uygulamada oturum açmaz ya da bir tarayıcıyı devralmaz: bunlar sizde kalır."
+                    "answer": "Yalnızca yanıtlamasını söylediğiniz şeyleri. Harcamayı onaylamadan önce sohbetinde sizden evet ister; sizin adınıza anahtar yazmaz, uygulamada oturum açmaz, tarayıcıyı devralmaz: bunlar sizde kalır."
                 }
             },
             "docsLabel": "Chief of Staff dokümanlarını okuyun"
@@ -223,9 +223,9 @@
         "coworkers-work-together": {
             "crumb": "Birlikte çalışma",
             "title": "Coworker'larınız işi birbirine devreder.",
-            "lede": "Biri müşteri adaylarını bulur, sonraki onlara yazar, üçüncüsü onları CRM'inize kaydeder. Birbirlerini tanıtıcılarıyla çağırır, aynı tablolar, dosyalar ve Brain üzerinden çalışırlar.",
+            "lede": "Biri müşteri adaylarını bulur, sonraki onlara yazar, üçüncüsü CRM'inize işler. Birbirlerini tanıtıcıyla çağırır, aynı tablolardan, dosyalardan ve Brain'den çalışır.",
             "metaTitle": "İşi birbirine devreden yapay zeka Coworker'ları",
-            "metaDescription": "Rerun Coworker'ları birbirini @tanıtıcıyla çağırır, bulduklarını aktarır, tek veritabanı, tek klasör ve tek Brain paylaşır. Zinciri tek yerden okursunuz.",
+            "metaDescription": "Rerun Coworker'ları birbirini @tanıtıcıyla çağırır, bulduklarını aktarır, tek veritabanı, klasör ve Brain paylaşır. Zinciri tek yerden okursunuz.",
             "caption": "Aynı işi sırayla birbirine aktaran üç Coworker, tek bir panoda.",
             "plate": {
                 "name": "Aday Avcısı",
@@ -234,7 +234,7 @@
             "steps": {
                 "1": {
                     "title": "Her birine kendi payını verin",
-                    "body": "Her adım için bir Coworker işe alın ya da bir ekip şablonu kurun. Her soul neden sorumlu olduğunu ve işi kime devrettiğini söyler.",
+                    "body": "Her adım için bir Coworker işe alın ya da ekip şablonu kurun. Her soul neyin sorumlusu olduğunu ve işi kime verdiğini söyler.",
                     "ui": {
                         "1": "Şablonlar",
                         "2": "Ücretsiz kullan"
@@ -249,7 +249,7 @@
                 },
                 "3": {
                     "title": "Zinciri okuyun",
-                    "body": "Her devir, ulaştığı Coworker'da Tümü altında listelenen bir konu açar; ne istendiği ve ne geldiği oradadır.",
+                    "body": "Her devir, ulaştığı Coworker'da Tümü altında bir konu açar: ne istendi, ne geldi.",
                     "ui": {
                         "1": "Konular",
                         "2": "Tümü"
@@ -260,11 +260,11 @@
             "abilities": {
                 "handles": {
                     "title": "@tanıtıcıyla çağırır",
-                    "line": "Bir Coworker'ı anmak için @ yazın. Adını değiştirin, diğerlerinin soul, skill ve rutinlerindeki her @tanıtıcı da güncellenir."
+                    "line": "Coworker'ı anmak için @ yazın. Birinin adını değiştirin, diğerlerinin soul, skill ve rutinlerindeki @tanıtıcı da güncellenir."
                 },
                 "shared-db": {
                     "title": "Tek ortak veritabanı",
-                    "line": "Çalışma alanındaki her Coworker, hangi Box'ta olursa olsun aynı tabloları ve klasörü okur ve yazar."
+                    "line": "Çalışma alanındaki her Coworker, hangi Box'ta olursa olsun aynı tabloları ve klasörü okur, yazar."
                 },
                 "brain": {
                     "title": "Tek Brain",
@@ -272,30 +272,30 @@
                 },
                 "team": {
                     "title": "Birbirlerini görürler",
-                    "line": "Bir Coworker, diğerlerinin durumunu, rutinlerini ve son çalıştırmalarını hiçbirini değiştirmeden okuyabilir."
+                    "line": "Bir Coworker diğerlerinin durumunu, rutinlerini ve son çalıştırmalarını okuyabilir, hiçbirini değiştirmez."
                 }
             },
             "templatesTitle": "İşi birkaç Coworker'ın paylaştığı ekipler.",
             "faq": {
                 "1": {
                     "question": "Bir Coworker işi diğerine nasıl devreder?",
-                    "answer": "Diğerine, sizin yapacağınız gibi @tanıtıcısıyla mesaj atar ve bulduklarını aktarır. Diğeri kendi konusunda çalışır ve yanıt verir. Bir işin bitişiyle uyanan Coworker oradan devam eder."
+                    "answer": "Diğerine, sizin gibi @tanıtıcısıyla mesaj atar, bulduklarını aktarır. Diğeri kendi konusunda çalışır ve yanıt verir. Bir işin bitişiyle uyanan Coworker oradan sürdürür."
                 },
                 "2": {
                     "question": "Zinciri kendim mi kurmalıyım?",
-                    "answer": "Hayır. Her soul'a neden sorumlu olduğunu ve sırada kimin olduğunu yazın ya da ekibi kurmasını Chief of Staff'tan isteyin. Kimin neyle ilgilendiğini bilir ve işi doğru olana aktarır."
+                    "answer": "Hayır. Her soul'a neyin sorumlusu olduğunu ve sıranın kimde olduğunu yazın ya da ekibi kurmasını Chief of Staff'tan isteyin. Kimin neyi yaptığını bilir, işi doğru olana verir."
                 },
                 "3": {
                     "question": "Paylaştıklarını nerede tutarlar?",
-                    "answer": "Brain altındaki ortak veritabanında ve ortak klasörde; ikisi de çalışma alanındaki her Coworker için ortaktır. Her birinin ayrıca, işini diğerlerininkinden ayrı tutmak için kendine ait bir veritabanı ve klasörü vardır."
+                    "answer": "Brain altındaki ortak veritabanında ve ortak klasörde; ikisi de çalışma alanındaki her Coworker'ındır. Her birinin ayrıca kendi veritabanı ve klasörü var, işi diğerlerinden ayrı kalır."
                 },
                 "4": {
                     "question": "Bir Coworker büyük bir görevi bölebilir mi?",
-                    "answer": "Evet. Görev devretme açıkken, bağımsız alt görevleri kendi klasöründe ve kendi dosyalarıyla çalışan geçici alt coworker'lara verir ve getirdiklerini bir araya toplar."
+                    "answer": "Evet. Devretme açıkken bağımsız alt görevleri, kendi klasöründe kendi dosyalarıyla çalışan geçici alt coworker'lara verir, getirdiklerini toplar."
                 },
                 "5": {
                     "question": "Bu çoklu ajanlı bir iş akışı oluşturucu mu?",
-                    "answer": "Aynı sorunu bir tuval olmadan çözer. Bakımı yapılacak düğüm yok: işler için Coworker işe alırsınız ve iş, bir ekipte olduğu gibi aralarında dolaşır."
+                    "answer": "Aynı sorunu tuvalsiz çözer. Bakımı yapılacak düğüm yok: işler için Coworker işe alırsınız, iş bir ekipte olduğu gibi aralarında dolaşır."
                 }
             },
             "docsLabel": "Coworker'ların veri paylaşımını okuyun"
@@ -303,9 +303,9 @@
         "second-brain": {
             "crumb": "İkinci beyin",
             "title": "İşletmeniz için ikinci bir beyin.",
-            "lede": "Ne sattığınız, kime, hangi fiyata ve hangi üslupla; her Coworker'ın çalışmadan önce okuduğu sayfalara bir kez yazılır. Web sitenizden doldurulur, sizinle güncel tutulur.",
+            "lede": "Ne sattığınız, kime, hangi fiyata, hangi üslupla: her Coworker'ın çalışmadan önce okuduğu sayfalara bir kez yazılır. Web sitenizden dolar, sizinle güncel kalır.",
             "metaTitle": "Yapay zeka Coworker'larınızın okuduğu ikinci beyin",
-            "metaDescription": "Rerun Brain teklifinizi, pazarınızı ve üslubunuzu her Coworker'ın okuduğu sayfalarda tutar. Dosya ve .zip aktarın, önerileri inceleyin, eski sürüme dönün.",
+            "metaDescription": "Rerun Brain, teklifinizi, pazarınızı ve üslubunuzu her Coworker'ın okuduğu sayfalarda tutar. Dosya ve .zip aktarın, önerileri inceleyin, eski sürüme dönün.",
             "caption": "Şirket sayfanızda açık Brain ve bekleyen bir Coworker önerisi.",
             "plate": {
                 "name": "Metin Yazarı",
@@ -314,7 +314,7 @@
             "steps": {
                 "1": {
                     "title": "Web sitenizden doldurun",
-                    "body": "Sitenizi girin ve Web sitemden doldur'a tıklayın. Şirket, teklif, pazar ve üslup sayfaları kaynaklarıyla birlikte dakikalar içinde hazır olur.",
+                    "body": "Sitenizi girin, Web sitemden doldur'a tıklayın. Şirket, teklif, pazar ve üslup sayfaları kaynaklarıyla dakikalar içinde gelir.",
                     "ui": {
                         "1": "Brain",
                         "2": "acme.com",
@@ -323,7 +323,7 @@
                 },
                 "2": {
                     "title": "Elinizdekileri içe aktarın",
-                    "body": "Dosyaları, bir .zip'i ya da bütün bir klasörü bırakın. Bir .zip klasörleriyle birlikte açılır, seçtiğiniz Box ve etiketler altında dosyalanır.",
+                    "body": "Dosyaları, .zip'i ya da bütün klasörü bırakın. .zip klasörleriyle açılır, seçtiğiniz Box ve etiketlerle dosyalanır.",
                     "ui": {
                         "1": "İçe aktar",
                         "2": "Klasör seç",
@@ -332,7 +332,7 @@
                 },
                 "3": {
                     "title": "Önerdiklerini inceleyin",
-                    "body": "Bir Coworker yeni bir bilgi bulduğunda bunu önerir. İncele'ye tıklayın, öncesini ve sonrasını okuyun, ardından Kabul et ya da Kapat.",
+                    "body": "Coworker yeni bir bilgi bulunca önerir. İncele'ye tıklayın, öncesini ve sonrasını okuyun, Kabul et ya da Kapat.",
                     "ui": {
                         "1": "İncele",
                         "2": "Kabul et",
@@ -344,42 +344,42 @@
             "abilities": {
                 "pages": {
                     "title": "Yerinde düzenlediğiniz sayfalar",
-                    "line": "Bloklar için /, başka bir sayfaya bağlantı için [[ yazın. Siz yazarken kaydeder ve her üye düzenleyebilir."
+                    "line": "Bloklar için /, başka sayfaya bağlantı için [[ yazın. Yazdıkça kaydeder, her üye düzenleyebilir."
                 },
                 "import": {
                     "title": ".zip dosyaları ve klasörler",
-                    "line": "İçe aktarma, bir klasörün ya da .zip'in ağaç yapısını korur ve Mac'in eklediği dosyaları dışarıda bırakır."
+                    "line": "İçe aktarma, klasörün ya da .zip'in ağaç yapısını korur, Mac'in eklediği dosyaları almaz."
                 },
                 "history": {
                     "title": "Her sürüm saklanır",
-                    "line": "Sürüm geçmişi kimin neyi değiştirdiğini gösterir: bir kişi, bir Coworker ya da web sitesi içe aktarması. Her sürümü geri yükleyin."
+                    "line": "Sürüm geçmişi kimin neyi değiştirdiğini gösterir: kişi, Coworker ya da web sitesi aktarımı. Her sürümü geri yükleyin."
                 },
                 "boxes": {
                     "title": "Box'a göre dosyalanır",
-                    "line": "Her ekibin sayfaları kendi Coworker'ları için önce gelir. Dosyalama hiçbir şeyi gizlemez: herkes yine her şeyi okuyabilir."
+                    "line": "Her ekibin sayfaları kendi Coworker'ları için önce gelir. Dosyalama bir şeyi gizlemez: herkes her şeyi okuyabilir."
                 }
             },
             "templatesTitle": "Sizin gibi konuşması gereken Coworker'lar.",
             "faq": {
                 "1": {
                     "question": "Brain'e neler girer?",
-                    "answer": "Yeni bir çalışana anlatacaklarınız: ne sattığınız ve hangi fiyata, kimin aldığı, ekibiniz, üslubunuz, araçlarınız ve öncelikleriniz; ayrıca müşteriler, rakipler, ürünler ve kararlar için sayfalar. Ortak klasörü ve ortak veritabanını da barındırır."
+                    "answer": "Yeni bir çalışana anlatacaklarınız: ne sattığınız, hangi fiyata, kimin aldığı, ekibiniz, üslubunuz, araçlarınız, önceliklerinizi; ayrıca müşteri, rakip, ürün ve karar sayfaları. Ortak klasör ve ortak veritabanı da burada."
                 },
                 "2": {
                     "question": "Elimdeki belgeleri içe aktarabilir miyim?",
-                    "answer": "Evet. Dosyaları, bir .zip arşivini ya da bir klasörü Dosyalar bölümüne veya bir Box'a bırakın. Bir .zip, kendi klasörleri korunarak adını taşıyan bir klasöre açılır. İçe aktar'a tıklamadan önce listeyi görür, bir dosyayı çıkarabilirsiniz."
+                    "answer": "Evet. Dosyaları, .zip arşivini ya da klasörü Dosyalar bölümüne veya bir Box'a bırakın. .zip, kendi klasörleri korunarak adını taşıyan klasöre açılır. İçe aktar'a tıklamadan önce listeyi görür, dosya çıkarabilirsiniz."
                 },
                 "3": {
-                    "question": "Bir Coworker bir sayfayı kendi başına değiştirebilir mi?",
-                    "answer": "Hayır. Kendi bulduğu bir bilgi, Kabul et ya da Kapat diyeceğiniz bir öneriye dönüşür ve kapatılan bir değişiklik bir daha önerilmez. Sohbette ona söylediğiniz bir bilgi ise Geri al seçeneğiyle hemen yazılır."
+                    "question": "Coworker bir sayfayı kendi başına değiştirir mi?",
+                    "answer": "Hayır. Kendi bulduğu bilgi, Kabul et ya da Kapat diyeceğiniz bir öneri olur; kapattığınız değişiklik bir daha önerilmez. Sohbette söylediğiniz bilgi Geri al ile hemen yazılır."
                 },
                 "4": {
                     "question": "Bir sayfanın üzerine yazılırsa ne olur?",
-                    "answer": "Her değişiklik saklanır. Sayfanın Daha fazla menüsünden Sürüm geçmişi'ni açın, bir sürüm seçin ve Bu sürümü geri yükle'ye tıklayın. Geçerli sürüm geçmişte kalır."
+                    "answer": "Her değişiklik saklanır. Sayfanın Daha fazla menüsünden Sürüm geçmişi'ni açın, bir sürüm seçin, Bu sürümü geri yükle'ye tıklayın. Geçerli sürüm geçmişte kalır."
                 },
                 "5": {
                     "question": "Brain bir Coworker'ın belleğinden nasıl ayrılır?",
-                    "answer": "Brain, tüm çalışma alanının şirket hakkında bildikleridir. Bir Coworker'ın belleği kendi işiyle ilgili bilgileri tutar ve hiçbir şey kullanmadığında silinip gider. Bir kişinin Brain'e yazdığı ya da onayladığı şey belleğe üstün gelir."
+                    "answer": "Brain, tüm çalışma alanının şirket hakkında bildiğidir. Coworker belleği kendi işine dair bilgileri tutar, kullanılmayınca silinir. Bir kişinin Brain'e yazdığı ya da onayladığı, belleğe üstün gelir."
                 }
             },
             "docsLabel": "Brain dokümanlarını okuyun"
@@ -387,9 +387,9 @@
         "computer-use": {
             "crumb": "Bilgisayar kullanımı",
             "title": "Her Coworker kendi ekranında çalışır.",
-            "lede": "Bir uygulamanın API'si yoksa Coworker'ınız onu kendi bulut bilgisayarındaki gerçek bir tarayıcıda açar ve tıklayarak ilerler. Canlı izleyin, istediğiniz an kontrolü alın.",
+            "lede": "Uygulamanın API'si yoksa Coworker'ınız onu kendi bulut bilgisayarındaki gerçek tarayıcıda açıp tıklayarak ilerler. Canlı izleyin, istediğiniz an kontrolü alın.",
             "metaTitle": "Bilgisayar kullanımı: kendi ekranı olan yapay zeka ajanı",
-            "metaDescription": "Her Rerun Coworker'ının tarayıcı ve terminal içeren bir bulut bilgisayarı vardır. API'si olmayan sitelerde tıklar, modelin asla görmediği şifreleri yazar.",
+            "metaDescription": "Her Rerun Coworker'ının tarayıcılı ve terminalli bir bulut bilgisayarı var. API'siz sitelerde tıklar, modelin hiç görmediği şifreleri yazar.",
             "caption": "Coworker'ın kendi ekranında, hesabınızda oturum açmış gerçek bir tarayıcı.",
             "plate": {
                 "name": "İhale Avcısı",
@@ -398,11 +398,11 @@
             "steps": {
                 "1": {
                     "title": "Tarayıcısını açar",
-                    "body": "Bir görev API'si olmayan bir site gerektirdiğinde tarayıcısını açar; bir insan gibi tıklar, yazar ve kaydırır."
+                    "body": "Görev API'siz bir site gerektirince tarayıcısını açar, insan gibi tıklar, yazar, kaydırır."
                 },
                 "2": {
                     "title": "İzlersiniz ya da devralırsınız",
-                    "body": "Kartındaki küçük resim ekranını canlı gösterir. Masaüstünü açmak için tıklayın, kullanmak için Kontrolü al'a basın.",
+                    "body": "Kartındaki küçük resim ekranını canlı gösterir. Masaüstünü açmak için tıklayın, kullanmak için Kontrolü al.",
                     "ui": {
                         "1": "Bilgisayarı",
                         "2": "Masaüstü: İhale Avcısı",
@@ -411,7 +411,7 @@
                 },
                 "3": {
                     "title": "Zor kısımları size bırakır",
-                    "body": "Bir oturum açma ya da captcha için size sorar: Tarayıcıyı aç, adımı yapın, Bitti'ye tıklayın. Oradan devam eder.",
+                    "body": "Oturum açma ya da captcha için size sorar: Tarayıcıyı aç, adımı yapın, Bitti'ye tıklayın. O devam eder.",
                     "ui": {
                         "1": "Tarayıcıyı aç",
                         "2": "Bitti"
@@ -422,42 +422,42 @@
             "abilities": {
                 "desktop": {
                     "title": "Tam bir masaüstü",
-                    "line": "Çalışma alanınızın makinesinde, kendine ait bir ekranda tarayıcı, dosya yöneticisi ve terminal."
+                    "line": "Çalışma alanınızın makinesinde, kendi ekranında tarayıcı, dosya yöneticisi ve terminal."
                 },
                 "take-control": {
                     "title": "Kontrolü alın",
-                    "line": "İstediğiniz an ekranını kendiniz kullanın. Coworker sonrasında orada ne yaptığınızı görür."
+                    "line": "İstediğiniz an ekranını kendiniz kullanın. Coworker sonradan ne yaptığınızı görür."
                 },
                 "secrets": {
                     "title": "Görünmeden yazılan şifreler",
-                    "line": "Saklanan bir gizli bilgiyi değişken adıyla yazar: değer sayfaya gider, asla modele gitmez."
+                    "line": "Saklı bir gizli bilgiyi değişken adıyla yazar: değer sayfaya gider, modele asla gitmez."
                 },
                 "session": {
                     "title": "Bir kez oturum açılır",
-                    "line": "Oturum açtığınız her şey o Coworker'ın tarayıcısında kalır, sonraki çalıştırmalarına hazır."
+                    "line": "Oturum açtığınız her şey o Coworker'ın tarayıcısında kalır, sonraki çalıştırmalara hazır."
                 }
             },
             "templatesTitle": "API'nin gitmediği yere giden Coworker'lar.",
             "faq": {
                 "1": {
                     "question": "Bilgisayar kullanımı nedir?",
-                    "answer": "Bir Coworker kendi ekranını görür ve kullanır: tarayıcısında, dosyalarında ve terminalinde tıklar, yazar ve kaydırır. API'si olmayan bir portalı bu şekilde kullanır; formları doldurur ve sonuçları bir insan gibi okur."
+                    "answer": "Coworker kendi ekranını görür ve kullanır: tarayıcısında, dosyalarında, terminalinde tıklar, yazar, kaydırır. API'siz portalı böyle kullanır; formları doldurur, sonuçları insan gibi okur."
                 },
                 "2": {
                     "question": "Ne yaptığını izleyebilir miyim?",
-                    "answer": "Evet. Kartındaki küçük resim, çalışırken ekranı canlı gösterir. Masaüstünü bir pencerede açmak için tıklayın ya da kendiniz kullanmak için Kontrolü al'a basın, sonra devam etmesine izin verin."
+                    "answer": "Evet. Kartındaki küçük resim çalışırken ekranı canlı gösterir. Masaüstünü pencerede açmak için tıklayın ya da Kontrolü al ile kendiniz kullanın, sonra devam etmesine izin verin."
                 },
                 "3": {
                     "question": "Hesaplarıma nasıl oturum açar?",
-                    "answer": "Ekranda sizden bir sıra ister: Tarayıcıyı aç, tarayıcısını sizin için açar; oturum açar ya da captcha'yı çözersiniz, ardından Bitti'ye tıklarsınız. Oturum açtığınız her şey o Coworker'ın tarayıcısında kalır."
+                    "answer": "Ekranda sizden sıra ister: Tarayıcıyı aç tarayıcısını sizin için açar, oturum açar ya da captcha'yı çözer, Bitti'ye tıklarsınız. Oturum açtığınız her şey o Coworker'ın tarayıcısında kalır."
                 },
                 "4": {
                     "question": "Yapay zeka yazdığı şifreleri görür mü?",
-                    "answer": "Hayır. Bir gizli bilgi, çalışma alanınızın makinesinde bir değişken adı altında saklanır. Coworker onu bu adla sayfaya yazar; değer asla sohbete girmez ve modele ulaşmaz."
+                    "answer": "Hayır. Gizli bilgi, çalışma alanınızın makinesinde değişken adıyla saklanır. Coworker sayfaya bu adla yazar; değer sohbete girmez, modele ulaşmaz."
                 },
                 "5": {
                     "question": "Coworker'larım tek bir bilgisayarı mı paylaşır?",
-                    "answer": "Çalışma alanının makinesini paylaşırlar; her birinin kendi ekranı, kendi oturumlarıyla kendi tarayıcısı, kendi klasörü ve kendi veritabanı vardır."
+                    "answer": "Çalışma alanının makinesini paylaşırlar; her birinin kendi ekranı, kendi oturumlarıyla kendi tarayıcısı, klasörü ve veritabanı var."
                 }
             },
             "docsLabel": "Bilgisayarı hakkında okuyun"
@@ -465,10 +465,10 @@
         "your-computer": {
             "crumb": "Bilgisayarınız",
             "title": "Kendi bilgisayarınızı Coworker'larınıza ödünç verin.",
-            "lede": "Mac'inizi ya da PC'nizi masaüstü uygulamasından bağlayın. Sohbette # ile adını verin; Coworker'larınız orada sizin onayınızla komut çalıştırır, dosya okur ve uzun işler başlatır.",
-            "metaTitle": "Kendi bilgisayarınızı yapay zeka Coworker'larınıza bağlayın",
-            "metaDescription": "Mac, Windows ya da Linux bilgisayarınızı Rerun'a bağlayın. Sohbette # ile adını verin, Coworker'larınız onayınızla orada komut ve uzun işler çalıştırsın.",
-            "caption": "2. günün ham çekimlerini #studio-pc üzerinde kodlayın: komut İzin ver'i bekliyor.",
+            "lede": "Mac'inizi ya da PC'nizi masaüstü uygulamasından bağlayın. Sohbette # ile adını verin; Coworker'larınız onayınızla komut çalıştırır, dosya okur, uzun işler başlatır.",
+            "metaTitle": "Bilgisayarınızı yapay zeka Coworker'larınıza bağlayın",
+            "metaDescription": "Mac, Windows veya Linux bilgisayarınızı Rerun'a bağlayın. Sohbette # ile adını verin, Coworker'larınız onayınızla komut ve uzun işler çalıştırsın.",
+            "caption": "2. günün ham çekimlerini #studio-pc'de kodla: komut İzin ver'i bekliyor.",
             "plate": {
                 "name": "Video Editörü",
                 "job": "Ham çekimleri Mac'inizde kurgular"
@@ -476,7 +476,7 @@
             "steps": {
                 "1": {
                     "title": "Masaüstü uygulamasından bağlayın",
-                    "body": "Masaüstü uygulamasını kurun, hesabınızı ve ardından Masaüstü uygulaması'nı açın. Bu bilgisayar altında Bağla'ya tıklayın ve bir ad verin.",
+                    "body": "Masaüstü uygulamasını kurun, hesabınızı, sonra Masaüstü uygulaması'nı açın. Bu bilgisayar altında Bağla'ya tıklayıp ad verin.",
                     "ui": {
                         "1": "Hesap",
                         "2": "Masaüstü uygulaması",
@@ -486,14 +486,14 @@
                 },
                 "2": {
                     "title": "# ile adını verin",
-                    "body": "Mesaj kutusuna # yazın ve bilgisayarı seçin: #studio-pc mesajınıza eklenir, böylece Coworker makineyi bilir.",
+                    "body": "Mesaj kutusuna # yazıp bilgisayarı seçin: #studio-pc mesaja eklenir, Coworker makineyi bilir.",
                     "ui": {
                         "2": "#studio-pc"
                     }
                 },
                 "3": {
                     "title": "Komutu onaylayın",
-                    "body": "Kart, komutu ve klasörünü gösterir. Bir kez İzin ver'e, programa Her zaman izin ver'e ya da Reddet'e tıklayın.",
+                    "body": "Kart komutu ve klasörünü gösterir. Bir kez İzin ver, program için Her zaman izin ver ya da Reddet.",
                     "ui": {
                         "1": "İzin ver",
                         "2": "ffmpeg için her zaman izin ver",
@@ -505,42 +505,42 @@
             "abilities": {
                 "jobs": {
                     "title": "Uzun işler",
-                    "line": "Render'lar, eğitimler ve büyük indirmeler iş olarak çalışır, aynı anda en fazla {remoteMaxJobs} tane. Coworker sonuçla birlikte uyanır."
+                    "line": "Render, eğitim ve büyük indirmeler iş olarak çalışır, aynı anda en fazla {remoteMaxJobs}. Coworker sonuçla uyanır."
                 },
                 "files": {
                     "title": "Dosyalarınız yerinde kalır",
-                    "line": "Yalnızca ihtiyacı olanı, dosya neredeyse orada okur ve çalışma klasörünüzün dışında önce sorar."
+                    "line": "Yalnızca ihtiyacı olanı, dosya neredeyse orada okur; çalışma klasörünüzün dışında önce sorar."
                 },
                 "approvals": {
                     "title": "Üç onay modu",
-                    "line": "Sor, sonra hatırla (varsayılan), Her seferinde sor ya da Tam erişim. sudo yalnızca siz izin verirseniz, asla disk silme yok."
+                    "line": "Sor, sonra hatırla (varsayılan), Her seferinde sor ya da Tam erişim. sudo yalnızca izin verirseniz, disk silme asla."
                 },
                 "pause": {
                     "title": "Tek tıkla duraklatın",
-                    "line": "Uygulamadaki ya da tepsi simgesindeki Duraklat, orada çalışan her şeyi durdurur ve siz devam ettirene kadar yeni işi reddeder."
+                    "line": "Uygulamadaki ya da tepsi simgesindeki Duraklat, orada çalışan her şeyi durdurur, siz devam ettirene kadar yeni işi reddeder."
                 }
             },
             "templatesTitle": "Makinenize ihtiyaç duyan Coworker'lar.",
             "faq": {
                 "1": {
                     "question": "Neden kendi bilgisayarımı bağlayayım?",
-                    "answer": "Makinenizde yapılması gereken işler için: video kurgusu, GPU'nuz, yerel modeller, taşınamayacak kadar büyük dosyalar. Coworker bulutta kalır; bilgisayarınız yalnızca masaüstü uygulaması açıkken ve yalnızca istenen şeyi çalıştırır."
+                    "answer": "Makinenizde olması gereken işler için: video kurgusu, GPU'nuz, yerel modeller, taşınamayacak büyük dosyalar. Coworker bulutta kalır, bilgisayarınız masaüstü uygulaması açıkken yalnızca istenen şeyi çalıştırır."
                 },
                 "2": {
                     "question": "Bir Coworker sormadan neleri çalıştırabilir?",
-                    "answer": "Varsayılan modda yalnızca Her zaman izin ver'e tıkladığınız programları. Her yeni program sorar, çalışma klasörünüzün dışındaki bir yol da sorar; gizli bilgilerin bulunduğu yerler ise Tam erişimde bile her zaman sorar."
+                    "answer": "Varsayılan modda yalnızca Her zaman izin ver dediğiniz programlar. Her yeni program sorar, çalışma klasörü dışındaki yol da; gizli bilgilerin durduğu yerler Tam erişimde bile sorar."
                 },
                 "3": {
                     "question": "Hangi bilgisayarları bağlayabilirim?",
-                    "answer": "Masaüstü uygulamasını çalıştıran her bilgisayar: macOS 13 veya üzeri bir Mac, Windows 10 veya üzeri bir PC (beta) ya da Linux x64 bir makine."
+                    "answer": "Masaüstü uygulamasını çalıştıran her bilgisayar: macOS 13+ Mac, Windows 10+ PC (beta) ya da Linux x64."
                 },
                 "4": {
                     "question": "Dizüstü bilgisayarım uyku moduna geçerse ne olur?",
-                    "answer": "Çalışan bir iş bilgisayarı uyanık tutar, ancak kapağı kapatmak onu yine uyutur: iş, bilgisayar uyandığında devam eder. Uygulamanın penceresini kapatmak işleri çalışır tutar; uygulamadan çıkmak ise size sorduktan sonra onları durdurur."
+                    "answer": "Çalışan iş bilgisayarı uyanık tutar ama kapak kapanınca uyur: iş uyanınca sürer. Uygulama penceresini kapatmak işleri çalışır tutar; uygulamadan çıkmak size sorup onları durdurur."
                 },
                 "5": {
-                    "question": "Ekip arkadaşlarım bilgisayarımı kullanabilir mi?",
-                    "answer": "Çalışma alanındaki herkes bağlı bir bilgisayarı kendi Coworker'ları aracılığıyla kullanabilir ve her yeni program yine onay ister. Bir yönetici ya da bilgisayarı bağlayan kişi ayarlarını değiştirir veya onu kaldırır; bu her şeyi anında durdurur."
+                    "question": "Ekip arkadaşlarım bilgisayarımı kullanır mı?",
+                    "answer": "Çalışma alanındaki herkes bağlı bilgisayarı kendi Coworker'larıyla kullanabilir, her yeni program yine onay ister. Yönetici ya da bağlayan kişi ayarlarını değiştirir veya kaldırır; bu her şeyi anında durdurur."
                 }
             },
             "docsLabel": "Bilgisayarlar dokümanlarını okuyun"
@@ -548,9 +548,9 @@
         "tools": {
             "crumb": "Araçlar",
             "title": "{connectors}+ araca bağlı.",
-            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, LinkedIn'iniz, WhatsApp'ınız ve gösterdiğiniz her MCP sunucusu. Bir kez oturum açın, seçtiğiniz her Coworker kullanabilsin.",
+            "lede": "Gmail, Slack, Stripe, HubSpot, Notion, Shopify, LinkedIn'iniz, WhatsApp'ınız ve gösterdiğiniz her MCP sunucusu. Bir kez oturum açın, seçtiğiniz her Coworker kullanır.",
             "metaTitle": "{connectors}+ araç ve entegrasyon, plana dahil",
-            "metaDescription": "Coworker'larınız Gmail, Slack, Stripe, HubSpot, Shopify ve {connectors}+ araca, her MCP sunucusuna ve API'ye erişir. Bir kez oturum açın, ek ücret yok.",
+            "metaDescription": "Coworker'larınız Gmail, Slack, Stripe, HubSpot, Shopify ve {connectors}+ araca, her MCP sunucusuna ve API'ye ulaşır. Tek oturum açma, uygulama başına ücret yok.",
             "caption": "Bir Coworker'ın açabildiği uygulamalar ve ötesinde eriştiği {connectors}+ araç.",
             "plate": {
                 "name": "Destek Temsilcisi",
@@ -559,7 +559,7 @@
             "steps": {
                 "1": {
                     "title": "Uygulamayı seçin",
-                    "body": "Coworker'ın Uygulamalar ekranını açın ve kitaplıkta arayın ya da hizmetin adını sohbette söyleyin yeter.",
+                    "body": "Coworker'ın Uygulamalar ekranını açıp kitaplıkta arayın ya da hizmetin adını sohbette yazın.",
                     "ui": {
                         "1": "Uygulamalar",
                         "2": "Kitaplık",
@@ -568,7 +568,7 @@
                 },
                 "2": {
                     "title": "Bir kez oturum açın",
-                    "body": "Oturum açın ya da maskeli bir forma bir anahtar yapıştırın. Hesap Vault'a gider, diğer Coworker'larınız için hazır olur.",
+                    "body": "Oturum açın ya da maskeli forma anahtar yapıştırın. Hesap Vault'a gider, diğer Coworker'larınız için hazır olur.",
                     "ui": {
                         "2": "Bağla",
                         "3": "Vault"
@@ -576,7 +576,7 @@
                 },
                 "3": {
                     "title": "Bir sonraki çalıştırmada kullanır",
-                    "body": "Uygulama, araçlarını ve onları nasıl kullanacağına dair bir skill getirir. Büyük bir araç seti yalnızca bir görev ihtiyaç duyduğunda yüklenir.",
+                    "body": "Uygulama araçlarını ve nasıl kullanılacağını anlatan bir skill getirir. Büyük araç seti yalnızca görev gerektirince yüklenir.",
                     "ui": {
                         "1": "Kurulu",
                         "2": "Skill'ler"
@@ -587,26 +587,26 @@
             "abilities": {
                 "library": {
                     "title": "Bir uygulama kitaplığı",
-                    "line": "E-posta, takvim, CRM, ödeme, mağaza, depolama ve reklam için hazır uygulamalar; her birinin kendi skill'i var."
+                    "line": "E-posta, takvim, CRM, ödeme, mağaza, depolama ve reklam için hazır uygulamalar, her birinin kendi skill'i var."
                 },
                 "mcp": {
                     "title": "Her MCP sunucusu",
-                    "line": "Bir sunucuyu HTTP, SSE ya da yerel bir komutla, başlıkları ve değişkenleriyle kaydedin. Araçları diğerlerine eklenir."
+                    "line": "Sunucuyu HTTP, SSE ya da yerel komutla, başlıkları ve değişkenleriyle kaydedin. Araçları diğerlerine katılır."
                 },
                 "linkedin-whatsapp": {
                     "title": "LinkedIn ve WhatsApp Pro",
-                    "line": "LinkedIn'inizden müşteri arayın, WhatsApp numaranızdan yanıtlayın. Gelen bir yanıt Coworker'ı uyandırır. Hesap başına aylık {linkedinPrice}."
+                    "line": "LinkedIn'inizden müşteri arayın, WhatsApp numaranızdan yanıtlayın. Yanıt gelince Coworker uyanır. Hesap başına ayda {linkedinPrice}."
                 },
                 "included": {
                     "title": "Plana dahil",
-                    "line": "Kitaplıktaki diğer tüm uygulamalar, uygulama başına birden çok hesap; uygulama başına da çalıştırma başına da ücret yok."
+                    "line": "Kitaplıktaki diğer tüm uygulamalar, uygulama başına birden çok hesap; uygulama ya da çalıştırma başına ücret yok."
                 }
             },
             "templatesTitle": "Uygulamalarınızda yaşayan Coworker'lar.",
             "faq": {
                 "1": {
                     "question": "{connectors}+ araç arasında hangileri var?",
-                    "answer": "Kitaplık, bir işletmenin dayandığı uygulamaları barındırır: Gmail ve Outlook, takvimler, Slack, HubSpot gibi CRM'ler, Stripe, Shopify, Notion, depolama alanları ve reklam platformları. Geri kalanına barındırılan MCP sunucularıyla ulaşılır."
+                    "answer": "Kitaplıkta bir işletmenin çalıştığı uygulamalar var: Gmail ve Outlook, takvimler, Slack, HubSpot gibi CRM'ler, Stripe, Shopify, Notion, depolama alanları ve reklam platformları. Gerisine barındırılan MCP sunucuları ulaşır."
                 },
                 "2": {
                     "question": "Aracım kitaplıkta yoksa ne olur?",
@@ -625,7 +625,7 @@
                     "answer": "Her hesabın önerilen günlük bir davet ve profil görüntüleme temposu vardır. Bu aşıldığında Coworker yine istediğinizi yapar ve sizi bir kez uyarır. LinkedIn hesabın yavaşlamasını isterse, Coworker'lar onu bir gün kullanmaz."
                 },
                 "6": {
-                    "question": "Bir Coworker, uygulaması olmayan bir API'yi çağırabilir mi?",
+                    "question": "Coworker uygulaması olmayan bir API'yi çağırabilir mi?",
                     "answer": "Evet. Anahtarı maskeli bir formla ister, ardından API'yi kendi makinesinden çağırır ve anahtarı $'{VARIABLE_NAME}' olarak adlandırır. Değer çalışma anında çözülür ve asla modele ulaşmaz."
                 },
                 "7": {
@@ -637,9 +637,9 @@
         },
         "lead-data": {
             "crumb": "Aday ve SEO verileri",
-            "title": "İstediğiniz an e-postalar, telefon numaraları ve sıralamalar.",
-            "lede": "Coworker'ınız potansiyel müşterileri iş e-postaları ve telefon numaralarıyla bulur, arama hacimlerini ve backlink'leri kontrol eder, maliyeti onayladığınızda Rerun kredilerinizden öder.",
-            "metaTitle": "Yapay zeka ajanları için aday zenginleştirme ve SEO verisi",
+            "title": "E-posta, telefon, sıralama: istediğinizde.",
+            "lede": "Coworker'ınız iş e-postaları ve telefon numaralarıyla potansiyel müşteri bulur, arama hacimlerini ve backlink'leri kontrol eder; maliyeti onayladığınızda Rerun kredilerinizden öder.",
+            "metaTitle": "YZ ajanları için aday zenginleştirme ve SEO verisi",
             "metaDescription": "Rerun Coworker'ları, onayınızla kredilerinizden iş e-postası, telefon, arama hacmi ve backlink satın alır. Ya da Apollo veya Prospeo'yu bağlayın.",
             "caption": "Kredi cinsinden Tahmini toplam, ardından Bir kez onayla, Her zaman izin ver ya da Şimdi değil.",
             "plate": {
@@ -694,7 +694,7 @@
             "templatesTitle": "Taze veriyle çalışan Coworker'lar.",
             "faq": {
                 "1": {
-                    "question": "Ücretli veriler nasıl faturalandırılır?",
+                    "question": "Ücretli veri nasıl faturalanır?",
                     "answer": "Her çağrı Rerun kredilerinizden ödenir. Pro her ay {monthlyCredits} kredi içerir; {packCredits} kredilik bir paket {packPrice} tutar, süresi dolmaz ve ayın kredileri bittiğinde kullanılır."
                 },
                 "2": {
@@ -711,7 +711,7 @@
                 },
                 "5": {
                     "question": "Kendi barındırdığım kurulumda ücretli veri var mı?",
-                    "answer": "Hayır. Kendi barındırdığınız Rerun veri satmaz. Apollo ya da Semrush gibi sağlayıcıları orada kendi API anahtarlarınızla uygulama veya MCP sunucusu olarak ekleyin."
+                    "answer": "Hayır. Kendi barındırdığınız Rerun veri satmaz. Apollo ya da Semrush gibi sağlayıcıları orada kendi API anahtarlarınızla uygulama ya da MCP olarak ekleyin."
                 }
             },
             "docsLabel": "Ücretli veri dokümanlarını okuyun"
@@ -730,7 +730,7 @@
             "steps": {
                 "1": {
                     "title": "İndirin ve oturum açın",
-                    "body": "Rerun'u rerun.build/download adresinden indirin, ardından Google ile oturum aç ya da Apple ile oturum aç'a tıklayın. Uygulama kendini günceller.",
+                    "body": "Rerun'u rerun.build/download'dan indirin, sonra Google ile oturum aç ya da Apple ile oturum aç. Uygulama kendini günceller.",
                     "ui": {
                         "1": "Google ile oturum aç",
                         "2": "Apple ile oturum aç"
@@ -769,7 +769,7 @@
                 },
                 "notifications": {
                     "title": "Yerel bildirimler",
-                    "line": "Başka bir uygulamaya geçtiğiniz anda gelir, Mac'inizin Dock simgesinde bir sayaçla."
+                    "line": "Başka bir uygulamadayken anında gelir; Mac'inizin Dock simgesinde bir sayaçla."
                 }
             },
             "templatesTitle": "Dock'ta tutmaya değer Coworker'lar.",
@@ -887,7 +887,7 @@
             "lede": "Çalışma alanınız, bulutta kendine özel bir makineye sahip olur. Coworker'larınız dizüstünüz açık olsun ya da olmasın programlarına ve olaylara göre çalışır.",
             "metaTitle": "Özel bir makinede 7/24 çalışan yapay zeka ajanları",
             "metaDescription": "Her Rerun çalışma alanı bulutta özel bir makinede çalışır. Coworker'lar program, webhook, LinkedIn ya da WhatsApp yanıtıyla, dizüstü kapalıyken başlar.",
-            "caption": "Aynı çalışma alanı sabah 7'de ve gece 3'te: çalıştırma her iki durumda da gerçekleşir.",
+            "caption": "Sabah 7'de ve gece 3'te aynı çalışma alanı: çalıştırma yine olur.",
             "plate": {
                 "name": "Kesinti İzleyicisi",
                 "job": "Sitelerinizi her saat kontrol eder"
@@ -905,7 +905,7 @@
                 },
                 "2": {
                     "title": "Ya da ona bir webhook verin",
-                    "body": "Bir tetikleyici oluşturun, Webhook URL'sini kopyalayın ve Stripe'a ya da herhangi bir hizmete yapıştırın. Her çağrı, yükle birlikte bir çalıştırma başlatır.",
+                    "body": "Bir tetikleyici oluşturun, Webhook URL'sini kopyalayıp Stripe'a ya da başka bir hizmete yapıştırın. Her çağrı, yükle bir çalıştırma başlatır.",
                     "ui": {
                         "1": "Tetikleyiciler",
                         "2": "Tetikleyici oluştur",
@@ -925,7 +925,7 @@
             "abilities": {
                 "machine": {
                     "title": "Kendine ait bir makine",
-                    "line": "Diğer tüm hesaplardan yalıtılmıştır; Coworker'larınızın dosyalarını, veritabanlarını, oturumlarını ve ekranlarını barındırır."
+                    "line": "Diğer hesaplardan yalıtılmış; Coworker'larınızın dosyalarını, veritabanlarını, oturumlarını ve ekranlarını barındırır."
                 },
                 "europe": {
                     "title": "Avrupa veya Kuzey Amerika",
@@ -933,7 +933,7 @@
                 },
                 "schedules": {
                     "title": "Sade sözlerle programlar",
-                    "line": "Tekrarlayan ya da tek seferlik, seçtiğiniz saat diliminde; gece çalışan bir iş daha ucuza mal olsun diye her birinin kendi modeli olabilir."
+                    "line": "Tekrarlayan ya da tek seferlik, seçtiğiniz saat diliminde; gece işi daha ucuz olsun diye her birine kendi modeli."
                 },
                 "webhooks": {
                     "title": "Webhook'lar ve uyandırmalar",
@@ -968,7 +968,7 @@
         "human-in-the-loop": {
             "crumb": "Döngüde insan",
             "title": "Bir onay gerekene kadar otonom.",
-            "lede": "Coworker'ınız tek başına çalışır ve önemli her şeyden önce durur: bir gönderim, bir harcama, bir komut. Tek bir kartla sorar, bekler ve ekipten herkes yanıt verebilir.",
+            "lede": "Coworker'ınız tek başına çalışır, önemli bir şeyden önce durur: bir gönderim, bir harcama, bir komut. Tek kartla sorar, bekler; ekipten herkes yanıtlayabilir.",
             "metaTitle": "Döngüde insan: yapay zeka ajanınız önce sorar",
             "metaDescription": "Rerun Coworker'ı önemli işlemlerden önce durur, tek kartla sorar ve bekler. Gelen kutusundan, masaüstü dock'undan ya da telefon bildiriminden yanıtlayın.",
             "caption": "Onay gerekli: gönderilecek üç hatırlatma, her biri için Onayla ya da Şimdi değil.",
@@ -1051,7 +1051,7 @@
             "crumb": "Kendi yapay zekanızı getirin",
             "title": "Coworker'larınızı ödediğiniz yapay zekayla çalıştırın.",
             "lede": "Claude ya da ChatGPT planınızı, bir API anahtarını ya da kendi modelinizi bağlayın. Ya da planınızın kredileriyle ödenen Rerun modeliyle çalışın. Bir Coworker'ı yeniden yazmadan geçiş yapın.",
-            "metaTitle": "Kendi yapay zekanızı getirin: Claude, ChatGPT ya da anahtar",
+            "metaTitle": "Kendi yapay zekanız: Claude, ChatGPT ya da anahtar",
             "metaDescription": "Rerun Coworker'larını Claude ya da ChatGPT planınızla, Anthropic, OpenAI, Google, OpenRouter anahtarıyla ya da kendi modelinizle, yedeklerle çalıştırın.",
             "caption": "Claude sınırına ulaşıldı: Coworker aynı sohbette yedeğiyle devam ediyor.",
             "plate": {
@@ -1060,8 +1060,8 @@
             },
             "steps": {
                 "1": {
-                    "title": "Yapay zeka sağlayıcılarını açın",
-                    "body": "Çalışma alanı düğmesinden Yapay zeka sağlayıcıları'na tıklayın. Abonelik ekle, Claude ya da ChatGPT'de bir kez oturum açar; API anahtarı ekle bir anahtar alır.",
+                    "title": "Sağlayıcıları açın",
+                    "body": "Alan düğmesinden Yapay zeka sağlayıcıları'na tıklayın. Abonelik ekle, Claude ya da ChatGPT'de bir kez oturum açar; API anahtarı ekle anahtar alır.",
                     "ui": {
                         "1": "Acme",
                         "2": "Yapay zeka sağlayıcıları",
@@ -1071,7 +1071,7 @@
                 },
                 "2": {
                     "title": "Modeli seçin",
-                    "body": "Çalışma alanının varsayılanını ayarlayın ya da herhangi bir sohbette model düğmesine tıklayın. Yıldız, onu o Coworker'ın varsayılanı olarak kaydeder.",
+                    "body": "Çalışma alanı varsayılanını ayarlayın ya da herhangi bir sohbette model düğmesine tıklayın. Yıldız, onu o Coworker'ın varsayılanı yapar.",
                     "ui": {
                         "1": "Varsayılan model",
                         "2": "Değiştir",
@@ -1104,7 +1104,7 @@
                 },
                 "reasoning": {
                     "title": "Akıl yürütme düzeyi",
-                    "line": "Her model için Varsayılan, Düşük, Orta ya da Yüksek; bir Coworker'ın varsayılanı olarak modelle birlikte kaydedilir."
+                    "line": "Her model için Varsayılan, Düşük, Orta ya da Yüksek; Coworker varsayılanı olarak modelle kaydedilir."
                 }
             },
             "templatesTitle": "Ağır düşünme işini yapan Coworker'lar.",
@@ -1114,7 +1114,7 @@
                     "answer": "Evet. Yapay zeka sağlayıcıları altında Abonelik ekle'ye tıklayın ve Claude Pro ya da Max veya ChatGPT Plus ya da Pro'da oturum açın. Onunla çalışan Coworker'lar Rerun kredisi harcamaz. Bağlamak için etkin bir plan ya da süren bir deneme gerekir."
                 },
                 "2": {
-                    "question": "Açık kaynak ya da kendi barındırdığım bir modeli çalıştırabilir miyim?",
+                    "question": "Açık kaynak ya da kendi modelimi kullanabilir miyim?",
                     "answer": "Evet, Özel uç nokta ile: çalışma alanınızın makinesinin ulaşabildiği bir adreste OpenAI sohbet biçimini konuşan her sunucu. OpenRouter da açık modelleri kendi anahtarınızla sunar."
                 },
                 "3": {
@@ -1134,8 +1134,8 @@
         },
         "security": {
             "crumb": "Güvenlik",
-            "title": "Verileriniz yedekli ve ayrı tutulur.",
-            "lede": "Her çalışma alanı özel bir makinede çalışır, her gece yedeklenir ve şifrelenir. Anahtarlar asla modele ulaşmaz, harcamanın bir anahtarı vardır ve kod açık kaynaktır.",
+            "title": "Verileriniz yedekli, ayrı tutulur.",
+            "lede": "Her çalışma alanı özel bir makinede çalışır, her gece şifreli yedeklenir. Anahtarlar modele ulaşmaz, harcamanın bir anahtarı var, kod açık kaynak.",
             "metaTitle": "Güvenlik: yedekler, gizli bilgiler ve açık kaynak",
             "metaDescription": "Rerun her ücretli çalışma alanını her gece şifreli olarak, özel makinesinden ayrı yedekler. Gizli bilgiler modele ulaşmaz, kod AGPL-3.0.",
             "caption": "Maskeli bir form: anahtar makineye gider, Coworker yalnızca adını öğrenir.",
@@ -1174,7 +1174,7 @@
                 },
                 "spending": {
                     "title": "Harcamaya izin ver",
-                    "line": "Faturalandırma'daki tek anahtar tüm Rerun kredisi harcamasını durdurur. Kendi yapay zekanızdaki Coworker'lar çalışmayı sürdürür."
+                    "line": "Faturalandırma'daki tek anahtar Rerun kredisi harcamasını durdurur. Kendi yapay zekanızdaki Coworker'lar çalışır."
                 },
                 "open-source": {
                     "title": "Açık kaynak, AGPL-3.0",
@@ -1208,8 +1208,8 @@
         },
         "workspaces": {
             "crumb": "Çalışma alanları ve ekip",
-            "title": "Her işletme için bir çalışma alanı, ekibiniz ücretsiz.",
-            "lede": "Her işletme, müşteri ya da marka kendi çalışma alanını alır: kendi Coworker'ları, uygulamaları, Brain'i ve makinesi. Tüm ekibinizi ek ücret olmadan davet edin ve her Box'a kimin erişeceğini seçin.",
+            "title": "İşletme başına bir çalışma alanı, ekibiniz ücretsiz.",
+            "lede": "Her işletme, müşteri ya da marka kendi çalışma alanını alır: kendi Coworker'ları, uygulamaları, Brain'i ve makinesi. Tüm ekibi ek ücret olmadan davet edin, her Box'a kimin erişeceğini seçin.",
             "metaTitle": "Çalışma alanları ve ücretsiz kullanıcılar",
             "metaDescription": "Tek Rerun hesabında her işletmeye bir çalışma alanı: kendi Coworker'ları, uygulamaları ve Brain'i. Ekibi ücretsiz davet edin, her Box'a erişimi seçin.",
             "caption": "Çalışma alanı değiştirici ve aynı panodaki tüm ekip.",
@@ -1240,7 +1240,7 @@
                 },
                 "3": {
                     "title": "Erişimi Box bazında ayarlayın",
-                    "body": "Bir Box'a sağ tıklayın, ardından Erişimi yönet: herkes ya da yalnızca seçilen kişiler, her biri Kullanabilir veya Yönetebilir yetkisiyle.",
+                    "body": "Bir Box'a sağ tıklayın, Erişimi yönet: herkes ya da seçilen kişiler, her biri Kullanabilir veya Yönetebilir yetkisiyle.",
                     "ui": {
                         "1": "Erişimi yönet",
                         "2": "Yalnızca seçilen kişiler",
@@ -1264,14 +1264,14 @@
                 },
                 "roles": {
                     "title": "Yöneticiler ve üyeler",
-                    "line": "Yöneticiler faturalandırmayı, üyeleri ve yapay zeka sağlayıcılarını yönetir. Üyeler erişebildikleri Boxes'taki Coworker'ları kullanır."
+                    "line": "Yöneticiler faturayı, üyeleri ve YZ sağlayıcılarını yönetir. Üyeler eriştikleri Boxes'ın Coworker'larını kullanır."
                 }
             },
             "templatesTitle": "Tüm ekibin güvendiği Coworker'lar.",
             "faq": {
                 "1": {
                     "question": "Ek bir kullanıcı ne kadar?",
-                    "answer": "Hiçbir şey. Ne Pro ne de deneme kullanıcı sayısını sınırlar; haftada bir kez bir soruyu yanıtlayanlar dahil tüm ekibi davet edin."
+                    "answer": "Hiçbir şey. Ne Pro ne de deneme kullanıcı sayısını sınırlar; haftada bir soru yanıtlayanlar dahil tüm ekibi davet edin."
                 },
                 "2": {
                     "question": "Ne zaman birden çok çalışma alanı kullanmalıyım?",
@@ -1286,11 +1286,11 @@
                     "answer": "Evet. Ona sağ tıklayın, Erişimi yönet'i, ardından Yalnızca seçilen kişiler'i seçin. Kullanabilir, Coworker'larıyla sohbet eder ve işlerini görür; Yönetebilir ayrıca onları düzenler, taşır ve siler. Yöneticiler her zaman tüm Boxes'a erişir."
                 },
                 "5": {
-                    "question": "Bir iş arkadaşım işe aldığım bir Coworker'la konuşabilir mi?",
+                    "question": "Bir iş arkadaşım işe aldığım Coworker'la konuşabilir mi?",
                     "answer": "Evet, Box'ını kullanabiliyorsa. Bir Coworker onu oluşturan kişiye değil çalışma alanına aittir: erişimi olan herkes ona iş verebilir, ne yaptığını okuyabilir ve sorularını yanıtlayabilir."
                 }
             },
-            "docsLabel": "Ekipler ve çalışma alanları dokümanlarını okuyun"
+            "docsLabel": "Ekipler ve çalışma alanları dokümanları"
         }
     },
     "mocks": {
@@ -1323,12 +1323,12 @@
             "quickAsk": {
                 "placeholder": "Chief of Staff'ınıza sorun…",
                 "hint": "Göndermek için Enter, kapatmak için Esc",
-                "holdToTalk": "Konuşmak için <key>Space</key> tuşunu basılı tutun",
+                "holdToTalk": "<key>Space</key> tuşuna basılı tutun",
                 "send": "Gönder"
             },
             "bubble": {
                 "status": "onayınızı bekliyor",
-                "message": "Marc gelecek hafta için zaman aralığı istiyor. Seçtiğim üçünü ona göndereyim mi?"
+                "message": "Marc gelecek hafta için zaman istiyor. Seçtiğim üçünü yollayayım mı?"
             }
         },
         "leadData": {
@@ -1359,11 +1359,11 @@
             "ask": "Mart bordrosunu kesimden önce kontrol etmek için bordro aracınızdaki dışa aktarımı okumam gerekiyor.",
             "form": {
                 "title": "Kimlik bilgisi gerekli",
-                "description": "Yalnızca bordro dışa aktarımını okurum, hiçbir şey değiştirilmez.",
+                "description": "Yalnızca bordro dışa aktarımını okurum, hiçbir şey değişmez.",
                 "label": "Bordro API anahtarı",
-                "helper": "Ayarlar > Geliştiriciler > API anahtarları · Şu adla saklanır: {key}",
+                "helper": "Ayarlar > Geliştirici > API anahtarları · Adı: {key}",
                 "whereToFind": "Nerede bulunur",
-                "note": "Motorunuzda bir coworker değişkeni olarak saklanır. Modele asla gönderilmez.",
+                "note": "Motorunuzda coworker değişkeni olarak saklanır. Modele asla gitmez.",
                 "skip": "Atla",
                 "save": "Kaydet"
             },
@@ -1375,11 +1375,11 @@
                 "note": "Box üzerinde saklanır. Coworker yalnızca adları görür."
             },
             "runCommand": "Bir komut çalıştır",
-            "reply": "Mart dışa aktarımını okudum: 42 bordro pusulası, şubattan beri 2'si değişmiş."
+            "reply": "Mart dışa aktarımını okudum: 42 bordro, şubattan beri 2'si değişti."
         },
         "yourComputer": {
             "ask": "<computer></computer> editör için 2. günün ham çekimlerini kodla",
-            "reply": "day-2 klasöründe 46 klip var. Ayarları kontrol etmek için ilkiyle başlıyorum, sonra diğerlerini bir iş olarak çalıştırıyorum.",
+            "reply": "day-2'de 46 klip var. Ayarları görmek için ilkiyle başlıyorum, kalanını iş olarak çalıştırırım.",
             "cardTitle": "<computer></computer> üzerinde bir komut çalıştır",
             "purpose": "2. günün ilk klibini editör için ProRes proxy olarak kodla.",
             "folder": "Klasör: {folder}",

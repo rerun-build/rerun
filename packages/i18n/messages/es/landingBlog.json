@@ -1,15 +1,15 @@
 {
     "seo": {
         "metaTitle": "Blog de Rerun: guías, comparativas y novedades de agentes IA",
-        "pagedTitle": "Blog de Rerun: guías, comparativas y novedades de IA (página {page})",
-        "metaDescription": "Guías prácticas sobre agentes de IA, comparativas honestas de las herramientas que se enfrentan y lo que lanzamos, del equipo que crea Rerun.",
+        "pagedTitle": "Blog de Rerun: guías, comparativas y novedades de IA (pág. {page})",
+        "metaDescription": "Guías prácticas sobre agentes de IA, comparativas honestas entre herramientas y lo que lanzamos, del equipo que crea Rerun.",
         "blogName": "Blog de Rerun",
         "home": "Inicio"
     },
     "index": {
-        "eyebrow": "Guías, ingeniería y novedades del producto",
+        "eyebrow": "Guías, ingeniería y novedades",
         "title": "Blog y novedades",
-        "lede": "Cómo crear, ejecutar y supervisar coworkers: guías prácticas, análisis técnicos y novedades del producto del equipo detrás de Rerun.",
+        "lede": "Cómo crear, ejecutar y vigilar coworkers: guías prácticas, ingeniería a fondo y novedades del equipo detrás de Rerun.",
         "empty": "Aún no hay artículos.",
         "latestLabel": "Recientes",
         "latestTitle": "Lo último del equipo.",
@@ -38,7 +38,7 @@
         "faq": "Preguntas frecuentes",
         "writtenBy": "Escrito por",
         "backToBlog": "Volver al blog",
-        "ctaTitle": "Pon a un coworker a ello",
+        "ctaTitle": "Ponle un coworker",
         "ctaBody": "Crea uno en minutos y míralo trabajar en directo.",
         "ctaButton": "Empieza gratis",
         "compare": "Comparar Rerun",
@@ -52,11 +52,11 @@
         "summarizePrompt": "Resume y analiza las ideas clave de {url}",
         "copyCode": "Copiar código",
         "prompt": "Prompt",
-        "showFullPrompt": "Mostrar prompt completo",
+        "showFullPrompt": "Ver prompt completo",
         "collapse": "Contraer"
     },
     "feed": {
         "title": "Blog de Rerun",
-        "description": "Guías, notas de ingeniería y novedades del producto del equipo detrás de Rerun."
+        "description": "Guías, notas de ingeniería y novedades del equipo detrás de Rerun."
     }
 }

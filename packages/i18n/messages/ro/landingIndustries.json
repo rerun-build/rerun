@@ -27,7 +27,7 @@
         "agencies": {
             "crumb": "Agenții",
             "title": "Coworkeri AI pentru agenții.",
-            "lede": "Munca ce se repetă la fiecare client (prospectarea, auditurile SEO, raportul săptămânal, urmărirea unei facturi neplătite), predată unor coworkeri care o fac în propriile dumneavoastră instrumente și vă raportează.",
+            "lede": "Munca ce se repetă la fiecare client (prospectare, audituri SEO, raportul săptămânal, urmărirea unei facturi neplătite), predată unor coworkeri care o fac în instrumentele dumneavoastră și vă raportează.",
             "metaTitle": "Agenți AI pentru agenții: prospectare, SEO, rapoarte",
             "metaDescription": "Agențiile repetă aceeași muncă la fiecare client. Angajați coworkeri AI pentru prospectare, audituri SEO, postări, rapoarte și facturi neplătite.",
             "wallTitle": "Opt coworkeri pe care o agenție i-ar angaja primii.",
@@ -240,49 +240,49 @@
             "faq": {
                 "1": {
                     "question": "De unde citește datele de utilizare și de facturare?",
-                    "answer": "Din instrumentele pe care le folosiți deja: Stripe, baza de date sau depozitul de date, analiza de produs, platforma de suport. Le conectați o singură dată și fiecare coworker din spațiul de lucru le poate citi."
+                    "answer": "Din instrumentele pe care le folosiți deja: Stripe, baza de date sau depozitul de date, analiza de produs, platforma de suport. Le conectați o dată și orice coworker din spațiul de lucru le poate citi."
                 },
                 "2": {
                     "question": "Poate scrie în sistemul nostru de tichete?",
-                    "answer": "Da. A tria un bug înseamnă a elimina duplicatele, a adăuga contextul și a-l înregistra acolo unde se uită efectiv echipa: Linear, Jira, GitHub, Notion."
+                    "answer": "Da. A tria un bug înseamnă să elimini duplicatele, să adaugi contextul și să-l depui unde se uită echipa: Linear, Jira, GitHub, Notion."
                 },
                 "3": {
-                    "question": "Sunt datele noastre folosite la antrenarea unui model?",
-                    "answer": "Nu. Spațiul dumneavoastră de lucru rulează pe propria mașină, iar ce citesc coworkerii rămâne acolo. Puteți conecta și abonamentul Claude sau ChatGPT pe care îl plătiți deja, păstrând relația pe care o aveți cu furnizorul modelului."
+                    "question": "Datele noastre antrenează vreun model?",
+                    "answer": "Nu. Spațiul de lucru rulează pe propria mașină, iar ce citesc coworkerii rămâne acolo. Puteți conecta și abonamentul Claude sau ChatGPT pe care îl plătiți deja și păstrați relația cu furnizorul modelului."
                 }
             }
         },
         "legal": {
             "crumb": "Juridic și conformitate",
             "title": "Coworkeri AI pentru juridic și conformitate.",
-            "lede": "Lectura pentru care nimeni nu are timp: contracte verificate după propriile reguli, obligații și termene de preaviz extrase, modificări legislative explicate, dovezi de audit adunate. Întotdeauna validate de un om.",
+            "lede": "Lectura pentru care nimeni nu are timp: contracte verificate după regulile dvs., obligații și termene de preaviz extrase, schimbări legislative explicate, dovezi de audit adunate. Mereu validate de un om.",
             "metaTitle": "Agenți AI pentru juridic și conformitate: contracte, audit",
-            "metaDescription": "Angajați coworkeri AI care verifică contractele după regulile dumneavoastră, extrag obligații și termene, urmăresc legislația și adună dovezi de audit.",
+            "metaDescription": "Angajați coworkeri AI care verifică contracte după regulile dvs., extrag obligații și termene de reînnoire, urmăresc legislația și adună dovezi de audit.",
             "wallTitle": "Opt coworkeri pentru actele pe care nimeni nu le citește la timp.",
             "templatesLink": "Șabloane pentru juridic și conformitate",
-            "painsTitle": "Unde se află de fapt riscul.",
+            "painsTitle": "Unde se ascunde riscul de fapt.",
             "pains": {
                 "1": {
                     "title": "Un preaviz ratat cu o săptămână",
-                    "body": "Clauza era la pagina nouă, iar data nu era în calendarul nimănui. Un coworker extrage fiecare dată de reînnoire și vă avertizează înainte de termen."
+                    "body": "Clauza era la pagina nouă, iar data nu era în calendarul nimănui. Un coworker extrage fiecare termen de reînnoire și vă avertizează la timp."
                 },
                 "2": {
-                    "title": "Contracte semnate fără o a doua lectură",
-                    "body": "Echipa comercială avea nevoie de el ieri. Un coworker îl citește după propriile dumneavoastră reguli și semnalează doar ce merită timpul dumneavoastră."
+                    "title": "Contracte semnate fără a doua lectură",
+                    "body": "Echipa comercială îl voia ieri. Un coworker îl citește după regulile dvs. și semnalează doar ce merită timpul dvs."
                 },
                 "3": {
-                    "title": "Un audit pierdut căutând documente",
-                    "body": "Dovezile există, în șase drive-uri și un inbox. Un coworker le găsește, le denumește și le arhivează pentru fiecare cerință."
+                    "title": "Un audit pierdut în căutarea documentelor",
+                    "body": "Dovezile există, în șase drive-uri și un inbox. Un coworker le găsește, le denumește și le leagă de fiecare cerință."
                 }
             },
             "faq": {
                 "1": {
                     "question": "Oferă un coworker consultanță juridică?",
-                    "answer": "Nu. Citește, extrage și semnalează, iar fiecare rezultat este scris pentru a fi verificat de un specialist calificat. Vă arată de unde din document provine fiecare punct, ca să-l puteți verifica în câteva secunde."
+                    "answer": "Nu. Citește, extrage și semnalează, iar fiecare rezultat e făcut pentru a fi verificat de un specialist. Indică de unde din document vine fiecare punct, ca să verificați în câteva secunde."
                 },
                 "2": {
                     "question": "Unde stau documentele?",
-                    "answer": "În propriile drive-uri și instrumente, pe care coworkerul le citește cu accesul pe care i-l dați. Lucrează pe mașina proprie a spațiului dumneavoastră de lucru, iar fișierele rămân în spațiul dumneavoastră de lucru."
+                    "answer": "În drive-urile și instrumentele dvs., pe care coworkerul le citește cu accesul oferit. Lucrează pe mașina spațiului de lucru, iar fișierele rămân în el."
                 },
                 "3": {
                     "question": "Putem introduce propriile standarde de clauze?",
@@ -293,38 +293,38 @@
         "recruiting": {
             "crumb": "Recrutare și HR",
             "title": "Coworkeri AI pentru recrutare și HR.",
-            "lede": "Fiecare candidatură citită la fel în raport cu postul, interviuri pregătite pe baza CV-ului, debriefuri transformate într-o decizie și niciun candidat lăsat fără răspuns.",
+            "lede": "Fiecare candidatură citită la fel în raport cu postul, interviuri pregătite din CV, debriefuri transformate în decizie și niciun candidat fără răspuns.",
             "metaTitle": "Agenți AI pentru recrutare: selecție, interviuri, follow-up",
-            "metaDescription": "Angajați coworkeri AI care evaluează fiecare candidatură față de post, rezumă CV-urile cu dovezi, pregătesc interviurile și țin candidații la curent.",
-            "wallTitle": "Opt coworkeri pentru un proces de recrutare care își ține promisiunile.",
+            "metaDescription": "Angajați coworkeri AI care evaluează fiecare candidatură față de post, rezumă CV-urile cu dovezi, pregătesc interviuri și țin candidații la curent.",
+            "wallTitle": "Opt coworkeri pentru o recrutare care își ține promisiunile.",
             "templatesLink": "Șabloane pentru recrutare",
-            "painsTitle": "Unde amuțește un proces de recrutare.",
+            "painsTitle": "Unde amuțește o recrutare.",
             "pains": {
                 "1": {
                     "title": "Două sute de candidaturi, o după-amiază",
-                    "body": "Ultimele cincizeci primesc câte treizeci de secunde. Un coworker le citește pe toate după aceleași criterii și își arată dovezile."
+                    "body": "Ultimele cincizeci primesc treizeci de secunde fiecare. Un coworker le citește pe toate după aceleași criterii și își arată dovezile."
                 },
                 "2": {
-                    "title": "Candidați care nu primesc niciun răspuns",
-                    "body": "Nu din nepolitețe, ci din cauza volumului. Un coworker ține fiecare candidat la curent la fiecare etapă, cu cuvintele dumneavoastră."
+                    "title": "Candidați fără niciun răspuns",
+                    "body": "Nu din nepolitețe, ci din volum. Un coworker ține fiecare candidat la curent, la fiecare etapă, cu vorbele dvs."
                 },
                 "3": {
-                    "title": "Debriefuri care nu devin niciodată o decizie",
-                    "body": "Patru seturi de notițe în patru formate. Un coworker le transformă în dovezi, întrebări deschise și o comparație cu cerințele postului."
+                    "title": "Debriefuri care nu duc la o decizie",
+                    "body": "Patru seturi de notițe în patru formate. Un coworker le face dovezi, întrebări deschise și o comparație cu postul."
                 }
             },
             "faq": {
                 "1": {
                     "question": "Decide un coworker pe cine angajați?",
-                    "answer": "Nu. Citește după criteriile pe care le-ați scris și arată dovezile din spatele fiecărui punct, inclusiv ce nu a putut verifica. Lista scurtă este o lectură, iar decizia rămâne la echipa dumneavoastră."
+                    "answer": "Nu. Citește după criteriile dvs. și arată dovezile din spatele fiecărui punct, inclusiv ce n-a putut verifica. Lista scurtă e o lectură; decizia rămâne la echipă."
                 },
                 "2": {
                     "question": "Cum tratează datele candidaților?",
-                    "answer": "Citește candidaturile din instrumentele pe care le conectați și lucrează pe o mașină care aparține spațiului dumneavoastră de lucru. Nimic nu este copiat într-un depozit comun."
+                    "answer": "Citește candidaturile din instrumentele conectate și lucrează pe o mașină a spațiului dvs. de lucru. Nimic nu intră într-un depozit comun."
                 },
                 "3": {
                     "question": "Poate scrie în ATS-ul nostru?",
-                    "answer": "Dacă ATS-ul are un API sau un server MCP, da. Dacă nu, coworkerul îl deschide pe propriul ecran și îl completează așa cum ar face-o un om."
+                    "answer": "Dacă ATS-ul are API sau server MCP, da. Dacă nu, coworkerul îl deschide pe propriul ecran și îl completează ca un om."
                 }
             }
         }

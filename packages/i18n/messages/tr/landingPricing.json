@@ -2,12 +2,12 @@
     "seo": {
         "title": "Fiyatlandırma",
         "headline": "Tek plan. Her şey dahil.",
-        "description": "Ayda {price} itibarıyla tek Rerun planı: sınırsız coworker ve kullanıcı, size özel makine, tüm uygulamalar, sınırsız çalıştırma. {trialDays} gün ücretsiz deneme.",
+        "description": "Ayda {price}'dan başlayan tek Rerun planı: sınırsız coworker ve kullanıcı, size özel makine, tüm uygulamalar, sınırsız çalıştırma. {trialDays} gün ücretsiz deneme.",
         "breadcrumbHome": "Ana sayfa"
     },
     "hero": {
         "eyebrow": "Fiyatlandırma",
-        "description": "Rerun'ı {trialDays} gün ücretsiz deneyin. Ardından kaç Coworker'a ihtiyacınız olduğunu seçin ve tüm ekibinizi davet edin."
+        "description": "Rerun'ı {trialDays} gün ücretsiz deneyin. Sonra kaç coworker gerektiğini seçin, tüm ekibi davet edin."
     },
     "price": {
         "perMonth": "/ay",
@@ -23,18 +23,18 @@
     "tiers": {
         "trial": {
             "name": "Ücretsiz deneme",
-            "description": "İlk Coworker'larınızı işe koyun ve neler yapabildiklerini görün.",
-            "control": "Deneme bir kartla başlar ve {trialDays} gün boyunca hiçbir ücret alınmaz. Öncesinde iptal ederseniz hiçbir şey ödemezsiniz.",
+            "description": "İlk coworker'larınızı işe koyun, neler yapabildiğini görün.",
+            "control": "Deneme kartla başlar, {trialDays} gün hiçbir şey çekilmez. Öncesinde iptal ederseniz hiçbir şey ödemezsiniz.",
             "cta": "{trialDays} günlük ücretsiz denemeyi başlatın",
             "featuresLabel": "Ücretsiz deneme şunları içerir",
             "features": {
-                "agents": "İlk görevlerinizi devretmek için <b>en fazla {agents} Coworker</b>",
+                "agents": "İlk görevlerinizi devretmek için <b>en fazla {agents} coworker</b>",
                 "seats": "Ekibinizle denemek için <b>sınırsız kullanıcı</b>",
-                "credits": "Denemek için <b>{credits, plural, one {# ücretsiz kredi} other {# ücretsiz kredi}}</b>",
-                "models": "Pro ile aynı <b>akıllı modeller</b>",
-                "privacy": "Verileriniz <b>özel ve güvenli bir çalışma alanında</b> kalır",
-                "apps": "Coworker'larınızın çalışabileceği <b>{connectors}+ uygulama ve MCP</b>",
-                "byom": "<b>Kendi yapay zeka aboneliğinizi</b> veya API anahtarınızı bağlayın"
+                "credits": "Denemek için <b>{credits, plural, one {# kredi} other {# kredi}} ücretsiz</b>",
+                "models": "Pro'daki <b>akıllı modellerin</b> aynısı",
+                "privacy": "Verileriniz <b>özel, güvenli bir çalışma alanında</b> kalır",
+                "apps": "Coworker'larınızın çalışacağı <b>{connectors}+ uygulama ve MCP</b>",
+                "byom": "<b>Kendi AI aboneliğinizi</b> ya da API anahtarınızı bağlayın"
             }
         },
         "pro": {
@@ -43,11 +43,11 @@
             "cta": "Başlayın",
             "featuresLabel": "Ücretsiz denemedeki her şey, artı",
             "features": {
-                "coworkers": "Sizin için yan yana çalışan <b>sınırsız Coworker</b>",
-                "seats": "<b>Sınırsız kullanıcı</b>, kullanıcı başına ücret yok",
+                "coworkers": "Sizin için yan yana çalışan <b>sınırsız coworker</b>",
+                "seats": "<b>Sınırsız kullanıcı</b>, kişi başı ücret yok",
                 "team": "Coworker'larınızı <b>tüm ekibinizle</b> yönetin",
-                "credits": "Her ay <b>{credits, plural, one {# kredi bizden} other {# kredi bizden}}</b>",
-                "autopilot": "İşinizi <b>Autopilot</b> moduna alın"
+                "credits": "Her ay <b>{credits, plural, one {# kredi} other {# kredi}} bizden</b>",
+                "autopilot": "İşinizi <b>Autopilot</b>'a alın"
             },
             "creditsNote": "İstediğiniz zaman yükleyin"
         }
@@ -55,109 +55,109 @@
     "socialApps": {
         "label": "Eklentiler",
         "caption": "Hesabınıza tam erişim, tıpkı sizin gibi.",
-        "lede": "Elle yaptığınız her şeyi Coworker'larınız da yapabilir.",
-        "details": "{app} ile Coworker'larınızın yapabilecekleri",
+        "lede": "Elle yaptığınız her şeyi coworker'larınız da yapar.",
+        "details": "{app} ile coworker'larınız neler yapar",
         "add": "{app} ekle",
         "price": "<b>+{price}</b>/ay",
         "can": {
             "linkedin_slot": {
-                "search": "Kişi arama, profil okuma",
-                "invite": "Davet gönderme ve kabul etme",
-                "message": "Mesaj yazma, tüm sohbetleri okuma",
-                "post": "Gönderi paylaşma, yorum ve tepki"
+                "search": "Kişi arar, profil okur",
+                "invite": "Davet gönderir ve kabul eder",
+                "message": "Mesaj yazar, tüm sohbetleri okur",
+                "post": "Paylaşım, yorum, tepki"
             },
             "whatsapp_slot": {
-                "send": "Mesaj, dosya ve sesli not gönderme",
-                "reply": "Tüm sohbetleri okuma ve yanıtlama",
-                "check": "WhatsApp numaralarını doğrulama"
+                "send": "Mesaj, dosya, sesli not gönderir",
+                "reply": "Tüm sohbetleri okur ve yanıtlar",
+                "check": "WhatsApp numaralarını doğrular"
             }
         }
     },
     "enterprise": {
         "name": "Kurumsal",
-        "description": "Kendine özgü gereksinimleri olan büyük kuruluşlar için",
+        "description": "Kendi gereksinimleri olan büyük kuruluşlar için",
         "features": {
             "everything": "Rerun'daki her şey",
             "infrastructure": "Özel altyapı",
-            "infrastructureDetail": "Özel veya kendi sunucunuzda: Coworker'larınız kuruluşunuzun ihtiyaç duyduğu yerde çalışır.",
+            "infrastructureDetail": "Özel ya da kendi sunucunuzda: coworker'larınız kuruluşunuzun gerektirdiği yerde çalışır.",
             "support": "Özel destek",
             "sso": "SSO",
             "sla": "SLA"
         },
         "cta": "Satışla görüşün",
-        "ctaNote": "Kuruluşunuza göre uyarlanmış özel fiyat"
+        "ctaNote": "Kuruluşunuza göre özel fiyat"
     },
     "plan": {
-        "tagline": "Coworker'ları işe koymak için ihtiyacınız olan her şey",
+        "tagline": "Coworker'ları işe koymak için gereken her şey",
         "from": "Başlangıç",
-        "flexible": "İhtiyaç duyduğunuzda Coworker veya kredi ekleyin.",
+        "flexible": "İhtiyaç duydukça coworker ya da kredi ekleyin.",
         "cta": "Ücretsiz denemeyi başlatın",
         "trialNote": "{trialDays} günlük ücretsiz deneme · kart gerekli, bugün {free}",
         "included": "Dahil",
         "alsoIncluded": "Ayrıca dahil",
         "features": {
             "coworkers": {
-                "label": "Sınırsız Coworker",
-                "caption": "İhtiyacınız kadar Coworker, yan yana çalışır, her birinin kendi işi ve araçları vardır."
+                "label": "Sınırsız coworker",
+                "caption": "İhtiyacınız kadar coworker yan yana çalışır, her birinin kendi işi ve araçları var."
             },
             "machine": {
                 "label": "Size özel makine",
-                "caption": "Çalışma alanınızdaki tüm Coworker'ların yaşadığı, dosyalarını ve verilerini paylaştığı bulutta özel bir bilgisayar. Yalnızca sizin."
+                "caption": "Çalışma alanınızdaki tüm coworker'ların yaşadığı, dosyalarını ve verilerini paylaştığı özel bir bulut bilgisayarı. Yalnızca sizin."
             },
             "seats": {
                 "label": "Sınırsız kullanıcı",
-                "caption": "Tüm ekibiniz aynı çalışma alanında, kullanıcı başına ücret olmadan."
+                "caption": "Tüm ekibiniz aynı çalışma alanında, kişi başı ücret yok."
             },
             "byoAi": {
                 "label": "Kendi yapay zekanızı getirin",
-                "caption": "İsteğe bağlı: kendi anahtarınız, aboneliğiniz veya yerel modeliniz."
+                "caption": "İsteğe bağlı: kendi anahtarınız, aboneliğiniz, yerel modeliniz."
             },
             "apps": {
                 "label": "{connectors}+ uygulama",
-                "caption": "Bağlanmaya hazır tüm araçlarınız, ayrıca her MCP veya API."
+                "caption": "Bağlanmaya hazır tüm araçlarınız, artı her MCP ve API."
             },
             "delegate": {
                 "label": "Her görevi devredin",
-                "caption": "Rutin işleri devredin. Coworker'larınız onları gece gündüz yürütür."
+                "caption": "Rutin işi devredin. Coworker'larınız gece gündüz yürütür."
             },
             "invite": {
                 "label": "Ekip arkadaşlarınızı davet edin",
-                "caption": "Çalışma alanınızı paylaşın ve Coworker'larınızı birlikte oluşturun."
+                "caption": "Çalışma alanınızı paylaşın, coworker'larınızı birlikte kurun."
             }
         }
     },
     "addons": {
         "label": "Eklentiler",
         "title": "Her seferinde bir parça büyüyün.",
-        "lede": "Yeni bir paket değil. İhtiyacınız olduğunda daha fazlasını alın.",
+        "lede": "Yeni bir paket değil. Gerektiğinde daha fazlasını alın.",
         "items": {
             "machine_medium": {
                 "title": "Orta makine",
                 "unit": "{vcpus} vCPU, {memory} GB bellek, {disk} GB disk",
-                "caption": "Coworker'ları diski dolduran veya çok sayıda tarayıcı açan çalışma alanları için. Dahil olan Küçük makinenin yerine geçer."
+                "caption": "Coworker'ları diski dolduran ya da çok tarayıcı açan çalışma alanları için. Dahil Küçük makinenin yerine geçer."
             },
             "machine_large": {
                 "title": "Büyük makine",
                 "unit": "{vcpus} vCPU, {memory} GB bellek, {disk} GB disk",
-                "caption": "Aynı anda çok sayıda Coworker, video ve veri işleri için."
+                "caption": "Aynı anda çok coworker, video ve veri işleri için."
             },
             "storage_pack": {
                 "title": "Ek depolama",
                 "unit": "Paket başına +{gb} GB, en fazla {max} paket",
-                "caption": "Her makine boyutunda daha fazla disk, planla birlikte faturalandırılır."
+                "caption": "Her makine boyutunda daha fazla disk, planla faturalanır."
             },
             "credit_pack": {
                 "title": "Rerun kredisi",
                 "unit": "+{credits, plural, one {# kredi} other {# kredi}}, süresi dolmaz",
-                "caption": "Barındırdığımız modeller için planın üzerine ek kredi. Tek seferlik ödeme."
+                "caption": "Barındırdığımız modeller için planın üstüne ek kredi. Tek seferlik ödeme."
             }
         }
     },
     "comparison": {
         "badge": "Karşılaştırma",
         "title": "İnsanlar neden Rerun'a geçiyor?",
-        "compareWith": "Rerun'ı karşılaştırın:",
-        "fullComparison": "Rerun ve {competitor} karşılaştırmasının tamamını okuyun",
+        "compareWith": "Rerun'ı kıyaslayın:",
+        "fullComparison": "Rerun ve {competitor} karşılaştırmasının tamamı",
         "allComparisons": "Tüm karşılaştırmalar",
         "alsoCompared": "Diğer karşılaştırmalar",
         "versus": "Rerun vs {competitor}"
@@ -168,19 +168,19 @@
         "items": {
             "basePlan": {
                 "question": "Temel planla neler alırım?",
-                "answer": "Sınırsız Coworker, bulutta size özel bir makine, sınırsız kullanıcı ve her ay {credits, plural, one {# kredi} other {# kredi}}, ayrıca tüm uygulamalar, tüm şablonlar ve sınırsız çalıştırma. Daha üst bir pakete kilitlenmiş hiçbir özellik yok."
+                "answer": "Sınırsız Coworker, bulutta size özel makine, sınırsız kullanıcı ve her ay {credits, plural, one {# kredi} other {# kredi}}; üstüne tüm uygulamalar, şablonlar ve sınırsız çalıştırma. Üst pakete kilitlenmiş özellik yok."
             },
             "trial": {
                 "question": "Ücretsiz deneme var mı?",
                 "answer": "Evet, {agents} coworker ve {trialCredits, plural, one {# kredi} other {# kredi}} ile {trialDays} gün. Kart gerekir, bugün {free} tahsil edilir ve plan {trialDays}. günde başlar. İlk ekibinizi kurar, çalışmasını izler ve sonra karar verirsiniz. Deneme bitmeden iptal ederseniz hiçbir ücret alınmaz."
             },
             "perTask": {
-                "question": "Görev veya çalıştırma başına ücret alıyor musunuz?",
-                "answer": "Hayır. Coworker'larınız kaç tane olursa olsun, günün her saati aynı sabit fiyatla çalışabilir. Çalıştırmalar asla sayılmaz."
+                "question": "Görev ya da çalıştırma başı ücret var mı?",
+                "answer": "Hayır. Kaç Coworker kurarsanız kurun, günün her saati aynı sabit fiyatla çalışırlar. Çalıştırmalar sayılmaz."
             },
             "ownAi": {
-                "question": "Kendi yapay zeka aboneliğimi veya API anahtarlarımı kullanabilir miyim?",
-                "answer": "Evet. Claude veya ChatGPT aboneliğinizi, kendi API anahtarlarınızı ya da yerel bir modeli bağlayın; modeller bizim tarafımızda size hiçbir maliyet çıkarmaz. Dahil krediler, bunu tercih etmediğiniz durumlar için vardır."
+                "question": "Kendi AI aboneliğimi veya API anahtarımı getirebilir miyim?",
+                "answer": "Evet. Claude veya ChatGPT aboneliğinizi, kendi API anahtarlarınızı ya da yerel bir modeli bağlayın; model için bize ödeme yapmazsınız. Dahil krediler, bunları istemediğiniz zamanlar için."
             },
             "whereRun": {
                 "question": "Coworker'larım tam olarak nerede çalışıyor?",
@@ -192,11 +192,11 @@
             },
             "removeAddon": {
                 "question": "Bir eklentiyi kaldırdığımda ne olur?",
-                "answer": "Ödediğiniz şeyi faturalandırma döneminin sonuna kadar kullanırsınız, daha düşük tutar bir sonraki faturadan itibaren geçerli olur. Ay ortasında hiçbir şey kesilmez."
+                "answer": "Ödediğiniz dönemin sonuna kadar elinizde kalır, düşük tutar bir sonraki faturadan geçerli olur. Ay ortasında hiçbir şey kesilmez."
             },
             "cancel": {
-                "question": "İstediğim zaman iptal edebilir miyim?",
-                "answer": "Evet, faturalandırma ayarlarınızdan tek tıkla, bildirim süresi olmadan ve kimseye e-posta yazmadan. Geri kalan her şeyi iade politikamız açıklar."
+                "question": "İstediğim an iptal edebilir miyim?",
+                "answer": "Evet, faturalandırma ayarlarından tek tıkla; bildirim süresi yok, e-posta yazmanız gerekmez. Gerisini iade politikamız anlatır."
             },
             "taxes": {
                 "question": "Vergiler fiyata dahil mi?",
@@ -232,7 +232,7 @@
             },
             "lifetime": {
                 "name": "Ömür boyu",
-                "description": "Bir kez ödeyin, Rerun kalıcı olarak sizin olsun.",
+                "description": "Bir kez ödeyin, Rerun hep sizin olsun.",
                 "control": "{months, plural, one {# ayda} other {# ayda}} kendini amorti eder. Yenilenecek bir şey yok.",
                 "featuresLabel": "Ömür boyu plan şunları içerir",
                 "features": {
@@ -272,8 +272,8 @@
                 "answer": "Evet. Kodunuzu kullanmadan önce help@rerun.build adresine yazın, çalışma alanınızı ömür boyu plana taşıyalım."
             },
             "workspaces": {
-                "question": "Bir kod birden fazla çalışma alanının kilidini açabilir mi?",
-                "answer": "Bir kod tek bir çalışma alanını geçirir. Her çalışma alanı için bir kod satın alın."
+                "question": "Bir kod birden çok çalışma alanını açar mı?",
+                "answer": "Bir kod tek çalışma alanını geçirir. Her biri için bir kod alın."
             },
             "ownAi": {
                 "question": "Coworker'larım hangi yapay zekayla çalışır?",
@@ -281,7 +281,7 @@
             },
             "notIncluded": {
                 "question": "Neler dahil değil?",
-                "answer": "Kullanıma göre faturalandırdığımız yapay zeka olan Rerun kredisi. Coworker'larınız bunun yerine kendi API anahtarınız veya ChatGPT aboneliğinizle çalışır."
+                "answer": "Kullanıma göre faturalanan yapay zeka, yani Rerun kredisi. Coworker'larınız kendi API anahtarınız veya ChatGPT aboneliğinizle çalışır."
             },
             "updates": {
                 "question": "Yeni özellikleri alacak mıyım?",
@@ -335,7 +335,7 @@
                 "answer": "Tam aylık plan: kendi özel makinenizde sınırsız coworker ve ekip arkadaşı, her ay planın Rerun kredisiyle."
             },
             "subscribed": {
-                "question": "Zaten Rerun için ödeme yapıyorum. Teklifi kullanabilir miyim?",
+                "question": "Zaten Rerun ödüyorum. Teklifi kullanabilir miyim?",
                 "answer": "Teklif yeni bir abonelik başlatır. help@rerun.build adresine yazın, birlikte çözelim."
             }
         }

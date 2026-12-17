@@ -10,7 +10,7 @@
         },
         "program": {
             "title": "Werde Rerun-Experte",
-            "description": "Tritt dem Rerun-Expertenprogramm bei: Eintrag im Verzeichnis, Vermittlung an Kunden und 20 % wiederkehrend für jeden Kunden, den du mitbringst."
+            "description": "Werde Teil des Rerun-Expertenprogramms: Eintrag im Verzeichnis, Kunden-Matching und 20 % wiederkehrend auf jeden Kundenplan, den du bringst."
         }
     },
     "jsonLd": {
@@ -20,12 +20,12 @@
     "directory": {
         "eyebrow": "{count, plural, one {# geprüfter Experte} other {# geprüfte Experten}}",
         "title": "Finde deinen KI-Experten",
-        "description": "Geprüfte Builder und Studios, die deine komplexesten Systeme aufsetzen, mit Coworkern, die an jedes Tool und jeden Prozess deines Unternehmens angebunden sind.",
-        "joinAside": "Schließ dich den Experten an, die schon auf Rerun gelistet sind",
+        "description": "Geprüfte Builder und Studios, die deine komplexesten Systeme aufsetzen, mit Coworkern in jedem Tool und Prozess deines Unternehmens.",
+        "joinAside": "Schließ dich den Experten auf Rerun an",
         "becomeExpert": "Experte werden",
         "featured": {
             "label": "Empfohlen",
-            "title": "Die Experten, die du zuerst anrufen solltest.",
+            "title": "Diese Experten zuerst anrufen.",
             "carousel": "empfohlene Experten"
         },
         "grid": {
@@ -111,7 +111,7 @@
         "sending": "Wird gesendet...",
         "sent": {
             "title": "Anfrage gesendet",
-            "description": "{name} meldet sich per E-Mail bei dir. Meist innerhalb von 24 Stunden.",
+            "description": "{name} meldet sich per E-Mail, meist binnen 24 Stunden.",
             "close": "Schließen"
         },
         "validation": {
@@ -133,44 +133,44 @@
             "eyebrow": "Expertenprogramm",
             "title": "Werde Teil des <mark></mark>Rerun-Expertenprogramms",
             "promises": {
-                "listed": "Werde im Expertenverzeichnis gelistet und mit Kunden zusammengebracht",
+                "listed": "Lass dich im Verzeichnis listen und mit Kunden matchen",
                 "revenue": "Verdiene 20 % wiederkehrend an jedem Kundenplan, den du bringst"
             },
             "findExpert": "Experten finden",
-            "joined": "Schließ dich den Experten an, die schon auf Rerun gelistet sind"
+            "joined": "Schließ dich den Experten auf Rerun an"
         },
         "showcase": {
             "label": "Das Verzeichnis",
             "title": "Gehöre zu den besten Talenten.",
-            "lede": "Die Leute, die schon auf Rerun gelistet sind, und das Profil, das Kunden sehen, bevor sie sich melden.",
+            "lede": "Wer schon auf Rerun gelistet ist, und das Profil, das Kunden vor der ersten Anfrage sehen.",
             "carousel": "Rerun-Experten",
             "browseAll": "Alle Experten ansehen"
         },
         "cta": {
             "label": "Expertenprogramm",
             "title": "Werde Rerun-Experte",
-            "subtitle": "Einmal bewerben. Wir prüfen jede Bewerbung von Hand, und ein passendes Profil geht im Expertenverzeichnis online."
+            "subtitle": "Einmal bewerben. Wir prüfen jede Bewerbung von Hand, passende Profile gehen im Expertenverzeichnis live."
         },
         "valueProps": {
             "badge": "Warum Rerun",
             "title": "Warum Freelancer und Studios auf Rerun bauen.",
-            "subtitle": "Du lieferst den Coworker, der Kunde hält ihn am Laufen. Keine Infrastruktur zu mieten, keine Übergabedoku, die niemand liest.",
+            "subtitle": "Du lieferst den Coworker, der Kunde lässt ihn laufen. Keine Infrastruktur zu mieten, keine Übergabedoku, die keiner liest.",
             "cells": {
                 "ship": {
                     "title": "In Tagen liefern, nicht in Monaten",
-                    "desc": "Starte mit einsatzbereiten Coworkern und über {connectorCount} Apps, je ein Klick. Nichts bereitzustellen vor deiner ersten Demo."
+                    "desc": "Starte mit einsatzbereiten Coworkern und über {connectorCount} Apps, je ein Klick. Nichts einzurichten bis zur ersten Demo."
                 },
                 "harness": {
                     "title": "Bau das Harness, nicht nur den Prompt",
-                    "desc": "Lege genau fest, was der Coworker darf: Dateien, Shell, Web, Gedächtnis, eigene Datenbank, Skills. Jede Fähigkeit ist ein Schalter."
+                    "desc": "Bestimme genau, was der Coworker kann: Dateien, Shell, Web, Gedächtnis, eigene Datenbank, Skills. Jede Fähigkeit ist ein Schalter."
                 },
                 "board": {
                     "title": "Liefere ein Live-Board, kein Chatprotokoll",
-                    "desc": "Ausführungen, Kosten, Erfolgsquote und was einen Menschen braucht, live auf dem Board. Dein Kunde sieht die Arbeit, ohne dich nach dem Stand zu fragen."
+                    "desc": "Ausführungen, Kosten, Erfolgsquote und was einen Menschen braucht: live auf dem Board. Dein Kunde sieht die Arbeit, ohne nach dem Stand zu fragen."
                 },
                 "handoff": {
                     "title": "Übergeben ohne Händchenhalten",
-                    "desc": "Vor allem Heiklen hält der Coworker an und fragt deinen Kunden. Er gibt in der App oder in Slack frei, so bist nicht du für immer in der Schleife."
+                    "desc": "Vor allem Heiklen hält der Coworker an und fragt deinen Kunden. Freigabe per App oder Slack, damit du nicht ewig in der Schleife hängst."
                 },
                 "running": {
                     "title": "Läuft weiter, wenn du gehst",
@@ -178,29 +178,29 @@
                 },
                 "improving": {
                     "title": "Der gelieferte Coworker wird immer besser",
-                    "desc": "Er notiert, was er über den Kunden lernt, so wird deine gelieferte Arbeit von selbst schärfer, statt schlecht zu altern."
+                    "desc": "Er notiert, was er über den Kunden lernt. Deine Arbeit wird von selbst schärfer, statt schlecht zu altern."
                 }
             }
         },
         "benefits": {
             "badge": "Was du bekommst",
             "title": "Wachse schneller als Rerun-Experte.",
-            "subtitle": "Eine Bewerbung, zwei Wege, für die Arbeit bezahlt zu werden, die du schon machst.",
+            "subtitle": "Eine Bewerbung, zwei Wege, für deine Arbeit bezahlt zu werden.",
             "items": {
                 "listed": {
                     "title": "Im Expertenverzeichnis gelistet",
-                    "desc": "Ein öffentliches Profil, das Kunden durchsuchen, nach Skill und Budget filtern und mit einem Klick kontaktieren. Jede Anfrage landet direkt in deinem Posteingang."
+                    "desc": "Ein öffentliches Profil, das Kunden durchsuchen, nach Skill und Budget filtern und mit einem Klick anschreiben. Jede Anfrage landet direkt bei dir."
                 },
                 "revenue": {
                     "title": "Verdiene 20 % an jedem Kunden, den du bringst",
-                    "desc": "Wenn ein Kunde, den du eingeführt hast, abonniert, verdienst du 20 % seines Rerun-Plans, jeden Monat, solange er bleibt."
+                    "desc": "Abonniert ein Kunde, den du eingeführt hast, verdienst du 20 % seines Rerun-Plans, jeden Monat, solange er bleibt."
                 }
             }
         },
         "perks": {
             "badge": "Expertenvorteil",
             "title": "Was jeder Rerun-Experte bekommt.",
-            "subtitle": "Eine Stufe, keine Punkte zu sammeln. Das ändert sich an dem Tag, an dem deine Bewerbung angenommen wird.",
+            "subtitle": "Eine Stufe, keine Punkte zu sammeln. Das ändert sich, sobald deine Bewerbung angenommen ist.",
             "regular": {
                 "title": "Normales Konto",
                 "subtitle": "Alle Rerun-Nutzer"
@@ -246,7 +246,7 @@
             "button": "Als Experte bewerben",
             "sent": {
                 "title": "Bewerbung erhalten",
-                "description": "Wir prüfen jede Bewerbung von Hand. Wenn es passt, geht dein Profil im Expertenverzeichnis online.",
+                "description": "Wir prüfen jede Bewerbung von Hand. Passt es, geht dein Profil im Expertenverzeichnis live.",
                 "close": "Schließen"
             },
             "title": "Für das Expertenprogramm bewerben",
@@ -277,7 +277,7 @@
                 "urlProtocol": "Muss mit http:// oder https:// beginnen"
             },
             "errors": {
-                "alreadyApplied": "Diese E-Mail liegt uns schon vor. Wir melden uns bei dir.",
+                "alreadyApplied": "Diese E-Mail kennen wir schon. Wir melden uns.",
                 "invalid": "Bitte prüfe das Formular und versuch es erneut.",
                 "failed": "Etwas ist schiefgelaufen. Versuch es erneut."
             }
@@ -337,7 +337,7 @@
             "question": "Zwei Rechnungen bei acme.com sind 20 Tage überfällig. Wie soll ich nachhaken?",
             "options": {
                 "remind": "Eine deutliche Erinnerung an billing@acme.com senden",
-                "call": "Zuerst ihren Kontakt in der Buchhaltung anrufen",
+                "call": "Erst die Buchhaltung anrufen",
                 "escalate": "An den Account-Verantwortlichen eskalieren"
             },
             "approval": {
@@ -405,7 +405,7 @@
                     "action": "Jules entwirft eine Antwort"
                 },
                 "payment": {
-                    "source": "Eine Zahlung ist gerade fehlgeschlagen",
+                    "source": "Zahlung fehlgeschlagen",
                     "action": "Margo hakt nach"
                 },
                 "signup": {

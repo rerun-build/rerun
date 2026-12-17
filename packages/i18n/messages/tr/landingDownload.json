@@ -2,7 +2,7 @@
     "title": "Rerun masaüstü uygulamasını indirin",
     "eyebrow": "Masaüstü uygulaması",
     "headline": "Rerun masaüstünüzde",
-    "description": "Coworker'larınız kendi pencerelerinde: bildirimler, menü çubuğunda veya sistem tepsisinde bir simge ve hızlı soru.",
+    "description": "Coworker'larınız kendi pencerelerinde: bildirimler, menü çubuğunda veya sistem tepsisinde simge ve Hızlı soru.",
     "mac": "macOS için indir",
     "windows": "Windows için indir",
     "linux": "Linux için indir",
@@ -27,7 +27,7 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 veya üzeri, x64 ve Arm.",
-            "warning": "Windows uygulaması henüz imzalı değil. Windows \"Windows kişisel bilgisayarınızı korudu\" uyarısını gösterirse Ek bilgi'ye, ardından Yine de çalıştır'a tıklayın.",
+            "warning": "Windows uygulaması henüz imzalı değil. \"Windows kişisel bilgisayarınızı korudu\" çıkarsa Ek bilgi'ye, sonra Yine de çalıştır'a tıklayın.",
             "x64": "x64",
             "arm64": "Arm"
         },
@@ -44,20 +44,20 @@
         "title": "Rerun'ın her şeyi bir kısayol uzağınızda",
         "notifications": {
             "title": "Sizi geri getiren bildirimler",
-            "body": "Başka bir uygulamaya geçtiğiniz anda coworker'larınız size ulaşır, bir tıklama konuşmayı açar."
+            "body": "Başka bir uygulamadayken coworker'larınız size ulaşır, tek tıkla konuşma açılır."
         },
         "quickAsk": {
             "title": "Hızlı soru",
-            "body": "Mac'te ⌘⇧Space, Windows ve Linux'ta Ctrl+Shift+Space: herhangi bir uygulamadan Chief of Staff'ınıza bir soru sorun, yanıt Rerun'da sizi bekler."
+            "body": "Mac'te ⌘⇧Space, Windows ve Linux'ta Ctrl+Shift+Space: her uygulamadan Chief of Staff'ınıza soru sorun, yanıt Rerun'da bekler."
         },
         "always": {
             "title": "Her zaman çalışır",
-            "body": "Pencereyi kapatmak Rerun'ı menü çubuğunda veya sistem tepsisinde tutar, simgesinde sizi bekleyenlerin sayısı görünür."
+            "body": "Pencereyi kapatsanız da Rerun menü çubuğunda veya sistem tepsisinde kalır, simgesinde sizi bekleyenlerin sayısı durur."
         }
     },
     "section": {
         "title": "Rerun'ı indirin",
-        "lead": "Coworker'larınız bilgisayarınızda ve cebinizde. ChatGPT, Claude veya OpenCode'u bir kez bağlayın, onları her yerden takip edin.",
+        "lead": "Coworker'larınız bilgisayarınızda ve cebinizde. ChatGPT, Claude veya OpenCode'u bir kez bağlayın, her yerden takip edin.",
         "macMeta": "macOS 13+ · Apple Silicon ve Intel",
         "windowsMeta": "Windows 10+ · x64 ve Arm",
         "linuxMeta": "x64 · AppImage",

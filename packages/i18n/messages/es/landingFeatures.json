@@ -5,7 +5,7 @@
         "headline": "Todo lo que trae un Coworker.",
         "description": "Un Coworker usa tus herramientas, trabaja en su pantalla, opera 24/7 en su propia máquina y pregunta antes de lo importante. Una página por capacidad.",
         "count": "{count, plural, one {# función} other {# funciones}}",
-        "pickTitle": "Elige la que te trajo hasta aquí.",
+        "pickTitle": "Elige la que buscas.",
         "pickLede": "Cada página la muestra funcionando, en el producto, no en un diagrama."
     },
     "page": {
@@ -184,7 +184,7 @@
                 },
                 "third": {
                     "question": "¿Las apps conectadas cuestan más?",
-                    "answer": "No. Conectar una herramienta forma parte del plan, conectes las que conectes y las usen tus Coworkers tanto como las usen."
+                    "answer": "No. Conectar herramientas va incluido en el plan, da igual cuántas conectes o cuánto las uses."
                 }
             },
             "templatesTitle": "Coworkers que viven en tus apps."
@@ -195,7 +195,7 @@
             "lede": "Tu Coworker trabaja solo y se detiene antes de cualquier cosa importante: un pago, un envío, un borrado. Pregunta, espera, y cualquiera del equipo puede responder.",
             "metaTitle": "Humano en el circuito: tu agente pregunta antes de actuar",
             "metaDescription": "Un Coworker de Rerun trabaja solo y se detiene antes de cualquier cosa importante. Pregunta, espera un sí, y cualquiera del equipo puede responder.",
-            "stageCaption": "Un Coworker que se detiene a mitad de la ejecución, pregunta y espera a que alguien responda.",
+            "stageCaption": "Un Coworker que se detiene a mitad de ejecución, pregunta y espera respuesta.",
             "points": {
                 "first": {
                     "title": "Se detiene antes de comprometerse",
@@ -354,7 +354,7 @@
                     "body": "Veis los cursores de los demás, los Coworkers trabajando y lo que acaban de terminar, en directo."
                 },
                 "third": {
-                    "title": "Cualquiera puede desbloquear una ejecución",
+                    "title": "Cualquiera desbloquea una ejecución",
                     "body": "Cuando un Coworker pide un sí, responde quien esté disponible. Nada depende del inicio de sesión de una sola persona."
                 }
             },
@@ -388,7 +388,7 @@
                 },
                 "second": {
                     "title": "Mismas apps, mismo cerebro",
-                    "body": "Comparten las herramientas conectadas del workspace y su segundo cerebro, así que nada hay que explicarlo dos veces."
+                    "body": "Comparten las herramientas conectadas del workspace y su segundo cerebro, así que no hay que explicar nada dos veces."
                 },
                 "third": {
                     "title": "Un solo hilo que leer",

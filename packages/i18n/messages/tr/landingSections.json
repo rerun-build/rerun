@@ -30,7 +30,7 @@
             "title": "Gelen talep yanıtları",
             "description": "Yeni lead'ler, ilgileri sıcakken yanıtlanır.",
             "name": "Lead Yanıtlayıcı",
-            "kickoff": "Yeni lead'lere saatler değil, dakikalar içinde yanıt ver"
+            "kickoff": "Yeni lead'lere saatler değil, dakikalar içinde dön"
         },
         "seo": {
             "title": "SEO yazarı",
@@ -62,7 +62,7 @@
         },
         "machine": {
             "connected": "Bağlı",
-            "usage": "Oturumun %23'ü kullanıldı, 2 sa içinde sıfırlanır",
+            "usage": "Oturum %23 dolu, 2 sa sonra sıfırlanır",
             "subscriptions": "Abonelikleriniz",
             "keys": "API anahtarlarınız"
         },
@@ -250,11 +250,11 @@
             },
             "once": {
                 "lead": "İşinizi",
-                "mid": "bir kez düzenleyin.",
+                "mid": "bir kez toplayın",
                 "tail": "Bir daha asla dağılmaz."
             },
             "board": {
-                "lead": "Görebildiğiniz",
+                "lead": "Gördüğünüz",
                 "mid": "bir işletme,",
                 "tail": "içinde kaybolduğunuz bir klasör değil."
             },
@@ -432,7 +432,7 @@
             },
             "safe": {
                 "question": "Verilerim güvende mi?",
-                "answer": "Çalışma alanınızın, diğer tüm müşterilerden ayrılmış kendi özel makinesi vardır ve verileriniz orada kalır. İçeriğiniz üzerinde model eğitmiyoruz; model sağlayıcılarındaki hesabımız da yalnızca onun üzerinde eğitim yapmayan sağlayıcılara izin verir."
+                "answer": "Çalışma alanınızın, diğer müşterilerden ayrı kendi özel makinesi vardır ve verileriniz orada kalır. İçeriğinizle model eğitmiyoruz; model sağlayıcılarındaki hesabımız da yalnızca eğitim yapmayanlara izin verir."
             },
             "setup": {
                 "question": "Gerçekte neyi kurmam gerekiyor?",
@@ -460,11 +460,11 @@
             },
             "unwanted": {
                 "question": "Bir Coworker istemediğim bir şey yaparsa ne olur?",
-                "answer": "Önce durur ve sorar. Para harcamak, bir müşteriye e-posta göndermek veya bir şeyi silmek gibi önemli bir işten önce bekler ve onayınızı ister. Ayrıca her çalıştırma panodadır, yani sonradan göremeyeceğiniz hiçbir şey olmaz."
+                "answer": "Önce durur ve sorar. Para harcamak, müşteriye e-posta atmak, bir şeyi silmek gibi ağır işlerden önce durur, onayınızı bekler. Her çalıştırma panoda olduğu için sonradan göremeyeceğiniz hiçbir şey olmaz."
             },
             "tools": {
                 "question": "Coworker'larım hangi araçları kullanabilir?",
-                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive ve {connectors}+ araç daha, ayrıca her MCP sunucusu; Coworker'ınız işinin gerektirdiklerini kendisi bağlar. Bağlayıcısı olmayan araçları bile kullanır: onları kendi bilgisayarında, sizin yapacağınız gibi açar."
+                "answer": "Stripe, HubSpot, Notion, Linear, Google Drive ve {connectors}+ araç daha, ayrıca her MCP sunucusu. Coworker'ınız işi için gerekenleri kendi bağlar. Bağlayıcısı olmayanları bile kullanır: tıpkı sizin gibi, kendi bilgisayarında açar."
             },
             "together": {
                 "question": "Coworker'lar birlikte çalışabilir mi?",
@@ -472,47 +472,47 @@
             },
             "team": {
                 "question": "Bütün ekibim kullanabilir mi?",
-                "answer": "Evet, ek ücret olmadan istediğiniz kadar ekip arkadaşıyla. Herkes aynı panoyu paylaşır, bekleyen bir Coworker'a herkes yanıt verebilir ve biri ayrıldığında Coworker'ın belleği ile skill'leri çalışma alanında kalır."
+                "answer": "Evet, istediğiniz kadar ekip arkadaşı, ek ücret yok. Herkes aynı panoyu paylaşır, bekleyen Coworker'a herkes yanıt verebilir; biri ayrılınca belleği ve skill'leri çalışma alanında kalır."
             },
             "watch": {
                 "question": "Çalışmalarını canlı izleyebilir miyim?",
-                "answer": "Evet, bütün fikir bu. Her Coworker tek bir panodadır, çalışırken gerçek zamanlı güncellenir ve ayrıntı istediğinizde her çalıştırmanın tam geçmişi oradadır."
+                "answer": "Evet, tüm fikir bu. Her Coworker tek panoda, çalışırken gerçek zamanlı güncellenir. Ayrıntı için her çalıştırmanın tam geçmişi hazır."
             },
             "takeOver": {
                 "question": "Bir çalıştırmanın ortasında kontrolü alabilir miyim?",
-                "answer": "Evet. Ekranını açın ve fareyi alın: girişi kendiniz yapın, yanlış doldurduğu alanı düzeltin, sonra ona geri verin. O sayfadan devam eder."
+                "answer": "Evet. Ekranını açın, fareyi alın: girişi kendiniz yapın, yanlış doldurduğu alanı düzeltin, sonra geri verin. O sayfadan devam eder."
             },
             "wrong": {
                 "question": "Bir şeyler ters gittiğinde nasıl haberim olur?",
-                "answer": "Size söyler. Başarısız bir çalıştırma, bir soru, bekleyen bir onay, bağlantısını kaybeden bir uygulama: her biri Coworker'ı panoda öne çıkarır ve hangileri için haber almak istiyorsanız size e-postayla ya da bildirimle ulaşır."
+                "answer": "Size söyler. Başarısız çalıştırma, bir soru, bekleyen onay, bağlantısı kopan uygulama: her biri Coworker'ı panoda öne çıkarır, e-postayla ya da bildirimle size ulaşır. Hangilerini istediğinizi siz seçersiniz."
             },
             "stuck": {
                 "question": "Ben yokken bir Coworker takılırsa ne olur?",
-                "answer": "Bekler ve ekibinizden herhangi biri ona yanıt verebilir. Saniyeler sonra tam kaldığı yerden devam eder. Kendi başına yanıt vermesi için ona kurallar da bırakabilirsiniz, böylece yalnızca kendiniz vermek istediğiniz kararlar için bekler."
+                "answer": "Bekler, ekibinizden biri yanıtlar. Saniyeler sonra kaldığı yerden devam eder. Kendi başına yanıtlaması için kurallar da bırakabilirsiniz; yalnızca vermek istediğiniz kararlar için bekler."
             },
             "phone": {
                 "question": "Rerun'ı telefonumdan kullanabilir miyim?",
-                "answer": "Evet. Rerun'ın App Store (AB'de TestFlight) ve Google Play'de kendi uygulaması var: pano, konuşmalar ve onaylar, küçük ekran için tasarlandı."
+                "answer": "Evet. Rerun'ın App Store (AB'de TestFlight) ve Google Play'de kendi uygulaması var: pano, konuşmalar, onaylar, küçük ekrana göre."
             },
             "billing": {
                 "question": "Faturalandırma nasıl işliyor? Kişi başına mı ödüyorum?",
-                "answer": "Asla kişi başına değil. Ayda {price} ile sınırsız Coworker, onların özel makinesi ve çalışma alanında istediğiniz kadar ekip arkadaşı, ek ücret olmadan sizin. Sizinle birlikte büyüyen tek şey Rerun krediniz. Bu kredi yalnızca barındırdığımız modeller için değil: Coworker'larınızın {connectors}+ araca yaptığı istekleri de karşılar."
+                "answer": "Asla kişi başına değil. Ayda {price}: sınırsız Coworker, özel makineleri ve çalışma alanında istediğiniz kadar ekip arkadaşı, ek ücret yok. Sizinle büyüyen tek şey Rerun krediniz. Yalnızca barındırdığımız modeller için değil: Coworker'larınızın {connectors}+ araca yaptığı istekleri de öder."
             },
             "subscription": {
                 "question": "Claude veya ChatGPT aboneliği gerekli mi?",
-                "answer": "Hayır. Her plan, barındırdığımız modellerde kullanılacak krediyle gelir, böylece Coworker'larınız ilk günden hiçbir şey bağlamadan çalışır. Kendi Claude veya ChatGPT planınızı bağlamak, zaten bir tanesine ödeme yapıyorsanız içindir: o çalıştırmalar bizim tarafımızda size hiçbir şeye mal olmaz ve onları asla saymayız."
+                "answer": "Hayır. Her plan barındırdığımız modellerde kredi içerir; Coworker'larınız ilk günden, hiçbir şey bağlamadan çalışır. Kendi Claude veya ChatGPT planınızı bağlamak, zaten ödüyorsanız içindir: o çalıştırmalar bizde size maliyet çıkarmaz, saymayız da."
             },
             "models": {
                 "question": "Hangi AI modellerini kullanabilirim?",
-                "answer": "Claude, ChatGPT, Grok ve daha fazlası; seçimi her Coworker için siz yaparsınız: gelen kutusunu ayıklamak için hızlı ve ucuz model, doğru olması gereken iş için en güçlüsü."
+                "answer": "Claude, ChatGPT, Grok ve daha fazlası; seçim Coworker başınadır: gelen kutusunu ayıklamak için hızlı, ucuz model, doğru olması gereken iş için en güçlüsü."
             },
             "data": {
                 "question": "E-postalar, telefon numaraları ve diğer veriler ne kadar tutar?",
-                "answer": "Rerun kredinizden düşülür ve bir e-posta ya da telefon numarası yalnızca bulunduğunda ücretlendirilir. Bir aramadan önce Coworker'ınız size ne kadar tutacağını söyler ve onayınızı bekler. Abone olmanız gereken bir veri sağlayıcısı yoktur."
+                "answer": "Rerun kredinizden düşer ve e-posta ya da telefon numarası yalnızca bulunduğunda ücretlenir. Aramadan önce Coworker'ınız maliyeti söyler, onayınızı bekler. Abone olunacak veri sağlayıcısı yok."
             },
             "social": {
                 "question": "LinkedIn ve WhatsApp dahil mi?",
-                "answer": "Bunlar ayrı satılan ücretli eklentilerdir. Lead zenginleştirme kendi Apollo, Clay veya Prospeo hesabınızla da çalışabilir."
+                "answer": "Bunlar ayrı satılan ücretli eklentiler. Lead zenginleştirme kendi Apollo, Clay veya Prospeo hesabınızla da çalışır."
             }
         }
     },
@@ -522,15 +522,15 @@
         "powers": {
             "voice": {
                 "title": "Coworker'larınızı sesle yönetin",
-                "detail": "<kbd>Space</kbd> tuşunu basılı tutun ve ne istediğinizi söyleyin. Doğru Coworker'a iletir."
+                "detail": "<kbd>Space</kbd> tuşunu basılı tutup isteğinizi söyleyin. Doğru Coworker'a iletir."
             },
             "partner": {
                 "title": "İşiniz için proaktif bir ortak",
-                "detail": "Siz sormadan, tüm işinizde ve her Coworker'da harekete geçer."
+                "detail": "Siz sormadan harekete geçer: tüm işinizde, her Coworker'da."
             },
             "autopilot": {
                 "title": "İşinizi otomatik pilota alın",
-                "detail": "Siz yokken Coworker'larınızı yönetir ve onlara sizin kurallarınıza göre yanıt verir."
+                "detail": "Siz yokken Coworker'larınızı yönetir, kurallarınıza göre yanıtlar."
             }
         },
         "voice": {
@@ -544,7 +544,7 @@
                 "failed": "O çalıştırma neden başarısız oldu?",
                 "build": "Bana yeni bir Coworker oluştur"
             },
-            "reply": "Hemen! 🙌 Satış Geliştirme Temsilcinizden bu haftanın yeni potansiyel müşterilerini istedim. Öğlene kadar gelen kutunuzda olacaklar.",
+            "reply": "Hemen! 🙌 Satış Geliştirme Temsilcinize bu haftanın yeni lead'lerini istedim. Öğlene kadar gelen kutunuzda.",
             "open": "Konuşmayı aç"
         },
         "partner": {

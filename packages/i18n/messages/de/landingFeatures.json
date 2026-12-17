@@ -26,7 +26,7 @@
     "items": {
         "coworkers": {
             "crumb": "Coworker",
-            "title": "Stell einen KI-Coworker ein, statt einen Prompt zu schreiben.",
+            "title": "Stell einen KI-Coworker ein, schreib keinen Prompt.",
             "lede": "Gib ihm eine Aufgabe, die Apps, die er braucht, und eine Uhrzeit. Er erledigt die Arbeit in deinen eigenen Tools und berichtet: kein Flussdiagramm zeichnen, kein Prompt Engineering.",
             "metaTitle": "KI-Coworker: Agent einstellen statt Workflow bauen",
             "metaDescription": "Ein Rerun-Coworker bekommt Aufgabe, Apps und Zeitplan, erledigt die Arbeit in deinen Tools und berichtet. Kein Flussdiagramm, kein Prompt Engineering.",
@@ -48,7 +48,7 @@
             "faq": {
                 "first": {
                     "question": "Was ist ein KI-Coworker?",
-                    "answer": "Ein Coworker ist ein Agent, den du für eine Aufgabe einstellst, statt einen Workflow zu zeichnen. Er hat einen Namen, eine Rolle, sein eigenes Gedächtnis, die Apps, die er braucht, und einen Zeitplan. Einmal eingestellt, erledigt er diese Aufgabe immer wieder und sagt dir jedes Mal, was er getan hat."
+                    "answer": "Ein Coworker ist ein Agent, den du für eine Aufgabe einstellst, statt einen Workflow zu zeichnen. Er hat Namen, Rolle, eigenes Gedächtnis, die nötigen Apps und einen Zeitplan. Einmal eingestellt, macht er den Job immer wieder und sagt dir jedes Mal, was er getan hat."
                 },
                 "second": {
                     "question": "Muss ich programmieren oder prompten können?",
@@ -176,7 +176,7 @@
             "faq": {
                 "first": {
                     "question": "Welche {count, number} Tools sind enthalten?",
-                    "answer": "Die, mit denen kleine Unternehmen wirklich arbeiten: E-Mail und Kalender, Slack, die CRMs, Stripe, die Werbeplattformen, Notion und die Cloud-Speicher, die E-Commerce-Backoffices, die Datenbanken. Alles darüber hinaus ist über einen gehosteten MCP-Server erreichbar oder über den eigenen Bildschirm des Coworkers."
+                    "answer": "Die, mit denen kleine Unternehmen wirklich arbeiten: E-Mail und Kalender, Slack, CRMs, Stripe, Werbeplattformen, Notion und Cloud-Speicher, E-Commerce-Backoffices, Datenbanken. Alles darüber hinaus erreichst du über einen gehosteten MCP-Server oder den Bildschirm des Coworkers."
                 },
                 "second": {
                     "question": "Was, wenn mein Tool nicht in der Liste ist?",
@@ -213,7 +213,7 @@
             "faq": {
                 "first": {
                     "question": "Wofür hält ein Coworker an?",
-                    "answer": "Geld ausgeben ist im Produkt gesperrt: Ein Coworker kann nichts ohne Freigabe kaufen. Alles andere (eine E-Mail an einen Kunden senden, Datensätze löschen, veröffentlichen) steht in seinen Anweisungen, du entscheidest also, wie lang die Leine ist."
+                    "answer": "Geld ausgeben ist im Produkt gesperrt: Ohne Freigabe kauft ein Coworker nichts. Alles andere (E-Mail an einen Kunden, Datensätze löschen, veröffentlichen) steht in seinen Anweisungen, du bestimmst also, wie viel Spielraum er hat."
                 },
                 "second": {
                     "question": "Wer kann eine Anfrage freigeben?",
@@ -221,7 +221,7 @@
                 },
                 "third": {
                     "question": "Was passiert, wenn niemand antwortet?",
-                    "answer": "Die Ausführung wartet, und die Frage bleibt auf dem Board. Wenn du den Autopilot einschaltest, beantwortet dein Chief of Staff sie nach den Regeln, die du festgelegt hast, damit die Ausführung ohne dich fertig wird."
+                    "answer": "Die Ausführung wartet, die Frage bleibt auf dem Board. Mit Autopilot beantwortet dein Chief of Staff sie nach deinen Regeln, damit die Ausführung ohne dich fertig wird."
                 }
             },
             "templatesTitle": "Coworker, die du an der Leine halten willst."
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Wo stehen die Server?",
-                    "answer": "Bei Hetzner oder OVH, in Deutschland, Finnland, Frankreich, Kanada oder den Vereinigten Staaten. Dein Workspace hat dort seine eigene Maschine, und dort arbeiten deine Coworker und behalten zwischen den Ausführungen, was sie brauchen."
+                    "answer": "Bei Hetzner oder OVH, in Deutschland, Finnland, Frankreich, Kanada oder den USA. Dein Workspace hat dort seine eigene Maschine: Dort arbeiten deine Coworker und behalten, was sie zwischen den Ausführungen brauchen."
                 },
                 "third": {
                     "question": "Kann ein Coworker auf etwas reagieren, statt auf seine Uhrzeit zu warten?",
@@ -287,7 +287,7 @@
             "faq": {
                 "first": {
                     "question": "Was kommt ins zweite Gehirn?",
-                    "answer": "Was du einer neuen Kollegin in der ersten Woche erzählen würdest: was du zu welchem Preis verkaufst, wer es kauft, mit wem du konkurrierst, wie du schreibst und welche Regeln du nie brichst. Es lebt als Seiten, nicht als Prompt, den du einfügst."
+                    "answer": "Was du einem neuen Kollegen in der ersten Woche erzählen würdest: was du zu welchem Preis verkaufst, wer kauft, wer die Konkurrenz ist, wie du schreibst und welche Regeln unverhandelbar sind. Es lebt als Seiten, nicht als Prompt zum Einfügen."
                 },
                 "second": {
                     "question": "Muss ich es von Hand aktuell halten?",
@@ -368,7 +368,7 @@
                     "answer": "Innerhalb eines Workspace ja: dasselbe Board, dieselben Coworker, dieselben Threads. Soll etwas getrennt bleiben, leg es in einen eigenen Workspace und lade nur ein, wer es braucht."
                 },
                 "third": {
-                    "question": "Kann ein Kollege mit einem Coworker sprechen, den ich eingestellt habe?",
+                    "question": "Kann ein Kollege mit meinem Coworker sprechen?",
                     "answer": "Ja. Ein Coworker gehört zum Workspace, nicht zu der Person, die ihn eingestellt hat. Jeder kann ihm Arbeit geben, lesen, was er getan hat, und seine Fragen beantworten."
                 }
             },

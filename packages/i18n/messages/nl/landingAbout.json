@@ -3,12 +3,12 @@
     "metaDescription": "Rerun bouwt AI-coworkers die draaien op je ChatGPT- of Claude-abonnement. Open source, zelf te hosten, beheerd door Reunit SA in Luxemburg.",
     "eyebrow": "Over ons",
     "headline": "We bouwen de coworkers die we zelf wilden aannemen.",
-    "lede": "Rerun geeft een team AI-coworkers voor sales, support, marketing en administratie. Ze werken in je eigen apps, op je ChatGPT- of Claude-abonnement, met inbegrepen credits of je eigen API-sleutel.",
+    "lede": "Rerun geeft je team AI-coworkers voor sales, support, marketing en admin. Ze werken in je eigen apps, op je ChatGPT- of Claude-abonnement, met inbegrepen credits of je eigen API-sleutel.",
     "mission": {
         "label": "Waarom Rerun",
         "title": "Draag het werk over, geen workflow.",
-        "first": "De meeste AI-tools laten je een stroomschema tekenen of in een chat zitten. Een coworker neemt in plaats daarvan een taak op zich: hij leest wat je team heeft vastgelegd, opent je apps op zijn eigen scherm, werkt volgens planning en vraagt eerst voordat hij iets belangrijks doet.",
-        "second": "Een klein team moet die hulp in een paar minuten kunnen aannemen, iedereen zonder extra kosten kunnen uitnodigen en hem laten doorwerken terwijl de laptop dicht is."
+        "first": "De meeste AI-tools laten je een stroomschema tekenen of in een chat zitten. Een coworker pakt gewoon een klus op: hij leest wat je team heeft opgeschreven, opent je apps op zijn eigen scherm, werkt op schema en vraagt eerst door voor hij iets belangrijks doet.",
+        "second": "Een klein team moet die hulp in minuten kunnen inhuren, iedereen gratis kunnen uitnodigen en het laten doorlopen terwijl de laptop dicht is."
     },
     "principles": {
         "label": "Hoe het gebouwd is",
@@ -16,22 +16,22 @@
         "items": {
             "machine": {
                 "title": "Een machine per workspace",
-                "body": "Elke workspace krijgt een eigen machine in de cloud. Je coworkers draaien daar dag en nacht, los van elke andere klant."
+                "body": "Elke workspace krijgt een eigen machine in de cloud. Je coworkers werken daar dag en nacht, los van alle andere klanten."
             },
             "openSource": {
                 "title": "Open source",
-                "body": "Rerun is open source onder de AGPL-3.0-licentie. Lees de code, volg elke wijziging of host het op je eigen server."
+                "body": "Rerun is open source onder de AGPL-3.0-licentie. Lees de code, volg elke wijziging of host het zelf."
             },
             "yourModel": {
                 "title": "Jouw model, jouw abonnement",
-                "body": "Coworkers draaien op het ChatGPT- of Claude-abonnement waar je al voor betaalt, op de credits die bij een abonnement horen, of op je eigen API-sleutel."
+                "body": "Coworkers draaien op het ChatGPT- of Claude-abonnement dat je al hebt, op de credits van een abonnement of op je eigen API-sleutel."
             }
         }
     },
     "company": {
         "label": "Het bedrijf",
         "title": "Gevestigd in Luxemburg.",
-        "body": "Rerun wordt gebouwd en beheerd door Reunit SA, een société anonyme ingeschreven in Luxemburg, op 177 Rue de Luxembourg, L-8077 Bertrange.",
+        "body": "Rerun wordt gebouwd en gerund door Reunit SA, een société anonyme in Luxemburg, 177 Rue de Luxembourg, L-8077 Bertrange.",
         "founder": "Opgericht door <link>Clément Janssens</link>."
     },
     "contact": {

@@ -1,8 +1,8 @@
 {
     "hero": {
         "crumb": "Prețuri",
-        "title": "{price}/lună. Toți Coworkerii incluși.",
-        "lede": "Un singur plan cu Coworkeri și locuri nelimitate, propria mașină în cloud și credite Rerun în fiecare lună. Încercați gratuit {trialDays, plural, one {# zi} few {# zile} other {# de zile}}."
+        "title": "{price}/lună. Toți coworkerii incluși.",
+        "lede": "Un singur plan cu coworkeri și locuri nelimitate, propria mașină în cloud și credite Rerun în fiecare lună. Încercați gratuit {trialDays, plural, one {# zi} few {# zile} other {# de zile}}."
     },
     "faqSub": "Tot ce întreabă oamenii despre factură. Dacă întrebarea dumneavoastră nu e aici, fondatorii sunt chiar mai jos.",
     "plans": {
@@ -21,13 +21,13 @@
             "enterprise": "Enterprise"
         },
         "lines": {
-            "trial": "Puneți la treabă primii Coworkeri și vedeți ce fac.",
-            "pro": "Toți Coworkerii de care are nevoie afacerea, la lucru în fiecare zi.",
+            "trial": "Puneți la treabă primii coworkeri și vedeți ce fac.",
+            "pro": "Toți coworkerii de care are nevoie afacerea, la lucru în fiecare zi.",
             "enterprise": "Pentru organizații cu cerințe proprii."
         },
         "rows": {
             "coworkers": {
-                "trial": "{trialAgents, plural, one {# Coworker} few {# Coworkeri} other {# de Coworkeri}} simultan",
+                "trial": "{trialAgents, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} simultan",
                 "pro": "Coworkeri nelimitați",
                 "enterprise": "Coworkeri nelimitați"
             },
@@ -85,7 +85,7 @@
     "faq": {
         "1": {
             "question": "Plătesc credite ca să folosesc Rerun?",
-            "answer": "Nu. Planul acoperă Rerun în sine: Coworkerii, aplicațiile lor, memoria, skill-urile, rutinele și fiecare rulare. Creditele plătesc doar modelele Rerun și datele plătite. Un Coworker pe propriul abonament Claude sau ChatGPT ori pe propria cheie API nu consumă niciunul."
+            "answer": "Nu. Planul acoperă Rerun în sine: Coworkerii, aplicațiile lor, memoria, skill-urile, rutinele și fiecare rulare. Creditele plătesc doar modelele Rerun și datele plătite. Un coworker pe propriul abonament Claude sau ChatGPT ori pe propria cheie API nu consumă niciunul."
         },
         "2": {
             "question": "Ce se întâmplă când rămân fără credite?",
@@ -96,20 +96,20 @@
             "answer": "Creditele lunare din Pro se resetează în fiecare lună, deci ce rămâne nu se reportează. Creditele dintr-un pachet nu expiră niciodată, la fel nici creditele din perioada de probă: ce rămâne din ele se reportează când începe Pro."
         },
         "4": {
-            "question": "Plătesc per Coworker sau per loc?",
-            "answer": "Nu. Pro are Coworkeri nelimitați și locuri nelimitate. Doar perioada de probă rulează un număr limitat de Coworkeri simultan."
+            "question": "Plătesc per coworker sau per loc?",
+            "answer": "Nu. Pro are coworkeri și locuri nelimitate. Doar proba rulează un număr limitat de coworkeri simultan."
         },
         "5": {
             "question": "Există o probă gratuită?",
-            "answer": "Da, {trialDays, plural, one {# zi} few {# zile} other {# de zile}} cu {trialAgents, plural, one {# Coworker activ} few {# Coworkeri activi} other {# de Coworkeri activi}} simultan și {trialCredits} de credite. Perioada de probă pornește cu un card și astăzi se percep {free}. Anulați înainte de ziua {trialDays} și nu plătiți nimic."
+            "answer": "Da, {trialDays, plural, one {# zi} few {# zile} other {# de zile}} cu {trialAgents, plural, one {# coworker activ} few {# coworkeri activi} other {# de coworkeri activi}} simultan și {trialCredits} de credite. Perioada de probă pornește cu un card și astăzi se percep {free}. Anulați înainte de ziua {trialDays} și nu plătiți nimic."
         },
         "6": {
             "question": "Ce aplicații sunt contra cost?",
-            "answer": "Trei aplicații sunt contra cost, pe aceeași factură cu planul dumneavoastră: LinkedIn Pro la {linkedinPrice} pe lună pentru fiecare cont, WhatsApp Pro la {whatsappPrice} pe lună pentru fiecare număr și Slack Pro la {slackPrice} pe lună pentru fiecare Coworker adăugat în Slack. Toate celelalte aplicații din bibliotecă sunt incluse."
+            "answer": "Trei aplicații sunt contra cost, pe aceeași factură cu planul dumneavoastră: LinkedIn Pro la {linkedinPrice} pe lună pentru fiecare cont, WhatsApp Pro la {whatsappPrice} pe lună pentru fiecare număr și Slack Pro la {slackPrice} pe lună pentru fiecare coworker adăugat în Slack. Toate celelalte aplicații din bibliotecă sunt incluse."
         },
         "7": {
             "question": "Șabloanele sunt incluse?",
-            "answer": "Da. Toate șabloanele din bibliotecă sunt incluse în planul dvs."
+            "answer": "Da. Toate șabloanele din bibliotecă sunt incluse în plan."
         },
         "8": {
             "question": "Taxați per sarcină sau per rulare?",

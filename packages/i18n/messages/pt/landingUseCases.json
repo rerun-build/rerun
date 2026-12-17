@@ -2,7 +2,7 @@
     "hub": {
         "crumb": "Casos de uso",
         "title": "O trabalho que os Coworkers fazem todo dia.",
-        "lede": "Escolha o trabalho que você passaria para um novo contratado. Cada página mostra uma execução do trabalho, os apps por onde ele passa e o que ele pergunta antes de agir.",
+        "lede": "Escolha o trabalho que você passaria a um novo contratado. Cada página mostra uma execução, os apps por onde passa e o que ele pergunta antes de agir.",
         "metaTitle": "Casos de uso de Coworkers de IA: o trabalho de todo dia",
         "metaDescription": "Leads, vendas, anúncios, conteúdo, redes sociais, respostas a clientes, inbox, reuniões, pedidos, faturas e contratação: cada trabalho, passo a passo.",
         "allTitle": "Todos os casos de uso",
@@ -10,15 +10,15 @@
         "faq": {
             "1": {
                 "question": "Um Coworker pode fazer vários desses trabalhos?",
-                "answer": "Pode, mas um trabalho por Coworker funciona melhor: cada um guarda a própria memória, as skills e as rotinas. Os Coworkers passam trabalho uns para os outros, então quem encontra os leads pode passá-los para quem escreve para eles."
+                "answer": "Pode, mas um trabalho por Coworker rende mais: cada um guarda a própria memória, skills e rotinas. Eles passam trabalho entre si, então quem encontra os leads pode repassá-los a quem escreve para eles."
             },
             "2": {
                 "question": "E se o meu trabalho não estiver nesta lista?",
-                "answer": "Descreva-o para o Chief of Staff com palavras simples. Ele propõe um Coworker para isso e o monta com os apps, as skills e as rotinas de que o trabalho precisa."
+                "answer": "Descreva-o ao Chief of Staff com palavras simples. Ele propõe um Coworker e o monta com os apps, skills e rotinas que o trabalho pede."
             },
             "3": {
                 "question": "Ele roda com o meu computador desligado?",
-                "answer": "Sim. Cada workspace tem sua própria máquina na nuvem, então rotinas e gatilhos rodam à noite e nos fins de semana, com o seu notebook fechado."
+                "answer": "Sim. Cada workspace tem sua própria máquina na nuvem, então rotinas e gatilhos rodam à noite e nos fins de semana, com o notebook fechado."
             },
             "4": {
                 "question": "Ele vai agir sem me perguntar?",
@@ -48,7 +48,7 @@
         "find-leads": {
             "crumb": "Encontrar leads",
             "title": "Seu Coworker encontra leads enquanto você dorme.",
-            "lede": "Toda semana ele lê vagas de emprego, o LinkedIn e o seu CRM, guarda as empresas parecidas com os seus melhores clientes e entrega a lista com o motivo de cada uma.",
+            "lede": "Toda semana ele lê vagas, o LinkedIn e o seu CRM, guarda as empresas parecidas com os seus melhores clientes e entrega a lista com o motivo de cada uma.",
             "metaTitle": "Um Coworker de IA que encontra leads B2B",
             "metaDescription": "Um Coworker Rerun lê vagas, o LinkedIn e o seu CRM, guarda as empresas que combinam com a sua oferta e pergunta antes de gastar um crédito ou enviar algo.",
             "coworker": {
@@ -70,13 +70,13 @@
                 "approval": {
                     "ask": "Encontrar os e-mails corporativos dos 26 tomadores de decisão custa cerca de 80 créditos. Posso seguir?",
                     "approve": "Gastar 80 créditos",
-                    "done": "23 e-mails corporativos encontrados, nenhum chutado. Os 26 leads estão no HubSpot, responsável: você."
+                    "done": "23 e-mails corporativos encontrados, nenhum chutado. Os 26 leads estão no HubSpot, com você."
                 }
             },
             "steps": {
                 "1": {
                     "title": "Toda segunda às 8:00",
-                    "body": "Uma rotina o acorda na própria máquina, com o notebook fechado ou não. Ele guarda cada nome em uma tabela, então a semana seguinte só traz nomes novos."
+                    "body": "Uma rotina o acorda na própria máquina, com o notebook fechado ou não. Cada nome vai para uma tabela, então a semana seguinte traz só nomes novos."
                 },
                 "2": {
                     "title": "LinkedIn, seu CRM, uma planilha",
@@ -95,7 +95,7 @@
             "faq": {
                 "1": {
                     "question": "Onde ele encontra os leads?",
-                    "answer": "Em vagas de emprego, páginas de empresas, resultados do Google e no LinkedIn, e depois confere tudo com o seu próprio CRM. Você descreve seus melhores clientes uma vez, ou deixa ele ler os negócios que você fechou, e ele guarda esse perfil na memória."
+                    "answer": "Em vagas, páginas de empresas, resultados do Google e no LinkedIn, e depois cruza tudo com o seu CRM. Você descreve seus melhores clientes uma vez, ou deixa ele ler os negócios fechados, e ele guarda esse perfil na memória."
                 },
                 "2": {
                     "question": "Encontrar e-mails e telefones custa mais?",
@@ -103,7 +103,7 @@
                 },
                 "3": {
                     "question": "Preciso do LinkedIn Pro?",
-                    "answer": "Não, ele encontra leads sem ele. O LinkedIn Pro, um complemento pago de {linkedinPrice}/mês por conta, permite que ele busque e leia o LinkedIn pela sua conta sem gastar créditos, envie convites e mensagens em um ritmo diário seguro e acorde quando alguém responde."
+                    "answer": "Não, ele encontra leads sem. O LinkedIn Pro, add-on pago de {linkedinPrice}/mês por conta, deixa ele buscar e ler o LinkedIn pela sua conta sem gastar créditos, enviar convites e mensagens num ritmo diário seguro e acordar quando alguém responde."
                 },
                 "4": {
                     "question": "Ele vai escrever para os leads sozinho?",
@@ -111,7 +111,7 @@
                 },
                 "5": {
                     "question": "Ele pula pessoas que já conhecemos?",
-                    "answer": "Sim. Ele confere o HubSpot, o Pipedrive ou a sua planilha antes de adicionar alguém e guarda cada empresa encontrada no banco de dados dele, então um nome nunca volta duas vezes."
+                    "answer": "Sim. Ele confere o HubSpot, o Pipedrive ou a sua planilha antes de adicionar alguém e guarda cada empresa encontrada no banco dele, então um nome nunca volta duas vezes."
                 }
             }
         },
@@ -146,7 +146,7 @@
             "steps": {
                 "1": {
                     "title": "Todo dia útil às 8:00",
-                    "body": "Uma rotina roda antes de você abrir o notebook. Ele guarda os números de cada dia no banco de dados, então sabe dizer o que mudou."
+                    "body": "Uma rotina roda antes de você abrir o notebook. Os números de cada dia ficam no banco de dados dele, então ele sabe dizer o que mudou."
                 },
                 "2": {
                     "title": "Stripe, seu CRM, a planilha",
@@ -165,11 +165,11 @@
             "faq": {
                 "1": {
                     "question": "Quais ferramentas ele consegue ler?",
-                    "answer": "Stripe, HubSpot, Pipedrive, QuickBooks, Google Sheets, Airtable e o resto dos mais de {connectors} apps. Uma ferramenta sem app mas com servidor MCP também funciona, e uma sem nenhum dos dois ele abre no navegador do próprio computador."
+                    "answer": "Stripe, HubSpot, Pipedrive, QuickBooks, Google Sheets, Airtable e o resto dos mais de {connectors} apps. Ferramenta sem app mas com servidor MCP também serve, e sem nenhum dos dois ele abre no navegador do próprio computador."
                 },
                 "2": {
                     "question": "Ele vai mudar alguma coisa no meu CRM?",
-                    "answer": "Só quando você pedir. Por padrão, ele lê. Quando você quiser que ele mude uma etapa ou corrija uma data de fechamento, ele lista as mudanças em um cartão de aprovação e não escreve nada até você aprovar."
+                    "answer": "Só quando você pedir. Por padrão, ele lê. Para mudar uma etapa ou corrigir uma data de fechamento, lista as mudanças num cartão de aprovação e não escreve nada até você aprovar."
                 },
                 "3": {
                     "question": "E se um número parecer errado?",
@@ -235,19 +235,19 @@
             "faq": {
                 "1": {
                     "question": "Em quais plataformas de anúncios ele trabalha?",
-                    "answer": "No Meta Ads pelo app, para as suas campanhas no Facebook e no Instagram. Para anúncios no Google, LinkedIn ou TikTok, ele usa o navegador do próprio computador: você faz login uma vez quando ele pede, e ele trabalha no gerenciador de anúncios como uma pessoa faria."
+                    "answer": "Meta Ads pelo app, para as suas campanhas no Facebook e Instagram. Para anúncios no Google, LinkedIn ou TikTok, usa o navegador do próprio computador: você faz login uma vez, quando ele pedir, e ele trabalha no gerenciador como uma pessoa."
                 },
                 "2": {
                     "question": "Ele pode mudar meus orçamentos sem perguntar?",
-                    "answer": "Não. Ele lê e propõe. Pausar um conjunto de anúncios, mudar um orçamento ou lançar um anúncio chega para você em um cartão de aprovação, com os valores, e nada se mexe até você clicar em Aprovar."
+                    "answer": "Não. Ele lê e propõe. Pausar um conjunto, mudar um orçamento ou lançar um anúncio chega a você num cartão de aprovação, com os valores, e nada se mexe até você clicar em Aprovar."
                 },
                 "3": {
                     "question": "Como ele sabe que um anúncio dá dinheiro de verdade?",
-                    "answer": "Ele lê os seus pedidos na Shopify ou no Stripe ao lado dos números da própria plataforma, então você vê o que gastou contra o que entrou, e não só o que o gerenciador de anúncios conta."
+                    "answer": "Ele lê seus pedidos na Shopify ou no Stripe ao lado dos números da plataforma, então você vê o que gastou contra o que entrou, não só o que o gerenciador conta."
                 },
                 "4": {
                     "question": "Ele pode escrever os próximos anúncios?",
-                    "answer": "Sim. Ele redige ganchos, textos e briefings para os próximos criativos a partir do que já funciona, no tom guardado no seu Brain. Cada rascunho espera o seu OK antes de ir para qualquer lugar."
+                    "answer": "Sim. Ele redige ganchos, textos e briefings dos próximos criativos a partir do que já funciona, no tom guardado no seu Brain. Cada rascunho espera o seu OK antes de ir a qualquer lugar."
                 },
                 "5": {
                     "question": "Ele pode olhar os anúncios dos meus concorrentes?",
@@ -258,7 +258,7 @@
         "watch-competitors": {
             "crumb": "Monitorar concorrentes",
             "title": "Seu Coworker monitora seus concorrentes todo dia.",
-            "lede": "Ele revisa as páginas de preço, os lançamentos, os posts e os rankings deles, e avisa no mesmo dia quando muda algo que importa para o seu negócio.",
+            "lede": "Ele revisa as páginas de preço, lançamentos, posts e rankings deles, e avisa no mesmo dia quando algo que importa para o seu negócio muda.",
             "metaTitle": "Um Coworker de IA que monitora seus concorrentes",
             "metaDescription": "Um Coworker Rerun revisa preços, lançamentos, posts e rankings dos concorrentes todo dia e só escreve para você quando algo importante mudou.",
             "coworker": {
@@ -271,7 +271,7 @@
                 "deliverable": {
                     "title": "Concorrentes nesta semana",
                     "rows": {
-                        "1": "Northstar · plano de entrada de $79 para $59, plano grátis adicionado",
+                        "1": "Northstar · plano de entrada de $79 para $59, plano grátis novo",
                         "2": "Cobalt · lançou um diretório de integrações",
                         "3": "Tenley · nada mudou, preços intactos",
                         "4": "Lacuna · 14 palavras-chave em que eles ranqueiam e você não"
@@ -309,7 +309,7 @@
                 },
                 "2": {
                     "question": "Como ele sabe o que mudou?",
-                    "answer": "Ele salva o que viu em cada verificação no banco de dados dele e compara a próxima verificação com isso. Cada execução agendada começa do zero, então essa tabela é a memória dele."
+                    "answer": "Ele salva o que viu em cada verificação no banco de dados e compara a próxima com isso. Cada execução agendada começa do zero, então essa tabela é a memória dele."
                 },
                 "3": {
                     "question": "Ele usa dados pagos?",
@@ -317,11 +317,11 @@
                 },
                 "4": {
                     "question": "Ele me avisa na hora quando um preço muda?",
-                    "answer": "Sim. Confira as páginas de preço a cada hora e o resto uma vez por semana, cada uma na sua rotina. Ele envia uma notificação ou uma mensagem no Slack só quando uma execução encontra uma mudança."
+                    "answer": "Sim. Verifique as páginas de preço a cada hora e o resto uma vez por semana, cada uma na sua rotina. Ele manda uma notificação ou mensagem no Slack só quando uma execução acha uma mudança."
                 },
                 "5": {
                     "question": "E os sites que bloqueiam bots?",
-                    "answer": "Ele tem um computador próprio, com navegador, então abre uma página como uma pessoa faz. Quando uma página pede login ou captcha, ele passa o navegador para você nessa etapa."
+                    "answer": "Ele tem um computador próprio, com navegador, e abre a página como uma pessoa. Se ela pede login ou captcha, ele passa o navegador para você nessa etapa."
                 }
             }
         },
@@ -496,7 +496,7 @@
             "steps": {
                 "1": {
                     "title": "Uma mensagem o acorda",
-                    "body": "Com o WhatsApp Pro, uma mensagem nova inicia uma execução na hora. Para e-mail, uma rotina passa pela caixa de suporte com a frequência que você definir."
+                    "body": "Com o WhatsApp Pro, uma mensagem nova inicia uma execução na hora. No e-mail, uma rotina varre a caixa de suporte na frequência que você definir."
                 },
                 "2": {
                     "title": "Sua caixa de entrada, pedidos, docs",
@@ -515,7 +515,7 @@
             "faq": {
                 "1": {
                     "question": "Ele consegue responder no WhatsApp?",
-                    "answer": "Sim, com o WhatsApp Pro, um complemento pago de {whatsappPrice}/mês por número. Ele entra no seu número como dispositivo conectado, do jeito que o WhatsApp Web faz, responde com texto, arquivos e áudios, e nunca escreve para desconhecidos."
+                    "answer": "Sim, com o WhatsApp Pro, add-on pago de {whatsappPrice}/mês por número. Ele entra no seu número como dispositivo conectado, como o WhatsApp Web, responde com texto, arquivos e áudios, e nunca escreve para desconhecidos."
                 },
                 "2": {
                     "question": "Funciona com as minhas ferramentas de suporte?",
@@ -531,13 +531,13 @@
                 },
                 "5": {
                     "question": "Ele responde à noite?",
-                    "answer": "Sim. Ele roda na própria máquina, então uma mensagem no WhatsApp às 2h da manhã ganha uma execução às 2h. Uma resposta que precisa do seu sim espera na sua caixa de entrada e no seu celular."
+                    "answer": "Sim. Ele roda na própria máquina, então uma mensagem no WhatsApp às 2h da manhã vira uma execução às 2h. Uma resposta que precisa do seu sim espera na sua caixa de entrada e no celular."
                 }
             }
         },
         "triage-inbox": {
             "crumb": "Organizar a caixa de entrada",
-            "title": "Seu Coworker limpa sua caixa de entrada antes de você acordar.",
+            "title": "Seu Coworker zera sua caixa de entrada antes de você acordar.",
             "lede": "Ele lê os e-mails da noite, marca cada conversa, redige as respostas que consegue e deixa para você as poucas que pedem o seu julgamento.",
             "metaTitle": "Um Coworker de IA que organiza sua caixa de entrada",
             "metaDescription": "Um Coworker Rerun lê seu Gmail ou Outlook toda manhã, marca cada conversa, arquiva as faturas e redige respostas. Não envia nada antes da sua aprovação.",
@@ -597,7 +597,7 @@
                 },
                 "4": {
                     "question": "Quem lê os meus e-mails?",
-                    "answer": "O seu Coworker, na máquina do seu próprio workspace, onde ficam as credenciais da sua caixa de e-mail. O texto vai para a IA que você escolher: seu plano do Claude ou do ChatGPT, sua própria chave ou os modelos do Rerun."
+                    "answer": "O seu Coworker, na máquina do seu workspace, onde ficam as credenciais da caixa de e-mail. O texto vai para a IA que você escolher: plano do Claude ou ChatGPT, chave própria ou modelos do Rerun."
                 },
                 "5": {
                     "question": "Posso resolver tudo pelo celular?",
@@ -608,7 +608,7 @@
         "prepare-meetings": {
             "crumb": "Preparar reuniões",
             "title": "Seu Coworker prepara você antes de cada reunião.",
-            "lede": "Toda manhã ele lê a sua agenda, pesquisa com quem você vai se reunir, a empresa e os seus últimos e-mails, e escreve um resumo curto por chamada.",
+            "lede": "Toda manhã ele lê sua agenda, pesquisa quem você vai encontrar, a empresa e seus últimos e-mails, e escreve um resumo curto por chamada.",
             "metaTitle": "Um Coworker de IA que prepara suas reuniões",
             "metaDescription": "Um Coworker Rerun lê sua agenda toda manhã e escreve um resumo de cada pessoa que você vai encontrar: quem é, o que vocês falaram, onde está o negócio.",
             "coworker": {
@@ -636,19 +636,19 @@
             "steps": {
                 "1": {
                     "title": "Todo dia útil às 7:30",
-                    "body": "Uma rotina lê a agenda do dia. Para uma chamada marcada há uma hora, é só pedir o resumo no chat."
+                    "body": "Uma rotina lê a agenda do dia. Chamada marcada há uma hora? Peça o resumo no chat."
                 },
                 "2": {
                     "title": "Agenda, e-mail, CRM, LinkedIn",
-                    "body": "Ele lê a sua agenda, os e-mails antigos com cada participante, o negócio no seu CRM e o perfil público da pessoa."
+                    "body": "Ele lê sua agenda, os e-mails antigos com cada participante, o negócio no CRM e o perfil público da pessoa."
                 },
                 "3": {
                     "title": "Um resumo curto por chamada",
-                    "body": "Quem é a pessoa, o que vocês falaram por último, onde está o negócio e as duas perguntas que valem a pena fazer."
+                    "body": "Quem é a pessoa, o que vocês falaram por último, onde está o negócio e as duas perguntas que valem fazer."
                 },
                 "4": {
                     "title": "Você aprova o que sai",
-                    "body": "Uma pauta, um follow-up ou uma atualização no CRM depois da chamada: ele redige e pergunta antes de enviar ou salvar."
+                    "body": "Pauta, follow-up ou atualização no CRM depois da chamada: ele redige e pergunta antes de enviar ou salvar."
                 }
             },
             "templatesTitle": "Templates que preparam as suas chamadas",
@@ -671,14 +671,14 @@
                 },
                 "5": {
                     "question": "Um resumo custa créditos?",
-                    "answer": "Ler os seus próprios apps não usa dados pagos. Pesquisar uma pessoa ou uma empresa em dados pagos é cobrado em créditos Rerun, e ele mostra o custo estimado antes de gastar."
+                    "answer": "Ler seus próprios apps não usa dados pagos. Pesquisar uma pessoa ou empresa em dados pagos é cobrado em créditos Rerun, com o custo estimado antes de gastar."
                 }
             }
         },
         "track-orders": {
             "crumb": "Acompanhar pedidos",
-            "title": "Seu Coworker vê os pedidos atrasados antes dos clientes.",
-            "lede": "Toda manhã ele passa pelos seus pedidos em aberto e pelo rastreio deles, encontra os parados e avisa os seus clientes antes que eles perguntem.",
+            "title": "Seu Coworker vê pedidos atrasados antes dos clientes.",
+            "lede": "Toda manhã ele passa pelos pedidos em aberto e pelo rastreio, encontra os parados e avisa seus clientes antes que perguntem.",
             "metaTitle": "Um Coworker de IA que acompanha seus pedidos na Shopify",
             "metaDescription": "Um Coworker Rerun confere cada pedido aberto na Shopify toda manhã, encontra pacotes atrasados e endereços errados e redige a mensagem a cada cliente.",
             "coworker": {
@@ -706,7 +706,7 @@
             "steps": {
                 "1": {
                     "title": "Todo dia às 8:00",
-                    "body": "Uma rotina passa por cada pedido aberto. Aponte um webhook da Shopify para ele e ele também confere cada pedido novo assim que chega."
+                    "body": "Uma rotina passa por cada pedido aberto. Aponte um webhook da Shopify e ele confere cada pedido novo assim que chega."
                 },
                 "2": {
                     "title": "Shopify, e-mail, WhatsApp",
@@ -718,7 +718,7 @@
                 },
                 "4": {
                     "title": "Você aprova as mensagens",
-                    "body": "Ele envia atualizações, cancela ou reembolsa só depois do seu sim, com cada pedido listado no cartão."
+                    "body": "Ele só envia atualizações, cancela ou reembolsa depois do seu sim, com cada pedido listado no cartão."
                 }
             },
             "templatesTitle": "Templates que mantêm os pedidos andando",
@@ -729,7 +729,7 @@
                 },
                 "2": {
                     "question": "Como ele vê onde está um pacote?",
-                    "answer": "Pelos códigos de rastreio dos seus pedidos: ele abre a página de rastreio da transportadora no próprio navegador e anota a última leitura no banco de dados, então a execução de amanhã sabe o que andou."
+                    "answer": "Pelos códigos de rastreio dos pedidos: ele abre a página da transportadora no próprio navegador e anota a última leitura no banco de dados, para a execução de amanhã saber o que andou."
                 },
                 "3": {
                     "question": "Ele pode mandar mensagem para clientes no WhatsApp?",
@@ -747,8 +747,8 @@
         },
         "chase-invoices": {
             "crumb": "Cobrar faturas",
-            "title": "Seu Coworker cobra faturas no dia em que atrasam.",
-            "lede": "Quando uma fatura vence, ele escreve um lembrete educado, faz o follow-up na frequência que você definir e concilia cada pagamento que entra.",
+            "title": "Seu Coworker cobra a fatura no dia em que atrasa.",
+            "lede": "Quando uma fatura vence, ele escreve um lembrete educado, faz follow-up no ritmo que você definir e concilia cada pagamento que entra.",
             "metaTitle": "Um Coworker de IA que cobra faturas em atraso",
             "metaDescription": "Um Coworker Rerun cobra cada fatura em atraso no seu tom e na sua frequência, e concilia os pagamentos que entram. Cada lembrete espera o seu sim.",
             "coworker": {
@@ -788,7 +788,7 @@
                 },
                 "4": {
                     "title": "Você aprova cada lembrete",
-                    "body": "Nada vai para um cliente sem o seu sim. Uma contestação ou um pagamento parcial chega para você com os fatos."
+                    "body": "Nada vai para um cliente sem o seu sim. Contestação ou pagamento parcial chega a você com os fatos."
                 }
             },
             "templatesTitle": "Templates que fazem você receber",
@@ -803,7 +803,7 @@
                 },
                 "3": {
                     "question": "Ele vai incomodar os meus clientes?",
-                    "answer": "Ele segue a frequência que você definir, por exemplo 3, 10 e 20 dias depois do vencimento, no seu tom. Cada lembrete espera a sua aprovação, e um cliente que paga ou responde sai da sequência."
+                    "answer": "Ele segue o ritmo que você definir, por exemplo 3, 10 e 20 dias após o vencimento, no seu tom. Cada lembrete espera sua aprovação, e quem paga ou responde sai da sequência."
                 },
                 "4": {
                     "question": "Ele consegue conciliar pagamentos e faturas?",
@@ -817,8 +817,8 @@
         },
         "screen-candidates": {
             "crumb": "Triar candidatos",
-            "title": "Seu Coworker faz a triagem de candidatos enquanto você trabalha.",
-            "lede": "Ele lê cada candidatura com base nos critérios da vaga, dá uma nota para cada uma e entrega uma shortlist com o motivo de cada nome.",
+            "title": "Seu Coworker tria candidatos enquanto você trabalha.",
+            "lede": "Ele lê cada candidatura contra os critérios da vaga, dá nota a cada uma e entrega uma shortlist com o motivo de cada nome.",
             "metaTitle": "Um Coworker de IA que faz a triagem de candidatos",
             "metaDescription": "Um Coworker Rerun lê cada candidatura com os seus critérios, dá nota a cada currículo com as evidências e entrega uma shortlist. Você decide quem segue.",
             "coworker": {
@@ -846,7 +846,7 @@
             "steps": {
                 "1": {
                     "title": "Quando você abre uma vaga",
-                    "body": "Peça no chat, ou defina uma rotina toda sexta para as candidaturas da semana. O webhook de um formulário pode iniciá-lo a cada candidatura."
+                    "body": "Peça no chat ou defina uma rotina toda sexta para as candidaturas da semana. O webhook de um formulário pode iniciá-lo a cada candidatura."
                 },
                 "2": {
                     "title": "Sua caixa de entrada, arquivos, agenda",
@@ -858,7 +858,7 @@
                 },
                 "4": {
                     "title": "Você decide quem segue",
-                    "body": "Ele redige convites e recusas e não envia nada até você aprovar. A decisão final fica com você."
+                    "body": "Ele redige convites e recusas e não envia nada sem sua aprovação. A decisão final é sua."
                 }
             },
             "templatesTitle": "Templates que ajudam você a contratar",
@@ -869,7 +869,7 @@
                 },
                 "2": {
                     "question": "Ele decide quem é contratado?",
-                    "answer": "Não. Ele dá nota a cada candidatura nos critérios que você escreveu e mostra as evidências. Convites, recusas e a decisão final esperam a sua aprovação."
+                    "answer": "Não. Ele dá nota a cada candidatura nos critérios que você escreveu e mostra as evidências. Convites, recusas e decisão final esperam sua aprovação."
                 },
                 "3": {
                     "question": "Como manter a triagem justa?",

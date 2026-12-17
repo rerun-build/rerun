@@ -24,7 +24,7 @@
                 "description": "Sag, was du brauchst, er gibt es an den richtigen Coworker weiter."
             },
             "computer-use": {
-                "label": "Computer-Nutzung",
+                "label": "Computernutzung",
                 "description": "Er arbeitet in deinen Apps wie ein Mensch."
             },
             "tools": {
@@ -33,7 +33,7 @@
             },
             "human-in-the-loop": {
                 "label": "Mensch im Loop",
-                "description": "Sie fragen vor allem, was Folgen hat."
+                "description": "Sie fragen, bevor es Folgen hat."
             },
             "runs-24-7": {
                 "label": "Läuft rund um die Uhr, in der Cloud",
@@ -159,7 +159,7 @@
         "closeMenu": "Menü schließen",
         "menu": "Menü",
         "main": "Hauptmenü",
-        "starOnGithub": "Stern auf GitHub",
+        "starOnGithub": "Star auf GitHub",
         "login": "Anmelden",
         "download": "Herunterladen",
         "openWebApp": "Web-App öffnen",
@@ -188,7 +188,7 @@
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Sag, was du brauchst, er briefet den richtigen Coworker."
+                "description": "Sag, was du brauchst, er instruiert den richtigen Coworker."
             },
             "coworkers-work-together": {
                 "label": "Coworker arbeiten zusammen",
@@ -228,7 +228,7 @@
             },
             "human-in-the-loop": {
                 "label": "Mensch im Loop",
-                "description": "Sie fragen nach, bevor etwas Folgenreiches passiert."
+                "description": "Sie fragen, bevor es Folgen hat."
             },
             "bring-your-own-ai": {
                 "label": "Bring deine eigene KI mit",
@@ -370,7 +370,7 @@
         "steps": {
             "plug": "Verbinde dein Abo",
             "hire": "Richte deine Coworker ein",
-            "run": "Führe dein Business mit Coworkern"
+            "run": "Lass Coworker dein Business führen"
         },
         "step": "{rank}. {label}"
     },
@@ -381,7 +381,7 @@
     "footer": {
         "ctaTitle": "Dein erster Coworker ist<br></br>nur drei Minuten entfernt",
         "ctaButton": "Kostenlos starten",
-        "tagline": "Lass deine Arbeit von Coworkern erledigen. Bau sie, sieh ihnen bei der Arbeit zu und behalte alles im Blick.",
+        "tagline": "Lass Coworker deine Arbeit erledigen. Bau sie, sieh ihnen zu und behalte alles im Blick.",
         "productHuntAlt": "Rerun - Open-Source-KI-Coworker, die die Arbeit wirklich erledigen | Product Hunt",
         "columns": {
             "features": "Funktionen",
@@ -458,12 +458,12 @@
     "notFound": {
         "homeAria": "Rerun Startseite",
         "title": "Diese Seite ist vom Skript abgewichen.",
-        "body": "Die gesuchte Seite gibt es nicht oder sie wurde verschoben. Wir bringen dich zurück.",
+        "body": "Die gesuchte Seite gibt es nicht oder ist umgezogen. Wir bringen dich zurück.",
         "back": "Zur Startseite"
     },
     "crash": {
         "title": "Etwas ist schiefgelaufen.",
-        "body": "Auf dieser Seite ist ein unerwarteter Fehler aufgetreten. Lade sie neu, um dort weiterzumachen, wo du aufgehört hast.",
+        "body": "Auf dieser Seite ist ein Fehler aufgetreten. Lade sie neu und mach da weiter, wo du warst.",
         "reload": "Neu laden",
         "back": "Zur Startseite"
     },
@@ -495,7 +495,7 @@
     },
     "app": {
         "download": "App laden",
-        "appStore": "Laden im App Store",
+        "appStore": "Im App Store laden",
         "testFlight": "Bei TestFlight laden",
         "playStore": "Jetzt bei Google Play",
         "menu": "macOS, Windows und Linux",

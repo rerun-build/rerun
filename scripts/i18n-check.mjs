@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // `pnpm i18n:check`: the English page titles are in headline case, every page title and meta
-// description fits in a search result in every language, and every pack has every key of the English
-// source, carries its placeholders, was translated from the source as it reads today, and has no key
-// the source dropped. No network: the CI runs it, `pnpm i18n:translate` is what fixes what it reports.
+// description fits in a search result in every language, the copy of rerun.build keeps the length of
+// its English, and every pack has every key of the English source, carries its placeholders, was
+// translated from the source as it reads today, and has no key the source dropped. No network: the CI
+// runs it, `pnpm i18n:translate` is what fixes what it reports.
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { rerunProblem } from './i18n/brand.mjs'
@@ -12,7 +13,9 @@ import {
     headlineCaseProblems,
     indexFile,
     indexSource,
+    isMarketingKey,
     isPageTitleKey,
+    lengthProblem,
     MESSAGES_DIR,
     metaLengthProblem,
     namespaces,
@@ -64,6 +67,8 @@ for (const locale of targetLocales()) {
             if (namesRerun) errors.push(`${locale}: ${namesRerun}`)
             const check = { key: id, source: text, translation: translated[key], locale, glossary }
             for (const problem of problemsOf(check)) errors.push(`${locale}: ${problem}`)
+            const length = isMarketingKey(id) ? lengthProblem(check) : null
+            if (length) errors.push(`${locale}: ${length}`)
         }
         for (const key of Object.keys(translated)) if (source[key] === undefined) errors.push(`${locale}: ${ns}.${key} is not in the English source anymore`)
     }

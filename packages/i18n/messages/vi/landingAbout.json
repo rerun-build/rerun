@@ -1,14 +1,14 @@
 {
-    "metaTitle": "Về Rerun: công ty đứng sau các coworker AI của bạn",
-    "metaDescription": "Rerun xây dựng các coworker AI chạy trên gói ChatGPT hoặc Claude của bạn. Mã nguồn mở, tự host được, vận hành bởi Reunit SA tại Luxembourg.",
+    "metaTitle": "Về Rerun: công ty đứng sau coworker AI của bạn",
+    "metaDescription": "Rerun xây coworker AI chạy trên gói ChatGPT hoặc Claude của bạn. Mã nguồn mở, tự host được, do Reunit SA vận hành tại Luxembourg.",
     "eyebrow": "Giới thiệu",
-    "headline": "Chúng tôi xây những coworker mà chính mình muốn thuê.",
-    "lede": "Rerun mang đến cho đội ngũ các coworker AI cho bán hàng, hỗ trợ, marketing và hành chính. Họ làm việc trong chính các ứng dụng của bạn, trên gói ChatGPT hoặc Claude của bạn, credit đi kèm hoặc API key riêng.",
+    "headline": "Chúng tôi xây những coworker mà mình muốn thuê.",
+    "lede": "Rerun mang đến cho đội ngũ các coworker AI cho bán hàng, hỗ trợ, marketing và hành chính. Họ làm việc ngay trong ứng dụng của bạn, trên gói ChatGPT hoặc Claude, credit đi kèm hay API key riêng.",
     "mission": {
         "label": "Vì sao có Rerun",
         "title": "Giao việc, không phải giao quy trình.",
-        "first": "Hầu hết công cụ AI bắt bạn vẽ sơ đồ luồng hoặc ngồi chat. Một coworker thì nhận hẳn một công việc: đọc những gì nhóm bạn đã ghi lại, tự mở các ứng dụng của bạn trên màn hình riêng, làm việc theo lịch và dừng lại hỏi trước mọi việc quan trọng.",
-        "second": "Một nhóm nhỏ nên có thể thuê sự trợ giúp đó trong vài phút, mời mọi người mà không tốn thêm phí, và để nó chạy liên tục kể cả khi laptop đã đóng."
+        "first": "Hầu hết công cụ AI bắt bạn vẽ sơ đồ hay ngồi chat. Coworker thì nhận hẳn một việc: đọc những gì nhóm đã ghi lại, tự mở ứng dụng của bạn trên màn hình riêng, làm theo lịch và dừng lại hỏi trước mọi việc quan trọng.",
+        "second": "Một nhóm nhỏ nên thuê được sự trợ giúp đó trong vài phút, mời cả đội không tốn thêm phí, và để nó chạy cả khi laptop đã đóng."
     },
     "principles": {
         "label": "Cách chúng tôi xây dựng",
@@ -16,15 +16,15 @@
         "items": {
             "machine": {
                 "title": "Mỗi workspace một máy riêng",
-                "body": "Mỗi workspace có một máy riêng trên đám mây. Các coworker của bạn chạy ở đó cả ngày lẫn đêm, tách biệt với mọi khách hàng khác."
+                "body": "Mỗi workspace có một máy riêng trên đám mây. Coworker của bạn chạy ở đó ngày đêm, tách biệt khỏi mọi khách hàng khác."
             },
             "openSource": {
                 "title": "Mã nguồn mở",
-                "body": "Rerun là mã nguồn mở theo giấy phép AGPL-3.0. Bạn có thể đọc mã, theo dõi từng thay đổi hoặc tự host trên máy chủ của mình."
+                "body": "Rerun là mã nguồn mở theo giấy phép AGPL-3.0. Đọc mã, theo dõi từng thay đổi hoặc tự host trên máy chủ của bạn."
             },
             "yourModel": {
                 "title": "Model của bạn, gói của bạn",
-                "body": "Các coworker chạy trên gói ChatGPT hoặc Claude bạn đang trả tiền, trên credit đi kèm gói, hoặc trên API key riêng của bạn."
+                "body": "Coworker chạy trên gói ChatGPT hoặc Claude bạn đang trả, trên credit đi kèm gói, hoặc trên API key của bạn."
             }
         }
     },
@@ -36,11 +36,11 @@
     },
     "contact": {
         "label": "Liên hệ",
-        "title": "Trò chuyện với chúng tôi.",
+        "title": "Hãy nói chuyện nhé.",
         "email": "Câu hỏi, báo chí hoặc hợp tác: <link>help@rerun.build</link>.",
         "links": {
             "docs": "Tài liệu",
-            "brandKit": "Bộ nhận diện thương hiệu",
+            "brandKit": "Bộ nhận diện",
             "github": "GitHub",
             "x": "X",
             "linkedin": "LinkedIn",

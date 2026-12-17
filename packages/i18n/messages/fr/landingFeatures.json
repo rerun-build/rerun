@@ -1,9 +1,9 @@
 {
     "hub": {
         "name": "Fonctionnalités",
-        "metaTitle": "Fonctionnalités : tout ce qu’un Coworker IA vous apporte",
-        "headline": "Tout ce qu’un Coworker vous apporte.",
-        "description": "Un Coworker utilise vos outils, travaille sur son écran, tourne 24/7 sur sa propre machine et demande avant toute action sensible. Une page par capacité.",
+        "metaTitle": "Fonctionnalités : tout ce qu’apporte un Coworker IA",
+        "headline": "Tout ce qu’apporte un Coworker.",
+        "description": "Un Coworker utilise vos outils, travaille sur son écran, tourne 24/7 sur sa machine et demande avant tout geste qui engage. Une page par capacité.",
         "count": "{count, plural, one {# fonctionnalité} other {# fonctionnalités}}",
         "pickTitle": "Choisissez celle qui vous amène.",
         "pickLede": "Chaque page la montre en marche, dans le produit, pas dans un schéma."
@@ -16,8 +16,8 @@
         "faqLabel": "FAQ",
         "faqTitle": "{crumb} : vos questions.",
         "moreLabel": "Autres fonctionnalités",
-        "moreTitle": "Tout ce qu’un Coworker vous apporte d’autre.",
-        "allFeatures": "Toutes les fonctionnalités"
+        "moreTitle": "Le reste de ce qu’apporte un Coworker.",
+        "allFeatures": "Toutes les fonctions"
     },
     "stage": {
         "job": "Comptable",
@@ -27,7 +27,7 @@
         "coworkers": {
             "crumb": "Coworkers",
             "title": "Recrutez un Coworker IA, n’écrivez pas de prompt.",
-            "lede": "Donnez-lui un poste, les apps dont il a besoin et une heure de passage. Il fait le travail dans vos propres outils et vous rend compte. Aucun logigramme à dessiner, aucun prompt à peaufiner.",
+            "lede": "Donnez-lui un poste, les apps qu’il lui faut et une heure de passage. Il travaille dans vos outils et vous rend compte. Pas de logigramme à dessiner, pas de prompt à peaufiner.",
             "metaTitle": "Coworkers IA : recrutez un agent plutôt qu’un workflow",
             "metaDescription": "Un Coworker Rerun prend un poste, vos apps et un planning, puis travaille dans vos outils et vous rend compte. Ni logigramme, ni prompt à peaufiner.",
             "stageCaption": "Deux Coworkers au travail dans la même Box, qui disent ce qu’ils viennent de faire.",
@@ -38,25 +38,25 @@
                 },
                 "second": {
                     "title": "Il connaît votre activité",
-                    "body": "Chaque Coworker garde sa propre mémoire : ce que vous vendez, votre façon d’écrire et ce qu’il a fait lors de sa dernière exécution."
+                    "body": "Chaque Coworker a sa propre mémoire : ce que vous vendez, votre façon d’écrire, ce qu’il a fait à sa dernière exécution."
                 },
                 "third": {
                     "title": "Il se met au travail tout seul",
-                    "body": "Chaque matin, chaque lundi, ou quand il se passe quelque chose dans l’une de vos apps. Vous n’avez jamais à le lancer."
+                    "body": "Chaque matin, chaque lundi, ou dès qu’il se passe quelque chose dans l’une de vos apps. Inutile de le lancer."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Qu’est-ce qu’un Coworker IA ?",
-                    "answer": "Un Coworker est un agent que vous recrutez pour un poste, pas un workflow que vous dessinez. Il a un nom, un rôle, sa propre mémoire, les apps dont il a besoin et un planning. Une fois recruté, il fait ce travail encore et encore, et vous dit à chaque fois ce qu’il a fait."
+                    "answer": "Un Coworker est un agent qu’on recrute pour un poste, pas un workflow qu’on dessine. Il a un nom, un rôle, sa mémoire, les apps qu’il lui faut et un planning. Une fois recruté, il refait ce travail encore et encore, et vous dit à chaque fois ce qu’il a fait."
                 },
                 "second": {
                     "question": "Faut-il savoir coder, ou écrire des prompts ?",
-                    "answer": "Non. Vous décrivez le poste en une phrase et Rerun en fait un Coworker, choisit les apps dont il a besoin et règle son planning. Tout ce qu’il a configuré reste lisible et modifiable ensuite."
+                    "answer": "Non. Vous décrivez le poste en une phrase, Rerun en fait un Coworker, choisit ses apps et règle son planning. Tout reste lisible et modifiable ensuite."
                 },
                 "third": {
                     "question": "Combien de Coworkers puis-je recruter ?",
-                    "answer": "Autant que votre workspace en a besoin. Ils partagent la même machine et le même abonnement, peuvent utiliser les mêmes apps connectées et se passer du travail."
+                    "answer": "Autant que votre workspace en demande. Ils partagent la même machine, le même abonnement et les mêmes apps connectées, et peuvent se passer le travail."
                 }
             },
             "templatesTitle": "Trois Coworkers à recruter dès aujourd’hui."
@@ -64,86 +64,86 @@
         "coworker-manager": {
             "crumb": "Manager de Coworkers",
             "title": "Un seul manager pour tous vos Coworkers.",
-            "lede": "Rerun gère votre workspace : il connaît chaque Coworker, recrute ceux qui vous manquent et transmet chaque demande à celui qui s’en charge. Parlez-lui à voix haute, ou laissez-le en pilote automatique pendant votre absence.",
-            "metaTitle": "Manager de Coworkers : pilotage vocal ou automatique",
+            "lede": "Rerun gère votre workspace : il connaît chaque Coworker, recrute ceux qui manquent et transmet chaque demande au bon. Parlez-lui à voix haute, ou laissez-le en pilote automatique quand vous êtes absent.",
+            "metaTitle": "Manager de Coworkers : à la voix ou en pilote auto",
             "metaDescription": "Rerun gère votre workspace : il recrute les Coworkers utiles, confie chaque demande au bon, écoute quand vous maintenez Espace et tourne en autonomie.",
             "stageCaption": "Maintenez Espace, dites ce qu’il vous faut : le manager le transmet au Coworker qui s’en charge.",
             "points": {
                 "first": {
                     "title": "Il connaît toute votre équipe",
-                    "body": "Qui vous avez recruté, ce que fait chacun et ce sur quoi il travaille en ce moment. Vous demandez au manager, pas au Coworker."
+                    "body": "Qui vous avez recruté, ce que fait chacun, sur quoi il travaille en ce moment. Vous demandez au manager, pas au Coworker."
                 },
                 "second": {
                     "title": "Maintenez Espace et parlez",
-                    "body": "Dites à voix haute ce qu’il vous faut, n’importe où dans le workspace. Il transcrit, trouve le bon Coworker et lui passe la main."
+                    "body": "Dites à voix haute ce qu’il vous faut, où que vous soyez dans le workspace. Il transcrit, trouve le bon Coworker et lui passe la main."
                 },
                 "third": {
                     "title": "Le travail avance même sans vous",
-                    "body": "En pilote automatique, il répond aux questions de vos Coworkers selon vos règles, pour qu’une exécution aille au bout au lieu de vous attendre."
+                    "body": "En pilote automatique, il répond aux questions de vos Coworkers selon vos règles : l’exécution va au bout au lieu de vous attendre."
                 }
             },
             "acts": {
                 "voice": {
                     "eyebrow": "Piloter à la voix",
                     "title": "Ce que vous pouvez vraiment lui dire.",
-                    "body": "« Demande au comptable où on en est de la facture Dupont. » « Dis au commercial d’arrêter d’écrire aux agences. » « Qu’ont fait mes Coworkers ce week-end ? » Vous nommez le poste, pas le Coworker : le manager sait qui s’en charge. Si personne ne s’en charge encore, il propose de recruter."
+                    "body": "« Demande au comptable où on en est de la facture Dupont. » « Dis au commercial d’arrêter d’écrire aux agences. » « Qu’ont fait mes Coworkers ce week-end ? » Vous nommez le poste, pas le Coworker : le manager sait qui le tient. Si personne ne le tient encore, il propose de recruter."
                 },
                 "partner": {
                     "eyebrow": "Un partenaire proactif",
                     "title": "Il voit l’ensemble de votre activité.",
-                    "body": "Un Coworker ne voit que son propre poste. Le manager les voit tous à la fois : l’exécution qui échoue depuis trois jours, la réponse que personne n’a envoyée, le brouillon que vous réécrivez sans cesse à la main. Il vous les signale au lieu d’attendre qu’on le lui demande."
+                    "body": "Un Coworker ne voit que son poste. Le manager les voit tous : l’exécution qui échoue depuis trois jours, la réponse jamais envoyée, le brouillon que vous réécrivez à la main. Il vous les remonte sans attendre qu’on lui demande."
                 },
                 "autopilot": {
                     "eyebrow": "Pilote automatique",
                     "title": "Ce qu’il décide pendant votre absence.",
-                    "body": "Vous écrivez les règles une fois : jusqu’où il peut valider, ce qu’il ne doit jamais envoyer, que faire quand un Coworker hésite. Le pilote automatique répond dans ce cadre pour que le travail aille au bout, et tout ce qu’il a décidé est dans le fil à votre retour. Ce qui sort de ce cadre vous attend toujours."
+                    "body": "Vous écrivez les règles une fois : jusqu’où il peut valider, ce qu’il ne doit jamais envoyer, que faire quand un Coworker hésite. Le pilote automatique répond dans ce cadre pour que le travail aille au bout, et tout est dans le fil à votre retour. Hors cadre, ça vous attend."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Qu’est-ce que le manager de Coworkers ?",
-                    "answer": "C’est Rerun lui-même, le manager de votre workspace. Il connaît chaque Coworker recruté, ce que fait chacun et ce sur quoi il travaille. Vous lui dites ce qu’il vous faut et il le dit au bon Coworker, ou en recrute un si le poste n’a encore personne."
+                    "answer": "C’est Rerun lui-même, le manager de votre workspace. Il connaît chaque Coworker recruté, son poste et ce qu’il fait en ce moment. Dites-lui ce qu’il vous faut : il le transmet au bon Coworker, ou en recrute un si le poste n’a pas de titulaire."
                 },
                 "second": {
                     "question": "Comment fonctionne le pilotage à la voix ?",
-                    "answer": "Maintenez la barre d’espace n’importe où dans votre workspace et dites ce qu’il vous faut. Vos paroles sont transcrites dans la barre du manager, il choisit le Coworker qui s’en charge, et la réponse revient au même endroit."
+                    "answer": "Maintenez la barre d’espace n’importe où dans votre workspace et dites ce qu’il vous faut. Vos paroles sont transcrites dans la barre du manager, qui choisit le bon Coworker. La réponse revient au même endroit."
                 },
                 "third": {
                     "question": "Que fait exactement le pilote automatique ?",
-                    "answer": "Quand un Coworker s’arrête pour poser une question et que vous n’êtes pas là, le pilote automatique lui répond selon vos règles, pour que l’exécution aille au bout au lieu d’attendre. Tout ce qu’il a décidé est dans le fil à votre retour."
+                    "answer": "Quand un Coworker s’arrête pour poser une question et que vous n’êtes pas là, le pilote automatique répond selon vos règles : l’exécution va au bout au lieu d’attendre. Tout est dans le fil à votre retour."
                 }
             },
             "templatesTitle": "Donnez-lui une équipe à gérer."
         },
         "computer-use": {
-            "crumb": "Utilisation de l’ordinateur",
+            "crumb": "Contrôle de l’ordinateur",
             "title": "Chaque Coworker travaille sur son propre écran.",
-            "lede": "Quand une app n’a pas d’API, votre Coworker l’ouvre sur son propre écran et clique dedans comme le ferait une personne. Vous pouvez le regarder travailler, et reprendre la souris quand vous voulez.",
+            "lede": "Quand une app n’a pas d’API, votre Coworker l’ouvre sur son écran et clique dedans comme une personne. Regardez-le travailler, reprenez la souris quand vous voulez.",
             "metaTitle": "Contrôle de l’ordinateur : l’IA clique dans vos apps",
             "metaDescription": "Votre Coworker ouvre un vrai navigateur sur son écran et clique dans les portails sans API. Suivez-le en direct, et reprenez la souris à tout moment.",
             "stageCaption": "Un vrai navigateur, sur l’écran du Coworker, connecté à votre compte.",
             "points": {
                 "first": {
-                    "title": "Un vrai écran, pas un script d’extraction",
-                    "body": "Un bureau complet dans le cloud, avec un navigateur. Le portail fournisseur sans API devient accessible comme n’importe quel outil."
+                    "title": "Un vrai écran, pas un scraper",
+                    "body": "Un bureau complet dans le cloud, avec un navigateur. Le portail fournisseur sans API s’ouvre comme n’importe quel outil."
                 },
                 "second": {
                     "title": "Suivez-le en direct",
                     "body": "Ouvrez l’écran pendant qu’il travaille et suivez chaque clic. Reprenez la souris à tout moment, puis rendez-lui la main."
                 },
                 "third": {
-                    "title": "Connecté une fois pour toutes",
+                    "title": "Connecté une bonne fois",
                     "body": "Vous vous connectez sur son écran la première fois. La session reste sur sa machine, dans votre workspace."
                 }
             },
             "faq": {
                 "first": {
-                    "question": "Qu’est-ce que l’utilisation de l’ordinateur ?",
-                    "answer": "C’est un vrai bureau, sur la machine de votre workspace, qu’un Coworker peut voir et utiliser à la souris. C’est ce qui lui permet de se servir d’une app sans API : il ouvre le navigateur, navigue, remplit le formulaire et lit le résultat comme le ferait une personne."
+                    "question": "C’est quoi, le contrôle d’ordi ?",
+                    "answer": "C’est un vrai bureau, sur la machine de votre workspace, qu’un Coworker voit et pilote à la souris. Il lui permet d’utiliser une app sans API : il ouvre le navigateur, navigue, remplit le formulaire et lit le résultat comme une personne."
                 },
                 "second": {
                     "question": "Puis-je voir ce qu’il fait ?",
-                    "answer": "Oui. Ouvrez son écran pendant qu’il travaille et vous voyez chaque clic en direct. Vous pouvez reprendre la souris à tout moment, faire une étape vous-même, et le laisser continuer."
+                    "answer": "Oui. Ouvrez son écran pendant qu’il travaille : vous voyez chaque clic en direct. Reprenez la souris quand vous voulez, faites une étape vous-même, puis laissez-le continuer."
                 },
                 "third": {
                     "question": "Comment se connecte-t-il à mes comptes ?",
@@ -162,7 +162,7 @@
             "points": {
                 "first": {
                     "title": "Un clic pour connecter",
-                    "body": "Choisissez l’app, connectez-vous une fois, et tous les Coworkers du workspace peuvent s’en servir. Rien à déployer."
+                    "body": "Choisissez l’app, connectez-vous une fois : tous les Coworkers du workspace s’en servent. Rien à déployer."
                 },
                 "second": {
                     "title": "Tout serveur MCP",
@@ -170,13 +170,13 @@
                 },
                 "third": {
                     "title": "Inclus, pas facturé à l’usage",
-                    "body": "Connecter un outil ne coûte rien en plus de l’abonnement. Aucun frais par tâche, aucun frais par connecteur."
+                    "body": "Connecter un outil ne coûte rien de plus. Pas de frais par tâche, pas de frais par connecteur."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Quels sont les {count, number} outils inclus ?",
-                    "answer": "Ceux sur lesquels tourne vraiment une petite entreprise : e-mail et agenda, Slack, les CRM, Stripe, les régies publicitaires, Notion et les drives, les back-offices e-commerce, les bases de données. Tout le reste est accessible via un serveur MCP hébergé, ou via l’écran du Coworker."
+                    "answer": "Ceux sur lesquels tourne vraiment une petite entreprise : e-mail et agenda, Slack, les CRM, Stripe, les régies publicitaires, Notion et les drives, les back-offices e-commerce, les bases de données. Tout le reste passe par un serveur MCP hébergé, ou par l’écran du Coworker."
                 },
                 "second": {
                     "question": "Et si mon outil n’est pas dans la liste ?",
@@ -184,7 +184,7 @@
                 },
                 "third": {
                     "question": "Les apps connectées coûtent-elles plus cher ?",
-                    "answer": "Non. Connecter un outil fait partie de l’abonnement, quel que soit le nombre d’outils connectés et la fréquence à laquelle vos Coworkers s’en servent."
+                    "answer": "Non. Connecter un outil est inclus dans l’abonnement, peu importe le nombre d’outils et la fréquence d’usage de vos Coworkers."
                 }
             },
             "templatesTitle": "Des Coworkers qui vivent dans vos apps."
@@ -192,14 +192,14 @@
         "human-in-the-loop": {
             "crumb": "Validation humaine",
             "title": "Autonome, jusqu’à ce qu’il lui faille un oui.",
-            "lede": "Votre Coworker travaille seul et s’arrête avant toute action qui engage : un paiement, un envoi, une suppression. Il demande, attend, et n’importe qui dans l’équipe peut répondre.",
+            "lede": "Votre Coworker travaille seul et s’arrête avant tout geste qui engage : un paiement, un envoi, une suppression. Il demande, attend, et n’importe qui dans l’équipe peut répondre.",
             "metaTitle": "Validation humaine : votre agent IA demande avant d’agir",
-            "metaDescription": "Un Coworker Rerun travaille seul et s’arrête avant toute action qui engage. Il demande, attend un oui, et n’importe qui dans l’équipe peut répondre.",
+            "metaDescription": "Un Coworker Rerun travaille seul et s’arrête avant tout geste qui engage. Il demande, attend un oui, et n’importe qui dans l’équipe peut répondre.",
             "stageCaption": "Un Coworker qui s’arrête en pleine exécution, demande, et attend qu’on lui réponde.",
             "points": {
                 "first": {
                     "title": "Il s’arrête avant de s’engager",
-                    "body": "Les dépenses sont verrouillées dans le produit lui-même ; le reste (ce qu’il envoie, ce qu’il supprime), vous le fixez dans ses consignes."
+                    "body": "Les dépenses sont verrouillées dans le produit ; le reste (ce qu’il envoie, ce qu’il supprime), vous le fixez dans ses consignes."
                 },
                 "second": {
                     "title": "N’importe qui dans l’équipe peut répondre",
@@ -207,28 +207,28 @@
                 },
                 "third": {
                     "title": "Chaque exécution est tracée",
-                    "body": "Ce qu’il a demandé, qui a répondu et ce qu’il a fait ensuite restent dans le fil. Rien ne se passe hors de la page."
+                    "body": "Ce qu’il a demandé, qui a répondu, ce qu’il a fait ensuite : tout reste dans le fil. Rien ne se passe hors de la page."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Pour quoi un Coworker s’arrête-t-il ?",
-                    "answer": "Les dépenses sont verrouillées dans le produit : un Coworker ne peut rien acheter sans validation. Tout le reste (envoyer un e-mail à un client, supprimer des données, publier) se règle dans ses consignes : c’est vous qui décidez de sa marge de manœuvre."
+                    "answer": "Les dépenses sont verrouillées dans le produit : un Coworker ne peut rien acheter sans validation. Tout le reste (envoyer un e-mail à un client, supprimer des données, publier) se règle dans ses consignes : vous décidez de sa marge de manœuvre."
                 },
                 "second": {
                     "question": "Qui peut valider une demande ?",
-                    "answer": "N’importe qui dans le workspace. Les sièges sont gratuits : la personne qui doit décider peut être celle qui décide, au lieu de transférer la demande au titulaire du compte."
+                    "answer": "N’importe qui dans le workspace. Les sièges sont gratuits : celui qui doit décider décide, sans transférer la demande au titulaire du compte."
                 },
                 "third": {
                     "question": "Que se passe-t-il si personne ne répond ?",
-                    "answer": "L’exécution attend, et la question reste sur le tableau. Si vous activez le pilote automatique, votre Chief of Staff y répond selon les règles que vous avez écrites, et l’exécution va au bout sans vous."
+                    "answer": "L’exécution attend, et la question reste sur le tableau. Si vous activez le pilote automatique, votre Chief of Staff y répond selon vos règles, et l’exécution va au bout sans vous."
                 }
             },
             "templatesTitle": "Des Coworkers à garder sous contrôle."
         },
         "runs-24-7": {
             "crumb": "Actif 24 h/24",
-            "title": "Actif 24 h/24, 7 j/7, sur sa propre machine.",
+            "title": "Actif 24 h/24, sur sa propre machine.",
             "lede": "Votre workspace a sa propre machine dans le cloud. Elle ne dort jamais : l’exécution de 7 h a lieu, que votre ordinateur soit ouvert ou non.",
             "metaTitle": "Des agents IA actifs 24 h/24 sur une machine privée",
             "metaDescription": "Chaque workspace Rerun a sa machine dans le cloud. Vos Coworkers tournent à l’heure prévue la nuit, le week-end, en vacances, ordinateur fermé.",
@@ -240,33 +240,33 @@
                 },
                 "second": {
                     "title": "Europe ou Amérique du Nord",
-                    "body": "Les machines sont dans des data centers en Europe et en Amérique du Nord, et c’est là que restent vos données pendant que vos Coworkers travaillent dessus."
+                    "body": "Les machines sont dans des data centers en Europe et en Amérique du Nord : vos données y restent pendant que vos Coworkers travaillent dessus."
                 },
                 "third": {
                     "title": "Planifié ou déclenché",
-                    "body": "Chaque matin, chaque lundi, ou dès que quelque chose arrive dans l’une de vos apps. Personne n’a besoin d’appuyer sur démarrer."
+                    "body": "Chaque matin, chaque lundi, ou dès que quelque chose arrive dans l’une de vos apps. Personne n’appuie sur démarrer."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Mon ordinateur doit-il rester allumé ?",
-                    "answer": "Non. Vos Coworkers tournent sur une machine dans le cloud, pas sur votre ordinateur. Fermez-le, prenez l’avion, et l’exécution du lundi matin a quand même lieu."
+                    "answer": "Non. Vos Coworkers tournent sur une machine dans le cloud, pas sur votre ordinateur. Fermez-le, prenez l’avion : l’exécution du lundi matin a quand même lieu."
                 },
                 "second": {
                     "question": "Où sont les serveurs ?",
-                    "answer": "Chez Hetzner ou OVH, en Allemagne, en Finlande, en France, au Canada ou aux États-Unis. Votre workspace y a sa propre machine, et c’est là que vos Coworkers travaillent et gardent ce dont ils ont besoin entre deux exécutions."
+                    "answer": "Chez Hetzner ou OVH, en Allemagne, en Finlande, en France, au Canada ou aux États-Unis. Votre workspace y a sa propre machine : c’est là que vos Coworkers travaillent et gardent ce qu’il leur faut entre deux exécutions."
                 },
                 "third": {
-                    "question": "Un Coworker peut-il réagir à un événement au lieu d’attendre son heure ?",
+                    "question": "Un Coworker peut-il réagir à un événement plutôt qu’attendre son heure ?",
                     "answer": "Oui. Un Coworker peut tourner selon un planning, et aussi démarrer quand il se passe quelque chose dans l’une de vos apps connectées : un nouvel e-mail, une nouvelle commande, une nouvelle ligne."
                 }
             },
-            "templatesTitle": "Des Coworkers qui travaillent pendant que vous dormez."
+            "templatesTitle": "Des Coworkers qui bossent pendant que vous dormez."
         },
         "second-brain": {
             "crumb": "Second cerveau",
             "title": "Un second cerveau pour votre activité.",
-            "lede": "Vos Coworkers lisent les mêmes pages : ce que vous vendez, à qui, et comment vous écrivez. Ils tiennent ces pages à jour, et chaque exécution part de là.",
+            "lede": "Vos Coworkers lisent les mêmes pages : ce que vous vendez, à qui, comment vous écrivez. Ils les tiennent à jour, et chaque exécution part de là.",
             "metaTitle": "Un second cerveau lu par vos Coworkers avant d’agir",
             "metaDescription": "Votre offre, marché, ton et règles, écrits une fois dans des pages que lit chaque Coworker. Ils les tiennent à jour : fini le contexte à recopier.",
             "stageCaption": "Les pages que lisent vos Coworkers, et les sources qui les alimentent.",
@@ -277,7 +277,7 @@
                 },
                 "second": {
                     "title": "Il se tient à jour",
-                    "body": "Les Coworkers notent ce qu’ils apprennent pendant une exécution : le cerveau n’est jamais la version écrite le premier mois."
+                    "body": "Les Coworkers notent ce qu’ils apprennent en exécution : le cerveau n’est jamais la version du premier mois."
                 },
                 "third": {
                     "title": "Partagé par toute l’équipe",
@@ -287,11 +287,11 @@
             "faq": {
                 "first": {
                     "question": "Que met-on dans le second cerveau ?",
-                    "answer": "Ce que vous diriez à une nouvelle recrue sa première semaine : ce que vous vendez et à quel prix, qui l’achète, vos concurrents, votre façon d’écrire et les règles que vous ne transgressez jamais. Il vit sous forme de pages, pas d’un prompt à coller."
+                    "answer": "Ce que vous diriez à une nouvelle recrue sa première semaine : ce que vous vendez et à quel prix, qui achète, vos concurrents, votre façon d’écrire, les règles à ne jamais enfreindre. Il vit en pages, pas en prompt à coller."
                 },
                 "second": {
                     "question": "Dois-je le tenir à jour à la main ?",
-                    "answer": "Non. Vos Coworkers notent ce qu’ils trouvent pendant une exécution (le nouveau prix d’un concurrent, une question que les clients posent sans cesse), pour que les pages suivent l’activité au lieu de vieillir."
+                    "answer": "Non. Vos Coworkers notent ce qu’ils trouvent en exécution (le nouveau prix d’un concurrent, une question que les clients posent sans cesse) : les pages suivent l’activité au lieu de vieillir."
                 },
                 "third": {
                     "question": "Chaque Coworker a-t-il aussi sa propre mémoire ?",
@@ -303,14 +303,14 @@
         "workspaces": {
             "crumb": "Workspaces",
             "title": "Un compte, un workspace par activité.",
-            "lede": "Un client, une marque, un projet perso : chacun a son workspace, ses Coworkers, ses apps connectées et son cerveau. Passez de l’un à l’autre depuis la pastille dans le coin.",
+            "lede": "Un client, une marque, un projet perso : chacun a son workspace, ses Coworkers, ses apps connectées et son cerveau. Changez depuis la pastille dans le coin.",
             "metaTitle": "Workspaces : séparez chaque activité, client ou marque",
             "metaDescription": "Un compte Rerun contient autant de workspaces que nécessaire : chacun avec ses Coworkers, ses apps et son cerveau. Rien ne passe de l’un à l’autre.",
             "stageCaption": "Le sélecteur : toutes vos activités sur un compte, sans jamais les mélanger.",
             "points": {
                 "first": {
                     "title": "Rien ne se mélange",
-                    "body": "Des Coworkers séparés, des apps séparées, un cerveau séparé. La boîte de réception d’un client n’est jamais à une saisie automatique de celle d’un autre."
+                    "body": "Coworkers, apps, cerveau : tout est séparé. La boîte de réception d’un client n’est jamais à une saisie automatique de celle d’un autre."
                 },
                 "second": {
                     "title": "Des services dans chacun",
@@ -324,7 +324,7 @@
             "faq": {
                 "first": {
                     "question": "Quand utiliser plusieurs workspaces ?",
-                    "answer": "Quand les activités n’ont rien à partager : une agence avec un workspace par client, un fondateur avec une entreprise et un projet perso, un groupe avec un workspace par marque. Si c’est la même entreprise avec plusieurs équipes, utilisez plutôt des Boxes dans un seul workspace."
+                    "answer": "Quand les activités n’ont rien à partager : une agence avec un workspace par client, un fondateur avec une entreprise et un projet perso, un groupe avec un workspace par marque. Même entreprise, plusieurs équipes ? Utilisez plutôt des Boxes dans un seul workspace."
                 },
                 "second": {
                     "question": "Chaque workspace a-t-il besoin de ses propres apps ?",
@@ -332,7 +332,7 @@
                 },
                 "third": {
                     "question": "Mon équipe peut-elle être dans plusieurs workspaces ?",
-                    "answer": "Oui. Les invitations se font par workspace : un collègue peut être dans deux d’entre eux et un client dans un seul."
+                    "answer": "Oui. Les invitations se font par workspace : un collègue peut être dans deux d’entre eux, un client dans un seul."
                 }
             },
             "templatesTitle": "Un workspace, une activité."
@@ -340,9 +340,9 @@
         "invite-your-team": {
             "crumb": "Toute votre équipe",
             "title": "Invitez toute votre équipe, sans surcoût.",
-            "lede": "Les sièges sont gratuits. Tout le monde voit le même tableau, parle aux mêmes Coworkers, et peut répondre quand l’un d’eux demande un oui.",
+            "lede": "Les sièges sont gratuits. Tout le monde voit le même tableau, parle aux mêmes Coworkers et peut répondre quand l’un d’eux attend un oui.",
             "metaTitle": "Invitez votre équipe : sièges gratuits sur chaque offre",
-            "metaDescription": "Rerun ne facture pas au siège. Invitez tout le monde, travaillez sur le même tableau, parlez aux mêmes Coworkers, et qui est là valide une exécution.",
+            "metaDescription": "Rerun ne facture pas au siège. Invitez tout le monde : même tableau, mêmes Coworkers, et qui est là valide une exécution.",
             "stageCaption": "Le même tableau, les mêmes Coworkers, plusieurs personnes dessus en même temps.",
             "points": {
                 "first": {
@@ -351,25 +351,25 @@
                 },
                 "second": {
                     "title": "Un seul tableau partagé",
-                    "body": "Vous voyez les curseurs des autres, les Coworkers au travail et ce qu’ils viennent de terminer, en direct."
+                    "body": "Vous voyez les curseurs des autres, les Coworkers au travail et ce qu’ils viennent de finir, en direct."
                 },
                 "third": {
-                    "title": "N’importe qui peut débloquer une exécution",
+                    "title": "Tous peuvent débloquer une exécution",
                     "body": "Quand un Coworker demande un oui, la personne disponible répond. Rien n’attend la connexion d’une seule personne."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Combien coûte un siège en plus ?",
-                    "answer": "Rien. L’abonnement est par workspace, pas par personne : vous pouvez inviter toute l’équipe, y compris ceux qui ne répondent qu’à une question par semaine."
+                    "answer": "Rien. L’abonnement est par workspace, pas par personne : invitez toute l’équipe, même ceux qui ne répondent qu’à une question par semaine."
                 },
                 "second": {
                     "question": "Tout le monde voit-il tout ?",
-                    "answer": "Dans un workspace, oui : le même tableau, les mêmes Coworkers, les mêmes fils. Si quelque chose doit rester à part, mettez-le dans son propre workspace et n’invitez que ceux qui en ont besoin."
+                    "answer": "Dans un workspace, oui : le même tableau, les mêmes Coworkers, les mêmes fils. Ce qui doit rester à part va dans son propre workspace, avec seulement ceux qui en ont besoin."
                 },
                 "third": {
                     "question": "Un collègue peut-il parler à un Coworker que j’ai recruté ?",
-                    "answer": "Oui. Un Coworker appartient au workspace, pas à la personne qui l’a recruté. N’importe qui peut lui confier du travail, lire ce qu’il a fait et répondre à ses questions."
+                    "answer": "Oui. Un Coworker appartient au workspace, pas à celui qui l’a recruté. N’importe qui peut lui confier du travail, lire ce qu’il a fait et répondre à ses questions."
                 }
             },
             "templatesTitle": "Des Coworkers sur qui toute l’équipe s’appuie."
@@ -377,7 +377,7 @@
         "coworkers-work-together": {
             "crumb": "Travail d’équipe",
             "title": "Vos Coworkers se passent le travail.",
-            "lede": "L’un trouve les leads, le suivant leur écrit, un troisième les range dans votre CRM. Personne ne recopie rien entre eux, et vous lisez toute la chaîne au même endroit.",
+            "lede": "L’un trouve les leads, le suivant leur écrit, un troisième les range dans votre CRM. Personne ne recopie rien, et vous lisez toute la chaîne au même endroit.",
             "metaTitle": "Des Coworkers IA qui se passent le travail",
             "metaDescription": "Un Coworker trouve les leads, le suivant leur écrit, un troisième les range dans votre CRM. Ils se passent le travail et laissent un seul fil lisible.",
             "stageCaption": "Trois Coworkers qui se passent le même travail, l’un après l’autre.",
@@ -388,25 +388,25 @@
                 },
                 "second": {
                     "title": "Mêmes apps, même cerveau",
-                    "body": "Ils partagent les outils connectés du workspace et son second cerveau : rien n’est à expliquer deux fois."
+                    "body": "Ils partagent les outils connectés du workspace et son second cerveau : rien à expliquer deux fois."
                 },
                 "third": {
                     "title": "Un seul fil à lire",
-                    "body": "La chaîne s’affiche sur le tableau en direct : qui a fait quoi, dans quel ordre, et avec quel résultat."
+                    "body": "La chaîne s’affiche en direct sur le tableau : qui a fait quoi, dans quel ordre, avec quel résultat."
                 }
             },
             "faq": {
                 "first": {
                     "question": "Comment les Coworkers se passent-ils le travail ?",
-                    "answer": "Un Coworker peut écrire à un autre comme vous le feriez, en lui transmettant ce qu’il a trouvé. La chaîne se déroule sur le tableau, et vous la suivez sans ouvrir trois fils."
+                    "answer": "Un Coworker peut écrire à un autre comme vous le feriez, en lui transmettant ce qu’il a trouvé. La chaîne se déroule sur le tableau : vous la suivez sans ouvrir trois fils."
                 },
                 "second": {
                     "question": "Dois-je câbler la chaîne moi-même ?",
-                    "answer": "Non. Vous dites de quoi chacun est responsable ; votre Chief of Staff sait qui s’occupe de quoi et fait le lien entre eux. Vous pouvez aussi nommer le Coworker suivant dans les consignes d’un Coworker si l’ordre compte."
+                    "answer": "Non. Vous dites de quoi chacun est responsable ; votre Chief of Staff sait qui fait quoi et fait le lien entre eux. Si l’ordre compte, nommez aussi le Coworker suivant dans les consignes."
                 },
                 "third": {
                     "question": "Est-ce la même chose qu’un workflow multi-agents ?",
-                    "answer": "Ça résout le même problème, sans le schéma. Aucun canevas de nœuds à maintenir : vous recrutez pour des postes, et le travail circule entre eux comme dans une équipe."
+                    "answer": "Ça résout le même problème, sans le schéma. Pas de canevas de nœuds à maintenir : vous recrutez pour des postes, et le travail circule entre eux comme dans une équipe."
                 }
             },
             "templatesTitle": "Des équipes où plusieurs Coworkers se partagent le travail."

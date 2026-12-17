@@ -65,15 +65,15 @@
         },
         "screen": {
             "hint": {
-                "tap": "Tik op een coworker om hem te zien werken",
-                "click": "Klik op een coworker om hem aan het werk te zien, of vraag het je Chief of Staff"
+                "tap": "Tik op een coworker en zie hem werken",
+                "click": "Klik op een coworker om hem aan het werk te zien, of vraag je Chief of Staff"
             },
             "inboxSettings": "Voorkeuren: beschikbaar in je eigen workspace",
             "useCases": {
                 "find-leads": {
                     "label": "Leads vinden",
                     "ask": "Zoek SaaS-bedrijven in Frankrijk die net salesmensen zijn gaan werven.",
-                    "request": "Er blijven 26 bedrijven over na het schrappen van de bedrijven die al in HubSpot staan. Hoe moet ik ze rangschikken?"
+                    "request": "26 bedrijven over na het schrappen van wie al in HubSpot staat. Hoe moet ik ze rangschikken?"
                 },
                 "post-on-social": {
                     "label": "Op social posten",
@@ -88,11 +88,11 @@
                 "handle-admin": {
                     "label": "Administratie doen",
                     "ask": "Stem elke nacht de facturen af. Maak me alleen wakker als je vastloopt.",
-                    "request": "Drie facturen zijn vannacht niet afgestemd, $4.210 in totaal. De kaarten van Acme en Northwind zijn allebei verlopen, dus ik kan de betaling niet opnieuw proberen zonder nieuwe betaalmethode."
+                    "request": "Drie facturen zijn vannacht niet afgestemd, $4.210 in totaal. De kaarten van Acme en Northwind zijn allebei verlopen, dus zonder nieuwe betaalmethode kan ik de betaling niet opnieuw proberen."
                 },
                 "track-sales": {
                     "label": "Sales volgen",
-                    "ask": "Houd de omzet in de gaten en laat het me weten als er echt iets verandert.",
+                    "ask": "Houd de omzet in de gaten en meld het me als er echt iets verandert.",
                     "request": "De twee wegglijdende accounts in #sales posten"
                 },
                 "watch-competitors": {
@@ -102,7 +102,7 @@
                 },
                 "create-content": {
                     "label": "Content maken",
-                    "ask": "Schrijf het artikel van deze week over het zoekwoord waarop we het dichtst bij een goede ranking zitten.",
+                    "ask": "Schrijf het artikel van deze week over het zoekwoord waar we het dichtst bij een topranking zitten.",
                     "request": "“Agent orchestration” staat op positie 11 met 2.400 zoekopdrachten per maand. De bestaande post herschrijven, of een nieuwe schrijven?"
                 }
             },
@@ -113,7 +113,7 @@
                         "2": "Ze vergelijken met je ICP",
                         "3": "Je CRM controleren"
                     },
-                    "say": "Van 62 vacatures bleven 26 bedrijven over, na het schrappen van de bedrijven waarmee je al praat.",
+                    "say": "Van 62 vacatures bleven 26 bedrijven over, nadat ik die waarmee je al praat schrapte.",
                     "checks": {
                         "linkedin": "62 vacatures gelezen",
                         "apollo": "38 bedrijven verrijkt",
@@ -134,10 +134,10 @@
                         "arc-labs": {
                             "name": "Arc Labs",
                             "meta": "VP Sales",
-                            "line": "Werft 3 SDR's"
+                            "line": "Werft 3 SDR’s"
                         }
                     },
-                    "relay": "Northstar heeft twee uur geleden zijn instapabonnement verlaagd naar $59. Goede opener.",
+                    "relay": "Northstar verlaagde twee uur geleden zijn instapabonnement naar $59. Goede opener.",
                     "reply": "De top 3 klopt. Zet ze in HubSpot en doe dit elke maandag.",
                     "routine": "Elke maandag om 9:00, alleen nieuwe namen"
                 },
@@ -152,30 +152,30 @@
                         "canva": "5 slides ontworpen",
                         "buffer": "2 posts ingepland"
                     },
-                    "found": "2 posts, wachten op je akkoord",
+                    "found": "2 posts, klaar voor je akkoord",
                     "cards": {
                         "x": {
                             "name": "X-thread",
                             "meta": "Vandaag",
-                            "line": "Begint met de 20 tickets die iedereen herhaalt"
+                            "line": "Opent met de 20 tickets die iedereen herhaalt"
                         },
                         "instagram": {
                             "name": "Instagram",
                             "meta": "Morgen, 9:00",
-                            "line": "5 slides, op elke één idee"
+                            "line": "5 slides, één idee per slide"
                         }
                     },
-                    "relay": "Het artikel ging een uur geleden live. Ik heb de carrousel er meteen uit gehaald.",
+                    "relay": "Het artikel ging een uur geleden live. De carrousel heb ik er meteen uit gehaald.",
                     "reply": "Allebei goed. Doe dit na elk artikel.",
                     "routine": "Na elk artikel dat je publiceert"
                 },
                 "reply-to-customers": {
                     "steps": {
                         "1": "34 ongelezen threads lezen",
-                        "2": "De helpdocs opzoeken",
+                        "2": "De helpdocs doorzoeken",
                         "3": "Nagaan wat we eerder antwoordden"
                     },
-                    "say": "31 van de 34 zijn als concept klaar op basis van eerdere antwoorden, en deze drie hebben jou nodig.",
+                    "say": "31 van de 34 staan als concept klaar op basis van eerdere antwoorden, en deze drie hebben jou nodig.",
                     "checks": {
                         "gmail": "34 threads gelezen · 31 concepten",
                         "notion": "19 helpdocs gevonden",
@@ -199,7 +199,7 @@
                             "line": "Juridische formulering, ik ga niet gokken"
                         }
                     },
-                    "relay": "De terugbetaling van #1042 is nooit door de bank verwerkt, dus houd die vast tot ik hem afsluit.",
+                    "relay": "De terugbetaling van #1042 is nooit door de bank gekomen, dus houd die vast tot ik hem afsluit.",
                     "reply": "Verstuur de 31. Deze drie doe ik zelf.",
                     "routine": "Elke ochtend om 7:30, alleen de lastige"
                 },
@@ -209,7 +209,7 @@
                         "2": "Ze afstemmen met de bank",
                         "3": "Elk bonnetje archiveren"
                     },
-                    "say": "Alle 148 bonnetjes zijn gearchiveerd, en maar drie facturen konden niet worden afgestemd, $4.210 in totaal.",
+                    "say": "Alle 148 bonnetjes zijn gearchiveerd, en maar drie facturen klopten niet, $4.210 in totaal.",
                     "checks": {
                         "stripe": "148 facturen afgestemd",
                         "mercury": "141 overboekingen gekoppeld",
@@ -233,7 +233,7 @@
                             "line": "Overboeking kwam $120 te kort binnen"
                         }
                     },
-                    "relay": "Het gat van $120 bij Halden zijn bankkosten, geen te lage betaling. Kan dicht.",
+                    "relay": "De $120 bij Halden zijn bankkosten, geen te lage betaling. Kan dicht.",
                     "reply": "Sluit Halden dan af. Zit elke nacht achter de andere twee aan.",
                     "routine": "Elke nacht om 2:00, ik wek je alleen als ik vastloop"
                 },
@@ -243,13 +243,13 @@
                         "2": "54 open deals lezen",
                         "3": "De omzetsheet bijwerken"
                     },
-                    "say": "De omzet is deze maand 11% gestegen, naar $482k, maar twee van je vijf grootste deals zijn teruggezakt.",
+                    "say": "De omzet is deze maand 11% gestegen, naar $482k, maar twee van je vijf grootste deals zakten terug.",
                     "checks": {
                         "stripe": "$482k in 30 dagen",
                         "hubspot": "54 open deals gelezen",
                         "sheets": "3 tabbladen bijgewerkt"
                     },
-                    "found": "3 bewegingen, 2 de verkeerde kant op",
+                    "found": "3 bewegingen, 2 de foute kant op",
                     "cards": {
                         "halden": {
                             "name": "Halden Group",
@@ -267,13 +267,13 @@
                             "line": "Vooruit, van Offerte naar Afsluiten"
                         }
                     },
-                    "relay": "Petra ging vooruit omdat hun VP Sales gisteren antwoordde. Ik heb de call ingepland.",
+                    "relay": "Petra ging vooruit omdat hun VP Sales gisteren antwoordde. De call staat gepland.",
                     "reply": "Goed. Ping me op werkdagen als er iets beweegt.",
                     "routine": "Elke werkdag om 8:00, alleen als er iets beweegt"
                 },
                 "watch-competitors": {
                     "steps": {
-                        "1": "3 prijspagina's opnieuw bekijken",
+                        "1": "3 prijspagina’s opnieuw bekijken",
                         "2": "Zoeken naar nieuwe lanceringen",
                         "3": "212 zoekwoordgaten vergelijken"
                     },
@@ -340,7 +340,7 @@
                 "routineCreated": "Routine aangemaakt · {routine}",
                 "relayFrom": "Bericht van {agent}",
                 "wantTitle": "Een coworker zoals {name}?",
-                "wantBody": "Die van jou werkt in je eigen apps, 5 dagen proberen voor {price}.",
+                "wantBody": "Draait in je eigen apps, 5 dagen proberen voor {price}.",
                 "start": "Begin met deze coworker"
             },
             "panel": {
@@ -459,7 +459,7 @@
             },
             "always": {
                 "title": "Hij draait 24/7, op zijn eigen machine",
-                "body": "'s Nachts, in het weekend, laptop dicht: hij draait gewoon door. Jouw laptop staat uit, zijn machine nooit."
+                "body": "'s Nachts, in het weekend, laptop dicht: hij draait door. Jouw laptop staat uit, zijn machine nooit."
             },
             "asks": {
                 "title": "Zelfstandig, tot hij een ja nodig heeft",
@@ -525,7 +525,7 @@
                     }
                 }
             },
-            "reply": "50 leads in HubSpot, gekozen op basis van je 42 gewonnen deals. 47 hebben een werkmail die ik heb gecontroleerd. De drie die ik niet kon controleren, heb ik leeg gelaten in plaats van te gokken."
+            "reply": "50 leads in HubSpot, gekozen op basis van je 42 gewonnen deals. 47 hebben een gecontroleerde werkmail. De drie die ik niet kon checken, liet ik leeg in plaats van te gokken."
         },
         "tools": {
             "windowTitle": "Postvak IN - Gmail - Chromium",
@@ -667,7 +667,7 @@
     },
     "jobs": {
         "title": "Geef elke <chip>Coworker</chip> <end>een functie.</end>",
-        "lead": "Coworkers zijn AI-agents die je vormt voor elk bedrijf. Begin met de taak die je een nieuwe collega zou geven."
+        "lead": "Coworkers zijn AI-agents voor elk bedrijf. Begin met het werk dat je een nieuwe collega zou geven."
     },
     "abilities": {
         "title": "Elke <chip>Coworker</chip> is zelfstandig.",
@@ -715,7 +715,7 @@
     },
     "everywhere": {
         "title": "Je workspace, in de cloud en overal.",
-        "lead": "Je Coworkers werken 24/7 op hun eigen machine, ook als je laptop dicht is. Volg ze vanaf elk scherm.",
+        "lead": "Je Coworkers werken 24/7 op hun eigen machine, ook met je laptop dicht. Volg ze vanaf elk scherm.",
         "local": "Liever zelf draaien? Rerun is open source. <link>Host het zelf</link>",
         "web": "Web",
         "scene": {

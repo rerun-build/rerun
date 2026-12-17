@@ -27,7 +27,7 @@
         "agencies": {
             "crumb": "Agenzie",
             "title": "Coworker AI per le agenzie.",
-            "lede": "Il lavoro che si ripete su ogni account (la prospezione, gli audit SEO, il report settimanale al cliente, il sollecito di una fattura non pagata), affidato a coworker che lo svolgono nei tuoi strumenti e ti riferiscono.",
+            "lede": "Il lavoro che si ripete su ogni account (prospezione, audit SEO, report settimanale, sollecito di una fattura), affidato a coworker che lo fanno nei tuoi strumenti e ti aggiornano.",
             "metaTitle": "Agenti AI per agenzie: prospezione, SEO e report ai clienti",
             "metaDescription": "Le agenzie ripetono lo stesso lavoro su ogni account. Assumi coworker AI per prospezione, audit SEO, post social, report ai clienti e fatture non pagate.",
             "wallTitle": "Otto coworker che un'agenzia assumerebbe per primi.",
@@ -50,7 +50,7 @@
             "faq": {
                 "1": {
                     "question": "Posso tenere ogni cliente separato?",
-                    "answer": "Sì, ed è meglio così. Dai a ogni cliente il suo workspace: i suoi coworker, le sue app collegate, il suo brain. Niente passa da un account all'altro e cambi dal selettore nell'angolo."
+                    "answer": "Sì, e fai bene. Dai a ogni cliente il suo workspace: coworker, app collegate e brain propri. Niente passa da un account all'altro e cambi dal selettore nell'angolo."
                 },
                 "2": {
                     "question": "Il lavoro suonerà come noi o come un robot?",
@@ -58,7 +58,7 @@
                 },
                 "3": {
                     "question": "Pago per cliente o per persona?",
-                    "answer": "Né l'uno né l'altro. Il piano copre il workspace e i posti sono gratuiti, così tutto il team, e il cliente se vuoi coinvolgerlo, può leggere cosa hanno fatto i coworker e rispondere quando uno chiede."
+                    "answer": "Nessuno dei due. Il piano copre il workspace e i posti sono gratis: tutto il team, e il cliente se vuoi, legge cosa hanno fatto i coworker e risponde quando uno chiede."
                 }
             }
         },
@@ -70,10 +70,10 @@
             "metaDescription": "Sei la produzione, il reparto vendite e l'amministrazione. Assumi coworker AI per prospezione, smistamento della posta, follow-up, fatture e contenuti.",
             "wallTitle": "Otto coworker che ti ridanno le serate.",
             "templatesLink": "Template di produttività",
-            "painsTitle": "Cosa una persona da sola continua a lasciar cadere.",
+            "painsTitle": "Quello che chi lavora da solo si lascia sfuggire.",
             "pains": {
                 "1": {
-                    "title": "Le vendite si fermano se sei occupato",
+                    "title": "Le vendite si fermano quando sei occupato",
                     "body": "La pipeline si svuota proprio quando finisce il progetto in corso, perché nessuno ha fatto prospezione nel frattempo. Un coworker la fa mentre lavori."
                 },
                 "2": {
@@ -88,7 +88,7 @@
             "faq": {
                 "1": {
                     "question": "Vale la pena per una persona sola?",
-                    "answer": "È il caso per cui è nato: i lavori per cui un freelance assumerebbe qualcuno, se assumere avesse senso: mezza giornata di prospezione, un'ora di fatturazione, la posta. Un solo piano li copre tutti."
+                    "answer": "È il caso per cui è nato: i lavori per cui un freelance assumerebbe, se assumere avesse senso. Mezza giornata di prospezione, un'ora di fatture, la posta. Un solo piano li copre tutti."
                 },
                 "2": {
                     "question": "Funziona a laptop chiuso?",
@@ -105,14 +105,14 @@
             "title": "Coworker AI per l'e-commerce.",
             "lede": "Cosa ha fatto il tuo negozio questa settimana, cosa sta per finire, quali carrelli sono recuperabili e cosa hanno appena cambiato i tuoi concorrenti: letto ogni giorno, trasformato in azioni e riassunto in un solo messaggio.",
             "metaTitle": "Agenti AI per e-commerce: ordini, scorte, carrelli",
-            "metaDescription": "Coworker AI che leggono il tuo negozio ogni settimana, segnalano le scorte basse, recuperano i carrelli abbandonati e controllano i prezzi dei concorrenti.",
+            "metaDescription": "Assumi coworker AI che leggono il tuo negozio, segnalano le scorte basse, recuperano i carrelli abbandonati e controllano i prezzi dei concorrenti.",
             "wallTitle": "Otto coworker per un negozio che non chiude mai.",
             "templatesLink": "Template per l'e-commerce",
             "painsTitle": "Cosa un titolare scopre troppo tardi.",
             "pains": {
                 "1": {
                     "title": "Il bestseller finito venerdì",
-                    "body": "Nessuno ha guardato le scorte finché gli ordini non si sono fermati. Un coworker guarda ogni giorno e ti avvisa con una settimana di anticipo."
+                    "body": "Nessuno guardava le scorte finché gli ordini non si sono fermati. Un coworker guarda ogni giorno e ti avvisa una settimana prima."
                 },
                 "2": {
                     "title": "Il prezzo di un concorrente che scopri da un cliente",
@@ -143,7 +143,7 @@
             "title": "Coworker AI per l'immobiliare.",
             "lede": "Proprietari propensi a vendere, richieste risposte in pochi minuti, annunci scritti mentre la visita è fresca, affitti che si sollecitano da soli. Il lavoro che riempie la settimana di un agente, svolto dai coworker.",
             "metaTitle": "Agenti AI per l'immobiliare: venditori, lead, annunci",
-            "metaDescription": "Coworker AI che trovano i proprietari propensi a vendere, qualificano ogni richiesta, scrivono l'annuncio e stimano il prezzo su comparabili reali.",
+            "metaDescription": "Assumi coworker AI che trovano i proprietari propensi a vendere, qualificano ogni richiesta, scrivono l'annuncio e sollecitano gli affitti.",
             "wallTitle": "Otto coworker per un'agenzia che non perde mai un lead.",
             "templatesLink": "Template immobiliari",
             "painsTitle": "Dove un'agenzia perde il mandato.",
@@ -206,7 +206,7 @@
                 },
                 "2": {
                     "question": "Può usarlo tutto il team?",
-                    "answer": "Sì, e non costa nulla in più: i posti sono gratuiti. Tutti vedono la stessa board, possono dare lavoro a un coworker e rispondere quando ne chiede un sì."
+                    "answer": "Sì, e non costa nulla in più: i posti sono gratuiti. Tutti vedono la stessa board, possono dare lavoro a un coworker e rispondere quando uno chiede un sì."
                 },
                 "3": {
                     "question": "Sostituisce i nostri strumenti di automazione?",
@@ -240,60 +240,60 @@
             "faq": {
                 "1": {
                     "question": "Da dove legge i nostri dati di utilizzo e di fatturazione?",
-                    "answer": "Dagli strumenti che già usi: Stripe, il tuo database o data warehouse, le analytics di prodotto, il tuo help desk. Li colleghi una volta e ogni coworker del workspace può leggerli."
+                    "answer": "Dagli strumenti che già usi: Stripe, database o data warehouse, analytics di prodotto, help desk. Li colleghi una volta e ogni coworker del workspace li legge."
                 },
                 "2": {
                     "question": "Può scrivere nel nostro issue tracker?",
-                    "answer": "Sì. Smistare un bug significa eliminare i duplicati, aggiungere il contesto e registrarlo dove il tuo team guarda davvero: Linear, Jira, GitHub, Notion."
+                    "answer": "Sì. Smistare un bug vuol dire eliminare i duplicati, aggiungere contesto e aprirlo dove il tuo team guarda davvero: Linear, Jira, GitHub, Notion."
                 },
                 "3": {
                     "question": "I nostri dati addestrano un modello?",
-                    "answer": "No. Il tuo workspace gira su una macchina sua e ciò che i tuoi coworker leggono resta lì. Puoi anche collegare il piano Claude o ChatGPT che già paghi e mantenere il rapporto che hai con il modello."
+                    "answer": "No. Il tuo workspace gira su una macchina sua e ciò che i coworker leggono resta lì. Puoi anche collegare il piano Claude o ChatGPT che già paghi e tenerti il tuo rapporto con il modello."
                 }
             }
         },
         "legal": {
             "crumb": "Legale e compliance",
             "title": "Coworker AI per legale e compliance.",
-            "lede": "La lettura per cui nessuno ha tempo: contratti controllati rispetto alle tue regole, obblighi e date di preavviso estratti, cambiamenti normativi spiegati, prove per gli audit raccolte. Sempre per l'approvazione di una persona.",
+            "lede": "La lettura per cui nessuno ha tempo: contratti controllati con le tue regole, obblighi e date di preavviso estratti, novità normative spiegate, prove per gli audit raccolte. Sempre con l'ok di una persona.",
             "metaTitle": "Agenti AI per legale e compliance: contratti e audit",
             "metaDescription": "Coworker AI che rivedono i contratti rispetto alle tue regole, estraggono obblighi e date di rinnovo e raccolgono le prove per gli audit.",
-            "wallTitle": "Otto coworker per le pratiche che nessuno legge in tempo.",
+            "wallTitle": "Otto coworker per le carte che nessuno legge in tempo.",
             "templatesLink": "Template legale e compliance",
             "painsTitle": "Dove sta davvero il rischio.",
             "pains": {
                 "1": {
                     "title": "Un preavviso mancato per una settimana",
-                    "body": "La clausola era a pagina nove e la data non era nel calendario di nessuno. Un coworker estrae ogni data di rinnovo e ti avvisa prima della finestra."
+                    "body": "La clausola era a pagina nove e la data non era nel calendario di nessuno. Un coworker estrae ogni data di rinnovo e ti avvisa prima della scadenza."
                 },
                 "2": {
                     "title": "Contratti firmati senza una seconda lettura",
-                    "body": "Il team commerciale ne aveva bisogno ieri. Un coworker lo legge rispetto alle tue regole e segnala solo ciò che merita il tuo tempo."
+                    "body": "Il team commerciale lo voleva ieri. Un coworker lo legge con le tue regole e segnala solo ciò che merita il tuo tempo."
                 },
                 "3": {
                     "title": "Un audit passato a cercare documenti",
-                    "body": "Le prove esistono, in sei drive e una casella di posta. Un coworker le trova, le nomina e le archivia per ogni requisito."
+                    "body": "Le prove esistono, sparse in sei drive e una casella di posta. Un coworker le trova, le nomina e le archivia per ogni requisito."
                 }
             },
             "faq": {
                 "1": {
                     "question": "Un coworker dà consulenza legale?",
-                    "answer": "No. Legge, estrae e segnala, e ogni risultato è scritto perché lo riveda una persona qualificata. Ti dice in quale punto del documento nasce ogni elemento, così lo verifichi in pochi secondi."
+                    "answer": "No. Legge, estrae e segnala, e ogni risultato è pensato per la revisione di una persona qualificata. Ti indica da dove viene ogni punto del documento, così lo verifichi in pochi secondi."
                 },
                 "2": {
                     "question": "Dove stanno i documenti?",
-                    "answer": "Nei tuoi drive e strumenti, che il coworker legge con l'accesso che gli dai. Lavora sulla macchina del tuo workspace e i file restano dentro il tuo workspace."
+                    "answer": "Nei tuoi drive e strumenti, che il coworker legge con l'accesso che gli dai. Lavora sulla macchina del tuo workspace e i file restano nel tuo workspace."
                 },
                 "3": {
-                    "question": "Possiamo codificare i nostri standard sulle clausole?",
-                    "answer": "Sì. Le tue posizioni, i tuoi limiti invalicabili e le formulazioni di ripiego stanno nel brain del workspace e il coworker rivede rispetto a quelli, non a una checklist generica."
+                    "question": "Possiamo codificare i nostri standard di clausole?",
+                    "answer": "Sì. Le tue posizioni, i tuoi limiti invalicabili e le formule di ripiego vanno nel brain del workspace, e il coworker rivede con quelli, non con una checklist generica."
                 }
             }
         },
         "recruiting": {
             "crumb": "Recruiting e HR",
             "title": "Coworker AI per recruiting e HR.",
-            "lede": "Ogni candidatura letta allo stesso modo rispetto al ruolo, colloqui preparati dal CV, debrief trasformati in una decisione e nessun candidato senza risposta.",
+            "lede": "Ogni candidatura letta con lo stesso metro, colloqui preparati dal CV, debrief trasformati in decisioni e nessun candidato senza risposta.",
             "metaTitle": "Agenti AI per il recruiting: screening, colloqui, follow-up",
             "metaDescription": "Coworker AI che valutano ogni candidatura rispetto al ruolo, riassumono i CV con le prove, preparano i colloqui e aggiornano i candidati.",
             "wallTitle": "Otto coworker per una selezione che mantiene le promesse.",
@@ -302,29 +302,29 @@
             "pains": {
                 "1": {
                     "title": "Duecento candidature, un pomeriggio",
-                    "body": "Le ultime cinquanta ricevono trenta secondi ciascuna. Un coworker le legge tutte con gli stessi criteri e mostra le sue prove."
+                    "body": "Le ultime cinquanta ricevono trenta secondi a testa. Un coworker le legge tutte con gli stessi criteri e mostra le prove."
                 },
                 "2": {
                     "title": "Candidati che non ricevono mai risposta",
-                    "body": "Non per maleducazione, per volume. Un coworker tiene aggiornato ogni candidato a ogni fase, con le tue parole."
+                    "body": "Non per maleducazione, per volume. Un coworker aggiorna ogni candidato a ogni fase, con le tue parole."
                 },
                 "3": {
                     "title": "Debrief che non diventano mai una decisione",
-                    "body": "Quattro serie di appunti in quattro formati. Un coworker li trasforma in prove, domande aperte e un confronto rispetto al ruolo."
+                    "body": "Quattro serie di appunti in quattro formati. Un coworker li trasforma in prove, domande aperte e un confronto con il ruolo."
                 }
             },
             "faq": {
                 "1": {
                     "question": "Un coworker decide chi viene assunto?",
-                    "answer": "No. Legge rispetto ai criteri che hai scritto e mostra le prove dietro ogni punto, compreso ciò che non ha potuto verificare. La shortlist è una lettura e la decisione resta al tuo team."
+                    "answer": "No. Legge con i criteri che hai scritto e mostra le prove dietro ogni punto, anche ciò che non ha potuto verificare. La shortlist è una lettura: la decisione resta al tuo team."
                 },
                 "2": {
                     "question": "Come gestisce i dati dei candidati?",
-                    "answer": "Legge le candidature negli strumenti che colleghi e lavora su una macchina che appartiene al tuo workspace. Niente viene copiato in un pool condiviso."
+                    "answer": "Legge le candidature negli strumenti che colleghi e lavora su una macchina del tuo workspace. Niente finisce in un pool condiviso."
                 },
                 "3": {
                     "question": "Può scrivere nel nostro ATS?",
-                    "answer": "Se il tuo ATS ha un'API o un server MCP, sì. Se non li ha, il coworker lo apre sul suo schermo e lo compila come farebbe una persona."
+                    "answer": "Se il tuo ATS ha un'API o un server MCP, sì. Altrimenti il coworker lo apre sul suo schermo e lo compila come farebbe una persona."
                 }
             }
         }

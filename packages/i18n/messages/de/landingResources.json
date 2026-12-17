@@ -1,16 +1,16 @@
 {
     "metadata": {
         "title": "Banner-Texturen",
-        "description": "Kostenlose Banner für dein Rerun-Expertenprofil: Lade einen fertigen Hintergrund herunter und setz ihn in einer Minute auf deine öffentliche Seite."
+        "description": "Kostenlose Banner-Texturen für dein Rerun-Expertenprofil: Hintergrund herunterladen und in einer Minute auf deine öffentliche Seite setzen."
     },
     "banners": {
         "eyebrow": "Für Experten",
         "title": "Banner-Texturen",
-        "description": "Eine Auswahl an Fluid-Glass-Texturen, die wir für Rerun-Expertenprofile nutzen. Kostenlos herunterladen und beliebig verwenden.",
+        "description": "Fluid-Glass-Texturen, die wir für Rerun-Expertenprofile nutzen. Gratis herunterladen und frei verwenden.",
         "download": "Herunterladen",
         "downloadFile": "{file} herunterladen",
         "alts": {
-            "lime-glass-crumple": "Leuchtend limettengrünes Glas, zerknitterte gefaltete Bögen",
+            "lime-glass-crumple": "Knallig limettengrünes Glas, zerknitterte Bögen",
             "pastel-holographic-knot": "Holografische, verknotete Glasbänder in Pastell",
             "blue-glass-crystal": "Elektrisch blaues, facettiertes Kristallglas",
             "violet-lime-swirl": "Glaswirbel in Lila und Limettengrün",

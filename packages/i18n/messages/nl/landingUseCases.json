@@ -2,7 +2,7 @@
     "hub": {
         "crumb": "Use cases",
         "title": "Het werk dat Coworkers elke dag doen.",
-        "lede": "Kies het werk dat je aan een nieuwe collega zou geven. Elke pagina toont één run van de taak, de apps die hij gebruikt en wat hij je vraagt voordat hij iets doet.",
+        "lede": "Kies het werk dat je aan een nieuwe collega zou geven. Elke pagina toont één run, de apps erbij en wat hij vraagt voordat hij handelt.",
         "metaTitle": "Use cases van AI-coworkers: hun dagelijkse werk",
         "metaDescription": "Leads, sales, ads, content, social media, klantvragen, de inbox, meetings, orders, facturen en werving: één run van elke taak, stap voor stap.",
         "allTitle": "Alle use cases",
@@ -14,7 +14,7 @@
             },
             "2": {
                 "question": "En als mijn taak niet in deze lijst staat?",
-                "answer": "Beschrijf hem in gewone woorden aan de Chief of Staff. Die stelt er een Coworker voor voor en bouwt hem met de apps, skills en routines die de taak nodig heeft."
+                "answer": "Beschrijf het in gewone woorden aan de Chief of Staff. Die stelt een Coworker voor en bouwt hem met de apps, skills en routines die de taak nodig heeft."
             },
             "3": {
                 "question": "Draait hij ook als mijn computer uit staat?",
@@ -22,7 +22,7 @@
             },
             "4": {
                 "question": "Doet hij dingen zonder het mij te vragen?",
-                "answer": "Niet als het ertoe doet. Een Coworker vraagt het voordat hij iets verstuurt, betaalt, verwijdert of credits uitgeeft, en jij antwoordt via het web, de desktop-app of je telefoon."
+                "answer": "Niet bij iets belangrijks. Een Coworker vraagt het eerst voor hij verstuurt, betaalt, verwijdert of credits uitgeeft, en jij antwoordt via web, desktop-app of telefoon."
             }
         }
     },
@@ -70,13 +70,13 @@
                 "approval": {
                     "ask": "De zakelijke e-mailadressen van de 26 beslissers vinden kost ongeveer 80 credits. Zal ik doorgaan?",
                     "approve": "80 credits uitgeven",
-                    "done": "23 zakelijke e-mailadressen gevonden, geen enkele gegokt. De 26 leads staan in HubSpot, eigenaar: jij."
+                    "done": "23 zakelijke e-mailadressen gevonden, niets gegokt. De 26 leads staan in HubSpot, eigenaar: jij."
                 }
             },
             "steps": {
                 "1": {
                     "title": "Elke maandag om 8:00",
-                    "body": "Een routine maakt hem wakker op zijn eigen machine, laptop dicht of niet. Hij houdt elke naam bij in een tabel, dus volgende week komen er alleen nieuwe."
+                    "body": "Een routine maakt hem wakker op zijn eigen machine, laptop dicht of niet. Elke naam gaat in een tabel, dus volgende week komen alleen nieuwe."
                 },
                 "2": {
                     "title": "LinkedIn, je CRM, een sheet",
@@ -103,7 +103,7 @@
                 },
                 "3": {
                     "question": "Heb ik LinkedIn Pro nodig?",
-                    "answer": "Nee, hij vindt ook zonder leads. Met LinkedIn Pro, een betaalde add-on van {linkedinPrice}/mnd per account, zoekt en leest hij LinkedIn vanuit je account zonder credits uit te geven, verstuurt hij uitnodigingen en berichten in een veilig dagtempo en wordt hij wakker als iemand antwoordt."
+                    "answer": "Nee, hij vindt ook zonder LinkedIn Pro leads. Met LinkedIn Pro, een betaalde add-on van {linkedinPrice}/mnd per account, zoekt en leest hij LinkedIn vanuit je account zonder credits uit te geven, verstuurt hij uitnodigingen en berichten in een veilig dagtempo en wordt hij wakker als iemand antwoordt."
                 },
                 "4": {
                     "question": "Schrijft hij de leads zelf aan?",
@@ -267,14 +267,14 @@
             },
             "thread": {
                 "trigger": "Elke dag om 8:00",
-                "work": "3 prijspagina's opnieuw gecheckt, 18 nieuwe posts op LinkedIn en X gelezen en 212 keyword-gaten vergeleken. Eén wijziging is je tijd waard.",
+                "work": "3 prijspagina's opnieuw gecheckt, 18 nieuwe posts op LinkedIn en X gelezen en 212 keywordgaten vergeleken. Eén wijziging is je tijd waard.",
                 "deliverable": {
                     "title": "Concurrenten deze week",
                     "rows": {
-                        "1": "Northstar · instapabonnement van $79 naar $59, gratis versie toegevoegd",
+                        "1": "Northstar · instapplan van $79 naar $59, gratis versie erbij",
                         "2": "Cobalt · lanceerde een overzicht van integraties",
                         "3": "Tenley · niets veranderd, prijzen ongewijzigd",
-                        "4": "Gat · 14 keywords waarop zij ranken en jij niet"
+                        "4": "Kans · 14 keywords waarop zij ranken en jij niet"
                     }
                 },
                 "approval": {
@@ -490,7 +490,7 @@
                 "approval": {
                     "ask": "Clara het antwoord met het retourlabel sturen, en de retour bij de order in Shopify noteren?",
                     "approve": "Antwoord versturen",
-                    "done": "Verstuurd via WhatsApp. Ik laat Clara weten wanneer haar terugbetaling de deur uit gaat."
+                    "done": "Verstuurd via WhatsApp. Ik laat Clara weten wanneer haar terugbetaling vertrekt."
                 }
             },
             "steps": {
@@ -607,8 +607,8 @@
         },
         "prepare-meetings": {
             "crumb": "Meetings voorbereiden",
-            "title": "Je Coworker brieft je voor elke meeting.",
-            "lede": "Elke ochtend leest hij je agenda, zoekt op met wie je afspreekt, hun bedrijf en je laatste e-mails, en schrijft je per gesprek een korte briefing.",
+            "title": "Je coworker brieft je vóór elke meeting.",
+            "lede": "Elke ochtend leest hij je agenda, zoekt op wie je spreekt, hun bedrijf en je laatste e-mails, en schrijft per gesprek een korte briefing.",
             "metaTitle": "Een AI-coworker die je meetings voorbereidt",
             "metaDescription": "Een Rerun-coworker leest elke ochtend je agenda en schrijft een briefing per persoon die je spreekt: wie het is, wat je laatst zei, waar de deal staat.",
             "coworker": {
@@ -667,7 +667,7 @@
                 },
                 "4": {
                     "question": "Kan ik de briefing op mijn telefoon lezen?",
-                    "answer": "Ja. De briefing komt in de thread van de Coworker, die je onderweg naar de meeting opent in de iPhone- of Android-app. Hij kan hem ook in Slack posten."
+                    "answer": "Ja. De briefing komt in de thread van de coworker, die je onderweg naar de meeting opent in de iPhone- of Android-app. Hij kan hem ook in Slack posten."
                 },
                 "5": {
                     "question": "Kost een briefing credits?",
@@ -677,8 +677,8 @@
         },
         "track-orders": {
             "crumb": "Orders volgen",
-            "title": "Je Coworker ziet late orders eerder dan je klanten.",
-            "lede": "Elke ochtend loopt hij je open orders en hun tracking door, vindt de vastgelopen orders en informeert je klanten voordat ze erom vragen.",
+            "title": "Je coworker ziet late orders vóór je klanten.",
+            "lede": "Elke ochtend loopt hij je open orders en tracking na, vindt de vastgelopen en meldt het je klanten voordat ze erom vragen.",
             "metaTitle": "Een AI-coworker die je Shopify-orders volgt",
             "metaDescription": "Een Rerun-coworker checkt elke ochtend elke open Shopify-order, ziet late pakketten en foute adressen, en schrijft per klant een bericht voor jouw akkoord.",
             "coworker": {
@@ -737,7 +737,7 @@
                 },
                 "4": {
                     "question": "Kan hij orders checken zodra ze binnenkomen?",
-                    "answer": "Ja. Voeg een webhook-trigger toe aan de Coworker en plak de URL in de webhookinstellingen van Shopify: elke nieuwe order of verzendupdate start een run met de order erbij."
+                    "answer": "Ja. Voeg een webhook-trigger toe aan de coworker en plak de URL in de webhookinstellingen van Shopify: elke nieuwe order of verzendupdate start een run met de order erbij."
                 },
                 "5": {
                     "question": "Annuleert of betaalt hij orders terug?",
@@ -747,8 +747,8 @@
         },
         "chase-invoices": {
             "crumb": "Facturen nabellen",
-            "title": "Je Coworker zit achter facturen aan zodra ze te laat zijn.",
-            "lede": "Als een factuur over de vervaldatum gaat, schrijft hij een vriendelijke herinnering, volgt hij op in het ritme dat jij instelt en koppelt hij elke binnenkomende betaling.",
+            "title": "Je coworker jaagt facturen na op de dag dat ze te laat zijn.",
+            "lede": "Gaat een factuur over de vervaldatum, dan schrijft hij een vriendelijke herinnering, volgt hij op in jouw ritme en koppelt hij elke betaling die binnenkomt.",
             "metaTitle": "Een AI-coworker die achterstallige facturen najaagt",
             "metaDescription": "Een Rerun-coworker volgt elke achterstallige factuur op in jouw toon en ritme, en koppelt binnenkomende betalingen. Elke herinnering wacht op jouw ja.",
             "coworker": {
@@ -799,7 +799,7 @@
                 },
                 "2": {
                     "question": "Hoe weet hij dat een factuur te laat is?",
-                    "answer": "Plak de webhook-URL van de Coworker in Stripe en een achterstallige factuur start meteen een run, met de factuur erbij. Zonder webhook checkt een routine elke ochtend je facturen."
+                    "answer": "Plak de webhook-URL van de coworker in Stripe en een achterstallige factuur start meteen een run, met de factuur erbij. Zonder webhook checkt een routine elke ochtend je facturen."
                 },
                 "3": {
                     "question": "Gaat hij mijn klanten irriteren?",
@@ -817,8 +817,8 @@
         },
         "screen-candidates": {
             "crumb": "Kandidaten screenen",
-            "title": "Je Coworker screent sollicitanten terwijl jij werkt.",
-            "lede": "Hij leest elke sollicitatie naast de criteria van de functie, geeft elke kandidaat een score en geeft je een shortlist met de reden bij elke naam.",
+            "title": "Je coworker screent sollicitanten terwijl jij werkt.",
+            "lede": "Hij leest elke sollicitatie tegen de criteria van de functie, scoort ze en geeft je een shortlist met de reden bij elke naam.",
             "metaTitle": "Een AI-coworker die sollicitanten screent",
             "metaDescription": "Een Rerun-coworker leest elke sollicitatie naast je criteria, scoort elk cv met bewijs en geeft je een shortlist. Jij beslist wie doorgaat.",
             "coworker": {
@@ -865,7 +865,7 @@
             "faq": {
                 "1": {
                     "question": "Waar leest hij de sollicitaties?",
-                    "answer": "In Gmail of Outlook, in een formulier als Typeform, Tally of Jotform, of in de bestanden die je in zijn map of in Drive zet. Laat de webhook van een formulier naar de Coworker wijzen en elke nieuwe sollicitatie start een run."
+                    "answer": "In Gmail of Outlook, in een formulier als Typeform, Tally of Jotform, of in de bestanden die je in zijn map of in Drive zet. Laat de webhook van een formulier naar de coworker wijzen en elke nieuwe sollicitatie start een run."
                 },
                 "2": {
                     "question": "Beslist hij wie er wordt aangenomen?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "Waar worden kandidaatgegevens bewaard?",
-                    "answer": "In de eigen database en map van de Coworker, op de eigen machine van je workspace. Verwijder de rijen of de hele tabel als de vacature sluit."
+                    "answer": "In de eigen database en map van de coworker, op de eigen machine van je workspace. Verwijder de rijen of de hele tabel als de vacature sluit."
                 }
             }
         }

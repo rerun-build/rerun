@@ -7,7 +7,7 @@
         "subtitle": "Los chatbots te dicen qué hacer. Los Coworkers de IA hacen el trabajo. Conecta a Rerun el LLM que ya pagas y dales trabajo.",
         "cta": "Prueba 5 días por {price}",
         "productHuntAlt": "Apoya a Rerun en Product Hunt",
-        "trust": "Más de {count, number} usuarios confían su negocio a Rerun",
+        "trust": "Más de {count, number} usuarios confían en Rerun",
         "pillLeads": {
             "jobs": "Contrata un",
             "tasks": "Contrata un Coworker para",
@@ -230,7 +230,7 @@
                         "halden": {
                             "name": "Halden Group",
                             "meta": "#1061",
-                            "line": "La transferencia llegó con 120 US$ de menos"
+                            "line": "Transferencia corta por 120 US$"
                         }
                     },
                     "relay": "Los 120 US$ que faltan de Halden son su comisión bancaria, no un impago. Puedes cerrarlo.",
@@ -246,7 +246,7 @@
                     "say": "Los ingresos suben un 11 % en el mes, 482k US$, pero dos de tus cinco mayores oportunidades retrocedieron.",
                     "checks": {
                         "stripe": "482k US$ en 30 días",
-                        "hubspot": "54 oportunidades abiertas leídas",
+                        "hubspot": "54 oportunidades leídas",
                         "sheets": "3 pestañas actualizadas"
                     },
                     "found": "3 movimientos, 2 a peor",
@@ -277,18 +277,18 @@
                         "2": "Buscando lanzamientos nuevos",
                         "3": "Comparando 212 huecos de palabras clave"
                     },
-                    "say": "Solo uno de los tres se movió, y es el que te cuesta: los precios de Northstar.",
+                    "say": "Solo se movió uno de los tres, y es el que más duele: los precios de Northstar.",
                     "checks": {
                         "firecrawl": "3 páginas de precios rastreadas",
-                        "producthunt": "1 lanzamiento encontrado",
-                        "semrush": "212 palabras clave comparadas"
+                        "producthunt": "1 lanzamiento detectado",
+                        "semrush": "212 huecos de keywords comparados"
                     },
-                    "found": "3 competidores, 1 cambio real",
+                    "found": "3 rivales, 1 cambio real",
                     "cards": {
                         "northstar": {
                             "name": "Northstar",
                             "meta": "Hace 2 horas",
-                            "line": "Plan de entrada de 79 a 59 US$, plan gratis añadido"
+                            "line": "Plan de entrada de 79 a 59 US$, plan gratis nuevo"
                         },
                         "cobalt": {
                             "name": "Cobalt",
@@ -298,11 +298,11 @@
                         "tenley": {
                             "name": "Tenley",
                             "meta": "Revisado hoy",
-                            "line": "Nada cambió, precios intactos"
+                            "line": "Sin cambios, precios intactos"
                         }
                     },
                     "relay": "Ya estoy reescribiendo nuestra página de precios frente a sus 59 US$. Borrador esta noche.",
-                    "reply": "Avísame en menos de una hora cuando cambien los precios.",
+                    "reply": "Avísame en menos de una hora si cambian los precios.",
                     "routine": "Precios en una hora, el resto el viernes"
                 },
                 "create-content": {
@@ -311,7 +311,7 @@
                         "2": "Abriendo los 3 primeros resultados",
                         "3": "Reescribiendo el post"
                     },
-                    "say": "Reescribí el post que ya tenemos, en lugar de empezar uno nuevo que quedaría por detrás.",
+                    "say": "Reescribí el post que ya tenemos, en vez de abrir uno nuevo que se quedaría por detrás.",
                     "checks": {
                         "searchConsole": "1204 búsquedas leídas",
                         "firecrawl": "3 primeros resultados abiertos",
@@ -327,12 +327,12 @@
                         "rewrite": {
                             "name": "La reescritura",
                             "meta": "1850 palabras",
-                            "line": "Basada en las 3 preguntas de la página uno"
+                            "line": "Basada en las 3 preguntas que responde la página uno"
                         }
                     },
-                    "relay": "Northstar empezó a posicionar en esa palabra clave hace dos días. Merece la reescritura.",
+                    "relay": "Northstar empezó a posicionar esa keyword hace dos días. La reescritura vale la pena.",
                     "reply": "Publícalo. Lo mismo cada martes.",
-                    "routine": "Cada martes a las 10:00, la palabra clave más cercana"
+                    "routine": "Cada martes a las 10:00, la keyword más cercana"
                 }
             },
             "chat": {
@@ -340,7 +340,7 @@
                 "routineCreated": "Rutina creada · {routine}",
                 "relayFrom": "Mensaje de {agent}",
                 "wantTitle": "¿Quieres un coworker como {name}?",
-                "wantBody": "El tuyo, con tus apps, prueba de 5 días por {price}.",
+                "wantBody": "El tuyo, con tus apps. Prueba de 5 días por {price}.",
                 "start": "Empezar con este coworker"
             },
             "panel": {
@@ -353,22 +353,22 @@
                 "newTask": "Nueva tarea",
                 "unknown": "Coworker desconocido",
                 "running": {
-                    "prompt": "¿Qué está en marcha ahora mismo?",
+                    "prompt": "¿Qué está en marcha ahora?",
                     "tool": "Listar coworkers",
                     "toolResult": "{count} coworkers",
-                    "answer": "**3 coworkers** están trabajando ahora. El {writer} redacta el artículo de esta semana, el {research} enriquece 40 leads nuevos y el {invoices} revisa las facturas vencidas."
+                    "answer": "**3 coworkers** trabajan ahora mismo. El {writer} redacta el artículo de la semana, el {research} enriquece 40 leads nuevos y el {invoices} repasa las facturas vencidas."
                 },
                 "waiting": {
                     "prompt": "¿Quién me está esperando?",
                     "tool": "Leer el inbox",
                     "toolResult": "{count} pendientes",
                     "answer": "**{count, plural, one {# coworker te espera} other {# coworkers te esperan}}**. El más antiguo es el {name}: {message}",
-                    "empty": "Nadie ahora mismo. El inbox está vacío y cada coworker está trabajando o ha terminado."
+                    "empty": "Nadie por ahora. El inbox está vacío y cada coworker trabaja o ya terminó."
                 },
                 "handoff": {
                     "prompt": "Pide al {writer} que informe al {social}",
-                    "ask": "Pide al {writer} que informe al {social} sobre el artículo de esta semana.",
-                    "plan": "El artículo es trabajo del {writer} y publicar es cosa del {social}. Lo paso en lugar de reescribirlo yo.",
+                    "ask": "Pide al {writer} que informe al {social} sobre el artículo de la semana.",
+                    "plan": "El artículo es del {writer} y publicarlo es del {social}. Se lo paso en vez de reescribirlo yo.",
                     "tool": "Escribir al {writer}",
                     "toolResult": "enviado",
                     "answer": "Hecho. El {writer} pasa su borrador al {social}, que lo convierte en un post de LinkedIn y un hilo para X."
@@ -384,19 +384,19 @@
                     },
                     "overnight-tickets": {
                         "name": "Responder los tickets de la noche",
-                        "frequency": "Todos los días a las 7:00"
+                        "frequency": "Cada día a las 7:00"
                     },
                     "competitor-digest": {
                         "name": "Resumen diario de la competencia",
-                        "frequency": "Todos los días a las 8:00"
+                        "frequency": "Cada día a las 8:00"
                     },
                     "morning-thread": {
                         "name": "Publicar el hilo de la mañana",
-                        "frequency": "Todos los días a las 9:00"
+                        "frequency": "Cada día a las 9:00"
                     },
                     "pipeline-digest": {
                         "name": "Resumen del pipeline",
-                        "frequency": "Todos los días a las 17:00"
+                        "frequency": "Cada día a las 17:00"
                     },
                     "weekly-seo": {
                         "name": "Informe SEO semanal",
@@ -410,7 +410,7 @@
             },
             "classic": {
                 "search": "Buscar",
-                "inbox": "Bandeja de entrada",
+                "inbox": "Inbox",
                 "coworkers": "Coworkers",
                 "chiefOfStaff": "Chief of Staff",
                 "chiefOfStaffLine": "Pregunta lo que sea de tu equipo",
@@ -420,8 +420,8 @@
             }
         },
         "lines": {
-            "plans": "Conecta <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> u <opencode>OpenCode</opencode> y deja que los Coworkers se encarguen de todo.",
-            "team": "Invita gratis a tu equipo para trabajar juntos."
+            "plans": "Conecta <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> u <opencode>OpenCode</opencode> y deja que los Coworkers hagan todo el trabajo.",
+            "team": "Invita gratis a tu equipo y trabajad juntos."
         }
     },
     "cases": {
@@ -440,9 +440,9 @@
         "quoted": "«{quote}»",
         "card": {
             "tasks": "· {count, plural, one {# tarea} other {# tareas}}",
-            "noApps": "No necesita apps",
+            "noApps": "Sin apps",
             "apps": "Apps: {list}",
-            "run": "Usar el coworker"
+            "run": "Usar coworker"
         }
     },
     "coworker": {
@@ -458,16 +458,16 @@
                 "body": "Abre tus apps en su propia pantalla y hace clic en ellas, incluso en las que no se conectan a nada."
             },
             "always": {
-                "title": "Funciona 24/7, en su propia máquina",
-                "body": "Noches, fines de semana, portátil cerrado: sigue trabajando. El tuyo está apagado, su máquina nunca."
+                "title": "24/7, en su propia máquina",
+                "body": "De noche, en fin de semana, con tu portátil cerrado: sigue. Tu equipo se apaga, su máquina nunca."
             },
             "asks": {
                 "title": "Autónomo, hasta que necesita un sí",
-                "body": "Avanza solo y se detiene antes de cualquier cosa importante. Cualquiera del equipo puede decir que sí."
+                "body": "Avanza solo y se frena antes de lo importante. Cualquiera del equipo puede dar el sí."
             },
             "together": {
-                "title": "Los Coworkers trabajan juntos",
-                "body": "Uno encuentra los leads, el siguiente les escribe, un tercero los guarda en tu CRM."
+                "title": "Los Coworkers trabajan en equipo",
+                "body": "Uno encuentra los leads, otro les escribe, un tercero los guarda en tu CRM."
             }
         },
         "subjectJob": "Contable",
@@ -475,7 +475,7 @@
             "ask": "Búscame 50 leads parecidos a nuestros mejores clientes y ponlos en HubSpot.",
             "steps": {
                 "deals": {
-                    "label": "Lectura de tus 42 oportunidades ganadas",
+                    "label": "Leídas tus 42 oportunidades ganadas",
                     "elapsed": "6 s"
                 },
                 "screen": {
@@ -483,7 +483,7 @@
                     "elapsed": "1 min 12 s"
                 },
                 "verify": {
-                    "label": "47 correos de empresa verificados, ninguno inventado",
+                    "label": "47 correos verificados, ninguno inventado",
                     "elapsed": "48 s"
                 },
                 "create": {
@@ -516,16 +516,16 @@
                     "portside": {
                         "company": "Portside Group",
                         "contact": "Marc Dubreuil · CFO",
-                        "fit": "Dejó a un competidor"
+                        "fit": "Dejó a un rival"
                     },
                     "mairon": {
                         "company": "Mairon & Co",
                         "contact": "Sofia Lindqvist · CEO",
-                        "fit": "Encaja, sin correo encontrado"
+                        "fit": "Encaja, sin correo"
                     }
                 }
             },
-            "reply": "50 leads en HubSpot, elegidos a partir de tus 42 oportunidades ganadas. 47 tienen un correo de empresa que verifiqué. Los tres que no pude, los dejé en blanco en lugar de inventarlos."
+            "reply": "50 leads en HubSpot, elegidos según tus 42 oportunidades ganadas. 47 tienen un correo de empresa verificado. Los tres que no pude verificar los dejé en blanco, no los inventé."
         },
         "tools": {
             "windowTitle": "Recibidos - Gmail - Chromium",
@@ -549,7 +549,7 @@
                     },
                     "payment": {
                         "subject": "Pago recibido",
-                        "preview": "- gracias, hemos liquidado la #4408",
+                        "preview": "- gracias, ya liquidamos la #4408",
                         "at": "08:40"
                     },
                     "summary": {
@@ -559,12 +559,12 @@
                     },
                     "statement": {
                         "subject": "Extracto disponible",
-                        "preview": "- septiembre de 2026 ya se puede descargar",
+                        "preview": "- ya puedes descargar septiembre de 2026",
                         "at": "1 oct"
                     },
                     "vat": {
-                        "subject": "Borrador de declaración de IVA",
-                        "preview": "- 3 apuntes necesitan categoría antes de presentar",
+                        "subject": "Borrador de IVA",
+                        "preview": "- 3 apuntes sin categoría antes de presentar",
                         "at": "30 sept"
                     },
                     "invoice4390": {
@@ -667,7 +667,7 @@
     },
     "jobs": {
         "title": "Dale a cada <chip>Coworker</chip> <end>un trabajo.</end>",
-        "lead": "Los Coworkers son agentes de IA que se adaptan a cualquier negocio. Empieza por el trabajo que le darías a un nuevo empleado."
+        "lead": "Los Coworkers son agentes de IA a medida de cualquier negocio. Empieza por el trabajo que le darías a un fichaje nuevo."
     },
     "abilities": {
         "title": "Cada <chip>Coworker</chip> es independiente.",
@@ -678,15 +678,15 @@
             },
             "skills": {
                 "title": "Sus propios skills",
-                "line": "Los pasos de su trabajo, por escrito. Enséñale uno nuevo y lo hará igual todas las veces."
+                "line": "Los pasos de su trabajo, por escrito. Enséñale uno nuevo y lo hará igual cada vez."
             },
             "apps": {
                 "title": "Sus propias apps",
-                "line": "Tus herramientas, conectadas una vez: entra y trabaja en ellas sin ayuda."
+                "line": "Tus herramientas, conectadas una vez: entra y trabaja en ellas solo."
             },
             "computer": {
-                "title": "Su propia computadora",
-                "line": "Una pantalla propia en la nube, para abrir tus apps y moverse por ellas como una persona."
+                "title": "Su propio ordenador",
+                "line": "Una pantalla propia en la nube para abrir tus apps y moverse por ellas como una persona."
             }
         },
         "card": {
@@ -697,7 +697,7 @@
             "routines": "Rutinas",
             "files": "Archivos",
             "database": "Base de datos",
-            "working": "Trabajando en su computadora",
+            "working": "Trabajando en su ordenador",
             "activity": "Actividad",
             "settings": "Ajustes",
             "delete": "Eliminar este coworker"
@@ -716,18 +716,18 @@
     "everywhere": {
         "title": "Tu workspace, en la nube y en todas partes.",
         "lead": "Tus Coworkers trabajan 24/7 en su propia máquina, aunque cierres el portátil. Síguelos desde cualquier pantalla.",
-        "local": "¿Prefieres tenerlo en tu propio servidor? Rerun es open source. <link>Alójalo tú mismo</link>",
+        "local": "¿Prefieres tenerlo en casa? Rerun es open source. <link>Alójalo tú mismo</link>",
         "web": "Web",
         "scene": {
             "ask": "Encuentra empresas SaaS en Francia que acaben de empezar a contratar comerciales.",
-            "found": "26 empresas encontradas. Las 3 mejores están en HubSpot.",
+            "found": "26 empresas encontradas. Las 3 mejores ya están en HubSpot.",
             "routine": "Cada lunes a las 9:00",
             "composer": "Enviar un mensaje…",
             "online": "En línea 24/7 · {time}"
         }
     },
     "tools": {
-        "title": "Los <chip>Coworkers</chip> trabajan con tus herramientas, <even>incluso las internas.</even>",
+        "title": "Los <chip>Coworkers</chip> usan tus herramientas, <even>hasta las internas.</even>",
         "count": "Más de {count, number} integraciones, <own>y tus propias herramientas por MCP o API.</own>"
     }
 }

@@ -1,30 +1,30 @@
 {
-    "metaTitle": "À propos de Rerun : l’entreprise derrière vos coworkers IA",
-    "metaDescription": "Rerun crée des coworkers IA qui tournent sur votre forfait ChatGPT ou Claude. Open source, auto-hébergeable, exploité par Reunit SA au Luxembourg.",
+    "metaTitle": "À propos de Rerun : l’équipe derrière vos coworkers IA",
+    "metaDescription": "Rerun crée des coworkers IA qui tournent sur votre forfait ChatGPT ou Claude. Open source, auto-hébergeable, édité par Reunit SA (Luxembourg).",
     "eyebrow": "À propos",
-    "headline": "Nous créons les coworkers que nous voulions embaucher.",
-    "lede": "Rerun donne à une équipe des coworkers IA pour la vente, le support, le marketing et l’administratif. Ils travaillent dans vos propres apps, sur votre forfait ChatGPT ou Claude, les crédits inclus ou votre propre clé d’API.",
+    "headline": "Nous créons les coworkers que nous rêvions d’embaucher.",
+    "lede": "Rerun offre à votre équipe des coworkers IA pour la vente, le support, le marketing et l’admin. Ils travaillent dans vos apps, sur votre forfait ChatGPT ou Claude, des crédits inclus ou votre clé API.",
     "mission": {
         "label": "Pourquoi Rerun",
         "title": "Confiez le travail, pas un workflow.",
-        "first": "La plupart des outils d’IA vous demandent de dessiner un organigramme ou de rester dans un chat. Un coworker prend un poste : il lit ce que votre équipe a écrit, ouvre vos apps sur son propre écran, travaille à l’heure prévue et s’arrête pour demander avant toute action qui engage.",
-        "second": "Une petite équipe devrait pouvoir embaucher cette aide en quelques minutes, inviter tout le monde sans surcoût, et la laisser tourner ordinateur fermé."
+        "first": "La plupart des outils IA vous font dessiner un schéma ou rester dans un chat. Un coworker prend un poste : il lit ce que votre équipe a écrit, ouvre vos apps sur son propre écran, travaille à heure fixe et demande avant toute action qui engage.",
+        "second": "Une petite équipe devrait pouvoir embaucher cette aide en quelques minutes, y inviter tout le monde sans surcoût et la laisser tourner ordinateur fermé."
     },
     "principles": {
-        "label": "Comment c’est construit",
-        "title": "Trois choix que nous tenons.",
+        "label": "Sous le capot",
+        "title": "Trois choix assumés.",
         "items": {
             "machine": {
                 "title": "Une machine par workspace",
-                "body": "Chaque workspace a sa propre machine, dans le cloud. Vos coworkers y tournent jour et nuit, à l’écart de tous les autres clients."
+                "body": "Chaque workspace a sa propre machine dans le cloud. Vos coworkers y travaillent jour et nuit, à l’écart des autres clients."
             },
             "openSource": {
                 "title": "Open source",
-                "body": "Rerun est open source sous licence AGPL-3.0. Lisez le code, suivez chaque changement ou hébergez-le sur votre propre serveur."
+                "body": "Rerun est open source sous licence AGPL-3.0. Lisez le code, suivez chaque changement ou hébergez-le chez vous."
             },
             "yourModel": {
                 "title": "Votre modèle, votre forfait",
-                "body": "Les coworkers tournent sur le forfait ChatGPT ou Claude que vous payez déjà, sur les crédits inclus dans un forfait ou sur votre propre clé d’API."
+                "body": "Vos coworkers tournent sur le forfait ChatGPT ou Claude que vous payez déjà, sur les crédits d’un forfait ou sur votre clé API."
             }
         }
     },
@@ -35,7 +35,7 @@
         "founder": "Fondé par <link>Clément Janssens</link>."
     },
     "contact": {
-        "label": "Nous contacter",
+        "label": "Contact",
         "title": "Parlons-en.",
         "email": "Questions, presse ou partenariats : <link>help@rerun.build</link>.",
         "links": {

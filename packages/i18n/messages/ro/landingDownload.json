@@ -1,5 +1,5 @@
 {
-    "title": "Descărcați aplicația desktop Rerun",
+    "title": "Aplicația desktop Rerun",
     "eyebrow": "Aplicația desktop",
     "headline": "Rerun pe computerul dumneavoastră",
     "description": "Coworkerii dumneavoastră într-o fereastră proprie, cu notificări, o pictogramă în bara de meniu sau în zona de notificare și Quick ask.",
@@ -27,7 +27,7 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 sau mai nou, x64 și Arm.",
-            "warning": "Aplicația Windows nu este încă semnată. Dacă Windows afișează „Windows a protejat PC-ul”, faceți clic pe Mai multe informații, apoi pe Executare oricum.",
+            "warning": "Aplicația Windows nu e încă semnată. Dacă Windows afișează „Windows a protejat PC-ul”, faceți clic pe Mai multe informații, apoi pe Executare oricum.",
             "x64": "x64",
             "arm64": "Arm"
         },
@@ -41,18 +41,18 @@
     },
     "features": {
         "label": "Ce aduce aplicația",
-        "title": "Tot ce oferă Rerun, la o comandă rapidă distanță",
+        "title": "Tot Rerun, la o scurtătură distanță",
         "notifications": {
             "title": "Notificări care vă readuc",
-            "body": "Coworkerii vă contactează imediat ce sunteți în altă aplicație, iar un clic deschide conversația."
+            "body": "Coworkerii vă găsesc imediat ce sunteți în altă aplicație, iar un clic deschide conversația."
         },
         "quickAsk": {
             "title": "Quick ask",
             "body": "⌘⇧Space pe Mac, Ctrl+Shift+Space pe Windows și Linux: o întrebare pentru Chief of Staff din orice aplicație, iar răspunsul vă așteaptă în Rerun."
         },
         "always": {
-            "title": "Mereu pornită",
-            "body": "Dacă închideți fereastra, Rerun rămâne în bara de meniu sau în zona de notificare, cu numărul elementelor care vă așteaptă afișat pe pictogramă."
+            "title": "Mereu activă",
+            "body": "Închideți fereastra, Rerun rămâne în bara de meniu sau în zona de notificare, cu numărul a ceea ce vă așteaptă pe pictogramă."
         }
     },
     "section": {

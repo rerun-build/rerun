@@ -2,7 +2,7 @@
     "title": "Télécharger l’app de bureau Rerun",
     "eyebrow": "App de bureau",
     "headline": "Rerun sur votre bureau",
-    "description": "Vos coworkers dans une fenêtre à eux, avec les notifications, une icône dans la barre des menus ou la zone de notification, et la question rapide.",
+    "description": "Vos coworkers dans leur propre fenêtre, avec notifications, une icône dans la barre des menus ou la zone de notification, et la question rapide.",
     "mac": "Télécharger pour macOS",
     "windows": "Télécharger pour Windows",
     "linux": "Télécharger pour Linux",
@@ -27,13 +27,13 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 ou plus récent, x64 et Arm.",
-            "warning": "L’app Windows n’est pas encore signée. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur Informations complémentaires, puis sur Exécuter quand même.",
+            "warning": "L’app Windows n’est pas encore signée. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur Informations complémentaires, puis Exécuter.",
             "x64": "x64",
             "arm64": "Arm"
         },
         "linux": {
             "name": "Linux",
-            "requirements": "x64. L’AppImage fonctionne sur la plupart des distributions et se met à jour toute seule.",
+            "requirements": "x64. L’AppImage tourne sur la plupart des distributions et se met à jour seule.",
             "appImage": "AppImage",
             "deb": ".deb (Debian, Ubuntu)",
             "rpm": ".rpm (Fedora, openSUSE)"
@@ -44,20 +44,20 @@
         "title": "Tout Rerun, à un raccourci",
         "notifications": {
             "title": "Des notifications qui vous ramènent",
-            "body": "Vos coworkers vous joignent dès que vous êtes dans une autre app, et un clic ouvre la conversation."
+            "body": "Vos coworkers vous joignent même quand vous êtes dans une autre app, et un clic ouvre la conversation."
         },
         "quickAsk": {
             "title": "Question rapide",
-            "body": "⌘⇧Espace sur Mac, Ctrl+Maj+Espace sur Windows et Linux : une question pour votre Chief of Staff depuis n’importe quelle app, et la réponse vous attend dans Rerun."
+            "body": "⌘⇧Espace sur Mac, Ctrl+Maj+Espace sur Windows et Linux : posez une question à votre Chief of Staff depuis n’importe quelle app, la réponse vous attend dans Rerun."
         },
         "always": {
             "title": "Toujours là",
-            "body": "Fermer la fenêtre garde Rerun dans la barre des menus ou la zone de notification, avec sur son icône le nombre de ce qui vous attend."
+            "body": "Fermez la fenêtre, Rerun reste dans la barre des menus ou la zone de notification, avec sur son icône le nombre de choses qui vous attendent."
         }
     },
     "section": {
         "title": "Télécharger Rerun",
-        "lead": "Vos Coworkers sur votre ordinateur et dans votre poche. Branchez ChatGPT, Claude ou OpenCode une fois, suivez-les de partout.",
+        "lead": "Vos Coworkers sur votre ordinateur et dans votre poche. Branchez ChatGPT, Claude ou OpenCode une fois, suivez-les partout.",
         "macMeta": "macOS 13+ · Apple Silicon et Intel",
         "windowsMeta": "Windows 10+ · x64 et Arm",
         "linuxMeta": "x64 · AppImage",

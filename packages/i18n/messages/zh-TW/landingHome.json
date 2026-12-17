@@ -4,10 +4,10 @@
             "lead": "認識 <keep>AI <chip>同事</chip></keep>",
             "tail": "比人類做得更好。"
         },
-        "subtitle": "聊天機器人只會告訴您該怎麼做，AI 同事會直接把事情做完。把您已付費的 LLM 接上 Rerun，就能交辦工作。",
+        "subtitle": "聊天機器人只會告訴您怎麼做，AI 同事直接把事做完。把您已付費的 LLM 接上 Rerun，交辦工作。",
         "cta": "以 {price} 開始 5 天試用",
         "productHuntAlt": "在 Product Hunt 上支持 Rerun",
-        "trust": "超過 {count, number} 位使用者信賴 Rerun 經營事業",
+        "trust": "{count, number}+ 位使用者信賴 Rerun 經營事業",
         "pillLeads": {
             "jobs": "聘請一位",
             "tasks": "聘請同事來",
@@ -277,7 +277,7 @@
                         "2": "尋找新推出的產品",
                         "3": "比對 212 個關鍵字落差"
                     },
-                    "say": "三家中只有一家有變動，而且正是會影響您的那項：Northstar 的價格。",
+                    "say": "三家只有一家有動靜，偏偏是最傷您的那項：Northstar 的定價。",
                     "checks": {
                         "firecrawl": "已爬取 3 個價格頁面",
                         "producthunt": "找到 1 項新產品",
@@ -301,8 +301,8 @@
                             "line": "沒有變動，價格不變"
                         }
                     },
-                    "relay": "我已經在針對他們的 $59 改寫我們的價格頁面，今晚前出草稿。",
-                    "reply": "價格有變動時，一小時內告訴我。",
+                    "relay": "我已著手針對他們的 $59 改寫我們的價格頁，今晚交草稿。",
+                    "reply": "價格一有變動，一小時內告訴我。",
                     "routine": "價格一小時內通知，其餘週五彙整"
                 },
                 "create-content": {
@@ -311,7 +311,7 @@
                         "2": "開啟前 3 名結果",
                         "3": "改寫文章"
                     },
-                    "say": "我改寫了現有的文章，而不是另寫一篇排名會落在它後面的新文章。",
+                    "say": "我改寫了現有那篇，沒有另寫一篇排在它後面的新文章。",
                     "checks": {
                         "searchConsole": "已讀 1,204 筆查詢",
                         "firecrawl": "已開啟前 3 名結果",
@@ -330,8 +330,8 @@
                             "line": "圍繞第一頁回答的 3 個問題撰寫"
                         }
                     },
-                    "relay": "Northstar 兩天前開始在這個關鍵字上有排名。值得改寫。",
-                    "reply": "發布吧。每週二都照做。",
+                    "relay": "Northstar 兩天前開始搶這個關鍵字。值得改寫。",
+                    "reply": "發布吧。每週二照辦。",
                     "routine": "每週二 10:00，最接近的關鍵字"
                 }
             },
@@ -339,9 +339,9 @@
                 "customer": "客戶",
                 "routineCreated": "已建立例行任務 · {routine}",
                 "relayFrom": "來自 {agent} 的訊息",
-                "wantTitle": "想要一位像 {name} 的同事嗎？",
-                "wantBody": "在您自己的應用程式上使用，5 天試用只要 {price}。",
-                "start": "從這位同事開始"
+                "wantTitle": "想要像 {name} 一樣的同事嗎？",
+                "wantBody": "用在您自己的應用程式上，5 天試用 {price}。",
+                "start": "就從這位同事開始"
             },
             "panel": {
                 "chats": "對話",
@@ -356,22 +356,22 @@
                     "prompt": "現在有什麼正在執行？",
                     "tool": "列出同事",
                     "toolResult": "{count} 位同事",
-                    "answer": "目前有 **3 位同事** 正在工作。{writer}正在撰寫這週的文章，{research}正在補充 40 位新潛在客戶的資料，{invoices}正在處理逾期發票。"
+                    "answer": "目前有 **3 位同事** 正在忙：{writer}寫這週的文章，{research}補 40 位新潛在客戶的資料，{invoices}處理逾期發票。"
                 },
                 "waiting": {
                     "prompt": "誰在等我？",
                     "tool": "讀取收件匣",
                     "toolResult": "{count} 項待處理",
                     "answer": "**{count, plural, other {# 位同事}}**正在等您。等最久的是{name}：{message}",
-                    "empty": "目前沒有。收件匣是空的，每位同事不是在工作就是已完成。"
+                    "empty": "目前沒有。收件匣已清空，每位同事不是在忙就是已完成。"
                 },
                 "handoff": {
                     "prompt": "請{writer}向{social}說明",
                     "ask": "請{writer}向{social}說明這週的文章。",
-                    "plan": "文章是{writer}的工作，發文是{social}的工作。我把它轉交出去，而不是自己改寫。",
+                    "plan": "文章是{writer}的事，發文是{social}的事。我直接轉交，不自己重寫。",
                     "tool": "傳訊息給{writer}",
                     "toolResult": "已傳送",
-                    "answer": "完成。{writer}正把草稿交給{social}，由後者改成一則 LinkedIn 貼文和一則 X 串文。"
+                    "answer": "完成。{writer}正把草稿交給{social}，改寫成一則 LinkedIn 貼文和一則 X 串文。"
                 },
                 "routines": {
                     "chase-overdue": {
@@ -420,8 +420,8 @@
             }
         },
         "lines": {
-            "plans": "連接 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode>，讓同事完成每一項任務。",
-            "team": "免費邀請您的團隊，開始一起合作。"
+            "plans": "連接 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode>，讓同事包辦任務。",
+            "team": "免費邀請團隊，一起上手。"
         }
     },
     "cases": {
@@ -435,7 +435,7 @@
             "startup": "新創公司",
             "other": "其他"
         },
-        "create": "建立您自己的同事",
+        "create": "打造您自己的同事",
         "quoteByline": "<author>{name}</author>，{company} {role}",
         "quoted": "「{quote}」",
         "card": {
@@ -446,24 +446,24 @@
         }
     },
     "coworker": {
-        "label": "它們強大的原因",
+        "label": "它們為何強大",
         "title": "<keep><chip>同事</chip></keep>是能力加乘的隊友。",
         "traits": {
             "delivers": {
-                "title": "它們能把實際的工作做完。",
-                "body": "接上超過 {count, number} 種工具，以及 ChatGPT 或 Claude 預設無法存取的資料。"
+                "title": "它們把事情真正做完。",
+                "body": "接上 {count, number}+ 種工具，連 ChatGPT 或 Claude 開箱即用碰不到的資料也行。"
             },
             "tools": {
-                "title": "它像人一樣使用電腦工作",
-                "body": "它在自己的螢幕上開啟您的應用程式並逐一點選，連沒有任何整合的應用程式也行。"
+                "title": "它像人一樣用電腦工作",
+                "body": "在自己的螢幕上開啟您的應用程式、逐一點選，連沒有整合的也不例外。"
             },
             "always": {
-                "title": "它全年無休，在自己的機器上執行",
-                "body": "深夜、週末、筆電闔上，它依然在執行。您的電腦關機了，它的機器從不關機。"
+                "title": "全年無休，在自己的機器上",
+                "body": "深夜、週末、筆電闔上，照常運作。您的電腦會關機，它的機器不會。"
             },
             "asks": {
-                "title": "自主運作，直到需要您點頭",
-                "body": "它獨立運作，在做出任何重大決定前先停下來。團隊中任何人都能核准。"
+                "title": "自主運作，要點頭時才停",
+                "body": "它獨立作業，重大決定前先停下。團隊任何人都能點頭。"
             },
             "together": {
                 "title": "同事彼此合作",
@@ -487,7 +487,7 @@
                     "elapsed": "48 秒"
                 },
                 "create": {
-                    "label": "已建立 50 位潛在客戶，負責人：您",
+                    "label": "建立 50 位潛在客戶，負責人：您",
                     "elapsed": "19 秒"
                 }
             },
@@ -525,12 +525,12 @@
                     }
                 }
             },
-            "reply": "HubSpot 中已有 50 位潛在客戶，依您 42 筆成交的交易挑選。其中 47 位有我驗證過的公司信箱。另外三位無法驗證，我留白而不亂猜。"
+            "reply": "HubSpot 已有 50 位潛在客戶，依您 42 筆成交交易挑選。47 位的公司信箱我驗證過，另外三位驗證不了，我寧可留白也不亂猜。"
         },
         "tools": {
             "windowTitle": "收件匣 - Gmail - Chromium",
             "tab": "收件匣 (12)",
-            "available": "<strong>{count, number}</strong> 個可用的應用程式",
+            "available": "<strong>{count, number}</strong> 個應用程式",
             "gmail": {
                 "search": "搜尋郵件",
                 "compose": "撰寫",
@@ -647,7 +647,7 @@
             }
         },
         "apps": {
-            "caption": "超過 {count, number} 個應用程式，以及任何 MCP 伺服器",
+            "caption": "{count, number}+ 應用程式，MCP 通吃",
             "beyond": "+{count, number}"
         }
     },
@@ -667,26 +667,26 @@
     },
     "jobs": {
         "title": "給每位<chip>同事</chip><end>一份工作。</end>",
-        "lead": "同事是為各種事業打造的 AI 代理。從您會交給新員工的工作開始。"
+        "lead": "同事是為各行各業打造的 AI 代理。從您會交給新員工的工作開始。"
     },
     "abilities": {
         "title": "每位<chip>同事</chip>都能獨立作業。",
         "items": {
             "memory": {
                 "title": "自己的記憶",
-                "line": "您說過一次的事它都記得：您的客戶、您的語氣、哪些事不要再犯。"
+                "line": "您說過一次，它就記住：客戶、語氣、哪些錯不能再犯。"
             },
             "skills": {
                 "title": "自己的技能",
-                "line": "把它的工作步驟寫下來。教它一項新技能，它每次都會用同樣的方式完成。"
+                "line": "把工作步驟寫成文字。教它新技能，它次次照做。"
             },
             "apps": {
                 "title": "自己的應用程式",
-                "line": "您的工具只需連接一次：它會自行登入並在其中工作。"
+                "line": "工具連接一次，它就自行登入、自行工作。"
             },
             "computer": {
                 "title": "自己的電腦",
-                "line": "雲端上專屬的螢幕，能像人一樣開啟並操作您的應用程式。"
+                "line": "雲端上專屬的螢幕，像人一樣開啟並操作您的應用程式。"
             }
         },
         "card": {
@@ -715,8 +715,8 @@
     },
     "everywhere": {
         "title": "您的工作區，在雲端，也在任何地方。",
-        "lead": "您的同事在自己的機器上全年無休地工作，筆電闔上也一樣。在任何螢幕上都能掌握它們的進度。",
-        "local": "想自己執行嗎？Rerun 是開放原始碼。<link>自行架設</link>",
+        "lead": "同事在自己的機器上全年無休地工作，筆電闔上也一樣。任何螢幕都能追蹤進度。",
+        "local": "想自己跑？Rerun 是開放原始碼。<link>自行架設</link>",
         "web": "網頁版",
         "scene": {
             "ask": "找出法國剛開始招募業務人員的 SaaS 公司。",
@@ -728,6 +728,6 @@
     },
     "tools": {
         "title": "<chip>同事</chip>能使用您的工具，<even>連內部工具也行。</even>",
-        "count": "超過 {count, number} 種整合，<own>還能透過 MCP 或 API 使用您自己的工具。</own>"
+        "count": "{count, number}+ 種整合，<own>還能用 MCP 或 API 接上自家工具。</own>"
     }
 }

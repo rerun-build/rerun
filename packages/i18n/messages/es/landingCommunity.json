@@ -6,11 +6,11 @@
         },
         "directory": {
             "title": "Contrata a los mejores expertos en IA",
-            "description": "Trabaja con builders, freelancers y estudios verificados que crean y operan agentes de IA eficaces. Busca expertos de Rerun por especialidad y lugar."
+            "description": "Trabaja con builders, freelancers y estudios verificados que crean y operan agentes de IA que cumplen. Busca expertos de Rerun por especialidad y lugar."
         },
         "program": {
             "title": "Hazte experto de Rerun",
-            "description": "Únete al programa Rerun Expert: sal en el directorio, conecta con clientes y gana un 20 % recurrente por cada cliente que traigas."
+            "description": "Únete al programa Rerun Expert: sal en el directorio, consigue clientes y gana un 20 % recurrente por cada plan que traigas."
         }
     },
     "jsonLd": {
@@ -20,8 +20,8 @@
     "directory": {
         "eyebrow": "{count, plural, one {# experto verificado} other {# expertos verificados}}",
         "title": "Encuentra tu experto en IA",
-        "description": "Builders y estudios verificados que montan tus sistemas más complejos, con Coworkers conectados a cada herramienta y proceso de tu negocio.",
-        "joinAside": "Únete a los expertos que ya están en Rerun",
+        "description": "Builders y estudios verificados que montan tus sistemas más complejos, con coworkers conectados a cada herramienta y proceso de tu negocio.",
+        "joinAside": "Únete a los expertos de Rerun",
         "becomeExpert": "Hazte experto",
         "featured": {
             "label": "Destacados",
@@ -75,7 +75,7 @@
         "noResults": "Sin resultados",
         "skills": {
             "agent-design": "Diseño de agentes",
-            "workflow-automation": "Automatización de flujos de trabajo",
+            "workflow-automation": "Automatización de flujos",
             "rag-knowledge-bases": "RAG y bases de conocimiento",
             "integrations-apis": "Integraciones y API",
             "mcp-servers": "Servidores MCP",
@@ -83,7 +83,7 @@
             "data-pipelines": "Pipelines de datos",
             "chatbots-support": "Chatbots y soporte",
             "voice-agents": "Agentes de voz",
-            "lead-gen-outreach": "Generación de leads y prospección",
+            "lead-gen-outreach": "Leads y prospección",
             "crm-automation": "Automatización de CRM",
             "web-scraping": "Web scraping",
             "e-commerce-automation": "Automatización de e-commerce",
@@ -97,7 +97,7 @@
     },
     "hire": {
         "title": "Trabaja con {name}",
-        "description": "Cuéntale tu proyecto. Te responde directamente por email.",
+        "description": "Cuéntale tu proyecto. Te responde por email.",
         "fields": {
             "name": "Tu nombre",
             "namePlaceholder": "Ada Lovelace",
@@ -134,7 +134,7 @@
             "title": "Únete al programa <mark></mark>Rerun Expert",
             "promises": {
                 "listed": "Aparece en el directorio de expertos y conecta con clientes",
-                "revenue": "Gana un 20 % recurrente por cada plan de cliente que traigas"
+                "revenue": "Gana un 20 % recurrente por cada cliente que traigas"
             },
             "findExpert": "Buscar un experto",
             "joined": "Únete a los expertos que ya están en Rerun"
@@ -142,43 +142,43 @@
         "showcase": {
             "label": "El directorio",
             "title": "Forma parte del mejor talento.",
-            "lede": "Los expertos que ya están en Rerun, y el perfil que ven los clientes antes de escribirles.",
+            "lede": "Los expertos que ya están en Rerun y el perfil que ven los clientes antes de escribir.",
             "carousel": "expertos de Rerun",
             "browseAll": "Ver todos los expertos"
         },
         "cta": {
             "label": "Programa de expertos",
             "title": "Hazte experto de Rerun",
-            "subtitle": "Postúlate una vez. Revisamos cada solicitud a mano, y un perfil que encaja se publica en el directorio de expertos."
+            "subtitle": "Postúlate una vez. Revisamos cada solicitud a mano y los perfiles que encajan salen en el directorio."
         },
         "valueProps": {
             "badge": "Por qué Rerun",
-            "title": "Por qué los freelancers y estudios construyen en Rerun.",
-            "subtitle": "Tú entregas el Coworker, el cliente lo mantiene en marcha. Sin infraestructura que alquilar, sin documentos de traspaso que nadie lee.",
+            "title": "Por qué freelancers y estudios construyen en Rerun.",
+            "subtitle": "Tú entregas el Coworker, el cliente lo mantiene en marcha. Sin alquilar infraestructura, sin docs de traspaso que nadie lee.",
             "cells": {
                 "ship": {
                     "title": "Entrega en días, no en meses",
-                    "desc": "Empieza con Coworkers listos para usar y {connectorCount}+ apps, a un clic cada una. Nada que aprovisionar antes de tu primera demo."
+                    "desc": "Parte de Coworkers listos y {connectorCount}+ apps, a un clic. Nada que aprovisionar antes de tu primera demo."
                 },
                 "harness": {
                     "title": "Construye el harness, no solo el prompt",
-                    "desc": "Elige exactamente qué puede hacer el Coworker: archivos, shell, web, memoria, su propia base de datos, skills. Cada capacidad es un interruptor."
+                    "desc": "Elige qué puede hacer el Coworker: archivos, shell, web, memoria, base de datos propia, skills. Cada capacidad es un interruptor."
                 },
                 "board": {
-                    "title": "Entrega un tablero en vivo, no un historial de chat",
-                    "desc": "Ejecuciones, coste, tasa de éxito y lo que necesita a una persona, en vivo en el tablero. Tu cliente ve el trabajo avanzar sin pedirte novedades."
+                    "title": "Entrega un tablero en vivo, no un log de chat",
+                    "desc": "Ejecuciones, coste, tasa de éxito y lo que necesita a una persona, en vivo. Tu cliente ve el trabajo sin pedirte novedades."
                 },
                 "handoff": {
-                    "title": "Entrega sin tener que acompañar",
-                    "desc": "Antes de cualquier acción delicada, el Coworker se detiene y pregunta a tu cliente. Aprueba desde la app o Slack, así no te quedas en el circuito para siempre."
+                    "title": "Entrega sin llevar de la mano",
+                    "desc": "Antes de algo delicado, el Coworker se detiene y pregunta a tu cliente. Aprueba desde la app o Slack, y tú sales del circuito."
                 },
                 "running": {
                     "title": "Sigue funcionando cuando te vas",
-                    "desc": "Los Coworkers funcionan 24/7 en la máquina del cliente, con un horario o un disparador. Sin niñera, sin llamadas de urgencia a las 2 de la mañana."
+                    "desc": "Los Coworkers funcionan 24/7 en la máquina del cliente, con horario o disparador. Sin niñera, sin urgencias a las 2 de la mañana."
                 },
                 "improving": {
                     "title": "El Coworker que entregaste sigue mejorando",
-                    "desc": "Anota lo que aprende del cliente, así el trabajo que entregaste se afina solo en lugar de envejecer mal."
+                    "desc": "Anota lo que aprende del cliente, así tu trabajo se afina solo en vez de envejecer."
                 }
             }
         },
@@ -189,18 +189,18 @@
             "items": {
                 "listed": {
                     "title": "Aparece en el directorio de expertos",
-                    "desc": "Un perfil público que los clientes exploran, filtran por habilidad y presupuesto, y contactan con un clic. Cada brief llega directo a tu bandeja de entrada."
+                    "desc": "Un perfil público que los clientes exploran, filtran por habilidad y presupuesto y contactan con un clic. Cada brief llega a tu bandeja."
                 },
                 "revenue": {
                     "title": "Gana un 20 % por cada cliente que traigas",
-                    "desc": "Cuando un cliente que incorporaste se suscribe, ganas el 20 % de su plan de Rerun, cada mes, mientras siga."
+                    "desc": "Cuando un cliente tuyo se suscribe, ganas el 20 % de su plan de Rerun cada mes, mientras siga."
                 }
             }
         },
         "perks": {
             "badge": "Ventaja de experto",
             "title": "Lo que obtiene cada experto de Rerun.",
-            "subtitle": "Un solo nivel, sin puntos que acumular. Esto es lo que cambia el día que aceptan tu solicitud.",
+            "subtitle": "Un solo nivel, sin puntos que acumular. Esto cambia el día que aceptan tu solicitud.",
             "regular": {
                 "title": "Cuenta normal",
                 "subtitle": "Cualquier usuario de Rerun"
@@ -227,7 +227,7 @@
                 },
                 "community": {
                     "label": "Comunidad",
-                    "regular": "La documentación y el buzón de soporte compartido",
+                    "regular": "Documentación y buzón de soporte compartido",
                     "expert": "Un canal privado y línea directa con el equipo"
                 },
                 "earlyAccess": {
@@ -246,7 +246,7 @@
             "button": "Postúlate como experto",
             "sent": {
                 "title": "Solicitud recibida",
-                "description": "Revisamos cada solicitud a mano. Si encajas, tu perfil se publica en el directorio de expertos.",
+                "description": "Revisamos cada solicitud a mano. Si encajas, tu perfil sale en el directorio de expertos.",
                 "close": "Cerrar"
             },
             "title": "Postúlate al programa Expert",
@@ -337,7 +337,7 @@
             "question": "Dos facturas de acme.com llevan 20 días vencidas. ¿Cómo las reclamo?",
             "options": {
                 "remind": "Enviar un recordatorio firme a billing@acme.com",
-                "call": "Llamar primero a su contacto de cuentas por pagar",
+                "call": "Llamar antes a su contacto de pagos",
                 "escalate": "Escalar al responsable de la cuenta"
             },
             "approval": {
@@ -362,7 +362,7 @@
             },
             "status": {
                 "title": "Estado de los Coworkers",
-                "subtitle": "{count, plural, one {# trabajando ahora} other {# trabajando ahora}}"
+                "subtitle": "{count} trabajando ahora"
             },
             "tokens": {
                 "title": "Tokens usados",
@@ -373,7 +373,7 @@
                 "subtitle": "Últimas 24 h"
             },
             "logs": {
-                "title": "Registro de ejecuciones",
+                "title": "Log de ejecuciones",
                 "subtitle": "Jules · Ventas entrantes"
             },
             "revenue": {

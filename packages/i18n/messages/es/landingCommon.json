@@ -1,7 +1,7 @@
 {
     "site": {
         "title": "Rerun: empleados de IA con tu plan de ChatGPT o Claude",
-        "description": "Contrata empleados de IA para ventas, soporte, marketing y gestión. Usan tu plan de ChatGPT o Claude, créditos incluidos o tu clave API. {trialDays} días gratis."
+        "description": "Empleados de IA para ventas, soporte, marketing y administración. Usan tu plan de ChatGPT o Claude, créditos o tu clave de API. {trialDays} días gratis."
     },
     "nav": {
         "items": {
@@ -20,24 +20,24 @@
                 "description": "Dale un trabajo y te lo devuelve hecho."
             },
             "coworker-manager": {
-                "label": "Mánager de Coworkers",
-                "description": "Di lo que necesitas y avisa al Coworker adecuado."
+                "label": "Coworker manager",
+                "description": "Di qué necesitas y avisa al coworker indicado."
             },
             "computer-use": {
                 "label": "Uso del ordenador",
-                "description": "Trabaja en tus apps como lo haría una persona."
+                "description": "Trabaja en tus apps como una persona."
             },
             "tools": {
                 "label": "{count}+ herramientas incluidas",
                 "description": "Gmail, Stripe, HubSpot y cualquier servidor MCP."
             },
             "human-in-the-loop": {
-                "label": "Humano en el circuito",
-                "description": "Preguntan antes de cualquier cosa importante."
+                "label": "Humano al mando",
+                "description": "Preguntan antes de cualquier decisión importante."
             },
             "runs-24-7": {
-                "label": "Activo 24/7, en la nube",
-                "description": "Noches, fines de semana, portátil cerrado: sigue trabajando."
+                "label": "24/7, en la nube",
+                "description": "De noche, en fin de semana, con el portátil cerrado: sigue."
             },
             "second-brain": {
                 "label": "Segundo cerebro",
@@ -52,22 +52,22 @@
                 "description": "Todos, sin coste extra, en el mismo tablero."
             },
             "coworkers-work-together": {
-                "label": "Coworkers que colaboran",
-                "description": "Uno encuentra los leads, el siguiente les escribe."
+                "label": "Coworkers en equipo",
+                "description": "Uno encuentra los leads, otro les escribe."
             }
         },
         "industries": {
             "agencies": {
                 "label": "Agencia",
-                "description": "Nuevos clientes, entregas e informes para clientes."
+                "description": "Captación, entregas e informes a clientes."
             },
             "freelancers": {
                 "label": "Freelance",
-                "description": "La gestión que nunca tuviste tiempo de hacer."
+                "description": "La gestión para la que nunca tuviste tiempo."
             },
             "ecommerce": {
                 "label": "E-commerce",
-                "description": "Pedidos, stock, reseñas y la competencia."
+                "description": "Pedidos, stock, reseñas y competencia."
             },
             "real-estate": {
                 "label": "Inmobiliaria",
@@ -79,7 +79,7 @@
             },
             "saas": {
                 "label": "SaaS",
-                "description": "Churn, feedback, lanzamientos e inbound."
+                "description": "Churn, feedback, releases e inbound."
             },
             "legal": {
                 "label": "Legal y cumplimiento",
@@ -87,7 +87,7 @@
             },
             "recruiting": {
                 "label": "Selección y RR. HH.",
-                "description": "Filtrado, entrevistas y seguimiento de candidatos."
+                "description": "Cribado, entrevistas y seguimiento de candidatos."
             }
         },
         "useCases": {
@@ -97,15 +97,15 @@
             },
             "trackSales": {
                 "label": "Seguir las ventas",
-                "description": "Ingresos, pipeline y la hoja, cada mañana."
+                "description": "Ingresos, pipeline y hoja, cada mañana."
             },
             "runAds": {
-                "label": "Gestionar tus anuncios",
-                "description": "Gasto revisado a diario, los que pierden dinero en pausa."
+                "label": "Llevar tus anuncios",
+                "description": "Gasto revisado a diario, pausa para los que pierden."
             },
             "watchCompetitors": {
                 "label": "Vigilar a la competencia",
-                "description": "Sus precios, sus lanzamientos, tus huecos de palabras clave."
+                "description": "Sus precios, sus lanzamientos, tus huecos de keywords."
             },
             "createContent": {
                 "label": "Crear contenido",
@@ -113,23 +113,23 @@
             },
             "postSocial": {
                 "label": "Publicar en redes",
-                "description": "Una publicación cada mañana, comentarios respondidos."
+                "description": "Un post cada mañana, comentarios respondidos."
             },
             "replyCustomers": {
                 "label": "Responder a clientes",
-                "description": "Hilos sin leer ordenados y respondidos con tu tono."
+                "description": "Hilos sin leer ordenados y respondidos a tu estilo."
             },
             "triageInbox": {
                 "label": "Ordenar tu bandeja",
-                "description": "Etiquetado, respuestas redactadas, dos para ti."
+                "description": "Etiquetado, respuestas listas, dos para ti."
             },
             "prepareMeetings": {
-                "label": "Preparar tus reuniones",
-                "description": "Un resumen breve de con quién hablas, antes de cada llamada."
+                "label": "Preparar reuniones",
+                "description": "Un resumen de con quién hablas, antes de cada llamada."
             },
             "trackOrders": {
-                "label": "Seguir tus pedidos",
-                "description": "Retrasos detectados, tus clientes avisados primero."
+                "label": "Seguir pedidos",
+                "description": "Retrasos detectados, tus clientes avisados antes."
             }
         },
         "community": {
@@ -139,7 +139,7 @@
             },
             "discord": {
                 "label": "Discord",
-                "description": "Únete a la comunidad y recibe ayuda en tiempo real."
+                "description": "Únete a la comunidad y recibe ayuda al instante."
             }
         },
         "resources": {
@@ -149,7 +149,7 @@
             },
             "blog": {
                 "label": "Blog",
-                "description": "Novedades del producto, guías y playbooks de coworkers."
+                "description": "Novedades, guías y playbooks de coworkers."
             }
         },
         "faq": "FAQ",
@@ -159,40 +159,40 @@
         "closeMenu": "Cerrar el menú",
         "menu": "Menú",
         "main": "Principal",
-        "starOnGithub": "Estrella en GitHub",
+        "starOnGithub": "Star en GitHub",
         "login": "Iniciar sesión",
         "download": "Descargar",
         "openWebApp": "Abrir la app web",
         "browseAll": {
             "label": "Ver todas las plantillas",
-            "description": "Toda la biblioteca, cada categoría en una sola página."
+            "description": "Toda la biblioteca, todas las categorías en una página."
         },
         "becomeExpert": "Hazte experto",
         "startFree": "Empieza gratis",
         "goToApp": "Ir a la app",
         "logo": {
             "brandKit": "Ver el kit de marca",
-            "copy": "Copiar el logo (SVG)",
-            "download": "Descargar el logo"
+            "copy": "Copiar logo (SVG)",
+            "download": "Descargar logo"
         },
         "featureGroups": {
-            "coworkers": "Tus Coworkers",
+            "coworkers": "Tus coworkers",
             "how": "Cómo trabajan",
             "everywhere": "En todas partes",
-            "control": "Tú tienes el control"
+            "control": "Tú mandas"
         },
         "featurePages": {
             "coworkers": {
                 "label": "Coworkers",
-                "description": "Encárgale un trabajo y te lo devuelve hecho."
+                "description": "Dale un trabajo y te lo devuelve hecho."
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "Dile lo que necesitas y briefea al Coworker adecuado."
+                "description": "Di qué necesitas y da el encargo al coworker indicado."
             },
             "coworkers-work-together": {
-                "label": "Los Coworkers trabajan juntos",
-                "description": "Uno encuentra los leads, el siguiente les escribe."
+                "label": "Coworkers en equipo",
+                "description": "Uno encuentra los leads, otro les escribe."
             },
             "second-brain": {
                 "label": "Segundo cerebro",
@@ -200,7 +200,7 @@
             },
             "computer-use": {
                 "label": "Uso del ordenador",
-                "description": "Trabaja en tus apps como lo haría una persona."
+                "description": "Trabaja en tus apps como una persona."
             },
             "your-computer": {
                 "label": "Tu propio ordenador",
@@ -212,31 +212,31 @@
             },
             "lead-data": {
                 "label": "Datos de leads y SEO",
-                "description": "Emails, teléfonos y posiciones bajo demanda."
+                "description": "Emails, teléfonos y rankings al instante."
             },
             "desktop-app": {
                 "label": "App de escritorio",
-                "description": "Pregunta rápida desde cualquier app, tus Coworkers en el dock."
+                "description": "Pregunta desde cualquier app, tus coworkers en el dock."
             },
             "mobile-app": {
                 "label": "App móvil",
                 "description": "iPhone, iPad y Android, con widgets."
             },
             "runs-24-7": {
-                "label": "Funciona 24/7, en la nube",
-                "description": "Rutinas y webhooks, aunque tu portátil esté cerrado."
+                "label": "24/7, en la nube",
+                "description": "Rutinas y webhooks, con tu portátil cerrado."
             },
             "human-in-the-loop": {
-                "label": "Humano en el circuito",
-                "description": "Preguntan antes de cualquier acción importante."
+                "label": "Humano al mando",
+                "description": "Preguntan antes de cualquier decisión importante."
             },
             "bring-your-own-ai": {
                 "label": "Trae tu propia IA",
-                "description": "Tu plan de Claude o ChatGPT, o tu propia clave de API."
+                "description": "Tu plan de Claude o ChatGPT, o tu clave de API."
             },
             "security": {
                 "label": "Seguridad",
-                "description": "Una máquina privada por workspace, copias de seguridad cifradas cada noche."
+                "description": "Máquina privada por workspace, copias cifradas cada noche."
             },
             "workspaces": {
                 "label": "Workspaces y equipo",
@@ -246,7 +246,7 @@
         "industryPages": {
             "agencies": {
                 "label": "Agencia",
-                "description": "Nuevos clientes, entrega e informes para clientes."
+                "description": "Captación, entregas e informes a clientes."
             },
             "freelancers": {
                 "label": "Freelance",
@@ -254,7 +254,7 @@
             },
             "ecommerce": {
                 "label": "E-commerce",
-                "description": "Pedidos, stock, reseñas y la competencia."
+                "description": "Pedidos, stock, reseñas y competencia."
             },
             "real-estate": {
                 "label": "Inmobiliaria",
@@ -262,27 +262,27 @@
             },
             "startups": {
                 "label": "Startup",
-                "description": "Ronda de inversión, pipeline y el lanzamiento."
+                "description": "Ronda, pipeline y lanzamiento."
             },
             "saas": {
                 "label": "SaaS",
-                "description": "Churn, soporte, onboarding y lanzamientos."
+                "description": "Churn, soporte, onboarding y releases."
             },
             "legal": {
                 "label": "Legal y cumplimiento",
                 "description": "Contratos, obligaciones, plazos y auditorías."
             },
             "recruiting": {
-                "label": "Reclutamiento y RR. HH.",
+                "label": "Selección y RR. HH.",
                 "description": "Cribado, entrevistas y seguimiento de candidatos."
             },
             "creators": {
                 "label": "Creadores y medios",
-                "description": "Guiones, ediciones, patrocinadores y la comunidad."
+                "description": "Guiones, edición, patrocinadores y comunidad."
             },
             "consulting": {
                 "label": "Consultoría y coaching",
-                "description": "Llamadas de descubrimiento, entregables y seguimientos."
+                "description": "Primeras llamadas, entregables y seguimientos."
             },
             "accounting": {
                 "label": "Contabilidad y finanzas",
@@ -290,7 +290,7 @@
             },
             "marketing": {
                 "label": "Equipo de marketing",
-                "description": "Campañas, contenido, SEO y los números."
+                "description": "Campañas, contenido, SEO y números."
             },
             "sales": {
                 "label": "Equipo comercial",
@@ -302,7 +302,7 @@
             },
             "local-business": {
                 "label": "Negocio local",
-                "description": "Consultas, reseñas, facturas y la contabilidad."
+                "description": "Consultas, reseñas, facturas y contabilidad."
             }
         },
         "useCasePages": {
@@ -311,12 +311,12 @@
                 "description": "Ofertas de empleo, plantilla y tu CRM, cruzados."
             },
             "track-sales": {
-                "label": "Controla las ventas",
-                "description": "Ingresos, pipeline y la hoja, cada mañana."
+                "label": "Sigue las ventas",
+                "description": "Ingresos, pipeline y hoja, cada mañana."
             },
             "run-ads": {
-                "label": "Gestiona tus anuncios",
-                "description": "Gasto revisado a diario, los que pierden dinero en pausa."
+                "label": "Lleva tus anuncios",
+                "description": "Gasto revisado a diario, pausa para los que pierden."
             },
             "watch-competitors": {
                 "label": "Vigila a la competencia",
@@ -324,59 +324,59 @@
             },
             "create-content": {
                 "label": "Crea contenido",
-                "description": "De la consulta que cae al post republicado."
+                "description": "De la búsqueda que cae al post republicado."
             },
             "post-on-social": {
-                "label": "Publica en redes sociales",
+                "label": "Publica en redes",
                 "description": "Un post cada mañana, comentarios respondidos."
             },
             "reply-to-customers": {
-                "label": "Responde a tus clientes",
-                "description": "Hilos sin leer clasificados y respondidos con tu tono."
+                "label": "Responde a clientes",
+                "description": "Hilos sin leer ordenados y respondidos a tu estilo."
             },
             "triage-inbox": {
-                "label": "Ordena tu bandeja de entrada",
-                "description": "Etiquetado, respuestas redactadas, dos para ti."
+                "label": "Ordena tu bandeja",
+                "description": "Etiquetado, respuestas listas, dos para ti."
             },
             "prepare-meetings": {
-                "label": "Prepara tus reuniones",
-                "description": "Un breve resumen de con quién hablas, antes de cada llamada."
+                "label": "Prepara reuniones",
+                "description": "Un resumen de con quién hablas, antes de cada llamada."
             },
             "track-orders": {
                 "label": "Sigue tus pedidos",
-                "description": "Retrasos detectados, tus clientes avisados primero."
+                "description": "Retrasos detectados, tus clientes avisados antes."
             },
             "chase-invoices": {
-                "label": "Criba de candidatos",
-                "description": "Solicitudes leídas, una preselección con el porqué."
+                "label": "Reclama facturas",
+                "description": "Impagos reclamados, cobros conciliados."
             },
             "screen-candidates": {
-                "label": "Ruta de navegación",
-                "description": "Candidaturas leídas, una lista corta con el porqué."
+                "label": "Filtra candidatos",
+                "description": "Candidaturas leídas, una preselección con el porqué."
             }
         },
         "breadcrumb": "Ruta de navegación"
     },
     "github": {
         "star": "Star",
-        "ariaStar": "Dale una estrella a Rerun en GitHub",
+        "ariaStar": "Da una star a Rerun en GitHub",
         "ariaCount": "Rerun en GitHub, {count} estrellas"
     },
-    "heroCta": "Empieza gratis",
+    "heroCta": "Empieza gratis ya",
     "finalCta": {
-        "proof": "{count}+ empresas funcionan con Rerun",
-        "titleLead": "Coworkers con tu plan de <switch></switch>",
+        "proof": "{count}+ negocios funcionan con Rerun",
+        "titleLead": "Coworkers con el plan de <switch></switch>",
         "titleTail": "<mark>que ya pagas.</mark>",
         "steps": {
             "plug": "Conecta tu suscripción",
-            "hire": "Configura tus Coworkers",
-            "run": "Haz funcionar tu negocio con Coworkers"
+            "hire": "Monta tus coworkers",
+            "run": "Lleva tu negocio con coworkers"
         },
         "step": "{rank}. {label}"
     },
     "openSource": {
         "announce": "Rerun ya es open source<wide> bajo AGPL-3.0</wide>",
-        "cta": "Danos una estrella en GitHub"
+        "cta": "Dale una star en GitHub"
     },
     "footer": {
         "ctaTitle": "Tu primer coworker está<br></br>a tres minutos",
@@ -393,7 +393,7 @@
             "legal": "Legal"
         },
         "resources": {
-            "about": "Sobre nosotros",
+            "about": "Quiénes somos",
             "docs": "Docs",
             "github": "GitHub",
             "pricing": "Precios",
@@ -402,7 +402,7 @@
             "compare": "Comparar",
             "blog": "Blog",
             "academy": "Academy",
-            "findExpert": "Encontrar un experto",
+            "findExpert": "Busca un experto",
             "becomeExpert": "Hazte experto",
             "whatsNew": "Novedades",
             "brandKit": "Kit de marca",
@@ -413,9 +413,9 @@
         "compareLink": "Rerun vs {name}",
         "guides": {
             "aiEmployees": "Empleados de IA",
-            "smallBusiness": "Agentes de IA para pequeñas empresas",
+            "smallBusiness": "Agentes de IA para pymes",
             "cost": "Coste de un empleado de IA",
-            "noCode": "Creadores de agentes de IA sin código",
+            "noCode": "Agentes de IA sin código",
             "n8n": "Alternativas a n8n",
             "personal": "Agentes de IA personales",
             "hermes": "Alternativas a Hermes"
@@ -447,10 +447,10 @@
     },
     "discord": "Únete a nuestro Discord",
     "tabNudge": {
-        "firstCoworker": "3 min para tu primer coworker",
-        "allDay": "Coworkers que trabajan 24/7 para ti",
-        "welcomeGuest": "Hola de nuevo. Tu primer coworker está a 3 minutos.",
-        "welcomeMember": "Hola de nuevo. Tus coworkers están trabajando en la app.",
+        "firstCoworker": "Tu primer coworker, en 3 min",
+        "allDay": "Coworkers que trabajan 24/7 por ti",
+        "welcomeGuest": "Bienvenido de nuevo. Tu primer coworker está a 3 minutos.",
+        "welcomeMember": "Bienvenido de nuevo. Tus coworkers siguen en marcha en la app.",
         "start": "Empieza gratis",
         "goToApp": "Ir a la app",
         "dismiss": "Cerrar"
@@ -458,12 +458,12 @@
     "notFound": {
         "homeAria": "Inicio de Rerun",
         "title": "Esta página se salió del guion.",
-        "body": "La página que buscas no existe o se ha movido. Te llevamos de vuelta.",
+        "body": "La página que buscas no existe o se ha movido. Te devolvemos al buen camino.",
         "back": "Volver al inicio"
     },
     "crash": {
-        "title": "Algo salió mal.",
-        "body": "Esta página ha tenido un error inesperado. Recárgala para seguir donde lo dejaste.",
+        "title": "Algo ha fallado.",
+        "body": "Esta página ha tenido un error inesperado. Recárgala y sigue donde lo dejaste.",
         "reload": "Recargar",
         "back": "Volver al inicio"
     },
@@ -489,14 +489,14 @@
             "cta": "Ver la comparación"
         }
     },
-    "composerPlaceholder": "Enviar un mensaje...",
+    "composerPlaceholder": "Escribe un mensaje...",
     "dialog": {
         "close": "Cerrar"
     },
     "app": {
-        "download": "Descargar la app",
+        "download": "Descargar app",
         "appStore": "Descárgalo en el App Store",
-        "testFlight": "Consíguelo en TestFlight",
+        "testFlight": "Pruébalo en TestFlight",
         "playStore": "Disponible en Google Play",
         "menu": "macOS, Windows y Linux",
         "desktop": "App de escritorio",

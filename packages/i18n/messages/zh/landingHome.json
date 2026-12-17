@@ -4,13 +4,13 @@
             "lead": "遇见 <keep>AI <chip>同事</chip></keep>",
             "tail": "比真人更出色。"
         },
-        "subtitle": "聊天机器人告诉您该做什么，AI 同事直接把事情做完。把您已付费的大模型接入 Rerun，然后给他们分配工作。",
-        "cta": "以 {price} 开始 5 天试用",
+        "subtitle": "聊天机器人只会告诉您怎么做，AI 同事直接把事做完。把您已付费的大模型接入 Rerun，然后派活。",
+        "cta": "{price} 开启 5 天试用",
         "productHuntAlt": "在 Product Hunt 上支持 Rerun",
-        "trust": "{count, number}+ 位用户信赖 Rerun 来经营业务",
+        "trust": "{count, number}+ 位用户信赖 Rerun 经营业务",
         "pillLeads": {
-            "jobs": "雇佣一位",
-            "tasks": "雇佣同事来",
+            "jobs": "聘一位",
+            "tasks": "聘同事来",
             "sectors": "Rerun 服务于"
         },
         "tiles": {
@@ -27,7 +27,7 @@
             "tour-docs": {
                 "job": "客户支持",
                 "pill": "客户支持",
-                "task": "回复您的邮件"
+                "task": "回复邮件"
             },
             "tour-invoices": {
                 "job": "行政助理",
@@ -52,180 +52,180 @@
             "tour-ops": "行政"
         },
         "handoffs": {
-            "handoff-marketing-sales": "昨天的帖子带来了 14 个咨询，其中四个留了工作邮箱。",
+            "handoff-marketing-sales": "昨天的帖子带来 14 个咨询，四个留了工作邮箱。",
             "handoff-marketing-ops": "Acme 的案例研究周四上线。他们的发票到了吗？"
         },
         "sources": {
-            "lead": "使用您已付费的订阅",
-            "router": "或通过<router></router>使用任何其他模型"
+            "lead": "沿用您已付费的订阅",
+            "router": "或经<router></router>使用任何其他模型"
         },
         "tools": {
-            "title": "<chip>同事</chip>使用您的工具工作。",
+            "title": "<chip>同事</chip>用您的工具干活。",
             "count": "{count, number}+ 项集成"
         },
         "screen": {
             "hint": {
-                "tap": "轻点一位同事，看它工作",
-                "click": "点击一位同事看它工作，或询问您的 Chief of Staff"
+                "tap": "轻点一位同事，看它干活",
+                "click": "点一位同事看它干活，或问问 Chief of Staff"
             },
             "inboxSettings": "偏好设置：在您自己的工作区中可用",
             "useCases": {
                 "find-leads": {
-                    "label": "寻找潜在客户",
-                    "ask": "找出法国刚开始招聘销售人员的 SaaS 公司。",
-                    "request": "去掉 HubSpot 里已有的公司后，还剩 26 家。我该如何排序？"
+                    "label": "找潜在客户",
+                    "ask": "找出法国刚开始招销售的 SaaS 公司。",
+                    "request": "去掉 HubSpot 里已有的，还剩 26 家。怎么排序？"
                 },
                 "post-on-social": {
-                    "label": "发布社交媒体",
-                    "ask": "把本周的博客文章改写成 X 和 Instagram 的帖子。",
-                    "request": "这个帖子串有两个开头。哪个更像您的风格？"
+                    "label": "发社交媒体",
+                    "ask": "把本周的博客文章改成 X 和 Instagram 的帖子。",
+                    "request": "帖子串有两个开头。哪个更像您？"
                 },
                 "reply-to-customers": {
                     "label": "回复客户",
-                    "ask": "每天早上查看客服收件箱，能起草的都起草好。",
+                    "ask": "每天早上过一遍客服收件箱，能起草的都起草。",
                     "request": "发送 31 条已起草的回复"
                 },
                 "handle-admin": {
                     "label": "处理行政事务",
-                    "ask": "每晚核对发票。只有卡住时才叫醒我。",
-                    "request": "昨晚有三张发票未能核对，共计 $4,210。Acme 和 Northwind 的卡都已过期，没有新的付款方式我无法重新扣款。"
+                    "ask": "每晚核对发票。卡住了才叫醒我。",
+                    "request": "昨晚有三张发票没核对上，共 $4,210。Acme 和 Northwind 的卡都过期了，没有新付款方式我没法重新扣款。"
                 },
                 "track-sales": {
                     "label": "跟踪销售",
-                    "ask": "盯着收入，真正有变化时告诉我。",
+                    "ask": "盯着收入，真有变化再告诉我。",
                     "request": "把两个下滑的客户发到 #sales"
                 },
                 "watch-competitors": {
                     "label": "监控竞争对手",
-                    "ask": "我们的三个竞争对手有任何重要变化时告诉我。",
-                    "request": "这类变化，您希望我一看到就通知，还是汇总后再发？"
+                    "ask": "三个竞争对手有重要变化时告诉我。",
+                    "request": "这类变化，您要我一看到就通知，还是汇总再发？"
                 },
                 "create-content": {
                     "label": "创作内容",
-                    "ask": "围绕我们最接近排上名的关键词，写本周的文章。",
-                    "request": "“Agent orchestration”排在第 11 位，每月搜索量 2,400。是重写现有文章，还是写一篇新的？"
+                    "ask": "围绕我们最接近上榜的关键词，写本周的文章。",
+                    "request": "“Agent orchestration”排第 11 位，月搜索量 2,400。重写现有文章，还是写篇新的？"
                 }
             },
             "scripts": {
                 "find-leads": {
                     "steps": {
-                        "1": "正在阅读 LinkedIn 招聘信息",
-                        "2": "与您的理想客户画像匹配",
-                        "3": "正在检查您的 CRM"
+                        "1": "阅读 LinkedIn 招聘信息",
+                        "2": "匹配您的理想客户画像",
+                        "3": "核对您的 CRM"
                     },
-                    "say": "去掉您已在联系的公司后，62 条招聘信息筛出了 26 家公司。",
+                    "say": "剔除您已在联系的公司后，62 条招聘信息筛出 26 家。",
                     "checks": {
-                        "linkedin": "已阅读 62 条招聘信息",
-                        "apollo": "已补全 38 家公司",
-                        "hubspot": "去掉 12 家 · 已是您的客户"
+                        "linkedin": "读了 62 条招聘信息",
+                        "apollo": "补全 38 家公司",
+                        "hubspot": "剔除 12 家 · 已是您的"
                     },
-                    "found": "26 家公司，按匹配度前 3 名",
+                    "found": "26 家公司，匹配度前 3",
                     "cards": {
                         "forma": {
                             "name": "Forma",
                             "meta": "销售负责人",
-                            "line": "正在招聘 2 名客户经理"
+                            "line": "在招 2 名客户经理"
                         },
                         "northstar": {
                             "name": "Northstar",
                             "meta": "销售总监",
-                            "line": "正在巴黎组建销售团队"
+                            "line": "在巴黎组建销售团队"
                         },
                         "arc-labs": {
                             "name": "Arc Labs",
                             "meta": "销售副总裁",
-                            "line": "正在招聘 3 名销售开发代表"
+                            "line": "在招 3 名销售开发代表"
                         }
                     },
-                    "relay": "Northstar 两小时前把入门套餐降到了 $59。可以以此作为开场。",
-                    "reply": "前 3 名看起来不错。把他们放进 HubSpot，每周一运行一次。",
+                    "relay": "Northstar 两小时前把入门套餐降到 $59。拿这个开场正好。",
+                    "reply": "前 3 个不错。放进 HubSpot，每周一跑一次。",
                     "routine": "每周一 9:00，只看新名单"
                 },
                 "post-on-social": {
                     "steps": {
-                        "1": "正在阅读本周文章",
-                        "2": "正在绘制 5 张轮播图",
-                        "3": "两篇帖子排队待发"
+                        "1": "阅读本周文章",
+                        "2": "绘制 5 张轮播图",
+                        "3": "两篇帖子排队"
                     },
-                    "say": "一篇文章，两篇帖子：今天发 X 帖子串，明天 9:00 发五张图的轮播。",
+                    "say": "一篇文章，两篇帖子：今天发 X 帖子串，明天 9:00 发五张图轮播。",
                     "checks": {
-                        "canva": "已设计 5 张幻灯片",
-                        "buffer": "已排期 2 篇帖子"
+                        "canva": "设计了 5 张图",
+                        "buffer": "排期 2 篇帖子"
                     },
-                    "found": "2 篇帖子，等您确认",
+                    "found": "2 篇帖子，等您点头",
                     "cards": {
                         "x": {
                             "name": "X 帖子串",
                             "meta": "今天",
-                            "line": "以大家都在重复提的 20 个工单开头"
+                            "line": "开头就是大家都在重复的 20 个工单"
                         },
                         "instagram": {
                             "name": "Instagram",
                             "meta": "明天 9:00",
-                            "line": "5 张图，每张一个观点"
+                            "line": "5 张图，一图一个观点"
                         }
                     },
-                    "relay": "文章一小时前上线了。我直接从中提取了轮播内容。",
-                    "reply": "两篇都不错。以后每篇文章都这样做。",
-                    "routine": "您每发布一篇文章后"
+                    "relay": "文章一小时前上线，轮播我直接从中提炼。",
+                    "reply": "都不错。每篇文章都这样做。",
+                    "routine": "您每发一篇文章后"
                 },
                 "reply-to-customers": {
                     "steps": {
-                        "1": "正在阅读 34 个未读对话",
-                        "2": "正在查找帮助文档",
-                        "3": "正在查看我们以前的回复"
+                        "1": "阅读 34 个未读对话",
+                        "2": "查找帮助文档",
+                        "3": "查看以往的回复"
                     },
-                    "say": "34 个对话中有 31 个已根据以前的回复起草好，这三个需要您处理。",
+                    "say": "34 个里 31 个已按以往的回复起草好，这三个要您来。",
                     "checks": {
-                        "gmail": "已阅读 34 个对话 · 起草 31 个",
-                        "notion": "匹配到 19 篇帮助文档",
-                        "intercom": "复用了 7 次过往对话"
+                        "gmail": "读了 34 个对话 · 起草 31 个",
+                        "notion": "匹配 19 篇帮助文档",
+                        "intercom": "复用 7 次过往对话"
                     },
-                    "found": "3 个需要您处理的对话",
+                    "found": "3 个对话要您处理",
                     "cards": {
                         "refund": {
                             "name": "退款 #1042",
-                            "meta": "已等待 2 天",
-                            "line": "有争议的扣款，超出政策范围"
+                            "meta": "已等 2 天",
+                            "line": "有争议的扣款，超出政策"
                         },
                         "renewal": {
                             "name": "合同续约",
-                            "meta": "已等待 1 天",
+                            "meta": "已等 1 天",
                             "line": "要求定制 SLA"
                         },
                         "export": {
                             "name": "数据导出",
-                            "meta": "已等待 4 小时",
-                            "line": "涉及法律措辞，我不会瞎猜"
+                            "meta": "已等 4 小时",
+                            "line": "涉及法律措辞，我不乱猜"
                         }
                     },
-                    "relay": "#1042 的退款一直没到银行，这个先别动，等我处理完。",
-                    "reply": "发送那 31 条。这三个我自己来。",
+                    "relay": "#1042 的退款没到银行，这条先压着，等我处理完。",
+                    "reply": "发那 31 条。这三个我自己来。",
                     "routine": "每天早上 7:30，只处理难的"
                 },
                 "handle-admin": {
                     "steps": {
-                        "1": "正在检查 148 张已付发票",
-                        "2": "与银行流水核对",
+                        "1": "检查 148 张已付发票",
+                        "2": "与银行流水对账",
                         "3": "归档每张收据"
                     },
-                    "say": "148 张收据全部归档，只有三张发票未能核对，共计 $4,210。",
+                    "say": "148 张收据全部归档，只有三张发票没对上，共 $4,210。",
                     "checks": {
-                        "stripe": "已核对 148 张发票",
-                        "mercury": "已匹配 141 笔银行转账",
-                        "gmail": "已归档 148 张收据"
+                        "stripe": "核对 148 张发票",
+                        "mercury": "匹配 141 笔银行转账",
+                        "gmail": "归档 148 张收据"
                     },
-                    "found": "3 张发票，$4,210 卡住了",
+                    "found": "3 张发票，$4,210 卡住",
                     "cards": {
                         "acme": {
                             "name": "Acme",
                             "meta": "#1042",
-                            "line": "卡已过期，我无法重新扣款"
+                            "line": "卡已过期，没法重新扣款"
                         },
                         "northwind": {
                             "name": "Northwind",
                             "meta": "#1057",
-                            "line": "卡已过期，需要绑定新卡"
+                            "line": "卡已过期，需绑定新卡"
                         },
                         "halden": {
                             "name": "Halden Group",
@@ -233,51 +233,51 @@
                             "line": "转账少了 $120"
                         }
                     },
-                    "relay": "Halden 少的 $120 是对方的银行手续费，不是少付。可以放心结案。",
-                    "reply": "那就结掉 Halden。另外两个每晚跟进。",
-                    "routine": "每晚 2:00，只在卡住时叫醒您"
+                    "relay": "Halden 少的 $120 是对方银行手续费，不是少付。可放心结案。",
+                    "reply": "那就结掉 Halden。另外两个每晚追。",
+                    "routine": "每晚 2:00，卡住才叫醒您"
                 },
                 "track-sales": {
                     "steps": {
-                        "1": "正在汇总最近 30 天",
-                        "2": "正在阅读 54 笔进行中的交易",
-                        "3": "正在更新收入表"
+                        "1": "汇总最近 30 天",
+                        "2": "阅读 54 笔进行中的交易",
+                        "3": "更新收入表"
                     },
-                    "say": "本月收入增长 11%，达到 $482k，但您五笔最大的交易中有两笔倒退了。",
+                    "say": "本月收入涨 11%，达 $482k，但最大的五笔交易里有两笔倒退了。",
                     "checks": {
-                        "stripe": "30 天内 $482k",
-                        "hubspot": "已阅读 54 笔进行中的交易",
-                        "sheets": "已更新 3 个工作表"
+                        "stripe": "30 天 $482k",
+                        "hubspot": "读了 54 笔交易",
+                        "sheets": "更新 3 个工作表"
                     },
                     "found": "3 处变动，2 处是坏消息",
                     "cards": {
                         "halden": {
                             "name": "Halden Group",
                             "meta": "$84,000",
-                            "line": "退回提案阶段，已过成交日期"
+                            "line": "退回提案阶段，已过成交日"
                         },
                         "vessel": {
                             "name": "Vessel",
                             "meta": "$61,500",
-                            "line": "从成交阶段退回谈判阶段"
+                            "line": "从成交退回谈判阶段"
                         },
                         "petra": {
                             "name": "Petra",
                             "meta": "$38,000",
-                            "line": "推进了，从提案到成交阶段"
+                            "line": "往前推进，从提案到成交"
                         }
                     },
-                    "relay": "Petra 推进是因为对方的销售副总裁昨天回复了。我已约好通话。",
-                    "reply": "很好。工作日有变动时提醒我。",
-                    "routine": "每个工作日 8:00，只在有变动时"
+                    "relay": "Petra 往前走，是因为对方销售副总裁昨天回复了。通话我已约好。",
+                    "reply": "好。工作日有变动就提醒我。",
+                    "routine": "每个工作日 8:00，有变动才报"
                 },
                 "watch-competitors": {
                     "steps": {
-                        "1": "重新检查 3 个价格页面",
-                        "2": "寻找新发布",
-                        "3": "比较 212 个关键词差距"
+                        "1": "复查 3 个价格页",
+                        "2": "查找新发布",
+                        "3": "比对 212 个关键词差距"
                     },
-                    "say": "三家中只有一家有变动，而且正是对您不利的那个：Northstar 的价格。",
+                    "say": "三家里只有一家变了，偏偏是对您最不利的：Northstar 的定价。",
                     "checks": {
                         "firecrawl": "已抓取 3 个价格页面",
                         "producthunt": "发现 1 次发布",
@@ -301,8 +301,8 @@
                             "line": "没有变化，价格未动"
                         }
                     },
-                    "relay": "我已经在针对他们的 $59 重写我们的价格页面。今晚出草稿。",
-                    "reply": "价格有变动时一小时内告诉我。",
+                    "relay": "我已在对着他们的 $59 重写我们的定价页，今晚出稿。",
+                    "reply": "定价一有变动，一小时内告诉我。",
                     "routine": "价格一小时内通知，其余周五汇总"
                 },
                 "create-content": {
@@ -311,7 +311,7 @@
                         "2": "正在打开前 3 个结果",
                         "3": "正在重写文章"
                     },
-                    "say": "我重写了现有文章，而不是另写一篇排在它后面的新文章。",
+                    "say": "我重写了已有的文章，而不是另起一篇排在它后面。",
                     "checks": {
                         "searchConsole": "已阅读 1,204 条搜索词",
                         "firecrawl": "已打开前 3 个结果",
@@ -330,8 +330,8 @@
                             "line": "围绕首页结果回答的 3 个问题展开"
                         }
                     },
-                    "relay": "Northstar 两天前开始在这个关键词上有排名。值得重写。",
-                    "reply": "发布吧。每周二都这样做。",
+                    "relay": "Northstar 两天前开始争这个关键词。值得重写。",
+                    "reply": "发布吧。每周二照此办理。",
                     "routine": "每周二 10:00，最接近的关键词"
                 }
             },
@@ -339,8 +339,8 @@
                 "customer": "客户",
                 "routineCreated": "已创建例行任务 · {routine}",
                 "relayFrom": "来自 {agent} 的消息",
-                "wantTitle": "想要一位像 {name} 这样的同事吗？",
-                "wantBody": "在您自己的应用上为您工作，5 天试用仅需 {price}。",
+                "wantTitle": "想要像 {name} 这样的同事？",
+                "wantBody": "在您自己的应用里干活，5 天试用仅 {price}。",
                 "start": "从这位同事开始"
             },
             "panel": {
@@ -363,15 +363,15 @@
                     "tool": "查看收件箱",
                     "toolResult": "{count} 项待处理",
                     "answer": "**{count, plural, other {# 位同事}}**正在等您。等得最久的是{name}：{message}",
-                    "empty": "目前没有。收件箱是空的，每位同事要么在工作，要么已完成。"
+                    "empty": "暂时没有。收件箱已清空，每位同事不是在忙就是已完成。"
                 },
                 "handoff": {
                     "prompt": "让{writer}给{social}做简报",
                     "ask": "让{writer}就本周的文章给{social}做简报。",
-                    "plan": "文章是{writer}的工作，发布是{social}的工作。我把它转交过去，而不是自己重写。",
+                    "plan": "文章归{writer}，发布归{social}。我转交，不自己重写。",
                     "tool": "给{writer}发消息",
                     "toolResult": "已发送",
-                    "answer": "完成。{writer}正在把草稿交给{social}，由其改写成一篇 LinkedIn 帖子和一个 X 帖子串。"
+                    "answer": "好了。{writer}正把草稿交给{social}，改写成一篇 LinkedIn 帖子和一组 X 帖子串。"
                 },
                 "routines": {
                     "chase-overdue": {
@@ -420,12 +420,12 @@
             }
         },
         "lines": {
-            "plans": "连接 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode>，让同事完成每一项任务。",
-            "team": "免费邀请您的团队，马上开始协作。"
+            "plans": "连接 <chatgpt>ChatGPT</chatgpt>、<claude>Claude</claude> 或 <opencode>OpenCode</opencode>，让同事搞定任务。",
+            "team": "免费邀请团队，一起开干。"
         }
     },
     "cases": {
-        "title": "雇佣 <keep>AI <chip>同事</chip></keep>",
+        "title": "聘用 <keep>AI <chip>同事</chip></keep>",
         "industriesLead": "适用于",
         "industries": {
             "agency": "代理机构",
@@ -447,27 +447,27 @@
     },
     "coworker": {
         "label": "他们为何强大",
-        "title": "<keep><chip>同事</chip></keep>是能力更强的队友。",
+        "title": "<keep><chip>同事</chip></keep>是增强版队友。",
         "traits": {
             "delivers": {
-                "title": "他们真正把工作做完。",
-                "body": "接入 {count, number}+ 种工具，以及 ChatGPT 或 Claude 开箱无法触及的数据。"
+                "title": "它们真把活干完。",
+                "body": "接入 {count, number}+ 种工具，还有 ChatGPT 或 Claude 开箱即用碰不到的数据。"
             },
             "tools": {
-                "title": "它像人一样在电脑上工作",
-                "body": "它在自己的屏幕上打开您的应用并逐步点击操作，连无法接入的应用也不例外。"
+                "title": "像人一样用电脑干活",
+                "body": "在自己的屏幕上打开您的应用，一步步点击，连没有接口的应用也行。"
             },
             "always": {
-                "title": "它在自己的机器上全天候运行",
-                "body": "夜晚、周末、合上电脑：它照样运行。您的电脑关了，它的机器从不关机。"
+                "title": "在自己的机器上 24/7 运行",
+                "body": "夜晚、周末、合上电脑，它照常运行。您的电脑会关机，它的机器不会。"
             },
             "asks": {
-                "title": "自主工作，直到需要您点头",
-                "body": "它独立运行，在做任何重要的事之前会停下来。团队中任何人都可以批准。"
+                "title": "自主运行，需要点头时才停",
+                "body": "它独自运行，重要操作前会先停下。团队里任何人都能点头批准。"
             },
             "together": {
                 "title": "同事协同工作",
-                "body": "一个寻找潜在客户，下一个给他们写信，第三个把他们录入您的 CRM。"
+                "body": "一个找潜在客户，一个写邮件，一个录入您的 CRM。"
             }
         },
         "subjectJob": "簿记员",
@@ -487,7 +487,7 @@
                     "elapsed": "48 秒"
                 },
                 "create": {
-                    "label": "已创建 50 个潜在客户，负责人：您",
+                    "label": "已建 50 个潜在客户，负责人：您",
                     "elapsed": "19 秒"
                 }
             },
@@ -500,8 +500,8 @@
                 "rows": {
                     "alvera": {
                         "company": "Alvera Logistics",
-                        "contact": "Camille Perrin · 首席运营官",
-                        "fit": "规模和技术栈与您相同"
+                        "contact": "Camille Perrin · COO",
+                        "fit": "规模、技术栈都对得上"
                     },
                     "northbay": {
                         "company": "Northbay Freight",
@@ -515,17 +515,17 @@
                     },
                     "portside": {
                         "company": "Portside Group",
-                        "contact": "Marc Dubreuil · 首席财务官",
+                        "contact": "Marc Dubreuil · CFO",
                         "fit": "刚离开一家竞争对手"
                     },
                     "mairon": {
                         "company": "Mairon & Co.",
-                        "contact": "Sofia Lindqvist · 首席执行官",
+                        "contact": "Sofia Lindqvist · CEO",
                         "fit": "匹配，但未找到邮箱"
                     }
                 }
             },
-            "reply": "HubSpot 中已有 50 个潜在客户，均参照您 42 笔赢单交易挑选。其中 47 个有我核实过的工作邮箱。另外三个我无法核实，宁可留空也不瞎猜。"
+            "reply": "50 个潜在客户已进 HubSpot，均对照您 42 笔赢单交易挑选。47 个邮箱经我核实，另外三个核实不了，宁可留空也不瞎猜。"
         },
         "tools": {
             "windowTitle": "收件箱 - Gmail - Chromium",
@@ -641,13 +641,13 @@
                 "ledger": "CRM 管理员"
             },
             "says": {
-                "scout": "50 个新潜在客户，全都交给你。",
+                "scout": "50 个新潜在客户，交给你了。",
                 "quill": "50 封邮件已起草，交给你了。",
-                "ledger": "完成。50 个全部录入 HubSpot。"
+                "ledger": "搞定。50 个都进 HubSpot 了。"
             }
         },
         "apps": {
-            "caption": "{count, number}+ 款应用，以及任何 MCP 服务器",
+            "caption": "{count, number}+ 款应用，及任何 MCP",
             "beyond": "+{count, number}"
         }
     },
@@ -667,26 +667,26 @@
     },
     "jobs": {
         "title": "给每位<chip>同事</chip><end>一份工作。</end>",
-        "lead": "同事是适合任何业务的 AI 智能体。先交给它一份您会交给新员工的工作。"
+        "lead": "同事是适用于任何业务的 AI 智能体。从您会交给新员工的那份工作开始。"
     },
     "abilities": {
         "title": "每位<chip>同事</chip>都独立工作。",
         "items": {
             "memory": {
                 "title": "自己的记忆",
-                "line": "您说过一次，它就记住：您的客户、您的语气、哪些事不能再做。"
+                "line": "您说过一次它就记住：客户、语气、哪些错不能再犯。"
             },
             "skills": {
                 "title": "自己的技能",
-                "line": "工作的每个步骤都写下来。教它一项新技能，它每次都照样做好。"
+                "line": "工作步骤都写成文档。教它一项新技能，次次照做。"
             },
             "apps": {
                 "title": "自己的应用",
-                "line": "您的工具只需连接一次：它自己登录，自己在里面干活。"
+                "line": "工具只需连接一次，它自己登录，自己干活。"
             },
             "computer": {
                 "title": "自己的电脑",
-                "line": "云端有它专属的屏幕，像真人一样打开您的应用，点击操作。"
+                "line": "云端有块专属屏幕，像真人一样打开您的应用、点击操作。"
             }
         },
         "card": {
@@ -714,8 +714,8 @@
         }
     },
     "everywhere": {
-        "title": "您的工作区，在云端，也在您身边。",
-        "lead": "您的同事在自己的机器上 24/7 工作，合上电脑也不停。在任何屏幕上都能跟进。",
+        "title": "您的工作区，在云端，也无处不在。",
+        "lead": "同事在自己的机器上 24/7 工作，合上电脑也不停。任何屏幕都能跟进。",
         "local": "想自己运行？Rerun 是开源的。<link>自行托管</link>",
         "web": "网页版",
         "scene": {
@@ -728,6 +728,6 @@
     },
     "tools": {
         "title": "<chip>同事</chip>使用您的工具工作，<even>内部工具也不例外。</even>",
-        "count": "{count, number}+ 项集成，<own>还可通过 MCP 或 API 接入您自己的工具。</own>"
+        "count": "{count, number}+ 项集成，<own>也可用 MCP 或 API 接入自有工具。</own>"
     }
 }

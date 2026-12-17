@@ -52,7 +52,7 @@
             },
             "skill": {
                 "label": "Skill",
-                "search": "Cerca competenze"
+                "search": "Cerca skill"
             },
             "language": {
                 "label": "Lingua",
@@ -97,7 +97,7 @@
     },
     "hire": {
         "title": "Lavora con {name}",
-        "description": "Raccontagli il tuo progetto. Ti risponde direttamente via email.",
+        "description": "Raccontagli il tuo progetto. Risponde direttamente via email.",
         "fields": {
             "name": "Il tuo nome",
             "namePlaceholder": "Ada Lovelace",
@@ -133,62 +133,62 @@
             "eyebrow": "Programma esperti",
             "title": "Entra nel programma esperti di <mark></mark>Rerun",
             "promises": {
-                "listed": "Comparirai nella directory degli esperti e riceverai clienti",
+                "listed": "Entra nella directory degli esperti e ricevi clienti",
                 "revenue": "Guadagna il 20% ricorrente su ogni piano cliente che porti"
             },
             "findExpert": "Trova un esperto",
-            "joined": "Unisciti agli esperti già presenti su Rerun"
+            "joined": "Unisciti agli esperti già su Rerun"
         },
         "showcase": {
             "label": "La directory",
             "title": "Fai parte dei migliori.",
-            "lede": "Le persone già presenti su Rerun e il profilo che i clienti vedono prima di contattarti.",
-            "carousel": "esperti Rerun",
+            "lede": "Chi c'è già su Rerun e il profilo che i clienti vedono prima di scriverti.",
+            "carousel": "Esperti Rerun",
             "browseAll": "Sfoglia tutti gli esperti"
         },
         "cta": {
             "label": "Programma esperti",
             "title": "Diventa un esperto Rerun",
-            "subtitle": "Candidati una volta sola. Valutiamo ogni candidatura a mano e un profilo adatto va online nella directory degli esperti."
+            "subtitle": "Candidati una volta. Leggiamo ogni candidatura a mano e un profilo adatto va online nella directory."
         },
         "valueProps": {
             "badge": "Perché Rerun",
             "title": "Perché freelance e studi costruiscono su Rerun.",
-            "subtitle": "Tu consegni il coworker, il cliente lo fa girare. Nessuna infrastruttura da noleggiare, nessun documento di passaggio che nessuno legge.",
+            "subtitle": "Tu consegni il coworker, il cliente lo fa girare. Niente infrastruttura da noleggiare, niente documento di passaggio che nessuno legge.",
             "cells": {
                 "ship": {
                     "title": "Online in giorni, non in mesi",
-                    "desc": "Parti da coworker pronti all'uso e da oltre {connectorCount} app, un clic ciascuna. Niente da configurare prima della tua prima demo."
+                    "desc": "Parti da coworker pronti e da {connectorCount}+ app, un clic ciascuna. Niente da configurare prima della prima demo."
                 },
                 "harness": {
                     "title": "Costruisci l'harness, non solo il prompt",
-                    "desc": "Scegli esattamente cosa può fare il coworker: file, shell, web, memoria, un database proprio, skill. Ogni capacità è un interruttore."
+                    "desc": "Scegli cosa può fare il coworker: file, shell, web, memoria, un database suo, skill. Ogni capacità è un interruttore."
                 },
                 "board": {
                     "title": "Consegna una board dal vivo, non un log di chat",
-                    "desc": "Esecuzioni, costi, tasso di successo e ciò che richiede una persona, in tempo reale sulla board. Il tuo cliente vede il lavoro in corso senza chiederti aggiornamenti."
+                    "desc": "Esecuzioni, costi, tasso di successo e cosa richiede una persona, live sulla board. Il cliente vede il lavoro in corso senza chiederti aggiornamenti."
                 },
                 "handoff": {
-                    "title": "Passa la mano senza accompagnare per mano",
-                    "desc": "Prima di qualsiasi azione sensibile, il coworker si ferma e chiede al tuo cliente. Approva dall'app o da Slack, così non sei tu a restare sempre nel giro."
+                    "title": "Consegna senza fare da balia",
+                    "desc": "Prima di ogni azione sensibile il coworker si ferma e chiede al cliente. Approva dall'app o da Slack, così non resti tu nel mezzo per sempre."
                 },
                 "running": {
-                    "title": "Continua a funzionare anche dopo di te",
-                    "desc": "I coworker lavorano 24/7 sulla macchina del cliente, a orari prefissati o su un trigger. Niente sorveglianza, niente chiamate d'emergenza alle 2 di notte."
+                    "title": "Lavora anche quando te ne vai",
+                    "desc": "I coworker lavorano 24/7 sulla macchina del cliente, a orari fissi o su un trigger. Niente sorveglianza, niente chiamate alle 2 di notte."
                 },
                 "improving": {
                     "title": "Il coworker che hai consegnato continua a migliorare",
-                    "desc": "Annota ciò che impara sul cliente, così il lavoro che hai consegnato diventa più preciso da solo invece di invecchiare male."
+                    "desc": "Annota ciò che impara sul cliente, così il tuo lavoro si affina da solo invece di invecchiare."
                 }
             }
         },
         "benefits": {
             "badge": "Cosa ottieni",
-            "title": "Cresci più in fretta come esperto Rerun.",
-            "subtitle": "Una candidatura, due modi di essere pagato per il lavoro che già fai.",
+            "title": "Cresci più in fretta da esperto Rerun.",
+            "subtitle": "Una candidatura, due modi per essere pagato per il lavoro che già fai.",
             "items": {
                 "listed": {
-                    "title": "Comparirai nella directory degli esperti",
+                    "title": "Entra nella directory degli esperti",
                     "desc": "Un profilo pubblico che i clienti sfogliano, filtrano per competenza e budget e contattano con un clic. Ogni richiesta arriva dritta nella tua casella."
                 },
                 "revenue": {
@@ -200,7 +200,7 @@
         "perks": {
             "badge": "Vantaggi per gli esperti",
             "title": "Cosa ottiene ogni esperto Rerun.",
-            "subtitle": "Un solo livello, nessun punto da accumulare. Ecco cosa cambia il giorno in cui la tua candidatura viene accettata.",
+            "subtitle": "Un solo livello, nessun punto da accumulare. Ecco cosa cambia il giorno in cui entri.",
             "regular": {
                 "title": "Account standard",
                 "subtitle": "Qualsiasi utente Rerun"
@@ -213,12 +213,12 @@
                 "directory": {
                     "label": "Presenza nella directory",
                     "regular": "Non sei in elenco, i clienti non ti trovano",
-                    "expert": "Un profilo pubblico, indicizzato e filtrabile dai clienti"
+                    "expert": "Un profilo pubblico, indicizzato e filtrabile"
                 },
                 "matching": {
                     "label": "Abbinamento clienti",
-                    "regular": "Cerchi i tuoi contatti da solo",
-                    "expert": "Richieste in arrivo indirizzate a te per competenza e budget"
+                    "regular": "Ti cerchi i clienti da solo",
+                    "expert": "Richieste smistate per competenza e budget"
                 },
                 "revenue": {
                     "label": "Quota sui ricavi",
@@ -228,12 +228,12 @@
                 "community": {
                     "label": "Community",
                     "regular": "Documentazione e assistenza condivisa",
-                    "expert": "Un canale privato e una linea diretta con il team"
+                    "expert": "Canale privato e linea diretta con il team"
                 },
                 "earlyAccess": {
                     "label": "Accesso anticipato",
-                    "regular": "Le novità quando escono per tutti",
-                    "expert": "Nuove funzioni e modelli prima del rilascio pubblico"
+                    "regular": "Le novità al rilascio pubblico",
+                    "expert": "Funzioni e modelli nuovi prima di tutti"
                 },
                 "coMarketing": {
                     "label": "Co-marketing",
@@ -288,18 +288,18 @@
             "capabilities": {
                 "filesystem": {
                     "label": "Leggere e scrivere file",
-                    "blurb": "Lavora con i file del suo workspace"
+                    "blurb": "Lavora con i file nel suo workspace"
                 },
                 "shell": {
                     "label": "Eseguire comandi",
-                    "blurb": "Esegue comandi nella suo Box"
+                    "blurb": "Esegue comandi nel suo Box"
                 },
                 "web": {
                     "label": "Navigare sul web",
                     "blurb": "Cerca e legge pagine web"
                 },
                 "memory": {
-                    "label": "Ricordare le cose",
+                    "label": "Ricordare",
                     "blurb": "Salva e richiama informazioni"
                 },
                 "db": {
@@ -312,11 +312,11 @@
                 },
                 "self": {
                     "label": "Migliorarsi",
-                    "blurb": "Modifica la sua configurazione"
+                    "blurb": "Cambia la sua config"
                 },
                 "schedule": {
                     "label": "Pianificare attività",
-                    "blurb": "Programma il lavoro per dopo"
+                    "blurb": "Pianifica il lavoro futuro"
                 },
                 "callAgent": {
                     "label": "Lavorare con altri coworker",
@@ -324,7 +324,7 @@
                 },
                 "askUser": {
                     "label": "Farti domande",
-                    "blurb": "Si ferma a chiedere con opzioni di risposta"
+                    "blurb": "Si ferma a chiedere, con opzioni"
                 },
                 "requestApproval": {
                     "label": "Chiedere approvazione",
@@ -341,13 +341,13 @@
                 "escalate": "Passa al responsabile account"
             },
             "approval": {
-                "action": "Margo vuole inviare un rimborso di 230 $ ad acme.com",
+                "action": "Margo vuole rimborsare 230 $ ad acme.com",
                 "detail": "Fattura #1042 · addebito contestato"
             },
             "permission": {
                 "label": "Invia email",
                 "message": "Invia il sollecito di pagamento a billing@acme.com",
-                "preview": "Oggetto: Fattura #1042: pagamento scaduto\n\nBuongiorno, la fattura #1042 (230 $) era in scadenza il 20 agosto."
+                "preview": "Oggetto: Fattura #1042: pagamento scaduto\n\nBuongiorno, la fattura #1042 (230 $) scadeva il 20 agosto."
             },
             "resume": {
                 "question": "Chiamo il loro contatto · sollecito in coda",
@@ -434,7 +434,7 @@
                         "1": "## Procedura",
                         "2": "1. Estrai ogni giorno le fatture non pagate da Stripe",
                         "3": "2. Invia un primo sollecito al 7° giorno di ritardo",
-                        "4": "3. Passa la pratica al responsabile dell'account dopo 2 tentativi",
+                        "4": "3. Dopo 2 tentativi, passa al responsabile dell'account",
                         "5": "4. Registra ogni contatto nel CRM",
                         "6": "## Eccezioni",
                         "7": "- Non sollecitare mai una fattura sotto i 50 $",
@@ -450,7 +450,7 @@
                         "3": "- Serve un numero d'ordine su ogni fattura",
                         "4": "- Le fatture vanno a ap@acme.co, non a Dana",
                         "5": "## Persone",
-                        "6": "- Dana Reyes gestisce le operation, risponde entro un giorno",
+                        "6": "- Dana Reyes gestisce le operation, risponde in giornata",
                         "7": "- Le escalation passano dal loro COO"
                     }
                 },

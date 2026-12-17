@@ -1,12 +1,12 @@
 {
     "metadata": {
         "title": "Texturas de banner",
-        "description": "Texturas de banner gratis para tu perfil de experto en Rerun: descarga un fondo listo para usar y añádelo a tu página pública en un minuto."
+        "description": "Texturas de banner gratis para tu perfil de experto en Rerun: descarga un fondo listo y ponlo en tu página pública en un minuto."
     },
     "banners": {
         "eyebrow": "Para expertos",
         "title": "Texturas de banner",
-        "description": "Una colección de texturas de vidrio fluido que usamos en los perfiles de expertos de Rerun. Descárgalas gratis y úsalas como quieras.",
+        "description": "Una colección de texturas de vidrio fluido de los perfiles de expertos de Rerun. Descárgalas gratis y úsalas como quieras.",
         "download": "Descargar",
         "downloadFile": "Descargar {file}",
         "alts": {
@@ -18,7 +18,7 @@
             "amber-droplet-blob": "Gotas de vidrio naranja ámbar, relieves brillantes",
             "amber-chrome-swirl": "Espirales de cromo naranja y negro",
             "dark-lime-crumple": "Vidrio negro arrugado con vetas verde ácido",
-            "pastel-iridescent-bloom": "Flor de vidrio iridiscente en tonos pastel holográficos",
+            "pastel-iridescent-bloom": "Flor de vidrio iridiscente pastel holográfico",
             "violet-lime-vortex": "Túneles de vidrio en vórtice morado y verde lima",
             "lavender-glass-vortex": "Vórtice de vidrio lavanda en espiral",
             "violet-lime-crystal": "Bloques de vidrio cristalino morado y verde",

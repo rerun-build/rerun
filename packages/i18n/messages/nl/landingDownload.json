@@ -3,20 +3,20 @@
     "eyebrow": "Desktopapp",
     "headline": "Rerun op je computer",
     "description": "Je coworkers in een eigen venster, met meldingen, een icoon in de menubalk of het systeemvak, en Quick ask.",
-    "mac": "Downloaden voor macOS",
-    "windows": "Downloaden voor Windows",
-    "linux": "Downloaden voor Linux",
+    "mac": "Download voor macOS",
+    "windows": "Download voor Windows",
+    "linux": "Download voor Linux",
     "allPlatforms": "Alle platforms",
     "alternatives": {
-        "macIntel": "Downloaden voor een Mac met Intel",
-        "macAppleSilicon": "Downloaden voor een Mac met Apple Silicon",
-        "windowsArm64": "Downloaden voor Windows on Arm",
-        "windowsX64": "Downloaden voor Windows x64"
+        "macIntel": "Download voor een Mac met Intel",
+        "macAppleSilicon": "Download voor een Mac met Apple Silicon",
+        "windowsArm64": "Download voor Windows on Arm",
+        "windowsX64": "Download voor Windows x64"
     },
     "beta": "Bèta",
     "webApp": "Rerun werkt ook in je browser: <link>open de webapp</link>.",
     "platforms": {
-        "label": "Downloaden",
+        "label": "Download",
         "title": "macOS, Windows en Linux",
         "mac": {
             "name": "macOS",
@@ -27,13 +27,13 @@
         "windows": {
             "name": "Windows",
             "requirements": "Windows 10 of nieuwer, x64 en Arm.",
-            "warning": "De Windows-app is nog niet ondertekend. Toont Windows \"Windows heeft de computer beveiligd\", klik dan op Meer informatie en daarna op Toch uitvoeren.",
+            "warning": "De Windows-app is nog niet ondertekend. Zie je \"Windows heeft de computer beveiligd\", klik dan op Meer informatie en daarna op Toch uitvoeren.",
             "x64": "x64",
             "arm64": "Arm"
         },
         "linux": {
             "name": "Linux",
-            "requirements": "x64. De AppImage werkt op de meeste distributies en werkt zichzelf bij.",
+            "requirements": "x64. De AppImage werkt op de meeste distributies en updatet zichzelf.",
             "appImage": "AppImage",
             "deb": ".deb (Debian, Ubuntu)",
             "rpm": ".rpm (Fedora, openSUSE)"
@@ -41,14 +41,14 @@
     },
     "features": {
         "label": "Wat de app toevoegt",
-        "title": "Alles van Rerun, één sneltoets verderop",
+        "title": "Heel Rerun, één sneltoets weg",
         "notifications": {
             "title": "Meldingen die je terughalen",
-            "body": "Je coworkers bereiken je zodra je in een andere app zit, en met één klik open je het gesprek."
+            "body": "Je coworkers bereiken je ook als je in een andere app zit, en met één klik open je het gesprek."
         },
         "quickAsk": {
             "title": "Quick ask",
-            "body": "⌘⇧Space op een Mac, Ctrl+Shift+Space op Windows en Linux: een vraag aan je Chief of Staff vanuit elke app, en het antwoord wacht in Rerun."
+            "body": "⌘⇧Space op een Mac, Ctrl+Shift+Space op Windows en Linux: stel vanuit elke app een vraag aan je Chief of Staff. Het antwoord wacht in Rerun."
         },
         "always": {
             "title": "Altijd actief",

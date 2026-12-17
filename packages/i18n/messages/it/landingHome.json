@@ -1,10 +1,10 @@
 {
     "hero": {
         "title": {
-            "lead": "Conosci i <keep>AI <chip>Coworker</chip></keep>",
+            "lead": "Conosci i <keep><chip>Coworker</chip> AI</keep>",
             "tail": "Meglio degli umani."
         },
-        "subtitle": "I chatbot ti dicono cosa fare. I Coworker AI portano a termine il lavoro. Collega a Rerun l'LLM che già paghi e dai loro del lavoro.",
+        "subtitle": "I chatbot ti dicono cosa fare. I coworker AI portano a termine il lavoro. Collega a Rerun l'LLM che già paghi e dai loro da fare.",
         "cta": "Inizia la prova di 5 giorni a {price}",
         "productHuntAlt": "Sostieni Rerun su Product Hunt",
         "trust": "{count, number}+ utenti si affidano a Rerun per la loro attività",
@@ -52,7 +52,7 @@
             "tour-ops": "Amministrazione"
         },
         "handoffs": {
-            "handoff-marketing-sales": "Il post di ieri ha portato 14 richieste. Quattro hanno lasciato un'email di lavoro.",
+            "handoff-marketing-sales": "Il post di ieri ha portato 14 richieste. Quattro con email di lavoro.",
             "handoff-marketing-ops": "Il caso di studio di Acme esce giovedì. È arrivata la loro fattura?"
         },
         "sources": {
@@ -66,7 +66,7 @@
         "screen": {
             "hint": {
                 "tap": "Tocca un coworker per vederlo al lavoro",
-                "click": "Clicca su un coworker per vederlo al lavoro, o chiedi al tuo Chief of Staff"
+                "click": "Clicca su un coworker per vederlo al lavoro, o chiedi al Chief of Staff"
             },
             "inboxSettings": "Preferenze: disponibili nel tuo workspace",
             "useCases": {
@@ -102,7 +102,7 @@
                 },
                 "create-content": {
                     "label": "Crea contenuti",
-                    "ask": "Scrivi l'articolo di questa settimana sulla parola chiave per cui siamo più vicini a posizionarci.",
+                    "ask": "Scrivi l'articolo di questa settimana sulla keyword per cui siamo più vicini al podio.",
                     "request": "\"Agent orchestration\" è in posizione 11 con 2.400 ricerche al mese. Riscrivo il post che abbiamo o ne scrivo uno nuovo?"
                 }
             },
@@ -175,7 +175,7 @@
                         "2": "Cerco nella documentazione di aiuto",
                         "3": "Controllo cosa abbiamo risposto in passato"
                     },
-                    "say": "31 delle 34 sono in bozza a partire da risposte che abbiamo già inviato, e queste tre hanno bisogno di te.",
+                    "say": "31 delle 34 sono in bozza da risposte che abbiamo già inviato, e queste tre hanno bisogno di te.",
                     "checks": {
                         "gmail": "34 conversazioni lette · 31 in bozza",
                         "notion": "19 documenti di aiuto trovati",
@@ -199,7 +199,7 @@
                             "line": "Formulazione legale, non tiro a indovinare"
                         }
                     },
-                    "relay": "Il rimborso su #1042 non è mai stato accreditato dalla banca, quindi tieni ferma quella finché non la chiudo.",
+                    "relay": "Il rimborso su #1042 non è mai arrivato dalla banca: tieni ferma quella finché non la chiudo.",
                     "reply": "Invia le 31. Queste tre le gestisco io.",
                     "routine": "Ogni mattina alle 7:30, solo quelle difficili"
                 },
@@ -243,7 +243,7 @@
                         "2": "Leggo 54 trattative aperte",
                         "3": "Aggiorno il foglio dei ricavi"
                     },
-                    "say": "I ricavi sono in crescita dell'11% sul mese, $482k, ma due delle tue cinque trattative più grandi sono tornate indietro.",
+                    "say": "Ricavi su dell'11% nel mese, $482k, ma due delle tue cinque trattative maggiori sono tornate indietro.",
                     "checks": {
                         "stripe": "$482k in 30 giorni",
                         "hubspot": "54 trattative aperte lette",
@@ -269,7 +269,7 @@
                     },
                     "relay": "Petra è avanzata perché il loro VP Sales ha risposto ieri. Ho fissato la chiamata.",
                     "reply": "Bene. Avvisami nei giorni feriali quando qualcosa si muove.",
-                    "routine": "Ogni giorno feriale alle 8:00, solo quando c'è movimento"
+                    "routine": "Ogni giorno feriale alle 8:00, solo se c'è movimento"
                 },
                 "watch-competitors": {
                     "steps": {
@@ -311,7 +311,7 @@
                         "2": "Apro i primi 3 risultati",
                         "3": "Riscrivo il post"
                     },
-                    "say": "Ho riscritto il post che abbiamo già, invece di farne uno nuovo che si posizionerebbe dietro.",
+                    "say": "Ho riscritto il post che abbiamo già, invece di farne uno nuovo che resterebbe dietro.",
                     "checks": {
                         "searchConsole": "1.204 query lette",
                         "firecrawl": "primi 3 risultati aperti",
@@ -327,10 +327,10 @@
                         "rewrite": {
                             "name": "La riscrittura",
                             "meta": "1.850 parole",
-                            "line": "Costruita sulle 3 domande a cui risponde la prima pagina"
+                            "line": "Costruita sulle 3 domande della prima pagina"
                         }
                     },
-                    "relay": "Northstar ha iniziato a posizionarsi su quella parola chiave due giorni fa. Vale la riscrittura.",
+                    "relay": "Northstar si posiziona su quella parola chiave da due giorni. Vale la riscrittura.",
                     "reply": "Pubblicalo. Stessa cosa ogni martedì.",
                     "routine": "Ogni martedì alle 10:00, la parola chiave più vicina"
                 }
@@ -356,19 +356,19 @@
                     "prompt": "Cosa sta girando adesso?",
                     "tool": "Elenca i coworker",
                     "toolResult": "{count} coworker",
-                    "answer": "**3 coworker** stanno lavorando adesso. Il {writer} sta scrivendo la bozza dell'articolo di questa settimana, il {research} sta arricchendo 40 nuovi lead e il {invoices} sta passando in rassegna le fatture scadute."
+                    "answer": "**3 coworker** stanno lavorando adesso. Il {writer} scrive l'articolo della settimana, il {research} arricchisce 40 nuovi lead e il {invoices} passa in rassegna le fatture scadute."
                 },
                 "waiting": {
                     "prompt": "Chi aspetta me?",
                     "tool": "Leggi la posta in arrivo",
                     "toolResult": "{count} aperti",
                     "answer": "**{count, plural, one {# coworker aspetta} other {# coworker aspettano}}** una tua risposta. Il più vecchio è il {name}: {message}",
-                    "empty": "Nessuno al momento. La posta in arrivo è vuota e ogni coworker sta lavorando o ha finito."
+                    "empty": "Nessuno al momento. Posta vuota, ogni coworker è al lavoro o ha finito."
                 },
                 "handoff": {
                     "prompt": "Fai istruire il {social} dal {writer}",
                     "ask": "Fai istruire il {social} dal {writer} sull'articolo di questa settimana.",
-                    "plan": "L'articolo è lavoro del {writer} e la pubblicazione è del {social}. Passo la mano invece di riscriverlo io.",
+                    "plan": "L'articolo è lavoro del {writer}, la pubblicazione del {social}. Passo la mano invece di riscriverlo io.",
                     "tool": "Scrivi a {writer}",
                     "toolResult": "inviato",
                     "answer": "Fatto. Il {writer} sta passando la sua bozza al {social}, che la trasforma in un post su LinkedIn e in un thread per X."
@@ -420,7 +420,7 @@
             }
         },
         "lines": {
-            "plans": "Collega <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> o <opencode>OpenCode</opencode> e lascia che i Coworker portino a termine ogni attività.",
+            "plans": "Collega <chatgpt>ChatGPT</chatgpt>, <claude>Claude</claude> o <opencode>OpenCode</opencode> e lascia che i Coworker facciano il resto.",
             "team": "Invita gratis il tuo team e inizia a lavorare insieme."
         }
     },
@@ -436,7 +436,7 @@
             "other": "Altro"
         },
         "create": "Crea il tuo Coworker",
-        "quoteByline": "<author>{name}</author>, {role} presso {company}",
+        "quoteByline": "<author>{name}</author>, {role} di {company}",
         "quoted": "“{quote}”",
         "card": {
             "tasks": "· {count, plural, one {# attività} other {# attività}}",
@@ -467,7 +467,7 @@
             },
             "together": {
                 "title": "I coworker lavorano insieme",
-                "body": "Uno trova i lead, il successivo gli scrive, un terzo li archivia nel tuo CRM."
+                "body": "Uno trova i lead, l'altro scrive loro, un terzo li archivia nel tuo CRM."
             }
         },
         "subjectJob": "Contabile",
@@ -475,7 +475,7 @@
             "ask": "Trovami 50 lead simili ai nostri migliori clienti e mettili in HubSpot.",
             "steps": {
                 "deals": {
-                    "label": "Letto i tuoi 42 contratti chiusi e vinti",
+                    "label": "Letti i tuoi 42 deal vinti",
                     "elapsed": "6s"
                 },
                 "screen": {
@@ -525,7 +525,7 @@
                     }
                 }
             },
-            "reply": "50 lead in HubSpot, scelti in base ai tuoi 42 contratti chiusi e vinti. 47 hanno un'email di lavoro che ho verificato. Le tre che non ho potuto verificare le ho lasciate vuote invece di indovinare."
+            "reply": "50 lead in HubSpot, scelti sui tuoi 42 deal vinti. 47 hanno un'email di lavoro verificata. Sugli altri tre non ho indovinato: li ho lasciati vuoti."
         },
         "tools": {
             "windowTitle": "Posta in arrivo - Gmail - Chromium",
@@ -667,7 +667,7 @@
     },
     "jobs": {
         "title": "Dai a ogni <chip>Coworker</chip> <end>un lavoro.</end>",
-        "lead": "I coworker sono agenti AI su misura per qualsiasi attività. Parti dal lavoro che affideresti a un nuovo assunto."
+        "lead": "I coworker sono agenti AI su misura per ogni attività. Parti dal lavoro che daresti a un nuovo assunto."
     },
     "abilities": {
         "title": "Ogni <chip>Coworker</chip> è indipendente.",

@@ -1,7 +1,7 @@
 {
     "site": {
-        "title": "Rerun：以您的 ChatGPT 或 Claude 方案執行的 AI 員工",
-        "description": "為業務、客服、行銷和行政聘用 AI 員工。他們使用您的 ChatGPT 或 Claude 方案、內含點數或您的 API 金鑰執行。免費試用 {trialDays} 天。"
+        "title": "Rerun：用您的 ChatGPT 或 Claude 方案執行的 AI 員工",
+        "description": "為業務、客服、行銷與行政聘用 AI 員工。使用您的 ChatGPT 或 Claude 方案、內含點數或 API 金鑰。免費試用 {trialDays} 天。"
     },
     "nav": {
         "items": {
@@ -17,11 +17,11 @@
         "features": {
             "coworkers": {
                 "label": "同事",
-                "description": "交代一件工作，它把完成的成果交回給您。"
+                "description": "交代一件工作，成果直接交回。"
             },
             "coworker-manager": {
                 "label": "同事管理員",
-                "description": "說出您的需求，它會轉告合適的同事。"
+                "description": "說出需求，由它交給合適的同事。"
             },
             "computer-use": {
                 "label": "電腦操作",
@@ -29,19 +29,19 @@
             },
             "tools": {
                 "label": "內含 {count}+ 種工具",
-                "description": "Gmail、Stripe、HubSpot 和任何 MCP 伺服器。"
+                "description": "Gmail、Stripe、HubSpot 與任何 MCP。"
             },
             "human-in-the-loop": {
                 "label": "人工把關",
-                "description": "做任何重要決定前都會先問您。"
+                "description": "重要決定前，先問過您。"
             },
             "runs-24-7": {
                 "label": "全年無休，在雲端執行",
-                "description": "夜晚、週末、筆電闔上，它依然在執行。"
+                "description": "夜晚、週末、筆電闔上，照常運作。"
             },
             "second-brain": {
                 "label": "第二大腦",
-                "description": "它了解您的產品、市場和語氣。"
+                "description": "它懂您的產品、市場與語氣。"
             },
             "workspaces": {
                 "label": "工作區",
@@ -49,7 +49,7 @@
             },
             "invite-your-team": {
                 "label": "邀請整個團隊",
-                "description": "所有人都在同一個看板上，不另收費。"
+                "description": "全員同看板，不加價。"
             },
             "coworkers-work-together": {
                 "label": "同事彼此協作",
@@ -59,7 +59,7 @@
         "industries": {
             "agencies": {
                 "label": "代理商",
-                "description": "開發新業務、交付專案和客戶報告。"
+                "description": "開發新客戶、交付、客戶報告。"
             },
             "freelancers": {
                 "label": "自由工作者",
@@ -67,27 +67,27 @@
             },
             "ecommerce": {
                 "label": "電子商務",
-                "description": "訂單、庫存、評價和競爭對手。"
+                "description": "訂單、庫存、評價與競爭對手。"
             },
             "real-estate": {
                 "label": "房地產",
-                "description": "屋主、詢問、物件刊登和租賃。"
+                "description": "屋主、詢問、物件與租賃。"
             },
             "startups": {
                 "label": "新創公司",
-                "description": "銷售管道、產品發布、指標和客服。"
+                "description": "銷售管道、發布、指標與客服。"
             },
             "saas": {
                 "label": "SaaS",
-                "description": "流失率、意見回饋、版本發布和進站詢問。"
+                "description": "流失、意見回饋、版本發布與進站詢問。"
             },
             "legal": {
                 "label": "法務與合規",
-                "description": "合約、義務、期限和稽核。"
+                "description": "合約、義務、期限與稽核。"
             },
             "recruiting": {
                 "label": "招募與人資",
-                "description": "篩選、面試和候選人後續追蹤。"
+                "description": "篩選、面試與候選人追蹤。"
             }
         },
         "useCases": {
@@ -97,11 +97,11 @@
             },
             "trackSales": {
                 "label": "追蹤銷售",
-                "description": "每天早上更新營收、銷售管道和試算表。"
+                "description": "營收、銷售管道與試算表，每早更新。"
             },
             "runAds": {
                 "label": "管理您的廣告",
-                "description": "每天檢視支出，暫停虧錢的廣告。"
+                "description": "每天看廣告支出，虧錢的先暫停。"
             },
             "watchCompetitors": {
                 "label": "關注競爭對手",
@@ -117,15 +117,15 @@
             },
             "replyCustomers": {
                 "label": "回覆客戶",
-                "description": "整理未讀對話，並以您的語氣回覆。"
+                "description": "未讀對話整理好，用您的語氣回覆。"
             },
             "triageInbox": {
                 "label": "整理收件匣",
-                "description": "加上標籤、擬好回覆，只留兩封給您。"
+                "description": "貼好標籤、擬好回覆，只剩兩封給您。"
             },
             "prepareMeetings": {
                 "label": "準備會議",
-                "description": "每次通話前，提供對方的簡短資料。"
+                "description": "每通電話前，附上對方的簡介。"
             },
             "trackOrders": {
                 "label": "追蹤訂單",
@@ -135,7 +135,7 @@
         "community": {
             "experts": {
                 "label": "專家",
-                "description": "瀏覽經過審核的同事建置專家並聘用他們。"
+                "description": "瀏覽並聘用經過審核的同事建置專家。"
             },
             "discord": {
                 "label": "Discord",
@@ -145,16 +145,16 @@
         "resources": {
             "docs": {
                 "label": "說明文件",
-                "description": "建置、連結並推出您的同事。"
+                "description": "建置、連結、推出您的同事。"
             },
             "blog": {
                 "label": "部落格",
-                "description": "產品消息、指南和同事操作手冊。"
+                "description": "產品消息、指南與同事操作手冊。"
             }
         },
         "faq": "常見問題",
         "solution": "解決方案",
-        "trialCta": "以 $0 開始試用",
+        "trialCta": "$0 開始試用",
         "openMenu": "開啟選單",
         "closeMenu": "關閉選單",
         "menu": "選單",
@@ -165,7 +165,7 @@
         "openWebApp": "開啟網頁版",
         "browseAll": {
             "label": "瀏覽所有範本",
-            "description": "完整範本庫，所有類別盡在一頁。"
+            "description": "完整範本庫，所有類別一頁看完。"
         },
         "becomeExpert": "成為專家",
         "startFree": "免費開始",
@@ -184,11 +184,11 @@
         "featurePages": {
             "coworkers": {
                 "label": "同事",
-                "description": "交代一件工作，它把完成的成果交回給您。"
+                "description": "交代一件工作，成果直接交回。"
             },
             "chief-of-staff": {
                 "label": "Chief of Staff",
-                "description": "說出您的需求，它會轉告合適的同事。"
+                "description": "說出需求，由它交給合適的同事。"
             },
             "coworkers-work-together": {
                 "label": "同事彼此協作",
@@ -196,7 +196,7 @@
             },
             "second-brain": {
                 "label": "第二大腦",
-                "description": "您的產品、市場和語氣，集中在一處。"
+                "description": "您的產品、市場與語氣，集中一處。"
             },
             "computer-use": {
                 "label": "電腦操作",
@@ -204,19 +204,19 @@
             },
             "your-computer": {
                 "label": "您自己的電腦",
-                "description": "連結您的 Mac 或 PC，在聊天中用 # 呼叫它。"
+                "description": "連結您的 Mac 或 PC，在聊天中用 # 呼叫。"
             },
             "tools": {
                 "label": "{connectors}+ 種工具",
-                "description": "Gmail、Stripe、LinkedIn、WhatsApp 和任何 MCP 伺服器。"
+                "description": "Gmail、Stripe、LinkedIn、WhatsApp 與任何 MCP。"
             },
             "lead-data": {
                 "label": "潛在客戶與 SEO 資料",
-                "description": "隨時取得電子郵件、電話號碼和排名。"
+                "description": "電子郵件、電話與排名，隨取隨用。"
             },
             "desktop-app": {
                 "label": "桌面版 App",
-                "description": "在任何 App 中快速提問，同事就在 Dock 裡。"
+                "description": "任何 App 都能快問，同事就在 Dock。"
             },
             "mobile-app": {
                 "label": "行動版 App",
@@ -224,15 +224,15 @@
             },
             "runs-24-7": {
                 "label": "全年無休，在雲端執行",
-                "description": "例行工作和 Webhook，筆電闔上也照常執行。"
+                "description": "例行工作與 Webhook，筆電闔上照跑。"
             },
             "human-in-the-loop": {
                 "label": "人工把關",
-                "description": "做任何重要決定前都會先問您。"
+                "description": "重要決定前，先問過您。"
             },
             "bring-your-own-ai": {
                 "label": "使用您自己的 AI",
-                "description": "您的 Claude 或 ChatGPT 方案，或您自己的 API 金鑰。"
+                "description": "您的 Claude 或 ChatGPT 方案，或自有 API 金鑰。"
             },
             "security": {
                 "label": "安全性",
@@ -240,13 +240,13 @@
             },
             "workspaces": {
                 "label": "工作區與團隊",
-                "description": "每個事業一個工作區，整個團隊免費加入。"
+                "description": "每個事業一個工作區，全團隊免費。"
             }
         },
         "industryPages": {
             "agencies": {
                 "label": "代理商",
-                "description": "開發新業務、交付專案和客戶報告。"
+                "description": "開發新客戶、交付、客戶報告。"
             },
             "freelancers": {
                 "label": "自由工作者",
@@ -254,55 +254,55 @@
             },
             "ecommerce": {
                 "label": "電子商務",
-                "description": "訂單、庫存、評價和競爭對手。"
+                "description": "訂單、庫存、評價與競爭對手。"
             },
             "real-estate": {
                 "label": "房地產",
-                "description": "屋主、詢問、物件刊登和租賃。"
+                "description": "屋主、詢問、物件與租賃。"
             },
             "startups": {
                 "label": "新創公司",
-                "description": "募資、銷售管道和產品發布。"
+                "description": "募資、銷售管道與發布。"
             },
             "saas": {
                 "label": "SaaS",
-                "description": "流失率、客服、新手引導和版本發布。"
+                "description": "流失、客服、新手引導與版本發布。"
             },
             "legal": {
                 "label": "法務與合規",
-                "description": "合約、義務、期限和稽核。"
+                "description": "合約、義務、期限與稽核。"
             },
             "recruiting": {
                 "label": "招募與人資",
-                "description": "篩選、面試和候選人後續追蹤。"
+                "description": "篩選、面試與候選人追蹤。"
             },
             "creators": {
                 "label": "創作者與媒體",
-                "description": "腳本、剪輯、贊助商和社群。"
+                "description": "腳本、剪輯、贊助商與社群。"
             },
             "consulting": {
                 "label": "顧問與教練",
-                "description": "初談、交付成果和後續追蹤。"
+                "description": "初談、交付與後續追蹤。"
             },
             "accounting": {
                 "label": "會計與財務",
-                "description": "應收帳款、應付帳款、結帳和稅務。"
+                "description": "應收、應付、結帳與稅務。"
             },
             "marketing": {
                 "label": "行銷團隊",
-                "description": "行銷活動、內容、SEO 和數字。"
+                "description": "活動、內容、SEO 與數字。"
             },
             "sales": {
                 "label": "業務團隊",
-                "description": "開發客戶、銷售管道和客戶後續追蹤。"
+                "description": "開發客戶、銷售管道與客戶追蹤。"
             },
             "hospitality": {
                 "label": "餐旅業",
-                "description": "賓客、評價、員工和活動。"
+                "description": "賓客、評價、員工與活動。"
             },
             "local-business": {
                 "label": "在地商家",
-                "description": "詢問、評價、發票和帳務。"
+                "description": "詢問、評價、發票與帳務。"
             }
         },
         "useCasePages": {
@@ -312,11 +312,11 @@
             },
             "track-sales": {
                 "label": "追蹤銷售",
-                "description": "每天早上更新營收、銷售管道和試算表。"
+                "description": "營收、銷售管道與試算表，每早更新。"
             },
             "run-ads": {
                 "label": "管理您的廣告",
-                "description": "每天檢視支出，暫停虧錢的廣告。"
+                "description": "每天看廣告支出，虧錢的先暫停。"
             },
             "watch-competitors": {
                 "label": "關注競爭對手",
@@ -332,15 +332,15 @@
             },
             "reply-to-customers": {
                 "label": "回覆客戶",
-                "description": "整理未讀對話，並以您的語氣回覆。"
+                "description": "未讀對話整理好，用您的語氣回覆。"
             },
             "triage-inbox": {
                 "label": "整理收件匣",
-                "description": "加上標籤、擬好回覆，只留兩封給您。"
+                "description": "貼好標籤、擬好回覆，只剩兩封給您。"
             },
             "prepare-meetings": {
                 "label": "準備會議",
-                "description": "每次通話前，提供對方的簡短資料。"
+                "description": "每通電話前，附上對方的簡介。"
             },
             "track-orders": {
                 "label": "追蹤訂單",
@@ -348,18 +348,18 @@
             },
             "chase-invoices": {
                 "label": "催收發票",
-                "description": "追蹤逾期款項，核對每筆付款。"
+                "description": "追催逾期款項，核對每筆付款。"
             },
             "screen-candidates": {
                 "label": "篩選候選人",
-                "description": "讀完每份應徵資料，附上理由的短名單。"
+                "description": "每份履歷讀完，附理由的短名單。"
             }
         },
         "breadcrumb": "導覽路徑"
     },
     "github": {
         "star": "加星號",
-        "ariaStar": "在 GitHub 上為 Rerun 加星號",
+        "ariaStar": "在 GitHub 為 Rerun 加星號",
         "ariaCount": "GitHub 上的 Rerun，{count} 顆星"
     },
     "heroCta": "立即免費開始",
@@ -370,18 +370,18 @@
         "steps": {
             "plug": "接上您的訂閱",
             "hire": "設定您的同事",
-            "run": "讓同事幫您經營事業"
+            "run": "讓同事經營您的事業"
         },
         "step": "{rank}. {label}"
     },
     "openSource": {
         "announce": "Rerun 現已開源<wide>，採用 AGPL-3.0 授權</wide>",
-        "cta": "在 GitHub 上為我們加星號"
+        "cta": "在 GitHub 為我們加星"
     },
     "footer": {
         "ctaTitle": "只要三分鐘，<br></br>就能擁有第一位同事",
         "ctaButton": "免費開始",
-        "tagline": "讓同事幫您完成工作。建立他們、看著他們工作，並掌握一切。",
+        "tagline": "讓同事做事。建立他們、看他們工作，一切盡在掌握。",
         "productHuntAlt": "Rerun：真正會做事的開源 AI 同事 | Product Hunt",
         "columns": {
             "features": "功能",
@@ -413,7 +413,7 @@
         "compareLink": "Rerun 與 {name} 比較",
         "guides": {
             "aiEmployees": "AI 員工",
-            "smallBusiness": "適合小型企業的 AI 代理",
+            "smallBusiness": "小型企業的 AI 代理",
             "cost": "AI 員工的成本",
             "noCode": "無程式碼 AI 代理建置工具",
             "n8n": "n8n 替代方案",
@@ -449,21 +449,21 @@
     "tabNudge": {
         "firstCoworker": "3 分鐘擁有第一位同事",
         "allDay": "全年無休為您工作的同事",
-        "welcomeGuest": "歡迎回來。只要 3 分鐘就能擁有第一位同事。",
-        "welcomeMember": "歡迎回來。您的同事正在 App 中工作。",
+        "welcomeGuest": "歡迎回來。三分鐘就能擁有第一位同事。",
+        "welcomeMember": "歡迎回來。您的同事正在 App 裡工作。",
         "start": "免費開始",
         "goToApp": "前往 App",
         "dismiss": "關閉"
     },
     "notFound": {
         "homeAria": "Rerun 首頁",
-        "title": "這個頁面脫稿演出了。",
-        "body": "您要找的頁面不存在或已移動。讓我們帶您回到正軌。",
+        "title": "這頁脫稿了。",
+        "body": "您找的頁面不存在或已搬走，帶您回到正軌。",
         "back": "返回首頁"
     },
     "crash": {
         "title": "發生錯誤。",
-        "body": "此頁面發生非預期的錯誤。重新載入即可從中斷處繼續。",
+        "body": "頁面發生未預期的錯誤。重新載入，從中斷處繼續。",
         "reload": "重新載入",
         "back": "返回首頁"
     },
@@ -497,7 +497,7 @@
         "download": "下載 App",
         "appStore": "在 App Store 下載",
         "testFlight": "在 TestFlight 取得",
-        "playStore": "立即下載 Google Play",
+        "playStore": "在 Google Play 取得",
         "menu": "macOS、Windows 和 Linux",
         "desktop": "桌面版 App",
         "mac": "macOS",

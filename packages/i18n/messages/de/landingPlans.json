@@ -4,7 +4,7 @@
         "title": "{price}/Monat. Jeder Coworker inklusive.",
         "lede": "Ein Tarif mit unbegrenzt vielen Coworkern und Plätzen, deiner eigenen Maschine in der Cloud und jeden Monat Rerun-Credits. {trialDays} Tage kostenlos testen."
     },
-    "faqSub": "Alles, was man zur Rechnung wissen will. Fehlt deine Frage, sind die Gründer direkt darunter.",
+    "faqSub": "Alles, was man zur Rechnung wissen will. Fehlt deine Frage, sind die Gründer gleich darunter.",
     "plans": {
         "billingPeriod": "Abrechnungszeitraum",
         "monthly": "Monatlich",
@@ -40,7 +40,7 @@
         },
         "trial": {
             "priceNote": "für {trialDays} Tage, dann Pro",
-            "cta": "Kostenlosen Test starten"
+            "cta": "Kostenlos testen"
         },
         "pro": {
             "monthlyNote": "pro Monat, monatlich abgerechnet",
@@ -60,7 +60,7 @@
     },
     "credits": {
         "title": "Was sind Rerun-Credits?",
-        "lead": "Daten, für die du sonst ein eigenes Tool bezahlst, in Rerun eingebaut und nach Nutzung abgerechnet. Kein Abo mehr für jedes einzelne: Dein Coworker holt, was der Job braucht, und zahlt nur dafür.",
+        "lead": "Daten, für die du sonst ein eigenes Tool bezahlst, in Rerun eingebaut und nach Nutzung abgerechnet. Kein Abo für jedes einzelne: Dein Coworker holt, was der Job braucht, und zahlt nur das.",
         "items": {
             "leads": {
                 "title": "Leads",
@@ -69,7 +69,7 @@
             },
             "seo": {
                 "title": "SEO",
-                "body": "Suchvolumen, Keyword-Ideen und Backlinks, Google-Ergebnisse und lokale Unternehmen.",
+                "body": "Suchvolumen, Keyword-Ideen, Backlinks, Google-Ergebnisse und lokale Unternehmen.",
                 "insteadOf": "Semrush, Ahrefs"
             },
             "social": {
@@ -80,20 +80,20 @@
         },
         "instead": "Statt <name>{tools}</name>",
         "sources": "Quellen: {sources}",
-        "note": "In Pro sind {monthlyCredits} Credits im Monat enthalten, {packCredits} weitere kosten {packPrice}. Dein Coworker zeigt die Kosten und fragt, bevor er etwas ausgibt."
+        "note": "Pro enthält {monthlyCredits} Credits im Monat, {packCredits} weitere kosten {packPrice}. Dein Coworker zeigt die Kosten und fragt, bevor er etwas ausgibt."
     },
     "faq": {
         "1": {
             "question": "Bezahle ich Credits, um Rerun zu nutzen?",
-            "answer": "Nein. Der Tarif deckt Rerun selbst ab: deine Coworker, ihre Apps, Gedächtnis, Skills, Routinen und jede Ausführung. Credits bezahlen nur die Rerun-Modelle und kostenpflichtige Daten. Ein Coworker mit deinem eigenen Claude- oder ChatGPT-Tarif oder API-Schlüssel verbraucht keine."
+            "answer": "Nein. Der Tarif deckt Rerun selbst ab: deine Coworker, ihre Apps, Gedächtnis, Skills, Routinen und jede Ausführung. Credits bezahlen nur die Rerun-Modelle und kostenpflichtige Daten. Ein Coworker mit eigenem Claude- oder ChatGPT-Tarif oder API-Schlüssel verbraucht keine."
         },
         "2": {
             "question": "Was passiert, wenn mir die Credits ausgehen?",
-            "answer": "Coworker mit deiner eigenen KI arbeiten weiter. Die mit den Rerun-Modellen und kostenpflichtigen Daten warten bis zu den {monthlyCredits} Credits des nächsten Monats oder auf ein Paket mit {packCredits} für {packPrice}, das nie verfällt."
+            "answer": "Coworker mit eigener KI arbeiten weiter. Die auf den Rerun-Modellen und mit kostenpflichtigen Daten warten auf die {monthlyCredits} Credits des nächsten Monats oder auf ein Paket mit {packCredits} für {packPrice}, das nie verfällt."
         },
         "3": {
             "question": "Werden Credits übertragen?",
-            "answer": "Die monatlichen Credits von Pro werden jeden Monat zurückgesetzt, Reste werden nicht übertragen. Credits aus einem Paket verfallen nie, ebenso die Test-Credits: Was davon übrig ist, wird beim Start von Pro übernommen."
+            "answer": "Die Monats-Credits von Pro werden jeden Monat zurückgesetzt, Reste verfallen. Credits aus einem Paket verfallen nie, ebenso die Test-Credits: Was davon übrig ist, geht mit dem Start von Pro mit."
         },
         "4": {
             "question": "Zahle ich pro Coworker oder pro Platz?",
@@ -101,27 +101,27 @@
         },
         "5": {
             "question": "Gibt es einen kostenlosen Test?",
-            "answer": "Ja, {trialDays} Tage mit {trialAgents} gleichzeitig laufenden Coworkern und {trialCredits} Credits. Eine Karte startet den Test, heute werden {free} abgebucht. Kündige vor Tag {trialDays}, und du zahlst nichts."
+            "answer": "Ja: {trialDays} Tage mit {trialAgents} gleichzeitig laufenden Coworkern und {trialCredits} Credits. Eine Karte startet den Test, heute werden {free} abgebucht. Kündige vor Tag {trialDays}, und du zahlst nichts."
         },
         "6": {
             "question": "Welche Apps kosten extra?",
-            "answer": "Drei Apps kosten extra, auf derselben Rechnung wie dein Tarif: LinkedIn Pro für {linkedinPrice} im Monat pro Konto, WhatsApp Pro für {whatsappPrice} im Monat pro Nummer und Slack Pro für {slackPrice} im Monat pro Coworker in Slack. Jede andere App der Bibliothek ist enthalten."
+            "answer": "Drei, auf derselben Rechnung wie dein Tarif: LinkedIn Pro für {linkedinPrice} im Monat pro Konto, WhatsApp Pro für {whatsappPrice} im Monat pro Nummer und Slack Pro für {slackPrice} im Monat pro Coworker in Slack. Jede andere App der Bibliothek ist enthalten."
         },
         "7": {
             "question": "Sind Vorlagen enthalten?",
-            "answer": "Ja. Alle Vorlagen der Bibliothek sind in deinem Tarif enthalten."
+            "answer": "Ja. Jede Vorlage der Bibliothek steckt in deinem Tarif."
         },
         "8": {
-            "question": "Berechnet ihr pro Aufgabe oder pro Ausführung?",
+            "question": "Berechnet ihr pro Aufgabe oder Ausführung?",
             "answer": "Nein. Deine Coworker können jede Stunde jedes Tages laufen, zum selben Preis. Ausführungen werden nie gezählt."
         },
         "9": {
             "question": "Kann ich jederzeit kündigen?",
-            "answer": "Ja, unter Abrechnung. Deine Coworker laufen bis zum Ende des bezahlten Zeitraums weiter, danach wird der Workspace 90 Tage lang gesichert, falls du zurückkommst."
+            "answer": "Ja, unter Abrechnung. Deine Coworker laufen bis zum Ende des bezahlten Zeitraums weiter, danach bleibt der Workspace 90 Tage gesichert, falls du zurückkommst."
         },
         "10": {
             "question": "Sind Steuern im Preis enthalten?",
-            "answer": "Die Preise verstehen sich ohne Steuern. Mehrwertsteuer oder Sales Tax wird, wenn sie in deinem Land anfällt, an der Kasse hinzugefügt. Hinterlege deine USt-IdNr. oder Steuernummer unter Abrechnung für deine Rechnungen."
+            "answer": "Preise gelten ohne Steuern. Mehrwertsteuer oder Sales Tax kommt, wo sie in deinem Land anfällt, an der Kasse dazu. Hinterlege unter Abrechnung deine USt-IdNr. oder Steuernummer für die Rechnungen."
         }
     }
 }
