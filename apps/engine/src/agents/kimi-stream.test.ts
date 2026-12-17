@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { AcpRequestError } from './acp/client.js'
-import { isKimiClientMcpCall, kimiFailureOf, kimiPromptBlocks, kimiToolCall, type KimiFailure } from './kimi-stream.js'
+import { isKimiClientMcpCall, kimiFailureOf, kimiPromptBlocks, kimiRetryNotice, kimiToolCall, type KimiFailure } from './kimi-stream.js'
 
 const userTurn = (text: string) => ({ role: 'user' as const, content: [{ type: 'text' as const, text }] })
 
@@ -58,5 +58,17 @@ const REFUSALS: Array<[string, unknown, KimiFailure | null]> = [
 describe('kimiFailureOf', () => {
     it.each(REFUSALS)('reads %s', (_case, error, failure) => {
         expect(kimiFailureOf(error)).toEqual(failure)
+    })
+})
+
+describe('kimiRetryNotice', () => {
+    const chunk = (text: string) => ({ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text } }) as const
+
+    it('reads the retries Kimi Code announces in the answer, and nothing the model wrote', () => {
+        const notice = '\n\nModel request failed; retrying (attempt 3) · in 2s · provider · Error: Stored token for "kimi-code-env-0e4f99c69cc27850" was rejected; re-login required.'
+        expect(kimiRetryNotice(chunk(notice))).toBe(notice.trim())
+        expect(kimiFailureOf(kimiRetryNotice(chunk(notice)))).toEqual({ kind: 'signed_out' })
+        expect(kimiRetryNotice(chunk('The model request failed earlier, so I retried it.'))).toBeNull()
+        expect(kimiRetryNotice({ sessionUpdate: 'agent_thought_chunk', content: { type: 'text', text: notice } })).toBeNull()
     })
 })

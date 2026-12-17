@@ -1,5 +1,5 @@
 import { isRecord } from '@rerun/contracts'
-import { AcpRequestError, type AcpToolCall } from './acp/client.js'
+import { AcpRequestError, type AcpToolCall, type AcpUpdate } from './acp/client.js'
 import { agyPromptBlocks, type Prompt } from './antigravity-stream.js'
 
 // Kimi Code names a tool of a client MCP server the way Claude does, `mcp__<server>__<tool>` (the
@@ -53,6 +53,17 @@ function limitWindowOf(text: string): KimiWindow | null {
     if (/weekly|7-day/i.test(text)) return 'weekly'
     if (/monthly/i.test(text)) return 'monthly'
     return 'session'
+}
+
+// Kimi Code retries a failed model request itself, ten times over about two and a half minutes (2.10.1),
+// and announces each retry as words of the answer: "Model request failed; retrying (attempt 3) · in 2s ·
+// provider · Error: …". The notice is never the model's, and its cause is what a refusal reads from.
+const RETRY_NOTICE = /^\s*Model request failed; retrying \(attempt \d+\)/
+
+export function kimiRetryNotice(update: AcpUpdate): string | null {
+    if (update.sessionUpdate !== 'agent_message_chunk' || !isRecord(update.content) || update.content.type !== 'text') return null
+    const text = typeof update.content.text === 'string' ? update.content.text : ''
+    return RETRY_NOTICE.test(text) ? text.trim() : null
 }
 
 // What Kimi Code refused, when it is one of the refusals Rerun reads (its texts as Kimi documents

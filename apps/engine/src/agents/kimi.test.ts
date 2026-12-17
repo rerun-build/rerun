@@ -204,6 +204,26 @@ describe('a turn on Kimi Code', () => {
         await expect(kimiLanguageModel({ connection, model: 'kimi/k3.1-pro', agentId: 'agent-1' }).model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow(KIMI_SIGN_IN_REFUSED)
     })
 
+    it('ends a turn at once on a retry no attempt gets past, and keeps its notice out of the answer', async () => {
+        const notice = '\n\nModel request failed; retrying (attempt 2) · in 1s · provider · Error: Stored token for "kimi-code-env-0e4f99c69cc27850" was rejected; re-login required.'
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: notice } }, { waitMs: 20_000 }] } })
+        const started = Date.now()
+        const parts = await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, [userTurn('Hello')])
+        expect(Date.now() - started).toBeLessThan(10_000)
+        expect(sent('session/cancel')).toHaveLength(1)
+        expect(parts.some(part => part.type === 'text-delta')).toBe(false)
+        expect(String((parts.at(-1) as { error?: unknown }).error)).toContain(KIMI_SIGN_IN_REFUSED)
+    }, 15_000)
+
+    it('lets Kimi Code retry a busy service, out of the answer', async () => {
+        const notice = '\n\nModel request failed; retrying (attempt 2) · in 1s · provider · Error: 429 The engine is currently overloaded, please try again later'
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: notice } }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'Hello' } }] } })
+        const parts = await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, [userTurn('Hello')])
+        const text = parts.filter(part => part.type === 'text-delta').map(part => String(part.delta)).join('')
+        expect(text).toBe('Hello')
+        expect(parts.at(-1)).toMatchObject({ type: 'finish' })
+    })
+
     it('refuses a model outside the account with the model it named', async () => {
         fake.set({ acp: { refusedModels: ['kimi-code/k3.1-pro-highspeed'] } })
         await expect(kimiLanguageModel({ connection, model: 'kimi/k3.1-pro-highspeed', agentId: 'agent-1' }).model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow('Kimi Code plan does not include `kimi/k3.1-pro-highspeed`')

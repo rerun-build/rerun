@@ -13,14 +13,14 @@ import { KIMI_VERSION } from '../runtime/kimi-cli.js'
 import { serveAcpBridge, type AcpBridge } from '../tools/acp-bridge.js'
 import { AGY_RESULT_MAX_BYTES, AGY_TOOL_ANSWER_MS, AGY_WAIT_MS } from '../tools/agy-bridge.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
-import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession } from './acp/client.js'
+import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpUpdate } from './acp/client.js'
 import { kimiHost, type KimiHost } from './acp/kimi-host.js'
 import { gatheredAnswer, jsonAnswerBlock, TurnTranslator } from './acp/turn.js'
 import { asTurnOf, takeTurn, type HeldTurn } from './acp/turn-queue.js'
 import { agyMcpServers } from './antigravity.js'
 import { agyFinishReason, agyUsage, promptSystem, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
-import { KIMI_CONTEXT_WINDOW, KIMI_SIGN_IN_REFUSED, isKimiClientMcpCall, kimiFailureOf, kimiPromptBlocks, kimiToolCall, type KimiFailure, type KimiWindow } from './kimi-stream.js'
+import { KIMI_CONTEXT_WINDOW, KIMI_SIGN_IN_REFUSED, isKimiClientMcpCall, kimiFailureOf, kimiPromptBlocks, kimiRetryNotice, kimiToolCall, type KimiFailure, type KimiWindow } from './kimi-stream.js'
 import type { LanguageModelV3 } from './opencode.js'
 import { BRIDGE_SERVER_NAME } from './types.js'
 
@@ -246,7 +246,18 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
                 if (callOptions.abortSignal?.aborted) stopOnAbort()
                 else callOptions.abortSignal?.addEventListener('abort', stopOnAbort, { once: true })
                 stopped.signal.addEventListener('abort', cancel, { once: true })
-                host.listen(sessionId, { onUpdate: update => translator.update(update), onPermission: permission })
+                // A retry no attempt will get past (a sign-in refused, no plan, a spent window) ends the
+                // turn at once instead of holding the connection's turn through every retry of the CLI.
+                let refused: string | null = null
+                const onUpdate = (update: AcpUpdate) => {
+                    const retry = kimiRetryNotice(update)
+                    if (retry === null) return translator.update(update)
+                    logger.info({ agent: agentId, connection: connection.id, retry }, 'kimi code retried a model request')
+                    if (refused || !kimiFailureOf(retry)) return
+                    refused = retry
+                    cancel()
+                }
+                host.listen(sessionId, { onUpdate, onPermission: permission })
                 emit({ type: 'stream-start', warnings: [] })
                 emit({ type: 'response-metadata', id: newId(), timestamp: new Date(), modelId: model })
                 let taken: HeldTurn | null = null
@@ -257,6 +268,7 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
                         return host.prompt(sessionId, blocks)
                     })
                     .then((result: AcpPromptResult) => {
+                        if (refused) throw new Error(refused)
                         translator.closeAll()
                         translator.closeCalls('The turn ended before this call answered.')
                         emit({ type: 'finish', finishReason: agyFinishReason(result.stopReason), usage: agyUsage(result.usage), providerMetadata: { [KIMI_PROVIDER]: { sessionId } } })
@@ -264,7 +276,7 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
                     .catch(async (error: unknown) => {
                         translator.closeAll()
                         translator.closeCalls('Kimi Code stopped before this call answered.')
-                        emit({ type: 'error', error: await kimiErrorOf(error, connection, model) })
+                        emit({ type: 'error', error: await kimiErrorOf(refused ? new Error(refused) : error, connection, model) })
                     })
                     .finally(() => {
                         settled = true
