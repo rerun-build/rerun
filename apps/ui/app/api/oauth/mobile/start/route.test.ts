@@ -131,7 +131,17 @@ describe('GET /api/oauth/mobile/start, for an entry of the Vault', () => {
         const res = await open(vaultTicket())
 
         expect(new URL(res.headers.get('location')!).searchParams.get('scope')).toBe('read write')
-        expect(resolveClient).toHaveBeenCalledWith(expect.objectContaining({ scopesSupported: ['read', 'write'] }), 'https://mcp.notion.com/mcp', expect.anything(), 'Rerun')
+        expect(resolveClient).toHaveBeenCalledWith(expect.objectContaining({ scopesSupported: ['read', 'write'] }), 'https://mcp.notion.com/mcp', expect.anything(), 'Rerun', undefined)
+    })
+
+    it("hands the sign-in the person's own OAuth app of the entry (RER-1282)", async () => {
+        const item = { id: 'item-1', oauth: { serverName: 'notion', url: 'https://mcp.notion.com/mcp', client: { clientId: 'my-app', tokenAuthMethod: 'client_secret_post', secretVar: 'VAULT_NOTION_OAUTH_CLIENT_SECRET' } } }
+        vi.mocked(getVaultItem).mockResolvedValueOnce(item as never)
+
+        await open(vaultTicket())
+
+        // Without its secret: the callback reads it from the entry.
+        expect(resolveClient).toHaveBeenCalledWith(expect.anything(), 'https://mcp.notion.com/mcp', expect.anything(), 'Rerun', { clientId: 'my-app', tokenAuthMethod: 'client_secret_post' })
     })
 
     it("signs a WordPress.com entry in through Rerun's own app on the OAuth 2 endpoints, the secret kept on the hub", async () => {

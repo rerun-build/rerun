@@ -9,7 +9,7 @@ import { returnToHost, type HostReturn } from '@/lib/oauth/host-sign-in'
 import { parkForHost, parkSignIn } from '@/lib/oauth/pending-grant'
 import { requireAgentWorkspaceId, requireLightSessionActor, workspaceActor } from '@/app/api/_auth/access'
 import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
-import { getVaultItem, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
+import { getVaultItem, getVaultOAuthClient, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { AppError, refusal, refusalOf, type ActionRefusal } from '@/lib/i18n/action-error'
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
@@ -27,7 +27,9 @@ async function htmlResult(result: CallbackResult, serverName?: string): Promise<
     return oauthPopupResponse({ channel: 'mcp-oauth', message: { type: 'mcp-oauth-error', ...target, ...failure }, label: await popupFailureLabel(failure) })
 }
 
-// `ctx.clientSecret` is only ever a dynamically registered client's, which belongs to that registration alone.
+// `ctx.clientSecret` is only ever a dynamically registered client's, which belongs to that registration
+// alone. The secret of a person's own OAuth app is never in it, so never in a parked sign-in either: the
+// engine reads it from the entry on every refresh.
 function tokenBundle(ctx: OAuthContext, token: ExchangedToken): McpTokenBundle {
     return {
         accessToken: token.accessToken,
@@ -37,9 +39,20 @@ function tokenBundle(ctx: OAuthContext, token: ExchangedToken): McpTokenBundle {
         tokenEndpoint: ctx.tokenEndpoint,
         clientId: ctx.clientId,
         clientSecret: ctx.clientSecret,
+        ...(ctx.tokenAuthMethod ? { tokenAuthMethod: ctx.tokenAuthMethod } : {}),
         resource: oauthResource(ctx),
         obtainedAt: Date.now(),
     }
+}
+
+// The code exchanged with the person's own OAuth app reads its secret from the entry, for this request alone.
+async function exchange(ctx: OAuthContext, code: string): Promise<ExchangedToken> {
+    if (!ctx.ownClient) return exchangeCode(ctx, code)
+    if (!ctx.vault) throw new Error("the person's own OAuth app signs in a Vault entry only")
+    const { conn } = await vaultContext(workspaceActor(ctx.vault.workspaceId))
+    const own = await getVaultOAuthClient(conn, await getVaultItem(conn, ctx.vault.itemId))
+    if (own?.clientId !== ctx.clientId) throw new Error('the OAuth app of this entry changed during the sign-in')
+    return exchangeCode({ ...ctx, clientSecret: own.clientSecret }, code)
 }
 
 // The Vault entry a sign-in was for, from its own context or from the ticket of an organization's address.
@@ -59,7 +72,7 @@ async function forgetRefusedScopes(target: { itemId: string; workspaceId: number
         const { conn } = await vaultContext(workspaceActor(target.workspaceId))
         const item = await getVaultItem(conn, target.itemId)
         if (!item.oauth?.extraScopes?.length) return null
-        await patchVaultItem(conn, item.id, { oauth: { serverName: item.oauth.serverName, url: item.oauth.url } })
+        await patchVaultItem(conn, item.id, { oauth: { serverName: item.oauth.serverName, url: item.oauth.url, ...(item.oauth.client ? { client: item.oauth.client } : {}) } })
         return refusal('extraScopeRefused', { name: item.name })
     } catch (err) {
         console.warn('mcp oauth: the refused scopes of a Vault entry could not be forgotten', err)
@@ -117,7 +130,7 @@ export async function GET(req: Request) {
         mobile = ctx.mobileGrant !== undefined
         serverName = ctx.serverName
         if (host) {
-            const token = tokenBundle(ctx, await exchangeCode(ctx, code))
+            const token = tokenBundle(ctx, await exchange(ctx, code))
             return finish({ ok: true, claim: await parkForHost(host, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token }) })
         }
         if (ctx.vault) {
@@ -126,7 +139,7 @@ export async function GET(req: Request) {
             const vaultGrant = callbackGrant(ctx)
             if (vaultGrant) {
                 desktop = vaultGrant.desktop
-                await parkSignIn(vaultGrant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: tokenBundle(ctx, await exchangeCode(ctx, code)) })
+                await parkSignIn(vaultGrant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: tokenBundle(ctx, await exchange(ctx, code)) })
                 return finish({ ok: true, claim: vaultGrant.jti })
             }
             // The member who started it, still allowed to add to this workspace's Vault.
@@ -134,7 +147,7 @@ export async function GET(req: Request) {
             if (actor.workspaceId !== ctx.vault.workspaceId) throw new AppError('signInOtherWorkspace')
             const vaultCtx = await vaultContext(actor)
             await assertCanAdd(actor)
-            const token = await exchangeCode(ctx, code)
+            const token = await exchange(ctx, code)
             await putVaultToken(vaultCtx.conn, ctx.vault.itemId, ctx.serverName, { ...tokenBundle(ctx, token), clientSecret: engineClientSecret({ ...ctx, refreshToken: token.refreshToken }) })
             return finish({ ok: true })
         }
@@ -144,7 +157,7 @@ export async function GET(req: Request) {
         // The session passed `manage` on the coworker's Box just above, or the grant was minted for someone who did.
         const actor = workspaceActor(workspaceId)
         const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, 'manage', actor)
-        const bundle = tokenBundle(ctx, await exchangeCode(ctx, code))
+        const bundle = tokenBundle(ctx, await exchange(ctx, code))
         if (grant) {
             await parkSignIn(grant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: bundle })
             return finish({ ok: true, claim: grant.jti })

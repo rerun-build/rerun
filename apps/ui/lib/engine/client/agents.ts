@@ -1,4 +1,4 @@
-import { agentArchivePlanSchema, agentDuplicateResultSchema, agentImportResultSchema, type AgentArchivePlan, type AgentDuplicateResult, type AgentImportResult } from '@rerun/contracts'
+import { agentArchivePlanSchema, agentDuplicateResultSchema, agentImportResultSchema, type AgentArchivePlan, type AgentDuplicateResult, type AgentImportResult, type TokenAuthMethod } from '@rerun/contracts'
 
 import {
     engineActivatedAutomationsSchema,
@@ -72,6 +72,7 @@ export type McpTokenBundle = {
     tokenEndpoint?: string
     clientId?: string
     clientSecret?: string
+    tokenAuthMethod?: TokenAuthMethod
     resource?: string
     obtainedAt?: number
 }

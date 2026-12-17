@@ -50,6 +50,7 @@ export {
     supportsStreamedUploads,
     supportsVault,
     supportsVaultInstance,
+    supportsVaultOAuthClient,
     supportsVaultRename,
 } from './client/capabilities'
 

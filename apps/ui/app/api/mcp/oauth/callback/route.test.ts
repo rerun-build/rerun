@@ -1,6 +1,6 @@
 import { findWorkspaceEngine, getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { putMcpToken, supportsVault } from '@/lib/engine/client'
-import { getVaultItem, listVaultItems, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
+import { getVaultItem, getVaultOAuthClient, listVaultItems, patchVaultItem, putVaultToken } from '@/lib/engine/vault-client'
 import { type OAuthContext, encodeContext, exchangeCode } from '@/lib/mcp-oauth'
 import { mintCallbackGrant } from '@/lib/oauth/mobile-ticket'
 import { parkSignIn } from '@/lib/oauth/pending-grant'
@@ -21,7 +21,7 @@ vi.mock('@/supabase/session/getServerSession', () => {
 })
 vi.mock('@/app/api/_services/workspace-engine.service', async () => ({ getWorkspaceConnection: vi.fn(), findWorkspaceEngine: vi.fn(), ...(await import('@/app/api/_services/no-engine-error')) }))
 vi.mock('@/lib/engine/client', () => ({ putMcpToken: vi.fn(), deleteMcpToken: vi.fn(), supportsVault: vi.fn(async () => false), supportsForemanCoworker: vi.fn(async () => false), listRuns: vi.fn() }))
-vi.mock('@/lib/engine/vault-client', () => ({ putVaultToken: vi.fn(), listVaultItems: vi.fn(async () => []), getVaultItem: vi.fn(), patchVaultItem: vi.fn() }))
+vi.mock('@/lib/engine/vault-client', () => ({ putVaultToken: vi.fn(), listVaultItems: vi.fn(async () => []), getVaultItem: vi.fn(), getVaultOAuthClient: vi.fn(), patchVaultItem: vi.fn() }))
 vi.mock('@/lib/oauth/pending-grant', () => ({ parkSignIn: vi.fn() }))
 vi.mock('@/lib/mcp-oauth', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/mcp-oauth')>()), exchangeCode: vi.fn() }))
 
@@ -399,6 +399,63 @@ describe('GET /api/mcp/oauth/callback with a Vault', () => {
             expect(putVaultToken).toHaveBeenCalledWith(expect.anything(), 'item-1', 'acme', expect.objectContaining({ accessToken: 'access', tokenEndpoint: CONTEXT.tokenEndpoint, resource: CONTEXT.mcpUrl }))
             expect(putMcpToken).not.toHaveBeenCalled()
             expect(deletesStateCookie(res)).toBe(true)
+        })
+
+        // RER-1282: the secret of the person's own app is read from the entry for the exchange, never
+        // carried in the cookie nor written with the token: the engine reads it from the entry to refresh.
+        describe("with the person's own OAuth app", () => {
+            const OWN_CONTEXT: OAuthContext = { ...VAULT_CONTEXT, clientId: 'my-app', tokenAuthMethod: 'client_secret_basic', ownClient: true }
+
+            beforeEach(() => {
+                vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-1', oauth: { serverName: 'acme', url: CONTEXT.mcpUrl, client: { clientId: 'my-app', tokenAuthMethod: 'client_secret_basic', secretVar: 'VAULT_ACME_OAUTH_CLIENT_SECRET' } } } as never)
+                vi.mocked(getVaultOAuthClient).mockResolvedValue({ clientId: 'my-app', clientSecret: 'my-secret', tokenAuthMethod: 'client_secret_basic' })
+            })
+
+            it('exchanges the code with the secret of the entry, and hands the entry the token without it', async () => {
+                signedIn('admin')
+                withContext(OWN_CONTEXT)
+
+                const res = await callback({ code: 'code-1', state: STATE })
+
+                expect(await res.text()).toContain('mcp-oauth-success')
+                expect(exchangeCode).toHaveBeenCalledWith(expect.objectContaining({ clientId: 'my-app', clientSecret: 'my-secret', tokenAuthMethod: 'client_secret_basic' }), 'code-1')
+                const token = vi.mocked(putVaultToken).mock.calls[0][3]
+                expect(token).toMatchObject({ clientId: 'my-app', tokenAuthMethod: 'client_secret_basic' })
+                expect(token.clientSecret).toBeUndefined()
+            })
+
+            it('parks the token for the desktop app without the secret', async () => {
+                vi.mocked(getServerSession).mockResolvedValue({ user: null, workspaceRefused: false } as never)
+                withContext({ ...OWN_CONTEXT, mobileGrant: mintCallbackGrant({ agentId: '', vaultItem: 'item-1', workspaceId: SESSION_WORKSPACE, userId: 'user-1', jti: 'row-1', desktop: 'stable' }) })
+
+                await callback({ code: 'code-1', state: STATE })
+
+                expect(exchangeCode).toHaveBeenCalledWith(expect.objectContaining({ clientSecret: 'my-secret' }), 'code-1')
+                const [, parked] = vi.mocked(parkSignIn).mock.calls[0]
+                expect(parked.kind === 'mcp' && parked.token.clientSecret).toBeFalsy()
+            })
+
+            it('refuses an entry whose OAuth app changed during the sign-in, before the code reaches the token endpoint', async () => {
+                signedIn('admin')
+                vi.mocked(getVaultOAuthClient).mockResolvedValue({ clientId: 'other-app', clientSecret: 'other', tokenAuthMethod: 'client_secret_post' })
+                withContext(OWN_CONTEXT)
+
+                const res = await callback({ code: 'code-1', state: STATE })
+
+                expect(await res.text()).toContain('mcp-oauth-error')
+                expect(exchangeCode).not.toHaveBeenCalled()
+                expect(putVaultToken).not.toHaveBeenCalled()
+            })
+        })
+
+        it('keeps the OAuth app of the entry when it forgets the scopes the provider refused', async () => {
+            const oauth = { serverName: 'acme', url: 'https://mcp.acme.test/mcp', client: { clientId: 'my-app', tokenAuthMethod: 'client_secret_post' } }
+            vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-1', name: 'Acme', oauth: { ...oauth, extraScopes: ['documents:write'] } } as never)
+            withContext(VAULT_CONTEXT)
+
+            await callback({ error: 'invalid_scope', state: STATE })
+
+            expect(patchVaultItem).toHaveBeenCalledWith(expect.anything(), 'item-1', { oauth })
         })
 
         it('refuses a member who manages no Box, before the code reaches the token endpoint', async () => {

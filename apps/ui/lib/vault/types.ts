@@ -1,4 +1,4 @@
-import type { VaultItemSummary } from '@rerun/contracts'
+import type { VaultItemSummary, VaultOAuthClient } from '@rerun/contracts'
 
 import type { AppConnectionStatus, AppSlug } from '@/lib/apps/types'
 import type { ConnectionTest } from '@/lib/services/connection-test'
@@ -35,9 +35,12 @@ export type AddVaultMcpInput = {
     agentIds?: string[]
     // Admins only.
     sharedWithAll?: boolean
+    // The OAuth app the person registered at the provider, for a remote server that registers none on
+    // its own. Its secret goes to the entry's `.env`; without one the app is public, PKCE alone.
+    oauthClient?: VaultOAuthClient
 }
 
-export type EditVaultMcpInput = Omit<AddVaultMcpInput, 'agentIds' | 'sharedWithAll' | 'query'>
+export type EditVaultMcpInput = Omit<AddVaultMcpInput, 'agentIds' | 'sharedWithAll' | 'query' | 'oauthClient'>
 
 export type VaultPaidAccount = {
     slug: AppSlug

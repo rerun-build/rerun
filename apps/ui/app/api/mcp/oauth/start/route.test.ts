@@ -230,6 +230,26 @@ describe('POST /api/mcp/oauth/start for a Vault entry', () => {
         expect(decodeContext(cookie.value)).toMatchObject({ agentId: '', serverName: 'acme', mcpUrl: 'https://mcp.acme.test/mcp', vault: { itemId: 'item-1', workspaceId: SESSION_WORKSPACE } })
     })
 
+    // RER-1282: X Ads registers no client, the person brings the OAuth app they made for it.
+    it("signs in with the person's own OAuth app, without registering any client", async () => {
+        vi.mocked(getVaultItem).mockResolvedValue({ ...entry, oauth: { ...entry.oauth, client: { clientId: 'my-app', tokenAuthMethod: 'client_secret_basic', secretVar: 'VAULT_ACME_OAUTH_CLIENT_SECRET' } } } as never)
+        documents[RESOURCE_METADATA_URL] = { authorization_servers: ['https://auth.acme.test'] }
+        documents[AUTH_SERVER_METADATA_URL] = { ...AUTH_SERVER_METADATA, client_id_metadata_document_supported: false }
+
+        const res = await start({ agentId: undefined, vaultItemId: 'item-1' })
+
+        expect(res.status).toBe(200)
+        const { authorizationUrl } = (await res.json()) as { authorizationUrl: string }
+        expect(new URL(authorizationUrl).searchParams.get('client_id')).toBe('my-app')
+        expect(new URL(authorizationUrl).searchParams.get('redirect_uri')).toBe('https://rerun.test/api/mcp/oauth/callback')
+        const [cookie] = res.cookies.getAll()
+        const ctx = decodeContext(cookie.value)
+        // The secret stays on the engine: the callback reads it from the entry.
+        expect(ctx).toMatchObject({ clientId: 'my-app', tokenAuthMethod: 'client_secret_basic', ownClient: true, vault: { itemId: 'item-1' } })
+        expect(ctx.clientSecret).toBeUndefined()
+        expect(fetchMock.mock.calls.map(([input]) => String(input))).not.toContain('https://auth.acme.test/register')
+    })
+
     it('refuses a server the entry does not sign in through', async () => {
         const res = await start({ agentId: undefined, vaultItemId: 'item-1', serverName: 'other' })
 

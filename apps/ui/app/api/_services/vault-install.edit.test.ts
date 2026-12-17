@@ -170,6 +170,15 @@ describe('editVaultMcp', () => {
         expect(vi.mocked(patchVaultItem).mock.calls[1][2]).toMatchObject({ mcpServers: LOURO.mcpServers, oauth: LOURO.oauth, status: 'needs_auth' })
     })
 
+    // RER-1282: the secret of the person's own OAuth app goes with the sign-in it was for.
+    it("forgets the secret of the person's own OAuth app once a header replaces the sign-in", async () => {
+        const secretVar = 'VAULT_LOURO_OAUTH_CLIENT_SECRET'
+        vi.mocked(getVaultItem).mockResolvedValueOnce({ ...LOURO, oauth: { ...LOURO.oauth, client: { clientId: 'cid', tokenAuthMethod: 'client_secret_post', secretVar } }, envKeys: [secretVar] } as never)
+        await editVaultMcp('louro', { name: 'louro', url: 'https://wrong.louro.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer k' }] })
+        expect(edited()).toMatchObject({ oauth: null })
+        expect(updateVaultItemEnv).toHaveBeenLastCalledWith({}, 'louro', { remove: [secretVar] })
+    })
+
     it('edits only the server of a custom MCP entry', async () => {
         vi.mocked(getVaultItem).mockResolvedValueOnce({ ...LOURO, kind: 'service' } as never)
         await expect(editVaultMcp('louro', { name: 'louro', url: 'https://mcp.louro.test/mcp' })).rejects.toThrow()

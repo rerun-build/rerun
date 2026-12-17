@@ -44,6 +44,7 @@ import {
     ENGINE_CAPABILITY_SIDE_QUESTION,
     ENGINE_CAPABILITY_VAULT,
     ENGINE_CAPABILITY_VAULT_INSTANCE,
+    ENGINE_CAPABILITY_VAULT_OAUTH_CLIENT,
     ENGINE_CAPABILITY_VAULT_RENAME,
     type ReasoningEffort,
 } from '@rerun/contracts'
@@ -113,6 +114,8 @@ const CAPABILITY_CHECKS = {
     supportsVaultRename: ENGINE_CAPABILITY_VAULT_RENAME,
     // An account added before its app took several accounts can move to an instance of its own.
     supportsVaultInstance: ENGINE_CAPABILITY_VAULT_INSTANCE,
+    // A Vault item keeps the OAuth app a person registered at the provider, and hands it back to the hub.
+    supportsVaultOAuthClient: ENGINE_CAPABILITY_VAULT_OAUTH_CLIENT,
     // The Chief of Staff manages the Vault, and its brief may carry more than 64 tools.
     supportsForemanVault: ENGINE_CAPABILITY_FOREMAN_VAULT,
     // The Chief of Staff's suggest_service keeps the coworker its card connects the apps to.
@@ -178,6 +181,7 @@ export const {
     supportsVault,
     supportsVaultRename,
     supportsVaultInstance,
+    supportsVaultOAuthClient,
     supportsForemanVault,
     supportsServiceTarget,
     supportsForemanToolRules,

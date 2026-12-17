@@ -383,6 +383,7 @@ describe('engine capabilities', () => {
         ['supportsVault', contracts.ENGINE_CAPABILITY_VAULT],
         ['supportsVaultRename', contracts.ENGINE_CAPABILITY_VAULT_RENAME],
         ['supportsVaultInstance', contracts.ENGINE_CAPABILITY_VAULT_INSTANCE],
+        ['supportsVaultOAuthClient', contracts.ENGINE_CAPABILITY_VAULT_OAUTH_CLIENT],
         ['supportsForemanVault', contracts.ENGINE_CAPABILITY_FOREMAN_VAULT],
         ['supportsServiceTarget', contracts.ENGINE_CAPABILITY_SERVICE_TARGET],
         ['supportsForemanToolRules', contracts.ENGINE_CAPABILITY_FOREMAN_TOOL_RULES],
@@ -446,6 +447,7 @@ describe('engine capabilities', () => {
                 'supportsStreamedUploads',
                 'supportsVault',
                 'supportsVaultInstance',
+                'supportsVaultOAuthClient',
                 'supportsVaultRename',
             ].sort()
         )

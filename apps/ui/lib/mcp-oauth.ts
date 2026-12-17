@@ -14,6 +14,8 @@
 // - Refused: a server or an endpoint on a private address or a name that does not resolve, a
 //   `resource_metadata` of another origin than the server, a client Rerun registered itself
 //   (PRE_REGISTERED_CLIENTS) used for another MCP origin than its own.
+// - A server that registers no client at all: the person's own OAuth app, kept on its Vault entry
+//   (RER-1282), comes before every other client, Rerun's own included.
 // Accepted risk: a malicious server the customer added themselves can open a third party's consent page.
 // A new server that fails: add its real discovery documents to `mcp-oauth-corpus/` and apply this
 // policy, never decide it again for that server.
@@ -24,7 +26,7 @@ import { assertPublicUrl, fetchPublic, hostReach } from '@/lib/net/public-fetch'
 import { openContext, sealContext } from '@/lib/oauth/context-cookie'
 import type { HostReturn } from '@/lib/oauth/host-sign-in'
 import { requestOrigin } from '@/lib/request-host'
-import { RERUN_BRAND } from '@rerun/contracts'
+import { RERUN_BRAND, signTokenRequest, type TokenAuthMethod, type VaultOAuth } from '@rerun/contracts'
 import { isIP } from 'node:net'
 import { discardBody } from '@/lib/net/discard-body'
 
@@ -47,6 +49,11 @@ export type OAuthContext = {
     tokenEndpoint: string
     clientId: string
     clientSecret?: string
+    // Absent: the secret goes in the form body.
+    tokenAuthMethod?: TokenAuthMethod
+    // The person's own OAuth app of the Vault entry: its secret never rides in this cookie, the
+    // callback reads it from the entry for the exchange alone.
+    ownClient?: true
     redirectUri: string
     // The workspace of the tab that started the sign-in. The callback's popup names none, and the
     // Chief of Staff has no row to name its own.
@@ -79,7 +86,7 @@ export type DiscoveredMetadata = {
 export type SignInEndpoints = Pick<DiscoveredMetadata, 'authorizationEndpoint' | 'tokenEndpoint' | 'scopesSupported'> & { authorizeParams?: Record<string, string> }
 
 // `signIn` replaces the discovered endpoints for a client the authorization server does not serve.
-export type ClientInfo = { clientId: string; clientSecret?: string; signIn?: SignInEndpoints }
+export type ClientInfo = { clientId: string; clientSecret?: string; tokenAuthMethod?: TokenAuthMethod; signIn?: SignInEndpoints }
 
 const appOrigin = (req: Request): string => requestOrigin(req.headers)
 
@@ -424,7 +431,19 @@ export function isPreRegistered(mcpUrl: string): boolean {
     return preRegisteredClient(mcpUrl) !== null
 }
 
-export async function resolveClient(metadata: DiscoveredMetadata, mcpUrl: string, req: Request, clientName?: string): Promise<ClientInfo | null> {
+// The OAuth app a person registered at the provider for a Vault entry, without its secret.
+export function ownClientOf(oauth: VaultOAuth | undefined): ClientInfo | undefined {
+    const client = oauth?.client
+    return client ? { clientId: client.clientId, tokenAuthMethod: client.tokenAuthMethod } : undefined
+}
+
+// `ownClient`: the OAuth app the person registered at the provider for this entry, used as it is,
+// unless it names an app Rerun keeps for another server.
+export async function resolveClient(metadata: DiscoveredMetadata, mcpUrl: string, req: Request, clientName?: string, ownClient?: ClientInfo): Promise<ClientInfo | null> {
+    if (ownClient) {
+        if (isRerunClientId(ownClient.clientId)) throw new Error('this Client ID is an app Rerun keeps for another server')
+        return ownClient
+    }
     const preRegistered = preRegisteredClient(mcpUrl)
     if (preRegistered) return { clientId: preRegistered.clientId, signIn: preRegistered.signIn }
 
@@ -489,17 +508,12 @@ export async function exchangeCode(ctx: OAuthContext, code: string): Promise<Exc
         grant_type: 'authorization_code',
         code,
         redirect_uri: ctx.redirectUri,
-        client_id: ctx.clientId,
         code_verifier: ctx.verifier,
         resource: oauthResource(ctx),
     })
-    const clientSecret = clientSecretFor(ctx)
-    if (clientSecret) body.set('client_secret', clientSecret)
-    const res = await fetchPublic(ctx.tokenEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-        body: body.toString(),
-    })
+    const headers: Record<string, string> = { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }
+    signTokenRequest(body, headers, { clientId: ctx.clientId, clientSecret: clientSecretFor(ctx), tokenAuthMethod: ctx.tokenAuthMethod })
+    const res = await fetchPublic(ctx.tokenEndpoint, { method: 'POST', headers, body: body.toString() })
     if (!res.ok) {
         const detail = await res.text().catch(() => '')
         throw new Error(`token exchange failed (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`)

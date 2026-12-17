@@ -10,7 +10,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
 import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, buildManagedAuthorizeUrl, encodeManagedContext, managedCallbackUrl } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
-import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type OAuthContext, buildAuthorizeUrl, callbackUrl, discoverAuthServer, encodeContext, resolveClient, withExtraScopes } from '@/lib/mcp-oauth'
+import { OAUTH_COOKIE_PATH, OAUTH_COOKIE_PREFIX, type ClientInfo, type OAuthContext, buildAuthorizeUrl, callbackUrl, discoverAuthServer, encodeContext, ownClientOf, resolveClient, withExtraScopes } from '@/lib/mcp-oauth'
 import { createPkce } from '@/lib/oauth/pkce'
 import { appReturnUrl } from '@/lib/oauth/app-return'
 import { mintCallbackGrant, verifyConnectTicket, type ConnectTicket } from '@/lib/oauth/mobile-ticket'
@@ -38,10 +38,10 @@ async function dropUnclaimedSignIns(): Promise<void> {
     }
 }
 
-async function mcpOAuthRedirect(req: Request, target: { workspaceId: number; agentId: string; serverName: string; url: string; mobileGrant: string; vault?: OAuthContext['vault']; extraScopes?: string[] }): Promise<NextResponse> {
+async function mcpOAuthRedirect(req: Request, target: { workspaceId: number; agentId: string; serverName: string; url: string; mobileGrant: string; vault?: OAuthContext['vault']; extraScopes?: string[]; ownClient?: ClientInfo }): Promise<NextResponse> {
     await assertSignInOffered(target.workspaceId, { mcpUrl: target.url })
     const discovered = withExtraScopes(await discoverAuthServer(target.url), target.extraScopes)
-    const clientInfo = await resolveClient(discovered, target.url, req, (await workspaceBrand(target.workspaceId)).name)
+    const clientInfo = await resolveClient(discovered, target.url, req, (await workspaceBrand(target.workspaceId)).name, target.ownClient)
     if (!clientInfo?.clientId) throw new Error('No OAuth client available for this provider')
     const metadata = withExtraScopes({ ...discovered, ...clientInfo.signIn }, target.extraScopes)
 
@@ -55,6 +55,8 @@ async function mcpOAuthRedirect(req: Request, target: { workspaceId: number; age
         tokenEndpoint: metadata.tokenEndpoint,
         clientId: clientInfo.clientId,
         clientSecret: clientInfo.clientSecret,
+        ...(clientInfo.tokenAuthMethod ? { tokenAuthMethod: clientInfo.tokenAuthMethod } : {}),
+        ...(target.ownClient ? { ownClient: true as const } : {}),
         redirectUri: callbackUrl(req),
         mobileGrant: target.mobileGrant,
         ...(target.vault ? { vault: target.vault } : {}),
@@ -92,7 +94,7 @@ export async function GET(req: Request) {
             const brokered = item.composio ? await beginVaultComposio(req, workspaceId, item, mobileGrant) : item.managed ? await beginVaultManaged(req, workspaceId, item, mobileGrant) : null
             if (brokered) return redirect(brokered.url, brokered.cookie)
             if (!item.oauth) throw new AppError('vaultEntryOtherServer')
-            return await mcpOAuthRedirect(req, { workspaceId, agentId, serverName: item.oauth.serverName, url: item.oauth.url, mobileGrant, vault: { itemId: item.id, workspaceId }, extraScopes: item.oauth.extraScopes })
+            return await mcpOAuthRedirect(req, { workspaceId, agentId, serverName: item.oauth.serverName, url: item.oauth.url, mobileGrant, vault: { itemId: item.id, workspaceId }, extraScopes: item.oauth.extraScopes, ownClient: ownClientOf(item.oauth) })
         }
 
         // The server's url is read off the agent now, never carried from the app: it is where the
