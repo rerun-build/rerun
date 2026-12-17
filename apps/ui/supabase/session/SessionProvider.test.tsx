@@ -16,6 +16,9 @@ const mocks = vi.hoisted(() => ({
     subscriptions: {} as Record<string, { onDelete?: (row: { user_id: string; workspace_id: number }) => void; onResync?: () => void }>,
     signOut: vi.fn<(options?: { scope: string }) => Promise<void>>(async () => {}),
     resetCrisp: vi.fn(),
+    experimentArms: {} as Record<string, string>,
+    register: vi.fn(),
+    setPersonProperties: vi.fn(),
 }))
 
 // Every read waits until the test lets it through: what the provider shows before that came from
@@ -67,9 +70,9 @@ vi.mock('@/hooks/useSessionReplay', () => ({ useSessionReplay: () => {} }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ reset: () => {} }) } }))
 vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({ reset: () => {} }) } }))
 vi.mock('@/lib/workspace/workspace-switch', () => ({ enterActiveWorkspace: () => {}, isWorkspaceSwitchInFlight: () => false }))
-vi.mock('posthog-js', () => ({ default: { register: () => {}, unregister: () => {}, reset: () => {}, resetGroups: () => {}, setPersonProperties: () => {} } }))
+vi.mock('posthog-js', () => ({ default: { register: mocks.register, unregister: () => {}, reset: () => {}, resetGroups: () => {}, setPersonProperties: mocks.setPersonProperties } }))
 vi.mock('@rerun/analytics/client', () => ({ track: () => {}, readAttribution: () => ({ first: {}, last: {} }), getCookie: () => undefined, identifyPerson: () => {}, joinWorkspaceGroup: () => {}, setSharedCookie: () => {}, deleteSharedCookie: () => {} }))
-vi.mock('@rerun/analytics/experiments', () => ({ experimentProperties: () => ({}), readExperimentCookie: () => ({}), STALE_EXPERIMENT_PROPERTIES: [], writeExperimentVariants: () => {} }))
+vi.mock('@rerun/analytics/experiments', () => ({ experimentProperties: (arms: Record<string, string>) => Object.fromEntries(Object.entries(arms).map(([key, value]) => [`ab_${key}`, value])), readExperimentCookie: () => mocks.experimentArms, STALE_EXPERIMENT_PROPERTIES: [], writeExperimentVariants: () => {} }))
 vi.mock('@rerun/cloud/billing', () => ({ isSubscriptionEntitled: () => false, TRIAL_CARD_PROPERTY: 'trial', trialArm: () => null }))
 vi.mock('@/lib/crisp', () => ({ resetCrisp: mocks.resetCrisp }))
 vi.mock('@rerun/cloud/phone', () => ({ PHONE_STATUS_COLUMNS: ['user_id'], phoneStatusOf: () => 'verified' }))
@@ -116,6 +119,9 @@ beforeEach(() => {
     mocks.urlWorkspace = null
     mocks.tabWorkspace = null
     mocks.resetCrisp.mockClear()
+    mocks.experimentArms = {}
+    mocks.register.mockClear()
+    mocks.setPersonProperties.mockClear()
     root = createRoot(document.createElement('div'))
 })
 
@@ -273,5 +279,21 @@ describe('SessionProvider and the support chat', () => {
         await authEvent('TOKEN_REFRESHED', 'u1')
         await authEvent('SIGNED_IN', 'u1')
         expect(mocks.resetCrisp).not.toHaveBeenCalled()
+    })
+})
+
+describe('SessionProvider and the landing test', () => {
+    it('tags the events and the person with the arm the landing drew, so a trial started on the server is split by it', async () => {
+        mocks.experimentArms = { hero_scene1: 'board' }
+        await mount(INITIAL)
+        await authEvent('INITIAL_SESSION', 'u1')
+        expect(mocks.register).toHaveBeenCalledWith({ ab_hero_scene1: 'board' })
+        expect(mocks.setPersonProperties).toHaveBeenCalledWith(undefined, { ab_hero_scene1: 'board' })
+    })
+
+    it('sets nothing for a visitor the landing never enrolled', async () => {
+        await mount(INITIAL)
+        await authEvent('INITIAL_SESSION', 'u1')
+        expect(mocks.setPersonProperties).not.toHaveBeenCalled()
     })
 })

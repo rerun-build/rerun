@@ -278,11 +278,15 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     // reading it again here is what makes the app's events carry the arm, from signup to activation.
     // Relying on PostHog's super property propagation would not be enough, its persistence is
     // `localStorage+cookie` and localStorage does not cross subdomains. Replayed on every identity
-    // change, because `posthog.reset()` clears them.
+    // change, because `posthog.reset()` clears them. The person property, set once, is what splits
+    // `trial_started`, sent by the server without any super property, even when the landing's
+    // anonymous person was never merged into this one.
     useEffect(() => {
         for (const stale of STALE_EXPERIMENT_PROPERTIES) posthog.unregister(stale)
         const properties = experimentProperties(readExperimentCookie())
-        if (Object.keys(properties).length > 0) posthog.register(properties)
+        if (Object.keys(properties).length === 0) return
+        posthog.register(properties)
+        posthog.setPersonProperties(undefined, properties)
     }, [session?.user?.id])
 
     // The trial test is drawn from the workspace, so only a workspace still facing the offer is

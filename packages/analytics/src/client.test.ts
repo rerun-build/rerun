@@ -299,6 +299,14 @@ describe('attribution', () => {
         expect(cookie('rr_last_attribution')).toBeUndefined()
     })
 
+    it('clears the arm of the landing test on a refusal, in the app as on the landing', async () => {
+        const client = await freshClient()
+        client.startAnalytics({})
+        document.cookie = 'rerun-ab=hero_scene1:board; path=/'
+        client.stopAnalytics()
+        expect(document.cookie).not.toMatch(/rerun-ab=[^;]/)
+    })
+
     it('falls back on what PostHog kept of the first visit', async () => {
         arriveOn('')
         posthog.get_property = vi.fn((key: string) => ({ $initial_utm_source: 'linkedin', $initial_li_fat_id: 'li1', $initial_referring_domain: 'news.ycombinator.com' })[key])

@@ -16,6 +16,7 @@ import {
     type AttributionTouches,
     type EventName,
 } from './index'
+import { EXPERIMENT_COOKIE } from './experiments'
 import { campaignPropertiesOf, firstClickId, isCampaignParam, isPaidVisit, PASSIVE_EVENTS, visitSource, visitTemperature, type VisitSignal, type VisitSource } from './visit'
 
 // Nothing in here is allowed to touch the browser storage before `startAnalytics` has been called,
@@ -50,6 +51,7 @@ const FUNNEL_COOKIES = [
     'rr_verif_sent_at',
     'rr_signup_at',
     'rr_ab_person',
+    EXPERIMENT_COOKIE,
 ]
 
 const HYDRATION_MISMATCH = /Minified React error #(418|423|425)\b/
