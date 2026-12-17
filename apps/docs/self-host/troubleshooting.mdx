@@ -196,21 +196,35 @@ See [Grok](/self-host/models#grok).
 
 See [Google AI](/self-host/models#google-ai).
 
+## A coworker on Kimi stops on "No Kimi Code plan", a limit or a sign-in
+
+- **No Kimi Code plan**: the Kimi account you signed in with has no plan that includes Kimi Code. Subscribe to Plus or above on Kimi's site, or sign in with another account. Signing in again with the same account does not help.
+- **Kimi Code usage limit reached** (or **weekly**, **monthly**): a usage window of the plan is spent. The message says when it resets; until then coworkers move to your backup models, if you set any in **AI providers**, and routines wait for the reset.
+- **Not in your Kimi Code plan**, or "Kimi Code plan does not include" a model: Kimi refused that model to the account, for example a HighSpeed model below the Pro plan. Pick another one of the connection: the model stays greyed for 6 hours.
+- **Sign in again**, or "Kimi sign-in refused (401)": Kimi no longer accepts the sign-in, expired or revoked. Open the connection in **AI providers** and sign in again.
+- "Kimi limits how many requests this account runs at once": Kimi turned the request away because the account was already busy, for example with Kimi Code open on your own computer at the same time. Rerun does not retry it nor move to another account: send the message again once the other use is over. Rerun itself sends one turn at a time per Kimi connection.
+- "Kimi refused this version of Kimi Code CLI": Kimi no longer serves the version of the command-line tool this engine pins. Update the engine.
+- The code ran out before you approved it: click **Get a new code**.
+- **Kimi Code** missing from **Add subscription**: the engine is older than Kimi, or runs on a machine Kimi publishes no command-line tool for. Update it, or set `RERUN_KIMI_PATH`.
+- The machine could not download the command-line tool: it needs about 400 MB of free disk and must reach github.com, auth.kimi.ai and api.kimi.ai. Or set `RERUN_KIMI_PATH` to a binary you installed.
+
+See [Kimi](/self-host/models#kimi).
+
 ## A coworker on Claude stops on "Model not in your Claude plan"
 
 The Claude plan does not serve the model picked: a **1M** variant (such as **Opus 4.6 1M**) that it only serves with usage credits turned on, or a model it does not include, such as Fable. Click **Switch** and pick a model without **1M** (Opus 5.5, Sonnet 5.5, Sonnet 4.6…), or turn on usage credits in your Claude settings. The plan itself is not spent, so the coworker does not move to your backup models nor to the Rerun credit.
 
-See [Your Claude, ChatGPT, Grok or Google AI plan](/self-host/models#your-claude-chatgpt-grok-or-google-ai-plan).
+See [Your Claude, ChatGPT, Grok, Google AI or Kimi plan](/self-host/models#your-claude-chatgpt-grok-google-ai-or-kimi-plan).
 
 ## A coworker on ChatGPT stops on "Connection signed out"
 
 OpenAI no longer renews the ChatGPT sign-in: its refresh token was already used, expired or was revoked. An older version shows the Codex message instead: "Your access token could not be refreshed". The chat offers **Reconnect**, the connection shows as signed out in **AI providers**, and your backup models no longer pick it. Open the connection and click **Sign in again**. An older engine could lose a renewed sign-in when several coworkers used the same ChatGPT plan at once: update the engine. The same notice shows when the ChatGPT workspace of that sign-in was deactivated, a Team or Business plan that ended (`deactivated_workspace`): signing in again with the same account fails the same way, so sign in with an account whose plan is active, or pick another model for the coworker.
 
-See [Your Claude, ChatGPT, Grok or Google AI plan](/self-host/models#your-claude-chatgpt-grok-or-google-ai-plan).
+See [Your Claude, ChatGPT, Grok, Google AI or Kimi plan](/self-host/models#your-claude-chatgpt-grok-google-ai-or-kimi-plan).
 
 ## The Chief of Staff does not answer
 
-The Chief of Staff runs on the workspace's engine, on the model picked for it like any coworker. If it answers "Set OPENROUTER_API_KEY to run the Rerun models", set the key, or connect a provider or your Claude, ChatGPT, Grok or Google AI plan from its model picker and pick it. Look for `[llm]` or OpenRouter errors in `docker compose logs app`: an empty balance or a spending limit on the key stops it too.
+The Chief of Staff runs on the workspace's engine, on the model picked for it like any coworker. If it answers "Set OPENROUTER_API_KEY to run the Rerun models", set the key, or connect a provider or your Claude, ChatGPT, Grok, Google AI or Kimi plan from its model picker and pick it. Look for `[llm]` or OpenRouter errors in `docker compose logs app`: an empty balance or a spending limit on the key stops it too.
 
 ## "MOBILE_OAUTH_TICKET_SECRET is not configured on this server."
 

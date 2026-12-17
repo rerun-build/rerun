@@ -110,7 +110,7 @@ version the folder is at against the one this build takes it to.
   run, `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
-  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `vault`, `vault.rename` (a
+  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `connections.kimi` (a Kimi Code plan runs on the box and signs in there by device code, see Kimi connections; absent on a machine Moonshot publishes no CLI for, unless `RERUN_KIMI_PATH` names one), `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `messages.page`
@@ -432,10 +432,11 @@ once makes it available to every agent, and each agent points at one through `co
 Several connections can share a provider, which is the point: one Claude subscription per person.
 
 `provider` is one of `rerun`, `anthropic`, `claude`, `codex`, `openai`, `google`, `openrouter`,
-`opencode`, `custom`, `grok`, `antigravity` (`providerSchema` in `packages/contracts/src/agent.ts`). `claude` and
+`opencode`, `custom`, `grok`, `antigravity`, `kimi` (`providerSchema` in `packages/contracts/src/agent.ts`). `claude` and
 `codex` are the Claude and ChatGPT subscriptions, run through the Claude Code and Codex CLIs; `grok`
 is the Grok subscription, run in the engine's own loop (see Grok connections below); `antigravity` is
-a Google AI plan, run through Antigravity's CLI (see Antigravity connections below).
+a Google AI plan, run through Antigravity's CLI (see Antigravity connections below); `kimi` is a Kimi
+Code plan, run through Kimi Code CLI (see Kimi connections below).
 
 Credentials live in `connections/<id>/.env` (chmod 600) and are **never returned** by any
 endpoint. A Codex connection also owns `connections/<id>/.codex/`, so the agents sharing a
@@ -472,6 +473,7 @@ Readings are kept in memory and taken:
 - `opencode`: see OpenCode connections below.
 - `grok`: see Grok connections below.
 - `antigravity`: see Antigravity connections below.
+- `kimi`: see Kimi connections below.
 
 The list answers with the reading it holds, after waiting at most 5 seconds for one already under way.
 With `?fresh=1` it starts the reads that are due first, then waits for them (5 seconds at most), so
@@ -689,6 +691,91 @@ closed after 5 minutes without a session.
   verified → "Google needs to verify this account" and Google's link, a model with no room → a retry,
   a 429 with room left in the plan → a refusal never retried, a sign-in refused (`-32000`) → "Antigravity
   sign-in refused (401)" once it failed again at 5, 10 and 20 seconds.
+
+### Kimi connections
+
+`provider: "kimi"` is a Kimi Code plan (Moonshot AI), run through Kimi Code CLI (`kimi`). Kimi's
+guidelines reserve the plan for interactive use and ask not to use it for non-interactive automation:
+the engine runs it only through Kimi's own CLI, unchanged and under its own identity, one turn at a
+time per connection, and what Kimi makes of routines and triggers is on the customer's account. The
+engine pins one version (`KIMI_VERSION` in `src/runtime/kimi-cli.ts`, `2.10.1`) and downloads it from
+the GitHub release of `@moonshot-ai/kimi-code`, archive and binary checksums checked, on the first
+sign-in of a box or the first run after a restore: about 65 MB, 185 MB once unpacked under
+`<data dir>/tools/kimi/<version>/`, which the backups leave out (400 MB of free disk asked for). A box
+that never connects Kimi never downloads it. Its updater and its telemetry are off
+(`KIMI_CODE_NO_AUTO_UPDATE`, `KIMI_DISABLE_TELEMETRY`). `RERUN_KIMI_PATH` points at another binary
+instead.
+
+The sign-in happens on the box with a device code (`kimi login --region global`): the person approves
+the code on kimi.ai and pastes nothing back. Only the global region (kimi.ai) signs in; accounts of
+kimi.com (mainland China) are not offered. The tokens never leave the box.
+
+- `POST /connections/kimi/sign-in` starts the sign-in in a folder of its own (`kimi-sign-in/<id>/`,
+  emptied at start) and answers `201 { signInId, verificationUrl, userCode, expiresAt, pollIntervalMs }`:
+  Kimi's link (`https://www.kimi.ai/code/authorize_device?user_code=…`, the code filled in), the code,
+  when the code runs out (ms, 30 minutes or the shorter lifetime Kimi gives it) and how often to poll
+  (5 s). The CLI and `open`/`xdg-open` are kept from opening a browser. At most 4 sign-ins wait at
+  once: a fifth ends the oldest one, and `429 { code: "busy" }` comes only while all 4 are being
+  stored. A box that cannot run the CLI answers `503 { code: "runtime_unavailable" }`.
+- `POST /connections/kimi/sign-in/:signInId/poll` with `{ connectionId?, name? }` answers
+  `{ status: "pending" }` until the code is approved. The poll that finds the CLI signed in creates
+  the connection (named `name`, `Kimi` by default), or signs `connectionId` in again, and answers
+  `{ status: "connected", connectionId, connection }` with its summary; polls in the next 5 minutes get
+  the same answer. Errors carry a `code`: `expired` (`410`, the code ran out, the CLI ended without
+  an account or the engine restarted: start again), `account_already_connected` (`409`, one Kimi
+  account per connection, told apart by the `user_id` of its token), `not_kimi` (`400`).
+- `DELETE /connections/kimi/sign-in/:signInId` ends the sign-in and removes its folder (`204`).
+
+The connection keeps the refresh token in `.env` (`KIMI_OAUTH_REFRESH_TOKEN`, with `KIMI_ACCOUNT_ID`
+and `KIMI_REGION`), and owns `connections/<id>/.kimi-code/`, the `KIMI_CODE_HOME` of every `kimi`
+process it runs: the CLI's token file (chmod 600, written back from `.env` when it is missing), its
+settings (`config.toml`) and its sessions. The access token lives 15 minutes and the refresh token
+turns at every refresh and serves once: the CLI renews them, and the engine copies the CLI's latest
+back to `.env` after each run, so a restore never writes back a spent one. `DELETE /connections/:id`
+stops its process and removes the folder with the tokens. It does not revoke the sign-in at Kimi.
+
+A run goes through `kimi acp`, one process per connection (closed after 5 minutes without a session),
+over the Agent Client Protocol:
+
+- One turn at a time per connection: the coworkers and the Chief of Staff on the same account wait
+  for each other, so Kimi never gets two requests at once from it. What a turn runs itself (a tool
+  that calls another agent on the same connection, a vision question) runs inside that turn.
+- The process runs as the CLI's `agent`, replaced whole (`agents/agent.md`, `override: true`) with
+  none of Kimi's own tools, no sub-agent, in an empty folder, so no `AGENTS.md` of anyone's becomes a
+  second prompt. The run's prompt opens the conversation. Rerun's tools are served to it on an MCP
+  server over loopback HTTP behind a token of the run, the coworker's servers through the engine's
+  relays, every tool loaded at once (`[mcp] default_deferred = false`), with Rerun's tool timeout.
+  Moonshot's own search and fetch are off: Rerun's `web_search` stays. In the `default` mode every tool
+  call asks permission: a tool of a server the run handed over (`mcp__*`) is allowed once, anything
+  else refused.
+- A tool still running at 165 s answers with an id and goes on, and `tool_result_wait` waits for its
+  result; a result is cut below 9,000 bytes and saved whole, read on with `tool_result_read`, as on
+  Antigravity. An image a tool returns, and the image of a `vision_analyze` call, go to the model in
+  the prompt.
+- A conversation keeps its session: the next message resumes it (`session/resume`) and sends only
+  itself. A session gone starts again from the conversation written as text.
+- The model (`kimi/<id>`, set as `kimi-code/<id>`) and its thinking level (`low`, `high`, `max`; none
+  on `kimi-for-coding-highspeed`, never off) are set on the session (`session/set_config_option`).
+  `kimi/kimi-for-coding` (Kimi K2.8) is the default, the one model every coding tier serves.
+- `cliModels` are read off every session it opens, on create (a session opened and closed at once,
+  no model call) and once a day on `GET /connections`. Kimi lists every model of the plan whatever the
+  tier, `k3` and `k3-256k` (retiring) left out: a run refused on a model locks it for 6 hours.
+- `planLimits` reads `GET {base}/usages` (`https://api.kimi.ai/coding/v1/usages`) with the access
+  token the CLI holds and `User-Agent: Rerun/<commit>`, never a model call and never a refresh of the
+  token: `limit_5h` → `session`, `limit_7d` → `weekly` (older plans), `limit_month_code` (or
+  `limit_month_total`) → `monthly`. `{}` is an account without a Kimi Code plan. Extra Usage
+  (`boosterWallet`) is not reported.
+- The context window is 240k for every model, under the 256k Kimi serves below the Pro tier, so
+  Rerun compacts before Kimi refuses a session ("exceeded model token limit").
+- What Kimi says instead of running a turn is rewritten into a sentence the chat knows: an account
+  without Kimi Code (`-32000` "…does not have access to Kimi Code…", "unable to verify your
+  membership") → "No Kimi Code plan on this Kimi account", told apart from a sign-in refused; a spent
+  window → "Kimi Code limit reached: 5-hour window · resets …" (weekly, monthly; read again from
+  `/usages`); a model refused → "Kimi Code plan does not include" and its id; "concurrent request
+  limit" → "Kimi limits how many requests this account runs at once", never retried; a sign-in
+  refused → "Kimi sign-in refused (401)"; `access_terminated_error` → "Kimi refused this version of
+  Kimi Code CLI", logged as an error to move `KIMI_VERSION`. A busy or overloaded service goes on in
+  Kimi's words, retried.
 
 ### Custom connections
 

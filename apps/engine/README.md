@@ -44,7 +44,7 @@ engine.key, hub.json        a paired server's own API key and the app it paired 
 update.log                  output of the self-updater
 config.env                  a link to /etc/rerun/config.env, the environment file of the systemd unit (release layout)
 agents/<id>/                one folder per coworker (below); agents/foreman/ is the Chief of Staff
-connections/<id>/           an AI provider credential: connection.json, .env (0600), .codex/, .agy/ (the HOME of Antigravity's CLI on a Google AI plan)
+connections/<id>/           an AI provider credential: connection.json, .env (0600), .codex/, .agy/ (the HOME of Antigravity's CLI on a Google AI plan), .kimi-code/ (the KIMI_CODE_HOME of Kimi Code CLI on a Kimi Code plan)
 connections/default.json    the connection and model a coworker with no pin of its own runs on
 connections/backups.json    the models a run moves to, in order, when its subscription hits its limit
 vault/<id>/                 the Vault: item.json, .env (0600), tokens/<server>.json
@@ -57,6 +57,9 @@ brain-skills/<slug>/        skills of the Brain every coworker uses, beside .bra
 mcp-packages/               MCP servers declared as `npx <package>`, installed once
 tools/agy/<version>/        Antigravity's CLI, downloaded on the first Google AI plan connected (left out of the backups)
 agy-sign-in/<id>/           a Google sign-in under way, moved into its connection once it went through; emptied at start
+tools/kimi/<version>/       Kimi Code CLI, downloaded on the first Kimi Code plan connected (left out of the backups)
+tools/no-browser/           the `open` and `xdg-open` that do nothing, first on the PATH of Kimi Code CLI
+kimi-sign-in/<id>/          a Kimi sign-in under way, moved into its connection once it went through; emptied at start
 mcp-credentials/            empty since the files of `${file:VAR}` moved to memory; removed at start
 ```
 
@@ -427,6 +430,7 @@ with room (the inotify watches, a full `/tmp`) is left as it was said.
 | `RERUN_LOG_LEVEL` | `info` | pino log level (`fatal`, `error`, `warn`, `info`, `debug`, `trace`) |
 | `RERUN_CODEX_PATH` | _unset_ (`/usr/local/bin/codex` in the image) | Absolute path to the Codex CLI, when it is not on the service user's `PATH` |
 | `RERUN_AGY_PATH` | _unset_ | Absolute path to Antigravity's CLI. Unset, the engine downloads the version it pins on the first Google AI plan connected |
+| `RERUN_KIMI_PATH` | _unset_ | Absolute path to Kimi Code CLI. Unset, the engine downloads the version it pins on the first Kimi Code plan connected |
 | `RERUN_DESKTOP` | _unset_ | `off` keeps the screen and the computer tools shut on this engine |
 | `RERUN_REMOTE_COMPUTERS` | _unset_ | `off` refuses linked computers on this engine: no `/remote/*`, no `remote_*` tools |
 | `RERUN_FOREMAN_CHECKINS` | _unset_ | `off` stops every check-in of the Chief of Staff on this engine, whatever its own switch says |

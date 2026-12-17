@@ -1,6 +1,6 @@
 ---
 title: "AI models"
-description: "The Rerun models on your OpenRouter key, your own API keys, and your Claude, ChatGPT, Grok, Google AI or OpenCode plan."
+description: "The Rerun models on your OpenRouter key, your own API keys, and your Claude, ChatGPT, Grok, Google AI, Kimi or OpenCode plan."
 ---
 
 import { Shot } from '/snippets/media.jsx'
@@ -84,7 +84,7 @@ Small models are uneven at calling tools, which every coworker does all the time
 
 On Rerun Cloud, the address has to be a public one: a cloud machine cannot reach your computer. Expose a local server through a tunnel to use it there, as in [Your own Ollama](/agents/configure#your-own-ollama).
 
-## Your Claude, ChatGPT, Grok or Google AI plan
+## Your Claude, ChatGPT, Grok, Google AI or Kimi plan
 
 In the same **AI providers** dialog, under **Subscriptions**, connect a plan you already pay for:
 
@@ -92,6 +92,7 @@ In the same **AI providers** dialog, under **Subscriptions**, connect a plan you
 - **ChatGPT**, with a Plus or Pro plan
 - **Grok**, with a plan that includes Grok Build, such as SuperGrok
 - **Gemini**, with a Google AI Pro or Ultra plan
+- **Kimi**, with a Kimi Code plan (Plus or above)
 
 Sign in once and your coworkers run on the plan. The engine image ships the official Claude Code and Codex command-line tools that make this work, so there is nothing to install on the server.
 
@@ -143,6 +144,35 @@ The sign-in needs `MOBILE_OAUTH_TICKET_SECRET` set: see [Secrets](/self-host/con
 
 <Note>
   The app offers Google AI on a server whose engine is recent enough to run it. On an older engine it is not listed until the engine is updated.
+</Note>
+
+### Kimi
+
+<Warning>
+  Kimi's guidelines reserve a Kimi Code subscription for interactive use, and ask not to use it for non-interactive automation. Rerun runs it only through Kimi's own command-line tool, unchanged, one turn at a time, but a routine, a trigger or a check-in of the Chief of Staff is automation: how Kimi treats that use is between you and Kimi, and the risk is on your own Kimi account.
+</Warning>
+
+Click **Kimi Code**, then **Get code**: Kimi's page opens with the code filled in. Approve it with your Kimi account, and Rerun stores the connection on its own (**Kimi** by default). There is no key to paste: a Kimi Code plan only arrives through this sign-in. A code lives 30 minutes: if it runs out, click **Get a new code**. The app does the same from **Add subscription**. The sign-in runs on the machine, and the tokens stay there, never in the browser, the phone or the hub.
+
+- The Kimi account needs a plan that includes Kimi Code: Plus or above (Andante or above on Kimi's older plans). An account without one reads **No Kimi Code plan**.
+- Only accounts of kimi.ai, Kimi's global site, sign in. Accounts of kimi.com in mainland China are not supported.
+- One Kimi account per connection: the same account a second time is refused.
+- Kimi K2.8 is the default: every plan that includes Kimi Code serves it. The plan also lists Kimi K3.1 Pro, Kimi K3.1 Pro HighSpeed and Kimi K2.7 HighSpeed. The models are the account's own: Rerun reads them when it connects, on every session and once a day. Kimi lists every model whatever the plan, so a model the plan does not serve is only known once Kimi refuses it: it then shows **Not in your Kimi Code plan** for 6 hours. A model Kimi is retiring is never offered.
+- Reasoning effort: K2.8, K3.1 Pro and K3.1 Pro HighSpeed take Low, High and Max, K2.7 HighSpeed none. **Default** leaves the model on Kimi's own level. Thinking cannot be turned off.
+- Coworkers use up to 240k tokens of context on Kimi, under the smallest window Kimi serves (256k), and Rerun compacts a conversation before it fills it.
+- One turn at a time per connection: the coworkers and the Chief of Staff on the same Kimi connection take turns, so Kimi never gets two requests at once from your account. A coworker whose turn comes while another one works waits for it.
+- Every model of the plan reads images, and an image a tool returns goes to the model. A coworker on Kimi uses Rerun's tools only, none of Kimi's own: it searches the web with Rerun's web search.
+- The connection shows the plan's **5-hour** window, its **weekly** window on Kimi's older plans, and its **monthly** window, with when each resets. When a window runs out, the chat says **Kimi Code usage limit reached** (or **Kimi Code weekly limit reached**, **Kimi Code monthly limit reached**) with its reset, and coworkers move to your backup models, if you set any. Kimi's **Extra Usage**, billed past the plan once you switch it on at Kimi, is not shown in Rerun.
+- Kimi runs through Kimi Code's command-line tool, on the machine. If Kimi turns the sign-in away, the connection asks you to **Sign in again**.
+- Removing the connection deletes its Kimi sign-in from the machine. It does not sign you out of Kimi Code anywhere else.
+- A run on a Kimi Code plan costs no Rerun credit and shows **No price** in [Usage](/usage).
+
+The engine downloads Kimi Code's command-line tool the first time you sign in with Kimi on a machine: about 65 MB, 185 MB once unpacked under `<data dir>/tools/kimi/`, with about 400 MB of free disk needed. A machine that never connects Kimi never downloads it. It runs on Linux (x64 and arm64) and on Macs. The machine must reach auth.kimi.ai, api.kimi.ai and github.com. To use another binary instead of downloading, set `RERUN_KIMI_PATH` (see [Configuration](/self-host/configuration#engine-variables)).
+
+The sign-in needs `MOBILE_OAUTH_TICKET_SECRET` set: see [Secrets](/self-host/configuration#secrets).
+
+<Note>
+  The app offers Kimi on a server whose engine is recent enough to run it. On an older engine it is not listed until the engine is updated.
 </Note>
 
 ### OpenCode
