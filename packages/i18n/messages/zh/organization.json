@@ -15,7 +15,8 @@
         "billing": "账单",
         "offer": "白标",
         "templates": "模板",
-        "apps": "应用"
+        "apps": "应用",
+        "roles": "角色"
     },
     "suspended": {
         "title": "此组织已被暂停",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "隐私"
+    },
+    "consoleRoles": {
+        "title": "角色",
+        "new": "新建角色",
+        "empty": {
+            "title": "暂无角色",
+            "description": "创建一个，所有工作区都会获得"
+        },
+        "copyName": "{name} 副本",
+        "closed": "在默认访问权限中已关闭",
+        "reach": {
+            "menu": "工作区",
+            "title": "{name} 的适用范围",
+            "label": "工作区",
+            "all": {
+                "label": "所有工作区",
+                "summary": "包括新建的"
+            },
+            "chosen": {
+                "label": "指定工作区",
+                "summary": "仅您选择的工作区"
+            }
+        },
+        "deleteConfirm": {
+            "title": "删除 {name}？",
+            "description": "其成员将变为成员角色。",
+            "confirm": "删除"
+        }
     }
 }

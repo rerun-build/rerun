@@ -99,7 +99,7 @@ By default, Rerun emails each member an invitation from your brand, valid for 7 
 - by signing in at your address with the email you invited, with the code Rerun sends to that email;
 - through `inviteUrl`, the link the answer gives for each member. Only the person invited can use it.
 
-Each member also takes a `role`, `admin` (runs the workspace) or `member` (uses it, the default), and a `boxScope`: `all` (every Box open to the workspace, the default) or `assigned` (only the Boxes you give them with [Set Box access](/api/organization/reference/boxes/set-box-member-access)).
+Each member also takes a `role`, `admin` (runs the workspace) or `member` (uses it, the default), or a `roleId`, the id of one of your [roles](/api/organization/overview#roles), which wins over `role`; and a `boxScope`: `all` (every Box open to the workspace, the default) or `assigned` (only the Boxes you give them with [Set Box access](/api/organization/reference/boxes/set-box-member-access)).
 
 [Resend an invitation](/api/organization/reference/members/resend-workspace-invitation) extends it by 7 days from now. With `notify=false` it sends no email either and answers the link again.
 

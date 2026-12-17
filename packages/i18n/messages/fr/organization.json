@@ -15,7 +15,8 @@
         "billing": "Facturation",
         "offer": "White label",
         "templates": "Templates",
-        "apps": "Apps"
+        "apps": "Apps",
+        "roles": "Rôles"
     },
     "suspended": {
         "title": "Cette organisation est suspendue",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "Confidentialité"
+    },
+    "consoleRoles": {
+        "title": "Rôles",
+        "new": "Nouveau rôle",
+        "empty": {
+            "title": "Aucun rôle",
+            "description": "Créez-en un, chaque workspace le reçoit"
+        },
+        "copyName": "Copie de {name}",
+        "closed": "Désactivé dans vos accès par défaut",
+        "reach": {
+            "menu": "Workspaces",
+            "title": "Où {name} s'applique",
+            "label": "Workspaces",
+            "all": {
+                "label": "Tous les workspaces",
+                "summary": "Les nouveaux aussi"
+            },
+            "chosen": {
+                "label": "Workspaces choisis",
+                "summary": "Seulement ceux que vous choisissez"
+            }
+        },
+        "deleteConfirm": {
+            "title": "Supprimer {name} ?",
+            "description": "Ses membres deviennent Membres.",
+            "confirm": "Supprimer"
+        }
     }
 }

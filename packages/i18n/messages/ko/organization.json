@@ -15,7 +15,8 @@
         "billing": "결제",
         "offer": "White label",
         "templates": "템플릿",
-        "apps": "앱"
+        "apps": "앱",
+        "roles": "역할"
     },
     "suspended": {
         "title": "이 조직은 정지되었어요",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "개인정보 보호"
+    },
+    "consoleRoles": {
+        "title": "역할",
+        "new": "새 역할",
+        "empty": {
+            "title": "아직 역할 없음",
+            "description": "하나 만들면 모든 워크스페이스에 적용돼요"
+        },
+        "copyName": "{name} 사본",
+        "closed": "기본 액세스에서 꺼짐",
+        "reach": {
+            "menu": "워크스페이스",
+            "title": "적용 대상: {name}",
+            "label": "워크스페이스",
+            "all": {
+                "label": "모든 워크스페이스",
+                "summary": "새 워크스페이스 포함"
+            },
+            "chosen": {
+                "label": "선택한 워크스페이스",
+                "summary": "선택한 곳만"
+            }
+        },
+        "deleteConfirm": {
+            "title": "'{name}' 삭제할까요?",
+            "description": "이 역할의 구성원은 멤버가 돼요.",
+            "confirm": "삭제"
+        }
     }
 }

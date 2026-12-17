@@ -1021,6 +1021,7 @@
             "admin": "Admins hebben altijd alle rechten",
             "organization": "Ingesteld door {organization}"
         },
+        "closed": "Uitgezet door {organization}",
         "kind": {
             "custom": "Aangepast"
         },

@@ -15,7 +15,8 @@
         "billing": "Faturalandırma",
         "offer": "White label",
         "templates": "Şablonlar",
-        "apps": "Uygulamalar"
+        "apps": "Uygulamalar",
+        "roles": "Roller"
     },
     "suspended": {
         "title": "Bu kuruluş askıya alındı",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "Gizlilik"
+    },
+    "consoleRoles": {
+        "title": "Roller",
+        "new": "Yeni rol",
+        "empty": {
+            "title": "Henüz rol yok",
+            "description": "Bir tane yazın, her çalışma alanı alsın"
+        },
+        "copyName": "{name} kopyası",
+        "closed": "Varsayılan erişimlerinizde kapalı",
+        "reach": {
+            "menu": "Çalışma alanları",
+            "title": "{name} nerede geçerli",
+            "label": "Çalışma alanları",
+            "all": {
+                "label": "Tüm çalışma alanları",
+                "summary": "Yeniler de dahil"
+            },
+            "chosen": {
+                "label": "Seçilen çalışma alanları",
+                "summary": "Yalnızca seçtikleriniz"
+            }
+        },
+        "deleteConfirm": {
+            "title": "{name} silinsin mi?",
+            "description": "Kişileri Üye olur.",
+            "confirm": "Sil"
+        }
     }
 }

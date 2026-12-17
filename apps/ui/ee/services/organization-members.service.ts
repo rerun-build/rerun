@@ -1,35 +1,57 @@
 import 'server-only'
 import type { Database } from '@/app/api/database.types'
+import { legacyRoleOf } from '@rerun/contracts'
+
 import type { BoxScope, WorkspaceRole } from '@/app/api/_auth/ownership'
-import { changeMemberRole, INVITE_TTL_MS, inviteMember, listMembersAndInvites, removeMember, revokeInvitation, type InviteResult, type InviteEntry, type MemberEntry } from '@/app/api/_services/members.service'
+import { changeMemberRole, INVITE_TTL_MS, inviteMember, listMembersAndInvites, removeMember, revokeInvitation, type InviteResult, type InviteEntry, type InviteScope, type MemberEntry } from '@/app/api/_services/members.service'
+import { adminEditor, assignMemberRoleAs, listWorkspaceRoles, resolveWorkspaceRole, type WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
+import { roleLabelOf } from '@/lib/auth/role-permissions'
 import { requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
 import { toBoxScope } from '@/app/api/_auth/box-scope'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { brandAppUrl } from '@/lib/brand/urls'
-import { AppError, type ActionFailure } from '@/lib/i18n/action-error'
+import { AppError, failure, type ActionFailure } from '@/lib/i18n/action-error'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // The people of a client's workspace, managed by the organization that runs it.
 
 type Change = { ok: true } | ActionFailure
 
-export async function listOrganizationWorkspaceMembers(ctx: OrganizationContext, workspaceId: number): Promise<{ members: MemberEntry[]; invites: InviteEntry[] }> {
+// With the roles the workspace holds, which the console gives its people.
+export async function listOrganizationWorkspaceMembers(ctx: OrganizationContext, workspaceId: number): Promise<{ members: MemberEntry[]; invites: InviteEntry[]; roles: WorkspaceRoleEntry[] }> {
     await requireOrganizationWorkspace(ctx, workspaceId)
-    return listMembersAndInvites(ctx.supabase, workspaceId)
+    const [people, roles] = await Promise.all([listMembersAndInvites(ctx.supabase, workspaceId), listWorkspaceRoles(ctx.supabase, workspaceId)])
+    return { ...people, roles }
 }
 
+const BY_ORGANIZATION = { kind: 'organization' } as const
+
+// A role the organization names: an id of the workspace's roles, the id of one of its own roles pushed
+// there, or the legacy `admin` / `member`. The organization gives any of them, as the workspace's Admin.
+export type RoleRef = string
+
+const isLegacyRole = (role: RoleRef): role is WorkspaceRole => role === 'admin' || role === 'member'
+
 // Invited in the brand's name: the client never reads who, in the team, sent it.
-export async function inviteOrganizationWorkspaceMember(ctx: OrganizationContext, workspaceId: number, email: string, role: WorkspaceRole, boxScope: BoxScope, { notify = true }: { notify?: boolean } = {}): Promise<InviteResult> {
-    const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    return inviteMember({ supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null }, auditBy: { kind: 'organization' } }, email, boxScope, role, { notify })
+export async function inviteWithRole(ctx: OrganizationContext, workspace: InviteScope['workspace'], email: string, role: RoleRef, boxScope: BoxScope, { notify = true }: { notify?: boolean } = {}): Promise<InviteResult> {
+    const scope: InviteScope = { supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null }, auditBy: BY_ORGANIZATION }
+    const chosen = await resolveWorkspaceRole(ctx.supabase, workspace.id, role)
+    if (chosen) return inviteMember(scope, email, boxScope, legacyRoleOf(chosen.kind), { notify, roleId: chosen.id, roleLabel: roleLabelOf(chosen) })
+    // A workspace whose roles are not written yet (a database behind) takes the legacy value, which the
+    // database turns into its role.
+    return isLegacyRole(role) ? inviteMember(scope, email, boxScope, role, { notify }) : failure('roleNotFound')
+}
+
+export async function inviteOrganizationWorkspaceMember(ctx: OrganizationContext, workspaceId: number, email: string, role: RoleRef, boxScope: BoxScope, options: { notify?: boolean } = {}): Promise<InviteResult> {
+    return inviteWithRole(ctx, await requireOrganizationWorkspace(ctx, workspaceId), email, role, boxScope, options)
 }
 
 export async function revokeOrganizationWorkspaceInvitation(ctx: OrganizationContext, workspaceId: number, invitationId: string): Promise<Change> {
     await requireOrganizationWorkspace(ctx, workspaceId)
-    return revokeInvitation(ctx.supabase, workspaceId, invitationId, { kind: 'organization' })
+    return revokeInvitation(ctx.supabase, workspaceId, invitationId, BY_ORGANIZATION)
 }
 
-const INVITATION_COLUMNS = ['id', 'email', 'token', 'role', 'box_scope'] as const
+const INVITATION_COLUMNS = ['id', 'email', 'token', 'role', 'role_id', 'box_scope'] as const
 
 async function requirePendingInvitation({ supabase }: OrganizationContext, workspaceId: number, invitationId: string) {
     const { data, error } = await selectMaybeSingle(supabase, 'workspace_invitations', INVITATION_COLUMNS, { id: invitationId, workspace_id: workspaceId, status: 'pending' })
@@ -48,7 +70,7 @@ export async function resendOrganizationWorkspaceInvitation(ctx: OrganizationCon
         .eq('id', invitationId)
         .eq('status', 'pending')
     if (error) throw new Error(error.message)
-    return inviteMember({ supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null }, auditBy: { kind: 'organization' } }, invitation.email, toBoxScope(invitation.box_scope), invitation.role, { notify })
+    return inviteWithRole(ctx, workspace, invitation.email, invitation.role_id ?? invitation.role, toBoxScope(invitation.box_scope), { notify })
 }
 
 const invitationUrl = async (workspaceId: number, token: string) => `${brandAppUrl(await workspaceBrand(workspaceId))}/invite/${token}`
@@ -69,10 +91,12 @@ export async function pendingInvitationUrl({ supabase }: OrganizationContext, wo
 // that their account outlives it.
 export async function removeOrganizationWorkspaceMember(ctx: OrganizationContext, workspaceId: number, userId: string): Promise<Change> {
     await requireOrganizationWorkspace(ctx, workspaceId)
-    return removeMember(ctx.supabase, workspaceId, userId, { openOne: true, by: { kind: 'organization' } })
+    return removeMember(ctx.supabase, workspaceId, userId, { openOne: true, by: BY_ORGANIZATION })
 }
 
-export async function setOrganizationWorkspaceMemberRole(ctx: OrganizationContext, workspaceId: number, userId: string, role: WorkspaceRole): Promise<Change> {
+export async function setOrganizationWorkspaceMemberRole(ctx: OrganizationContext, workspaceId: number, userId: string, role: RoleRef): Promise<Change> {
     await requireOrganizationWorkspace(ctx, workspaceId)
-    return changeMemberRole(ctx.supabase, workspaceId, userId, role, { kind: 'organization' })
+    const chosen = await resolveWorkspaceRole(ctx.supabase, workspaceId, role)
+    if (!chosen) return isLegacyRole(role) ? changeMemberRole(ctx.supabase, workspaceId, userId, role, BY_ORGANIZATION) : failure('roleNotFound')
+    return assignMemberRoleAs(adminEditor(ctx.supabase, workspaceId, BY_ORGANIZATION), userId, chosen.id)
 }

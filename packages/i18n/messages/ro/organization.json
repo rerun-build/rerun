@@ -15,7 +15,8 @@
         "billing": "Facturare",
         "offer": "White label",
         "templates": "Șabloane",
-        "apps": "Aplicații"
+        "apps": "Aplicații",
+        "roles": "Roluri"
     },
     "suspended": {
         "title": "Această organizație este suspendată",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "Confidențialitate"
+    },
+    "consoleRoles": {
+        "title": "Roluri",
+        "new": "Rol nou",
+        "empty": {
+            "title": "Niciun rol încă",
+            "description": "Scrieți unul, toate îl primesc"
+        },
+        "copyName": "Copie a {name}",
+        "closed": "Dezactivat în accesul dvs. implicit",
+        "reach": {
+            "menu": "Spații de lucru",
+            "title": "Unde se aplică {name}",
+            "label": "Spații de lucru",
+            "all": {
+                "label": "Toate spațiile de lucru",
+                "summary": "Și cele noi"
+            },
+            "chosen": {
+                "label": "Spații de lucru alese",
+                "summary": "Doar cele pe care le alegeți"
+            }
+        },
+        "deleteConfirm": {
+            "title": "Ștergeți {name}?",
+            "description": "Persoanele devin Membri.",
+            "confirm": "Ștergeți"
+        }
     }
 }

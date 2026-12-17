@@ -1021,6 +1021,7 @@
             "admin": "Adminii au întotdeauna toate permisiunile",
             "organization": "Setat de {organization}"
         },
+        "closed": "Dezactivat de {organization}",
         "kind": {
             "custom": "Personalizat"
         },

@@ -196,9 +196,13 @@ const machineSizeLine = (size: MachineSize) => {
 
 export const resizeOrganizationWorkspaceSchema = z.object({ size: z.enum(MACHINE_SIZES).describe(MACHINE_SIZES.map(machineSizeLine).join(', ')) })
 
+// A role of the organization names the row it pushed into the workspace.
+export const roleIdSchema = z.guid().describe('A role of the workspace (listWorkspaceRoles) or one of your organization (listRoles). Wins over `role`.')
+
 export const newWorkspaceMemberSchema = z.object({
     email: emailSchema,
     role: workspaceRoleSchema.default('member'),
+    roleId: roleIdSchema.optional(),
     boxScope: boxScopeSchema.default('all'),
     notify: z
         .boolean()
@@ -206,10 +210,17 @@ export const newWorkspaceMemberSchema = z.object({
         .describe('False: Rerun sends no email. The person joins by signing in with this address on your address, or with `inviteUrl`, which you pass on yourself.'),
 })
 
+// `role` reads `admin` for the Admin role and `member` for any other: `roleId` and `roleName` name it.
+const memberRoleFields = {
+    role: workspaceRoleSchema,
+    roleId: z.string().nullable(),
+    roleName: z.string().nullable().describe('In English for the roles Rerun names (Admin, Manager, Member, Viewer, Billing), as written for the others.'),
+}
+
 export const workspaceInvitationSchema = z.object({
     id: z.string(),
     email: z.string(),
-    role: workspaceRoleSchema,
+    ...memberRoleFields,
     boxScope: boxScopeSchema,
     createdAt: z.string(),
 })
@@ -218,7 +229,7 @@ export const workspaceMemberSchema = z.object({
     userId: z.string(),
     email: z.string().nullable(),
     name: z.string().nullable(),
-    role: workspaceRoleSchema,
+    ...memberRoleFields,
     boxScope: boxScopeSchema,
 })
 

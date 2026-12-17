@@ -15,7 +15,8 @@
         "billing": "Thanh toán",
         "offer": "White label",
         "templates": "Mẫu",
-        "apps": "Ứng dụng"
+        "apps": "Ứng dụng",
+        "roles": "Vai trò"
     },
     "suspended": {
         "title": "Tổ chức này đã bị tạm ngưng",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "Quyền riêng tư"
+    },
+    "consoleRoles": {
+        "title": "Vai trò",
+        "new": "Vai trò mới",
+        "empty": {
+            "title": "Chưa có vai trò",
+            "description": "Tạo một vai trò, mọi workspace đều nhận được"
+        },
+        "copyName": "Bản sao của {name}",
+        "closed": "Đã tắt trong quyền truy cập mặc định",
+        "reach": {
+            "menu": "Workspace",
+            "title": "Nơi {name} áp dụng",
+            "label": "Workspace",
+            "all": {
+                "label": "Tất cả workspace",
+                "summary": "Cả workspace mới"
+            },
+            "chosen": {
+                "label": "Workspace đã chọn",
+                "summary": "Chỉ những workspace bạn chọn"
+            }
+        },
+        "deleteConfirm": {
+            "title": "Xóa {name}?",
+            "description": "Họ sẽ thành Thành viên.",
+            "confirm": "Xóa"
+        }
     }
 }

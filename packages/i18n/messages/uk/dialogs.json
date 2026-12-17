@@ -1021,6 +1021,7 @@
             "admin": "Адміністратори завжди мають усі дозволи",
             "organization": "Задано: {organization}"
         },
+        "closed": "Вимкнено: {organization}",
         "kind": {
             "custom": "Власна"
         },

@@ -15,7 +15,8 @@
         "billing": "請求",
         "offer": "ホワイトラベル",
         "templates": "テンプレート",
-        "apps": "アプリ"
+        "apps": "アプリ",
+        "roles": "ロール"
     },
     "suspended": {
         "title": "この組織は停止されています",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "プライバシー"
+    },
+    "consoleRoles": {
+        "title": "ロール",
+        "new": "新しいロール",
+        "empty": {
+            "title": "ロールはまだありません",
+            "description": "作成すると、すべてのワークスペースに適用されます"
+        },
+        "copyName": "{name}のコピー",
+        "closed": "デフォルトのアクセスでオフ",
+        "reach": {
+            "menu": "ワークスペース",
+            "title": "{name}の適用先",
+            "label": "ワークスペース",
+            "all": {
+                "label": "すべてのワークスペース",
+                "summary": "新規も含む"
+            },
+            "chosen": {
+                "label": "選択したワークスペース",
+                "summary": "選んだものだけ"
+            }
+        },
+        "deleteConfirm": {
+            "title": "{name}を削除しますか？",
+            "description": "メンバーは「メンバー」ロールになります。",
+            "confirm": "削除"
+        }
     }
 }

@@ -27,7 +27,7 @@ export const people = () => ({
         { userId: LEA, email: 'lea@acme.test', name: null, role: 'admin' as const, roleId: null, boxScope: 'all' as const },
         { userId: 'jo', email: 'jo@acme.test', name: null, role: 'member' as const, roleId: null, boxScope: 'all' as const },
     ],
-    invites: [],
+    invites: [], roles: [],
 })
 export const movement = (seq: number): CreditMovement => ({ id: String(seq), seq, kind: 'purchase', micros: MICROS_PER_CREDIT, balanceAfter: 0, workspaceId: null, workspaceName: null, actorName: null, note: null, reversed: false, reversalOf: null, createdAt: '2026-11-01T00:00:00Z' })
 export const credit = (overrides: Partial<OrganizationCredit> = {}): OrganizationCredit => ({ balanceMicros: 1000 * MICROS_PER_CREDIT, movements: [movement(1)], nextBeforeSeq: null, ...overrides })

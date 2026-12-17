@@ -12,7 +12,7 @@ import { NewWorkspaceView } from './NewWorkspaceView'
 import { INVITED_WORKSPACE } from '@/ee/lib/organizations/invitation-preview'
 import { TeamView } from './TeamView'
 import { consoleStatusOf, type BrandFields, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type ConsoleWorkspaceStatus, type ConsoleRefusal, type CreditTransfer, type OrganizationRole } from './types'
-import { WorkspaceDetailView, type ClientRole } from './WorkspaceDetailView'
+import { WorkspaceDetailView } from './WorkspaceDetailView'
 import { WorkspacesView } from './WorkspacesView'
 
 const workspace = (name: string, creditCount = 100, status: ConsoleWorkspaceStatus = 'active', overrides: Partial<ConsoleWorkspace> = {}): ConsoleWorkspace => ({ id: 7, name: `Client ${name}`, iconUrl: null, status, memberCount: 2, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, creditMicros: creditCount * MICROS_PER_CREDIT, creditGiven: true, spentPerDayMicros: 0, machine: 'running', diskPercent: null, lastActivityAt: null, ...overrides })
@@ -457,7 +457,7 @@ function detail(props: Partial<Parameters<typeof WorkspaceDetailView>[0]> = {}) 
 }
 
 describe('WorkspaceDetailView', () => {
-    const member = (userId: string, role: ClientRole): ConsolePerson<ClientRole> => ({ userId, name: userId, email: `${userId}@acme.com`, photo: null, role, isSelf: false })
+    const member = (userId: string, role: 'admin' | 'member'): ConsolePerson<string> => ({ userId, name: userId, email: `${userId}@acme.com`, photo: null, role, isSelf: false })
 
     const pick = async (name: string) => {
         await menu('More')

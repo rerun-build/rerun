@@ -1021,6 +1021,7 @@
             "admin": "Gli Admin hanno sempre tutti i permessi",
             "organization": "Impostato da {organization}"
         },
+        "closed": "Disattivato da {organization}",
         "kind": {
             "custom": "Personalizzato"
         },

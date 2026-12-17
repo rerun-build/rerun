@@ -1021,6 +1021,7 @@
             "admin": "للمسؤولين كل الأذونات دائمًا",
             "organization": "تحدده {organization}"
         },
+        "closed": "أوقفته {organization}",
         "kind": {
             "custom": "مخصص"
         },

@@ -11,6 +11,7 @@ import { workspaceSettingsInputSchema, workspaceSettingsSchema } from './workspa
 import { captureOrganizationTemplateSchema, confirmation, createOrganizationTemplateSchema, creditChangeSchema, creditMovementSchema, emailSchema, imageUploadSchema, installedOrganizationTemplatesSchema, installOrganizationTemplatesSchema, operation, organizationTemplateSchema, organizationUsageSchema, organizationViewSchema, organizationWebhookSchema, pageQuery, teamInvitationSchema, teamMemberSchema, teamRoleSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationBrandSchema, updateOrganizationTemplateSchema, templatePath, workspacePath, workspaceToolSchema, workspaceUsageSchema } from './organization-api-schemas.js'
 import { domainOperations } from './organization-api-domains.js'
 import { workspaceOperations } from './organization-api-workspaces.js'
+import { roleOperations } from './organization-api-roles.js'
 
 // The API of an organization: what an agency runs from its own code (a script, Zapier, its backend) or
 // from an AI agent, on its clients' workspaces. Every operation is declared once here, and the hub
@@ -74,6 +75,8 @@ export type {
     CreateOrganizationTemplateInput,
     CreateOrganizationWorkspaceInput,
 } from './organization-api-schemas.js'
+export { permissionKeySchema, organizationRoleReachSchema, organizationRoleTemplateSchema, organizationRoleTemplateInputSchema, workspaceRoleViewSchema } from './organization-api-roles.js'
+export type { OrganizationRoleReach, OrganizationRoleTemplate, OrganizationRoleTemplateInput } from './organization-api-roles.js'
 
 const coworkerImagesViewSchema = z.object({ images: z.array(organizationCoworkerImageSchema), chiefOfStaffImageUrl: z.string().nullable() })
 const coworkerImagePath = { imageId: z.string().min(1).max(64) }
@@ -144,6 +147,7 @@ export const organizationApi = {
     }),
 
     ...workspaceOperations,
+    ...roleOperations,
 
     listTemplates: operation({
         method: 'GET',

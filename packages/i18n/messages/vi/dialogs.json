@@ -1021,6 +1021,7 @@
             "admin": "Admin luôn có mọi quyền",
             "organization": "Do {organization} đặt"
         },
+        "closed": "Đã tắt bởi {organization}",
         "kind": {
             "custom": "Tùy chỉnh"
         },

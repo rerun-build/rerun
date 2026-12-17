@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { ROLE_NAME_MAX, DEFAULT_ROLE_KEYS, DEFAULT_ROLE_PERMISSIONS, grantsWithin, isDefaultRoleKey, legacyRoleOf, readPermissionKeys, rolePermissions, type DefaultRoleKey, type PermissionKey, type WorkspaceRoleKind } from '@rerun/contracts'
+import { PERMISSION_KEYS, ROLE_NAME_MAX, DEFAULT_ROLE_KEYS, DEFAULT_ROLE_PERMISSIONS, grantsWithin, isDefaultRoleKey, legacyRoleOf, readPermissionKeys, rolePermissions, type DefaultRoleKey, type PermissionKey, type WorkspaceRoleKind } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { contextPermissions, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -40,10 +40,14 @@ function byPlace(a: RoleRow, b: RoleRow): number {
 }
 
 // Admin first, the default roles in their order, then the ones the workspace and its organization wrote.
+export function orderedRoles(rows: readonly RoleRow[]): WorkspaceRoleEntry[] {
+    return [...rows].sort(byPlace).map(entryOf)
+}
+
 export async function listWorkspaceRoles(supabase: Client, workspaceId: number): Promise<WorkspaceRoleEntry[]> {
     const { data, error } = await selectAll(supabase, 'workspace_roles', ROLE_COLUMNS, { workspace_id: workspaceId })
     if (error) throw new Error(`Could not read the roles: ${error.message}`)
-    return [...(data ?? [])].sort(byPlace).map(entryOf)
+    return orderedRoles(data ?? [])
 }
 
 async function readRole(supabase: Client, workspaceId: number, roleId: string): Promise<WorkspaceRoleEntry | null> {
@@ -53,15 +57,21 @@ async function readRole(supabase: Client, workspaceId: number, roleId: string): 
 
 const grants = (role: WorkspaceRoleEntry) => rolePermissions(role)
 
-type Editor = { ctx: WorkspaceContext; held: ReadonlySet<PermissionKey>; isAdmin: boolean; by: AuditBy }
+// Who writes roles or gives them: a member of the workspace, or the organization that runs it and Rerun's
+// back office, which act as its Admin (`selfId` null: they hold no membership there).
+export type RoleEditor = { supabase: Client; workspaceId: number; selfId: string | null; held: ReadonlySet<PermissionKey>; isAdmin: boolean; by: AuditBy }
 
-async function editorOf(ctx: WorkspaceContext): Promise<Editor> {
+async function editorOf(ctx: WorkspaceContext): Promise<RoleEditor> {
     const own = ctx.roleId ? await readRole(ctx.supabase, ctx.workspace.id, ctx.roleId) : null
-    return { ctx, held: contextPermissions(ctx), isAdmin: own ? own.kind === 'admin' : ctx.role === 'admin', by: { kind: 'member', userId: ctx.userId } }
+    return { supabase: ctx.supabase, workspaceId: ctx.workspace.id, selfId: ctx.userId, held: contextPermissions(ctx), isAdmin: own ? own.kind === 'admin' : ctx.role === 'admin', by: { kind: 'member', userId: ctx.userId } }
+}
+
+export function adminEditor(supabase: Client, workspaceId: number, by: AuditBy): RoleEditor {
+    return { supabase, workspaceId, selfId: null, held: new Set(PERMISSION_KEYS), isAdmin: true, by }
 }
 
 // No escalation: whoever writes a role only touches the permissions they hold themselves.
-function changesWithin(editor: Editor, before: Iterable<PermissionKey>, after: Iterable<PermissionKey>): boolean {
+function changesWithin(editor: RoleEditor, before: Iterable<PermissionKey>, after: Iterable<PermissionKey>): boolean {
     if (editor.isAdmin) return true
     const was = new Set(before)
     const now = new Set(after)
@@ -100,19 +110,19 @@ export async function createRole(ctx: WorkspaceContext, rawName: string, rawPerm
     return { ok: true, role: entryOf(data) }
 }
 
-async function editableRole(editor: Editor, roleId: string): Promise<WorkspaceRoleEntry | ActionFailure> {
-    const role = await readRole(editor.ctx.supabase, editor.ctx.workspace.id, roleId)
+async function editableRole(editor: RoleEditor, roleId: string): Promise<WorkspaceRoleEntry | ActionFailure> {
+    const role = await readRole(editor.supabase, editor.workspaceId, roleId)
     if (!role) return failure('roleNotFound')
     if (role.kind === 'admin' || role.kind === 'organization') return failure('roleLocked')
     return role
 }
 
-async function writeRole(editor: Editor, role: WorkspaceRoleEntry, update: RoleUpdate): Promise<Change> {
-    const { error } = await editor.ctx.supabase
+async function writeRole(editor: RoleEditor, role: WorkspaceRoleEntry, update: RoleUpdate): Promise<Change> {
+    const { error } = await editor.supabase
         .from('workspace_roles')
         .update<RoleUpdate>({ ...update, updated_at: new Date().toISOString() })
         .eq('id', role.id)
-        .eq('workspace_id', editor.ctx.workspace.id)
+        .eq('workspace_id', editor.workspaceId)
     return error ? { ok: false, error: error.message } : { ok: true }
 }
 
@@ -153,7 +163,7 @@ export async function resetRole(ctx: WorkspaceContext, roleId: string): Promise<
 }
 
 // Only someone who could hold a role gives it: Admin alone gives Admin, and nobody gives more than they hold.
-function canGive(editor: Editor, role: WorkspaceRoleEntry): boolean {
+function canGive(editor: RoleEditor, role: WorkspaceRoleEntry): boolean {
     if (editor.isAdmin) return true
     return role.kind !== 'admin' && grantsWithin(editor.held, grants(role))
 }
@@ -185,6 +195,15 @@ export async function givableRole(ctx: WorkspaceContext, roleId: string): Promis
     return role && canGive(editor, role) ? role : null
 }
 
+// A role named the way the organization API and the back office name one: its id in the workspace, the
+// id of the organization's role pushed there, or the legacy `admin` / `member`.
+export async function resolveWorkspaceRole(supabase: Client, workspaceId: number, ref: string): Promise<WorkspaceRoleEntry | null> {
+    const roles = await listWorkspaceRoles(supabase, workspaceId)
+    if (ref === 'admin') return roles.find(role => role.kind === 'admin') ?? null
+    if (ref === 'member') return roles.find(role => role.defaultKey === 'member') ?? null
+    return roles.find(role => role.id === ref) ?? roles.find(role => role.templateId === ref) ?? null
+}
+
 async function adminCount(supabase: Client, workspaceId: number, adminRoleId: string): Promise<number> {
     const { data } = await countWorkspaceMembers(supabase, { workspace_id: workspaceId, role_id: adminRoleId })
     return data ?? 0
@@ -198,11 +217,15 @@ async function writeMemberRole(supabase: Client, workspaceId: number, userId: st
 // Gives a member another role. Never one's own, never more than one holds, and the workspace always
 // keeps an Admin: two Admins stepping down at once are counted again after the write.
 export async function assignMemberRole(ctx: WorkspaceContext, targetUserId: string, roleId: string): Promise<Change> {
-    if (targetUserId === ctx.userId) return failure('cannotChangeOwnRole')
-    const editor = await editorOf(ctx)
+    return assignMemberRoleAs(await editorOf(ctx), targetUserId, roleId)
+}
+
+export async function assignMemberRoleAs(editor: RoleEditor, targetUserId: string, roleId: string): Promise<Change> {
+    if (targetUserId === editor.selfId) return failure('cannotChangeOwnRole')
+    const { supabase, workspaceId } = editor
     const [{ data: target }, roles] = await Promise.all([
-        selectMaybeSingle(ctx.supabase, 'workspace_members', ['role', 'role_id'] as const, { user_id: targetUserId, workspace_id: ctx.workspace.id, organization_staff: false }),
-        listWorkspaceRoles(ctx.supabase, ctx.workspace.id),
+        selectMaybeSingle(supabase, 'workspace_members', ['role', 'role_id'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false }),
+        listWorkspaceRoles(supabase, workspaceId),
     ])
     if (!target) return failure('userNotMember')
     const next = roles.find(role => role.id === roleId)
@@ -214,16 +237,16 @@ export async function assignMemberRole(ctx: WorkspaceContext, targetUserId: stri
 
     const admin = roles.find(role => role.kind === 'admin')
     const steppingDown = current?.kind === 'admin' && next.kind !== 'admin'
-    if (steppingDown && admin && (await adminCount(ctx.supabase, ctx.workspace.id, admin.id)) <= 1) return failure('needsAdmin')
-    const error = await writeMemberRole(ctx.supabase, ctx.workspace.id, targetUserId, next.id)
+    if (steppingDown && admin && (await adminCount(supabase, workspaceId, admin.id)) <= 1) return failure('needsAdmin')
+    const error = await writeMemberRole(supabase, workspaceId, targetUserId, next.id)
     if (error) return { ok: false, error }
-    if (steppingDown && admin && (await adminCount(ctx.supabase, ctx.workspace.id, admin.id)) === 0) {
-        await writeMemberRole(ctx.supabase, ctx.workspace.id, targetUserId, admin.id)
+    if (steppingDown && admin && (await adminCount(supabase, workspaceId, admin.id)) === 0) {
+        await writeMemberRole(supabase, workspaceId, targetUserId, admin.id)
         return failure('needsAdmin')
     }
 
-    const identity = (await resolveMemberIdentities(ctx.supabase, [targetUserId]).catch(() => null))?.get(targetUserId)
-    void recordAudit(ctx.workspace.id, editor.by, { action: 'roleChanged', target: identity?.name ?? identity?.email ?? targetUserId, before: current ? roleLabelOf(current) : null, after: roleLabelOf(next) })
-    void emitMemberEvent(ctx.workspace.id, 'member.roleChanged', { id: targetUserId, email: identity?.email, name: identity?.name, role: legacyRoleOf(next.kind) })
+    const identity = (await resolveMemberIdentities(supabase, [targetUserId]).catch(() => null))?.get(targetUserId)
+    void recordAudit(workspaceId, editor.by, { action: 'roleChanged', target: identity?.name ?? identity?.email ?? targetUserId, before: current ? roleLabelOf(current) : null, after: roleLabelOf(next) })
+    void emitMemberEvent(workspaceId, 'member.roleChanged', { id: targetUserId, email: identity?.email, name: identity?.name, role: legacyRoleOf(next.kind) })
     return { ok: true }
 }

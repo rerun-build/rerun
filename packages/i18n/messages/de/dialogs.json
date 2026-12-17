@@ -1021,6 +1021,7 @@
             "admin": "Admins haben immer alle Berechtigungen",
             "organization": "Festgelegt von {organization}"
         },
+        "closed": "Von {organization} deaktiviert",
         "kind": {
             "custom": "Benutzerdefiniert"
         },

@@ -1,4 +1,4 @@
-import { isWhiteLabel, ORGANIZATION_AUTHOR_ID, type MemberProfile } from '@rerun/contracts'
+import { isWhiteLabel, ORGANIZATION_AUTHOR_ID, rolePermissions, type MemberProfile, type WorkspaceRoleKind } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { after } from 'next/server'
 
@@ -183,12 +183,19 @@ export async function changeMemberRole(supabase: SupabaseClient<Database>, works
     return { ok: true }
 }
 
-// Whether a member uses every Box open to the workspace or only the ones named to them. An admin
-// reaches every Box whatever the scope, so theirs is not changed.
+// Whether a role reaches every Box whatever the scope: Admin, and any role with `boxes.manageAll`.
+async function roleManagesEveryBox(supabase: SupabaseClient<Database>, workspaceId: number, roleId: string | null, legacyRole: WorkspaceRole): Promise<boolean> {
+    if (!roleId) return legacyRole === 'admin'
+    const { data } = await selectMaybeSingle(supabase, 'workspace_roles', ['kind', 'permissions'] as const, { id: roleId, workspace_id: workspaceId })
+    return data ? rolePermissions({ kind: data.kind as WorkspaceRoleKind, permissions: data.permissions }).has('boxes.manageAll') : legacyRole === 'admin'
+}
+
+// Whether a member uses every Box open to the workspace or only the ones named to them. A role that
+// manages every Box reaches them whatever the scope, so theirs is not changed.
 export async function changeMemberBoxScope(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, boxScope: BoxScope, by: AuditBy): Promise<MemberChange> {
-    const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
+    const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role', 'role_id', 'box_scope'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
     if (!target) return failure('userNotMember')
-    if (target.role === 'admin') return failure('adminsReachEveryBox')
+    if (await roleManagesEveryBox(supabase, workspaceId, target.role_id, target.role)) return failure('adminsReachEveryBox')
     if (toBoxScope(target.box_scope) === boxScope) return { ok: true }
 
     const { error } = await supabase.from('workspace_members').update<Database['public']['Tables']['workspace_members']['Update']>({ box_scope: boxScope }).eq('user_id', targetUserId).eq('workspace_id', workspaceId)

@@ -96,7 +96,8 @@
         "billing": "Billing",
         "offer": "White label",
         "templates": "Templates",
-        "apps": "Apps"
+        "apps": "Apps",
+        "roles": "Roles"
     },
     "suspended": {
         "title": "This organization is suspended",
@@ -1505,5 +1506,33 @@
     },
     "aiData": {
         "title": "Privacy"
+    },
+    "consoleRoles": {
+        "title": "Roles",
+        "new": "New role",
+        "empty": {
+            "title": "No roles yet",
+            "description": "Write one, every workspace gets it"
+        },
+        "copyName": "{name} copy",
+        "closed": "Off in your Access defaults",
+        "reach": {
+            "menu": "Workspaces",
+            "title": "Where {name} applies",
+            "label": "Workspaces",
+            "all": {
+                "label": "All workspaces",
+                "summary": "New ones too"
+            },
+            "chosen": {
+                "label": "Chosen workspaces",
+                "summary": "Only the ones you pick"
+            }
+        },
+        "deleteConfirm": {
+            "title": "Delete {name}?",
+            "description": "Its people become Members.",
+            "confirm": "Delete"
+        }
     }
 }

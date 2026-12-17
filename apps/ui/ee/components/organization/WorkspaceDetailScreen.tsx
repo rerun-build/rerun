@@ -174,7 +174,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
                 onOpenWorkspace={openWorkspace}
                 onInvite={(email, role) => access.submit(() => inviteOrganizationWorkspaceMemberAction(workspaceId, email, role))}
                 onRoleChange={(person, role) => {
-                    const undo = expectMembers(members => members.map(member => (member.userId === person.userId ? { ...member, role } : member)))
+                    const undo = expectMembers(members => members.map(member => (member.userId === person.userId ? { ...member, roleId: role } : member)))
                     void access.change(() => setOrganizationWorkspaceMemberRoleAction(workspaceId, person.userId, role), undo)
                 }}
                 onRemove={person => {

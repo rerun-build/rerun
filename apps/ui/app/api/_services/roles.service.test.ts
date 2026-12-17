@@ -9,7 +9,7 @@ vi.mock('@/app/api/_services/audit.service', () => ({ recordAudit: mocks.recordA
 vi.mock('@/lib/webhooks/hub-events', () => ({ emitMemberEvent: mocks.emitMemberEvent }))
 vi.mock('@/app/api/_services/members.service', () => ({ resolveMemberIdentities: async () => new Map() }))
 
-const { assignMemberRole, createRole, deleteRole, resetRole, setRolePermissions } = await import('./roles.service')
+const { adminEditor, assignMemberRole, assignMemberRoleAs, createRole, deleteRole, resetRole, resolveWorkspaceRole, setRolePermissions } = await import('./roles.service')
 
 const WS = 7
 const ADMIN_ROLE = 'role-admin'
@@ -150,5 +150,24 @@ describe('giving a role', () => {
         const zoe = contextOf('zoe', ADMIN_ROLE, PERMISSION_KEYS)
         await expect(assignMemberRole(zoe, 'ada', MEMBER_ROLE)).resolves.toEqual({ ok: true })
         await expect(assignMemberRole(admin(), 'zoe', MEMBER_ROLE)).resolves.toMatchObject({ ok: false, code: 'needsAdmin' })
+    })
+
+    it("lets the workspace's organization give any role as its Admin, signed by it, and still keeps an Admin", async () => {
+        const organization = adminEditor(db.client, WS, { kind: 'organization' })
+        await expect(assignMemberRoleAs(organization, 'sam', ADMIN_ROLE)).resolves.toEqual({ ok: true })
+        expect(mocks.recordAudit).toHaveBeenCalledWith(WS, { kind: 'organization' }, expect.objectContaining({ action: 'roleChanged', after: 'Admin' }))
+        await expect(assignMemberRoleAs(organization, 'sam', MEMBER_ROLE)).resolves.toEqual({ ok: true })
+        await expect(assignMemberRoleAs(organization, 'ada', MEMBER_ROLE)).resolves.toMatchObject({ ok: false, code: 'needsAdmin' })
+    })
+})
+
+describe('naming a role', () => {
+    it('reads an id, the legacy admin and member, and the id of the organization role it was pushed from', async () => {
+        db.rows('workspace_roles').push(role('role-pushed', 'organization', { name: 'Support', template_id: 'template-1' }))
+        await expect(resolveWorkspaceRole(db.client, WS, CUSTOM_ROLE)).resolves.toMatchObject({ id: CUSTOM_ROLE })
+        await expect(resolveWorkspaceRole(db.client, WS, 'admin')).resolves.toMatchObject({ id: ADMIN_ROLE })
+        await expect(resolveWorkspaceRole(db.client, WS, 'member')).resolves.toMatchObject({ id: MEMBER_ROLE })
+        await expect(resolveWorkspaceRole(db.client, WS, 'template-1')).resolves.toMatchObject({ id: 'role-pushed' })
+        await expect(resolveWorkspaceRole(db.client, WS, 'nope')).resolves.toBeNull()
     })
 })

@@ -1,11 +1,15 @@
 import 'server-only'
-import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, ownAiData, withChiefOfStaffOf, parseCoworkerImageLibrary, parseMachineSize, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
+import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, ownAiData, rolePermissions, withChiefOfStaffOf, parseCoworkerImageLibrary, parseMachineSize, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
 import { listWorkspaceRegions } from '@rerun/cloud/engines'
 import type { z } from 'zod'
 
 import { workspaceActor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/errors'
+import type { WorkspaceRole } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
+import { resolveWorkspaceRole } from '@/app/api/_services/roles.service'
+import { createOrganizationRole, deleteOrganizationRole, listOrganizationRoles, listOrganizationWorkspaceRoles, updateOrganizationRole } from '@/ee/services/organization-roles.service'
+import { roleLabelOf } from '@/lib/auth/role-permissions'
 import { changeMemberBoxScope } from '@/app/api/_services/members.service'
 import { grantSpaceAccess, listSpaceGrants, revokeSpaceAccess } from '@/app/api/_services/space-access.service'
 import { getCreditUsage } from '@/ee/services/credit-usage.service'
@@ -295,23 +299,29 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     },
 
     listWorkspaceMembers: async ({ ctx }, { params }) => {
-        const { members, invites } = await listOrganizationWorkspaceMembers(ctx, params.workspaceId)
+        const { members, invites, roles } = await listOrganizationWorkspaceMembers(ctx, params.workspaceId)
+        const names = new Map(roles.map(role => [role.id, roleLabelOf(role)]))
+        const roleOf = ({ role, roleId }: { role: WorkspaceRole; roleId: string | null }) => ({ role, roleId: roleId ?? null, roleName: roleId ? (names.get(roleId) ?? null) : null })
         return {
-            members: members.map(({ userId, email, name, role, boxScope }) => ({ userId, email, name, role, boxScope })),
-            invitations: invites.map(({ id, email, role, boxScope, createdAt }) => ({ id, email, role, boxScope, createdAt })),
+            members: members.map(member => ({ userId: member.userId, email: member.email, name: member.name, ...roleOf(member), boxScope: member.boxScope })),
+            invitations: invites.map(invite => ({ id: invite.id, email: invite.email, ...roleOf(invite), boxScope: invite.boxScope, createdAt: invite.createdAt })),
         }
     },
 
     addWorkspaceMember: async ({ ctx }, { params, body }) => {
-        settled(await inviteOrganizationWorkspaceMember(ctx, params.workspaceId, body.email, body.role, body.boxScope, { notify: body.notify }))
+        settled(await inviteOrganizationWorkspaceMember(ctx, params.workspaceId, body.email, body.roleId ?? body.role, body.boxScope, { notify: body.notify }))
         return { email: body.email, inviteUrl: await invitationUrl(ctx, params.workspaceId, body.email) }
     },
 
     updateWorkspaceMember: async ({ ctx }, { params, body }) => {
         await requireOrganizationWorkspace(ctx, params.workspaceId)
+        const roleRef = body.roleId ?? body.role
         // Refused before the role is written, so a refusal leaves the member as they were.
-        if (body.role === 'admin' && body.boxScope !== undefined) throw new AppError('adminsReachEveryBox')
-        if (body.role !== undefined) settled(await setOrganizationWorkspaceMemberRole(ctx, params.workspaceId, params.userId, body.role))
+        if (roleRef !== undefined && body.boxScope !== undefined) {
+            const next = await resolveWorkspaceRole(ctx.supabase, params.workspaceId, roleRef)
+            if (next ? rolePermissions(next).has('boxes.manageAll') : roleRef === 'admin') throw new AppError('adminsReachEveryBox')
+        }
+        if (roleRef !== undefined) settled(await setOrganizationWorkspaceMemberRole(ctx, params.workspaceId, params.userId, roleRef))
         if (body.boxScope !== undefined) settled(await changeMemberBoxScope(ctx.supabase, params.workspaceId, params.userId, body.boxScope, BY_ORGANIZATION))
     },
 
@@ -383,6 +393,16 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     },
 
     installTemplates: async ({ ctx }, { params, body }) => ({ installed: await installOrganizationTemplates(ctx, params.workspaceId, body.templates) }),
+
+    listRoles: async ({ ctx }) => ({ data: await listOrganizationRoles(ctx) }),
+    createRole: async ({ ctx }, { body }) => createOrganizationRole(ctx, body),
+    updateRole: async ({ ctx }, { params, body }) => updateOrganizationRole(ctx, params.roleId, body),
+    deleteRole: async ({ ctx }, { params }) => {
+        await deleteOrganizationRole(ctx, params.roleId)
+    },
+    listWorkspaceRoles: async ({ ctx }, { params }) => ({
+        roles: (await listOrganizationWorkspaceRoles(ctx, params.workspaceId)).map(role => ({ id: role.id, kind: role.kind, name: roleLabelOf(role), permissions: [...rolePermissions(role)], organizationRoleId: role.templateId })),
+    }),
 
     listWorkspaceTools: async ({ ctx, key }, { params }) => {
         await requireOrganizationWorkspace(ctx, params.workspaceId)

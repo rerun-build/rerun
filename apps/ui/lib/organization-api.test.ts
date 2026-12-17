@@ -76,7 +76,7 @@ describe('the MCP tool of an operation', () => {
 
     it('reads the parameters, the query and the body in one object', () => {
         expect(Object.keys(organizationToolInput(organizationApi.deleteWorkspace).shape).sort()).toEqual(['confirm', 'workspaceId'])
-        expect(Object.keys(organizationToolInput(organizationApi.updateWorkspaceMember).shape).sort()).toEqual(['boxScope', 'role', 'userId', 'workspaceId'])
+        expect(Object.keys(organizationToolInput(organizationApi.updateWorkspaceMember).shape).sort()).toEqual(['boxScope', 'role', 'roleId', 'userId', 'workspaceId'])
         expect(Object.keys(organizationToolInput(organizationApi.getOrganization).shape)).toEqual([])
         expect(organizationToolInput(organizationApi.getWorkspace).parse({ workspaceId: '5' })).toEqual({ workspaceId: 5 })
     })

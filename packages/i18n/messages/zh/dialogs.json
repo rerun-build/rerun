@@ -1021,6 +1021,7 @@
             "admin": "管理员始终拥有所有权限",
             "organization": "由 {organization} 设置"
         },
+        "closed": "已被 {organization} 关闭",
         "kind": {
             "custom": "自定义"
         },

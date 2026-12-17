@@ -1021,6 +1021,7 @@
             "admin": "Admin'ler her zaman tüm izinlere sahiptir",
             "organization": "{organization} belirledi"
         },
+        "closed": "{organization} tarafından kapatıldı",
         "kind": {
             "custom": "Özel"
         },

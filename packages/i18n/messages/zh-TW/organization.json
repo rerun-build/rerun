@@ -15,7 +15,8 @@
         "billing": "帳單",
         "offer": "White Label",
         "templates": "範本",
-        "apps": "應用程式"
+        "apps": "應用程式",
+        "roles": "角色"
     },
     "suspended": {
         "title": "此組織已停權",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "隱私"
+    },
+    "consoleRoles": {
+        "title": "角色",
+        "new": "新增角色",
+        "empty": {
+            "title": "尚無角色",
+            "description": "建立一個，所有工作區都會取得"
+        },
+        "copyName": "{name} 副本",
+        "closed": "在預設存取權限中已關閉",
+        "reach": {
+            "menu": "工作區",
+            "title": "{name} 的適用範圍",
+            "label": "工作區",
+            "all": {
+                "label": "所有工作區",
+                "summary": "包括新建的"
+            },
+            "chosen": {
+                "label": "指定工作區",
+                "summary": "僅您選擇的工作區"
+            }
+        },
+        "deleteConfirm": {
+            "title": "刪除 {name}？",
+            "description": "其成員將變為成員角色。",
+            "confirm": "刪除"
+        }
     }
 }

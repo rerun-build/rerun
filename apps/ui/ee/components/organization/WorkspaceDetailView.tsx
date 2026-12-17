@@ -9,6 +9,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ExternalLinkIcon, Library, PlusIcon, RotateCwIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import type { Role } from '@/components/settings/roles/permission-catalog'
+import { useRoleCopy } from '@/components/settings/roles/role-copy'
 
 import { DISK_CRITICAL, isQuiet } from './console-alerts'
 import { CreditTransferDialog } from './CreditTransferDialog'
@@ -28,16 +30,40 @@ import { WorkspaceMenu, type LifecycleAction } from './WorkspaceMenu'
 import { WorkspaceSetup } from './WorkspaceSetup'
 import { WorkspaceUsage } from './WorkspaceUsage'
 
-const ROLES = ['admin', 'member'] as const
+// What a workspace whose roles are not read yet offers: its legacy two.
+const LEGACY_ROLES: Role[] = [
+    { id: 'member', kind: 'default', defaultKey: 'member', permissions: [] },
+    { id: 'admin', kind: 'admin', permissions: [] },
+]
 
-export type ClientRole = (typeof ROLES)[number]
+// Its roles by id, Member first: the one a new invitation starts on.
+function useClientRoles(roles: Role[] | undefined) {
+    const t = useTranslations('organization.invite.roles')
+    const copy = useRoleCopy()
+    const known = roles && roles.length > 0 ? roles : LEGACY_ROLES
+    const ordered = [...known.filter(role => role.defaultKey === 'member'), ...known.filter(role => role.defaultKey !== 'member')]
+    const adminId = known.find(role => role.kind === 'admin')?.id
+    const label = (id: string) => {
+        const role = known.find(candidate => candidate.id === id)
+        return role ? copy.name(role) : id
+    }
+    const description = (role: Role) => (role.kind === 'admin' ? t('workspaceAdmin') : role.defaultKey === 'member' ? t('workspaceMember') : undefined)
+    return {
+        ids: ordered.map(role => role.id),
+        label,
+        isAdmin: (id: string | undefined) => id !== undefined && (id === adminId || id === 'admin'),
+        options: ordered.map(role => ({ value: role.id, label: copy.name(role), description: description(role) })),
+    }
+}
 
 export type DetailAction = LifecycleAction | 'restart' | 'open' | 'resend' | 'copyLink'
 
 type WorkspaceDetailViewProps = {
     workspace: ConsoleWorkspace
-    members: ConsolePerson<ClientRole>[]
+    // Each by the id of their role in `roles`.
+    members: ConsolePerson<string>[]
     invitations: ConsoleInvitation[]
+    roles?: Role[]
     reserveMicros: number
     machine: ConsoleMachine
     // How its machine holds up and the way to change its size, absent where the console cannot change it.
@@ -57,9 +83,9 @@ type WorkspaceDetailViewProps = {
     pending: DetailAction | null
     block: WriteBlock | null
     onOpenWorkspace: () => void
-    onInvite: (email: string, role: ClientRole) => Promise<ConsoleResult<InviteAnswer>>
-    onRoleChange: (person: ConsolePerson<ClientRole>, role: ClientRole) => void
-    onRemove: (person: ConsolePerson<ClientRole>) => void
+    onInvite: (email: string, roleId: string) => Promise<ConsoleResult<InviteAnswer>>
+    onRoleChange: (person: ConsolePerson<string>, roleId: string) => void
+    onRemove: (person: ConsolePerson<string>) => void
     onRevoke: (invitation: ConsoleInvitation) => void
     onResend: () => void
     onCopyLink: () => void
@@ -85,14 +111,15 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
     const [installing, setInstalling] = useState(false)
     const { name, status } = workspace
     const unavailable = isOpenable(status) ? undefined : isBusy(status) ? t('detail.notReady') : t('detail.archived')
-    const adminCount = members.filter(member => member.role === 'admin').length
+    const roles = useClientRoles(props.roles)
+    const adminCount = members.filter(member => roles.isAdmin(member.role)).length
     const fresh = workspace.coworkerCount === 0
     // Going live only makes sense for one that is open.
     const settingUp = fresh && !isQuiet(workspace)
 
     const resizeReason = blockReason ?? resize?.blockReason ?? unavailable
 
-    const lockedReason = (person: ConsolePerson<ClientRole>) => blockReason ?? (person.role === 'admin' && adminCount <= 1 ? t('people.lastAdmin') : undefined)
+    const lockedReason = (person: ConsolePerson<string>) => blockReason ?? (roles.isAdmin(person.role) && adminCount <= 1 ? t('people.lastAdmin') : undefined)
 
     return (
         <Page>
@@ -124,7 +151,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                                 <MachineLine machine={machine} />
                             </Line>
                             <Line label={t('detail.admin')}>
-                                <AdminLine members={members} invitations={invitations} />
+                                <AdminLine members={members} invitations={invitations} isAdmin={roles.isAdmin} />
                             </Line>
                         </dl>
                     </div>
@@ -144,8 +171,8 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                         }
                     >
                         {members.length + invitations.length === 0 && <p className="py-10 text-center text-sm text-muted-foreground">{t('people.empty')}</p>}
-                        <PeopleList people={members} roles={ROLES} removeDescription={t('people.removeConfirm.workspace')} lockedReason={lockedReason} onRoleChange={onRoleChange} onRemove={onRemove} />
-                        <InvitationList invitations={invitations} lockedReason={blockReason} onRevoke={onRevoke} />
+                        <PeopleList people={members} roles={roles.ids} labelOf={roles.label} removeDescription={t('people.removeConfirm.workspace')} lockedReason={lockedReason} onRoleChange={onRoleChange} onRemove={onRemove} />
+                        <InvitationList invitations={invitations} labelOf={roles.label} lockedReason={blockReason} onRevoke={onRevoke} />
                     </Section>
                 </div>
                 {resize && performance && <MachineSection workspaceName={name} resize={resize} performance={performance} region={region} reason={resizeReason} />}
@@ -160,10 +187,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                 open={inviting}
                 onOpenChange={setInviting}
                 title={t('invite.workspaceTitle', { name })}
-                roles={[
-                    { value: 'member', description: t('invite.roles.workspaceMember') },
-                    { value: 'admin', description: t('invite.roles.workspaceAdmin') },
-                ]}
+                roles={roles.options}
                 onInvite={onInvite}
             />
             {props.onInstallTemplates && <InstallTemplatesDialog open={installing} onOpenChange={setInstalling} workspaceName={name} templates={props.templates ?? []} onInstall={props.onInstallTemplates} />}
@@ -241,10 +265,10 @@ function MachineLine({ machine: { state, disk } }: { machine: ConsoleMachine }) 
     return <span className={cn('tabular-nums', critical && 'text-destructive')}>{percent === null ? t(`states.${state}`) : t('summary', { state: t(`states.${state}`), percent })}</span>
 }
 
-function AdminLine({ members, invitations }: { members: ConsolePerson<ClientRole>[]; invitations: ConsoleInvitation[] }) {
+function AdminLine({ members, invitations, isAdmin }: { members: ConsolePerson<string>[]; invitations: ConsoleInvitation[]; isAdmin: (roleId: string | undefined) => boolean }) {
     const t = useTranslations('organization.detail')
-    const admin = members.find(member => member.role === 'admin')
-    return admin?.name ?? admin?.email ?? invitations.find(invitation => invitation.role === 'admin')?.email ?? t('noAdmin')
+    const admin = members.find(member => isAdmin(member.role))
+    return admin?.name ?? admin?.email ?? invitations.find(invitation => isAdmin(invitation.role))?.email ?? t('noAdmin')
 }
 
 export function WorkspaceDetailSkeleton() {

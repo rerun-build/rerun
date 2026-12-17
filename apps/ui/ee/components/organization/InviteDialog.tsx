@@ -15,21 +15,21 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { UsersIcon } from '@/lib/icons'
 
 import { isEmail } from './input'
-import type { ConsoleResult, InviteAnswer, PersonRole } from './types'
+import type { ConsoleResult, InviteAnswer } from './types'
 import { useHeldDialog, type Hold } from './useHeldDialog'
 
-export type InviteRole<Role extends PersonRole> = { value: Role; description: string }
+type InviteRole = { value: string; label: string; description?: string }
 
-type InviteDialogProps<Role extends PersonRole> = {
+type InviteDialogProps = {
     open: boolean
     onOpenChange: (open: boolean) => void
     title: string
     // The first one is picked when the dialog opens.
-    roles: InviteRole<Role>[]
-    onInvite: (email: string, role: Role) => Promise<ConsoleResult<InviteAnswer>>
+    roles: InviteRole[]
+    onInvite: (email: string, role: string) => Promise<ConsoleResult<InviteAnswer>>
 }
 
-export function InviteDialog<Role extends PersonRole>({ open, onOpenChange, ...form }: InviteDialogProps<Role>) {
+export function InviteDialog({ open, onOpenChange, ...form }: InviteDialogProps) {
     const dialog = useHeldDialog(onOpenChange)
     return (
         <Dialog open={open} onOpenChange={dialog.onOpenChange}>
@@ -38,13 +38,12 @@ export function InviteDialog<Role extends PersonRole>({ open, onOpenChange, ...f
     )
 }
 
-function InviteForm<Role extends PersonRole>({ title, roles, onInvite, hold, onClose }: Omit<InviteDialogProps<Role>, 'open' | 'onOpenChange'> & { hold: Hold; onClose: () => void }) {
+function InviteForm({ title, roles, onInvite, hold, onClose }: Omit<InviteDialogProps, 'open' | 'onOpenChange'> & { hold: Hold; onClose: () => void }) {
     const t = useTranslations('organization.invite')
-    const tRoles = useTranslations('organization.roles')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
     const [draft, setDraft] = useState('')
-    const [role, setRole] = useState<Role>(roles[0].value)
+    const [role, setRole] = useState(roles[0].value)
     const [sending, setSending] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const [inviteUrl, setInviteUrl] = useState<string | null>(null)
@@ -83,14 +82,14 @@ function InviteForm<Role extends PersonRole>({ title, roles, onInvite, hold, onC
                     <Input id="invite-email" type="email" autoFocus required placeholder={t('emailPlaceholder')} value={draft} onChange={event => setDraft(event.target.value)} />
                 </Field>
                 <Field label={t('role')} htmlFor="invite-role">
-                    <Select value={role} onValueChange={value => setRole(value as Role)}>
+                    <Select value={role} onValueChange={setRole}>
                         <SelectTrigger id="invite-role" className="w-full data-[size=default]:h-10">
-                            <SelectValue>{tRoles(role as PersonRole)}</SelectValue>
+                            <SelectValue>{roles.find(option => option.value === role)?.label}</SelectValue>
                         </SelectTrigger>
                         <SelectContent position="popper" className="w-(--radix-select-trigger-width)">
-                            {roles.map(({ value, description }) => (
+                            {roles.map(({ value, label, description }) => (
                                 <SelectItem key={value} value={value}>
-                                    <OptionWithDescription label={tRoles(value as PersonRole)} description={description} />
+                                    {description ? <OptionWithDescription label={label} description={description} /> : label}
                                 </SelectItem>
                             ))}
                         </SelectContent>

@@ -31,6 +31,7 @@ type TeamViewProps = {
 
 export function TeamView({ people, invitations, block, onInvite, onRoleChange, onRemove, onRevoke }: TeamViewProps) {
     const t = useTranslations('organization')
+    const tRoles = useTranslations('organization.roles')
     const blockReason = useBlockReason(block)
     const ownerCount = people.filter(person => person.role === 'owner').length
 
@@ -49,11 +50,11 @@ export function TeamView({ people, invitations, block, onInvite, onRoleChange, o
                 </div>
                 {invitations.length > 0 && (
                     <Section title={t('team.invited')} meta={invitations.length}>
-                        <InvitationList invitations={invitations} lockedReason={blockReason} onRevoke={onRevoke} />
+                        <InvitationList invitations={invitations} labelOf={role => tRoles(role as OrganizationRole)} lockedReason={blockReason} onRevoke={onRevoke} />
                     </Section>
                 )}
                 <Section title={t('team.members')} meta={people.length}>
-                    <PeopleList people={people} roles={ROLES} removeDescription={t('people.removeConfirm.team')} lockedReason={lockedReason} onRoleChange={onRoleChange} onRemove={onRemove} />
+                    <PeopleList people={people} roles={ROLES} labelOf={role => tRoles(role)} removeDescription={t('people.removeConfirm.team')} lockedReason={lockedReason} onRoleChange={onRoleChange} onRemove={onRemove} />
                 </Section>
             </div>
         </Page>

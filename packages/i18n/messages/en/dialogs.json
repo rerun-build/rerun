@@ -1111,6 +1111,7 @@
             "admin": "Admins always have every permission",
             "organization": "Set by {organization}"
         },
+        "closed": "Turned off by {organization}",
         "kind": {
             "custom": "Custom"
         },

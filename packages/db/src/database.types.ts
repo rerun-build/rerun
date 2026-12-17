@@ -2656,6 +2656,47 @@ export type Database = {
           },
         ]
       }
+      organization_role_templates: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          organization_id: string
+          permissions: string[]
+          reach: string
+          updated_at: string
+          workspace_ids: number[]
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          organization_id: string
+          permissions?: string[]
+          reach?: string
+          updated_at?: string
+          workspace_ids?: number[]
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          organization_id?: string
+          permissions?: string[]
+          reach?: string
+          updated_at?: string
+          workspace_ids?: number[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_role_templates_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organizations: {
         Row: {
           ai_data: Json | null
@@ -5262,6 +5303,13 @@ export type Database = {
           workspace_id?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "workspace_roles_template_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "organization_role_templates"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "workspace_roles_workspace_id_fkey"
             columns: ["workspace_id"]

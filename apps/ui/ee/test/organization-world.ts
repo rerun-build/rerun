@@ -1,5 +1,6 @@
 import type { OrganizationContext, OrganizationRole, OrganizationRow } from '@/ee/services/organization-context.service'
 import { memoryDatabase, type MemoryRow, type MemoryTables } from '@/ee/test/memory-database'
+import { randomUuid } from '@/lib/random-uuid'
 import type { SupabaseCall, SupabaseResult } from '@/test/supabase-fake'
 
 // Two agencies, one client each, and their people.
@@ -142,12 +143,15 @@ export function organizationWorld(overrides: MemoryTables = {}, before?: (table:
             organization_api_keys: [['key_hash']],
             workspaces: [['organization_id', 'external_id']],
             workspace_members: [['user_id', 'workspace_id']],
+            workspace_roles: [['workspace_id', 'template_id']],
             engine_pool: [['claimed_by_workspace_id']],
         },
         defaults: {
             workspaces: () => workspaceRow(++nextWorkspace, { organization_id: null, plan: 'base', created_at: created() }),
             workspace_members: () => ({ role: 'admin', box_scope: 'all', organization_staff: false, created_at: created() }),
             workspace_invitations: () => ({ status: 'pending', role: 'member', box_scope: 'all', created_at: created() }),
+            workspace_roles: () => ({ default_key: null, template_id: null, created_at: created() }),
+            organization_role_templates: () => ({ id: randomUuid(), permissions: [], reach: 'all', workspace_ids: [], created_at: created() }),
             organization_invitations: () => ({ status: 'pending', created_at: created(), accepted_at: null }),
             organization_members: () => ({ created_at: created() }),
             organization_api_keys: () => ({ created_at: created(), expires_at: null, revoked_at: null, last_used_at: null }),

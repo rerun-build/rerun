@@ -1021,6 +1021,7 @@
             "admin": "Администраторы всегда имеют все разрешения",
             "organization": "Задано: {organization}"
         },
+        "closed": "Отключено: {organization}",
         "kind": {
             "custom": "Пользовательская"
         },

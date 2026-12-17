@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { BOX_ACCESS_LEVELS, boxPath, boxScopeSchema, boxSummarySchema, confirmation, coworkerPath, createdOrganizationWorkspaceSchema, createOrganizationWorkspaceSchema, invitationPath, invitedMemberSchema, memberPath, newWorkspaceMemberSchema, operation, organizationRegionSchema, organizationWorkspaceSchema, pageOf, queryBoolean, resizeOrganizationWorkspaceSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationWorkspaceSchema, workspaceInvitationSchema, workspaceListQuerySchema, workspaceMemberSchema, workspacePath } from './organization-api-schemas.js'
+import { BOX_ACCESS_LEVELS, boxPath, boxScopeSchema, boxSummarySchema, confirmation, coworkerPath, createdOrganizationWorkspaceSchema, createOrganizationWorkspaceSchema, invitationPath, invitedMemberSchema, memberPath, roleIdSchema, newWorkspaceMemberSchema, operation, organizationRegionSchema, organizationWorkspaceSchema, pageOf, queryBoolean, resizeOrganizationWorkspaceSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationWorkspaceSchema, workspaceInvitationSchema, workspaceListQuerySchema, workspaceMemberSchema, workspacePath } from './organization-api-schemas.js'
 import { workspaceRoleSchema } from './board.js'
 import { MACHINE_DISK_FILL_LIMIT } from './machine.js'
 
@@ -98,7 +98,7 @@ export const workspaceOperations = {
         path: '/workspaces/{workspaceId}/members',
         access: 'write',
         description:
-            'Invite a person into a workspace. They join by signing in with this address on your address, or through `inviteUrl`. With `notify: false`, Rerun sends no email: you tell them yourself. Inviting an address already pending updates its role and scope.',
+            'Invite a person into a workspace, with a `role` or the `roleId` of any role it holds (listWorkspaceRoles). They join by signing in with this address on your address, or through `inviteUrl`. With `notify: false`, Rerun sends no email: you tell them yourself. Inviting an address already pending updates its role and scope.',
         params: workspacePath,
         body: newWorkspaceMemberSchema,
         response: invitedMemberSchema,
@@ -108,12 +108,13 @@ export const workspaceOperations = {
         method: 'PATCH',
         path: '/workspaces/{workspaceId}/members/{userId}',
         access: 'write',
-        description: 'Change the role of a member (`admin` runs the workspace, `member` uses it) or the Boxes they see (`boxScope`). A workspace always keeps one admin.',
+        description:
+            'Change the role of a member, by `roleId` (listWorkspaceRoles) or by `role` (`admin` runs the workspace, `member` uses it), or the Boxes they see (`boxScope`). A workspace always keeps one admin. A role that manages every Box takes no `boxScope`.',
         params: memberPath,
         body: z
-            .object({ role: workspaceRoleSchema, boxScope: boxScopeSchema })
+            .object({ role: workspaceRoleSchema, roleId: roleIdSchema, boxScope: boxScopeSchema })
             .partial()
-            .refine(input => input.role !== undefined || input.boxScope !== undefined, { message: 'Send a role or a boxScope' }),
+            .refine(input => input.role !== undefined || input.roleId !== undefined || input.boxScope !== undefined, { message: 'Send a role, a roleId or a boxScope' }),
         response: 'none',
     }),
     removeWorkspaceMember: operation({
@@ -185,7 +186,7 @@ export const workspaceOperations = {
         method: 'GET',
         path: '/workspaces/{workspaceId}/boxes/{boxId}/members',
         access: 'read',
-        description: 'Who reaches a Box and how: `manage` changes its coworkers, `use` talks to them. Admins manage every Box; a member with `boxScope: all` uses every Box open to the workspace.',
+        description: 'Who reaches a Box and how: `manage` changes its coworkers, `use` talks to them. Admins, and every role that manages all Boxes, manage every Box; a member with `boxScope: all` uses every Box open to the workspace.',
         params: boxPath,
         response: z.object({ members: z.array(z.object({ userId: z.string(), access: z.enum(BOX_ACCESS_LEVELS) })) }),
     }),

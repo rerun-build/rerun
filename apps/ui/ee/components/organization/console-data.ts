@@ -5,10 +5,10 @@ import type { DomainProblem } from '@/ee/lib/organizations/domain-state'
 import type { OrganizationTeam } from '@/ee/services/organization-team.service'
 import type { OrganizationWorkspaceDetail, OrganizationWorkspaceSummary } from '@/ee/services/organization-workspaces.service'
 import type { MemberEntry, InviteEntry } from '@/app/api/_services/members.service'
+import type { WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
 
 import { consoleStatusOf, type ConsoleDomain, type ConsoleEmailDomain, type ConsoleInvitation, type ConsoleMachine, type ConsolePerson, type ConsoleWorkspace, type OrganizationRole } from './types'
 import type { MachinePerformance } from './MachineSection'
-import type { ClientRole } from './WorkspaceDetailView'
 
 // What the services answer, as the views draw it.
 
@@ -26,12 +26,15 @@ export function consoleMachinePerformanceOf({ sizing: { reading, saturation } }:
     return { reading, hours: saturation?.hours ?? (reading ? Array<number>(24).fill(0) : null), failedTasks: saturation?.failedTasks ?? 0 }
 }
 
-export type WorkspacePeople = { members: MemberEntry[]; invites: InviteEntry[] }
+export type WorkspacePeople = { members: MemberEntry[]; invites: InviteEntry[]; roles: WorkspaceRoleEntry[] }
 
-export function consoleMembersOf({ members, invites }: WorkspacePeople, selfId: string): { members: ConsolePerson<ClientRole>[]; invitations: ConsoleInvitation[] } {
+// Each person by the id of their role; a row the database has not given one yet by its legacy role.
+export function consoleMembersOf({ members, invites, roles }: WorkspacePeople, selfId: string): { members: ConsolePerson<string>[]; invitations: ConsoleInvitation[]; roles: WorkspaceRoleEntry[] } {
+    const roleOf = ({ role, roleId }: { role: MemberEntry['role']; roleId: string | null }) => roleId ?? roles.find(candidate => (role === 'admin' ? candidate.kind === 'admin' : candidate.defaultKey === 'member'))?.id ?? role
     return {
-        members: members.map(({ userId, name, email, role }) => ({ userId, name, email, photo: null, role, isSelf: userId === selfId })),
-        invitations: invites.map(({ id, email, role }) => ({ id, email, role })),
+        members: members.map(member => ({ userId: member.userId, name: member.name, email: member.email, photo: null, role: roleOf(member), isSelf: member.userId === selfId })),
+        invitations: invites.map(invite => ({ id: invite.id, email: invite.email, role: roleOf(invite) })),
+        roles,
     }
 }
 

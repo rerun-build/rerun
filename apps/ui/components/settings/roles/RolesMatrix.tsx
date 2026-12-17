@@ -36,6 +36,11 @@ export type RolesMatrixProps = {
     members: RoleMember[]
     // Why the roles cannot be changed by this person, undefined when they can.
     readOnlyReason?: string
+    // Why a permission is turned off for everyone (a feature switched off), undefined while it is open:
+    // it stays listed, greyed, and nobody ticks it.
+    closedReason?: (key: PermissionKey) => string | undefined
+    // More entries of a role's menu, after the app's own.
+    menuItems?: (role: Role) => ReactNode
     onPermissionsChange: (roleId: string, permissions: PermissionKey[]) => void
     onRename: (role: Role) => void
     onReset: (role: Role) => void
@@ -171,7 +176,7 @@ function Arrival({ fresh, line, children }: { fresh: boolean; line: number; chil
     )
 }
 
-function RoleHeader({ roles, members, freshRoleId, readOnlyReason, onRename, onReset, onDuplicate, onDelete }: RowProps) {
+function RoleHeader({ roles, members, freshRoleId, readOnlyReason, menuItems, onRename, onReset, onDuplicate, onDelete }: RowProps) {
     const t = useTranslations('dialogs.roles')
     const copy = useRoleCopy()
     return (
@@ -205,6 +210,7 @@ function RoleHeader({ roles, members, freshRoleId, readOnlyReason, onRename, onR
                                             {t('reset')}
                                         </DropdownMenuItem>
                                     )}
+                                    {menuItems?.(role)}
                                     {role.kind === 'custom' && (
                                         <DropdownMenuItem variant="destructive" disabled={!!readOnlyReason} onSelect={() => onDelete(role)}>
                                             {t('delete')}
@@ -354,7 +360,8 @@ function LevelBars({ lit, partial = false, dimmed = false, className }: { lit: n
     )
 }
 
-function PermissionRow({ permissionKey, index, roles, readOnlyReason, onPermissionsChange }: RowProps & { permissionKey: PermissionKey; index: number }) {
+function PermissionRow({ permissionKey, index, roles, readOnlyReason, closedReason, onPermissionsChange }: RowProps & { permissionKey: PermissionKey; index: number }) {
+    const closed = closedReason?.(permissionKey)
     return (
         <motion.tr
             initial={{ opacity: 0, y: -6 }}
@@ -363,14 +370,14 @@ function PermissionRow({ permissionKey, index, roles, readOnlyReason, onPermissi
             className="transition-colors hover:bg-accent/40"
         >
             <th scope="row" className={cn(STICKY_FIRST, 'border-b py-2 ps-[2.6rem] pe-4 text-start text-xs font-normal text-muted-foreground')}>
-                <span className={cn('block whitespace-normal', PERMISSION_WIDTH)}>
+                <span className={cn('block whitespace-normal', PERMISSION_WIDTH, closed && 'opacity-50')}>
                     <PermissionLabel permissionKey={permissionKey} />
                 </span>
             </th>
             {roles.map(role => (
                 <td key={role.id} className={cn(ROLE_COLUMN, 'border-b text-center')}>
                     <span className="inline-flex h-7 items-center justify-center">
-                        <PermissionCheck permissionKey={permissionKey} role={role} readOnlyReason={readOnlyReason} onPermissionsChange={onPermissionsChange} />
+                        <PermissionCheck permissionKey={permissionKey} role={role} readOnlyReason={closed ?? readOnlyReason} onPermissionsChange={onPermissionsChange} />
                     </span>
                 </td>
             ))}

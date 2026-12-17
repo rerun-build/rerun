@@ -10,11 +10,12 @@ import { useRoleCopy } from '@/components/settings/roles/role-copy'
 import { RoleNameDialog } from '@/components/settings/roles/RoleNameDialog'
 import { WorkspaceRolesView } from '@/components/settings/roles/WorkspaceRolesView'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useCan } from '@/hooks/useCan'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useMemberDirectory } from '@/hooks/useMemberProfiles'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { PERMISSION_KEYS } from '@rerun/contracts'
+import { PERMISSION_KEYS, permissionOpen } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -35,6 +36,9 @@ export function WorkspaceRolesPage() {
     const copy = useRoleCopy()
     const canWrite = useCan('members.roles')
     const manager = useWorkspaceManager()
+    const features = useWorkspaceFeatures()
+    // Only an organization turns features off: what it closed shows, greyed, with its name.
+    const closedReason = (key: PermissionKey) => (manager && !permissionOpen(features, key) ? t('closed', { organization: manager.name }) : undefined)
     const { workspace } = useSession()
     const profileOf = useMemberDirectory(workspace?.id)
     const [roles, setRoles] = useState<Role[]>([])
@@ -86,6 +90,7 @@ export function WorkspaceRolesPage() {
                 roles={roles}
                 members={members}
                 readOnlyReason={canWrite ? undefined : t('readOnly')}
+                closedReason={closedReason}
                 onPermissionsChange={changePermissions}
                 onCreate={() => setNaming({ mode: 'create' })}
                 onRename={role => setNaming({ mode: 'rename', role })}

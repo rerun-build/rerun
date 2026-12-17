@@ -15,7 +15,8 @@
         "billing": "Facturatie",
         "offer": "White label",
         "templates": "Templates",
-        "apps": "Apps"
+        "apps": "Apps",
+        "roles": "Rollen"
     },
     "suspended": {
         "title": "Deze organisatie is opgeschort",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "Privacy"
+    },
+    "consoleRoles": {
+        "title": "Rollen",
+        "new": "Nieuwe rol",
+        "empty": {
+            "title": "Nog geen rollen",
+            "description": "Maak er een, elke workspace krijgt hem"
+        },
+        "copyName": "Kopie van {name}",
+        "closed": "Uit in je standaardtoegang",
+        "reach": {
+            "menu": "Workspaces",
+            "title": "Waar {name} geldt",
+            "label": "Workspaces",
+            "all": {
+                "label": "Alle workspaces",
+                "summary": "Nieuwe ook"
+            },
+            "chosen": {
+                "label": "Gekozen workspaces",
+                "summary": "Alleen de workspaces die je kiest"
+            }
+        },
+        "deleteConfirm": {
+            "title": "{name} verwijderen?",
+            "description": "De mensen worden Leden.",
+            "confirm": "Verwijderen"
+        }
     }
 }

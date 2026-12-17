@@ -6,6 +6,7 @@ import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import type { InviteEntry, MemberEntry } from '@/app/api/_services/members.service'
+import type { WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
 import { createOrganizationApiKey, listOrganizationApiKeys, revokeOrganizationApiKey, type OrganizationApiKeyEntry } from '@/ee/services/organization-api-keys.service'
 import { brandOfOrganization } from '@/ee/services/organization-brand.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
@@ -50,7 +51,8 @@ type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
 const workspaceIdSchema = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
 const uuidSchema = z.guid()
 const emailSchema = z.string().max(320)
-const workspaceRoleSchema = z.enum(['admin', 'member'])
+// A role of the workspace or of the organization by its id, or the legacy `admin` / `member`.
+const workspaceRoleSchema = z.union([z.enum(['admin', 'member']), z.guid()])
 const boxScopeSchema = z.enum(['all', 'assigned'])
 const teamRoleSchema = z.enum(['owner', 'admin'])
 const tokenSchema = z.string().min(1).max(100)
@@ -167,7 +169,7 @@ export async function openOrganizationWorkspaceAction(workspaceId: number): Prom
     }
 }
 
-export async function listOrganizationWorkspaceMembersAction(workspaceId: number): Promise<Result<{ members: MemberEntry[]; invites: InviteEntry[] }>> {
+export async function listOrganizationWorkspaceMembersAction(workspaceId: number): Promise<Result<{ members: MemberEntry[]; invites: InviteEntry[]; roles: WorkspaceRoleEntry[] }>> {
     try {
         const ctx = await requireOrganizationContext()
         return { ok: true, ...(await listOrganizationWorkspaceMembers(ctx, workspaceIdSchema.parse(workspaceId))) }
@@ -176,7 +178,7 @@ export async function listOrganizationWorkspaceMembersAction(workspaceId: number
     }
 }
 
-export async function inviteOrganizationWorkspaceMemberAction(workspaceId: number, email: string, role: 'admin' | 'member', boxScope: 'all' | 'assigned' = 'all'): Promise<Result<{ inviteUrl?: string }>> {
+export async function inviteOrganizationWorkspaceMemberAction(workspaceId: number, email: string, role: string, boxScope: 'all' | 'assigned' = 'all'): Promise<Result<{ inviteUrl?: string }>> {
     try {
         const ctx = await requireActiveOrganization()
         return answered(await inviteOrganizationWorkspaceMember(ctx, workspaceIdSchema.parse(workspaceId), emailSchema.parse(email), workspaceRoleSchema.parse(role), boxScopeSchema.parse(boxScope)))
@@ -221,7 +223,7 @@ export async function removeOrganizationWorkspaceMemberAction(workspaceId: numbe
     }
 }
 
-export async function setOrganizationWorkspaceMemberRoleAction(workspaceId: number, userId: string, role: 'admin' | 'member'): Promise<Result> {
+export async function setOrganizationWorkspaceMemberRoleAction(workspaceId: number, userId: string, role: string): Promise<Result> {
     try {
         const ctx = await requireActiveOrganization()
         return answered(await setOrganizationWorkspaceMemberRole(ctx, workspaceIdSchema.parse(workspaceId), uuidSchema.parse(userId), workspaceRoleSchema.parse(role)))

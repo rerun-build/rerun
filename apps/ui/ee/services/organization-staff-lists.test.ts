@@ -250,7 +250,8 @@ describe('what they do is signed by the brand', () => {
         state.viewer = STAFF
         const { inviteToWorkspaceAction } = await import('@/app/api/_actions/members.actions')
         expect(await inviteToWorkspaceAction('new@acme.test')).toEqual({ ok: true })
-        await vi.waitFor(() => expect(state.heard).toHaveLength(1))
+        // The email, next to the analytics of the getting-started step the invitation ticks.
+        await vi.waitFor(() => expect(state.heard.filter(([name]) => name === 'invite')).toHaveLength(1))
         expect(JSON.stringify(state.heard)).not.toContain('@nordlys.test')
         expect(JSON.stringify(state.heard)).not.toContain('me@acme.test')
     })

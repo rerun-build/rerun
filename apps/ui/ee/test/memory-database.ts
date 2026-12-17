@@ -27,7 +27,8 @@ export function memoryDatabase(tables: MemoryTables, { unique = {}, defaults = {
         if (calls.some(call => call.method === 'maybeSingle')) return { data: copies[0] ?? null }
         return { data: copies }
     }
-    const matching = (table: string, calls: readonly SupabaseCall[]) => rowsOf(table).filter(row => calls.every(call => keeps(row, call)))
+    // A read never creates the table it reads: a test compares the tables before and after.
+    const matching = (table: string, calls: readonly SupabaseCall[]) => (tables[table] ?? []).filter(row => calls.every(call => keeps(row, call)))
 
     function read(table: string, calls: readonly SupabaseCall[]): SupabaseResult {
         let rows = matching(table, calls)
@@ -45,14 +46,21 @@ export function memoryDatabase(tables: MemoryTables, { unique = {}, defaults = {
         return shape(calls, rows)
     }
 
+    // An upsert leaves a row already there as it is, as `ignoreDuplicates` does.
     function insert(table: string, calls: readonly SupabaseCall[], call: SupabaseCall): SupabaseResult {
-        drawn += 1
-        const row: MemoryRow = { ...defaults[table]?.(), ...(call.args[0] as MemoryRow) }
-        if (row.id === undefined) row.id = `${table}-${drawn}`
-        const taken = (unique[table] ?? []).some(columns => rowsOf(table).some(other => columns.every(column => row[column] != null && other[column] === row[column])))
-        if (taken) return call.method === 'upsert' ? { data: null } : UNIQUE_VIOLATION
-        rowsOf(table).push(row)
-        return shape(calls, [row])
+        const payload = call.args[0] as MemoryRow | MemoryRow[]
+        const written: MemoryRow[] = []
+        for (const values of Array.isArray(payload) ? payload : [payload]) {
+            drawn += 1
+            const row: MemoryRow = { ...defaults[table]?.(), ...values }
+            if (row.id === undefined) row.id = `${table}-${drawn}`
+            const taken = (unique[table] ?? []).some(columns => rowsOf(table).some(other => columns.every(column => row[column] != null && other[column] === row[column])))
+            if (taken && call.method !== 'upsert') return UNIQUE_VIOLATION
+            if (taken) continue
+            rowsOf(table).push(row)
+            written.push(row)
+        }
+        return Array.isArray(payload) || written.length > 0 ? shape(calls, written) : { data: null }
     }
 
     // As the RPC does: false while the person's alert under that key is still open.

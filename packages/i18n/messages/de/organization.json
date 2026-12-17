@@ -15,7 +15,8 @@
         "billing": "Abrechnung",
         "offer": "White Label",
         "templates": "Vorlagen",
-        "apps": "Apps"
+        "apps": "Apps",
+        "roles": "Rollen"
     },
     "suspended": {
         "title": "Diese Organisation ist gesperrt",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "Datenschutz"
+    },
+    "consoleRoles": {
+        "title": "Rollen",
+        "new": "Neue Rolle",
+        "empty": {
+            "title": "Noch keine Rollen",
+            "description": "Erstelle eine, jeder Workspace erhält sie"
+        },
+        "copyName": "Kopie von {name}",
+        "closed": "In deinen Standardzugriffen deaktiviert",
+        "reach": {
+            "menu": "Workspaces",
+            "title": "Wo {name} gilt",
+            "label": "Workspaces",
+            "all": {
+                "label": "Alle Workspaces",
+                "summary": "Neue auch"
+            },
+            "chosen": {
+                "label": "Ausgewählte Workspaces",
+                "summary": "Nur die, die du auswählst"
+            }
+        },
+        "deleteConfirm": {
+            "title": "{name} löschen?",
+            "description": "Die Personen werden zu Mitgliedern.",
+            "confirm": "Löschen"
+        }
     }
 }

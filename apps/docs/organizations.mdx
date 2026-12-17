@@ -131,7 +131,7 @@ The section says **Being resized** until the machine runs at its new size. An ar
 
 ### Members of a workspace
 
-You invite and remove the members of a workspace under **People**, on its page in the console. Its own admins can invite people and change their role from inside the workspace. Removing someone is yours: in the workspace, **Remove** is off and says to ask you.
+You invite and remove the members of a workspace under **People**, on its page in the console, and give each one a [role](/teams#roles): Admin, a role Rerun names, one the workspace wrote, or one of [yours](#roles). A workspace always keeps one Admin. Its own admins can invite people and change their role from inside the workspace. Removing someone is yours: in the workspace, **Remove** is off and says to ask you.
 
 ### Pro apps
 
@@ -176,6 +176,20 @@ Your team installs any of your templates in any of your workspaces, whatever thi
 - Your clients install the templates you offer them from their own library, next to Rerun's free templates unless you turn off **Rerun templates** on [Access](#access).
 
 The [API](/api/organization/overview#templates) does all of this too.
+
+## Roles
+
+**Roles** writes roles once for all your workspaces, with the same table as [Roles](/teams#roles) in a workspace: a column per role, a line per group of permissions, a click climbs a level. Click **New role**, name it, then set what it may do. Each click is saved at once and reaches every workspace it applies to.
+
+Inside a workspace, your role shows with your name: its admins give it to their people but cannot change, rename or delete it. A permission whose feature is off in your [Access](#access) defaults is greyed: nobody holds it while the feature stays off.
+
+Click the name of a role for its menu:
+
+- **Workspaces**: **All workspaces** (the ones you create later too) or **Chosen workspaces**. A workspace you take out loses the role, and its people holding it become Members.
+- **Rename**, **Duplicate**.
+- **Delete**: in every workspace, its people become Members.
+
+Your own team keeps everything in your clients' workspaces, whatever the roles. The [API](/api/organization/overview#roles) does all of this too.
 
 ## Credit
 
@@ -405,7 +419,7 @@ With Computer off, your clients no longer browse, download or edit a coworker's 
 
 **Coworker setup** decides how much of a coworker your clients reach, its instructions, skills, memory and tools: **Edit**, **View**, or **Hidden**. Hidden also turns off Computer, Share links and API keys, which would read them anyway, and asks each coworker never to reveal how it is set up, whether your client writes to it, the Chief of Staff does for them, or another coworker calls it. That last part is an instruction the coworker follows, not a lock: a determined user may still get some of it out of a conversation, and a routine or a trigger runs without it, so leave Routines off where the setup must stay private.
 
-What you set on **Access** is the default of every workspace. To give one workspace settings of its own, open it and turn off **Use your defaults** in its **Access** section; turn it back on to follow your defaults again. Members keep their roles inside what you leave open: a member still needs an admin's rights for what only admins do.
+What you set on **Access** is the default of every workspace. To give one workspace settings of its own, open it and turn off **Use your defaults** in its **Access** section; turn it back on to follow your defaults again. Members keep their roles inside what you leave open: a person still needs a role that holds a permission to use it. In the workspace's **Roles** page, a permission you turned off shows greyed, with your name.
 
 ## Models
 

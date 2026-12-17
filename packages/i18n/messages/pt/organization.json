@@ -15,7 +15,8 @@
         "billing": "Cobrança",
         "offer": "White label",
         "templates": "Templates",
-        "apps": "Apps"
+        "apps": "Apps",
+        "roles": "Funções"
     },
     "suspended": {
         "title": "Esta organização está suspensa",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "Privacidade"
+    },
+    "consoleRoles": {
+        "title": "Funções",
+        "new": "Nova função",
+        "empty": {
+            "title": "Nenhuma função ainda",
+            "description": "Crie uma e todo workspace a recebe"
+        },
+        "copyName": "Cópia de {name}",
+        "closed": "Desativado nos seus acessos padrão",
+        "reach": {
+            "menu": "Workspaces",
+            "title": "Onde {name} se aplica",
+            "label": "Workspaces",
+            "all": {
+                "label": "Todos os workspaces",
+                "summary": "Os novos também"
+            },
+            "chosen": {
+                "label": "Workspaces escolhidos",
+                "summary": "Apenas os que você escolher"
+            }
+        },
+        "deleteConfirm": {
+            "title": "Excluir {name}?",
+            "description": "Seus membros passam a ser Membros.",
+            "confirm": "Excluir"
+        }
     }
 }

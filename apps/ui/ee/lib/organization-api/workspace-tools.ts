@@ -1,5 +1,5 @@
 import 'server-only'
-import { ORGANIZATION_OPERATION_NAMES, organizationApi, type OrganizationApiAccess } from '@rerun/contracts'
+import { ORGANIZATION_OPERATION_NAMES, organizationApi, PERMISSION_KEYS, type OrganizationApiAccess } from '@rerun/contracts'
 
 import type { UserActor } from '@/app/api/_auth/access'
 import { withAuditCall, type AuditBy } from '@/app/api/_services/audit.service'
@@ -44,9 +44,12 @@ export function keyReachOf(access: OrganizationApiAccess) {
 }
 
 // What the organization's team does in a client's workspace is done by the person who created the key,
-// as staff: an admin the client never lists, whose own open workspace does not change.
+// as staff: an admin the client never lists, holding every permission, whose own open workspace does
+// not change.
+const EVERY_PERMISSION = new Set(PERMISSION_KEYS)
+
 export function staffActor(ctx: OrganizationContext, workspaceId: number): UserActor {
-    return { kind: 'user', userId: ctx.userId, workspaceId, role: 'admin', boxScope: 'all', organizationStaff: true }
+    return { kind: 'user', userId: ctx.userId, workspaceId, role: 'admin', boxScope: 'all', organizationStaff: true, permissions: EVERY_PERMISSION }
 }
 
 export async function runAccountTool(ctx: OrganizationContext, access: OrganizationApiAccess, workspaceId: number, name: string, args: Record<string, unknown>): Promise<unknown> {

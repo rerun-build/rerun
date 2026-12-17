@@ -1021,6 +1021,7 @@
             "admin": "למנהלים תמיד יש את כל ההרשאות",
             "organization": "נקבע על ידי {organization}"
         },
+        "closed": "כובה על ידי {organization}",
         "kind": {
             "custom": "מותאם"
         },

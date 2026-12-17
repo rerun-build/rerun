@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ChevronRightIcon, PlusIcon, UserCogIcon } from '@/lib/icons'
+import { cn } from '@/lib/utils'
 import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -67,7 +68,7 @@ export function WorkspaceRolesView({ onCreate, ...matrix }: WorkspaceRolesViewPr
 }
 
 // One role on a phone: a line per group with its level, its permissions under it.
-function RoleDetail({ role, readOnlyReason, onPermissionsChange }: RolesMatrixProps & { role: Role }) {
+function RoleDetail({ role, readOnlyReason, closedReason, onPermissionsChange }: RolesMatrixProps & { role: Role }) {
     const groups = useTranslations('dialogs.roles.groups')
     return (
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
@@ -85,12 +86,17 @@ function RoleDetail({ role, readOnlyReason, onPermissionsChange }: RolesMatrixPr
                             </span>
                         </div>
                         <ul className="mt-1.5 flex flex-col">
-                            {group.permissions.map(permission => (
-                                <li key={permission.key} className="flex min-h-9 items-center justify-between gap-3 ps-[1.6rem] text-xs text-muted-foreground">
-                                    <PermissionLabel permissionKey={permission.key} />
-                                    <PermissionCheck permissionKey={permission.key} role={role} readOnlyReason={readOnlyReason} onPermissionsChange={onPermissionsChange} />
-                                </li>
-                            ))}
+                            {group.permissions.map(permission => {
+                                const closed = closedReason?.(permission.key)
+                                return (
+                                    <li key={permission.key} className="flex min-h-9 items-center justify-between gap-3 ps-[1.6rem] text-xs text-muted-foreground">
+                                        <span className={cn(closed && 'opacity-50')}>
+                                            <PermissionLabel permissionKey={permission.key} />
+                                        </span>
+                                        <PermissionCheck permissionKey={permission.key} role={role} readOnlyReason={closed ?? readOnlyReason} onPermissionsChange={onPermissionsChange} />
+                                    </li>
+                                )
+                            })}
                         </ul>
                     </section>
                 )

@@ -264,6 +264,54 @@ describe('updateWorkspaceMember', () => {
     })
 })
 
+describe('roles', () => {
+    const CLIENT_MEMBER = '00000000-0000-4000-8000-0000000a0099'
+    const [ADMIN_ROLE, MEMBER_ROLE, LEAD_ROLE, SALES_ROLE] = [1, 2, 3, 4].map(n => `00000000-0000-4000-8000-0000000b000${n}`)
+    const role = (id: string, overrides: Record<string, unknown>) => ({ id, workspace_id: CLIENT, default_key: null, name: null, permissions: [], template_id: null, created_at: '2026-12-01T00:00:00Z', ...overrides })
+    const roles = [
+        role(ADMIN_ROLE, { kind: 'admin' }),
+        role(MEMBER_ROLE, { kind: 'default', default_key: 'member', permissions: ['coworkers.use'] }),
+        role(LEAD_ROLE, { kind: 'custom', name: 'Team lead', permissions: ['coworkers.use', 'boxes.manageAll'], created_at: '2026-12-02T00:00:00Z' }),
+        role(SALES_ROLE, { kind: 'custom', name: 'Sales', permissions: ['brain.read'], created_at: '2026-12-03T00:00:00Z' }),
+    ]
+    const memberOf = () => world.rows('workspace_members').find(row => row.user_id === CLIENT_MEMBER)
+    const target = { workspaceId: String(CLIENT), userId: CLIENT_MEMBER }
+
+    beforeEach(() => open({ workspace_roles: roles, workspace_members: [...(organizationTables().workspace_members ?? []), memberRow(CLIENT_MEMBER, CLIENT, { role: 'member', role_id: MEMBER_ROLE })] }))
+
+    it('gives a member any role of the workspace by its id', async () => {
+        await run('updateWorkspaceMember', { params: target, body: { roleId: SALES_ROLE, role: 'admin' } })
+        expect(memberOf()).toMatchObject({ role_id: SALES_ROLE })
+    })
+
+    it('refuses a role that manages every Box with a narrower scope, before writing it', async () => {
+        await expect(run('updateWorkspaceMember', { params: target, body: { roleId: LEAD_ROLE, boxScope: 'assigned' } })).rejects.toMatchObject({ code: 'adminsReachEveryBox' })
+        expect(memberOf()).toMatchObject({ role_id: MEMBER_ROLE, box_scope: 'all' })
+    })
+
+    it('reads each member with the id and the name of their role', async () => {
+        const { members } = await run('listWorkspaceMembers', { params: { workspaceId: String(CLIENT) } })
+        expect(members.find(member => member.userId === CLIENT_MEMBER)).toMatchObject({ role: 'member', roleId: MEMBER_ROLE, roleName: 'Member' })
+    })
+
+    it('lists the roles of a workspace, Admin holding every permission', async () => {
+        const answer = await run('listWorkspaceRoles', { params: { workspaceId: String(CLIENT) } })
+        expect(answer.roles.map(each => each.name)).toEqual(['Admin', 'Member', 'Team lead', 'Sales'])
+        expect(answer.roles[0].permissions).toContain('workspace.billing')
+    })
+
+    it("invites with one of the organization's roles, by the id it pushed", async () => {
+        const created = await run('createRole', { body: { name: 'Agency support', permissions: ['brain.read'], reach: { kind: 'all' } } })
+        await run('addWorkspaceMember', { params: { workspaceId: String(CLIENT) }, body: { email: 'new@acme.test', roleId: created.id } })
+        const pushedRow = world.rows('workspace_roles').find(row => row.workspace_id === CLIENT && row.template_id === created.id)
+        expect(world.rows('workspace_invitations').find(row => row.email === 'new@acme.test')).toMatchObject({ role: 'member', role_id: pushedRow?.id })
+    })
+
+    it('refuses a role the workspace does not hold', async () => {
+        await expect(run('addWorkspaceMember', { params: { workspaceId: String(CLIENT) }, body: { email: 'new@acme.test', roleId: '00000000-0000-4000-8000-00000000ffff' } })).rejects.toMatchObject({ code: 'roleNotFound' })
+    })
+})
+
 describe('resizeWorkspace', () => {
     it('writes the size, resizes the machine and answers the workspace at its new size', async () => {
         await expect(run('resizeWorkspace', { params: { workspaceId: String(CLIENT) }, body: { size: 'large' } })).resolves.toMatchObject({ id: CLIENT, machineSize: 'large' })

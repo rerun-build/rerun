@@ -30,6 +30,7 @@ const TAGS = [
     { name: 'models', label: 'Models', description: 'Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, and the models, cap and key of each workspace.' },
     { name: 'ai-data', label: 'AI data', description: 'Where the AI of your workspaces runs (the OpenRouter route of the Rerun credit and of the hub) and the features that read their content: the defaults of the organization and the settings of each workspace.' },
     { name: 'members', label: 'Members', description: 'The people of a client workspace and their pending invitations.' },
+    { name: 'roles', label: 'Roles', description: 'The roles of the organization, pushed into the workspaces they reach, and the roles each workspace holds.' },
     { name: 'boxes', label: 'Boxes', description: 'The Boxes of a client workspace and who reaches each one.' },
     { name: 'coworkers', label: 'Coworkers', description: 'The coworkers of a client workspace.' },
     { name: 'templates', label: 'Templates', description: 'The templates of the organization, captured from its coworkers, and their installation in its workspaces.' },

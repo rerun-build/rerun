@@ -12,13 +12,14 @@ import { XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { Face } from './parts'
-import type { ConsoleInvitation, ConsolePerson, PersonRole } from './types'
+import type { ConsoleInvitation, ConsolePerson } from './types'
 
 const LINE = 'flex items-center gap-3 border-b border-border py-3 last:border-b-0'
 
-type PeopleListProps<Role extends PersonRole> = {
+type PeopleListProps<Role extends string> = {
     people: ConsolePerson<Role>[]
     roles: readonly Role[]
+    labelOf: (role: Role) => string
     // What a removal costs the person.
     removeDescription: string
     // Why this person's row cannot change, when it cannot.
@@ -27,13 +28,12 @@ type PeopleListProps<Role extends PersonRole> = {
     onRemove: (person: ConsolePerson<Role>) => void
 }
 
-export function PeopleList<Role extends PersonRole>({ people, roles, removeDescription, lockedReason, onRoleChange, onRemove }: PeopleListProps<Role>) {
-    return people.map(person => <PersonLine key={person.userId} person={person} roles={roles} removeDescription={removeDescription} lockedReason={lockedReason(person)} onRoleChange={role => onRoleChange(person, role)} onRemove={() => onRemove(person)} />)
+export function PeopleList<Role extends string>({ people, roles, labelOf, removeDescription, lockedReason, onRoleChange, onRemove }: PeopleListProps<Role>) {
+    return people.map(person => <PersonLine key={person.userId} person={person} roles={roles} labelOf={labelOf} removeDescription={removeDescription} lockedReason={lockedReason(person)} onRoleChange={role => onRoleChange(person, role)} onRemove={() => onRemove(person)} />)
 }
 
-function PersonLine<Role extends PersonRole>({ person, roles, removeDescription, lockedReason, onRoleChange, onRemove }: { person: ConsolePerson<Role>; roles: readonly Role[]; removeDescription: string; lockedReason?: string; onRoleChange: (role: Role) => void; onRemove: () => void }) {
+function PersonLine<Role extends string>({ person, roles, labelOf, removeDescription, lockedReason, onRoleChange, onRemove }: { person: ConsolePerson<Role>; roles: readonly Role[]; labelOf: (role: Role) => string; removeDescription: string; lockedReason?: string; onRoleChange: (role: Role) => void; onRemove: () => void }) {
     const t = useTranslations('organization.people')
-    const tRoles = useTranslations('organization.roles')
     const name = person.name ?? person.email ?? t('unknown')
     return (
         <div className={LINE}>
@@ -48,12 +48,12 @@ function PersonLine<Role extends PersonRole>({ person, roles, removeDescription,
             <TooltipDisabledReason reason={lockedReason}>
                 <Select value={person.role} onValueChange={role => onRoleChange(role as Role)} disabled={!!lockedReason}>
                     <SelectTrigger aria-label={t('role', { name })} className="border-transparent bg-transparent shadow-none hover:bg-muted dark:bg-transparent">
-                        <SelectValue>{tRoles(person.role as PersonRole)}</SelectValue>
+                        <SelectValue>{labelOf(person.role)}</SelectValue>
                     </SelectTrigger>
                     <SelectContent position="popper" align="end">
                         {roles.map(role => (
                             <SelectItem key={role} value={role}>
-                                {tRoles(role as PersonRole)}
+                                {labelOf(role)}
                             </SelectItem>
                         ))}
                     </SelectContent>
@@ -64,9 +64,8 @@ function PersonLine<Role extends PersonRole>({ person, roles, removeDescription,
     )
 }
 
-export function InvitationList({ invitations, lockedReason, onRevoke }: { invitations: ConsoleInvitation[]; lockedReason?: string; onRevoke: (invitation: ConsoleInvitation) => void }) {
+export function InvitationList({ invitations, labelOf, lockedReason, onRevoke }: { invitations: ConsoleInvitation[]; labelOf: (role: string) => string; lockedReason?: string; onRevoke: (invitation: ConsoleInvitation) => void }) {
     const t = useTranslations('organization.people')
-    const tRoles = useTranslations('organization.roles')
     return invitations.map(invitation => {
         const { id, email, role } = invitation
         return (
@@ -76,7 +75,7 @@ export function InvitationList({ invitations, lockedReason, onRevoke }: { invita
                     <p className="truncate text-sm text-muted-foreground">{email}</p>
                     <p className="truncate text-xs text-muted-foreground">{t('pending')}</p>
                 </div>
-                {role && <span className="shrink-0 px-2.5 text-sm text-muted-foreground">{tRoles(role)}</span>}
+                {role && <span className="shrink-0 px-2.5 text-sm text-muted-foreground">{labelOf(role)}</span>}
                 <RemoveButton label={t('revoke', { email })} lockedReason={lockedReason} title={t('revokeConfirm.title')} description={t('revokeConfirm.description', { email })} confirmLabel={t('revokeConfirm.confirm')} cancelLabel={t('revokeConfirm.keep')} onConfirm={() => onRevoke(invitation)} />
             </div>
         )

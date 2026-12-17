@@ -15,7 +15,8 @@
         "billing": "חיובים",
         "offer": "White label",
         "templates": "תבניות",
-        "apps": "אפליקציות"
+        "apps": "אפליקציות",
+        "roles": "תפקידים"
     },
     "suspended": {
         "title": "הארגון הזה מושעה",
@@ -1424,5 +1425,33 @@
     },
     "aiData": {
         "title": "פרטיות"
+    },
+    "consoleRoles": {
+        "title": "תפקידים",
+        "new": "תפקיד חדש",
+        "empty": {
+            "title": "אין תפקידים עדיין",
+            "description": "צור תפקיד, וכל סביבת עבודה תקבל אותו"
+        },
+        "copyName": "העתק של {name}",
+        "closed": "כבוי בברירות המחדל של הגישה",
+        "reach": {
+            "menu": "סביבות עבודה",
+            "title": "היכן {name} חל",
+            "label": "סביבות עבודה",
+            "all": {
+                "label": "כל סביבות העבודה",
+                "summary": "גם החדשות"
+            },
+            "chosen": {
+                "label": "סביבות עבודה נבחרות",
+                "summary": "רק אלו שתבחר"
+            }
+        },
+        "deleteConfirm": {
+            "title": "למחוק את {name}?",
+            "description": "האנשים שלו הופכים לחברים.",
+            "confirm": "מחיקה"
+        }
     }
 }

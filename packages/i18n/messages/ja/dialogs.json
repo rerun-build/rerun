@@ -1021,6 +1021,7 @@
             "admin": "管理者は常にすべての権限を持ちます",
             "organization": "{organization}が設定"
         },
+        "closed": "{organization}によりオフ",
         "kind": {
             "custom": "カスタム"
         },

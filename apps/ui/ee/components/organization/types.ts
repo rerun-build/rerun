@@ -6,11 +6,9 @@ import type { CreditMovement as OrganizationCreditMovement } from '@/ee/services
 import type { DnsRecord } from '@/components/domains/DnsRecordFields'
 import type { Refusal } from '@/hooks/useErrorText'
 
-export type ConsoleSection = 'workspaces' | 'templates' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing' | 'apps'
+export type ConsoleSection = 'workspaces' | 'templates' | 'roles' | 'access' | 'models' | 'credit' | 'team' | 'brand' | 'domains' | 'api' | 'billing' | 'apps'
 
 export type OrganizationRole = 'owner' | 'admin'
-
-export type PersonRole = OrganizationRole | 'member'
 
 export type OrganizationIdentity = { name: string; iconUrl: string | null }
 
@@ -44,9 +42,9 @@ export type ConsoleWorkspace = {
     lastActivityAt: string | null
 }
 
-export type ConsolePerson<Role extends PersonRole> = { userId: string; name: string | null; email: string | null; photo: string | null; role: Role; isSelf: boolean }
+export type ConsolePerson<Role extends string> = { userId: string; name: string | null; email: string | null; photo: string | null; role: Role; isSelf: boolean }
 
-export type ConsoleInvitation = { id: string; email: string; role?: PersonRole }
+export type ConsoleInvitation = { id: string; email: string; role?: string }
 
 export type CreditMovement = Pick<OrganizationCreditMovement, 'id' | 'kind' | 'workspaceName' | 'actorName' | 'note' | 'micros' | 'reversed' | 'reversalOf' | 'createdAt'>
 
