@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "{target} 초대",
+            "memberJoined": "{target}님이 {after}(으)로 참여했습니다",
             "inviteRevoked": "{target} 초대 취소",
             "memberRemoved": "워크스페이스에서 {target} 제거",
             "roleChanged": "{target} 역할 변경: {before} → {after}",

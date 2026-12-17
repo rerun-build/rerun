@@ -7,6 +7,7 @@ import { getPublishSettingsAction, type PublishSettings } from '@/app/api/_actio
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Field } from '@/components/ui/field'
 import { Skeleton } from '@/components/ui/skeleton'
+import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { PublishPolicy } from '@/lib/published/access'
 import { CheckIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -36,7 +37,7 @@ export function usePublishPolicyDraft(enabled: boolean) {
     return { settings, draft, setDraft, changed: !!settings && !!draft && draft !== settings.policy, reload: () => setVersion(current => current + 1) }
 }
 
-export function PublishPolicyField({ value, onChange, publicLinks, workspaceName }: { value: PublishPolicy | null; onChange: (policy: PublishPolicy) => void; publicLinks: number; workspaceName: string }) {
+export function PublishPolicyField({ value, onChange, publicLinks, workspaceName, disabledReason }: { value: PublishPolicy | null; onChange: (policy: PublishPolicy) => void; publicLinks: number; workspaceName: string; disabledReason?: string }) {
     const t = useTranslations('published.policy')
     const [confirmingNever, setConfirmingNever] = useState(false)
 
@@ -47,30 +48,24 @@ export function PublishPolicyField({ value, onChange, publicLinks, workspaceName
 
     return (
         <Field label={t('label')}>
-            <div className="flex flex-col gap-1.5">
-                {value === null
-                    ? Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-14 w-full rounded-lg" />)
-                    : POLICY_ORDER.map(policy => {
-                          const selected = value === policy
-                          return (
-                              <button
-                                  key={policy}
-                                  type="button"
-                                  aria-pressed={selected}
-                                  onClick={() => pick(policy)}
-                                  className={cn('flex w-full items-start gap-3 rounded-lg border px-3 py-2.5 text-start transition-colors', selected ? 'border-primary/40 ring-1 ring-primary/40' : 'border-border hover:border-foreground/20')}
-                              >
-                                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                      <span className="text-sm">{t(`${policy}.title`)}</span>
-                                      <span className="text-xs text-muted-foreground">{t(`${policy}.hint`, { workspace: workspaceName })}</span>
-                                  </span>
-                                  <span className={cn('mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border', selected ? 'border-primary bg-primary text-primary-foreground' : 'border-input')}>
-                                      {selected && <CheckIcon className="size-2.5" />}
-                                  </span>
-                              </button>
-                          )
-                      })}
-            </div>
+            <TooltipDisabledReason reason={disabledReason} className="flex w-full">
+                <div className="flex w-full flex-col gap-1.5">
+                    {value === null
+                        ? Array.from({ length: 3 }, (_, index) => <Skeleton key={index} className="h-14 w-full rounded-lg" />)
+                        : POLICY_ORDER.map(policy => {
+                              const selected = value === policy
+                              return (
+                                  <button key={policy} type="button" aria-pressed={selected} disabled={!!disabledReason} onClick={() => pick(policy)} className={cn('flex w-full items-start gap-3 rounded-lg border px-3 py-2.5 text-start transition-colors disabled:cursor-not-allowed disabled:opacity-60', selected ? 'border-primary/40 ring-1 ring-primary/40' : 'border-border hover:border-foreground/20')}>
+                                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                                          <span className="text-sm">{t(`${policy}.title`)}</span>
+                                          <span className="text-xs text-muted-foreground">{t(`${policy}.hint`, { workspace: workspaceName })}</span>
+                                      </span>
+                                      <span className={cn('mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border', selected ? 'border-primary bg-primary text-primary-foreground' : 'border-input')}>{selected && <CheckIcon className="size-2.5" />}</span>
+                                  </button>
+                              )
+                          })}
+                </div>
+            </TooltipDisabledReason>
             {confirmingNever && (
                 <ConfirmDialog
                     open

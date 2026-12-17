@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "הזמין את {target}",
+            "memberJoined": "{target} הצטרף בתפקיד {after}",
             "inviteRevoked": "ביטל את ההזמנה של {target}",
             "memberRemoved": "הסיר את {target} מסביבת העבודה",
             "roleChanged": "שינה את התפקיד של {target} מ-{before} ל-{after}",

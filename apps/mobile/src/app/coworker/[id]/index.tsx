@@ -85,7 +85,11 @@ export default function CoworkerDetailsScreen() {
     const switchedOff = !!agent?.disabledAt
     const boxName = boxes.find(box => box.id === agent?.spaceId)?.name ?? null
     // The level comes with the coworker's copy: until one is read, the board the chat came from answers.
-    const lock = coworkerManageLock(agentId, agent ? { access: agent.access, known: true } : knownCoworkerAccess(agentId, { agents: workspaceId ? cachedBoard(workspaceId).read()?.agents : null }), permissions)
+    const access = agent ? { access: agent.access, known: true } : knownCoworkerAccess(agentId, { agents: workspaceId ? cachedBoard(workspaceId).read()?.agents : null })
+    const lock = coworkerManageLock(agentId, access, permissions)
+    // Deleting and connecting an app are permissions of their own on the hub.
+    const deleteLock = coworkerManageLock(agentId, access, permissions, 'coworkers.delete')
+    const appsLock = coworkerManageLock(agentId, access, permissions, 'apps.connect')
     const shownName = isForeman ? foremanLabel(foremanName) : name
 
     const openScreen = () => {
@@ -123,7 +127,7 @@ export default function CoworkerDetailsScreen() {
     }
 
     const remove = () => {
-        if (!caller || lock.locked) return
+        if (!caller || deleteLock.locked) return
         Alert.alert(t('deleteTitle', { name }), t('deleteMessage'), [
             { text: tCommon('actions.cancel'), style: 'cancel' },
             {
@@ -175,6 +179,8 @@ export default function CoworkerDetailsScreen() {
             computerUnavailable={switchedOff ? t('off') : null}
             canDelete={!!caller && !isForeman}
             lock={lock}
+            deleteLock={deleteLock}
+            appsLock={appsLock}
             onBack={() => router.back()}
             onOpenConversation={conversationId => router.push({ pathname: '/chat/[id]', params: { id: conversationId, to: agentId } })}
             onClearError={clearError}

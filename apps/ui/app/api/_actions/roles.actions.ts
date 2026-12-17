@@ -25,9 +25,10 @@ export async function createRoleAction(name: string, permissions: string[]): Pro
     }
 }
 
-export async function setRolePermissionsAction(roleId: string, permissions: string[]): Promise<ActionResult> {
+// `seen`: the list the page held before the change, so a change made meanwhile by someone else stays.
+export async function setRolePermissionsAction(roleId: string, permissions: string[], seen?: string[]): Promise<ActionResult> {
     try {
-        return await setRolePermissions(await requirePermission('members.roles'), roleId, permissions)
+        return await setRolePermissions(await requirePermission('members.roles'), roleId, permissions, seen)
     } catch (err) {
         return failureOf(err, 'generic')
     }
@@ -49,7 +50,7 @@ export async function resetRoleAction(roleId: string): Promise<ActionResult> {
     }
 }
 
-export async function deleteRoleAction(roleId: string, replacementId: string): Promise<ActionResult> {
+export async function deleteRoleAction(roleId: string, replacementId: string | null): Promise<ActionResult> {
     try {
         return await deleteRole(await requirePermission('members.roles'), roleId, replacementId)
     } catch (err) {

@@ -34,7 +34,7 @@ export async function sendForemanTurnAsMember(actor: UserActor, message: string,
     if (!existing && (await resolveForemanSurface(ctx.workspace.id, state, { canClaim: true })) !== 'engine') throw new Error('The Chief of Staff of this workspace is not available yet: finish the onboarding in the Rerun app first.')
 
     embedTextShared(ctx.workspace.id, message).catch(() => {})
-    const target = await resolveAgentTarget(FOREMAN_AGENT_ID, 'use', actorFromContext(ctx))
+    const target = await resolveAgentTarget(FOREMAN_AGENT_ID, 'chiefOfStaff.use', actorFromContext(ctx))
     const sessionId = conversationId ?? randomUuid()
 
     const res = await sendTurn({

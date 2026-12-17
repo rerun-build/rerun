@@ -27,8 +27,8 @@ vi.mock('@/lib/chat/start-chat', () => ({
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun', appUrl: 'https://app.rerun.test' })) }))
 vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: vi.fn(async () => ({ runId: 'run-2' })) }))
 vi.mock('@/app/api/_services/approver.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/approver.service')>()), approverOnlyRefusal: async (approver: { name: string }) => ({ error: `Only ${approver.name} can answer this approval.` }) }))
-vi.mock('@/app/api/_auth/permissions', () => ({ personRunParams: vi.fn(async (actor: { userId: string }) => ({ callableAgentIds: ['everything'], permissions: ['coworkers.use'], hubToken: `signed-for-${actor.userId}` })) }))
-vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn(async (workspaceId: number, userId: string) => ({ kind: 'user', userId, workspaceId, role: 'admin', boxScope: 'all' })) }))
+vi.mock('@/app/api/_auth/permissions', () => ({ personRunParams: vi.fn(async (actor: { userId: string }) => ({ callableAgentIds: ['eng-lea', 'foreman', 'eng-elsewhere'], permissions: ['coworkers.use'], hubToken: `signed-for-${actor.userId}` })), personRunIn: <T,>(person: T) => person }))
+vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn(async (workspaceId: number, userId: string) => ({ kind: 'user', userId, workspaceId, role: 'admin', boxScope: 'all' })), agentAccessFor: vi.fn(async () => 'manage'), actorPermissions: () => new Set(['coworkers.use']) }))
 
 beforeAll(() => {
     vi.stubEnv('TWO_STEP_SEAL_KEY', 'slack-inbound-test-key')

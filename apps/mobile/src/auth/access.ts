@@ -71,26 +71,28 @@ export function knownCoworkerAccess(agentId: string, sources: AccessSources): Co
     return view ? { access: view.agent.access, known: true } : UNKNOWN_ACCESS
 }
 
-// How a control that changes the coworker shows: greyed with the reason when the role does not edit
-// coworkers, greyed with no word until the level is known, greyed with the reason when the caller only
-// uses the Box, open otherwise.
+// How a control that changes the coworker shows: greyed with the reason when the role lacks the
+// permission of the gesture (`coworkers.edit` unless told: deleting is `coworkers.delete`, an app
+// `apps.connect`, as the hub checks them), greyed with no word until the level is known, greyed with the
+// reason when the caller only uses the Box, open otherwise.
 export type ManageLock = { locked: boolean; reason: AccessReason | null }
 
 export const OPEN_LOCK: ManageLock = { locked: false, reason: null }
 
 const ROLE_LOCK: ManageLock = { locked: true, reason: ROLE_REASON }
 
-export function manageLock({ access, known }: CoworkerAccess, permissions: ReadonlySet<PermissionKey>): ManageLock {
-    if (!permissions.has('coworkers.edit')) return ROLE_LOCK
+export function manageLock({ access, known }: CoworkerAccess, permissions: ReadonlySet<PermissionKey>, key: PermissionKey = 'coworkers.edit'): ManageLock {
+    if (!permissions.has(key)) return ROLE_LOCK
     if (!known) return { locked: true, reason: null }
     return { locked: !canManage(access), reason: manageReason(access) }
 }
 
-// What changes the Chief of Staff (its name, its routines, its apps) is for a role that configures it.
-export const foremanManageLock = (permissions: ReadonlySet<PermissionKey>): ManageLock => (permissions.has('chiefOfStaff.configure') ? OPEN_LOCK : ROLE_LOCK)
+// What changes the Chief of Staff (its name, its routines, its apps) is for a role that configures it,
+// and holds the permission of the gesture, as the hub asks both.
+export const foremanManageLock = (permissions: ReadonlySet<PermissionKey>, key: PermissionKey = 'coworkers.edit'): ManageLock => (permissions.has('chiefOfStaff.configure') && permissions.has(key) ? OPEN_LOCK : ROLE_LOCK)
 
 // The model a coworker runs is changed through its Box; the Chief of Staff's stays every member's to
 // pick, as the hub has it.
 export const modelLock = (agentId: string, access: CoworkerAccess, permissions: ReadonlySet<PermissionKey>): ManageLock => (agentId === FOREMAN_AGENT_ID ? OPEN_LOCK : manageLock(access, permissions))
 
-export const coworkerManageLock = (agentId: string, access: CoworkerAccess, permissions: ReadonlySet<PermissionKey>): ManageLock => (agentId === FOREMAN_AGENT_ID ? foremanManageLock(permissions) : manageLock(access, permissions))
+export const coworkerManageLock = (agentId: string, access: CoworkerAccess, permissions: ReadonlySet<PermissionKey>, key?: PermissionKey): ManageLock => (agentId === FOREMAN_AGENT_ID ? foremanManageLock(permissions, key) : manageLock(access, permissions, key))

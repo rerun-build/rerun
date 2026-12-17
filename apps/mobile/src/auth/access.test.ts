@@ -32,7 +32,8 @@ describe('access', () => {
         const features = { ...FULL_ACCESS, aiProviders: false, coworkerConfig: 'view' as const }
         const permissions = workspacePermissions({ role: 'admin', permissions: [...PERMISSION_KEYS], features })
         expect(permissions.has('ai.providers')).toBe(false)
-        expect(permissions.has('coworkers.edit')).toBe(false)
+        // A make-up only read leaves the routines, names and models to whoever edits coworkers.
+        expect(permissions.has('coworkers.edit')).toBe(true)
         expect(permissions.has('coworkers.create')).toBe(true)
         expect(workspacePermissions({ role: 'admin', permissions: [...PERMISSION_KEYS], features: FULL_ACCESS })).toEqual(ADMIN)
     })
@@ -98,6 +99,14 @@ describe('access', () => {
     it('greys what changes a coworker for a role that does not edit them, even on a Box it manages', () => {
         expect(manageLock({ known: true, access: 'manage' }, VIEWER)).toEqual({ locked: true, reason: ROLE_REASON })
         expect(manageLock(UNKNOWN_ACCESS, VIEWER)).toEqual({ locked: true, reason: ROLE_REASON })
+    })
+
+    it('asks the permission of the gesture, as the hub does', () => {
+        const editsOnly: ReadonlySet<PermissionKey> = new Set(['coworkers.edit'])
+        expect(manageLock({ known: true, access: 'manage' }, editsOnly)).toEqual(OPEN_LOCK)
+        expect(manageLock({ known: true, access: 'manage' }, editsOnly, 'coworkers.delete')).toEqual({ locked: true, reason: ROLE_REASON })
+        expect(manageLock({ known: true, access: 'manage' }, new Set<PermissionKey>(['apps.connect']), 'apps.connect')).toEqual(OPEN_LOCK)
+        expect(foremanManageLock(new Set<PermissionKey>(['chiefOfStaff.configure']), 'apps.connect')).toEqual({ locked: true, reason: ROLE_REASON })
     })
 
     it('opens what changes the Chief of Staff to a role that configures it, and says why to another', () => {

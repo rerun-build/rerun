@@ -98,6 +98,13 @@ export function requireManageShared(actor: Actor): void {
 // The Boxes whose coworkers the actor may give an entry to.
 const connectableSpaceIds = (actor: Actor) => spaceIdsWhereCan(actor, 'apps.connect')
 
+// Whether the actor may give an entry to this coworker. The Chief of Staff sits in no Box: lending it
+// an account configures it, which is `chiefOfStaff.configure`'s, as on its own page.
+function managesCoworker(actor: Actor, connectable: 'all' | Set<string>, coworker: VaultCoworker): boolean {
+    if (coworker.id === FOREMAN_AGENT_ID) return can(actor, 'chiefOfStaff.configure') && can(actor, 'apps.connect')
+    return connectable === 'all' || connectable.has(coworker.spaceId)
+}
+
 export async function assertCanAdd(actor: Actor): Promise<void> {
     const spaces = await connectableSpaceIds(actor)
     if (spaces !== 'all' && spaces.size === 0) throw new AccessDeniedError('vaultManageOnly')
@@ -110,7 +117,7 @@ export async function assertManagesCoworker(ctx: Pick<VaultContext, 'actor' | 'c
     const notFound = new AuthorizationError('vaultCoworkerNotFound', { id })
     if (!coworker) throw notFound
     const spaces = await connectableSpaceIds(ctx.actor)
-    if (spaces !== 'all' && !spaces.has(coworker.spaceId)) {
+    if (!managesCoworker(ctx.actor, spaces, coworker)) {
         const visible = await visibleSpaceIds(ctx.actor)
         if (visible === 'all' || visible.has(coworker.spaceId)) throw new AccessDeniedError()
         throw notFound
@@ -184,7 +191,7 @@ export async function listVault(actor?: Actor): Promise<VaultListing> {
     const ctx = await vaultContext(actor)
     const [items, visible, manageable, canRename] = await Promise.all([listVaultItems(ctx.conn).then(withCatalogNames), visibleSpaceIds(ctx.actor), connectableSpaceIds(ctx.actor), supportsVaultRename(ctx.conn)])
     const sees = (c: VaultCoworker) => visible === 'all' || visible.has(c.spaceId)
-    const manages = (c: VaultCoworker) => manageable === 'all' || manageable.has(c.spaceId)
+    const manages = (c: VaultCoworker) => managesCoworker(ctx.actor, manageable, c)
     const entries = await Promise.all(
         items.map(async item => {
             const attached = item.agentIds.flatMap(id => ctx.byEngineId.get(id) ?? [])

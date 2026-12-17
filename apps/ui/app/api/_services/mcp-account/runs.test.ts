@@ -20,7 +20,7 @@ vi.mock('@/lib/workspace/features.server', () => ({ turnRulesFor: vi.fn(async ()
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn() }))
 vi.mock('@/app/api/_auth/permissions', async () => {
     const access = await import('@/app/api/_auth/access')
-    return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }) }
+    return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }), personRunIn: <T,>(person: T) => person }
 })
 vi.mock('@/app/api/_auth/access', () => ({
     assertAgentInWorkspace: vi.fn(),

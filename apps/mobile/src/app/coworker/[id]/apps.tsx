@@ -21,7 +21,7 @@ export default function CoworkerAppsScreen() {
     const [apps, setApps] = useState<InstalledServiceView[] | null>(() => (me ? (readCoworkerDetails(me.workspace.id, agentId).apps ?? null) : null))
     const [failed, setFailed] = useState(false)
     const [connectingKey, setConnectingKey] = useState<string | null>(null)
-    const lock = useCoworkerManageLock(agentId)
+    const lock = useCoworkerManageLock(agentId, 'apps.connect')
     const vault = useVaultAccounts(agentId)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id

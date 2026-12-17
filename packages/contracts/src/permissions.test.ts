@@ -127,9 +127,13 @@ describe('the organization caps the role', () => {
 
     it('drops what a switched-off feature covers, even for Admin', () => {
         const useOnly = effectivePermissions({ kind: 'admin', permissions: [] }, WORKSPACE_ACCESS_PRESETS.useOnly)
-        expect(useOnly.has('coworkers.edit')).toBe(false)
+        expect(useOnly.has('coworkers.create')).toBe(false)
         expect(useOnly.has('workspace.billing')).toBe(false)
         expect(useOnly.has('members.manage')).toBe(true)
+    })
+
+    it('leaves the routines, the name and the model of a coworker to a hidden make-up', () => {
+        expect(permissionOpen({ ...FULL_ACCESS, coworkerConfig: 'hidden' }, 'coworkers.edit')).toBe(true)
     })
 
     it('keeps a permission open while one of its features is', () => {

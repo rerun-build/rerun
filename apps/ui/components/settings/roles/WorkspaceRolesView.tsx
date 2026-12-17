@@ -82,7 +82,7 @@ function RoleDetail({ role, readOnlyReason, closedReason, onPermissionsChange }:
                                 {groups(group.id)}
                             </span>
                             <span className="w-24 shrink-0">
-                                <LevelCell group={group} role={role} readOnlyReason={readOnlyReason} onChange={permissions => onPermissionsChange(role.id, permissions)} />
+                                <LevelCell group={group} role={role} readOnlyReason={readOnlyReason} closedReason={closedReason} onChange={permissions => onPermissionsChange(role.id, permissions)} />
                             </span>
                         </div>
                         <ul className="mt-1.5 flex flex-col">

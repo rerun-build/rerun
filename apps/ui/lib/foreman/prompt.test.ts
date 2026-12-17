@@ -178,6 +178,12 @@ describe('foremanEngineInstructions and its name', () => {
         expect(foremanEngineInstructions(stateWith({ isMember: true }))).not.toMatch(/call set_name/)
     })
 
+    it('asks a name and a website only of a role that may save them, wherever its Boxes stop', () => {
+        const manager = stateWith({ foreman: {}, isMember: false, permissions: [...DEFAULT_ROLE_PERMISSIONS.manager] })
+        expect(foremanEngineInstructions(manager)).not.toMatch(/call set_name/)
+        expect(foremanEngineInstructions(manager, { greeting: true })).not.toContain('save_company_website')
+    })
+
     it("says what the person's role lacks, by group, and nothing to someone who holds everything", () => {
         const member = foremanEngineInstructions(stateWith({ isMember: true, permissions: [...DEFAULT_ROLE_PERMISSIONS.member] }))
         expect(member).toContain('The board above holds only the Boxes open to the person you are talking to.')

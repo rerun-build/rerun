@@ -1,5 +1,5 @@
 import { actorFromContext, type UserActor } from '@/app/api/_auth/access'
-import { personRunParams, type PersonRun } from '@/app/api/_auth/permissions'
+import { personRunIn, personRunParams, type PersonRun } from '@/app/api/_auth/permissions'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, ensureSessionRow, findGeneralSession, getExistingSession, resolveAgentTarget } from '@/app/api/_services/chat.service'
@@ -206,7 +206,7 @@ async function send(request: Request) {
         sender: actor,
         author,
         queued: queued === true,
-        engine: async () => ({ ...choice, ...privateSetup, ...(call && { call }), source, ...(await personPromise), ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
+        engine: async () => ({ ...choice, ...privateSetup, ...(call && { call }), source, ...personRunIn(await personPromise, target.access), ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
         conversationId: sessionId,
         engineSessionId,
         log: `agent=${agentId}`,

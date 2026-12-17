@@ -73,7 +73,7 @@ beforeEach(() => {
 
 describe('resolveAgentTarget', () => {
     it('resolves the engine agent for the session caller', async () => {
-        await expect(resolveAgentTarget('a1')).resolves.toEqual({ engineAgentId: 'e1', conn })
+        await expect(resolveAgentTarget('a1')).resolves.toMatchObject({ engineAgentId: 'e1', conn })
         expect(mocks.selectMaybeSingleWithJoins.mock.calls[0][4]).toEqual({ id: 'a1' })
         expect(mocks.findWorkspaceEngine).toHaveBeenCalledWith(1)
     })
@@ -163,27 +163,27 @@ describe('the Chief of Staff as a target', () => {
 
     it('is its row, reached by its name in the caller workspace', async () => {
         signedIn('member')
-        await expect(resolveAgentTarget('foreman')).resolves.toEqual(foremanTarget)
+        await expect(resolveAgentTarget('foreman')).resolves.toMatchObject(foremanTarget)
         expect(mocks.selectMaybeSingleWithJoins.mock.calls[0][4]).toEqual({ id: 'cos-1' })
-        await expect(resolveAgentTarget('cos-1')).resolves.toEqual(foremanTarget)
+        await expect(resolveAgentTarget('cos-1')).resolves.toMatchObject(foremanTarget)
     })
 
     it('answers even with the plan-limit mark an older hub left on its row', async () => {
         signedIn('member')
         row = { ...row!, disabled_at: '2026-11-23', disabled_reason: 'plan_limit' }
-        await expect(resolveAgentTarget('foreman')).resolves.toEqual(foremanTarget)
+        await expect(resolveAgentTarget('foreman')).resolves.toMatchObject(foremanTarget)
     })
 
     it('lets a workspace admin change what it keeps, and tells a member it may not', async () => {
         signedIn('admin')
-        await expect(resolveAgentTarget('foreman', 'manage')).resolves.toEqual(foremanTarget)
+        await expect(resolveAgentTarget('foreman', 'manage')).resolves.toMatchObject(foremanTarget)
         signedIn('member')
         await expect(resolveAgentTarget('foreman', 'manage')).rejects.toBeInstanceOf(AccessDeniedError)
     })
 
     it('keeps its runs, its model and its chat files open to every member', async () => {
         signedIn('member')
-        await expect(resolveRunTarget('foreman', 'manage')).resolves.toEqual(foremanTarget)
+        await expect(resolveRunTarget('foreman', 'manage')).resolves.toMatchObject(foremanTarget)
     })
 
     it('keeps the runs of a coworker to the level asked', async () => {
@@ -193,10 +193,10 @@ describe('the Chief of Staff as a target', () => {
     })
 
     it('takes the actor a caller passes, to the same rule', async () => {
-        await expect(resolveAgentTarget('foreman', 'use', member('assigned'))).resolves.toEqual(foremanTarget)
+        await expect(resolveAgentTarget('foreman', 'use', member('assigned'))).resolves.toMatchObject(foremanTarget)
         await expect(resolveAgentTarget('foreman', 'manage', member('all'))).rejects.toBeInstanceOf(AccessDeniedError)
-        await expect(resolveAgentTarget('foreman', 'manage', admin)).resolves.toEqual(foremanTarget)
-        await expect(resolveAgentTarget('foreman', 'manage', workspaceActor(1))).resolves.toEqual(foremanTarget)
+        await expect(resolveAgentTarget('foreman', 'manage', admin)).resolves.toMatchObject(foremanTarget)
+        await expect(resolveAgentTarget('foreman', 'manage', workspaceActor(1))).resolves.toMatchObject(foremanTarget)
         expect(mocks.requireLightSessionActor).not.toHaveBeenCalled()
     })
 

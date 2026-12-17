@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "دعا {target}",
+            "memberJoined": "انضم {target} بدور {after}",
             "inviteRevoked": "ألغى دعوة {target}",
             "memberRemoved": "أزال {target} من مساحة العمل",
             "roleChanged": "غيّر دور {target} من {before} إلى {after}",

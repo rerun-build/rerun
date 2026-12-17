@@ -25,8 +25,8 @@ import type { AuthorProfile } from '@/lib/chat/message-author'
 import { Loader2Icon } from '@/lib/icons'
 import type { Role } from '@/components/settings/roles/permission-catalog'
 import { useRoleCopy } from '@/components/settings/roles/role-copy'
-import { useCan } from '@/hooks/useCan'
-import { useSession } from '@/supabase/session/SessionProvider'
+import { useGivableRole } from '@/components/settings/roles/useGivableRole'
+import { useCan, useRoleCan } from '@/hooks/useCan'
 import { CardAvatar } from '@rerun/ui/chat'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -111,20 +111,14 @@ function roleOfMember(member: WorkspaceMember, roles: Role[]): Role | null {
 function MembersList({ loading, members, invites, currentUserId, roles, maxSeats, inviteLink, busy, profileOf, onInvite, onRoleChange, onRemove, onRevoke, onOpenMember }: WorkspaceMembersViewProps) {
     const t = useTranslations('dialogs.members')
     const roleCopy = useRoleCopy()
-    const { permissions } = useSession()
     const canInvite = useCan('members.invite')
+    const canRevoke = useRoleCan('members.invite')
     const canManage = useCan('members.manage')
     const canSetAccess = useCan('boxes.access')
     const [roleId, setRoleId] = useState<string | undefined>(undefined)
-    const viewer = members.find(member => member.userId === currentUserId)
-    const viewerIsAdmin = !!viewer && roleOfMember(viewer, roles)?.kind === 'admin'
-    // Only an Admin gives Admin, and nobody gives a role wider than their own.
-    const givable = (role: Role): string | undefined => {
-        if (viewerIsAdmin) return undefined
-        if (role.kind === 'admin') return t('adminGivesAdmin')
-        return role.permissions.every(key => permissions?.has(key)) ? undefined : t('roleTooWide')
-    }
-    const inviteRoleId = roleId ?? roles.find(role => role.defaultKey === 'member')?.id
+    const { viewerIsAdmin, givable } = useGivableRole(roles)
+    // Member when the viewer may give it, the first role they may give otherwise.
+    const inviteRoleId = roleId ?? [roles.find(role => role.defaultKey === 'member'), ...roles].find(role => role && !givable(role))?.id
     const exampleDomain = exampleEmailDomain(useBrand())
     const [draft, setDraft] = useState('')
     const [boxScope, setBoxScope] = useState<BoxScope>('all')
@@ -162,6 +156,7 @@ function MembersList({ loading, members, invites, currentUserId, roles, maxSeats
                                 role={roleOfMember(member, roles)}
                                 roles={roles}
                                 givable={givable}
+                                viewerIsAdmin={viewerIsAdmin}
                                 manageReason={canManage ? undefined : t('adminOnly')}
                                 isLastAdmin={roleOfMember(member, roles)?.kind === 'admin' && adminCount <= 1}
                                 busy={busy}
@@ -171,7 +166,7 @@ function MembersList({ loading, members, invites, currentUserId, roles, maxSeats
                             />
                         ))}
                         {invites.map(inv => (
-                            <WorkspaceInviteRowView key={inv.id} invite={inv} revokeReason={canInvite ? undefined : t('adminOnly')} onRevoke={() => onRevoke(inv)} />
+                            <WorkspaceInviteRowView key={inv.id} invite={inv} revokeReason={canRevoke ? undefined : t('adminOnly')} onRevoke={() => onRevoke(inv)} />
                         ))}
                     </PanelList>
                 </PanelScroller>

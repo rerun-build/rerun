@@ -28,8 +28,9 @@ type AiSectionsProps = {
     credit: RerunCredit
     backups: BoxBackupModels
     readOnlyReason?: string
-    // The default model is a choice of routing, held by a permission of its own.
+    // The default model, the routes and the backups are choices of routing, held by a permission of their own.
     defaultReadOnlyReason?: string
+    routingReadOnlyReason?: string
     // Absent for a workspace with no plan: nothing new can be added.
     onAdd?: (provider: AddableProvider) => void
     plans: AddableProvider[]
@@ -144,15 +145,15 @@ export function AiSectionBody({ section, ...props }: AiSectionsProps & { section
 }
 
 // The default model, the routes Smart routing picks from and the chain behind them: all answer "which model runs".
-function ModelsBlock({ connections, current, credit, backups, routes, readOnlyReason, defaultReadOnlyReason, onOpen, onPickDefault, onSaveBackups }: AiSectionsProps) {
+function ModelsBlock({ connections, current, credit, backups, routes, routingReadOnlyReason, defaultReadOnlyReason, onOpen, onPickDefault, onSaveBackups }: AiSectionsProps) {
     const t = useTranslations('connections')
     return (
         <>
             <Group title={t('panel.groups.default')}>
                 <DefaultRow connections={connections} current={current} credit={credit} onPick={onPickDefault} onFix={onOpen} readOnlyReason={defaultReadOnlyReason} />
             </Group>
-            {routes && <RoutesGroup enabled={routes.enabled} onEnabledChange={routes.onEnabledChange} onUseForAll={routes.onUseForAll} routes={routes.list} connections={connections} current={current} credit={credit} onChange={routes.onSave} readOnlyReason={readOnlyReason} />}
-            <BackupsGroup connections={connections} backups={backups} current={current} credit={credit} onChange={onSaveBackups} readOnlyReason={readOnlyReason} />
+            {routes && <RoutesGroup enabled={routes.enabled} onEnabledChange={routes.onEnabledChange} onUseForAll={routes.onUseForAll} routes={routes.list} connections={connections} current={current} credit={credit} onChange={routes.onSave} readOnlyReason={routingReadOnlyReason} />}
+            <BackupsGroup connections={connections} backups={backups} current={current} credit={credit} onChange={onSaveBackups} readOnlyReason={routingReadOnlyReason} />
         </>
     )
 }

@@ -1074,6 +1074,7 @@
         },
         "actions": {
             "memberInvited": "Invited {target}",
+            "memberJoined": "{target} joined as {after}",
             "inviteRevoked": "Revoked the invitation of {target}",
             "memberRemoved": "Removed {target} from the workspace",
             "roleChanged": "Changed the role of {target} from {before} to {after}",

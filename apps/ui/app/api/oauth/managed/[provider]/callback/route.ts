@@ -1,4 +1,5 @@
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { appConnectNeed } from '@/app/api/_auth/permissions'
 import { markManagedAuthorized } from '@/app/api/_services/services.service'
 import { connectVaultManaged, vaultSignInContext } from '@/app/api/_services/vault-sign-in.service'
 import { putConnectorToken } from '@/lib/vault/tokens'
@@ -121,7 +122,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ provider
         const workspaceId = grant?.workspaceId ?? (await requireAgentWorkspaceId(ctx.agentId, 'apps.connect', ctx.workspaceId))
         // The session passed `manage` on the coworker's Box just above, or the grant was minted for someone who did.
         const actor = workspaceActor(workspaceId)
-        const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, 'apps.connect', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, appConnectNeed(actor), actor)
         if (grant) return await park(grant)
 
         const { token, email } = await exchange()

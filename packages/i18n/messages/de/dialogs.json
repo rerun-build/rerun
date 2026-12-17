@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "Hat {target} eingeladen",
+            "memberJoined": "{target} ist als {after} beigetreten",
             "inviteRevoked": "Hat die Einladung von {target} widerrufen",
             "memberRemoved": "Hat {target} aus dem Workspace entfernt",
             "roleChanged": "Hat die Rolle von {target} von {before} zu {after} geändert",

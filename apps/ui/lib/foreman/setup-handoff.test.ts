@@ -11,7 +11,7 @@ const agentRowIdOfAnyId = vi.fn(async (agentId: string) => agentId)
 
 vi.mock('@/app/api/_auth/permissions', async () => {
     const access = await import('@/app/api/_auth/access')
-    return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }) }
+    return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }), personRunIn: <T,>(person: T) => person }
 })
 vi.mock('@/app/api/_auth/access', () => ({ workspaceActor: (workspaceId: number) => ({ kind: 'workspace', workspaceId }), agentRowIdOfAnyId, callableEngineAgentIds }))
 vi.mock('@/app/api/_services/chat.service', () => ({ ensureSessionRow, resolveAgentTarget }))

@@ -1,6 +1,6 @@
 import { requireLightSessionActor, type Actor } from '@/app/api/_auth/access'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
-import { personRunParams } from '@/app/api/_auth/permissions'
+import { personRunIn, personRunParams } from '@/app/api/_auth/permissions'
 import { createSessionRow, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { participantIdOf, recordSessionParticipant } from '@/app/api/_services/notification-audience.service'
 import { reformulateKickoff } from '@/lib/ai/reformulate-kickoff'
@@ -43,7 +43,7 @@ export async function startKickoff(agentId: string, input: KickoffInput, author:
 
         const caller = actor ?? (await requireLightSessionActor())
         const [person, { privateSetup }] = await Promise.all([personRunParams(caller), turnRulesFor(caller)])
-        const engineRes = await chat(target.conn, target.engineAgentId, { message, source: 'dashboard', author, ...person, teamRequests: await offersTeamRequests(target.conn), ...(privateSetup ? { privateSetup } : {}), ...(intro?.language ? { userLanguage: intro.language } : {}) })
+        const engineRes = await chat(target.conn, target.engineAgentId, { message, source: 'dashboard', author, ...personRunIn(person, target.access), teamRequests: await offersTeamRequests(target.conn), ...(privateSetup ? { privateSetup } : {}), ...(intro?.language ? { userLanguage: intro.language } : {}) })
         if (!engineRes.ok) {
             const errBody = await engineRes.text().catch(() => '')
             return { ok: false, error: `Engine error: ${engineRes.status} ${errBody}`, agentGone: false }

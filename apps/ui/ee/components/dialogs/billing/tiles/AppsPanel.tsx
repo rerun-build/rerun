@@ -4,6 +4,8 @@ import { formatDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
+import { useCan } from '@/hooks/useCan'
+
 import { AppIcon } from '@/components/apps/PaidAppViews'
 import { addAppSlotAction } from '@/app/api/_actions/apps.actions'
 import { PanelList } from '@/components/ui/panel-list'
@@ -96,7 +98,10 @@ export function AppsPanel({ state, data, onDone }: PanelProps) {
     const [error, setError] = useState<string | null>(null)
 
     const trial = state.status === 'trialing'
-    const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.paused ? t('locked.paused') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined
+    // During a trial a slot is added on its own, which is `apps.paid`'s; after it, the plan changes.
+    const paysApps = useCan('apps.paid')
+    const tPaid = useTranslations('apps.blocked')
+    const lockedReason = state.status === 'past_due' ? t('locked.pastDue') : state.paused ? t('locked.paused') : state.cancelAtPeriodEnd ? t('locked.canceling') : trial && !paysApps ? tPaid('adminOnly') : undefined
     const interval = state.interval
     const renewal = state.periodEnd ? billingDate(state.periodEnd, locale) : t('yourRenewal')
     const added = data.apps.reduce((sum, slug) => sum + Math.max(0, slots[slug] - current[slug]), 0)

@@ -36,11 +36,13 @@ export function ProvidersNotAllowed() {
 export function ProvidersListScreen() {
     const { view, failed } = useAiConnections()
     const readOnlyReason = useReadOnlyReason()
+    const defaultReadOnlyReason = useReadOnlyReason('ai.routing')
     return (
         <ProvidersList
             view={view}
             failed={failed}
             readOnlyReason={readOnlyReason}
+            defaultReadOnlyReason={defaultReadOnlyReason}
             onClose={() => leave()}
             onOpen={id => router.push({ pathname: '/providers/[id]', params: { id } })}
             onAdd={provider => router.push(connectHref(provider))}

@@ -1,4 +1,4 @@
-import { COWORKER_NOT_FOUND, agentAccessFor, agentRowIdOf, assertSessionInWorkspace, enforce, requireLightSessionActor, visibleSpaceIds, type AccessLevel, type Actor } from '@/app/api/_auth/access'
+import { COWORKER_NOT_FOUND, agentAccessFor, agentRowIdOf, assertSessionInWorkspace, enforce, requireLightSessionActor, visibleSpaceIds, type AccessLevel, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { assertPermissionAt } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
@@ -25,6 +25,8 @@ import { conversationUrl } from '@/lib/webhooks/payload'
 export type AgentChatTarget = {
     engineAgentId: string
     conn: EngineConnection
+    // The caller's level on the coworker, when a caller was checked: what a run in their name may do there.
+    access?: BoxAccess
 }
 
 // Ownership and access gate. This is the single chokepoint for the agent server actions, /api/chat,
@@ -62,7 +64,7 @@ async function resolveTarget(agentId: string, needFor: (kind: AgentKind) => Targ
         enforce(access, permissionBoxLevel(need) ?? 'use', COWORKER_NOT_FOUND)
         await assertPermissionAt(resolvedActor, need, access)
     }
-    return buildTarget(row, engine)
+    return { ...buildTarget(row, engine), access }
 }
 
 async function fetchAgentRow(agentId: string) {

@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "Đã mời {target}",
+            "memberJoined": "{target} tham gia là {after}",
             "inviteRevoked": "Đã thu hồi lời mời của {target}",
             "memberRemoved": "Đã xóa {target} khỏi workspace",
             "roleChanged": "Đã đổi vai trò của {target} từ {before} sang {after}",

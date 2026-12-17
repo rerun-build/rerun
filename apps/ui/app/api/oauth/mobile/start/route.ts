@@ -7,6 +7,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { assertSignInOffered } from '@/lib/services/editions'
 import { composioUserForKey } from '@/lib/vault/composio'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { appConnectNeed } from '@/app/api/_auth/permissions'
 import { COMPOSIO_COOKIE_PATH, COMPOSIO_COOKIE_PREFIX, type ComposioOAuthContext, composioCallbackUrl, createComposioState, encodeComposioContext } from '@/lib/composio/oauth'
 import { MANAGED_COOKIE_PATH, MANAGED_COOKIE_PREFIX, type ManagedOAuthContext, buildManagedAuthorizeUrl, encodeManagedContext, managedCallbackUrl } from '@/lib/managed/oauth'
 import { getManagedProvider } from '@/lib/managed/registry'
@@ -131,7 +132,7 @@ export async function GET(req: Request) {
             if (!method?.composio || !authConfigId) throw new Error(`${details.name} has no Composio connection to set up.`)
 
             const state = createComposioState()
-            const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
+            const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
             const userId = await composioUserForKey(conn, workspaceId, engineAgentId, agentId, key)
             const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(project, userId, authConfigId, composioCallbackUrl(req, state))
             const ctx: ComposioOAuthContext = { agentId, key, toolkit: method.composio.toolkit, serverName: details.composio.serverName, connectedAccountId, mobileGrant }

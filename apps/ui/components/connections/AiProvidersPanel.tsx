@@ -1,6 +1,7 @@
 'use client'
 
-import { useCan } from '@/hooks/useCan'
+import { useCan, useRoleCan } from '@/hooks/useCan'
+import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { enableSmartRoutingForAllAction } from '@/app/api/_actions/workspace-connection.actions'
 import { invalidateLoadedAgentContexts } from '@/hooks/useAgentContext'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -93,6 +94,9 @@ export function AiProvidersPanel({
     const claudePlanOffered = useClaudePlanOffered()
     const readOnlyReason = useCan('ai.providers') ? undefined : t('panel.adminOnly')
     const defaultReadOnlyReason = useCan('ai.routing') ? undefined : t('panel.adminOnly')
+    const routesByRole = useRoleCan('ai.routing')
+    const providersOpen = useWorkspaceFeature('aiProviders')
+    const routingReadOnlyReason = routesByRole && providersOpen ? undefined : t('panel.adminOnly')
     const [page, setPage] = useState<ConnectionsPage>({ kind: 'list' })
     const [section, setSection] = useState<AiSection>('models')
     const sectionHeader = useSectionHeader(section === 'included' ? 'models' : section)
@@ -258,6 +262,7 @@ export function AiProvidersPanel({
                     backups={backups}
                     readOnlyReason={readOnlyReason}
                     defaultReadOnlyReason={defaultReadOnlyReason}
+                    routingReadOnlyReason={routingReadOnlyReason}
                     onAdd={needsPlan ? undefined : add}
                     plans={offeredPlans}
                     keys={keyProviders(customOffered)}

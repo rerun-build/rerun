@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "L-a invitat pe {target}",
+            "memberJoined": "{target} s-a alăturat ca {after}",
             "inviteRevoked": "A revocat invitația pentru {target}",
             "memberRemoved": "L-a eliminat pe {target} din spațiul de lucru",
             "roleChanged": "A schimbat rolul pentru {target} din {before} în {after}",

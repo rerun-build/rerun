@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "Invitó a {target}",
+            "memberJoined": "{target} se unió como {after}",
             "inviteRevoked": "Revocó la invitación de {target}",
             "memberRemoved": "Quitó a {target} del workspace",
             "roleChanged": "Cambió el rol de {target} de {before} a {after}",

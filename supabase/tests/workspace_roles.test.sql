@@ -1,12 +1,12 @@
--- Roles made of permissions (migrations 20261217125347_workspace_roles and 20261217183517_workspace_roles_cleanup):
--- the seeds, the mirror of `role`, has_workspace_permission(), the Box functions and the access rows of a
--- Box read through the role. Runs with
+-- Roles made of permissions (migrations 20261217125347_workspace_roles, 20261217183517_workspace_roles_cleanup
+-- and 20261217221943_workspace_roles_review): the seeds, the mirror of `role`, has_workspace_permission(),
+-- the Box functions, the writes of a Box and the access rows of a Box read through the role. Runs with
 -- `pnpm exec supabase test db` on the local stack; everything is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(30);
+select plan(35);
 
 insert into auth.users (id, email) values
     ('00000000-0000-0000-0000-00000000e001', 'roles-admin@rerun.test'),
@@ -76,7 +76,9 @@ select is((select count(*)::int from public.space_members where workspace_id = 9
 
 select pg_temp.act_as('00000000-0000-0000-0000-00000000e003');
 select set_eq($$ select * from public.visible_space_ids() $$, array['00000000-0000-0000-0000-0000000f0001', '00000000-0000-0000-0000-0000000f0002']::uuid[], 'a Viewer named on a Box sees it');
-select is((select count(*)::int from public.manageable_space_ids()), 0, 'a Viewer named manage manages nothing: the role is a ceiling');
+select results_eq($$ with moved as (update public.spaces set name = 'Renamed' where id = '00000000-0000-0000-0000-0000000f0002' returning 1) select count(*)::int from moved $$, $$ values (0) $$, 'a Viewer named manage does not arrange the Box: the role is a ceiling');
+select results_eq($$ with renamed as (update public.agents set name = 'renamed' where id = '00000000-0000-0000-0000-0000000f1002' returning 1) select count(*)::int from renamed $$, $$ values (0) $$, 'a Viewer named manage does not configure its coworkers');
+select is((select count(*)::int from public.permitted_workspace_ids('coworkers.edit')), 0, 'a Viewer holds no coworkers.edit anywhere');
 select is((select count(*)::int from public.workspace_roles where workspace_id = 991001), 5, 'every member reads the roles of the workspace');
 select is((select count(*)::int from public.space_members where workspace_id = 991001), 1, 'a Viewer reads only its own access rows');
 
@@ -85,11 +87,25 @@ select set_eq($$ select * from public.visible_agent_ids() $$, array['00000000-00
 select set_eq($$ select * from public.manageable_space_ids() $$, array['00000000-0000-0000-0000-0000000f0001', '00000000-0000-0000-0000-0000000f0002']::uuid[], 'Manager manages every Box');
 select is((select count(*)::int from public.space_members where workspace_id = 991001), 2, 'Manager, who decides who reaches a Box, reads every access row');
 
+select results_eq($$ with moved as (update public.spaces set name = 'Moved' where id = '00000000-0000-0000-0000-0000000f0002' returning 1) select count(*)::int from moved $$, $$ values (1) $$, 'Manager arranges every Box');
+
 select pg_temp.act_as('00000000-0000-0000-0000-00000000e003');
 select throws_ok($$ insert into public.workspace_roles (workspace_id, kind, name) values (991001, 'custom', 'Mine') $$, '42501', null, 'nobody writes a role from the browser');
 
 select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-00000000e001', 'role', 'authenticated', 'aal', 'aal1', 'app_metadata', json_build_object('two_step', 'true'))::text, true);
 select ok(not public.has_workspace_permission(991001, 'members.roles'), 'a session that owes its second step holds nothing');
+
+reset role;
+
+-- Deleting a role moves who holds it, in one step, and answers who moved.
+insert into public.workspace_roles (id, workspace_id, kind, name, permissions) values ('00000000-0000-0000-0000-0000000fa001', 991001, 'custom', 'Doomed', array['brain.read']);
+update public.workspace_members set role_id = '00000000-0000-0000-0000-0000000fa001' where user_id = '00000000-0000-0000-0000-00000000e003';
+select results_eq(
+    $$ select * from public.delete_workspace_role(991001, '00000000-0000-0000-0000-0000000fa001', (select id from public.workspace_roles where workspace_id = 991001 and default_key = 'viewer')) $$,
+    array['00000000-0000-0000-0000-00000000e003']::uuid[],
+    'deleting a role answers the members it moved'
+);
+select is((select count(*)::int from public.workspace_roles where id = '00000000-0000-0000-0000-0000000fa001'), 0, 'the role is gone');
 
 select * from finish();
 rollback;

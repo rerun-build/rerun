@@ -221,6 +221,7 @@ export async function listBrainProposalsAction(): Promise<BrainProposal[]> {
 // all read as nothing to review.
 export async function countBrainProposalsAction(): Promise<number> {
     try {
+        await requirePermission('brain.read')
         return await engine.countBrainProposals(await requireWorkspaceConnection())
     } catch {
         return 0
@@ -263,6 +264,7 @@ const isConflict = (err: unknown) => err instanceof engine.EngineRequestError &&
 // their audience.
 export async function listBrainSkillsAction(): Promise<BrainSkillsView | null> {
     try {
+        await requirePermission('brain.read')
         const conn = await requireWorkspaceConnection()
         const { boxes, coworkers, workspaceId } = await readBoxes()
         const [skills, audienceAvailable] = await Promise.all([readBrainSkills(conn, workspaceId), readAudienceAvailable(conn)])
@@ -346,7 +348,7 @@ export async function deleteBrainSkillAction(slug: string): Promise<{ ok: boolea
 // What each coworker the person can see holds of its own, apps' skills left out: they stay the app's.
 export async function listShareableSkillsAction(): Promise<ShareableSkills[]> {
     try {
-        const actor = actorFromContext(await requireWorkspaceContext())
+        const actor = actorFromContext(await requirePermission('brain.read'))
         const [conn, { coworkers, engineAgentIds }, editable] = await Promise.all([requireWorkspaceConnection(), readBoxes(), can(actor, 'brain.approve') ? spaceIdsWhereCan(actor, 'coworkers.edit') : new Set<string>()])
         const lists = await Promise.all(
             coworkers.map(async coworker => {

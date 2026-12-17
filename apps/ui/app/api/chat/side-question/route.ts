@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
     let target: Awaited<ReturnType<typeof resolveAgentTarget>>
     try {
-        target = await resolveAgentTarget(agentId, 'use', actor)
+        target = await resolveAgentTarget(agentId, 'coworkers.use', actor)
     } catch (err) {
         return agentTargetRefusal(err)
     }

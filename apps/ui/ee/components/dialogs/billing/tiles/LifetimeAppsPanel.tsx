@@ -3,6 +3,8 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
+import { useCan } from '@/hooks/useCan'
+
 import { addAppSlotAction, removeAppSlotAction } from '@/app/api/_actions/apps.actions'
 import { PLAN_PRICES_CENTS } from '@/ee/lib/billing/plans'
 import type { LifetimeBillingState } from '@/ee/services/lifetime-addons.service'
@@ -54,7 +56,10 @@ export function LifetimeAppsPanel({
     const perMonth = t('apps.unit.monthly')
     // Its last slot given back, the subscription still carries it until it ends: nothing is left to
     // change on it from here.
-    const lockedReason = state.cancelAtPeriodEnd ? t('plan.status.ends', { date: renewal }) : undefined
+    // Every slot here is added or given back on its own, which is `apps.paid`'s.
+    const paysApps = useCan('apps.paid')
+    const tPaid = useTranslations('apps.blocked')
+    const lockedReason = state.cancelAtPeriodEnd ? t('plan.status.ends', { date: renewal }) : paysApps ? undefined : tPaid('adminOnly')
 
     // Stripe's Checkout sells the first slot alone, and a running trial holds one slot per app.
     const limitsOf = (slug: AppSlug, inUse: number | null): SlotLimits => {

@@ -1,6 +1,7 @@
 import { FOREMAN_AGENT_ID, hubForemanSideQuestionRequestSchema, SIDE_QUESTION_ERRORS } from '@rerun/contracts'
 
-import { actorFromContext } from '@/app/api/_auth/access'
+import { MissingPermissionError, actorFromContext } from '@/app/api/_auth/access'
+import { agentTargetRefusal } from '@/lib/chat/agent-target-refusal'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
@@ -30,10 +31,11 @@ export async function POST(request: Request) {
 
     try {
         const actor = actorFromContext(ctx)
-        const [target, { modelChoice }] = await Promise.all([resolveAgentTarget(FOREMAN_AGENT_ID, 'use', actor), turnRulesFor(actor)])
+        const [target, { modelChoice }] = await Promise.all([resolveAgentTarget(FOREMAN_AGENT_ID, 'chiefOfStaff.use', actor), turnRulesFor(actor)])
         return answerOnTheSide(target, { engineSessionId: existing?.engineSessionId ?? undefined, question, ...(modelChoice ? { connectionId, model } : {}) }, 'agent=foreman')
     } catch (err) {
         if (err instanceof NoEngineError) return sideQuestionError(SIDE_QUESTION_ERRORS.failed, 409)
+        if (err instanceof MissingPermissionError) return agentTargetRefusal(err)
         console.error('[SIDE QUESTION] agent=foreman target failed:', err)
         return sideQuestionError(SIDE_QUESTION_ERRORS.failed, 502)
     }

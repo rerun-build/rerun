@@ -73,6 +73,17 @@ export function memoryDatabase(tables: MemoryTables, { unique = {}, defaults = {
         return { data: true }
     }
 
+    // As delete_workspace_role(): the invitations and the members move, then the role goes.
+    function deleteWorkspaceRole({ p_workspace_id, p_role_id, p_replacement_id }: { p_workspace_id: number; p_role_id: string; p_replacement_id?: string }): SupabaseResult {
+        const holding = (row: MemoryRow) => row.workspace_id === p_workspace_id && row.role_id === p_role_id
+        const fallback = p_replacement_id ?? rowsOf('workspace_roles').find(row => row.workspace_id === p_workspace_id && row.default_key === 'member')?.id
+        for (const row of rowsOf('workspace_invitations').filter(holding)) row.role_id = fallback
+        const moved = p_replacement_id ? rowsOf('workspace_members').filter(holding) : []
+        for (const row of moved) row.role_id = p_replacement_id
+        tables.workspace_roles = rowsOf('workspace_roles').filter(row => row.id !== p_role_id)
+        return { data: moved.map(row => row.user_id) }
+    }
+
     const db = fakeSupabase((table, calls) => {
         const planned = before?.(table, calls)
         if (planned) return planned
@@ -84,6 +95,7 @@ export function memoryDatabase(tables: MemoryTables, { unique = {}, defaults = {
         }
         if (table === 'rpc:email_domain_is_blocked') return { data: false }
         if (table === 'rpc:open_notification_incident') return openIncident(calls[0].args[1] as { p_user_id: string; p_source_key: string })
+        if (table === 'rpc:delete_workspace_role') return deleteWorkspaceRole(calls[0].args[1] as { p_workspace_id: number; p_role_id: string; p_replacement_id?: string })
         const method = writeMethodOf(calls)
         if (!method) return read(table, calls)
         const write = calls.find(call => call.method === method)!

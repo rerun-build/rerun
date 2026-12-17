@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "{target} davet edildi",
+            "memberJoined": "{target}, {after} rolüyle katıldı",
             "inviteRevoked": "{target} davetiyesi iptal edildi",
             "memberRemoved": "{target} çalışma alanından çıkarıldı",
             "roleChanged": "{target} rolü {before} yerine {after} olarak değiştirildi",

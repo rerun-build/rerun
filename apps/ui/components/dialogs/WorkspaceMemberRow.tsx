@@ -27,6 +27,7 @@ type MemberRowProps = {
     role: Role | null
     roles: Role[]
     givable: (role: Role) => string | undefined
+    viewerIsAdmin: boolean
     // Why the viewer may not change this member, undefined when they may.
     manageReason: string | undefined
     isLastAdmin: boolean
@@ -37,17 +38,20 @@ type MemberRowProps = {
     onOpen?: () => void
 }
 
-export function WorkspaceMemberRow({ member, profile, isSelf, role, roles, givable, manageReason, isLastAdmin, busy, onRoleChange, onRemove, onOpen }: MemberRowProps) {
+export function WorkspaceMemberRow({ member, profile, isSelf, role, roles, givable, viewerIsAdmin, manageReason, isLastAdmin, busy, onRoleChange, onRemove, onOpen }: MemberRowProps) {
     const t = useTranslations('dialogs.members')
     const tManaged = useTranslations('managed')
     const roleCopy = useRoleCopy()
     const [confirmingRemoval, setConfirmingRemoval] = useState(false)
     const email = member.email ?? t('unknownUser')
     const name = profile?.name && profile.name !== UNNAMED ? profile.name : null
-    const roleChangeBlocked = isSelf ? t('ownRole') : isLastAdmin ? t('lastAdmin') : undefined
+    const tErrors = useTranslations('errors')
+    // Only an Admin gives or takes the Admin role, and taking an Admin out takes it too.
+    const adminOnly = role?.kind === 'admin' && !viewerIsAdmin ? tErrors('adminOnlyAdminRole') : undefined
+    const roleChangeBlocked = isSelf ? t('ownRole') : isLastAdmin ? t('lastAdmin') : adminOnly
     // The organization that runs the workspace lets its people go, from its console.
     const manager = useWorkspaceManager()
-    const removalBlocked = manager ? tManaged('removeAsk', { manager: manager.name }) : undefined
+    const removalBlocked = manager ? tManaged('removeAsk', { manager: manager.name }) : adminOnly
 
     return (
         <>

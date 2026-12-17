@@ -1,6 +1,6 @@
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
-import { requirePermission } from '@/app/api/_auth/permissions'
+import { assertRoleHolds, requirePermission } from '@/app/api/_auth/permissions'
 import { NoPlanError } from '@/app/api/_services/capacity.service'
 import { ensureWorkspaceEngine, findWorkspaceEngine, getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
@@ -17,7 +17,8 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({
     isClaudePlanOffered: (await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')).isClaudePlanOffered,
 }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: vi.fn() }))
-vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn(), assertRoleHolds: vi.fn() }))
+vi.mock('@/lib/workspace/features.server', () => ({ requireFeatureContext: vi.fn(async () => ({ workspace: { id: 7 }, userId: 'user-ada', role: 'admin', boxScope: 'all' })) }))
 vi.mock('@/app/api/_services/capacity.service', () => ({
     NoPlanError: class NoPlanError extends Error {
         constructor(readonly code = 'noActivePlan') {
@@ -156,12 +157,14 @@ describe('setBackupModelsAction', () => {
         vi.mocked(getWorkspaceConnection).mockResolvedValue(conn as never)
 
         expect(await setBackupModelsAction(next)).toEqual({ success: true })
-        expect(requirePermission).toHaveBeenCalledWith('ai.providers', 'adminOnlyAiProviders')
+        expect(assertRoleHolds).toHaveBeenCalledWith(expect.objectContaining({ userId: 'user-ada' }), 'ai.routing', 'adminOnlyAiProviders')
         expect(engine.setBoxBackups).toHaveBeenCalledWith(conn, next)
     })
 
     it('refuses a member before reaching the machine', async () => {
-        vi.mocked(requirePermission).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
+        vi.mocked(assertRoleHolds).mockImplementationOnce(() => {
+            throw new AuthorizationError('adminOnlyAiProviders')
+        })
 
         expect(await setBackupModelsAction(next)).toMatchObject({ success: false })
         expect(engine.setBoxBackups).not.toHaveBeenCalled()

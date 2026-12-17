@@ -11,13 +11,12 @@ import { resolveMemberIdentities } from '@/app/api/_services/members.service'
 import { roleLabelOf } from '@/lib/auth/role-permissions'
 import { failure, type ActionFailure } from '@/lib/i18n/action-error'
 import { emitMemberEvent } from '@/lib/webhooks/hub-events'
-import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 type RoleInsert = Database['public']['Tables']['workspace_roles']['Insert']
 type RoleUpdate = Database['public']['Tables']['workspace_roles']['Update']
 type MemberUpdate = Database['public']['Tables']['workspace_members']['Update']
-type InvitationUpdate = Database['public']['Tables']['workspace_invitations']['Update']
 
 export const ROLE_COLUMNS = ['id', 'kind', 'default_key', 'name', 'permissions', 'template_id', 'created_at'] as const
 
@@ -126,11 +125,22 @@ async function writeRole(editor: RoleEditor, role: WorkspaceRoleEntry, update: R
     return error ? { ok: false, error: error.message } : { ok: true }
 }
 
-export async function setRolePermissions(ctx: WorkspaceContext, roleId: string, rawPermissions: readonly string[]): Promise<Change> {
+// What an editor changed since the list they saw, laid over the role as it is now: a change another
+// editor made meanwhile is kept, never written back over.
+function mergedChange(current: readonly PermissionKey[], seen: readonly PermissionKey[], sent: readonly PermissionKey[]): PermissionKey[] {
+    const before = new Set(seen)
+    const after = new Set(sent)
+    const removed = new Set(seen.filter(key => !after.has(key)))
+    return [...new Set([...current.filter(key => !removed.has(key)), ...sent.filter(key => !before.has(key))])]
+}
+
+// `rawSeen`: the list the editor's page held before this change, when it says it.
+export async function setRolePermissions(ctx: WorkspaceContext, roleId: string, rawPermissions: readonly string[], rawSeen?: readonly string[]): Promise<Change> {
     const editor = await editorOf(ctx)
     const role = await editableRole(editor, roleId)
     if ('ok' in role) return role
-    const permissions = readPermissionKeys(rawPermissions)
+    const sent = readPermissionKeys(rawPermissions)
+    const permissions = rawSeen ? mergedChange(role.permissions, readPermissionKeys(rawSeen), sent) : sent
     if (!changesWithin(editor, role.permissions, permissions)) return failure('missingPermission')
     const written = await writeRole(editor, role, { permissions })
     if (written.ok) void recordAudit(ctx.workspace.id, editor.by, { action: 'roleUpdated', target: roleLabelOf(role), before: role.permissions.join(', '), after: permissions.join(', ') })
@@ -168,25 +178,41 @@ function canGive(editor: RoleEditor, role: WorkspaceRoleEntry): boolean {
     return role.kind !== 'admin' && grantsWithin(editor.held, grants(role))
 }
 
-// A role of the workspace's own goes away once its people have another one, given in the same step.
-export async function deleteRole(ctx: WorkspaceContext, roleId: string, replacementId: string): Promise<Change> {
+// The members and the pending invitations a role is held by.
+async function holdersOf(supabase: Client, workspaceId: number, roleId: string): Promise<number> {
+    const [{ data: members }, { data: invitations }] = await Promise.all([
+        countWorkspaceMembers(supabase, { workspace_id: workspaceId, role_id: roleId }),
+        selectCount(supabase, 'workspace_invitations', { workspace_id: workspaceId, role_id: roleId, status: 'pending' }),
+    ])
+    return (members ?? 0) + (invitations ?? 0)
+}
+
+// A role of the workspace's own goes away once its people have another one, given in the same step. A
+// role nobody holds needs no replacement.
+export async function deleteRole(ctx: WorkspaceContext, roleId: string, replacementId: string | null): Promise<Change> {
     const editor = await editorOf(ctx)
     const role = await readRole(ctx.supabase, ctx.workspace.id, roleId)
     if (!role) return failure('roleNotFound')
     if (role.kind !== 'custom') return failure('roleNotDeletable')
-    const replacement = replacementId === roleId ? null : await readRole(ctx.supabase, ctx.workspace.id, replacementId)
-    if (!replacement || !canGive(editor, replacement)) return failure('roleReplacementInvalid')
+    const held = (await holdersOf(ctx.supabase, ctx.workspace.id, role.id)) > 0
+    const replacement = held && replacementId && replacementId !== roleId ? await readRole(ctx.supabase, ctx.workspace.id, replacementId) : null
+    if (held && (!replacement || !canGive(editor, replacement))) return failure('roleReplacementInvalid')
 
-    const [members, invitations] = await Promise.all([
-        ctx.supabase.from('workspace_members').update<MemberUpdate>({ role_id: replacement.id }).eq('workspace_id', ctx.workspace.id).eq('role_id', role.id),
-        ctx.supabase.from('workspace_invitations').update<InvitationUpdate>({ role_id: replacement.id }).eq('workspace_id', ctx.workspace.id).eq('role_id', role.id),
-    ])
-    const moveError = members.error ?? invitations.error
-    if (moveError) return { ok: false, error: moveError.message }
-    const { error } = await ctx.supabase.from('workspace_roles').delete().eq('id', role.id).eq('workspace_id', ctx.workspace.id)
+    const { data: moved, error } = await ctx.supabase.rpc('delete_workspace_role', { p_workspace_id: ctx.workspace.id, p_role_id: role.id, ...(replacement ? { p_replacement_id: replacement.id } : {}) })
     if (error) return { ok: false, error: error.message }
-    void recordAudit(ctx.workspace.id, editor.by, { action: 'roleDeleted', target: roleLabelOf(role), after: roleLabelOf(replacement) })
+    void recordAudit(ctx.workspace.id, editor.by, { action: 'roleDeleted', target: roleLabelOf(role), ...(replacement ? { after: roleLabelOf(replacement) } : {}) })
+    if (replacement && moved?.length) void announceRoleChanges(ctx.supabase, ctx.workspace.id, editor.by, moved, role, replacement)
     return { ok: true }
+}
+
+// Each member a deleted role moved reads in the audit log and the webhooks as a change of role.
+async function announceRoleChanges(supabase: Client, workspaceId: number, by: AuditBy, userIds: string[], from: WorkspaceRoleEntry, to: WorkspaceRoleEntry): Promise<void> {
+    const identities = await resolveMemberIdentities(supabase, userIds).catch(() => null)
+    for (const userId of userIds) {
+        const identity = identities?.get(userId)
+        void recordAudit(workspaceId, by, { action: 'roleChanged', target: identity?.name ?? identity?.email ?? userId, before: roleLabelOf(from), after: roleLabelOf(to) })
+        void emitMemberEvent(workspaceId, 'member.roleChanged', { id: userId, email: identity?.email, name: identity?.name, role: legacyRoleOf(to.kind) })
+    }
 }
 
 // The role an invitation may carry: one the inviter could give. Null when it may not.

@@ -1,6 +1,7 @@
 import 'server-only'
 import type { Actor } from '@/app/api/_auth/access'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { appConnectNeed } from '@/app/api/_auth/permissions'
 import { markComposioAuthorized, markManagedAuthorized, markServiceAuthorized } from '@/app/api/_services/services.service'
 import { ApiError } from '@/lib/api-error'
 import { putConnectorToken } from '@/lib/vault/tokens'
@@ -37,7 +38,7 @@ async function storeParkedSignIn(agentId: string, actor: Actor, parked: ParkedSi
         await markComposioAuthorized(agentId, parked.key, parked.connectedAccountId, parked.accountLabel, actor)
         return
     }
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
     if (parked.kind === 'mcp') {
         const clientSecret = parked.mcpUrl ? engineClientSecret({ ...parked.token, mcpUrl: parked.mcpUrl }) : parked.token.clientSecret
         await putConnectorToken(conn, engineAgentId, parked.serverName, { ...parked.token, clientSecret })

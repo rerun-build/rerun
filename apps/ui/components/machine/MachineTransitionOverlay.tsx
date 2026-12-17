@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useCan'
+import { useRoleCan } from '@/hooks/useCan'
 import { bestEffort } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
@@ -84,7 +84,8 @@ function ArchivedCard() {
 function PayManagerButton({ billingUrl }: { billingUrl: string }) {
     const t = useTranslations('managed')
     const tAdmin = useTranslations('layout.workspaceMenu.adminOnly')
-    const canPay = useCan('workspace.billing')
+    // The organization's own page: switching billing off in the workspace does not close it.
+    const canPay = useRoleCan('workspace.billing')
     if (!canPay)
         return (
             <TooltipDisabledReason reason={tAdmin('billing')}>

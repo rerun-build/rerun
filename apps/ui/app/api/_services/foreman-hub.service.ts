@@ -1,6 +1,8 @@
 import 'server-only'
 
-import { can, type Actor } from '@/app/api/_auth/access'
+import { actorPermissions, can, type Actor } from '@/app/api/_auth/access'
+import { resolveWorkspaceRole } from '@/app/api/_services/roles.service'
+import { roleLabelOf } from '@/lib/auth/role-permissions'
 import { workspaceFounderUserId } from '@/app/api/_auth/ownership'
 import { earliestOrganizationStaff } from '@/app/api/_auth/workspace-members'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
@@ -23,7 +25,7 @@ import { failure } from '@/lib/i18n/action-error'
 import { readCompanySite, saveCompanySite, skipCompanySite } from '@/lib/company/company-site'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectSingle } from '@/supabase/supabase-helpers'
-import { FOREMAN_AGENT_ID, platformHost } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, grantsWithin, platformHost, rolePermissions } from '@rerun/contracts'
 
 const BOX_TOOL_NAMES = new Set<string>(FOREMAN_BOX_TOOL_DEFS.map(def => def.name))
 const INBOX_TOOL_NAMES = new Set<string>(FOREMAN_INBOX_TOOL_DEFS.map(def => def.name))
@@ -101,9 +103,13 @@ async function inviteMembers(actor: Actor, args: Record<string, unknown>): Promi
     const [{ data: workspace }, inviters] = await Promise.all([selectSingle(supabase, 'workspaces', ['id', 'name', 'max_seats'] as const, { id: actor.workspaceId }), resolveWorkspaceIdentities(supabase, actor.workspaceId, [userId])])
     if (!workspace) throw new Error('This workspace no longer exists.')
     const scope = asString(args.scope) === 'assigned' ? 'assigned' : 'all'
+    // They arrive as Members, a role nobody gives beyond their own.
+    const member = await resolveWorkspaceRole(supabase, actor.workspaceId, 'member')
+    if (member && !grantsWithin(actorPermissions(actor), rolePermissions(member))) throw new Error('Their role is narrower than Member, so they cannot invite someone as one. Tell the user to invite from Settings > Members, where they pick a role they may give.')
+    const invited = member ? { roleId: member.id, roleLabel: roleLabelOf(member) } : {}
     const invitations = []
     for (const email of emails) {
-        const result = await inviteMember({ supabase, workspace, invitedBy: { userId, email: inviters.get(userId)?.email ?? null } }, email, scope)
+        const result = await inviteMember({ supabase, workspace, invitedBy: { userId, email: inviters.get(userId)?.email ?? null } }, email, scope, undefined, invited)
         invitations.push(result.ok ? { email, sent: true, ...(result.inviteUrl ? { inviteUrl: result.inviteUrl } : {}) } : { email, sent: false, error: 'code' in result ? failure(result.code).error : result.error })
     }
     return { invitations }

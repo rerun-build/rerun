@@ -14,7 +14,7 @@ import type { WorkspaceFeature, WorkspaceFeatures } from './workspace-features.j
 export type PermissionTier = 1 | 2 | 3
 export type BoxLevel = 'use' | 'manage'
 
-type PermissionShape = { key: string; tier: PermissionTier; boxLevel?: BoxLevel; features?: readonly WorkspaceFeature[]; coworkerConfigEdit?: true }
+type PermissionShape = { key: string; tier: PermissionTier; boxLevel?: BoxLevel; features?: readonly WorkspaceFeature[] }
 
 export const PERMISSION_GROUPS = [
     {
@@ -22,7 +22,7 @@ export const PERMISSION_GROUPS = [
         permissions: [
             { key: 'coworkers.use', tier: 1, boxLevel: 'use' },
             { key: 'coworkers.create', tier: 2, boxLevel: 'manage', features: ['createCoworkers'] },
-            { key: 'coworkers.edit', tier: 2, boxLevel: 'manage', coworkerConfigEdit: true },
+            { key: 'coworkers.edit', tier: 2, boxLevel: 'manage' },
             { key: 'coworkers.delete', tier: 3, boxLevel: 'manage' },
             { key: 'coworkers.share', tier: 3, boxLevel: 'manage', features: ['shareLinks'] },
         ],
@@ -190,11 +190,11 @@ export function rolePermissions(role: RolePermissionSource): ReadonlySet<Permiss
     return new Set(readPermissionKeys(role.permissions))
 }
 
-// Whether the organization leaves a permission open in the workspace: one of its features at least, and
-// the coworkers' make-up open to edits for `coworkers.edit`.
+// Whether the organization leaves a permission open in the workspace: one of its features at least. The
+// make-up of a coworker (`coworkerConfig`) is not one of them: it caps the gestures that write it, where
+// they are (agentConfigNeeds, TOOL_NEEDS), as before roles, not routines, names or models.
 export function permissionOpen(features: WorkspaceFeatures, key: PermissionKey): boolean {
     const definition = permissionDefinition(key)
-    if (definition.coworkerConfigEdit && features.coworkerConfig !== 'edit') return false
     return !definition.features || definition.features.some(feature => features[feature])
 }
 
@@ -251,6 +251,9 @@ export const ENGINE_TOOL_PERMISSIONS = {
     brain_propose: 'brain.edit',
     brain_delete: 'brain.approve',
     brain_decide: 'brain.approve',
+    skill_brain_list: 'brain.read',
+    skill_brain_join: 'brain.approve',
+    skill_share: 'brain.approve',
     agent_files_read: 'coworkers.edit',
     agent_files_list: 'coworkers.edit',
     agent_files_search: 'coworkers.edit',

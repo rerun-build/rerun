@@ -7,7 +7,7 @@ import type { ComposerGate } from '@/components/chat/ChatComposer'
 import { MachineComposerNotice } from '@/components/machine/MachineTransition'
 import { useMachineHealthStore } from '@/stores/machine-health.store'
 
-const KEEP_DRAFT = () => {}
+export const KEEP_DRAFT = () => {}
 
 // A message sent while the engine is away would fail: it waits in the composer, which says why, until
 // the machine is back, which the composer says for a moment. Null when there is nothing to say. Only

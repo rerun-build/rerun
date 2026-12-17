@@ -20,7 +20,7 @@ vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }
 vi.mock('@/lib/services/embed', () => ({ embedTextShared: vi.fn().mockResolvedValue(null) }))
 vi.mock('@/app/api/_auth/permissions', async () => {
     const access = await import('@/app/api/_auth/access')
-    return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }) }
+    return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }), personRunIn: <T,>(person: T) => person }
 })
 vi.mock('@/app/api/_auth/access', async importOriginal => ({
     COWORKER_NOT_FOUND: 'coworkerNotFound',

@@ -117,7 +117,8 @@ export function delegateTools(ctx: RunContext, routes: readonly ModelRoute[] = [
                         lendWorkspace(ctx.agent.id, child.id)
                         const session = await createSession(child.id, `delegated: ${task.slice(0, 80)}`, undefined, 'delegate')
                         const prompt = context ? `${context}\n\n---\n\n${task}` : task
-                        const run = await runAgent(child, session.id, prompt)
+                        // The person behind the caller is behind the delegate too: it gets no tool the caller lost.
+                        const run = await runAgent(child, session.id, prompt, undefined, undefined, undefined, { source: 'chat', callableAgentIds: ctx.callableAgentIds, permissions: ctx.permissions ? [...ctx.permissions] : undefined })
                         const outcome = await followSubRun(run, current, { onChange: emit, parentSignal, taskSignal })
                         endSubRun(current, outcome.stopReason)
                         emit()

@@ -21,7 +21,7 @@ jest.mock('@/components/ui/NativeMenu', () => ({ NativeMenu: () => null, MenuIte
 const noop = () => {}
 
 function renderDetails(model: ShownModel, onModel = noop, lock: ManageLock = OPEN_LOCK, lastError: AgentView['lastError'] = null, onOpenConversation: (id: string) => void = noop, onClearError?: () => void) {
-    return render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: lastError ? 'error' : 'idle', boxName: 'Sales' }} model={model} models={null} lastError={lastError} onOpenConversation={onOpenConversation} onClearError={onClearError} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={onModel} onLook={noop} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
+    return render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: lastError ? 'error' : 'idle', boxName: 'Sales' }} model={model} models={null} lastError={lastError} onOpenConversation={onOpenConversation} onClearError={onClearError} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} deleteLock={lock} appsLock={lock} onBack={noop} onModel={onModel} onLook={noop} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
 }
 
 describe('the Model row of the coworker details', () => {
@@ -86,7 +86,7 @@ describe('a coworker in error', () => {
 describe('the actions under the name of the coworker', () => {
     async function renderHero(lock: ManageLock = OPEN_LOCK) {
         const calls = { onChat: jest.fn(), onAddApp: jest.fn(), onRename: jest.fn() }
-        await render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: 'idle', boxName: 'Sales' }} model={null} models={null} lastError={null} onOpenConversation={noop} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={noop} onLook={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} {...calls} />)
+        await render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: 'idle', boxName: 'Sales' }} model={null} models={null} lastError={null} onOpenConversation={noop} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} deleteLock={lock} appsLock={lock} onBack={noop} onModel={noop} onLook={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} {...calls} />)
         return calls
     }
 
@@ -113,7 +113,7 @@ describe('the actions under the name of the coworker', () => {
 describe('the coworker’s email address', () => {
     it('shows under its name and copies with a tap', async () => {
         const Clipboard = jest.requireMock('expo-clipboard') as { setStringAsync: jest.Mock }
-        await render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: 'idle', boxName: 'Sales', email: 'scout.k7f2@rerun.email' }} model={null} models={null} lastError={null} onOpenConversation={noop} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={OPEN_LOCK} onBack={noop} onModel={noop} onLook={noop} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
+        await render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: 'idle', boxName: 'Sales', email: 'scout.k7f2@rerun.email' }} model={null} models={null} lastError={null} onOpenConversation={noop} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={OPEN_LOCK} deleteLock={OPEN_LOCK} appsLock={OPEN_LOCK} onBack={noop} onModel={noop} onLook={noop} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
         expect(screen.getByText('scout.k7f2@rerun.email')).toBeTruthy()
         await fireEvent.press(screen.getByTestId('coworker-email'))
         expect(Clipboard.setStringAsync).toHaveBeenCalledWith('scout.k7f2@rerun.email')

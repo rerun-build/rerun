@@ -237,7 +237,8 @@ describe('buildTools', () => {
         expect(all).toEqual(expect.arrayContaining(['brain_write', 'brain_propose', 'schedule_create', 'trigger_create']))
         expect(reader).toEqual(expect.arrayContaining(['brain_search', 'brain_read', 'schedule_list', 'trigger_list']))
         for (const name of ['brain_write', 'brain_propose', 'schedule_create', 'schedule_delete', 'trigger_create', 'trigger_delete']) expect(reader, name).not.toContain(name)
-        expect(all.filter(name => !reader.includes(name)).sort()).toEqual(all.filter(name => name in ENGINE_TOOL_PERMISSIONS && !['brain_search', 'brain_read'].includes(name)).sort())
+        const readerKeeps = (name: string) => ENGINE_TOOL_PERMISSIONS[name as keyof typeof ENGINE_TOOL_PERMISSIONS] === 'brain.read'
+        expect(all.filter(name => !reader.includes(name)).sort()).toEqual(all.filter(name => name in ENGINE_TOOL_PERMISSIONS && !readerKeeps(name)).sort())
 
         const foreman = await namesOf(ctxWith({ kind: 'foreman' }, { permissions: new Set(['brain.read', 'brain.edit']) }))
         expect(foreman).toContain('brain_write')

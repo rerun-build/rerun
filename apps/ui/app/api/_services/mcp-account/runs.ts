@@ -1,8 +1,8 @@
-import { agentKindPolicy, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, reportBestEffortFailure, sleep } from '@rerun/contracts'
+import { agentKindPolicy, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, parseHitlReply, reportBestEffortFailure, sleep } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { assertAgentInWorkspace, assertRunInReach, coworkerRowIdsOf, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
-import { personRunParams } from '@/app/api/_auth/permissions'
+import { personRunIn, personRunParams } from '@/app/api/_auth/permissions'
 import { refusedAsArchived, startChat } from '@/lib/chat/start-chat'
 import { waitingCardIn } from '@/lib/foreman/inbox-tools'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
@@ -105,12 +105,12 @@ export const runTools: Record<string, AccountToolHandler> = {
         const { agentId, message, sessionId: continued, waitSeconds } = parseArgs(sendMessageArgs, args)
         if (agentId === FOREMAN_AGENT_ID) return await messageChiefOfStaff(actor, message, continued, waitSeconds)
 
-        const [{ conn, engineAgentId }, person, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'coworkers.use', actor), personRunParams(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
+        const [{ conn, engineAgentId, access }, person, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, parseHitlReply(message) ? 'conversations.answer' : 'coworkers.use', actor), personRunParams(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
         // Its conversations are each member's own: they go through the door that opens one of the member's.
         if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
 
         if (continued && (await conversationArchivedOn(agentId, continued))) throw new Error(ARCHIVED_CONVERSATION)
-        const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', ...person, ...(privateSetup ? { privateSetup } : {}) }, null))
+        const res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: continued, source: 'api', ...personRunIn(person, access), ...(privateSetup ? { privateSetup } : {}) }, null))
         if (await refusedAsArchived(res)) throw new Error(ARCHIVED_CONVERSATION)
         const awaited = await refusedForApprover(res)
         if (awaited) {

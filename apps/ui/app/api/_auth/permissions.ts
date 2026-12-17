@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { FULL_ACCESS, canInBox, permissionBoxLevel, permissionOpen, type PermissionKey } from '@rerun/contracts'
+import { FULL_ACCESS, canInBox, isPermissionKey, permissionBoxLevel, permissionOpen, type PermissionKey } from '@rerun/contracts'
 
 import { MissingPermissionError, actorPermissions, assertAgentAccess, assertSpaceAccess, callableEngineAgentIds, can, managesEveryBox, spaceAccessMap, type AccessedAgent, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { contextPermissions, requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -29,6 +29,12 @@ export async function requirePermission(key: PermissionKey, code?: ErrorCode): P
     if (!permissionOpen(features, key)) throw new FeatureUnavailableError()
     if (!contextPermissions(ctx).has(key)) throw new MissingPermissionError(key, code)
     return ctx
+}
+
+// The role alone: for a gesture capped by another switch than the ones its permission lists (the routing
+// of models stays under `aiProviders`, as before roles).
+export function assertRoleHolds(actor: Actor, key: PermissionKey, code?: ErrorCode): void {
+    if (!can(actor, key)) throw new MissingPermissionError(key, code)
 }
 
 export function contextCan(ctx: Pick<WorkspaceContext, 'role' | 'permissions'>, key: PermissionKey): boolean {
@@ -69,16 +75,29 @@ export async function spaceIdsWhereCan(actor: Actor, key: PermissionKey): Promis
     return new Set([...map].filter(([, access]) => canInBox(permissions, key, access)).map(([id]) => id))
 }
 
+// Connecting an app as the workspace ends a sign-in a person started: the organization's switches and the
+// role were read when it started, so only the Box is checked now, as before roles.
+export function appConnectNeed(actor: Actor): 'manage' | 'apps.connect' {
+    return actor.kind === 'workspace' ? 'manage' : 'apps.connect'
+}
+
 export type PersonRun = { callableAgentIds?: string[]; permissions?: string[]; hubToken?: string }
 
 // What a run started in someone's name is handed with its message: the coworkers they reach, what their
-// role holds once the organization's switches are read, and a token the engine hands back on the hub
-// calls of the run and of every coworker it calls, so the hub acts as them. The workspace (an API key)
-// is nobody: the run keeps the rights of the coworker's Box.
+// role holds, and a token the engine hands back on the hub calls of the run and of every coworker it
+// calls, so the hub acts as them. The organization's switches stay with the hub: the engine never read
+// them. The workspace (an API key) is nobody: the run keeps the rights of the coworker's Box.
 export async function personRunParams(actor: Actor): Promise<PersonRun> {
-    if (actor.kind !== 'user') return { callableAgentIds: await callableEngineAgentIds(actor) }
-    const [callableAgentIds, features] = await Promise.all([callableEngineAgentIds(actor), featuresForActor(actor)])
-    const permissions = [...actorPermissions(actor)].filter(key => permissionOpen(features, key))
+    const callableAgentIds = await callableEngineAgentIds(actor)
+    if (actor.kind !== 'user') return { callableAgentIds }
     const hubToken = mintForemanHubToken(actor.workspaceId, actor.userId) ?? undefined
-    return { callableAgentIds, permissions, ...(hubToken ? { hubToken } : {}) }
+    return { callableAgentIds, permissions: [...actorPermissions(actor)], ...(hubToken ? { hubToken } : {}) }
+}
+
+// The same run, in the Box of the coworker it runs: a permission of a Box the person does not reach at
+// its level there is left out, so the engine does not offer what the hub would refuse them.
+export function personRunIn(person: PersonRun, access: BoxAccess | undefined): PersonRun {
+    if (!person.permissions || !access) return person
+    const held = new Set(person.permissions.filter(isPermissionKey))
+    return { ...person, permissions: [...held].filter(key => canInBox(held, key, access)) }
 }

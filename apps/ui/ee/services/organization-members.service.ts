@@ -1,4 +1,5 @@
 import 'server-only'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { legacyRoleOf } from '@rerun/contracts'
 
@@ -96,16 +97,24 @@ export async function removeOrganizationWorkspaceMember(ctx: OrganizationContext
 
 export async function setOrganizationWorkspaceMemberRole(ctx: OrganizationContext, workspaceId: number, userId: string, role: RoleRef): Promise<Change> {
     await requireOrganizationWorkspace(ctx, workspaceId)
+    // The API reads every role but Admin as `member`: a legacy value written back as it was read
+    // leaves a Viewer a Viewer, as it did before roles.
+    if (isLegacyRole(role) && (await legacyRoleOfMember(ctx.supabase, workspaceId, userId)) === role) return { ok: true }
     const chosen = await resolveWorkspaceRole(ctx.supabase, workspaceId, role)
     if (!chosen) return isLegacyRole(role) ? setLegacyRole(ctx, workspaceId, userId, role) : failure('roleNotFound')
     return assignMemberRoleAs(adminEditor(ctx.supabase, workspaceId, BY_ORGANIZATION), userId, chosen.id)
 }
 
+async function legacyRoleOfMember(supabase: SupabaseClient<Database>, workspaceId: number, userId: string): Promise<WorkspaceRole | null> {
+    const { data } = await selectMaybeSingle(supabase, 'workspace_members', ['role'] as const, { user_id: userId, workspace_id: workspaceId, organization_staff: false })
+    return data?.role ?? null
+}
+
 // The legacy value, for a workspace with no roles to read (a fixture), as inviteWithRole takes it.
 async function setLegacyRole({ supabase }: OrganizationContext, workspaceId: number, userId: string, role: WorkspaceRole): Promise<Change> {
-    const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role'] as const, { user_id: userId, workspace_id: workspaceId, organization_staff: false })
-    if (!target) return failure('userNotMember')
-    if (target.role === role) return { ok: true }
+    const current = await legacyRoleOfMember(supabase, workspaceId, userId)
+    if (!current) return failure('userNotMember')
+    if (current === role) return { ok: true }
     if (role === 'member' && (await isLastAdmin(supabase, workspaceId, userId))) return failure('needsAdmin')
     const { error } = await setMemberRole(supabase, workspaceId, userId, role)
     return error ? { ok: false, error } : { ok: true }

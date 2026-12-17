@@ -2,7 +2,7 @@
 
 import { actorFromContext } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, requireWorkspaceId, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { requirePermission } from '@/app/api/_auth/permissions'
+import { assertRoleHolds, requirePermission } from '@/app/api/_auth/permissions'
 import { enableSmartRoutingForAllCoworkers, type SmartRoutingForAll } from '@/app/api/_services/agent-model.service'
 import {
     claudeKeysFromCode,
@@ -51,6 +51,13 @@ function requireProviders(): Promise<WorkspaceContext> {
 
 async function requireProvidersWorkspaceId(): Promise<number> {
     return (await requireProviders()).workspace.id
+}
+
+// Routes, backups and Smart routing for all are `ai.routing`, under the switch that capped them before roles.
+async function requireRouting(): Promise<WorkspaceContext> {
+    const ctx = await requireFeatureContext('aiProviders')
+    assertRoleHolds(actorFromContext(ctx), 'ai.routing', 'adminOnlyAiProviders')
+    return ctx
 }
 
 function refused(err: unknown, fallback: ErrorCode): Refusal {
@@ -132,7 +139,7 @@ export async function setRoutesAction(input: BoxRoutes): Promise<Result> {
     const parsed = boxRoutesSchema.safeParse(input)
     if (!parsed.success) return { success: false, ...refusal('setRoutesFailed') }
     try {
-        await setWorkspaceRoutes(await requireProvidersWorkspaceId(), parsed.data)
+        await setWorkspaceRoutes((await requireRouting()).workspace.id, parsed.data)
         return { success: true }
     } catch (err) {
         return refused(err, 'setRoutesFailed')
@@ -141,7 +148,7 @@ export async function setRoutesAction(input: BoxRoutes): Promise<Result> {
 
 export async function enableSmartRoutingForAllAction(): Promise<({ success: true } & SmartRoutingForAll) | Refusal> {
     try {
-        const ctx = await requireProviders()
+        const ctx = await requireRouting()
         return { success: true, ...(await enableSmartRoutingForAllCoworkers(actorFromContext(ctx), ctx.workspace.id)) }
     } catch (err) {
         return refused(err, 'smartRoutingForAllFailed')
@@ -150,7 +157,7 @@ export async function enableSmartRoutingForAllAction(): Promise<({ success: true
 
 export async function setBackupModelsAction(next: BoxBackupModels): Promise<Result> {
     try {
-        await setWorkspaceBackupModels(await requireProvidersWorkspaceId(), next)
+        await setWorkspaceBackupModels((await requireRouting()).workspace.id, next)
         return { success: true }
     } catch (err) {
         return refused(err, 'setBackupModelsFailed')

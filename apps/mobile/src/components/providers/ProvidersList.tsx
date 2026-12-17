@@ -29,11 +29,13 @@ type ProvidersListProps = {
     onChangeDefault: () => void
     // Why the caller can only read the providers (a member), or null when they run them.
     readOnlyReason?: AccessReason | null
+    // The default model is a choice of routing, held by a permission of its own (`ai.routing`).
+    defaultReadOnlyReason?: AccessReason | null
 }
 
 // The web's AI providers panel: the default model, what comes with Rerun, then the user's own plans
 // and keys. An empty group offers its providers in place, a full one ends on its Add row.
-export function ProvidersList({ view, failed, onClose, onOpen, onAdd, onAddKind, onChangeDefault, readOnlyReason }: ProvidersListProps) {
+export function ProvidersList({ view, failed, onClose, onOpen, onAdd, onAddKind, onChangeDefault, readOnlyReason, defaultReadOnlyReason = readOnlyReason }: ProvidersListProps) {
     const t = useTranslations('mobileProviders.list')
     const readOnly = !!readOnlyReason
     const of = (kind: AiConnectionKind) => view?.connections.filter(connection => connection.kind === kind) ?? []
@@ -54,7 +56,7 @@ export function ProvidersList({ view, failed, onClose, onOpen, onAdd, onAddKind,
                 <>
                     <View style={{ gap: spacing.sm }}>
                         <SectionTitle>{t('defaultModel')}</SectionTitle>
-                        <DefaultCard view={view} readOnly={readOnly} onChange={onChangeDefault} onFix={onOpen} />
+                        <DefaultCard view={view} readOnly={readOnly} routingReadOnly={!!defaultReadOnlyReason} onChange={onChangeDefault} onFix={onOpen} />
                     </View>
 
                     <Section title={t('included')}>
@@ -75,7 +77,7 @@ export function ProvidersList({ view, failed, onClose, onOpen, onAdd, onAddKind,
     )
 }
 
-function DefaultCard({ view, readOnly, onChange, onFix }: { view: AiConnectionsView; readOnly: boolean; onChange: () => void; onFix: (connectionId: string) => void }) {
+function DefaultCard({ view, readOnly, routingReadOnly, onChange, onFix }: { view: AiConnectionsView; readOnly: boolean; routingReadOnly: boolean; onChange: () => void; onFix: (connectionId: string) => void }) {
     const source = view.connections.find(connection => connection.id === view.default.connectionId)
     const broken = source !== undefined && source.status !== 'connected'
     const creditGone = source?.status === 'credit_used_up'
@@ -92,7 +94,7 @@ function DefaultCard({ view, readOnly, onChange, onFix }: { view: AiConnectionsV
 
     return (
         <Card>
-            <ProviderRow id="provider-default" provider={source?.provider ?? 'rerun'} title={view.default.label} subtitle={subtitle} subtitleLines={broken ? 0 : 2} onPress={canChange ? onChange : undefined} disabled={readOnly} />
+            <ProviderRow id="provider-default" provider={source?.provider ?? 'rerun'} title={view.default.label} subtitle={subtitle} subtitleLines={broken ? 0 : 2} onPress={canChange ? onChange : undefined} disabled={routingReadOnly} />
             {broken && !creditGone && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
                     <Button label={signsIn(source.provider) ? t('signInAgain') : t('addKey')} size="sm" disabled={readOnly} onPress={() => onFix(source.id)} />

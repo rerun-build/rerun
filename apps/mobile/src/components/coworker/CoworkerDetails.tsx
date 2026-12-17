@@ -48,6 +48,9 @@ type CoworkerDetailsProps = {
     canDelete: boolean
     // Whether the caller can change the coworker, and why not when they cannot.
     lock: ManageLock
+    // Deleting and adding an app ask permissions of their own.
+    deleteLock: ManageLock
+    appsLock: ManageLock
     onBack: () => void
     onChat: () => void
     onAddApp: () => void
@@ -98,7 +101,7 @@ function routinesValue(routines: RoutineView[], t: DetailsTranslator): string {
 
 // The coworker at a glance, from its conversation: the model it runs, what it made, what it is connected to, what runs on its own, its
 // screen, and what of it reaches you. Anything deeper stays on the web, or is asked in the chat.
-export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onChat, onAddApp, onOpenConversation, onClearError, onModel, onRename, onLook, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
+export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, deleteLock, appsLock, onBack, onChat, onAddApp, onOpenConversation, onClearError, onModel, onRename, onLook, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
@@ -114,7 +117,7 @@ export function CoworkerDetails({ coworker, model, models, lastError, files, app
                 {/* The Chief of Staff comes with the workspace: there is nothing to delete. */}
                 {coworker.kind !== 'foreman' && (
                     <NativeMenu glass="circle" label={t('more')} trigger={<CircleTrigger symbol="ellipsis" />}>
-                        <MenuItem label={t('delete')} icon="trash" destructive onPress={onDelete} disabled={!canDelete || lock.locked} />
+                        <MenuItem label={t('delete')} icon="trash" destructive onPress={onDelete} disabled={!canDelete || deleteLock.locked} />
                     </NativeMenu>
                 )}
             </View>
@@ -166,7 +169,7 @@ export function CoworkerDetails({ coworker, model, models, lastError, files, app
                 <Separator inset={ICON_ROW_INSET} />
                 <SettingsRow icon="layout-grid" label={t('apps')} value={apps ? appsValue(apps, t) : undefined} loading={!apps && !unavailable.apps} accessory="chevron" onPress={onApps} />
                 <Separator inset={ICON_ROW_INSET} />
-                <SettingsRow icon="plus" label={t('addApp')} disabled={lock.locked} onPress={onAddApp} />
+                <SettingsRow icon="plus" label={t('addApp')} disabled={appsLock.locked} onPress={onAddApp} />
                 <Separator inset={ICON_ROW_INSET} />
                 <SettingsRow icon="clock" label={t('routines')} value={routines ? routinesValue(routines, t) : undefined} loading={!routines && !unavailable.routines} accessory="chevron" onPress={onRoutines} />
                 <Separator inset={ICON_ROW_INSET} />

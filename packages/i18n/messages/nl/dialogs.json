@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "Heeft {target} uitgenodigd",
+            "memberJoined": "{target} is lid geworden als {after}",
             "inviteRevoked": "Heeft de uitnodiging van {target} ingetrokken",
             "memberRemoved": "Heeft {target} uit de workspace verwijderd",
             "roleChanged": "Heeft de rol van {target} gewijzigd van {before} naar {after}",

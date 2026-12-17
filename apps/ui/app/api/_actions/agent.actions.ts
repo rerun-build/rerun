@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { assertModelOffered } from '@/ee/services/organization-workspace-models.service'
 
 import { AccessDeniedError, actorFromContext, assertRunInReach, assertSessionInWorkspace, requireLightSessionActor, runSessionsInReach } from '@/app/api/_auth/access'
-import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
+import { assertPermissionOnAgent, requirePermission } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
@@ -416,7 +416,7 @@ export async function purgeAgentTableAction(agentId: string, table: string): Pro
 // separate actions its charts used to queue one after the other on every tick.
 export async function readAgentMonitoringAction(agentId: string, usageRange: UsageTimeRange, queries: StatsQuery[]): Promise<{ usage: EngineUsageBucket[] | null; stats: (EngineStatsPoint[] | null)[] }> {
     try {
-        await requireFeatureContext('usage')
+        await requirePermission('workspace.usage')
         const parsed = queries.map(query => statsQuerySchema.parse(query))
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
         const [usage, stats] = await Promise.all([

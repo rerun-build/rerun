@@ -29,7 +29,9 @@ export function useSettingsEntries(): Entry[] {
     const menu = useTranslations('layout.workspaceMenu')
     const tManaged = useTranslations('managed.paused')
     const { workspace } = useSession()
+    const tErrors = useTranslations('errors')
     const allowed = { settings: useCan('workspace.settings'), billing: useCan('workspace.billing'), apiKeys: useCan('workspace.developers'), auditLog: useCan('workspace.audit') }
+    const readsUsage = useCan('workspace.usage')
     const features = useWorkspaceFeatures()
     const manager = useWorkspaceManager()
     const needsPlan = useNeedsPlanToConnect()
@@ -55,7 +57,7 @@ export function useSettingsEntries(): Entry[] {
         !noWorkspace && entry('members', 'workspace', UsersIcon, 'members'),
         !noWorkspace && entry('roles', 'workspace', UserCogIcon, 'roles'),
         !!billingAction && entry('billing', 'workspace', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingAction }),
-        features.usage && entry('usage', 'workspace', BarChart3Icon, 'usage', { disabledReason: needsPlan ? needsPlanReason : undefined }),
+        features.usage && entry('usage', 'workspace', BarChart3Icon, 'usage', { disabledReason: needsPlan ? needsPlanReason : readsUsage ? undefined : tErrors('missingPermission') }),
         !noWorkspace && entry('storage', 'workspace', ServerIcon, 'storage'),
         // A workspace without API access is offered the plan that has it, from the same entry.
         (features.apiKeys || features.webhooks) &&

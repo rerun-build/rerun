@@ -4,6 +4,7 @@ import { requireLightSessionActor, signerIdOf, type Actor, agentRowIdOf } from '
 import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { appConnectNeed } from '@/app/api/_auth/permissions'
 import { syncAppConnector, unbindAgent } from '@rerun/cloud/apps.server'
 import { isAppSlug } from '@rerun/cloud/apps'
 import { paidAppsOffered } from '@/ee/lib/billing/paid-apps-offered'
@@ -680,7 +681,7 @@ export async function markServiceAuthorized(agentId: string, key: string, actor?
 // Flip a managed service to active and record the connected account label, after the managed
 // OAuth callback wrote the token to the engine token store.
 export async function markManagedAuthorized(agentId: string, key: string, accountEmail?: string, actor?: Actor): Promise<void> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, actor ? appConnectNeed(actor) : 'apps.connect', actor)
     const entry = (await readRegistry(conn, engineAgentId)).services[key]
     if (!entry) return
     const managed = { provider: entry.managed?.provider ?? '', serverName: entry.managed?.serverName ?? '', ...(accountEmail ? { accountEmail } : {}) }
@@ -691,7 +692,7 @@ export async function markManagedAuthorized(agentId: string, key: string, accoun
 // Flip a Composio service to active once its connected account is verified ACTIVE. The
 // connectedAccountId is what uninstall/reconnect later delete at Composio to revoke access.
 export async function markComposioAuthorized(agentId: string, key: string, connectedAccountId: string, accountLabel?: string, actor?: Actor): Promise<void> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, actor ? appConnectNeed(actor) : 'apps.connect', actor)
     const entry = (await readRegistry(conn, engineAgentId)).services[key]
     if (!entry) return
     const composio = { toolkit: entry.composio?.toolkit ?? '', serverName: entry.composio?.serverName ?? '', connectedAccountId, ...(accountLabel ? { accountLabel } : {}), ...(entry.composio?.userId ? { userId: entry.composio.userId } : {}) }

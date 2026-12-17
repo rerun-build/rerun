@@ -16,7 +16,7 @@ export default function CoworkerConnectorsScreen() {
     const t = useTranslations('mobileConnectors')
     const door = useConnectors(agentId)
     const coworker = useDoorCoworker(agentId, name)
-    const lock = useCoworkerManageLock(agentId)
+    const lock = useCoworkerManageLock(agentId, 'apps.connect')
     const ask = useAskForApp()
     useReloadOnReturn(door.reload)
 

@@ -18,7 +18,7 @@ vi.mock('@/lib/workspace/features.server', async () => {
 })
 
 const { AccessDeniedError, MissingPermissionError } = await import('./access')
-const { assertPermissionInSpace, assertPermissionOnAgent, personRunParams, spaceIdsWhereCan } = await import('./permissions')
+const { assertPermissionInSpace, assertPermissionOnAgent, personRunIn, personRunParams, spaceIdsWhereCan } = await import('./permissions')
 const { verifyForemanHubToken } = await import('@/lib/foreman/hub-token')
 type Actor = import('./access').Actor
 
@@ -109,8 +109,17 @@ describe('spaceIdsWhereCan', () => {
     })
 })
 
+describe('personRunIn', () => {
+    it('leaves out a permission of a Box the person does not reach at its level there', () => {
+        const run = personRunIn({ permissions: ['coworkers.use', 'coworkers.edit', 'brain.read'] }, 'use')
+        expect(run.permissions).toEqual(['coworkers.use', 'brain.read'])
+        expect(personRunIn({ permissions: ['coworkers.edit'] }, 'manage').permissions).toEqual(['coworkers.edit'])
+        expect(personRunIn({ callableAgentIds: ['a'] }, 'use')).toEqual({ callableAgentIds: ['a'] })
+    })
+})
+
 describe('personRunParams', () => {
-    it("hands a person's run what their role holds once the organization's switches are read, and a token naming them", async () => {
+    it("hands a person's run what their role holds, the organization's switches left to the hub, and a token naming them", async () => {
         vi.stubEnv('FOREMAN_HUB_TOKEN_SECRET', 'test-secret')
         namedOnTheBox('use')
         mocks.features.mockResolvedValue({ ...FULL_ACCESS, brain: false })
@@ -118,7 +127,7 @@ describe('personRunParams', () => {
 
         expect(run.callableAgentIds).toEqual(['foreman'])
         expect(run.permissions).toContain('coworkers.edit')
-        expect(run.permissions).not.toContain('brain.edit')
+        expect(run.permissions).toContain('brain.edit')
         expect(run.permissions).not.toContain('members.invite')
         expect(verifyForemanHubToken(run.hubToken, 1)).toMatchObject({ ws: 1, uid: 'u-member' })
         vi.unstubAllEnvs()

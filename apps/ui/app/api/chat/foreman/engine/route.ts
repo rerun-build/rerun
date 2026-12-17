@@ -1,6 +1,7 @@
 import { FOREMAN_AGENT_ID, isCallPickUp, parseHitlReply, reasoningEffortSchema, SESSION_ARCHIVED, type SessionKind, voiceCallSchema } from '@rerun/contracts'
 
-import { actorFromContext, assertRunInReach, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
+import { MissingPermissionError, actorFromContext, assertRunInReach, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
+import { agentTargetRefusal } from '@/lib/chat/agent-target-refusal'
 import { resolveAgentTarget, type AgentChatTarget } from '@/app/api/_services/chat.service'
 import { addPickedAppsToVault } from '@/app/api/_services/vault-install.service'
 import { sendTurn } from '@/lib/chat/send-turn'
@@ -107,11 +108,12 @@ export async function POST(req: Request): Promise<Response> {
 
     let target: AgentChatTarget
     try {
-        target = await resolveAgentTarget(FOREMAN_AGENT_ID, 'use', actorFromContext(ctx))
+        target = await resolveAgentTarget(FOREMAN_AGENT_ID, 'chiefOfStaff.use', actorFromContext(ctx))
     } catch (err) {
         // The machine went away under a conversation that was already going: the browser hides the
         // foreman, which only exists beside a machine.
         if (err instanceof NoEngineError) return Response.json({ error: 'foreman_unavailable' }, { status: 409 })
+        if (err instanceof MissingPermissionError) return agentTargetRefusal(err)
         return Response.json({ error: `Engine error: ${err instanceof Error ? err.message : 'Failed to start chat'}` }, { status: 502 })
     }
 

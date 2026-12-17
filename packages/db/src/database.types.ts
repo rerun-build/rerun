@@ -5654,6 +5654,14 @@ export type Database = {
         }[]
       }
       current_workspace_ids: { Args: never; Returns: number[] }
+      delete_workspace_role: {
+        Args: {
+          p_replacement_id?: string
+          p_role_id: string
+          p_workspace_id: number
+        }
+        Returns: string[]
+      }
       email_domain_is_blocked: { Args: { p_email: string }; Returns: boolean }
       engine_box_disk_latest: {
         Args: never
@@ -5735,6 +5743,10 @@ export type Database = {
           active_7d: number
           installs: number
         }[]
+      }
+      permitted_workspace_ids: {
+        Args: { p_permission: string }
+        Returns: number[]
       }
       rerun_credit_usage: {
         Args: {

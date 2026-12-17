@@ -72,6 +72,12 @@ export async function listMemberProfiles({ workspace, supabase, userId, organiza
     ]
 }
 
+// Whether `userId` holds the Admin role here, the organization's team included.
+export async function isAdminMember(supabase: SupabaseClient<Database>, workspaceId: number, userId: string): Promise<boolean> {
+    const { data } = await selectMaybeSingleWithJoins(supabase, 'workspace_members', ['role'] as const, ROLE_OF_MEMBERSHIP, { workspace_id: workspaceId, user_id: userId })
+    return !!data && isAdminMembership(data)
+}
+
 // Whether taking `userId` out of the Admins (removal, departure) would leave the workspace with none.
 // Someone of any other role is never the last admin.
 export async function isLastAdmin(supabase: SupabaseClient<Database>, workspaceId: number, userId: string): Promise<boolean> {
@@ -118,7 +124,7 @@ export async function revokeInvitation(supabase: SupabaseClient<Database>, works
 }
 
 // How the audit log names the role a row holds, in English like everything the database keeps.
-async function auditLabelOfRole(supabase: SupabaseClient<Database>, workspaceId: number, roleId: string | null | undefined): Promise<string | null> {
+export async function auditLabelOfRole(supabase: SupabaseClient<Database>, workspaceId: number, roleId: string | null | undefined): Promise<string | null> {
     if (!roleId) return null
     const { data } = await selectMaybeSingle(supabase, 'workspace_roles', ['kind', 'default_key', 'name'] as const, { id: roleId, workspace_id: workspaceId })
     return data ? roleLabelOf({ kind: data.kind, defaultKey: data.default_key, name: data.name }) : null
@@ -130,7 +136,7 @@ async function auditLabelOfRole(supabase: SupabaseClient<Database>, workspaceId:
 export async function announceMemberJoined(supabase: SupabaseClient<Database>, workspaceId: number, userId: string, role: WorkspaceRole, roleId?: string | null): Promise<void> {
     const [identities, arrivedAs] = await Promise.all([resolveMemberIdentities(supabase, [userId]).catch(() => null), auditLabelOfRole(supabase, workspaceId, roleId)])
     const identity = identities?.get(userId)
-    void recordAudit(workspaceId, { kind: 'member', userId }, { action: 'roleChanged', target: identity?.name ?? identity?.email ?? userId, before: null, after: arrivedAs })
+    void recordAudit(workspaceId, { kind: 'member', userId }, { action: 'memberJoined', target: identity?.name ?? identity?.email ?? userId, after: arrivedAs })
     await emitMemberEvent(workspaceId, 'member.joined', { id: userId, email: identity?.email, name: identity?.name, role })
 }
 

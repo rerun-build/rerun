@@ -45,13 +45,15 @@ export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIco
     const t = useTranslations('workspace.settings')
     const { workspace, refreshWorkspace } = useSession()
     const canEdit = useCan('workspace.settings')
+    const canSetPolicy = useCan('publishing.public')
+    const tErrors = useTranslations('errors')
     const policy = usePublishPolicyDraft(!!workspace)
     if (!workspace) return null
 
     const save = async (formData: FormData): Promise<ActionResult> => {
         const result = await updateWorkspaceAction(formData)
         if (!result.ok) return result
-        if (policy.changed && policy.draft) {
+        if (canSetPolicy && policy.changed && policy.draft) {
             const saved = await updatePublishPolicyAction(policy.draft)
             if (!saved.ok) return saved
             policy.reload()
@@ -61,7 +63,7 @@ export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIco
         return result
     }
 
-    const policyField = policy.settings ? <PublishPolicyField value={policy.draft} onChange={policy.setDraft} publicLinks={policy.settings.publicLinks} workspaceName={workspace.name || t('fallbackName')} /> : null
+    const policyField = policy.settings ? <PublishPolicyField value={policy.draft} onChange={policy.setDraft} publicLinks={policy.settings.publicLinks} workspaceName={workspace.name || t('fallbackName')} disabledReason={canSetPolicy ? undefined : tErrors('missingPermission')} /> : null
     const extra = (
         <>
             {policyField}

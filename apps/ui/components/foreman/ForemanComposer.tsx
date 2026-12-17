@@ -2,13 +2,16 @@
 
 import type { ChatStatus } from 'ai'
 import { FOREMAN_AGENT_ID, MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
+import { useTranslations } from 'next-intl'
 import { type ComponentProps, type RefObject } from 'react'
 
 import { ResetGeneralAction } from '@/components/agent/sheet/ResetGeneralDialog'
 import { Context } from '@/components/ai-elements/context'
 import { ChatComposer, type ChatComposerHandle, type ComposerQueue } from '@/components/chat/ChatComposer'
 import { ForemanModelPill } from '@/components/foreman/ForemanModelPill'
-import { useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
+import { KEEP_DRAFT, useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
+import { useCan } from '@/hooks/useCan'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { contextWindowOf, type ContextStats } from '@/lib/chat/context-stats'
 
 export type ForemanComposerProps = {
@@ -36,7 +39,12 @@ export type ForemanComposerMentionProps = Pick<ComponentProps<typeof ChatCompose
 const UPLOAD_TARGET = { kind: 'agent', agentId: FOREMAN_AGENT_ID } as const
 
 export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, onResetGeneral, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
-    const gate = useMachineComposerGate() ?? undefined
+    const machineGate = useMachineComposerGate()
+    const { role } = useSession()
+    const canTalk = useCan('chiefOfStaff.use')
+    const tErrors = useTranslations('errors')
+    // A role that may not talk to the Chief of Staff reads its conversations, and the send says why.
+    const gate = role && !canTalk ? { ready: false, onBlocked: KEEP_DRAFT, disabledReason: tErrors('missingPermission') } : (machineGate ?? undefined)
 
     return (
         <ChatComposer

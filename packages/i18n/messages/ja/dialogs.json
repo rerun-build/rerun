@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "{target}を招待しました",
+            "memberJoined": "{target} が {after} として参加しました",
             "inviteRevoked": "{target}への招待を取り消しました",
             "memberRemoved": "{target}をワークスペースから削除しました",
             "roleChanged": "{target}のロールを{before}から{after}に変更しました",

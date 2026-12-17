@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, type AgentView, type Approver } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type AgentView, type Approver, type PermissionKey } from '@rerun/contracts'
 import { useEffect, useMemo, useState } from 'react'
 
 import { fetchAgentView } from '@/api/chat'
@@ -59,8 +59,8 @@ export function useCoworkerApprover(agentId: string, wanted: boolean): Approver 
     return view ? (view.detail?.config.approver ?? null) : undefined
 }
 
-// The lock on what changes a coworker itself (its routines, its apps, its look): a role that edits
-// coworkers and manages its Box, or for the Chief of Staff a role that configures it.
-export function useCoworkerManageLock(agentId: string): ManageLock {
-    return coworkerManageLock(agentId, useCoworkerAccess(agentId), useWorkspacePermissions())
+// The lock on what changes a coworker itself (its routines, its apps, its look): a role that holds the
+// permission of the gesture and manages its Box, or for the Chief of Staff a role that configures it.
+export function useCoworkerManageLock(agentId: string, key?: PermissionKey): ManageLock {
+    return coworkerManageLock(agentId, useCoworkerAccess(agentId), useWorkspacePermissions(), key)
 }

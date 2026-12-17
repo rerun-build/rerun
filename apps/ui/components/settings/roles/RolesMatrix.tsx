@@ -226,7 +226,7 @@ function RoleHeader({ roles, members, freshRoleId, readOnlyReason, menuItems, on
     )
 }
 
-function GroupRow({ group, index, roles, freshRoleId, readOnlyReason, open, onToggle, onPermissionsChange }: RowProps & { group: PermissionGroup; index: number; open: boolean; onToggle: () => void }) {
+function GroupRow({ group, index, roles, freshRoleId, readOnlyReason, closedReason, open, onToggle, onPermissionsChange }: RowProps & { group: PermissionGroup; index: number; open: boolean; onToggle: () => void }) {
     const groups = useTranslations('dialogs.roles.groups')
     const Icon = GROUP_ICONS[group.id]
     return (
@@ -243,12 +243,18 @@ function GroupRow({ group, index, roles, freshRoleId, readOnlyReason, open, onTo
             {roles.map(role => (
                 <td key={role.id} className={cn(ROLE_COLUMN, 'border-b text-center')}>
                     <Arrival fresh={role.id === freshRoleId} line={index + 1}>
-                        <LevelCell group={group} role={role} readOnlyReason={readOnlyReason} onChange={permissions => onPermissionsChange(role.id, permissions)} />
+                        <LevelCell group={group} role={role} readOnlyReason={readOnlyReason} closedReason={closedReason} onChange={permissions => onPermissionsChange(role.id, permissions)} />
                     </Arrival>
                 </td>
             ))}
         </tr>
     )
+}
+
+// A rung set on a group leaves what the organization closed as it was: nobody ticks it while it is off.
+function keepingClosed(next: PermissionKey[], before: readonly PermissionKey[], closedReason?: (key: PermissionKey) => string | undefined): PermissionKey[] {
+    if (!closedReason) return next
+    return [...next.filter(key => !closedReason(key)), ...before.filter(key => !!closedReason(key))]
 }
 
 // Wide enough for the longest name, so the bars always slide by the same distance.
@@ -263,7 +269,7 @@ const rollVariants = {
     exit: (direction: number) => ({ rotateX: direction > 0 ? 95 : -95, y: direction > 0 ? -9 : 9, opacity: 0 }),
 }
 
-export function LevelCell({ group, role, readOnlyReason, onChange }: { group: PermissionGroup; role: Role; readOnlyReason?: string; onChange: (permissions: PermissionKey[]) => void }) {
+export function LevelCell({ group, role, readOnlyReason, closedReason, onChange }: { group: PermissionGroup; role: Role; readOnlyReason?: string; closedReason?: (key: PermissionKey) => string | undefined; onChange: (permissions: PermissionKey[]) => void }) {
     const t = useTranslations('dialogs.roles')
     const groups = useTranslations('dialogs.roles.groups')
     const copy = useRoleCopy()
@@ -286,7 +292,7 @@ export function LevelCell({ group, role, readOnlyReason, onChange }: { group: Pe
                     aria-label={`${groups(group.id)}, ${copy.name(role)}: ${name}`}
                     onFocus={event => event.currentTarget.matches(':focus-visible') && setHovered(true)}
                     onBlur={() => setHovered(false)}
-                    onClick={() => onChange(withGroupLevel(role.permissions, group, nextGroupLevel(group, granted)))}
+                    onClick={() => onChange(keepingClosed(withGroupLevel(role.permissions, group, nextGroupLevel(group, granted)), role.permissions, closedReason))}
                     className="relative mx-auto flex h-8 w-full items-center justify-center rounded-md transition-[background-color,transform] duration-150 ease-out hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.94] disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:active:scale-100"
                 >
                     <LevelBars lit={lit} partial={level === 'custom'} dimmed={locked} />

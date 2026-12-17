@@ -97,6 +97,11 @@ export const createBoxWritesSlice: BoardSlice<BoxWritesSlice> = (set, get) => ({
         const carried = get()
             .agents.filter(a => a.spaceId === id && isPlaced(a.position))
             .map(a => ({ id: a.id, from: a.position, to: { col: a.position.col + delta.col, row: a.position.row + delta.row } }))
+        // Its coworkers move with it, which is configuring them.
+        if (carried.length && !canInBoxes(get(), viewer, 'coworkers.edit', [id])) {
+            refuseGesture(viewer, 'coworkers.edit')
+            return
+        }
 
         const write = (spaceRect: SpaceRect, end: 'from' | 'to') =>
             Promise.all([

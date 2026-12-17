@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "邀請了 {target}",
+            "memberJoined": "{target} 以 {after} 身分加入",
             "inviteRevoked": "撤銷了對 {target} 的邀請",
             "memberRemoved": "將 {target} 移出了工作區",
             "roleChanged": "將 {target} 的角色從 {before} 改為 {after}",

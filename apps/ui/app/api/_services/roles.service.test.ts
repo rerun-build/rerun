@@ -30,6 +30,7 @@ function rowsDatabase(tables: Record<string, Row[]>, defaults: Record<string, ()
         return { data: found.map(row => ({ ...row })) }
     }
     const db = fakeSupabase((table, calls) => {
+        if (table === 'rpc:delete_workspace_role') return deleteRoleInOneStep(calls[0].args[1] as { p_workspace_id: number; p_role_id: string; p_replacement_id?: string })
         const method = writeMethodOf(calls)
         if (!method) return shape(calls, matching(table, calls))
         const write = calls.find(call => call.method === method)!
@@ -43,6 +44,16 @@ function rowsDatabase(tables: Record<string, Row[]>, defaults: Record<string, ()
         else for (const row of found) Object.assign(row, write.args[0] as Row)
         return shape(calls, found)
     })
+    // delete_workspace_role(): the invitations and the members move, then the role goes.
+    function deleteRoleInOneStep({ p_workspace_id, p_role_id, p_replacement_id }: { p_workspace_id: number; p_role_id: string; p_replacement_id?: string }) {
+        const inWorkspace = (row: Row) => row.workspace_id === p_workspace_id && row.role_id === p_role_id
+        const fallback = p_replacement_id ?? rows('workspace_roles').find(row => row.workspace_id === p_workspace_id && row.default_key === 'member')?.id
+        for (const row of rows('workspace_invitations').filter(inWorkspace)) row.role_id = fallback
+        const moved = p_replacement_id ? rows('workspace_members').filter(inWorkspace) : []
+        for (const row of moved) row.role_id = p_replacement_id
+        tables.workspace_roles = rows('workspace_roles').filter(row => row.id !== p_role_id)
+        return { data: moved.map(row => row.user_id) }
+    }
     return { client: db.client, rows }
 }
 
@@ -108,11 +119,25 @@ describe('writing a role', () => {
     })
 })
 
+describe('two editors at once', () => {
+    it("keeps what another editor changed since the page was read, and applies this one's change", async () => {
+        db.rows('workspace_roles').find(row => row.id === CUSTOM_ROLE)!.permissions = ['brain.read', 'ai.providers']
+        await expect(setRolePermissions(admin(), CUSTOM_ROLE, ['brain.read', 'brain.edit'], ['brain.read'])).resolves.toEqual({ ok: true })
+        expect(db.rows('workspace_roles').find(row => row.id === CUSTOM_ROLE)!.permissions).toEqual(['brain.read', 'ai.providers', 'brain.edit'])
+    })
+})
+
 describe('deleting a role', () => {
     it('gives its members and invitations the replacement, then deletes it', async () => {
         await expect(deleteRole(admin(), CUSTOM_ROLE, MEMBER_ROLE)).resolves.toEqual({ ok: true })
         expect(db.rows('workspace_members').find(row => row.user_id === 'sam')!.role_id).toBe(MEMBER_ROLE)
         expect(db.rows('workspace_invitations')[0].role_id).toBe(MEMBER_ROLE)
+        expect(db.rows('workspace_roles').some(row => row.id === CUSTOM_ROLE)).toBe(false)
+    })
+
+    it('deletes a role nobody holds without asking for a replacement', async () => {
+        db.rows('workspace_members').find(row => row.user_id === 'sam')!.role_id = MEMBER_ROLE
+        await expect(deleteRole(admin(), CUSTOM_ROLE, null)).resolves.toEqual({ ok: true })
         expect(db.rows('workspace_roles').some(row => row.id === CUSTOM_ROLE)).toBe(false)
     })
 

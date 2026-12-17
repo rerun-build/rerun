@@ -13,6 +13,7 @@ import { readOrganization, requireOrganizationWorkspace, toOrganizationRole, typ
 import { reserveBalanceMicros, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { resyncOrganizationItems } from '@/ee/services/organization-items.service'
 import { clearGivenSlots } from '@/ee/services/organization-pro-apps.service'
+import { keepPushedRoles, pushOrganizationRolesInto } from '@/ee/services/organization-roles.service'
 import { removeStaffFromWorkspace } from '@/ee/services/organization-staff.service'
 import { inviteTeamMember, revokeTeamInvitation, setTeamMemberRole } from '@/ee/services/organization-team.service'
 import { assertMachineIdle } from '@/app/api/_services/workspace-deletion.service'
@@ -322,6 +323,7 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
         throw err
     }
     await clearGivenSlots(supabase, workspaceId)
+    await pushOrganizationRolesInto(ctx, workspaceId)
     // A larger machine it brings along joins the bill, from the next invoice.
     await resyncOrganizationItems(supabase, organization.id)
     await startRunning(before)
@@ -350,6 +352,7 @@ export async function detachWorkspace(ctx: OrganizationContext, workspaceId: num
         .eq('id', workspaceId)
         .eq('organization_id', organization.id)
     if (error) throw new Error(error.message)
+    await keepPushedRoles(ctx, workspaceId)
 
     await removeStaffFromWorkspace(supabase, workspaceId)
     // The accounts it gave this workspace leave its bill.

@@ -984,6 +984,7 @@
         },
         "actions": {
             "memberInvited": "Запросили: {target}",
+            "memberJoined": "{target} увійшов як {after}",
             "inviteRevoked": "Скасували запрошення для: {target}",
             "memberRemoved": "Вилучили з робочого простору: {target}",
             "roleChanged": "Змінили роль для {target} з {before} на {after}",
