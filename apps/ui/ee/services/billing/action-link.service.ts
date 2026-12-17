@@ -8,6 +8,7 @@ import { isLifetimePlan, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { getAppOrigin } from '@/lib/app-origin'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
+import { accountEmail } from '@/lib/auth/account-email'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { CARD_TRIAL_SELECTION, PLAN_CARD_SETUP_KIND, PLAN_PAYMENT_METHOD_TYPES, planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
@@ -64,11 +65,6 @@ export async function readActionLink(token: string): Promise<ActionLinkState> {
     return { kind: 'done', action: link.action }
 }
 
-async function emailOf(userId: string): Promise<string | null> {
-    const { data } = await createServiceRoleClient().auth.admin.getUserById(userId)
-    return data.user?.email ?? null
-}
-
 // Where the button of a link sends its person: Stripe's own page, or the app once the trial runs.
 // Every step is idempotent on Stripe's side, so a second click costs nothing.
 export async function runActionLink(token: string): Promise<string> {
@@ -84,7 +80,7 @@ export async function runActionLink(token: string): Promise<string> {
         return `${origin}/go/${token}`
     }
 
-    const email = await emailOf(link.userId)
+    const email = await accountEmail(createServiceRoleClient(), link.userId)
     if (link.action === 'trial') {
         await startCardlessTrialFor(workspace.id, 'web', email)
         return `${origin}/`

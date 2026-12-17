@@ -1,5 +1,6 @@
 import { earliestAdminFirst } from '@/app/api/_auth/ownership'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { accountEmail } from '@/lib/auth/account-email'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -12,8 +13,7 @@ export async function resolveWorkspaceOwner(workspaceId: number): Promise<Worksp
     const { data: members } = await selectWorkspaceMembers(supabase, ['user_id', 'role'] as const, { workspace_id: workspaceId })
     const owner = earliestAdminFirst(members ?? [])
     if (!owner) return null
-    const { data } = await supabase.auth.admin.getUserById(owner.user_id)
-    const email = data.user?.email
+    const email = await accountEmail(supabase, owner.user_id)
     return email ? { userId: owner.user_id, email } : null
 }
 
@@ -23,6 +23,5 @@ export async function resolveWorkspaceMemberEmail(workspaceId: number, userId: s
     const supabase = createServiceRoleClient()
     const { data: member } = await selectMaybeSingle(supabase, 'workspace_members', ['user_id'] as const, { workspace_id: workspaceId, user_id: userId, organization_staff: false })
     if (!member) return null
-    const { data } = await supabase.auth.admin.getUserById(member.user_id)
-    return data.user?.email ?? null
+    return accountEmail(supabase, member.user_id)
 }

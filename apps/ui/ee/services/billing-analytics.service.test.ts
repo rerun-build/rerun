@@ -1,6 +1,7 @@
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
+import { setBestEffortReporter } from '@rerun/contracts'
 import type Stripe from 'stripe'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { fakeSupabase } from '@/test/supabase-fake'
@@ -27,6 +28,8 @@ function subscription(overrides: Record<string, unknown> = {}): Stripe.Subscript
         ...overrides,
     } as unknown as Stripe.Subscription
 }
+
+afterEach(() => setBestEffortReporter(null))
 
 beforeEach(() => {
     vi.clearAllMocks()
@@ -200,11 +203,14 @@ describe('reportWhiteLabelCheckoutAbandoned', () => {
         expect(captureServer).not.toHaveBeenCalled()
     })
 
-    it('logs an account that Supabase Auth could not read, instead of losing it quietly', async () => {
-        getUserById.mockResolvedValue({ data: { user: null }, error: new Error('auth down') })
+    it('reports an account that Supabase Auth could not read, instead of losing it quietly', async () => {
+        const reporter = vi.fn()
+        setBestEffortReporter(reporter)
+        const failure = Object.assign(new Error('auth down'), { status: 500 })
+        getUserById.mockResolvedValue({ data: { user: null }, error: failure })
         await reportWhiteLabelCheckoutAbandoned(checkout({}))
         expect(captureServer).not.toHaveBeenCalled()
-        expect(console.error).toHaveBeenCalled()
+        expect(reporter).toHaveBeenCalledWith(failure, 'account email not read', expect.objectContaining({ userId: expect.any(String) }))
     })
 
     it('swallows a failure, so the webhook is not delivered again', async () => {

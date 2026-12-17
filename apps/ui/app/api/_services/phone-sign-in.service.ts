@@ -7,6 +7,7 @@ import { callerRateKey } from '@/lib/auth/caller-ip'
 import { isPlaceholderEmail, placeholderEmailFor } from '@/lib/auth/placeholder-email'
 import { isVerificationChannel, type VerificationChannel } from '@/lib/phone/verification'
 import { checkVerification, sendVerification, type VerificationFailure } from '@/lib/sms/bird-verify'
+import { accountEmail } from '@/lib/auth/account-email'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import type { ClientPlatform } from '@rerun/contracts'
@@ -105,8 +106,8 @@ async function accountEmailFor(admin: SupabaseClient<Database>, phone: string): 
     const owner = await phoneOwnerId(admin, phone)
     if (!owner) return null
     if (!owner.userId) return { email: null }
-    const { data } = await admin.auth.admin.getUserById(owner.userId)
-    return data.user?.email ? { email: data.user.email } : null
+    const email = await accountEmail(admin, owner.userId)
+    return email ? { email } : null
 }
 
 type CreatedAccount = { email: string; adopted: boolean }

@@ -8,6 +8,7 @@ import { captureServer, deterministicUuid } from '@rerun/analytics/server'
 import type { BillingPeriod, SubscriptionLifecycleProps } from '@rerun/analytics'
 import { foremanClientSchema, type ForemanClient } from '@rerun/contracts'
 import type Stripe from 'stripe'
+import { accountEmail } from '@/lib/auth/account-email'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { PLAN_LIMIT_REASON } from '@/lib/board/types'
@@ -220,14 +221,6 @@ export async function reportPlanInvoicePaid(invoice: Stripe.Invoice): Promise<vo
 
 export type WhiteLabelTrialEvent = 'white_label_trial_started' | 'white_label_trial_converted' | 'white_label_trial_canceled' | 'white_label_trial_failed'
 
-// The web identifies a person by email: the server events of the white label go under the same one,
-// so the landing, the form and the payment read as one person. An account without one is not told.
-async function accountEmail(userId: string): Promise<string | null> {
-    const { data, error } = await createServiceRoleClient().auth.admin.getUserById(userId)
-    if (error) throw error
-    return data.user?.email ?? null
-}
-
 // Told under the email of its first owner, once per subscription and event.
 export async function reportWhiteLabelTrial(event: WhiteLabelTrialEvent, organizationId: string, subscription: Stripe.Subscription): Promise<void> {
     try {
@@ -236,7 +229,7 @@ export async function reportWhiteLabelTrial(event: WhiteLabelTrialEvent, organiz
         if (error) throw new Error(error.message)
         const ownerId = owners?.[0]?.user_id
         if (!ownerId) return
-        const email = await accountEmail(ownerId)
+        const email = await accountEmail(createServiceRoleClient(), ownerId)
         if (!email) return
         await captureServer(email, event, { organization_id: organizationId, subscription_id: subscription.id, workspaces: seatsOfSubscription(subscription) }, { uuid: deterministicUuid(`${event}:${subscription.id}`) })
     } catch (err) {
@@ -264,7 +257,7 @@ export async function reportWhiteLabelCheckoutAbandoned(session: Stripe.Checkout
     try {
         const meta = readOrganizationCheckoutMetadata(session.metadata)
         if (!meta || (await paidSinceExpiry(meta))) return
-        const email = await accountEmail(meta.userId)
+        const email = await accountEmail(createServiceRoleClient(), meta.userId)
         if (!email) return
         await captureServer(
             email,

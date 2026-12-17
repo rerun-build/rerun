@@ -2,6 +2,7 @@ import 'server-only'
 import type { Database } from '@/app/api/database.types'
 import { phoneOwnerId } from '@/app/api/_services/phone-ownership.service'
 import { placeholderEmailFor } from '@/lib/auth/placeholder-email'
+import { accountEmail } from '@/lib/auth/account-email'
 import { countryOfE164 } from '@/lib/phone/normalize'
 import type { PhoneDeliveryStatus } from '@rerun/analytics'
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
@@ -34,8 +35,8 @@ const text = (value: unknown) => (typeof value === 'string' && value ? value : u
 async function distinctIdFor(admin: SupabaseClient<Database>, phone: string, userId: string | undefined): Promise<string> {
     const accountId = userId ?? (await phoneOwnerId(admin, phone))?.userId
     if (accountId) {
-        const { data } = await admin.auth.admin.getUserById(accountId)
-        if (data.user?.email) return data.user.email
+        const email = await accountEmail(admin, accountId)
+        if (email) return email
     }
     return placeholderEmailFor(phone)
 }
