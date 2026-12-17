@@ -2,7 +2,7 @@ import { act, renderHook } from '@testing-library/react-native'
 import { requestRecordingPermissionsAsync } from 'expo-audio'
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake'
 
-import { useVoiceMessage } from './useVoiceMessage'
+import { useVoiceMessage, type VoiceSender } from './useVoiceMessage'
 
 jest.mock('expo-keep-awake', () => ({
     activateKeepAwakeAsync: jest.fn(async () => {}),
@@ -58,5 +58,23 @@ describe('the screen while a voice message records', () => {
         })
         expect(result.current.status).toBe('idle')
         expect(activateKeepAwakeAsync).not.toHaveBeenCalled()
+    })
+})
+
+describe('a dictation', () => {
+    it('stays a question on the side when the side mode is left before it is sent', async () => {
+        const dictation = { transcribe: jest.fn(async () => ' how far along? '), send: jest.fn(async () => {}) }
+        const message = { upload: jest.fn(async () => 'chat/voice.m4a'), transcribe: jest.fn(async () => 'how far along?'), send: jest.fn(async () => {}) }
+        const hook = await renderHook((current: VoiceSender) => useVoiceMessage(current), { initialProps: dictation as VoiceSender })
+        await act(async () => {
+            await hook.result.current.start()
+        })
+        await hook.rerender(message)
+        await act(async () => {
+            await hook.result.current.finish()
+        })
+        expect(dictation.send).toHaveBeenCalledWith('how far along?')
+        expect(message.upload).not.toHaveBeenCalled()
+        expect(message.send).not.toHaveBeenCalled()
     })
 })

@@ -157,3 +157,21 @@ describeOnIos('the model chip', () => {
         expect(screen.getByLabelText('Model, Opus')).toBeTruthy()
     })
 })
+
+describeOnIos('Composer while a turn runs', () => {
+    const voice = { transcribe: async () => '', send: async () => {} }
+    const renderRunning = (side?: { mode: boolean; enter: () => void }) =>
+        render(<Composer value="" onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running placeholder="Message Pulse" voice={voice} side={side} />)
+
+    it('keeps Stop alone for a message', async () => {
+        await renderRunning({ mode: false, enter: () => {} })
+        expect(screen.getByLabelText('Stop')).toBeTruthy()
+        expect(screen.queryByLabelText('Record a voice message')).toBeNull()
+    })
+
+    it('lets a question on the side be spoken beside Stop', async () => {
+        await renderRunning({ mode: true, enter: () => {} })
+        expect(screen.getByLabelText('Stop')).toBeTruthy()
+        expect(screen.getByLabelText('Record a voice message')).toBeTruthy()
+    })
+})

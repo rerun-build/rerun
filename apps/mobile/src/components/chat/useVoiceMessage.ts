@@ -17,7 +17,8 @@ export type VoiceSender = {
 
 export type VoiceLiveState = { level: number; durationMs: number }
 
-type Recording = { uri: string; durationMs: number; levels: number[]; path?: string }
+// `sender`: the one a dictation started with, so leaving the side mode mid-take never turns the question into a message.
+type Recording = { uri: string; durationMs: number; levels: number[]; path?: string; sender?: VoiceSender }
 
 const SAMPLE_MS = 50
 // Metering is in dBFS: speech sits roughly between -55 (quiet room) and -5 (close and loud).
@@ -43,9 +44,10 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
     const finishRef = useRef<() => void>(() => {})
     // Bumped by every start, stop and discard: an await that wakes up to a newer one gives up.
     const takeRef = useRef(0)
+    const dictationRef = useRef<VoiceSender | undefined>(undefined)
 
     const process = useCallback(async (recording: Recording) => {
-        const current = senderRef.current
+        const current = recording.sender ?? senderRef.current
         if (!current) return
         pendingRef.current = recording
         setError(null)
@@ -94,7 +96,7 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
             setStatus('idle')
             return
         }
-        await process({ uri, durationMs: liveRef.current.durationMs, levels: levelsRef.current })
+        await process({ uri, durationMs: liveRef.current.durationMs, levels: levelsRef.current, sender: dictationRef.current })
     }, [stopRecorder, process])
 
     useEffect(() => {
@@ -128,6 +130,7 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
 
     const start = useCallback(async () => {
         const take = ++takeRef.current
+        dictationRef.current = senderRef.current && !senderRef.current.upload ? senderRef.current : undefined
         setStatus('starting')
         const { granted } = await requestRecordingPermissionsAsync()
         if (!granted) {

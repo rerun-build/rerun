@@ -361,23 +361,25 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     }
 
     // A voice message carries the attachments picked before it, their marker after its own, as on the web.
-    // A throw keeps the recording for a retry.
-    const voice: VoiceSender | undefined = caller
-        ? {
-              upload: uri => uploadVoiceRecording(caller, endpoints.fileOwner(chat.sessionId), uri),
-              transcribe: uri => transcribeRecording(caller, uri),
-              send: async text => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
-                  askForPushOnce(caller).catch(() => {})
-                  if (attachments.length === 0) {
-                      setQuote(null)
-                      send(prependQuote(text, quote))
-                      return
-                  }
-                  await sendWithAttachments(caller, text)
-              },
-          }
-        : undefined
+    // A throw keeps the recording for a retry. On the side it is a dictation: no audio kept, only the question.
+    const voice: VoiceSender | undefined = !caller
+        ? undefined
+        : side.mode
+          ? { transcribe: uri => transcribeRecording(caller, uri), send: async text => side.ask(text) }
+          : {
+                upload: uri => uploadVoiceRecording(caller, endpoints.fileOwner(chat.sessionId), uri),
+                transcribe: uri => transcribeRecording(caller, uri),
+                send: async text => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+                    askForPushOnce(caller).catch(() => {})
+                    if (attachments.length === 0) {
+                        setQuote(null)
+                        send(prependQuote(text, quote))
+                        return
+                    }
+                    await sendWithAttachments(caller, text)
+                },
+            }
 
     const model = modelChip(models, label => t('defaultModel', { model: label }), t('smartRouting'))
 

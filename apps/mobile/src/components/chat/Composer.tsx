@@ -151,8 +151,9 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
         onStop()
     }
 
-    // As on the web: with nothing to send the mic is the main action, or stop while a turn runs; once
-    // there is something to send, send takes over and the mic steps back (or out, for text).
+    // As on the web: with nothing to send the mic is the main action, or stop while a turn runs (a question
+    // on the side can still be spoken beside it); once there is something to send, send takes over and the
+    // mic steps back (or out, for text).
     const actions = running ? (
         canSend ? (
             <>
@@ -160,7 +161,10 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                 <RoundButton symbol="arrow-up" label={t('send')} tone="primary" onPress={() => onSend()} />
             </>
         ) : (
-            <RoundButton symbol="stop-fill" label={t('stop')} tone="primary" onPress={stop} />
+            <>
+                {side?.mode && canRecord && <RoundButton symbol="mic" label={t('recordVoice')} onPress={startRecording} />}
+                <RoundButton symbol="stop-fill" label={t('stop')} tone="primary" onPress={stop} />
+            </>
         )
     ) : !canSend ? (
         canRecord ? (

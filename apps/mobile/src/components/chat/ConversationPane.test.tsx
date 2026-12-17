@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { ConversationPane, type ChatCoworker } from '@/components/chat/ConversationPane'
 import type { ThreadItem } from '@/components/chat/threads/general-threads'
+import type { VoiceSender } from '@/components/chat/useVoiceMessage'
 
 // What one conversation on screen shows and does, whatever page holds it: its loading, failed and
 // empty states, the block that waits on an answer, what a send does while a run holds the
@@ -119,7 +120,22 @@ jest.mock('@/components/chat/screen/useAgentScreen', () => {
 })
 jest.mock('@/components/chat/screen/useTakeoverRequest', () => ({ useTakeoverRequest: () => undefined }))
 jest.mock('@/notifications/push', () => ({ askForPushOnce: async () => {}, setConversationOnScreen: () => {} }))
-jest.mock('@/api/uploads', () => ({}))
+jest.mock('@/api/uploads', () => ({ uploadVoiceRecording: jest.fn(async () => 'chat/voice.m4a'), transcribeRecording: jest.fn(async () => 'How far along are you?') }))
+// The real composer, its props kept: a recording cannot run in Jest, so the test drives its sender.
+jest.mock('@/components/chat/Composer', () => {
+    const { createElement } = jest.requireActual<typeof import('react')>('react')
+    const actual = jest.requireActual<typeof import('@/components/chat/Composer')>('@/components/chat/Composer')
+    const lastProps: { current: Parameters<typeof actual.Composer>[0] | null } = { current: null }
+    return {
+        ...actual,
+        mockComposerProps: lastProps,
+        Composer: (props: Parameters<typeof actual.Composer>[0]) => {
+            lastProps.current = props
+            return createElement(actual.Composer, props)
+        },
+    }
+})
+jest.mock('@/api/side-question', () => ({ askSideQuestion: jest.fn(async () => 'Halfway.') }))
 jest.mock('@/api/chat', () => ({ acknowledgeAlert: jest.fn(async () => {}), cancelSubRun: jest.fn(async () => {}), fetchRoutineOffer: jest.fn(async () => null), decideRoutineOffer: jest.fn(async () => null) }))
 jest.mock('@/lib/analytics', () => ({ track: () => {} }))
 jest.mock('expo-router', () => {
@@ -373,6 +389,31 @@ describeOnIos('sending', () => {
         expect(mockChat.stop).toHaveBeenCalledTimes(1)
         expect(alert).toHaveBeenCalledWith('Could not stop this run', expect.any(String))
         alert.mockRestore()
+    })
+})
+
+describeOnIos('a question on the side', () => {
+    const voiceOf = () => jest.requireMock<{ mockComposerProps: { current: { voice?: VoiceSender } | null } }>('@/components/chat/Composer').mockComposerProps.current?.voice
+
+    it('asks a spoken question on the side, without keeping its audio nor sending it to the conversation', async () => {
+        const { askSideQuestion } = jest.requireMock<{ askSideQuestion: jest.Mock }>('@/api/side-question')
+        const { uploadVoiceRecording } = jest.requireMock<{ uploadVoiceRecording: jest.Mock }>('@/api/uploads')
+        await openPane({ status: 'working' })
+        await type('/btw ')
+        expect(screen.getByText('Ask without stopping Pulse')).toBeTruthy()
+
+        const voice = voiceOf()
+        expect(voice?.upload).toBeUndefined()
+        await act(async () => voice?.send('How far along are you?'))
+
+        expect(askSideQuestion).toHaveBeenCalledWith(expect.anything(), { kind: 'coworker', agentId: 'agent-1' }, 's1', 'How far along are you?', expect.anything())
+        expect(uploadVoiceRecording).not.toHaveBeenCalled()
+        expect(mockChat.send).not.toHaveBeenCalled()
+    })
+
+    it('keeps the audio of a voice message outside of it', async () => {
+        await openPane()
+        expect(voiceOf()?.upload).toEqual(expect.any(Function))
     })
 })
 
