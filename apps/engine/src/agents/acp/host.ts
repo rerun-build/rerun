@@ -1,10 +1,12 @@
 import { spawn } from 'node:child_process'
-import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, rm, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { agyGeminiDir, agyHomeDir, agyStateDir } from '../../config/paths.js'
 import { onAgyHomeReplaced, onConnectionDeleting } from '../../connections/connection-hooks.js'
 import { logger } from '../../lib/logger.js'
 import { bestEffort } from '@rerun/contracts'
+import { newId } from '../../lib/ids.js'
+import { writeFileAtomic } from '../../lib/atomic-write.js'
 import { cliThreadIdsOf, forgetCliThreadsOf } from '../cli-threads.js'
 import { agyAcpArgs, agyProcessEnv, ensureAgyInstalled } from '../../runtime/agy-cli.js'
 import { AcpConnection, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpSessionMeta, type AcpUpdate, type AcpContentBlock } from './client.js'
@@ -38,7 +40,7 @@ const AGENT_FILES: Record<AgyAgent, string> = {
     'rerun-readonly': ['---', 'name: rerun-readonly', 'description: A coworker of Rerun, with none of the tools of Antigravity.', 'tools: []', 'excludeDefaultComponents: true', '---', '# Rerun', 'Follow the instructions that come after this section.', ''].join('\n'),
 }
 
-// A process stays up this long once its last session is closed: the next message of a chat finds it warm.
+// The shared process of the one-shot calls stays up this long once its last session is closed: the next call finds it warm.
 const IDLE_CLOSE_MS = 5 * 60_000
 // `session/new` took 5.4 s cold on a Mac, `initialize` up to 0.7 s (16/12/2026).
 const START_TIMEOUT_MS = 90_000
@@ -50,7 +52,7 @@ const agyWorkDir = (home: string) => resolve(home, 'work')
 async function writeAgents(home: string): Promise<void> {
     const dir = resolve(agyGeminiDir(home), 'config', 'agents')
     await mkdir(dir, { recursive: true, mode: 0o700 })
-    for (const [name, body] of Object.entries(AGENT_FILES)) await writeFile(resolve(dir, `${name}.md`), body, { encoding: 'utf8', mode: 0o600 })
+    for (const [name, body] of Object.entries(AGENT_FILES)) await writeFileAtomic(resolve(dir, `${name}.md`), body, { mode: 0o600 })
     await mkdir(agyWorkDir(home), { recursive: true, mode: 0o700 })
 }
 
@@ -90,6 +92,8 @@ export class AgyHost {
     constructor(
         readonly connectionId: string,
         readonly agent: AgyAgent,
+        // Stops as soon as its last session closes, and leaves the list of hosts.
+        private readonly onSingleUseDone?: () => void,
     ) {}
 
     get home(): string {
@@ -130,7 +134,7 @@ export class AgyHost {
         return connection
     }
 
-    // One process per connection and agent, started on the first session and again after it died.
+    // The host's process, started on its first session and again after it died.
     async acp(): Promise<AcpConnection> {
         if (this.retired) throw new Error('This Google AI connection was removed or signed in again')
         if (this.connection && !this.connection.closed) return this.connection
@@ -159,7 +163,13 @@ export class AgyHost {
     }
 
     private releaseWhenIdle(): void {
-        if (this.listeners.size > 0 || this.idleTimer) return
+        if (this.listeners.size > 0) return
+        if (this.onSingleUseDone) {
+            this.stop()
+            this.onSingleUseDone()
+            return
+        }
+        if (this.idleTimer) return
         this.idleTimer = setTimeout(() => {
             this.idleTimer = null
             if (this.listeners.size === 0) this.stop()
@@ -167,15 +177,20 @@ export class AgyHost {
         this.idleTimer.unref()
     }
 
-    // Held while it opens; a session that never opened lets the process go idle again.
+    // Held while it opens; a session that never opened lets the process go idle again. A run's own
+    // process waits for its run to let it go (`release`): a session gone is opened anew in it.
     private async opening<T>(open: (acp: AcpConnection) => Promise<T>): Promise<T> {
         this.hold()
         try {
             return await open(await this.acp())
         } catch (error) {
-            this.releaseWhenIdle()
+            if (!this.onSingleUseDone) this.releaseWhenIdle()
             throw error
         }
+    }
+
+    release(): void {
+        this.releaseWhenIdle()
     }
 
     async newSession(mcpServers: AcpMcpServer[], meta: AcpSessionMeta, signal?: AbortSignal): Promise<AcpSession> {
@@ -236,6 +251,18 @@ export function agyHost(connectionId: string, agent: AgyAgent): AgyHost {
         host = new AgyHost(connectionId, agent)
         hosts.set(key, host)
     }
+    return host
+}
+
+// A process given a server it already took under that name with another address keeps it for the new
+// session as `<name>_<8 hex>` (1.5.32): the model then calls the plain name and is refused ("tool … is
+// not enabled for server …"), and a resumed session calls the suffix of the turn before (RER-1363).
+// Every run serves its MCP servers on a new port behind a new token, so a run that has any gets a
+// process of its own, stopped with its session.
+export function agyRunHost(connectionId: string, agent: AgyAgent): AgyHost {
+    const key = `${connectionId}:${agent}:${newId()}`
+    const host = new AgyHost(connectionId, agent, () => hosts.delete(key))
+    hosts.set(key, host)
     return host
 }
 

@@ -649,8 +649,11 @@ after each run. `DELETE /connections/:id` stops its process and removes the fold
 It does not revoke the token at Google: a revocation ends the grant of Antigravity's own client, so it
 would also sign the person out of Antigravity on their own computer.
 
-A run goes through `agy acp`, one process per connection (closed after 5 minutes without a session),
-over the Agent Client Protocol:
+A run goes through `agy acp` over the Agent Client Protocol. A run that hands it MCP servers (Rerun's
+own tools count) has a process of its own, stopped with its session: each run serves its servers on a
+new address, and a process given a name it already knows under another address renames the server for
+the new session, so the model could no longer call it. One-shot calls share one process per connection,
+closed after 5 minutes without a session.
 
 - The process runs as a custom agent with none of Antigravity's own tools but `read_file`, in an empty
   folder, so no `AGENTS.md` of anyone's becomes a second prompt. `read_file` asks no permission and reads

@@ -7,7 +7,7 @@ const { writeFakeAgy } = await import('../connections/__fixtures__/fake-agy.js')
 const fake = writeFakeAgy(mkdtempSync(resolve(tmpdir(), 'rerun-fake-acp-')))
 process.env.RERUN_AGY_PATH = fake.path
 
-const { afterAll, beforeEach, describe, expect, it } = await import('vitest')
+const { afterAll, beforeEach, describe, expect, it, vi } = await import('vitest')
 const { generateText, tool } = await import('ai')
 const { z } = await import('zod')
 const { connectionConfigSchema } = await import('@rerun/contracts')
@@ -247,6 +247,85 @@ describe('a turn on Antigravity', () => {
     it('refuses to run without a connection', async () => {
         const agy = antigravityLanguageModel({ connection: null, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
         await expect(agy.model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow('No Google AI plan')
+    })
+})
+
+// Every run reaches the coworker's servers through relays of its own, on a new port behind a new token.
+describe('MCP servers across runs of one connection', () => {
+    const GITHUB_TURN = [{ lazyCall: { server: 'github', tool: 'issue_read', toolCallId: 'call_gh' } }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'Read.' } }]
+    const relayedGithub = (port: number) => [{ name: 'github', url: 'https://api.githubcopilot.com/mcp/', relayHttp: { url: `http://127.0.0.1:${port}/github`, bearerToken: `token-${port}` } }] as never
+    const runWithGithub = (port: number) => antigravityLanguageModel({ connection, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1', mcpServers: relayedGithub(port) })
+    const githubResult = (parts: Part[]) => parts.find(part => part.type === 'tool-result' && part.toolName === 'mcp__github__issue_read')
+    const processes = () => fake.received().flatMap(message => ('pid' in message ? [message.pid as number] : []))
+    const alive = (pid: number) => {
+        try {
+            process.kill(pid, 0)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    it('keeps the servers of the next message under their names when it resumes the session', async () => {
+        fake.set({ acp: { turn: GITHUB_TURN } })
+        const first = await partsOf(runWithGithub(4001).model, [userTurn('Read issue 1019')])
+        expect(githubResult(first)).toMatchObject({ result: 'issue_read answered' })
+        const next = await partsOf(runWithGithub(4002).model, [userTurn('Read it again')], { antigravity: { sessionId: 'session-1' } })
+        expect(githubResult(next)).toMatchObject({ result: 'issue_read answered' })
+        expect(githubResult(next)).not.toHaveProperty('isError')
+    })
+
+    it('gives two runs at once a process each', async () => {
+        fake.set({ acp: { turn: [{ waitMs: 300 }, ...GITHUB_TURN] } })
+        const [one, two] = await Promise.all([partsOf(runWithGithub(4003).model, [userTurn('One')]), partsOf(runWithGithub(4004).model, [userTurn('Two')])])
+        expect([githubResult(one), githubResult(two)]).toEqual([expect.objectContaining({ result: 'issue_read answered' }), expect.objectContaining({ result: 'issue_read answered' })])
+        expect(processes()).toHaveLength(2)
+    })
+
+    it('stops the process of a run once its session closes, and keeps one process for the one-shot calls', async () => {
+        fake.set({ acp: { turn: GITHUB_TURN } })
+        await partsOf(runWithGithub(4005).model, [userTurn('Read issue 1019')])
+        const [run] = processes()
+        await vi.waitFor(() => expect(alive(run!)).toBe(false))
+
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'ok' } }] } })
+        const oneShot = antigravityLanguageModel({ connection, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
+        await generateText({ model: oneShot.model, prompt: 'Summarise' })
+        await generateText({ model: oneShot.model, prompt: 'Summarise again' })
+        expect(processes()).toHaveLength(2)
+        expect(alive(processes()[1]!)).toBe(true)
+    })
+
+    it('opens a new session in the same process when the one to resume is gone, then stops it', async () => {
+        fake.set({ acp: { goneSessions: ['session-old'], turn: GITHUB_TURN } })
+        const parts = await partsOf(runWithGithub(4007).model, [userTurn('Read issue 1019')], { antigravity: { sessionId: 'session-old' } })
+        expect(sent('session/resume')).toHaveLength(1)
+        expect(sent('session/new')).toHaveLength(1)
+        expect(githubResult(parts)).toMatchObject({ result: 'issue_read answered' })
+        expect(githubResult(parts)).not.toHaveProperty('isError')
+        const [run] = processes()
+        expect(processes()).toHaveLength(1)
+        await vi.waitFor(() => expect(alive(run!)).toBe(false))
+    })
+
+    it('stops the process of a run whose session never opened', async () => {
+        fake.set({ acp: { authRequired: true } })
+        const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-auth-run' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1', mcpServers: relayedGithub(4008), authRecheckDelaysMs: [1] })
+        await expect(agy.model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow('Antigravity sign-in refused (401)')
+        expect(sent('session/new')).toHaveLength(2)
+        const [run] = processes()
+        expect(processes()).toHaveLength(1)
+        await vi.waitFor(() => expect(alive(run!)).toBe(false))
+    })
+
+    it('stops the process of a run still going when the connection goes', async () => {
+        fake.set({ acp: { turn: [{ waitMs: 30_000 }] } })
+        const { stream } = await runWithGithub(4006).model.doStream({ prompt: [userTurn('Wait')] } as never)
+        await vi.waitFor(() => expect(sent('session/prompt')).toHaveLength(1))
+        const [run] = processes()
+        stopAllAgyHosts()
+        await vi.waitFor(() => expect(alive(run!)).toBe(false))
+        await stream.cancel()
     })
 })
 

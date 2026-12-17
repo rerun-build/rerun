@@ -3,6 +3,7 @@
 // carrying it) writes its token file and exits 0. `usage --json` prints `usage`; `acp` serves the
 // protocol from `acp` (see serveAcp). The engine hands the
 // CLI an emptied environment, so the test's settings come from `<this script>.json`.
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 
@@ -48,9 +49,32 @@ if (args[0] === 'acp' && args.includes('--login')) {
 // The ACP server of 1.5.32 as recorded on a Google AI Pro account (`poc/fixtures/m3`, `m4`): what a
 // session lists, the updates of a turn, a permission asked for each MCP call. Everything received is
 // written to `<this script>.log`, one JSON line each, for the test to read.
+//
+// A server a process already took under a name, declared again under that name with another address,
+// is kept for the new session as `<name>_<8 hex>`: a call to the plain name is then refused, as on a
+// production box on 17/12/2026 (RER-1363). A turn's `lazyCall` step plays a call through `call_mcp_tool`.
 function serveAcp(acp) {
     const log = message => writeFileSync(`${process.argv[1]}.log`, `${JSON.stringify(message)}\n`, { flag: 'a' })
-    log({ argv: args, home })
+    log({ argv: args, home, pid: process.pid })
+    const declared = new Map()
+    const serversOf = new Map()
+    const takeServers = (sessionId, servers = []) => {
+        const names = servers.map(server => {
+            const config = JSON.stringify({ url: server.url, headers: server.headers, command: server.command, args: server.args })
+            if (!declared.has(server.name)) declared.set(server.name, config)
+            if (declared.get(server.name) === config) return server.name
+            return `${server.name}_${createHash('sha256').update(config).digest('hex').slice(0, 8)}`
+        })
+        serversOf.set(sessionId, new Set(names))
+    }
+    const lazyCall = (sessionId, { server, tool, toolCallId }) => {
+        const title = `MCP Tool ${tool}`
+        const rawInput = { ServerName: server, ToolName: tool, Arguments: {} }
+        send({ method: 'session/update', params: { sessionId, update: { sessionUpdate: 'tool_call', toolCallId, status: 'in_progress', kind: 'execute', title, rawInput } } })
+        const enabled = serversOf.get(sessionId)?.has(server)
+        const rawOutput = enabled ? `${tool} answered` : `declaring permissions: model output error: invalid tool call error (invalid_args) tool ${tool} is not enabled for server ${server}`
+        send({ method: 'session/update', params: { sessionId, update: { sessionUpdate: 'tool_call_update', toolCallId, status: enabled ? 'completed' : 'failed', kind: 'execute', title, rawOutput } } })
+    }
     const send = message => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`)
     const models = acp.models ?? ['gemini-4-hydrogen', 'gemini-4-neon', 'claude-opus-5-5']
     let sessions = 0
@@ -80,6 +104,10 @@ function serveAcp(acp) {
                 log({ permission: update.permission.name ?? update.permission.title, outcome })
                 continue
             }
+            if (update.lazyCall) {
+                lazyCall(sessionId, update.lazyCall)
+                continue
+            }
             if (update.waitMs) {
                 await new Promise(resolve => setTimeout(resolve, update.waitMs))
                 continue
@@ -98,10 +126,13 @@ function serveAcp(acp) {
         if (method === 'initialize') return send({ id, result: { protocolVersion: 1, agentInfo: { name: 'Antigravity ACP Server', version: '1.5.32' }, agentCapabilities: { loadSession: true, mcpCapabilities: { http: true } } } })
         if (method === 'session/new') {
             if (acp.authRequired) return send({ id, error: { code: -32000, message: 'Authentication required' } })
-            return send({ id, result: session(`session-${++sessions}`) })
+            const sessionId = `session-${++sessions}`
+            takeServers(sessionId, params.mcpServers)
+            return send({ id, result: session(sessionId) })
         }
         if (method === 'session/resume') {
             if ((acp.goneSessions ?? []).includes(params.sessionId)) return send({ id, error: { code: -32002, message: `Session not found: ${params.sessionId}` } })
+            takeServers(params.sessionId, params.mcpServers)
             return send({ id, result: { configOptions: session(params.sessionId).configOptions } })
         }
         if (method === 'session/set_config_option') {

@@ -13,7 +13,7 @@ import { resolveTransport } from '../tools/mcp.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { serveAgyBridge, type AgyBridge } from '../tools/agy-bridge.js'
 import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpSessionMeta, type AcpUpdate } from './acp/client.js'
-import { agyHost, type AgyAgent, type AgyHost } from './acp/host.js'
+import { agyHost, agyRunHost, type AgyAgent, type AgyHost } from './acp/host.js'
 import { agyFailureOf, agyFinishReason, agyPromptBlocks, agyToolCall, agyToolResult, agyUsage, isClientMcpCall, opensLikeAFailure, promptSystem, type AgyFailure, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
 import type { LanguageModelV3 } from './opencode.js'
@@ -312,13 +312,12 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
         return chosen ? { outcome: { outcome: 'selected', optionId: chosen.optionId } } : { outcome: { outcome: 'cancelled' } }
     }
 
-    const openSession = async (host: AgyHost, callOptions: CallOptions, system: string | undefined): Promise<{ session: AcpSession; resumed: boolean; servers: AcpMcpServer[] }> => {
-        const mcpServers = await servers()
+    const openSession = async (host: AgyHost, callOptions: CallOptions, system: string | undefined, mcpServers: AcpMcpServer[]): Promise<{ session: AcpSession; resumed: boolean }> => {
         const meta: AcpSessionMeta = { antigravity: { ...(system ? { systemPrompt: { append: system } } : {}), ...(tools ? { eagerMcpServers: [BRIDGE_SERVER_NAME] } : {}) } }
         const resumeId = resumeIdOf(callOptions)
         if (resumeId) {
             try {
-                return { session: await host.resumeSession(resumeId, mcpServers, meta), resumed: true, servers: mcpServers }
+                return { session: await host.resumeSession(resumeId, mcpServers, meta), resumed: true }
             } catch (error) {
                 if (!(error instanceof AcpRequestError) || !SESSION_GONE.has(error.rpc.code)) throw error
                 logger.info({ agent: agentId, session: resumeId }, 'antigravity session gone, starting a new one from the transcript')
@@ -326,15 +325,19 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
         }
         const session = await newSessionRechecked(() => host.newSession(mcpServers, meta), options.authRecheckDelaysMs ?? AUTH_RECHECK_DELAYS_MS, callOptions.abortSignal)
         if (connection) recordAgySession(connection.id, session)
-        return { session, resumed: false, servers: mcpServers }
+        return { session, resumed: false }
     }
 
     const doStream = async (callOptions: CallOptions) => {
         if (!connection) throw new AntigravityError('No Google AI plan is connected for this run')
         await ensureAgyAuth(connection)
-        const host = agyHost(connection.id, agent)
+        const mcpServers = await servers()
+        const host = mcpServers.length > 0 ? agyRunHost(connection.id, agent) : agyHost(connection.id, agent)
         const system = options.system ?? (promptSystem(callOptions.prompt as Prompt) || undefined)
-        const { session, resumed, servers: mcpServers } = await openSession(host, callOptions, system)
+        const { session, resumed } = await openSession(host, callOptions, system, mcpServers).catch((error: unknown) => {
+            host.release()
+            throw error
+        })
         const sessionId = session.sessionId
         // A run stopped while its session opened: the signal fired before anyone listened, and would
         // never reach Antigravity, which would run the whole turn.
