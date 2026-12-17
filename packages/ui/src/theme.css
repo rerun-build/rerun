@@ -37,6 +37,17 @@
   --radius-xl: calc(var(--radius) * 1.4);
 
   --animate-link-dot: link-dot 2s linear infinite;
+
+  /* The motion tokens of @rerun/ui/motion (tokens.ts), for CSS transitions: `ease-standard duration-(--motion-fast)`. */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+}
+
+:root {
+  --motion-micro: 120ms;
+  --motion-fast: 160ms;
+  --motion-base: 220ms;
+  --motion-slow: 300ms;
 }
 
 /* One dot of a LinkedPair's dotted path lighting up as the signal passes over it. */

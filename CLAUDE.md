@@ -61,6 +61,20 @@ Rerun's colours are `brand`, `brand-text` and `brand-tint`.
 - A palette that says nothing about a state (categories, avatars, stars, syntax) stays as it is and
   is listed in `DECORATIVE` of `apps/ui/lib/status-palette.test.ts`, which fails on any other hue.
 
+# Motion is part of the product
+
+Every new or reworked surface ships with its motion, without being asked: what comes in, what
+leaves, what changes state, size or order. Sparingly: an element moves because its state changed or
+because it is alive, never to decorate.
+
+- Motion comes only from `@rerun/ui/motion`: `MOTION.fade|rise|drop|pop|collapse` spread on a
+  `motion.*` element, `Appear`, `AnimatedList`, and the steps of `@rerun/ui/steps` (`StepTransition`,
+  `AnimatedSize`). A CSS transition uses `ease-standard duration-(--motion-fast)`.
+- Never a `transition={{ duration, ease }}` or a spring written in place: a need the presets do not
+  cover becomes a preset of the library, shown on the Motion page of the kit (`/brand/ui/motion`).
+- No easing that overshoots, nothing pulses in unison, no zoom on hover. The Reduce motion setting
+  cuts it all (`MotionGlobalConfig`, `html[data-reduce-motion]`), so nothing checks it by hand.
+
 # Where a UI component lives
 
 `@rerun/ui` (`packages/ui`) is the kit of every app: the web app, the desktop app, the landing and
