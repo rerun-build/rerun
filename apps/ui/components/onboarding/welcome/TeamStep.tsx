@@ -2,12 +2,11 @@
 
 import { inviteToWorkspaceAction } from '@/app/api/_actions/members.actions'
 import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { useErrorText } from '@/hooks/useErrorText'
 import { CopyIcon, LinkIcon, MailIcon, UserIcon } from '@/lib/icons'
 import { useCopy } from '@/lib/use-copy'
-import { Badge, GlassStatus, PanelRow } from '@rerun/ui/primitives'
+import { Badge, GlassStatus, PanelList, PanelRow } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { StepFrame } from './StepFrame'
@@ -21,7 +20,7 @@ function InviteLinkRow({ url }: { url: string }) {
     const { copied, copy } = useCopy(2000)
     return (
         <PanelRow
-            leading={<Icon size="sm" icon={LinkIcon} />}
+            icon={LinkIcon}
             title={t('link')}
             description={<span className="block truncate">{url}</span>}
             actions={
@@ -104,11 +103,11 @@ export function TeamStep({ invites, onInvited, onDone, onBack, saving, error }: 
                     </div>
                 </form>
                 {invites.length > 0 && (
-                    <div className="space-y-1.5">
+                    <PanelList>
                         {invites.map(sent => (
                             <PanelRow
                                 key={sent.email}
-                                leading={<Icon size="sm" icon={UserIcon} />}
+                                icon={UserIcon}
                                 title={<span className="block truncate">{sent.email}</span>}
                                 meta={
                                     <Badge size="xs" tone="yellow">
@@ -117,9 +116,9 @@ export function TeamStep({ invites, onInvited, onDone, onBack, saving, error }: 
                                 }
                             />
                         ))}
-                    </div>
+                    </PanelList>
                 )}
-                {invites.map(sent => sent.url && <InviteLinkRow key={`link-${sent.email}`} url={sent.url} />)}
+                {invites.some(sent => sent.url) && <PanelList>{invites.map(sent => sent.url && <InviteLinkRow key={`link-${sent.email}`} url={sent.url} />)}</PanelList>}
             </div>
         </StepFrame>
     )

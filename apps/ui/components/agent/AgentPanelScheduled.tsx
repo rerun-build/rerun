@@ -14,7 +14,6 @@ import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { Switch } from '@/components/ui/switch'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
@@ -26,7 +25,8 @@ import { humanCron, routineFrequency } from '@/lib/schedules/cron'
 import { outcomeKey, type TaskOutcome } from '@/lib/schedules/outcomes'
 import { CalendarClockIcon, HistoryIcon, PencilIcon, PlusIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
-import { PanelListHeader } from '@/components/ui/panel-list'
+import { PanelList, PanelListHeader } from '@/components/ui/panel-list'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { RoutineMenu } from '@/components/routines/RoutineMenu'
 import { RoutinesSkeleton } from '@/components/routines/RoutinesSkeleton'
 import { useRoutines } from '@/components/routines/useRoutines'
@@ -36,7 +36,7 @@ import { useBoardStore } from '@/stores/board.store'
 import { RoutineList } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import type { ScheduleKind } from '@rerun/contracts'
-import { ModeLink, newScriptDraft, ScriptFields, ScriptGlyph, ScriptLastRunCard, ScriptOutcomeFooter, ScriptRunHistory, type ScriptDraft } from '@/components/agent/ScriptRoutine'
+import { ModeLink, newScriptDraft, ScriptFields, ScriptGlyph, ScriptNotifyToggle, ScriptLastRunCard, ScriptOutcomeFooter, ScriptRunHistory, type ScriptDraft } from '@/components/agent/ScriptRoutine'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { formatDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
@@ -473,23 +473,21 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                 {isScript ? (
                     <>
                         <ScriptFields script={script} onScript={setScript} command={command} onCommand={setCommand} disabled={!canManage} onInstructionInstead={() => setKind('instruction')} />
-                        {isEdit && (
-                            <Field orientation="row" label={t('enabled')}>
-                                <Switch checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />
-                            </Field>
-                        )}
+                        <PanelList>
+                            <ScriptNotifyToggle script={script} onScript={setScript} disabled={!canManage} />
+                            {isEdit && <PanelToggle title={t('enabled')} checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />}
+                        </PanelList>
                     </>
                 ) : (
                     <>
                         <RunModelField id="schedule-model" value={pick} onChange={setPick} availableGroups={availableGroups} agentModel={agentModel} disabled={!canManage} helperText={t('modelHelper')} smartRoutingAvailable={smartRoutingAvailable} />
 
-                        {isEdit && (
-                            <Field orientation="row" label={t('enabled')}>
-                                <Switch checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />
-                            </Field>
+                        {(isEdit || slug) && (
+                            <PanelList>
+                                {isEdit && <PanelToggle title={t('enabled')} checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />}
+                                {slug && <TaskNotifyField agentId={agentId} source="schedule" slug={slug} />}
+                            </PanelList>
                         )}
-
-                        {slug && <TaskNotifyField agentId={agentId} source="schedule" slug={slug} />}
 
                         <MarkdownTextarea label={t('prompt')} dialogTitle={t('promptDialogTitle')} helperText={t('promptHelper')} value={body} onChange={setBody} disabled={!canManage} className="text-xs min-h-32 font-mono" placeholder={t('promptPlaceholder')} />
                         <TooltipDisabledReason reason={canScript === false ? tErrors('scriptRoutineNeedsUpdate') : undefined} className="self-start">

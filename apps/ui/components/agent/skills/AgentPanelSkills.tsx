@@ -19,7 +19,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import type { BrainSkill } from '@rerun/contracts'
 import { BlocksIcon, BrainIcon, FileTextIcon, FolderUpIcon, Layers, Loader2Icon, PlusIcon, Share2Icon, UploadIcon } from '@/lib/icons'
 import { EmptyState } from '@/components/ui/empty-state'
-import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
+import { PanelList, PanelListHeader, PanelScroller, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
@@ -259,8 +259,7 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                 ) : (
                     <PanelScroller className="space-y-5">
                         {skills.length > 0 && (
-                            <section className="space-y-1.5">
-                                <h3 className="px-1 text-xs font-medium text-muted-foreground">{t('ownGroup', { name: agentName })}</h3>
+                            <PanelSection label={t('ownGroup', { name: agentName })}>
                                 <PanelList>
                                     {skills.map(skill => (
                                         <PanelRow
@@ -304,13 +303,16 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                                         />
                                     ))}
                                 </PanelList>
-                            </section>
+                            </PanelSection>
                         )}
                         {brainSkills.length > 0 && (
-                            <section className="space-y-1.5">
-                                <h3 className="flex items-center gap-1.5 px-1 text-xs font-medium text-muted-foreground">
-                                    <BrainIcon className="size-3.5" /> {t('brainGroup')}
-                                </h3>
+                            <PanelSection
+                                label={
+                                    <span className="flex items-center gap-1.5">
+                                        <BrainIcon className="size-3.5" /> {t('brainGroup')}
+                                    </span>
+                                }
+                            >
                                 <PanelList>
                                     {brainSkills.map(skill => (
                                         <PanelRow
@@ -327,7 +329,7 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
                                         />
                                     ))}
                                 </PanelList>
-                            </section>
+                            </PanelSection>
                         )}
                     </PanelScroller>
                 )}

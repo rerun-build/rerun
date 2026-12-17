@@ -11,9 +11,9 @@ import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton, SkeletonRows } from '@/components/ui/skeleton'
-import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { EmptyState } from '@/components/ui/empty-state'
 import { ComputerSelect } from '@/components/computers/ComputerSelect'
@@ -97,11 +97,13 @@ export function ScriptFields({ script, onScript, command, onCommand, disabled, o
                     </Select>
                 </Field>
             </div>
-            <Field orientation="row" label={t('notifyFailures')} helperText={t('notifyHelper')}>
-                <Switch checked={script.notify === 'failures'} disabled={disabled} onCheckedChange={only => onScript({ ...script, notify: only ? 'failures' : 'always' })} />
-            </Field>
         </>
     )
+}
+
+export function ScriptNotifyToggle({ script, onScript, disabled }: { script: ScriptDraft; onScript: (next: ScriptDraft) => void; disabled?: boolean }) {
+    const t = useTranslations('agent.agentPanelScheduled.script')
+    return <PanelToggle title={t('notifyFailures')} description={t('notifyHelper')} checked={script.notify === 'failures'} disabled={disabled} onCheckedChange={only => onScript({ ...script, notify: only ? 'failures' : 'always' })} />
 }
 
 // Under a script routine's row: how its last run ended, with its code, or that it never ran.

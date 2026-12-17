@@ -7,7 +7,7 @@ import { Badge, GlassStatus } from '@rerun/ui/primitives'
 import { listAgentSharesAction, revokeAgentShareAction } from '@/app/api/_actions/agent-share.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -52,13 +52,13 @@ export function SharedLinksSection({ agentId }: { agentId: string }) {
     if (shares.length === 0) return null
 
     return (
-        <Field label={t('label')} helperText={t('helper')}>
-            <div className="flex flex-col gap-2">
+        <PanelSection label={t('label')} description={t('helper')}>
+            <PanelList>
                 {shares.map(share => (
                     <ShareRow key={share.id} share={share} revokeDisabledReason={canManage ? undefined : tShared('boxManageReason')} onRevoke={() => revoke(share.id)} />
                 ))}
-            </div>
-        </Field>
+            </PanelList>
+        </PanelSection>
     )
 }
 

@@ -1,12 +1,10 @@
 'use client'
 
 import type { AgentShareInclude, ShareBucket } from '@rerun/contracts'
-import { Field } from '@/components/ui/field'
-import { PANEL_CARD } from '@/components/ui/panel-row'
-import { Switch } from '@/components/ui/switch'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatBytes } from '@/lib/files/format'
-import { cn } from '@/lib/utils'
 import type { AgentSharePlan } from '@/lib/agents/share-create'
 import { useLocale, useTranslations } from 'next-intl'
 
@@ -15,9 +13,6 @@ import { useLocale, useTranslations } from 'next-intl'
 function bucketValues(bucket: ShareBucket, locale: string) {
     return { count: bucket.count, size: formatBytes(bucket.bytes, locale) }
 }
-
-const CONTAINER = cn(PANEL_CARD, 'divide-y divide-border')
-const ROW = 'p-3'
 
 export function ShareAgentOptions({ plan, include, onChange, disabled }: { plan: AgentSharePlan; include: AgentShareInclude; onChange: (next: Partial<AgentShareInclude>) => void; disabled: boolean }) {
     const locale = useLocale()
@@ -47,28 +42,26 @@ export function ShareAgentOptions({ plan, include, onChange, disabled }: { plan:
     ]
 
     return (
-        <div className={CONTAINER}>
+        <PanelList>
             {rows.map(row => (
-                <Field key={row.key} orientation="row" label={row.label} helperText={row.helper} className={ROW}>
-                    <Switch checked={row.value} disabled={disabled} onCheckedChange={checked => onChange({ [row.key]: checked })} aria-label={row.label} />
-                </Field>
+                <PanelToggle key={row.key} title={row.label} description={row.helper} checked={row.value} disabled={disabled} onCheckedChange={checked => onChange({ [row.key]: checked })} />
             ))}
-        </div>
+        </PanelList>
     )
 }
 
 export function ShareAgentOptionsSkeleton() {
     return (
-        <div className={CONTAINER}>
+        <PanelList>
             {['memories', 'database', 'files'].map(key => (
-                <div key={key} className={cn(ROW, 'flex items-center justify-between gap-4')}>
+                <div key={key} className="flex items-center justify-between gap-4 border-t border-border/60 px-4 py-3 first:border-t-0">
                     <div className="flex flex-col gap-1.5">
                         <Skeleton className="h-3 w-28" />
                         <Skeleton className="h-3 w-40" />
                     </div>
-                    <Skeleton className="h-5 w-9 rounded-full" />
+                    <Skeleton className="h-[22px] w-10 rounded-full" />
                 </div>
             ))}
-        </div>
+        </PanelList>
     )
 }

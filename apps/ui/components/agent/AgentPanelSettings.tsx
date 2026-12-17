@@ -16,7 +16,7 @@ import { Field } from '@/components/ui/field'
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
-import { Switch } from '@/components/ui/switch'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { Skeleton, SkeletonForm } from '@/components/ui/skeleton'
 import { Segmented } from '@/components/ui/segmented'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
@@ -353,10 +353,6 @@ function AgentActiveRow({ agent, manageReason }: { agent: IsoAgent; manageReason
     }
 
     return (
-        <Field orientation="row" label={on ? t('onLabel') : t('offLabel')} helperText={on ? t('onHelper') : t('offHelper')} htmlFor={`agent-active-${agent.id}`}>
-            <TooltipDisabledReason reason={reason}>
-                <Switch id={`agent-active-${agent.id}`} checked={on} disabled={busy || Boolean(reason)} onCheckedChange={next => void toggle(next)} className="shrink-0" />
-            </TooltipDisabledReason>
-        </Field>
+        <PanelToggle title={on ? t('onLabel') : t('offLabel')} description={on ? t('onHelper') : t('offHelper')} checked={on} disabled={busy} disabledReason={reason} onCheckedChange={next => void toggle(next)} />
     )
 }

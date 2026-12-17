@@ -4,6 +4,7 @@ import { Orb, shortCountdown, WELCOME_ORB_SIZE } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
 
+import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton, SkeletonPanelRows } from '@/components/ui/skeleton'
 import { BookOpenIcon, CalendarClockIcon, LayersIcon, WandSparklesIcon, type LucideIcon } from '@/lib/icons'
@@ -14,7 +15,6 @@ import { cn } from '@/lib/utils'
 // and the row descriptions go before anything you can press. Measured on the size container the
 // scroller of the conversation sets, padding of the stack included.
 const SHORT_HIDDEN = '[@container(max-height:460px)]:hidden'
-const SHORT_ROW = '[@container(max-height:460px)]:py-1.5'
 const SHORT_STACK = '[@container(max-height:460px)]:gap-2 [@container(max-height:460px)]:p-0'
 
 const PULSE_BUDDIES = 6
@@ -48,22 +48,12 @@ export function ForemanTeamEmptyState({ model, now, onSend, onPrefill, orbPaused
                 {model.subtitle && <p className={cn('text-sm text-balance text-muted-foreground', SHORT_HIDDEN)}>{model.subtitle}</p>}
             </div>
             {model.pulse && <Pulse pulse={model.pulse} now={now} />}
-            <div className="flex w-full max-w-sm flex-col gap-2 text-start">
+            <PanelList className="w-full max-w-sm text-start">
                 {model.rows.map(row => (
-                    <PanelRow key={row.id} onClick={() => run(row.action)} leading={<RowLeading row={row} />} title={row.title} description={<span className={SHORT_HIDDEN}>{row.description}</span>} className={cn('py-2.5', SHORT_ROW)} />
+                    <PanelRow key={row.id} onClick={() => run(row.action)} icon={row.leading === 'agent' ? undefined : ROW_ICONS[row.leading]} leading={row.leading === 'agent' && <AgentBuddy agentId={row.agentId} mood={row.working ? 'working' : 'idle'} closesEyesAtRest size={32} animated={false} facing="right" className="shrink-0" />} title={row.title} description={<span className={SHORT_HIDDEN}>{row.description}</span>} />
                 ))}
-            </div>
+            </PanelList>
         </div>
-    )
-}
-
-function RowLeading({ row }: { row: TeamEmptyStateRow }) {
-    if (row.leading === 'agent') return <AgentBuddy agentId={row.agentId} mood={row.working ? 'working' : 'idle'} closesEyesAtRest size={32} animated={false} facing="right" className="shrink-0" />
-    const Icon = ROW_ICONS[row.leading]
-    return (
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
-            <Icon className="size-4" />
-        </span>
     )
 }
 

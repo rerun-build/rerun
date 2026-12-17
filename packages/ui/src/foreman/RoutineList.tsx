@@ -10,7 +10,7 @@ import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 import { AgentBuddy } from '../iso-grid/components/buddy/AgentBuddy'
 import { Orb } from './Orb'
-import { ScrollFade, Switch } from '../primitives'
+import { PanelList, PanelRow, ScrollFade, Switch } from '../primitives'
 import { TooltipDisabledReason } from '../primitives/tooltip'
 import { groupByPeriod, isWithinTheHour } from './periods'
 import { useKitTranslations } from '../locale'
@@ -116,10 +116,11 @@ export function RoutineList<T extends RoutineEntry>({ routines, now, docked = fa
                                         transition={{ duration: 0.25, ease: EASE }}
                                         className="overflow-hidden"
                                     >
-                                        <div className="divide-y divide-border/70 overflow-hidden rounded-2xl border border-border bg-muted/20">
+                                        <PanelList>
                                             {group.routines.map(routine => (
                                                 <motion.div
                                                     key={routineKey(routine)}
+                                                    className="border-t border-border/60 first:border-t-0"
                                                     layout="position"
                                                     initial={{ opacity: 0, y: 4 }}
                                                     animate={{ opacity: 1, y: 0 }}
@@ -128,7 +129,7 @@ export function RoutineList<T extends RoutineEntry>({ routines, now, docked = fa
                                                     <RoutineRow routine={routine} now={now} {...rowProps} />
                                                 </motion.div>
                                             ))}
-                                        </div>
+                                        </PanelList>
                                     </motion.div>
                                 )}
                             </AnimatePresence>
@@ -152,45 +153,44 @@ function RoutineRow<T extends RoutineEntry>({ routine, now, agentNameOf, onOpen,
     const leading = renderLeading?.(routine)
 
     return (
-        <div
-            role="button"
-            tabIndex={0}
+        <PanelRow
             onClick={open}
-            onKeyDown={event => event.target === event.currentTarget && event.key === 'Enter' && open()}
-            className="group flex min-h-16 cursor-pointer items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-accent/30 focus-visible:bg-accent/30"
-        >
-            {leading ? (
-                <span className="shrink-0">{leading}</span>
-            ) : agentNameOf && (
-                <span className="shrink-0">
-                    {routine.agentId === FOREMAN_AGENT_ID ? <Orb size={28} paused facing="right" /> : <AgentBuddy agentId={routine.agentId} size={28} animated={false} facing="right" mood={routine.enabled ? 'idle' : 'asleep'} />}
+            leading={
+                leading ? (
+                    <span className="shrink-0">{leading}</span>
+                ) : (
+                    agentNameOf && <span className="shrink-0">{routine.agentId === FOREMAN_AGENT_ID ? <Orb size={28} paused facing="right" /> : <AgentBuddy agentId={routine.agentId} size={28} animated={false} facing="right" mood={routine.enabled ? 'idle' : 'asleep'} />}</span>
+                )
+            }
+            title={
+                renaming ? (
+                    <span className="block" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
+                        <RenameField name={routine.name} onSubmit={name => onRename?.(routine, name)} onCancel={() => onCancelRename?.()} />
+                    </span>
+                ) : (
+                    <span className={routine.enabled ? 'text-foreground' : 'text-muted-foreground'}>{routine.name}</span>
+                )
+            }
+            description={<StatusSubline routine={routine} now={now} rule={rule} />}
+            footer={footer && <span className="flex">{footer}</span>}
+            actions={
+                <span className="flex shrink-0 items-center gap-1" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
+                    {onToggle ? (
+                        <TooltipDisabledReason reason={blockedBySetup ? t('foreman.routines.setupFirst') : undefined} side="left" className="rounded-full">
+                            <Switch
+                                checked={routine.enabled}
+                                disabled={blockedBySetup || isSaving?.(routine)}
+                                onCheckedChange={enabled => onToggle(routine, enabled)}
+                                aria-label={routine.enabled ? t('foreman.routines.pause', { name: routine.name }) : t('foreman.routines.resume', { name: routine.name })}
+                            />
+                        </TooltipDisabledReason>
+                    ) : (
+                        <Switch checked={routine.enabled} tabIndex={-1} aria-hidden className="pointer-events-none" />
+                    )}
+                    {renderMenu?.(routine)}
                 </span>
-            )}
-            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                {renaming ? (
-                    <RenameField name={routine.name} onSubmit={name => onRename?.(routine, name)} onCancel={() => onCancelRename?.()} />
-                ) : (
-                    <span className={cn('truncate text-sm font-medium', routine.enabled ? 'text-foreground' : 'text-muted-foreground')}>{routine.name}</span>
-                )}
-                <StatusSubline routine={routine} now={now} rule={rule} />
-                {footer && <span className="flex text-[10px] text-muted-foreground">{footer}</span>}
-            </div>
-            <span className="flex shrink-0 items-center gap-1" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
-                {onToggle ? (
-                    <TooltipDisabledReason reason={blockedBySetup ? t('foreman.routines.setupFirst') : undefined} side="left" className="rounded-full">
-                        <Switch
-                            checked={routine.enabled}
-                            disabled={blockedBySetup || isSaving?.(routine)}
-                            onCheckedChange={enabled => onToggle(routine, enabled)}
-                            aria-label={routine.enabled ? t('foreman.routines.pause', { name: routine.name }) : t('foreman.routines.resume', { name: routine.name })}
-                        />
-                    </TooltipDisabledReason>
-                ) : (
-                    <Switch checked={routine.enabled} tabIndex={-1} aria-hidden className="pointer-events-none" />
-                )}
-                {renderMenu?.(routine)}
-            </span>
-        </div>
+            }
+        />
     )
 }
 

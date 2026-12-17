@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { CopyIconButton } from '@/components/ui/copy-icon-button'
 import { Dialog } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'
-import { PanelScroller } from '@/components/ui/panel-list'
+import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -103,16 +103,18 @@ export function PageDomainsDialog({ open, onOpenChange, domains, pages, checking
                                     }
                                 />
                             ) : (
-                                domains.map(entry => (
-                                    <PanelRow
-                                        key={entry.id}
-                                        leading={<GlobeIcon className="size-4 shrink-0 text-muted-foreground" />}
-                                        title={<span className="font-mono font-normal">{entry.domain.hostname}</span>}
-                                        description={entry.page ? t('opens', { title: entry.page.title }) : t('noPage')}
-                                        meta={<PageDomainStatusText status={entry.domain.status} />}
-                                        onClick={() => setPage({ kind: 'domain', hostname: entry.domain.hostname })}
-                                    />
-                                ))
+                                <PanelList>
+                                    {domains.map(entry => (
+                                        <PanelRow
+                                            key={entry.id}
+                                            icon={GlobeIcon}
+                                            title={<span className="font-mono font-normal">{entry.domain.hostname}</span>}
+                                            description={entry.page ? t('opens', { title: entry.page.title }) : t('noPage')}
+                                            meta={<PageDomainStatusText status={entry.domain.status} />}
+                                            onClick={() => setPage({ kind: 'domain', hostname: entry.domain.hostname })}
+                                        />
+                                    ))}
+                                </PanelList>
                             )}
                         </PanelScroller>
                     )}

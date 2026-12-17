@@ -4,7 +4,6 @@ import { createBrainSkillAction, deleteBrainSkillAction, listShareableSkillsActi
 import { BrainAddedBy } from '@/components/brain/BrainItemProperties'
 import { PageColumn, PageProperty } from '@/components/brain/BrainPageParts'
 import { BrainTopBar, type BrainCrumb } from '@/components/brain/BrainTopBar'
-import { Group } from '@/components/connections/AiProvidersPanel'
 import { ShareSkillToBrainDialog, type SkillToShare } from '@/components/brain/ShareSkillToBrainDialog'
 import { SkillUsedBy } from '@/components/brain/SkillAudiencePicker'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
@@ -13,6 +12,7 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { SkeletonRows } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -73,12 +73,12 @@ export function BrainSkillsList({ skills, filing, onOpen, onShare, onNew }: { sk
                     ) : (
                         <>
                             {actions('mt-6')}
-                            <div className="mt-6 space-y-1.5">
+                            <PanelList className="mt-6">
                                 {skills.map(skill => (
                                     <PanelRow
                                         key={skill.slug}
                                         onClick={() => onOpen(skill.slug)}
-                                        leading={<Icon icon={LayersIcon} size="sm" />}
+                                        icon={LayersIcon}
                                         title={skill.name}
                                         description={skill.description}
                                         meta={
@@ -93,7 +93,7 @@ export function BrainSkillsList({ skills, filing, onOpen, onShare, onNew }: { sk
                                         }
                                     />
                                 ))}
-                            </div>
+                            </PanelList>
                         </>
                     )}
                 </PageColumn>
@@ -335,8 +335,9 @@ export function BrainShareSkill({ skills, filing, audienceAvailable, onOpenList,
                             <EmptyState icon={Share2Icon} title={t('noShareableTitle')} description={t('noShareableDescription')} />
                         ) : (
                             owners.map(owner => (
-                                <Group key={owner.coworker.id} title={owner.coworker.name}>
-                                    {owner.skills.map(own => (
+                                <PanelSection key={owner.coworker.id} label={owner.coworker.name}>
+                                    <PanelList>
+                                        {owner.skills.map(own => (
                                         <PanelRow
                                             key={own.slug}
                                             leading={<AgentBuddy agentId={owner.coworker.id} size={28} animated={false} facing="right" />}
@@ -356,8 +357,9 @@ export function BrainShareSkill({ skills, filing, audienceAvailable, onOpenList,
                                                 )
                                             }
                                         />
-                                    ))}
-                                </Group>
+                                        ))}
+                                    </PanelList>
+                                </PanelSection>
                             ))
                         )}
                     </div>

@@ -5,10 +5,9 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelScroller } from '@/components/ui/panel-list'
-import { PANEL_CARD, PANEL_CARD_INTERACTIVE } from '@/components/ui/panel-row'
+import { PANEL_ROW_HOVER } from '@/components/ui/panel-row'
 import { useUsageFormat } from '@/components/usage/usage-directory'
 import { SkeletonPanelRows, SkeletonRows } from '@/components/ui/skeleton'
-import { cn } from '@/lib/utils'
 import { modelLogLabel } from '@/lib/engine/models'
 import type { EngineRun, EngineRunStep, EngineToolCall } from '@/lib/engine/types'
 import { toolIconOf } from '@/lib/tool-meta'
@@ -134,8 +133,8 @@ function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; o
         { key: 'trigger', node: trigger },
     ].filter(part => part.node)
     return (
-        <Collapsible onOpenChange={open => open && onOpen()} className={cn(PANEL_CARD, 'overflow-hidden')}>
-            <CollapsibleTrigger className={cn('group flex w-full flex-col gap-0.5 p-3 text-start', PANEL_CARD_INTERACTIVE)}>
+        <Collapsible onOpenChange={open => open && onOpen()} className="border-t border-border/60 first:border-t-0">
+            <CollapsibleTrigger className={`group flex w-full flex-col gap-0.5 px-4 py-3 text-start ${PANEL_ROW_HOVER}`}>
                 <div className="flex items-center gap-2">
                     <ChevronRightIcon className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-90 rtl:group-data-[state=open]:-rotate-90" />
                     <span className="flex-1 truncate text-sm">{run.startedAt ? formatDate(run.startedAt, locale) : run.id}</span>
@@ -151,7 +150,7 @@ function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; o
                 </div>
             </CollapsibleTrigger>
             <CollapsibleContent>
-                <div className="px-3 pb-3 ps-9">
+                <div className="px-4 pb-3 ps-10">
                     {run.error && <div className="mb-2 whitespace-pre-wrap break-all rounded-md border border-destructive/40 bg-destructive/10 px-2 py-1.5 text-xs text-destructive">{run.error}</div>}
                     {!detail ? (
                         <div className="py-2">

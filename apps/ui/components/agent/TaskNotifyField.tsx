@@ -1,8 +1,6 @@
 'use client'
 
-import { Field } from '@/components/ui/field'
-import { Switch } from '@/components/ui/switch'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import { coworkerRuleOf, taskKey, taskNotifies } from '@/lib/notifications/prefs'
 import type { TaskSource } from '@/lib/schedules/outcomes'
@@ -17,10 +15,6 @@ export function TaskNotifyField({ agentId, source, slug }: { agentId: string; so
     const checked = taskNotifies(prefs, agentId, source, slug)
 
     return (
-        <Field orientation="row" label={t('label')}>
-            <TooltipDisabledReason reason={muted ? t('muted') : undefined}>
-                <Switch checked={checked} disabled={muted} onCheckedChange={on => update({ tasks: { [taskKey(agentId, source, slug)]: on } })} />
-            </TooltipDisabledReason>
-        </Field>
+        <PanelToggle title={t('label')} checked={checked} disabledReason={muted ? t('muted') : undefined} onCheckedChange={on => update({ tasks: { [taskKey(agentId, source, slug)]: on } })} />
     )
 }

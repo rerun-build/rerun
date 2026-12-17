@@ -255,7 +255,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                                 return (
                                     <PanelRow
                                         key={`${s.name}-${i}`}
-                                        leading={<Icon {...(owner ? serviceIconProps(owner.icon, owner.category) : { icon: PlugIcon })} size="sm" />}
+                                        leading={<Icon {...(owner ? serviceIconProps(owner.icon, owner.category) : { icon: PlugIcon })} size="md" />}
                                         onClick={() => setView({ mode: 'edit', index: i, readOnly: fromApp })}
                                         title={s.name}
                                         description={summaryOf(s)}

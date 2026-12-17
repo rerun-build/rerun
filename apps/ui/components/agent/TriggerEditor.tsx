@@ -14,7 +14,8 @@ import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { SkeletonRows } from '@/components/ui/skeleton'
-import { Switch } from '@/components/ui/switch'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
@@ -296,13 +297,12 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
 
                 <RunModelField id="trigger-model" value={pick} onChange={setPick} availableGroups={availableGroups} agentModel={agentModel} disabled={!canManage} helperText={t('modelHelper')} smartRoutingAvailable={smartRoutingAvailable} />
 
-                {isEdit && (
-                    <Field orientation="row" label={t('enabled')}>
-                        <Switch checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />
-                    </Field>
+                {(isEdit || slug) && (
+                    <PanelList>
+                        {isEdit && <PanelToggle title={t('enabled')} checked={enabled} disabled={!canManage} onCheckedChange={setEnabled} />}
+                        {slug && <TaskNotifyField agentId={agentId} source="trigger" slug={slug} />}
+                    </PanelList>
                 )}
-
-                {slug && <TaskNotifyField agentId={agentId} source="trigger" slug={slug} />}
 
                 <MarkdownTextarea
                     label={t('prompt')}

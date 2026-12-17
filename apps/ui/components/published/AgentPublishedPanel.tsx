@@ -6,13 +6,13 @@ import { useCallback, useEffect, useState } from 'react'
 import { listPublishedAction } from '@/app/api/_actions/publish.actions'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
-import { PANEL_CARD, PanelRow } from '@/components/ui/panel-row'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { relativeDate } from '@/lib/data/friendly-columns'
 import { publishedHostOf } from '@rerun/contracts'
 import type { PublishedFile } from '@/lib/services/types'
 import { CopyIcon, GlobeIcon } from '@/lib/icons'
-import { cn } from '@/lib/utils'
 
 import { AccessBadge } from './access'
 import { PublishedRowMenu } from './PublishedRowMenu'
@@ -47,7 +47,8 @@ export function AgentPublishedPanel({ agentId, agentName }: { agentId: string; a
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-3">
+                <PanelList>
                 {files === null
                     ? Array.from({ length: SKELETON_ROWS }, (_, index) => <PublishedRowSkeleton key={index} />)
                     : files.map(file => (
@@ -78,15 +79,16 @@ export function AgentPublishedPanel({ agentId, agentName }: { agentId: string; a
                               }
                           />
                       ))}
+                </PanelList>
             </div>
             <ShareDialog open={sharing !== null} onOpenChange={open => !open && setSharing(null)} slug={sharing?.slug ?? null} initial={sharing} onChanged={replace} onUnpublished={remove} />
         </div>
     )
 }
 
-export function PublishedRowSkeleton() {
+function PublishedRowSkeleton() {
     return (
-        <div className={cn(PANEL_CARD, 'flex items-center gap-3 p-3')}>
+        <div className="flex items-center gap-3 border-t border-border/60 px-4 py-3 first:border-t-0">
             <Skeleton className="aspect-[16/10] w-16 shrink-0 rounded-md" />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <div className="flex items-center justify-between gap-2">

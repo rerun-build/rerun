@@ -4,7 +4,7 @@ import { coworkerAccessSummary } from '@/components/agent/access-summary'
 import { useBoxAccessCopy } from '@/components/dialogs/access-person'
 import { BoxAccessDialog } from '@/components/dialogs/BoxAccessDialog'
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
+import { PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useAgentAccess } from '@/hooks/useBoxAccess'
@@ -30,7 +30,7 @@ export function AgentAccessRow({ agent }: { agent: Pick<IsoAgent, 'id' | 'spaceI
     const { title, detail } = coworkerAccessSummary({ isAdmin, visibility: space.visibility, access, grantCount, boxName: space.name || t('untitledBox') }, tSummary)
 
     return (
-        <Field label={t('agentAccessRow.label')}>
+        <PanelSection label={t('agentAccessRow.label')}>
             <PanelRow
                 title={title}
                 description={detail}
@@ -43,6 +43,6 @@ export function AgentAccessRow({ agent }: { agent: Pick<IsoAgent, 'id' | 'spaceI
                 }
             />
             {isAdmin && <BoxAccessDialog spaceId={space.id} boxName={space.name} open={dialogOpen} onOpenChange={setDialogOpen} />}
-        </Field>
+        </PanelSection>
     )
 }

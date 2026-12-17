@@ -6,10 +6,10 @@ import { useState } from 'react'
 
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { PanelDeleteButton } from '@/components/ui/panel-editor'
-import { PANEL_CARD } from '@/components/ui/panel-row'
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
+import { PANEL_CARD, PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { KeyIcon, PencilIcon } from '@/lib/icons'
 import type { AgentVariableItem } from '@/lib/services/agent-variables'
@@ -82,50 +82,52 @@ export function AgentVariables({ variables, onReplace, onRemove, disabledReason 
     const lockReason = (item: AgentVariableItem) => disabledReason ?? (item.app ? t('ownedByApp', { app: item.app }) : undefined)
 
     return (
-        <Field label={t('title')} helperText={t('hint')}>
+        <PanelSection label={t('title')} description={t('hint')}>
             {variables.length === 0 ? (
-                <p className={cn(PANEL_CARD, 'px-3 py-2.5 text-xs text-muted-foreground')}>{t('empty')}</p>
+                <p className={cn(PANEL_CARD, 'px-4 py-3 text-xs text-muted-foreground')}>{t('empty')}</p>
             ) : (
-                <div className={cn(PANEL_CARD, 'divide-y divide-border')}>
+                <PanelList>
                     {variables.map(item => {
                         const reason = lockReason(item)
                         const busy = deleting === item.name
                         return (
-                            <div key={item.name} className="flex flex-col gap-2 px-3 py-2">
-                                <div className="flex items-center gap-2.5">
-                                    <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground">
-                                        <KeyIcon className="size-3.5" />
-                                    </span>
-                                    <div className="flex min-w-0 flex-1 flex-col">
-                                        <span className="truncate font-mono text-xs font-medium">{item.name}</span>
-                                        <span className="truncate text-[11px] text-muted-foreground">{item.usedBy.length > 0 ? t('usedBy', { names: formatList(item.usedBy, locale) }) : t('unused')}</span>
-                                    </div>
-                                    <TooltipDisabledReason reason={reason}>
-                                        <TooltipLabeled label={t('replaceLabel', { name: item.name })}>
-                                            <Button size="icon-sm" variant="ghost" aria-label={t('replaceLabel', { name: item.name })} disabled={reason !== undefined || busy} aria-expanded={editing === item.name} onClick={() => setEditing(current => (current === item.name ? null : item.name))}>
-                                                <PencilIcon />
-                                            </Button>
-                                        </TooltipLabeled>
-                                    </TooltipDisabledReason>
-                                    <TooltipDisabledReason reason={reason}>
-                                        <PanelDeleteButton label={t('removeLabel', { name: item.name })} confirm={false} busy={busy} disabled={reason !== undefined} onClick={() => setRemoving(item.name)} />
-                                    </TooltipDisabledReason>
-                                </div>
+                            <PanelRow
+                                key={item.name}
+                                icon={KeyIcon}
+                                title={<span className="font-mono">{item.name}</span>}
+                                description={item.usedBy.length > 0 ? t('usedBy', { names: formatList(item.usedBy, locale) }) : t('unused')}
+                                actions={
+                                    <>
+                                        <TooltipDisabledReason reason={reason}>
+                                            <TooltipLabeled label={t('replaceLabel', { name: item.name })}>
+                                                <Button size="icon-sm" variant="ghost" aria-label={t('replaceLabel', { name: item.name })} disabled={reason !== undefined || busy} aria-expanded={editing === item.name} onClick={() => setEditing(current => (current === item.name ? null : item.name))}>
+                                                    <PencilIcon />
+                                                </Button>
+                                            </TooltipLabeled>
+                                        </TooltipDisabledReason>
+                                        <TooltipDisabledReason reason={reason}>
+                                            <PanelDeleteButton label={t('removeLabel', { name: item.name })} confirm={false} busy={busy} disabled={reason !== undefined} onClick={() => setRemoving(item.name)} />
+                                        </TooltipDisabledReason>
+                                    </>
+                                }
+                            >
                                 {editing === item.name && (
-                                    <ReplaceField
-                                        name={item.name}
-                                        onCancel={() => setEditing(null)}
-                                        onSubmit={async value => {
-                                            const failure = await onReplace(item.name, value)
-                                            if (!failure) setEditing(null)
-                                            return failure
-                                        }}
-                                    />
+                                    <div className="pt-2">
+                                        <ReplaceField
+                                            name={item.name}
+                                            onCancel={() => setEditing(null)}
+                                            onSubmit={async value => {
+                                                const failure = await onReplace(item.name, value)
+                                                if (!failure) setEditing(null)
+                                                return failure
+                                            }}
+                                        />
+                                    </div>
                                 )}
-                            </div>
+                            </PanelRow>
                         )
                     })}
-                </div>
+                </PanelList>
             )}
             {removeError && <p className="text-xs text-destructive">{removeError}</p>}
             {removing && (
@@ -145,6 +147,6 @@ export function AgentVariables({ variables, onReplace, onRemove, disabledReason 
                     }}
                 />
             )}
-        </Field>
+        </PanelSection>
     )
 }

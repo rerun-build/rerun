@@ -12,7 +12,7 @@ import type { BoxBackupModels, BoxConnection, BoxDefault } from '@/lib/engine/ty
 import { ChevronRightIcon, ChevronDownIcon, ChevronUpIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { MAX_BOX_BACKUPS } from '@rerun/contracts'
-import { Badge } from '@rerun/ui/primitives'
+import { Badge, PanelSection } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
@@ -44,13 +44,14 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
     const move = (index: number, by: -1 | 1) => onChange(swapBackups(chain, index, by))
 
     return (
-        <section className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-2">
-                <h3 className="truncate text-sm font-medium text-muted-foreground">{t('path.title', { model: mainName })}</h3>
+        <PanelSection
+            label={t('path.title', { model: mainName })}
+            aside={
                 <Badge size="xs" tone={follows ? 'neutral' : 'brand'}>
                     {follows ? t('workspaceChain') : t('ownChain')}
                 </Badge>
-            </div>
+            }
+        >
             <ol className="flex flex-col">
                 <PathStep provider={mainSource?.provider ?? 'rerun'} title={mainName} description={t('path.main')} />
                 {chain.map((step, index) => {
@@ -119,7 +120,7 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
                     </>
                 )}
             </div>
-        </section>
+        </PanelSection>
     )
 }
 
