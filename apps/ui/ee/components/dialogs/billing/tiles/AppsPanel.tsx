@@ -6,6 +6,8 @@ import { useState } from 'react'
 
 import { AppIcon } from '@/components/apps/PaidAppViews'
 import { addAppSlotAction } from '@/app/api/_actions/apps.actions'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { runPlanChange } from '@/ee/lib/billing/plan-payment'
 import { PLAN_PRICES_CENTS, type BillingInterval } from '@/ee/lib/billing/plans'
@@ -13,13 +15,12 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS, type AppSlug } from '@/lib/apps/types'
 import { randomUuid } from '@/lib/random-uuid'
-import { cn } from '@/lib/utils'
 
 import { appSlotsOf, withAppSlots, type AppSlots } from '../AppsSection'
 import { BilledFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd } from '../parts'
 import { usePlanQuote } from '../usePlanQuote'
 import { planBillCents } from './account'
-import { billingDate, Explain, Note, Panel, Stepper, TILE_FRAME } from './bits'
+import { billingDate, Explain, Note, Panel, Stepper } from './bits'
 import type { PanelProps, TilesData } from './views'
 
 // A trial runs one slot at most, free until the trial ends. It is added on its own path: a plan change
@@ -48,7 +49,7 @@ export function AppSlotRows({
     const t = useTranslations('billing.tiles.apps')
     const locale = useLocale()
     return (
-        <div className={cn('divide-y divide-border', TILE_FRAME)}>
+        <PanelList>
             {apps.map(slug => {
                 const slotsState = appSlots[slug]
                 const inUse = slotsState?.loaded ? (slotsState.overview?.slotsInUse ?? 0) : null
@@ -57,28 +58,28 @@ export function AppSlotRows({
                 const { name } = appInfo(slug)
                 const price = usd(PLAN_PRICES_CENTS[interval][APP_ADDON_KEYS[slug]])
                 return (
-                    <div key={slug} className="flex items-center gap-3 p-4">
-                        <AppIcon slug={slug} size="md" />
-                        <div className="min-w-0 flex-1">
-                            <p className="text-sm font-medium">{name}</p>
-                            <div className="text-xs text-muted-foreground tabular-nums">
-                                {inUse === null && slots[slug] > 0 ? (
-                                    <Skeleton className="inline-block h-3 w-24 align-middle" />
-                                ) : slots[slug] ? (
-                                    t('inUse', { used: inUse ?? 0, count: slots[slug] })
-                                ) : interval === 'yearly' ? (
-                                    t('noSlotYearly', { price })
-                                ) : (
-                                    t('noSlotMonthly', { price })
-                                )}
-                            </div>
-                            {freeUntil && <p className="text-xs text-muted-foreground">{t('freeUntil', { date: formatDate(freeUntil, locale, { month: 'long', day: 'numeric' }) })}</p>}
+                    <PanelRow
+                        key={slug}
+                        leading={<AppIcon slug={slug} size="md" />}
+                        title={name}
+                        actions={<Stepper value={slots[slug]} min={limits.min} max={limits.max} onChange={next => onChange(slug, next)} lessLabel={t('lessAria', { app: name })} moreLabel={t('moreAria', { app: name })} lessReason={limits.lessReason} moreReason={limits.moreReason} />}
+                    >
+                        <div className="text-xs text-muted-foreground tabular-nums">
+                            {inUse === null && slots[slug] > 0 ? (
+                                <Skeleton className="inline-block h-3 w-24 align-middle" />
+                            ) : slots[slug] ? (
+                                t('inUse', { used: inUse ?? 0, count: slots[slug] })
+                            ) : interval === 'yearly' ? (
+                                t('noSlotYearly', { price })
+                            ) : (
+                                t('noSlotMonthly', { price })
+                            )}
                         </div>
-                        <Stepper value={slots[slug]} min={limits.min} max={limits.max} onChange={next => onChange(slug, next)} lessLabel={t('lessAria', { app: name })} moreLabel={t('moreAria', { app: name })} lessReason={limits.lessReason} moreReason={limits.moreReason} />
-                    </div>
+                        {freeUntil && <p className="text-xs text-muted-foreground">{t('freeUntil', { date: formatDate(freeUntil, locale, { month: 'long', day: 'numeric' }) })}</p>}
+                    </PanelRow>
                 )
             })}
-        </div>
+        </PanelList>
     )
 }
 

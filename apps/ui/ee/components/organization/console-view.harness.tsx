@@ -27,4 +27,5 @@ export function mountsConsoleView(): void {
 export const render = (node: ReactNode) => act(async () => root.render(<TooltipProvider>{node}</TooltipProvider>))
 export const text = () => document.body.textContent ?? ''
 export const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
-export const button = (name: string) => buttons().find(candidate => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name)
+const labelledBy = (candidate: HTMLElement) => document.getElementById(candidate.getAttribute('aria-labelledby') ?? '')?.textContent?.trim()
+export const button = (name: string) => buttons().find(candidate => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name || labelledBy(candidate) === name)

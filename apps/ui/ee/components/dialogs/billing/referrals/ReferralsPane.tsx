@@ -3,6 +3,8 @@
 import { Badge, type BadgeTone, GlassStatus, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
+import { PANEL_CARD, PanelRow } from '@/components/ui/panel-row'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 import { REFERRAL_MILESTONES, type ReferralFriend, type ReferralOverview, type ReferralStatus } from '@/ee/lib/billing/referral'
@@ -61,28 +63,28 @@ function FriendRow({ friend }: { friend: ReferralFriend }) {
     const t = useTranslations('billing.plan.referrals.status')
     const label = friend.name ?? friend.email ?? ''
     return (
-        <li className="flex items-center gap-3 px-3 py-2.5">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground uppercase ring-1 ring-border">{label.slice(0, 1)}</span>
-            <div className="min-w-0 flex-1">
-                <p className="truncate text-sm">{label}</p>
-                {friend.name && friend.email && <p className="truncate text-xs text-muted-foreground">{friend.email}</p>}
-            </div>
-            <Badge size="xs" tone={STATUS_TONE[friend.status]} className={cn('shrink-0', friend.status === 'canceled' && 'opacity-60')}>
-                {t(friend.status)}
-            </Badge>
-        </li>
+        <PanelRow
+            leading={<span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium text-muted-foreground uppercase ring-1 ring-border">{label.slice(0, 1)}</span>}
+            title={label}
+            description={friend.name && friend.email ? friend.email : undefined}
+            actions={
+                <Badge size="xs" tone={STATUS_TONE[friend.status]} className={cn('shrink-0', friend.status === 'canceled' && 'opacity-60')}>
+                    {t(friend.status)}
+                </Badge>
+            }
+        />
     )
 }
 
 function FriendList({ friends, more }: { friends: ReferralFriend[]; more: number }) {
     const t = useTranslations('billing.plan.referrals')
     return (
-        <ul className="flex flex-col divide-y divide-border rounded-xl bg-background/60 ring-1 ring-border">
+        <PanelList>
             {friends.map(friend => (
                 <FriendRow key={friend.id} friend={friend} />
             ))}
-            {more > 0 && <li className="px-3 py-2.5 text-xs text-muted-foreground">{t('more', { count: more })}</li>}
-        </ul>
+            {more > 0 && <PanelRow description={t('more', { count: more })} />}
+        </PanelList>
     )
 }
 
@@ -123,10 +125,9 @@ export function ReferralsPane({ overview, nextInvoice }: { overview: ReferralOve
                     </div>
                 )}
             </div>
-            <div className="flex flex-col gap-2">
-                <p className="text-sm font-medium">{t('plan.referrals.friends')}</p>
-                {overview.friends.length > 0 ? <FriendList friends={overview.friends} more={overview.moreFriends} /> : <p className="rounded-xl bg-background/60 px-4 py-6 text-center text-xs text-muted-foreground ring-1 ring-border">{t('plan.referrals.empty')}</p>}
-            </div>
+            <PanelSection label={t('plan.referrals.friends')}>
+                {overview.friends.length > 0 ? <FriendList friends={overview.friends} more={overview.moreFriends} /> : <p className={cn('px-4 py-6 text-center text-xs text-muted-foreground', PANEL_CARD)}>{t('plan.referrals.empty')}</p>}
+            </PanelSection>
         </div>
     )
 }

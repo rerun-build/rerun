@@ -8,8 +8,10 @@ import { useState } from 'react'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
+import { PANEL_CARD, PANEL_ROW_HOVER, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { UsersIcon } from '@/lib/icons'
+import { cn } from '@/lib/utils'
 
 import { Search } from './parts'
 import { SquareLogo } from './SquareLogo'
@@ -58,22 +60,24 @@ function WorkspaceChecklist({ workspaces, picked, disabled, onChange }: { worksp
     const toggle = (id: number, on: boolean) => onChange(on ? [...picked, id] : picked.filter(other => other !== id))
 
     return (
-        <div className="overflow-hidden rounded-lg ring-1 ring-border">
+        <div className={cn('overflow-hidden', PANEL_CARD)}>
             {workspaces.length > 6 && (
-                <div className="border-b border-border p-2">
+                <div className="border-b border-border/60 p-2">
                     <Search label={t('search')} value={query} onChange={setQuery} />
                 </div>
             )}
             <ScrollFade className="max-h-60">
-                <ul className="divide-y divide-border">
+                <ul>
                     {shown.map(workspace => {
                         const id = `reach-${workspace.id}`
                         return (
-                            <li key={workspace.id}>
-                                <label htmlFor={id} className="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-muted/50">
+                            <li key={workspace.id} className="group/row">
+                                <label htmlFor={id} className={cn('flex cursor-pointer items-center gap-3 ps-4', PANEL_ROW_HOVER)}>
                                     <SquareLogo name={workspace.name} iconUrl={workspace.iconUrl} className="size-6 rounded-md" />
-                                    <span className="min-w-0 flex-1 truncate text-sm">{workspace.name}</span>
-                                    <Checkbox id={id} size="sm" disabled={disabled} checked={picked.includes(workspace.id)} onCheckedChange={on => toggle(workspace.id, on === true)} />
+                                    <span className={cn('flex min-w-0 flex-1 items-center gap-3 py-2 pe-4', PANEL_ROW_SEPARATOR)}>
+                                        <span className="min-w-0 flex-1 truncate text-sm">{workspace.name}</span>
+                                        <Checkbox id={id} size="sm" disabled={disabled} checked={picked.includes(workspace.id)} onCheckedChange={on => toggle(workspace.id, on === true)} />
+                                    </span>
                                 </label>
                             </li>
                         )

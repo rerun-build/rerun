@@ -2,10 +2,12 @@
 
 import { ADDON_MAX_QUANTITIES, formatAmount, PLAN_CURRENCY } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 
 import { AppIcon } from '@/components/apps/PaidAppViews'
 import { Button } from '@/components/ui/button'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { ProAppSlots, WorkspaceProAppLine } from '@/ee/services/organization-pro-apps.service'
@@ -27,19 +29,6 @@ function maxSlotsOf(slug: OrganizationAppSlug): number {
 function useMoney() {
     const locale = useLocale()
     return (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
-}
-
-function AppRow({ icon, title, detail, action }: { icon: ReactNode; title: string; detail?: ReactNode; action?: ReactNode }) {
-    return (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
-            <span className="shrink-0">{icon}</span>
-            <div className="min-w-0 flex-1 basis-48">
-                <p className="text-sm font-medium">{title}</p>
-                {detail && <p className="text-sm text-muted-foreground text-pretty">{detail}</p>}
-            </div>
-            {action && <div className="shrink-0">{action}</div>}
-        </div>
-    )
 }
 
 function SaveActions({ dirty, saving, onDiscard, onSave, blockReason }: { dirty: boolean; saving: boolean; onDiscard: () => void; onSave: () => void; blockReason?: string }) {
@@ -121,21 +110,21 @@ export function WorkspaceProApps({ apps, manual = false, blockReason, onSave }: 
             meta={monthlyCents > 0 ? t('perMonth', { amount: money(monthlyCents) }) : undefined}
             actions={<SaveActions dirty={draft.dirty} saving={draft.saving} blockReason={blockReason} onDiscard={draft.discard} onSave={draft.save} />}
         >
-            <div className="divide-y divide-border">
+            <PanelList>
                 {apps.map(app => {
                     const copy = appCopy(t, app, draft.current[app.slug], money(app.slotCents))
                     return (
-                        <AppRow
+                        <PanelRow
                             key={app.slug}
-                            icon={<AppIcon slug={app.slug} size="md" />}
+                            leading={<AppIcon slug={app.slug} size="md" />}
                             title={appInfo(app.slug).name}
-                            detail={
+                            description={
                                 <>
                                     {copy.used}
-                                    <span className="block text-xs">{copy.price}</span>
+                                    <span className="block">{copy.price}</span>
                                 </>
                             }
-                            action={
+                            actions={
                                 <TooltipDisabledReason reason={blockReason}>
                                     <CountStepper
                                         value={draft.current[app.slug]}
@@ -150,7 +139,7 @@ export function WorkspaceProApps({ apps, manual = false, blockReason, onSave }: 
                         />
                     )
                 })}
-            </div>
+            </PanelList>
             <p className="pt-1 text-xs text-muted-foreground text-pretty">{t(manual ? 'workspace.hintManual' : 'workspace.hint')}</p>
             {draft.error && <p className="pt-2 text-sm text-destructive">{draft.error}</p>}
         </Section>

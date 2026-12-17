@@ -7,8 +7,10 @@ import { toast } from 'sonner'
 
 import { listInvoicesAction } from '@/ee/actions/billing.actions'
 import type { InvoiceSummary } from '@/ee/services/billing'
+import { PANEL_CARD, PANEL_ROW_HOVER, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { ExternalLinkIcon } from '@/lib/icons'
+import { cn } from '@/lib/utils'
 
 import { longDate } from './checkout-copy'
 import { RightTitle, usd } from './parts'
@@ -43,12 +45,14 @@ export function InvoicesPane({ onBack }: { onBack: () => void }) {
     return (
         <>
             <RightTitle onBack={onBack}>{t('title')}</RightTitle>
-            <div className="mt-6 flex flex-col divide-y divide-border rounded-xl bg-background/60 ring-1 ring-border">
+            <div className={cn('mt-6 flex flex-col overflow-hidden', PANEL_CARD)}>
                 {invoices === null
                     ? Array.from({ length: 4 }, (_, index) => (
-                          <div key={index} className="flex items-center justify-between px-4 py-3">
-                              <Skeleton className="h-4 w-24" />
-                              <Skeleton className="h-4 w-16" />
+                          <div key={index} className="group/row ps-4">
+                              <div className={cn('flex items-center justify-between py-3 pe-4', PANEL_ROW_SEPARATOR)}>
+                                  <Skeleton className="h-4 w-24" />
+                                  <Skeleton className="h-4 w-16" />
+                              </div>
                           </div>
                       ))
                     : invoices.length === 0
@@ -59,13 +63,15 @@ export function InvoicesPane({ onBack }: { onBack: () => void }) {
                                 href={invoice.pdfUrl ?? invoice.hostedUrl ?? undefined}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="flex items-center justify-between gap-4 px-4 py-3 text-sm hover:bg-background"
+                                className={cn('group/row block ps-4 text-sm', PANEL_ROW_HOVER)}
                             >
-                                <span>{longDate(invoice.createdAt, locale)}</span>
-                                <span className="flex items-center gap-3">
-                                    {invoice.status !== 'paid' && <span className="text-xs text-muted-foreground capitalize">{invoiceStatusLabel(invoice.status, t)}</span>}
-                                    <span className="tabular-nums">{usd(invoice.amountCents)}</span>
-                                    <ExternalLinkIcon className="size-3.5 text-muted-foreground" />
+                                <span className={cn('flex items-center justify-between gap-4 py-3 pe-4', PANEL_ROW_SEPARATOR)}>
+                                    <span>{longDate(invoice.createdAt, locale)}</span>
+                                    <span className="flex items-center gap-3">
+                                        {invoice.status !== 'paid' && <span className="text-xs text-muted-foreground capitalize">{invoiceStatusLabel(invoice.status, t)}</span>}
+                                        <span className="tabular-nums">{usd(invoice.amountCents)}</span>
+                                        <ExternalLinkIcon className="size-3.5 text-muted-foreground" />
+                                    </span>
                                 </span>
                             </a>
                         ))}

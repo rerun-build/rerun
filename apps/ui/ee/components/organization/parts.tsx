@@ -45,14 +45,18 @@ export function Heading({ title, meta, actions }: { title: ReactNode; meta?: Rea
     )
 }
 
-export function Section({ title, meta, actions, children, className }: { title: string; meta?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
+// The header of every group of the console, the kit's `PanelSection` with a count beside the title.
+export function Section({ title, description, meta, actions, children, className }: { title: string; description?: ReactNode; meta?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string }) {
     return (
-        <section className={cn('min-w-0', className)}>
-            <div className="flex min-h-9 items-center justify-between gap-3 border-b border-border pb-2">
-                <h2 className="flex min-w-0 items-baseline gap-2 text-sm font-medium">
-                    <span className="truncate">{title}</span>
-                    {meta !== undefined && <span className="font-normal text-muted-foreground tabular-nums">{meta}</span>}
-                </h2>
+        <section className={cn('flex min-w-0 flex-col gap-2.5', className)}>
+            <div className="flex min-h-8 items-center justify-between gap-3">
+                <div className="min-w-0">
+                    <h2 className="flex min-w-0 items-baseline gap-2 text-sm font-medium text-foreground">
+                        <span className="truncate">{title}</span>
+                        {meta !== undefined && <span className="font-normal text-muted-foreground tabular-nums">{meta}</span>}
+                    </h2>
+                    {description && <p className="text-xs text-muted-foreground">{description}</p>}
+                </div>
                 {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
             </div>
             {children}

@@ -98,9 +98,7 @@ export function CreditCard({ credit, highlight = false, onAdd, onOpenUsage }: { 
                     <Skeleton className="h-3.5 w-56" />
                 </div>
             )}
-            <div className="border-t pt-4">
-                <RerunCreditSwitch paused={paused} />
-            </div>
+            <RerunCreditSwitch paused={paused} />
         </section>
     )
 }

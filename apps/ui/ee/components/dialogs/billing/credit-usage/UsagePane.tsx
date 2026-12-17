@@ -3,6 +3,8 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { Segmented } from '@/components/ui/segmented'
 import { Skeleton } from '@/components/ui/skeleton'
 import { dayLabel, runsOutOn, sourceKey, type CreditBalance, type CreditUsage } from '@/ee/lib/billing/credit-usage'
@@ -95,22 +97,21 @@ function LatestCharges({ usage }: { usage: CreditUsage }) {
     const t = useTranslations('billing')
     const sourceLabel = useSourceLabel()
     return (
-        <ul className="flex flex-col divide-y divide-border">
+        <PanelList>
             {usage.latest.map(charge => (
-                <li key={`${charge.day}-${charge.coworker?.id ?? 'other'}-${sourceKey(charge.source)}`} className="flex items-center gap-3 py-2.5 text-sm first:pt-0">
-                    <SourceChip source={charge.source} />
-                    <div className="min-w-0 flex-1">
-                        <p className="truncate">
-                            {sourceLabel(charge.source)} <span className="text-muted-foreground">· {charge.coworker?.name ?? t('usage.otherCoworker')}</span>
-                        </p>
-                        <p className="truncate text-xs text-muted-foreground">
-                            {dayLabel(charge.day, locale)} · {t('usage.calls', { count: charge.calls })}
-                        </p>
-                    </div>
-                    <span className="tabular-nums">−{formatCredits(charge.micros, locale)}</span>
-                </li>
+                <PanelRow
+                    key={`${charge.day}-${charge.coworker?.id ?? 'other'}-${sourceKey(charge.source)}`}
+                    leading={<SourceChip source={charge.source} />}
+                    title={
+                        <>
+                            {sourceLabel(charge.source)} <span className="font-normal text-muted-foreground">· {charge.coworker?.name ?? t('usage.otherCoworker')}</span>
+                        </>
+                    }
+                    description={`${dayLabel(charge.day, locale)} · ${t('usage.calls', { count: charge.calls })}`}
+                    actions={<span className="text-sm tabular-nums">−{formatCredits(charge.micros, locale)}</span>}
+                />
             ))}
-        </ul>
+        </PanelList>
     )
 }
 
@@ -204,10 +205,9 @@ export function UsagePane({ credit, onBack, backLabel }: { credit: CreditUsageSt
                             {breakdown === 'source' ? <BySource usage={usage} /> : <ByCoworker usage={usage} />}
                         </div>
 
-                        <div className="flex flex-col gap-3">
-                            <p className="text-xs font-medium text-muted-foreground">{t('usage.pane.latestCharges')}</p>
+                        <PanelSection label={t('usage.pane.latestCharges')}>
                             <LatestCharges usage={usage} />
-                        </div>
+                        </PanelSection>
                     </>
                 )}
             </>

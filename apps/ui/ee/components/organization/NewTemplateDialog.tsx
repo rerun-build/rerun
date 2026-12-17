@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { PANEL_CARD, PANEL_ROW_HOVER, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { Textarea } from '@/components/ui/textarea'
 import { Library } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -59,18 +60,20 @@ function NewTemplateForm({ workspaces, onContinue, onClose }: Omit<NewTemplateDi
                     <Textarea id="template-summary" rows={2} placeholder={t('summaryPlaceholder')} value={description} onChange={event => setDescription(event.target.value)} />
                 </Field>
                 <Field label={t('source')}>
-                    <div className="overflow-hidden rounded-lg ring-1 ring-border">
+                    <div className={cn('overflow-hidden', PANEL_CARD)}>
                         <ScrollFade className="max-h-52">
-                            <div role="radiogroup" aria-label={t('source')} className="divide-y divide-border">
+                            <div role="radiogroup" aria-label={t('source')}>
                                 {workspaces.map(workspace => {
                                     const picked = workspace.id === workspaceId
                                     return (
-                                        <button key={workspace.id} type="button" role="radio" aria-checked={picked} onClick={() => setWorkspaceId(workspace.id)} className={cn('flex w-full items-center gap-3 px-3 py-2 text-start transition-colors', picked ? 'bg-brand/5' : 'hover:bg-muted/50')}>
+                                        <button key={workspace.id} type="button" role="radio" aria-checked={picked} onClick={() => setWorkspaceId(workspace.id)} className={cn('group/row flex w-full items-center gap-3 ps-4 text-start', PANEL_ROW_HOVER)}>
                                             <SquareLogo name={workspace.name} iconUrl={workspace.iconUrl} className="size-6 rounded-md" />
-                                            <span className="min-w-0 flex-1 truncate text-sm">{workspace.name}</span>
-                                            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{t('coworkers', { count: workspace.coworkerCount })}</span>
-                                            <span aria-hidden className={cn('flex size-4 shrink-0 items-center justify-center rounded-full ring-1 ring-border', picked && 'ring-brand')}>
-                                                {picked && <span className="size-2 rounded-full bg-brand" />}
+                                            <span className={cn('flex min-w-0 flex-1 items-center gap-3 py-2 pe-4', PANEL_ROW_SEPARATOR)}>
+                                                <span className="min-w-0 flex-1 truncate text-sm">{workspace.name}</span>
+                                                <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{t('coworkers', { count: workspace.coworkerCount })}</span>
+                                                <span aria-hidden className={cn('flex size-4 shrink-0 items-center justify-center rounded-full ring-1 ring-border', picked && 'ring-brand')}>
+                                                    {picked && <span className="size-2 rounded-full bg-brand" />}
+                                                </span>
                                             </span>
                                         </button>
                                     )

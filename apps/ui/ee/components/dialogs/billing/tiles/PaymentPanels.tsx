@@ -4,13 +4,14 @@ import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { InvoiceSummary, SubscriptionState } from '@/ee/services/billing'
 import { appInfo } from '@/lib/apps/catalog'
 import { DownloadIcon } from '@/lib/icons'
-import { cn } from '@/lib/utils'
 
 import { BusinessDetailsForm, TaxIdStatusBadge } from '../BusinessDetailsPane'
 import { countryName } from '@/lib/country-name'
@@ -18,7 +19,7 @@ import { CardSetupForm } from '../CardSetup'
 import { invoiceStatusLabel } from '../InvoicesPane'
 import { SummaryRows, usd } from '../parts'
 import { ReferralsPane, ReferralsSkeleton } from '../referrals/ReferralsPane'
-import { billingDate, CardLine, Explain, Panel, TILE_FRAME } from './bits'
+import { billingDate, CardLine, Explain, Panel } from './bits'
 import type { PanelProps, TilesData } from './views'
 
 export function PaymentPanel({ state, go }: PanelProps) {
@@ -142,39 +143,48 @@ export function InvoiceRows({ invoices, limit, download }: { invoices: InvoiceSu
     const locale = useLocale()
     if (!invoices) {
         return (
-            <div className={cn('divide-y divide-border', TILE_FRAME)}>
+            <PanelList>
                 {Array.from({ length: limit ?? 4 }, (_, index) => (
-                    <div key={index} className="flex items-center gap-3 px-4 py-3">
-                        <Skeleton className="h-4 w-12" />
-                        <Skeleton className="h-4 flex-1" />
-                        <Skeleton className="h-4 w-14" />
-                    </div>
+                    <PanelRow key={index}>
+                        <span className="flex items-center gap-3">
+                            <Skeleton className="h-4 w-12" />
+                            <Skeleton className="h-4 flex-1" />
+                            <Skeleton className="h-4 w-14" />
+                        </span>
+                    </PanelRow>
                 ))}
-            </div>
+            </PanelList>
         )
     }
     const shown = limit ? invoices.slice(0, limit) : invoices
     return (
-        <div className={cn('divide-y divide-border', TILE_FRAME)}>
+        <PanelList>
             {shown.map(invoice => {
                 const href = invoice.pdfUrl ?? invoice.hostedUrl ?? undefined
                 return (
-                    <div key={invoice.id} className={cn('flex items-center gap-3 px-4 text-sm', download ? 'py-2' : 'py-2.5')}>
-                        <span className="min-w-14 shrink-0 whitespace-nowrap text-muted-foreground">{billingDate(invoice.createdAt, locale)}</span>
-                        <span className="min-w-0 flex-1 truncate">{invoiceLabel(invoice, t, tSize)}</span>
-                        <span className="tabular-nums">{usd(invoice.amountCents)}</span>
-                        <InvoiceBadge status={invoice.status} />
-                        {download && href && (
-                            <Button asChild size="icon-sm" variant="ghost" aria-label={t('invoice.download')}>
-                                <a href={href} target="_blank" rel="noreferrer">
-                                    <DownloadIcon />
-                                </a>
-                            </Button>
-                        )}
-                    </div>
+                    <PanelRow
+                        key={invoice.id}
+                        actions={
+                            download &&
+                            href && (
+                                <Button asChild size="icon-sm" variant="ghost" aria-label={t('invoice.download')}>
+                                    <a href={href} target="_blank" rel="noreferrer">
+                                        <DownloadIcon />
+                                    </a>
+                                </Button>
+                            )
+                        }
+                    >
+                        <span className="flex items-center gap-3 text-sm">
+                            <span className="min-w-14 shrink-0 whitespace-nowrap text-muted-foreground">{billingDate(invoice.createdAt, locale)}</span>
+                            <span className="min-w-0 flex-1 truncate">{invoiceLabel(invoice, t, tSize)}</span>
+                            <span className="tabular-nums">{usd(invoice.amountCents)}</span>
+                            <InvoiceBadge status={invoice.status} />
+                        </span>
+                    </PanelRow>
                 )
             })}
-        </div>
+        </PanelList>
     )
 }
 

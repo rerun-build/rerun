@@ -6,8 +6,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
 import { setRerunCreditPausedAction } from '@/ee/actions/billing.actions'
-import { Field } from '@/components/ui/field'
-import { Switch } from '@/components/ui/switch'
+import { PanelToggle } from '@/components/ui/panel-row'
 
 // On by default. Off, the hub refuses every Rerun model and paid data call, so nothing is spent until
 // a member turns it back on. The workspace row follows over realtime, the switch only holds the click.
@@ -30,9 +29,5 @@ export function RerunCreditSwitch({ paused }: { paused: boolean }) {
         toast.error(errorText(result))
     }
 
-    return (
-        <Field orientation="row" label={t('usage.switch.label')} helperText={on ? t('usage.switch.on') : t('usage.switch.off')} className="flex-1">
-            <Switch checked={on} disabled={saving} onCheckedChange={toggle} />
-        </Field>
-    )
+    return <PanelToggle title={t('usage.switch.label')} description={on ? t('usage.switch.on') : t('usage.switch.off')} checked={on} disabled={saving} onCheckedChange={toggle} />
 }

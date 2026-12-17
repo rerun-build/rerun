@@ -7,6 +7,7 @@ import type { ReactNode } from 'react'
 
 import { PlatformLogo } from '@/components/brand/PlatformLogo'
 import { Button } from '@/components/ui/button'
+import { PanelRow } from '@/components/ui/panel-row'
 import { ExternalLinkIcon, PencilIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -45,22 +46,27 @@ export function SetupStepRow({ step, email }: { step: AppsSetupStep; email: stri
     const t = useTranslations('organization.apps')
     const done = isDone(step)
     return (
-        <div className="flex min-h-11 items-center gap-3 py-3">
-            <span className="flex w-5 shrink-0 justify-center">{done ? <GlassStatus size="sm" label={t('owner.done')} /> : <span className="size-4 rounded-full border border-dashed border-muted-foreground/60" />}</span>
-            <p className={cn('min-w-0 flex-1 text-sm text-pretty', done && 'text-muted-foreground')}>{t(`steps.${step.id}`, { email: email ?? '' })}</p>
-            {!done && (
-                <Badge size="xs" tone={step.owner === 'you' ? 'brand' : 'neutral'}>
-                    {t(`owner.${step.owner}`)}
-                </Badge>
-            )}
-            {step.guideUrl && !done && step.owner === 'you' && (
-                <Button asChild variant="ghost" size="icon-sm" aria-label={t('guide')}>
-                    <a href={step.guideUrl} target="_blank" rel="noopener noreferrer">
-                        <ExternalLinkIcon />
-                    </a>
-                </Button>
-            )}
-        </div>
+        <PanelRow
+            leading={<span className="flex w-5 shrink-0 justify-center">{done ? <GlassStatus size="sm" label={t('owner.done')} /> : <span className="size-4 rounded-full border border-dashed border-muted-foreground/60" />}</span>}
+            actions={
+                !done && (
+                    <>
+                        <Badge size="xs" tone={step.owner === 'you' ? 'brand' : 'neutral'}>
+                            {t(`owner.${step.owner}`)}
+                        </Badge>
+                        {step.guideUrl && step.owner === 'you' && (
+                            <Button asChild variant="ghost" size="icon-sm" aria-label={t('guide')}>
+                                <a href={step.guideUrl} target="_blank" rel="noopener noreferrer">
+                                    <ExternalLinkIcon />
+                                </a>
+                            </Button>
+                        )}
+                    </>
+                )
+            }
+        >
+            <span className={cn('text-sm text-pretty', done && 'text-muted-foreground')}>{t(`steps.${step.id}`, { email: email ?? '' })}</span>
+        </PanelRow>
     )
 }
 
@@ -80,15 +86,21 @@ function AppLink({ app }: { app: OrganizationApp }) {
 export function AppRow({ app }: { app: OrganizationApp }) {
     const t = useTranslations('organization.apps')
     return (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
-            <PlatformLogo platform={app.platform} className="size-4 shrink-0" />
-            <p className="min-w-0 flex-1 basis-28 text-sm font-medium">
-                {t(`platforms.${app.platform}`)}
-                {app.version && <span className="ms-2 font-normal text-muted-foreground tabular-nums">{app.version}</span>}
-            </p>
-            <AppStatusBadge status={app.status} />
-            <AppLink app={app} />
-        </div>
+        <PanelRow
+            leading={<PlatformLogo platform={app.platform} className="size-4 shrink-0" />}
+            title={
+                <>
+                    {t(`platforms.${app.platform}`)}
+                    {app.version && <span className="ms-2 font-normal text-muted-foreground tabular-nums">{app.version}</span>}
+                </>
+            }
+            actions={
+                <>
+                    <AppStatusBadge status={app.status} />
+                    <AppLink app={app} />
+                </>
+            }
+        />
     )
 }
 

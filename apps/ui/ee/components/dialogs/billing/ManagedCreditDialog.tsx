@@ -61,11 +61,7 @@ export function ManagedCreditDialog({ manager, canPause }: { manager: WorkspaceM
                     <Skeleton className="h-3.5 w-56 max-w-full" />
                 </div>
             )}
-            {canPause && !notGiven && (
-                <div className="border-t pt-4">
-                    <RerunCreditSwitch paused={paused} />
-                </div>
-            )}
+            {canPause && !notGiven && <RerunCreditSwitch paused={paused} />}
         </DialogContent>
     )
 }

@@ -14,8 +14,8 @@ import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Switch } from '@/components/ui/switch'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { loadWorkspaceModelsAction, saveWorkspaceModelsAction } from '@/ee/actions/organization.actions'
 import { allowedEntries, defaultEntry } from '@/ee/lib/llm/workspace-model-route'
 import { CONSOLE_SECTIONS } from '@/ee/lib/organizations/console-routes'
@@ -100,25 +100,22 @@ export function WorkspaceModelsView({ catalog, rerunModels, defaultCapUsd, setti
                 )
             }
         >
-            <div className="space-y-6 pt-4">
+            <div className="space-y-6">
                 {error && <p className="text-sm text-destructive">{error}</p>}
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-                    <div className="min-w-0 flex-1 basis-48">
-                        <p className="text-sm font-medium">{t('useDefaults')}</p>
-                        <p className="text-sm text-muted-foreground">
-                            {t.rich('useDefaultsHint', {
-                                link: chunks => (
-                                    <Link href={CONSOLE_SECTIONS.models ?? '#'} className="underline underline-offset-2 hover:text-foreground">
-                                        {chunks}
-                                    </Link>
-                                ),
-                            })}
-                        </p>
-                    </div>
-                    <TooltipDisabledReason reason={blockReason}>
-                        <Switch aria-label={t('useDefaults')} checked={draft === null} disabled={disabled} onCheckedChange={on => setDraft(on ? null : ownSettings())} />
-                    </TooltipDisabledReason>
-                </div>
+                <PanelToggle
+                    title={t('useDefaults')}
+                    description={t.rich('useDefaultsHint', {
+                        link: chunks => (
+                            <Link href={CONSOLE_SECTIONS.models ?? '#'} className="underline underline-offset-2 hover:text-foreground">
+                                {chunks}
+                            </Link>
+                        ),
+                    })}
+                    checked={draft === null}
+                    disabled={disabled}
+                    disabledReason={blockReason}
+                    onCheckedChange={on => setDraft(on ? null : ownSettings())}
+                />
 
                 {draft !== null && <AllowedRows catalog={catalog} rerunModels={rerunModels} draft={draft} disabled={disabled} onChange={setDraft} />}
 
@@ -162,34 +159,40 @@ function AllowedRows({ catalog, rerunModels, draft, disabled, onChange }: Allowe
     return (
         <div className="space-y-2">
             <p className="text-xs font-medium text-muted-foreground">{t('allowedCount', { count: draft.allowed.length, total: catalog.length })}</p>
-            <ul className="divide-y divide-border rounded-md border border-border">
+            <PanelList>
                 {catalog.map(entry => {
                     const allowed = draft.allowed.includes(entry.id)
                     const isDefault = draft.defaultModel === entry.id
                     const { name, description } = textOf(entry)
                     return (
-                        <li key={entry.id} className={cn('flex items-center gap-3 px-3 py-2.5', !allowed && 'text-muted-foreground')}>
-                            <Checkbox size="sm" aria-label={t('allow', { name })} checked={allowed} disabled={disabled} onCheckedChange={on => onChange(withAllowed(draft, on === true ? [...draft.allowed, entry.id] : draft.allowed.filter(id => id !== entry.id)))} />
-                            <ModelLogo model={modelOfEntry(entry, rerunModels)} small />
-                            <span className="min-w-0 flex-1">
-                                <span className="block truncate text-sm">{name}</span>
-                                {description && <span className="block truncate text-xs text-muted-foreground">{description}</span>}
-                            </span>
-                            {isDefault ? (
-                                <Badge size="xs" tone="brand" glow={false}>
-                                    {t('default')}
-                                </Badge>
-                            ) : (
-                                allowed && (
-                                    <Button variant="ghost" size="sm" className="h-7 text-xs text-muted-foreground" disabled={disabled} onClick={() => onChange({ ...draft, defaultModel: entry.id })}>
-                                        {t('makeDefault')}
-                                    </Button>
+                        <PanelRow
+                            key={entry.id}
+                            className={cn(!allowed && 'text-muted-foreground')}
+                            leading={
+                                <>
+                                    <Checkbox size="sm" aria-label={t('allow', { name })} checked={allowed} disabled={disabled} onCheckedChange={on => onChange(withAllowed(draft, on === true ? [...draft.allowed, entry.id] : draft.allowed.filter(id => id !== entry.id)))} />
+                                    <ModelLogo model={modelOfEntry(entry, rerunModels)} small />
+                                </>
+                            }
+                            title={name}
+                            description={description || undefined}
+                            actions={
+                                isDefault ? (
+                                    <Badge size="xs" tone="brand" glow={false}>
+                                        {t('default')}
+                                    </Badge>
+                                ) : (
+                                    allowed && (
+                                        <Button variant="ghost" size="sm" className="h-7 text-xs text-muted-foreground" disabled={disabled} onClick={() => onChange({ ...draft, defaultModel: entry.id })}>
+                                            {t('makeDefault')}
+                                        </Button>
+                                    )
                                 )
-                            )}
-                        </li>
+                            }
+                        />
                     )
                 })}
-            </ul>
+            </PanelList>
         </div>
     )
 }

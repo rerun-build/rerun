@@ -4,6 +4,8 @@ import { MOBILE_APP_PLATFORMS, PACK_PLATFORMS, type Brand } from '@rerun/contrac
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 
+import { PanelList } from '@/components/ui/panel-list'
+import { PANEL_CARD } from '@/components/ui/panel-row'
 import { Progress } from '@/components/ui/progress'
 
 import { Section } from '../parts'
@@ -28,11 +30,11 @@ export function AppsTracking({ brand, brandHref, pack, steps, apps, usage, setup
             <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                 <Section title={t('sections.setup')} meta={t('progress', { done, total: steps.length })}>
                     <Progress value={steps.length ? (done / steps.length) * 100 : 0} className="mt-3" />
-                    <div className="divide-y divide-border">
+                    <PanelList>
                         {ordered(steps).map(step => (
                             <SetupStepRow key={step.id} step={step} email={setupEmail} />
                         ))}
-                    </div>
+                    </PanelList>
                 </Section>
                 <div className="space-y-10">
                     {mobile && (
@@ -44,12 +46,12 @@ export function AppsTracking({ brand, brandHref, pack, steps, apps, usage, setup
                         </Section>
                     )}
                     <Section title={t('sections.apps')}>
-                        <div className="divide-y divide-border">
+                        <PanelList>
                             {apps.map(app => (
                                 <AppRow key={app.platform} app={app} />
                             ))}
-                        </div>
-                        <BrandLine brand={brand} brandHref={brandHref} className="mt-3 rounded-xl p-3 ring-1 ring-border" />
+                        </PanelList>
+                        <BrandLine brand={brand} brandHref={brandHref} className={`mt-3 p-3 ${PANEL_CARD}`} />
                     </Section>
                 </div>
             </div>
