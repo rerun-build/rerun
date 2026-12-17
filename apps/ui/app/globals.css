@@ -186,7 +186,8 @@ html:not(.dark) .progress-fill {
 
 /* Core tokens (background/foreground/card/...), --radius, the status colours and --brand,
    --brand-text, --brand-tint: @rerun/ui/theme.css. Here only what is specific to apps/ui. */
-:root {
+:root,
+.light {
   /* What `text-brand` draws: Rerun's indigo in both themes, the readable shade of another brand. */
   --brand-mark: var(--brand);
   --brand-ink: #fff;

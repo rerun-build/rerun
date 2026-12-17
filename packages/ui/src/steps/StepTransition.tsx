@@ -22,11 +22,13 @@ const headerVariants = {
 
 const VARIANTS = { body: bodyVariants, header: headerVariants }
 
-export function StepTransition({ stepKey, direction, variant = 'body', className, children }: { stepKey: string | number; direction: number; variant?: 'body' | 'header'; className?: string; children: ReactNode }) {
+// `popLayout` lays the next step in place while the last one fades out over it, instead of waiting: no
+// blank between two steps of a page whose neighbours stay where they are.
+export function StepTransition({ stepKey, direction, variant = 'body', mode = 'wait', className, children }: { stepKey: string | number; direction: number; variant?: 'body' | 'header'; mode?: 'wait' | 'popLayout'; className?: string; children: ReactNode }) {
     const readingDirection = useUiDirection()
     const travel = variant === 'body' && readingDirection === 'rtl' ? -direction : direction
     return (
-        <AnimatePresence mode="wait" custom={travel} initial={false}>
+        <AnimatePresence mode={mode} custom={travel} initial={false}>
             <motion.div key={stepKey} custom={travel} variants={VARIANTS[variant]} initial="enter" animate="center" exit="exit" transition={STEP_TRANSITION} className={className}>
                 {children}
             </motion.div>
