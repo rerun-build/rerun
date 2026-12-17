@@ -12,7 +12,8 @@ import { useOfferMobileApp } from './MobileAppNudge'
 // row takes the padding back to run edge to edge like the frame's own top. Rerun's own app only: an
 // organization's phone apps have their own stores, and the bar carries Rerun's logo.
 export function MobileAppInstallBanner() {
-    const offer = useOfferMobileApp() && !isWhiteLabel(useBrand())
+    const brand = useBrand()
+    const offer = useOfferMobileApp() && !isWhiteLabel(brand)
     const banner = useAppInstallBanner(offer)
     if (!banner) return null
     const { os, href, dismiss } = banner
