@@ -13,7 +13,7 @@ function inStoredOrder(stored: string[], sent: string[]): string[] {
     return [...stored.filter(id => sent.includes(id)), ...sent.filter(id => !stored.includes(id))]
 }
 
-export const PATCH = apiRoute(mobileApi.updateAiConnection, { auth: 'admin' }, async ({ ctx, params, body }) =>
+export const PATCH = apiRoute(mobileApi.updateAiConnection, { auth: { permission: 'ai.providers' } }, async ({ ctx, params, body }) =>
     answeringConnectionErrors(async () => {
         const target = await connectionTarget(ctx.workspace.id, params.id)
         await updateAiConnection(ctx.workspace.id, target.id, body.models ? { ...body, models: inStoredOrder(target.models, body.models) } : body)
@@ -21,7 +21,7 @@ export const PATCH = apiRoute(mobileApi.updateAiConnection, { auth: 'admin' }, a
 )
 
 // Rerun comes with the plan: the web offers no delete for it either.
-export const DELETE = apiRoute(mobileApi.deleteAiConnection, { auth: 'admin' }, async ({ ctx, params }) => {
+export const DELETE = apiRoute(mobileApi.deleteAiConnection, { auth: { permission: 'ai.providers' } }, async ({ ctx, params }) => {
     if (params.id === RERUN_CONNECTION_ID) throw new ApiError(400, refusal('rerunConnectionNotRemovable'))
     return answeringConnectionErrors(async () => {
         const target = await connectionTarget(ctx.workspace.id, params.id)

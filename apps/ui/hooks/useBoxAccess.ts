@@ -1,17 +1,26 @@
 'use client'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, canInBox, permissionOpen, type PermissionKey } from '@rerun/contracts'
 
-import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
-import { boxAccessFor, type BoxAccess, type BoxViewer } from '@/lib/board/box-access'
+import { useWorkspaceFeature, useWorkspaceFeatures } from '@/components/workspace/workspace-features'
+import { boxAccessFor, viewerPermissions, type BoxAccess, type BoxViewer } from '@/lib/board/box-access'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useMemo } from 'react'
 
 export function useBoxViewer(): BoxViewer {
-    const { user, role, boxScope } = useSession()
+    const { user, role, boxScope, permissions } = useSession()
     const userId = user?.id ?? null
-    return useMemo(() => ({ userId, role, boxScope }), [userId, role, boxScope])
+    return useMemo(() => ({ userId, role, boxScope, permissions }), [userId, role, boxScope, permissions])
+}
+
+// Whether the caller's role holds a permission the organization leaves open. False while the role is
+// still loading, so a control starts disabled rather than flashing open.
+export function useCan(key: PermissionKey): boolean {
+    const { role, permissions } = useSession()
+    const features = useWorkspaceFeatures()
+    if (!role) return false
+    return viewerPermissions({ role, permissions }).has(key) && permissionOpen(features, key)
 }
 
 // The caller's level on a Box, from the board's own rows. `none` while the session is still loading,
@@ -24,14 +33,29 @@ export function useSpaceAccess(spaceId: string | null | undefined): BoxAccess {
 }
 
 // A coworker carries no access of its own: it is its Box's. The Chief of Staff sits in no Box: every
-// member reaches it, and a workspace admin changes what it keeps.
+// member reaches it, and whoever may configure it changes what it keeps.
 export function useAgentAccess(agentId: string | null | undefined): BoxAccess {
-    const { role } = useBoxViewer()
+    const viewer = useBoxViewer()
     const spaceId = useBoardStore(state => (agentId ? state.agents.find(a => a.id === agentId)?.spaceId : undefined))
     const boxAccess = useSpaceAccess(spaceId)
     if (agentId !== FOREMAN_AGENT_ID) return boxAccess
-    if (!role) return 'none'
-    return role === 'admin' ? 'manage' : 'use'
+    if (!viewer.role) return 'none'
+    return viewerPermissions(viewer).has('chiefOfStaff.configure') ? 'manage' : 'use'
+}
+
+// A permission of a Box, in one Box: the role holds it and the caller reaches the Box at its level.
+export function useCanInSpace(key: PermissionKey, spaceId: string | null | undefined): boolean {
+    const viewer = useBoxViewer()
+    const access = useSpaceAccess(spaceId)
+    const open = useCan(key)
+    return open && canInBox(viewerPermissions(viewer), key, access)
+}
+
+export function useCanOnAgent(key: PermissionKey, agentId: string | null | undefined): boolean {
+    const viewer = useBoxViewer()
+    const access = useAgentAccess(agentId)
+    const open = useCan(key)
+    return open && canInBox(viewerPermissions(viewer), key, access)
 }
 
 export function useCanManageAgent(agentId: string | null | undefined): boolean {

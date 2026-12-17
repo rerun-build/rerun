@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, agentKindPolicy, isUuid, type AgentKind } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, PERMISSION_KEYS, agentKindPolicy, isUuid, type AgentKind, type PermissionKey } from '@rerun/contracts'
 
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import type { ErrorCode } from '@/lib/i18n/action-error'
@@ -9,22 +9,29 @@ import { getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { selectAll, selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { boxAccessRule, toAccessLevel, type AccessLevel, type BoxAccess } from '@/lib/board/box-access'
+import { ROLE_OF_MEMBERSHIP, legacyPermissions, permissionsOfMembership } from '@/lib/auth/role-permissions'
 
 // Access by Box. A person reaches a Box, and therefore every coworker in it, or does not; a coworker
 // carries no access of its own. The rule is written once in TypeScript, in lib/board/box-access.ts,
 // for this file and the board's buttons; the database holds the same one in `visible_space_ids()` /
 // `manageable_space_ids()` for RLS. Both must answer the same thing.
 //
-//   admin                                    -> manage
+//   a role with boxes.manageAll              -> manage
 //   a `space_members` row                    -> its level (use | manage)
+//   a role with boxes.seeAll                 -> use
 //   scope `all` and the Box open to everyone -> use
 //   otherwise                                -> none
+//
+// The role says what the person may do, the Box where: a permission of a Box also asks for a level of
+// access to it (canInBox), and being named `manage` never widens the role.
 
 export { toAccessLevel, toVisibility, type AccessLevel, type BoxAccess, type SpaceVisibility } from '@/lib/board/box-access'
 
 // Who is asking. A person signed in, or the workspace itself: an API key, the onboarding, a foreman
-// turn with no person behind it. The workspace stands for its admins, so it reaches every Box.
-export type UserActor = { kind: 'user'; userId: string; workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff?: boolean }
+// turn with no person behind it. The workspace stands for its admins, so it reaches every Box and holds
+// every permission. A person holds their role's (`permissions`); one built without them (a fixture)
+// holds what their legacy role did.
+export type UserActor = { kind: 'user'; userId: string; workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff?: boolean; roleId?: string | null; permissions?: ReadonlySet<PermissionKey> }
 export type Actor = UserActor | { kind: 'workspace'; workspaceId: number }
 
 export const BOX_MANAGE_ONLY = 'boxManagerOnly' satisfies ErrorCode
@@ -37,6 +44,17 @@ export class AccessDeniedError extends AuthorizationError {
     constructor(code: ErrorCode = BOX_MANAGE_ONLY) {
         super(code)
         this.name = 'AccessDeniedError'
+    }
+}
+
+// The role lacks the permission the action needs (packages/contracts/src/permissions.ts).
+export class MissingPermissionError extends AccessDeniedError {
+    constructor(
+        readonly permission: PermissionKey,
+        code: ErrorCode = 'missingPermission',
+    ) {
+        super(code)
+        this.name = 'MissingPermissionError'
     }
 }
 
@@ -54,8 +72,21 @@ export function workspaceActor(workspaceId: number): Actor {
     return { kind: 'workspace', workspaceId }
 }
 
-export function actorFromContext(ctx: Pick<WorkspaceContext, 'userId' | 'role' | 'boxScope' | 'organizationStaff'> & { workspace: { id: number } }): UserActor {
-    return { kind: 'user', userId: ctx.userId, workspaceId: ctx.workspace.id, role: ctx.role, boxScope: ctx.boxScope, organizationStaff: ctx.organizationStaff }
+export function actorFromContext(ctx: Pick<WorkspaceContext, 'userId' | 'role' | 'boxScope' | 'organizationStaff'> & Partial<Pick<WorkspaceContext, 'roleId' | 'permissions'>> & { workspace: { id: number } }): UserActor {
+    return { kind: 'user', userId: ctx.userId, workspaceId: ctx.workspace.id, role: ctx.role, boxScope: ctx.boxScope, organizationStaff: ctx.organizationStaff, roleId: ctx.roleId, permissions: ctx.permissions }
+}
+
+const EVERY_PERMISSION: ReadonlySet<PermissionKey> = new Set(PERMISSION_KEYS)
+
+export function actorPermissions(actor: Actor): ReadonlySet<PermissionKey> {
+    if (actor.kind === 'workspace') return EVERY_PERMISSION
+    return actor.permissions ?? legacyPermissions(actor.role)
+}
+
+// Whether the actor's role holds a permission, before any Box. The organization's switches are checked
+// where the action is (requirePermission, assertActorNeeds).
+export function can(actor: Actor, key: PermissionKey): boolean {
+    return actorPermissions(actor).has(key)
 }
 
 export function signedInUserId(actor: Actor): string {
@@ -79,13 +110,13 @@ export async function requireLightSessionActor(): Promise<UserActor> {
     const { user, workspaceRefused, membership } = await getSessionWorkspace()
     if (workspaceRefused) throw new AuthorizationError('notMember')
     if (!user?.id || !user.workspace_id || !membership) throw new UnauthenticatedError()
-    return { kind: 'user', userId: user.id, workspaceId: user.workspace_id, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff }
+    return { kind: 'user', userId: user.id, workspaceId: user.workspace_id, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff, roleId: membership.roleId, permissions: membership.permissions }
 }
 
 // The rule itself, with every input already read. Pure, so the matrix is tested without a database.
 export function boxAccessOf(actor: Actor, space: { workspace_id: number; visibility: string | null }, grant: AccessLevel | null): BoxAccess {
     if (space.workspace_id !== actor.workspaceId) return 'none'
-    return boxAccessRule({ admin: isAdminActor(actor), grant, boxScope: actor.kind === 'user' ? actor.boxScope : 'all', visibility: space.visibility })
+    return boxAccessRule({ permissions: actorPermissions(actor), grant, boxScope: actor.kind === 'user' ? actor.boxScope : 'all', visibility: space.visibility })
 }
 
 export function hasAccess(have: BoxAccess, need: AccessLevel): boolean {
@@ -94,7 +125,7 @@ export function hasAccess(have: BoxAccess, need: AccessLevel): boolean {
 }
 
 async function grantOf(actor: Actor, spaceId: string): Promise<AccessLevel | null> {
-    if (actor.kind !== 'user' || actor.role === 'admin') return null
+    if (actor.kind !== 'user' || can(actor, 'boxes.manageAll')) return null
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'space_members', ['access'] as const, { space_id: spaceId, user_id: actor.userId })
     return toAccessLevel(data?.access)
 }
@@ -141,10 +172,9 @@ export async function agentRowIdOfAnyId(agentId: string, workspaceId: number): P
     return data?.id ?? agentId
 }
 
-// The Chief of Staff sits in no Box: every member uses it, and the one level that manages every Box,
-// an admin or the workspace itself, manages it.
+// The Chief of Staff sits in no Box: every member uses it, and whoever may configure it manages it.
 function workspaceReachOf(actor: Actor): BoxAccess {
-    return isAdminActor(actor) ? 'manage' : 'use'
+    return can(actor, 'chiefOfStaff.configure') ? 'manage' : 'use'
 }
 
 export type AgentAccessRow = { workspace_id: number; kind: AgentKind; space_id: string | null; space?: { visibility: string | null } | null }
@@ -191,21 +221,21 @@ export function assertRunInReach(reach: { inReach: (engineSessionId: string) => 
 // it; a single Box goes through spaceAccessFor.
 export async function spaceAccessMap(actor: Actor): Promise<Map<string, BoxAccess>> {
     const supabase = createServiceRoleClient()
-    const grantsRead = actor.kind === 'user' && actor.role !== 'admin' ? selectMany(supabase, 'space_members', ['space_id', 'access'] as const, { user_id: actor.userId, workspace_id: actor.workspaceId }) : Promise.resolve({ data: [] })
+    const grantsRead = actor.kind === 'user' && !can(actor, 'boxes.manageAll') ? selectMany(supabase, 'space_members', ['space_id', 'access'] as const, { user_id: actor.userId, workspace_id: actor.workspaceId }) : Promise.resolve({ data: [] })
     const [{ data: spaces }, { data: grants }] = await Promise.all([selectAll(supabase, 'spaces', ['id', 'workspace_id', 'visibility'] as const, { workspace_id: actor.workspaceId }), grantsRead])
     const grantBySpace = new Map((grants ?? []).map(row => [row.space_id, toAccessLevel(row.access)]))
     return new Map((spaces ?? []).map(space => [space.id, boxAccessOf(actor, space, grantBySpace.get(space.id) ?? null)]))
 }
 
-// 'all' when nothing needs filtering (an admin, or the workspace), otherwise the ids.
+// 'all' when nothing needs filtering (a role that sees every Box, or the workspace), otherwise the ids.
 export async function visibleSpaceIds(actor: Actor): Promise<'all' | Set<string>> {
-    if (isAdminActor(actor)) return 'all'
+    if (can(actor, 'boxes.manageAll') || can(actor, 'boxes.seeAll')) return 'all'
     const map = await spaceAccessMap(actor)
     return new Set([...map].filter(([, access]) => access !== 'none').map(([id]) => id))
 }
 
 export async function manageableSpaceIds(actor: Actor): Promise<'all' | Set<string>> {
-    if (isAdminActor(actor)) return 'all'
+    if (can(actor, 'boxes.manageAll')) return 'all'
     const map = await spaceAccessMap(actor)
     return new Set([...map].filter(([, access]) => access === 'manage').map(([id]) => id))
 }
@@ -226,7 +256,7 @@ export async function visibleAgentIds(actor: Actor): Promise<'all' | Set<string>
 // narrows `call_agent` to. Undefined when they reach every Box, so the engine offers the whole
 // machine as before.
 export async function callableEngineAgentIds(actor: Actor): Promise<string[] | undefined> {
-    if (isAdminActor(actor)) return undefined
+    if (can(actor, 'boxes.manageAll') || can(actor, 'boxes.seeAll')) return undefined
     const map = await spaceAccessMap(actor)
     const visible = [...map].filter(([, access]) => access !== 'none').map(([id]) => id)
     if (visible.length === map.size) return undefined
@@ -268,8 +298,7 @@ export async function assertAgentInWorkspace(agentId: string, need: AccessLevel 
 async function sessionMemberOf(workspaceId: number): Promise<Actor | null> {
     const { user } = await getSessionWorkspace()
     if (!user?.id) throw new UnauthenticatedError()
-    const { data: membership } = await selectMaybeSingle(createServiceRoleClient(), 'workspace_members', ['role', 'box_scope', 'organization_staff'] as const, { user_id: user.id, workspace_id: workspaceId })
-    return membership && { kind: 'user', userId: user.id, workspaceId, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff }
+    return readMemberActor(workspaceId, user.id)
 }
 
 // For an OAuth callback, which lands in a popup that names no workspace: the caller as a member of
@@ -331,8 +360,12 @@ async function readSessionWithAgent(sessionId: string) {
 
 // A member named by something the hub signed (a foreman turn's token), held to their membership
 // as it stands now: someone who left since the token was minted reaches nothing.
-export async function memberActor(workspaceId: number, userId: string): Promise<UserActor | null> {
-    const { data: membership } = await selectMaybeSingle(createServiceRoleClient(), 'workspace_members', ['role', 'box_scope', 'organization_staff'] as const, { user_id: userId, workspace_id: workspaceId })
+export function memberActor(workspaceId: number, userId: string): Promise<UserActor | null> {
+    return readMemberActor(workspaceId, userId)
+}
+
+async function readMemberActor(workspaceId: number, userId: string): Promise<UserActor | null> {
+    const { data: membership } = await selectMaybeSingleWithJoins(createServiceRoleClient(), 'workspace_members', ['role', 'role_id', 'box_scope', 'organization_staff'] as const, ROLE_OF_MEMBERSHIP, { user_id: userId, workspace_id: workspaceId })
     if (!membership) return null
-    return { kind: 'user', userId, workspaceId, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff }
+    return { kind: 'user', userId, workspaceId, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff, roleId: membership.role_id, permissions: permissionsOfMembership(membership) }
 }

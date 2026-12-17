@@ -1,9 +1,9 @@
-import { FULL_ACCESS, WORKSPACE_ACCESS_PRESETS, type WorkspaceSearchHit } from '@rerun/contracts'
+import { FULL_ACCESS, PERMISSION_KEYS, WORKSPACE_ACCESS_PRESETS, type WorkspaceSearchHit } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 import { TOOL_ACCESS } from '@/lib/mcp/key-access'
 
-import { agentConfigNeeds, searchHitAllowed, toolAllowed, toolFeatureNeeds } from './feature-tools'
+import { TOOL_PERMISSION_ENTRIES, agentConfigNeeds, searchHitAllowed, toolAllowed, toolFeatureNeeds, toolPermission } from './feature-tools'
 
 describe('toolFeatureNeeds', () => {
     it('asks the model choice of a call that picks a model', () => {
@@ -74,5 +74,15 @@ describe('searchHitAllowed', () => {
 
     it('leaves a use only workspace the tables of its coworkers alone', () => {
         expect(kept(WORKSPACE_ACCESS_PRESETS.useOnly)).toEqual([table])
+    })
+})
+
+describe('the permission of each tool', () => {
+    it('names a permission of the catalog', () => {
+        for (const [, permission] of TOOL_PERMISSION_ENTRIES) expect(PERMISSION_KEYS).toContain(permission)
+    })
+
+    it('asks nothing of a tool it does not list', () => {
+        expect(toolPermission('list_agents')).toBeNull()
     })
 })

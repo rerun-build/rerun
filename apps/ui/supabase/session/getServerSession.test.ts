@@ -21,6 +21,7 @@ vi.mock('@/supabase/server', () => ({
 vi.mock('../supabase-helpers', () => ({ selectMaybeSingleWithJoins: (client: unknown, table: string, columns: unknown, _joins: unknown, filters: unknown) => mocks.selectMaybeSingle(client, table, columns, filters), selectManyWithJoins: vi.fn(async () => ({ data: [] })), selectSingle: mocks.selectSingle }))
 
 const { getAuthUser, getServerSession, getSessionIdentity, getSessionWorkspace } = await import('./getServerSession')
+const { legacyPermissions } = await import('@/lib/auth/role-permissions')
 
 describe('getServerSession', () => {
     beforeEach(() => {
@@ -87,7 +88,7 @@ describe('getServerSession', () => {
     it('hands back the role the membership carries', async () => {
         mocks.selectMaybeSingle.mockResolvedValue({ data: { workspace_id: 1, role: 'admin', box_scope: 'all' } })
         const session = await getServerSession()
-        expect(session.membership).toEqual({ role: 'admin', box_scope: 'all' })
+        expect(session.membership).toEqual({ role: 'admin', box_scope: 'all', permissions: legacyPermissions('admin') })
     })
 
     it('asks for the user row and the membership of a named workspace, with its workspace, together', async () => {
@@ -175,7 +176,7 @@ describe('getSessionWorkspace', () => {
     it('stops at the user row and the membership', async () => {
         const session = await getSessionWorkspace()
         expect(session.user?.workspace_id).toBe(1)
-        expect(session.membership).toEqual({ role: 'member', box_scope: 'assigned' })
+        expect(session.membership).toEqual({ role: 'member', box_scope: 'assigned', permissions: legacyPermissions('member') })
         expect(mocks.selectSingle.mock.calls.map(call => call[1])).toEqual(['users'])
     })
 })

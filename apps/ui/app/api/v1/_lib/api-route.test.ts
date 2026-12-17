@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { hubEndpoint, hubErrorSchema } from '@rerun/contracts'
 import { z } from 'zod'
 
-const mocks = vi.hoisted(() => ({ requireWorkspaceContext: vi.fn(), requireAdminContext: vi.fn(), recordBuildDay: vi.fn(), user: null as Record<string, unknown> | null }))
+const mocks = vi.hoisted(() => ({ requireWorkspaceContext: vi.fn(), requirePermission: vi.fn(), recordBuildDay: vi.fn(), user: null as Record<string, unknown> | null }))
 
 vi.mock('@/app/api/v1/_lib/build-days', () => ({ recordBuildDay: mocks.recordBuildDay }))
 
@@ -23,9 +23,10 @@ vi.mock('@/app/api/_auth/ownership', async () => {
         AuthorizationError,
         UnauthenticatedError,
         requireWorkspaceContext: mocks.requireWorkspaceContext,
-        requireAdminContext: mocks.requireAdminContext,
     }
 })
+
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: mocks.requirePermission }))
 
 const { apiRoute, ApiError } = await import('./api-route')
 const { AuthorizationError, UnauthenticatedError } = await import('@/app/api/_auth/ownership')
@@ -42,21 +43,22 @@ describe('apiRoute', () => {
     beforeEach(() => {
         mocks.requireWorkspaceContext.mockReset()
         mocks.requireWorkspaceContext.mockResolvedValue({ userId: 'user-1' })
-        mocks.requireAdminContext.mockReset()
-        mocks.requireAdminContext.mockResolvedValue({ userId: 'user-1', role: 'admin' })
+        mocks.requirePermission.mockReset()
+        mocks.requirePermission.mockResolvedValue({ userId: 'user-1', role: 'admin' })
         mocks.user = null
     })
 
-    it('answers 403 to a member on an admin route, without running it', async () => {
-        mocks.requireAdminContext.mockRejectedValue(new AuthorizationError('adminOnly'))
+    it('answers 403 to a member whose role lacks the permission, without running it', async () => {
+        mocks.requirePermission.mockRejectedValue(new AccessDeniedError('missingPermission'))
         const handler = vi.fn(async () => ({ ok: true }))
-        const res = await apiRoute({ auth: 'admin' }, handler)(post(''), segment)
+        const res = await apiRoute({ auth: { permission: 'ai.providers' } }, handler)(post(''), segment)
+        expect(mocks.requirePermission).toHaveBeenCalledWith('ai.providers')
         expect(res.status).toBe(403)
         expect(handler).not.toHaveBeenCalled()
     })
 
-    it('runs an admin route for an admin', async () => {
-        const res = await apiRoute({ auth: 'admin' }, async ({ ctx }) => ({ role: ctx.role }))(post(''), segment)
+    it('runs a route for a role that holds its permission', async () => {
+        const res = await apiRoute({ auth: { permission: 'workspace.billing' } }, async ({ ctx }) => ({ role: ctx.role }))(post(''), segment)
         expect(res.status).toBe(200)
         expect(await res.json()).toEqual({ role: 'admin' })
     })

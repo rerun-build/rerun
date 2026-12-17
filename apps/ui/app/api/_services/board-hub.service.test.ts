@@ -33,7 +33,7 @@ beforeEach(() => {
         { user_id: 'ana', role: 'member', box_scope: 'all' },
     ]
     grants = []
-    mocks.selectAll.mockImplementation((_client: unknown, table: string) => Promise.resolve({ data: table === 'workspace_members' ? members : grants, error: null }))
+    mocks.selectAll.mockImplementation((_client: unknown, table: string) => Promise.resolve({ data: table === 'workspace_members' ? members : table === 'workspace_roles' ? [] : grants, error: null }))
     mocks.selectMaybeSingle.mockImplementation((_client: unknown, table: string, _columns: unknown, filter: { id: string }) =>
         Promise.resolve({ data: table === 'agents' ? me : (BOXES.find(box => box.id === filter.id) ?? null), error: null }),
     )

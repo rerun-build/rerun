@@ -5,7 +5,8 @@ import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/o
 import { realEmail } from '@/lib/auth/placeholder-email'
 import { SESSION_WORKSPACE_COLUMNS } from '@/supabase/session/session-columns'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
+import { ROLE_OF_MEMBERSHIP, permissionsOfMembership } from '@/lib/auth/role-permissions'
 
 // A check-in has nobody behind it: it reads the workspace as its founder sees it, the account an
 // engine key already acts as everywhere else. Null when the workspace has nobody left to stand for it.
@@ -20,10 +21,10 @@ export async function memberContext(workspaceId: number, userId: string): Promis
     const supabase = createServiceRoleClient()
     const [{ data: workspace }, { data: membership }, { data: user }, { data: auth }] = await Promise.all([
         selectMaybeSingle(supabase, 'workspaces', SESSION_WORKSPACE_COLUMNS, { id: workspaceId }),
-        selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope', 'organization_staff'] as const, { workspace_id: workspaceId, user_id: userId }),
+        selectMaybeSingleWithJoins(supabase, 'workspace_members', ['role', 'role_id', 'box_scope', 'organization_staff'] as const, ROLE_OF_MEMBERSHIP, { workspace_id: workspaceId, user_id: userId }),
         selectMaybeSingle(supabase, 'users', ['locale'] as const, { id: userId }),
         supabase.auth.admin.getUserById(userId),
     ])
     if (!workspace || !membership || !auth.user) return null
-    return { userId, userEmail: realEmail(auth.user.email), userLocale: user?.locale ?? null, authUser: auth.user, workspace, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff, supabase }
+    return { userId, userEmail: realEmail(auth.user.email), userLocale: user?.locale ?? null, authUser: auth.user, workspace, role: membership.role, roleId: membership.role_id, permissions: permissionsOfMembership(membership), boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff, supabase }
 }

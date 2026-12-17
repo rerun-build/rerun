@@ -21,12 +21,13 @@ import { Session } from '@supabase/supabase-js'
 import { track, readAttribution, getCookie, identifyPerson, joinWorkspaceGroup, setSharedCookie, deleteSharedCookie } from '@rerun/analytics/client'
 import { experimentProperties, readExperimentCookie, STALE_EXPERIMENT_PROPERTIES } from '@rerun/analytics/experiments'
 import { SIGNUP_INTENT_COOKIE, prefixedAttribution, type SignupMethod } from '@rerun/analytics'
-import { reportAffiliateSignup } from '@rerun/contracts'
+import { reportAffiliateSignup, type PermissionKey } from '@rerun/contracts'
+import { ROLE_OF_MEMBERSHIP, permissionsOfMembership } from '@/lib/auth/role-permissions'
 import { adEventId, clearSessionHintCookie, reportAdConversion } from '@rerun/contracts/browser'
 import posthog from 'posthog-js'
 import { useRouter } from 'next/navigation'
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { selectManyWithJoins, selectMaybeSingle, selectSingle } from '../supabase-helpers'
+import { selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins, selectSingle } from '../supabase-helpers'
 import { SESSION_USER_COLUMNS, SESSION_WORKSPACE_COLUMNS } from './session-columns'
 import { creditOf, sameApartFromCredit, useWorkspaceCreditStore } from '@/stores/workspace-credit.store'
 
@@ -86,8 +87,11 @@ export type SessionContextValue = {
     workspaceAnswers: WorkspaceAnswers | null
     // Reads them again, for a caller that just changed them server-side. Optional for the labs' fixtures.
     refreshWorkspaceAnswers?: () => void
-    // The caller's role in the tab's workspace, `null` until it is read.
+    // The caller's role in the tab's workspace, `null` until it is read. `role` is the legacy reading
+    // (admin | member); `permissions` is what the role grants, before the organization's switches.
     role: WorkspaceRole | null
+    roleId?: string | null
+    permissions?: ReadonlySet<PermissionKey> | null
     // Whether the caller uses every Box open to the workspace or only the ones named to them,
     // `null` until it is read. Meaningless for an admin, who reaches every Box.
     boxScope: BoxScope | null
@@ -119,14 +123,16 @@ const SessionContext = createContext<SessionContextValue | null>(null)
 
 // What the server already read for the page it renders, so the board does not wait for the browser
 // to read it again.
-export type InitialSession = { user: User; workspace: Workspace; role: WorkspaceRole; boxScope: string; organizationStaff: boolean; notificationPrefs: MemberNotificationPrefs }
+export type InitialSession = { user: User; workspace: Workspace; role: WorkspaceRole; roleId: string | null; permissions: PermissionKey[]; boxScope: string; organizationStaff: boolean; notificationPrefs: MemberNotificationPrefs }
+
+type LoadedRole = { workspaceId: number; role: WorkspaceRole; roleId: string | null; permissions: ReadonlySet<PermissionKey>; boxScope: BoxScope; organizationStaff: boolean; notificationPrefs: MemberNotificationPrefs }
 
 // `hostScope` is which workspaces the host opens, as the server said: the two pick by the same rule.
 export function SessionProvider({ children, initial = null, hostScope = null }: PropsWithChildren<{ initial?: InitialSession | null; hostScope?: HostScope | null }>) {
     const [user, setUser] = useState<User | null>(null)
     const [workspace, setWorkspace] = useState<Workspace | null>(null)
     const [loadedAnswers, setLoadedAnswers] = useState<{ workspaceId: number; answers: WorkspaceAnswers | null } | null>(null)
-    const [loadedRole, setLoadedRole] = useState<{ workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff: boolean; notificationPrefs: MemberNotificationPrefs } | null>(null)
+    const [loadedRole, setLoadedRole] = useState<LoadedRole | null>(null)
     const [roleReads, setRoleReads] = useState(0)
     const [answersReads, setAnswersReads] = useState(0)
     const [workspaces, setWorkspaces] = useState<Workspace[]>([])
@@ -226,6 +232,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     const workspaceId = workspace?.id ?? null
     const memberId = user?.id ?? null
     const role = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.role : null
+    const roleId = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.roleId : null
+    const permissions = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.permissions : null
     const boxScope = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.boxScope : null
     const organizationStaff = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.organizationStaff : undefined
     const memberNotificationPrefs = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.notificationPrefs : undefined
@@ -233,8 +241,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         if (!memberId || workspaceId === null) return
         if (roleReads === 0 && givenWorkspaceRef.current === workspaceId) return
         let cancelled = false
-        void selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope', 'organization_staff', 'notification_prefs'] as const, { user_id: memberId, workspace_id: workspaceId }).then(({ data }) => {
-            if (!cancelled && data) setLoadedRole({ workspaceId, role: data.role, boxScope: toBoxScope(data.box_scope), organizationStaff: data.organization_staff, notificationPrefs: data.notification_prefs })
+        void selectMaybeSingleWithJoins(supabase, 'workspace_members', ['role', 'role_id', 'box_scope', 'organization_staff', 'notification_prefs'] as const, ROLE_OF_MEMBERSHIP, { user_id: memberId, workspace_id: workspaceId }).then(({ data }) => {
+            if (!cancelled && data) setLoadedRole({ workspaceId, role: data.role, roleId: data.role_id, permissions: permissionsOfMembership(data), boxScope: toBoxScope(data.box_scope), organizationStaff: data.organization_staff, notificationPrefs: data.notification_prefs })
         })
         return () => {
             cancelled = true
@@ -397,8 +405,9 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         filter: user?.id ? { column: 'user_id', value: user.id } : undefined,
         enabled: !!user?.id,
         onInsert: () => fetchWorkspaces(),
+        // The row names its role, not what it grants: a change reads the membership again.
         onUpdate: row => {
-            if (row.workspace_id === workspaceId) setLoadedRole({ workspaceId: row.workspace_id, role: row.role, boxScope: toBoxScope(row.box_scope), organizationStaff: row.organization_staff, notificationPrefs: row.notification_prefs })
+            if (row.workspace_id === workspaceId) setRoleReads(reads => reads + 1)
         },
         // A DELETE reaches every tab of every workspace, unfiltered, with only its primary key (RER-796).
         onDelete: row => {
@@ -406,6 +415,17 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         },
         onResync: () => setRoleReads(reads => reads + 1),
         // The role came with the page or from the read above.
+        resyncOnFirstJoin: false,
+    })
+
+    // An Admin writing the caller's role changes what they may do at once.
+    useRealtimeSubscription('workspace_roles', {
+        channelId: 'workspace-roles-provider',
+        filter: workspaceId !== null ? { column: 'workspace_id', value: workspaceId } : undefined,
+        enabled: workspaceId !== null && !!roleId,
+        onUpdate: row => {
+            if (row.id === roleId) setRoleReads(reads => reads + 1)
+        },
         resyncOnFirstJoin: false,
     })
 
@@ -428,7 +448,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         setUserLoading(false)
         setWorkspace(given.workspace)
         setWorkspaceLoading(false)
-        setLoadedRole({ workspaceId: given.workspace.id, role: given.role, boxScope: toBoxScope(given.boxScope), organizationStaff: given.organizationStaff, notificationPrefs: given.notificationPrefs })
+        setLoadedRole({ workspaceId: given.workspace.id, role: given.role, roleId: given.roleId, permissions: new Set(given.permissions), boxScope: toBoxScope(given.boxScope), organizationStaff: given.organizationStaff, notificationPrefs: given.notificationPrefs })
         return true
     }
 
@@ -529,8 +549,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
 
     // A new value only when something in it changed: every `useSession()` renders again with it.
     const value = useMemo<SessionContextValue>(
-        () => ({ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStatus: phone?.status ?? null, phoneNumber: phone?.number ?? null, phonePromptDismissed: phone?.promptDismissed ?? false, refreshPhoneStatus, loading, signOut: stableSignOut, refreshWorkspace, refreshUser }),
-        [user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phone, refreshPhoneStatus, loading, stableSignOut, refreshWorkspace, refreshUser],
+        () => ({ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, roleId, permissions, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStatus: phone?.status ?? null, phoneNumber: phone?.number ?? null, phonePromptDismissed: phone?.promptDismissed ?? false, refreshPhoneStatus, loading, signOut: stableSignOut, refreshWorkspace, refreshUser }),
+        [user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, roleId, permissions, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phone, refreshPhoneStatus, loading, stableSignOut, refreshWorkspace, refreshUser],
     )
 
     return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>

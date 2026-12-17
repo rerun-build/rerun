@@ -4,4 +4,4 @@ import { mobileApi } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
-export const POST = apiRoute(mobileApi.saveOnboardingIntake, { auth: 'admin' }, ({ body }) => saveWelcomeIntakeAction(body))
+export const POST = apiRoute(mobileApi.saveOnboardingIntake, { auth: { permission: 'workspace.settings' } }, ({ body }) => saveWelcomeIntakeAction(body))

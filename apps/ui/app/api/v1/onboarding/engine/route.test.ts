@@ -11,7 +11,7 @@ vi.mock('@/app/api/_actions/welcome-engine.actions', () => ({
 }))
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireAdminContext: async () => ({ userId: 'user-1', authUser: { id: 'user-1' }, workspace: { id: 7 }, role: 'admin', supabase: {} }),
+    requireWorkspaceContext: async () => ({ userId: 'user-1', authUser: { id: 'user-1' }, workspace: { id: 7 }, role: 'admin', supabase: {} }),
 }))
 
 const engine = await import('./route')

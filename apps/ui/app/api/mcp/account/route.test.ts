@@ -1,3 +1,4 @@
+import { DEFAULT_ROLE_PERMISSIONS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
@@ -154,7 +155,7 @@ describe('POST /api/mcp/account', () => {
     it('acts with the access of the member who created the key', async () => {
         await POST(mcpRequest(MEMBER_KEY, toolCall('list_agents', {})))
 
-        expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'user', userId: MEMBER_ID, workspaceId: WORKSPACE_ID, role: 'member', boxScope: 'assigned' }, 'list_agents', {}, { actorUserId: MEMBER_ID })
+        expect(dispatchAccountTool).toHaveBeenCalledWith({ kind: 'user', userId: MEMBER_ID, workspaceId: WORKSPACE_ID, role: 'member', boxScope: 'assigned', permissions: new Set(DEFAULT_ROLE_PERMISSIONS.member) }, 'list_agents', {}, { actorUserId: MEMBER_ID })
     })
 
     it('refuses a key whose creator has left the workspace, without running the tool', async () => {

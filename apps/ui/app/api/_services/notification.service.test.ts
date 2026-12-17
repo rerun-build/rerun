@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ selectMaybeSingle: vi.fn(), selectMany: vi.fn(), authenticateEngineToken: vi.fn(), openForemanRoutineThread: vi.fn(), openCheckinThread: vi.fn(), ensureForemanAgentRow: vi.fn() }))
+const mocks = vi.hoisted(() => ({ selectMaybeSingle: vi.fn(), selectMaybeSingleWithJoins: vi.fn(), selectMany: vi.fn(), authenticateEngineToken: vi.fn(), openForemanRoutineThread: vi.fn(), openCheckinThread: vi.fn(), ensureForemanAgentRow: vi.fn() }))
 
 vi.mock('next/server', () => ({ after: vi.fn() }))
 vi.mock('@rerun/cloud/email', () => ({}))
 vi.mock('@/lib/ai/generate-run-title', () => ({ generateRunTitle: vi.fn() }))
 vi.mock('@rerun/analytics/server', () => ({ captureServer: vi.fn(), deterministicUuid: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
-vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle, selectMany: mocks.selectMany }))
+vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle, selectMaybeSingleWithJoins: mocks.selectMaybeSingleWithJoins, selectMany: mocks.selectMany }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: vi.fn() }))
 vi.mock('./notification-audience.service', () => ({ participantIdOf: vi.fn(), recordSessionParticipant: vi.fn() }))
 vi.mock('./presence.service', () => ({ loadPresence: vi.fn() }))
@@ -95,6 +95,7 @@ describe('recordNotification for the Chief of Staff', () => {
     })
 
     it('opens the conversation a coworker started with it as a thread of the member behind the call', async () => {
+        mocks.selectMaybeSingleWithJoins.mockResolvedValueOnce({ data: { role: 'member', role_id: null, box_scope: 'all', organization_staff: false, roleRow: null }, error: null })
         const called = { event: 'agent.session.created', agentId: 'foreman', sessionId: 'engine-3', title: 'from scout: the figures', source: 'agent', originAgentId: 'scout', metadata: { authorId: 'ana' }, timestamp: '2026-11-23T09:00:00.000Z' }
         expect(await recordNotification('token', called as never)).toEqual({ ok: true })
         expect(mocks.openForemanRoutineThread).toHaveBeenCalledWith(7, 'engine-3', 'from scout: the figures', { userId: 'ana', status: 'working' }, 'agent')

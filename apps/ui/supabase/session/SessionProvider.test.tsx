@@ -43,6 +43,7 @@ vi.mock('@/supabase/client', () => ({
 vi.mock('../supabase-helpers', () => ({
     selectSingle: (_client: unknown, table: string, _columns: unknown, filters: unknown) => heldRead(table, filters),
     selectMaybeSingle: (_client: unknown, table: string, _columns: unknown, filters: unknown) => heldRead(table, filters),
+    selectMaybeSingleWithJoins: (_client: unknown, table: string, _columns: unknown, _joins: unknown, filters: unknown) => heldRead(table, filters),
     selectManyWithJoins: (_client: unknown, table: string, _columns: unknown, _joins: unknown, filters: unknown) => heldRead(table, filters, true),
 }))
 vi.mock('@/lib/workspace/tab-workspace', () => ({

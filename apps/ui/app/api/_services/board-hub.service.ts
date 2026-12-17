@@ -2,6 +2,7 @@ import { workspaceActor } from '@/app/api/_auth/access'
 import { toBoxScope } from '@/app/api/_auth/box-scope'
 import type { Database } from '@/app/api/database.types'
 import { AGENT_SPAN, agentsOverlap, isPlaced } from '@/lib/board/iso'
+import { permissionsOfMembership } from '@/lib/auth/role-permissions'
 import { boxAccessRule, toAccessLevel } from '@/lib/board/box-access'
 import { agentAnchorRange, spaceBounds } from '@/lib/board/space-layout'
 import type { GridPosition } from '@/lib/board/types'
@@ -59,14 +60,16 @@ async function readOwnPlace(supabase: ServiceRoleClient, agentId: string, worksp
 // know which member asked, so on its own a coworker only goes where every member reaches it exactly as
 // in its Box: same level for each, under the rule the board and the server apply.
 async function readSameReach(supabase: ServiceRoleClient, workspaceId: number) {
-    const [{ data: members, error }, { data: grants, error: grantsError }] = await Promise.all([
-        selectAll(supabase, 'workspace_members', ['user_id', 'role', 'box_scope'] as const, { workspace_id: workspaceId }),
+    const [{ data: members, error }, { data: roles, error: rolesError }, { data: grants, error: grantsError }] = await Promise.all([
+        selectAll(supabase, 'workspace_members', ['user_id', 'role', 'role_id', 'box_scope'] as const, { workspace_id: workspaceId }),
+        selectAll(supabase, 'workspace_roles', ['id', 'kind', 'permissions'] as const, { workspace_id: workspaceId }),
         selectAll(supabase, 'space_members', ['space_id', 'user_id', 'access'] as const, { workspace_id: workspaceId }),
     ])
-    if (error || grantsError) throw new Error(`Could not read who reaches the Boxes: ${(error ?? grantsError)?.message}`)
+    if (error || rolesError || grantsError) throw new Error(`Could not read who reaches the Boxes: ${(error ?? rolesError ?? grantsError)?.message}`)
+    const roleById = new Map((roles ?? []).map(role => [role.id, role]))
     const grantOf = new Map((grants ?? []).map(grant => [`${grant.space_id}:${grant.user_id}`, toAccessLevel(grant.access)]))
-    const accessOf = (member: { user_id: string; role: string; box_scope: string }, box: BoxRow) =>
-        boxAccessRule({ admin: member.role === 'admin', grant: grantOf.get(`${box.id}:${member.user_id}`) ?? null, boxScope: toBoxScope(member.box_scope), visibility: box.visibility })
+    const accessOf = (member: NonNullable<typeof members>[number], box: BoxRow) =>
+        boxAccessRule({ permissions: permissionsOfMembership({ role: member.role, roleRow: member.role_id ? roleById.get(member.role_id) : null }), grant: grantOf.get(`${box.id}:${member.user_id}`) ?? null, boxScope: toBoxScope(member.box_scope), visibility: box.visibility })
     return (from: BoxRow, to: BoxRow) => (members ?? []).every(member => accessOf(member, from) === accessOf(member, to))
 }
 

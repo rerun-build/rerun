@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 // owes them its first words. The apps the phone's last question was answered with wait in the Vault,
 // "to connect"; filing them never holds the arrival back. A machine not answering yet (the person went
 // in before it woke) leaves them to the Chief of Staff's first turn.
-export const POST = apiRoute(mobileApi.finishOnboarding, { auth: 'admin' }, async ({ ctx }) => {
+export const POST = apiRoute(mobileApi.finishOnboarding, { auth: { permission: 'workspace.settings' } }, async ({ ctx }) => {
     const finished = await finishWelcomeAction()
     if (!finished.ok) throw new ApiError(503, finished)
     const answers = await readAnswers(ctx).catch(err => {

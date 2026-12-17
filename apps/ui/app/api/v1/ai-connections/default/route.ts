@@ -5,6 +5,6 @@ import { mobileApi } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
-export const PUT = apiRoute(mobileApi.setWorkspaceDefaultModel, { auth: 'admin' }, async ({ ctx, body }) =>
+export const PUT = apiRoute(mobileApi.setWorkspaceDefaultModel, { auth: { permission: 'ai.routing' } }, async ({ ctx, body }) =>
     answeringConnectionErrors(() => setWorkspaceDefaultModel(ctx.workspace.id, body.connectionId && body.model ? { connectionId: body.connectionId, model: body.model } : null))
 )

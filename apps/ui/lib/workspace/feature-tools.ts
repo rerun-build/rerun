@@ -1,4 +1,4 @@
-import type { CoworkerConfigAccess, WorkspaceFeature, WorkspaceFeatures, WorkspaceSearchHit } from '@rerun/contracts'
+import type { CoworkerConfigAccess, PermissionKey, WorkspaceFeature, WorkspaceFeatures, WorkspaceSearchHit } from '@rerun/contracts'
 
 import type { AgentFocusTab } from '@/lib/board/types'
 
@@ -98,6 +98,71 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
     list_published: feature('publish'),
     show_published: feature('publish'),
 }
+
+// What a tool needs of the caller's role, for the same three servers. The service behind each tool also
+// checks it, with the Box it acts in; this refuses early, with the reason. A tool missing from it needs
+// no permission beyond reaching the workspace.
+const TOOL_PERMISSIONS: Readonly<Record<string, PermissionKey>> = {
+    create_boxes: 'boxes.create',
+    rename_box: 'boxes.delete',
+    delete_box: 'boxes.delete',
+    create_agent: 'coworkers.create',
+    install_template: 'coworkers.create',
+    install_shared_agent: 'coworkers.create',
+    start_agent_setup: 'coworkers.create',
+    delete_agent: 'coworkers.delete',
+
+    update_agent: 'coworkers.edit',
+    update_agent_look: 'coworkers.edit',
+    update_agent_capabilities: 'coworkers.edit',
+    upsert_skill: 'coworkers.edit',
+    delete_skill: 'coworkers.edit',
+    write_memory: 'coworkers.edit',
+    update_memory: 'coworkers.edit',
+    delete_memory: 'coworkers.edit',
+    upsert_schedule: 'coworkers.edit',
+    run_schedule_now: 'coworkers.edit',
+    delete_schedule: 'coworkers.edit',
+    upsert_trigger: 'coworkers.edit',
+    test_trigger: 'coworkers.edit',
+    rotate_trigger_token: 'coworkers.edit',
+    delete_trigger: 'coworkers.edit',
+
+    list_brain_pages: 'brain.read',
+    get_brain_page: 'brain.read',
+    search_brain: 'brain.read',
+    list_brain_skills: 'brain.read',
+    write_brain_page: 'brain.edit',
+    delete_brain_page: 'brain.edit',
+    share_skill_to_brain: 'brain.approve',
+    set_brain_skill_audience: 'brain.approve',
+
+    add_vault_entry: 'apps.connect',
+    attach_vault_entry: 'apps.connect',
+    detach_vault_entry: 'apps.connect',
+    attach_connector: 'apps.connect',
+    detach_connector: 'apps.connect',
+    service_install: 'apps.connect',
+    service_uninstall: 'apps.connect',
+
+    list_files: 'computers.use',
+    read_file: 'computers.use',
+
+    plan_agent_share: 'coworkers.share',
+    create_agent_share: 'coworkers.share',
+    revoke_agent_share: 'coworkers.share',
+
+    publish_file: 'publishing.workspace',
+    update_published_page: 'publishing.workspace',
+    unpublish_page: 'publishing.workspace',
+    unpublish_file: 'publishing.workspace',
+}
+
+export function toolPermission(tool: string): PermissionKey | null {
+    return TOOL_PERMISSIONS[tool] ?? null
+}
+
+export const TOOL_PERMISSION_ENTRIES: readonly (readonly [string, PermissionKey])[] = Object.entries(TOOL_PERMISSIONS)
 
 // Choosing a model rides along a call that is otherwise allowed: creating a coworker, a routine.
 const MODEL_ARGS = ['model', 'connectionId', 'effort', 'backups'] as const

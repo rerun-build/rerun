@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { legacyPermissions } from '@/lib/auth/role-permissions'
 import { boxAccessFor, boxAccessRule, toVisibility, type BoxViewer, type SpaceGrant } from './box-access'
 
 const open = { id: 'open', visibility: 'workspace' }
@@ -37,7 +38,7 @@ describe('an unknown visibility', () => {
 
     it('closes the Box on the board, as on the server and in visible_space_ids()', () => {
         expect(boxAccessFor(member, { id: 'odd', visibility: 'members' }, [])).toBe('none')
-        expect(boxAccessRule({ admin: false, grant: null, boxScope: 'all', visibility: 'members' })).toBe('none')
+        expect(boxAccessRule({ permissions: legacyPermissions('member'), grant: null, boxScope: 'all', visibility: 'members' })).toBe('none')
         expect(toVisibility('members')).toBe('restricted')
     })
 
@@ -47,7 +48,7 @@ describe('an unknown visibility', () => {
     })
 
     it('leaves the admins and the grants as they are', () => {
-        expect(boxAccessRule({ admin: true, grant: null, boxScope: 'assigned', visibility: 'members' })).toBe('manage')
+        expect(boxAccessRule({ permissions: legacyPermissions('admin'), grant: null, boxScope: 'assigned', visibility: 'members' })).toBe('manage')
         expect(boxAccessFor({ userId: 'u', role: 'member', boxScope: 'assigned' }, { id: 'odd', visibility: 'members' }, [{ space_id: 'odd', user_id: 'u', access: 'use' }])).toBe('use')
     })
 })

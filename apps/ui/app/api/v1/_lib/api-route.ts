@@ -1,5 +1,7 @@
 import { AccessDeniedError, type DeniedCode } from '@/app/api/_auth/access'
-import { AuthorizationError, UnauthenticatedError, requireAdminContext, requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import { AuthorizationError, UnauthenticatedError, requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
+import type { PermissionKey } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { createClient, getRequestAccessToken } from '@/supabase/server'
 import { CLIENT_HEADER, hubErrorSchema, type HubEndpoint, type HubPathParams } from '@rerun/contracts'
@@ -15,9 +17,9 @@ import { withRequestMemo } from '@/lib/server/request-memo'
 import { featureNeedsOf } from './feature-needs'
 
 // `public` is for what an app needs before anyone signs in (sign-in itself, the version gate). `user` only
-// proves who is calling, for the routes a caller reaches before it has a workspace. `admin` is a member
-// who runs the workspace (billing, AI providers); any other member gets a 403.
-type AuthLevel = 'public' | 'user' | 'member' | 'admin'
+// proves who is calling, for the routes a caller reaches before it has a workspace. `{ permission }` is a
+// member whose role holds it (billing, AI providers); any other member gets a 403.
+type AuthLevel = 'public' | 'user' | 'member' | { permission: PermissionKey }
 
 export type UserContext = { user: User; supabase: SupabaseClient<Database> }
 
@@ -97,7 +99,7 @@ async function awaitsItsSecondStep(): Promise<boolean> {
 async function authenticate<A extends AuthLevel>(level: A): Promise<ContextFor<A>> {
     if (level === 'public') return null as ContextFor<A>
     if (level === 'user') return (await authenticateUser()) as ContextFor<A>
-    if (level === 'admin') return (await requireAdminContext()) as ContextFor<A>
+    if (typeof level === 'object') return (await requirePermission(level.permission)) as ContextFor<A>
     return (await requireWorkspaceContext()) as ContextFor<A>
 }
 

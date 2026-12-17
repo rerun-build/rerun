@@ -8,6 +8,8 @@ import { getServerSession, getSessionWorkspace, type SessionIdentity } from '@/s
 import { selectSingle } from '@/supabase/supabase-helpers'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { ErrorCode } from '@/lib/i18n/action-error'
+import type { PermissionKey } from '@rerun/contracts'
+import { legacyPermissions } from '@/lib/auth/role-permissions'
 
 // Why this module exists: every mutation/read in the API goes through the
 // service-role client (createServiceRoleClient), which BYPASSES Row Level
@@ -42,6 +44,10 @@ export type WorkspaceContext = {
     authUser: SessionIdentity
     workspace: NonNullable<Awaited<ReturnType<typeof getServerSession>>['workspace']>
     role: WorkspaceRole
+    // The caller's role and what it grants, before the organization's switches. A context built without
+    // them (a fixture) holds what its legacy role did: read them through contextPermissions.
+    roleId?: string | null
+    permissions?: ReadonlySet<PermissionKey>
     boxScope: BoxScope
     // Here for the organization that runs the workspace: what they do is signed by its brand.
     organizationStaff?: boolean
@@ -57,7 +63,11 @@ export async function requireWorkspaceContext(): Promise<WorkspaceContext> {
     if (!user?.id || !user.workspace_id || !workspace || !session) throw new UnauthenticatedError()
     if (!membership) throw new AuthorizationError(NOT_A_MEMBER)
 
-    return { userId: user.id, userEmail: realEmail(session.email), userLocale: user.locale, authUser: session, workspace, role: membership.role, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff, supabase: createServiceRoleClient() }
+    return { userId: user.id, userEmail: realEmail(session.email), userLocale: user.locale, authUser: session, workspace, role: membership.role, roleId: membership.roleId, permissions: membership.permissions, boxScope: toBoxScope(membership.box_scope), organizationStaff: membership.organization_staff, supabase: createServiceRoleClient() }
+}
+
+export function contextPermissions(ctx: Pick<WorkspaceContext, 'role' | 'permissions'>): ReadonlySet<PermissionKey> {
+    return ctx.permissions ?? legacyPermissions(ctx.role)
 }
 
 export const ADMIN_ONLY = 'adminOnly' satisfies ErrorCode

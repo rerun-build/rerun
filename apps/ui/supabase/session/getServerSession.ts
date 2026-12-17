@@ -10,6 +10,8 @@ import { selectManyWithJoins, selectMaybeSingleWithJoins, selectSingle } from '.
 import { SESSION_USER_COLUMNS, SESSION_WORKSPACE_COLUMNS } from './session-columns'
 import { logIfSlow, serverTiming } from '@/lib/perf/server-timing'
 import { memoizedPerRequest } from '@/lib/server/request-memo'
+import { ROLE_OF_MEMBERSHIP, permissionsOfMembership } from '@/lib/auth/role-permissions'
+import type { PermissionKey } from '@rerun/contracts'
 
 // What the access token says about its bearer, checked against the project's signing key with no
 // round-trip to the auth server. It is as fresh as the token: a name or an email changed since it
@@ -59,8 +61,8 @@ async function readStoredUser({ supabase, identity, credentials }: SessionBase) 
     return selectSingle(supabase, 'users', SESSION_USER_COLUMNS, identity ? { id: identity.id } : {})
 }
 
-const MEMBERSHIP_COLUMNS = ['workspace_id', 'role', 'box_scope', 'organization_staff', 'notification_prefs'] as const
-const WORKSPACE_OF_MEMBERSHIP = { workspace: { table: 'workspaces', foreignKey: 'workspaces!workspace_members_workspace_id_fkey', columns: SESSION_WORKSPACE_COLUMNS } } as const
+const MEMBERSHIP_COLUMNS = ['workspace_id', 'role', 'role_id', 'box_scope', 'organization_staff', 'notification_prefs'] as const
+const WORKSPACE_OF_MEMBERSHIP = { workspace: { table: 'workspaces', foreignKey: 'workspaces!workspace_members_workspace_id_fkey', columns: SESSION_WORKSPACE_COLUMNS }, ...ROLE_OF_MEMBERSHIP } as const
 
 // The membership and the workspace it opens, in one read: the workspace row only comes back through
 // the caller's own membership, under RLS.
@@ -120,14 +122,14 @@ const sessionWorkspaceOf = memoizedPerRequest(cache(async (base: SessionBase) =>
     // so every caller fails closed.
     let workspaceRefused = false
     let user = storedUser
-    let membership: { role: Enums<'workspace_role'>; box_scope: string; organization_staff: boolean; notification_prefs: Json | null } | null = null
+    let membership: { role: Enums<'workspace_role'>; roleId?: string | null; permissions?: ReadonlySet<PermissionKey>; box_scope: string; organization_staff: boolean; notification_prefs: Json | null } | null = null
     let workspace: SessionWorkspaceRow | null = null
     if (storedUser) {
         const opened = requestedWorkspaceId ?? (await unnamedWorkspaceOf(base, storedUser))
         const workspaceId = opened ?? storedUser.workspace_id
         const read = opened === null ? null : named && identity?.id === storedUser.id ? await named : await readMembership(supabase, storedUser.id, workspaceId)
         const row = read && (requestedWorkspaceId === null || namedOpensHere(base.scope, read.workspace?.organization_id ?? null)) ? read : null
-        membership = row ? { role: row.role, box_scope: row.box_scope, organization_staff: row.organization_staff, notification_prefs: row.notification_prefs } : null
+        membership = row ? { role: row.role, roleId: row.role_id, permissions: permissionsOfMembership(row), box_scope: row.box_scope, organization_staff: row.organization_staff, notification_prefs: row.notification_prefs } : null
         workspace = row?.workspace ?? null
         workspaceRefused = !row
         user = row ? { ...storedUser, workspace_id: workspaceId } : null

@@ -4,4 +4,4 @@ import { mobileApi } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
-export const POST = apiRoute(mobileApi.startOnboardingTrial, { auth: 'admin' }, startAppTrial)
+export const POST = apiRoute(mobileApi.startOnboardingTrial, { auth: { permission: 'workspace.settings' } }, startAppTrial)

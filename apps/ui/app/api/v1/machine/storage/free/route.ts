@@ -4,4 +4,4 @@ import { mobileApi } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
-export const POST = apiRoute(mobileApi.freeMachineStorage, { auth: 'admin' }, async ({ ctx, body }) => freeMachineStorage(ctx, body.refs))
+export const POST = apiRoute(mobileApi.freeMachineStorage, { auth: { permission: 'workspace.machine' } }, async ({ ctx, body }) => freeMachineStorage(ctx, body.refs))

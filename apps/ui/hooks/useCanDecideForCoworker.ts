@@ -19,5 +19,5 @@ export function useCanDecideForCoworker(agentId: string | undefined): boolean {
     if (!session) return true
     // The Chief of Staff sits in no Box: what it keeps is a workspace admin's to change.
     if (agentId === FOREMAN_AGENT_ID) return session.role === 'admin'
-    return boxAccessFor({ userId: session.user?.id ?? null, role: session.role, boxScope: session.boxScope }, space, grants) === 'manage'
+    return boxAccessFor({ userId: session.user?.id ?? null, role: session.role, boxScope: session.boxScope, permissions: session.permissions }, space, grants) === 'manage'
 }

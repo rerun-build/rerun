@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 // The device code stays in the ticket, encrypted: only this person's polls, in this workspace, can
 // take the approval.
-export const POST = apiRoute(mobileApi.startGrokSignIn, { auth: 'admin' }, async ({ ctx }) =>
+export const POST = apiRoute(mobileApi.startGrokSignIn, { auth: { permission: 'ai.providers' } }, async ({ ctx }) =>
     answeringConnectionErrors(async () => {
         const start = await signInStep(() => startGrokSignIn(ctx.workspace.id))
         return { ticket: mintGrokSignIn(ctx.userId, ctx.workspace.id, start), userCode: start.userCode, verificationUrl: start.verificationUrl, pollIntervalMs: start.pollIntervalMs, expiresAt: start.expiresAt }

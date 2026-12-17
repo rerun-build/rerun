@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 // The app polls this until the person has approved on xAI's page; the approval is stored the moment
 // it lands, so the tokens never reach the phone.
-export const POST = apiRoute(mobileApi.pollGrokSignIn, { auth: 'admin' }, async ({ ctx, body }) => {
+export const POST = apiRoute(mobileApi.pollGrokSignIn, { auth: { permission: 'ai.providers' } }, async ({ ctx, body }) => {
     const answer = await signInStep(async () => {
         const { deviceCode } = openGrokSignIn(body.ticket, ctx.userId, ctx.workspace.id)
         return grokKeysWhenApproved(deviceCode)

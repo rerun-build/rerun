@@ -6,7 +6,7 @@ import { mobileApi } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
-export const POST = apiRoute(mobileApi.finishClaudeSignIn, { auth: 'admin' }, async ({ ctx, body }) => {
+export const POST = apiRoute(mobileApi.finishClaudeSignIn, { auth: { permission: 'ai.providers' } }, async ({ ctx, body }) => {
     const keys = await signInStep(async () => {
         const { verifier, state } = openClaudeSignIn(body.ticket, ctx.userId)
         return claudeKeysFromCode(body.code, verifier, state)

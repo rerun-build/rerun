@@ -8,7 +8,7 @@ import { mobileApi } from '@rerun/contracts'
 export const dynamic = 'force-dynamic'
 
 // The PKCE pair stays sealed in the ticket: only this person's finish call can exchange the code.
-export const POST = apiRoute(mobileApi.startClaudeSignIn, { auth: 'admin' }, async ({ ctx }) =>
+export const POST = apiRoute(mobileApi.startClaudeSignIn, { auth: { permission: 'ai.providers' } }, async ({ ctx }) =>
     answeringConnectionErrors(async () => {
         if (!isClaudePlanOffered(ctx.workspace)) throw new ConnectionInputError('claudePlanNotOffered')
         const start = startClaudeSignIn()

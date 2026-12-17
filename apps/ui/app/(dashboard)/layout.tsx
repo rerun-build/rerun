@@ -31,6 +31,7 @@ import { staffFeaturesOf, workspaceFeaturesOf } from '@/lib/workspace/features.s
 import { runsOnOrganizationKey } from '@/ee/services/organization-workspace-models.service'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isWhiteLabel } from '@rerun/contracts'
+import { legacyPermissions } from '@/lib/auth/role-permissions'
 import { getTranslations } from 'next-intl/server'
 import { RouteMessages } from '@/components/i18n/RouteMessages'
 
@@ -76,7 +77,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     ])
     const initialFeatures: InitialWorkspaceFeatures = managedWorkspace && features ? { workspaceId: managedWorkspace.id, features, modelsOnOrganizationKey } : null
     // The session this request already verified, so the browser does not read it again before the board.
-    const initialSession: InitialSession | null = session.user && session.workspace && session.membership ? { user: session.user, workspace: session.workspace, role: session.membership.role, boxScope: session.membership.box_scope, organizationStaff: session.membership.organization_staff, notificationPrefs: session.membership.notification_prefs } : null
+    const initialSession: InitialSession | null = session.user && session.workspace && session.membership ? { user: session.user, workspace: session.workspace, role: session.membership.role, roleId: session.membership.roleId ?? null, permissions: [...(session.membership.permissions ?? legacyPermissions(session.membership.role))], boxScope: session.membership.box_scope, organizationStaff: session.membership.organization_staff, notificationPrefs: session.membership.notification_prefs } : null
     // The mirrors of the column's preferences, open state and placement, to render it already in place.
     const foremanOpen = parseForemanOpen(cookieStore.get(FOREMAN_OPEN_COOKIE)?.value)
     const foremanPlacement = parseForemanPlacement(cookieStore.get(FOREMAN_PLACEMENT_COOKIE)?.value)

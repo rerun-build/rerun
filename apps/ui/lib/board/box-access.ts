@@ -1,4 +1,7 @@
+import { boxAccessOf as roleBoxAccess, type PermissionKey } from '@rerun/contracts'
+
 import { toBoxScope, type BoxScope } from '@/app/api/_auth/box-scope'
+import { legacyPermissions } from '@/lib/auth/role-permissions'
 
 // The access rule of a Box, for the server (app/api/_auth/access.ts) and the board alike; the database
 // holds the same in visible_space_ids(). The board only decides which buttons are open with it: every
@@ -17,20 +20,25 @@ export function toAccessLevel(value: string | null | undefined): AccessLevel | n
     return value === 'manage' || value === 'use' ? value : null
 }
 
-export function boxAccessRule({ admin, grant, boxScope, visibility }: { admin: boolean; grant: AccessLevel | null; boxScope: BoxScope; visibility: string | null | undefined }): BoxAccess {
-    if (admin) return 'manage'
-    if (grant) return grant
-    return boxScope === 'all' && toVisibility(visibility) === 'workspace' ? 'use' : 'none'
+// The role says what, the Box says where: a role with every Box in hand manages them all, one that sees
+// every Box uses them all (packages/contracts/src/permissions.ts).
+export function boxAccessRule({ permissions, grant, boxScope, visibility }: { permissions: ReadonlySet<PermissionKey>; grant: AccessLevel | null; boxScope: BoxScope; visibility: string | null | undefined }): BoxAccess {
+    return roleBoxAccess({ permissions, grant, boxScope, visibility: toVisibility(visibility) })
 }
 
 export type SpaceGrant = { space_id: string; user_id: string; access: string }
 
-export type BoxViewer = { userId: string | null; role: 'admin' | 'member' | null; boxScope: BoxScope | null }
+// `permissions` are the role's; a viewer read without them (a fixture) holds what its legacy role did.
+export type BoxViewer = { userId: string | null; role: 'admin' | 'member' | null; boxScope: BoxScope | null; permissions?: ReadonlySet<PermissionKey> | null }
+
+export function viewerPermissions(viewer: Pick<BoxViewer, 'role' | 'permissions'>): ReadonlySet<PermissionKey> {
+    return viewer.permissions ?? legacyPermissions(viewer.role)
+}
 
 export function boxAccessFor(viewer: BoxViewer, space: { id: string; visibility?: string | null } | null | undefined, grants: readonly SpaceGrant[]): BoxAccess {
     if (!space || !viewer.userId || !viewer.role) return 'none'
     const grant = grants.find(row => row.space_id === space.id && row.user_id === viewer.userId)
-    return boxAccessRule({ admin: viewer.role === 'admin', grant: toAccessLevel(grant?.access), boxScope: toBoxScope(viewer.boxScope), visibility: space.visibility })
+    return boxAccessRule({ permissions: viewerPermissions(viewer), grant: toAccessLevel(grant?.access), boxScope: toBoxScope(viewer.boxScope), visibility: space.visibility })
 }
 
 export const BOX_MANAGE_REASON = 'Only an admin or a manager of this Box can change this'

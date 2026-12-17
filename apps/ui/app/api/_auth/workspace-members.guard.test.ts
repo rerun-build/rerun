@@ -59,7 +59,7 @@ function listRead(literal: ts.StringLiteralLike): string | null {
     if (!ts.isCallExpression(parent)) return 'used outside a call'
     const name = called(parent)
     if (name === 'from') return chainOf(parent).some(method => WRITES.has(method)) ? null : 'a raw read'
-    if (name === 'selectSingle' || name === 'selectMaybeSingle') {
+    if (name === 'selectSingle' || name === 'selectMaybeSingle' || name === 'selectMaybeSingleWithJoins') {
         const filters = parent.arguments.find((arg): arg is ts.ObjectLiteralExpression => ts.isObjectLiteralExpression(arg))
         const keys = filters ? keysOf(filters) : []
         return keys.includes('user_id') && keys.includes('workspace_id') ? null : 'one row, whose person is not named'
@@ -76,7 +76,7 @@ const LISTS_ALLOWED: Record<string, { reads: number; why: string }> = {
     'app/api/_services/workspace.service.ts': { reads: 1, why: "the caller's own switcher, with the client workspaces they opened" },
     'app/(authflow)/(onboarding)/welcome/page.tsx': { reads: 1, why: "the caller's own switcher" },
     'app/(authflow)/(onboarding)/auth/mcp/page.tsx': { reads: 1, why: "the caller's own admin workspaces, to pick the one a key is issued for" },
-    'supabase/session/getServerSession.ts': { reads: 4, why: "the caller's own membership and workspaces, each read with the workspace it opens, to pick one the host opens" },
+    'supabase/session/getServerSession.ts': { reads: 3, why: "the caller's own membership and workspaces, each read with the workspace it opens, to pick one the host opens" },
     'supabase/session/SessionProvider.tsx': { reads: 3, why: "the caller's own rows with their workspaces, all that RLS answers" },
     'ee/services/organization-brand.service.ts': { reads: 1, why: 'the workspaces one account works in, the ones it only runs left out, for the brand of its sign-in email' },
     'ee/services/organization-sign-in.service.ts': { reads: 1, why: "the people of one organization, to whom alone its sign-in mails a code; nothing is shown" },
@@ -84,6 +84,8 @@ const LISTS_ALLOWED: Record<string, { reads: number; why: string }> = {
     'ee/services/organization-reach.service.ts': { reads: 1, why: "one account's own memberships, to tell whether it works beyond an organization; nothing is shown" },
     'ee/services/organization-staff.service.ts': { reads: 2, why: 'the staff rows of one person or one workspace, taken away with their team' },
     'app/api/_services/run-alert-settings.service.ts': { reads: 1, why: "one account's own memberships, whose alert emails its unsubscribe link stops" },
+    'app/api/_services/board-hub.service.ts': { reads: 1, why: 'every member, staff included, to keep a coworker moved by the hub at the same reach for each; nothing is shown' },
+    'lib/auth/role-permissions.ts': { reads: 1, why: 'the name of the key that joins a membership to its role' },
     'app/api/_services/notification-prefs.service.ts': { reads: 2, why: "the settings of members a caller already chose, staff left out by its own reads; one account's own memberships, whose run email its unsubscribe link stops" },
 }
 

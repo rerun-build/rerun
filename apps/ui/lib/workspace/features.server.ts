@@ -3,11 +3,11 @@ import 'server-only'
 import { cache } from 'react'
 import { FULL_ACCESS, effectiveWorkspaceFeatures, organizationStaffFeatures, ownWorkspaceSettings, readWorkspaceSettings, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
 
-import { AccessDeniedError, type Actor } from '@/app/api/_auth/access'
+import { AccessDeniedError, MissingPermissionError, can, type Actor } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { meetsNeed, toolFeatureNeeds, type FeatureNeed } from './feature-tools'
+import { meetsNeed, toolFeatureNeeds, toolPermission, type FeatureNeed } from './feature-tools'
 
 export class FeatureUnavailableError extends AccessDeniedError {
     constructor() {
@@ -64,9 +64,12 @@ export function assertActorCoworkerConfig(actor: Actor, level: 'view' | 'edit'):
     return assertActorNeeds(actor, [{ coworkerConfig: level }])
 }
 
-// A tool of the account server, the Chief of Staff or a coworker's hub, with the arguments it came with.
-export function assertToolAllowed(actor: Actor, tool: string, args?: Record<string, unknown>): Promise<void> {
-    return assertActorNeeds(actor, toolFeatureNeeds(tool, args))
+// A tool of the account server, the Chief of Staff or a coworker's hub, with the arguments it came with:
+// the organization leaves it open and the caller's role holds what it needs.
+export async function assertToolAllowed(actor: Actor, tool: string, args?: Record<string, unknown>): Promise<void> {
+    await assertActorNeeds(actor, toolFeatureNeeds(tool, args))
+    const permission = toolPermission(tool)
+    if (permission && !can(actor, permission)) throw new MissingPermissionError(permission)
 }
 
 // The session's context, once what the call needs is open to it.
