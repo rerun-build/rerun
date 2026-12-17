@@ -1,7 +1,7 @@
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { recordPaidDataUsage, recordRerunUsage, settlePaidCall } from './rerunBudget.service'
+import { logRerunUsage, recordOrganizationKeyUsage, recordPaidDataUsage, recordRerunUsage, settlePaidCall } from './rerunBudget.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/webhooks/emit', () => ({ workspaceListensTo: vi.fn(async () => false), emitWebhookEvent: vi.fn() }))
@@ -31,6 +31,7 @@ beforeEach(() => {
 
 afterEach(() => {
     vi.mocked(console.error).mockRestore()
+    vi.unstubAllEnvs()
 })
 
 describe('recordRerunUsage', () => {
@@ -38,7 +39,40 @@ describe('recordRerunUsage', () => {
         await recordRerunUsage(USAGE)
 
         expect(rpc).toHaveBeenCalledWith('consume_rerun_credit', { p_workspace_id: 7, p_micros: 1_500 })
-        expect(insert).toHaveBeenCalledWith(expect.objectContaining({ workspace_id: 7, billed: true, cost_micros: 1_500 }))
+        expect(insert).toHaveBeenCalledWith(expect.objectContaining({ workspace_id: 7, billed: true, cost_micros: 1_500, billed_micros: 1_500 }))
+    })
+
+    it('debits the cost times the margin, and keeps what OpenRouter charged next to it', async () => {
+        vi.stubEnv('RERUN_CREDIT_PRICE_MULTIPLIER', '1.25')
+
+        await recordRerunUsage(USAGE)
+
+        expect(rpc).toHaveBeenCalledWith('consume_rerun_credit', { p_workspace_id: 7, p_micros: 1_875 })
+        expect(insert).toHaveBeenCalledWith(expect.objectContaining({ billed: true, cost_micros: 1_500, billed_micros: 1_875 }))
+    })
+
+    it.each(['abc', '0', '-1', ''])('debits at cost when the margin reads %j', async value => {
+        vi.stubEnv('RERUN_CREDIT_PRICE_MULTIPLIER', value)
+
+        await recordRerunUsage(USAGE)
+
+        expect(rpc).toHaveBeenCalledWith('consume_rerun_credit', { p_workspace_id: 7, p_micros: 1_500 })
+    })
+
+    it('takes nothing for a call an organization paid with its key, whatever the margin', async () => {
+        vi.stubEnv('RERUN_CREDIT_PRICE_MULTIPLIER', '1.25')
+
+        await recordOrganizationKeyUsage(USAGE)
+
+        expect(rpc).not.toHaveBeenCalled()
+        expect(insert).toHaveBeenCalledWith(expect.objectContaining({ billed: false, paid_by: 'organization', cost_micros: 1_500, billed_micros: 0 }))
+    })
+
+    it('takes nothing for the call of the onboarding guide, on the house', async () => {
+        await logRerunUsage(USAGE)
+
+        expect(rpc).not.toHaveBeenCalled()
+        expect(insert).toHaveBeenCalledWith(expect.objectContaining({ billed: false, paid_by: 'rerun', cost_micros: 1_500, billed_micros: 0 }))
     })
 
     it('still records the call when the debit fails, then says so', async () => {

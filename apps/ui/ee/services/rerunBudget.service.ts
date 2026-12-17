@@ -1,6 +1,7 @@
 import { DAY_MS, LOW_CREDIT_SHARE, type RerunTier } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
+import { rerunCreditBilledMicros } from '@/ee/lib/billing/rerun-credit-price'
 import { billedMicros } from '@/lib/paid-data/pricing'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -121,14 +122,16 @@ export async function grantRerunTopup(workspaceId: number, micros: number): Prom
 type RerunUsage = { workspaceId: number; engineAgentId?: string | null; model: string; tier: RerunTier | null; inputTokens: number; outputTokens: number; costMicros: number }
 
 // A debit that did not land still records the call, so what was spent can be found again, then
-// throws: the caller is the one that knows how loud to be.
+// throws: the caller is the one that knows how loud to be. `costMicros` is what OpenRouter charged;
+// the workspace is debited that times the credit's price multiplier.
 export async function recordRerunUsage(params: RerunUsage): Promise<void> {
+    const billed = rerunCreditBilledMicros(params.costMicros)
     // Spends the month's budget first and falls through to the top-up, which is what keeps a
     // signup allowance from being wiped by the plan's budget landing on the row.
-    const debit = await consumeRerunCredit(params.workspaceId, params.costMicros)
-    await insertRerunUsage(params, true)
+    const debit = await consumeRerunCredit(params.workspaceId, billed)
+    await insertRerunUsage(params, billed)
     if (debit) throw debit
-    void announceLowCredit(params.workspaceId, params.costMicros)
+    void announceLowCredit(params.workspaceId, billed)
 }
 
 async function consumeRerunCredit(workspaceId: number, micros: number): Promise<Error | null> {
@@ -163,21 +166,24 @@ async function announceLowCredit(workspaceId: number, spentMicros: number): Prom
 // What Rerun paid OpenRouter, without taking it off the workspace's credit: the onboarding foreman
 // is on the house, and the admin stats still count what it cost.
 export async function logRerunUsage(params: RerunUsage): Promise<void> {
-    await insertRerunUsage(params, false)
+    await insertRerunUsage(params, null)
 }
 
 // A call an organization paid with its own key: recorded for its console, never taken from the credit.
 export async function recordOrganizationKeyUsage(params: RerunUsage): Promise<void> {
-    await insertRerunUsage(params, false, 'organization')
+    await insertRerunUsage(params, null, 'organization')
 }
 
-async function insertRerunUsage(params: RerunUsage, billed: boolean, paidBy: 'rerun' | 'organization' = 'rerun'): Promise<void> {
+// `cost_micros` is what OpenRouter charged, `billed_micros` what came off the credit. `debitedMicros`
+// is null for a call nobody was debited for, recorded with 0.
+async function insertRerunUsage(params: RerunUsage, debitedMicros: number | null, paidBy: 'rerun' | 'organization' = 'rerun'): Promise<void> {
     const { error } = await createServiceRoleClient()
         .from('rerun_usage_events')
         .insert<Database['public']['Tables']['rerun_usage_events']['Insert']>({
             workspace_id: params.workspaceId,
             engine_agent_id: params.engineAgentId ?? null,
-            billed,
+            billed: debitedMicros !== null,
+            billed_micros: debitedMicros ?? 0,
             paid_by: paidBy,
             model: params.model,
             tier: params.tier,

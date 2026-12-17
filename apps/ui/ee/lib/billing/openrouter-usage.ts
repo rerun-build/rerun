@@ -8,7 +8,14 @@
 // 0 or null on every other call. The cost handed to the caller is the sum, so it is what we pay
 // whichever way the call was routed.
 
+import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
+
 export type OpenRouterUsage = { prompt_tokens?: number; completion_tokens?: number; cost?: number; cost_details?: { upstream_inference_cost?: number | null } | null }
+
+// `billedMicros` turns what a call cost us into what the caller is billed for it. Given, the usage
+// handed on carries that billed cost, so a box shows what came off its credit; `onUsage` still gets
+// what OpenRouter charged.
+type MeteredOptions = { billedMicros?: (costMicros: number) => number }
 
 function readUsage(value: unknown): OpenRouterUsage | null {
     if (!value || typeof value !== 'object') return null
@@ -40,9 +47,19 @@ function decodedHeaders(headers: Headers): Headers {
     return decoded
 }
 
+// The frame as the caller reads it: the billed cost in place of ours, the provider's share folded
+// into it already, so nothing adds it a second time.
+function billedFrame(frame: Record<string, unknown>, usage: OpenRouterUsage, billedMicros: (costMicros: number) => number): Record<string, unknown> {
+    const raw = frame.usage as Record<string, unknown>
+    const cost = billedMicros(Math.round((usage.cost ?? 0) * MICROS_PER_USD)) / MICROS_PER_USD
+    const costDetails = raw.cost_details && typeof raw.cost_details === 'object' ? { cost_details: { ...raw.cost_details, upstream_inference_cost: null } } : {}
+    return { ...frame, usage: { ...raw, cost, ...costDetails } }
+}
+
 // Passes the response through untouched and calls `onUsage` once, when the stream ends. A
-// non-streaming answer is read in one go; anything that is not JSON is left alone.
-export function meteredFetch(onUsage: (usage: OpenRouterUsage) => void): typeof globalThis.fetch {
+// non-streaming answer is read in one go; anything that is not JSON is left alone. With
+// `billedMicros`, only the usage frame changes, and a stream is handed on line by line.
+export function meteredFetch(onUsage: (usage: OpenRouterUsage) => void, { billedMicros }: MeteredOptions = {}): typeof globalThis.fetch {
     return async (input, init) => {
         const upstream = await fetch(input as RequestInfo, init ? { ...init, body: withUsageAsked(init.body) } : init)
 
@@ -50,10 +67,14 @@ export function meteredFetch(onUsage: (usage: OpenRouterUsage) => void): typeof 
         if (!upstream.ok || !upstream.body) return upstream
 
         if (!contentType.includes('text/event-stream')) {
-            const text = await upstream.text()
+            let text = await upstream.text()
             try {
-                const usage = readUsage(JSON.parse(text))
-                if (usage) onUsage(usage)
+                const frame = JSON.parse(text) as Record<string, unknown>
+                const usage = readUsage(frame)
+                if (usage) {
+                    onUsage(usage)
+                    if (billedMicros) text = JSON.stringify(billedFrame(frame, usage, billedMicros))
+                }
             } catch {}
             return new Response(text, { status: upstream.status, headers: decodedHeaders(upstream.headers) })
         }
@@ -61,32 +82,40 @@ export function meteredFetch(onUsage: (usage: OpenRouterUsage) => void): typeof 
         let pending = ''
         let captured: OpenRouterUsage | null = null
         const decoder = new TextDecoder()
+        const encoder = new TextEncoder()
 
         // Only the last frame carries the usage: the deltas before it are not parsed, which on a long
-        // answer was most of what this proxy spent its CPU on.
-        const readLine = (line: string) => {
-            if (!line.includes('"usage"')) return
+        // answer was most of what this proxy spent its CPU on. Answers the line to hand on.
+        const readLine = (line: string): string => {
+            if (!line.includes('"usage"')) return line
             const trimmed = line.trim()
-            if (!trimmed.startsWith('data:')) return
+            if (!trimmed.startsWith('data:')) return line
             const payload = trimmed.slice(5).trim()
-            if (!payload || payload === '[DONE]') return
+            if (!payload || payload === '[DONE]') return line
             try {
-                const usage = readUsage(JSON.parse(payload))
-                if (usage) captured = usage
-            } catch {}
+                const frame = JSON.parse(payload) as Record<string, unknown>
+                const usage = readUsage(frame)
+                if (!usage) return line
+                captured = usage
+                return billedMicros ? `data: ${JSON.stringify(billedFrame(frame, usage, billedMicros))}${line.endsWith('\r') ? '\r' : ''}` : line
+            } catch {
+                return line
+            }
         }
 
         const tee = new TransformStream<Uint8Array, Uint8Array>({
             transform(chunk, controller) {
-                controller.enqueue(chunk)
+                if (!billedMicros) controller.enqueue(chunk)
                 pending += decoder.decode(chunk, { stream: true })
                 const lines = pending.split('\n')
                 pending = lines.pop() ?? ''
-                for (const line of lines) readLine(line)
+                const handedOn = lines.map(line => readLine(line))
+                if (billedMicros && handedOn.length) controller.enqueue(encoder.encode(`${handedOn.join('\n')}\n`))
             },
             // A last frame sent without its trailing newline is still read.
-            flush() {
-                readLine(pending + decoder.decode())
+            flush(controller) {
+                const last = readLine(pending + decoder.decode())
+                if (billedMicros && last) controller.enqueue(encoder.encode(last))
                 if (captured) onUsage(captured)
             },
         })

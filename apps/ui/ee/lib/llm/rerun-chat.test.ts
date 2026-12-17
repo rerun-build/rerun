@@ -45,6 +45,7 @@ describe('POST /api/llm/chat/completions', () => {
     })
 
     afterEach(() => {
+        vi.unstubAllEnvs()
         if (originalMaxKey === undefined) delete process.env.RERUN_MAX_API_KEY
         else process.env.RERUN_MAX_API_KEY = originalMaxKey
         if (originalOpenRouterKey === undefined) delete process.env.OPENROUTER_API_KEY
@@ -172,6 +173,26 @@ describe('POST /api/llm/chat/completions', () => {
         expect(recordRerunUsage).toHaveBeenLastCalledWith(expect.objectContaining({ engineAgentId: 'prospector' }))
     })
 
+    it('hands the box the cost its credit was debited, and records what OpenRouter charged', async () => {
+        vi.stubEnv('RERUN_CREDIT_PRICE_MULTIPLIER', '1.25')
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage: { cost: 0.001 } }))
+        vi.mocked(recordRerunUsage).mockResolvedValue()
+
+        const answer = (await (await POST(request())).json()) as { usage: { cost: number } }
+
+        expect(answer.usage.cost).toBeCloseTo(0.00125, 10)
+        expect(recordRerunUsage).toHaveBeenLastCalledWith(expect.objectContaining({ costMicros: 1000 }))
+    })
+
+    it('hands the box the cost OpenRouter charged when the credit is sold at cost', async () => {
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage: { cost: 0.001 } }))
+        vi.mocked(recordRerunUsage).mockResolvedValue()
+
+        const answer = (await (await POST(request())).json()) as { usage: { cost: number } }
+
+        expect(answer.usage.cost).toBe(0.001)
+    })
+
     it('logs a usage that could not be recorded', async () => {
         vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage: { cost: 0.001 } }))
         vi.mocked(recordRerunUsage).mockRejectedValue(new Error('[credit] failed to take 1000 micros off workspace 1: db down'))
@@ -265,6 +286,16 @@ describe('POST /api/llm/chat/completions', () => {
             expect(recordOrganizationKeyUsage).toHaveBeenCalledWith(expect.objectContaining({ workspaceId: 1, model: 'openai/gpt-agency', tier: 'smart', costMicros: 2000 }))
             expect(recordRerunUsage).not.toHaveBeenCalled()
             vi.mocked(hasRemainingBudget).mockReturnValue(true)
+        })
+
+        it('runs at cost on its key, whatever the margin on the Rerun credit', async () => {
+            vi.stubEnv('RERUN_CREDIT_PRICE_MULTIPLIER', '1.25')
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage: { cost: 0.002 } }))
+
+            const answer = (await (await POST(request(RERUN_MODELS.smart))).json()) as { usage: { cost: number } }
+
+            expect(answer.usage.cost).toBe(0.002)
+            expect(recordOrganizationKeyUsage).toHaveBeenLastCalledWith(expect.objectContaining({ costMicros: 2000 }))
         })
 
         it("keeps Rerun's model on a tier it left empty", async () => {

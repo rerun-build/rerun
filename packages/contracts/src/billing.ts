@@ -114,7 +114,8 @@ export const CREDIT_USD_PER_PACK = 10
 export const CREDITS_PER_PACK = creditsFromUsd(CREDIT_USD_PER_PACK)
 
 // A pack is bought once, outside the plan, and its credit never expires: no renewal resets it. No
-// discount on it either: model credit is resold at cost.
+// discount on it either: a dollar of the pack is a dollar of credit, and a model call takes off what
+// OpenRouter charged times the hub's RERUN_CREDIT_PRICE_MULTIPLIER.
 export const CREDIT_PACK_PRICE_CENTS = 1000
 
 export const MAX_CREDIT_PACKS_PER_PURCHASE = 100

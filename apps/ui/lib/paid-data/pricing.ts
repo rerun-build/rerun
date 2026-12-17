@@ -1,10 +1,9 @@
 import { PAID_DATA_DEFAULT_PRICE_MULTIPLIER } from '@rerun/contracts'
+import { priceMultiplierFromEnv } from '@/lib/price-multiplier'
 
-// What a workspace pays for a paid data call, as a multiple of what Treg charged us. An env var so
-// the margin moves without a deploy.
+// What a workspace pays for a paid data call, as a multiple of what Treg charged us.
 export function paidDataPriceMultiplier(): number {
-    const value = Number(process.env.PAID_DATA_PRICE_MULTIPLIER)
-    return Number.isFinite(value) && value > 0 ? value : PAID_DATA_DEFAULT_PRICE_MULTIPLIER
+    return priceMultiplierFromEnv('PAID_DATA_PRICE_MULTIPLIER', PAID_DATA_DEFAULT_PRICE_MULTIPLIER)
 }
 
 export function billedMicros(providerCostMicros: number): number {

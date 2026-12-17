@@ -70,6 +70,49 @@ describe('meteredFetch', () => {
         expect(onUsage.mock.calls[0]?.[0].cost).toBeCloseTo(0.0021, 10)
     })
 
+    describe('with a billed cost', () => {
+        const byOneAndAQuarter = (costMicros: number) => Math.round(costMicros * 1.25)
+
+        it('hands on the billed cost of a non-streamed answer, and reads ours', async () => {
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => decodedGzipAnswer())
+            const onUsage = vi.fn()
+
+            const res = await meteredFetch(onUsage, { billedMicros: byOneAndAQuarter })('https://openrouter.test', { method: 'POST', body: '{}' })
+
+            expect(await res.json()).toEqual({ ...answer, usage: { ...answer.usage, cost: 0.00125 } })
+            expect(onUsage).toHaveBeenCalledWith(answer.usage)
+        })
+
+        it('folds the provider bill into the billed cost, so nothing adds it twice', async () => {
+            const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.0004, cost_details: { upstream_inference_cost: 0.0036 } }
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [], usage }))
+
+            const res = await meteredFetch(() => {}, { billedMicros: byOneAndAQuarter })('https://openrouter.test', { method: 'POST', body: '{}' })
+
+            expect((await res.json()).usage).toEqual({ ...usage, cost: 0.005, cost_details: { upstream_inference_cost: null } })
+        })
+
+        it('rewrites only the usage frame of a stream, cut anywhere, its last line without a newline', async () => {
+            const delta = `data: ${JSON.stringify({ choices: [{ delta: { content: 'hi' } }] })}\n\n`
+            const usage = { prompt_tokens: 10, completion_tokens: 2, cost: 0.002 }
+            const body = `${delta}data: ${JSON.stringify({ choices: [], usage })}\n\ndata: [DONE]`
+            const encoder = new TextEncoder()
+            const stream = new ReadableStream<Uint8Array>({
+                start(controller) {
+                    for (let at = 0; at < body.length; at += 7) controller.enqueue(encoder.encode(body.slice(at, at + 7)))
+                    controller.close()
+                },
+            })
+            vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(stream, { status: 200, headers: { 'content-type': 'text/event-stream' } }))
+            const onUsage = vi.fn()
+
+            const res = await meteredFetch(onUsage, { billedMicros: byOneAndAQuarter })('https://openrouter.test', { method: 'POST', body: '{}' })
+
+            expect(await res.text()).toBe(`${delta}data: ${JSON.stringify({ choices: [], usage: { ...usage, cost: 0.0025 } })}\n\ndata: [DONE]`)
+            expect(onUsage).toHaveBeenCalledWith(usage)
+        })
+    })
+
     it('asks OpenRouter for the cost', async () => {
         const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => decodedGzipAnswer())
 

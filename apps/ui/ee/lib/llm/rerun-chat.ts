@@ -3,6 +3,7 @@ import { PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, RERUN_BUDGET_ERROR_CODE, rer
 import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { meteredFetch, type OpenRouterUsage } from '@/ee/lib/billing/openrouter-usage'
+import { rerunCreditBilledMicros, rerunCreditPriceMultiplier } from '@/ee/lib/billing/rerun-credit-price'
 import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
 import { addWorkspaceKeySpend, markModelKey, openModelKey, workspaceKeySpentThisMonth, workspaceModelPlanOf } from '@/ee/services/organization-workspace-models.service'
 import { routeModel, upstreamModelOf, type WorkspaceModelPlan } from './workspace-model-route'
@@ -82,13 +83,15 @@ export async function POST(req: Request) {
         }).catch(logUsageFailure)
     }
 
-    // The wrapper asks OpenRouter for the real credit cost and reads it back from the last frame,
-    // so we decrement exactly what we pay. It passes every byte through untouched.
+    // The wrapper asks OpenRouter for the real credit cost and reads it back from the last frame:
+    // `settle` gets what we pay, the credit is debited that times its price multiplier, and the box
+    // reads the debited cost in that same frame, so its runs add up to what the credit lost. At cost,
+    // every byte passes through untouched.
     //
     // A box that hangs up stops a streaming generation, and its bill, upstream. A non-streaming one
     // runs to the end and is billed in full whatever we do, so its answer is left to arrive: aborting
     // it would only lose the usage frame `settle` needs.
-    const upstream = await meteredFetch(settle)(OPENROUTER_URL, {
+    const upstream = await meteredFetch(settle, rerunCreditPriceMultiplier() === 1 ? {} : { billedMicros: rerunCreditBilledMicros })(OPENROUTER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${demoKey}` },
         body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body, cacheTtl), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
