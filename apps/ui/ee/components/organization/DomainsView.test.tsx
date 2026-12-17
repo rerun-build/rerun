@@ -48,7 +48,7 @@ describe('DomainsView', () => {
         await render(view())
         expect(container.textContent).toContain('It points elsewhere.')
         expect(container.textContent).toContain('edge.rerun.work')
-        expect(buttons().filter(candidate => candidate.textContent === 'Check now')).toHaveLength(1)
+        expect(buttons().filter(candidate => candidate.getAttribute('aria-label') === 'Check now')).toHaveLength(1)
     })
 
     it('shows what to publish again, and a check, for a domain still served whose DNS left', async () => {

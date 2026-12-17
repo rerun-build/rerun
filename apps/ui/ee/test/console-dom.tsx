@@ -29,8 +29,10 @@ export const clear = () => act(async () => root.render(null))
 
 export const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
 
+const named = (name: string) => (candidate: HTMLButtonElement) => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name
+
 export function button(name: string): HTMLButtonElement {
-    const found = buttons().find(candidate => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name)
+    const found = buttons().find(named(name))
     if (!found) throw new Error(`no button "${name}", only: ${buttons().map(candidate => candidate.textContent || candidate.getAttribute('aria-label')).join(', ')}`)
     return found
 }
@@ -38,7 +40,7 @@ export function button(name: string): HTMLButtonElement {
 export const click = (element: HTMLElement) => act(async () => element.click())
 
 // The last one: a dialog is portaled after the page.
-export const lastButton = (name: string) => buttons().findLast(candidate => candidate.textContent?.trim() === name)!
+export const lastButton = (name: string) => buttons().findLast(named(name))!
 
 export async function type(selector: string, value: string) {
     const input = document.querySelector<HTMLInputElement>(selector)
