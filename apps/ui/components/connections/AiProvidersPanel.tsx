@@ -1,5 +1,7 @@
 'use client'
 
+import { enableSmartRoutingForAllAction } from '@/app/api/_actions/workspace-connection.actions'
+import { invalidateLoadedAgentContexts } from '@/hooks/useAgentContext'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { AddProviderPage } from '@/components/connections/AddProviderPage'
@@ -184,8 +186,19 @@ export function AiProvidersPanel({
         void setRoutes(next).then(result => {
             if (!result.success) toast.error(errorText(result, t('errors.routesFailed')))
         })
+    const routeEveryCoworker = () =>
+        enableSmartRoutingForAllAction()
+            .then(result => {
+                if (!result.success) return void toast.error(errorText(result, t('errors.smartRoutingForAllFailed')))
+                invalidateLoadedAgentContexts()
+                if (result.failed.length > 0) toast.warning(t('panel.routes.forAllFailed', { count: result.failed.length, names: result.failed.join(', ') }))
+                else toast.success(result.switched > 0 ? t('panel.routes.forAllDone', { count: result.switched }) : t('panel.routes.forAllAlready'))
+            })
+            .catch(() => void toast.error(t('errors.smartRoutingForAllFailed')))
     // An engine older than Smart routing has no Routes to show.
-    const routesSection = routingOffered ? { list: routes.routes, onSave: (list: ModelRoute[]) => saveRoutes({ ...routes, routes: list }), enabled: routes.enabled, onEnabledChange: (enabled: boolean) => saveRoutes({ ...routes, enabled }) } : undefined
+    const routesSection = routingOffered
+        ? { list: routes.routes, onSave: (list: ModelRoute[]) => saveRoutes({ ...routes, routes: list }), enabled: routes.enabled, onEnabledChange: (enabled: boolean) => saveRoutes({ ...routes, enabled }), onUseForAll: routeEveryCoworker }
+        : undefined
 
     const offeredPlans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered })
     // The list's step is the section, so moving through the menu slides the page and its header too.

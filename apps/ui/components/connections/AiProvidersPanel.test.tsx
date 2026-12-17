@@ -16,6 +16,7 @@ const state = vi.hoisted(() => ({ credit: { usedMicros: 4, budgetMicros: 10, res
 vi.mock('@/supabase/session/SessionProvider', () => ({ useIsWorkspaceAdmin: () => true, useSession: () => ({ workspace: null }) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/hooks/useRerunCredit', () => ({ useRerunCredit: () => state.credit }))
+vi.mock('@/app/api/_actions/workspace-connection.actions', () => ({ enableSmartRoutingForAllAction: vi.fn() }))
 // The slide between pages waits on an exit animation that never ends outside a browser.
 vi.mock('@/components/ui/panel-steps', () => ({ PanelSteps: ({ children }: { children: ReactNode }) => children }))
 vi.mock('@/components/connections/NoPlanNotice', () => ({ NoPlanNotice: () => null, useNeedsPlanToConnect: () => false, useClaudePlanOffered: () => true }))

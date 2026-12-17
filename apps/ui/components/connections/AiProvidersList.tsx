@@ -36,7 +36,7 @@ type AiSectionsProps = {
     onPickDefault: (pick: BoxDefault) => void
     onSaveBackups: (next: BoxBackupModels) => void
     // The kinds of task Smart routing tells apart. Absent, the section keeps the default model and the backups only.
-    routes?: { list: ModelRoute[]; onSave: (next: ModelRoute[]) => void } & Pick<RoutesGroupProps, 'enabled' | 'onEnabledChange'>
+    routes?: { list: ModelRoute[]; onSave: (next: ModelRoute[]) => void } & Pick<RoutesGroupProps, 'enabled' | 'onEnabledChange' | 'onUseForAll'>
 }
 
 type ListedSection = Exclude<AiSection, 'included'>
@@ -149,7 +149,7 @@ function ModelsBlock({ connections, current, credit, backups, routes, readOnlyRe
             <Group title={t('panel.groups.default')}>
                 <DefaultRow connections={connections} current={current} credit={credit} onPick={onPickDefault} onFix={onOpen} readOnlyReason={readOnlyReason} />
             </Group>
-            {routes && <RoutesGroup enabled={routes.enabled} onEnabledChange={routes.onEnabledChange} routes={routes.list} connections={connections} current={current} credit={credit} onChange={routes.onSave} readOnlyReason={readOnlyReason} />}
+            {routes && <RoutesGroup enabled={routes.enabled} onEnabledChange={routes.onEnabledChange} onUseForAll={routes.onUseForAll} routes={routes.list} connections={connections} current={current} credit={credit} onChange={routes.onSave} readOnlyReason={readOnlyReason} />}
             <BackupsGroup connections={connections} backups={backups} current={current} credit={credit} onChange={onSaveBackups} readOnlyReason={readOnlyReason} />
         </>
     )
