@@ -1,16 +1,18 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { usePrefersReducedMotion } from '@rerun/ui/motion'
+import { MOTION } from '@rerun/ui/motion'
 import { type CSSProperties, type ReactNode, useRef, useState } from 'react'
 
 import { SidePanelResizeHandle } from '@/components/layout/SidePanelResizeHandle'
-import { useUiDirection } from '@rerun/ui/locale'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { useDetailsBesideChat } from '@/components/workspace-view/useDetailsOpen'
 import { isTypingTarget } from '@/lib/typing-target'
 import { DETAILS_COLUMN_WIDTH } from '@/lib/workspace-view'
 import { cn } from '@/lib/utils'
+
+// The closed room without its own transition: a column swapped with whoever takes the middle closes at once.
+const { transition: NARROWING, ...NARROW } = MOTION.widen.exit
 
 type DetailsColumnProps = {
     label: string
@@ -22,24 +24,23 @@ type DetailsColumnProps = {
     children: ReactNode
 }
 
-const SLIDE = { type: 'tween', ease: [0.32, 0.72, 0, 1], duration: 0.22 } as const
-
 /**
  * The right column of the Simple view, beside whoever holds the middle. From `xl` it sits beside the
  * chat and its left edge resizes it; under `xl` it is a Sheet over the chat.
  *
- * Beside the chat it stays mounted once opened, so opening it again draws nothing new. It moves by its
- * transform alone: the chat takes its new width once, as the column starts to slide in or once it has
- * slid out, never on every frame of the slide.
+ * Beside the chat it stays mounted once opened, so opening it again draws nothing new. Its room widens
+ * and narrows while the column keeps its own width, cut by that room's edge: the chat follows the
+ * card's edge on every frame, and nothing empty ever shows between them.
  */
 export function DetailsColumn({ label, open, slideIn, onClose, children }: DetailsColumnProps) {
     const columnRef = useRef<HTMLElement>(null)
-    const reducedMotion = usePrefersReducedMotion()
     const besideChat = useDetailsBesideChat()
     // Holds the column's room until it has slid out.
     const [inFlow, setInFlow] = useState(open)
     if (open && !inFlow) setInFlow(true)
-    const offScreen = useUiDirection() === 'rtl' ? '-100%' : '100%'
+    // Open and done widening: the room stops clipping, so the resize grip past the column's edge can be reached.
+    const [resting, setResting] = useState(open)
+    if (!open && resting) setResting(false)
 
     if (!besideChat) {
         // The page's colour, as beside the chat: the sticky headings of the lists inside are painted with it.
@@ -60,20 +61,24 @@ export function DetailsColumn({ label, open, slideIn, onClose, children }: Detai
     }
 
     return (
-        <motion.aside
-            aria-label={label}
-            aria-hidden={!open || undefined}
-            inert={!open}
-            ref={columnRef}
-            initial={slideIn ? { x: offScreen } : false}
-            animate={{ x: open ? 0 : offScreen }}
-            transition={reducedMotion || !slideIn ? { duration: 0 } : SLIDE}
-            onAnimationComplete={() => !open && setInFlow(false)}
-            style={{ '--details-width': `${DETAILS_COLUMN_WIDTH.defaultWidth}px` } as CSSProperties}
-            className={cn('relative flex w-(--details-width) max-w-[45vw] shrink-0 flex-col border-s border-border bg-background will-change-transform', !inFlow && 'hidden')}
+        <motion.div
+            initial={slideIn ? MOTION.widen.initial : false}
+            animate={open ? MOTION.widen.animate : NARROW}
+            transition={!slideIn ? { duration: 0 } : open ? MOTION.widen.transition : NARROWING}
+            onAnimationComplete={() => (open ? setResting(true) : setInFlow(false))}
+            className={cn('flex shrink-0', !resting && 'overflow-hidden', !inFlow && 'hidden')}
         >
-            <SidePanelResizeHandle panelRef={columnRef} config={DETAILS_COLUMN_WIDTH} widthVar="--details-width" />
-            {children}
-        </motion.aside>
+            <aside
+                aria-label={label}
+                aria-hidden={!open || undefined}
+                inert={!open}
+                ref={columnRef}
+                style={{ '--details-width': `${DETAILS_COLUMN_WIDTH.defaultWidth}px` } as CSSProperties}
+                className="relative flex w-(--details-width) max-w-[45vw] shrink-0 flex-col border-s border-border bg-background"
+            >
+                <SidePanelResizeHandle panelRef={columnRef} config={DETAILS_COLUMN_WIDTH} widthVar="--details-width" />
+                {children}
+            </aside>
+        </motion.div>
     )
 }

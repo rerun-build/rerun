@@ -26,7 +26,7 @@ export function Appear({
     return (
         <AnimatePresence initial={initial}>
             {show && (
-                <motion.div {...states} transition={{ ...transition, delay }} className={className} style={preset === 'collapse' ? { overflow: 'hidden' } : undefined}>
+                <motion.div {...states} transition={{ ...transition, delay }} className={className} style={preset === 'collapse' || preset === 'widen' ? { overflow: 'hidden' } : undefined}>
                     {children}
                 </motion.div>
             )}

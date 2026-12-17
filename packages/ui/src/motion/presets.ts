@@ -42,6 +42,14 @@ export const MOTION = {
         exit: { opacity: 0, height: 0, transition: TRANSITION.base },
         transition: TRANSITION.slow,
     },
+    // A column beside another takes its room as it comes and gives it back as it goes, so its
+    // neighbour follows its edge. It is cut by its own edge rather than faded.
+    widen: {
+        initial: { width: 0 },
+        animate: { width: 'auto' },
+        exit: { width: 0, transition: TRANSITION.base },
+        transition: TRANSITION.base,
+    },
 } as const satisfies Record<string, MotionPreset>
 
 export type MotionPresetName = keyof typeof MOTION
