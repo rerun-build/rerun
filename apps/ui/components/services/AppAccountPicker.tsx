@@ -9,9 +9,9 @@ import { AccountAvatar, AppIcon } from '@/components/apps/PaidAppViews'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field } from '@/components/ui/field'
-import { PANEL_CARD, PANEL_CARD_INTERACTIVE } from '@/components/ui/panel-row'
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
+import { PANEL_CARD, PANEL_CARD_INTERACTIVE, PanelToggle } from '@/components/ui/panel-row'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
-import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { appInfo } from '@/lib/apps/catalog'
 import type { WakeEvent as LinkedinWakeEvent } from '@/lib/apps/linkedin/wake-events'
@@ -142,32 +142,29 @@ function AccountCard({ slug, account, binding, isLast, disabled, onToggle, onWak
     const toggleEvent = (event: string, on: boolean) => onWakeChange(on ? [...wake, event] : wake.filter(current => current !== event))
 
     return (
-        <div className={cn(PANEL_CARD, binding ? 'border-foreground/40 bg-accent/40' : PANEL_CARD_INTERACTIVE)}>
-            <TooltipDisabledReason reason={lastReason} className="flex w-full">
-                <label className={cn('flex w-full items-center gap-3 p-3 text-start', lastReason ? 'cursor-not-allowed' : 'cursor-pointer', disabled && !binding && 'opacity-60')}>
-                    <AccountAvatar name={name} />
-                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                        <span className="truncate text-sm font-medium">{name}</span>
-                        <span className="truncate text-xs text-muted-foreground">{account.status === 'connected' ? (binding ? t('selected') : t('appAccount', { app: appName })) : t('needsAttention', { app: appName })}</span>
-                    </span>
-                    <Checkbox size="sm" checked={!!binding} disabled={disabled || !!lastReason} onCheckedChange={on => onToggle(on === true)} aria-label={name} />
-                </label>
-            </TooltipDisabledReason>
+        <div className="space-y-2">
+            <div className={cn(PANEL_CARD, PANEL_CARD_INTERACTIVE)}>
+                <TooltipDisabledReason reason={lastReason} className="flex w-full">
+                    <label className={cn('flex w-full items-center gap-3 px-4 py-3 text-start', lastReason ? 'cursor-not-allowed' : 'cursor-pointer', disabled && !binding && 'opacity-60')}>
+                        <AccountAvatar name={name} />
+                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                            <span className="truncate text-sm font-medium">{name}</span>
+                            <span className="truncate text-xs text-muted-foreground">{account.status === 'connected' ? (binding ? t('selected') : t('appAccount', { app: appName })) : t('needsAttention', { app: appName })}</span>
+                        </span>
+                        <Checkbox size="sm" checked={!!binding} disabled={disabled || !!lastReason} onCheckedChange={on => onToggle(on === true)} aria-label={name} />
+                    </label>
+                </TooltipDisabledReason>
+            </div>
 
             {binding && (
-                <div role="group" aria-label={t('wakeWhenAccount', { account: name })} className="border-t">
-                    <Field label={t('wakeWhen')} className="gap-0 px-3 pt-2.5">
-                        {WAKE_ROWS[slug].map(row => (
-                            <label key={row.event} className="flex cursor-pointer items-center gap-3 py-2.5">
-                                <row.icon className="size-4 shrink-0 text-muted-foreground" />
-                                <span className="flex min-w-0 flex-1 flex-col">
-                                    <span className="text-sm">{t(`wakeEvents.${row.event}`)}</span>
-                                    <span className="text-[11px] text-muted-foreground">{t(`timing.${row.timing}`)}</span>
-                                </span>
-                                <Switch checked={wake.includes(row.event)} disabled={disabled} onCheckedChange={on => toggleEvent(row.event, on)} aria-label={t(`wakeEvents.${row.event}`)} />
-                            </label>
-                        ))}
-                    </Field>
+                <div role="group" aria-label={t('wakeWhenAccount', { account: name })} className="ps-4">
+                    <PanelSection label={t('wakeWhen')}>
+                        <PanelList>
+                            {WAKE_ROWS[slug].map(row => (
+                                <PanelToggle key={row.event} icon={row.icon} title={t(`wakeEvents.${row.event}`)} description={t(`timing.${row.timing}`)} checked={wake.includes(row.event)} disabled={disabled} onCheckedChange={on => toggleEvent(row.event, on)} />
+                            ))}
+                        </PanelList>
+                    </PanelSection>
                 </div>
             )}
         </div>

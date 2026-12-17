@@ -2,12 +2,11 @@
 
 import { DetailBlock } from '@/components/connections/DetailBlock'
 import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/switch'
-import { TooltipLabeled } from '@/components/ui/tooltip'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { opencodeModelRows, pricePerMillion, type OpencodeModelRow } from '@/lib/engine/ai-sources'
 import type { BoxConnection } from '@/lib/engine/types'
 import { SearchIcon, StarIcon } from '@/lib/icons'
-import { cn } from '@/lib/utils'
 import type { OpencodePlan } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -27,32 +26,27 @@ function matches(row: OpencodeModelRow, query: string): boolean {
 function ModelRow({ row, isDefault, lockReason, onToggle }: { row: OpencodeModelRow; isDefault: boolean; lockReason?: string; onToggle: (on: boolean) => void }) {
     const t = useTranslations('connections')
     const locale = useLocale()
-    const toggle = <Switch checked={row.enabled} disabled={!!lockReason} onCheckedChange={onToggle} aria-label={row.enabled ? t('models.turnOff', { model: row.label }) : t('models.turnOn', { model: row.label })} />
-    return (
-        <li className={cn('flex min-h-11 items-center gap-3 px-3 py-2', !row.enabled && 'text-muted-foreground')}>
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <div className="flex min-w-0 flex-wrap items-center gap-1.5">
-                    <span className={cn('truncate text-xs font-medium', row.enabled && 'text-foreground')}>{row.label}</span>
-                    {isDefault && <StarIcon aria-label={t('models.defaultModel')} className="size-3 shrink-0 text-yellow-400 [&_polygon]:fill-current" />}
-                    <Badge size="xs" tone={row.free ? 'yellow' : row.plan === 'go' ? 'green' : 'cyan'} className="shrink-0">
-                        {row.free ? t('opencode.free') : row.plan === 'go' ? t('opencode.included') : t('opencode.credits')}
-                    </Badge>
-                    {row.isNew && (
-                        <Badge size="xs" tone="brand" className="shrink-0">
-                            {t('opencode.new')}
-                        </Badge>
-                    )}
-                    {row.info && !row.info.images && (
-                        <Badge size="xs" tone="neutral" className="shrink-0">
-                            {t('opencode.noVision')}
-                        </Badge>
-                    )}
-                </div>
-                {(row.unavailable || (row.plan === 'console' && row.info)) && <span className="truncate text-[11px] text-muted-foreground">{row.unavailable ?? pricePerMillion(row.info!.price, t, locale)}</span>}
-            </div>
-            {lockReason ? <TooltipLabeled label={lockReason}>{toggle}</TooltipLabeled> : toggle}
-        </li>
+    const title = (
+        <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+            <span className="truncate">{row.label}</span>
+            {isDefault && <StarIcon aria-label={t('models.defaultModel')} className="size-3 shrink-0 text-yellow-400 [&_polygon]:fill-current" />}
+            <Badge size="xs" tone={row.free ? 'yellow' : row.plan === 'go' ? 'green' : 'cyan'} className="shrink-0">
+                {row.free ? t('opencode.free') : row.plan === 'go' ? t('opencode.included') : t('opencode.credits')}
+            </Badge>
+            {row.isNew && (
+                <Badge size="xs" tone="brand" className="shrink-0">
+                    {t('opencode.new')}
+                </Badge>
+            )}
+            {row.info && !row.info.images && (
+                <Badge size="xs" tone="neutral" className="shrink-0">
+                    {t('opencode.noVision')}
+                </Badge>
+            )}
+        </span>
     )
+    const description = row.unavailable ?? (row.plan === 'console' && row.info ? pricePerMillion(row.info.price, t, locale) : undefined)
+    return <PanelToggle title={title} description={description} checked={row.enabled} disabledReason={lockReason} onCheckedChange={onToggle} />
 }
 
 type OpencodeModelsProps = {
@@ -98,11 +92,11 @@ export function OpencodeModels({ connection, defaultModel, onModelsChange }: Ope
                         {shown.length === 0 ? (
                             <p className="rounded-md border border-dashed px-3 py-2.5 text-[11px] text-muted-foreground">{t('opencode.emptySection')}</p>
                         ) : (
-                            <ul className="divide-y rounded-md border bg-muted/20">
+                            <PanelList>
                                 {shown.map(row => (
                                     <ModelRow key={row.id} row={row} isDefault={row.id === defaultModel} lockReason={lockReason(row)} onToggle={on => toggle(row, on)} />
                                 ))}
-                            </ul>
+                            </PanelList>
                         )}
                     </DetailBlock>
                 )

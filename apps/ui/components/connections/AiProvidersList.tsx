@@ -6,7 +6,7 @@ import { BackupsGroup } from '@/components/connections/BackupsGroup'
 import { RoutesGroup, type RoutesGroupProps } from '@/components/connections/routes/RoutesGroup'
 import { NoPlanNotice } from '@/components/connections/NoPlanNotice'
 import { AddSlot, PlanLimitMeter } from '@/components/connections/SourceBits'
-import { PanelScroller } from '@/components/ui/panel-list'
+import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { Progress } from '@/components/ui/progress'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -159,15 +159,19 @@ function SourcesBlock({ only, connections, credit, onAdd, plans, keys, onOpen, r
     const t = useTranslations('connections')
     const sources = connections.filter(c => sourceKind(c.provider) === only)
     return (
-        <div className="space-y-1.5">
-            {sources.map(source => {
-                const tightest = source.connected ? tightestPlanWindow(livePlanWindows(source)) : null
-                return (
-                    <SourceRow key={source.id} source={source} credit={credit} onClick={() => onOpen(source.id)}>
-                        {tightest && <PlanLimitMeter percent={tightest.usedPercent} label={t('meter.planLimit', { name: planWindowName(tightest, t, source.provider) })} className="mt-1.5 max-w-56" />}
-                    </SourceRow>
-                )
-            })}
+        <div className="space-y-2">
+            {sources.length > 0 && (
+                <PanelList>
+                    {sources.map(source => {
+                        const tightest = source.connected ? tightestPlanWindow(livePlanWindows(source)) : null
+                        return (
+                            <SourceRow key={source.id} source={source} credit={credit} onClick={() => onOpen(source.id)}>
+                                {tightest && <PlanLimitMeter percent={tightest.usedPercent} label={t('meter.planLimit', { name: planWindowName(tightest, t, source.provider) })} className="mt-1.5 max-w-56" />}
+                            </SourceRow>
+                        )
+                    })}
+                </PanelList>
+            )}
             {onAdd && <AddTiles only={only} providers={only === 'plan' ? plans : keys} onAdd={onAdd} readOnlyReason={readOnlyReason} />}
         </div>
     )

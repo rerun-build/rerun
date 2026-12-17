@@ -8,7 +8,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { PlusIcon } from '@/lib/icons'
 import { ScrollFade } from '@rerun/ui/primitives'
-import { PANEL_CARD } from '@/components/ui/panel-row'
+import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { cn } from '@/lib/utils'
 import { useUsedByText, VaultCoworkerFaces, type VaultUsage } from './VaultCoworkerFaces'
@@ -44,34 +44,20 @@ export function VaultList({ items }: { items: VaultListItem[] }) {
         <div className="space-y-5">
             {apps.length > 0 && (
                 <Group title={t('groups.apps')}>
-                    {apps.map(accounts =>
-                        accounts.length === 1 ? (
-                            <VaultAccountRow key={accounts[0].key} item={accounts[0]} title={accounts[0].app} description={accounts[0].account} />
-                        ) : (
-                            <div key={accounts[0].appKey} className={cn(PANEL_CARD, 'overflow-hidden')}>
-                                <div className="flex items-center gap-3 px-3 pt-3 pb-2">
-                                    {accounts[0].icon('sm')}
-                                    <span className="min-w-0 flex-1 truncate text-sm font-medium">{accounts[0].app}</span>
-                                    <span className="shrink-0 text-xs text-muted-foreground">{t('list.accounts', { count: accounts.length })}</span>
-                                </div>
-                                <div className="divide-y divide-border border-t">
-                                    {accounts.map(item => (
-                                        <button key={item.key} type="button" onClick={item.onOpen} className="flex w-full min-w-0 items-center gap-3 py-2.5 ps-14 pe-3 text-start transition-colors hover:bg-accent/30 focus-visible:bg-accent/30 focus-visible:outline-none">
-                                            <AccountName name={item.account} />
-                                            <HeldBy item={item} />
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        ),
-                    )}
+                    <PanelList>
+                        {apps.flat().map(item => (
+                            <VaultAccountRow key={item.key} item={item} title={item.app} description={item.account ?? t('list.unnamed')} />
+                        ))}
+                    </PanelList>
                 </Group>
             )}
             {others.length > 0 && (
                 <Group title={t('list.others')}>
-                    {others.map(item => (
-                        <VaultAccountRow key={item.key} item={item} title={item.app} description={item.kindLabel} />
-                    ))}
+                    <PanelList>
+                        {others.map(item => (
+                            <VaultAccountRow key={item.key} item={item} title={item.app} description={item.kindLabel} />
+                        ))}
+                    </PanelList>
                 </Group>
             )}
         </div>
@@ -134,10 +120,6 @@ function AsideTwoLines({ item, selected }: { item: VaultListItem; selected: bool
 }
 function VaultAccountRow({ item, title, description }: { item: VaultListItem; title: string; description?: string }) {
     return <PanelRow onClick={item.onOpen} leading={item.icon('sm')} title={title} description={description} actions={<HeldBy item={item} />} />
-}
-function AccountName({ name }: { name: string | undefined }) {
-    const t = useTranslations('vault')
-    return name ? <span className="min-w-0 flex-1 truncate text-sm">{name}</span> : <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground italic">{t('list.unnamed')}</span>
 }
 function HeldBy({ item }: { item: VaultListItem }) {
     return (

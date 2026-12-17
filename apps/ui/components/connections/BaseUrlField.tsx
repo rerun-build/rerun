@@ -1,8 +1,7 @@
 'use client'
 
-import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/switch'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { OPENAI_EU_BASE_URL } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -23,7 +22,6 @@ export type BaseUrlProvider = keyof typeof SETUP
 export function BaseUrlField({ baseUrl, onCommit, provider = 'openrouter' }: { baseUrl: string; onCommit: (value: string) => void | Promise<boolean>; provider?: BaseUrlProvider }) {
     const setup = SETUP[provider]
     const t = useTranslations(setup.namespace)
-    const id = `${provider}-custom-base-url`
     // Its own state rather than `Boolean(baseUrl)`, which would snap the switch back off the moment
     // the revealed field is emptied to be retyped.
     const [custom, setCustom] = useState(Boolean(baseUrl))
@@ -45,27 +43,22 @@ export function BaseUrlField({ baseUrl, onCommit, provider = 'openrouter' }: { b
     }
 
     return (
-        <div className="space-y-1.5">
-            <Field orientation="row" label={t('label')} helperText={t('helper')} htmlFor={id}>
-                <Switch
-                    id={id}
-                    checked={custom}
-                    onCheckedChange={checked => {
-                        setCustom(checked)
-                        if (!checked) {
-                            setValue('')
-                            if (baseUrl) void send('')
-                        } else if (setup.suggested && !value) {
-                            setValue(setup.suggested)
-                            void send(setup.suggested, { revert: false })
-                        }
-                    }}
-                    className="shrink-0"
-                />
-            </Field>
-            {custom && (
-                <Input hideRequired autoFocus={!setup.suggested} aria-label={t('inputLabel')} value={value} onChange={e => setValue(e.target.value)} onBlur={commit} placeholder={setup.placeholder} className="h-8 font-mono text-xs" />
-            )}
-        </div>
+        <PanelToggle
+            title={t('label')}
+            description={t('helper')}
+            checked={custom}
+            onCheckedChange={checked => {
+                setCustom(checked)
+                if (!checked) {
+                    setValue('')
+                    if (baseUrl) void send('')
+                } else if (setup.suggested && !value) {
+                    setValue(setup.suggested)
+                    void send(setup.suggested, { revert: false })
+                }
+            }}
+        >
+            <Input hideRequired autoFocus={!setup.suggested} aria-label={t('inputLabel')} value={value} onChange={e => setValue(e.target.value)} onBlur={commit} placeholder={setup.placeholder} className="h-8 font-mono text-xs" />
+        </PanelToggle>
     )
 }

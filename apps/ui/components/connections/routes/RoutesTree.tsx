@@ -4,7 +4,7 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { AddSlot } from '@/components/connections/SourceBits'
 import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { Icon } from '@/components/ui/icon'
-import { PanelRow } from '@/components/ui/panel-row'
+import { PANEL_CARD, PanelRow } from '@/components/ui/panel-row'
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { modelName } from '@/lib/engine/ai-sources'
@@ -67,9 +67,9 @@ export function RoutesTree({ openId, onOpen, addDisabledReason, autoTrailing, co
 function AutoNode({ trailing, muted = false }: { trailing?: ReactNode; muted?: boolean }) {
     const t = useTranslations('connections.panel.routes')
     return (
-        <div className="flex items-center gap-2.5">
-            <Icon size="sm" icon={ZapIcon} className={cn(muted && 'opacity-50')} />
-            <span className={cn('flex min-w-0 flex-1 flex-col', muted && 'opacity-60')}>
+        <div className={cn('flex items-center gap-3 px-4 py-3', PANEL_CARD)}>
+            <Icon size="md" icon={ZapIcon} className={cn('transition-opacity duration-(--motion-fast) ease-standard', muted && 'opacity-35')} />
+            <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-sm font-medium">{t('auto')}</span>
                 <span className="truncate text-xs text-muted-foreground">{t('autoLead')}</span>
             </span>
@@ -96,7 +96,7 @@ function TreeRoute({ route, open, onOpenChange, ...item }: RouteItemProps & { op
                 <div ref={anchorRef}>
                     <PanelRow
                         onClick={() => onOpenChange(!open)}
-                        className={cn('bg-background px-3 py-2.5', open && 'border-muted-foreground/40')}
+                        className={cn(open && 'from-accent/70')}
                         title={route.name}
                         actions={
                             <>

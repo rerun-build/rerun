@@ -8,6 +8,7 @@ import type { VaultEntryView } from '@rerun/contracts'
 
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { Button } from '@/components/ui/button'
+import { PANEL_CARD, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { VAULT_HEALTH_STAGES, vaultHealthOf, type VaultHealthBlock, type VaultHealthStage, type VaultHealthVerdict, type VaultTestStage } from '@/lib/vault/health'
@@ -134,34 +135,36 @@ function Ladder({ entry, verdict, running }: { entry: Entry; verdict: VaultHealt
     }
 
     return (
-        <div className="overflow-hidden rounded-lg border border-border">
-            <ul className="divide-y divide-border">
+        <div className={cn('overflow-hidden', PANEL_CARD)}>
+            <ul>
                 {VAULT_HEALTH_STAGES.map((stage, index) => {
                     const state = stateOf(stage, index)
                     const blocked = !running && verdict.block?.stage === stage ? verdict.block : null
                     const text = blocked ? blockText(blocked) : null
                     const tone = blocked ? toneOf(blocked) : null
                     return (
-                        <li key={stage} className={cn('px-3 py-2 text-sm', state === 'pending' && !blocked && 'text-muted-foreground')}>
-                            <div className="flex min-w-0 items-center gap-2.5">
-                                <RungBadge state={state} />
-                                {state === 'running' && running ? <TextShimmer className="flex-1">{t(`running.${running}`)}</TextShimmer> : <span className="flex-1">{t(`stage.${stage}`)}</span>}
-                                {state === 'passed' && !running && <span className="min-w-0 truncate text-xs text-muted-foreground">{valueOf(stage)}</span>}
-                            </div>
-                            {blocked && text && (
-                                <div className="mt-0.5 space-y-0.5 ps-7.5">
-                                    <p className={cn('text-xs break-words', tone === 'danger' ? 'text-destructive' : tone === 'warning' ? 'text-warning' : 'text-muted-foreground')}>
-                                        <span className="font-medium">{text.title}</span> {text.detail && <span className="opacity-80">{text.detail}</span>}
-                                    </p>
-                                    <RawError entry={entry} block={blocked} />
+                        <li key={stage} className={cn('group/row ps-4 text-sm', state === 'pending' && !blocked && 'text-muted-foreground')}>
+                            <div className={cn('py-2 pe-3', PANEL_ROW_SEPARATOR)}>
+                                <div className="flex min-w-0 items-center gap-2.5">
+                                    <RungBadge state={state} />
+                                    {state === 'running' && running ? <TextShimmer className="flex-1">{t(`running.${running}`)}</TextShimmer> : <span className="flex-1">{t(`stage.${stage}`)}</span>}
+                                    {state === 'passed' && !running && <span className="min-w-0 truncate text-xs text-muted-foreground">{valueOf(stage)}</span>}
                                 </div>
-                            )}
+                                {blocked && text && (
+                                    <div className="mt-0.5 space-y-0.5 ps-7.5">
+                                        <p className={cn('text-xs break-words', tone === 'danger' ? 'text-destructive' : tone === 'warning' ? 'text-warning' : 'text-muted-foreground')}>
+                                            <span className="font-medium">{text.title}</span> {text.detail && <span className="opacity-80">{text.detail}</span>}
+                                        </p>
+                                        <RawError entry={entry} block={blocked} />
+                                    </div>
+                                )}
+                            </div>
                         </li>
                     )
                 })}
             </ul>
             {health?.testedAt && !running && (
-                <p className="border-t border-border bg-muted/20 px-3 py-1.5 text-xs text-muted-foreground">
+                <p className="border-t border-border/60 px-4 py-1.5 text-xs text-muted-foreground">
                     {t('testedAgo', { when: ago(health.testedAt) })}
                     {health.passedAt && health.passedAt !== health.testedAt && ` · ${t('passedAgo', { when: ago(health.passedAt) })}`}
                 </p>

@@ -46,7 +46,8 @@ function render(onChange: (next: BoxBackupModels) => void, readOnlyReason?: stri
 }
 
 const button = (label: string) => {
-    const found = container.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)
+    const named = [...container.querySelectorAll<HTMLButtonElement>('button[aria-labelledby]')].find(control => document.getElementById(control.getAttribute('aria-labelledby')!)?.textContent === label)
+    const found = named ?? container.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)
     if (!found) throw new Error(`no button labelled "${label}"`)
     return found
 }

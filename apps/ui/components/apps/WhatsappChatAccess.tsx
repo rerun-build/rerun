@@ -15,6 +15,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { ChevronDownIcon, EyeIcon, EyeOffIcon, FileTextIcon, ImageIcon, MicIcon, PaperclipIcon, PlusIcon, TypeIcon, UsersIcon, XIcon, ZapIcon } from '@/lib/icons'
 import { MAX_KEYWORD_LENGTH, MESSAGE_TYPES, readsChat, type WhatsappChatAccess, type WhatsappMessageType } from '@/lib/apps/whatsapp/chat-access'
 import type { WhatsappChat, WhatsappMessage } from '@/lib/apps/whatsapp/inbox'
+import { PANEL_CARD, PANEL_ROW_HOVER, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { cn } from '@/lib/utils'
 import { AccountAvatar } from './PaidAppViews'
 
@@ -198,15 +199,17 @@ function WakeFilters({ access, onChange, container }: { access: WhatsappChatAcce
 
 function ChatListSkeleton() {
     return (
-        <div className="divide-y rounded-lg border" aria-hidden>
+        <div className={cn('overflow-hidden', PANEL_CARD)} aria-hidden>
             {Array.from({ length: 5 }, (_, index) => (
-                <div key={index} className="flex items-center gap-3 px-3 py-2.5">
+                <div key={index} className="group/row flex items-center gap-3 ps-4">
                     <Skeleton className="size-8 shrink-0 rounded-full" />
-                    <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                        <Skeleton className="h-3.5 w-1/3" />
-                        <Skeleton className="h-3 w-2/3" />
+                    <span className={cn('flex min-w-0 flex-1 items-center gap-3 py-3 pe-4', PANEL_ROW_SEPARATOR)}>
+                        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+                            <Skeleton className="h-3.5 w-1/3" />
+                            <Skeleton className="h-3 w-2/3" />
+                        </span>
+                        <Skeleton className="size-7 shrink-0 rounded-full" />
                     </span>
-                    <Skeleton className="size-7 shrink-0 rounded-full" />
                 </div>
             ))}
         </div>
@@ -244,32 +247,34 @@ export function WhatsappAccessMirror({ coworker, chats, access, onChange }: What
                 {!chats ? (
                     <ChatListSkeleton />
                 ) : chats.length === 0 ? (
-                    <p className="rounded-lg border px-3 py-4 text-center text-xs text-muted-foreground">{t('noChats')}</p>
+                    <p className={cn('px-4 py-4 text-center text-xs text-muted-foreground', PANEL_CARD)}>{t('noChats')}</p>
                 ) : (
-                <ul className="max-h-[360px] divide-y overflow-y-auto rounded-lg border">
+                <ul className={cn('max-h-[360px] overflow-y-auto', PANEL_CARD)}>
                     {chats.map(chat => {
                         const reads = readsChat(access, chat.id)
                         const name = chat.name || t('group')
                         return (
-                            <li key={chat.id}>
-                                <button type="button" onClick={() => onChange(withChat(access, chat.id))} aria-pressed={reads} aria-label={reads ? t('hide', { name }) : t('show', { name })} className="flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors hover:bg-accent/40">
+                            <li key={chat.id} className="group/row">
+                                <button type="button" onClick={() => onChange(withChat(access, chat.id))} aria-pressed={reads} aria-label={reads ? t('hide', { name }) : t('show', { name })} className={cn('flex w-full items-center gap-3 ps-4 text-start', PANEL_ROW_HOVER)}>
                                     <span className={cn('transition-opacity', !reads && 'opacity-40 grayscale')}>
                                         <ChatAvatar chat={chat} />
                                     </span>
-                                    <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                        <span className="flex items-center gap-2">
-                                            <span className={cn('truncate text-sm font-medium', !reads && 'text-muted-foreground')}>{name}</span>
-                                            {chat.last?.at && <span className="ms-auto shrink-0 text-[11px] text-muted-foreground tabular-nums">{chatTime(chat.last.at, locale)}</span>}
-                                        </span>
-                                        {chat.last && (
+                                    <span className={cn('flex min-w-0 flex-1 items-center gap-3 py-3 pe-4', PANEL_ROW_SEPARATOR)}>
+                                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                                             <span className="flex items-center gap-2">
-                                                <MessagePreview message={chat.last} className={cn('flex-1 transition-[filter]', !reads && 'blur-[3px] select-none')} />
-                                                {reads && !!chat.unread && <span className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-medium text-background tabular-nums">{chat.unread}</span>}
+                                                <span className={cn('truncate text-sm font-medium', !reads && 'text-muted-foreground')}>{name}</span>
+                                                {chat.last?.at && <span className="ms-auto shrink-0 text-[11px] text-muted-foreground tabular-nums">{chatTime(chat.last.at, locale)}</span>}
                                             </span>
-                                        )}
-                                    </span>
-                                    <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-full border transition-colors', reads ? 'text-foreground' : 'border-dashed text-muted-foreground')}>
-                                        {reads ? <EyeIcon className="size-3.5" /> : <EyeOffIcon className="size-3.5" />}
+                                            {chat.last && (
+                                                <span className="flex items-center gap-2">
+                                                    <MessagePreview message={chat.last} className={cn('flex-1 transition-[filter]', !reads && 'blur-[3px] select-none')} />
+                                                    {reads && !!chat.unread && <span className="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-medium text-background tabular-nums">{chat.unread}</span>}
+                                                </span>
+                                            )}
+                                        </span>
+                                        <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-full border transition-colors', reads ? 'text-foreground' : 'border-dashed text-muted-foreground')}>
+                                            {reads ? <EyeIcon className="size-3.5" /> : <EyeOffIcon className="size-3.5" />}
+                                        </span>
                                     </span>
                                 </button>
                             </li>

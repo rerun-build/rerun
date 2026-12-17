@@ -6,8 +6,8 @@ import { DefaultModelPicker, pickKey } from '@/components/connections/DefaultMod
 import { AddSlot, SourceAvatar } from '@/components/connections/SourceBits'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { PanelRow } from '@/components/ui/panel-row'
-import { Switch } from '@/components/ui/switch'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { enabledModels, isModelEnabled, isUsable, modelName, type RerunCredit } from '@/lib/engine/ai-sources'
 import type { BoxBackupModels, BoxConnection, BoxDefault } from '@/lib/engine/types'
@@ -56,48 +56,43 @@ export function BackupsGroup({ connections, backups, current, credit, onChange, 
     return (
         <>
             <Group title={t('panel.groups.backups')}>
-            {list.map((backup, index) => {
-                const source = connections.find(c => c.id === backup.connectionId)
-                const ready = !!source && isUsable(source, credit) && isModelEnabled(source, backup.model)
-                const name = modelName(backup.connectionId, backup.model, brandName)
-                return (
-                    <PanelRow
-                        key={pickKey(backup)}
-                        leading={<SourceAvatar provider={source?.provider ?? 'rerun'} />}
-                        title={name}
-                        description={t(ready ? 'panel.backups.rank' : 'panel.backups.rankNotReady', { rank: index + 1, source: source?.name ?? backup.connectionId })}
-                        actions={
-                            <>
-                                <RowButton label={t('panel.backups.moveUp', { model: name })} readOnlyReason={readOnlyReason} disabled={index === 0} onClick={() => move(index, -1)}>
-                                    <ChevronUpIcon className="size-3.5" />
-                                </RowButton>
-                                <RowButton label={t('panel.backups.moveDown', { model: name })} readOnlyReason={readOnlyReason} disabled={index === list.length - 1} onClick={() => move(index, 1)}>
-                                    <ChevronDownIcon className="size-3.5" />
-                                </RowButton>
-                                <RowButton label={t('panel.backups.remove', { model: name })} readOnlyReason={readOnlyReason} onClick={() => write({ backups: list.filter((_, at) => at !== index) })}>
-                                    <XIcon className="size-3.5" />
-                                </RowButton>
-                            </>
-                        }
-                    />
-                )
-            })}
-            {addSlot}
-        </Group>
-        {lastResort && (
-            <Group title={t('panel.groups.lastResort')}>
-                <PanelRow
-                    leading={<SourceAvatar provider="rerun" />}
-                    title={t('panel.backups.credit.title')}
-                    description={t('panel.backups.credit.description')}
-                    actions={
-                        <TooltipDisabledReason reason={lastResort.disabledReason}>
-                            <Switch checked={lastResort.checked} disabled={!!lastResort.disabledReason} onCheckedChange={lastResort.onChange} aria-label={t('panel.backups.credit.title')} />
-                        </TooltipDisabledReason>
-                    }
-                />
+                {list.length > 0 && (
+                    <PanelList>
+                        {list.map((backup, index) => {
+                            const source = connections.find(c => c.id === backup.connectionId)
+                            const ready = !!source && isUsable(source, credit) && isModelEnabled(source, backup.model)
+                            const name = modelName(backup.connectionId, backup.model, brandName)
+                            return (
+                                <PanelRow
+                                    key={pickKey(backup)}
+                                    leading={<SourceAvatar provider={source?.provider ?? 'rerun'} />}
+                                    title={name}
+                                    description={t(ready ? 'panel.backups.rank' : 'panel.backups.rankNotReady', { rank: index + 1, source: source?.name ?? backup.connectionId })}
+                                    actions={
+                                        <>
+                                            <RowButton label={t('panel.backups.moveUp', { model: name })} readOnlyReason={readOnlyReason} disabled={index === 0} onClick={() => move(index, -1)}>
+                                                <ChevronUpIcon className="size-3.5" />
+                                            </RowButton>
+                                            <RowButton label={t('panel.backups.moveDown', { model: name })} readOnlyReason={readOnlyReason} disabled={index === list.length - 1} onClick={() => move(index, 1)}>
+                                                <ChevronDownIcon className="size-3.5" />
+                                            </RowButton>
+                                            <RowButton label={t('panel.backups.remove', { model: name })} readOnlyReason={readOnlyReason} onClick={() => write({ backups: list.filter((_, at) => at !== index) })}>
+                                                <XIcon className="size-3.5" />
+                                            </RowButton>
+                                        </>
+                                    }
+                                />
+                            )
+                        })}
+                    </PanelList>
+                )}
+                {addSlot}
             </Group>
-        )}
+            {lastResort && (
+                <Group title={t('panel.groups.lastResort')}>
+                    <PanelToggle leading={<SourceAvatar provider="rerun" />} title={t('panel.backups.credit.title')} description={t('panel.backups.credit.description')} checked={lastResort.checked} disabledReason={lastResort.disabledReason} onCheckedChange={lastResort.onChange} />
+                </Group>
+            )}
         </>
     )
 }

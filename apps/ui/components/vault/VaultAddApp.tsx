@@ -13,9 +13,9 @@ import type { ConnectionTestState } from '@/components/services/ConnectionTestSt
 import { ServiceSetupDriverProvider } from '@/components/services/service-setup-driver'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
-import { PanelScroller } from '@/components/ui/panel-list'
+import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
-import { Skeleton } from '@/components/ui/skeleton'
+import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
 import { ChevronRightIcon, SearchIcon } from '@/lib/icons'
@@ -133,15 +133,7 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
                     {error ? (
                         <p className="py-6 text-center text-sm text-muted-foreground">{error}</p>
                     ) : shown === null ? (
-                        Array.from({ length: 6 }, (_, i) => (
-                            <div key={i} className="flex items-center gap-3 rounded-md border p-3">
-                                <Skeleton className="size-8 rounded-md" />
-                                <div className="flex-1 space-y-1.5">
-                                    <Skeleton className="h-3.5 w-24" />
-                                    <Skeleton className="h-2.5 w-48" />
-                                </div>
-                            </div>
-                        ))
+                        <SkeletonPanelRows rows={6} lines={2} leading className="p-0" />
                     ) : shown.length === 0 ? (
                         apps?.length ? (
                             <FilteredOutNotice count={apps.length} onClear={() => setFilters(NO_CATALOG_FILTERS)} />
@@ -150,16 +142,18 @@ function VaultCatalog({ onPick }: { onPick: (app: VaultCatalogApp) => void }) {
                         )
                     ) : (
                         <>
-                            {shown.slice(0, limit).map(app => (
-                                <PanelRow
-                                    key={app.slug}
-                                    onClick={() => onPick(app)}
-                                    leading={<Icon {...serviceIconProps(app.icon, app.category)} size="sm" />}
-                                    title={<CatalogAppTitle name={app.name} thirdParty={app.thirdParty} premium={!!app.paidApp} />}
-                                    description={app.summary}
-                                    actions={<ChevronRightIcon className="size-4 text-muted-foreground" />}
-                                />
-                            ))}
+                            <PanelList>
+                                {shown.slice(0, limit).map(app => (
+                                    <PanelRow
+                                        key={app.slug}
+                                        onClick={() => onPick(app)}
+                                        leading={<Icon {...serviceIconProps(app.icon, app.category)} size="sm" />}
+                                        title={<CatalogAppTitle name={app.name} thirdParty={app.thirdParty} premium={!!app.paidApp} />}
+                                        description={app.summary}
+                                        actions={<ChevronRightIcon className="size-4 text-muted-foreground" />}
+                                    />
+                                ))}
+                            </PanelList>
                             <div ref={sentinelRef} className="h-px" />
                         </>
                     )}

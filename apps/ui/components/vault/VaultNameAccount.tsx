@@ -8,7 +8,7 @@ import { Group } from '@/components/connections/AiProvidersPanel'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { PanelScroller } from '@/components/ui/panel-list'
+import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 
@@ -79,9 +79,11 @@ export function VaultNameAccount({ app, icon, suggestion, reported, others, onSa
                 {chips}
                 {others.length > 0 && (
                     <Group title={t('others', { app })}>
-                        {others.map(other => (
-                            <PanelRow key={other} leading={icon} title={other} />
-                        ))}
+                        <PanelList>
+                            {others.map(other => (
+                                <PanelRow key={other} leading={icon} title={other} />
+                            ))}
+                        </PanelList>
                     </Group>
                 )}
             </PanelScroller>

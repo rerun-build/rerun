@@ -6,10 +6,10 @@ import { useTranslations } from 'next-intl'
 import type { VaultListing } from '@rerun/contracts'
 
 import { Group } from '@/components/connections/AiProvidersPanel'
-import { PANEL_CARD } from '@/components/ui/panel-row'
+import { PanelGrid, PanelList, PanelSection } from '@/components/ui/panel-list'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 import { vaultBoxGroups, type VaultBoxGroup } from './vault-boxes'
 
@@ -41,32 +41,19 @@ export function VaultCoworkersGroup({ coworkers, isOn, onToggle, onToggleMany, e
     const { first, boxes, drawnAtOnce } = useArranged(coworkers)
     const has = (coworker: VaultListedCoworker) => everyone || isOn(coworker)
 
-    const tile = (coworker: VaultListedCoworker) => {
-        const reason = coworker.canManage ? undefined : t('reasons.manageBox')
-        const on = has(coworker)
-        return (
-            <TooltipDisabledReason key={coworker.id} reason={reason} className="flex w-full">
-                <label className={cn(PANEL_CARD, 'flex w-full items-center gap-2.5 bg-background p-2.5')}>
-                    {drawnAtOnce.has(coworker.id) ? <CoworkerFace agentId={coworker.id} size={FACE_SIZE} /> : <FaceOnceSeen agentId={coworker.id} />}
-                    <span className={cn('min-w-0 flex-1 truncate text-sm', on ? 'font-medium text-foreground' : 'text-muted-foreground')}>{coworker.name}</span>
-                    <Switch checked={on} disabled={!!reason || everyone || busy} aria-label={coworker.name} onCheckedChange={next => onToggle(coworker, next)} />
-                </label>
-            </TooltipDisabledReason>
-        )
-    }
-    const grid = (members: VaultListedCoworker[]) => <div className="grid gap-2 @md:grid-cols-2">{members.map(tile)}</div>
+    const tile = (coworker: VaultListedCoworker) => <PanelToggle key={coworker.id} leading={drawnAtOnce.has(coworker.id) ? <CoworkerFace agentId={coworker.id} size={FACE_SIZE} /> : <FaceOnceSeen agentId={coworker.id} />} title={coworker.name} checked={has(coworker)} disabled={everyone || busy} disabledReason={coworker.canManage ? undefined : t('reasons.manageBox')} onCheckedChange={next => onToggle(coworker, next)} />
+    const grid = (members: VaultListedCoworker[]) => <PanelGrid>{members.map(tile)}</PanelGrid>
 
     const box = (group: VaultBoxGroup<VaultListedCoworker>) => {
         const name = group.name || tAgent('untitledBox')
         const manageable = group.coworkers.filter(coworker => coworker.canManage)
         const held = group.coworkers.filter(has).length
         return (
-            <section key={group.id} className="space-y-2">
-                <div className="flex items-center gap-3 px-2.5">
-                    <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium">{name}</span>
-                        <span className="block truncate text-xs text-muted-foreground">{t('detail.boxHolders', { count: held, total: group.coworkers.length })}</span>
-                    </span>
+            <PanelSection
+                key={group.id}
+                label={name}
+                description={t('detail.boxHolders', { count: held, total: group.coworkers.length })}
+                aside={
                     <TooltipDisabledReason reason={manageable.length === 0 ? t('reasons.manageBox') : undefined}>
                         <Switch
                             checked={held === group.coworkers.length}
@@ -75,24 +62,19 @@ export function VaultCoworkersGroup({ coworkers, isOn, onToggle, onToggleMany, e
                             onCheckedChange={on => onToggleMany(manageable.filter(coworker => isOn(coworker) !== on), on)}
                         />
                     </TooltipDisabledReason>
-                </div>
+                }
+            >
                 {grid(group.coworkers)}
-            </section>
+            </PanelSection>
         )
     }
 
     return (
         <Group title={t('detail.coworkers')}>
-            <div className="@container space-y-5">
-                <TooltipDisabledReason reason={everyoneReason} className="flex w-full">
-                    <label className={cn(PANEL_CARD, 'flex w-full items-center gap-3 p-3')}>
-                        <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-medium">{t('detail.everyone')}</span>
-                            <span className="block text-xs text-muted-foreground">{t('detail.everyoneHint')}</span>
-                        </span>
-                        <Switch checked={everyone} disabled={!!everyoneReason || busy} aria-label={t('detail.everyone')} onCheckedChange={onEveryone} />
-                    </label>
-                </TooltipDisabledReason>
+            <div className="space-y-5">
+                <PanelList>
+                    <PanelToggle title={t('detail.everyone')} description={t('detail.everyoneHint')} checked={everyone} disabled={busy} disabledReason={everyoneReason} onCheckedChange={on => onEveryone?.(on)} />
+                </PanelList>
                 {coworkers.length === 0 && <p className="px-1 text-xs text-muted-foreground">{t('detail.noCoworkers')}</p>}
                 {first.length > 0 && grid(first)}
                 {boxes.map(box)}

@@ -15,7 +15,8 @@ import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { EditableName } from '@/components/ui/editable-name'
 import { Icon } from '@/components/ui/icon'
-import { PanelRow } from '@/components/ui/panel-row'
+import { PanelSection } from '@/components/ui/panel-list'
+import { PANEL_CARD, PanelRow, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -272,13 +273,9 @@ export function AiProvidersPanel({
 
 export function Group({ title, addMenu, children }: { title: string; addMenu?: ReactNode; children: ReactNode }) {
     return (
-        <section className="space-y-2">
-            <div className="flex h-6 items-center justify-between">
-                <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
-                {addMenu}
-            </div>
-            <div className="space-y-1.5">{children}</div>
-        </section>
+        <PanelSection label={title} aside={addMenu}>
+            {children}
+        </PanelSection>
     )
 }
 
@@ -322,10 +319,10 @@ export function DefaultRow({ connections, current, credit, onPick, onFix, readOn
             : t('panel.default.stopped', { source: source.name })
 
     return (
-        <div className="relative overflow-hidden rounded-md">
+        <div className="relative overflow-hidden rounded-xl">
             <Stripes fade="right" color={broken ? ORANGE_STRIPES : BRAND_STRIPES} />
             <PanelRow
-                className={cn('relative', broken && 'border-warning/30 bg-warning/5')}
+                className={cn('relative', broken && 'bg-warning/5')}
                 leading={<SourceAvatar provider={source?.provider ?? 'rerun'} />}
                 title={modelName(current.connectionId, current.model, brandName)}
                 description={description}
@@ -403,18 +400,22 @@ function ConnectionsSkeleton() {
     return (
         <div className="space-y-6 p-4">
             {[1, 1, 1, 2].map((rows, group) => (
-                <div key={group} className="space-y-2">
-                    <Skeleton className="h-3 w-24" />
-                    {Array.from({ length: rows }, (_, i) => (
-                        <div key={i} className="flex items-center gap-3 rounded-md border p-3">
-                            <Skeleton className="size-9 rounded-md" />
-                            <div className="flex-1 space-y-1.5">
-                                <Skeleton className="h-3.5 w-28" />
-                                <Skeleton className="h-2.5 w-40" />
+                <div key={group} className="space-y-2.5">
+                    <Skeleton className="h-3.5 w-24" />
+                    <div className={cn('overflow-hidden', PANEL_CARD)}>
+                        {Array.from({ length: rows }, (_, i) => (
+                            <div key={i} className="group/row flex items-center gap-3 ps-4">
+                                <Skeleton className="size-9 rounded-md" />
+                                <div className={cn('flex flex-1 items-center gap-3 py-3 pe-4', PANEL_ROW_SEPARATOR)}>
+                                    <div className="flex-1 space-y-1.5">
+                                        <Skeleton className="h-3.5 w-28" />
+                                        <Skeleton className="h-2.5 w-40" />
+                                    </div>
+                                    <Skeleton className="h-4 w-12 rounded-full" />
+                                </div>
                             </div>
-                            <Skeleton className="h-4 w-12 rounded-full" />
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
             ))}
         </div>

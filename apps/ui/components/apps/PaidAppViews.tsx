@@ -9,8 +9,8 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { PanelScroller } from '@/components/ui/panel-list'
-import { PanelRow } from '@/components/ui/panel-row'
+import { PanelList, PanelScroller } from '@/components/ui/panel-list'
+import { PANEL_CARD, PanelRow, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
@@ -193,23 +193,27 @@ export function AccountsScreen({ overview, pending, onConnectStart, onReconnect,
                         <AlertDescription>{t('accounts.pausedAlert', { provider: providerLabel })}</AlertDescription>
                     </Alert>
                 )}
-                <div className="space-y-1.5">
-                    {overview.connections.map(connection => (
-                        <AccountRow
-                            key={connection.id}
-                            overview={overview}
-                            connection={connection}
-                            busy={pending === connection.id}
-                            slotPending={pending === 'slot'}
-                            reconnectBlocked={overview.paused}
-                            resumeBlocked={resumeBlocked}
-                            adminOnly={adminOnly}
-                            onReconnect={onReconnect}
-                            onDisconnect={onDisconnect}
-                            onAddSlot={onAddSlot}
-                            onRouting={onRouting}
-                        />
-                    ))}
+                <div className="space-y-2">
+                    {overview.connections.length > 0 && (
+                        <PanelList>
+                            {overview.connections.map(connection => (
+                                <AccountRow
+                                    key={connection.id}
+                                    overview={overview}
+                                    connection={connection}
+                                    busy={pending === connection.id}
+                                    slotPending={pending === 'slot'}
+                                    reconnectBlocked={overview.paused}
+                                    resumeBlocked={resumeBlocked}
+                                    adminOnly={adminOnly}
+                                    onReconnect={onReconnect}
+                                    onDisconnect={onDisconnect}
+                                    onAddSlot={onAddSlot}
+                                    onRouting={onRouting}
+                                />
+                            ))}
+                        </PanelList>
+                    )}
                     {Array.from({ length: freeSlots }, (_, index) => (
                         <OpenSlotRow
                             key={index}
@@ -235,7 +239,7 @@ export function AccountsScreen({ overview, pending, onConnectStart, onReconnect,
     )
 }
 
-const OPEN_SLOT = 'flex w-full items-center gap-3 rounded-md border border-dashed p-3 text-start transition-colors hover:border-foreground/30 hover:bg-accent/20 disabled:pointer-events-none disabled:opacity-60'
+const OPEN_SLOT = 'flex w-full items-center gap-3 rounded-xl border border-dashed p-3 text-start transition-colors hover:border-foreground/30 hover:bg-accent/20 disabled:pointer-events-none disabled:opacity-60'
 
 // A slot with nothing in it yet: what gets the dashed border instead of an account.
 function OpenSlotButton({ title, description, className, ...props }: ComponentProps<'button'> & { title: string; description: string }) {
@@ -490,17 +494,21 @@ function AccountRow({
 
 export function AccountsSkeleton() {
     return (
-        <div className="space-y-1.5 p-4">
-            {[0, 1].map(index => (
-                <div key={index} className="flex items-center gap-3 rounded-md border p-3">
-                    <Skeleton className="size-8 rounded-full" />
-                    <div className="flex-1 space-y-1.5">
-                        <Skeleton className="h-3.5 w-28" />
-                        <Skeleton className="h-2.5 w-40" />
+        <div className="p-4">
+            <div className={cn('overflow-hidden', PANEL_CARD)}>
+                {[0, 1].map(index => (
+                    <div key={index} className="group/row flex items-center gap-3 ps-4">
+                        <Skeleton className="size-8 rounded-full" />
+                        <div className={cn('flex flex-1 items-center gap-3 py-3 pe-4', PANEL_ROW_SEPARATOR)}>
+                            <div className="flex-1 space-y-1.5">
+                                <Skeleton className="h-3.5 w-28" />
+                                <Skeleton className="h-2.5 w-40" />
+                            </div>
+                            <Skeleton className="h-4 w-12 rounded-full" />
+                        </div>
                     </div>
-                    <Skeleton className="h-4 w-12 rounded-full" />
-                </div>
-            ))}
+                ))}
+            </div>
         </div>
     )
 }
