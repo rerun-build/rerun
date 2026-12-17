@@ -124,6 +124,9 @@ export function sessionReplaysOf(stored: unknown): boolean {
     return !(isRecord(stored) && stored.replays === false)
 }
 
+// On <html>, for what runs before React: nothing measured on this page at all (a page published by a
+// coworker, read by whoever the link reaches).
+export const ANALYTICS_OFF_ATTRIBUTE = 'data-analytics-off'
 // On <html>, for what runs before React: no session replay on this page.
 export const SESSION_REPLAY_OFF_ATTRIBUTE = 'data-no-replay'
 // On <html>: the workspace the page was drawn for, whose answer the attribute above gives. A tab in

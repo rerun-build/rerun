@@ -31,9 +31,12 @@ export function track<E extends EventName>(event: E, properties: AnalyticsEventM
     posthog.capture(event, properties as Record<string, string | number | boolean | null>)
 }
 
-// Same distinct id as the web, the account's email, a phone-born account's placeholder included.
+// Same distinct id as the web, the account's email, a phone-born account's placeholder included. A
+// person met on a staging or development build is flagged for the internal cohort of PostHog; a
+// production build never writes the flag, so one set by hand stays.
 export function identifyPerson(email: string) {
-    posthog.identify(email, { $set: { email, is_internal: environment.name !== 'production' } })
+    const internal = environment.name !== 'production'
+    posthog.identify(email, { $set: { email, ...(internal && { $internal_or_test_user: true }) } })
 }
 
 // The group is the web's and the server's: PostHog counts a workspace's events across all three.

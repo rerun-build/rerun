@@ -23,10 +23,14 @@ function firstGesture() {
     window.dispatchEvent(new Event('pointerdown'))
 }
 
+// happy-dom opens on a localhost URL, where PostHog never starts.
+const at = (url: string) => (window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM.setURL(url)
+
 beforeEach(() => {
     vi.clearAllMocks()
     posthog.config = {}
     posthog.getGroups.mockReturnValue({})
+    at('https://app.rerun.build/')
 })
 
 describe('startAnalytics', () => {
@@ -69,6 +73,30 @@ describe('startSessionReplay', () => {
         const { startSessionReplay } = await freshClient()
         startSessionReplay({ token: 't', replay: false })
         expect(posthog.init).not.toHaveBeenCalled()
+    })
+})
+
+describe('on this machine', () => {
+    it.each(['http://localhost:3050/', 'http://acme.localhost:3050/', 'http://127.0.0.1:55010/', 'http://[::1]:3000/'])('never starts PostHog on %s, consent or not', async url => {
+        at(url)
+        const { startAnalytics, startSessionReplay } = await freshClient()
+        startAnalytics({ token: 't' })
+        startSessionReplay({ token: 't' })
+        expect(posthog.init).not.toHaveBeenCalled()
+    })
+
+    it('still writes the funnel cookies, so the funnel stays testable locally', async () => {
+        at('http://localhost:3050/')
+        const { startAnalytics, setSharedCookie, getCookie } = await freshClient()
+        startAnalytics({ token: 't' })
+        setSharedCookie('rr_signup_at', '1')
+        expect(getCookie('rr_signup_at')).toBe('1')
+    })
+
+    it('starts PostHog on the app', async () => {
+        const { startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        expect(posthog.init).toHaveBeenCalledOnce()
     })
 })
 

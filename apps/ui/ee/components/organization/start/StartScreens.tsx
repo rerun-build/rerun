@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { checkOrganizationSlugAction, readOrganizationCheckoutAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { CONSOLE_HOME, startWithoutTrialPath } from '@/ee/lib/organizations/console-routes'
-import { isAdminEmail } from '@/lib/auth/admin-emails'
+import { personProperties } from '@/lib/analytics'
 import { ClockIcon, InfoIcon, XIcon } from '@/lib/icons'
 
 import { StartView, type StartValues } from './StartView'
@@ -25,7 +25,7 @@ export function StartScreen(props: StartScreenProps) {
     // landing into the account, under the email the payment is told by too. The intent cookie is
     // only read, the console still needs it to report the account born.
     useEffect(() => {
-        if (email) identifyPerson(email, { email, is_internal: isAdminEmail(email) })
+        if (email) identifyPerson(email, personProperties(email))
         track('white_label_start_viewed', { account: getCookie(SIGNUP_INTENT_COOKIE) ? 'created' : 'signed_in' })
     }, [email])
     return (

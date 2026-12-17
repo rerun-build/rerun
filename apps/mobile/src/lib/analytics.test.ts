@@ -25,7 +25,7 @@ describe('analytics', () => {
 
     it('identifies by email like the web, and flags a non-production person as internal', () => {
         identifyPerson('33600000422@phone.rerun.build')
-        expect(client.identify).toHaveBeenCalledWith('33600000422@phone.rerun.build', { $set: { email: '33600000422@phone.rerun.build', is_internal: true } })
+        expect(client.identify).toHaveBeenCalledWith('33600000422@phone.rerun.build', { $set: { email: '33600000422@phone.rerun.build', $internal_or_test_user: true } })
     })
 
     it('puts the person in the workspace group the web and the server report to', () => {

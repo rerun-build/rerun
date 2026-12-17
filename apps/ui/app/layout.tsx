@@ -24,7 +24,8 @@ import { PageAttentionWatcher } from "@/components/layout/PageAttentionWatcher";
 import { ShellTitleBar } from "@/components/desktop-shell/ShellTitleBar";
 import { requestDesktopShell } from "@/lib/desktop-shell/server";
 import { sessionReplays } from "@/lib/workspace/replays.server";
-import { DESKTOP_SHELL_ATTRIBUTE, isWhiteLabel, SESSION_REPLAY_OFF_ATTRIBUTE, SESSION_REPLAY_WORKSPACE_ATTRIBUTE, TRIAL_DAYS } from "@rerun/contracts";
+import { requestSite } from "@/lib/brand/request-site";
+import { ANALYTICS_OFF_ATTRIBUTE, DESKTOP_SHELL_ATTRIBUTE, isWhiteLabel, SESSION_REPLAY_OFF_ATTRIBUTE, SESSION_REPLAY_WORKSPACE_ATTRIBUTE, TRIAL_DAYS } from "@rerun/contracts";
 import { DomMutationGuard } from "@rerun/ui/dom-guard";
 import { RegisterSW } from "@/components/pwa/RegisterSW";
 import { ThemeCookieBootstrap, ThemeProvider } from "@rerun/ui/theme";
@@ -111,12 +112,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [locale, messages, desktopShell, brand, pageBrand, replays] = await Promise.all([getLocale(), getMessages(), requestDesktopShell(), getBrand(), getPageBrand(), sessionReplays()]);
+  const [locale, messages, desktopShell, brand, pageBrand, replays, site] = await Promise.all([getLocale(), getMessages(), requestDesktopShell(), getBrand(), getPageBrand(), sessionReplays(), requestSite()]);
   return (
     <html
       lang={locale}
       dir={localeDirection(locale)}
       suppressHydrationWarning
+      {...(site.kind === 'published' ? { [ANALYTICS_OFF_ATTRIBUTE]: '' } : {})}
       {...(replays.on ? {} : { [SESSION_REPLAY_OFF_ATTRIBUTE]: '' })}
       {...(replays.workspaceId === null ? {} : { [SESSION_REPLAY_WORKSPACE_ATTRIBUTE]: replays.workspaceId })}
       {...(desktopShell ? { [DESKTOP_SHELL_ATTRIBUTE]: desktopShell.platform } : {})}

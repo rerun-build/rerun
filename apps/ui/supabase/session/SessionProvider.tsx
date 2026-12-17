@@ -1,6 +1,6 @@
 'use client'
 
-import { isAdminEmail } from '@/lib/auth/admin-emails'
+import { personProperties } from '@/lib/analytics'
 import { Database } from '@/app/api/database.types'
 import { routes } from '@/lib/routes'
 import { resetCrisp } from '@/lib/crisp'
@@ -254,7 +254,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     }, [workspaceId, workspace?.onboarded_at, answersReads])
     const refreshWorkspaceAnswers = useCallback(() => setAnswersReads(reads => reads + 1), [])
 
-    // `is_internal` lets PostHog filter the team out of every funnel, and the $set_once UTMs
+    // `personProperties` flags the team so PostHog filters it out of every funnel, and the $set_once UTMs
     // freeze first-touch attribution on the person even when the event-level cookie is gone.
     useEffect(() => {
         const email = session?.user?.email
@@ -262,7 +262,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             const attribution = readAttribution()
             identifyPerson(
                 email,
-                { email, is_internal: isAdminEmail(email) },
+                personProperties(email),
                 {
                     initial_utm_source: attribution.utm_source,
                     initial_utm_campaign: attribution.utm_campaign,

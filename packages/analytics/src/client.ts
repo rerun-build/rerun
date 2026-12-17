@@ -203,6 +203,13 @@ const LATE_EXTENSIONS_CONFIG = {
     disable_surveys: true,
 } as const
 
+// A build running on this machine (a local `next start`, a test run) is never a visitor, whatever token
+// it was built with.
+function onLoopbackHost(): boolean {
+    const host = location.hostname
+    return host === 'localhost' || host.endsWith('.localhost') || host === '[::1]' || /^127(?:\.\d{1,3}){3}$/.test(host)
+}
+
 const LATE_EXTENSIONS_FALLBACK_MS = 6000
 const FIRST_GESTURES = ['pointerdown', 'mousemove', 'keydown', 'scroll', 'touchstart'] as const
 
@@ -238,8 +245,9 @@ export function startAnalytics({
     if (captureAttribution) persistAttribution()
 
     // A deployment without a token has analytics deliberately off (staging, local dev). The `rr_*`
-    // cookies still work there, which is what makes the funnel testable without a PostHog project.
-    if (!token || mode === 'full') return
+    // cookies still work there, which is what makes the funnel testable without a PostHog project. A
+    // loopback host gets the same.
+    if (!token || mode === 'full' || onLoopbackHost()) return
 
     // An instance already running for the replay alone cannot be widened in place: its persistence,
     // its autocapture and its `before_send` are all read at `init`. So the visitor who accepts
@@ -276,7 +284,7 @@ export function startAnalytics({
 // With the replay off, a refusal leaves nothing to run until the page allows it.
 export function startSessionReplay(runtime: PosthogRuntime) {
     const { token, debug = false, lateExtensions = false, replay = true } = runtime
-    if (!token || mode !== 'off') return
+    if (!token || mode !== 'off' || onLoopbackHost()) return
     replayOn = decidedReplay ?? replay
     if (!replayOn) {
         heldReplayOnly = runtime

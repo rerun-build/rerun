@@ -1,16 +1,25 @@
-import { SESSION_REPLAY_OFF_ATTRIBUTE, SESSION_REPLAY_WORKSPACE_ATTRIBUTE } from '@rerun/contracts'
+import { ANALYTICS_OFF_ATTRIBUTE, SESSION_REPLAY_OFF_ATTRIBUTE, SESSION_REPLAY_WORKSPACE_ATTRIBUTE } from '@rerun/contracts'
 import { startAnalytics, startSessionReplay, stopAnalytics } from '@rerun/analytics/client'
 
+import { isAdminEmail } from '@/lib/auth/admin-emails'
 import { readTabWorkspace, readUrlWorkspace } from '@/lib/workspace/tab-workspace'
 
 // The `/render/` and `/og/` routes are captured by a headless browser: no banner in the screenshots,
 // no fake pageviews. `/desktop-view` is a coworker's screen in the iOS app, which has its own
-// consent. An organization's pages are measured like Rerun's: its members' bugs are ours to fix.
+// consent. An organization's pages are measured like Rerun's: its members' bugs are ours to fix. A
+// page a coworker published is not: its visitors are its author's, the server marks it on <html>.
 const NON_ANALYTICS_PREFIXES = ['/render/', '/og/', '/desktop-view']
 
 export function isAnalyticsSurface(): boolean {
     if (typeof window === 'undefined') return false
+    if (document.documentElement.hasAttribute(ANALYTICS_OFF_ATTRIBUTE)) return false
     return !NON_ANALYTICS_PREFIXES.some(prefix => window.location.pathname.startsWith(prefix))
+}
+
+// The flag PostHog's internal cohort reads, set only when it holds: a `false` would clear it on a
+// person the team flagged by hand.
+export function personProperties(email: string) {
+    return { email, ...(isAdminEmail(email) && { $internal_or_test_user: true }) }
 }
 
 // What the server answered for the workspace it drew the page for (none when signed out).
