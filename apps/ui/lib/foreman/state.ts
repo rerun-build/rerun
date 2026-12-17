@@ -8,7 +8,7 @@ import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { accountFirstName } from '@/lib/naming/account-first-name'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { actorFromContext, can, spaceAccessMap } from '@/app/api/_auth/access'
+import { actorFromContext, actorPermissions, can, spaceAccessMap } from '@/app/api/_auth/access'
 import { AGENT_COLUMNS, SPACE_COLUMNS } from './board-map'
 import { foremanHubApiKey } from './hub-api-key'
 import { accountLanguage } from './language'
@@ -96,6 +96,7 @@ export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: str
         agents: visibleAgents,
         hiddenBoxes: (spaces?.length ?? 0) - visibleSpaces.length,
         isMember: !!reach,
+        permissions: [...actorPermissions(actor)],
         brand,
     }
 }

@@ -27,6 +27,7 @@ vi.mock('@/lib/chat/start-chat', () => ({
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ name: 'Rerun', appUrl: 'https://app.rerun.test' })) }))
 vi.mock('@/app/api/_services/reply.service', () => ({ replyAs: vi.fn(async () => ({ runId: 'run-2' })) }))
 vi.mock('@/app/api/_services/approver.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/approver.service')>()), approverOnlyRefusal: async (approver: { name: string }) => ({ error: `Only ${approver.name} can answer this approval.` }) }))
+vi.mock('@/app/api/_auth/permissions', () => ({ personRunParams: vi.fn(async (actor: { userId: string }) => ({ callableAgentIds: ['everything'], permissions: ['coworkers.use'], hubToken: `signed-for-${actor.userId}` })) }))
 vi.mock('@/app/api/_auth/access', () => ({ memberActor: vi.fn(async (workspaceId: number, userId: string) => ({ kind: 'user', userId, workspaceId, role: 'admin', boxScope: 'all' })) }))
 
 beforeAll(() => {
@@ -81,7 +82,7 @@ describe('handleSlackEvent', () => {
         expect(calls('reactions.add')[0]).toEqual({ channel: 'C1', timestamp: '1765000000.000100', name: 'eyes' })
         const [, engineAgentId, params] = vi.mocked(startChat).mock.calls[0]
         expect(engineAgentId).toBe('eng-lea')
-        expect(params).toMatchObject({ sessionId: undefined, source: 'api', author: { id: 'user-paul', name: 'Paul Martin', timezone: 'Europe/Paris' }, callableAgentIds: ['eng-lea', 'foreman'] })
+        expect(params).toMatchObject({ sessionId: undefined, source: 'api', author: { id: 'user-paul', name: 'Paul Martin', timezone: 'Europe/Paris' }, callableAgentIds: ['eng-lea', 'foreman'], permissions: ['coworkers.use'], hubToken: 'signed-for-user-paul' })
         expect(params.message).toContain('@Léa prepare the call')
         expect(params.message).toContain('sender="a member of this workspace"')
         expect(ensureSessionRow).toHaveBeenCalledWith('agent-1', 'eng-session-1', '@Léa prepare the call', { source: 'api', status: 'working' })
@@ -117,6 +118,8 @@ describe('handleSlackEvent', () => {
         await handleSlackEvent(database(), connection(), mention)
         const params = vi.mocked(startChat).mock.calls[0][2]
         expect(params.author).toBeUndefined()
+        expect(params.permissions).toBeUndefined()
+        expect(params.hubToken).toBeUndefined()
         expect(params.message).toContain('sender="a guest of the Slack"')
     })
 

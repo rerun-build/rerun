@@ -23,7 +23,8 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 // the public internet, authenticated with its RERUN_API_KEY (same identity as the engine
 // webhooks), which names one workspace. The `x-rerun-agent` header carries the ENGINE agent
 // id, resolved here to the Supabase agent of that workspace. Every coworker of the box holds that
-// key, so `foreman` must also carry the token the hub signed into the foreman's brief.
+// key, so `foreman` must also carry the token the hub signed into the foreman's brief. A coworker's
+// run started by a person carries one too, which has the hub act as that person.
 export const dynamic = 'force-dynamic'
 
 // The foreman's own coworker tools: it reads the team, the credit and the catalog and installs on
@@ -70,36 +71,36 @@ export async function POST(req: Request): Promise<Response> {
     // The Chief of Staff is known by its fixed id: it speaks for the whole workspace the engine key names.
     const isForeman = engineAgentId === FOREMAN_AGENT_ID
     const asCoworker = isForeman && FOREMAN_COWORKER_HUB_TOOLS.has(tool)
-    // The person the foreman's turn speaks for, from its signed token: their access, not the
-    // workspace's. A token without one (minted before, or no token at all) and a coworker act as the
-    // workspace.
+    if (isForeman && !(await workspaceHasChiefOfStaff(engine.workspaceId))) return new Response('This workspace has no Chief of Staff', { status: 404 })
+
+    const supabase = createServiceRoleClient()
+    const { data: agent } = isForeman ? { data: null } : await selectMaybeSingle(supabase, 'agents', ['id', 'space_id'] as const, { engine_agent_id: engineAgentId, workspace_id: engine.workspaceId })
+    if (!isForeman && !agent) return new Response('Coworker does not belong to the authenticated workspace', { status: 403 })
+    const callerAgentId = agent?.id ?? FOREMAN_AGENT_ID
+
+    // The person the run speaks for, from the token the hub signed for their turn and the run hands back:
+    // their access, not the workspace's. Through a coworker, they manage no Box but its own. A token that
+    // names nobody, and a run with no token at all (a routine, a webhook, an engine that predates it),
+    // act as the workspace, the foreman only on its coworker tools once a token is required.
     let actor: Actor = workspaceActor(engine.workspaceId)
     // A check-in's token: only the tools that read pass, whoever it speaks for.
     let readOnly = false
-    if (isForeman && !(await workspaceHasChiefOfStaff(engine.workspaceId))) return new Response('This workspace has no Chief of Staff', { status: 404 })
-    if (isForeman) {
-        const foremanToken = req.headers.get(FOREMAN_HUB_TOKEN_HEADER)
-        if (foremanToken) {
-            const claims = verifyForemanHubToken(foremanToken, engine.workspaceId)
-            if (!claims) return new Response('Invalid foreman token', { status: 403 })
-            readOnly = claims.scope === 'read'
-            if (claims.uid) {
-                const member = await memberActor(engine.workspaceId, claims.uid)
-                if (!member) return new Response('The member this foreman speaks for has left the workspace', { status: 403 })
-                actor = member
-            }
-        } else if (!asCoworker && foremanHubTokenRequired()) {
-            return new Response('Missing foreman token', { status: 403 })
-        } else if (!asCoworker) {
-            console.warn('[hub] foreman call without token (tolerated)', { workspaceId: engine.workspaceId })
+    const personToken = req.headers.get(FOREMAN_HUB_TOKEN_HEADER)
+    if (personToken) {
+        const claims = verifyForemanHubToken(personToken, engine.workspaceId)
+        if (!claims) return new Response('Invalid foreman token', { status: 403 })
+        readOnly = claims.scope === 'read'
+        if (claims.uid) {
+            const member = await memberActor(engine.workspaceId, claims.uid)
+            if (!member) return new Response('The member this run speaks for has left the workspace', { status: 403 })
+            actor = agent ? { ...member, throughCoworker: { spaceId: agent.space_id } } : member
         }
+    } else if (isForeman && !asCoworker && foremanHubTokenRequired()) {
+        return new Response('Missing foreman token', { status: 403 })
+    } else if (isForeman && !asCoworker) {
+        console.warn('[hub] foreman call without token (tolerated)', { workspaceId: engine.workspaceId })
     }
     if (readOnly && !FOREMAN_READ_TOOL_NAMES.has(tool)) return new Response('A check-in only reads', { status: 403 })
-
-    const supabase = createServiceRoleClient()
-    const { data: agent } = isForeman ? { data: null } : await selectMaybeSingle(supabase, 'agents', ['id'] as const, { engine_agent_id: engineAgentId, workspace_id: engine.workspaceId })
-    if (!isForeman && !agent) return new Response('Coworker does not belong to the authenticated workspace', { status: 403 })
-    const callerAgentId = agent?.id ?? FOREMAN_AGENT_ID
 
     try {
         // What the call changes without a member behind it is the calling coworker's doing.
@@ -109,7 +110,7 @@ export async function POST(req: Request): Promise<Response> {
                 : isTeamHubTool(tool)
                   ? dispatchTeamHubTool(callerAgentId, engine.workspaceId, tool, args, actor)
                   : !isForeman && isCreateAgentHubTool(tool)
-                    ? dispatchCreateAgentHubTool(callerAgentId, engine.workspaceId, tool, args)
+                    ? dispatchCreateAgentHubTool(callerAgentId, engine.workspaceId, tool, args, actor)
                     : !isForeman && isBoardHubTool(tool)
                       ? dispatchBoardHubTool(callerAgentId, engine.workspaceId, tool, args)
                       : isThreadHubTool(tool)

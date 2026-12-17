@@ -14,7 +14,7 @@ vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => '
 vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle: vi.fn(), selectMaybeSingle: mocks.selectMaybeSingle, selectMaybeSingleWithJoins: mocks.selectMaybeSingleWithJoins, selectMany: mocks.selectMany, selectAll: mocks.selectAll }))
 
 const { AuthorizationError } = await import('./ownership')
-const { AccessDeniedError, assertAgentAccess, assertRunInReach, assertSessionInWorkspace, runSessionsInReach, boxAccessOf, callableEngineAgentIds, coworkerRowIdsOf, hasAccess, keepVisible, requireAgentWorkspaceId, requireWorkspaceActor, visibleSpaceIds, workspaceActor } = await import('./access')
+const { AccessDeniedError, assertAgentAccess, managesEveryBox, assertRunInReach, assertSessionInWorkspace, runSessionsInReach, boxAccessOf, callableEngineAgentIds, coworkerRowIdsOf, hasAccess, keepVisible, requireAgentWorkspaceId, requireWorkspaceActor, visibleSpaceIds, workspaceActor } = await import('./access')
 type Actor = import('./access').Actor
 
 const admin: Actor = { kind: 'user', userId: 'u-admin', workspaceId: 1, role: 'admin', boxScope: 'all' }
@@ -49,6 +49,15 @@ describe('boxAccessOf', () => {
         expect(boxAccessOf(member('assigned'), openBox, 'manage')).toBe('manage')
         expect(boxAccessOf(member('all'), openBox, 'manage')).toBe('manage')
         expect(boxAccessOf(member('all'), restrictedBox, 'manage')).toBe('manage')
+    })
+
+    it('lets a person acting through a coworker manage its Box only, and still use the others they reach', () => {
+        const throughCoworker = { ...admin, throughCoworker: { spaceId: 'coworker-box' } } as Actor
+        expect(boxAccessOf(throughCoworker, { id: 'coworker-box', workspace_id: 1, visibility: 'restricted' }, null)).toBe('manage')
+        expect(boxAccessOf(throughCoworker, { id: 'other-box', workspace_id: 1, visibility: 'restricted' }, null)).toBe('use')
+        expect(boxAccessOf({ ...member('assigned'), throughCoworker: { spaceId: 'coworker-box' } } as Actor, { id: 'other-box', workspace_id: 1, visibility: 'workspace' }, null)).toBe('none')
+        expect(managesEveryBox(admin)).toBe(true)
+        expect(managesEveryBox(throughCoworker)).toBe(false)
     })
 
     it('reads a missing visibility as open to the workspace', () => {

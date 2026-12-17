@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { agentKindPolicy, FOREMAN_AGENT_ID, type Approver, type MessageAuthor, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { memberActor } from '@/app/api/_auth/access'
+import { personRunParams } from '@/app/api/_auth/permissions'
 import { ApiError } from '@/lib/api-error'
 import { ensureSessionRow } from '@/app/api/_services/chat.service'
 import { NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
@@ -219,9 +220,11 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     let awaited: Approver | null = null
     try {
         const conn = await getWorkspaceConnection(connection.workspace_id)
-        const callableAgentIds = await callableFromSlack(supabase, connection.workspace_id, agent.space_id)
+        const [callableAgentIds, member] = await Promise.all([callableFromSlack(supabase, connection.workspace_id, agent.space_id), sender.memberId ? memberActor(connection.workspace_id, sender.memberId) : null])
+        // A member who wrote acts with their role, within the coworkers of the Box Slack reaches.
+        const person = member ? await personRunParams(member) : {}
         const engineAgentId = agent.engine_agent_id
-        res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, callableAgentIds }, QUEUED_RETRY_DELAYS_MS))
+        res = await startPastDepartedApprover(conn, engineAgentId, () => startChat(conn, engineAgentId, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, ...person, callableAgentIds }, QUEUED_RETRY_DELAYS_MS))
         archived = await refusedAsArchived(res)
         awaited = await refusedForApprover(res)
         discardBody(res)

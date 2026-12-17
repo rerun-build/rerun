@@ -9,6 +9,10 @@ let claimed = true
 let transcript: { role: string; parts: unknown[] }[] = []
 let connWorkspaceId: number | undefined
 
+vi.mock('@/app/api/_auth/permissions', async () => {
+    const access = await import('@/app/api/_auth/access')
+    return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }) }
+})
 vi.mock('@/app/api/_auth/access', () => ({ actorFromContext: () => ({ kind: 'user', userId: 'me', workspaceId: 7 }), callableEngineAgentIds: async () => undefined }))
 vi.mock('@/app/api/_services/me.service', () => ({ messageAuthorOf: () => ({ id: 'me' }) }))
 vi.mock('@/app/api/_services/chat.service', () => ({

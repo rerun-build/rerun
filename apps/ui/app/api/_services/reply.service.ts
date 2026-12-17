@@ -1,4 +1,5 @@
-import { actorFromContext, callableEngineAgentIds, type UserActor } from '@/app/api/_auth/access'
+import { actorFromContext, type UserActor } from '@/app/api/_auth/access'
+import { personRunParams } from '@/app/api/_auth/permissions'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { approverOnlyRefusal, refusedForApprover, startPastDepartedApprover } from '@/app/api/_services/approver.service'
 import { claimWaitingSession, getExistingSession, recordMessageSent, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
@@ -46,7 +47,7 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
     if (!text) throw new ApiError(400, refusal('invalidRequest'))
 
     // Answering a card takes `conversations.answer`, a message of one's own `coworkers.use`.
-    const [target, callableAgentIds, { privateSetup }] = await Promise.all([resolveAgentTarget(session.agentId, toolCallId ? 'conversations.answer' : 'coworkers.use', actor), callableEngineAgentIds(actor), turnRulesFor(actor)])
+    const [target, person, { privateSetup }] = await Promise.all([resolveAgentTarget(session.agentId, toolCallId ? 'conversations.answer' : 'coworkers.use', actor), personRunParams(actor), turnRulesFor(actor)])
     if (waitingAs && !(await claimWaitingSession(session.sessionId, waitingAs))) throw alreadyAnswered()
     // An answer the engine did not take gives the card back, a 409 included: were it left working
     // with no run behind it, nothing would ever move it again. A run really under way sets it itself.
@@ -54,7 +55,7 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
         if (waitingAs) await updateSessionStatus(session.sessionId, waitingAs)
     }
     const engineSessionId = session.engineSessionId
-    const send = () => startChat(target.conn, target.engineAgentId, { sessionId: engineSessionId, message: text, author, callableAgentIds, ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS)
+    const send = () => startChat(target.conn, target.engineAgentId, { sessionId: engineSessionId, message: text, author, ...person, ...(privateSetup ? { privateSetup } : {}) }, QUEUED_RETRY_DELAYS_MS)
     const response = await startPastDepartedApprover(target.conn, target.engineAgentId, send).catch(async error => {
         await giveBack()
         throw error

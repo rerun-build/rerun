@@ -239,6 +239,40 @@ export function grantsWithin(held: ReadonlySet<PermissionKey>, wanted: Iterable<
     return true
 }
 
+// The engine's own tools that do what the hub would check, with the permission each asks of the person
+// behind a run: the engine leaves out of that run those the role lacks. A run nobody is behind (a
+// routine, a trigger) keeps them, with the rights of its Box. The other coworkers' files are their
+// make-up, read or written.
+export const ENGINE_TOOL_PERMISSIONS = {
+    brain_search: 'brain.read',
+    brain_read: 'brain.read',
+    brain_proposals: 'brain.read',
+    brain_write: 'brain.edit',
+    brain_propose: 'brain.edit',
+    brain_delete: 'brain.approve',
+    brain_decide: 'brain.approve',
+    agent_files_read: 'coworkers.edit',
+    agent_files_list: 'coworkers.edit',
+    agent_files_search: 'coworkers.edit',
+    agent_files_write: 'coworkers.edit',
+    agent_files_edit: 'coworkers.edit',
+    schedule_create: 'coworkers.edit',
+    schedule_update: 'coworkers.edit',
+    schedule_edit: 'coworkers.edit',
+    schedule_delete: 'coworkers.edit',
+    trigger_create: 'coworkers.edit',
+    trigger_edit: 'coworkers.edit',
+    trigger_update: 'coworkers.edit',
+    trigger_rotate_token: 'coworkers.edit',
+    trigger_delete: 'coworkers.edit',
+    create_agent: 'coworkers.create',
+} as const satisfies Record<string, PermissionKey>
+
+// The engine tools a person holding these permissions may not be offered.
+export function engineToolsDenied(permissions: ReadonlySet<string>): string[] {
+    return Object.entries(ENGINE_TOOL_PERMISSIONS).flatMap(([tool, key]) => (permissions.has(key) ? [] : [tool]))
+}
+
 // The public APIs and the mobile builds already installed read a member's role as `admin` or `member`:
 // any other role reads as `member`, so nobody is shown a power they lack.
 export function legacyRoleOf(kind: WorkspaceRoleKind): 'admin' | 'member' {

@@ -51,6 +51,14 @@ export const chatRequestSchema = z.object({
     // engine knows no Box, so `call_agent` would otherwise offer them every coworker on the machine.
     // Absent, every coworker can be called.
     callableAgentIds: z.array(z.string().min(1).max(64)).max(5000).optional(),
+    // What the role of the person behind the run holds, sent beside `callableAgentIds`: the engine leaves
+    // out its own tools that ask for one the role lacks (ENGINE_TOOL_PERMISSIONS), on this run and on every
+    // coworker it calls. Absent, nobody is behind the run and nothing more is left out.
+    permissions: z.array(z.string().min(1).max(64)).max(200).optional(),
+    // Signed by the hub for that person: the run hands it back on its calls to the hub, and passes it to
+    // every coworker it calls, so the hub acts as them. The foreman's turn also carries it in its brief,
+    // for an engine that predates this field.
+    hubToken: z.string().min(1).max(2048).optional(),
     // The message starts the agent's guided setup. Only read on a new conversation: the engine
     // answers 409 `install_in_flight` with the conversation already running it, if there is one.
     install: z.boolean().optional(),

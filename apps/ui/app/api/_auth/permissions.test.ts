@@ -18,7 +18,8 @@ vi.mock('@/lib/workspace/features.server', async () => {
 })
 
 const { AccessDeniedError, MissingPermissionError } = await import('./access')
-const { assertPermissionInSpace, assertPermissionOnAgent, spaceIdsWhereCan } = await import('./permissions')
+const { assertPermissionInSpace, assertPermissionOnAgent, personRunParams, spaceIdsWhereCan } = await import('./permissions')
+const { verifyForemanHubToken } = await import('@/lib/foreman/hub-token')
 type Actor = import('./access').Actor
 
 // A person of the given default role, scoped to the Boxes they are named on.
@@ -99,5 +100,31 @@ describe('spaceIdsWhereCan', () => {
         namedOnTheBox('manage')
         mocks.features.mockResolvedValue({ ...FULL_ACCESS, createCoworkers: false })
         await expect(spaceIdsWhereCan(person('member'), 'coworkers.create')).resolves.toEqual(new Set())
+    })
+
+    it("lists only the coworker's Box for a role that manages every Box, acting through that coworker", async () => {
+        namedOnTheBox('use')
+        const throughCoworker = { ...person('manager'), throughCoworker: { spaceId: 'box-2' } } as Actor
+        await expect(spaceIdsWhereCan(throughCoworker, 'coworkers.create')).resolves.toEqual(new Set(['box-2']))
+    })
+})
+
+describe('personRunParams', () => {
+    it("hands a person's run what their role holds once the organization's switches are read, and a token naming them", async () => {
+        vi.stubEnv('FOREMAN_HUB_TOKEN_SECRET', 'test-secret')
+        namedOnTheBox('use')
+        mocks.features.mockResolvedValue({ ...FULL_ACCESS, brain: false })
+        const run = await personRunParams(person('member'))
+
+        expect(run.callableAgentIds).toEqual(['foreman'])
+        expect(run.permissions).toContain('coworkers.edit')
+        expect(run.permissions).not.toContain('brain.edit')
+        expect(run.permissions).not.toContain('members.invite')
+        expect(verifyForemanHubToken(run.hubToken, 1)).toMatchObject({ ws: 1, uid: 'u-member' })
+        vi.unstubAllEnvs()
+    })
+
+    it('hands nothing of a person to a run started by the workspace', async () => {
+        await expect(personRunParams({ kind: 'workspace', workspaceId: 1 })).resolves.toEqual({ callableAgentIds: undefined })
     })
 })

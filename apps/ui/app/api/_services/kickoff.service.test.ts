@@ -14,6 +14,10 @@ const mocks = vi.hoisted(() => ({
     supportsCoworkerIntro: vi.fn(async () => true),
 }))
 
+vi.mock('@/app/api/_auth/permissions', async () => {
+    const access = await import('@/app/api/_auth/access')
+    return { personRunParams: async (actor: never) => ({ callableAgentIds: await access.callableEngineAgentIds(actor) }) }
+})
 vi.mock('@/app/api/_auth/access', () => ({
     callableEngineAgentIds: async () => [],
     requireLightSessionActor: async () => ({ kind: 'user', userId: 'user-1', workspaceId: 7 }),

@@ -20,7 +20,7 @@ export type CalledBy = { id: string; name: string; waiting: boolean; chain: stri
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and
 // `name` are those of the routine that asked for it, or the check-in's own.
 export type RunTrigger =
-    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number }
+    | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; permissions?: string[]; hubToken?: string; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number }
     // `inConversation`: the run carries on the conversation the routine was created from (RER-1186), the
     // thread of a routine or a check-in someone answered in included (RER-1368). `oneOff`: a one-off
     // reminder, no check, which writes whatever it finds.
@@ -29,9 +29,10 @@ export type RunTrigger =
     | { source: 'job'; computer: string; jobId: string }
     // A task the coworker sent another one with call_agent failed, or ended after the person answered it
     // (`call-end-wake.ts`): `coworker` is the engine id of the coworker it was sent to. `chain`: the chain
-    // of the failed call, that coworker included, so waking up does not start a fresh one. `callableAgentIds`:
-    // the coworkers the person behind the call reaches.
-    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[] }
+    // of the failed call, that coworker included, so waking up does not start a fresh one. `callableAgentIds`
+    // and `permissions`: the person behind the call. Not their token: a wake may come days later, once it
+    // expired, and the run then calls the hub as its Box, like any run nobody waits on.
+    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[]; permissions?: string[] }
     | { source: 'checkin'; slug: string; name: string; reason: CheckinReason }
 
 // No one is in the chat: a schedule, a trigger, a check-in, the end of a job on a linked computer or of
@@ -77,6 +78,9 @@ export type RunContext = {
     callTargets?: AgentRow[]
     // Who the person behind the run reaches, handed down to every coworker it calls.
     callableAgentIds?: string[]
+    // What the role of that person holds: the engine tools that ask for anything else are left out
+    // (ENGINE_TOOL_PERMISSIONS). Absent, nobody is behind the run.
+    permissions?: ReadonlySet<string>
     // The hub asked this run to keep the coworker's make-up to itself; a coworker it calls does too.
     privateSetup?: boolean
     hostBreaker?: HostBreaker

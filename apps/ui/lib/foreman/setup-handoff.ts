@@ -1,6 +1,7 @@
 import 'server-only'
 
-import { agentRowIdOfAnyId, callableEngineAgentIds, workspaceActor, type Actor } from '@/app/api/_auth/access'
+import { agentRowIdOfAnyId, workspaceActor, type Actor } from '@/app/api/_auth/access'
+import { personRunParams } from '@/app/api/_auth/permissions'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { ensureSessionRow, resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { offersTeamRequests } from '@/lib/brand/connection'
@@ -73,11 +74,11 @@ async function browserLanguage(): Promise<string | undefined> {
 
 async function start(actor: Actor, { agentId, message }: Handoff, fresh: boolean, agentName: string | undefined): Promise<HandoffResult> {
     try {
-        const [{ conn, engineAgentId }, callableAgentIds, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'use', actor), callableEngineAgentIds(actor), turnRulesFor(actor)])
+        const [{ conn, engineAgentId }, person, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'use', actor), personRunParams(actor), turnRulesFor(actor)])
         const written = fresh ? { message, title: message, ranItsOwnInstall: false } : await messageFor(conn, engineAgentId, message, agentName)
 
         const userLanguage = written.ranItsOwnInstall ? await browserLanguage() : undefined
-        const res = await engineChat(conn, engineAgentId, { message: written.message, source: 'api', install: written.ranItsOwnInstall, userLanguage, callableAgentIds, teamRequests: await offersTeamRequests(conn), ...(privateSetup ? { privateSetup } : {}) })
+        const res = await engineChat(conn, engineAgentId, { message: written.message, source: 'api', install: written.ranItsOwnInstall, userLanguage, ...person, teamRequests: await offersTeamRequests(conn), ...(privateSetup ? { privateSetup } : {}) })
         if (!res.ok) {
             const refusal = await res.text().catch(() => '')
             // Its install already runs elsewhere, started from its own chat or by an earlier

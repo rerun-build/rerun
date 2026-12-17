@@ -35,7 +35,7 @@ const start = (async (agent: { id: string }, sessionId: string, message: string,
     return {}
 }) as never
 
-const dispatched = (waiting = false): RunTrigger => ({ source: 'chat', callableAgentIds: ['callee', 'other'], calledBy: { id: 'caller', name: 'Sales Head', waiting, chain: ['caller'], reply: false } })
+const dispatched = (waiting = false): RunTrigger => ({ source: 'chat', callableAgentIds: ['callee', 'other'], permissions: ['coworkers.use'], hubToken: 'signed-for-ana', calledBy: { id: 'caller', name: 'Sales Head', waiting, chain: ['caller'], reply: false } })
 const byPerson: RunTrigger = { source: 'chat', author: { id: 'member-1', name: 'Ana' } }
 const failed: RunOutcome = { kind: 'error', error: 'AI_APICallError: This request requires more credits' }
 const done: RunOutcome = { kind: 'done' }
@@ -69,7 +69,8 @@ describe('the end of a call between coworkers', () => {
         await wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1 })
 
         expect(started).toHaveLength(1)
-        expect(started[0]).toMatchObject({ agentId: 'caller', sessionId: callerSession, claimed: true, trigger: { source: 'call_end', coworker: 'callee', callSessionId: callSession, failed: true, chain: ['caller', 'callee'], callableAgentIds: ['callee', 'other'] } })
+        expect(started[0]).toMatchObject({ agentId: 'caller', sessionId: callerSession, claimed: true, trigger: { source: 'call_end', coworker: 'callee', callSessionId: callSession, failed: true, chain: ['caller', 'callee'], callableAgentIds: ['callee', 'other'], permissions: ['coworkers.use'] } })
+        expect(started[0].trigger).not.toHaveProperty('hubToken')
         const block = parseCallEnd(started[0].message)
         expect(block).toMatchObject({ coworker: 'Enrich and Sync', callSessionId: callSession, state: 'failed' })
         expect(block?.report).toContain('requires more credits')

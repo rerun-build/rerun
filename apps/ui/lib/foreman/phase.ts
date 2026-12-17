@@ -1,4 +1,4 @@
-import { FOREMAN_PHASES, RERUN_BRAND, isMobileClient, type Brand, type ForemanClient, type ForemanPhase } from '@rerun/contracts'
+import { FOREMAN_PHASES, RERUN_BRAND, isMobileClient, type Brand, type ForemanClient, type ForemanPhase, type PermissionKey } from '@rerun/contracts'
 
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
@@ -138,6 +138,8 @@ export type ForemanState = {
     // person is a member rather than an admin.
     hiddenBoxes?: number
     isMember?: boolean
+    // What the role of that person holds. Absent, every permission.
+    permissions?: PermissionKey[]
     // Who the product is in front of this person. Absent is Rerun.
     brand?: Brand
     // The getting-started checklist as it stands, read for an admin of a running workspace while the

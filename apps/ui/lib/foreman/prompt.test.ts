@@ -1,4 +1,4 @@
-import { RERUN_BRAND } from '@rerun/contracts'
+import { DEFAULT_ROLE_PERMISSIONS, RERUN_BRAND } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 
@@ -176,6 +176,21 @@ describe('foremanEngineInstructions and its name', () => {
 
     it('never asks a member for a name they could not give it', () => {
         expect(foremanEngineInstructions(stateWith({ isMember: true }))).not.toMatch(/call set_name/)
+    })
+
+    it("says what the person's role lacks, by group, and nothing to someone who holds everything", () => {
+        const member = foremanEngineInstructions(stateWith({ isMember: true, permissions: [...DEFAULT_ROLE_PERMISSIONS.member] }))
+        expect(member).toContain('The board above holds only the Boxes open to the person you are talking to.')
+        expect(member).toContain('Their role gives them nothing of AI providers and models and members, and only part of')
+        expect(member).not.toContain('member, not an admin')
+
+        const viewer = foremanEngineInstructions(stateWith({ permissions: [...DEFAULT_ROLE_PERMISSIONS.viewer] }))
+        expect(viewer).not.toContain('The board above holds only')
+        expect(viewer).toMatch(/nothing of coworkers, answering what coworkers ask, /)
+
+        const admin = foremanEngineInstructions(stateWith({}))
+        expect(admin).not.toContain('Their role gives them')
+        expect(admin).not.toContain('The board above holds only')
     })
 })
 

@@ -154,6 +154,20 @@ describe('call_agent for someone kept out of a Box', () => {
         await (tools.call_agent as any).execute({ agent: 'agent-c', message: 'hi', wait: false }, {} as any)
         expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', callableAgentIds: ['agent-c'], calledBy: { id: 'agent-a', name: 'Alice', waiting: false, chain: ['agent-a'], reply: false } })
     })
+
+    it("hands down the person's permissions and token, from a coworker's run or from the Chief of Staff's brief", async () => {
+        traced.length = 0
+        const asCoworker = { ...(await restricted()), agent: { id: 'agent-a', config: { name: 'Alice' }, hubToken: 'signed-for-ann' }, permissions: new Set(['coworkers.use']) } as unknown as RunContext
+        await (callAgentTools(asCoworker).call_agent as any).execute({ agent: 'agent-c', message: 'hi', wait: false }, {} as any)
+        expect(traced.find(e => e.event === 'run.started')?.trigger).toMatchObject({ permissions: ['coworkers.use'], hubToken: 'signed-for-ann' })
+
+        traced.length = 0
+        const asForeman = { ...(await restricted()), agent: { id: 'agent-a', config: { name: 'Alice' }, brief: { instructions: 'x', tools: [], hubToken: 'signed-in-brief' } } } as unknown as RunContext
+        await (callAgentTools(asForeman).call_agent as any).execute({ agent: 'agent-c', message: 'hi', wait: false }, {} as any)
+        const trigger = traced.find(e => e.event === 'run.started')?.trigger
+        expect(trigger).toMatchObject({ hubToken: 'signed-in-brief' })
+        expect(trigger).not.toHaveProperty('permissions', expect.anything())
+    })
 })
 
 describe('call_agent tool availability', () => {

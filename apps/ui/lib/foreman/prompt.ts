@@ -2,9 +2,9 @@ import { workToolName } from '@/lib/onboarding/work-tools'
 import 'server-only'
 
 import { brandContact, brandText } from '@/lib/brand/text'
-import { type Brand, isOwnUse, isWhiteLabel, sectorById } from '@rerun/contracts'
+import { PERMISSION_KEYS, type Brand, isOwnUse, isWhiteLabel, sectorById } from '@rerun/contracts'
 import { starterPack } from '@/lib/onboarding/starter-packs'
-import { MEMBER_REACH_NOTE, renderBoardMap } from './board-map'
+import { reachNote, renderBoardMap } from './board-map'
 import { KICKOFF_MARKER } from './kickoff-marker'
 import { describeNeed } from './needs'
 import { brandOf, foremanUseCases, isMobileApp } from './phase'
@@ -162,6 +162,6 @@ export function foremanEngineInstructions(state: ForemanState, { greeting = fals
     const board = surface === 'board'
     const brand = brandOf(state)
     const branded = (text: string | null) => (text ? brandText(text, brand) : null)
-    const blocks = [brandText(engineCharter(state.foreman.name), brand), toolRules ? null : brandText(legacyEngineRules(brand, serviceTarget, board), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand, board), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), greeting ? greetingBlock(state) : websiteBlock(state), asksForAName(state) ? ASK_FOR_A_NAME_NOTE : null, vault && !toolRules ? LEGACY_VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(VAULT_ON_PHONE_NOTE, brand) : null, vault && surface === 'api' ? brandText(VAULT_OUTSIDE_THE_APP_NOTE, brand) : null, branded(checklistBlock(state.gettingStarted, { planCard, panels: board, firstCoworker: state.firstCoworker, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') })), branded(subscriptionRelaunchBlock(planCard && state.subscriptionRelaunch)), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
+    const blocks = [brandText(engineCharter(state.foreman.name), brand), toolRules ? null : brandText(legacyEngineRules(brand, serviceTarget, board), brand), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(brand, board), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), greeting ? greetingBlock(state) : websiteBlock(state), asksForAName(state) ? ASK_FOR_A_NAME_NOTE : null, vault && !toolRules ? LEGACY_VAULT_NOTE : null, vault && isMobileApp(state) ? brandText(VAULT_ON_PHONE_NOTE, brand) : null, vault && surface === 'api' ? brandText(VAULT_OUTSIDE_THE_APP_NOTE, brand) : null, branded(checklistBlock(state.gettingStarted, { planCard, panels: board, firstCoworker: state.firstCoworker, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') })), branded(subscriptionRelaunchBlock(planCard && state.subscriptionRelaunch)), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, reachNote({ boxesLimited: !!state.isMember, held: new Set(state.permissions ?? PERMISSION_KEYS) })].filter(Boolean)
     return blocks.join('\n\n')
 }

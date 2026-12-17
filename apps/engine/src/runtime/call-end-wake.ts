@@ -82,7 +82,7 @@ const delivering = new Set<string>()
 // The woken run stays in the chain of the call that failed, so a coworker cannot hop from one failed call
 // to the next without end (RER-409). A person in the loop starts afresh.
 function wakeTrigger(end: CallRunEnd & { trigger: ChatTrigger }, state: CallEndState): RunTrigger {
-    const { calledBy, callableAgentIds } = end.trigger
+    const { calledBy, callableAgentIds, permissions } = end.trigger
     return {
         source: 'call_end',
         coworker: end.agentId,
@@ -90,6 +90,7 @@ function wakeTrigger(end: CallRunEnd & { trigger: ChatTrigger }, state: CallEndS
         failed: state === 'failed',
         ...(calledBy ? { chain: [...calledBy.chain, end.agentId] } : {}),
         ...(callableAgentIds ? { callableAgentIds } : {}),
+        ...(permissions ? { permissions } : {}),
     }
 }
 

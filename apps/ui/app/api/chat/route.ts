@@ -1,4 +1,5 @@
-import { actorFromContext, callableEngineAgentIds, type UserActor } from '@/app/api/_auth/access'
+import { actorFromContext, type UserActor } from '@/app/api/_auth/access'
+import { personRunParams, type PersonRun } from '@/app/api/_auth/permissions'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, ensureSessionRow, findGeneralSession, getExistingSession, resolveAgentTarget } from '@/app/api/_services/chat.service'
@@ -53,7 +54,7 @@ async function send(request: Request) {
     // Read once here and handed to every check below: nothing shares a read between the calls of a
     // route handler, so each one left to find the caller again would ask the database for it.
     let actor: UserActor
-    let callablePromise: Promise<string[] | undefined>
+    let personPromise: Promise<PersonRun>
     let workspaceId: number
     let callerEmail: string | null
     let rulesRead: Promise<{ rules: Awaited<ReturnType<typeof turnRulesFor>> } | { error: unknown }>
@@ -65,8 +66,8 @@ async function send(request: Request) {
         workspaceId = ctx.workspace.id
         // Read alongside the body and awaited inside the engine call's try: a failure fails the send
         // rather than letting it through with every coworker callable.
-        callablePromise = callableEngineAgentIds(actor)
-        callablePromise.catch(() => {})
+        personPromise = personRunParams(actor)
+        personPromise.catch(() => {})
         // What the workspace's organization lets a turn choose, read while the coworker is.
         rulesRead = turnRulesFor(actor, ctx.workspace).then(
             rules => ({ rules }),
@@ -205,7 +206,7 @@ async function send(request: Request) {
         sender: actor,
         author,
         queued: queued === true,
-        engine: async () => ({ ...choice, ...privateSetup, ...(call && { call }), source, callableAgentIds: await callablePromise, ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
+        engine: async () => ({ ...choice, ...privateSetup, ...(call && { call }), source, ...(await personPromise), ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
         conversationId: sessionId,
         engineSessionId,
         log: `agent=${agentId}`,

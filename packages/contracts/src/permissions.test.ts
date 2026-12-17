@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+    ENGINE_TOOL_PERMISSIONS,
+    engineToolsDenied,
     boxAccessOf,
     canInBox,
     DEFAULT_ROLE_PERMISSIONS,
@@ -140,5 +142,18 @@ describe('no escalation', () => {
     it('grants only what the person holds', () => {
         expect(grantsWithin(member, ['brain.read'])).toBe(true)
         expect(grantsWithin(member, ['brain.read', 'members.roles'])).toBe(false)
+    })
+})
+
+describe('the engine tools of a person behind a run', () => {
+    it('asks a permission of the catalog for every tool', () => {
+        for (const key of Object.values(ENGINE_TOOL_PERMISSIONS)) expect(PERMISSION_KEYS).toContain(key)
+    })
+
+    it('denies a Viewer every tool that writes, and a Member nothing', () => {
+        const viewerDenied = engineToolsDenied(new Set(DEFAULT_ROLE_PERMISSIONS.viewer))
+        expect(viewerDenied).toEqual(expect.arrayContaining(['brain_write', 'brain_delete', 'schedule_create', 'trigger_create', 'agent_files_write', 'create_agent']))
+        expect(viewerDenied).not.toContain('brain_read')
+        expect(engineToolsDenied(new Set(DEFAULT_ROLE_PERMISSIONS.member))).toEqual([])
     })
 })

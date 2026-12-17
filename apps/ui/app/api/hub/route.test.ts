@@ -135,9 +135,32 @@ describe('POST /api/hub', () => {
         const response = await POST(hubRequest({ agent: 'engine-agent', body: { tool: 'create_agent', args } }))
 
         expect(await response.json()).toEqual({ agentId: 'new-1' })
-        expect(dispatchCreateAgentHubTool).toHaveBeenCalledWith('agent-1', WORKSPACE_ID, 'create_agent', args)
+        expect(dispatchCreateAgentHubTool).toHaveBeenCalledWith('agent-1', WORKSPACE_ID, 'create_agent', args, { kind: 'workspace', workspaceId: WORKSPACE_ID })
         expect(dispatchHubTool).not.toHaveBeenCalled()
         expect(dispatchAccountTool).not.toHaveBeenCalled()
+    })
+
+    it('runs a coworker whose run hands back a member’s token as that member, managing no Box but its own', async () => {
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { id: 'agent-1', space_id: 'box-1' }, error: null } as never)
+        vi.mocked(selectMaybeSingleWithJoins).mockResolvedValue({ data: MEMBERSHIP, error: null } as never)
+        vi.mocked(dispatchCreateAgentHubTool).mockResolvedValue({ agentId: 'new-1' })
+        const token = mintForemanHubToken(WORKSPACE_ID, 'user-7')
+        const throughCoworker = { kind: 'user', userId: 'user-7', workspaceId: WORKSPACE_ID, role: 'member', roleId: null, boxScope: 'assigned', permissions: MEMBER_PERMISSIONS, throughCoworker: { spaceId: 'box-1' } }
+
+        expect((await POST(hubRequest({ agent: 'engine-agent', foremanToken: token, body: { tool: 'service_install', args: { slug: 'gmail' } } }))).status).toBe(200)
+        expect(dispatchHubTool).toHaveBeenCalledWith('agent-1', 'service_install', { slug: 'gmail' }, WORKSPACE_ID, throughCoworker)
+
+        expect((await POST(hubRequest({ agent: 'engine-agent', foremanToken: token, body: { tool: 'create_agent', args: { name: 'Analyst' } } }))).status).toBe(200)
+        expect(dispatchCreateAgentHubTool).toHaveBeenCalledWith('agent-1', WORKSPACE_ID, 'create_agent', { name: 'Analyst' }, throughCoworker)
+    })
+
+    it('refuses a coworker handing back a token that is not the hub’s, or one of a member who left', async () => {
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { id: 'agent-1', space_id: 'box-1' }, error: null } as never)
+
+        expect((await POST(hubRequest({ agent: 'engine-agent', foremanToken: mintForemanHubToken(99, 'user-7'), body: { tool: 'service_install', args: {} } }))).status).toBe(403)
+        vi.mocked(selectMaybeSingleWithJoins).mockResolvedValue({ data: null, error: null })
+        expect((await POST(hubRequest({ agent: 'engine-agent', foremanToken: mintForemanHubToken(WORKSPACE_ID, 'user-gone'), body: { tool: 'service_install', args: {} } }))).status).toBe(403)
+        expect(dispatchHubTool).not.toHaveBeenCalled()
     })
 
     it('keeps the foreman creating coworkers on its own belt', async () => {

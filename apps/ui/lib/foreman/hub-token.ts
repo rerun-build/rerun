@@ -3,6 +3,8 @@ import { createHmac, timingSafeEqual } from 'crypto'
 // Proves a call to /api/hub comes from the foreman: the engine key every coworker of the box holds
 // is not enough, since `x-rerun-agent: foreman` opens the account tools. The hub signs one with
 // every foreman turn's brief, the engine keeps it in memory only, and the secret never leaves the hub.
+// The hub signs one as well for every turn a person sends a coworker: handed back by that run and by
+// the coworkers it calls, it has the hub act as that person rather than as the workspace.
 // Twelve hours outlive the longest run the turn starts.
 //
 // One exception, on purpose: a check-in has nobody to sign for it, so /api/foreman/checkin-brief

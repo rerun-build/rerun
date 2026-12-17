@@ -62,7 +62,8 @@ export async function pauseForLimit(pause: LimitPause): Promise<string> {
         runId: pause.runId,
         connectionId: first?.id ?? pause.connectionIds[0],
         overrideJson: pause.override ? JSON.stringify(pause.override) : null,
-        triggerJson: JSON.stringify(pause.trigger),
+        // The person's token stays in memory: carried on hours later, the run acts on the hub as its Box.
+        triggerJson: JSON.stringify(pause.trigger, (key, value: unknown) => (key === 'hubToken' ? undefined : value)),
         resumesAt,
         pausedSince: pause.pausedSince,
     })

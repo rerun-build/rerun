@@ -53,7 +53,7 @@ vi.mock('../runtime/hub.js', async importOriginal => {
 })
 
 const { beforeEach, describe, expect, it } = await import('vitest')
-const { TOOL_KEYS } = await import('@rerun/contracts')
+const { ENGINE_TOOL_PERMISSIONS, TOOL_KEYS } = await import('@rerun/contracts')
 const { buildTools } = await import('./registry.js')
 const { toolPayloadChars } = await import('./payload.js')
 const { MCP_CALL_TOOL, MCP_SEARCH_TOOL } = await import('./mcp-search.js')
@@ -229,6 +229,19 @@ describe('buildTools', () => {
         expect(await namesOf(ctxWith({ setup: { required: true } }, {}, '   '))).not.toContain('install_complete')
         expect(await namesOf(ctxWith({ setup: { required: true, completedAt: '2026-01-01T00:00:00Z' } }, {}, 'Connect Gmail.'))).not.toContain('install_complete')
         expect(await namesOf(ctxWith({ setup: { required: false } }, {}, 'Connect Gmail.'))).not.toContain('install_complete')
+    })
+
+    it("leaves out the engine tools the role of the person behind the run lacks, and only those", async () => {
+        const all = await namesOf(ctxWith({ tools: { brain: true } }))
+        const reader = await namesOf(ctxWith({ tools: { brain: true } }, { permissions: new Set(['coworkers.use', 'brain.read']) }))
+        expect(all).toEqual(expect.arrayContaining(['brain_write', 'brain_propose', 'schedule_create', 'trigger_create']))
+        expect(reader).toEqual(expect.arrayContaining(['brain_search', 'brain_read', 'schedule_list', 'trigger_list']))
+        for (const name of ['brain_write', 'brain_propose', 'schedule_create', 'schedule_delete', 'trigger_create', 'trigger_delete']) expect(reader, name).not.toContain(name)
+        expect(all.filter(name => !reader.includes(name)).sort()).toEqual(all.filter(name => name in ENGINE_TOOL_PERMISSIONS && !['brain_search', 'brain_read'].includes(name)).sort())
+
+        const foreman = await namesOf(ctxWith({ kind: 'foreman' }, { permissions: new Set(['brain.read', 'brain.edit']) }))
+        expect(foreman).toContain('brain_write')
+        for (const name of ['brain_delete', 'brain_decide', 'agent_files_read', 'agent_files_write']) expect(foreman, name).not.toContain(name)
     })
 
     it('gives a foreman the agent file tools on top of its switches', async () => {

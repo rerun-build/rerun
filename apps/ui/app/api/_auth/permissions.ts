@@ -2,8 +2,9 @@ import 'server-only'
 
 import { FULL_ACCESS, canInBox, permissionBoxLevel, permissionOpen, type PermissionKey } from '@rerun/contracts'
 
-import { MissingPermissionError, actorPermissions, assertAgentAccess, assertSpaceAccess, can, spaceAccessMap, type AccessedAgent, type Actor, type BoxAccess } from '@/app/api/_auth/access'
+import { MissingPermissionError, actorPermissions, assertAgentAccess, assertSpaceAccess, callableEngineAgentIds, can, managesEveryBox, spaceAccessMap, type AccessedAgent, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { contextPermissions, requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import { mintForemanHubToken } from '@/lib/foreman/hub-token'
 import type { ErrorCode } from '@/lib/i18n/action-error'
 import { FeatureUnavailableError, featuresForActor, workspaceFeaturesOf } from '@/lib/workspace/features.server'
 
@@ -62,8 +63,22 @@ export async function assertPermissionOnAgent(agentId: string, key: PermissionKe
 // it off, every one when the role manages every Box.
 export async function spaceIdsWhereCan(actor: Actor, key: PermissionKey): Promise<'all' | Set<string>> {
     if (!can(actor, key) || !permissionOpen(await featuresForActor(actor), key)) return new Set()
-    if (can(actor, 'boxes.manageAll')) return 'all'
+    if (managesEveryBox(actor)) return 'all'
     const permissions = actorPermissions(actor)
     const map = await spaceAccessMap(actor)
     return new Set([...map].filter(([, access]) => canInBox(permissions, key, access)).map(([id]) => id))
+}
+
+export type PersonRun = { callableAgentIds?: string[]; permissions?: string[]; hubToken?: string }
+
+// What a run started in someone's name is handed with its message: the coworkers they reach, what their
+// role holds once the organization's switches are read, and a token the engine hands back on the hub
+// calls of the run and of every coworker it calls, so the hub acts as them. The workspace (an API key)
+// is nobody: the run keeps the rights of the coworker's Box.
+export async function personRunParams(actor: Actor): Promise<PersonRun> {
+    if (actor.kind !== 'user') return { callableAgentIds: await callableEngineAgentIds(actor) }
+    const [callableAgentIds, features] = await Promise.all([callableEngineAgentIds(actor), featuresForActor(actor)])
+    const permissions = [...actorPermissions(actor)].filter(key => permissionOpen(features, key))
+    const hubToken = mintForemanHubToken(actor.workspaceId, actor.userId) ?? undefined
+    return { callableAgentIds, permissions, ...(hubToken ? { hubToken } : {}) }
 }

@@ -1,3 +1,5 @@
+import { PERMISSION_GROUPS, type PermissionGroupId, type PermissionKey } from '@rerun/contracts'
+
 import { UNPLACED_COL } from '@/lib/board/iso'
 import type { Tables } from '@/app/api/database.types'
 
@@ -50,5 +52,40 @@ export function renderBoardMap(spaces: ForemanSpaceRow[], agents: ForemanAgentRo
         .join('\n\n')
 }
 
-// Said once when the foreman speaks for a member rather than an admin, under the board map.
-export const MEMBER_REACH_NOTE = 'The person you are talking to is a member, not an admin: the board above holds only the Boxes open to them. Create or change a coworker only in a Box they manage, and never mention a Box or a coworker that is not listed.'
+const GROUP_LABELS: Record<PermissionGroupId, string> = {
+    coworkers: 'coworkers',
+    conversations: 'answering what coworkers ask',
+    chiefOfStaff: 'your own settings',
+    boxes: 'Boxes',
+    brain: 'the company brain',
+    apps: 'apps',
+    publishing: 'publishing',
+    computers: 'computers',
+    ai: 'AI providers and models',
+    members: 'members',
+    workspace: 'the workspace settings',
+}
+
+const listed = (labels: string[]): string => (labels.length < 2 ? labels.join('') : `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}`)
+
+// What the role of the person lacks, by group: a group it holds none of, then one it holds part of.
+export function roleGapsNote(held: ReadonlySet<PermissionKey>): string | null {
+    const none: string[] = []
+    const part: string[] = []
+    for (const group of PERMISSION_GROUPS) {
+        const missing = group.permissions.filter(permission => !held.has(permission.key)).length
+        if (missing === group.permissions.length) none.push(GROUP_LABELS[group.id])
+        else if (missing > 0) part.push(GROUP_LABELS[group.id])
+    }
+    if (!none.length && !part.length) return null
+    const lacks = [none.length ? `nothing of ${listed(none)}` : null, part.length ? `only part of ${listed(part)}` : null].filter(Boolean).join(', and ')
+    return `Their role gives them ${lacks}: what it lacks is refused, so never offer it, and say an admin can change their role.`
+}
+
+// Said once under the board map when the foreman speaks for someone who does not hold every Box, or
+// whose role lacks a permission.
+export function reachNote({ boxesLimited, held }: { boxesLimited: boolean; held: ReadonlySet<PermissionKey> }): string | null {
+    const boxes = boxesLimited ? 'The board above holds only the Boxes open to the person you are talking to. Create or change a coworker only in a Box they manage, and never mention a Box or a coworker that is not listed.' : null
+    const gaps = roleGapsNote(held)
+    return boxes || gaps ? [boxes, gaps].filter(Boolean).join(' ') : null
+}

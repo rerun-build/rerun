@@ -1,3 +1,4 @@
+import { engineToolsDenied } from '@rerun/contracts'
 import { asSchema, jsonSchema, type Tool, type ToolSet } from 'ai'
 import { filesystemTools } from './builtin/filesystem.js'
 import { sharedTools } from './builtin/shared.js'
@@ -165,7 +166,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // weigh 6K characters on every call. Called by a coworker it holds them as a coworker does.
     if (ctx.agent.config.kind === 'foreman' && !ctx.called) for (const [name, group] of Object.entries(FOREMAN_ENGINE_GROUPS)) onDemand.set(name, group)
     // Called by a coworker it reaches no other coworker's files: only its own, like a coworker.
-    Object.assign(tools, accountTools, ctx.agent.config.kind === 'foreman' && !ctx.called ? agentFilesTools() : {})
+    Object.assign(tools, accountTools, ctx.agent.config.kind === 'foreman' && !ctx.called ? agentFilesTools(ctx.callableAgentIds) : {})
     Object.assign(tools, memberInstructionsTools(ctx))
     if (cfg.filesystem) add('filesystem', filesystemTools(ctx))
     if (cfg.shared) add('shared', sharedTools(ctx))
@@ -227,6 +228,9 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // The hub names the foreman's account tools apart from the engine's (coworker_db_query beside
     // db_query): one sharing a name would be replaced here without a word.
     for (const name of Object.keys(accountTools)) if (tools[name] !== accountTools[name]) ctx.logger.warn({ tool: name }, 'an engine tool replaced a foreman account tool of the same name')
+    // A person behind the run: what their role does not hold is not offered, to this run nor, through
+    // `call_agent`, to the coworkers it calls. The hub checks its own tools again.
+    if (ctx.permissions) for (const name of engineToolsDenied(ctx.permissions)) delete tools[name]
 
     const heldBackTools = [...onDemand].map(([family, { description, names }]) => heldGroup(family, description, Object.fromEntries(names.filter(name => tools[name]).map(name => [name, tools[name]!])))).filter(group => group.tools.length > 0)
     const heldOwn = heldToolsOf(heldBackTools).length

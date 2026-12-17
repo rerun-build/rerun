@@ -31,7 +31,10 @@ export { toAccessLevel, toVisibility, type AccessLevel, type BoxAccess, type Spa
 // turn with no person behind it. The workspace stands for its admins, so it reaches every Box and holds
 // every permission. A person holds their role's (`permissions`); one built without them (a fixture)
 // holds what their legacy role did.
-export type UserActor = { kind: 'user'; userId: string; workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff?: boolean; roleId?: string | null; permissions?: ReadonlySet<PermissionKey> }
+//
+// `throughCoworker`: the person acting through a coworker's run, which hands back their token. They see
+// and use what they see and use, but manage no Box other than the coworker's (`null`: it sits in none).
+export type UserActor = { kind: 'user'; userId: string; workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff?: boolean; roleId?: string | null; permissions?: ReadonlySet<PermissionKey>; throughCoworker?: { spaceId: string | null } }
 export type Actor = UserActor | { kind: 'workspace'; workspaceId: number }
 
 export const BOX_MANAGE_ONLY = 'boxManagerOnly' satisfies ErrorCode
@@ -89,6 +92,11 @@ export function can(actor: Actor, key: PermissionKey): boolean {
     return actorPermissions(actor).has(key)
 }
 
+// Every Box in hand: a role with boxes.manageAll, unless the person acts through a coworker's run.
+export function managesEveryBox(actor: Actor): boolean {
+    return can(actor, 'boxes.manageAll') && !(actor.kind === 'user' && actor.throughCoworker)
+}
+
 export function signedInUserId(actor: Actor): string {
     if (actor.kind !== 'user') throw new UnauthenticatedError()
     return actor.userId
@@ -114,9 +122,11 @@ export async function requireLightSessionActor(): Promise<UserActor> {
 }
 
 // The rule itself, with every input already read. Pure, so the matrix is tested without a database.
-export function boxAccessOf(actor: Actor, space: { workspace_id: number; visibility: string | null }, grant: AccessLevel | null): BoxAccess {
+export function boxAccessOf(actor: Actor, space: { id?: string; workspace_id: number; visibility: string | null }, grant: AccessLevel | null): BoxAccess {
     if (space.workspace_id !== actor.workspaceId) return 'none'
-    return boxAccessRule({ permissions: actorPermissions(actor), grant, boxScope: actor.kind === 'user' ? actor.boxScope : 'all', visibility: space.visibility })
+    const access = boxAccessRule({ permissions: actorPermissions(actor), grant, boxScope: actor.kind === 'user' ? actor.boxScope : 'all', visibility: space.visibility })
+    const elsewhere = actor.kind === 'user' && actor.throughCoworker && space.id !== actor.throughCoworker.spaceId
+    return elsewhere && access === 'manage' ? 'use' : access
 }
 
 export function hasAccess(have: BoxAccess, need: AccessLevel): boolean {
@@ -235,7 +245,7 @@ export async function visibleSpaceIds(actor: Actor): Promise<'all' | Set<string>
 }
 
 export async function manageableSpaceIds(actor: Actor): Promise<'all' | Set<string>> {
-    if (can(actor, 'boxes.manageAll')) return 'all'
+    if (managesEveryBox(actor)) return 'all'
     const map = await spaceAccessMap(actor)
     return new Set([...map].filter(([, access]) => access === 'manage').map(([id]) => id))
 }

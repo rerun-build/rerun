@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { BOX_NOT_FOUND, assertSpaceAccess, can, type Actor } from '@/app/api/_auth/access'
+import { BOX_NOT_FOUND, assertSpaceAccess, can, managesEveryBox, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { ensureWorkspaceNamed, resolveBoxName } from '@/app/api/_services/naming.service'
 import { ensureWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
@@ -33,7 +33,7 @@ function takenNames(spaces: { name: string | null }[] | null): string[] {
 // A member who creates a Box manages it: the row is what lets them configure what they put in it,
 // and what keeps it in sight once they are scoped to named Boxes. A role that manages every Box needs none.
 async function grantCreatorManage(actor: Actor, spaceIds: string[]): Promise<void> {
-    if (actor.kind !== 'user' || can(actor, 'boxes.manageAll') || !spaceIds.length) return
+    if (actor.kind !== 'user' || managesEveryBox(actor) || !spaceIds.length) return
     const rows = spaceIds.map(spaceId => ({ space_id: spaceId, user_id: actor.userId, workspace_id: actor.workspaceId, access: 'manage', granted_by: actor.userId }))
     const { error } = await createServiceRoleClient().from('space_members').upsert<Database['public']['Tables']['space_members']['Insert']>(rows, { onConflict: 'space_id,user_id' })
     if (error) throw new Error(`Failed to give you access to the Box: ${error.message}`)

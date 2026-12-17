@@ -24,12 +24,18 @@ export const HUB_ROUTES = {
 
 export type HubRoute = (typeof HUB_ROUTES)[keyof typeof HUB_ROUTES]
 
-export type HubCaller = Pick<LoadedAgent, 'id' | 'brief'>
+export type HubCaller = Pick<LoadedAgent, 'id' | 'brief' | 'hubToken'>
 
-// The engine key alone does not prove a call comes from the foreman, so the foreman also hands back
-// the token the hub signed into its brief.
+// The person a run speaks for, as the hub signed it: in the foreman's brief, or handed to any agent
+// with its run.
+export function runHubToken(caller: HubCaller): string | undefined {
+    return caller.hubToken ?? caller.brief?.hubToken
+}
+
+// The engine key alone does not prove a call comes from the foreman, nor whom a run speaks for, so a
+// run hands back the token the hub signed for it.
 export function hubCallerHeaders(caller: HubCaller): Record<string, string> {
-    const hubToken = caller.brief?.hubToken
+    const hubToken = runHubToken(caller)
     return hubToken ? { 'x-rerun-agent': caller.id, [FOREMAN_HUB_TOKEN_HEADER]: hubToken } : { 'x-rerun-agent': caller.id }
 }
 

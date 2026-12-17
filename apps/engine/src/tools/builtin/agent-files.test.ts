@@ -49,3 +49,13 @@ describe('agentFilesTools', () => {
         expect(await (tools.agent_files_read as any).execute({ agent: 'agent-scout', path: 'n.md' }, {})).toBe('hi')
     })
 })
+
+describe('agentFilesTools for someone kept out of a Box', () => {
+    it('opens only the coworkers they reach, and names no other', async () => {
+        const tools = agentFilesTools(['agent-scout'])
+        expect(await (tools.agent_files_read as any).execute({ agent: '@scout', path: 'n.md' }, {})).toBe('hi')
+        const refused = String(await (tools.agent_files_read as any).execute({ agent: '@writer', path: 'n.md' }, {}).catch((e: Error) => e.message))
+        expect(refused).toContain('No coworker "@writer"')
+        expect(refused).not.toContain('@other')
+    })
+})

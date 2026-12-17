@@ -48,6 +48,16 @@ describe('callHub', () => {
         expect(fetchMock.mock.calls[1][1].headers).not.toHaveProperty(FOREMAN_HUB_TOKEN_HEADER)
     })
 
+    it("hands back the token a coworker's run was given, before any brief's", async () => {
+        const fetchMock = mockFetch(async () => Response.json({}))
+
+        await callHub({ id: 'agent-1', hubToken: 'signed-for-ann' }, 'search_services', {})
+        await callHub({ id: 'foreman', hubToken: 'from-the-call', brief: { instructions: 'x', tools: [], hubToken: 'from-the-brief' } }, 'list_agents', {})
+
+        expect(fetchMock.mock.calls[0][1].headers).toMatchObject({ 'x-rerun-agent': 'agent-1', [FOREMAN_HUB_TOKEN_HEADER]: 'signed-for-ann' })
+        expect(fetchMock.mock.calls[1][1].headers).toMatchObject({ [FOREMAN_HUB_TOKEN_HEADER]: 'from-the-call' })
+    })
+
     it('includes the response body in the error of a failed call', async () => {
         mockFetch(async () => new Response('tool not allowed', { status: 403 }))
 
