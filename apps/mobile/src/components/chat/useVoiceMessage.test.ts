@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react-native'
-import { requestRecordingPermissionsAsync } from 'expo-audio'
+import { requestRecordingPermissionsAsync, setAudioModeAsync } from 'expo-audio'
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake'
+import { Platform } from 'react-native'
 
 import { useVoiceMessage, type VoiceSender } from './useVoiceMessage'
 
@@ -58,6 +59,14 @@ describe('the screen while a voice message records', () => {
         })
         expect(result.current.status).toBe('idle')
         expect(activateKeepAwakeAsync).not.toHaveBeenCalled()
+    })
+})
+
+describe('a locked screen while a voice message records', () => {
+    // RER-1343: expo-audio pauses every recorder when the app leaves the screen, unless told otherwise.
+    it('keeps recording on iOS, which has the audio background mode', async () => {
+        await recording()
+        expect(setAudioModeAsync).toHaveBeenCalledWith(expect.objectContaining({ allowsRecording: true, allowsBackgroundRecording: Platform.OS === 'ios' }))
     })
 })
 

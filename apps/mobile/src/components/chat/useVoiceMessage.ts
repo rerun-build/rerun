@@ -2,6 +2,7 @@ import { appendVoiceMarker, buildVoiceMarker, MAX_RECORDING_MS } from '@rerun/co
 import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from 'expo-audio'
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { Platform } from 'react-native'
 
 export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'processing' | 'failed'
 
@@ -137,7 +138,9 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
             setStatus('idle')
             return false
         }
-        await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true })
+        // iOS has the audio background mode, so a locked screen no longer pauses the recorder. Android would
+        // need a recording foreground service: the screen staying on is what keeps it going there.
+        await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true, allowsBackgroundRecording: Platform.OS === 'ios' })
         await recorder.prepareToRecordAsync()
         if (take !== takeRef.current) {
             await setAudioModeAsync({ allowsRecording: false })
