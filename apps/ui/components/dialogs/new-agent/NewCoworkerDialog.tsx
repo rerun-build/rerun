@@ -280,8 +280,8 @@ function BoxChoices({ draft, boxes }: { draft: Draft; boxes: NewCoworkerBox[] })
                 {boxes.map(box => {
                     const selected = draft.boxId === box.id
                     return (
-                        <PickCard key={box.id} role="radio" aria-checked={selected} lit={selected} onClick={() => draft.setBoxId(box.id)} className={cn('pt-5', selected && 'bg-brand/5')}>
-                            {selected && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
+                        <PickCard key={box.id} role="radio" aria-checked={selected} lit={selected} onClick={() => draft.setBoxId(box.id)} className="pt-5">
+                            {selected && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={7} />}
                             <BoxCrowd box={box} newcomer={selected ? draft : null} />
                             <span className="w-full truncate text-[13px] leading-tight font-medium">{box.name?.trim() || tAgent('untitledBox')}</span>
                             <span className="text-xs leading-snug text-muted-foreground">{tBoxes('coworkers', { count: box.coworkerIds.length })}</span>

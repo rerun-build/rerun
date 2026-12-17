@@ -124,9 +124,9 @@ function Choice({ picked, disabled, onPick, title, subtitle, children }: { picke
                 event.preventDefault()
                 onPick()
             }}
-            className={cn('relative flex cursor-pointer flex-col gap-0.5 rounded-xl p-3 text-start ring-1 ring-border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:cursor-not-allowed', picked ? 'bg-brand/5' : 'hover:ring-foreground/20')}
+            className={cn('relative flex cursor-pointer flex-col gap-0.5 rounded-xl p-3 text-start ring-1 ring-border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:cursor-not-allowed', !picked && 'hover:ring-foreground/20')}
         >
-            {picked && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
+            {picked && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={7} />}
             <span className="text-base font-medium tabular-nums">{title}</span>
             <span className="text-xs text-muted-foreground tabular-nums">{subtitle}</span>
             {children}

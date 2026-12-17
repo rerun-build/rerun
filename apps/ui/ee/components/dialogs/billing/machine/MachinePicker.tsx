@@ -56,7 +56,7 @@ export function MachineSizeCards({
                                 !picked && 'enabled:hover:ring-foreground/20',
                             )}
                         >
-                            {picked && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
+                            {picked && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={7} />}
                             <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                                 <span className="flex items-center gap-2">
                                     <span className="text-base font-medium">{tSize(size)}</span>

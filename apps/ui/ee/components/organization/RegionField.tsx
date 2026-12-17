@@ -54,7 +54,7 @@ export function RegionField({ regions, value, onChange }: RegionFieldProps) {
                                     !selected && 'enabled:hover:bg-accent/40 enabled:hover:ring-muted-foreground/40',
                                 )}
                             >
-                                {selected && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
+                                {selected && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={7} />}
                                 <CountryFlag country={region.country} className="h-6 w-8 shrink-0 rounded-[3px]" />
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-sm font-medium">{countryName(region.country, locale)}</span>

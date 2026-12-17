@@ -113,7 +113,7 @@ function Offers({ manual, blockReason, pending, onBuy }: AppsOfferProps) {
                         const selected = pack === chosen
                         return (
                             <button key={pack} type="button" role="radio" aria-checked={selected} onClick={() => setChosen(pack)} className="relative flex w-full items-center gap-4 rounded-2xl p-4 text-start ring-1 ring-border transition-colors hover:bg-accent/40">
-                                {selected && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={8} />}
+                                {selected && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={8} />}
                                 <span aria-hidden className={cn('flex size-5 shrink-0 items-center justify-center rounded-full border', selected ? 'border-foreground' : 'border-muted-foreground/50')}>
                                     {selected && <span className="size-2.5 rounded-full bg-foreground" />}
                                 </span>

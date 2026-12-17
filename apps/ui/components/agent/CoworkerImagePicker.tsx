@@ -33,7 +33,7 @@ function Choice({ selected, label, disabled, onClick, children }: { selected: bo
     return (
         <button type="button" aria-label={label} title={label} aria-pressed={selected} disabled={disabled} onClick={onClick} className="relative aspect-square overflow-hidden rounded-xl ring-1 ring-border transition-shadow hover:ring-foreground/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-60">
             {children}
-            {selected && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
+            {selected && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={7} />}
         </button>
     )
 }

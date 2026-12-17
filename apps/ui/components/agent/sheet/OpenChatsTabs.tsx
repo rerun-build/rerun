@@ -275,7 +275,7 @@ function MainChatTab({ active, unseen, onSelect, onReset }: { active: boolean; u
             className={cn('relative flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors', active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground')}
         >
             <BorderBeam pattern="arcs" animated className={cn('transition-opacity duration-500', active && 'opacity-0')} style={{ animationPlayState }} />
-            <BorderBeam pattern="arcs" tone="brand" animated glow className={cn('transition-opacity duration-500', !active && 'opacity-0')} style={{ animationPlayState }} />
+            <BorderBeam pattern="arcs" tone="white" animated glow className={cn('transition-opacity duration-500', !active && 'opacity-0')} style={{ animationPlayState }} />
             <MessagesSquare className={cn('size-3.5 transition-colors', active && 'text-brand-text')} />
             {t('general')}
             {unseen && <StatusDot tone="brand" label={tList('notOpened')} />}

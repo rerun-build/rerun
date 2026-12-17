@@ -61,7 +61,7 @@ function Cell({ selected, label, disabled, onClick, children }: { selected: bool
             className={cn('relative flex aspect-square items-center justify-center rounded-lg text-xl transition-colors disabled:pointer-events-none disabled:opacity-60', selected ? 'bg-muted ring-1 ring-border' : 'hover:bg-muted/70')}
         >
             {children}
-            {selected && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
+            {selected && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={7} />}
         </button>
     )
 }

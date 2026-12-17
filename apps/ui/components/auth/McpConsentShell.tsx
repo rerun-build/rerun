@@ -161,10 +161,10 @@ export function McpConsentShell({ client, host, denyUrl, account, subtitle, targ
                                                 onClick={() => setTargetId(target.id)}
                                                 className={cn(
                                                     'relative w-full rounded-lg px-3 py-2.5 text-start ring-1 ring-border transition-colors disabled:cursor-not-allowed disabled:opacity-50',
-                                                    selected ? 'bg-brand/5' : 'enabled:hover:ring-foreground/20',
+                                                    !selected && 'enabled:hover:ring-foreground/20',
                                                 )}
                                             >
-                                                {selected && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
+                                                {selected && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={7} />}
                                                 <span className="block truncate text-sm font-medium">{target.name}</span>
                                                 {target.blocked && <span className="block text-xs text-muted-foreground">{target.blocked}</span>}
                                             </button>
