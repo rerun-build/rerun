@@ -3,13 +3,15 @@ import { OnboardingHeading, OnboardingPage, OnboardingStepLayout } from '@/compo
 import { LazyShowcase } from '@/components/onboarding/panels/LazyPanels'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { readSettledUser } from '@/lib/auth/two-step/gate'
-import { authorizationRedirect, readAuthorizeRequest } from '@/lib/mcp/oauth-server'
+import { MCP_ORGANIZATION_AUTHORIZE_PATH } from '@/lib/mcp/connect'
+import { audienceOfResource, authorizationRedirect, readAuthorizeRequest } from '@/lib/mcp/oauth-server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { createClient } from '@/supabase/server'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getTranslations } from 'next-intl/server'
+import { redirect } from 'next/navigation'
 import { McpConsent, type ConsentWorkspace } from './McpConsent'
 
 // The authorization endpoint of the account MCP (lib/mcp/oauth-server.ts). Claude, ChatGPT or any
@@ -18,6 +20,8 @@ import { McpConsent, type ConsentWorkspace } from './McpConsent'
 export default async function McpAuthorizePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
     const query = new URLSearchParams()
     for (const [name, value] of Object.entries(await searchParams)) if (typeof value === 'string') query.set(name, value)
+    // A client that found the organization MCP through the root of the host names it as its resource.
+    if (audienceOfResource(query.get('resource')) === 'organization') redirect(`${MCP_ORGANIZATION_AUTHORIZE_PATH}?${query}`)
     const read = readAuthorizeRequest(query)
     if (!read.ok) {
         const t = await getTranslations('auth.mcpConsent')

@@ -1,9 +1,11 @@
 import 'server-only'
 
+import { ORGANIZATION_MCP_PATH } from '@rerun/contracts'
+
 import { challengeMatches, isPkceChallenge, isPkceVerifier } from '@/app/api/_services/desktop-auth.service'
 import { open, openPrivate, seal, sealPrivate } from '@/lib/oauth/mobile-ticket'
 import { settlePendingApiKey } from './api-keys'
-import { MCP_ACCOUNT_PATH, MCP_AUTHORIZE_PATH, mcpAccountUrl } from './connect'
+import { MCP_ACCOUNT_PATH, MCP_AUTHORIZE_PATH, MCP_ORGANIZATION_AUTHORIZE_PATH } from './connect'
 
 // The OAuth 2.1 authorization server of the account MCP, for the clients that take a URL and nothing
 // else (Claude Desktop, claude.ai, the ChatGPT app): they discover it from the 401, register, send the
@@ -12,9 +14,22 @@ import { MCP_ACCOUNT_PATH, MCP_AUTHORIZE_PATH, mcpAccountUrl } from './connect'
 // scopes and its revocation stay those of every other key. Nothing is stored but that key: a client
 // is its own signed registration, a code its own encrypted grant.
 
-export const MCP_OAUTH_REGISTER_PATH = '/api/mcp/account/oauth/register'
-export const MCP_OAUTH_TOKEN_PATH = '/api/mcp/account/oauth/token'
-export const MCP_RESOURCE_METADATA_PATH = `/.well-known/oauth-protected-resource${MCP_ACCOUNT_PATH}`
+const MCP_OAUTH_REGISTER_PATH = '/api/mcp/account/oauth/register'
+const MCP_OAUTH_TOKEN_PATH = '/api/mcp/account/oauth/token'
+
+// The organization MCP (`rko_` keys) is a second resource of the same server: its own issuer, at its
+// path, sends the person to the consent screen of the organization; registration and token exchange
+// are shared, the code naming the resource it was granted for.
+export type McpAudience = 'account' | 'organization'
+
+const RESOURCES: Record<McpAudience, { path: string; issuerPath: string; authorizePath: string; keysTable: 'api_keys' | 'organization_api_keys' }> = {
+    account: { path: MCP_ACCOUNT_PATH, issuerPath: '', authorizePath: MCP_AUTHORIZE_PATH, keysTable: 'api_keys' },
+    organization: { path: ORGANIZATION_MCP_PATH, issuerPath: ORGANIZATION_MCP_PATH, authorizePath: MCP_ORGANIZATION_AUTHORIZE_PATH, keysTable: 'organization_api_keys' },
+}
+
+const resourceMetadataPath = (audience: McpAudience) => `/.well-known/oauth-protected-resource${RESOURCES[audience].path}`
+
+const trimmed = (origin: string) => origin.replace(/\/$/, '')
 
 // A registration is never stored, so it never expires on its own: rotating the secret is what
 // retires every client, and they register again.
@@ -45,22 +60,30 @@ export type OAuthError = { error: string; error_description: string }
 
 const oauthError = (error: string, description: string): OAuthError => ({ error, error_description: description })
 
-export function resourceMetadataChallenge(origin: string): string {
-    return `Bearer resource_metadata="${origin}${MCP_RESOURCE_METADATA_PATH}"`
+export function resourceMetadataChallenge(origin: string, audience: McpAudience = 'account'): string {
+    return `Bearer resource_metadata="${trimmed(origin)}${resourceMetadataPath(audience)}"`
 }
 
 // RFC 9728. The origin is the host the request came on, an organization's own address included.
-export function protectedResourceMetadata(origin: string) {
-    return { resource: mcpAccountUrl(origin), authorization_servers: [origin], bearer_methods_supported: ['header'] }
+export function protectedResourceMetadata(origin: string, audience: McpAudience = 'account') {
+    const base = trimmed(origin)
+    return { resource: `${base}${RESOURCES[audience].path}`, authorization_servers: [`${base}${RESOURCES[audience].issuerPath}`], bearer_methods_supported: ['header'] }
+}
+
+// The resource a client names (RFC 8707) when it found the server at the root rather than at its path.
+export function audienceOfResource(resource: string | null): McpAudience {
+    if (!resource || !URL.canParse(resource)) return 'account'
+    return new URL(resource).pathname.replace(/\/$/, '') === ORGANIZATION_MCP_PATH ? 'organization' : 'account'
 }
 
 // RFC 8414.
-export function authorizationServerMetadata(origin: string) {
+export function authorizationServerMetadata(origin: string, audience: McpAudience = 'account') {
+    const base = trimmed(origin)
     return {
-        issuer: origin,
-        authorization_endpoint: `${origin}${MCP_AUTHORIZE_PATH}`,
-        token_endpoint: `${origin}${MCP_OAUTH_TOKEN_PATH}`,
-        registration_endpoint: `${origin}${MCP_OAUTH_REGISTER_PATH}`,
+        issuer: `${base}${RESOURCES[audience].issuerPath}`,
+        authorization_endpoint: `${base}${RESOURCES[audience].authorizePath}`,
+        token_endpoint: `${base}${MCP_OAUTH_TOKEN_PATH}`,
+        registration_endpoint: `${base}${MCP_OAUTH_REGISTER_PATH}`,
         response_types_supported: ['code'],
         grant_types_supported: ['authorization_code'],
         code_challenge_methods_supported: ['S256'],
@@ -148,6 +171,22 @@ export function readAuthorizeRequest(params: Params): { ok: true; request: Autho
     return { ok: true, request: { client, clientId, redirectUri, state: params.get('state'), codeChallenge } }
 }
 
+// The request a consent screen was shown for, read again when the person clicks Allow.
+export type ConsentedAuthorization = { clientId: string; redirectUri: string; state: string | null; codeChallenge: string }
+
+export function readConsentedAuthorization(authorization: ConsentedAuthorization) {
+    return readAuthorizeRequest(
+        new URLSearchParams({
+            response_type: 'code',
+            code_challenge_method: 'S256',
+            client_id: authorization.clientId,
+            redirect_uri: authorization.redirectUri,
+            code_challenge: authorization.codeChallenge,
+            ...(authorization.state === null ? {} : { state: authorization.state }),
+        }),
+    )
+}
+
 export function authorizationRedirect(request: { redirectUri: string; state: string | null }, params: Record<string, string>): string {
     const url = new URL(request.redirectUri)
     for (const [name, value] of Object.entries(params)) url.searchParams.set(name, value)
@@ -155,10 +194,11 @@ export function authorizationRedirect(request: { redirectUri: string; state: str
     return url.toString()
 }
 
-type AuthorizationCode = { kind: 'mcp-authz-code'; keyId: string; key: string; clientId: string; redirectUri: string; codeChallenge: string; exp: number }
+// A code minted before the organization had a resource of its own carries no `audience`: an account one.
+type AuthorizationCode = { kind: 'mcp-authz-code'; audience?: McpAudience; keyId: string; key: string; clientId: string; redirectUri: string; codeChallenge: string; exp: number }
 
 // Encrypted: the code carries the key itself, which only the client holding the verifier may collect.
-export function mintAuthorizationCode(grant: { keyId: string; key: string; clientId: string; redirectUri: string; codeChallenge: string }): string {
+export function mintAuthorizationCode(grant: { keyId: string; key: string; clientId: string; redirectUri: string; codeChallenge: string; audience?: McpAudience }): string {
     return sealPrivate({ ...grant, kind: 'mcp-authz-code' }, AUTHORIZATION_CODE_TTL_MS)
 }
 
@@ -180,7 +220,7 @@ export async function exchangeAuthorizationCode(form: Params): Promise<{ ok: tru
     if (redirectUri !== null && redirectUri !== grant.redirectUri) return invalid('invalid_grant', 'The redirect_uri does not match the authorization request.')
     const verifier = form.get('code_verifier')
     if (!isPkceVerifier(verifier) || !challengeMatches(verifier, grant.codeChallenge)) return invalid('invalid_grant', 'The code_verifier does not match the code_challenge.')
-    if (!(await settlePendingApiKey(grant.keyId))) return invalid('invalid_grant', 'The authorization code was already used, or the access was revoked.')
+    if (!(await settlePendingApiKey(grant.keyId, RESOURCES[grant.audience ?? 'account'].keysTable))) return invalid('invalid_grant', 'The authorization code was already used, or the access was revoked.')
 
     return { ok: true, token: { access_token: grant.key, token_type: 'Bearer' } }
 }

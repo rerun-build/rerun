@@ -45,7 +45,8 @@ describe('the protocol', () => {
         mocks.authenticate.mockResolvedValue(null)
         const res = await rpc({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, null)
         expect(res.status).toBe(401)
-        expect(res.headers.get('WWW-Authenticate')).toBe('Bearer')
+        // Where a client that signs in by OAuth (claude.ai, the ChatGPT app) finds how to.
+        expect(res.headers.get('WWW-Authenticate')).toMatch(/^Bearer resource_metadata="https?:\/\/[^"]+\/\.well-known\/oauth-protected-resource\/api\/mcp\/organization"$/)
     })
 
     it('introduces itself with the name of the organization', async () => {

@@ -4,6 +4,8 @@ import { z } from 'zod'
 
 import { negotiatedProtocolVersion, rpcError, rpcResult, toolError, type RpcRequest } from '@/lib/mcp/hub-rpc'
 import { keyAllows } from '@/lib/mcp/key-access'
+import { resourceMetadataChallenge } from '@/lib/mcp/oauth-server'
+import { requestOrigin } from '@/lib/request-host'
 import { responseTooLarge, tooLargeMessage } from '@/lib/mcp/truncate'
 import { authenticateCall, runOrganizationOperation, type OperationParts } from './dispatch'
 import { apiFailureOf, OrganizationApiFailure } from './errors'
@@ -80,7 +82,7 @@ export async function handleOrganizationMcp(req: Request): Promise<Response> {
     const authenticated = await authenticateCall(req)
     if ('refused' in authenticated) {
         if (authenticated.refused === 'rate_limited') return new Response('Too many calls with this key', { status: 429, headers: { 'Retry-After': String(authenticated.retryAfter) } })
-        return new Response('Unauthorized', { status: 401, headers: { 'WWW-Authenticate': 'Bearer' } })
+        return new Response('Unauthorized', { status: 401, headers: { 'WWW-Authenticate': resourceMetadataChallenge(requestOrigin(req.headers), 'organization') } })
     }
     const { call } = authenticated
 

@@ -1,6 +1,6 @@
 ---
 title: "Organization MCP server"
-description: "Give Claude Code, Codex, Cursor or your own agent the organization API as tools, and every tool of a workspace in each of your clients' workspaces."
+description: "Give Claude, ChatGPT, Claude Code, Codex, Cursor or your own agent the organization API as tools, and every tool of a workspace in each of your clients' workspaces."
 ---
 
 The organization API is also an MCP server. An AI agent connected to it runs your organization the way your team does in the console: "create a workspace for Acme Bakery, invite Léa as its admin without an email, and give it a sales coworker".
@@ -12,8 +12,14 @@ https://app.rerun.build/api/mcp/organization
 It speaks the same stateless JSON-RPC 2.0 over `POST` as the [workspace MCP server](/api/protocol): no SSE stream, no session, each request carries its key. It takes a key of your organization (`rko_`), see [Authentication](/api/organization/overview#authentication).
 
 <Info>
-  Replace `rko_your_key` with your key. The server takes a key in a header only: a client that can only sign in by OAuth, such as a custom connector of Claude Desktop, claude.ai or the ChatGPT app, cannot connect to it.
+  Replace `rko_your_key` with your key. An app that takes the address alone signs in instead, see [Claude, ChatGPT and Cursor](#claude-chatgpt-and-cursor).
 </Info>
+
+## Claude, ChatGPT and Cursor
+
+Add a custom connector with the address of the server and no key: `https://app.rerun.build/api/mcp/organization`, or the same path on your organization's address. In Claude Desktop or claude.ai, open **Settings**, then **Connectors**, and add a custom connector. In ChatGPT, add a connector from its settings. In Cursor, add the server with its address alone.
+
+The app opens a Rerun page: sign in as an owner of the organization, pick it and the access, **Read only** or **Read and write**, then **Allow**. A key named after the app is added to the keys of the organization, under **API**: revoke it there to disconnect the app. On your organization's own address, the page offers that organization only.
 
 ## Claude Code
 
@@ -107,4 +113,4 @@ A refusal comes back as a tool result with `isError: true`, its text the JSON bo
 }
 ```
 
-A missing or revoked key answers `401 Unauthorized` in plain text, and past the [rate limit](/api/organization/overview#rate-limit) of 120 calls a minute, `429` with `Retry-After`. A tool call counts as one call, like a `tools/list`.
+A missing or revoked key answers `401 Unauthorized` in plain text, its `WWW-Authenticate` header pointing an app that signs in to where it does, and past the [rate limit](/api/organization/overview#rate-limit) of 120 calls a minute, `429` with `Retry-After`. A tool call counts as one call, like a `tools/list`.

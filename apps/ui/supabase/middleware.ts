@@ -9,7 +9,7 @@ import { asksSecondStep, awaitsSecondStep, hasTwoStep, sessionLevel, tokenHasTwo
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { requestHost, requestProtocol } from '@/lib/request-host'
 import { MOVED_PARAM } from '@/lib/brand/host-paths'
-import { MCP_AUTHORIZE_PATH } from '@/lib/mcp/connect'
+import { MCP_AUTHORIZE_PATH, MCP_ORGANIZATION_AUTHORIZE_PATH } from '@/lib/mcp/connect'
 import { MOBILE_APP_PATH } from '@/lib/mobile-app'
 import { LAST_WORKSPACE_COOKIE } from '@/lib/workspace/host-workspace'
 import { routes } from '@/lib/routes'
@@ -30,8 +30,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 // organization's address sends here has no session on this one.
 const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/claim', '/api/oauth/managed', '/api/mcp/oauth', '/api/mcp/account/oauth']
 // Pages under the sign-in that a signed-in browser opens on purpose, to hand an app a sign-in: the
-// desktop app's, and the consent an MCP client (Claude, ChatGPT) asks for.
-const HANDOFF_PATHS = [DESKTOP_AUTH_PATH, MCP_AUTHORIZE_PATH]
+// desktop app's, and the consents an MCP client (Claude, ChatGPT) asks for, on a workspace or an organization.
+const HANDOFF_PATHS = [DESKTOP_AUTH_PATH, MCP_AUTHORIZE_PATH, MCP_ORGANIZATION_AUTHORIZE_PATH]
 const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/go', '/get-app', '/unsubscribe', MOBILE_APP_PATH, REFERRAL_PATH]
 
 export function isPublicPath(pathname: string): boolean {

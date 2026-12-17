@@ -147,11 +147,11 @@ export async function issueApiKey(input: {
 }
 
 // Makes the key an OAuth consent issued lasting, once: of two exchanges of the same code, only the
-// first finds it still pending.
-export async function settlePendingApiKey(keyId: string): Promise<boolean> {
+// first finds it still pending. A key of an organization (`rko_`) is settled the same way, in its table.
+export async function settlePendingApiKey(keyId: string, table: 'api_keys' | 'organization_api_keys' = 'api_keys'): Promise<boolean> {
     const { data, error } = await createServiceRoleClient()
-        .from('api_keys')
-        .update<Database['public']['Tables']['api_keys']['Update']>({ expires_at: null })
+        .from(table)
+        .update<Database['public']['Tables']['api_keys' | 'organization_api_keys']['Update']>({ expires_at: null })
         .eq('id', keyId)
         .not('expires_at', 'is', null)
         .gt('expires_at', new Date().toISOString())

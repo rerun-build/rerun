@@ -3,35 +3,25 @@
 import { brandSignature } from '@/app/api/_auth/signature'
 import { readSettledUser } from '@/lib/auth/two-step/gate'
 import { accountLabel } from '@/lib/auth/placeholder-email'
-import { AppError, failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
+import type { ConsentApproval } from '@/components/auth/McpConsentShell'
+import { AppError, failure, failureOf } from '@/lib/i18n/action-error'
 import { issueApiKey, MAX_KEY_NAME_LENGTH } from '@/lib/mcp/api-keys'
 import type { ApiKeyAccess } from '@/lib/mcp/key-access'
-import { AUTHORIZATION_CODE_TTL_MS, authorizationRedirect, mintAuthorizationCode, readAuthorizeRequest } from '@/lib/mcp/oauth-server'
+import { AUTHORIZATION_CODE_TTL_MS, authorizationRedirect, mintAuthorizationCode, readConsentedAuthorization, type ConsentedAuthorization } from '@/lib/mcp/oauth-server'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { createClient } from '@/supabase/server'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
-export type McpAuthorization = { clientId: string; redirectUri: string; state: string | null; codeChallenge: string }
-
-export type McpApproval = { ok: true; redirectTo: string } | ActionFailure
+export type McpAuthorization = ConsentedAuthorization
 
 // The person allowed the client: a key for the workspace and the access they picked, pending until
 // the client collects it with the code this hands back. Every check of the new key dialog is made
 // again here, on the workspace named by the screen rather than the one the session is on.
-export async function approveMcpAuthorization(authorization: McpAuthorization, workspaceId: number, access: ApiKeyAccess): Promise<McpApproval> {
+export async function approveMcpAuthorization(authorization: McpAuthorization, workspaceId: number, access: ApiKeyAccess): Promise<ConsentApproval> {
     try {
-        const read = readAuthorizeRequest(
-            new URLSearchParams({
-                response_type: 'code',
-                code_challenge_method: 'S256',
-                client_id: authorization.clientId,
-                redirect_uri: authorization.redirectUri,
-                code_challenge: authorization.codeChallenge,
-                ...(authorization.state === null ? {} : { state: authorization.state }),
-            }),
-        )
+        const read = readConsentedAuthorization(authorization)
         if (!read.ok) return failure('mcpAuthorizationInvalid')
         const { request } = read
 

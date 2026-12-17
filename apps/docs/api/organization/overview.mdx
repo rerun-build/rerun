@@ -41,6 +41,8 @@ curl https://app.rerun.build/api/organization/v1/organization \
 
 A key of an organization starts with `rko_`. A workspace key (`rk_`) opens nothing here, and an organization key opens nothing on the MCP server of a workspace.
 
+An AI app that only takes the address of an MCP server, such as Claude, ChatGPT or Cursor, signs in instead: see [Organization MCP server](/api/organization/mcp#claude-chatgpt-and-cursor).
+
 On `app.rerun.build`, any key of any organization works. On the address of an organization, its `teamhq.cloud` address or a domain of its own, only the keys of that organization do: any other key answers `401`.
 
 ### Create a key

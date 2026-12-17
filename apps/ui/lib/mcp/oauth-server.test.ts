@@ -8,6 +8,7 @@ import { authenticateApiKey, issueApiKey } from './api-keys'
 import type { ApiKeyAccess } from './key-access'
 import {
     AUTHORIZATION_CODE_TTL_MS,
+    audienceOfResource,
     authorizationServerMetadata,
     exchangeAuthorizationCode,
     isAllowedRedirectUri,
@@ -27,12 +28,12 @@ const WORKSPACE_ID = 7
 
 type Row = Record<string, unknown>
 
-// An api_keys table that keeps what is written to it, so a code really spends the key it carries.
-function memoryKeys(): Row[] {
+// A table of keys that keeps what is written to it, so a code really spends the key it carries.
+function memoryKeys(keysTable: 'api_keys' | 'organization_api_keys' = 'api_keys'): Row[] {
     const rows: Row[] = []
     const db = fakeSupabase((table, calls: readonly SupabaseCall[]) => {
         if (table === 'workspaces') return { data: { subscription_status: 'active' } }
-        if (table !== 'api_keys') return undefined
+        if (table !== keysTable) return undefined
         const write = calls.find(call => call.method === 'insert' || call.method === 'update')
         if (write?.method === 'insert') {
             rows.push({ revoked_at: null, expires_at: null, tool_access: null, bound_agent_id: null, ...(write.args[0] as Row) })
@@ -119,6 +120,28 @@ describe('the OAuth server of the account MCP', () => {
                 authorization_servers: ['https://app.rerun.build'],
                 bearer_methods_supported: ['header'],
             })
+        })
+
+        it('serves the organization MCP from an issuer at its path, sharing registration and token exchange', () => {
+            expect(protectedResourceMetadata('https://acme.rerun.work', 'organization')).toEqual({
+                resource: 'https://acme.rerun.work/api/mcp/organization',
+                authorization_servers: ['https://acme.rerun.work/api/mcp/organization'],
+                bearer_methods_supported: ['header'],
+            })
+            expect(authorizationServerMetadata('https://acme.rerun.work', 'organization')).toMatchObject({
+                issuer: 'https://acme.rerun.work/api/mcp/organization',
+                authorization_endpoint: 'https://acme.rerun.work/auth/mcp/organization',
+                token_endpoint: 'https://acme.rerun.work/api/mcp/account/oauth/token',
+                registration_endpoint: 'https://acme.rerun.work/api/mcp/account/oauth/register',
+            })
+        })
+
+        it('tells the organization MCP from the account one by the resource a client names', () => {
+            expect(audienceOfResource('https://acme.rerun.work/api/mcp/organization')).toBe('organization')
+            expect(audienceOfResource('https://acme.rerun.work/api/mcp/organization/')).toBe('organization')
+            expect(audienceOfResource('https://acme.rerun.work/api/mcp/account')).toBe('account')
+            expect(audienceOfResource(null)).toBe('account')
+            expect(audienceOfResource('not a url')).toBe('account')
         })
     })
 
@@ -239,6 +262,17 @@ describe('the OAuth server of the account MCP', () => {
             const { id, code } = await consent()
             rows[0].revoked_at = new Date().toISOString()
 
+            await expect(exchangeAuthorizationCode(tokenForm({ code, client_id: id }))).resolves.toMatchObject({ ok: false, error: { error: 'invalid_grant' } })
+        })
+
+        it('settles the key of an organization once, for a code granted on the organization MCP', async () => {
+            const rows = memoryKeys('organization_api_keys')
+            rows.push({ id: 'org-key-1', revoked_at: null, expires_at: new Date(Date.now() + AUTHORIZATION_CODE_TTL_MS).toISOString() })
+            const id = clientId()
+            const code = mintAuthorizationCode({ audience: 'organization', keyId: 'org-key-1', key: 'rko_secret', clientId: id, redirectUri: CLAUDE_CALLBACK, codeChallenge: pkceChallenge(VERIFIER) })
+
+            await expect(exchangeAuthorizationCode(tokenForm({ code, client_id: id }))).resolves.toEqual({ ok: true, token: { access_token: 'rko_secret', token_type: 'Bearer' } })
+            expect(rows[0].expires_at).toBeNull()
             await expect(exchangeAuthorizationCode(tokenForm({ code, client_id: id }))).resolves.toMatchObject({ ok: false, error: { error: 'invalid_grant' } })
         })
 

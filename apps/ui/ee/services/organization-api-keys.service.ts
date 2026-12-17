@@ -67,8 +67,9 @@ export async function listOrganizationApiKeys({ supabase, organization }: Organi
 export type NewOrganizationApiKey = { name: string; access: OrganizationApiAccess; expiresInDays: number | null }
 
 // The whole key exists here and in the answer, never again: the table only keeps its hash. An owner's
-// to create, and it carries its author's rights for as long as they stay on the team.
-export async function createOrganizationApiKey(ctx: OrganizationContext, input: NewOrganizationApiKey): Promise<{ key: string; id: string }> {
+// to create, and it carries its author's rights for as long as they stay on the team. `pendingUntil`:
+// a key granted by OAuth, which lasts only once its client collects it (lib/mcp/oauth-server.ts).
+export async function createOrganizationApiKey(ctx: OrganizationContext, input: NewOrganizationApiKey, { pendingUntil }: { pendingUntil?: Date } = {}): Promise<{ key: string; id: string }> {
     if (ctx.role !== 'owner') throw new AppError('organizationOwnerOnly')
     const name = input.name.trim()
     if (!name) throw new AppError('keyNameRequired')
@@ -91,7 +92,7 @@ export async function createOrganizationApiKey(ctx: OrganizationContext, input: 
             key_hash: hashApiKey(key),
             access: input.access,
             created_by: ctx.userId,
-            ...(input.expiresInDays ? { expires_at: new Date(Date.now() + input.expiresInDays * 86_400_000).toISOString() } : {}),
+            ...(pendingUntil ? { expires_at: pendingUntil.toISOString() } : input.expiresInDays ? { expires_at: new Date(Date.now() + input.expiresInDays * 86_400_000).toISOString() } : {}),
         })
         .select('id')
         .single()

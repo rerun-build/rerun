@@ -3,8 +3,8 @@ import { oauthJson, oauthPreflight, protectedResourceMetadata } from '@/lib/mcp/
 
 export const dynamic = 'force-dynamic'
 
-// The account MCP is the only resource this server protects with OAuth, so a client that looks at
-// the root of the host finds the same answer as the one that appends the path.
+// The root answers for the account MCP, so a client that looks there finds the same answer as the one
+// that appends its path. The organization MCP has its own, at its path.
 export function GET(req: Request): Response {
     return oauthJson(protectedResourceMetadata(requestOrigin(req.headers)))
 }

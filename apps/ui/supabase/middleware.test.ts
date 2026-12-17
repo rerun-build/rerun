@@ -210,12 +210,14 @@ describe('updateSession', () => {
         expect(response.headers.get('location')).toBeNull()
     })
 
-    it('lets a signed-in user reach the consent an MCP client sends them to', async () => {
+    it('lets a signed-in user reach the consents an MCP client sends them to, a workspace\'s or an organization\'s', async () => {
         mocks.getUser.mockImplementation(signedInUserRefreshing([]))
 
         const response = await updateSession(new NextRequest('https://app.rerun.build/auth/mcp?client_id=abc&state=xyz', { headers: DOCUMENT }))
 
         expect(response.headers.get('location')).toBeNull()
+        const organization = await updateSession(new NextRequest('https://app.rerun.build/auth/mcp/organization?client_id=abc&state=xyz', { headers: DOCUMENT }))
+        expect(organization.headers.get('location')).toBeNull()
     })
 
     describe('session hint', () => {
