@@ -14,6 +14,10 @@ export type FakeKimiAcp = {
     promptError?: { code: number; message: string }
     signedOut?: boolean
     mode?: string
+    // A turn that goes on past `session/cancel`, as a CLI stuck on a call would.
+    ignoreCancel?: boolean
+    // What `session/list` answers for the sessions of earlier processes.
+    listedSessions?: Array<{ sessionId: string; updatedAt?: string }>
 }
 
 export type FakeKimiSettings = {

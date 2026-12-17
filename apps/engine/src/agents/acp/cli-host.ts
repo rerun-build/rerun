@@ -27,6 +27,8 @@ export type AcpCliSpec<Agent extends string> = {
     prepare: (home: string) => Promise<void>
     // The sessions no thread of Rerun resumes any more, removed when a process starts.
     prune: (home: string, keep: ReadonlySet<string>) => Promise<void>
+    // The same, asked of the process itself once it is up, for a CLI whose folder Rerun does not read.
+    pruneOverAcp?: (acp: AcpConnection, keep: ReadonlySet<string>) => Promise<void>
     // Said by a host whose connection was removed or signed in again.
     retiredMessage: string
 }
@@ -95,6 +97,7 @@ export class AcpHost<Agent extends string> {
             connection.kill()
             throw error
         }
+        if (this.spec.pruneOverAcp) bestEffort(this.spec.pruneOverAcp(connection, cliThreadIdsOf(this.connectionId)), `pruning old ${this.spec.label} sessions`, { connection: this.connectionId })
         return connection
     }
 
@@ -188,6 +191,13 @@ export class AcpHost<Agent extends string> {
     async closeSession(sessionId: string): Promise<void> {
         this.listeners.delete(sessionId)
         if (this.connection && !this.connection.closed) await this.connection.request('session/close', { sessionId }, AbortSignal.timeout(10_000)).catch(() => {})
+        this.releaseWhenIdle()
+    }
+
+    // Gone from the CLI's folder too: nothing picks it up again (a one-shot call, a model probe).
+    async deleteSession(sessionId: string): Promise<void> {
+        this.listeners.delete(sessionId)
+        if (this.connection && !this.connection.closed) await this.connection.request('session/delete', { sessionId }, AbortSignal.timeout(10_000)).catch(() => {})
         this.releaseWhenIdle()
     }
 

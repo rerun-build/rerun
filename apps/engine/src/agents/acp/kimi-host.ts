@@ -5,6 +5,7 @@ import { kimiConfigPath } from '../../connections/kimi-auth.js'
 import { ensureKimiInstalled, kimiProcessEnv } from '../../runtime/kimi-cli.js'
 import { BRIDGE_TOOL_TIMEOUT_SEC } from '../types.js'
 import { acpHost, type AcpCliSpec, type AcpHost } from './cli-host.js'
+import type { AcpConnection } from './client.js'
 
 // The one agent Kimi Code runs every session as: `agent`, the CLI's own default, replaced whole
 // (`override: true`). Its tools are the MCP servers the run hands over (Rerun's bridge, the coworker's
@@ -53,9 +54,31 @@ async function prepare(home: string): Promise<void> {
     await mkdir(kimiWorkDir(home), { recursive: true, mode: 0o700 })
 }
 
-// Kimi Code keeps its sessions under `sessions/` in a layout not read yet: left as they are until it
-// is (a resumed thread must find its session).
-const keepEverySession = async () => {}
+// Kimi Code keeps its sessions under `sessions/` in a layout Rerun does not read: the folder is left to
+// the CLI, which lists and deletes them over ACP. A session no thread of Rerun picks up again, untouched
+// for a day, goes when a process starts. One whose last activity the CLI does not give is kept: it may
+// be the one a turn just opened.
+const SESSION_KEEP_MS = 24 * 60 * 60_000
+const MAX_LIST_PAGES = 50
+
+type ListedSession = { sessionId?: unknown; updatedAt?: unknown }
+
+export async function pruneKimiSessions(acp: AcpConnection, keep: ReadonlySet<string>, now = Date.now()): Promise<void> {
+    let cursor: string | undefined
+    let pages = 0
+    do {
+        const page = await acp.request<{ sessions?: ListedSession[]; nextCursor?: unknown }>('session/list', cursor ? { cursor } : {}, AbortSignal.timeout(30_000))
+        for (const session of page.sessions ?? []) {
+            if (typeof session.sessionId !== 'string' || keep.has(session.sessionId)) continue
+            const touched = typeof session.updatedAt === 'string' ? Date.parse(session.updatedAt) : Number.NaN
+            if (!Number.isFinite(touched) || now - touched < SESSION_KEEP_MS) continue
+            await acp.request('session/delete', { sessionId: session.sessionId }, AbortSignal.timeout(10_000))
+        }
+        cursor = typeof page.nextCursor === 'string' && page.nextCursor ? page.nextCursor : undefined
+    } while (cursor && ++pages < MAX_LIST_PAGES)
+}
+
+const noFolderPrune = async () => {}
 
 type KimiAgent = 'agent'
 
@@ -67,7 +90,8 @@ const KIMI_SPEC: AcpCliSpec<KimiAgent> = {
     args: () => ['acp'],
     env: kimiProcessEnv,
     prepare,
-    prune: keepEverySession,
+    prune: noFolderPrune,
+    pruneOverAcp: (acp, keep) => pruneKimiSessions(acp, keep),
     retiredMessage: 'This Kimi connection was removed or signed in again',
 }
 

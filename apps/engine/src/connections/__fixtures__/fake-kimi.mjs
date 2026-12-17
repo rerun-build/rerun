@@ -201,10 +201,16 @@ function serveAcp() {
         if (method === 'session/prompt') return void turn(id, sessions.get(params.sessionId))
         if (method === 'session/cancel') {
             const session = sessions.get(params.sessionId)
-            if (session) session.cancelled = true
+            if (session && !acp.ignoreCancel) session.cancelled = true
             return
         }
         if (method === 'session/close') return send({ id, result: {} })
+        // The sessions of earlier processes are `acp.listedSessions`, those of this one carry no date.
+        if (method === 'session/list') return send({ id, result: { sessions: [...(acp.listedSessions ?? []), ...[...sessions.keys()].map(sessionId => ({ sessionId }))] } })
+        if (method === 'session/delete') {
+            sessions.delete(params.sessionId)
+            return send({ id, result: {} })
+        }
         if (id !== undefined) send({ id, error: { code: -32601, message: `unknown ${method}` } })
     })
 }

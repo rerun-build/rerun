@@ -25,13 +25,13 @@ describe('the models of a Kimi account', () => {
         expect(kimiModelsOf({ sessionId: 's' })).toEqual([])
     })
 
-    it('are read off a session opened and closed at once, and gate what the connection runs', async () => {
+    it('are read off a session opened and deleted at once, and gate what the connection runs', async () => {
         fake.set({})
         await refreshKimiModels(connection)
         const reading = readCliModels('kimi-models')
         expect(reading?.models).toEqual(['kimi/kimi-for-coding', 'kimi/kimi-for-coding-highspeed', 'kimi/k3.1-pro', 'kimi/k3.1-pro-highspeed'])
         expect(fake.received().filter(message => message.method === 'session/prompt')).toHaveLength(0)
-        expect(fake.received().filter(message => message.method === 'session/close')).toHaveLength(1)
+        expect(fake.received().filter(message => message.method === 'session/delete')).toHaveLength(1)
         expect(cliServesModel('kimi', reading, 'kimi/k3.1-pro')).toBe(true)
         expect(cliServesModel('kimi', reading, 'kimi/k3')).toBe(false)
     })

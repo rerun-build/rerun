@@ -1,4 +1,5 @@
 import { KIMI_CLIENT_REFUSED, KIMI_CONCURRENCY, KIMI_LIMIT, KIMI_MODEL_NOT_IN_PLAN, KIMI_NO_PLAN, effortFor, kimiCliModel, modelContextWindow, type ContextOccupancy, type ReasoningEffort } from '@rerun/contracts'
+import { createHash } from 'node:crypto'
 import type { ToolSet } from 'ai'
 import { recordKimiSession } from '../connections/kimi-account.js'
 import { ensureKimiAuth, syncKimiAuth } from '../connections/kimi-auth.js'
@@ -15,7 +16,7 @@ import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession } from './acp/client.js'
 import { kimiHost, type KimiHost } from './acp/kimi-host.js'
 import { gatheredAnswer, jsonAnswerBlock, TurnTranslator } from './acp/turn.js'
-import { asTurnOf, takeTurn } from './acp/turn-queue.js'
+import { asTurnOf, takeTurn, type HeldTurn } from './acp/turn-queue.js'
 import { agyMcpServers } from './antigravity.js'
 import { agyFinishReason, agyUsage, promptSystem, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
@@ -39,6 +40,10 @@ export type KimiModelOptions = {
     screenshots?: ScreenshotLookup
     // The run's own signal: a bridged tool call outlives Kimi Code's request, not the run.
     runSignal?: AbortSignal
+    // False for a one-shot call: its session is deleted once it answered, no thread picks it up again.
+    keepsSession?: boolean
+    // How long a stopped turn has to end before its process is let go (`CANCEL_GRACE_MS`).
+    cancelGraceMs?: number
 }
 
 export type KimiModel = { model: LanguageModelV3; close: () => Promise<void>; contextUsage: () => ContextOccupancy | undefined }
@@ -85,6 +90,25 @@ async function kimiErrorOf(error: unknown, connection: LoadedConnection, model: 
 
 const SESSION_GONE = new Set([-32002, -32602, -32603])
 
+// A stopped turn Kimi Code never ends would hold the connection's turn, and every coworker on it, until
+// the engine restarts: past this, its process goes and takes the turn with it.
+const CANCEL_GRACE_MS = 30_000
+
+// Kimi Code takes Rerun's prompt in the first message of a session only: a session is picked up again
+// only while the prompt it opened with is still the one of the run. The volatile state rides in the
+// turn (`workspaceStateUpdate`), so this changes with the coworker's configuration alone. In memory,
+// as the threads it guards (`cli-threads.ts`).
+const SESSION_PROMPTS_KEPT = 2_000
+const sessionPrompts = new Map<string, string>()
+
+const promptPrint = (system: string | undefined) => createHash('sha256').update(system ?? '').digest('hex')
+
+function rememberSessionPrompt(sessionId: string, system: string | undefined): void {
+    sessionPrompts.delete(sessionId)
+    sessionPrompts.set(sessionId, promptPrint(system))
+    if (sessionPrompts.size > SESSION_PROMPTS_KEPT) sessionPrompts.delete(sessionPrompts.keys().next().value!)
+}
+
 // The thread a session can pick up again (see `cliThreadToResume`), read from the run's options.
 function resumeIdOf(options: CallOptions): string | undefined {
     const value = (options.providerOptions?.[KIMI_PROVIDER] as { sessionId?: unknown } | undefined)?.sessionId
@@ -122,10 +146,12 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
     const { connection, model, agentId } = options
     let bridge: Promise<AcpBridge> | null = null
     let occupancy: ContextOccupancy | undefined
+    // The connection's turn this model holds now: what its bridged tools start runs as part of it.
+    let heldTurn: HeldTurn | null = null
     const tools = options.tools && Object.keys(options.tools).length > 0 ? options.tools : undefined
 
     // The limits of Kimi Code's MCP client are not measured yet: the bridge keeps Antigravity's.
-    const servers = async (connectionId: string): Promise<AcpMcpServer[]> => {
+    const servers = async (): Promise<AcpMcpServer[]> => {
         const relayed = agyMcpServers(options.mcpServers ?? [])
         if (!tools) return relayed
         bridge ??= serveAcpBridge(tools, {
@@ -135,17 +161,19 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
             answerMs: AGY_TOOL_ANSWER_MS,
             waitMs: AGY_WAIT_MS,
             resultMaxBytes: AGY_RESULT_MAX_BYTES,
-            around: call => asTurnOf(connectionId, call),
+            around: call => (heldTurn ? asTurnOf(heldTurn, call) : call()),
             label: 'Kimi Code',
         })
         const served = await bridge
         return [{ type: 'http', name: BRIDGE_SERVER_NAME, url: served.url, headers: [{ name: 'Authorization', value: `Bearer ${served.bearerToken}` }] }, ...relayed]
     }
 
-    const openSession = async (host: KimiHost, connection: LoadedConnection, callOptions: CallOptions): Promise<{ session: AcpSession; resumed: boolean }> => {
-        const mcpServers = await servers(connection.id)
+    const openSession = async (host: KimiHost, connection: LoadedConnection, callOptions: CallOptions, system: string | undefined): Promise<{ session: AcpSession; resumed: boolean }> => {
+        const mcpServers = await servers()
         const resumeId = resumeIdOf(callOptions)
-        if (resumeId) {
+        if (resumeId && sessionPrompts.get(resumeId) !== promptPrint(system)) {
+            logger.info({ agent: agentId, session: resumeId }, 'kimi session opened on another prompt, starting a new one from the transcript')
+        } else if (resumeId) {
             try {
                 return { session: await host.resumeSession(resumeId, mcpServers), resumed: true }
             } catch (error) {
@@ -160,23 +188,29 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
             throw await kimiErrorOf(error, connection, model)
         }
         recordKimiSession(connection.id, session)
+        rememberSessionPrompt(session.sessionId, system)
         return { session, resumed: false }
     }
 
-    const doStream = async (callOptions: CallOptions) => {
+    const doStream = async (callOptions: CallOptions, keepsSession = options.keepsSession ?? true) => {
         if (!connection) throw new KimiError('No Kimi Code plan is connected for this run')
         await ensureKimiAuth(connection)
         const host = kimiHost(connection.id)
         const system = options.system ?? (promptSystem(callOptions.prompt as Prompt) || undefined)
-        const { session, resumed } = await openSession(host, connection, callOptions)
+        const { session, resumed } = await openSession(host, connection, callOptions, system)
         const sessionId = session.sessionId
+        const endSession = () => {
+            if (keepsSession) return host.closeSession(sessionId)
+            sessionPrompts.delete(sessionId)
+            return host.deleteSession(sessionId)
+        }
         // A run stopped while its session opened: the signal fired before anyone listened, and would
         // never reach Kimi Code, which would run the whole turn.
         try {
             await configure(host, session, model, options.effort)
             callOptions.abortSignal?.throwIfAborted()
         } catch (error) {
-            await host.closeSession(sessionId)
+            await endSession()
             throw error
         }
         const blocks = [...kimiPromptBlocks(callOptions.prompt as Prompt, resumed, system), ...jsonAnswerBlock(callOptions)]
@@ -198,17 +232,28 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
                 const translator = new TurnTranslator(emit, { toolCall: kimiToolCall, holdsBack: () => false }, modelContextWindow(model, 'kimi'), reading => {
                     occupancy = reading
                 })
-                const cancel = () => host.cancel(sessionId)
+                let settled = false
+                let giveUp: NodeJS.Timeout | undefined
+                const cancel = () => {
+                    host.cancel(sessionId)
+                    giveUp = setTimeout(() => {
+                        if (settled) return
+                        logger.warn({ agent: agentId, connection: connection.id, session: sessionId }, 'kimi turn did not end once stopped, stopping its process')
+                        host.stop()
+                    }, options.cancelGraceMs ?? CANCEL_GRACE_MS)
+                    giveUp.unref()
+                }
                 if (callOptions.abortSignal?.aborted) stopOnAbort()
                 else callOptions.abortSignal?.addEventListener('abort', stopOnAbort, { once: true })
                 stopped.signal.addEventListener('abort', cancel, { once: true })
                 host.listen(sessionId, { onUpdate: update => translator.update(update), onPermission: permission })
                 emit({ type: 'stream-start', warnings: [] })
                 emit({ type: 'response-metadata', id: newId(), timestamp: new Date(), modelId: model })
-                let release = () => {}
+                let taken: HeldTurn | null = null
                 takeTurn(connection.id, stopped.signal)
-                    .then(taken => {
-                        release = taken
+                    .then(turn => {
+                        taken = turn
+                        heldTurn = turn
                         return host.prompt(sessionId, blocks)
                     })
                     .then((result: AcpPromptResult) => {
@@ -222,13 +267,16 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
                         emit({ type: 'error', error: await kimiErrorOf(error, connection, model) })
                     })
                     .finally(() => {
-                        release()
+                        settled = true
+                        clearTimeout(giveUp)
+                        if (heldTurn === taken) heldTurn = null
+                        taken?.release()
                         callOptions.abortSignal?.removeEventListener('abort', stopOnAbort)
                         if (!closed) {
                             closed = true
                             controller.close()
                         }
-                        void host.closeSession(sessionId)
+                        void endSession()
                         void syncKimiAuth(connection).catch(err => logger.warn({ err, connection: connection.id }, 'syncing the kimi sign-in failed'))
                     })
             },
@@ -241,7 +289,7 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
     }
 
     const doGenerate = async (callOptions: CallOptions) => {
-        const { stream } = await doStream({ ...callOptions, providerOptions: undefined })
+        const { stream } = await doStream({ ...callOptions, providerOptions: undefined }, false)
         return gatheredAnswer(stream, callOptions, () => new KimiError('Kimi Code ended the call without an answer'))
     }
 

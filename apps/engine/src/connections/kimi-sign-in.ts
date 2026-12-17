@@ -108,11 +108,11 @@ function waitForCode(session: Session): Promise<DeviceCode> {
             clearTimeout(grace)
             session.child.stdout?.off('data', check)
             session.child.stderr?.off('data', check)
-            session.child.off('exit', check)
+            session.child.off('close', check)
         }
         session.child.stdout?.on('data', check)
         session.child.stderr?.on('data', check)
-        session.child.on('exit', check)
+        session.child.on('close', check)
         check()
     })
 }
@@ -163,12 +163,14 @@ async function spawnSignIn(): Promise<Session> {
     const child = spawn(bin, kimiLoginArgs(), { cwd: home, env: kimiProcessEnv(home), stdio: ['ignore', 'pipe', 'pipe'] })
     const session: Session = { id, home, child, output: '', exited: false, exitCode: null, expiresAt: Date.now() + KIMI_SIGN_IN_TTL_MS, finishing: null, connectionId: null }
     keepFor(session, KIMI_SIGN_IN_TTL_MS)
+    // The line that says how the sign-in ended comes last: what is kept is the end.
     const collect = (chunk: Buffer) => {
-        if (session.output.length < OUTPUT_CAP) session.output += chunk.toString('utf8')
+        session.output = (session.output + chunk.toString('utf8')).slice(-OUTPUT_CAP)
     }
     child.stdout?.on('data', collect)
     child.stderr?.on('data', collect)
-    child.on('exit', code => {
+    // `close` rather than `exit`: by then the CLI's last line ("Logged in…") has been read.
+    child.on('close', code => {
         session.exited = true
         session.exitCode = code
     })

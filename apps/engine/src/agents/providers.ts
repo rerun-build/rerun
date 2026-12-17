@@ -428,7 +428,7 @@ export function modelFor(agent: LoadedAgent, override?: ModelOverride, tools?: T
     // A session of its own, closed with the call: nothing of a run, neither its tools nor its thread,
     // and none of Antigravity's own either.
     if (provider === 'antigravity') return antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system: options?.system }).model
-    if (provider === 'kimi') return kimiLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system: options?.system }).model
+    if (provider === 'kimi') return kimiLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system: options?.system, keepsSession: false }).model
     if (provider === 'grok') {
         const grok = grokLanguageModel(agent.resolved.connection, model, oneShotSessionId(agent, options))
         return wrapLanguageModel({ model: grok.model, middleware: grok.middleware })

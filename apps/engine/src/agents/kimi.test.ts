@@ -19,6 +19,7 @@ const { connectionDir, connectionEnvPath, kimiHomeDir } = await import('../confi
 const { readEnvFile, writeEnvFile } = await import('../lib/env-file.js')
 const { kimiCredentialsPath } = await import('../connections/kimi-auth.js')
 const { readCliModels } = await import('../connections/cli-models.js')
+const { forgetCliThreadsOf, rememberCliThread } = await import('./cli-threads.js')
 const { readFileSync } = await import('node:fs')
 
 type Connection = NonNullable<Parameters<typeof kimiLanguageModel>[0]['connection']>
@@ -156,10 +157,28 @@ describe('a turn on Kimi Code', () => {
     })
 
     it('starts over from the transcript when the session to resume is gone', async () => {
-        fake.set({ acp: { goneSessions: ['session_old'], turn: [] } })
-        const parts = await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, [userTurn('Hello')], { providerOptions: { kimi: { sessionId: 'session_old' } } })
+        fake.set({ acp: { turn: [] } })
+        const kimi = kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' })
+        await partsOf(kimi.model, [userTurn('Hello')])
+        fake.set({ acp: { goneSessions: ['session_1'], turn: [] } })
+        fake.clearLog()
+        const parts = await partsOf(kimi.model, [userTurn('Hello')], { providerOptions: { kimi: { sessionId: 'session_1' } } })
+        expect(sent('session/resume')).toHaveLength(1)
         expect(sent('session/new')).toHaveLength(1)
         expect(parts.at(-1)).toMatchObject({ type: 'finish' })
+    })
+
+    it("starts over from the transcript when the coworker's instructions changed since the session opened", async () => {
+        fake.set({ acp: { turn: [] } })
+        const history = [userTurn('First question'), { role: 'assistant', content: [{ type: 'text', text: 'First answer' }] }, userTurn('Second question')]
+        await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1', system: 'You are Ana.' }).model, history)
+        fake.clearLog()
+        await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1', system: 'You are Ana. Answer in French.' }).model, history, { providerOptions: { kimi: { sessionId: 'session_1' } } })
+        expect(sent('session/resume')).toHaveLength(0)
+        expect(sent('session/new')).toHaveLength(1)
+        const prompt = (sent('session/prompt')[0]!.params as { prompt: Array<{ text: string }> }).prompt
+        expect(prompt[0]!.text).toBe('You are Ana. Answer in French.')
+        expect(prompt[1]!.text).toContain('User: First question')
     })
 
     it('passes a picture of the message on to the model', async () => {
@@ -202,6 +221,40 @@ describe('a turn on Kimi Code', () => {
         expect(sent('session/close')).toHaveLength(1)
     })
 
+    it('lets go of the process when a stopped turn never ends, and of the turn with it', async () => {
+        fake.set({ acp: { ignoreCancel: true, turn: [{ waitMs: 20_000 }] } })
+        const stopped = new AbortController()
+        setTimeout(() => stopped.abort(), 300)
+        const stuck = kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1', cancelGraceMs: 300 })
+        const parts = await partsOf(stuck.model, [userTurn('Hello')], { abortSignal: stopped.signal })
+        expect(parts.find(part => part.type === 'error')).toBeDefined()
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'next' } }] } })
+        const next = await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-2' }).model, [userTurn('Hello')])
+        expect(next.at(-1)).toMatchObject({ type: 'finish' })
+    }, 10_000)
+
+    it('runs the sub-coworkers a turn starts one after the other, while that turn waits on them', async () => {
+        const child = () => partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'delegate' }).model, [userTurn('Sub-task')])
+        const delegate = {
+            delegate: tool({
+                description: 'Run two sub-tasks at once.',
+                inputSchema: z.object({}),
+                execute: async () => {
+                fake.set({ acp: { turn: [{ waitMs: 300 }] } })
+                await Promise.all([child(), child()])
+                return 'both done'
+            },
+        }),
+    }
+        fake.set({ acp: { turn: [{ callTool: { name: 'delegate', arguments: {} } }, { waitMs: 300 }] } })
+        const parent = kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'foreman', tools: delegate })
+        const parts = await partsOf(parent.model, [userTurn('Do both')])
+        await parent.close()
+        expect(parts.find(part => part.type === 'tool-result')).toMatchObject({ result: expect.stringContaining('both done') })
+        // The parent's prompt stays open while its tool runs: each sub-task runs beside it, never beside the other one.
+        expect(fake.received().filter(message => 'promptStarted' in message).map(turn => turn.active)).toEqual([1, 2, 2])
+    }, 15_000)
+
     it('runs one turn at a time on a connection, whoever asks', async () => {
         fake.set({ acp: { turn: [{ waitMs: 300 }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'done' } }] } })
         const coworker = kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'coworker' })
@@ -227,6 +280,17 @@ describe('a turn on Kimi Code', () => {
         const { text } = await generateText({ model: kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, system: 'Summarise.', prompt: 'Text to summarise' })
         expect(text).toBe('A summary.')
         expect((sent('session/prompt')[0]!.params as { prompt: Array<{ text: string }> }).prompt.map(block => block.text)).toEqual(['Summarise.', 'Text to summarise'])
+        await expect.poll(() => sent('session/delete').map(message => message.params)).toEqual([{ sessionId: 'session_1' }])
+    })
+
+    it('deletes, as its process starts, the old sessions no thread picks up again', async () => {
+        const days = (n: number) => new Date(Date.now() - n * 24 * 60 * 60_000).toISOString()
+        rememberCliThread('agent-1', 'chat-1', { threadId: 'kept-old', connectionId: connection.id, throughMessageId: 'msg-1' })
+        fake.set({ acp: { turn: [], listedSessions: [{ sessionId: 'old', updatedAt: days(2) }, { sessionId: 'kept-old', updatedAt: days(3) }, { sessionId: 'recent', updatedAt: days(0) }, { sessionId: 'undated' }] } })
+        await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, [userTurn('Hello')])
+        await expect.poll(() => sent('session/list')).toHaveLength(1)
+        await expect.poll(() => sent('session/delete').map(message => message.params)).toEqual([{ sessionId: 'old' }])
+        forgetCliThreadsOf(connection.id)
     })
 
     it('names the window a spent plan ran out on, and the hour it comes back read off the plan', async () => {

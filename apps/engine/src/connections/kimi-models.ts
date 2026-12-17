@@ -8,7 +8,7 @@ const kimiModels = acpModelsReader('kimi', async connection => {
     const host = kimiHost(connection.id)
     const session = await host.newSession([])
     recordKimiSession(connection.id, session)
-    await host.closeSession(session.sessionId)
+    await host.deleteSession(session.sessionId)
 })
 
 export const refreshKimiModels = kimiModels.refresh
