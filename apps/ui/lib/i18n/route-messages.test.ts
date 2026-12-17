@@ -62,7 +62,7 @@ function providerOf(page: string): string | null {
     return null
 }
 
-const covered = (set: 'all' | readonly string[], namespace: string) => set === 'all' || set.some(path => path === namespace || path.startsWith(`${namespace}.`))
+const covered = (set: 'all' | readonly string[], namespace: string) => set === 'all' || set.some(path => path === namespace || path.startsWith(`${namespace}.`) || namespace.startsWith(`${path}.`))
 
 describe('the messages each part of the app sends', () => {
     const pages = filesNamed(APP, 'page.tsx')

@@ -1,7 +1,7 @@
 'use client'
 
 import NumberFlow from '@number-flow/react'
-import { AMOUNT_LOCALE, TRIAL_DAYS, trialEndDate, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { AMOUNT_LOCALE, TRIAL_DAYS, trialEndDate, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_TIERS, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import { ExpertAvatar, initialsFromName } from '@rerun/ui/experts'
 import { Logo } from '@rerun/ui/logo'
@@ -17,6 +17,7 @@ import { Input } from '@/components/ui/input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { OnboardingPanel } from '@/components/onboarding/panels/OnboardingPanel'
 import { CountFlow, UsdFlow } from '@/ee/components/dialogs/billing/parts'
+import { clampWorkspaces } from '@/ee/lib/organizations/agency-offer'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
 import { suggestSlug } from '@/ee/lib/organizations/slugs'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -51,8 +52,6 @@ type StartViewProps = {
     // `email`: typed on the page by an account that has no address of its own (one born from a phone).
     onStart: (values: StartValues, payer: { email: string | null }) => Promise<ConsoleResult>
 }
-
-const clampWorkspaces = (count: number) => Math.min(WHITE_LABEL_SELF_SERVE_MAX, Math.max(WHITE_LABEL_MIN_WORKSPACES, Math.round(count) || WHITE_LABEL_MIN_WORKSPACES))
 
 // The agency's own sign-up: a name, how many client workspaces, the card and the terms. The price
 // follows the count as it is typed. The address shown is the one the name gives: the server makes it

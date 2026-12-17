@@ -1,10 +1,11 @@
-import { isWhiteLabel, WHITE_LABEL_MIN_WORKSPACES } from '@rerun/contracts'
+import { isWhiteLabel } from '@rerun/contracts'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { notFound, redirect } from 'next/navigation'
 
 import { UnauthenticatedError } from '@/app/api/_auth/errors'
 import { OwnedView, StartScreen } from '@/ee/components/organization/start/StartScreens'
+import { DEFAULT_START_WORKSPACES } from '@/ee/lib/organizations/agency-offer'
 import { START_PATH } from '@/ee/lib/organizations/console-routes'
 import { ownedOrganization, requireStartingAccount } from '@/ee/services/organization-signup.service'
 import { organizationRootDomain } from '@/lib/brand/root-domain'
@@ -41,7 +42,7 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
     if (owned) return <OwnedView name={owned.name} closeHref={routes.home} />
     return (
         <StartScreen
-            initial={{ name: one(search.name).slice(0, 60), workspaces: Number(one(search.workspaces)) || WHITE_LABEL_MIN_WORKSPACES * 2, trial: one(search.trial) !== '0' }}
+            initial={{ name: one(search.name).slice(0, 60), workspaces: Number(one(search.workspaces)) || DEFAULT_START_WORKSPACES, trial: one(search.trial) !== '0' }}
             rootDomain={organizationRootDomain()}
             email={account.email}
             closeHref={routes.home}
