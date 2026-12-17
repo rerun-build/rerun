@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { projectOrigin, projectRun, projectStarter } from './run-projection'
 
-const RUN = { id: 'r1', status: 'error', sessionId: '', provider: null, model: null, triggerSource: 'schedule', triggerSlug: 'sync-prices', stepCount: 0, inputTokens: null, outputTokens: null, totalTokens: null, costMicros: null, startedAt: '2026-11-26T08:00:00.000Z', finishedAt: '2026-11-26T08:00:04.000Z', error: 'exit code 2: boom' }
+const RUN = { id: 'r1', status: 'error', sessionId: '', provider: null, model: null, triggerSource: 'schedule', triggerSlug: 'sync-prices', stepCount: 0, inputTokens: null, outputTokens: null, totalTokens: null, cachedInputTokens: null, reasoningTokens: null, costMicros: null, startedAt: '2026-11-26T08:00:00.000Z', finishedAt: '2026-11-26T08:00:04.000Z', error: 'exit code 2: boom' }
 
 describe('projectRun', () => {
     it('carries the exit code of a script run', () => {
@@ -12,6 +12,16 @@ describe('projectRun', () => {
     it('says null for a run that has none, from an engine that sends it or not', () => {
         expect(projectRun({ ...RUN, exitCode: null }).exitCode).toBeNull()
         expect(projectRun(RUN).exitCode).toBeNull()
+    })
+
+    it('carries the tokens read from and written to the prompt cache, and the reasoning tokens', () => {
+        const run = { ...RUN, inputTokens: 18422, outputTokens: 913, totalTokens: 19335, cachedInputTokens: 15360, cacheWriteTokens: 2048, reasoningTokens: 240 }
+        expect(projectRun(run)).toMatchObject({ inputTokens: 18422, cachedInputTokens: 15360, cacheWriteTokens: 2048, reasoningTokens: 240 })
+    })
+
+    it('says null for the cache written by an engine that does not send it', () => {
+        expect(projectRun(RUN)).toMatchObject({ cachedInputTokens: null, cacheWriteTokens: null, reasoningTokens: null })
+        expect(projectRun({ ...RUN, cacheWriteTokens: null }).cacheWriteTokens).toBeNull()
     })
 })
 

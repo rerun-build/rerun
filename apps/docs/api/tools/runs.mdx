@@ -44,6 +44,9 @@ The answer names the conversation twice: `sessionId` is the engine's id, the one
   "inputTokens": 18422,
   "outputTokens": 913,
   "totalTokens": 19335,
+  "cachedInputTokens": 15360,
+  "cacheWriteTokens": 2048,
+  "reasoningTokens": 240,
   "costUsd": 0.0741,
   "startedAt": "2026-08-15T09:12:04.000Z",
   "finishedAt": "2026-08-15T09:12:41.000Z",
@@ -52,6 +55,8 @@ The answer names the conversation twice: `sessionId` is the engine's id, the one
   "output": "Done. I added 14 rows to the leads table and flagged 3 duplicates."
 }
 ```
+
+`inputTokens` counts the whole input of the run. `cachedInputTokens` is the part of it the provider read from its prompt cache, and `cacheWriteTokens` the part it wrote into it: providers usually bill them at other rates than the rest of the input. `reasoningTokens` is the part of `outputTokens` the model spent thinking. Each one is `null` when the provider did not report it. These are the numbers of [Usage](/usage), its **Cached** column and its CSV (`cached_input_tokens`, `cache_write_tokens`), so `list_runs` and `get_run` give them without opening the app.
 
 ### Writing to the Chief of Staff
 
@@ -182,7 +187,7 @@ A run that is still `running` also returns `toolCallsSoFar`, the number of tools
 }
 ```
 
-The run of a [script](/api/tools/schedules) has no model: its `provider`, `model`, tokens and `costUsd` are `null`, its `sessionId` is empty, `exitCode` is the code its command ended with (`124` when it was stopped at its limit, `null` when it never ran or was stopped) and `output` the last 64,000 characters it printed. On any other run `exitCode` is `null`.
+The run of a [script](/api/tools/schedules) has no model: its `provider`, `model`, tokens (the cache and reasoning ones too) and `costUsd` are `null`, its `sessionId` is empty, `exitCode` is the code its command ended with (`124` when it was stopped at its limit, `null` when it never ran or was stopped) and `output` the last 64,000 characters it printed. On any other run `exitCode` is `null`.
 
 ## cancel_run
 

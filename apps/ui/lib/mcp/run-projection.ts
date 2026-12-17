@@ -1,4 +1,4 @@
-export function projectRun(run: { id: string; status: string; sessionId: string; provider: string | null; model: string | null; triggerSource: string | null; triggerSlug: string | null; stepCount: number; inputTokens: number | null; outputTokens: number | null; totalTokens: number | null; costMicros: number | null; startedAt: string; finishedAt: string | null; error: string | null; exitCode?: number | null }) {
+export function projectRun(run: { id: string; status: string; sessionId: string; provider: string | null; model: string | null; triggerSource: string | null; triggerSlug: string | null; stepCount: number; inputTokens: number | null; outputTokens: number | null; totalTokens: number | null; cachedInputTokens: number | null; cacheWriteTokens?: number | null; reasoningTokens: number | null; costMicros: number | null; startedAt: string; finishedAt: string | null; error: string | null; exitCode?: number | null }) {
     return {
         runId: run.id,
         status: run.status,
@@ -10,6 +10,10 @@ export function projectRun(run: { id: string; status: string; sessionId: string;
         inputTokens: run.inputTokens,
         outputTokens: run.outputTokens,
         totalTokens: run.totalTokens,
+        cachedInputTokens: run.cachedInputTokens,
+        // Absent on an engine from before system.db v18.
+        cacheWriteTokens: run.cacheWriteTokens ?? null,
+        reasoningTokens: run.reasoningTokens,
         costUsd: run.costMicros === null ? null : run.costMicros / 1_000_000,
         startedAt: run.startedAt,
         finishedAt: run.finishedAt,
