@@ -24,17 +24,36 @@ const OAUTH_NAME = `kimi-code-env-${createHash('sha256').update(JSON.stringify({
 export const kimiCredentialsPath = (home: string) => resolve(home, 'credentials', `${OAUTH_NAME}.json`)
 export const kimiConfigPath = (home: string) => resolve(home, 'config.toml')
 
+const isKimiHost = (url: string) => /^https:\/\/(?:[a-z0-9-]+\.)*kimi\.(?:ai|com)(?:\/|$)/i.test(url)
+
+// The address the CLI's managed provider is served at, as its settings say (`base_url` of
+// `[providers."managed:kimi-code"]`), kimi.ai's when they say nothing or name a host that is not
+// Kimi's: the account's token goes there.
+export async function readKimiBaseUrl(home: string): Promise<string> {
+    const config = await readFile(kimiConfigPath(home), 'utf8').catch(() => '')
+    let inProvider = false
+    for (const line of config.split('\n')) {
+        const table = /^\s*\[\s*([^\]]+?)\s*\]\s*$/.exec(line)?.[1]
+        if (table !== undefined) inProvider = table === 'providers."managed:kimi-code"'
+        const baseUrl = inProvider ? /^\s*base_url\s*=\s*"(https:\/\/[^"]+)"/.exec(line)?.[1] : undefined
+        if (baseUrl) return isKimiHost(baseUrl) ? baseUrl.replace(/\/+$/, '') : GLOBAL_BASE_URL
+    }
+    return GLOBAL_BASE_URL
+}
+
 // What `kimi login` writes (2.10.1, mode 0600) and the CLI rewrites at each refresh: the access token
 // lives 900 s, and the refresh token turns with it and serves once.
 type KimiTokenFile = { access_token: string; refresh_token: string; expires_at: number; expires_in: number; scope: string; token_type: string }
 
-export type KimiToken = { accessToken: string; refreshToken: string }
+// `expiresAt` in milliseconds, null when the file names none.
+export type KimiToken = { accessToken: string; refreshToken: string; expiresAt: number | null }
 
 export function parseKimiTokenFile(raw: string): KimiToken | null {
     try {
         const file = JSON.parse(raw) as Partial<KimiTokenFile>
         if (typeof file.refresh_token !== 'string' || !file.refresh_token) return null
-        return { refreshToken: file.refresh_token, accessToken: typeof file.access_token === 'string' ? file.access_token : '' }
+        const expiresAt = typeof file.expires_at === 'number' && file.expires_at > 0 ? file.expires_at * 1000 : null
+        return { refreshToken: file.refresh_token, accessToken: typeof file.access_token === 'string' ? file.access_token : '', expiresAt }
     } catch {
         return null
     }

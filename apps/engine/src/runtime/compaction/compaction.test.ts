@@ -10,7 +10,7 @@ import { tailStartIndex } from './split.js'
 import { pruneToolOutputs, withSavedResultsAsPointers } from './prune.js'
 import { repairToolPairs, withToolResultsInToolMessages } from './repair.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
-import { compactionThreshold, summaryAsk } from './compact.js'
+import { compactionThreshold, runContextWindow, summaryAsk } from './compact.js'
 
 function assistantCall(id: string, name = 'shell_exec'): ModelMessage {
     return { role: 'assistant', content: [{ type: 'tool-call', toolCallId: id, toolName: name, input: { command: 'ls' } }] } as ModelMessage
@@ -54,6 +54,15 @@ describe('compactionThreshold', () => {
         expect(compactionThreshold(1_000_000, 'claude', 'claude-sonnet-5-5[1m]')).toBe(COMPACTION_CLI_MAX_TRIGGER_TOKENS)
         expect(compactionThreshold(272_000, 'codex')).toBe(COMPACTION_CLI_MAX_TRIGGER_TOKENS)
         expect(COMPACTION_CLI_MAX_TRIGGER_TOKENS).toBe(200_000)
+    })
+
+    // Kimi serves 256K on the tiers below Pro and cannot say which tier an account is on: every Kimi
+    // model runs in Rerun's 240K window, compacted well before Kimi refuses it ("exceeded model token limit").
+    it('compacts a Kimi model under the smallest window a Kimi tier serves', () => {
+        for (const model of ['kimi/kimi-for-coding', 'kimi/k3.1-pro', 'kimi/kimi-for-coding-highspeed']) {
+            expect(runContextWindow(model, 'kimi')).toBe(240_000)
+            expect(compactionThreshold(runContextWindow(model, 'kimi')!, 'kimi', model)).toBe(180_000)
+        }
     })
 
     // Haiku 5.5 bills every token of a call five times over past 100K of prompt.

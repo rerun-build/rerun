@@ -1,0 +1,7 @@
+{
+    "usages": {
+        "limit_5h": { "used_ratio": 0.1, "reset_time": "2026-12-18T15:00:00Z" },
+        "limit_month_total": { "used_ratio": 1, "reset_time": "2027-01-01T00:00:00Z" }
+    },
+    "boosterWallet": { "amount": 20, "amountLeft": 12.5, "currency": "USD" }
+}

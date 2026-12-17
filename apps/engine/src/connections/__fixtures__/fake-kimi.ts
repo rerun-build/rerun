@@ -10,6 +10,8 @@ export type FakeKimiAcp = {
     goneSessions?: string[]
     refusedModels?: string[]
     noPlan?: boolean
+    // Any refusal of `session/prompt`, as Kimi Code passes on an answer of the API.
+    promptError?: { code: number; message: string }
     signedOut?: boolean
     mode?: string
 }

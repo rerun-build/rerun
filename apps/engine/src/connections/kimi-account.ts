@@ -1,4 +1,8 @@
+import { KIMI_RETIRED_MODELS, MODEL_LABEL, bareKimiModel, kimiModelFromCli } from '@rerun/contracts'
+import type { AcpSession } from '../agents/acp/client.js'
 import { jwtClaims } from '../lib/jwt.js'
+import { logger } from '../lib/logger.js'
+import { recordCliModels } from './cli-models.js'
 import { readKimiToken } from './kimi-auth.js'
 
 export type KimiAccount = { refreshToken: string; accountId: string }
@@ -15,4 +19,27 @@ export async function readKimiAccount(home: string): Promise<KimiAccount | null>
     const token = await readKimiToken(home)
     if (!token) return null
     return { refreshToken: token.refreshToken, accountId: kimiAccountIdOf(token.accessToken) }
+}
+
+const reportedUnknown = new Set<string>()
+
+// The models the account lists, as `session/new` gives them in its model option (`kimi-code/<id>`),
+// written the way Rerun names them. Kimi lists every model of the plan whatever the tier: a model the
+// tier does not serve is only known from its refusal. A retiring model is never offered.
+export function kimiModelsOf(session: AcpSession): string[] {
+    const option = session.configOptions?.find(entry => entry.id === 'model' || entry.category === 'model')
+    const values = option?.options?.map(entry => entry.value).filter((value): value is string => typeof value === 'string' && !KIMI_RETIRED_MODELS.has(bareKimiModel(value))) ?? []
+    const models = values.map(kimiModelFromCli)
+    for (const id of models) {
+        if (!MODEL_LABEL[id] && !reportedUnknown.has(id)) {
+            reportedUnknown.add(id)
+            logger.info({ model: id }, 'kimi serves a model Rerun has no label for')
+        }
+    }
+    return models
+}
+
+// Every session opened on the account brings its models: kept for the connection.
+export function recordKimiSession(connectionId: string, session: AcpSession): void {
+    recordCliModels(connectionId, kimiModelsOf(session), null, false)
 }

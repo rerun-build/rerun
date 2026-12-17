@@ -7,7 +7,7 @@ const { writeFakeKimi } = await import('../connections/__fixtures__/fake-kimi.js
 const fake = writeFakeKimi(mkdtempSync(resolve(tmpdir(), 'rerun-fake-kimi-acp-')))
 process.env.RERUN_KIMI_PATH = fake.path
 
-const { afterAll, beforeEach, describe, expect, it } = await import('vitest')
+const { afterAll, afterEach, beforeEach, describe, expect, it, vi } = await import('vitest')
 const { generateText, tool } = await import('ai')
 const { z } = await import('zod')
 const { mkdir, readFile, writeFile } = await import('node:fs/promises')
@@ -17,6 +17,9 @@ const { stopAllAcpHosts } = await import('./acp/cli-host.js')
 const { KIMI_SIGN_IN_REFUSED } = await import('./kimi-stream.js')
 const { connectionDir, connectionEnvPath, kimiHomeDir } = await import('../config/paths.js')
 const { readEnvFile, writeEnvFile } = await import('../lib/env-file.js')
+const { kimiCredentialsPath } = await import('../connections/kimi-auth.js')
+const { readCliModels } = await import('../connections/cli-models.js')
+const { readFileSync } = await import('node:fs')
 
 type Connection = NonNullable<Parameters<typeof kimiLanguageModel>[0]['connection']>
 const connectionNamed = (id: string): Connection => ({ id, config: connectionConfigSchema.parse({ name: 'Kimi', provider: 'kimi', createdAt: new Date().toISOString() }), env: { KIMI_OAUTH_REFRESH_TOKEN: 'refresh-1', KIMI_REGION: 'global' } })
@@ -57,6 +60,8 @@ beforeEach(() => {
 })
 
 afterAll(() => stopAllAcpHosts())
+
+afterEach(() => vi.restoreAllMocks())
 
 describe('a turn on Kimi Code', () => {
     it('streams the thought, the bridged call already run, the answer, the usage and the session it ran on', async () => {
@@ -222,6 +227,32 @@ describe('a turn on Kimi Code', () => {
         const { text } = await generateText({ model: kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, system: 'Summarise.', prompt: 'Text to summarise' })
         expect(text).toBe('A summary.')
         expect((sent('session/prompt')[0]!.params as { prompt: Array<{ text: string }> }).prompt.map(block => block.text)).toEqual(['Summarise.', 'Text to summarise'])
+    })
+
+    it('names the window a spent plan ran out on, and the hour it comes back read off the plan', async () => {
+        const id = 'kimi-limit'
+        await mkdir(resolve(kimiHomeDir(id), 'credentials'), { recursive: true })
+        await writeFile(kimiCredentialsPath(kimiHomeDir(id)), JSON.stringify({ access_token: 'access-1', refresh_token: 'refresh-1', expires_at: Math.floor(Date.now() / 1000) + 600, expires_in: 900 }))
+        const usages = readFileSync(new URL('../connections/__fixtures__/kimi/usages-legacy-plan.json', import.meta.url), 'utf8')
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(usages))
+        fake.set({ acp: { turn: [], promptError: { code: -32603, message: "429 You've reached your 5-hour usage limit. Upgrade or wait for the reset." } } })
+        const error = (await partsOf(kimiLanguageModel({ connection: connectionNamed(id), model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, [userTurn('Hello')])).find(part => part.type === 'error')
+        expect((error?.error as Error).message).toBe('Kimi Code limit reached: 5-hour window · resets Dec 18, 3:00 PM UTC')
+    })
+
+    it('names the model a tier refused, and says nothing of a reset it does not know', async () => {
+        fake.set({ acp: { turn: [], promptError: { code: -32603, message: '403 Your current subscription does not have access to k3.1-pro-highspeed' } } })
+        const refused = (await partsOf(kimiLanguageModel({ connection, model: 'kimi/k3.1-pro-highspeed', agentId: 'agent-1' }).model, [userTurn('Hello')])).find(part => part.type === 'error')
+        expect((refused?.error as Error).message).toBe('Kimi Code plan does not include `kimi/k3.1-pro-highspeed`')
+        fake.set({ acp: { turn: [], promptError: { code: -32603, message: "429 You've reached your weekly (7-day) usage limit" } } })
+        const spent = (await partsOf(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, [userTurn('Hello')])).find(part => part.type === 'error')
+        expect((spent?.error as Error).message).toBe('Kimi Code limit reached: weekly window')
+    })
+
+    it('keeps the models a new session listed for the connection', async () => {
+        fake.set({ acp: { turn: [] } })
+        await partsOf(kimiLanguageModel({ connection: connectionNamed('kimi-listed'), model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model, [userTurn('Hello')])
+        expect(readCliModels('kimi-listed')?.models).toEqual(['kimi/kimi-for-coding', 'kimi/kimi-for-coding-highspeed', 'kimi/k3.1-pro', 'kimi/k3.1-pro-highspeed'])
     })
 
     it('refuses to run without a connection', async () => {

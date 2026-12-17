@@ -106,7 +106,7 @@ function antigravityLimit(message: string, m: string): SubscriptionLimit | null 
     return withReset({ plan: 'antigravity', scope: m.includes('weekly window') ? 'weekly' : 'session' }, message)
 }
 
-// The engine writes these in place of what Kimi answers (see `kimiRefusal`).
+// The engine writes these in place of what Kimi answers (see `kimiFailureSentence` in the engine).
 function kimiLimit(message: string, m: string): SubscriptionLimit | null {
     if (m.includes(KIMI_NO_PLAN.toLowerCase())) return { plan: 'kimi', scope: 'no_subscription' }
     if (m.includes(KIMI_MODEL_NOT_IN_PLAN.toLowerCase())) {

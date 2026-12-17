@@ -1,4 +1,4 @@
-import { DAY_MS, AGY_MODEL_PREFIX, AGY_THIRD_PARTY_WINDOW_LABEL, agyModelId, antigravityQuotaGroup, antigravityWindowMeters, modelLabel, opencodeUsageSchema, type PlanLimitWindow, type PlanLimits } from '@rerun/contracts'
+import { DAY_MS, AGY_MODEL_PREFIX, AGY_THIRD_PARTY_WINDOW_LABEL, agyModelId, antigravityQuotaGroup, antigravityWindowMeters, kimiUsagesSchema, modelLabel, opencodeUsageSchema, type PlanLimitWindow, type PlanLimits } from '@rerun/contracts'
 
 // Kept in memory on purpose: a reading is only as good as its age, and the next run or the next
 // read refills it. Nothing here is worth a file a restored data-dir would have to carry.
@@ -166,6 +166,25 @@ export function planLimitWindowsFromAgy(body: unknown): PlanLimitWindow[] {
     const groups = (body as { command?: { data?: { groups?: unknown } } } | null)?.command?.data?.groups
     if (!Array.isArray(groups)) return []
     return groups.flatMap(group => (Array.isArray((group as { buckets?: unknown })?.buckets) ? ((group as { buckets: AgyBucket[] }).buckets.map(agyWindowOf).filter(Boolean) as PlanLimitWindow[]) : []))
+}
+
+type KimiWindow = { used_ratio?: number | null; reset_time?: string | null } | null | undefined
+
+function kimiWindow(kind: PlanLimitWindow['kind'], window: KimiWindow): PlanLimitWindow[] {
+    if (typeof window?.used_ratio !== 'number' || !Number.isFinite(window.used_ratio)) return []
+    const reset = typeof window.reset_time === 'string' ? Date.parse(window.reset_time) : Number.NaN
+    return [{ kind, label: null, usedPercent: Math.round(Math.max(window.used_ratio, 0) * 1000) / 10, resetsAt: Number.isFinite(reset) ? new Date(reset).toISOString() : null }]
+}
+
+// Kimi Code's `GET /coding/v1/usages`: the five hours, the week (legacy plans only) and the month,
+// where the share of the month spent on code is the one a coworker runs into; the month for
+// everything Kimi bills stands in when the plan names no code share. `{}` is an account without a
+// Kimi Code plan: no window at all. Extra Usage (`boosterWallet`) has no place in a reading.
+export function planLimitWindowsFromKimi(body: unknown): PlanLimitWindow[] {
+    const usages = kimiUsagesSchema.safeParse(body).data?.usages
+    if (!usages) return []
+    const month = kimiWindow('monthly', usages.limit_month_code)
+    return [...kimiWindow('session', usages.limit_5h), ...kimiWindow('weekly', usages.limit_7d), ...(month.length ? month : kimiWindow('monthly', usages.limit_month_total))]
 }
 
 // On a Google AI plan the Claude and GPT models run out apart from Gemini: `model` says which ones a

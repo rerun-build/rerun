@@ -3,6 +3,7 @@ import { claudePlanLimits } from './claude-plan-limits.js'
 import { codexPlanLimits } from './codex-plan-limits.js'
 import { grokPlanLimits } from './grok-plan-limits.js'
 import { antigravityPlanLimits } from './agy-plan-limits.js'
+import { kimiPlanLimits } from './kimi-plan-limits.js'
 import { opencodePlanLimits } from './opencode-plan-limits.js'
 import type { PlanLimitsReader } from './plan-limits-reader.js'
 import type { LoadedConnection } from './types.js'
@@ -13,6 +14,7 @@ export const PLAN_LIMIT_READERS = {
     opencode: opencodePlanLimits,
     grok: grokPlanLimits,
     antigravity: antigravityPlanLimits,
+    kimi: kimiPlanLimits,
 } as const satisfies Partial<Record<Provider, PlanLimitsReader>>
 
 export function planLimitsReaderOf(provider: Provider): PlanLimitsReader | undefined {

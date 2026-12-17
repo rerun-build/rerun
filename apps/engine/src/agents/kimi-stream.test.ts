@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { KIMI_NO_PLAN } from '@rerun/contracts'
 import { AcpRequestError } from './acp/client.js'
-import { KIMI_SIGN_IN_REFUSED, isKimiClientMcpCall, kimiPromptBlocks, kimiRefusal, kimiToolCall } from './kimi-stream.js'
+import { isKimiClientMcpCall, kimiFailureOf, kimiPromptBlocks, kimiToolCall, type KimiFailure } from './kimi-stream.js'
 
 const userTurn = (text: string) => ({ role: 'user' as const, content: [{ type: 'text' as const, text }] })
 
@@ -32,16 +31,29 @@ describe('kimiPromptBlocks', () => {
     })
 })
 
-describe('kimiRefusal', () => {
-    it('reads an account without Kimi Code before a sign-in refused: both come as -32000', () => {
-        expect(kimiRefusal(new AcpRequestError('session/prompt', { code: -32000, message: NO_PLAN }))).toBe(KIMI_NO_PLAN)
-        expect(kimiRefusal(new Error('403 We are unable to verify your membership benefits'))).toBe(KIMI_NO_PLAN)
-        expect(kimiRefusal(new AcpRequestError('session/new', { code: -32000, message: 'Authentication required' }))).toBe(KIMI_SIGN_IN_REFUSED)
-        expect(kimiRefusal(new Error('401 The API Key appears to be invalid or may have expired'))).toBe(KIMI_SIGN_IN_REFUSED)
-    })
+// Kimi's own words, as its docs and the CLI carry them (2.10.1); the 429 and 403 texts are still to be
+// seen on a real account (M14).
+const REFUSALS: Array<[string, unknown, KimiFailure | null]> = [
+    ['an account without Kimi Code', new AcpRequestError('session/prompt', { code: -32000, message: NO_PLAN }), { kind: 'no_plan' }],
+    ['a membership Kimi cannot verify', new Error('403 We are unable to verify your membership benefits'), { kind: 'no_plan' }],
+    ['a model the tier does not serve', new Error('403 Your current subscription does not have access to k3.1-pro-highspeed'), { kind: 'model' }],
+    ['a context the tier does not serve', new Error('403 Your current subscription supports only k3.1-pro up to 256K context'), { kind: 'model' }],
+    ['a spent 5-hour window', new Error("429 You've reached your 5-hour usage limit"), { kind: 'limit', window: 'session' }],
+    ['a spent week', new Error("429 You've reached your weekly (7-day) usage limit"), { kind: 'limit', window: 'weekly' }],
+    ['a spent month', new Error("429 You've reached your monthly usage limit"), { kind: 'limit', window: 'monthly' }],
+    ['too many requests at once', new Error("429 You've reached your concurrent request limit"), { kind: 'concurrency' }],
+    ['a CLI Kimi no longer serves', new Error('403 access_terminated_error: Kimi Code is only available for Coding Agents'), { kind: 'client_refused' }],
+    ['a conversation past the model', new Error('400 Invalid request: exceeded model token limit'), { kind: 'context' }],
+    ['a sign-in refused at session/new', new AcpRequestError('session/new', { code: -32000, message: 'Authentication required' }), { kind: 'signed_out' }],
+    ['a key refused', new Error('401 The API Key appears to be invalid or may have expired'), { kind: 'signed_out' }],
+    ['a busy service, left to the retries', new Error("429 We're receiving too many requests"), null],
+    ['an engine overloaded, left to the retries', new Error('429 The engine is currently overloaded, please try again later'), null],
+    ['a CLI that died', new Error('Kimi Code stopped: exited with 1'), null],
+    ['an internal error', new AcpRequestError('session/prompt', { code: -32603, message: 'Internal error' }), null],
+]
 
-    it('leaves anything else as it came', () => {
-        expect(kimiRefusal(new Error('Kimi Code stopped: exited with 1'))).toBeNull()
-        expect(kimiRefusal(new AcpRequestError('session/prompt', { code: -32603, message: 'Internal error' }))).toBeNull()
+describe('kimiFailureOf', () => {
+    it.each(REFUSALS)('reads %s', (_case, error, failure) => {
+        expect(kimiFailureOf(error)).toEqual(failure)
     })
 })

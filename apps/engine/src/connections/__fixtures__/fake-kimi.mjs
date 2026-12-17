@@ -169,6 +169,7 @@ function serveAcp() {
         const cancelled = session.cancelled
         session.cancelled = false
         if (acp.noPlan && !cancelled) return send({ id, error: { code: -32000, message: NO_PLAN } })
+        if (acp.promptError && !cancelled) return send({ id, error: acp.promptError })
         send({ id, result: { stopReason: cancelled ? 'cancelled' : (acp.stopReason ?? 'end_turn'), usage: acp.usage ?? { inputTokens: 100, outputTokens: 30, thoughtTokens: 10, cachedReadTokens: 400, totalTokens: 540 } } })
     }
     createInterface({ input: process.stdin }).on('line', line => {

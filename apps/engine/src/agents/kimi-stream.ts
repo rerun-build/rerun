@@ -1,4 +1,4 @@
-import { KIMI_NO_PLAN, isRecord } from '@rerun/contracts'
+import { isRecord } from '@rerun/contracts'
 import { AcpRequestError, type AcpToolCall } from './acp/client.js'
 import { agyPromptBlocks, type Prompt } from './antigravity-stream.js'
 
@@ -23,18 +23,48 @@ export function kimiPromptBlocks(prompt: Prompt, resumed: boolean, system: strin
 }
 
 export const KIMI_SIGN_IN_REFUSED = 'Kimi sign-in refused (401): sign in to the Kimi account again in AI providers.'
+// Read by the loop as a context window to compact: Kimi's own words are "exceeded model token limit".
+export const KIMI_CONTEXT_WINDOW = 'Kimi Code context window exceeded: the conversation is longer than the model takes'
 
-// Both come as `-32000 Authentication required` (2.10.1): an account without Kimi Code is told apart by
-// its words, or Rerun would ask to sign in again an account that is signed in.
-const NO_PLAN = /does not have access to Kimi Code|upgrade your plan|unable to verify your membership/i
+export type KimiWindow = 'session' | 'weekly' | 'monthly'
+
+export type KimiFailure =
+    | { kind: 'limit'; window: KimiWindow }
+    | { kind: 'model' }
+    | { kind: 'no_plan' }
+    | { kind: 'signed_out' }
+    | { kind: 'concurrency' }
+    | { kind: 'client_refused' }
+    | { kind: 'context' }
+
+// An account without Kimi Code and a sign-in refused both come as `-32000 Authentication required`
+// (2.10.1): the first is told apart by its words, or Rerun would ask to sign in again an account that
+// is signed in. A model the tier does not serve says so with its name, an account the plan dropped
+// that its membership cannot be verified.
+const NO_PLAN = /does not have access to Kimi Code|unable to verify your membership/i
+const MODEL_REFUSED = /does not have access to (?!Kimi Code)\S|supports only \S+ up to \d+K context/i
 const SIGNED_OUT = /authentication required|invalid authentication|api key appears to be invalid|may have expired/i
 
-// The sentence the chat knows for what Kimi Code refused, or null when it is no refusal Rerun reads
-// yet (the limits, the models and the rest come with the plan readings).
-export function kimiRefusal(error: unknown): string | null {
-    const message = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
-    if (NO_PLAN.test(message)) return KIMI_NO_PLAN
-    if (error instanceof AcpRequestError && error.rpc.code === -32000 && SIGNED_OUT.test(message)) return KIMI_SIGN_IN_REFUSED
-    if (/\b401\b/.test(message) && SIGNED_OUT.test(message)) return KIMI_SIGN_IN_REFUSED
+function limitWindowOf(text: string): KimiWindow | null {
+    if (!/usage limit/i.test(text)) return null
+    if (/weekly|7-day/i.test(text)) return 'weekly'
+    if (/monthly/i.test(text)) return 'monthly'
+    return 'session'
+}
+
+// What Kimi Code refused, when it is one of the refusals Rerun reads (its texts as Kimi documents
+// them and the CLI carries them, 2.10.1). Anything else (a 429 of a busy service, an engine
+// overloaded) goes on in Kimi's words, which the engine already reads as a provider to retry.
+export function kimiFailureOf(error: unknown): KimiFailure | null {
+    const text = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
+    if (/access_terminated_error/i.test(text)) return { kind: 'client_refused' }
+    if (/concurrent request limit/i.test(text)) return { kind: 'concurrency' }
+    if (NO_PLAN.test(text)) return { kind: 'no_plan' }
+    if (MODEL_REFUSED.test(text)) return { kind: 'model' }
+    const window = limitWindowOf(text)
+    if (window) return { kind: 'limit', window }
+    if (/exceeded model token limit/i.test(text)) return { kind: 'context' }
+    if (error instanceof AcpRequestError && error.rpc.code === -32000 && SIGNED_OUT.test(text)) return { kind: 'signed_out' }
+    if (/\b401\b/.test(text) && SIGNED_OUT.test(text)) return { kind: 'signed_out' }
     return null
 }

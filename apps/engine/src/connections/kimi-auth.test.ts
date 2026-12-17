@@ -39,7 +39,8 @@ describe('the token file of Kimi Code CLI', () => {
     })
 
     it('reads the refresh token and the access token, and nothing of a file without a refresh token', () => {
-        expect(parseKimiTokenFile(JSON.stringify({ access_token: 'a', refresh_token: 'r' }))).toEqual({ accessToken: 'a', refreshToken: 'r' })
+        expect(parseKimiTokenFile(JSON.stringify({ access_token: 'a', refresh_token: 'r', expires_at: 1_800_000_000 }))).toEqual({ accessToken: 'a', refreshToken: 'r', expiresAt: 1_800_000_000_000 })
+        expect(parseKimiTokenFile(JSON.stringify({ access_token: 'a', refresh_token: 'r' }))).toEqual({ accessToken: 'a', refreshToken: 'r', expiresAt: null })
         expect(parseKimiTokenFile(JSON.stringify({ access_token: 'a' }))).toBeNull()
         expect(parseKimiTokenFile('{')).toBeNull()
     })
