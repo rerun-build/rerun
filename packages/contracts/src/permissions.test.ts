@@ -1,0 +1,144 @@
+import { describe, expect, it } from 'vitest'
+
+import {
+    boxAccessOf,
+    canInBox,
+    DEFAULT_ROLE_PERMISSIONS,
+    effectivePermissions,
+    grantsWithin,
+    legacyRoleOf,
+    PERMISSION_KEYS,
+    PERMISSIONS,
+    permissionOpen,
+    readPermissionKeys,
+    rolePermissions,
+    type BoxAccess,
+    type BoxLevel,
+    type BoxScopeValue,
+    type BoxVisibility,
+    type PermissionKey,
+} from './permissions.js'
+import { FULL_ACCESS, WORKSPACE_ACCESS_PRESETS } from './workspace-features.js'
+
+const admin = rolePermissions({ kind: 'admin', permissions: [] })
+const member = rolePermissions({ kind: 'default', permissions: DEFAULT_ROLE_PERMISSIONS.member })
+const viewer = rolePermissions({ kind: 'default', permissions: DEFAULT_ROLE_PERMISSIONS.viewer })
+
+// What only an admin could do before roles, anywhere in the workspace.
+const ADMIN_ONLY_BEFORE: PermissionKey[] = [
+    'chiefOfStaff.configure',
+    'boxes.seeAll',
+    'boxes.manageAll',
+    'boxes.access',
+    'apps.manageShared',
+    'apps.paid',
+    'publishing.public',
+    'computers.manage',
+    'ai.providers',
+    'ai.routing',
+    'members.invite',
+    'members.manage',
+    'members.roles',
+    'workspace.audit',
+    'workspace.settings',
+    'workspace.machine',
+    'workspace.developers',
+    'workspace.billing',
+]
+
+// The rule of Boxes before roles (apps/ui/lib/board/box-access.ts boxAccessRule).
+function accessBefore(isAdmin: boolean, grant: BoxLevel | null, boxScope: BoxScopeValue, visibility: BoxVisibility): BoxAccess {
+    if (isAdmin) return 'manage'
+    if (grant) return grant
+    return boxScope === 'all' && visibility === 'workspace' ? 'use' : 'none'
+}
+
+const GRANTS: (BoxLevel | null)[] = [null, 'use', 'manage']
+const SCOPES: BoxScopeValue[] = ['all', 'assigned']
+const VISIBILITIES: BoxVisibility[] = ['workspace', 'restricted']
+
+describe('the catalog', () => {
+    it('names every permission once', () => {
+        expect(new Set(PERMISSION_KEYS).size).toBe(PERMISSION_KEYS.length)
+        expect(PERMISSION_KEYS.length).toBe(PERMISSIONS.length)
+    })
+
+    it('lists only known permissions in the default roles', () => {
+        for (const permissions of Object.values(DEFAULT_ROLE_PERMISSIONS)) for (const key of permissions) expect(PERMISSION_KEYS).toContain(key)
+    })
+
+    it('reads a stored list leniently', () => {
+        expect(readPermissionKeys(['brain.read', 'brain.read', 'conversations.readTeam', 3])).toEqual(['brain.read'])
+        expect(readPermissionKeys(null)).toEqual([])
+    })
+})
+
+describe('the roles of before keep their rights', () => {
+    it('gives Admin every permission, present and future', () => {
+        expect([...admin].sort()).toEqual([...PERMISSION_KEYS].sort())
+        expect(rolePermissions({ kind: 'admin', permissions: null }).size).toBe(PERMISSION_KEYS.length)
+    })
+
+    it('gives Admin and Member the same access to every Box as before', () => {
+        for (const grant of GRANTS)
+            for (const boxScope of SCOPES)
+                for (const visibility of VISIBILITIES) {
+                    expect(boxAccessOf({ permissions: admin, grant, boxScope, visibility })).toBe(accessBefore(true, grant, boxScope, visibility))
+                    expect(boxAccessOf({ permissions: member, grant, boxScope, visibility })).toBe(accessBefore(false, grant, boxScope, visibility))
+                }
+    })
+
+    it('gives Member nothing only an admin could do', () => {
+        for (const key of ADMIN_ONLY_BEFORE) expect(member.has(key)).toBe(false)
+    })
+
+    it('lets Member configure a coworker only in a Box it manages', () => {
+        expect(canInBox(member, 'coworkers.edit', 'manage')).toBe(true)
+        expect(canInBox(member, 'coworkers.edit', 'use')).toBe(false)
+        expect(canInBox(member, 'coworkers.use', 'use')).toBe(true)
+        expect(canInBox(member, 'coworkers.use', 'none')).toBe(false)
+    })
+
+    it('reads every role but Admin as member in the APIs of before', () => {
+        expect(legacyRoleOf('admin')).toBe('admin')
+        for (const kind of ['default', 'custom', 'organization'] as const) expect(legacyRoleOf(kind)).toBe('member')
+    })
+})
+
+describe('the role is a ceiling', () => {
+    it('never lets a Viewer named manage configure a coworker', () => {
+        expect(boxAccessOf({ permissions: viewer, grant: 'manage', boxScope: 'assigned', visibility: 'restricted' })).toBe('manage')
+        expect(canInBox(viewer, 'coworkers.edit', 'manage')).toBe(false)
+        expect(canInBox(viewer, 'coworkers.delete', 'manage')).toBe(false)
+    })
+
+    it('lets a role that sees every Box use a restricted one', () => {
+        const seesAll = new Set<PermissionKey>(['boxes.seeAll'])
+        expect(boxAccessOf({ permissions: seesAll, grant: null, boxScope: 'assigned', visibility: 'restricted' })).toBe('use')
+    })
+})
+
+describe('the organization caps the role', () => {
+    it('keeps every permission with every feature open', () => {
+        expect(effectivePermissions({ kind: 'admin', permissions: [] }, FULL_ACCESS).size).toBe(PERMISSION_KEYS.length)
+    })
+
+    it('drops what a switched-off feature covers, even for Admin', () => {
+        const useOnly = effectivePermissions({ kind: 'admin', permissions: [] }, WORKSPACE_ACCESS_PRESETS.useOnly)
+        expect(useOnly.has('coworkers.edit')).toBe(false)
+        expect(useOnly.has('workspace.billing')).toBe(false)
+        expect(useOnly.has('members.manage')).toBe(true)
+    })
+
+    it('keeps a permission open while one of its features is', () => {
+        expect(permissionOpen({ ...FULL_ACCESS, apiKeys: false }, 'workspace.developers')).toBe(true)
+        expect(permissionOpen({ ...FULL_ACCESS, apiKeys: false, webhooks: false }, 'workspace.developers')).toBe(false)
+    })
+})
+
+describe('no escalation', () => {
+    it('grants only what the person holds', () => {
+        expect(grantsWithin(member, ['brain.read'])).toBe(true)
+        expect(grantsWithin(member, ['brain.read', 'members.roles'])).toBe(false)
+    })
+})
