@@ -18,3 +18,20 @@ export function projectRun(run: { id: string; status: string; sessionId: string;
         exitCode: run.exitCode ?? null,
     }
 }
+
+type RowIdOf = (engineAgentId: string) => string | null
+
+// Who started a run, with a coworker named by its id in the app. Null for a run from before the engine
+// recorded it; a coworker deleted since, or out of the caller's reach, keeps its kind without an id.
+export function projectStarter(run: { starterKind?: string | null; starterId?: string | null }, rowIdOf: RowIdOf): { kind: string; id: string | null } | null {
+    if (!run.starterKind) return null
+    const id = run.starterId ?? null
+    return { kind: run.starterKind, id: run.starterKind === 'coworker' && id ? rowIdOf(id) : id }
+}
+
+// The conversation of the coworker that called this one. `originSessionId` stays the engine's id, like
+// every `sessionId` of the API, and is dropped with the coworker when it is out of reach.
+export function projectOrigin(run: { originAgentId?: string | null; originSessionId?: string | null }, rowIdOf: RowIdOf): { originAgentId: string | null; originSessionId: string | null } {
+    const originAgentId = run.originAgentId ? rowIdOf(run.originAgentId) : null
+    return { originAgentId, originSessionId: originAgentId ? (run.originSessionId ?? null) : null }
+}

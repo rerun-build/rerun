@@ -28,6 +28,11 @@ export const runSchema = z.object({
     exitCode: z.number().int().nullable().optional(),
     // The route Smart routing ran it on, a `RouteChoice` as JSON; absent on an engine without it.
     routeJson: z.string().nullable().optional(),
+    // Who started it, a `RunStarterKind` and its id (the coworker's engine id for a `coworker`): null on a
+    // run from before system.db v9, absent on an engine without it. A plain string, so a kind added
+    // later never fails the read of a run.
+    starterKind: z.string().nullable().optional(),
+    starterId: z.string().nullable().optional(),
 })
 export type Run = z.infer<typeof runSchema>
 
@@ -38,6 +43,10 @@ export const runDetailSchema = runSchema.extend({
     // The calls written so far and when the last one came back; absent on an engine without them.
     toolCallCount: z.number().optional(),
     lastToolCallAt: z.string().nullable().optional(),
+    // The coworker that called this one (`call_agent`) and its conversation, by their engine ids;
+    // absent on an engine without them.
+    originAgentId: z.string().nullable().optional(),
+    originSessionId: z.string().nullable().optional(),
 })
 export type RunDetail = z.infer<typeof runDetailSchema>
 

@@ -14,7 +14,7 @@ vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => '
 vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle: vi.fn(), selectMaybeSingle: mocks.selectMaybeSingle, selectMaybeSingleWithJoins: mocks.selectMaybeSingleWithJoins, selectMany: mocks.selectMany, selectAll: mocks.selectAll }))
 
 const { AuthorizationError } = await import('./ownership')
-const { AccessDeniedError, assertAgentAccess, assertRunInReach, assertSessionInWorkspace, runSessionsInReach, boxAccessOf, callableEngineAgentIds, hasAccess, keepVisible, requireAgentWorkspaceId, requireWorkspaceActor, visibleSpaceIds, workspaceActor } = await import('./access')
+const { AccessDeniedError, assertAgentAccess, assertRunInReach, assertSessionInWorkspace, runSessionsInReach, boxAccessOf, callableEngineAgentIds, coworkerRowIdsOf, hasAccess, keepVisible, requireAgentWorkspaceId, requireWorkspaceActor, visibleSpaceIds, workspaceActor } = await import('./access')
 type Actor = import('./access').Actor
 
 const admin: Actor = { kind: 'user', userId: 'u-admin', workspaceId: 1, role: 'admin', boxScope: 'all' }
@@ -372,5 +372,48 @@ describe('callableEngineAgentIds', () => {
         mocks.selectMany.mockResolvedValue({ data: [], error: null })
         await expect(callableEngineAgentIds(member('assigned'))).resolves.toEqual(['foreman'])
         expect(mocks.selectAll).toHaveBeenCalledOnce()
+    })
+})
+
+describe('coworkerRowIdsOf', () => {
+    beforeEach(() => {
+        mocks.selectAll.mockReset()
+        mocks.selectMany.mockReset()
+    })
+
+    const rows: Record<string, (filter: Record<string, unknown>) => unknown[]> = {
+        agents: filter =>
+            filter.engine_agent_id
+                ? [
+                      { id: 'row-open', engine_agent_id: 'engine-open' },
+                      { id: 'row-closed', engine_agent_id: 'engine-closed' },
+                  ]
+                : filter.kind === 'foreman'
+                  ? [{ id: 'cos-1' }]
+                  : [{ id: 'row-open' }],
+        spaces: () => [
+            { id: 'open', ...openBox },
+            { id: 'closed', ...restrictedBox },
+        ],
+    }
+    const answerByTable = () => mocks.selectAll.mockImplementation(async (_client: unknown, table: string, _columns: unknown, filter: Record<string, unknown>) => ({ data: rows[table]?.(filter) ?? [], error: null }))
+
+    it('names each coworker by its id in the app, the Chief of Staff by its fixed id, and leaves a deleted one out', async () => {
+        answerByTable()
+        const ids = await coworkerRowIdsOf(workspaceActor(1), ['engine-open', 'engine-closed', 'foreman', 'engine-gone'])
+        expect(Object.fromEntries(ids)).toEqual({ 'engine-open': 'row-open', 'engine-closed': 'row-closed', foreman: 'foreman' })
+        expect(mocks.selectAll.mock.calls[0][3]).toEqual({ workspace_id: 1, engine_agent_id: ['engine-open', 'engine-closed', 'engine-gone'] })
+    })
+
+    it('leaves out a coworker in a Box the member does not reach', async () => {
+        answerByTable()
+        mocks.selectMany.mockResolvedValue({ data: [], error: null })
+        const ids = await coworkerRowIdsOf(member('all'), ['engine-open', 'engine-closed'])
+        expect(Object.fromEntries(ids)).toEqual({ 'engine-open': 'row-open' })
+    })
+
+    it('reads nothing when it is only asked for the Chief of Staff', async () => {
+        await expect(coworkerRowIdsOf(member('all'), ['foreman'])).resolves.toEqual(new Map([['foreman', 'foreman']]))
+        expect(mocks.selectAll).not.toHaveBeenCalled()
     })
 })

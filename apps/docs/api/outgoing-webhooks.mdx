@@ -51,6 +51,7 @@ Each event is one `POST` with a JSON body:
 - One object named after the family carries the details: `run`, `conversation`, `message`, `mention`, `request` (what a coworker asks for), `answer` (what someone answered), `connection`, `credit`, `skill_proposal`, `brain_proposal`, `published`, `schedule`, `trigger`, `change` (with `coworker.*`), `member` or `machine`.
 - `url` opens the conversation or the coworker in the app, when there is one.
 - A run answer or error longer than 16,000 characters is cut, the link gives the rest.
+- `run.started` says who started the run in `run.starter`, a `kind` and an `id`, as [`list_runs` and `get_run`](/api/tools/runs#list_runs) do: `{ "kind": "coworker", "id": "6f1c…" }` when another coworker called this one, `{ "kind": "schedule", "id": "daily-report" }` for a routine, `{ "kind": "person", "id": "…" }` for a member. A coworker deleted since has an `id` of `null`.
 
 The request carries these headers:
 

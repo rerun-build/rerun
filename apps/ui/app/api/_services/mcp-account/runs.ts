@@ -1,7 +1,7 @@
 import { agentKindPolicy, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, reportBestEffortFailure, sleep } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
+import { assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, coworkerRowIdsOf, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
 import { refusedAsArchived, startChat } from '@/lib/chat/start-chat'
 import { waitingCardIn } from '@/lib/foreman/inbox-tools'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
@@ -10,7 +10,7 @@ import { getRun as engineGetRun, getRunTools as engineGetRunTools, listRuns as e
 import type { EngineConnection, EngineRunDetail } from '@/lib/engine/types'
 import { mcpArg, parseArgs } from '@/lib/mcp/args'
 import { memberBehindKey } from '@/lib/mcp/member'
-import { projectRun } from '@/lib/mcp/run-projection'
+import { projectOrigin, projectRun, projectStarter } from '@/lib/mcp/run-projection'
 import { truncateField } from '@/lib/mcp/truncate'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -141,8 +141,9 @@ export const runTools: Record<string, AccountToolHandler> = {
         const { agentId, limit } = parseArgs(listRunsArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
         const runs = await engineListRuns(conn, engineAgentId, { limit })
-        const reach = await runSessionsInReach(agentId, runs.map(run => run.sessionId), actor)
-        return { runs: runs.filter(run => reach.inReach(run.sessionId)).map(projectRun) }
+        const [reach, rowIds] = await Promise.all([runSessionsInReach(agentId, runs.map(run => run.sessionId), actor), coworkerRowIdsOf(actor, runs.flatMap(run => (run.starterKind === 'coworker' && run.starterId ? [run.starterId] : [])))])
+        const rowIdOf = (engineId: string) => rowIds.get(engineId) ?? null
+        return { runs: runs.filter(run => reach.inReach(run.sessionId)).map(run => ({ ...projectRun(run), starter: projectStarter(run, rowIdOf) })) }
     },
 
     get_run: async ({ actor, args }) => {
@@ -150,10 +151,16 @@ export const runTools: Record<string, AccountToolHandler> = {
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
         const run = await engineGetRun(conn, engineAgentId, runId)
         assertRunInReach(await runSessionsInReach(agentId, [run.sessionId], actor), run)
-        const toolCalls = includeToolCalls === true ? await engineGetRunTools(conn, engineAgentId, runId) : null
+        const [toolCalls, rowIds] = await Promise.all([
+            includeToolCalls === true ? engineGetRunTools(conn, engineAgentId, runId) : null,
+            coworkerRowIdsOf(actor, [run.starterKind === 'coworker' ? run.starterId : null, run.originAgentId].filter((id): id is string => !!id)),
+        ])
+        const rowIdOf = (engineId: string) => rowIds.get(engineId) ?? null
 
         return {
             ...projectRun(run),
+            starter: projectStarter(run, rowIdOf),
+            ...projectOrigin(run, rowIdOf),
             output: run.output ?? null,
             ...(run.status === 'running' && run.toolCallCount !== undefined ? { toolCallsSoFar: run.toolCallCount, lastToolCallAt: run.lastToolCallAt ?? null, note: RUNNING_NOTE } : {}),
             ...(toolCalls

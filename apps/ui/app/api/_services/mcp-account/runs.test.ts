@@ -1,10 +1,10 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 
-import { getRun, getRunTools } from '@/lib/engine/client'
+import { getRun, getRunTools, listRuns } from '@/lib/engine/client'
 import { refusedAsArchived, startChat } from '@/lib/chat/start-chat'
 import { waitingCardIn } from '@/lib/foreman/inbox-tools'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
-import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { assertAgentInWorkspace, coworkerRowIdsOf } from '@/app/api/_auth/access'
 
 import { ensureSessionRow, resolveAgentTarget } from '../chat.service'
 import { runTools } from './runs'
@@ -22,6 +22,7 @@ vi.mock('@/app/api/_auth/access', () => ({
     assertAgentInWorkspace: vi.fn(),
     assertRunInReach: vi.fn(),
     callableEngineAgentIds: vi.fn(),
+    coworkerRowIdsOf: vi.fn(async () => new Map()),
     runSessionsInReach: vi.fn(async () => ({ inReach: () => true })),
 }))
 
@@ -55,6 +56,20 @@ describe('get_run', () => {
         vi.mocked(getRun).mockResolvedValue({ id: 'run-1', status: 'running', sessionId: 's-1', stepCount: 0, inputTokens: null, output: null } as never)
 
         await expect(readRun({})).resolves.not.toHaveProperty('toolCallsSoFar')
+    })
+
+    it('names the coworker that called the run and its conversation by their ids in the app', async () => {
+        vi.mocked(getRun).mockResolvedValue({ id: 'run-1', status: 'done', sessionId: 's-1', stepCount: 1, output: 'Done.', starterKind: 'coworker', starterId: 'eng-alice', originAgentId: 'eng-alice', originSessionId: 's-alice' } as never)
+        vi.mocked(coworkerRowIdsOf).mockResolvedValueOnce(new Map([['eng-alice', 'row-alice']]))
+
+        await expect(readRun({})).resolves.toMatchObject({ starter: { kind: 'coworker', id: 'row-alice' }, originAgentId: 'row-alice', originSessionId: 's-alice' })
+        expect(coworkerRowIdsOf).toHaveBeenCalledWith(actor, ['eng-alice', 'eng-alice'])
+    })
+
+    it('says null for who started a run from an engine that does not record it', async () => {
+        vi.mocked(getRun).mockResolvedValue({ id: 'run-1', status: 'done', sessionId: 's-1', stepCount: 1, output: 'Done.' } as never)
+
+        await expect(readRun({})).resolves.toMatchObject({ starter: null, originAgentId: null, originSessionId: null })
     })
 
     it('reads no tool call of a finished run unless asked', async () => {
@@ -146,5 +161,26 @@ describe('send_message', () => {
 
         expect(note).toContain('send_message (agentId "foreman", sessionId "conv-cos")')
         expect(note).not.toContain('list_pending_cards')
+    })
+})
+
+describe('list_runs', () => {
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'eng-own' } as never)
+    })
+
+    it('says who started each run, with a coworker named by its id in the app', async () => {
+        vi.mocked(listRuns).mockResolvedValue([
+            { id: 'run-2', status: 'done', sessionId: 's-2', stepCount: 1, starterKind: 'coworker', starterId: 'eng-alice' },
+            { id: 'run-1', status: 'done', sessionId: 's-1', stepCount: 1, starterKind: 'schedule', starterId: 'daily' },
+            { id: 'run-0', status: 'done', sessionId: 's-0', stepCount: 1, starterKind: null, starterId: null },
+        ] as never)
+        vi.mocked(coworkerRowIdsOf).mockResolvedValueOnce(new Map([['eng-alice', 'row-alice']]))
+
+        const { runs } = (await runTools.list_runs({ actor, workspaceId: 7, args: { agentId: 'agent-own' }, followerId: null, listConnections: vi.fn() })) as { runs: { starter: unknown }[] }
+
+        expect(runs.map(run => run.starter)).toEqual([{ kind: 'coworker', id: 'row-alice' }, { kind: 'schedule', id: 'daily' }, null])
+        expect(coworkerRowIdsOf).toHaveBeenCalledWith(actor, ['eng-alice'])
     })
 })

@@ -501,7 +501,7 @@ const AGENT_TOOL_DEFS = [
     },
     {
         name: 'list_runs',
-        description: 'Recent executions of a coworker, newest first: status, what triggered them, model, tokens, cost and error. Use it to see whether a scheduled task or a message actually did anything.',
+        description: 'Recent executions of a coworker, newest first: status, what triggered them and who started them (`starter`), model, tokens, cost and error. Use it to see whether a scheduled task or a message actually did anything.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' }, limit: { type: 'number', description: 'Default 20, max 200.' } },
@@ -510,7 +510,7 @@ const AGENT_TOOL_DEFS = [
     },
     {
         name: 'get_run',
-        description: 'One execution: its final output, status, error, token usage and cost. While it runs, toolCallsSoFar and lastToolCallAt tell whether it is moving: on a Claude or ChatGPT subscription its steps, tokens and output only land when its turn ends. Set includeToolCalls to also get every tool the coworker called with its input and result, which is what you read when the output is not what you expected. Each input and result is cut at 2,000 characters with a [truncated] marker: a preview to diagnose from, not the full payload.',
+        description: 'One execution: its final output, status, error, token usage and cost, who started it (`starter`: a person, another coworker, a schedule, a webhook, the API...) and, for a run another coworker called, that coworker and its conversation (`originAgentId`, `originSessionId`). While it runs, toolCallsSoFar and lastToolCallAt tell whether it is moving: on a Claude or ChatGPT subscription its steps, tokens and output only land when its turn ends. Set includeToolCalls to also get every tool the coworker called with its input and result, which is what you read when the output is not what you expected. Each input and result is cut at 2,000 characters with a [truncated] marker: a preview to diagnose from, not the full payload.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' }, runId: { type: 'string' }, includeToolCalls: { type: 'boolean' } },

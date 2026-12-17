@@ -1,4 +1,6 @@
-import { parseHitlReply, webhookEventOfReply, type MessageAuthor } from '@rerun/contracts'
+import { isRecord, parseHitlReply, webhookEventOfReply, type MessageAuthor } from '@rerun/contracts'
+
+import { coworkerRowIdsOf, workspaceActor } from '@/app/api/_auth/access'
 
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -25,13 +27,13 @@ type CoworkerFilter = string | { workspaceId: number; engineAgentId: string }
 
 // An event about one coworker, known by its row id or, from what the engine hands back, by its
 // engine id in a workspace. Never throws, like every emit.
-async function emitAboutCoworker(coworker: CoworkerFilter, build: (origin: string, agentId: string) => WebhookEmit): Promise<void> {
+async function emitAboutCoworker(coworker: CoworkerFilter, build: (origin: string, agentId: string) => WebhookEmit | Promise<WebhookEmit>): Promise<void> {
     try {
         if (typeof coworker !== 'string' && !(await workspaceHasWebhooks(coworker.workspaceId))) return
         const agent = await coworkerRow(typeof coworker === 'string' ? { id: coworker } : { workspace_id: coworker.workspaceId, engine_agent_id: coworker.engineAgentId })
         if (!agent) return
         const origin = await webhookOrigin(agent.workspace_id)
-        await emitWebhookEvent(agent.workspace_id, build(origin, agent.id))
+        await emitWebhookEvent(agent.workspace_id, await build(origin, agent.id))
     } catch (err) {
         console.error('[webhooks] failed to emit an event about a coworker', err)
     }
@@ -42,7 +44,16 @@ export function emitCoworkerEvent(coworker: CoworkerFilter, emit: CoworkerEmit):
 }
 
 export function emitEngineWebhook(workspaceId: number, event: EngineWebhookEvent): Promise<void> {
-    return emitAboutCoworker({ workspaceId, engineAgentId: event.agentId }, (origin, agentId) => webhookEventOfEngineEvent(event, agentId, origin))
+    return emitAboutCoworker({ workspaceId, engineAgentId: event.agentId }, async (origin, agentId) => webhookEventOfEngineEvent(await withStarterRowId(workspaceId, event), agentId, origin))
+}
+
+// The engine names the coworker that started a run by its engine id: the webhook names it as the app
+// and get_run do, null once it is deleted.
+async function withStarterRowId(workspaceId: number, event: EngineWebhookEvent): Promise<EngineWebhookEvent> {
+    const starter = event.metadata?.starter
+    if (event.event !== 'agent.run.started' || !isRecord(starter) || starter.kind !== 'coworker' || typeof starter.id !== 'string') return event
+    const rowIds = await coworkerRowIdsOf(workspaceActor(workspaceId), [starter.id])
+    return { ...event, metadata: { ...event.metadata, starter: { ...starter, id: rowIds.get(starter.id) ?? null } } }
 }
 
 export function emitScheduleFiredInConversation(workspaceId: number, event: EngineWebhookEvent): Promise<void> {

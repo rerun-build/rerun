@@ -236,6 +236,21 @@ export async function callableEngineAgentIds(actor: Actor): Promise<string[] | u
     return [...(agents ?? []).flatMap(agent => (agent.engine_agent_id ? [agent.engine_agent_id] : [])), FOREMAN_AGENT_ID]
 }
 
+// The app's id of each coworker the machine names by its engine id (who started a run, who called a
+// coworker), the one `list_agents` gives. A coworker deleted since, or in a Box the actor does not
+// reach, is left out. The Chief of Staff keeps its fixed id, the one the API takes for it.
+export async function coworkerRowIdsOf(actor: Actor, engineIds: string[]): Promise<Map<string, string>> {
+    const rowIds = new Map<string, string>()
+    const wanted = [...new Set(engineIds)].filter(id => id !== FOREMAN_AGENT_ID)
+    if (engineIds.includes(FOREMAN_AGENT_ID)) rowIds.set(FOREMAN_AGENT_ID, FOREMAN_AGENT_ID)
+    if (wanted.length === 0) return rowIds
+    const [{ data: agents }, visible] = await Promise.all([selectAll(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id'] as const, { workspace_id: actor.workspaceId, engine_agent_id: wanted }), visibleAgentIds(actor)])
+    for (const agent of agents ?? []) {
+        if (agent.engine_agent_id && (visible === 'all' || visible.has(agent.id))) rowIds.set(agent.engine_agent_id, agent.id)
+    }
+    return rowIds
+}
+
 export function keepVisible<T>(rows: T[], visible: 'all' | Set<string>, idOf: (row: T) => string | null | undefined): T[] {
     if (visible === 'all') return rows
     return rows.filter(row => {
