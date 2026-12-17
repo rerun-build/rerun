@@ -36,6 +36,15 @@ describe('Kimi Code plan limits', () => {
         expect(friendlyError(noPlan)).toContain('Subscribe to Plus or above on kimi.com')
     })
 
+    it('names the two refusals no window explains, in words the chat translates', () => {
+        const busy = 'Error: Kimi limits how many requests this account runs at once'
+        const outdated = 'Error: Kimi refused this version of Kimi Code CLI'
+        expect(chatErrorTitle(classifyChatError(busy), busy)).toBe('Kimi account busy')
+        expect(friendlyError(busy)).toBe('This Kimi account is already answering another request. Send your message again once it is done.')
+        expect(chatErrorTitle(classifyChatError(outdated), outdated)).toBe('Kimi Code needs an update')
+        expect(friendlyError(outdated)).toBe('Kimi no longer serves this version of Kimi Code. Update the engine, then try again.')
+    })
+
     it('leaves a Kimi model reached through OpenRouter to the generic rules', () => {
         expect(describeSubscriptionLimit('Error: You exceeded your current quota for moonshotai/kimi-k3.1-pro').plan).not.toBe('kimi')
     })

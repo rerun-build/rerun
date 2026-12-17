@@ -10,6 +10,8 @@ import {
     GROK_MODEL_NOT_IN_PLAN,
     GROK_NO_SUBSCRIPTION,
     GROK_WEEKLY_LIMIT,
+    KIMI_CLIENT_REFUSED,
+    KIMI_CONCURRENCY,
     KIMI_LIMIT,
     KIMI_MODEL_NOT_IN_PLAN,
     KIMI_NO_PLAN,
@@ -164,7 +166,7 @@ type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' |
 type LimitMessageKey = 'googleFreeTier' | 'grokNoSubscription' | 'kimiNoPlan' | 'monthlyResets' | 'monthly' | 'antigravityVerify' | 'antigravityVerifyLink' | 'openaiCredits' | 'anthropicCredits' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'
 
 // The `chatErrors` namespace: next-intl's, use-intl's or the server's `t` of it fits as is.
-export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAtCapacity.message' | 'providerRefusal.message' | 'anthropicKeyNotScoped.title' | 'anthropicKeyNotScoped.message' | 'opencodePrivacy.title' | 'opencodePrivacy.region' | 'opencodePrivacy.training' | `titles.${TitledKind}` | `messages.${ExplainedKind}` | `limits.titles.${LimitTitleKey}` | `limits.messages.${LimitMessageKey}`, values?: Record<string, string>) => string
+export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAtCapacity.message' | 'providerRefusal.message' | 'anthropicKeyNotScoped.title' | 'anthropicKeyNotScoped.message' | `kimi.${KimiNotice}.title` | `kimi.${KimiNotice}.message` | 'opencodePrivacy.title' | 'opencodePrivacy.region' | 'opencodePrivacy.training' | `titles.${TitledKind}` | `messages.${ExplainedKind}` | `limits.titles.${LimitTitleKey}` | `limits.messages.${LimitMessageKey}`, values?: Record<string, string>) => string
 
 function opencodeLimitMessage(limit: SubscriptionLimit, t: ChatErrorCopy): string {
     if (limit.scope === 'credits') return t('limits.messages.opencodeCredits')
@@ -234,6 +236,16 @@ function isModelAtCapacity(kind: ChatErrorKind, message: string): boolean {
     return kind === 'overloaded' && /at capacity/i.test(message)
 }
 
+// Two refusals of Kimi that no window or plan explains: the account busy elsewhere, and a version of
+// Kimi Code CLI Kimi no longer serves. Neither is retried, so each says what to do instead.
+type KimiNotice = 'concurrency' | 'clientRefused'
+
+function kimiNoticeOf(message: string): KimiNotice | null {
+    if (message.includes(KIMI_CONCURRENCY)) return 'concurrency'
+    if (message.includes(KIMI_CLIENT_REFUSED)) return 'clientRefused'
+    return null
+}
+
 // Reconnecting the same key fails the same way: the notice says which key to make instead.
 export function isAnthropicKeyNotScoped(kind: ChatErrorKind, message: string): boolean {
     return kind === 'unauthorized' && ANTHROPIC_KEY_NOT_SCOPED.test(message)
@@ -260,6 +272,8 @@ function providerRefusalReason(message: string): string | null {
 
 // A generic error has no headline worth more than its own text, so it gets none.
 export function chatErrorTitle(kind: ChatErrorKind, message: string, t: ChatErrorCopy): string | null {
+    const kimi = kimiNoticeOf(message)
+    if (kimi) return t(`kimi.${kimi}.title`)
     if (kind === 'generic') return null
     if (kind === 'usage_limit') return subscriptionLimitTitle(describeSubscriptionLimit(message), t)
     if (isModelAtCapacity(kind, message)) return t('modelAtCapacity.title')
@@ -276,6 +290,8 @@ export function friendlyError(message: string, t: ChatErrorCopy, { quoteReason =
     if (!message) return t('generic')
     const kind = classifyChatError(message)
     if (kind === 'usage_limit') return subscriptionLimitMessage(describeSubscriptionLimit(message), t)
+    const kimi = kimiNoticeOf(message)
+    if (kimi) return t(`kimi.${kimi}.message`)
     if (isModelAtCapacity(kind, message)) return t('modelAtCapacity.message')
     if (isAnthropicKeyNotScoped(kind, message)) return t('anthropicKeyNotScoped.message')
     if (isOpencodePrivacyRefusal(kind, message)) return /trains on request data|privacy#training\b/i.test(message) ? t('opencodePrivacy.training') : t('opencodePrivacy.region')

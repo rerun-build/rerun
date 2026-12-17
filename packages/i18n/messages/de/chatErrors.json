@@ -16,6 +16,16 @@
         "title": "Anthropic-Schlüssel ohne Workspace",
         "message": "Dieser Schlüssel gilt für alle Workspaces seiner Anthropic-Organisation. Erstelle in der Anthropic Console einen Schlüssel in einem einzelnen Workspace und verbinde ihn neu."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Kimi-Konto ausgelastet",
+            "message": "Dieses Kimi-Konto beantwortet gerade eine andere Anfrage. Sende deine Nachricht erneut, sobald sie fertig ist."
+        },
+        "clientRefused": {
+            "title": "Kimi Code braucht ein Update",
+            "message": "Kimi unterstützt diese Version von Kimi Code nicht mehr. Aktualisiere die Engine und versuche es dann erneut."
+        }
+    },
     "titles": {
         "budget": "{brand}-Guthaben aufgebraucht",
         "unauthorized": "Verbindung abgemeldet",

@@ -195,6 +195,18 @@
         "plans": "Dùng được với gói Grok có Grok Build, như SuperGrok.",
         "expired": "Mã đó đã hết hạn. Hãy lấy mã mới."
     },
+    "kimi": {
+        "codeStep": "Lấy mã từ Kimi",
+        "approveStep": "Phê duyệt trên Kimi",
+        "getCode": "Lấy mã",
+        "gettingCode": "Đang lấy mã…",
+        "getNewCode": "Lấy mã mới",
+        "copyCode": "Sao chép mã",
+        "openKimi": "Mở Kimi",
+        "enterHint": "Dán mã vào trang của Kimi rồi phê duyệt. Màn hình này tự nhận mã.",
+        "plans": "Dùng được với gói Kimi có Kimi Code, như Plus.",
+        "expired": "Mã đã hết hạn. Hãy lấy mã mới."
+    },
     "nudge": {
         "heading": "Cho coworker của bạn dùng AI của chính bạn",
         "description": "Kết nối gói AI bạn đã trả phí: coworker dùng các mô hình mạnh hơn và không tiêu credit {brand} của bạn nữa.",

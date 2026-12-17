@@ -195,6 +195,18 @@
         "plans": "Fonctionne avec un abonnement Grok qui inclut Grok Build, comme SuperGrok.",
         "expired": "Ce code a expiré. Obtenez-en un nouveau."
     },
+    "kimi": {
+        "codeStep": "Obtenez un code sur Kimi",
+        "approveStep": "Approuvez-le sur Kimi",
+        "getCode": "Obtenir un code",
+        "gettingCode": "Obtention du code…",
+        "getNewCode": "Obtenir un nouveau code",
+        "copyCode": "Copier le code",
+        "openKimi": "Ouvrir Kimi",
+        "enterHint": "Collez le code sur la page de Kimi et approuvez. Cet écran le détecte tout seul.",
+        "plans": "Fonctionne avec un forfait Kimi incluant Kimi Code, comme Plus.",
+        "expired": "Ce code a expiré. Obtenez-en un nouveau."
+    },
     "nudge": {
         "heading": "Donnez à vos coworkers votre propre IA",
         "description": "Connectez l'abonnement IA que vous payez déjà : vos coworkers passent sur des modèles plus puissants et ne consomment plus vos crédits {brand}.",

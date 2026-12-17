@@ -195,6 +195,18 @@
         "plans": "適用於包含 Grok Build 的 Grok 方案，例如 SuperGrok。",
         "expired": "這組代碼已過期。請取得新代碼。"
     },
+    "kimi": {
+        "codeStep": "從 Kimi 取得代碼",
+        "approveStep": "在 Kimi 上核准",
+        "getCode": "取得代碼",
+        "gettingCode": "正在取得代碼…",
+        "getNewCode": "取得新代碼",
+        "copyCode": "複製代碼",
+        "openKimi": "開啟 Kimi",
+        "enterHint": "將代碼貼到 Kimi 頁面並核准。此畫面會自動偵測。",
+        "plans": "適用於包含 Kimi Code 的 Kimi 方案，例如 Plus。",
+        "expired": "該代碼已過期。請取得新代碼。"
+    },
     "nudge": {
         "heading": "讓您的同事用上您自己的 AI",
         "description": "連結您已在付費的 AI 方案：您的同事將使用更強的模型，不再消耗您的 {brand} 點數。",

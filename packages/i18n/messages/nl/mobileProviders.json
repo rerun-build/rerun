@@ -195,6 +195,18 @@
         "plans": "Werkt met een Grok-abonnement met Grok Build, zoals SuperGrok.",
         "expired": "Die code is verlopen. Haal een nieuwe op."
     },
+    "kimi": {
+        "codeStep": "Haal een code op bij Kimi",
+        "approveStep": "Keur het goed in Kimi",
+        "getCode": "Code ophalen",
+        "gettingCode": "Code ophalen…",
+        "getNewCode": "Nieuwe code ophalen",
+        "copyCode": "Code kopiëren",
+        "openKimi": "Kimi openen",
+        "enterHint": "Plak de code op de pagina van Kimi en keur goed. Dit scherm merkt het vanzelf.",
+        "plans": "Werkt met een Kimi-abonnement dat Kimi Code bevat, zoals Plus.",
+        "expired": "Die code is verlopen. Haal een nieuwe op."
+    },
     "nudge": {
         "heading": "Geef je coworkers je eigen AI",
         "description": "Koppel het AI-abonnement waarvoor je al betaalt: je coworkers gebruiken sterkere modellen en verbruiken je {brand}-credits niet meer.",

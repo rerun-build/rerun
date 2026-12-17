@@ -195,6 +195,18 @@
         "plans": "Funktioniert mit einem Grok-Abo, das Grok Build enthält, etwa SuperGrok.",
         "expired": "Dieser Code ist abgelaufen. Hol dir einen neuen."
     },
+    "kimi": {
+        "codeStep": "Hol dir einen Code von Kimi",
+        "approveStep": "Bestätige ihn auf Kimi",
+        "getCode": "Code holen",
+        "gettingCode": "Code wird geholt…",
+        "getNewCode": "Neuen Code holen",
+        "copyCode": "Code kopieren",
+        "openKimi": "Kimi öffnen",
+        "enterHint": "Füge den Code auf der Seite von Kimi ein und bestätige. Dieser Bildschirm erkennt es automatisch.",
+        "plans": "Funktioniert mit einem Kimi-Tarif, der Kimi Code enthält, z. B. Plus.",
+        "expired": "Code abgelaufen. Neuen holen."
+    },
     "nudge": {
         "heading": "Gib deinen Coworkern deine eigene KI",
         "description": "Verbinde den KI-Tarif, den du schon bezahlst: Deine Coworker nutzen stärkere Modelle und verbrauchen kein {brand}-Guthaben mehr.",

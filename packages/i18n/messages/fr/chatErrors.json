@@ -16,6 +16,16 @@
         "title": "Clé Anthropic liée à aucun workspace",
         "message": "Cette clé vaut pour tous les workspaces de son organisation Anthropic. Créez une clé dans un seul workspace depuis la console Anthropic, puis connectez cette nouvelle clé."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Compte Kimi occupé",
+            "message": "Ce compte Kimi répond déjà à une autre demande. Renvoyez votre message une fois terminée."
+        },
+        "clientRefused": {
+            "title": "Kimi Code doit être mis à jour",
+            "message": "Kimi ne prend plus en charge cette version de Kimi Code. Mettez à jour l'engine, puis réessayez."
+        }
+    },
     "titles": {
         "budget": "Crédits {brand} épuisés",
         "unauthorized": "Reconnexion nécessaire",

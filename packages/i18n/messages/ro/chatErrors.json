@@ -16,6 +16,16 @@
         "title": "Cheia Anthropic nu este legată de un spațiu de lucru",
         "message": "Această cheie funcționează în toate spațiile de lucru ale organizației sale Anthropic. Creați o cheie într-un singur spațiu de lucru din Anthropic Console, apoi reconectați-vă."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Contul Kimi este ocupat",
+            "message": "Acest cont Kimi răspunde deja la o altă solicitare. Trimiteți din nou mesajul după ce se termină."
+        },
+        "clientRefused": {
+            "title": "Kimi Code necesită o actualizare",
+            "message": "Kimi nu mai oferă această versiune de Kimi Code. Actualizați engine-ul, apoi încercați din nou."
+        }
+    },
     "titles": {
         "budget": "Creditele {brand} s-au epuizat",
         "unauthorized": "Conexiune deconectată",

@@ -195,6 +195,18 @@
         "plans": "Funziona con un piano Grok che include Grok Build, come SuperGrok.",
         "expired": "Quel codice è scaduto. Ottienine uno nuovo."
     },
+    "kimi": {
+        "codeStep": "Ottieni un codice da Kimi",
+        "approveStep": "Approvalo su Kimi",
+        "getCode": "Ottieni codice",
+        "gettingCode": "Recupero del codice…",
+        "getNewCode": "Ottieni un nuovo codice",
+        "copyCode": "Copia codice",
+        "openKimi": "Apri Kimi",
+        "enterHint": "Incolla il codice nella pagina di Kimi e approva. Questa schermata lo rileva da sola.",
+        "plans": "Funziona con un piano Kimi che include Kimi Code, come Plus.",
+        "expired": "Questo codice è scaduto. Ottienine uno nuovo."
+    },
     "nudge": {
         "heading": "Dai ai tuoi coworker la tua AI",
         "description": "Collega il piano AI che già paghi: i tuoi coworker usano modelli più potenti e smettono di consumare i tuoi crediti {brand}.",

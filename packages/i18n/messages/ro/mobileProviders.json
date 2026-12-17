@@ -195,6 +195,18 @@
         "plans": "Funcționează cu un abonament Grok care include Grok Build, cum ar fi SuperGrok.",
         "expired": "Codul a expirat. Obțineți unul nou."
     },
+    "kimi": {
+        "codeStep": "Obțineți un cod de la Kimi",
+        "approveStep": "Aprobați-l în Kimi",
+        "getCode": "Obțineți codul",
+        "gettingCode": "Se obține codul…",
+        "getNewCode": "Obțineți un cod nou",
+        "copyCode": "Copiați codul",
+        "openKimi": "Deschideți Kimi",
+        "enterHint": "Lipiți codul în pagina Kimi și aprobați. Acest ecran detectează singur.",
+        "plans": "Funcționează cu un plan Kimi care include Kimi Code, precum Plus.",
+        "expired": "Codul a expirat. Obțineți unul nou."
+    },
     "nudge": {
         "heading": "Dați coworkerilor dumneavoastră propriul AI",
         "description": "Conectați planul de AI pe care îl plătiți deja: coworkerii folosesc modele mai puternice și nu vă mai consumă creditele {brand}.",

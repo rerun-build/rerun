@@ -16,6 +16,16 @@
         "title": "Anthropic 金鑰未綁定工作區",
         "message": "這把金鑰可用於其 Anthropic 組織的所有工作區。請在 Anthropic Console 中於單一工作區內建立金鑰，然後重新連線。"
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Kimi 帳號忙碌中",
+            "message": "此 Kimi 帳號正在回覆另一個請求。請待其完成後再次傳送訊息。"
+        },
+        "clientRefused": {
+            "title": "Kimi Code 需要更新",
+            "message": "Kimi 已不再支援此版本的 Kimi Code。請更新 engine，然後再試一次。"
+        }
+    },
     "titles": {
         "budget": "{brand} 點數已用完",
         "unauthorized": "連線已登出",

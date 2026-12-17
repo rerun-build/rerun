@@ -16,6 +16,16 @@
         "title": "Khóa Anthropic chưa gắn với workspace nào",
         "message": "Khóa này dùng được trên mọi workspace của tổ chức Anthropic. Hãy tạo một khóa bên trong một workspace trong Anthropic Console, rồi kết nối lại."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Tài khoản Kimi đang bận",
+            "message": "Tài khoản Kimi này đang trả lời một yêu cầu khác. Hãy gửi lại tin nhắn khi nó xong."
+        },
+        "clientRefused": {
+            "title": "Kimi Code cần được cập nhật",
+            "message": "Kimi không còn hỗ trợ phiên bản Kimi Code này. Hãy cập nhật engine rồi thử lại."
+        }
+    },
     "titles": {
         "budget": "Đã dùng hết credit {brand}",
         "unauthorized": "Kết nối đã bị đăng xuất",

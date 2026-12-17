@@ -16,6 +16,16 @@
         "title": "Anthropic 密钥未绑定到工作区",
         "message": "此密钥适用于其 Anthropic 组织下的所有工作区。请在 Anthropic Console 中某个工作区内创建密钥，然后重新连接。"
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Kimi 账号繁忙",
+            "message": "此 Kimi 账号正在回复另一个请求。请待其完成后再次发送消息。"
+        },
+        "clientRefused": {
+            "title": "Kimi Code 需要更新",
+            "message": "Kimi 不再支持此版本的 Kimi Code。请更新 engine，然后重试。"
+        }
+    },
     "titles": {
         "budget": "{brand} 积分已用完",
         "unauthorized": "连接已退出登录",

@@ -16,6 +16,16 @@
         "title": "מפתח Anthropic לא משויך לסביבת עבודה",
         "message": "המפתח הזה פועל בכל סביבות העבודה של ארגון Anthropic שלו. יש ליצור מפתח בתוך סביבת עבודה אחת ב-Anthropic Console, ואז להתחבר מחדש."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "חשבון Kimi תפוס",
+            "message": "חשבון Kimi הזה כבר עונה לבקשה אחרת. שלח את ההודעה שוב כשהוא מסיים."
+        },
+        "clientRefused": {
+            "title": "Kimi Code דורש עדכון",
+            "message": "Kimi כבר לא תומך בגרסה הזו של Kimi Code. עדכן את המנוע ונסה שוב."
+        }
+    },
     "titles": {
         "budget": "קרדיטי {brand} נגמרו",
         "unauthorized": "החיבור התנתק",

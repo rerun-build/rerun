@@ -16,6 +16,16 @@
         "title": "Anthropic-sleutel niet aan een workspace gekoppeld",
         "message": "Deze sleutel werkt in elke workspace van zijn Anthropic-organisatie. Maak een sleutel aan binnen één workspace in de Anthropic Console en verbind daarna opnieuw."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Kimi-account bezet",
+            "message": "Dit Kimi-account is al bezig met een ander verzoek. Stuur je bericht opnieuw als het klaar is."
+        },
+        "clientRefused": {
+            "title": "Kimi Code heeft een update nodig",
+            "message": "Kimi ondersteunt deze versie van Kimi Code niet meer. Update de engine en probeer het opnieuw."
+        }
+    },
     "titles": {
         "budget": "{brand}-tegoed op",
         "unauthorized": "Verbinding afgemeld",

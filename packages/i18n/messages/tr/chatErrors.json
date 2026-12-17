@@ -16,6 +16,16 @@
         "title": "Anthropic anahtarı bir çalışma alanına bağlı değil",
         "message": "Bu anahtar, Anthropic kuruluşunun tüm çalışma alanlarında geçerli. Anthropic Console'da tek bir çalışma alanı içinde anahtar oluşturun, ardından yeniden bağlanın."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Kimi hesabı meşgul",
+            "message": "Bu Kimi hesabı başka bir isteği yanıtlıyor. İşlem bitince mesajınızı yeniden gönderin."
+        },
+        "clientRefused": {
+            "title": "Kimi Code güncellenmeli",
+            "message": "Kimi artık Kimi Code'un bu sürümüne hizmet vermiyor. Engine'i güncelleyin, ardından tekrar deneyin."
+        }
+    },
     "titles": {
         "budget": "{brand} kredileri tükendi",
         "unauthorized": "Bağlantının oturumu kapandı",

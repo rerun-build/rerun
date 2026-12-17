@@ -202,8 +202,8 @@ See [Google AI](/self-host/models#google-ai).
 - **Kimi Code usage limit reached** (or **weekly**, **monthly**): a usage window of the plan is spent. The message says when it resets; until then coworkers move to your backup models, if you set any in **AI providers**, and routines wait for the reset.
 - **Not in your Kimi Code plan**, or "Kimi Code plan does not include" a model: Kimi refused that model to the account, for example a HighSpeed model below the Pro plan. Pick another one of the connection: the model stays greyed for 6 hours.
 - **Sign in again**, or "Kimi sign-in refused (401)": Kimi no longer accepts the sign-in, expired or revoked. Open the connection in **AI providers** and sign in again.
-- "Kimi limits how many requests this account runs at once": Kimi turned the request away because the account was already busy, for example with Kimi Code open on your own computer at the same time. Rerun does not retry it nor move to another account: send the message again once the other use is over. Rerun itself sends one turn at a time per Kimi connection.
-- "Kimi refused this version of Kimi Code CLI": Kimi no longer serves the version of the command-line tool this engine pins. Update the engine.
+- **Kimi account busy**: Kimi turned the request away because the account was already busy, for example with Kimi Code open on your own computer at the same time. Rerun does not retry it nor move to another account: send the message again once the other use is over. Rerun itself sends one turn at a time per Kimi connection.
+- **Kimi Code needs an update**: Kimi no longer serves the version of the command-line tool this engine pins. Update the engine.
 - The code ran out before you approved it: click **Get a new code**.
 - **Kimi Code** missing from **Add subscription**: the engine is older than Kimi, or runs on a machine Kimi publishes no command-line tool for. Update it, or set `RERUN_KIMI_PATH`.
 - The machine could not download the command-line tool: it needs about 400 MB of free disk and must reach github.com, auth.kimi.ai and api.kimi.ai. Or set `RERUN_KIMI_PATH` to a binary you installed.

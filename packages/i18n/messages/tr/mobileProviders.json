@@ -195,6 +195,18 @@
         "plans": "SuperGrok gibi Grok Build içeren bir Grok planıyla çalışır.",
         "expired": "Bu kodun süresi doldu. Yeni bir kod alın."
     },
+    "kimi": {
+        "codeStep": "Kimi'den kod alın",
+        "approveStep": "Kimi'de onaylayın",
+        "getCode": "Kod al",
+        "gettingCode": "Kod alınıyor…",
+        "getNewCode": "Yeni kod al",
+        "copyCode": "Kodu kopyala",
+        "openKimi": "Kimi'yi aç",
+        "enterHint": "Kodu Kimi sayfasına yapıştırıp onaylayın. Bu ekran kodu kendiliğinden algılar.",
+        "plans": "Plus gibi Kimi Code içeren bir Kimi planıyla çalışır.",
+        "expired": "Kodun süresi doldu. Yeni bir kod alın."
+    },
     "nudge": {
         "heading": "Coworker'larınıza kendi yapay zekânızı verin",
         "description": "Zaten ödediğiniz yapay zekâ planını bağlayın: coworker'larınız daha güçlü modeller kullanır ve {brand} kredilerinizi harcamaz.",

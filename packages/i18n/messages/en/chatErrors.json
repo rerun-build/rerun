@@ -25,7 +25,9 @@
         "limits.messages.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). An AI Studio key is a Gemini API key made on Google AI Studio; turning on billing makes it a paid key. Keep AI Studio as it is.",
         "limits.titles.antigravityVerify": "Google checks some accounts before it lets them use Antigravity, Google's coding agent and the way a Google AI plan runs here.",
         "limits.messages.antigravityVerify": "Antigravity is Google's coding agent, a product name. Google AI is the name of Google's paid plans.",
-        "limits.messages.antigravityVerifyLink": "{url} is the address of Google's verification page, keep it as it is."
+        "limits.messages.antigravityVerifyLink": "{url} is the address of Google's verification page, keep it as it is.",
+        "kimi.concurrency.message": "Kimi is Moonshot AI's assistant, a product name. Kimi Code is the name of its paid coding plan and of its command-line tool.",
+        "kimi.clientRefused.message": "Kimi Code is the name of Moonshot AI's coding plan and of its command-line tool, a product name. The engine is the program that runs the coworkers on the workspace's machine."
     },
     "generic": "Something went wrong. Try sending your message again.",
     "modelAtCapacity": {
@@ -43,6 +45,16 @@
     "anthropicKeyNotScoped": {
         "title": "Anthropic key not tied to a workspace",
         "message": "This key works across every workspace of its Anthropic organization. Create a key inside one workspace in the Anthropic Console, then reconnect."
+    },
+    "kimi": {
+        "concurrency": {
+            "title": "Kimi account busy",
+            "message": "This Kimi account is already answering another request. Send your message again once it is done."
+        },
+        "clientRefused": {
+            "title": "Kimi Code needs an update",
+            "message": "Kimi no longer serves this version of Kimi Code. Update the engine, then try again."
+        }
     },
     "titles": {
         "budget": "{brand} credits used up",

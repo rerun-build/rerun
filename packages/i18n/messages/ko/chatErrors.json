@@ -16,6 +16,16 @@
         "title": "워크스페이스에 연결되지 않은 Anthropic 키",
         "message": "이 키는 Anthropic 조직의 모든 워크스페이스에서 작동해요. Anthropic Console에서 한 워크스페이스 안에 키를 만든 다음 다시 연결하세요."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Kimi 계정 사용 중",
+            "message": "이 Kimi 계정은 이미 다른 요청에 응답하고 있어요. 끝나면 메시지를 다시 보내 주세요."
+        },
+        "clientRefused": {
+            "title": "Kimi Code 업데이트 필요",
+            "message": "Kimi가 더 이상 이 버전의 Kimi Code를 지원하지 않아요. 엔진을 업데이트한 다음 다시 시도하세요."
+        }
+    },
     "titles": {
         "budget": "{brand} 크레딧 소진",
         "unauthorized": "연결이 로그아웃됨",

@@ -16,6 +16,16 @@
         "title": "Clave de Anthropic sin workspace",
         "message": "Esta clave vale para todos los workspaces de su organización de Anthropic. Crea una clave dentro de un solo workspace en la consola de Anthropic y vuelve a conectarla."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Cuenta de Kimi ocupada",
+            "message": "Esta cuenta de Kimi ya está respondiendo otra solicitud. Vuelve a enviar tu mensaje cuando termine."
+        },
+        "clientRefused": {
+            "title": "Kimi Code necesita una actualización",
+            "message": "Kimi ya no admite esta versión de Kimi Code. Actualiza el engine y vuelve a intentarlo."
+        }
+    },
     "titles": {
         "budget": "Créditos de {brand} agotados",
         "unauthorized": "Hay que volver a conectar",

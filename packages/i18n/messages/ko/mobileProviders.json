@@ -195,6 +195,18 @@
         "plans": "SuperGrok처럼 Grok Build가 포함된 Grok 요금제에서 작동해요.",
         "expired": "코드가 만료되었어요. 새 코드를 받으세요."
     },
+    "kimi": {
+        "codeStep": "Kimi에서 코드 받기",
+        "approveStep": "Kimi에서 승인",
+        "getCode": "코드 받기",
+        "gettingCode": "코드 받는 중…",
+        "getNewCode": "새 코드 받기",
+        "copyCode": "코드 복사",
+        "openKimi": "Kimi 열기",
+        "enterHint": "Kimi 페이지에 코드를 붙여넣고 승인하세요. 이 화면이 자동으로 알아차려요.",
+        "plans": "Plus 등 Kimi Code가 포함된 Kimi 플랜에서 사용할 수 있어요.",
+        "expired": "코드가 만료됐어요. 새 코드를 받으세요."
+    },
     "nudge": {
         "heading": "동료에게 내 AI를 연결해 주세요",
         "description": "이미 결제 중인 AI 요금제를 연결해 보세요. 동료가 더 강력한 모델을 쓰고 {brand} 크레딧은 더 이상 쓰지 않아요.",

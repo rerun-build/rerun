@@ -16,6 +16,16 @@
         "title": "Anthropicキーがワークスペースに紐づいていません",
         "message": "このキーは、Anthropic組織のすべてのワークスペースで有効です。Anthropic Consoleでいずれかのワークスペース内にキーを作成してから、再接続してください。"
     },
+    "kimi": {
+        "concurrency": {
+            "title": "Kimiアカウントは使用中",
+            "message": "このKimiアカウントは別のリクエストに応答中です。完了してからもう一度メッセージを送信してください。"
+        },
+        "clientRefused": {
+            "title": "Kimi Codeの更新が必要です",
+            "message": "KimiはこのバージョンのKimi Codeを提供しなくなりました。エンジンを更新してから、もう一度お試しください。"
+        }
+    },
     "titles": {
         "budget": "{brand}のクレジットを使い切りました",
         "unauthorized": "接続がサインアウトされました",

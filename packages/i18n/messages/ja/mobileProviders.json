@@ -195,6 +195,18 @@
         "plans": "SuperGrokなど、Grok Buildを含むGrokプランで利用できます。",
         "expired": "コードの期限が切れました。新しいコードを取得してください。"
     },
+    "kimi": {
+        "codeStep": "Kimiでコードを取得",
+        "approveStep": "Kimiで承認",
+        "getCode": "コードを取得",
+        "gettingCode": "コードを取得中…",
+        "getNewCode": "新しいコードを取得",
+        "copyCode": "コードをコピー",
+        "openKimi": "Kimiを開く",
+        "enterHint": "Kimiのページにコードをペーストして承認してください。この画面は自動で検知します。",
+        "plans": "Plusなど、Kimi Codeを含むKimiプランで利用できます。",
+        "expired": "コードの有効期限が切れました。新しいコードを取得してください。"
+    },
     "nudge": {
         "heading": "コワーカーに自分のAIを使わせよう",
         "description": "すでに支払っているAIプランを接続しましょう。コワーカーがより強力なモデルを使い、{brand}のクレジットを消費しなくなります。",

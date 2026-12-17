@@ -16,6 +16,16 @@
         "title": "مفتاح Anthropic غير مرتبط بمساحة عمل",
         "message": "يعمل هذا المفتاح عبر كل مساحات العمل في مؤسستك على Anthropic. أنشئ مفتاحًا داخل مساحة عمل واحدة في Anthropic Console، ثم أعد الاتصال."
     },
+    "kimi": {
+        "concurrency": {
+            "title": "حساب Kimi مشغول",
+            "message": "يعمل حساب Kimi هذا على الرد على طلب آخر. أعد إرسال رسالتك بعد أن ينتهي."
+        },
+        "clientRefused": {
+            "title": "يحتاج Kimi Code إلى تحديث",
+            "message": "لم يعد Kimi يدعم هذا الإصدار من Kimi Code. حدّث المحرك ثم حاول مرة أخرى."
+        }
+    },
     "titles": {
         "budget": "نفد رصيد {brand}",
         "unauthorized": "تم تسجيل الخروج من الاتصال",
