@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const posthog = vi.hoisted(() => ({
     init: vi.fn(),
@@ -296,5 +296,153 @@ describe('attribution', () => {
         const client = await freshClient()
         const first = { utm_source: 'linkedin', li_fat_id: 'li1', referrer_domain: 'news.ycombinator.com' }
         expect(client.readAttribution()).toEqual({ first, last: first })
+    })
+})
+
+function clearCookies() {
+    for (const cookie of document.cookie.split('; ')) {
+        const name = cookie.split('=')[0]
+        if (!name) continue
+        for (const domain of ['', '; domain=.rerun.build']) document.cookie = `${name}=; path=/; max-age=0${domain}`
+    }
+}
+
+function cookieJson(name: string) {
+    const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))
+    return match?.[1] ? JSON.parse(decodeURIComponent(match[1])) : undefined
+}
+
+type SentEvent = { event: string; properties: Record<string, unknown> }
+
+function send(event: string, properties: Record<string, unknown> = {}): SentEvent | null {
+    const config = posthog.init.mock.calls.at(-1)![1] as { before_send: (event: unknown) => SentEvent | null }
+    return config.before_send({ event, properties: { $current_url: location.href, ...properties } })
+}
+
+describe('the source of each visit', () => {
+    beforeEach(() => {
+        clearCookies()
+        at('https://app.rerun.build/')
+        vi.useFakeTimers({ toFake: ['Date'] })
+        vi.setSystemTime(new Date('2026-12-17T10:00:00Z'))
+    })
+
+    afterEach(() => {
+        vi.useRealTimers()
+    })
+
+    it('no longer lets PostHog keep the campaign for the rest of the tab', async () => {
+        const { startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        expect(posthog.init.mock.calls[0][1]).toMatchObject({ save_campaign_params: false })
+    })
+
+    it('keeps the first touch and counts the visit, while utm_* only come from the current URL', async () => {
+        at('https://app.rerun.build/?utm_source=test')
+        const first = await freshClient()
+        first.rememberAttribution()
+        first.startAnalytics({ token: 't', captureAttribution: true })
+
+        expect(send('$pageview')?.properties).toMatchObject({ utm_source: 'test', ft_source: 'test', visit_number: 1, visit_source: 'other', visit_paid: false, temperature: 'warm' })
+
+        at('https://app.rerun.build/pricing')
+        const sameVisit = send('$pageview', { utm_source: 'test' })?.properties
+        expect(sameVisit).not.toHaveProperty('utm_source')
+        expect(sameVisit).toMatchObject({ ft_source: 'test', visit_number: 1 })
+
+        vi.setSystemTime(new Date('2026-12-17T10:31:00Z'))
+        at('https://app.rerun.build/')
+        const second = await freshClient()
+        second.rememberAttribution()
+        second.startAnalytics({ token: 't', captureAttribution: true })
+
+        const secondVisit = send('$pageview')?.properties
+        expect(secondVisit).not.toHaveProperty('utm_source')
+        expect(secondVisit).toMatchObject({ ft_source: 'test', visit_number: 2, visit_source: 'direct', visit_paid: false, temperature: 'warm' })
+    })
+
+    it('calls a first visit from a paid ad cold, and keeps its click id as the first touch', async () => {
+        at('https://app.rerun.build/?utm_source=facebook&utm_medium=paid_social&utm_content=hero&fbclid=abc')
+        const { rememberAttribution, startAnalytics } = await freshClient()
+        rememberAttribution()
+        startAnalytics({ token: 't', captureAttribution: true })
+
+        expect(send('$pageview')?.properties).toMatchObject({
+            utm_source: 'facebook',
+            fbclid: 'abc',
+            ft_source: 'facebook',
+            ft_medium: 'paid_social',
+            ft_content: 'hero',
+            ft_click_id: 'abc',
+            ft_click_id_param: 'fbclid',
+            visit_source: 'meta',
+            visit_paid: true,
+            visit_number: 1,
+            temperature: 'cold',
+        })
+    })
+
+    it('keeps the same visit across the site and the app while the visitor stays active', async () => {
+        const landing = await freshClient()
+        landing.startAnalytics({ token: 't' })
+        vi.setSystemTime(new Date('2026-12-17T10:20:00Z'))
+        send('$pageview')
+
+        vi.setSystemTime(new Date('2026-12-17T10:45:00Z'))
+        const app = await freshClient()
+        app.startAnalytics({ token: 't' })
+        expect(send('$pageview')?.properties).toMatchObject({ visit_number: 1 })
+    })
+
+    it('credits nobody with a visit that starts again in a tab that joined one', async () => {
+        const landing = await freshClient()
+        landing.startAnalytics({ token: 't' })
+
+        vi.setSystemTime(new Date('2026-12-17T10:10:00Z'))
+        at('https://app.rerun.build/?utm_source=landing_hero_cta')
+        const app = await freshClient()
+        app.rememberAttribution()
+        app.startAnalytics({ token: 't', captureAttribution: true })
+        expect(send('$pageview')?.properties).toMatchObject({ visit_number: 1, visit_source: 'direct' })
+
+        vi.setSystemTime(new Date('2026-12-17T10:42:00Z'))
+        expect(send('$pageview')?.properties).toMatchObject({ visit_number: 2, visit_source: 'direct', visit_paid: false })
+    })
+
+    it('opens no visit for an event the visitor did not make', async () => {
+        const { startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+
+        vi.setSystemTime(new Date('2026-12-17T10:31:00Z'))
+        expect(send('$pageleave')?.properties).not.toHaveProperty('visit_number')
+        expect(cookieJson('rr_visit')).toMatchObject({ number: 1 })
+        expect(send('$autocapture')?.properties).toMatchObject({ visit_number: 2 })
+    })
+
+    it('counts a device PostHog already knew as a return', async () => {
+        document.cookie = 'ph_t_posthog=%7B%7D; path=/'
+        const { startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        expect(send('$pageview')?.properties).toMatchObject({ visit_number: 2 })
+    })
+
+    it('reads a first touch cookie written before the new fields', async () => {
+        document.cookie = `rr_attribution=${encodeURIComponent(JSON.stringify({ utm_source: 'old', referrer_domain: 'news.ycombinator.com' }))}; path=/`
+        const { startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        expect(send('$pageview')?.properties).toMatchObject({ ft_source: 'old', ft_referrer_domain: 'news.ycombinator.com' })
+    })
+
+    it('writes nothing after a refusal, and forgets the visits when consent is withdrawn', async () => {
+        const refused = await freshClient()
+        refused.rememberAttribution()
+        refused.startSessionReplay({ token: 't' })
+        expect(cookieJson('rr_visit')).toBeUndefined()
+
+        const accepted = await freshClient()
+        accepted.startAnalytics({})
+        expect(cookieJson('rr_visit')).toMatchObject({ number: 1 })
+        accepted.stopAnalytics()
+        expect(cookieJson('rr_visit')).toBeUndefined()
     })
 })

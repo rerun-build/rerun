@@ -309,9 +309,9 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             deleteSharedCookie(SIGNUP_INTENT_COOKIE)
             return
         }
-        // The first touch is frozen on the person, the last one follows the latest campaign it came on.
+        // The first touch is frozen on the person and rides every event as `ft_*`, the last one follows the latest campaign it came on.
         const { first, last } = readAttribution()
-        track('account_created', { method, ...first, ...prefixedAttribution('last_', last) }, { setOnce: prefixedAttribution('initial_', first), set: prefixedAttribution('last_', last) })
+        track('account_created', { method, ...prefixedAttribution('last_', last) }, { setOnce: prefixedAttribution('initial_', first), set: prefixedAttribution('last_', last) })
         // The only moment an affiliate can be credited: the referral cookie is still there, and
         // this effect is the one place that knows the account is new rather than merely signed in.
         reportAffiliateSignup({ email: authUser.email, externalUserId: authUser.id })

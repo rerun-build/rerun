@@ -178,8 +178,8 @@ export type WhiteLabelTrialProps = { organization_id: string; subscription_id: s
 export type WhiteLabelCtaPlacement = 'hero' | 'pricing' | 'steps' | 'nav'
 
 export interface AnalyticsEventMap {
-    // The plain fields are the first touch, as they were before the last one was added.
-    account_created: { method: SignupMethod } & Attribution & PrefixedAttribution<'last_'>
+    // The first touch rides every event as `ft_*`; this one adds the last.
+    account_created: { method: SignupMethod } & PrefixedAttribution<'last_'>
     // The card form opening. The lifecycle events below come from the webhook, so this is the only
     // place an abandoned checkout leaves a trace. A trial started without a card never opens it,
     // and is not counted here.

@@ -11,9 +11,11 @@ import {
     toAttribution,
     type AnalyticsEventMap,
     type Attribution,
+    type AttributionKey,
     type AttributionTouches,
     type EventName,
 } from './index'
+import { campaignPropertiesOf, firstClickId, isCampaignParam, isPaidVisit, PASSIVE_EVENTS, visitSource, visitTemperature, type VisitSignal, type VisitSource } from './visit'
 
 // Nothing in here is allowed to touch the browser storage before `startAnalytics` has been called,
 // which the apps do on load for everyone who has not refused: the consent model is opt-out, so
@@ -36,10 +38,13 @@ type AnalyticsMode = 'off' | 'replay' | 'full'
 let storageAllowed = false
 let mode: AnalyticsMode = 'off'
 
+const VISIT_COOKIE = 'rr_visit'
+
 // Every cookie this module writes, cleared when consent is withdrawn.
 const FUNNEL_COOKIES = [
     ATTRIBUTION_COOKIE,
     LAST_ATTRIBUTION_COOKIE,
+    VISIT_COOKIE,
     SIGNUP_INTENT_COOKIE,
     'rr_verif_sent_at',
     'rr_signup_at',
@@ -66,6 +71,25 @@ export const dropHydrationNoiseOnTranslatedPage: BeforeSendFn = event => {
     return isHydrationMismatch && isPageTranslated() ? null : event
 }
 
+// Every event leaves with the campaign of its own URL only, the first touch under its `ft_*` names and
+// where its visit came from.
+const prepareEvent: BeforeSendFn = event => {
+    const kept = dropHydrationNoiseOnTranslatedPage(event)
+    if (!kept || kept.event === '$snapshot' || !storageAllowed) return kept
+    const properties = { ...kept.properties }
+    for (const name of Object.keys(properties)) {
+        if (isCampaignParam(name)) delete properties[name]
+    }
+    const visit = currentVisit({ canStart: !PASSIVE_EVENTS.has(kept.event) })
+    kept.properties = {
+        ...properties,
+        ...campaignPropertiesOf(properties.$current_url as string | undefined),
+        ...firstTouchProperties(),
+        ...(visit && visitProperties(visit)),
+    }
+    return kept
+}
+
 const POSTHOG_BASE_CONFIG = {
     api_host: '/ingest',
     ui_host: 'https://eu.posthog.com',
@@ -73,7 +97,10 @@ const POSTHOG_BASE_CONFIG = {
     capture_exceptions: true,
     cross_subdomain_cookie: true,
     persistence: 'localStorage+cookie',
-    before_send: dropHydrationNoiseOnTranslatedPage,
+    // On by default, it keeps the campaign of the landing page in the tab's session storage and sends it
+    // with every later event, long after the URL stopped carrying it. `prepareEvent` reads it off each URL.
+    save_campaign_params: false,
+    before_send: prepareEvent,
     // Whether web vitals are captured stays the project's setting; this only adds to each one the
     // element behind the LCP and the target of the INP.
     capture_performance: { web_vitals_attribution: true },
@@ -167,14 +194,18 @@ function nextPathParams(params: URLSearchParams): Record<string, string> {
     }
 }
 
+function arrivalParams(): Record<string, string> {
+    const params = new URLSearchParams(window.location.search)
+    return { ...nextPathParams(params), ...Object.fromEntries(params) }
+}
+
 // Read on arrival, kept in memory only. Without this a visitor landing with `?utm_source=x` who
 // navigates client-side before accepting would lose their UTMs: by then the URL no longer carries
 // them and the cookie was never allowed to be written.
 export function rememberAttribution() {
     if (typeof window === 'undefined' || pendingAttribution) return
 
-    const params = new URLSearchParams(window.location.search)
-    const attribution = toAttribution({ ...nextPathParams(params), ...Object.fromEntries(params), referrer_domain: referrerDomain() })
+    const attribution = toAttribution({ ...arrivalParams(), referrer_domain: referrerDomain() })
     if (Object.keys(attribution).length === 0) return
 
     pendingAttribution = attribution
@@ -187,6 +218,114 @@ export function persistAttribution() {
     const arrival = JSON.stringify(pendingAttribution)
     if (!readCookie(ATTRIBUTION_COOKIE)) setSharedCookie(ATTRIBUTION_COOKIE, arrival)
     if (carriesCampaign(pendingAttribution)) setSharedCookie(LAST_ATTRIBUTION_COOKIE, arrival)
+}
+
+// The first touch rides every event under its own names, so a later visit never passes for it. The
+// cookie keeps the names it was written with.
+const FIRST_TOUCH_NAMES: Partial<Record<AttributionKey, string>> = {
+    utm_source: 'ft_source',
+    utm_medium: 'ft_medium',
+    utm_campaign: 'ft_campaign',
+    utm_content: 'ft_content',
+    referrer_domain: 'ft_referrer_domain',
+}
+
+const CLICK_ID_KEYS = ['gclid', 'fbclid', 'twclid', 'li_fat_id'] as const
+
+function firstTouchProperties(): Record<string, string> {
+    const first = parseAttribution(readCookie(ATTRIBUTION_COOKIE))
+    const properties: Record<string, string> = {}
+    for (const [key, name] of Object.entries(FIRST_TOUCH_NAMES)) {
+        const value = first[key as AttributionKey]
+        if (value) properties[name] = value
+    }
+    const clickParam = CLICK_ID_KEYS.find(key => first[key])
+    if (clickParam) {
+        properties.ft_click_id = first[clickParam]!
+        properties.ft_click_id_param = clickParam
+    }
+    return properties
+}
+
+// A visit ends after 30 minutes without an event, like a PostHog session. It lives in a cookie shared
+// by the site and the app, which PostHog's own localStorage is not.
+type Visit = { number: number; source: VisitSource; paid: boolean; campaign?: string; seenAt: number }
+
+const VISIT_IDLE_MS = 30 * 60 * 1000
+const VISIT_TOUCH_MS = 60 * 1000
+const VISIT_COOKIE_DAYS = 365
+const MAX_CAMPAIGN_LENGTH = 100
+
+let visitInMemory: Visit | undefined
+// A page load's URL and referrer only ever describe the visit it starts or joins: one that starts again
+// after the tab sat idle came from nowhere.
+let arrivalCounted = false
+
+function readVisitCookie(): Visit | undefined {
+    const raw = readCookie(VISIT_COOKIE)
+    if (!raw) return undefined
+    try {
+        const visit = JSON.parse(raw) as Visit
+        return Number.isFinite(visit.number) && Number.isFinite(visit.seenAt) ? visit : undefined
+    } catch {
+        return undefined
+    }
+}
+
+function saveVisit(visit: Visit) {
+    visitInMemory = visit
+    setSharedCookie(VISIT_COOKIE, JSON.stringify(visit), VISIT_COOKIE_DAYS)
+}
+
+// A device PostHog already knew before the visit counter shipped has been here at least once.
+function knownToPosthog(): boolean {
+    return /(?:^|; )ph_[^=]*_posthog=/.test(document.cookie)
+}
+
+function arrivalSignal(): VisitSignal & { campaign?: string } {
+    const params = arrivalParams()
+    return {
+        utmSource: params.utm_source,
+        utmMedium: params.utm_medium,
+        clickParam: firstClickId(new URLSearchParams(params))?.param,
+        referrerDomain: referrerDomain(),
+        campaign: params.utm_campaign?.slice(0, MAX_CAMPAIGN_LENGTH),
+    }
+}
+
+// Only what the visitor does opens a visit: a `$pageleave` sent by a tab closed after an hour idle reads
+// no visit at all rather than counting a new one.
+function currentVisit({ canStart }: { canStart: boolean }): Visit | undefined {
+    if (!storageAllowed || typeof window === 'undefined') return undefined
+    const now = Date.now()
+    const arrivedNow = !arrivalCounted
+    arrivalCounted = true
+    const stored = readVisitCookie() ?? visitInMemory
+    if (stored && now - stored.seenAt <= VISIT_IDLE_MS) {
+        if (now - stored.seenAt >= VISIT_TOUCH_MS) saveVisit({ ...stored, seenAt: now })
+        return stored
+    }
+    if (!canStart) return undefined
+
+    const signal = arrivedNow ? arrivalSignal() : {}
+    const visit: Visit = {
+        number: (stored?.number ?? (knownToPosthog() ? 1 : 0)) + 1,
+        source: visitSource(signal),
+        paid: isPaidVisit(signal),
+        campaign: 'campaign' in signal ? signal.campaign : undefined,
+        seenAt: now,
+    }
+    saveVisit(visit)
+    return visit
+}
+
+function visitProperties(visit: Visit) {
+    return {
+        visit_source: visit.source,
+        visit_paid: visit.paid,
+        visit_number: visit.number,
+        temperature: visitTemperature(visit),
+    }
 }
 
 // `lateExtensions` is for a page that has to paint fast on a modest phone: the recorder, the
@@ -275,6 +414,8 @@ export function startAnalytics({
 }: PosthogRuntime & { captureAttribution?: boolean }) {
     storageAllowed = true
     if (captureAttribution) persistAttribution()
+    // Before `init`, so a device PostHog already knew is told apart from a new one.
+    currentVisit({ canStart: true })
 
     // A deployment without a token has analytics deliberately off (staging, local dev). The `rr_*`
     // cookies still work there, which is what makes the funnel testable without a PostHog project. A
