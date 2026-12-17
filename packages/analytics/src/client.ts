@@ -1,7 +1,19 @@
 import posthog from 'posthog-js'
 import type { BeforeSendFn } from 'posthog-js'
 import { readCookie, sharedCookieDomain, writeSharedCookie } from '@rerun/contracts'
-import { SIGNUP_INTENT_COOKIE, type AnalyticsEventMap, type Attribution, type EventName } from './index'
+import {
+    ATTRIBUTION_COOKIE,
+    ATTRIBUTION_KEYS,
+    LAST_ATTRIBUTION_COOKIE,
+    SIGNUP_INTENT_COOKIE,
+    attributionTouches,
+    parseAttribution,
+    toAttribution,
+    type AnalyticsEventMap,
+    type Attribution,
+    type AttributionTouches,
+    type EventName,
+} from './index'
 
 // Nothing in here is allowed to touch the browser storage before `startAnalytics` has been called,
 // which the apps do on load for everyone who has not refused: the consent model is opt-out, so
@@ -24,11 +36,10 @@ type AnalyticsMode = 'off' | 'replay' | 'full'
 let storageAllowed = false
 let mode: AnalyticsMode = 'off'
 
-const ATTRIBUTION_COOKIE = 'rr_attribution'
-
 // Every cookie this module writes, cleared when consent is withdrawn.
 const FUNNEL_COOKIES = [
     ATTRIBUTION_COOKIE,
+    LAST_ATTRIBUTION_COOKIE,
     SIGNUP_INTENT_COOKIE,
     'rr_verif_sent_at',
     'rr_signup_at',
@@ -132,6 +143,30 @@ function referrerDomain(): string | undefined {
 
 let pendingAttribution: Attribution | undefined
 
+// The landing's own buttons send to the app with `utm_source=landing_hero_cta` and the like: a label of
+// the button, not of the campaign that brought the visitor to the landing.
+const LANDING_BUTTON_SOURCE = 'landing_'
+
+// Everything but the referrer and a landing button says a campaign or an ad brought the visit.
+function carriesCampaign(attribution: Attribution): boolean {
+    return ATTRIBUTION_KEYS.some(key => {
+        if (key === 'referrer_domain') return false
+        if (key === 'utm_source') return !!attribution.utm_source && !attribution.utm_source.startsWith(LANDING_BUTTON_SOURCE)
+        return !!attribution[key]
+    })
+}
+
+// A visitor sent to the sign-in carries the page they were going to, query included, in `next`.
+function nextPathParams(params: URLSearchParams): Record<string, string> {
+    const next = params.get('next')
+    if (!next?.startsWith('/') || next.startsWith('//') || next.startsWith('/\\')) return {}
+    try {
+        return Object.fromEntries(new URL(next, window.location.origin).searchParams)
+    } catch {
+        return {}
+    }
+}
+
 // Read on arrival, kept in memory only. Without this a visitor landing with `?utm_source=x` who
 // navigates client-side before accepting would lose their UTMs: by then the URL no longer carries
 // them and the cookie was never allowed to be written.
@@ -139,22 +174,19 @@ export function rememberAttribution() {
     if (typeof window === 'undefined' || pendingAttribution) return
 
     const params = new URLSearchParams(window.location.search)
-    const attribution: Attribution = {
-        utm_source: params.get('utm_source') ?? undefined,
-        utm_campaign: params.get('utm_campaign') ?? undefined,
-        referrer_domain: referrerDomain(),
-    }
-
-    const hasSignal = attribution.utm_source || attribution.utm_campaign || attribution.referrer_domain
-    if (!hasSignal) return
+    const attribution = toAttribution({ ...nextPathParams(params), ...Object.fromEntries(params), referrer_domain: referrerDomain() })
+    if (Object.keys(attribution).length === 0) return
 
     pendingAttribution = attribution
 }
 
+// The first touch is written once. The last one is written again by every visit a campaign or an ad
+// brings, never by a bare referrer: the return from a Google sign-in or a Stripe page carries one.
 export function persistAttribution() {
     if (!pendingAttribution) return
-    if (readCookie(ATTRIBUTION_COOKIE)) return
-    setSharedCookie(ATTRIBUTION_COOKIE, JSON.stringify(pendingAttribution))
+    const arrival = JSON.stringify(pendingAttribution)
+    if (!readCookie(ATTRIBUTION_COOKIE)) setSharedCookie(ATTRIBUTION_COOKIE, arrival)
+    if (carriesCampaign(pendingAttribution)) setSharedCookie(LAST_ATTRIBUTION_COOKIE, arrival)
 }
 
 // `lateExtensions` is for a page that has to paint fast on a modest phone: the recorder, the
@@ -380,19 +412,17 @@ export function stopAnalytics(replay?: PosthogRuntime) {
     if (replay) startSessionReplay(replay)
 }
 
-export function readAttribution(): Attribution {
-    const raw = readCookie(ATTRIBUTION_COOKIE)
-    if (raw) {
-        try {
-            return JSON.parse(raw) as Attribution
-        } catch {
-            // fall through to posthog-native props
-        }
-    }
-    return {
-        utm_source: (posthog.get_property('$initial_utm_source') as string | undefined) ?? undefined,
-        utm_campaign: (posthog.get_property('$initial_utm_campaign') as string | undefined) ?? undefined,
-        referrer_domain:
-            (posthog.get_property('$initial_referring_domain') as string | undefined) ?? undefined,
-    }
+// What PostHog kept of the first visit, for a person whose cookie is gone.
+function posthogFirstTouch(): Attribution {
+    return toAttribution(
+        Object.fromEntries(
+            ATTRIBUTION_KEYS.map(key => [key, posthog.get_property(key === 'referrer_domain' ? '$initial_referring_domain' : `$initial_${key}`)]),
+        ),
+    )
+}
+
+export function readAttribution(): AttributionTouches {
+    const cookie = parseAttribution(readCookie(ATTRIBUTION_COOKIE))
+    const first = Object.keys(cookie).length > 0 ? cookie : posthogFirstTouch()
+    return attributionTouches(first, parseAttribution(readCookie(LAST_ATTRIBUTION_COOKIE))) ?? { first, last: first }
 }

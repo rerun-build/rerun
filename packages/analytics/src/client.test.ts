@@ -183,3 +183,118 @@ describe('joinWorkspaceGroup', () => {
         expect(posthog.group).toHaveBeenLastCalledWith('workspace', '42', { name: 'Acme 2' })
     })
 })
+
+describe('attribution', () => {
+    function arriveOn(search: string) {
+        window.history.replaceState({}, '', `/${search}`)
+    }
+
+    function cookie(name: string) {
+        const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`))
+        // happy-dom keeps a cookie deleted with `max-age=0` as an empty value, where a browser drops it.
+        return match?.[1] ? JSON.parse(decodeURIComponent(match[1])) : undefined
+    }
+
+    beforeEach(() => {
+        at('http://localhost:3050/')
+        for (const name of ['rr_attribution', 'rr_last_attribution']) document.cookie = `${name}=; path=/; max-age=0`
+        posthog.get_property = vi.fn()
+    })
+
+    it('keeps the ad click id, the medium and the content of the first visit', async () => {
+        arriveOn('?utm_source=meta&utm_medium=paid&utm_content=ad_b&fbclid=abc123&ignored=1')
+        const client = await freshClient()
+        client.rememberAttribution()
+        client.startAnalytics({ captureAttribution: true })
+
+        const touch = { utm_source: 'meta', utm_medium: 'paid', utm_content: 'ad_b', fbclid: 'abc123' }
+        expect(cookie('rr_attribution')).toEqual(touch)
+        expect(cookie('rr_last_attribution')).toEqual(touch)
+        expect(client.readAttribution()).toEqual({ first: touch, last: touch })
+    })
+
+    it('freezes the first touch and moves the last one to the next ad', async () => {
+        arriveOn('?utm_source=meta&utm_content=ad_a')
+        const before = await freshClient()
+        before.rememberAttribution()
+        before.startAnalytics({ captureAttribution: true })
+
+        arriveOn('?utm_source=google&gclid=g1')
+        const after = await freshClient()
+        after.rememberAttribution()
+        after.startAnalytics({ captureAttribution: true })
+
+        expect(after.readAttribution()).toEqual({ first: { utm_source: 'meta', utm_content: 'ad_a' }, last: { utm_source: 'google', gclid: 'g1' } })
+    })
+
+    it('lets a bare referrer start the first touch but never move the last one', async () => {
+        arriveOn('?utm_source=meta')
+        const before = await freshClient()
+        before.rememberAttribution()
+        before.startAnalytics({ captureAttribution: true })
+
+        arriveOn('')
+        Object.defineProperty(document, 'referrer', { value: 'https://accounts.google.com/', configurable: true })
+        const after = await freshClient()
+        after.rememberAttribution()
+        after.startAnalytics({ captureAttribution: true })
+        Object.defineProperty(document, 'referrer', { value: '', configurable: true })
+
+        expect(after.readAttribution().last).toEqual({ utm_source: 'meta' })
+    })
+
+    it('never lets a button of the landing move the last touch', async () => {
+        arriveOn('?utm_source=meta&fbclid=f1')
+        const before = await freshClient()
+        before.rememberAttribution()
+        before.startAnalytics({ captureAttribution: true })
+
+        arriveOn('?utm_source=landing_hero_cta')
+        const after = await freshClient()
+        after.rememberAttribution()
+        after.startAnalytics({ captureAttribution: true })
+
+        expect(after.readAttribution()).toEqual({ first: { utm_source: 'meta', fbclid: 'f1' }, last: { utm_source: 'meta', fbclid: 'f1' } })
+    })
+
+    it('reads the campaign of the page a visitor sent to the sign-in was going to', async () => {
+        arriveOn(`?next=${encodeURIComponent('/sign-in?utm_source=meta&fbclid=abc')}`)
+        const client = await freshClient()
+        client.rememberAttribution()
+        client.startAnalytics({ captureAttribution: true })
+
+        expect(cookie('rr_attribution')).toEqual({ utm_source: 'meta', fbclid: 'abc' })
+        expect(cookie('rr_last_attribution')).toEqual({ utm_source: 'meta', fbclid: 'abc' })
+    })
+
+    it('ignores a next that leaves the app', async () => {
+        arriveOn(`?next=${encodeURIComponent('//evil.com/?utm_source=x')}`)
+        const client = await freshClient()
+        client.rememberAttribution()
+        client.startAnalytics({ captureAttribution: true })
+
+        expect(cookie('rr_attribution')).toBeUndefined()
+    })
+
+    it('writes nothing before the analytics are started, and clears both cookies on a refusal', async () => {
+        arriveOn('?utm_source=meta&fbclid=abc')
+        const client = await freshClient()
+        client.rememberAttribution()
+        client.persistAttribution()
+        expect(cookie('rr_attribution')).toBeUndefined()
+
+        client.startAnalytics({ captureAttribution: true })
+        expect(cookie('rr_last_attribution')).toBeDefined()
+        client.stopAnalytics()
+        expect(cookie('rr_attribution')).toBeUndefined()
+        expect(cookie('rr_last_attribution')).toBeUndefined()
+    })
+
+    it('falls back on what PostHog kept of the first visit', async () => {
+        arriveOn('')
+        posthog.get_property = vi.fn((key: string) => ({ $initial_utm_source: 'linkedin', $initial_li_fat_id: 'li1', $initial_referring_domain: 'news.ycombinator.com' })[key])
+        const client = await freshClient()
+        const first = { utm_source: 'linkedin', li_fat_id: 'li1', referrer_domain: 'news.ycombinator.com' }
+        expect(client.readAttribution()).toEqual({ first, last: first })
+    })
+})

@@ -68,7 +68,7 @@ vi.mock('@/stores/board.store', () => ({ useBoardStore: { getState: () => ({ res
 vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({ reset: () => {} }) } }))
 vi.mock('@/lib/workspace/workspace-switch', () => ({ enterActiveWorkspace: () => {}, isWorkspaceSwitchInFlight: () => false }))
 vi.mock('posthog-js', () => ({ default: { register: () => {}, unregister: () => {}, reset: () => {}, setPersonProperties: () => {} } }))
-vi.mock('@rerun/analytics/client', () => ({ track: () => {}, readAttribution: () => ({}), getCookie: () => undefined, identifyPerson: () => {}, joinWorkspaceGroup: () => {}, setSharedCookie: () => {}, deleteSharedCookie: () => {} }))
+vi.mock('@rerun/analytics/client', () => ({ track: () => {}, readAttribution: () => ({ first: {}, last: {} }), getCookie: () => undefined, identifyPerson: () => {}, joinWorkspaceGroup: () => {}, setSharedCookie: () => {}, deleteSharedCookie: () => {} }))
 vi.mock('@rerun/analytics/experiments', () => ({ experimentProperties: () => ({}), readExperimentCookie: () => ({}), STALE_EXPERIMENT_PROPERTIES: [], writeExperimentVariants: () => {} }))
 vi.mock('@rerun/cloud/billing', () => ({ isSubscriptionEntitled: () => false, TRIAL_CARD_PROPERTY: 'trial', trialArm: () => null }))
 vi.mock('@/lib/crisp', () => ({ resetCrisp: mocks.resetCrisp }))

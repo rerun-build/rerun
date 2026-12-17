@@ -1,3 +1,5 @@
+import { isRecord } from '@rerun/contracts'
+
 export type SignupMethod = 'google' | 'apple' | 'email' | 'phone'
 
 // Holds the SignupMethod of an account about to be born, until the app sees it born and emits
@@ -55,10 +57,67 @@ export type AgentRunProps = {
     cost_micros?: number
 }
 
-export type Attribution = {
-    referrer_domain?: string
-    utm_source?: string
-    utm_campaign?: string
+// The click ids are the ones the ad networks append (Meta, Google, X, LinkedIn): without them two ads
+// of the same campaign cannot be told apart.
+export const ATTRIBUTION_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'fbclid', 'gclid', 'twclid', 'li_fat_id', 'referrer_domain'] as const
+export type AttributionKey = (typeof ATTRIBUTION_KEYS)[number]
+export type Attribution = Partial<Record<AttributionKey, string>>
+
+// The visit a person first came on, never rewritten, and the last one a campaign or an ad brought
+// them on, which is the first one until another comes.
+export type AttributionTouches = { first: Attribution; last: Attribution }
+
+export const ATTRIBUTION_COOKIE = 'rr_attribution'
+export const LAST_ATTRIBUTION_COOKIE = 'rr_last_attribution'
+
+// Every key at this length, once the JSON is URL-encoded, stays under the 4 KB of a cookie, and under
+// the 500 characters Stripe takes per metadata value. A real click id is under 200.
+const ATTRIBUTION_VALUE_MAX = 255
+
+// A control character (NUL) or half of an emoji makes `jsonb` refuse the whole row, and the workspace
+// would never be born: both are dropped, and the cut never splits a character in two.
+function cleanAttributionValue(value: string): string {
+    let cleaned = ''
+    for (const char of value.trim()) {
+        const code = char.codePointAt(0) ?? 0
+        if (code < 0x20 || code === 0x7f || (code >= 0xd800 && code <= 0xdfff)) continue
+        if (cleaned.length + char.length > ATTRIBUTION_VALUE_MAX) break
+        cleaned += char
+    }
+    return cleaned.trim()
+}
+
+export function toAttribution(value: unknown): Attribution {
+    if (!isRecord(value)) return {}
+    const attribution: Attribution = {}
+    for (const key of ATTRIBUTION_KEYS) {
+        const field = value[key]
+        const cleaned = typeof field === 'string' ? cleanAttributionValue(field) : ''
+        if (cleaned) attribution[key] = cleaned
+    }
+    return attribution
+}
+
+// Read on both sides: the browser for the events, the server when the workspace is born.
+export function parseAttribution(raw: string | null | undefined): Attribution {
+    if (!raw) return {}
+    try {
+        return toAttribution(JSON.parse(raw))
+    } catch {
+        return {}
+    }
+}
+
+// `last` is the first touch until a campaign brings the person back. Null when nothing is known.
+export function attributionTouches(first: Attribution, last: Attribution): AttributionTouches | null {
+    if (Object.keys(first).length === 0 && Object.keys(last).length === 0) return null
+    return { first, last: Object.keys(last).length > 0 ? last : first }
+}
+
+export type PrefixedAttribution<P extends string> = { [K in AttributionKey as `${P}${K}`]?: string }
+
+export function prefixedAttribution<P extends string>(prefix: P, attribution: Attribution): PrefixedAttribution<P> {
+    return Object.fromEntries(Object.entries(attribution).map(([key, value]) => [`${prefix}${key}`, value])) as PrefixedAttribution<P>
 }
 
 // The shared payload of every server-side Stripe lifecycle event, so any of them can be joined
@@ -119,7 +178,8 @@ export type WhiteLabelTrialProps = { organization_id: string; subscription_id: s
 export type WhiteLabelCtaPlacement = 'hero' | 'pricing' | 'steps' | 'nav'
 
 export interface AnalyticsEventMap {
-    account_created: { method: SignupMethod } & Attribution
+    // The plain fields are the first touch, as they were before the last one was added.
+    account_created: { method: SignupMethod } & Attribution & PrefixedAttribution<'last_'>
     // The card form opening. The lifecycle events below come from the webhook, so this is the only
     // place an abandoned checkout leaves a trace. A trial started without a card never opens it,
     // and is not counted here.

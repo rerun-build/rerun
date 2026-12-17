@@ -20,7 +20,7 @@ import { awaitSignupStamp } from '@/supabase/session/signup-stamp'
 import { Session } from '@supabase/supabase-js'
 import { track, readAttribution, getCookie, identifyPerson, joinWorkspaceGroup, setSharedCookie, deleteSharedCookie } from '@rerun/analytics/client'
 import { experimentProperties, readExperimentCookie, STALE_EXPERIMENT_PROPERTIES } from '@rerun/analytics/experiments'
-import { SIGNUP_INTENT_COOKIE, type SignupMethod } from '@rerun/analytics'
+import { SIGNUP_INTENT_COOKIE, prefixedAttribution, type SignupMethod } from '@rerun/analytics'
 import { reportAffiliateSignup } from '@rerun/contracts'
 import { clearSessionHintCookie, reportAdConversion } from '@rerun/contracts/browser'
 import posthog from 'posthog-js'
@@ -259,16 +259,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     useEffect(() => {
         const email = session?.user?.email
         if (email) {
-            const attribution = readAttribution()
-            identifyPerson(
-                email,
-                personProperties(email),
-                {
-                    initial_utm_source: attribution.utm_source,
-                    initial_utm_campaign: attribution.utm_campaign,
-                    initial_referrer_domain: attribution.referrer_domain,
-                },
-            )
+            identifyPerson(email, personProperties(email), prefixedAttribution('initial_', readAttribution().first))
         }
     }, [session?.user?.email])
 
@@ -318,7 +309,9 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             deleteSharedCookie(SIGNUP_INTENT_COOKIE)
             return
         }
-        track('account_created', { method, ...readAttribution() })
+        // The first touch is frozen on the person, the last one follows the latest campaign it came on.
+        const { first, last } = readAttribution()
+        track('account_created', { method, ...first, ...prefixedAttribution('last_', last) }, { setOnce: prefixedAttribution('initial_', first), set: prefixedAttribution('last_', last) })
         // The only moment an affiliate can be credited: the referral cookie is still there, and
         // this effect is the one place that knows the account is new rather than merely signed in.
         reportAffiliateSignup({ email: authUser.email, externalUserId: authUser.id })
