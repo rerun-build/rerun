@@ -82,3 +82,30 @@ describe.skipIf(!LIVE).each(LIVE ? DEPLOYMENTS : ['none'])('Azure deployment %s,
         expect(output).toMatchObject({ client: expect.stringMatching(/globex/i), amount: 1250 })
     }, 240_000)
 })
+
+describe.skipIf(!LIVE)('Azure refusals, live', () => {
+    function agentWith(deployment: string, format: AzureDeployment['format'], key: string) {
+        const config = connectionConfigSchema.parse({ name: 'Microsoft Azure', provider: 'azure', baseUrl: HOST, models: [deployment], azure: { deployments: { [deployment]: { format } } }, createdAt: new Date().toISOString() })
+        const resolved = { connection: { id: 'azure-live-refusals', config, env: { AZURE_API_KEY: key } }, provider: 'azure' as const, model: deployment }
+        return { id: 'live', config: agentConfigSchema.parse({ name: 'live', provider: 'azure', model: deployment }), soul: '', install: '', env: {}, resolved } as any
+    }
+
+    async function refusal(deployment: string, format: AzureDeployment['format'], key = KEY): Promise<string> {
+        try {
+            await generateText({ model: resolveModel(agentWith(deployment, format, key)).model, prompt: 'Say OK', maxRetries: 0 })
+        } catch (error) {
+            return String((error as Error).message)
+        }
+        return 'no refusal'
+    }
+
+    it('turns away a wrong key in both formats', async () => {
+        expect(await refusal(DEPLOYMENTS[0]!, 'openai', 'not-the-key')).toContain('Azure refused the key of this resource')
+        expect(await refusal('claude-sonnet-5-5', 'anthropic', 'not-the-key')).toContain('Azure refused the key of this resource')
+    }, 60_000)
+
+    it('names a deployment the resource does not have, in both formats', async () => {
+        expect(await refusal('no-such-deployment', 'openai')).toContain('Azure resource has no deployment `no-such-deployment`')
+        expect(await refusal('claude-not-deployed', 'anthropic')).toContain('Azure resource has no deployment `claude-not-deployed`')
+    }, 60_000)
+})

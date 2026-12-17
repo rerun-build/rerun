@@ -1,6 +1,8 @@
 import { createAnthropic } from '@ai-sdk/anthropic'
-import { CONNECTION_TOKEN_KEY, azureDeploymentFormat, azureModelOf, trimBaseUrl, type AzureDeployment, type AzureDeploymentFormat, type ConnectionConfig, type Provider } from '@rerun/contracts'
+import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, AZURE_REFUSAL, CONNECTION_TOKEN_KEY, azureDeploymentFormat, azureModelOf, trimBaseUrl, type AzureDeployment, type AzureDeploymentFormat, type ConnectionConfig, type Provider } from '@rerun/contracts'
+import { recordCredentialRejected } from '../connections/credential-rejections.js'
 import type { LoadedConnection } from '../connections/types.js'
+import { refusalMessageOf, refusalResponse } from '../lib/refusal-body.js'
 import { customEndpointFetch } from './custom-endpoint-fetch.js'
 import { maxOutputTokensMiddleware } from './max-output-tokens.js'
 import type { LanguageModelMiddleware, wrapLanguageModel } from 'ai'
@@ -60,14 +62,40 @@ export function azureVisionModel(connection: LoadedConnection | null): string | 
 
 export const NO_AZURE_VISION_MODEL = 'None of the deployments switched on for this Microsoft Azure connection can read images. Switch on a GPT or Claude deployment, or go on without the image.'
 
+// What Azure answers names neither Azure nor what to do about it: the chat reads these sentences instead
+// (`classifyChatError`). Measured on a Foundry resource: a key turned away is a 401 "Access denied due
+// to invalid subscription key" (also once its owner switched keys off), a deployment that is gone a 404
+// `DeploymentNotFound` in both formats. The content filter and Claude's "Data retention required" are
+// quoted as the refusal they are, which another try meets again. A 429 never gets here: the fetch below
+// waits for `retry-after-ms` first.
+function rewrittenRefusal(status: number, text: string, connection: LoadedConnection, deployment: string): string | null {
+    const reason = refusalMessageOf(text)
+    if (status === 401) {
+        recordCredentialRejected(connection.id)
+        return `${AZURE_KEY_REFUSED}: ${reason}`
+    }
+    if (status === 404 && /DeploymentNotFound/.test(text)) return `${AZURE_DEPLOYMENT_MISSING} \`${deployment}\``
+    if (status === 400 && AZURE_REFUSAL.test(text)) return `Provider returned error: ${reason}`
+    return null
+}
+
+export function azureFetch(connection: LoadedConnection, deployment: string, inner: typeof fetch = customEndpointFetch()): typeof fetch {
+    return async (input, init) => {
+        const response = await inner(input, init)
+        if (response.ok) return response
+        const text = await response.text()
+        return refusalResponse(response, text, rewrittenRefusal(response.status, text, connection, deployment), 'azure')
+    }
+}
+
 export type AzureTarget = { apiKey: string; host: string; format: AzureDeploymentFormat; fetch: typeof fetch }
 
 export function azureTarget(connection: LoadedConnection | null, deployment: string): AzureTarget {
     const apiKey = connection?.env[CONNECTION_TOKEN_KEY.azure]
-    if (!apiKey) throw new AzureModelError('This Microsoft Azure connection has no key. Add it again in AI providers.')
-    const host = trimBaseUrl(connection?.config.baseUrl ?? '')
+    if (!connection || !apiKey) throw new AzureModelError('This Microsoft Azure connection has no key. Add it again in AI providers.')
+    const host = trimBaseUrl(connection.config.baseUrl ?? '')
     if (!host) throw new AzureModelError('This Microsoft Azure connection has no address. Add it again in AI providers.')
-    return { apiKey, host, format: formatOf(deployment, connection), fetch: customEndpointFetch() }
+    return { apiKey, host, format: formatOf(deployment, connection), fetch: azureFetch(connection, deployment) }
 }
 
 export function azureAnthropicModel({ apiKey, host, fetch }: AzureTarget, deployment: string): { model: LanguageModelV3; middleware: LanguageModelMiddleware[] } {
