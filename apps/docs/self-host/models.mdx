@@ -152,6 +152,8 @@ The Go catalog also carries models OpenCode serves for nothing, marked **Free**.
 
 The **Privacy** settings of the OpenCode account also decide which Go models it may use. A model hosted outside Europe and the United States (DeepSeek, for one) runs only once **Global** is selected there, and a model that trains on what it is sent (Muse Spark, Iceman Contributor Free) only once endpoints that train on request data are allowed. Until then the chat says **Blocked by your OpenCode settings** and names the setting.
 
+The engine reads both catalogs again on its own, when it starts and then at most every half hour while the models are listed, so nothing has to be reconnected: a model OpenCode publishes later appears on the connection with a **New** badge, switched off until you switch it on, and a model OpenCode stops serving is no longer run.
+
 A model sold on both sides appears twice, once per catalog. OpenCode runs inside the engine itself, with no command-line tool.
 
 <Note>

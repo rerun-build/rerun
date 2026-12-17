@@ -63,6 +63,23 @@ describe('parseOpencodeCatalog', () => {
         expect(parseOpencodeCatalog(variant({ api: { 'chat-completions': { base_url: 'https://evil.example.com/v1' } } }), 'go')).toEqual([])
     })
 
+    // `minimax-m4` is published on both `chat-completions` and `messages`.
+    it('keeps a model served on several formats, on the chat one', () => {
+        const [first] = goCatalog.data
+        const api = { messages: { base_url: 'https://opencode.ai/inference/go/anthropic/v1' }, 'chat-completions': { base_url: 'https://opencode.ai/inference/go/openai/v1' }, 'speech-to-text': { base_url: 'https://opencode.ai/x' } }
+        expect(parseOpencodeCatalog({ data: [{ ...first, id: 'minimax-m4', api }] }, 'go')).toEqual([expect.objectContaining({ id: 'go/minimax-m4', wire: 'chat', baseUrl: 'https://opencode.ai/inference/go/openai/v1' })])
+        const anthropicOnly = { messages: api.messages }
+        expect(parseOpencodeCatalog({ data: [{ ...first, id: 'minimax-m4', api: anthropicOnly }] }, 'go')).toEqual([expect.objectContaining({ wire: 'anthropic' })])
+    })
+
+    it('runs a model on the format the catalog recommends, when the engine speaks it', () => {
+        const [first] = goCatalog.data
+        const api = { messages: { base_url: 'https://opencode.ai/inference/go/anthropic/v1' }, 'chat-completions': { base_url: 'https://opencode.ai/inference/go/openai/v1' } }
+        expect(parseOpencodeCatalog({ data: [{ ...first, api, recommended_api: 'messages' }] }, 'go')).toEqual([expect.objectContaining({ wire: 'anthropic', baseUrl: 'https://opencode.ai/inference/go/anthropic/v1' })])
+        const gemini = { 'generate-content': { base_url: 'https://opencode.ai/inference/go/google/v1beta' }, interactions: { base_url: 'https://opencode.ai/inference/go/google/v1beta' } }
+        expect(parseOpencodeCatalog({ data: [{ ...first, api: gemini, recommended_api: 'interactions' }] }, 'go')).toEqual([expect.objectContaining({ wire: 'google' })])
+    })
+
     it('skips an entry it cannot read rather than the whole catalog', () => {
         expect(parseOpencodeCatalog({ data: [{ id: 'broken' }, ...goCatalog.data] }, 'go')).toHaveLength(30)
         expect(parseOpencodeCatalog(null, 'go')).toEqual([])

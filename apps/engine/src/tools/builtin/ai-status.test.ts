@@ -9,6 +9,7 @@ process.env.RERUN_API_KEY = 'box-key'
 
 const hub = vi.hoisted(() => ({ answer: null as unknown, calls: [] as string[] }))
 const connections = vi.hoisted(() => ({ list: [] as unknown[] }))
+const opencodeLive = vi.hoisted(() => ({ models: null as { id: string }[] | null }))
 
 vi.mock('../../runtime/hub.js', () => ({
     callHub: async (_caller: unknown, tool: string) => {
@@ -17,6 +18,7 @@ vi.mock('../../runtime/hub.js', () => ({
         return hub.answer
     },
 }))
+vi.mock('../../connections/opencode-catalog.js', async importOriginal => ({ ...(await importOriginal<object>()), liveOpencodeProviderModels: () => opencodeLive.models }))
 vi.mock('../../connections/registry.js', () => ({ listConnections: async () => connections.list }))
 vi.mock('../../connections/default.js', () => ({ readBoxDefault: async () => ({ connectionId: 'claude-1', model: 'claude-sonnet-4-5' }) }))
 vi.mock('../../agents/rerun-upstream.js', () => ({ answeringModel: async (provider: string, model: string) => (provider === 'rerun' ? 'upstream/balanced-model' : model), knownRerunCatalog: () => [] }))
@@ -40,6 +42,7 @@ beforeEach(() => {
     hub.calls.length = 0
     hub.answer = { credit: { remainingMicros: 12_340_000, usedMicros: 7_660_000, totalMicros: 20_000_000, paused: false, resetsAt: '2026-12-01T00:00:00Z' } }
     connections.list = [rerun, claude, openai]
+    opencodeLive.models = null
 })
 
 describe('ai_status', () => {
@@ -89,5 +92,22 @@ describe('ai_status', () => {
         } finally {
             globalThis.fetch = realFetch
         }
+    })
+
+    it('names the OpenCode models served today and switched off, only from a live reading', async () => {
+        const opencode = { id: 'opencode-1', config: config('opencode', 'OpenCode', ['go/deepseek-v4-pro']), env: { OPENCODE_API_KEY: 'k' } }
+        connections.list = [opencode, claude]
+
+        const [beforeReading, claudeRow] = (await status('claude', 'claude-sonnet-4-5', claude)).connections
+        expect(beforeReading).not.toHaveProperty('availableButOff')
+        expect(claudeRow).not.toHaveProperty('availableButOff')
+
+        opencodeLive.models = [{ id: 'go/deepseek-v4-pro' }, { id: 'go/glm-5.4' }, { id: 'go/minimax-m4' }]
+        const [live] = (await status('claude', 'claude-sonnet-4-5', claude)).connections
+        expect(live).toMatchObject({ models: ['go/deepseek-v4-pro'], availableButOff: ['go/glm-5.4', 'go/minimax-m4'] })
+
+        opencodeLive.models = Array.from({ length: 90 }, (_, index) => ({ id: `console/model-${index}` }))
+        const [whole] = (await status('claude', 'claude-sonnet-4-5', claude)).connections
+        expect(whole?.availableButOff).toHaveLength(90)
     })
 })

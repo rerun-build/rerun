@@ -5,6 +5,7 @@ import { isUsable } from '../../agents/availability.js'
 import { answeringModel } from '../../agents/rerun-upstream.js'
 import { readBoxDefault } from '../../connections/default.js'
 import { toSummary } from '../../connections/loader.js'
+import { liveOpencodeProviderModels } from '../../connections/opencode-catalog.js'
 import { isPlanLimitLatched } from '../../connections/plan-limits.js'
 import { awaitPendingPlanLimits, refreshStalePlanLimits } from '../../connections/plan-limit-readers.js'
 import { listConnections } from '../../connections/registry.js'
@@ -25,8 +26,19 @@ const providerLabel = (provider: Provider): string => (provider === 'rerun' ? pr
 // The keyless connection is named by the product; every other one by the person who added it.
 const connectionName = (connection: LoadedConnection): string => (connection.id === RERUN_CONNECTION_ID ? productName() : connection.config.name)
 
+// OpenCode publishes models after a connection was set up, and they arrive switched off: without them
+// a coworker would read the list it was set up with as the whole catalog. Only a live reading knows.
+function availableButOff(connection: LoadedConnection): string[] | undefined {
+    if (connection.config.provider !== 'opencode') return undefined
+    const live = liveOpencodeProviderModels()
+    if (!live) return undefined
+    const on = new Set([...connection.config.models, ...connection.config.extraModels])
+    return live.filter(model => !on.has(model.id)).map(model => model.id)
+}
+
 function describeConnection(connection: LoadedConnection) {
     const summary = toSummary(connection)
+    const off = availableButOff(connection)
     return {
         id: connection.id,
         name: connectionName(connection),
@@ -35,6 +47,7 @@ function describeConnection(connection: LoadedConnection) {
         connected: summary.connected,
         credentialRejected: summary.credentialRejected,
         models: [...new Set([...connection.config.models, ...connection.config.extraModels])].filter(model => isUsable(connection, model)),
+        ...(off ? { availableButOff: off } : {}),
         planLimits: summary.planLimits ? { windows: summary.planLimits.windows, readAt: summary.planLimits.capturedAt } : null,
         limitReached: isPlanLimitLatched(connection.id),
     }
@@ -61,7 +74,7 @@ export function aiStatusTools(ctx: RunContext): ToolSet {
     return {
         ai_status: tool({
             description:
-                productText('See which AI you run on right now (connection, provider, model), the default of the workspace, every AI provider connected to it, and what is left on each: the Rerun credit, and for a Claude, Codex, OpenCode or Grok subscription the percentage used of each limit window with when it resets. Call it when the user asks which AI or model you use, what they can switch to, how much credit or quota is left, or why you stopped on a limit. API keys carry no quota here, only whether they work. A subscription with no reading yet has planLimits null: say it is unknown, never guess a figure. State the credit in credits, never in dollars. Read-only: to switch model, the user picks it in your settings.'),
+                productText('See which AI you run on right now (connection, provider, model), the default of the workspace, every AI provider connected to it, and what is left on each: the Rerun credit, and for a Claude, Codex, OpenCode or Grok subscription the percentage used of each limit window with when it resets. Call it when the user asks which AI or model you use, what they can switch to, how much credit or quota is left, or why you stopped on a limit. API keys carry no quota here, only whether they work. A subscription with no reading yet has planLimits null: say it is unknown, never guess a figure. `models` are the models switched on; an OpenCode connection also lists in availableButOff the models its provider serves today that are switched off, which the user switches on in AI providers, on the page of the connection. The model list follows the provider on its own: nothing has to be reconnected. State the credit in credits, never in dollars. Read-only: to switch model, the user picks it in your settings.'),
             inputSchema: z.object({}),
             execute: async () => {
                 const connections = await listConnections()

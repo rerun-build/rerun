@@ -42,12 +42,16 @@ export const OPENCODE_SESSION_HEADER = 'x-opencode-session'
 // dropped rather than trusted.
 const OPENCODE_ORIGIN = 'https://opencode.ai/'
 
+// A model served on several formats (`minimax-m4` answers on both `chat-completions` and `messages`)
+// runs on the one the catalog recommends. Without a recommendation the engine speaks, they are read
+// in this order: the format almost every open model of Go is served on first.
 const WIRE_OF_STYLE: Record<string, OpencodeWire> = {
-    messages: 'anthropic',
-    responses: 'responses',
     'chat-completions': 'chat',
+    responses: 'responses',
+    messages: 'anthropic',
     'generate-content': 'google',
 }
+const STYLES_IN_ORDER = Object.keys(WIRE_OF_STYLE)
 
 const catalogEntrySchema = z.object({
     id: z.string().min(1),
@@ -66,6 +70,7 @@ const catalogEntrySchema = z.object({
         }),
     }),
     api: z.record(z.string(), z.object({ base_url: z.string() })),
+    recommended_api: z.string().optional(),
 })
 
 export function opencodeModelId(plan: OpencodePlan, upstreamId: string): string {
@@ -95,9 +100,10 @@ function entryToModel(entry: z.infer<typeof catalogEntrySchema>, plan: OpencodeP
     // A free model is served to a Go subscription ("Free models work in OpenCode; subscribe to
     // OpenCode Go" is what Console answers one, with a 429), so only Console drops them.
     if (plan === 'console' && isFreeOpencodeModel({ input: input.price, output: output.price })) return null
-    const styles = Object.entries(entry.api).filter(([style]) => WIRE_OF_STYLE[style])
-    if (styles.length !== 1) return null
-    const [style, { base_url: baseUrl }] = styles[0]!
+    const recommended = entry.recommended_api
+    const style = recommended && WIRE_OF_STYLE[recommended] && entry.api[recommended] ? recommended : STYLES_IN_ORDER.find(candidate => entry.api[candidate])
+    if (!style) return null
+    const baseUrl = entry.api[style]!.base_url
     if (!baseUrl.startsWith(OPENCODE_ORIGIN)) return null
     return {
         id: opencodeModelId(plan, entry.id),
