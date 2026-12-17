@@ -1,6 +1,6 @@
 import { Platform } from 'react-native'
 
-import { forgetPerson, identifyPerson, posthog, registerWorkspace, track } from '@/lib/analytics'
+import { forgetPerson, identifyPerson, joinWorkspaceGroup, posthog, registerWorkspace, track } from '@/lib/analytics'
 
 jest.mock('posthog-react-native', () =>
     jest.fn().mockImplementation((_token: string, options: object) => ({ options, capture: jest.fn(), identify: jest.fn(), register: jest.fn(), group: jest.fn(), reset: jest.fn(), screen: jest.fn(), flush: jest.fn().mockResolvedValue(undefined) }))
@@ -21,6 +21,16 @@ describe('analytics', () => {
     it('captures the events of the web map with their properties', () => {
         track('phone_verification_completed', { channel: 'sms', context: 'sign_in' })
         expect(client.capture).toHaveBeenCalledWith('phone_verification_completed', { channel: 'sms', context: 'sign_in' })
+    })
+
+    it('sets the onboarding answers on the person with the event', () => {
+        track('onboarding_step_completed', { step: 'role', answer: 'Sales', industry: 'saas' }, { set: { onboarding_role: 'Sales', onboarding_industry: 'saas' } })
+        expect(client.capture).toHaveBeenCalledWith('onboarding_step_completed', { step: 'role', answer: 'Sales', industry: 'saas', $set: { onboarding_role: 'Sales', onboarding_industry: 'saas' } })
+    })
+
+    it('puts the onboarding answers on the workspace group', () => {
+        joinWorkspaceGroup(42, { onboarding_role: 'Sales' })
+        expect(client.group).toHaveBeenLastCalledWith('workspace', '42', { onboarding_role: 'Sales' })
     })
 
     it('identifies by email like the web, and flags a non-production person as internal', () => {

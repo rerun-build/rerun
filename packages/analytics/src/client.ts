@@ -6,6 +6,7 @@ import {
     ATTRIBUTION_KEYS,
     LAST_ATTRIBUTION_COOKIE,
     SIGNUP_INTENT_COOKIE,
+    WORKSPACE_GROUP,
     attributionTouches,
     parseAttribution,
     toAttribution,
@@ -108,7 +109,7 @@ export function track<E extends EventName>(
     options?: { leavingPage?: boolean; set?: Record<string, unknown>; setOnce?: Record<string, unknown> },
 ) {
     if (!storageAllowed) return
-    if (process.env.NODE_ENV === 'development') console.info(`[track] ${event}`, properties)
+    if (process.env.NODE_ENV === 'development') console.info(`[track] ${event}`, properties, ...(options?.set ? [{ $set: options.set }] : []))
     posthog.capture(event, properties, {
         ...(options?.leavingPage && { transport: 'sendBeacon', send_instantly: true }),
         ...(options?.set && { $set: options.set }),
@@ -359,15 +360,16 @@ export function joinWorkspaceGroup(workspaceId: number, properties?: Record<stri
     if (!storageAllowed) return
     const key = String(workspaceId)
     const json = JSON.stringify(properties ?? {})
-    const isNewGroup = posthog.getGroups().workspace !== key
+    const isNewGroup = posthog.getGroups()[WORKSPACE_GROUP] !== key
     const changedHere = sentGroupProperties?.key === key && sentGroupProperties.json !== json
     if (properties && (isNewGroup || changedHere)) {
-        posthog.group('workspace', key, properties)
+        if (process.env.NODE_ENV === 'development') console.info(`[group] ${WORKSPACE_GROUP} ${key}`, properties)
+        posthog.group(WORKSPACE_GROUP, key, properties)
         sentGroupProperties = { key, json }
         return
     }
     if (sentGroupProperties?.key !== key) sentGroupProperties = { key, json }
-    posthog.group('workspace', key)
+    posthog.group(WORKSPACE_GROUP, key)
 }
 
 function deleteEverywhere(name: string) {

@@ -299,8 +299,10 @@ export interface AnalyticsEventMap {
     // `via` is only on the plan step, which closes four ways: the plan card confirmed, a template
     // picked on its own card, coworkers hired off the starter pack, or the one coworker they
     // described instead of picking. `skipped` on the welcome page's site and team steps, `view` on its
-    // step that picks the board or the classic view.
-    onboarding_step_completed: { step: string; via?: 'plan_card' | 'template' | 'starter_pack' | 'custom'; skipped?: boolean; view?: 'board' | 'simple' }
+    // step that picks the board or the classic view. `answer` is what the step was answered with (RER-1313):
+    // the line of work picked or typed on `industry`, the role on the app's `role`; `industry` the bucket
+    // that answer was filed under; `invites` the invitations sent on `team`.
+    onboarding_step_completed: { step: string; via?: 'plan_card' | 'template' | 'starter_pack' | 'custom'; skipped?: boolean; view?: 'board' | 'simple'; answer?: string; industry?: string; invites?: number }
     // The welcome page handed over to the Chief of Staff. `engine` is false when they went in while
     // their machine had not answered yet.
     onboarding_completed: { engine: boolean }
@@ -456,3 +458,19 @@ export interface AnalyticsEventMap {
 }
 
 export type EventName = keyof AnalyticsEventMap
+
+// The PostHog group every event of a workspace belongs to, keyed by the workspace id.
+export const WORKSPACE_GROUP = 'workspace'
+
+export type OnboardingProfile = { onboarding_sector?: string; onboarding_industry?: string; onboarding_role?: string; onboarding_invites?: number }
+
+// The onboarding's answers as they are set on the person and on the workspace group. A question not
+// answered leaves its key out, so it never clears an answer given before.
+export function onboardingProfile(answers: { sector?: string | null; industry?: string | null; role?: string | null; invites?: number }): OnboardingProfile {
+    const profile: OnboardingProfile = {}
+    if (answers.sector) profile.onboarding_sector = answers.sector
+    if (answers.industry) profile.onboarding_industry = answers.industry
+    if (answers.role) profile.onboarding_role = answers.role
+    if (answers.invites !== undefined) profile.onboarding_invites = answers.invites
+    return profile
+}

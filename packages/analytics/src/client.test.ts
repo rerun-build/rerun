@@ -182,6 +182,15 @@ describe('joinWorkspaceGroup', () => {
         joinWorkspaceGroup(42, { name: 'Acme 2' })
         expect(posthog.group).toHaveBeenLastCalledWith('workspace', '42', { name: 'Acme 2' })
     })
+
+    it('sends the onboarding answers after the name, in the same page (RER-1313)', async () => {
+        const { joinWorkspaceGroup, startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        posthog.getGroups.mockReturnValue({ workspace: '42' })
+        joinWorkspaceGroup(42, { name: 'Acme' })
+        joinWorkspaceGroup(42, { onboarding_industry: 'saas' })
+        expect(posthog.group).toHaveBeenLastCalledWith('workspace', '42', { onboarding_industry: 'saas' })
+    })
 })
 
 describe('attribution', () => {

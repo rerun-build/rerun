@@ -170,6 +170,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
                 clearTabWorkspace()
                 // Every event until the new workspace loads would otherwise carry the one left behind.
                 posthog.unregister('workspace_id')
+                posthog.resetGroups()
             }
 
             if (event === 'SIGNED_OUT') {

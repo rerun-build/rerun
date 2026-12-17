@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseAttribution, prefixedAttribution, toAttribution } from './index'
+import { onboardingProfile, parseAttribution, prefixedAttribution, toAttribution } from './index'
 
 describe('parseAttribution', () => {
     it('keeps the known keys only, as trimmed strings', () => {
@@ -26,5 +26,15 @@ describe('parseAttribution', () => {
 describe('prefixedAttribution', () => {
     it('prefixes every key it is given', () => {
         expect(prefixedAttribution('last_', { utm_content: 'ad_b', fbclid: 'abc' })).toEqual({ last_utm_content: 'ad_b', last_fbclid: 'abc' })
+    })
+})
+
+describe('onboardingProfile', () => {
+    it('names every answer given', () => {
+        expect(onboardingProfile({ sector: 'Bakery', industry: 'other', role: 'Founder / CEO', invites: 2 })).toEqual({ onboarding_sector: 'Bakery', onboarding_industry: 'other', onboarding_role: 'Founder / CEO', onboarding_invites: 2 })
+    })
+
+    it('leaves out a question not answered, so it never clears an earlier answer, but keeps no invitation as 0', () => {
+        expect(onboardingProfile({ sector: null, industry: undefined, role: '', invites: 0 })).toEqual({ onboarding_invites: 0 })
     })
 })

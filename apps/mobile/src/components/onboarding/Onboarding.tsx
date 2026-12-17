@@ -1,9 +1,10 @@
+import { onboardingProfile } from '@rerun/analytics'
 import type { OnboardingState } from '@rerun/contracts'
 import { useEffect, useMemo, useState } from 'react'
 
 import { claimEngine, decideIndustry, engineAnswers, finishOnboarding, saveIntake, startWorkspace } from '@/api/onboarding'
 import { useAuth } from '@/auth/AuthProvider'
-import { track } from '@/lib/analytics'
+import { joinWorkspaceGroup, track } from '@/lib/analytics'
 
 import { IntakeView } from './IntakeView'
 import { SetupNotice, type SetupState } from './notices'
@@ -30,7 +31,10 @@ export function Onboarding({ state, onDone, onRefused }: { state: OnboardingStat
         submit: async answers => {
             if (!caller) throw new Error('Signed out')
             await saveIntake(caller, answers)
-            track('onboarding_step_completed', { step: 'role' })
+            const industry = answers.industry ?? answers.decidedIndustry
+            const profile = onboardingProfile({ sector: answers.industryLabel, industry, role: answers.position })
+            track('onboarding_step_completed', { step: 'role', ...(answers.position ? { answer: answers.position } : {}), ...(industry ? { industry } : {}) }, { set: profile })
+            joinWorkspaceGroup(caller.workspaceId, profile)
             setAnswered(true)
         },
     })

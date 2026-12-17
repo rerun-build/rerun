@@ -8,7 +8,7 @@
 
 import { createHash } from 'node:crypto'
 import { PostHog } from 'posthog-node'
-import type { AnalyticsEventMap, EventName } from './index'
+import { WORKSPACE_GROUP, type AnalyticsEventMap, type EventName } from './index'
 
 let client: PostHog | null = null
 
@@ -76,7 +76,7 @@ export async function captureServer<E extends EventName>(
         properties,
         uuid: opts?.uuid,
         timestamp: opts?.timestamp,
-        ...(workspaceId !== undefined && { groups: { workspace: String(workspaceId) } }),
+        ...(workspaceId !== undefined && { groups: { [WORKSPACE_GROUP]: String(workspaceId) } }),
     })
     await ph.flush()
 }

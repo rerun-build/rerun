@@ -19,7 +19,8 @@ import { SECTOR_TOOLS, type WorkToolSlug } from '@/lib/onboarding/work-tools'
 import type { StarterRole } from '@/lib/onboarding/starter-roles.server'
 import { ONBOARDING_STEPS, type OnboardingStep } from '@/lib/onboarding/step'
 import { rememberWorkspaceView, type WorkspaceView } from '@/lib/workspace-view'
-import { track } from '@rerun/analytics/client'
+import { onboardingProfile, type OnboardingProfile } from '@rerun/analytics'
+import { joinWorkspaceGroup, track } from '@rerun/analytics/client'
 import { isSubscriptionEntitled } from '@rerun/cloud/billing'
 import { OnboardingTrialStep } from '@rerun/cloud/billing.client'
 import { sleep, type TemplateCategory } from '@rerun/contracts'
@@ -92,13 +93,15 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
         setStep(target)
     }
 
-    const saved = (result: { ok: true } | ActionFailure, completed: QuestionStep, target: OnboardingStep, skipped = false, chosenView?: WorkspaceView) => {
+    // `profile` is the answer as it is set on the person and on the workspace group.
+    const saved = (result: { ok: true } | ActionFailure, completed: QuestionStep, target: OnboardingStep, { skipped = false, view: chosenView, answer, industry, invites: invited, profile }: { skipped?: boolean; view?: WorkspaceView; answer?: string; industry?: TemplateCategory; invites?: number; profile?: OnboardingProfile } = {}) => {
         setSaving(false)
         if (!result.ok) {
             setError(errorText(result))
             return
         }
-        track('onboarding_step_completed', { step: completed, skipped, ...(chosenView ? { view: chosenView } : {}) })
+        track('onboarding_step_completed', { step: completed, skipped, ...(chosenView ? { view: chosenView } : {}), ...(answer ? { answer } : {}), ...(industry ? { industry } : {}), ...(invited !== undefined ? { invites: invited } : {}) }, profile ? { set: profile } : undefined)
+        if (profile && workspace) joinWorkspaceGroup(workspace.id, profile)
         go(target)
     }
 
@@ -106,15 +109,17 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
         setSaving(true)
         setError(null)
         const result = await saveWelcomeSectorAction(sector.sector ? { sector: sector.sector } : { label: sector.label }, tools, forClients)
-        if (result.ok) track('onboarding_tools_answered', { count: tools.length, changed: toolsPicked })
-        if (result.ok) setFiled({ label: sector.sector ? '' : sector.label, industry: result.industry })
-        saved(result, 'industry', 'team')
+        if (!result.ok) return saved(result, 'industry', 'team')
+        track('onboarding_tools_answered', { count: tools.length, changed: toolsPicked })
+        setFiled({ label: sector.sector ? '' : sector.label, industry: result.industry })
+        const answer = sector.sector ?? sector.label.trim()
+        saved(result, 'industry', 'team', { answer, industry: result.industry, profile: onboardingProfile({ sector: answer, industry: result.industry }) })
     }
 
     const finishTeam = async () => {
         setSaving(true)
         setError(null)
-        saved(await finishWelcomeTeamAction(), 'team', 'view', invites.length === 0)
+        saved(await finishWelcomeTeamAction(), 'team', 'view', { skipped: invites.length === 0, invites: invites.length, profile: onboardingProfile({ invites: invites.length }) })
     }
 
     // Kept on this device as the view the app opens in once the onboarding is done.
@@ -122,7 +127,7 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
         setSaving(true)
         setError(null)
         rememberWorkspaceView(view)
-        saved(await saveWelcomeViewAction(view), 'view', afterQuestions, false, view)
+        saved(await saveWelcomeViewAction(view), 'view', afterQuestions, { view })
     }
 
     // The webhook writes the trial onto the workspace, which the session follows in realtime: the
