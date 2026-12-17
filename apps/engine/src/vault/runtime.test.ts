@@ -341,6 +341,37 @@ describe('preparing a Vault server', () => {
         expect((await getVaultItem(id)).config.status).toBe('active')
     })
 
+    // RER-1282: the secret of the person's own OAuth app stays among the item's variables, read at each refresh.
+    it("refreshes with the secret of the person's own OAuth app read from the item, and keeps it out of the token and the shell", async () => {
+        const a = await createAgent('Own app')
+        const secretVar = 'VAULT_ACME_OAUTH_CLIENT_SECRET'
+        const id = await createItem({
+            kind: 'mcp',
+            name: 'Acme',
+            mcpServers: [{ name: 'acme', transport: 'http', url: 'https://mcp.acme.test/mcp' }],
+            oauth: { serverName: 'acme', url: 'https://mcp.acme.test/mcp', client: { clientId: 'my-app', tokenAuthMethod: 'client_secret_basic', secretVar } },
+            env: { [secretVar]: 'my-secret' },
+            agentIds: [a],
+        })
+        await saveVaultToken(id, 'acme', { accessToken: 'stale', refreshToken: 'rt', expiresAt: Date.now() - 1000, tokenEndpoint: 'https://auth.acme.test/token', clientId: 'my-app', tokenAuthMethod: 'client_secret_basic', obtainedAt: 0 })
+        let headers: Record<string, string> = {}
+        globalThis.fetch = vi.fn(async (_url: string | URL, init?: RequestInit) => {
+            headers = init?.headers as Record<string, string>
+            return json({ access_token: 'fresh', refresh_token: 'rt2', expires_in: 3600 })
+        }) as unknown as typeof fetch
+        const agent = await loaded(a)
+
+        expect(vaultEnvFor(agent)).toEqual({})
+        expect(agentProcessEnv(agent).env[secretVar]).toBeUndefined()
+        const prepared = await prepareMcpServer(a, agentMcpServers(agent)[0], agent.env)
+
+        expect(headers.Authorization).toBe(`Basic ${btoa('my-app:my-secret')}`)
+        expect(prepared.headers.Authorization).toBe('Bearer fresh')
+        const saved = JSON.parse(await readFile(vaultTokenPath(id, 'acme'), 'utf8')) as Record<string, unknown>
+        expect(saved).toMatchObject({ accessToken: 'fresh', clientId: 'my-app', tokenAuthMethod: 'client_secret_basic' })
+        expect(saved.clientSecret).toBeUndefined()
+    })
+
     it('leaves the item as it is when the refresh only failed to go through', async () => {
         const a = await createAgent('Transient')
         const id = await createItem(linearItem([a]))

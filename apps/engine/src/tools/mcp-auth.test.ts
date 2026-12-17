@@ -311,6 +311,20 @@ describe('withAuth', () => {
         expect(await auth.loadToken(id, 'linear')).toEqual({ accessToken: 'new', refreshToken: 'r1', expiresAt: NOW + 3_600_000, obtainedAt: NOW, tokenEndpoint: 'https://a.x/token', clientId: 'cid', clientSecret: 'sec' })
     })
 
+    // A person's own OAuth app may accept its secret only in a Basic header (RER-1282).
+    it('refreshes with a Basic header for a client_secret_basic client, and keeps the method', async () => {
+        frozenClock()
+        const id = freshAgent()
+        await auth.saveToken(id, 'linear', { accessToken: 'old', refreshToken: 'r1', tokenEndpoint: 'https://a.x/token', clientId: 'cid', clientSecret: 'sec', tokenAuthMethod: 'client_secret_basic', expiresAt: NOW, obtainedAt: 1 })
+        mockFetch(json({ access_token: 'new', expires_in: 3600 }))
+
+        expect((await auth.withAuth(id, server())).headers.Authorization).toBe('Bearer new')
+
+        expect((calls[0].init?.headers as Record<string, string>).Authorization).toBe(`Basic ${btoa('cid:sec')}`)
+        expect(Object.fromEntries(new URLSearchParams(String(calls[0].init?.body)))).toEqual({ grant_type: 'refresh_token', refresh_token: 'r1' })
+        expect((await auth.loadToken(id, 'linear'))?.tokenAuthMethod).toBe('client_secret_basic')
+    })
+
     // BrowserAct (RER-401) matches the RFC 8707 resource on every token request, refreshes included.
     it('refreshes with the resource the sign-in named, and keeps it on the new token', async () => {
         frozenClock()

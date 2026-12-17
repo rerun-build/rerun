@@ -5,6 +5,7 @@ import { OPENCODE_DEFAULT_MODEL } from './opencode.js'
 import { AGY_DEFAULT_MODEL } from './antigravity.js'
 import { modelRouteListSchema } from './model-route.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
+import { tokenAuthMethodSchema } from './mcp-oauth-client.js'
 
 // Tools surface as "<server>_<tool>" and CLI providers key their config records by server name, so
 // anything outside this set (a dot, a space) makes every run of the agent fail at settings
@@ -350,6 +351,8 @@ export const mcpTokenSchema = z.object({
     tokenEndpoint: z.string().optional(),
     clientId: z.string().optional(),
     clientSecret: z.string().optional(),
+    // Absent: the secret goes in the form body, as every client registered by the hub expects.
+    tokenAuthMethod: tokenAuthMethodSchema.optional(),
     // The RFC 8707 resource the sign-in named: some authorization servers refuse a refresh without it.
     resource: z.string().optional(),
     obtainedAt: z.number().optional(),

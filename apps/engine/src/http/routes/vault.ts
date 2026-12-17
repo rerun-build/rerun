@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { mcpTokenSchema, MCP_SERVER_NAME_RE } from '@rerun/contracts'
+import { mcpTokenSchema, MCP_SERVER_NAME_RE, type VaultOAuthClient } from '@rerun/contracts'
 import { badRequest } from '../../lib/errors.js'
 import {
     attachVaultItem,
@@ -115,6 +115,18 @@ vaultRoutes.delete('/:id/tokens/:server', async c => {
     if (!vaultItemExists(id)) return c.json({ error: 'vault item not found' }, 404)
     await clearVaultToken(id, serverParam(c.req.param('server')))
     return c.json({ ok: true })
+})
+
+// The OAuth app a person registered at the provider, its secret included: the one read that carries a
+// stored value back, since the hub signs in and exchanges the code with it.
+vaultRoutes.get('/:id/oauth-client', async c => {
+    const id = c.req.param('id')
+    if (!vaultItemExists(id)) return c.json({ error: 'vault item not found' }, 404)
+    const item = await getVaultItem(id)
+    const client = item.config.oauth?.client
+    if (!client) return c.json({ error: 'this item has no OAuth app of its own' }, 404)
+    const clientSecret = client.secretVar ? item.env[client.secretVar] : undefined
+    return c.json({ clientId: client.clientId, tokenAuthMethod: client.tokenAuthMethod, ...(clientSecret ? { clientSecret } : {}) } satisfies VaultOAuthClient)
 })
 
 // Dials the item's remote servers with its own variables, before or without any coworker holding it,

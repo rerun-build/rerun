@@ -1,6 +1,6 @@
 import { mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { sleep } from '@rerun/contracts'
+import { signTokenRequest, sleep, type TokenAuthMethod } from '@rerun/contracts'
 import { isPathSegment, mcpDir, mcpPendingPath, mcpTokenPath } from '../config/paths.js'
 import type { McpServer } from '../agents/types.js'
 import { readSecretFile, writeSecretFile } from '../secrets/files.js'
@@ -24,6 +24,7 @@ export type StoredToken = {
     tokenEndpoint?: string
     clientId?: string
     clientSecret?: string
+    tokenAuthMethod?: TokenAuthMethod
     // RFC 8707 resource indicator, sent again on every refresh: BrowserAct answers invalid_target without it.
     resource?: string
     obtainedAt: number
@@ -135,15 +136,11 @@ async function refreshWithEndpoint(token: StoredToken): Promise<RefreshOutcome> 
     if (!token.refreshToken || !token.tokenEndpoint) return null
     try {
         const body = new URLSearchParams({ grant_type: 'refresh_token', refresh_token: token.refreshToken })
-        if (token.clientId) body.set('client_id', token.clientId)
-        if (token.clientSecret) body.set('client_secret', token.clientSecret)
+        // Without the Accept, GitHub answers form-encoded.
+        const headers: Record<string, string> = { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' }
+        signTokenRequest(body, headers, token)
         if (token.resource) body.set('resource', token.resource)
-        const res = await fetch(token.tokenEndpoint, {
-            method: 'POST',
-            // Without it, GitHub answers form-encoded.
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
-            body: body.toString(),
-        })
+        const res = await fetch(token.tokenEndpoint, { method: 'POST', headers, body: body.toString() })
         const data = (await res.json().catch(() => ({}))) as Record<string, unknown>
         if (data.access_token) {
             const next = tokenFromResponse(data)
@@ -151,6 +148,7 @@ async function refreshWithEndpoint(token: StoredToken): Promise<RefreshOutcome> 
             next.tokenEndpoint = token.tokenEndpoint
             next.clientId = token.clientId
             next.clientSecret = token.clientSecret
+            next.tokenAuthMethod = token.tokenAuthMethod
             next.resource = token.resource
             return { token: next }
         }

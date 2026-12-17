@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { mcpServerNameSchema, mcpServerSchema, strictMcpServerSchema } from './agent.js'
 import { isMcpPlaceholder } from './mcp-placeholder.js'
+import { tokenAuthMethodSchema } from './mcp-oauth-client.js'
 import { SERVICE_INSTANCE_ID_RE } from './service.js'
 
 // The workspace's Vault: an account signed in once (or a key typed once) on the box, then attached
@@ -32,11 +33,19 @@ export type VaultSkill = z.infer<typeof vaultSkillSchema>
 // records. Only names and labels: the token itself is under `tokens/`, or at Composio.
 // A server that grants little at first answers a call needing more with 403 insufficient_scope (MCP
 // step-up authorization): `extraScopes` are asked again at every sign-in, `missingScopes` wait for one.
+// `client`: the OAuth app the person registered at the provider, for a server that registers none on
+// its own. Its secret stays in the item's `.env`, under `secretVar`; a public client has none.
+export const vaultOAuthClientConfigSchema = z.object({
+    clientId: z.string().min(1),
+    tokenAuthMethod: tokenAuthMethodSchema.default('client_secret_post'),
+    secretVar: z.string().optional(),
+})
 export const vaultOAuthSchema = z.object({
     serverName: z.string(),
     url: z.string(),
     extraScopes: z.array(z.string()).optional(),
     missingScopes: z.array(z.string()).optional(),
+    client: vaultOAuthClientConfigSchema.optional(),
 })
 export type VaultOAuth = z.infer<typeof vaultOAuthSchema>
 export const vaultManagedSchema = z.object({ provider: z.string(), serverName: z.string(), accountEmail: z.string().optional() })
@@ -271,3 +280,12 @@ export const coworkerVaultAccountsSchema = z.object({ canAttach: z.boolean(), ac
 export type CoworkerVaultAccounts = z.infer<typeof coworkerVaultAccountsSchema>
 
 export const attachVaultAccountInputSchema = z.object({ itemId: z.string().regex(VAULT_ITEM_ID_RE) })
+
+// `GET /vault/:id/oauth-client`, the one read that carries a stored value back: the hub needs the
+// secret of the person's own OAuth app to sign in and exchange the code.
+export const vaultOAuthClientSchema = z.object({
+    clientId: z.string(),
+    tokenAuthMethod: tokenAuthMethodSchema,
+    clientSecret: z.string().optional(),
+})
+export type VaultOAuthClient = z.infer<typeof vaultOAuthClientSchema>

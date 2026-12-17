@@ -1,15 +1,37 @@
-import type { TokenSlot } from '../tools/mcp-auth.js'
+import type { StoredToken, TokenSlot } from '../tools/mcp-auth.js'
 import { logger } from '../lib/logger.js'
 import { sendNotification } from '../runtime/notify.js'
 import { findVaultItem, updateVaultItem } from './store.js'
 import { loadVaultToken, saveVaultToken } from './tokens.js'
 
+// The OAuth app a person registered at the provider for the item, when the token was signed in with it.
+function ownClientOf(itemId: string, token: StoredToken) {
+    const item = findVaultItem(itemId)
+    const client = item?.config.oauth?.client
+    return item && client && token.clientId === client.clientId ? { item, client } : null
+}
+
+// The secret of that app stays among the item's variables, never in its token: a refresh reads it
+// there, so a secret changed in the Vault is the one sent.
+function withOwnClientSecret(itemId: string, token: StoredToken | null): StoredToken | null {
+    const own = token && ownClientOf(itemId, token)
+    if (!token || !own) return token
+    const clientSecret = own.client.secretVar ? own.item.env[own.client.secretVar] : undefined
+    return { ...token, clientSecret, tokenAuthMethod: own.client.tokenAuthMethod }
+}
+
+function withoutOwnClientSecret(itemId: string, token: StoredToken): StoredToken {
+    if (!ownClientOf(itemId, token)) return token
+    const { clientSecret: _secret, ...rest } = token
+    return rest
+}
+
 // The token of a Vault item, refreshed once for every coworker drawing on it.
 export function vaultTokenSlot(itemId: string, name: string): TokenSlot {
     return {
         key: `vault:${itemId}/${name}`,
-        load: () => loadVaultToken(itemId, name),
-        save: token => saveVaultToken(itemId, name, token),
+        load: async () => withOwnClientSecret(itemId, await loadVaultToken(itemId, name)),
+        save: token => saveVaultToken(itemId, name, withoutOwnClientSecret(itemId, token)),
         refused: () => markVaultItemSignedOut(itemId),
     }
 }
