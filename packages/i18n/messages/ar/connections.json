@@ -576,6 +576,41 @@
         "requestQuota": "اطلب حصة",
         "addHint": "أضف عملية نشر أُنشئت لاحقًا في Azure AI Foundry.",
         "deploymentPlaceholder": "اسم عملية النشر",
-        "addDeployment": "إضافة نشر"
+        "addDeployment": "إضافة نشر",
+        "signInStep": "سجّل الدخول باستخدام Microsoft",
+        "signIn": "سجّل الدخول باستخدام Microsoft",
+        "pickStep": "اختر الاشتراك والنماذج",
+        "createStep": "إنشاء",
+        "subscription": "الاشتراك",
+        "resource": "المورد",
+        "newResource": "مورد جديد، Sweden Central (EU)",
+        "models": "النماذج",
+        "anyRegion": "قد يعمل خارج الاتحاد الأوروبي",
+        "alreadyDeployed": "تم نشره مسبقًا",
+        "create": "إنشاء",
+        "useKey": "استخدم نقطة نهاية ومفتاحًا",
+        "useMicrosoft": "استخدم Microsoft بدلًا من ذلك",
+        "signInFailed": "لم يكتمل تسجيل الدخول عبر Microsoft.",
+        "setupFailed": "تعذّر على Azure إكمال الإعداد.",
+        "partner": {
+            "organization": "المؤسسة",
+            "country": "الدولة",
+            "industry": "المجال"
+        },
+        "progress": {
+            "creating": "جارٍ إنشاء {name}",
+            "reused": "جارٍ استخدام {name}",
+            "deployed": "تم نشر {model}",
+            "notDeployed": "لم يتم نشر {model}: {reason}",
+            "tooSlow": "Azure يستغرق وقتًا طويلًا. حاول مرة أخرى بعد بضع دقائق."
+        },
+        "remarks": {
+            "idle": "سجّل الدخول بحساب Microsoft الذي يدير اشتراك Azure الخاص بك.",
+            "signing-in": "في انتظار Microsoft…",
+            "choosing": "اختر المكان الذي يعمل فيه زملاؤك.",
+            "creating": "جارٍ الإعداد في اشتراكك…",
+            "connected": "يمكن لزملائك العمل عليه.",
+            "retry": "حدث خطأ. حاول مرة أخرى."
+        }
     }
 }

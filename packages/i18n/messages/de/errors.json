@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure kommt mit dem nächsten Update dieser Maschine. Versuche es in Kürze erneut.",
     "azureEndpointInvalid": "Füge den Endpunkt deiner Azure AI Foundry-Ressource ein, z. B. https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure hat diesen Schlüssel abgelehnt. Kopiere Key 1 der Ressource erneut oder frage deinen Admin, ob Schlüssel deaktiviert sind.",
-    "azureDeploymentMissing": "Diese Ressource hat keine Bereitstellung namens {deployment}. Prüfe den Namen in Azure AI Foundry."
+    "azureDeploymentMissing": "Diese Ressource hat keine Bereitstellung namens {deployment}. Prüfe den Namen in Azure AI Foundry.",
+    "azureNotConfigured": "Die Anmeldung mit Microsoft ist auf diesem Server nicht eingerichtet. Verwende einen Endpoint und einen Schlüssel.",
+    "azureSignInExpired": "Die Microsoft-Anmeldung ist abgelaufen. Melde dich erneut an.",
+    "azureSignInFailed": "Microsoft hat die Anmeldung nicht beendet.",
+    "azureAdminConsent": "Deine Organisation verlangt zuerst die Freigabe von {brand} durch den Admin. Schicke ihm diesen Link: {url}",
+    "azureNoSubscription": "Dieses Microsoft-Konto hat kein Azure-Abonnement. Erstelle eines im Azure-Portal und melde dich dann erneut an.",
+    "azureForbidden": "Dieses Konto kann in diesem Abonnement keine Ressourcen erstellen. Bitte um die Rolle Contributor oder wähle ein anderes Abonnement.",
+    "azureNoQuota": "Dieses Abonnement hat noch kein Kontingent für dieses Modell.",
+    "azureNoDeployment": "Kein Modell bereitstellbar.",
+    "azureSetupFailed": "Azure hat die Einrichtung abgelehnt: {reason}"
 }

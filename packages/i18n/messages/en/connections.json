@@ -657,6 +657,41 @@
         "requestQuota": "Ask for quota",
         "addHint": "Add a deployment made in Azure AI Foundry since.",
         "deploymentPlaceholder": "deployment name",
-        "addDeployment": "Add a deployment"
+        "addDeployment": "Add a deployment",
+        "signInStep": "Sign in with Microsoft",
+        "signIn": "Sign in with Microsoft",
+        "pickStep": "Pick the subscription and the models",
+        "createStep": "Create",
+        "subscription": "Subscription",
+        "resource": "Resource",
+        "newResource": "New resource, Sweden Central (EU)",
+        "models": "Models",
+        "anyRegion": "May run outside the EU",
+        "alreadyDeployed": "Already deployed",
+        "create": "Create",
+        "useKey": "Use an endpoint and a key",
+        "useMicrosoft": "Sign in with Microsoft instead",
+        "signInFailed": "The Microsoft sign-in did not finish.",
+        "setupFailed": "Azure could not finish the set-up.",
+        "partner": {
+            "organization": "Organization",
+            "country": "Country",
+            "industry": "Industry"
+        },
+        "progress": {
+            "creating": "Creating {name}",
+            "reused": "Using {name}",
+            "deployed": "{model} deployed",
+            "notDeployed": "{model} not deployed: {reason}",
+            "tooSlow": "Azure is taking too long. Try again in a few minutes."
+        },
+        "remarks": {
+            "idle": "Sign in with the Microsoft account that runs your Azure subscription.",
+            "signing-in": "Waiting for Microsoft…",
+            "choosing": "Pick where your coworkers run.",
+            "creating": "Setting it up in your subscription…",
+            "connected": "Your coworkers can run on it.",
+            "retry": "Something went wrong. Try again."
+        }
     }
 }

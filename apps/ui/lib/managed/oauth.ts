@@ -62,7 +62,7 @@ export function buildManagedAuthorizeUrl(cfg: ManagedOAuthConfig, clientId: stri
 
 export type ManagedToken = { accessToken: string; refreshToken?: string; expiresAt?: number; scope?: string }
 
-export async function exchangeManagedCode(cfg: ManagedOAuthConfig, clientId: string, clientSecret: string, ctx: ManagedOAuthContext, code: string): Promise<ManagedToken> {
+export async function exchangeManagedCode(cfg: Pick<ManagedOAuthConfig, 'tokenEndpoint'>, clientId: string, clientSecret: string, ctx: Pick<ManagedOAuthContext, 'redirectUri' | 'verifier'>, code: string): Promise<ManagedToken> {
     const body = new URLSearchParams({
         grant_type: 'authorization_code',
         code,

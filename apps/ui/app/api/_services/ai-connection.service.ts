@@ -68,6 +68,7 @@ import { providerKeyProblem } from '@/lib/engine/verify-provider-key'
 import { assertPublicUrl } from '@/lib/net/public-fetch'
 import { AppError, type ActionFailure, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
+import { isAzureSignInOffered } from '@/lib/azure/entra'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { type BoxRoutes, type ModelRoute, NO_BOX_ROUTES, AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, CLOUDFLARE_ACCESS_DETAIL, azureEndpointOf, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 import { z } from 'zod'
@@ -210,8 +211,9 @@ async function isRoutingOffered(conn: EngineConnection | null | undefined): Prom
 
 // `opencodeOffered`: whether this workspace's engine runs OpenCode. `customOffered`: whether it runs
 // custom endpoints. `grokOffered`: whether it runs a Grok plan. `antigravityOffered`: whether it runs a
-// Google AI plan. `azureOffered`: whether it runs an Azure resource. `routingOffered`: whether it routes.
-export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; azureOffered: boolean; routingOffered: boolean }
+// Google AI plan. `azureOffered`: whether it runs an Azure resource, `azureSignInOffered` whether this
+// server can set one up through a Microsoft sign-in. `routingOffered`: whether it routes.
+export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; azureOffered: boolean; azureSignInOffered: boolean; routingOffered: boolean }
 
 // A workspace whose machine is not claimed yet has nothing plugged in, and is offered every provider.
 export async function listAiConnectionsWithOffers(workspaceId: number, { fresh = false }: { fresh?: boolean } = {}): Promise<AiConnectionsList> {
@@ -225,7 +227,7 @@ export async function listAiConnectionsWithOffers(workspaceId: number, { fresh =
         isAzureOffered(engine?.conn).catch(() => false),
         isRoutingOffered(engine?.conn).catch(() => false),
     ])
-    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, azureOffered, routingOffered }
+    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, azureOffered, azureSignInOffered: isAzureSignInOffered(), routingOffered }
 }
 
 // The mobile app and the routes reach this without the web's list, so the rule is held here too.
@@ -276,8 +278,9 @@ async function assertCustomHeaders(conn: EngineConnection, headers: Record<strin
 
 // An Azure resource is reached at the one address its key belongs to, whichever of the portal's three
 // the person pasted; an address that is not Azure's is refused before the key goes anywhere.
-function withAzureEndpoint<Input extends { baseUrl?: string }>(provider: string, params: Input): Input {
-    if (provider !== 'azure' || params.baseUrl === undefined) return params
+// The Microsoft sign-in hands over the address Azure itself gave the resource it made.
+function withAzureEndpoint<Input extends { baseUrl?: string }>(provider: string, params: Input, { signedIn }: SignInOrigin = {}): Input {
+    if (provider !== 'azure' || params.baseUrl === undefined || signedIn) return params
     const endpoint = azureEndpointOf(params.baseUrl)
     if (!endpoint) throw new ConnectionInputError('azureEndpointInvalid')
     return { ...params, baseUrl: endpoint }
@@ -296,11 +299,11 @@ function azureProbeRefusal(err: unknown): ConnectionInputError | null {
 // Throws NoPlanError (capacity.service) when the workspace has no plan: without one there is no machine to hold a
 // credential, whatever the user pastes.
 export async function createAiConnection(workspaceId: number, input: CreateBoxConnectionInput, origin: SignInOrigin = {}): Promise<BoxConnection> {
-    const params = withAzureEndpoint(input.provider, input)
+    const params = withAzureEndpoint(input.provider, input, origin)
     assertNotPastedGrok(params.provider, origin)
     assertNotPastedAntigravity(params.provider)
     assertValidClaudeToken(params.keys)
-    await assertPublicBaseUrl(params.baseUrl)
+    if (!(params.provider === 'azure' && origin.signedIn)) await assertPublicBaseUrl(params.baseUrl)
     await assertClaudePlanOffered(workspaceId, params.provider)
     const conn = await connectionForCreate(workspaceId)
     await assertProviderOffered(params.provider, conn)

@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure, bu makinenin bir sonraki güncellemesiyle geliyor. Biraz sonra tekrar deneyin.",
     "azureEndpointInvalid": "Azure AI Foundry kaynağınızın uç noktasını yapıştırın, örneğin https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure bu anahtarı reddetti. Kaynağın Key 1 değerini yeniden kopyalayın veya yöneticinize anahtarların kapalı olup olmadığını sorun.",
-    "azureDeploymentMissing": "Bu kaynakta adı {deployment} olan bir dağıtım yok. Adını Azure AI Foundry'de kontrol edin."
+    "azureDeploymentMissing": "Bu kaynakta adı {deployment} olan bir dağıtım yok. Adını Azure AI Foundry'de kontrol edin.",
+    "azureNotConfigured": "Microsoft ile oturum açma bu sunucuda kurulu değil. Bir endpoint ve anahtar kullanın.",
+    "azureSignInExpired": "Microsoft oturumunun süresi doldu. Tekrar oturum açın.",
+    "azureSignInFailed": "Microsoft oturum açmayı tamamlamadı. Tekrar deneyin.",
+    "azureAdminConsent": "Kuruluşunuz önce yöneticisinin {brand} onaylamasını istiyor. Ona şu bağlantıyı gönderin: {url}",
+    "azureNoSubscription": "Bu Microsoft hesabının Azure aboneliği yok. Azure portalında bir abonelik oluşturun, sonra tekrar oturum açın.",
+    "azureForbidden": "Bu hesap bu abonelikte kaynak oluşturamaz. Contributor rolünü isteyin veya başka bir abonelik seçin.",
+    "azureNoQuota": "Bu aboneliğin bu model için henüz kotası yok.",
+    "azureNoDeployment": "Bu kaynağa hiçbir model dağıtılamadı.",
+    "azureSetupFailed": "Azure kurulumu reddetti: {reason}"
 }

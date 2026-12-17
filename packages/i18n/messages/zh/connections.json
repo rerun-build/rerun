@@ -576,6 +576,41 @@
         "requestQuota": "申请配额",
         "addHint": "添加之后在 Azure AI Foundry 中创建的部署。",
         "deploymentPlaceholder": "部署名称",
-        "addDeployment": "添加部署"
+        "addDeployment": "添加部署",
+        "signInStep": "使用 Microsoft 登录",
+        "signIn": "使用 Microsoft 登录",
+        "pickStep": "选择订阅和模型",
+        "createStep": "创建",
+        "subscription": "订阅",
+        "resource": "资源",
+        "newResource": "新资源，Sweden Central (EU)",
+        "models": "模型",
+        "anyRegion": "可能在欧盟以外运行",
+        "alreadyDeployed": "已部署",
+        "create": "创建",
+        "useKey": "使用端点和密钥",
+        "useMicrosoft": "改用 Microsoft 登录",
+        "signInFailed": "Microsoft 登录未完成。",
+        "setupFailed": "Azure 未能完成设置。",
+        "partner": {
+            "organization": "组织",
+            "country": "国家/地区",
+            "industry": "行业"
+        },
+        "progress": {
+            "creating": "正在创建 {name}",
+            "reused": "正在使用 {name}",
+            "deployed": "{model} 已部署",
+            "notDeployed": "{model} 未部署：{reason}",
+            "tooSlow": "Azure 耗时过长。请几分钟后重试。"
+        },
+        "remarks": {
+            "idle": "请使用管理您 Azure 订阅的 Microsoft 账号登录。",
+            "signing-in": "正在等待 Microsoft…",
+            "choosing": "选择您的同事在哪里运行。",
+            "creating": "正在您的订阅中设置…",
+            "connected": "您的同事可以在其上运行。",
+            "retry": "出了点问题。请重试。"
+        }
     }
 }

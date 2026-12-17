@@ -576,6 +576,41 @@
         "requestQuota": "Запросить квоту",
         "addHint": "Добавьте развёртывание, созданное в Azure AI Foundry позже.",
         "deploymentPlaceholder": "название развёртывания",
-        "addDeployment": "Добавить развертывание"
+        "addDeployment": "Добавить развертывание",
+        "signInStep": "Войти через Microsoft",
+        "signIn": "Войти через Microsoft",
+        "pickStep": "Выберите подписку и модели",
+        "createStep": "Создать",
+        "subscription": "Подписка",
+        "resource": "Ресурс",
+        "newResource": "Новый ресурс, Sweden Central (EU)",
+        "models": "Модели",
+        "anyRegion": "Может работать за пределами EU",
+        "alreadyDeployed": "Уже развёрнуто",
+        "create": "Создать",
+        "useKey": "Использовать конечную точку и ключ",
+        "useMicrosoft": "Вместо этого войти через Microsoft",
+        "signInFailed": "Вход через Microsoft не завершён.",
+        "setupFailed": "Azure не удалось завершить настройку.",
+        "partner": {
+            "organization": "Организация",
+            "country": "Страна",
+            "industry": "Отрасль"
+        },
+        "progress": {
+            "creating": "Создание {name}",
+            "reused": "Используется {name}",
+            "deployed": "{model} развёрнуто",
+            "notDeployed": "{model} не развёрнуто: {reason}",
+            "tooSlow": "Azure отвечает слишком долго. Повторите попытку через несколько минут."
+        },
+        "remarks": {
+            "idle": "Войдите с аккаунтом Microsoft, который управляет вашей подпиской Azure.",
+            "signing-in": "Ожидание ответа Microsoft…",
+            "choosing": "Выберите, где будут работать ваши коллеги.",
+            "creating": "Настройка в вашей подписке…",
+            "connected": "Ваши коллеги могут работать на нём.",
+            "retry": "Что-то пошло не так. Повторите попытку."
+        }
     }
 }

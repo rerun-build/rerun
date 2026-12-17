@@ -576,6 +576,41 @@
         "requestQuota": "Kota iste",
         "addHint": "Azure AI Foundry'de sonradan oluşturulan bir dağıtım ekleyin.",
         "deploymentPlaceholder": "dağıtım adı",
-        "addDeployment": "Dağıtım ekle"
+        "addDeployment": "Dağıtım ekle",
+        "signInStep": "Microsoft ile oturum aç",
+        "signIn": "Microsoft ile oturum aç",
+        "pickStep": "Aboneliği ve modelleri seçin",
+        "createStep": "Oluştur",
+        "subscription": "Abonelik",
+        "resource": "Kaynak",
+        "newResource": "Yeni kaynak, Sweden Central (EU)",
+        "models": "Modeller",
+        "anyRegion": "AB dışında çalışabilir",
+        "alreadyDeployed": "Zaten dağıtıldı",
+        "create": "Oluştur",
+        "useKey": "Endpoint ve anahtar kullan",
+        "useMicrosoft": "Bunun yerine Microsoft ile oturum aç",
+        "signInFailed": "Microsoft oturumu tamamlanmadı.",
+        "setupFailed": "Azure kurulumu tamamlayamadı.",
+        "partner": {
+            "organization": "Kuruluş",
+            "country": "Ülke",
+            "industry": "Sektör"
+        },
+        "progress": {
+            "creating": "{name} oluşturuluyor",
+            "reused": "{name} kullanılıyor",
+            "deployed": "{model} dağıtıldı",
+            "notDeployed": "{model} dağıtılmadı: {reason}",
+            "tooSlow": "Azure çok uzun sürüyor. Birkaç dakika sonra tekrar deneyin."
+        },
+        "remarks": {
+            "idle": "Azure aboneliğinizi yöneten Microsoft hesabıyla oturum açın.",
+            "signing-in": "Microsoft bekleniyor…",
+            "choosing": "Coworker'ların nerede çalışsın?",
+            "creating": "Aboneliğinizde kuruluyor…",
+            "connected": "Coworker'larınız üzerinde çalışabilir.",
+            "retry": "Bir sorun oluştu. Tekrar deneyin."
+        }
     }
 }

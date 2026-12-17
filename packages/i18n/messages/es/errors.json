@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure llegará con la próxima actualización de esta máquina. Inténtalo de nuevo en un rato.",
     "azureEndpointInvalid": "Pega el endpoint de tu recurso de Azure AI Foundry, como https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure rechazó esta clave. Vuelve a copiar la Key 1 del recurso o pregunta a tu admin si las claves están desactivadas.",
-    "azureDeploymentMissing": "Este recurso no tiene ninguna implementación llamada {deployment}. Comprueba su nombre en Azure AI Foundry."
+    "azureDeploymentMissing": "Este recurso no tiene ninguna implementación llamada {deployment}. Comprueba su nombre en Azure AI Foundry.",
+    "azureNotConfigured": "El inicio de sesión con Microsoft no está configurado en este servidor. Usa un endpoint y una clave.",
+    "azureSignInExpired": "El inicio de sesión caducó. Entra de nuevo.",
+    "azureSignInFailed": "Microsoft no completó el inicio de sesión. Inténtalo de nuevo.",
+    "azureAdminConsent": "Tu organización pide primero a su administrador que apruebe {brand}. Envíale este enlace: {url}",
+    "azureNoSubscription": "Esta cuenta de Microsoft no tiene ninguna suscripción de Azure. Crea una en el portal de Azure y vuelve a iniciar sesión.",
+    "azureForbidden": "Esta cuenta no puede crear recursos en esta suscripción. Pide el rol Contributor o elige otra suscripción.",
+    "azureNoQuota": "Esta suscripción aún no tiene cuota para ese modelo.",
+    "azureNoDeployment": "No se pudo desplegar ningún modelo en este recurso.",
+    "azureSetupFailed": "Azure rechazó la configuración: {reason}"
 }

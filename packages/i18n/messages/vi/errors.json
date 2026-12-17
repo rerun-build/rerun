@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure sẽ có trong bản cập nhật tới của máy này. Hãy thử lại sau ít phút.",
     "azureEndpointInvalid": "Dán endpoint của tài nguyên Azure AI Foundry, ví dụ https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure đã từ chối khóa này. Hãy sao chép lại Key 1 của tài nguyên hoặc hỏi quản trị viên xem khóa có bị tắt không.",
-    "azureDeploymentMissing": "Tài nguyên này không có deployment nào tên {deployment}. Hãy kiểm tra tên trong Azure AI Foundry."
+    "azureDeploymentMissing": "Tài nguyên này không có deployment nào tên {deployment}. Hãy kiểm tra tên trong Azure AI Foundry.",
+    "azureNotConfigured": "Máy chủ này chưa thiết lập đăng nhập bằng Microsoft. Hãy dùng endpoint và khóa.",
+    "azureSignInExpired": "Phiên đăng nhập Microsoft đã hết hạn. Hãy đăng nhập lại.",
+    "azureSignInFailed": "Microsoft chưa hoàn tất đăng nhập. Hãy thử lại.",
+    "azureAdminConsent": "Tổ chức của bạn yêu cầu quản trị viên duyệt {brand} trước. Hãy gửi cho họ liên kết này: {url}",
+    "azureNoSubscription": "Tài khoản Microsoft này không có gói đăng ký Azure. Hãy tạo một gói trong cổng Azure rồi đăng nhập lại.",
+    "azureForbidden": "Tài khoản này không thể tạo tài nguyên trong gói đăng ký này. Hãy xin vai trò Contributor hoặc chọn gói đăng ký khác.",
+    "azureNoQuota": "Gói đăng ký này chưa có hạn mức cho model đó.",
+    "azureNoDeployment": "Không thể triển khai model nào trên tài nguyên này.",
+    "azureSetupFailed": "Azure đã từ chối thiết lập: {reason}"
 }

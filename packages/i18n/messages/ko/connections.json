@@ -576,6 +576,41 @@
         "requestQuota": "할당량 요청하기",
         "addHint": "이후 Azure AI Foundry에서 만든 배포를 추가하세요.",
         "deploymentPlaceholder": "배포 이름",
-        "addDeployment": "배포 추가"
+        "addDeployment": "배포 추가",
+        "signInStep": "Microsoft로 로그인",
+        "signIn": "Microsoft로 로그인",
+        "pickStep": "구독과 모델 선택",
+        "createStep": "만들기",
+        "subscription": "구독",
+        "resource": "리소스",
+        "newResource": "새 리소스, Sweden Central (EU)",
+        "models": "모델",
+        "anyRegion": "EU 밖에서 실행될 수 있어요",
+        "alreadyDeployed": "이미 배포됨",
+        "create": "만들기",
+        "useKey": "엔드포인트와 키 사용",
+        "useMicrosoft": "대신 Microsoft로 로그인",
+        "signInFailed": "Microsoft 로그인을 완료하지 못했어요.",
+        "setupFailed": "Azure에서 설정을 완료하지 못했어요.",
+        "partner": {
+            "organization": "조직",
+            "country": "국가",
+            "industry": "업종"
+        },
+        "progress": {
+            "creating": "{name} 만드는 중",
+            "reused": "{name} 사용 중",
+            "deployed": "{model} 배포됨",
+            "notDeployed": "{model} 배포 안 됨: {reason}",
+            "tooSlow": "Azure 응답이 너무 오래 걸려요. 몇 분 뒤에 다시 시도하세요."
+        },
+        "remarks": {
+            "idle": "Azure 구독을 관리하는 Microsoft 계정으로 로그인하세요.",
+            "signing-in": "Microsoft를 기다리는 중…",
+            "choosing": "동료가 실행될 위치를 선택하세요.",
+            "creating": "구독에 설정하는 중…",
+            "connected": "이제 동료가 여기서 실행될 수 있어요.",
+            "retry": "문제가 생겼어요. 다시 시도하세요."
+        }
     }
 }

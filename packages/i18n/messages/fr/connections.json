@@ -576,6 +576,41 @@
         "requestQuota": "Demander du quota",
         "addHint": "Ajoutez un déploiement créé depuis dans Azure AI Foundry.",
         "deploymentPlaceholder": "nom du déploiement",
-        "addDeployment": "Ajouter un déploiement"
+        "addDeployment": "Ajouter un déploiement",
+        "signInStep": "Se connecter avec Microsoft",
+        "signIn": "Se connecter avec Microsoft",
+        "pickStep": "Choisissez l'abonnement et les modèles",
+        "createStep": "Créer",
+        "subscription": "Abonnement",
+        "resource": "Ressource",
+        "newResource": "Nouvelle ressource, Sweden Central (EU)",
+        "models": "Modèles",
+        "anyRegion": "Peut s'exécuter hors de l'UE",
+        "alreadyDeployed": "Déjà déployé",
+        "create": "Créer",
+        "useKey": "Utiliser un endpoint et une clé",
+        "useMicrosoft": "Se connecter avec Microsoft à la place",
+        "signInFailed": "La connexion Microsoft n'a pas abouti.",
+        "setupFailed": "Azure n'a pas pu terminer la configuration.",
+        "partner": {
+            "organization": "Organisation",
+            "country": "Pays",
+            "industry": "Secteur"
+        },
+        "progress": {
+            "creating": "Création de {name}",
+            "reused": "Utilisation de {name}",
+            "deployed": "{model} déployé",
+            "notDeployed": "{model} non déployé : {reason}",
+            "tooSlow": "Azure met trop de temps. Réessayez dans quelques minutes."
+        },
+        "remarks": {
+            "idle": "Connectez-vous avec le compte Microsoft qui gère votre abonnement Azure.",
+            "signing-in": "En attente de Microsoft…",
+            "choosing": "Choisissez où vos coworkers s'exécutent.",
+            "creating": "Configuration dans votre abonnement…",
+            "connected": "Vos coworkers peuvent s'y exécuter.",
+            "retry": "Un problème est survenu. Réessayez."
+        }
     }
 }

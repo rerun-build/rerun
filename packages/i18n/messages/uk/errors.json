@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure зʼявиться з наступним оновленням цієї машини. Спробуйте ще раз трохи згодом.",
     "azureEndpointInvalid": "Вставте кінцеву точку ресурсу Azure AI Foundry, наприклад https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure відхилив цей ключ. Скопіюйте Key 1 ресурсу ще раз або запитайте адміністратора, чи вимкнено ключі.",
-    "azureDeploymentMissing": "У цього ресурсу немає розгортання з назвою {deployment}. Перевірте назву в Azure AI Foundry."
+    "azureDeploymentMissing": "У цього ресурсу немає розгортання з назвою {deployment}. Перевірте назву в Azure AI Foundry.",
+    "azureNotConfigured": "Вхід через Microsoft не налаштовано на цьому сервері. Використайте кінцеву точку та ключ.",
+    "azureSignInExpired": "Сеанс входу через Microsoft завершився. Увійдіть ще раз.",
+    "azureSignInFailed": "Microsoft не завершила вхід. Спробуйте ще раз.",
+    "azureAdminConsent": "Ваша організація просить, щоб адміністратор спершу схвалив {brand}. Надішліть йому це посилання: {url}",
+    "azureNoSubscription": "У цьому обліковому записі Microsoft немає підписки Azure. Створіть її на порталі Azure, а потім увійдіть ще раз.",
+    "azureForbidden": "Цей обліковий запис не може створювати ресурси в цій підписці. Попросіть роль Contributor або виберіть іншу підписку.",
+    "azureNoQuota": "Для цієї підписки ще немає квоти на цю модель.",
+    "azureNoDeployment": "Жодну модель не вдалося розгорнути на цьому ресурсі.",
+    "azureSetupFailed": "Azure відхилив налаштування: {reason}"
 }

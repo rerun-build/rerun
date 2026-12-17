@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azureはこのマシンの次回アップデートで利用できるようになります。しばらくしてからもう一度お試しください。",
     "azureEndpointInvalid": "Azure AI Foundryリソースのエンドポイントを貼り付けてください。例：https://name.services.ai.azure.com",
     "azureKeyRefused": "Azureがこのキーを拒否しました。リソースのKey 1をもう一度コピーするか、キーが無効になっていないか管理者に確認してください。",
-    "azureDeploymentMissing": "このリソースには{deployment}という名前のデプロイがありません。Azure AI Foundryで名前を確認してください。"
+    "azureDeploymentMissing": "このリソースには{deployment}という名前のデプロイがありません。Azure AI Foundryで名前を確認してください。",
+    "azureNotConfigured": "このサーバーではMicrosoftでのサインインが設定されていません。エンドポイントとキーを使ってください。",
+    "azureSignInExpired": "Microsoftのサインインの有効期限が切れました。もう一度サインインしてください。",
+    "azureSignInFailed": "Microsoftがサインインを完了しませんでした。もう一度お試しください。",
+    "azureAdminConsent": "組織の管理者が先に{brand}を承認する必要があります。管理者に次のリンクを送ってください：{url}",
+    "azureNoSubscription": "このMicrosoftアカウントにはAzureサブスクリプションがありません。Azureポータルで作成してから、もう一度サインインしてください。",
+    "azureForbidden": "このアカウントではこのサブスクリプションにリソースを作成できません。Contributorロールを依頼するか、別のサブスクリプションを選択してください。",
+    "azureNoQuota": "このサブスクリプションには、そのモデルのクォータがまだありません。",
+    "azureNoDeployment": "このリソースにデプロイできるモデルがありませんでした。",
+    "azureSetupFailed": "Azureがセットアップを拒否しました：{reason}"
 }

@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure появится с ближайшим обновлением этой машины. Попробуйте ещё раз чуть позже.",
     "azureEndpointInvalid": "Вставьте эндпоинт ресурса Azure AI Foundry, например https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure отклонил этот ключ. Скопируйте Key 1 ресурса ещё раз или спросите администратора, не отключены ли ключи.",
-    "azureDeploymentMissing": "В этом ресурсе нет развёртывания с названием {deployment}. Проверьте название в Azure AI Foundry."
+    "azureDeploymentMissing": "В этом ресурсе нет развёртывания с названием {deployment}. Проверьте название в Azure AI Foundry.",
+    "azureNotConfigured": "Вход через Microsoft не настроен на этом сервере. Используйте конечную точку и ключ.",
+    "azureSignInExpired": "Срок действия входа через Microsoft истёк. Войдите снова.",
+    "azureSignInFailed": "Microsoft не завершил вход. Повторите попытку.",
+    "azureAdminConsent": "Ваша организация просит, чтобы администратор сначала одобрил {brand}. Отправьте ему эту ссылку: {url}",
+    "azureNoSubscription": "В этом аккаунте Microsoft нет подписки Azure. Создайте её на портале Azure и войдите снова.",
+    "azureForbidden": "Этот аккаунт не может создавать ресурсы в этой подписке. Запросите роль Contributor или выберите другую подписку.",
+    "azureNoQuota": "У этой подписки пока нет квоты на эту модель.",
+    "azureNoDeployment": "Не удалось развернуть ни одну модель на этом ресурсе.",
+    "azureSetupFailed": "Azure отклонил настройку: {reason}"
 }

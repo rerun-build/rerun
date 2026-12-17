@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure komt met de volgende update van deze machine. Probeer het over een poosje opnieuw.",
     "azureEndpointInvalid": "Plak het endpoint van je Azure AI Foundry-resource, zoals https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure heeft deze sleutel geweigerd. Kopieer Key 1 van de resource opnieuw of vraag je beheerder of sleutels zijn uitgezet.",
-    "azureDeploymentMissing": "Deze resource heeft geen deployment met de naam {deployment}. Controleer de naam in Azure AI Foundry."
+    "azureDeploymentMissing": "Deze resource heeft geen deployment met de naam {deployment}. Controleer de naam in Azure AI Foundry.",
+    "azureNotConfigured": "Inloggen met Microsoft is niet ingesteld op deze server. Gebruik een endpoint en een sleutel.",
+    "azureSignInExpired": "De Microsoft-login is verlopen. Log opnieuw in.",
+    "azureSignInFailed": "Microsoft heeft het inloggen niet voltooid. Probeer het opnieuw.",
+    "azureAdminConsent": "Je organisatie vraagt eerst goedkeuring van {brand} door de beheerder. Stuur de beheerder deze link: {url}",
+    "azureNoSubscription": "Dit Microsoft-account heeft geen Azure-abonnement. Maak er een aan in de Azure-portal en log daarna opnieuw in.",
+    "azureForbidden": "Dit account kan geen resources aanmaken in dit abonnement. Vraag de rol Contributor aan of kies een ander abonnement.",
+    "azureNoQuota": "Dit abonnement heeft nog geen quotum voor dat model.",
+    "azureNoDeployment": "Er kon geen model op deze resource worden uitgerold.",
+    "azureSetupFailed": "Azure heeft de installatie geweigerd: {reason}"
 }

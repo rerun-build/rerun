@@ -576,6 +576,41 @@
         "requestQuota": "Cere cotă",
         "addHint": "Adăugați o implementare creată între timp în Azure AI Foundry.",
         "deploymentPlaceholder": "numele implementării",
-        "addDeployment": "Adaugă o implementare"
+        "addDeployment": "Adaugă o implementare",
+        "signInStep": "Conectați-vă cu Microsoft",
+        "signIn": "Conectați-vă cu Microsoft",
+        "pickStep": "Alegeți abonamentul și modelele",
+        "createStep": "Creați",
+        "subscription": "Abonament",
+        "resource": "Resursă",
+        "newResource": "Resursă nouă, Sweden Central (EU)",
+        "models": "Modele",
+        "anyRegion": "Poate rula în afara EU",
+        "alreadyDeployed": "Deja implementat",
+        "create": "Creați",
+        "useKey": "Utilizați un endpoint și o cheie",
+        "useMicrosoft": "Conectați-vă cu Microsoft în schimb",
+        "signInFailed": "Conectarea cu Microsoft nu s-a finalizat.",
+        "setupFailed": "Azure nu a putut finaliza configurarea.",
+        "partner": {
+            "organization": "Organizație",
+            "country": "Țară",
+            "industry": "Industrie"
+        },
+        "progress": {
+            "creating": "Se creează {name}",
+            "reused": "Se utilizează {name}",
+            "deployed": "{model} implementat",
+            "notDeployed": "{model} neimplementat: {reason}",
+            "tooSlow": "Azure răspunde prea lent. Reîncercați peste câteva minute."
+        },
+        "remarks": {
+            "idle": "Conectați-vă cu contul Microsoft care administrează abonamentul Azure.",
+            "signing-in": "Se așteaptă Microsoft…",
+            "choosing": "Alegeți unde rulează coworkerii.",
+            "creating": "Se configurează în abonamentul dumneavoastră…",
+            "connected": "Coworkerii pot rula pe acesta.",
+            "retry": "A apărut o eroare. Reîncercați."
+        }
     }
 }

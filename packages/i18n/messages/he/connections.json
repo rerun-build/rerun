@@ -576,6 +576,41 @@
         "requestQuota": "בקשת מכסה",
         "addHint": "להוסיף פריסה שנוצרה מאז ב-Azure AI Foundry.",
         "deploymentPlaceholder": "שם הפריסה",
-        "addDeployment": "הוספת פריסה"
+        "addDeployment": "הוספת פריסה",
+        "signInStep": "להיכנס באמצעות Microsoft",
+        "signIn": "להיכנס באמצעות Microsoft",
+        "pickStep": "בחר את המנוי ואת המודלים",
+        "createStep": "ליצור",
+        "subscription": "מנוי",
+        "resource": "משאב",
+        "newResource": "משאב חדש, Sweden Central (EU)",
+        "models": "מודלים",
+        "anyRegion": "עשוי לפעול מחוץ ל-EU",
+        "alreadyDeployed": "כבר פרוס",
+        "create": "ליצור",
+        "useKey": "להשתמש ב-endpoint ובמפתח",
+        "useMicrosoft": "להיכנס באמצעות Microsoft במקום",
+        "signInFailed": "הכניסה עם Microsoft לא הסתיימה.",
+        "setupFailed": "Azure לא הצליח לסיים את ההגדרה.",
+        "partner": {
+            "organization": "ארגון",
+            "country": "מדינה",
+            "industry": "תחום"
+        },
+        "progress": {
+            "creating": "יוצר את {name}",
+            "reused": "משתמש ב-{name}",
+            "deployed": "{model} נפרס",
+            "notDeployed": "{model} לא נפרס: {reason}",
+            "tooSlow": "Azure לוקח יותר מדי זמן. נסה שוב בעוד כמה דקות."
+        },
+        "remarks": {
+            "idle": "היכנס עם חשבון Microsoft שמנהל את מנוי ה-Azure שלך.",
+            "signing-in": "ממתין ל-Microsoft…",
+            "choosing": "בחר איפה העמיתים שלך פועלים.",
+            "creating": "מגדיר במנוי שלך…",
+            "connected": "העמיתים שלך יכולים לפעול עליו.",
+            "retry": "משהו השתבש. נסה שוב."
+        }
     }
 }

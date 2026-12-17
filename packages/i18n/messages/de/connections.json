@@ -576,6 +576,41 @@
         "requestQuota": "Kontingent anfragen",
         "addHint": "Neue Bereitstellung aus Azure AI Foundry hinzufügen.",
         "deploymentPlaceholder": "Name der Bereitstellung",
-        "addDeployment": "Bereitstellung hinzufügen"
+        "addDeployment": "Bereitstellung hinzufügen",
+        "signInStep": "Mit Microsoft anmelden",
+        "signIn": "Mit Microsoft anmelden",
+        "pickStep": "Wähle das Abonnement und die Modelle",
+        "createStep": "Erstellen",
+        "subscription": "Abonnement",
+        "resource": "Ressource",
+        "newResource": "Neue Ressource, Sweden Central (EU)",
+        "models": "Modelle",
+        "anyRegion": "Läuft evtl. außerhalb der EU",
+        "alreadyDeployed": "Bereits bereitgestellt",
+        "create": "Erstellen",
+        "useKey": "Endpoint und Schlüssel verwenden",
+        "useMicrosoft": "Stattdessen mit Microsoft anmelden",
+        "signInFailed": "Die Microsoft-Anmeldung wurde nicht abgeschlossen.",
+        "setupFailed": "Azure konnte die Einrichtung nicht abschließen.",
+        "partner": {
+            "organization": "Organisation",
+            "country": "Land",
+            "industry": "Branche"
+        },
+        "progress": {
+            "creating": "{name} wird erstellt",
+            "reused": "{name} wird verwendet",
+            "deployed": "{model} bereitgestellt",
+            "notDeployed": "{model} nicht bereitgestellt: {reason}",
+            "tooSlow": "Azure braucht zu lange. Versuche es in ein paar Minuten erneut."
+        },
+        "remarks": {
+            "idle": "Melde dich mit dem Microsoft-Konto an, das dein Azure-Abonnement verwaltet.",
+            "signing-in": "Warten auf Microsoft…",
+            "choosing": "Wähle, wo deine Coworker laufen.",
+            "creating": "Wird in deinem Abonnement eingerichtet…",
+            "connected": "Deine Coworker können darauf laufen.",
+            "retry": "Fehler. Versuche es erneut."
+        }
     }
 }

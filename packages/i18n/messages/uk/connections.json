@@ -576,6 +576,41 @@
         "requestQuota": "Запросити квоту",
         "addHint": "Додайте розгортання, створене в Azure AI Foundry пізніше.",
         "deploymentPlaceholder": "назва розгортання",
-        "addDeployment": "Додати розгортання"
+        "addDeployment": "Додати розгортання",
+        "signInStep": "Увійти через Microsoft",
+        "signIn": "Увійти через Microsoft",
+        "pickStep": "Виберіть підписку та моделі",
+        "createStep": "Створити",
+        "subscription": "Підписка",
+        "resource": "Ресурс",
+        "newResource": "Новий ресурс, Sweden Central (EU)",
+        "models": "Моделі",
+        "anyRegion": "Може працювати поза межами EU",
+        "alreadyDeployed": "Уже розгорнуто",
+        "create": "Створити",
+        "useKey": "Використати кінцеву точку та ключ",
+        "useMicrosoft": "Натомість увійти через Microsoft",
+        "signInFailed": "Вхід через Microsoft не завершено.",
+        "setupFailed": "Azure не вдалося завершити налаштування.",
+        "partner": {
+            "organization": "Організація",
+            "country": "Країна",
+            "industry": "Галузь"
+        },
+        "progress": {
+            "creating": "Створення {name}",
+            "reused": "Використання {name}",
+            "deployed": "{model} розгорнуто",
+            "notDeployed": "{model} не розгорнуто: {reason}",
+            "tooSlow": "Azure відповідає надто довго. Спробуйте ще раз за кілька хвилин."
+        },
+        "remarks": {
+            "idle": "Увійдіть через обліковий запис Microsoft, який керує вашою підпискою Azure.",
+            "signing-in": "Очікування Microsoft…",
+            "choosing": "Виберіть, де працюватимуть ваші колеги.",
+            "creating": "Налаштування у вашій підписці…",
+            "connected": "Ваші колеги можуть на ньому працювати.",
+            "retry": "Щось пішло не так. Спробуйте ще раз."
+        }
     }
 }

@@ -576,6 +576,41 @@
         "requestQuota": "Quotum aanvragen",
         "addHint": "Voeg een nieuwe deployment uit Azure AI Foundry toe.",
         "deploymentPlaceholder": "naam van deployment",
-        "addDeployment": "Deployment toevoegen"
+        "addDeployment": "Deployment toevoegen",
+        "signInStep": "Inloggen met Microsoft",
+        "signIn": "Inloggen met Microsoft",
+        "pickStep": "Kies het abonnement en de modellen",
+        "createStep": "Aanmaken",
+        "subscription": "Abonnement",
+        "resource": "Resource",
+        "newResource": "Nieuwe resource, Sweden Central (EU)",
+        "models": "Modellen",
+        "anyRegion": "Kan buiten de EU draaien",
+        "alreadyDeployed": "Al uitgerold",
+        "create": "Aanmaken",
+        "useKey": "Gebruik een endpoint en een sleutel",
+        "useMicrosoft": "In plaats daarvan inloggen met Microsoft",
+        "signInFailed": "Inloggen met Microsoft is niet voltooid.",
+        "setupFailed": "Azure kon de installatie niet voltooien.",
+        "partner": {
+            "organization": "Organisatie",
+            "country": "Land",
+            "industry": "Branche"
+        },
+        "progress": {
+            "creating": "{name} aanmaken",
+            "reused": "{name} gebruiken",
+            "deployed": "{model} uitgerold",
+            "notDeployed": "{model} niet uitgerold: {reason}",
+            "tooSlow": "Azure doet er te lang over. Probeer het over een paar minuten opnieuw."
+        },
+        "remarks": {
+            "idle": "Log in met het Microsoft-account waarmee je Azure-abonnement draait.",
+            "signing-in": "Wachten op Microsoft…",
+            "choosing": "Kies waar je coworkers draaien.",
+            "creating": "Bezig met instellen in je abonnement…",
+            "connected": "Je coworkers kunnen erop draaien.",
+            "retry": "Er ging iets mis. Probeer het opnieuw."
+        }
     }
 }

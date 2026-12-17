@@ -576,6 +576,41 @@
         "requestQuota": "Pedir cota",
         "addHint": "Adicione uma implantação criada depois no Azure AI Foundry.",
         "deploymentPlaceholder": "nome da implantação",
-        "addDeployment": "Adicionar uma implantação"
+        "addDeployment": "Adicionar uma implantação",
+        "signInStep": "Entrar com a Microsoft",
+        "signIn": "Entrar com a Microsoft",
+        "pickStep": "Escolha a assinatura e os modelos",
+        "createStep": "Criar",
+        "subscription": "Assinatura",
+        "resource": "Recurso",
+        "newResource": "Novo recurso, Sweden Central (EU)",
+        "models": "Modelos",
+        "anyRegion": "Pode rodar fora da UE",
+        "alreadyDeployed": "Já implantado",
+        "create": "Criar",
+        "useKey": "Usar um endpoint e uma chave",
+        "useMicrosoft": "Entrar com a Microsoft",
+        "signInFailed": "A entrada com a Microsoft não foi concluída.",
+        "setupFailed": "O Azure não conseguiu concluir a configuração.",
+        "partner": {
+            "organization": "Organização",
+            "country": "País",
+            "industry": "Setor"
+        },
+        "progress": {
+            "creating": "Criando {name}",
+            "reused": "Usando {name}",
+            "deployed": "{model} implantado",
+            "notDeployed": "{model} não implantado: {reason}",
+            "tooSlow": "O Azure está demorando demais. Tente de novo em alguns minutos."
+        },
+        "remarks": {
+            "idle": "Entre com a conta Microsoft que gerencia sua assinatura do Azure.",
+            "signing-in": "Aguardando a Microsoft…",
+            "choosing": "Escolha onde seus coworkers rodam.",
+            "creating": "Configurando na sua assinatura…",
+            "connected": "Seus coworkers já podem rodar nele.",
+            "retry": "Algo deu errado. Tente de novo."
+        }
     }
 }

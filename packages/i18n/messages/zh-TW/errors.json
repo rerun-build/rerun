@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure 將隨這台機器的下一次更新到來。請稍後再試。",
     "azureEndpointInvalid": "請貼上您的 Azure AI Foundry 資源的端點，例如 https://name.services.ai.azure.com。",
     "azureKeyRefused": "Azure 拒絕了此金鑰。請重新複製資源的 Key 1，或詢問您的管理員是否已停用金鑰。",
-    "azureDeploymentMissing": "此資源沒有名為 {deployment} 的部署。請在 Azure AI Foundry 中檢查其名稱。"
+    "azureDeploymentMissing": "此資源沒有名為 {deployment} 的部署。請在 Azure AI Foundry 中檢查其名稱。",
+    "azureNotConfigured": "此伺服器未設定 Microsoft 登入。請使用端點和金鑰。",
+    "azureSignInExpired": "Microsoft 登入已過期。請重新登入。",
+    "azureSignInFailed": "Microsoft 未完成登入。請重試。",
+    "azureAdminConsent": "您的組織要求管理員先核准 {brand}。請將此連結傳給管理員：{url}",
+    "azureNoSubscription": "此 Microsoft 帳號沒有 Azure 訂閱。請在 Azure 入口網站建立一個，然後重新登入。",
+    "azureForbidden": "此帳號無法在該訂閱中建立資源。請申請 Contributor 角色，或選擇其他訂閱。",
+    "azureNoQuota": "此訂閱尚無該模型的配額。",
+    "azureNoDeployment": "無法在此資源上部署任何模型。",
+    "azureSetupFailed": "Azure 拒絕了設定：{reason}"
 }

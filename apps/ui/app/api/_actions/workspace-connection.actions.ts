@@ -67,7 +67,7 @@ export async function listAiConnectionsAction(): Promise<AiConnectionsList> {
     try {
         return await listAiConnectionsWithOffers(await requireWorkspaceId())
     } catch {
-        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, azureOffered: false, routingOffered: false }
+        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, azureOffered: false, azureSignInOffered: false, routingOffered: false }
     }
 }
 

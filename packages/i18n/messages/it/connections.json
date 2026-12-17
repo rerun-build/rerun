@@ -576,6 +576,41 @@
         "requestQuota": "Chiedi quota",
         "addHint": "Aggiungi un deployment creato da allora in Azure AI Foundry.",
         "deploymentPlaceholder": "nome del deployment",
-        "addDeployment": "Aggiungi un deployment"
+        "addDeployment": "Aggiungi un deployment",
+        "signInStep": "Accedi con Microsoft",
+        "signIn": "Accedi con Microsoft",
+        "pickStep": "Scegli la sottoscrizione e i modelli",
+        "createStep": "Crea",
+        "subscription": "Sottoscrizione",
+        "resource": "Risorsa",
+        "newResource": "Nuova risorsa, Sweden Central (EU)",
+        "models": "Modelli",
+        "anyRegion": "Può essere eseguito fuori dall'EU",
+        "alreadyDeployed": "Già distribuito",
+        "create": "Crea",
+        "useKey": "Usa un endpoint e una chiave",
+        "useMicrosoft": "Accedi invece con Microsoft",
+        "signInFailed": "L'accesso con Microsoft non è stato completato.",
+        "setupFailed": "Azure non ha completato la configurazione.",
+        "partner": {
+            "organization": "Organizzazione",
+            "country": "Paese",
+            "industry": "Settore"
+        },
+        "progress": {
+            "creating": "Creazione di {name}",
+            "reused": "Uso di {name}",
+            "deployed": "{model} distribuito",
+            "notDeployed": "{model} non distribuito: {reason}",
+            "tooSlow": "Azure ci sta mettendo troppo. Riprova tra qualche minuto."
+        },
+        "remarks": {
+            "idle": "Accedi con l'account Microsoft che gestisce la tua sottoscrizione Azure.",
+            "signing-in": "In attesa di Microsoft…",
+            "choosing": "Scegli dove lavorano i coworker.",
+            "creating": "Configurazione nella tua sottoscrizione…",
+            "connected": "I coworker possono usarla.",
+            "retry": "Qualcosa è andato storto. Riprova."
+        }
     }
 }

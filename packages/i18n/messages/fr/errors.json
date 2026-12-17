@@ -719,5 +719,14 @@
     "azureNeedsUpdate": "Microsoft Azure arrive avec la prochaine mise à jour de cette machine. Réessayez dans un moment.",
     "azureEndpointInvalid": "Collez le point de terminaison de votre ressource Azure AI Foundry, par exemple https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure a refusé cette clé. Copiez de nouveau la Key 1 de la ressource, ou demandez à votre admin si les clés sont désactivées.",
-    "azureDeploymentMissing": "Cette ressource n'a pas de déploiement nommé {deployment}. Vérifiez son nom dans Azure AI Foundry."
+    "azureDeploymentMissing": "Cette ressource n'a pas de déploiement nommé {deployment}. Vérifiez son nom dans Azure AI Foundry.",
+    "azureNotConfigured": "La connexion avec Microsoft n'est pas configurée sur ce serveur. Utilisez un endpoint et une clé.",
+    "azureSignInExpired": "La connexion Microsoft a expiré. Reconnectez-vous.",
+    "azureSignInFailed": "Microsoft n'a pas terminé la connexion. Réessayez.",
+    "azureAdminConsent": "Votre organisation demande d'abord l'approbation de {brand} à son administrateur. Envoyez-lui ce lien : {url}",
+    "azureNoSubscription": "Ce compte Microsoft n'a aucun abonnement Azure. Créez-en un dans le portail Azure, puis reconnectez-vous.",
+    "azureForbidden": "Ce compte ne peut pas créer de ressources dans cet abonnement. Demandez le rôle Contributor, ou choisissez un autre abonnement.",
+    "azureNoQuota": "Cet abonnement n'a pas encore de quota pour ce modèle.",
+    "azureNoDeployment": "Aucun modèle n'a pu être déployé sur cette ressource.",
+    "azureSetupFailed": "Azure a refusé la configuration : {reason}"
 }

@@ -576,6 +576,41 @@
         "requestQuota": "Yêu cầu hạn mức",
         "addHint": "Thêm deployment đã tạo trong Azure AI Foundry từ đó đến nay.",
         "deploymentPlaceholder": "tên deployment",
-        "addDeployment": "Thêm bản triển khai"
+        "addDeployment": "Thêm bản triển khai",
+        "signInStep": "Đăng nhập bằng Microsoft",
+        "signIn": "Đăng nhập bằng Microsoft",
+        "pickStep": "Chọn gói đăng ký và các model",
+        "createStep": "Tạo",
+        "subscription": "Gói đăng ký",
+        "resource": "Tài nguyên",
+        "newResource": "Tài nguyên mới, Sweden Central (EU)",
+        "models": "Model",
+        "anyRegion": "Có thể chạy ngoài EU",
+        "alreadyDeployed": "Đã triển khai",
+        "create": "Tạo",
+        "useKey": "Dùng endpoint và khóa",
+        "useMicrosoft": "Đăng nhập bằng Microsoft thay thế",
+        "signInFailed": "Đăng nhập Microsoft chưa hoàn tất.",
+        "setupFailed": "Azure không thể hoàn tất thiết lập.",
+        "partner": {
+            "organization": "Tổ chức",
+            "country": "Quốc gia",
+            "industry": "Ngành"
+        },
+        "progress": {
+            "creating": "Đang tạo {name}",
+            "reused": "Đang dùng {name}",
+            "deployed": "Đã triển khai {model}",
+            "notDeployed": "Chưa triển khai {model}: {reason}",
+            "tooSlow": "Azure phản hồi quá lâu. Hãy thử lại sau vài phút."
+        },
+        "remarks": {
+            "idle": "Đăng nhập bằng tài khoản Microsoft đang quản lý gói đăng ký Azure của bạn.",
+            "signing-in": "Đang chờ Microsoft…",
+            "choosing": "Chọn nơi các coworker của bạn chạy.",
+            "creating": "Đang thiết lập trong gói đăng ký của bạn…",
+            "connected": "Các coworker của bạn có thể chạy trên đó.",
+            "retry": "Đã xảy ra lỗi. Hãy thử lại."
+        }
     }
 }

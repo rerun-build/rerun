@@ -576,6 +576,41 @@
         "requestQuota": "クォータを申請",
         "addHint": "その後にAzure AI Foundryで作成したデプロイを追加します。",
         "deploymentPlaceholder": "デプロイ名",
-        "addDeployment": "デプロイを追加"
+        "addDeployment": "デプロイを追加",
+        "signInStep": "Microsoftでサインイン",
+        "signIn": "Microsoftでサインイン",
+        "pickStep": "サブスクリプションとモデルを選択",
+        "createStep": "作成",
+        "subscription": "サブスクリプション",
+        "resource": "リソース",
+        "newResource": "新しいリソース、Sweden Central (EU)",
+        "models": "モデル",
+        "anyRegion": "EU外で実行される場合があります",
+        "alreadyDeployed": "デプロイ済み",
+        "create": "作成",
+        "useKey": "エンドポイントとキーを使う",
+        "useMicrosoft": "代わりにMicrosoftでサインイン",
+        "signInFailed": "Microsoftのサインインが完了しませんでした。",
+        "setupFailed": "Azureでセットアップを完了できませんでした。",
+        "partner": {
+            "organization": "組織",
+            "country": "国",
+            "industry": "業種"
+        },
+        "progress": {
+            "creating": "作成中：{name}",
+            "reused": "使用中：{name}",
+            "deployed": "デプロイ済み：{model}",
+            "notDeployed": "未デプロイ：{model}、理由：{reason}",
+            "tooSlow": "Azureの応答に時間がかかっています。数分後にもう一度お試しください。"
+        },
+        "remarks": {
+            "idle": "Azureサブスクリプションを管理しているMicrosoftアカウントでサインインしてください。",
+            "signing-in": "Microsoftの応答を待っています…",
+            "choosing": "コワーカーを実行する場所を選択してください。",
+            "creating": "サブスクリプションにセットアップしています…",
+            "connected": "コワーカーをここで実行できます。",
+            "retry": "問題が発生しました。もう一度お試しください。"
+        }
     }
 }
