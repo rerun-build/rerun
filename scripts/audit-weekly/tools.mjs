@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { cloudUsageOf } from './report.mjs'
+import { cloudUsageOf, withImportClosure } from './report.mjs'
 
 export const ROOT = path.resolve(import.meta.dirname, '../..')
 export const CLOUD_DIR = path.join(ROOT, 'cloud')
@@ -42,8 +42,20 @@ function cloudSources(dir, sources = []) {
     return sources
 }
 
-// What Rerun Cloud reads of apps/ui, or null when cloud/ is not in this checkout.
-export const cloudUsage = () => (existsSync(CLOUD_DIR) ? cloudUsageOf(cloudSources(CLOUD_DIR)) : null)
+const APP_FILE_ENDINGS = ['.ts', '.tsx', '.mts', '.mjs', '.js', '/index.ts', '/index.tsx']
+
+function readAppFile(appPath) {
+    for (const ending of APP_FILE_ENDINGS) {
+        const file = `${appPath}${ending}`
+        const absolute = path.join(ROOT, UI_APP, file)
+        if (existsSync(absolute)) return { file, source: readFileSync(absolute, 'utf8') }
+    }
+    return null
+}
+
+// What Rerun Cloud reads of apps/ui, directly or through the files it imports, or null when cloud/ is not
+// in this checkout.
+export const cloudUsage = () => (existsSync(CLOUD_DIR) ? withImportClosure(cloudUsageOf(cloudSources(CLOUD_DIR)), readAppFile) : null)
 
 export function knipReport() {
     const { stdout } = run('pnpm', ['exec', 'knip', '--reporter', 'json', '--no-progress', '--no-exit-code', '--no-config-hints'])

@@ -12,6 +12,7 @@ import {
     summarizeJscpd,
     summarizeKnip,
     summarizeOutdated,
+    withImportClosure,
 } from './report.mjs'
 
 describe('previousReportName', () => {
@@ -96,6 +97,52 @@ describe('summarizeKnip', () => {
         const summary = summarizeKnip(json, cloud)
         expect(summary.metrics).toEqual({ 'knip.files': 1, 'knip.exports': 1, 'knip.types': 1, 'knip.dependencies': 1 })
         expect(summary.lines).toContain('Left out because cloud/ uses them: 1 files, 1 exports.')
+    })
+
+    it('leaves out what a file Rerun Cloud reads imports in turn', () => {
+        const appFiles = {
+            'components/dialogs/CreateTemplateDialog': { file: 'components/dialogs/CreateTemplateDialog.tsx', source: "import { TitleStep } from './CreateTemplateTitleStep'" },
+            'components/dialogs/CreateTemplateTitleStep': { file: 'components/dialogs/CreateTemplateTitleStep.tsx', source: "import { slugHint } from '@/lib/templates/slug'\nexport function TitleStep() {}" },
+            'lib/templates/slug': { file: 'lib/templates/slug/index.ts', source: "export { slugHint } from '../hint'" },
+        }
+        const cloud = withImportClosure(cloudUsageOf(["import { CreateTemplateDialog } from '@/components/dialogs/CreateTemplateDialog'"]), appPath => appFiles[appPath] ?? null)
+        const chain = {
+            issues: [
+                { file: 'apps/ui/components/dialogs/CreateTemplateTitleStep.tsx', files: [{ name: 'apps/ui/components/dialogs/CreateTemplateTitleStep.tsx' }], exports: [], types: [] },
+                { file: 'apps/ui/lib/templates/hint.ts', files: [{ name: 'apps/ui/lib/templates/hint.ts' }], exports: [], types: [] },
+                { file: 'apps/ui/lib/templates/slug/index.ts', files: [], exports: [{ name: 'slugHint' }], types: [] },
+                { file: 'apps/ui/components/brain/BrainUnavailable.tsx', files: [{ name: 'apps/ui/components/brain/BrainUnavailable.tsx' }], exports: [], types: [] },
+            ],
+        }
+        const summary = summarizeKnip(chain, cloud)
+        expect(summary.metrics).toMatchObject({ 'knip.files': 1, 'knip.exports': 0 })
+        expect(summary.lines).toContain('Left out because cloud/ uses them: 2 files, 1 exports.')
+    })
+
+    it('still reports an export nobody imports in a file Rerun Cloud reaches, and its namesakes', () => {
+        const appFiles = { 'lib/reached': { file: 'lib/reached.ts', source: "import { kept } from '@/lib/kept'\nexport const deadHere = kept\n" } }
+        const cloud = withImportClosure(cloudUsageOf(["import { kept } from '@/lib/reached'"]), appPath => appFiles[appPath] ?? null)
+        const json = {
+            issues: [
+                { file: 'apps/ui/lib/reached.ts', files: [], exports: [{ name: 'deadHere' }], types: [] },
+                { file: 'packages/contracts/src/x.ts', files: [], exports: [{ name: 'deadHere' }], types: [] },
+            ],
+        }
+        expect(summarizeKnip(json, cloud).metrics).toMatchObject({ 'knip.exports': 2 })
+    })
+
+    it('counts what a reached file reads through a namespace or a dynamic import', () => {
+        const source = [
+            "import * as billing from '@/lib/billing'",
+            "import Default, { type Typed, named as renamed } from '@rerun/contracts'",
+            'const total = billing.priceOf(renamed)',
+            "const { lazy, other: aliased } = await import('@/lib/lazy')",
+            "void import('@/lib/later').then(({ later }) => later())",
+            "const late = (await import('@/lib/late')).lateOne",
+        ].join('\n')
+        const cloud = withImportClosure(cloudUsageOf(["import '@/lib/reached'"]), appPath => (appPath === 'lib/reached' ? { file: 'lib/reached.ts', source } : null))
+        for (const name of ['priceOf', 'default', 'Typed', 'named', 'lazy', 'other', 'later', 'lateOne']) expect(cloud.identifiers.has(name), name).toBe(true)
+        for (const name of ['total', 'renamed', 'aliased', 'late', 'billing']) expect(cloud.identifiers.has(name), name).toBe(false)
     })
 })
 

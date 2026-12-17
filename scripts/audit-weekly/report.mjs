@@ -1,6 +1,8 @@
 // The pure half of `pnpm audit:weekly`: reads what each tool printed, turns it into numbers, compares them
 // with last week's report and writes the Markdown. Nothing here touches the disk or spawns a process.
 
+import path from 'node:path'
+
 const METRICS_MARKER = 'audit-weekly-metrics'
 const REPORT_NAME = /^weekly-(\d{4}-\d{2}-\d{2})\.md$/
 const DETAIL_LIMIT = 40
@@ -49,6 +51,59 @@ export function cloudUsageOf(sources) {
 }
 
 const appPathOf = file => file.replace(/^apps\/ui\//, '').replace(/\.(tsx?|mts|mjs|js)$/, '').replace(/\/index$/, '')
+
+function importedAppPaths(source, dir) {
+    const targets = []
+    for (const [, specifier] of source.matchAll(/(?:\bfrom|\bimport)\s*\(?\s*['"]([^'"]+)['"]/g)) {
+        if (specifier.startsWith('@/')) targets.push(appPathOf(specifier.slice(2)))
+        else if (specifier.startsWith('.')) targets.push(appPathOf(path.posix.join(dir, specifier)))
+    }
+    return targets
+}
+
+const namesIn = list =>
+    list
+        .split(',')
+        .map(item => item.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0])
+        .filter(name => /^[A-Za-z_$][\w$]*$/.test(name))
+
+// What a file Rerun Cloud reaches takes from other files, never its own words: those would count its own
+// exports as used. A name missed here shows up as dead in the report, the side a human and the typecheck
+// of cloud/ catch.
+function importedNames(source) {
+    const names = []
+    for (const [, clause] of source.matchAll(/\bimport\s+(?:type\s+)?([^'";]*?)\s+from\s*['"]/g)) {
+        const named = /\{([^}]*)\}/.exec(clause)
+        if (named) names.push(...namesIn(named[1]))
+        const namespace = /\*\s+as\s+([A-Za-z_$][\w$]*)/.exec(clause)
+        if (namespace) for (const [, member] of source.matchAll(new RegExp(`\\b${namespace[1].replace(/\$/g, '\\$')}\\.([A-Za-z_$][\\w$]*)`, 'g'))) names.push(member)
+        if (/^[A-Za-z_$][\w$]*\s*(,|$)/.test(clause.trim())) names.push('default')
+    }
+    for (const [, list] of source.matchAll(/\{([^}]*)\}\s*=\s*await\s+import\s*\(/g)) names.push(...namesIn(list.replace(/:\s*[A-Za-z_$][\w$]*/g, '')))
+    for (const [, list] of source.matchAll(/\bimport\s*\([^)]*\)\s*\.then\s*\(\s*(?:async\s*)?\(\s*\{([^}]*)\}/g)) names.push(...namesIn(list.replace(/:\s*[A-Za-z_$][\w$]*/g, '')))
+    for (const [, name] of source.matchAll(/\(\s*await\s+import\s*\([^)]*\)\s*\)\s*\.([A-Za-z_$][\w$]*)/g)) names.push(name)
+    return names
+}
+
+// knip runs without the entries of Rerun Cloud, so a file of apps/ui that only a file Rerun Cloud reads
+// imports looks dead too: follow the imports from what Rerun Cloud reads. `readAppFile(appPath)` returns
+// `{ file, source }` (`file` relative to apps/ui, with its extension) or null when apps/ui has no such file.
+export function withImportClosure(cloudUsage, readAppFile) {
+    const identifiers = new Set(cloudUsage.identifiers)
+    const appPaths = new Set(cloudUsage.appPaths)
+    const pending = [...appPaths]
+    while (pending.length) {
+        const found = readAppFile(pending.pop())
+        if (!found) continue
+        for (const name of importedNames(found.source)) identifiers.add(name)
+        for (const target of importedAppPaths(found.source, path.posix.dirname(found.file))) {
+            if (appPaths.has(target)) continue
+            appPaths.add(target)
+            pending.push(target)
+        }
+    }
+    return { identifiers, appPaths }
+}
 
 export const fileUsedByCloud = (cloudUsage, file) => Boolean(cloudUsage) && file.startsWith('apps/ui/') && cloudUsage.appPaths.has(appPathOf(file))
 
