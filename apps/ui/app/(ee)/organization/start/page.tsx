@@ -42,7 +42,6 @@ export default async function StartPage({ searchParams }: { searchParams: Promis
     return (
         <StartScreen
             initial={{ name: one(search.name).slice(0, 60), slug: one(search.slug).slice(0, 40), workspaces: Number(one(search.workspaces)) || WHITE_LABEL_MIN_WORKSPACES * 2, trial: one(search.trial) !== '0' }}
-            canceled={one(search.canceled) === '1'}
             rootDomain={organizationRootDomain()}
             email={account.email}
             closeHref={routes.home}

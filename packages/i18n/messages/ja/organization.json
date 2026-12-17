@@ -742,15 +742,11 @@
         "more": "ワークスペースを1つ増やす",
         "moreThanMax": "{max}を超える数が必要ですか？<call>チームにご相談ください</call>。",
         "terms": "事業者として<terms>利用規約</terms>と<partner>ホワイトラベルパートナー規約</partner>に同意します。",
-        "submit": "お支払いへ進む",
         "missing": {
             "name": "組織に名前を付けてください",
             "slug": "使用可能なアドレスを選んでください",
-            "terms": "規約に同意してください"
-        },
-        "canceled": {
-            "title": "お支払いがキャンセルされました",
-            "description": "料金は請求されていません。選択内容はそのまま残っています。"
+            "terms": "規約に同意してください",
+            "email": "請求先メールアドレスを入力してください"
         },
         "signedInAs": "{email}でサインイン中",
         "summary": {
@@ -776,7 +772,15 @@
             "description": "コンソールから拡大しましょう：ワークスペースの追加、クライアントへのクレジット、ブランド、チーム。",
             "open": "コンソールを開く"
         },
-        "submitTrial": "無料トライアルを始める"
+        "submitTrial": "無料トライアルを始める",
+        "subscribe": "契約する",
+        "next": "続ける",
+        "back": "戻る",
+        "edit": "編集",
+        "payment": "お支払い",
+        "email": "請求先メールアドレス",
+        "chargeLine": "{date}まで無料、その後は月額<amount></amount>。",
+        "chargeNow": "本日<amount></amount>、その後は毎月。"
     },
     "startDone": {
         "title": "組織を開設しています",

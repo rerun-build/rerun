@@ -742,15 +742,11 @@
         "more": "Thêm một workspace",
         "moreThanMax": "Cần hơn {max}? <call>Liên hệ đội ngũ của chúng tôi</call>.",
         "terms": "Tôi chấp nhận <terms>Điều khoản dịch vụ</terms> và <partner>Điều khoản đối tác White Label</partner> thay mặt doanh nghiệp của tôi.",
-        "submit": "Tiếp tục đến thanh toán",
         "missing": {
             "name": "Hãy đặt tên cho tổ chức của bạn",
             "slug": "Chọn một địa chỉ còn trống",
-            "terms": "Hãy chấp nhận các điều khoản"
-        },
-        "canceled": {
-            "title": "Đã hủy thanh toán",
-            "description": "Chưa có khoản nào bị trừ. Các lựa chọn của bạn vẫn còn đây."
+            "terms": "Hãy chấp nhận các điều khoản",
+            "email": "Nhập email thanh toán"
         },
         "signedInAs": "Đã đăng nhập bằng {email}",
         "summary": {
@@ -776,7 +772,15 @@
             "description": "Mở rộng từ bảng điều khiển của nó: thêm workspace, credit cho khách hàng, thương hiệu và đội của bạn.",
             "open": "Mở bảng điều khiển"
         },
-        "submitTrial": "Bắt đầu dùng thử miễn phí"
+        "submitTrial": "Bắt đầu dùng thử miễn phí",
+        "subscribe": "Đăng ký",
+        "next": "Tiếp tục",
+        "back": "Quay lại",
+        "edit": "Chỉnh sửa",
+        "payment": "Thanh toán",
+        "email": "Email thanh toán",
+        "chargeLine": "Miễn phí đến {date}, sau đó <amount></amount> mỗi tháng.",
+        "chargeNow": "<amount></amount> hôm nay, sau đó hàng tháng."
     },
     "startDone": {
         "title": "Đang mở tổ chức của bạn",

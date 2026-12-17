@@ -15,6 +15,8 @@ export {
     createPlanCheckoutSession,
     updatePlanCheckoutSession,
     acceptPlanTerms,
+    recordTermsAccepted,
+    TERMS_ACCEPTED_METADATA_KEY,
     type CheckoutOutcome,
     readCheckoutOutcome,
     createPlanCardSetupSession,

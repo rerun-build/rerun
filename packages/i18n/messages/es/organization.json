@@ -742,15 +742,11 @@
         "more": "Un workspace más",
         "moreThanMax": "¿Necesitas más de {max}? <call>Habla con nuestro equipo</call>.",
         "terms": "Acepto los <terms>Términos de servicio</terms> y los <partner>Términos para socios de White Label</partner> en nombre de mi empresa.",
-        "submit": "Continuar al pago",
         "missing": {
             "name": "Pon nombre a tu organización",
             "slug": "Elige una dirección disponible",
-            "terms": "Acepta los términos"
-        },
-        "canceled": {
-            "title": "Pago cancelado",
-            "description": "No se cobró nada. Tus opciones siguen aquí."
+            "terms": "Acepta los términos",
+            "email": "Introduce un correo de facturación"
         },
         "signedInAs": "Sesión iniciada como {email}",
         "summary": {
@@ -776,7 +772,15 @@
             "description": "Hazla crecer desde su consola: más workspaces, crédito para tus clientes, tu marca y tu equipo.",
             "open": "Abrir la consola"
         },
-        "submitTrial": "Empezar mi prueba gratuita"
+        "submitTrial": "Empezar mi prueba gratuita",
+        "subscribe": "Suscribirme",
+        "next": "Continuar",
+        "back": "Atrás",
+        "edit": "Editar",
+        "payment": "Pago",
+        "email": "Correo de facturación",
+        "chargeLine": "Gratis hasta el {date}, luego <amount></amount> al mes.",
+        "chargeNow": "<amount></amount> hoy, luego cada mes."
     },
     "startDone": {
         "title": "Abriendo tu organización",

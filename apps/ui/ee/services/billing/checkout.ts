@@ -158,7 +158,7 @@ export const CARD_TRIAL_SELECTION: FullPlanSelection = { quantities: ZERO_QUANTI
 
 // Marks the session of a card trial, whose line items the dialog may not change.
 const CARD_TRIAL_METADATA_KEY = 'card_trial'
-const TERMS_ACCEPTED_METADATA_KEY = 'terms_accepted_at'
+export const TERMS_ACCEPTED_METADATA_KEY = 'terms_accepted_at'
 
 export type PlanCheckoutSession = { clientSecret: string; sessionId: string; trial: boolean }
 
@@ -212,11 +212,15 @@ export async function updatePlanCheckoutSession(sessionId: string, requested: Pl
     await stripe.checkout.sessions.update(sessionId, { line_items: planLineItems(selection) })
 }
 
-// The buyer ticked the terms in the dialog: the timestamp lands on the session, where Stripe keeps
-// the rest of the evidence a dispute turns on.
+// The buyer ticked the terms on the page: the timestamp lands on the session, where Stripe keeps
+// the rest of the evidence a dispute turns on. The caller has checked the session is the buyer's own.
+export async function recordTermsAccepted(sessionId: string): Promise<void> {
+    await stripe.checkout.sessions.update(sessionId, { metadata: { [TERMS_ACCEPTED_METADATA_KEY]: new Date().toISOString() } })
+}
+
 export async function acceptPlanTerms(sessionId: string): Promise<void> {
     await requireOpenPlanSession(sessionId)
-    await stripe.checkout.sessions.update(sessionId, { metadata: { [TERMS_ACCEPTED_METADATA_KEY]: new Date().toISOString() } })
+    await recordTermsAccepted(sessionId)
 }
 
 // What became of a session, for the surface that opened it. The webhook is the only writer of the

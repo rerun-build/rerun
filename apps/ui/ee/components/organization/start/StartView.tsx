@@ -10,7 +10,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field } from '@/components/ui/field'
@@ -22,12 +21,14 @@ import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organization
 import { suggestSlug } from '@/ee/lib/organizations/slugs'
 import type { SlugAvailability } from '@/ee/services/organization-signup.service'
 import { useErrorText } from '@/hooks/useErrorText'
-import { CheckIcon, InfoIcon, XIcon } from '@/lib/icons'
+import { ArrowLeftIcon, CheckIcon, XIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { WHITE_LABEL_TESTIMONIAL, testimonialCopy } from '@rerun/cloud/testimonials'
 
+import { isEmail } from '../input'
 import type { ConsoleResult } from '../types'
+import { ChargeLine, PaymentSection, StepRecap, type StripeCharge } from './StartPayment'
 import { WorkspacesPicker } from './WorkspacesPicker'
 
 const FORM_ID = 'white-label-start'
@@ -40,21 +41,27 @@ export type SlugCheck = 'idle' | 'checking' | SlugAvailability
 
 type StartViewProps = {
     initial: StartValues
-    // Back from a Checkout the agency left.
-    canceled: boolean
     // `<slug>.<rootDomain>`, or the slug alone where organizations have no address of their own.
     rootDomain: string | null
     email: string | null
     closeHref: string
+    // The card fields Stripe draws in the page. Mounted once: Stripe refuses a second Payment Element.
+    payment: ReactNode
+    // Null until Stripe's session has loaded: the payment cannot be confirmed before.
+    charge: StripeCharge | null
     onCheckSlug: (slug: string) => Promise<SlugAvailability | null>
-    onStart: (values: StartValues) => Promise<ConsoleResult>
+    // From the details to the payment: the payment is prepared with what was chosen.
+    onContinue: (values: StartValues) => Promise<ConsoleResult>
+    onAcceptTerms: () => Promise<ConsoleResult>
+    // `email`: typed on the page by an account that has no address of its own (one born from a phone).
+    onStart: (values: StartValues, payer: { email: string | null }) => Promise<ConsoleResult>
 }
 
 const clampWorkspaces = (count: number) => Math.min(WHITE_LABEL_SELF_SERVE_MAX, Math.max(WHITE_LABEL_MIN_WORKSPACES, Math.round(count) || WHITE_LABEL_MIN_WORKSPACES))
 
-// The agency's own sign-up: a name, an address, how many client workspaces, the terms, then Stripe.
+// The agency's own sign-up: a name, an address, how many client workspaces, the card and the terms.
 // The price follows the count as it is typed, and the slug is checked as it is typed too.
-export function StartView({ initial, canceled, rootDomain, email, closeHref, onCheckSlug, onStart }: StartViewProps) {
+export function StartView({ initial, rootDomain, email, closeHref, payment, charge, onCheckSlug, onContinue, onAcceptTerms, onStart }: StartViewProps) {
     const t = useTranslations('organization.start')
     const errorText = useErrorText()
     const [name, setName] = useState(initial.name)
@@ -62,6 +69,9 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
     const [slugEdited, setSlugEdited] = useState(!!initial.slug)
     const [workspaces, setWorkspaces] = useState(clampWorkspaces(initial.workspaces))
     const [accepted, setAccepted] = useState(false)
+    const [payerEmail, setPayerEmail] = useState('')
+    const [recordingTerms, setRecordingTerms] = useState(false)
+    const [step, setStep] = useState<'details' | 'payment'>('details')
     const [error, setError] = useState<string | null>(null)
     const [starting, setStarting] = useState(false)
     const startingNow = useRef(false)
@@ -70,8 +80,14 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
     const shownSlug = slug || suggestSlug(t('namePlaceholder'))
     const brand = { name: name.trim(), address: rootDomain ? `${shownSlug}.${rootDomain}` : shownSlug }
     const nameValid = isOrganizationName(name)
-    const ready = nameValid && slugCheck === 'available' && accepted
-    const reason = !nameValid ? t('missing.name') : slugCheck !== 'available' ? t('missing.slug') : !accepted ? t('missing.terms') : undefined
+    const detailsStep = step === 'details'
+    const emailValid = !!email || isEmail(payerEmail.trim())
+    const paymentReady = !!charge && emailValid && accepted && !recordingTerms
+    const ready = nameValid && slugCheck === 'available' && (detailsStep || paymentReady)
+    // Nothing is said while Stripe's fields load: their skeleton already shows it.
+    const missing = !nameValid ? 'name' : slugCheck !== 'available' ? 'slug' : detailsStep ? null : !emailValid ? 'email' : !accepted ? 'terms' : null
+    const reason = missing ? t(`missing.${missing}`) : undefined
+    const cta = detailsStep ? t('next') : t(initial.trial ? 'submitTrial' : 'subscribe')
 
     const changeName = (value: string) => {
         setName(value)
@@ -84,29 +100,67 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
         startingNow.current = true
         setStarting(true)
         setError(null)
-        const result = await onStart({ name: name.trim(), slug, workspaces, trial: initial.trial })
-        // On success the page is leaving for Stripe: the button stays busy until it is gone.
-        if (!result.ok) {
-            startingNow.current = false
-            setStarting(false)
-            setError(errorText(result))
-        }
+        const values = { name: name.trim(), slug, workspaces, trial: initial.trial }
+        const result = detailsStep ? await onContinue(values) : await onStart(values, { email: email ? null : payerEmail.trim() })
+        // A payment that went through leaves the page: the button stays busy until it is gone.
+        if (result.ok && !detailsStep) return
+        startingNow.current = false
+        setStarting(false)
+        if (result.ok) setStep('payment')
+        else setError(errorText(result))
     }
+
+    // Back to the details: what changes there may need a payment of its own, ticked again.
+    const backToDetails = () => {
+        setStep('details')
+        setAccepted(false)
+        setError(null)
+    }
+
+    // Recorded when the box is ticked, never on the button: Safari only opens Apple Pay inside the tap
+    // itself, so nothing may be awaited between that tap and the payment.
+    const acceptTerms = async (checked: boolean) => {
+        setAccepted(checked)
+        if (!checked) return
+        setRecordingTerms(true)
+        setError(null)
+        const result = await onAcceptTerms()
+        setRecordingTerms(false)
+        if (result.ok) return
+        setAccepted(false)
+        setError(errorText(result))
+    }
+
+    const terms = <TermsField accepted={accepted} onChange={checked => void acceptTerms(checked)} />
+    const submitButton = () => (
+        <TooltipDisabledReason reason={reason} className="w-full">
+            <Button type="submit" form={FORM_ID} size="lg" className="w-full" loading={starting} disabled={!ready}>
+                {cta}
+            </Button>
+        </TooltipDisabledReason>
+    )
+    const errorLine = error && <p className="text-sm text-destructive">{error}</p>
 
     return (
         <div className="flex h-dvh flex-col bg-card text-foreground">
             <header className="shrink-0 border-b border-border pt-[env(safe-area-inset-top)]">
                 <div className="flex h-14 items-center gap-3 px-3 sm:px-5">
-                    <Button variant="ghost" size="icon" asChild>
-                        <Link href={closeHref} aria-label={t('close')}>
-                            <XIcon />
-                        </Link>
-                    </Button>
+                    {!detailsStep ? (
+                        <Button type="button" variant="ghost" size="icon" aria-label={t('back')} onClick={backToDetails}>
+                            <ArrowLeftIcon />
+                        </Button>
+                    ) : (
+                        <Button variant="ghost" size="icon" asChild>
+                            <Link href={closeHref} aria-label={t('close')}>
+                                <XIcon />
+                            </Link>
+                        </Button>
+                    )}
                     <Logo aria-hidden className="size-6 shrink-0" />
                     <p className="min-w-0 flex-1 truncate text-sm font-medium">{t('title')}</p>
                     <TooltipDisabledReason reason={reason} className="max-sm:hidden">
                         <Button type="submit" form={FORM_ID} loading={starting} disabled={!ready}>
-                            {t(initial.trial ? 'submitTrial' : 'submit')}
+                            {cta}
                         </Button>
                     </TooltipDisabledReason>
                 </div>
@@ -115,42 +169,53 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                 <FadeScroller className="min-w-0 flex-1">
                     <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-8 sm:py-14">
                         <form id={FORM_ID} onSubmit={submit} className="space-y-6">
-                            <div className="space-y-2">
-                                <h1 className="text-3xl font-medium tracking-tight text-balance">{t('question')}</h1>
-                                <p className="text-sm text-muted-foreground text-pretty">{t('lead')}</p>
-                            </div>
-                            {canceled && (
-                                <Alert variant="warning" animated={false} glow={false}>
-                                    <InfoIcon />
-                                    <AlertTitle>{t('canceled.title')}</AlertTitle>
-                                    <AlertDescription>{t('canceled.description')}</AlertDescription>
-                                </Alert>
+                            {!detailsStep ? (
+                                <>
+                                    <h1 className="text-3xl font-medium tracking-tight text-balance">{t('payment')}</h1>
+                                    <StepRecap name={brand.name} address={brand.address} workspaces={workspaces} onEdit={backToDetails} />
+                                </>
+                            ) : (
+                                <>
+                                    <div className="space-y-2">
+                                        <h1 className="text-3xl font-medium tracking-tight text-balance">{t('question')}</h1>
+                                        <p className="text-sm text-muted-foreground text-pretty">{t('lead')}</p>
+                                    </div>
+                                    <Field label={t('name')} htmlFor="white-label-name" error={name && !nameValid ? t('nameInvalid', { max: ORGANIZATION_NAME_MAX }) : undefined}>
+                                        <Input id="white-label-name" autoFocus required maxLength={ORGANIZATION_NAME_MAX + 10} placeholder={t('namePlaceholder')} value={name} onChange={event => changeName(event.target.value)} />
+                                    </Field>
+                                    <SlugField
+                                        slug={slug}
+                                        check={slugCheck}
+                                        rootDomain={rootDomain}
+                                        onChange={value => {
+                                            setSlugEdited(true)
+                                            setSlug(value.toLowerCase())
+                                        }}
+                                    />
+                                    <WorkspacesField workspaces={workspaces} onChange={setWorkspaces} />
+                                    <div className="lg:hidden">
+                                        <Summary workspaces={workspaces} brand={brand} trial={initial.trial} />
+                                    </div>
+                                </>
                             )}
-                            <Field label={t('name')} htmlFor="white-label-name" error={name && !nameValid ? t('nameInvalid', { max: ORGANIZATION_NAME_MAX }) : undefined}>
-                                <Input id="white-label-name" autoFocus required maxLength={ORGANIZATION_NAME_MAX + 10} placeholder={t('namePlaceholder')} value={name} onChange={event => changeName(event.target.value)} />
-                            </Field>
-                            <SlugField
-                                slug={slug}
-                                check={slugCheck}
-                                rootDomain={rootDomain}
-                                onChange={value => {
-                                    setSlugEdited(true)
-                                    setSlug(value.toLowerCase())
-                                }}
-                            />
-                            <WorkspacesField workspaces={workspaces} onChange={setWorkspaces} />
-                            <div className="space-y-8 lg:hidden">
-                                <Summary workspaces={workspaces} brand={brand} trial={initial.trial} />
-                                <AgencyQuote />
+                            <div className={cn(detailsStep && 'hidden')}>
+                                <PaymentSection payment={payment} />
                             </div>
-                            <TermsField accepted={accepted} onChange={setAccepted} />
-                            {error && <p className="text-sm text-destructive">{error}</p>}
-                            <TooltipDisabledReason reason={reason} className="w-full sm:hidden">
-                                <Button type="submit" className="w-full" loading={starting} disabled={!ready}>
-                                    {t(initial.trial ? 'submitTrial' : 'submit')}
-                                </Button>
-                            </TooltipDisabledReason>
+                            {!detailsStep && !email && (
+                                <Field label={t('email')} htmlFor="white-label-email">
+                                    <Input id="white-label-email" type="email" required autoComplete="email" value={payerEmail} onChange={event => setPayerEmail(event.target.value)} />
+                                </Field>
+                            )}
+                            <div className="space-y-4">
+                                {!detailsStep && terms}
+                                {errorLine}
+                                <div className="sm:hidden">{submitButton()}</div>
+                                {!detailsStep && <ChargeLine workspaces={workspaces} trial={initial.trial} charge={charge} />}
+                            </div>
                         </form>
+                        <div className="pt-10 lg:hidden">
+                            <AgencyQuote />
+                        </div>
                         {email && (
                             <div className="mt-auto pt-10">
                                 <div className="flex items-center gap-2 border-t border-border pt-5 text-xs text-muted-foreground">

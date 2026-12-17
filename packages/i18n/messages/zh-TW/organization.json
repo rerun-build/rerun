@@ -742,15 +742,11 @@
         "more": "增加一個工作區",
         "moreThanMax": "需要超過 {max} 個？<call>與我們的團隊聯絡</call>。",
         "terms": "我代表我的企業接受<terms>服務條款</terms>與 <partner>White Label 合作夥伴條款</partner>。",
-        "submit": "前往付款",
         "missing": {
             "name": "請為您的組織命名",
             "slug": "請選擇一個可使用的網址",
-            "terms": "請接受條款"
-        },
-        "canceled": {
-            "title": "付款已取消",
-            "description": "尚未扣款。您的選擇仍保留在這裡。"
+            "terms": "請接受條款",
+            "email": "請輸入帳單電子郵件"
         },
         "signedInAs": "已以 {email} 登入",
         "summary": {
@@ -776,7 +772,15 @@
             "description": "從其主控台擴充：更多工作區、客戶的點數、您的品牌與您的團隊。",
             "open": "開啟主控台"
         },
-        "submitTrial": "開始我的免費試用"
+        "submitTrial": "開始我的免費試用",
+        "subscribe": "訂閱",
+        "next": "繼續",
+        "back": "返回",
+        "edit": "編輯",
+        "payment": "付款",
+        "email": "帳單電子郵件",
+        "chargeLine": "{date} 前免費，之後每月 <amount></amount>。",
+        "chargeNow": "今天 <amount></amount>，之後每月扣款。"
     },
     "startDone": {
         "title": "正在開啟您的組織",

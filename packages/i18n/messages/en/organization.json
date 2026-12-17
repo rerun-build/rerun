@@ -823,16 +823,20 @@
         "more": "One workspace more",
         "moreThanMax": "Need more than {max}? <call>Talk to our team</call>.",
         "terms": "I accept the <terms>Terms of Service</terms> and the <partner>White Label Partner Terms</partner> on behalf of my business.",
-        "submit": "Continue to payment",
         "submitTrial": "Start my free trial",
+        "subscribe": "Subscribe",
+        "next": "Continue",
+        "back": "Back",
+        "edit": "Edit",
+        "payment": "Payment",
+        "email": "Billing email",
+        "chargeLine": "Free until {date}, then <amount></amount> a month.",
+        "chargeNow": "<amount></amount> today, then every month.",
         "missing": {
             "name": "Name your organization",
             "slug": "Choose an address that is available",
-            "terms": "Accept the terms"
-        },
-        "canceled": {
-            "title": "Payment canceled",
-            "description": "Nothing was charged. Your choices are still here."
+            "terms": "Accept the terms",
+            "email": "Enter a billing email"
         },
         "signedInAs": "Signed in as {email}",
         "summary": {

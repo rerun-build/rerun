@@ -742,15 +742,11 @@
         "more": "增加一个工作区",
         "moreThanMax": "需要超过 {max} 个？<call>联系我们的团队</call>。",
         "terms": "我代表我的企业接受<terms>服务条款</terms>和<partner>白标合作伙伴条款</partner>。",
-        "submit": "继续付款",
         "missing": {
             "name": "请为您的组织命名",
             "slug": "请选择一个可用的地址",
-            "terms": "请接受条款"
-        },
-        "canceled": {
-            "title": "付款已取消",
-            "description": "未扣任何款项。您的选择仍然保留。"
+            "terms": "请接受条款",
+            "email": "请输入账单邮箱"
         },
         "signedInAs": "已登录为 {email}",
         "summary": {
@@ -776,7 +772,15 @@
             "description": "在其控制台中扩容：更多工作区、为客户购买积分、管理您的品牌和团队。",
             "open": "打开控制台"
         },
-        "submitTrial": "开始我的免费试用"
+        "submitTrial": "开始我的免费试用",
+        "subscribe": "订阅",
+        "next": "继续",
+        "back": "返回",
+        "edit": "编辑",
+        "payment": "付款",
+        "email": "账单邮箱",
+        "chargeLine": "{date} 前免费，之后每月 <amount></amount>。",
+        "chargeNow": "今天 <amount></amount>，之后每月扣费。"
     },
     "startDone": {
         "title": "正在开通您的组织",

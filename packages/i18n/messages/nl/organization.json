@@ -742,15 +742,11 @@
         "more": "Eén workspace meer",
         "moreThanMax": "Meer dan {max} nodig? <call>Praat met ons team</call>.",
         "terms": "Ik accepteer de <terms>Servicevoorwaarden</terms> en de <partner>White Label-partnervoorwaarden</partner> namens mijn bedrijf.",
-        "submit": "Doorgaan naar betalen",
         "missing": {
             "name": "Geef je organisatie een naam",
             "slug": "Kies een adres dat beschikbaar is",
-            "terms": "Accepteer de voorwaarden"
-        },
-        "canceled": {
-            "title": "Betaling geannuleerd",
-            "description": "Er is niets afgeschreven. Je keuzes staan er nog."
+            "terms": "Accepteer de voorwaarden",
+            "email": "Vul een factuur-e-mail in"
         },
         "signedInAs": "Ingelogd als {email}",
         "summary": {
@@ -776,7 +772,15 @@
             "description": "Laat hem groeien vanuit de console: meer workspaces, tegoed voor je klanten, je merk en je team.",
             "open": "Console openen"
         },
-        "submitTrial": "Mijn gratis proefperiode starten"
+        "submitTrial": "Mijn gratis proefperiode starten",
+        "subscribe": "Abonneren",
+        "next": "Doorgaan",
+        "back": "Terug",
+        "edit": "Bewerken",
+        "payment": "Betaling",
+        "email": "Factuur-e-mail",
+        "chargeLine": "Gratis tot {date}, daarna <amount></amount> per maand.",
+        "chargeNow": "<amount></amount> vandaag, daarna elke maand."
     },
     "startDone": {
         "title": "Je organisatie wordt geopend",

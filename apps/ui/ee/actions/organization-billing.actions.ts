@@ -16,7 +16,7 @@ import {
 } from '@/ee/services/organization-billing.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
 import { resizeOrganizationWorkspace } from '@/ee/services/organization-machines.service'
-import { createOrganizationCheckout, readOrganizationCheckout, requireStartingAccount, slugAvailability, type CheckoutReturn, type SlugAvailability } from '@/ee/services/organization-signup.service'
+import { acceptOrganizationTerms, createOrganizationCheckout, readOrganizationCheckout, requireStartingAccount, slugAvailability, type CheckoutReturn, type OrganizationCheckoutSession, type SlugAvailability } from '@/ee/services/organization-signup.service'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
@@ -48,8 +48,15 @@ export async function checkOrganizationSlugAction(slug: string): Promise<Result<
     })
 }
 
-export async function startOrganizationAction(start: { name: string; slug: string; workspaces: number; trial: boolean }): Promise<Result<{ url: string }>> {
+export async function startOrganizationAction(start: { name: string; slug: string; workspaces: number; trial: boolean }): Promise<Result<OrganizationCheckoutSession>> {
     return attempt(() => createOrganizationCheckout(startSchema.parse(start)))
+}
+
+export async function acceptOrganizationTermsAction(sessionId: string): Promise<Result> {
+    return attempt(async () => {
+        await acceptOrganizationTerms(sessionIdSchema.parse(sessionId))
+        return {}
+    })
 }
 
 export async function readOrganizationCheckoutAction(sessionId: string): Promise<Result<CheckoutReturn>> {

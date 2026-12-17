@@ -12,8 +12,9 @@ import type Stripe from 'stripe'
 // Requires a Terms of Service URL in Settings > Checkout and Payment Links, in both test and live
 // mode: without it Stripe rejects `consent_collection` and no session is created at all.
 //
-// The plan is sold through the app-rendered Checkout, which refuses `custom_text`: its acknowledgement
-// is the billing dialog's own checkbox (TermsConsent), recorded on the session by acceptPlanTerms.
+// The plan and a new white label organization are sold through the app-rendered Checkout, which
+// refuses `custom_text`: their acknowledgement is the page's own checkbox, recorded on the session by
+// acceptPlanTerms and acceptOrganizationTerms.
 
 const IMMEDIATE_CREDIT_NOTICE =
     'The Rerun credit is added to your workspace as soon as the payment succeeds, and never expires. By continuing you ask for that immediate delivery and, if you are a consumer, you accept that your right of withdrawal ends with it.'
@@ -79,17 +80,11 @@ export const LIFETIME_MACHINE_CONSENT: Pick<Stripe.Checkout.SessionCreateParams,
 // organization so the version each one accepted is read without Stripe.
 export const WHITE_LABEL_TERMS_VERSION = '2026-12-15'
 
-// With a free trial, Stripe's own summary already says the amount and the date of the first charge:
-// the acknowledgement says what the trial holds and that cancelling before its end costs nothing.
-export function whiteLabelSubscriptionConsent(partnerTermsUrl: string, trial: { days: number; workspaces: number } | null = null): Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> {
-    const terms = `I accept the Terms of Service and the [White Label Partner Terms](${partnerTermsUrl}) on behalf of my business.`
-    const billing = trial
-        ? `Nothing is charged today. The free trial lasts ${trial.days} days with ${trial.workspaces === 1 ? 'one client workspace' : `${trial.workspaces} client workspaces`}; at its end the subscription starts, renews every month until it is cancelled, and is billed for the number of client workspaces chosen. Cancel before the trial ends and nothing is charged.`
-        : 'The subscription starts now, renews every month until it is cancelled, and is billed for the number of client workspaces chosen.'
-    return {
-        consent_collection: { terms_of_service: 'required' },
-        custom_text: { terms_of_service_acceptance: { message: `${terms} ${billing}` } },
-    }
+// The renewal of an ended organization, on Stripe's own page. The sign-up is sold through the
+// app-rendered Checkout: its acknowledgement is the page's checkbox, recorded by acceptOrganizationTerms.
+export function whiteLabelSubscriptionConsent(partnerTermsUrl: string): Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> {
+    const message = `I accept the Terms of Service and the [White Label Partner Terms](${partnerTermsUrl}) on behalf of my business. The subscription starts now, renews every month until it is cancelled, and is billed for the number of client workspaces chosen.`
+    return { consent_collection: { terms_of_service: 'required' }, custom_text: { terms_of_service_acceptance: { message } } }
 }
 
 // The agency's own apps: bought for a year at a time, built and published for it from the day it pays.

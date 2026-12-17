@@ -742,15 +742,11 @@
         "more": "Cu un spațiu de lucru în plus",
         "moreThanMax": "Aveți nevoie de mai mult de {max}? <call>Vorbiți cu echipa noastră</call>.",
         "terms": "Accept <terms>Termenii și condițiile</terms> și <partner>Termenii pentru parteneri White Label</partner> în numele companiei mele.",
-        "submit": "Continuați spre plată",
         "missing": {
             "name": "Dați un nume organizației",
             "slug": "Alegeți o adresă disponibilă",
-            "terms": "Acceptați termenii"
-        },
-        "canceled": {
-            "title": "Plată anulată",
-            "description": "Nu s-a încasat nimic. Alegerile dumneavoastră sunt încă aici."
+            "terms": "Acceptați termenii",
+            "email": "Introduceți un e-mail de facturare"
         },
         "signedInAs": "Conectat ca {email}",
         "summary": {
@@ -776,7 +772,15 @@
             "description": "Dezvoltați-o din consola ei: mai multe spații de lucru, credit pentru clienți, brandul și echipa dumneavoastră.",
             "open": "Deschideți consola"
         },
-        "submitTrial": "Începeți perioada de probă gratuită"
+        "submitTrial": "Începeți perioada de probă gratuită",
+        "subscribe": "Abonați-vă",
+        "next": "Continuă",
+        "back": "Înapoi",
+        "edit": "Editează",
+        "payment": "Plată",
+        "email": "E-mail de facturare",
+        "chargeLine": "Gratuit până pe {date}, apoi <amount></amount> pe lună.",
+        "chargeNow": "<amount></amount> astăzi, apoi în fiecare lună."
     },
     "startDone": {
         "title": "Deschidem organizația",

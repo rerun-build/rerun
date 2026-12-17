@@ -742,15 +742,11 @@
         "more": "Bir çalışma alanı daha fazla",
         "moreThanMax": "{max} üzerinde mi gerekiyor? <call>Ekibimizle konuş</call>.",
         "terms": "İşletmem adına <terms>Hizmet Şartları</terms>'nı ve <partner>White Label Ortak Şartları</partner>'nı kabul ediyorum.",
-        "submit": "Ödemeye geç",
         "missing": {
             "name": "Kuruluşunuza bir ad verin",
             "slug": "Uygun bir adres seçin",
-            "terms": "Şartları kabul edin"
-        },
-        "canceled": {
-            "title": "Ödeme iptal edildi",
-            "description": "Hiçbir şey tahsil edilmedi. Seçimleriniz burada duruyor."
+            "terms": "Şartları kabul edin",
+            "email": "Bir fatura e-postası girin"
         },
         "signedInAs": "{email} olarak giriş yapıldı",
         "summary": {
@@ -776,7 +772,15 @@
             "description": "Konsolundan büyütün: daha fazla çalışma alanı, müşterileriniz için kredi, markanız ve ekibiniz.",
             "open": "Konsolu aç"
         },
-        "submitTrial": "Ücretsiz denememi başlat"
+        "submitTrial": "Ücretsiz denememi başlat",
+        "subscribe": "Abone ol",
+        "next": "Devam et",
+        "back": "Geri",
+        "edit": "Düzenle",
+        "payment": "Ödeme",
+        "email": "Fatura e-postası",
+        "chargeLine": "{date} tarihine kadar ücretsiz, ardından ayda <amount></amount>.",
+        "chargeNow": "Bugün <amount></amount>, ardından her ay."
     },
     "startDone": {
         "title": "Kuruluşunuz açılıyor",
