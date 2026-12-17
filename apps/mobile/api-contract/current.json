@@ -3100,6 +3100,36 @@
                 "x-mobile-api": "renameAgent"
             }
         },
+        "/api/v1/agents/{id}/clear-error": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "clearCoworkerErrors"
+            }
+        },
         "/api/v1/agents/{id}/conversations": {
             "get": {
                 "parameters": [
@@ -10913,6 +10943,10 @@
                             "application/json": {
                                 "schema": {
                                     "properties": {
+                                        "lastError": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
                                         "runId": {
                                             "nullable": true,
                                             "type": "string"

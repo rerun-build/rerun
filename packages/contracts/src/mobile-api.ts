@@ -249,6 +249,8 @@ export const mobileApi = {
     // The look as it is saved, never adapted to an older build: what the appearance editor starts from.
     getAgentLook: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/look', response: savedCoworkerLookSchema }),
     deleteAgent: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}', response: 'none' }),
+    // « Clear the error »: the coworker's conversations in error go back to rest, those waiting on someone stay.
+    clearCoworkerErrors: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/clear-error', response: 'none' }),
     // The coworker's own email address, the Chief of Staff's under `foreman`: null when the install sends no mail.
     getAgentEmail: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/email', response: coworkerEmailViewSchema }),
     listAgentFiles: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/files', response: coworkerFilesSchema }),
@@ -315,6 +317,7 @@ export const mobileApi = {
     resetGeneral: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/reset', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     // For good. 409 on General, and when the machine of the workspace predates it.
     deleteConversation: hubEndpoint({ method: 'DELETE', path: '/api/v1/conversations/{id}', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
+    // A heads-up read, or the error the conversation stopped on once seen: it goes back to rest.
     acknowledgeConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/acknowledge', response: 'none' }),
     // A button under a push: 409 once the card it names is no longer the one waiting, or the coworker is still busy.
     replyToConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/reply', body: conversationReplySchema, response: conversationReplyResultSchema, errors: { 409: hubErrorSchema } }),

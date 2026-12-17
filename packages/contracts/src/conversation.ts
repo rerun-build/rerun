@@ -342,4 +342,7 @@ export type Inbox = z.infer<typeof inboxSchema>
 // Equal to the `updatedAt` of the conversation in a list read later, the transcript has not moved since.
 export const TRANSCRIPT_UPDATED_AT_HEADER = 'x-conversation-updated-at'
 
-export const activeRunSchema =z.object({ runId: z.string().nullable() })
+// `lastError`: what the newest run stopped on, null while one runs or when it did not fail; absent
+// from a hub older than it.
+export const activeRunSchema = z.object({ runId: z.string().nullable(), lastError: z.string().nullable().optional() })
+export type ActiveRun = z.infer<typeof activeRunSchema>

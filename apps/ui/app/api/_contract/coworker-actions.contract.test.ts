@@ -1,5 +1,5 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { SCOUT, engine, resetCoworkerContract, restoreCoworkerContract } from './coworker-contract.harness'
+import { SCOUT, STRANGER, engine, resetCoworkerContract, restoreCoworkerContract, state } from './coworker-contract.harness'
 import { mobileApi } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
@@ -8,6 +8,29 @@ import { callRoute, expectContract } from '@/test/mobile-contract'
 describe('a coworker in the mobile app', () => {
     beforeEach(resetCoworkerContract)
     afterEach(restoreCoworkerContract)
+
+    describe('its error mark', () => {
+        it('clears its conversations in error, and only those', async () => {
+            const { POST } = await import('@/app/api/v1/agents/[id]/clear-error/route')
+            expect(await expectContract(mobileApi.clearCoworkerErrors, await callRoute(POST, mobileApi.clearCoworkerErrors, { params: { id: SCOUT } }))).toBeUndefined()
+            expect(state.db?.writes('sessions')).toEqual([
+                {
+                    method: 'update',
+                    payload: { status: 'idle' },
+                    filters: [
+                        { table: 'sessions', method: 'eq', args: ['agent_id', SCOUT] },
+                        { table: 'sessions', method: 'eq', args: ['status', 'error'] },
+                    ],
+                },
+            ])
+        })
+
+        it('answers 404 for a coworker of another workspace, and writes nothing', async () => {
+            const { POST } = await import('@/app/api/v1/agents/[id]/clear-error/route')
+            await expectContract(mobileApi.clearCoworkerErrors, await callRoute(POST, mobileApi.clearCoworkerErrors, { params: { id: STRANGER } }), 404)
+            expect(state.db?.writes('sessions')).toEqual([])
+        })
+    })
 
     describe('a delegated task', () => {
         it('stops one task of a run', async () => {

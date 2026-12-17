@@ -256,10 +256,12 @@ export async function recordMessageSent(sessionId: string, sender: MessageSender
     if (preview !== null) void recordSentMessage(sessionId, preview, sender.userId)
 }
 
-// Acknowledging an alert only clears that alert: a run started since then owns the status now.
+// A heads-up read, or the error a run stopped on once seen in its conversation (RER-1328): only those are
+// cleared, a run started since then owns the status now.
 export async function clearSessionAlert(sessionId: string) {
     const supabase = createServiceRoleClient()
-    await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).eq('status', 'awaiting_ack')
+    const { error } = await supabase.from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('id', sessionId).in('status', ['awaiting_ack', 'error'])
+    if (error) throw error
 }
 
 // A message the screening held, run anyway by a member who may use the coworker. The status is the
@@ -374,13 +376,19 @@ export async function readUsageSeed(conn: EngineConnection, engineAgentId: strin
 }
 
 export async function findSessionActiveRun(sessionId: string): Promise<string | null> {
+    return (await findSessionRunState(sessionId)).runId
+}
+
+// The run in flight, or else the error the newest run stopped on: what the app replays on opening a
+// conversation that failed while nobody had it open.
+export async function findSessionRunState(sessionId: string): Promise<{ runId: string | null; lastError: string | null }> {
     try {
         const ctx = await getSessionEngineContext(sessionId)
-        if (!ctx || !ctx.engineSessionId) return null
-        const { running } = await listSessionRuns(ctx.conn, ctx.engineAgentId, ctx.engineSessionId)
-        return running?.id ?? null
+        if (!ctx || !ctx.engineSessionId) return { runId: null, lastError: null }
+        const { running, latest } = await listSessionRuns(ctx.conn, ctx.engineAgentId, ctx.engineSessionId)
+        return { runId: running?.id ?? null, lastError: running ? null : lastRunError(latest) }
     } catch {
-        return null
+        return { runId: null, lastError: null }
     }
 }
 

@@ -7,6 +7,8 @@ import { agentFromRow, computeAgentStatus } from '@/lib/board/types'
 import { getAgent as engineGetAgent } from '@/lib/engine/client'
 import { errorMessageOf } from '@/lib/notifications/attention-details'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
+import type { Database } from '@/app/api/database.types'
 import type { AgentView, BoardAgent, CoworkerLook } from '@rerun/contracts'
 import { sitsInABox } from '@/lib/agents/in-box'
 
@@ -60,10 +62,22 @@ export async function readAgentView(ctx: WorkspaceContext, agentId: string): Pro
 // The look a coworker wears as it is saved, sticker and free colour included: what a phone's editor
 // starts from, so that saving never writes back the look adapted to an older build.
 export async function readSavedAgentLook(ctx: WorkspaceContext, agentId: string): Promise<CoworkerLook | null> {
+    return boardAgentFromRow(await usableCoworkerRow(ctx, agentId)).look ?? null
+}
+
+// « Clear the error » of a coworker, as the web's menu does: only its conversations in error go back to
+// rest, one that waits on someone stays (RER-1328).
+export async function clearCoworkerErrors(ctx: WorkspaceContext, agentId: string): Promise<void> {
+    await usableCoworkerRow(ctx, agentId)
+    const { error } = await createServiceRoleClient().from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ status: 'idle' }).eq('agent_id', agentId).eq('status', 'error')
+    if (error) throw error
+}
+
+async function usableCoworkerRow(ctx: WorkspaceContext, agentId: string) {
     const [{ data: row, error }, { access }] = await Promise.all([selectMaybeSingle(ctx.supabase, 'agents', AGENT_COLUMNS, { id: agentId }), assertAgentAccess(agentId, 'use', actorFromContext(ctx))])
     if (error) throw error
     if (!row || !sitsInABox(row) || row.workspace_id !== ctx.workspace.id || access === 'none') throw new AuthorizationError('coworkerNotFound')
-    return boardAgentFromRow(row).look ?? null
+    return row
 }
 
 // Why the coworker shows in error: its latest conversation in error the caller reads, and the error of the run that

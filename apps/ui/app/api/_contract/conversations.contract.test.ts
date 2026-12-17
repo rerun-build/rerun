@@ -382,13 +382,19 @@ describe('a conversation in the mobile app', () => {
     describe('the run', () => {
         it('names the run still going in the conversation', async () => {
             const { GET } = await import('@/app/api/v1/conversations/[id]/active-run/route')
-            expect(await expectContract(mobileApi.getActiveRun, await callRoute(GET, mobileApi.getActiveRun, { params: { id: BAKERIES } }))).toEqual({ runId: 'run-2' })
+            expect(await expectContract(mobileApi.getActiveRun, await callRoute(GET, mobileApi.getActiveRun, { params: { id: BAKERIES } }))).toEqual({ runId: 'run-2', lastError: null })
         })
 
         it('answers null when nothing runs', async () => {
             engine.listRuns.mockResolvedValue([run({ id: 'run-1', status: 'done' })])
             const { GET } = await import('@/app/api/v1/conversations/[id]/active-run/route')
-            expect(await expectContract(mobileApi.getActiveRun, await callRoute(GET, mobileApi.getActiveRun, { params: { id: BAKERIES } }))).toEqual({ runId: null })
+            expect(await expectContract(mobileApi.getActiveRun, await callRoute(GET, mobileApi.getActiveRun, { params: { id: BAKERIES } }))).toEqual({ runId: null, lastError: null })
+        })
+
+        it('gives the error the newest run stopped on, for the app to show it on opening', async () => {
+            engine.listRuns.mockResolvedValue([run({ id: 'run-1', status: 'done' }), run({ id: 'run-2', status: 'error', error: ' Hit 5-hour usage limit ', startedAt: '2026-11-19T08:38:00.000Z' })])
+            const { GET } = await import('@/app/api/v1/conversations/[id]/active-run/route')
+            expect(await expectContract(mobileApi.getActiveRun, await callRoute(GET, mobileApi.getActiveRun, { params: { id: BAKERIES } }))).toEqual({ runId: null, lastError: 'Hit 5-hour usage limit' })
         })
 
         it('stops every run of the conversation and leaves it idle', async () => {
@@ -411,7 +417,7 @@ describe('a conversation in the mobile app', () => {
             expect(await expectContract(mobileApi.replyToConversation, await callRoute(POST, mobileApi.replyToConversation, { params: { id: FOR_GRACE }, body: { action: 'deny', toolCallId: 'call-older' } }), 409)).toMatchObject({ code: 'requestAlreadyAnswered' })
         })
 
-        it('clears the heads-up the person read, and only that one', async () => {
+        it('clears the heads-up or the error the person read, and only that conversation', async () => {
             const { POST } = await import('@/app/api/v1/conversations/[id]/acknowledge/route')
             await expectContract(mobileApi.acknowledgeConversation, await callRoute(POST, mobileApi.acknowledgeConversation, { params: { id: DIGEST } }))
             expect(state.db?.writes('sessions')).toEqual([
@@ -420,7 +426,7 @@ describe('a conversation in the mobile app', () => {
                     payload: { status: 'idle' },
                     filters: [
                         { table: 'sessions', method: 'eq', args: ['id', DIGEST] },
-                        { table: 'sessions', method: 'eq', args: ['status', 'awaiting_ack'] },
+                        { table: 'sessions', method: 'in', args: ['status', ['awaiting_ack', 'error']] },
                     ],
                 },
             ])
