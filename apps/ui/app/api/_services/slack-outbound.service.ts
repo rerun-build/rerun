@@ -12,7 +12,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { getRun } from '@/lib/engine/client'
 import type { StoredNotification } from '@/lib/notifications/inbound'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { SESSION_LINK_PARAM } from '@rerun/contracts'
+import { reportBestEffortFailure, SESSION_LINK_PARAM } from '@rerun/contracts'
 
 type Client = SupabaseClient<Database>
 
@@ -69,8 +69,8 @@ async function lastIncoming(relay: SlackRelay): Promise<ThreadMessage | null> {
 
 async function settleReaction(relay: SlackRelay, message: ThreadMessage | null, name: 'white_check_mark' | 'x'): Promise<void> {
     if (!message?.ts) return
-    await slackApi('reactions.remove', relay.botToken, { channel: relay.address.channel, timestamp: message.ts, name: 'eyes' }).catch(() => {})
-    await slackApi('reactions.add', relay.botToken, { channel: relay.address.channel, timestamp: message.ts, name }).catch(() => {})
+    await slackApi('reactions.remove', relay.botToken, { channel: relay.address.channel, timestamp: message.ts, name: 'eyes' }).catch(err => reportBestEffortFailure(err, 'slack reaction not removed'))
+    await slackApi('reactions.add', relay.botToken, { channel: relay.address.channel, timestamp: message.ts, name }).catch(err => reportBestEffortFailure(err, 'slack reaction not set'))
 }
 
 async function postToThread(relay: SlackRelay, text: string, hops: number, blocks?: object[]): Promise<string | null> {

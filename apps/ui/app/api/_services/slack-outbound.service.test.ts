@@ -1,4 +1,5 @@
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { setBestEffortReporter } from '@rerun/contracts'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { slackApi } from '@/lib/apps/slack/client'
 import { sealAppSecrets } from '@/lib/apps/slack/connections'
 import { getRun } from '@/lib/engine/client'
@@ -37,7 +38,25 @@ beforeEach(() => {
     )
 })
 
+afterEach(() => setBestEffortReporter(null))
+
 describe('relayToSlack', () => {
+    it('reports a reaction Slack refuses, and still sets the next one', async () => {
+        const reporter = vi.fn()
+        setBestEffortReporter(reporter)
+        const refused = new Error('no_reaction')
+        vi.mocked(slackApi).mockImplementation(async method => {
+            if (method === 'reactions.remove') throw refused
+            return (method === 'conversations.replies' ? { messages: [{ ts: '1765000000.000100', user: 'U_PAUL', reactions: [{ name: 'eyes', users: ['U_LEA'] }] }] } : { ts: '1765000200.000100' }) as never
+        })
+        vi.mocked(getRun).mockResolvedValue({ output: 'ok' } as never)
+
+        await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done()))
+
+        expect(reporter).toHaveBeenCalledWith(refused, 'slack reaction not removed', undefined)
+        expect(calls('reactions.add')).toEqual([{ channel: 'C1', timestamp: '1765000000.000100', name: 'white_check_mark' }])
+    })
+
     it('posts the whole answer in the thread, as mrkdwn, and turns 👀 into ✅', async () => {
         vi.mocked(getRun).mockResolvedValue({ output: '**Done.** 20 leads, see [the sheet](https://acme.test/s).' } as never)
         await relayToSlack(workspace('slack:T1:C1:1765000000.000100'), input(done()))

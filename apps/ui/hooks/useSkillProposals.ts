@@ -4,7 +4,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { decideSkillProposalAction, listSkillProposalsAction } from '@/app/api/_actions/skill-proposal.actions'
-import { nextPinnedIds, RELEASE_DELAY_MS, settledPinnedIds } from '@rerun/contracts'
+import { bestEffort, nextPinnedIds, RELEASE_DELAY_MS, settledPinnedIds } from '@rerun/contracts'
 import type { EngineSkillProposal } from '@/lib/engine/types'
 import { onPageShownOrHidden } from '@/lib/desktop-shell/attention'
 import { readModelPick } from '@/hooks/useAgentModel'
@@ -70,7 +70,7 @@ export function useSkillProposals(agentId: string, sessionId: string | null, run
         previousStatusRef.current = runStatus
         if (runStatus === 'streaming' || runStatus === 'submitted') return
         if (previous !== 'streaming' && previous !== 'submitted') return
-        refresh().catch(() => {})
+        bestEffort(refresh(), 'skill proposals not refreshed')
     }, [runStatus, refresh])
 
     const seed = useCallback((forSessionId: string, rows: EngineSkillProposal[]) => {
@@ -83,7 +83,7 @@ export function useSkillProposals(agentId: string, sessionId: string | null, run
         const startedAt = Date.now()
         let timer: ReturnType<typeof setTimeout>
         const tick = () => {
-            refresh().catch(() => {})
+            bestEffort(refresh(), 'skill proposals not refreshed')
             timer = setTimeout(tick, Date.now() - startedAt < POLL_QUICK_WINDOW_MS ? POLL_QUICK_MS : POLL_RELAXED_MS)
         }
         timer = setTimeout(tick, POLL_QUICK_MS)
@@ -94,7 +94,7 @@ export function useSkillProposals(agentId: string, sessionId: string | null, run
     useEffect(() => {
         if (!writing) return
         return onPageShownOrHidden(shown => {
-            if (shown) refresh().catch(() => {})
+            if (shown) bestEffort(refresh(), 'skill proposals not refreshed')
         })
     }, [writing, refresh])
 

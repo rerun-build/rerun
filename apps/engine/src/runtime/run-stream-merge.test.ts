@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { setBestEffortReporter } from '@rerun/contracts'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { UIMessageChunk } from 'ai'
 import { cutOffWhenSettled } from './run-stream-merge.js'
 import type { RunOutcome } from './loop.js'
@@ -25,6 +26,8 @@ async function drain(stream: ReadableStream<UIMessageChunk>): Promise<UIMessageC
 }
 
 const settledWith = (outcome: RunOutcome): Promise<RunOutcome> => Promise.resolve(outcome)
+
+afterEach(() => setBestEffortReporter(null))
 
 describe('cutOffWhenSettled', () => {
     // The provider hangs, so the source never closes. Without the cut the SSE response and the
@@ -58,6 +61,20 @@ describe('cutOffWhenSettled', () => {
         source.close()
 
         expect(await chunks).toEqual([{ type: 'text-delta', id: '0', delta: 'tail' }])
+    }, 10_000)
+
+    it('reports a source that fails to cancel once the run is cut off', async () => {
+        const reporter = vi.fn()
+        setBestEffortReporter(reporter)
+        const failure = new Error('source already errored')
+        const source = new ReadableStream<UIMessageChunk>({
+            cancel() {
+                throw failure
+            },
+        })
+
+        expect(await drain(cutOffWhenSettled(source, settledWith({ kind: 'cancelled' })))).toEqual([])
+        await vi.waitFor(() => expect(reporter).toHaveBeenCalledWith(failure, 'run stream: backup reader not cancelled', undefined))
     }, 10_000)
 })
 
