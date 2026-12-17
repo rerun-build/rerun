@@ -11,6 +11,7 @@ import type { Caller } from '@/api/client'
 import { modelChip } from '@/api/models'
 import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
 import * as Haptics from '@/lib/haptics'
 import { LIFTS_BY_SLIDING, useKeyboardHeight, useKeyboardLift, useRaiseAtRest } from '@/lib/keyboard-height'
@@ -129,8 +130,8 @@ export function ConversationPane(props: ConversationPaneProps) {
 
 function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, limitResumesAt = null, updatedAt = null, onStatusChange, onRunFinished, webUrl, startedBy = null, initialMessage, canAttach = true, threadFeed, onOpenThread, aboveComposer, focusMessageId }: ConversationPaneProps) {
     noteRender('ConversationPane')
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const { me } = useAuth()
+    const caller = useCaller()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileChat.pane')
     const tc = useTranslations('mobileCommon.errors')

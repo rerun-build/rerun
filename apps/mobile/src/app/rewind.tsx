@@ -10,6 +10,7 @@ import { useTranslations } from 'use-intl'
 
 import { downloadRewindCard, fetchRewind, rewindStoryUrl, shareRewind, unshareRewind } from '@/api/rewind'
 import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { environment } from '@/config/environment'
 import * as Haptics from '@/lib/haptics'
 import { keepRewind, keptRewind } from '@/rewind/latest'
@@ -35,14 +36,14 @@ const embeddedOf = (view: RewindView) => JSON.stringify({ year: view.year, brand
 export default function RewindScreen() {
     const t = useTranslations('mobileHome.rewind')
     const insets = useSafeAreaInsets()
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const { me } = useAuth()
+    const caller = useCaller()
     const [view, setView] = useState<RewindView | null>(() => (me ? keptRewind(me.workspace.id) : null))
     const web = useRef<WebView<object>>(null)
     const busy = useRef(false)
 
-    const accessToken = session?.access_token
-    const workspaceId = me?.workspace.id
+    const accessToken = caller?.accessToken
+    const workspaceId = caller?.workspaceId
     const waiting = view === null
     useEffect(() => {
         if (!waiting || !accessToken || !workspaceId) return

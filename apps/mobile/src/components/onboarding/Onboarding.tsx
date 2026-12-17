@@ -1,9 +1,9 @@
 import { onboardingProfile } from '@rerun/analytics'
 import type { OnboardingState } from '@rerun/contracts'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { claimEngine, decideIndustry, engineAnswers, finishOnboarding, saveIntake, startWorkspace } from '@/api/onboarding'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { joinWorkspaceGroup, track } from '@/lib/analytics'
 
 import { IntakeView } from './IntakeView'
@@ -15,8 +15,7 @@ import { setUpWorkspace } from './workspace-setup'
 // workspace and its machine are started and the Chief of Staff takes over. Nothing is sold here: the
 // workspace starts without a card. `onRefused`: the hub turned the start away, where it stands is read again.
 export function Onboarding({ state, onDone, onRefused }: { state: OnboardingState; onDone: () => void; onRefused: () => void }) {
-    const { session, me } = useAuth()
-    const caller = useMemo(() => (session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null), [session, me])
+    const caller = useCaller()
     const [answered, setAnswered] = useState(state.stage === 'setup')
     const [setup, setSetup] = useState<SetupState>('starting')
     const [attempt, setAttempt] = useState(0)

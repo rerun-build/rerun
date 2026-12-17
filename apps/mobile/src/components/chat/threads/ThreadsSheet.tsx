@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'use-intl'
 
 import { fetchThreadPlaces } from '@/api/chat'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 
 import { useConversationRename } from '../useConversationRename'
 import { useCoworkerConversations } from '../useCoworkerConversations'
@@ -28,8 +28,7 @@ function filterOf(place: string, routines: readonly RoutineRef[]): ThreadFilter 
 // waits when something does. A pick closes the sheet and opens the thread on top of General.
 export function ThreadsSheet({ agentId, name }: { agentId: string; name: string }) {
     const t = useTranslations('mobileChat.threadsSheet')
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const { conversations: listed, loaded, reload, complete } = useCoworkerConversations(agentId)
     const { titled } = useConversationRename(reload)
     const conversations = useMemo(() => listed.map(titled), [listed, titled])

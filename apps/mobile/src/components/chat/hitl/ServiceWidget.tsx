@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { resolveServices } from '@/api/services'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { OrDivider } from '@/components/auth/OrDivider'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
@@ -32,8 +32,7 @@ export function ServiceWidget({ pending, agentId: chatAgentId, onAnswer, webUrl 
     const agentId = target ?? chatAgentId
     const sites = useMemo(() => new Map(target ? [] : pendingServices(pending.input).flatMap(item => (item.computer ? [[item.slug, item.computer.site] as const] : []))), [pending.input, target])
     const t = useTranslations('mobileHitl')
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const [services, setServices] = useState<ResolvedService[] | null>(null)
     const [failed, setFailed] = useState(false)
     const [index, setIndex] = useState(0)
@@ -43,8 +42,8 @@ export function ServiceWidget({ pending, agentId: chatAgentId, onAnswer, webUrl 
     const [error, setError] = useState<string | null>(null)
     const sent = useRef(false)
     const vault = useVaultAccounts(agentId)
-    const accessToken = session?.access_token
-    const workspaceId = me?.workspace.id
+    const accessToken = caller?.accessToken
+    const workspaceId = caller?.workspaceId
 
     useEffect(() => {
         if (!accessToken || !workspaceId) return

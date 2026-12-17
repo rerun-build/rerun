@@ -4,7 +4,7 @@ import { Pressable, StyleSheet } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { fileHeadersFor } from '@/api/files'
-import { useCaller } from '@/components/chat/cards/CardParts'
+import { useCaller } from '@/auth/useCaller'
 import { openViewer } from '@/components/viewer/viewer-store'
 import { useTheme } from '@/theme/theme'
 

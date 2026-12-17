@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { allowOnComputer } from '@/api/computers'
-import { useCaller } from '@/components/chat/cards/CardParts'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { showActionSheet } from '@/components/ui/system-dialogs'
 import * as Haptics from '@/lib/haptics'

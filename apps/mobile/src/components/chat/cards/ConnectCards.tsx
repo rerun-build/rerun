@@ -5,6 +5,7 @@ import { useTranslations } from 'use-intl'
 
 import { readMcpServer } from '@/api/mcp'
 import { readService } from '@/api/services'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
@@ -13,7 +14,6 @@ import { useVaultAccounts } from '@/data/useVaultAccounts'
 import { runConnect, runMcpConnect } from '@/lib/oauth-connect'
 import { hostOf } from '@/lib/url'
 
-import { useCaller } from './CardParts'
 import { EventRow } from './EventCardView'
 
 // The app's logo in the card's tile, or nothing and the tile keeps its glyph.

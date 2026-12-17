@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { createBox, fetchBoard } from '@/api/board'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { SheetChrome } from '@/components/layout/SheetChrome'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { AppText } from '@/components/ui/AppText'
@@ -29,11 +29,10 @@ export default function NewBox() {
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileHome.boxes.create')
     const tCommon = useTranslations('mobileCommon')
-    const { session, me } = useAuth()
     const [name, setName] = useState('')
     const [creating, setCreating] = useState(false)
     const trimmed = name.trim()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
 
     // The Box opens once the board has it, empty, its button to add a coworker first in line.
     const create = async () => {

@@ -5,6 +5,7 @@ import { WebView } from 'react-native-webview'
 import { useTranslations } from 'use-intl'
 
 import { openPublishedPage } from '@/api/published'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { Icon, type IconName } from '@/components/ui/Icon'
@@ -12,8 +13,6 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { openExternalUrl } from '@/lib/url'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
-
-import { useCaller } from './CardParts'
 
 export const ACCESS_SYMBOLS: Record<PublishedAccessMode, IconName> = { public: 'globe', workspace: 'users', password: 'lock', invited: 'mail' }
 

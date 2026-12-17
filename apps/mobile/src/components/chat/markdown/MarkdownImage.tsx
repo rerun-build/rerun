@@ -4,7 +4,7 @@ import { Pressable } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { fileHeadersFor } from '@/api/files'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { Icon } from '@/components/ui/Icon'
 import { openViewer } from '@/components/viewer/viewer-store'
 import { useTheme } from '@/theme/theme'
@@ -15,11 +15,10 @@ const MAX_HEIGHT = 360
 // screenful. A file on the Box goes through the hub with the same headers as every other call.
 export function MarkdownImage({ url, alt }: { url: string | null; alt: string }) {
     const theme = useTheme()
-    const { session, me } = useAuth()
     const [size, setSize] = useState<{ width: number; height: number } | null>(null)
     const [broken, setBroken] = useState(false)
     const t = useTranslations('mobileChat.markdown')
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const aspectRatio = size ? size.width / size.height : 4 / 3
     return (
         <Pressable

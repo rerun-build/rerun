@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { useLocale, useTranslations } from 'use-intl'
 
 import { setPaidDataAlwaysAllow } from '@/api/paid-data'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import * as Haptics from '@/lib/haptics'
 import { openInPhoneBrowser } from '@/lib/url'
@@ -21,8 +21,7 @@ export function SpendWidget({ pending, agentId, onAnswer, webUrl }: HitlWidgetPr
     const tTools = useTranslations('tools')
     const locale = useLocale()
     const theme = useTheme()
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const [busy, setBusy] = useState(false)
     const [failed, setFailed] = useState(false)
     const sent = useRef(false)

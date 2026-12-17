@@ -17,7 +17,7 @@ jest.mock('expo-audio', () => ({
     },
     useAudioPlayerStatus: () => mockStatus,
 }))
-jest.mock('./CardParts', () => ({ useCaller: () => mockCaller }))
+jest.mock('@/auth/useCaller', () => ({ useCaller: () => mockCaller }))
 jest.mock('@/api/files', () => ({ fileHeadersFor: (caller: { accessToken: string }) => ({ Authorization: `Bearer ${caller.accessToken}` }) }))
 
 beforeEach(() => {

@@ -3,7 +3,7 @@ import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-au
 import { useEffect, useState } from 'react'
 
 import { cachedFile, ownedFileUrl, type FileOwner } from '@/api/files'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 
 // A recording made in Chrome is WebM, which the iOS player does not read: the bubble still shows its
 // shape and length, with play turned off.
@@ -29,8 +29,7 @@ export type VoicePlayback = {
  * pull every recording in it.
  */
 export function useVoicePlayback(voice: VoiceMessage, owner: FileOwner | null): VoicePlayback {
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const player = useAudioPlayer(null, { updateInterval: 100 })
     const status = useAudioPlayerStatus(player)
     const [loaded, setLoaded] = useState(false)

@@ -8,7 +8,7 @@ import { fetchBoard } from '@/api/board'
 import { fetchSavedCoworkerLook, setCoworkerLook } from '@/api/coworker'
 import { listStickerIcons, shrinkStickerPicture } from '@/api/sticker-icons'
 import { manageLock } from '@/auth/access'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { CoworkerLookEditor } from '@/components/coworker/CoworkerLookEditor'
 import { loadHub } from '@/data/hub-store'
 import { cachedBoard } from '@/data/local-cache'
@@ -20,10 +20,9 @@ import { useCoworkerAccess } from '@/data/useCoworkerAccess'
 // the web and the other phones wears it once the board is read again.
 export default function CoworkerLookSheet() {
     const { id: agentId } = useLocalSearchParams<{ id: string }>()
-    const { session, me } = useAuth()
     const t = useTranslations('mobileCoworker.look')
     const tCommon = useTranslations('mobileCommon')
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const accessToken = caller?.accessToken
     const workspaceId = caller?.workspaceId
     // Read each time the sheet opens: the board's look is adapted to older builds, and saving it back

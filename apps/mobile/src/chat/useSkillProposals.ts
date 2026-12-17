@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, AppState } from 'react-native'
 
 import { decideSkillProposal, fetchSkillProposals } from '@/api/chat'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { translatorFor } from '@/i18n/translator'
 
 // The writing job is bounded on the engine, so the poll can follow it to the end: quick at first,
@@ -33,8 +33,7 @@ function reload(current: Loaded, sessionId: string, proposals: Map<string, Skill
 // above the composer holds, only what still waits on the person. Null `sessionId` for the Foreman,
 // which proposes none, and for a conversation not created yet.
 export function useSkillProposals(sessionId: string | null, busy: boolean) {
-    const { session, me } = useAuth()
-    const caller = useMemo(() => (session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null), [session, me])
+    const caller = useCaller()
     const [loaded, setLoaded] = useState<Loaded>(EMPTY)
     const [pendingId, setPendingId] = useState<string | null>(null)
     const releaseTimers = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map())

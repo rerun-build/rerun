@@ -6,6 +6,7 @@ import { useTranslations } from 'use-intl'
 
 import { dismissPublishedAccessRequest, fetchPublishedLink, makePublishedLinkPublic } from '@/api/published'
 import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { Icon, type IconName } from '@/components/ui/Icon'
@@ -14,7 +15,7 @@ import { openExternalUrl, openInPhoneBrowser } from '@/lib/url'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
-import { AuthedImage, useCaller } from './CardParts'
+import { AuthedImage } from './CardParts'
 import { ACCESS_SYMBOLS, PublishedPageView } from './PublishedPageView'
 
 const THUMB = 52

@@ -5,7 +5,7 @@ import { Alert, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { getComputerApprovals, listComputers, updateComputerApprovals, type ComputerSummary } from '@/api/computers'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { ComputerApprovals } from '@/components/computers/ComputerApprovals'
 import { SettingsSheet } from '@/components/settings/SettingsSheet'
 import { AppText } from '@/components/ui/AppText'
@@ -15,13 +15,6 @@ import { foremanLabel, useChiefOfStaff, useForemanName } from '@/data/useForeman
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { spacing } from '@/theme/tokens'
 import type { Coworker } from '@/types/coworker'
-
-function useCaller() {
-    const { session, me } = useAuth()
-    const accessToken = session?.access_token
-    const workspaceId = me?.workspace.id
-    return useMemo(() => (accessToken && workspaceId !== undefined ? { accessToken, workspaceId } : null), [accessToken, workspaceId])
-}
 
 function Loading({ rows }: { rows: number }) {
     return (

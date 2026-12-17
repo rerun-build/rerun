@@ -3,16 +3,11 @@ import { useState, type ReactNode } from 'react'
 import { View, type StyleProp, type ViewStyle } from 'react-native'
 
 import { fileHeadersFor } from '@/api/files'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
-
-export function useCaller() {
-    const { session, me } = useAuth()
-    return session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
-}
 
 export function CardFrame({ symbol, title, meta, children }: { symbol: IconName; title: string; meta?: string; children: ReactNode }) {
     const theme = useTheme()

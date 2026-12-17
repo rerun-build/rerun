@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { fetchAgentKeys, saveAgentKeys } from '@/api/agent-keys'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { TextField } from '@/components/ui/TextField'
 import { hostOf, openExternalUrl } from '@/lib/url'
@@ -17,16 +17,15 @@ import type { HitlWidgetProps } from './registry'
 // and the model never sees a value, only that it was provided.
 export function SecretWidget({ pending, agentId, onAnswer, onDismiss }: HitlWidgetProps) {
     const t = useTranslations('mobileHitl')
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const secrets = pendingSecrets(pending.input)
     const [values, setValues] = useState<Record<string, string>>({})
     const [saved, setSaved] = useState<string[]>([])
     const [saving, setSaving] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const sent = useRef(false)
-    const accessToken = session?.access_token
-    const workspaceId = me?.workspace.id
+    const accessToken = caller?.accessToken
+    const workspaceId = caller?.workspaceId
 
     useEffect(() => {
         if (!accessToken || !workspaceId) return

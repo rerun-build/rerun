@@ -5,7 +5,7 @@ import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { readMcpServer } from '@/api/mcp'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { Badge } from '@/components/ui/Badge'
 import { runMcpConnect } from '@/lib/oauth-connect'
@@ -81,8 +81,7 @@ function McpSignInCard({ name, reason, server, loading, busy, error, onSkip, onC
 // here in the in-app browser and the coworker picks up on its own, as on the web.
 export function McpWidget({ pending, agentId, onAnswer }: HitlWidgetProps) {
     const t = useTranslations('mobileHitl.mcp')
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const { name, reason } = pendingMcpSignIn(pending.input)
     const [server, setServer] = useState<McpServerView | null>(null)
     const [loading, setLoading] = useState(true)
@@ -90,8 +89,8 @@ export function McpWidget({ pending, agentId, onAnswer }: HitlWidgetProps) {
     const [error, setError] = useState<string | null>(null)
     const [loadFailed, setLoadFailed] = useState(false)
     const sent = useRef(false)
-    const accessToken = session?.access_token
-    const workspaceId = me?.workspace.id
+    const accessToken = caller?.accessToken
+    const workspaceId = caller?.workspaceId
 
     useEffect(() => {
         if (!accessToken || !workspaceId || !name) return

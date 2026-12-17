@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { cachedFile, fileHeadersFor, isHubFileUrl } from '@/api/files'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { GlassButton } from '@/components/ui/GlassButton'
@@ -30,8 +30,7 @@ export function MediaViewerHost() {
     const { width } = useWindowDimensions()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const [index, setIndex] = useState(0)
     const [zoomed, setZoomed] = useState(false)
     const [drag, setDrag] = useState(0)

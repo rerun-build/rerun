@@ -2,8 +2,7 @@ import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus, type AudioPlay
 import { useEffect, useRef, useState } from 'react'
 
 import { fileHeadersFor } from '@/api/files'
-
-import { useCaller } from './CardParts'
+import { useCaller } from '@/auth/useCaller'
 
 export type AudioFilePlayback = {
     playable: boolean

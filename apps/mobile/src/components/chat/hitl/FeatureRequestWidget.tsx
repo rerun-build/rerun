@@ -5,7 +5,7 @@ import { useTranslations } from 'use-intl'
 
 import { ApiError } from '@/api/client'
 import { sendFeatureRequest } from '@/api/feature-requests'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { AppText } from '@/components/ui/AppText'
 import { Badge } from '@/components/ui/Badge'
 import * as Haptics from '@/lib/haptics'
@@ -24,8 +24,7 @@ const KIND_TONES = { feature: 'brand', bug: 'red', improvement: 'cyan' } as cons
 export function FeatureRequestWidget({ pending, conversation, onAnswer }: HitlWidgetProps) {
     const t = useTranslations('mobileHitl')
     const theme = useTheme()
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const draft = pendingFeatureRequest(pending.input)
     const [editing, setEditing] = useState(false)
     const [title, setTitle] = useState(draft.title)

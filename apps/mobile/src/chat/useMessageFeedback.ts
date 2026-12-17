@@ -1,10 +1,10 @@
 import { MESSAGE_FEEDBACK_CATEGORIES, type MessageFeedbackCategory, type MessageFeedbackRating, type MessageFeedbackScope } from '@rerun/contracts'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { clearMessageFeedback, fetchMessageFeedback, rateMessage, updateMessageFeedback } from '@/api/chat'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { useUnderBrand } from '@/data/useBrand'
 import { promptText, showActionSheet } from '@/components/ui/system-dialogs'
 
@@ -44,11 +44,10 @@ function askDetails(rating: MessageFeedbackRating, t: FeedbackTranslator): Promi
 // The web's useMessageFeedback: a thumb per answer, a second tap on the same one takes the vote back,
 // and the details are asked once the vote has landed (a sheet dismissed still counts).
 export function useMessageFeedback(sessionId: string | null, scope: MessageFeedbackScope) {
-    const { session, me } = useAuth()
     const t = useTranslations('mobileChat.feedback')
     // The report goes to the Rerun team: an organization's people are not asked for one.
     const offered = !useUnderBrand()
-    const caller = useMemo(() => (session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null), [session, me])
+    const caller = useCaller()
     const [sessionVotes, setSessionVotes] = useState<SessionVotes>({ sessionId: null, votes: NO_VOTES })
     const votes = sessionVotes.sessionId === sessionId ? sessionVotes.votes : NO_VOTES
     const votesRef = useRef(votes)

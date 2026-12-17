@@ -8,7 +8,7 @@ import { WebView, type WebViewMessageEvent } from 'react-native-webview'
 import { useTranslations } from 'use-intl'
 
 import { finishTakeover, openDesktop, startTakeover } from '@/api/desktop'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
@@ -57,8 +57,7 @@ export default function Desktop() {
     const url = intent?.url
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const [connection, setConnection] = useState<Connection>({ state: 'connecting' })
     const [text, setText] = useState('')
     const [finishing, setFinishing] = useState(false)
@@ -67,8 +66,8 @@ export default function Desktop() {
     const web = useRef<WebView<object>>(null)
     const reconnects = useRef(0)
     const started = useRef(false)
-    const accessToken = session?.access_token
-    const workspaceId = me?.workspace.id
+    const accessToken = caller?.accessToken
+    const workspaceId = caller?.workspaceId
 
     const requestScreen = useCallback(async (): Promise<Connection> => {
         if (!accessToken || !workspaceId || !ROUTE_ID_PATTERN.test(agent)) return { state: 'connecting' }

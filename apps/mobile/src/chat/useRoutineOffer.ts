@@ -1,9 +1,9 @@
 import { ROUTINE_OFFER_SETTLE_MS } from '@rerun/contracts'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Alert } from 'react-native'
 
 import { decideRoutineOffer, fetchRoutineOffer } from '@/api/chat'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { translatorFor } from '@/i18n/translator'
 
 export type RoutineOfferShown = { state: 'offered' | 'creating' | 'created'; coworkerName: string }
@@ -15,8 +15,7 @@ const CREATED_SHOWN_MS = 6000
 // conversation it ran in. The hub writes it a moment after the run ends, so it is read on opening the
 // conversation and again shortly after each turn.
 export function useRoutineOffer(sessionId: string | null, busy: boolean) {
-    const { session, me } = useAuth()
-    const caller = useMemo(() => (session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null), [session, me])
+    const caller = useCaller()
     const [shown, setShown] = useState<(RoutineOfferShown & { sessionId: string }) | null>(null)
     const current = shown && shown.sessionId === sessionId ? shown : null
 

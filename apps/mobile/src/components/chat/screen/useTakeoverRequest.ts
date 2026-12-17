@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { Alert } from 'react-native'
 
 import { finishTakeover } from '@/api/desktop'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/auth/useCaller'
 import { awaitHandBack, handBack } from '@/desktop/hand-back'
 import { translatorFor } from '@/i18n/translator'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
@@ -27,8 +27,7 @@ export type TakeoverRequestState = {
 // back from there or from the thread, or left to the coworker. `onAnswer` gets the message that
 // resumes the run, once: answering twice starts two runs on the same conversation.
 export function useTakeoverRequest(agentId: string, coworkerName: string, pending: PendingHitl | null, onAnswer: (text: string) => void): TakeoverRequestState | undefined {
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
     const [openedCallId, setOpenedCallId] = useState<string | null>(null)
     const [answeredCallId, setAnsweredCallId] = useState<string | null>(null)
     const [finishing, setFinishing] = useState(false)
