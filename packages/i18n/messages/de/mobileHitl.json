@@ -39,7 +39,9 @@
     "approval": {
         "label": "Freigabe erforderlich",
         "approved": "Freigegeben",
-        "approve": "Freigeben"
+        "approve": "Freigeben",
+        "waitingFor": "Warten auf {name}",
+        "onlyApprover": "Nur {name} kann antworten"
     },
     "decline": {
         "placeholder": "Warum nicht? (optional)",

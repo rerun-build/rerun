@@ -458,6 +458,11 @@
                 "description": "Đặt từng quyền một ở bên dưới."
             },
             "readsOnly": "Chỉ đọc"
+        },
+        "approver": {
+            "label": "Người phê duyệt",
+            "inChat": "Người trong cuộc trò chuyện",
+            "owner": "Chủ sở hữu"
         }
     },
     "agentPanelTriggers": {

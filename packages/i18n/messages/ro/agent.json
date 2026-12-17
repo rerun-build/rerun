@@ -458,6 +458,11 @@
                 "description": "Funcții setate una câte una, mai jos."
             },
             "readsOnly": "Doar citire"
+        },
+        "approver": {
+            "label": "Aprobat de",
+            "inChat": "Persoana din chat",
+            "owner": "Proprietar"
         }
     },
     "agentPanelTriggers": {

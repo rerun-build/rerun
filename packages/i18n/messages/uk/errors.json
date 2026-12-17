@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google не прийняв цей код. Отримайте нове посилання й увійдіть знову.",
     "antigravityAccountAlreadyConnected": "Цей акаунт Google уже підключено до цього робочого простору.",
     "antigravitySignInBusy": "Забагато входів у Google виконується одночасно. Спробуйте за кілька хвилин.",
-    "antigravityRuntimeUnavailable": "Ця машина не змогла запустити вхід у Google. Спробуйте трохи згодом."
+    "antigravityRuntimeUnavailable": "Ця машина не змогла запустити вхід у Google. Спробуйте трохи згодом.",
+    "approverOnly": "Відповісти на це схвалення може лише {name}.",
+    "approverNotReached": "Цей учасник не має доступу до колеги.",
+    "approverNeedsUpdate": "Оновіть машину, щоб вибрати, хто схвалює."
 }

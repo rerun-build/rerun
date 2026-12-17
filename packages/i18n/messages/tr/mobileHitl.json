@@ -39,7 +39,9 @@
     "approval": {
         "label": "Onay gerekli",
         "approved": "Onaylandı",
-        "approve": "Onayla"
+        "approve": "Onayla",
+        "waitingFor": "{name} bekleniyor",
+        "onlyApprover": "Yalnızca {name} yanıtlayabilir"
     },
     "decline": {
         "placeholder": "Neden olmasın? (isteğe bağlı)",

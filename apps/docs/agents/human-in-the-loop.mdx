@@ -50,6 +50,17 @@ When a coworker uses any of these, it **stops its turn**. A card appears in the 
 
 A coworker asks one thing at a time, batching everything into a single card, so you are never facing three stacked cards. Closing a card without answering tells the coworker you skipped it: it is told to carry on with what you asked for, and not to take a skip as a go-ahead for anything else.
 
+## Who approves
+
+By default, whoever is in the conversation answers the coworker's approvals. To have one member approve everything a coworker asks, for instance the workspace owner while an assistant does the chatting, pick that member in **Approved by**, under **Request approval** in the coworker's [capabilities](/agents/configure#who-approves). Then:
+
+- The coworker addresses every approval card to that member, and says in the chat who has to approve.
+- The card reaches that member alone: their **Needs you**, toast, push notification and email. Nobody else is notified.
+- Anyone else in the conversation sees one line instead of the card: the action, **Waiting for** and the member's name, and an **Approve** button they cannot press. Until the member answers, the conversation takes no other message: whatever someone else wrote there would read as the answer. **Mark as read** leaves the card in the member's **Needs you**.
+- Only the member's answer resumes the run, wherever it comes from: the chat, the inbox, a push, Slack or your Chief of Staff answering in their name.
+
+If the member leaves the workspace or no longer reaches the coworker's Box, the setting is cleared as soon as the conversation is opened or answered, and the card goes back to whoever is in the conversation. Questions, credentials and the other pauses still go to the person in the chat.
+
 **Always allow** on a spend approval switches on **Spend without asking** for that coworker: it stops asking before paid data, which lets its scheduled runs and delegated tasks spend while you are away. Turn it back off in **Settings** > **Capabilities**.
 
 Each pause comes from a [capability](/agents/configure#capabilities): **Ask you questions**, **Request approval**, **SuggestService**, **Ask for a credential**, **Improve itself** for the MCP sign-in, **Use a browser** for the takeover, **Use linked computers** for a computer access or a computer to link, and **Leads, data & media** with **Request approval** for the spend. Turn the capability off and the coworker cannot pause that way. The request to the Rerun team is not a capability: every coworker and the Chief of Staff have it on Rerun Cloud, and a self-hosted install, with no team at the other end, never shows it.

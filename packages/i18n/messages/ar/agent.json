@@ -458,6 +458,11 @@
                 "description": "القدرات تُضبط واحدة تلو الأخرى أدناه."
             },
             "readsOnly": "للقراءة فقط"
+        },
+        "approver": {
+            "label": "تتم الموافقة من",
+            "inChat": "الشخص في المحادثة",
+            "owner": "المالك"
         }
     },
     "agentPanelTriggers": {

@@ -458,6 +458,11 @@
                 "description": "היכולות מוגדרות אחת אחת למטה."
             },
             "readsOnly": "קורא בלבד"
+        },
+        "approver": {
+            "label": "מאשר/ת",
+            "inChat": "האדם בשיחה",
+            "owner": "בעלים"
         }
     },
     "agentPanelTriggers": {

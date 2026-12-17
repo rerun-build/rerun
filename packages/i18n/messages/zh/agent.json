@@ -458,6 +458,11 @@
                 "description": "在下方逐项设置能力。"
             },
             "readsOnly": "只读"
+        },
+        "approver": {
+            "label": "批准人",
+            "inChat": "聊天中的人",
+            "owner": "所有者"
         }
     },
     "agentPanelTriggers": {

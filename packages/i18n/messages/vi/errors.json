@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google không chấp nhận mã này. Hãy lấy liên kết mới và đăng nhập lại.",
     "antigravityAccountAlreadyConnected": "Tài khoản Google này đã được kết nối với workspace này.",
     "antigravitySignInBusy": "Có quá nhiều lượt đăng nhập Google đang diễn ra. Vui lòng thử lại sau vài phút.",
-    "antigravityRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Google. Vui lòng thử lại sau ít phút."
+    "antigravityRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Google. Vui lòng thử lại sau ít phút.",
+    "approverOnly": "Chỉ {name} mới có thể trả lời yêu cầu phê duyệt này.",
+    "approverNotReached": "Thành viên này không truy cập được coworker.",
+    "approverNeedsUpdate": "Hãy cập nhật máy để chọn người phê duyệt."
 }

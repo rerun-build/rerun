@@ -1,7 +1,7 @@
 export { QuestionForm } from './QuestionForm'
 export type { QuestionAttachments, QuestionFormHandle, QuestionFormProps, QuestionItem, QuestionVoice, QuestionVoiceStatus } from './QuestionForm'
 export { ActionApprovalBlock } from './ActionApprovalBlock'
-export type { ActionApprovalBlockProps, ApprovalDecision, ApprovalItem } from './ActionApprovalBlock'
+export type { ActionApprovalBlockProps, ApprovalApprover, ApprovalDecision, ApprovalItem } from './ActionApprovalBlock'
 export { DeclineReasonForm } from './DeclineReasonForm'
 export type { DeclineReasonFormProps } from './DeclineReasonForm'
 export { SecretRequestBlock } from './SecretRequestBlock'

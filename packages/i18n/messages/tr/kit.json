@@ -8,7 +8,9 @@
             "decline": "Şimdi değil",
             "explain": "Açıkla",
             "approve": "Onayla",
-            "approved": "Onaylandı"
+            "approved": "Onaylandı",
+            "waitingFor": "{name} bekleniyor",
+            "onlyApprover": "Yalnızca {name} yanıtlayabilir"
         },
         "alert": {
             "title": "Bildirim",

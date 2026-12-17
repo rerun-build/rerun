@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "O Google não aceitou este código. Obtenha um novo link e entre de novo.",
     "antigravityAccountAlreadyConnected": "Esta conta do Google já está conectada a este workspace.",
     "antigravitySignInBusy": "Há logins do Google demais em andamento. Tente de novo em alguns minutos.",
-    "antigravityRuntimeUnavailable": "Esta máquina não conseguiu iniciar o login do Google. Tente de novo daqui a pouco."
+    "antigravityRuntimeUnavailable": "Esta máquina não conseguiu iniciar o login do Google. Tente de novo daqui a pouco.",
+    "approverOnly": "Somente {name} pode responder a esta aprovação.",
+    "approverNotReached": "Este membro não tem acesso ao coworker.",
+    "approverNeedsUpdate": "Atualize a máquina para escolher quem aprova."
 }

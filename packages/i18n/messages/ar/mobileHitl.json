@@ -39,7 +39,9 @@
     "approval": {
         "label": "الموافقة مطلوبة",
         "approved": "تمت الموافقة",
-        "approve": "موافقة"
+        "approve": "موافقة",
+        "waitingFor": "في انتظار {name}",
+        "onlyApprover": "{name} فقط يمكنه الرد"
     },
     "decline": {
         "placeholder": "لماذا لا؟ (اختياري)",

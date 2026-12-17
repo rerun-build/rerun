@@ -39,7 +39,9 @@
     "approval": {
         "label": "Потрібне схвалення",
         "approved": "Схвалено",
-        "approve": "Схвалити"
+        "approve": "Схвалити",
+        "waitingFor": "Очікуємо на {name}",
+        "onlyApprover": "Відповісти може лише {name}"
     },
     "decline": {
         "placeholder": "Чому ні? (необовʼязково)",

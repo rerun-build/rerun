@@ -39,7 +39,9 @@
     "approval": {
         "label": "Cần duyệt",
         "approved": "Đã duyệt",
-        "approve": "Duyệt"
+        "approve": "Duyệt",
+        "waitingFor": "Đang chờ {name}",
+        "onlyApprover": "Chỉ {name} mới có thể trả lời"
     },
     "decline": {
         "placeholder": "Vì sao không? (không bắt buộc)",

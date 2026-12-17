@@ -63,13 +63,13 @@ import { contextPercentOf, contextWindowOf } from '@/lib/chat/context-stats'
 import { useMentionsStore } from '@/stores/mentions.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
+import { useApproverComposerGate } from '@/hooks/useApprovalApprover'
 import { track } from '@rerun/analytics/client'
 import { isClaudePlanOffered } from '@rerun/cloud/billing'
 import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, runUsesScreen, screenSite } from '@rerun/contracts'
 import { scrollFadeMask, useScrollEdges } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import type { KeyboardEvent, ReactNode, RefObject } from 'react'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
 import { toast } from 'sonner'
 
 export type { AgentChatSessionInsert } from '@/components/chat/agent-chat/useCoworkerConversation'
@@ -359,7 +359,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     }, [setRunError, clearError])
     const models = useChatModelControls({ pickerKey: uid, agentId, sessionId, selectModel, clearFailure })
     const machineGate = useMachineComposerGate()
-    const composerGate = machineGate && !machineGate.ready ? machineGate : { ready: models.modelReady, onBlocked: models.blockSend, hint: models.modelHint ?? machineGate?.hint }
+    const composer = useApproverComposerGate(pendingHitl, agentId, machineGate && !machineGate.ready ? machineGate : { ready: models.modelReady, onBlocked: models.blockSend, hint: models.modelHint ?? machineGate?.hint })
     const { features } = models
 
     // Read through a ref: the transcript is memoised, and the board passes a new arrow on each render.
@@ -425,8 +425,8 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const queue = useCoworkerQueue({ active, sessionId, queue: queueState, status, busy: showLoader, stopping, uploading, hasError: displayedError !== null, attachRunId, activeRunIdRef, snapshotRun, composerRef, conversationRef, send: sendMessage, stopRun, clearRunError, askNotificationPermission, onMessageSent })
 
     // A request for the Rerun team leaves the composer in place: the person may skip it by just
-    // going on with the conversation.
-    const composerKept = !pendingHitl || pendingHitl.kind === 'feature'
+    // going on with the conversation, and an approval another member answers keeps it, held.
+    const composerKept = !pendingHitl || pendingHitl.kind === 'feature' || composer.held
     const footerVisible = composerKept || !!alert.pendingAlert || skillProposals.pinned.length > 0
     // A quote goes to the composer: none while it is away (a question, the install's gate).
     const composerHoldsField = composerKept && !showInstallGate
@@ -586,7 +586,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         key: 'composer',
                                         content: (
                                             <>
-                                                <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={composerGate} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextWindowOf(contextStats)} usage={contextStats.usage} modelId={contextStats.model} action={generalReset && !showLoader && <ResetGeneralAction onReset={generalReset.request} />} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
+                                                <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={composer.gate} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextWindowOf(contextStats)} usage={contextStats.usage} modelId={contextStats.model} action={generalReset && !showLoader && <ResetGeneralAction onReset={generalReset.request} />} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
                                                 <ComposerSubscriptionCta open={!models.hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} grokOffered={models.grokOffered} antigravityOffered={models.antigravityOffered} onClick={models.connectSubscription} />
                                             </>
                                         ),

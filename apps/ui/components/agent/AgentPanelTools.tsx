@@ -7,6 +7,8 @@ import { CapabilityPresetSelect } from '@/components/agent/CapabilityPresetSelec
 import { getAgentDetailAction, listAgentToolsAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
 import { getBrowserSettingsSupportAction, updateBrowserAllowedSitesAction, updateBrowserSettingAction, type BrowserSetting, type BrowserSettingsSupport } from '@/app/api/_actions/browser-sites.actions'
 import { applyCapabilityPresetAction, getReadOnlySupportAction } from '@/app/api/_actions/capability-presets.actions'
+import { getApproverChoicesAction, setAgentApproverAction, type ApproverChoices } from '@/app/api/_actions/approver.actions'
+import { ApproverSetting, type ApproverChoice } from '@/components/agent/ApproverSetting'
 import { Icon } from '@/components/ui/icon'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -25,6 +27,7 @@ import { useAgentPresetStore } from '@/stores/agent-preset.store'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Badge } from '@rerun/ui/primitives'
+import type { Approver } from '@rerun/contracts'
 
 type SelfImprovementKey = (typeof ENGINE_SELF_IMPROVEMENT_KEYS)[number]
 
@@ -134,6 +137,9 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const [browserSupport, setBrowserSupport] = useState<BrowserSettingsSupport>(NO_BROWSER_SETTINGS)
     const [readOnly, setReadOnly] = useState(false)
     const [readOnlySupported, setReadOnlySupported] = useState(false)
+    const [approverChoices, setApproverChoices] = useState<ApproverChoices>({ supported: false, members: [] })
+    const [approver, setApprover] = useState<ApproverChoice>(null)
+    const [storedApprover, setStoredApprover] = useState<Approver | null>(null)
     const [loading, setLoading] = useState(true)
     const [pending, setPending] = useState<Set<string>>(new Set())
     const [error, setError] = useState<string | null>(null)
@@ -147,8 +153,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     useEffect(() => {
         setLoading(true)
         setError(null)
-        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId), getBrowserSettingsSupportAction(agentId), getReadOnlySupportAction(agentId)])
-            .then(([tools, detail, support, readOnlyHeld]) => {
+        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId), getBrowserSettingsSupportAction(agentId), getReadOnlySupportAction(agentId), getApproverChoicesAction(agentId)])
+            .then(([tools, detail, support, readOnlyHeld, choices]) => {
                 if (tools.length === 0 || !detail) {
                     setError(t('unreachable'))
                     return
@@ -162,6 +168,9 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                 setBrowserSupport(support)
                 setReadOnly(detail.config.readOnly)
                 setReadOnlySupported(readOnlyHeld)
+                setApproverChoices(choices)
+                setApprover(detail.config.approver?.id ?? null)
+                setStoredApprover(detail.config.approver ?? null)
             })
             .catch(() => setError(t('unreachable')))
             .finally(() => setLoading(false))
@@ -256,6 +265,19 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
         [withPending]
     )
 
+    const handleApprover = useCallback(
+        async (next: ApproverChoice) => {
+            const previous = approver
+            await withPending(
+                'approver',
+                () => setApprover(next),
+                () => setApprover(previous),
+                () => setAgentApproverAction(agentId, next)
+            )
+        },
+        [agentId, approver, withPending]
+    )
+
     const handleAllowedSites = useCallback(
         async (next: string[]) => {
             const previous = allowedSites
@@ -310,7 +332,9 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                     const isSelf = family.family === 'self'
                     const isPaidData = family.family === 'paidData'
                     const isBrowser = family.family === 'browser' && (browserSupport.allowedSites || browserSupport.keepConsentBanners || browserSupport.freshSession)
-                    const expanded = (isSelf || isPaidData || isBrowser) && checked
+                    // Approvals have someone to be addressed to once a second member reaches the coworker.
+                    const isApproval = family.family === 'requestApproval' && approverChoices.supported && (approverChoices.members.length > 1 || approver !== null)
+                    const expanded = (isSelf || isPaidData || isBrowser || isApproval) && checked
                     return (
                         <div key={family.family} className={cn('flex flex-col gap-2 p-3', PANEL_CARD, PANEL_CARD_INTERACTIVE, expanded && 'col-span-2')}>
                             <div className="flex items-start justify-between gap-2">
@@ -387,6 +411,11 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                                             onCheckedChange={value => handleBrowserSetting('browserFreshSession', value)}
                                         />
                                     )}
+                                </div>
+                            )}
+                            {expanded && isApproval && (
+                                <div className="mt-1 flex flex-col border-t border-border pt-1">
+                                    <ApproverSetting members={approverChoices.members} value={approver} stored={storedApprover} onChange={handleApprover} disabledReason={manageReason} />
                                 </div>
                             )}
                             {expanded && isPaidData && (

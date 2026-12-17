@@ -8,7 +8,9 @@
             "decline": "Не зараз",
             "explain": "Пояснити",
             "approve": "Схвалити",
-            "approved": "Схвалено"
+            "approved": "Схвалено",
+            "waitingFor": "Очікуємо на {name}",
+            "onlyApprover": "Відповісти може лише {name}"
         },
         "alert": {
             "title": "Сповіщення",

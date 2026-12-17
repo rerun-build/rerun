@@ -12,6 +12,7 @@ import { QuestionForm } from '@/components/chat/QuestionForm'
 import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
 import { SkillProposalBlock } from '@/components/chat/SkillProposalBlock'
 import type { InboxPeek, PeekAnswerOutcome, PeekDecisionOutcome } from '@/hooks/useInboxPeek'
+import { useApprovalApprover } from '@/hooks/useApprovalApprover'
 import { HITL_CANCELLED, parseHitlReply, pendingApprovals, pendingQuestions, pendingSecrets, serializeApprovalDecisions } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
@@ -202,8 +203,9 @@ export function PeekReceipt({ phase, pending, agentId, agentName }: { phase: Pee
 }
 
 export function PeekWidget({ pending, agentId, sessionId, onSubmit, onDismiss, skippable = true }: { pending: PendingRequest; agentId: string; sessionId: string; onSubmit: (text: string) => void; onDismiss: () => void; skippable?: boolean }) {
+    const approver = useApprovalApprover(pending, agentId)
     if (pending.kind === 'question') return <QuestionForm inline skippable={skippable} target={{ kind: 'agent', agentId }} questions={pendingQuestions(pending.input)} onSend={onSubmit} />
-    if (pending.kind === 'approval') return <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} onSubmit={decisions => onSubmit(serializeApprovalDecisions(decisions))} />
+    if (pending.kind === 'approval') return approver === null ? null : <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} approver={approver} onSubmit={decisions => onSubmit(serializeApprovalDecisions(decisions))} />
     return <SecretRequestBlock inline agentId={agentId} sessionId={sessionId} secrets={pendingSecrets(pending.input)} reason={typeof pending.input.reason === 'string' ? pending.input.reason : undefined} onDone={onSubmit} {...(skippable && { onSkip: () => onSubmit(HITL_CANCELLED.secret), onDismiss })} />
 }
 

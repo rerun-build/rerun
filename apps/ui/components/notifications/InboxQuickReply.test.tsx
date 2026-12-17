@@ -6,6 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { InboxItem } from '@/hooks/useInboxItems'
 import type { InboxPeek, InboxPeekTarget, PeekAnswerOutcome } from '@/hooks/useInboxPeek'
 
+// The member a card is addressed to reads the session: these cards answer anyone in the chat.
+vi.mock('@/hooks/useApprovalApprover', () => ({ useApprovalApprover: () => undefined, useApproverComposerGate: (_pending: unknown, _agentId: unknown, otherwise: unknown) => ({ gate: otherwise, held: false }) }))
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')
     const { loadMessages } = await import('@rerun/i18n/messages')

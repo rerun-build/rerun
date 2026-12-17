@@ -458,6 +458,11 @@
                 "description": "Mogelijkheden die je hieronder één voor één instelt."
             },
             "readsOnly": "Alleen lezen"
+        },
+        "approver": {
+            "label": "Goedgekeurd door",
+            "inChat": "Persoon in de chat",
+            "owner": "Eigenaar"
         }
     },
     "agentPanelTriggers": {

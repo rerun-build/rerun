@@ -8,7 +8,9 @@
             "decline": "ليس الآن",
             "explain": "توضيح",
             "approve": "موافقة",
-            "approved": "تمت الموافقة"
+            "approved": "تمت الموافقة",
+            "waitingFor": "في انتظار {name}",
+            "onlyApprover": "{name} فقط يمكنه الرد"
         },
         "alert": {
             "title": "إشعار",

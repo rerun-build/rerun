@@ -39,7 +39,9 @@
     "approval": {
         "label": "נדרש אישור",
         "approved": "אושר",
-        "approve": "לאשר"
+        "approve": "לאשר",
+        "waitingFor": "ממתין ל-{name}",
+        "onlyApprover": "רק {name} יכול/ה להשיב"
     },
     "decline": {
         "placeholder": "למה לא? (לא חובה)",

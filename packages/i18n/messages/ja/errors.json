@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Googleがこのコードを受け付けませんでした。新しいリンクを取得して、もう一度サインインしてください。",
     "antigravityAccountAlreadyConnected": "このGoogleアカウントはすでにこのワークスペースに接続されています。",
     "antigravitySignInBusy": "Googleのサインインが多数進行中です。数分後にもう一度お試しください。",
-    "antigravityRuntimeUnavailable": "このマシンでGoogleのサインインを開始できませんでした。しばらくしてから再試行してください。"
+    "antigravityRuntimeUnavailable": "このマシンでGoogleのサインインを開始できませんでした。しばらくしてから再試行してください。",
+    "approverOnly": "この承認に回答できるのは{name}だけです。",
+    "approverNotReached": "このメンバーはコワーカーにアクセスできません。",
+    "approverNeedsUpdate": "承認者を選ぶには、マシンをアップデートしてください。"
 }

@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google hat diesen Code nicht akzeptiert. Hol dir einen neuen Link und melde dich erneut an.",
     "antigravityAccountAlreadyConnected": "Dieses Google-Konto ist bereits mit diesem Workspace verbunden.",
     "antigravitySignInBusy": "Zu viele Google-Anmeldungen laufen gerade. Versuche es in ein paar Minuten erneut.",
-    "antigravityRuntimeUnavailable": "Diese Maschine konnte die Google-Anmeldung nicht starten. Versuche es gleich noch einmal."
+    "antigravityRuntimeUnavailable": "Diese Maschine konnte die Google-Anmeldung nicht starten. Versuche es gleich noch einmal.",
+    "approverOnly": "Nur {name} kann diese Freigabe beantworten.",
+    "approverNotReached": "Dieses Mitglied hat keinen Zugriff auf den Coworker.",
+    "approverNeedsUpdate": "Aktualisiere die Maschine, um zu wählen, wer freigibt."
 }

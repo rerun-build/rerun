@@ -101,7 +101,9 @@
             "decline": "Not now",
             "explain": "Explain",
             "approve": "Approve",
-            "approved": "Approved"
+            "approved": "Approved",
+            "waitingFor": "Waiting for {name}",
+            "onlyApprover": "Only {name} can answer"
         },
         "alert": {
             "title": "Notification",

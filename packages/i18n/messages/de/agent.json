@@ -458,6 +458,11 @@
                 "description": "Fähigkeiten unten einzeln eingestellt."
             },
             "readsOnly": "Nur lesend"
+        },
+        "approver": {
+            "label": "Freigegeben von",
+            "inChat": "Person im Chat",
+            "owner": "Inhaber"
         }
     },
     "agentPanelTriggers": {

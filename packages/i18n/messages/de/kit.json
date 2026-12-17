@@ -8,7 +8,9 @@
             "decline": "Nicht jetzt",
             "explain": "Erklären",
             "approve": "Freigeben",
-            "approved": "Freigegeben"
+            "approved": "Freigegeben",
+            "waitingFor": "Warten auf {name}",
+            "onlyApprover": "Nur {name} kann antworten"
         },
         "alert": {
             "title": "Benachrichtigung",

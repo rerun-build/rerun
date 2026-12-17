@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google accepteerde deze code niet. Haal een nieuwe link op en log opnieuw in.",
     "antigravityAccountAlreadyConnected": "Dit Google-account is al gekoppeld aan deze workspace.",
     "antigravitySignInBusy": "Er lopen te veel Google-logins tegelijk. Probeer het over een paar minuten opnieuw.",
-    "antigravityRuntimeUnavailable": "Deze machine kon het inloggen bij Google niet starten. Probeer het straks opnieuw."
+    "antigravityRuntimeUnavailable": "Deze machine kon het inloggen bij Google niet starten. Probeer het straks opnieuw.",
+    "approverOnly": "Alleen {name} kan deze goedkeuring beantwoorden.",
+    "approverNotReached": "Dit lid heeft geen toegang tot de coworker.",
+    "approverNeedsUpdate": "Werk de machine bij om te kiezen wie goedkeurt."
 }

@@ -39,7 +39,9 @@
     "approval": {
         "label": "需要批准",
         "approved": "已批准",
-        "approve": "批准"
+        "approve": "批准",
+        "waitingFor": "等待 {name}",
+        "onlyApprover": "只有 {name} 可以回复"
     },
     "decline": {
         "placeholder": "为什么不？（可选）",

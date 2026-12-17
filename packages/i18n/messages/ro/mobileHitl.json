@@ -39,7 +39,9 @@
     "approval": {
         "label": "Aprobare necesară",
         "approved": "Aprobat",
-        "approve": "Aprobați"
+        "approve": "Aprobați",
+        "waitingFor": "Se așteaptă {name}",
+        "onlyApprover": "Doar {name} poate răspunde"
     },
     "decline": {
         "placeholder": "De ce nu? (opțional)",

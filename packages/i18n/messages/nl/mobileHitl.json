@@ -39,7 +39,9 @@
     "approval": {
         "label": "Goedkeuring vereist",
         "approved": "Goedgekeurd",
-        "approve": "Goedkeuren"
+        "approve": "Goedkeuren",
+        "waitingFor": "Wachten op {name}",
+        "onlyApprover": "Alleen {name} kan antwoorden"
     },
     "decline": {
         "placeholder": "Waarom niet? (optioneel)",

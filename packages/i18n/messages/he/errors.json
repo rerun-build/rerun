@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google לא קיבלה את הקוד הזה. קבלו קישור חדש והתחברו שוב.",
     "antigravityAccountAlreadyConnected": "חשבון Google הזה כבר מחובר לסביבת העבודה הזו.",
     "antigravitySignInBusy": "יותר מדי התחברויות ל-Google מתבצעות כרגע. נסו שוב בעוד כמה דקות.",
-    "antigravityRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Google. נסו שוב בעוד רגע."
+    "antigravityRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Google. נסו שוב בעוד רגע.",
+    "approverOnly": "רק {name} יכול/ה להשיב לאישור הזה.",
+    "approverNotReached": "לחבר/ה הזה אין גישה לעמית.",
+    "approverNeedsUpdate": "יש לעדכן את המכונה כדי לבחור מי מאשר."
 }

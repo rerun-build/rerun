@@ -573,6 +573,11 @@
                 "description": "Capabilities set one by one below."
             },
             "readsOnly": "Reads only"
+        },
+        "approver": {
+            "label": "Approved by",
+            "inChat": "Person in the chat",
+            "owner": "Owner"
         }
     },
     "agentPanelTriggers": {

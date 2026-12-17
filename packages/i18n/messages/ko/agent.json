@@ -458,6 +458,11 @@
                 "description": "아래에서 기능을 하나씩 설정해요."
             },
             "readsOnly": "읽기만 해요"
+        },
+        "approver": {
+            "label": "승인자",
+            "inChat": "채팅 중인 사람",
+            "owner": "소유자"
         }
     },
     "agentPanelTriggers": {

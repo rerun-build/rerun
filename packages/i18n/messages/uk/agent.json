@@ -458,6 +458,11 @@
                 "description": "Можливості налаштовуються по одній нижче."
             },
             "readsOnly": "Лише читання"
+        },
+        "approver": {
+            "label": "Схвалює",
+            "inChat": "Людина в чаті",
+            "owner": "Власник"
         }
     },
     "agentPanelTriggers": {

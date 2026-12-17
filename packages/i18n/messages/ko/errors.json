@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google에서 이 코드를 받아들이지 않았어요. 새 링크를 받아 다시 로그인하세요.",
     "antigravityAccountAlreadyConnected": "이 Google 계정은 이미 이 워크스페이스에 연결되어 있어요.",
     "antigravitySignInBusy": "진행 중인 Google 로그인이 너무 많아요. 몇 분 후 다시 시도하세요.",
-    "antigravityRuntimeUnavailable": "이 머신에서 Google 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요."
+    "antigravityRuntimeUnavailable": "이 머신에서 Google 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요.",
+    "approverOnly": "이 승인에는 {name}님만 답할 수 있어요.",
+    "approverNotReached": "이 멤버는 동료에 접근할 수 없어요.",
+    "approverNeedsUpdate": "승인자를 고르려면 머신을 업데이트하세요."
 }

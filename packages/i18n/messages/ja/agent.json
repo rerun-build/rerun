@@ -458,6 +458,11 @@
                 "description": "下で機能を1つずつ設定します。"
             },
             "readsOnly": "読み取りのみ"
+        },
+        "approver": {
+            "label": "承認者",
+            "inChat": "チャットの相手",
+            "owner": "オーナー"
         }
     },
     "agentPanelTriggers": {

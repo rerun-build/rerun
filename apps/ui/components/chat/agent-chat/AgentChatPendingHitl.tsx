@@ -13,6 +13,7 @@ import { QuestionForm } from '@/components/chat/QuestionForm'
 import { SecretRequestBlock } from '@/components/chat/SecretRequestBlock'
 import { SpendRequestBlock } from '@/components/chat/spend/SpendRequestBlock'
 import { ServiceSuggestionBlock } from '@/components/services/ServiceSuggestionBlock'
+import { useApprovalApprover } from '@/hooks/useApprovalApprover'
 import { HITL_CANCELLED, pendingApprovals, pendingFeatureRequest, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingServices, serializeApprovalDecisions, type PendingHitl, type SpendDecision } from '@/lib/chat-hitl'
 
 type AgentChatPendingHitlProps = {
@@ -37,10 +38,11 @@ type AgentChatPendingHitlProps = {
  */
 export function AgentChatPendingHitl({ pending, agentId, agentName, sessionId, blockRef, questionFormRef, textareaRef, textareaProps, send, submitSpend, dismiss }: AgentChatPendingHitlProps) {
     const reply = (text: string) => send({ text })
+    const approver = useApprovalApprover(pending, agentId)
     return (
         <motion.div key={pending.toolCallId} ref={blockRef} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}>
             {pending.kind === 'question' && <QuestionForm inline ref={questionFormRef} target={{ kind: 'agent', agentId }} questions={pendingQuestions(pending.input)} onSend={reply} onCancel={() => dismiss(pending.toolCallId)} textareaRef={textareaRef} textareaProps={textareaProps} />}
-            {pending.kind === 'approval' && <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} onSubmit={decisions => send({ text: serializeApprovalDecisions(decisions) })} />}
+            {pending.kind === 'approval' && approver !== null && <ActionApprovalBlock inline approvals={pendingApprovals(pending.input)} approver={approver} onSubmit={decisions => send({ text: serializeApprovalDecisions(decisions) })} />}
             {pending.kind === 'secret' && agentId && <SecretRequestBlock inline agentId={agentId} sessionId={sessionId ?? null} secrets={pendingSecrets(pending.input)} reason={typeof pending.input.reason === 'string' ? pending.input.reason : undefined} onDone={reply} onSkip={() => send({ text: HITL_CANCELLED.secret })} onDismiss={() => dismiss(pending.toolCallId)} />}
             {pending.kind === 'computer' && <ComputerAccessBlock input={pending.input} output={pending.output} coworkerName={agentName} onReply={reply} />}
             {pending.kind === 'computerLink' && <ComputerLinkBlock input={pending.input} coworkerName={agentName} onReply={reply} />}

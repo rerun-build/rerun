@@ -8,7 +8,9 @@
             "decline": "今はしない",
             "explain": "理由を伝える",
             "approve": "承認",
-            "approved": "承認済み"
+            "approved": "承認済み",
+            "waitingFor": "{name}の回答待ち",
+            "onlyApprover": "{name}だけが回答できます"
         },
         "alert": {
             "title": "通知",

@@ -39,7 +39,9 @@
     "approval": {
         "label": "승인 필요",
         "approved": "승인됨",
-        "approve": "승인"
+        "approve": "승인",
+        "waitingFor": "{name}님을 기다리는 중",
+        "onlyApprover": "{name}님만 답할 수 있어요"
     },
     "decline": {
         "placeholder": "이유가 있나요? (선택)",

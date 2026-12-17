@@ -39,7 +39,9 @@
     "approval": {
         "label": "需要核准",
         "approved": "已核准",
-        "approve": "核准"
+        "approve": "核准",
+        "waitingFor": "等待 {name}",
+        "onlyApprover": "只有 {name} 可以回覆"
     },
     "decline": {
         "placeholder": "為什麼不要？（選填）",

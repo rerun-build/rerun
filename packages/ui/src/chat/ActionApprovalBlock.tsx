@@ -1,9 +1,10 @@
 'use client'
 
-import { Button, Icon, ScrollFade } from '../primitives'
+import { Button, Icon, ScrollFade, TooltipDisabledReason } from '../primitives'
 import { BorderBeam } from '../BorderBeam'
 import { cn } from '../cn'
 import { CheckIcon, ChevronLeft, ChevronRight, ShieldAlertIcon } from '../icons'
+import { MemberAvatar } from '../inbox/MemberAvatar'
 import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import { useKitTranslations } from '../locale'
@@ -13,18 +14,57 @@ import { StepDots } from './StepDots'
 
 export type { ApprovalDecision, ApprovalItem }
 
+// The member the card is addressed to. `you`: the person reading it is that member.
+export type ApprovalApprover = { name: string; photo?: string | null; you?: boolean }
+
 export type ActionApprovalBlockProps = {
     approvals: ApprovalItem[]
     onSubmit: (decisions: ApprovalDecision[]) => void
     disabled?: boolean
     // Rendered in the conversation's own scroll rather than pinned above the composer: no dock margin.
     inline?: boolean
+    // Set when the card is addressed to one member: anyone else reads it as a single line and cannot answer.
+    approver?: ApprovalApprover
     className?: string
 }
 
 type DecisionValue = Pick<ApprovalDecision, 'decision' | 'note'>
 
-export function ActionApprovalBlock({ approvals, onSubmit, disabled, inline, className }: ActionApprovalBlockProps) {
+export function ActionApprovalBlock({ approver, ...props }: ActionApprovalBlockProps) {
+    if (approver && !approver.you) return <WaitingApprovalRow approver={approver} approvals={props.approvals} inline={props.inline} className={props.className} />
+    return <ApprovalCard {...props} />
+}
+
+function WaitingApprovalRow({ approver, approvals, inline, className }: { approver: ApprovalApprover; approvals: ApprovalItem[]; inline?: boolean; className?: string }) {
+    const t = useKitTranslations()
+    const first = approvals[0]
+    if (!first) return null
+    const more = approvals.length - 1
+    return (
+        <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-border px-3 py-2.5', !inline && 'mb-2', className)}>
+            <Icon size="sm" tone="orange" icon={ShieldAlertIcon} className="bg-attention/10 text-foreground" />
+            <p className="min-w-48 flex-1 truncate text-sm text-foreground">
+                {first.action}
+                {more > 0 && <span className="text-muted-foreground"> +{more}</span>}
+            </p>
+            <div className="ms-auto flex items-center gap-2">
+                <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+                    <MemberAvatar name={approver.name} photo={approver.photo} size={18} />
+                    <span className="truncate">{t('chat.actionApproval.waitingFor', { name: approver.name })}</span>
+                </span>
+                <TooltipDisabledReason reason={t('chat.actionApproval.onlyApprover', { name: approver.name })}>
+                    <Button size="sm" variant="outline" disabled>
+                        {t('chat.actionApproval.approve')}
+                    </Button>
+                </TooltipDisabledReason>
+            </div>
+        </div>
+    )
+}
+
+type ApprovalCardProps = Omit<ActionApprovalBlockProps, 'approver'>
+
+function ApprovalCard({ approvals, onSubmit, disabled, inline, className }: ApprovalCardProps) {
     const t = useKitTranslations()
     const [declining, setDeclining] = useState(false)
     const [note, setNote] = useState('')

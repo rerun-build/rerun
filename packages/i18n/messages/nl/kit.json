@@ -8,7 +8,9 @@
             "decline": "Niet nu",
             "explain": "Uitleggen",
             "approve": "Goedkeuren",
-            "approved": "Goedgekeurd"
+            "approved": "Goedgekeurd",
+            "waitingFor": "Wachten op {name}",
+            "onlyApprover": "Alleen {name} kan antwoorden"
         },
         "alert": {
             "title": "Melding",

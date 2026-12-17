@@ -39,7 +39,9 @@
     "approval": {
         "label": "Validation requise",
         "approved": "Validé",
-        "approve": "Valider"
+        "approve": "Valider",
+        "waitingFor": "En attente de {name}",
+        "onlyApprover": "Réservé à {name}"
     },
     "decline": {
         "placeholder": "Pourquoi ? (facultatif)",

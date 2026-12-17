@@ -8,7 +8,9 @@
             "decline": "暂不",
             "explain": "说明原因",
             "approve": "批准",
-            "approved": "已批准"
+            "approved": "已批准",
+            "waitingFor": "等待 {name}",
+            "onlyApprover": "只有 {name} 可以回复"
         },
         "alert": {
             "title": "通知",

@@ -39,7 +39,9 @@
     "approval": {
         "label": "承認が必要です",
         "approved": "承認済み",
-        "approve": "承認"
+        "approve": "承認",
+        "waitingFor": "{name}の回答待ち",
+        "onlyApprover": "{name}だけが回答できます"
     },
     "decline": {
         "placeholder": "理由は？（任意）",

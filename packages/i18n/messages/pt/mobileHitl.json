@@ -39,7 +39,9 @@
     "approval": {
         "label": "Aprovação necessária",
         "approved": "Aprovado",
-        "approve": "Aprovar"
+        "approve": "Aprovar",
+        "waitingFor": "Aguardando {name}",
+        "onlyApprover": "Somente {name} pode responder"
     },
     "decline": {
         "placeholder": "Por que não? (opcional)",

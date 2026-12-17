@@ -458,6 +458,11 @@
                 "description": "Yetenekler aşağıda tek tek ayarlanır."
             },
             "readsOnly": "Yalnızca okur"
+        },
+        "approver": {
+            "label": "Onaylayan",
+            "inChat": "Sohbetteki kişi",
+            "owner": "Sahip"
         }
     },
     "agentPanelTriggers": {

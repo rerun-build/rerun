@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google 未接受此代码。请获取新链接并重新登录。",
     "antigravityAccountAlreadyConnected": "此 Google 账号已连接到此工作区。",
     "antigravitySignInBusy": "正在进行的 Google 登录过多。请几分钟后再试。",
-    "antigravityRuntimeUnavailable": "此机器无法启动 Google 登录。请稍后再试。"
+    "antigravityRuntimeUnavailable": "此机器无法启动 Google 登录。请稍后再试。",
+    "approverOnly": "只有 {name} 可以回复此批准。",
+    "approverNotReached": "该成员无法访问这位同事。",
+    "approverNeedsUpdate": "请更新机器以选择批准人。"
 }

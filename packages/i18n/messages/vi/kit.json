@@ -8,7 +8,9 @@
             "decline": "Không phải bây giờ",
             "explain": "Giải thích",
             "approve": "Phê duyệt",
-            "approved": "Đã phê duyệt"
+            "approved": "Đã phê duyệt",
+            "waitingFor": "Đang chờ {name}",
+            "onlyApprover": "Chỉ {name} mới có thể trả lời"
         },
         "alert": {
             "title": "Thông báo",

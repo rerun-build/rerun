@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google n’a pas accepté ce code. Obtenez un nouveau lien et reconnectez-vous.",
     "antigravityAccountAlreadyConnected": "Ce compte Google est déjà connecté à ce workspace.",
     "antigravitySignInBusy": "Trop de connexions Google sont en cours. Réessayez dans quelques minutes.",
-    "antigravityRuntimeUnavailable": "Cette machine n’a pas pu démarrer la connexion Google. Réessayez dans un moment."
+    "antigravityRuntimeUnavailable": "Cette machine n’a pas pu démarrer la connexion Google. Réessayez dans un moment.",
+    "approverOnly": "Cette approbation est réservée à {name}.",
+    "approverNotReached": "Ce membre n’a pas accès au coworker.",
+    "approverNeedsUpdate": "Mettez à jour la machine pour choisir qui approuve."
 }

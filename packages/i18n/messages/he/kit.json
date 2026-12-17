@@ -8,7 +8,9 @@
             "decline": "לא עכשיו",
             "explain": "להסביר",
             "approve": "לאשר",
-            "approved": "אושר"
+            "approved": "אושר",
+            "waitingFor": "ממתין ל-{name}",
+            "onlyApprover": "רק {name} יכול/ה להשיב"
         },
         "alert": {
             "title": "התראה",

@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "لم تقبل Google هذا الرمز. احصل على رابط جديد وسجّل الدخول مجددًا.",
     "antigravityAccountAlreadyConnected": "حساب Google هذا متصل بالفعل بمساحة العمل هذه.",
     "antigravitySignInBusy": "هناك عدد كبير من عمليات تسجيل الدخول إلى Google قيد التنفيذ. حاول مجددًا بعد بضع دقائق.",
-    "antigravityRuntimeUnavailable": "تعذّر على هذا الجهاز بدء تسجيل الدخول إلى Google. حاول مجددًا بعد قليل."
+    "antigravityRuntimeUnavailable": "تعذّر على هذا الجهاز بدء تسجيل الدخول إلى Google. حاول مجددًا بعد قليل.",
+    "approverOnly": "{name} فقط يمكنه الرد على هذه الموافقة.",
+    "approverNotReached": "هذا العضو لا يمكنه الوصول إلى الزميل.",
+    "approverNeedsUpdate": "حدّث الجهاز لاختيار من يوافق."
 }

@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google nu a acceptat acest cod. Obțineți un link nou și conectați-vă din nou.",
     "antigravityAccountAlreadyConnected": "Acest cont Google este deja conectat la acest spațiu de lucru.",
     "antigravitySignInBusy": "Prea multe conectări la Google sunt în curs. Încercați din nou în câteva minute.",
-    "antigravityRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Google. Încercați din nou puțin mai târziu."
+    "antigravityRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Google. Încercați din nou puțin mai târziu.",
+    "approverOnly": "Doar {name} poate răspunde la această aprobare.",
+    "approverNotReached": "Acest membru nu are acces la coworker.",
+    "approverNeedsUpdate": "Actualizați mașina pentru a alege cine aprobă."
 }

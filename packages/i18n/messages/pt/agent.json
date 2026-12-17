@@ -458,6 +458,11 @@
                 "description": "Capacidades ajustadas uma a uma abaixo."
             },
             "readsOnly": "Somente leitura"
+        },
+        "approver": {
+            "label": "Aprovado por",
+            "inChat": "Pessoa no chat",
+            "owner": "Proprietário"
         }
     },
     "agentPanelTriggers": {

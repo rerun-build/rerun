@@ -8,7 +8,9 @@
             "decline": "Agora não",
             "explain": "Explicar",
             "approve": "Aprovar",
-            "approved": "Aprovado"
+            "approved": "Aprovado",
+            "waitingFor": "Aguardando {name}",
+            "onlyApprover": "Somente {name} pode responder"
         },
         "alert": {
             "title": "Notificação",

@@ -8,7 +8,9 @@
             "decline": "Nu acum",
             "explain": "Explicați",
             "approve": "Aprobați",
-            "approved": "Aprobat"
+            "approved": "Aprobat",
+            "waitingFor": "Se așteaptă {name}",
+            "onlyApprover": "Doar {name} poate răspunde"
         },
         "alert": {
             "title": "Notificare",

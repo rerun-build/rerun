@@ -8,7 +8,9 @@
             "decline": "나중에",
             "explain": "이유 설명",
             "approve": "승인",
-            "approved": "승인됨"
+            "approved": "승인됨",
+            "waitingFor": "{name}님을 기다리는 중",
+            "onlyApprover": "{name}님만 답할 수 있어요"
         },
         "alert": {
             "title": "알림",

@@ -715,5 +715,8 @@
     "antigravityCodeRefused": "Google bu kodu kabul etmedi. Yeni bir bağlantı alın ve yeniden giriş yapın.",
     "antigravityAccountAlreadyConnected": "Bu Google hesabı bu çalışma alanına zaten bağlı.",
     "antigravitySignInBusy": "Çok fazla Google girişi sürüyor. Birkaç dakika sonra tekrar deneyin.",
-    "antigravityRuntimeUnavailable": "Bu makine Google girişini başlatamadı. Biraz sonra tekrar deneyin."
+    "antigravityRuntimeUnavailable": "Bu makine Google girişini başlatamadı. Biraz sonra tekrar deneyin.",
+    "approverOnly": "Bu onaya yalnızca {name} yanıt verebilir.",
+    "approverNotReached": "Bu üye coworker'a erişemiyor.",
+    "approverNeedsUpdate": "Kimin onaylayacağını seçmek için makineyi güncelleyin."
 }

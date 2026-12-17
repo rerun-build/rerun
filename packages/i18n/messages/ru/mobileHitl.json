@@ -39,7 +39,9 @@
     "approval": {
         "label": "Нужно подтверждение",
         "approved": "Подтверждено",
-        "approve": "Подтвердить"
+        "approve": "Подтвердить",
+        "waitingFor": "Ожидание: {name}",
+        "onlyApprover": "Ответить может только {name}"
     },
     "decline": {
         "placeholder": "Почему нет? (необязательно)",
