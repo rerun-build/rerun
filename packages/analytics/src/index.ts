@@ -41,6 +41,10 @@ export type PhoneDeliveryStatus = 'sent' | 'delivered' | 'undelivered' | 'failed
 
 export type OnboardingArrival = 'template' | 'share' | 'prompt' | 'none'
 
+// How a coworker came to be: a template installed, built from nothing (a prompt, a suggestion, the
+// Chief of Staff), a copy of another one, or a share link.
+export type CoworkerOrigin = 'template' | 'blank' | 'duplicate' | 'share'
+
 export type AgentRunProps = {
     agent_id: string
     workspace_id?: number
@@ -282,6 +286,9 @@ export interface AnalyticsEventMap {
     // returning anything; `failed` counts the agents that could not be created in a build that did.
     onboarding_team_built: { agents: number; failed: number; error: boolean }
     first_agent_created: { template: string }
+    // Every coworker, sent by the hub where its row is created, so each path counts: web, mobile, the
+    // Chief of Staff, the MCP. `first_agent_created` stays for the funnels that read it.
+    coworker_created: { workspace_id: number; origin: CoworkerOrigin }
     agent_run_started: { agent_id: string }
     // A chat run that ended, captured by the hub when the engine reports it, so it counts whether or
     // not a tab was open: the lead's first run is started by the server. Activation is the first of

@@ -32,6 +32,7 @@ import { getSpaceConnection } from './space.service'
 import { getWorkspaceConnection } from './workspace-engine.service'
 import { AppError, failure, type ActionFailure } from '@/lib/i18n/action-error'
 import { emitCoworkerChange, emitCoworkerDeleted } from '@/lib/webhooks/hub-events'
+import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 
 type CreateAgentParams = {
     name: string
@@ -247,6 +248,7 @@ export async function createAgent(params: CreateAgentParams) {
 
     await syncCoworkerBoxes(workspaceId)
     void emitCoworkerChange(agent.id, 'coworker.created', { how: 'built', enabled })
+    void reportWorkspaceEvent(supabase, workspaceId, 'coworker_created', { workspace_id: workspaceId, origin: 'blank' })
     return agent
 }
 
@@ -316,6 +318,8 @@ export async function importAgent(params: ImportAgentParams) {
 
     await syncCoworkerBoxes(workspaceId)
     void emitCoworkerChange(agent.id, 'coworker.created', { how: templateId ? 'template' : 'imported', template_id: templateId ?? null, enabled })
+    // A template installs with its id; the only archive imported without one is a share link's.
+    void reportWorkspaceEvent(supabase, workspaceId, 'coworker_created', { workspace_id: workspaceId, origin: templateId ? 'template' : 'share' })
     return { agent, imported }
 }
 
@@ -402,6 +406,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
     if (!enabled) await pauseAgentSchedules(agent.id).catch(err => console.error('[activation] failed to pause the schedules of a duplicated agent', agent.id, err))
 
     void emitCoworkerChange(agent.id, 'coworker.created', { how: 'duplicated', duplicated_from: agentRowId, enabled })
+    void reportWorkspaceEvent(supabase, workspaceId, 'coworker_created', { workspace_id: workspaceId, origin: 'duplicate' })
     return { agent, schedules: copy.schedules, triggers: copy.triggers }
 }
 
