@@ -124,6 +124,20 @@ describe('reconcileBoard', () => {
         expect(useBoardStore.getState().agents.map(a => a.name)).toEqual(['Scout II'])
     })
 
+    // An update that leaves a large look alone arrives from Realtime without it (unchanged TOAST): the
+    // look the board knows stays (RER-1268). A look set back to the default arrives as null.
+    it('keeps the look of a coworker whose Realtime row comes without it', () => {
+        const look = { eyes: 'round', mouth: 'smile', color: '#7a2cf5', sticker: { kind: 'emoji', emoji: '🦊' } }
+        loaded([agentRow('scout', 's1', 1, { look })], [spaceRow('s1', 0, 7)])
+        const withoutLook: Partial<ReturnType<typeof agentRow>> = agentRow('scout', 's1', 1, { name: 'Scout II' })
+        delete withoutLook.look
+        useBoardStore.getState()._onAgentUpdate(agentFromRow(withoutLook as ReturnType<typeof agentRow>))
+        expect(useBoardStore.getState().agents[0]).toMatchObject({ name: 'Scout II', look: { color: '#7a2cf5', sticker: { kind: 'emoji', emoji: '🦊' } } })
+
+        useBoardStore.getState()._onAgentUpdate(agentFromRow(agentRow('scout', 's1', 1, { name: 'Scout II', look: null })))
+        expect(useBoardStore.getState().agents[0].look).toBeNull()
+    })
+
     it('turns off the first coworker loader when it catches up the first Box', async () => {
         loaded([], [])
         useBoardStore.setState({ startingFirstAgent: true })

@@ -278,10 +278,12 @@ export const createBoardDataSlice: BoardSlice<BoardDataSlice> = (set, get) => ({
         const status = computeAgentStatus(agentSessions, agentOnlineMap[agent.id] ?? true)
         // A status change while its Box moves would still carry the old place. The echo of a look
         // already sent would bring back the colour from before while another one waits to be sent.
+        // A row whose look was left alone comes without it when the look is large (an unchanged
+        // TOAST value is not sent): the board keeps the one it knows.
         set(state => ({
             agents: state.agents.map(a => {
                 if (a.id !== agent.id) return a
-                const updated = { ...agent, status, ...(lookSaveIsPending(agent.id) && { look: a.look }) }
+                const updated = { ...agent, status, ...((agent.look === undefined || lookSaveIsPending(agent.id)) && { look: a.look }) }
                 return state._movingSpaceId && a.spaceId === state._movingSpaceId ? { ...updated, position: a.position, spaceId: a.spaceId } : updated
             }),
         }))
