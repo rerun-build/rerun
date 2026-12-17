@@ -22,6 +22,7 @@ import {
     readNamespace,
     ROOT,
     SOURCE_LOCALE,
+    sourceStrings,
     targetLocales,
 } from './i18n/catalog.mjs'
 
@@ -36,7 +37,7 @@ for (const locale of [SOURCE_LOCALE, ...targetLocales()]) {
 }
 
 for (const ns of namespaces(SOURCE_LOCALE)) {
-    for (const [key, source] of Object.entries(flatten(readNamespace(SOURCE_LOCALE, ns)))) {
+    for (const [key, source] of Object.entries(sourceStrings(ns))) {
         for (const problem of problemsOf({ key: `${ns}.${key}`, source, translation: source, locale: SOURCE_LOCALE, glossary }).filter(problem => problem.includes('dash'))) warnings.push(`${SOURCE_LOCALE}: ${problem} (kept: English copy is not rewritten by the check)`)
         const lowercased = isPageTitleKey(`${ns}.${key}`) ? headlineCaseProblems(source) : []
         if (lowercased.length) errors.push(`${SOURCE_LOCALE}: ${ns}.${key} is a page title, write it in headline case (${lowercased.join(', ')})`)
@@ -50,7 +51,7 @@ for (const ns of namespaces(SOURCE_LOCALE)) {
 for (const locale of targetLocales()) {
     const locked = lock[locale] ?? {}
     for (const ns of namespaces(SOURCE_LOCALE)) {
-        const source = flatten(readNamespace(SOURCE_LOCALE, ns))
+        const source = sourceStrings(ns)
         const translated = flatten(readNamespace(locale, ns))
         for (const [key, text] of Object.entries(source)) {
             const id = `${ns}.${key}`
@@ -61,14 +62,15 @@ for (const locale of targetLocales()) {
             if (locked[id] !== hashOf(text)) errors.push(`${locale}: ${id} was translated from an older source`)
             const namesRerun = rerunProblem(id, translated[key])
             if (namesRerun) errors.push(`${locale}: ${namesRerun}`)
-            for (const problem of problemsOf({ key: id, source: text, translation: translated[key], locale, glossary })) errors.push(`${locale}: ${problem}`)
+            const check = { key: id, source: text, translation: translated[key], locale, glossary }
+            for (const problem of problemsOf(check)) errors.push(`${locale}: ${problem}`)
         }
         for (const key of Object.keys(translated)) if (source[key] === undefined) errors.push(`${locale}: ${ns}.${key} is not in the English source anymore`)
     }
     for (const ns of namespaces(locale)) if (!namespaces(SOURCE_LOCALE).includes(ns)) errors.push(`${locale}: namespace ${ns} has no English source`)
     for (const id of Object.keys(locked)) {
         const [ns, ...rest] = id.split('.')
-        if (flatten(readNamespace(SOURCE_LOCALE, ns))[rest.join('.')] === undefined) warnings.push(`${locale}: lock entry ${id} has no source, it goes away on the next translate`)
+        if (sourceStrings(ns)[rest.join('.')] === undefined) warnings.push(`${locale}: lock entry ${id} has no source, it goes away on the next translate`)
     }
 }
 

@@ -1,5 +1,5 @@
 {
-    "_doc": "Terms the translation keeps fixed. `keep` stays as written in every language; `translations` imposes a word per language; `tone` is the register of each language.",
+    "_doc": "Terms the translation keeps fixed. `keep` stays as written in every language; `translations` imposes a word per language; `tone` is the register of each language; `expansion` is the room each language naturally takes next to the same English (a CJK character counted as two), which the copy of rerun.build (`landing*`) may pass by a fifth, never more; `copywriting` is what that copy is translated with.",
     "keep": ["Rerun", "Rerun Cloud", "Rerun Max", "Chief of Staff", "Box", "Boxes", "Pro", "Max", "Google", "WhatsApp", "LinkedIn", "Slack", "Stripe", "Vault"],
     "translations": {
         "coworker": { "fr": "coworker", "es": "coworker", "pt": "coworker", "de": "Coworker", "tr": "coworker (suffixes after an apostrophe: coworker'ınız, coworker'lar)", "ar": "زميل", "zh": "同事", "zh-TW": "同事", "he": "עמית", "ko": "동료", "ro": "coworker (plural coworkeri, articulated coworkerul / coworkerii)", "uk": "колега", "nl": "coworker", "vi": "coworker", "ja": "コワーカー", "it": "coworker (invariable plural: i coworker)", "ru": "коллега" },
@@ -46,5 +46,14 @@
         "Keep every ICU argument ({name}, {count, plural, ...}) and every rich text tag (<link>...</link>) exactly as in the source.",
         "Translate the words inside plural and select branches, and give every plural category the target language needs.",
         "Stay as short as the English: a button label stays a button label."
+    ],
+    "expansion": { "fr": 1.15, "es": 1.1, "pt": 1.1, "de": 1.15, "tr": 1.05, "ar": 0.9, "zh": 0.7, "zh-TW": 0.7, "he": 0.85, "ko": 0.85, "ro": 1.1, "uk": 1.05, "nl": 1.1, "vi": 1.05, "ja": 1, "it": 1.05, "ru": 1.05 },
+    "copywriting": [
+        "This is the marketing copy of the rerun.build website. The English is the reference, written with care: carry its meaning, its intent and its force, not its words.",
+        "Match its length and rhythm: about the same number of words, a short sentence stays short, a headline, a tagline or a call to action stays as short and punchy as the English.",
+        "Write it the way a native copywriter of that language would for a launch page: natural phrasing and idioms, never a word-for-word rendering, never flatter or more formal than the English.",
+        "Never add words the English does not need (no \"easily\", \"simply\", \"in order to\" padding), never drop an idea it carries.",
+        "Each entry gives `maxLength`: the translation must fit in it, a CJK, kana or Hangul character counting as 2. It is a ceiling, not a goal: aim at the length of the English.",
+        "An entry may give `current`, the translation in place: keep its product vocabulary where it is right, so every page says the same thing the same way, and rewrite whatever reads longer, flatter or more literal than the English."
     ]
 }

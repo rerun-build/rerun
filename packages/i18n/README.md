@@ -45,7 +45,23 @@ pnpm i18n:check       # what the CI runs: no key missing, no stale translation, 
 
 `i18n:translate` needs an Anthropic key (`ANTHROPIC_API_KEY`) and prints its estimate before it
 spends anything (cap: `--max-usd`, 20 by default). A translation fixed by hand in a pack is recorded
-with `pnpm i18n:translate --accept`.
+with `pnpm i18n:translate --accept`. `--redo` translates the strings chosen with `--ns` and `--locale`
+again, even when they are current, each one sent with the translation in place.
+
+Without a key (an agent session), the same work goes through files:
+
+```bash
+pnpm i18n:translate --ns landingHome --redo --export .context/i18n   # one batch file per few thousand words
+# answer each <batch>.json in <batch>.answer.json: { "<namespace>.<key>": "<translation>" }
+pnpm i18n:translate --import .context/i18n --dry-run                  # what it refuses, nothing written
+pnpm i18n:translate --import .context/i18n                            # writes what passes into the packs and the lock
+```
+
+The copy of rerun.build (the `landing*` namespaces) is translated as marketing copy (`copywriting` of
+`glossary.json`) and held to the length of its English: the room each language naturally takes
+(`expansion` of the glossary), plus a fifth or 12 characters, whichever is more, a CJK, kana or Hangul
+character counted as two. A string with a plural or a select, in the English or in the translation,
+has no limit. The translator is told each `maxLength`, and `i18n:check` refuses a string over it.
 
 ## Chinese
 

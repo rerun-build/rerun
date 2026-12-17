@@ -52,6 +52,14 @@ export function flatten(tree, prefix = '') {
     return out
 }
 
+const sourceStringsByNamespace = new Map()
+
+// The English source does not change while a script runs: each namespace is read once.
+export function sourceStrings(ns) {
+    if (!sourceStringsByNamespace.has(ns)) sourceStringsByNamespace.set(ns, flatten(readNamespace(SOURCE_LOCALE, ns)))
+    return sourceStringsByNamespace.get(ns)
+}
+
 // Rebuilt in the order of the English source, so a pack's diff lines up with the source's.
 export function unflattenLike(source, flat, prefix = '') {
     const out = {}
@@ -226,8 +234,40 @@ export function headlineCaseProblems(title) {
 }
 
 // A longer language may take more room, within reason: past this the layout is likely to break.
-export function tooLong(source, translation) {
+function tooLong(source, translation) {
     return translation.length > Math.max(source.length * 1.4, source.length + 12)
+}
+
+// A CJK, kana or Hangul character takes about the room of two Latin ones: a translation is measured
+// by the room it takes, so app names kept in Latin weigh the same in every language.
+const WIDE_CHARACTER = /[ᄀ-ᇿ⺀-鿿가-힯豈-﫿＀-￯]/u
+
+export function displayWidth(text) {
+    let width = 0
+    for (const char of text) width += WIDE_CHARACTER.test(char) ? 2 : 1
+    return width
+}
+
+export const isMarketingKey = id => id.startsWith('landing')
+
+const PLURAL_OR_SELECT = /\{[^{}]*,\s*(plural|select|selectordinal)\s*,/
+
+// The copy of rerun.build keeps the length of its English: the room the language naturally takes
+// (`expansion` of the glossary), a fifth more, and a dozen characters for a short string. A plural or
+// a select is left out, in the English or in the translation (a language may need one on a bare
+// argument): its branches are not the same in number from one language to the next.
+export function maxLengthOf(source, locale, glossary) {
+    if (PLURAL_OR_SELECT.test(source)) return null
+    const room = source.length * (glossary.expansion?.[locale] ?? 1)
+    return Math.floor(Math.max(room * 1.2, room + 12))
+}
+
+export function lengthProblem({ key, source, translation, locale, glossary }) {
+    if (typeof translation !== 'string') return null
+    if (!isMarketingKey(key)) return tooLong(source, translation) ? `${key}: too long (${translation.length} characters for ${source.length} in English), say it shorter` : null
+    const max = maxLengthOf(source, locale, glossary)
+    if (max === null || PLURAL_OR_SELECT.test(translation) || displayWidth(translation) <= max) return null
+    return `${key}: too long (${displayWidth(translation)} for a maxLength of ${max}), say it as short as the English`
 }
 
 export function indexSource(locale) {

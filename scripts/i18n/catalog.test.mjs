@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { headlineCaseProblems, isPageTitleKey, metaLengthProblem, renderedLength, targetLocales } from './catalog.mjs'
+import { displayWidth, headlineCaseProblems, isPageTitleKey, lengthProblem, maxLengthOf, metaLengthProblem, renderedLength, targetLocales } from './catalog.mjs'
 
 describe('headlineCaseProblems', () => {
     it('accepts a headline-case title', () => {
@@ -78,5 +78,46 @@ describe('targetLocales', () => {
         expect(targetLocales()).toContain('it')
         expect(targetLocales()).toContain('ru')
         expect(targetLocales()).not.toContain('en')
+    })
+})
+
+describe('the length of the copy of rerun.build', () => {
+    const glossary = { expansion: { fr: 1.15, ja: 1 } }
+    const sentence = 'Your AI coworkers do the work while you sleep, every night, in every app you use.'
+
+    it('counts a CJK, kana or Hangul character as two', () => {
+        expect(displayWidth('Slack')).toBe(5)
+        expect(displayWidth('保存しました')).toBe(12)
+        expect(displayWidth('저장했어요')).toBe(10)
+    })
+
+    it('gives each language its natural room, plus a fifth', () => {
+        expect(maxLengthOf(sentence, 'fr', glossary)).toBe(Math.floor(sentence.length * 1.15 * 1.2))
+        expect(maxLengthOf(sentence, 'ja', glossary)).toBe(Math.floor(sentence.length * 1.2))
+    })
+
+    it('leaves a dozen characters to a short string', () => {
+        expect(maxLengthOf('Pricing', 'fr', glossary)).toBe(Math.floor(7 * 1.15 + 12))
+    })
+
+    it('leaves out a plural or a select', () => {
+        expect(maxLengthOf('{count, plural, one {# coworker} other {# coworkers}}', 'fr', glossary)).toBeNull()
+    })
+
+    it('leaves out a plural the translation adds on a bare argument', () => {
+        const translation = 'لمدة {trialDays, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}، ثم Pro'
+        expect(lengthProblem({ key: 'landingPlans.plans.trial.priceNote', source: 'for {trialDays} days, then Pro', translation, locale: 'ar', glossary })).toBeNull()
+    })
+
+    it('refuses a landing string past its room', () => {
+        const longer = 'Vos coworkers IA font tout le travail à votre place pendant que vous dormez paisiblement, chaque nuit de la semaine, dans toutes vos apps.'
+        expect(lengthProblem({ key: 'landingHome.hero.title', source: sentence, translation: longer, locale: 'fr', glossary })).toMatch(/too long/)
+        expect(lengthProblem({ key: 'landingHome.hero.title', source: sentence, translation: 'Vos coworkers IA travaillent pendant que vous dormez, chaque nuit, dans toutes vos apps.', locale: 'fr', glossary })).toBeNull()
+    })
+
+    it('holds the strings of the app to the looser rule they always had', () => {
+        const translation = 'x'.repeat(sentence.length + 20)
+        expect(lengthProblem({ key: 'landingHome.hero.title', source: sentence, translation, locale: 'ja', glossary })).toMatch(/too long/)
+        expect(lengthProblem({ key: 'chat.composer.placeholder', source: sentence, translation, locale: 'ja', glossary })).toBeNull()
     })
 })

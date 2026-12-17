@@ -6,6 +6,8 @@ export type Glossary = {
     translations?: Record<string, Record<string, string>>
     tone?: Record<string, string>
     rules?: string[]
+    expansion?: Record<string, number>
+    copywriting?: string[]
 }
 
 // The names the model is told to translate into: more precise than `languageName` of `locales.ts`

@@ -62,6 +62,11 @@ pnpm i18n:check                           # must be green before the pull reques
 Read the generated `fr/*.json` and `es/*.json` in the diff. Fix a wrong word by hand in the pack, then
 `pnpm i18n:translate --accept`. Terms that must not move go in `packages/i18n/glossary.json`.
 
+Without an Anthropic key, `--export <dir>` writes the batches to files, an agent answers each one in
+`<batch>.answer.json`, and `--import <dir>` (`--dry-run` first) checks and writes them; `--redo`
+translates current strings again. A `landing*` string is held to the length of its English, by
+language (`expansion` of the glossary): `packages/i18n/README.md` has the rule.
+
 ## 6. See it
 
 `pnpm verify:ui --locale fr` (then `es`, then `en-XA`, the pseudo-locale that stretches every string
