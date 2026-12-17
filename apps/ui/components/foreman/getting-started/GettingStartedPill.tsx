@@ -18,7 +18,7 @@ import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
  * so it only shows once the Foreman on the engine has taken over: never over the onboarding funnel it
  * would talk over, and never for a workspace with no machine, which has no Foreman to hand them to.
  */
-export function GettingStartedPill() {
+export function GettingStartedPill({ trigger }: { trigger?: 'pill' | 'icon' }) {
     const t = useTranslations('foreman.gettingStarted.prompts')
     const companion = useForemanStore(state => state.funnel === 'companion' && state.surface === 'engine')
     const chiefOfStaff = useHasChiefOfStaff()
@@ -56,5 +56,5 @@ export function GettingStartedPill() {
         else if (step.prompt) useForemanStore.getState().askForeman(t.has(step.id as never) ? t(step.id as never) : step.prompt)
     }
 
-    return <GettingStartedPopover {...state} open={open} onOpenChange={setOpen} onStep={handleStep} onSkip={skip} onHide={dismiss} pulse={pulse} />
+    return <GettingStartedPopover {...state} open={open} onOpenChange={setOpen} onStep={handleStep} onSkip={skip} onHide={dismiss} pulse={pulse} trigger={trigger} />
 }

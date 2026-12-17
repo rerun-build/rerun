@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 
 import { GettingStartedDone, GettingStartedHeader, GettingStartedList, GettingStartedProgressMark, type OnGettingStartedStep, type OnSkipGettingStartedStep } from '@/components/foreman/getting-started/GettingStartedPanel'
+import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { doneCount, stepsOf, type GettingStartedState } from '@/lib/onboarding/getting-started'
 
@@ -19,6 +20,8 @@ type GettingStartedPopoverProps = GettingStartedState & {
     onHide: () => void
     /** Bumped each time a step lands live: the pill sends out one ring to say so. */
     pulse?: number
+    /** The board's corner shows a pill with the count; the sidebar's foot, an icon beside help and settings. */
+    trigger?: 'pill' | 'icon'
 }
 
 const HOVER_CLOSE_DELAY_MS = 150
@@ -27,7 +30,7 @@ const HOVER_CLOSE_DELAY_MS = 150
  * Board furniture, in the corner and in the workspace pill's material: the checklist belongs to the
  * workspace, not to the Foreman it hands every step to. A mouse opens it by hovering, a finger by tapping.
  */
-export function GettingStartedPopover({ progress, rewards, open, onOpenChange, onStep, onSkip, onHide, pulse = 0 }: GettingStartedPopoverProps) {
+export function GettingStartedPopover({ progress, rewards, open, onOpenChange, onStep, onSkip, onHide, pulse = 0, trigger = 'pill' }: GettingStartedPopoverProps) {
     const t = useTranslations('foreman.gettingStarted')
     const reducedMotion = usePrefersReducedMotion()
     const done = doneCount(progress)
@@ -68,33 +71,35 @@ export function GettingStartedPopover({ progress, rewards, open, onOpenChange, o
         }, HOVER_CLOSE_DELAY_MS)
     }
 
+    const label = t('pillLabel', { done, total })
+    const pulseRing = pulse > 0 && !reducedMotion && (
+        <motion.span
+            key={pulse}
+            aria-hidden
+            initial={{ opacity: 0.8, scale: 1 }}
+            animate={{ opacity: 0, scale: 1.25 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="pointer-events-none absolute inset-0 rounded-full border border-brand"
+        />
+    )
+
     return (
         <Popover open={open} onOpenChange={onOpenChange}>
             <PopoverTrigger asChild>
-                <ChromePill
-                    start="gauge"
-                    beamTone="brand"
-                    beamAnimated={!complete}
-                    aria-label={t('pillLabel', { done, total })}
-                    onPointerEnter={openOnHover}
-                    onPointerLeave={closeOnLeave}
-                    onClick={keepHoverOpen}
-                >
-                    {pulse > 0 && !reducedMotion && (
-                        <motion.span
-                            key={pulse}
-                            aria-hidden
-                            initial={{ opacity: 0.8, scale: 1 }}
-                            animate={{ opacity: 0, scale: 1.25 }}
-                            transition={{ duration: 0.8, ease: 'easeOut' }}
-                            className="pointer-events-none absolute inset-0 rounded-full border border-brand"
-                        />
-                    )}
-                    <GettingStartedProgressMark progress={progress} className="relative" />
-                    <span className="relative tabular-nums">
-                        {done}/{total}
-                    </span>
-                </ChromePill>
+                {trigger === 'icon' ? (
+                    <Button variant="ghost" size="icon-sm" aria-label={label} onPointerEnter={openOnHover} onPointerLeave={closeOnLeave} onClick={keepHoverOpen} className="relative">
+                        {pulseRing}
+                        <GettingStartedProgressMark progress={progress} className="relative size-4 text-foreground" />
+                    </Button>
+                ) : (
+                    <ChromePill start="gauge" beamTone="brand" beamAnimated={!complete} aria-label={label} onPointerEnter={openOnHover} onPointerLeave={closeOnLeave} onClick={keepHoverOpen}>
+                        {pulseRing}
+                        <GettingStartedProgressMark progress={progress} className="relative" />
+                        <span className="relative tabular-nums">
+                            {done}/{total}
+                        </span>
+                    </ChromePill>
+                )}
             </PopoverTrigger>
             <PopoverContent
                 side="top"

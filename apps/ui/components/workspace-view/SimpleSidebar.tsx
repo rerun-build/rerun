@@ -216,7 +216,7 @@ function BoxDialogs({ dialog, onClose }: { dialog: { kind: BoxDialogKind; boxId:
     )
 }
 
-// Getting started and the offer while they show, then the person, help and the workspace's settings.
+// The offer while it shows, then the person, getting started, help and the workspace's settings.
 function SidebarFoot() {
     const tMenu = useTranslations('layout.workspaceMenu')
     const { session } = useSession()
@@ -235,7 +235,6 @@ function SidebarFoot() {
             </div>
             {/* Empty once both have nothing to show, and then it takes no room. */}
             <div className="flex flex-wrap items-center gap-2 empty:hidden has-[>*]:pb-2">
-                <GettingStartedPill />
                 <UpgradePill />
                 <MobileAppPill />
             </div>
@@ -244,6 +243,7 @@ function SidebarFoot() {
                     <CardAvatar src={profile?.avatarUrl} name={label} className="size-6 text-[10px]" />
                     <span className="truncate">{label}</span>
                 </button>
+                <GettingStartedPill trigger="icon" />
                 <HelpButton trigger="icon" />
                 <TooltipLabeled label={tMenu('settings')}>
                     <Button variant="ghost" size="icon-sm" aria-label={tMenu('settings')} onClick={() => openWorkspacePanel('workspace')}>
