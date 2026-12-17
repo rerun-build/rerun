@@ -22,6 +22,10 @@ export function AndroidLogo({ className }: LogoProps) {
     )
 }
 
+export function AppleLogo({ className }: LogoProps) {
+    return <ProviderIcon provider="apple" className={className} />
+}
+
 // The stores' own marks, in the color of the text around them.
 export function AppStoreLogo({ className }: LogoProps) {
     return (
@@ -41,7 +45,7 @@ export function GooglePlayLogo({ className }: LogoProps) {
 
 // The mark of the store or the system an app is published for.
 export function PlatformLogo({ platform, className = 'size-4' }: { platform: AppPlatform; className?: string }) {
-    if (platform === 'ios' || platform === 'mac') return <ProviderIcon provider="apple" className={className} />
+    if (platform === 'ios' || platform === 'mac') return <AppleLogo className={className} />
     if (platform === 'android') return <AndroidLogo className={className} />
     if (platform === 'windows') return <WindowsLogo className={className} />
     return <MonitorIcon className={className} />

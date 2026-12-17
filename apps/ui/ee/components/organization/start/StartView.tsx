@@ -276,7 +276,7 @@ type BrandPreview = { name: string; address: string }
 
 // What the count costs, every workspace at the price the total reaches, under the agency's own brand
 // as it is typed. With the trial, nothing today and the total from the day it ends.
-function Summary({ workspaces, brand, trial }: { workspaces: number; brand: BrandPreview; trial: boolean }) {
+export function Summary({ workspaces, brand, trial }: { workspaces: number; brand: BrandPreview; trial: boolean }) {
     const t = useTranslations('organization.start')
     const locale = useLocale()
     const workspaceCents = whiteLabelWorkspaceCents(workspaces)

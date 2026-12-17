@@ -22,13 +22,19 @@ const CHAPTERS = [
 const HOLD_MS = 10_000
 const TICK_MS = 200
 
+export type ShowcaseChapter = { id: string; Slide: ComponentType; tab: string; title: string; line: string }
+
 // The panel of the sign-in: what Rerun does in four chapters, one picture and one headline at a time,
 // all four named at the foot.
 export function Showcase() {
     const t = useTranslations('onboarding.showcase')
+    return <ShowcaseChapters chapters={CHAPTERS.map(({ id, Slide }) => ({ id, Slide, tab: t(`${id}.tab`), title: t(`${id}.title`), line: t(`${id}.line`) }))} />
+}
+
+export function ShowcaseChapters({ chapters }: { chapters: ShowcaseChapter[] }) {
     const [index, setIndex] = useState(0)
-    const { id, Slide } = CHAPTERS[index]
-    const next = useCallback(() => setIndex(current => (current + 1) % CHAPTERS.length), [])
+    const { id, Slide, title, line } = chapters[index]
+    const next = useCallback(() => setIndex(current => (current + 1) % chapters.length), [chapters.length])
 
     return (
         <div className="relative flex min-h-0 flex-1 flex-col">
@@ -42,10 +48,10 @@ export function Showcase() {
             <div className="shrink-0 space-y-6 px-8 pb-8">
                 <AnimatePresence mode="wait" initial={false}>
                     <motion.div key={id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3 }}>
-                        <PanelCaption title={t(`${id}.title`)} line={t(`${id}.line`)} />
+                        <PanelCaption title={title} line={line} />
                     </motion.div>
                 </AnimatePresence>
-                <ChapterTabs index={index} onPick={setIndex} onEnd={next} />
+                <ChapterTabs tabs={chapters.map(chapter => chapter.tab)} index={index} onPick={setIndex} onEnd={next} />
             </div>
         </div>
     )
@@ -53,8 +59,7 @@ export function Showcase() {
 
 // The tabs are also the clock: the bar over the open chapter fills while it shows. It ticks here
 // alone, so the pictures above never redraw with it, and stands still for reduced motion.
-function ChapterTabs({ index, onPick, onEnd }: { index: number; onPick: (index: number) => void; onEnd: () => void }) {
-    const t = useTranslations('onboarding.showcase')
+function ChapterTabs({ tabs, index, onPick, onEnd }: { tabs: string[]; index: number; onPick: (index: number) => void; onEnd: () => void }) {
     const still = usePrefersReducedMotion()
     const unattended = usePageUnattended()
     const [clock, setClock] = useState({ index, percent: 0 })
@@ -77,14 +82,14 @@ function ChapterTabs({ index, onPick, onEnd }: { index: number; onPick: (index: 
 
     return (
         <div className="flex gap-4">
-            {CHAPTERS.map((chapter, position) => {
+            {tabs.map((tab, position) => {
                 const current = position === index
                 return (
-                    <button key={chapter.id} type="button" aria-pressed={current} onClick={() => onPick(position)} className="group flex min-w-0 flex-1 flex-col gap-2 rounded-sm text-start focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none">
+                    <button key={tab} type="button" aria-pressed={current} onClick={() => onPick(position)} className="group flex min-w-0 flex-1 flex-col gap-2 rounded-sm text-start focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none">
                         <span aria-hidden className="block w-full">
                             <Progress size="md" value={current ? (still ? 100 : elapsed) : position < index ? 100 : 0} />
                         </span>
-                        <span className={cn('truncate text-xs transition-colors', current ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground')}>{t(`${chapter.id}.tab`)}</span>
+                        <span className={cn('truncate text-xs transition-colors', current ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground')}>{tab}</span>
                     </button>
                 )
             })}

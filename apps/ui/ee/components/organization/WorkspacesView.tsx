@@ -104,12 +104,12 @@ function NewWorkspaceButton({ reason }: { reason?: string }) {
     if (!reason)
         return (
             <Button asChild>
-                <Link href={CONSOLE_NEW_WORKSPACE}>{label}</Link>
+                <Link href={CONSOLE_NEW_WORKSPACE} data-console-target="new">{label}</Link>
             </Button>
         )
     return (
         <TooltipDisabledReason reason={reason}>
-            <Button disabled>{label}</Button>
+            <Button disabled data-console-target="new">{label}</Button>
         </TooltipDisabledReason>
     )
 }
@@ -121,7 +121,7 @@ function BoardCard({ workspace, blockReason, creditReason, resending, onAddCredi
     const alert = alertOf(workspace)
     const href = consoleWorkspacePath(workspace.id)
     return (
-        <article className="group relative min-w-0">
+        <article data-console-target="workspace" className="group relative min-w-0">
             <div className="relative h-48 overflow-hidden rounded-xl ring-1 ring-border transition-shadow group-hover:ring-foreground/30">
                 {coworkers.length > 0 ? (
                     <ClientBoard workspace={workspace} className={cn('size-full', isQuiet(workspace) && 'opacity-40 grayscale')} />
