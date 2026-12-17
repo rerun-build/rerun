@@ -196,7 +196,7 @@
         "fromVault": "已在 Vault 中",
         "useAccount": "使用 {label}",
         "connectNew": "新帳號",
-        "otherAccountHint": "請先在此瀏覽器登出 {name}，再選擇其他帳號。",
+        "otherAccountHint": "請先在瀏覽器中登出 {name}，或在 {name} 詢問時選擇另一個帳號。",
         "computer": {
             "divider": "或者免費使用",
             "or": "或",

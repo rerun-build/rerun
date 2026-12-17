@@ -196,7 +196,7 @@
         "fromVault": "Já no Vault",
         "useAccount": "Usar {label}",
         "connectNew": "Nova conta",
-        "otherAccountHint": "Saia do {name} neste navegador para escolher outra conta.",
+        "otherAccountHint": "Saia antes do {name} no seu navegador, ou escolha a outra conta se o {name} pedir.",
         "computer": {
             "divider": "Ou de graça",
             "or": "Ou",

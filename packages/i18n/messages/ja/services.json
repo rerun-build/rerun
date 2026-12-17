@@ -134,7 +134,7 @@
         "fromVault": "Vaultに登録済み",
         "useAccount": "{label}を使用",
         "connectNew": "新しいアカウント",
-        "otherAccountHint": "別のアカウントを選ぶには、まずこのブラウザで{name}からログアウトしてください。",
+        "otherAccountHint": "先にブラウザで{name}からログアウトするか、{name}に求められたら別のアカウントを選んでください。",
         "computer": {
             "divider": "または無料で",
             "or": "または",

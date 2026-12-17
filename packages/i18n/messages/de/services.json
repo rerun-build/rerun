@@ -196,7 +196,7 @@
         "fromVault": "Schon im Vault",
         "useAccount": "{label} verwenden",
         "connectNew": "Neues Konto",
-        "otherAccountHint": "Melde dich in diesem Browser zuerst von {name} ab, um ein anderes Konto zu wählen.",
+        "otherAccountHint": "Melde dich zuerst in deinem Browser von {name} ab oder wähle das andere Konto, wenn {name} danach fragt.",
         "computer": {
             "divider": "Oder kostenlos",
             "or": "Oder",

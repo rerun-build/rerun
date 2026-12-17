@@ -101,7 +101,7 @@ describe('ServiceSuggestionCard', () => {
 })
 
 describe('ServiceConfigForm signInHint', () => {
-    const hint = 'Sign out of Notion in this browser first to pick another account.'
+    const hint = 'Sign out of Notion in your browser first, or pick the other account if Notion asks.'
     const oauth: AuthMethodSummary = { id: 'oauth', label: 'Sign in', kind: 'oauth', recommended: true, inputs: [], requiresSecrets: false }
     const key: AuthMethodSummary = { id: 'key', label: 'Integration token', kind: 'key', recommended: false, inputs: [{ key: 'NOTION_TOKEN', label: 'Token', type: 'password', required: true, secret: true }], requiresSecrets: true }
     const formText = (authMethods: AuthMethodSummary[], initialMethodId?: string) =>

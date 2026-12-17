@@ -134,7 +134,7 @@
         "fromVault": "Đã có trong Vault",
         "useAccount": "Dùng {label}",
         "connectNew": "Tài khoản mới",
-        "otherAccountHint": "Hãy đăng xuất khỏi {name} trong trình duyệt này trước để chọn tài khoản khác.",
+        "otherAccountHint": "Hãy đăng xuất khỏi {name} trong trình duyệt của bạn trước, hoặc chọn tài khoản khác nếu {name} hỏi.",
         "computer": {
             "divider": "Hoặc miễn phí",
             "or": "Hoặc",

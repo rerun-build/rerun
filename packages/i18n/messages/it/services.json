@@ -134,7 +134,7 @@
         "fromVault": "Già nel Vault",
         "useAccount": "Usa {label}",
         "connectNew": "Nuovo account",
-        "otherAccountHint": "Esci prima da {name} in questo browser per scegliere un altro account.",
+        "otherAccountHint": "Esci prima da {name} nel tuo browser, oppure scegli l'altro account se {name} te lo chiede.",
         "computer": {
             "divider": "Oppure gratis",
             "or": "Oppure",

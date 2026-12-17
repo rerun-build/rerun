@@ -134,7 +134,7 @@
         "fromVault": "Deja în Vault",
         "useAccount": "Folosiți {label}",
         "connectNew": "Cont nou",
-        "otherAccountHint": "Deconectați-vă mai întâi de la {name} în acest browser pentru a alege alt cont.",
+        "otherAccountHint": "Deconectați-vă mai întâi de la {name} în browser sau alegeți celălalt cont dacă {name} vă cere.",
         "computer": {
             "divider": "Sau gratuit",
             "or": "Sau",

@@ -196,7 +196,7 @@
         "fromVault": "Zaten Vault'ta",
         "useAccount": "Kullan: {label}",
         "connectNew": "Yeni hesap",
-        "otherAccountHint": "Başka bir hesap seçmek için önce bu tarayıcıda şu uygulamadan çıkış yapın: {name}",
+        "otherAccountHint": "Önce tarayıcınızda {name} oturumunu kapatın veya {name} sorarsa diğer hesabı seçin.",
         "computer": {
             "divider": "Veya ücretsiz",
             "or": "Veya",
