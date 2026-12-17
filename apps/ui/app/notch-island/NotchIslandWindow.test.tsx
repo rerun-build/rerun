@@ -17,6 +17,16 @@ vi.mock('@/hooks/useInboxPeek', () => ({
     useInboxPeek: (_target: unknown, _enabled: boolean, revision?: string) => ({ peek: peekState.current, peekRevision: readFor.current ?? revision, answer, decide: vi.fn() }),
 }))
 
+// What the person's notification settings let the island do.
+const alertPrefs = { opens: true, sound: true, loud: [] as string[], fails: false, reads: 0 }
+vi.mock('@/app/api/_actions/notifications.actions', () => ({
+    islandAlertPrefsAction: async () => {
+        alertPrefs.reads++
+        if (alertPrefs.fails) throw new Error('offline')
+        return { opens: alertPrefs.opens, sound: alertPrefs.sound, loud: alertPrefs.loud }
+    },
+}))
+
 const played: string[] = []
 vi.stubGlobal(
     'Audio',
@@ -94,6 +104,7 @@ beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date(OPENED_AT))
     played.length = 0
+    Object.assign(alertPrefs, { opens: true, sound: true, loud: [], fails: false, reads: 0 })
     peekState.current = { state: 'loading' }
     readFor.current = null
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -182,6 +193,55 @@ describe('NotchIslandWindow', () => {
         await act(async () => button('allow')?.click())
         await publish(viewWith([{ ...approval, updatedAt: '2026-12-11T10:04:00Z' }]))
         expect(played).toEqual(['/sounds/island-request.wav', '/sounds/island-request.wav'])
+    })
+
+    // RER-1344: notifications on « Nothing », and the island still opened and rang for every request.
+    it('neither opens nor rings when the person is notified of nothing', async () => {
+        alertPrefs.opens = false
+        alertPrefs.sound = false
+        await renderIsland(viewWith([]))
+        peekState.current = approvalPeek
+        await publish(viewWith([approval]))
+        expect(button('allow')).toBeUndefined()
+        expect(played).toEqual([])
+    })
+
+    it('opens without a sound when the person turned the sound of notifications off', async () => {
+        alertPrefs.sound = false
+        await renderIsland(viewWith([]))
+        peekState.current = approvalPeek
+        await publish(viewWith([approval]))
+        expect(button('allow')).toBeDefined()
+        expect(played).toEqual([])
+    })
+
+    it('still opens for a coworker set to All activity when the person is notified of nothing', async () => {
+        Object.assign(alertPrefs, { opens: false, loud: ['sam'] })
+        await renderIsland(viewWith([], false))
+        peekState.current = approvalPeek
+        await publish(viewWith([approval], false))
+        expect(container.textContent).not.toContain('needsGo')
+        await publish(viewWith([approval, done], false))
+        expect(container.textContent).toContain('finished')
+    })
+
+    it('reads the settings only as notes come in, once for a burst of them', async () => {
+        await renderIsland(viewWith([]))
+        await publish(viewWith([]))
+        expect(alertPrefs.reads).toBe(0)
+        peekState.current = approvalPeek
+        await publish(viewWith([approval]))
+        await publish(viewWith([approval, done]))
+        expect(alertPrefs.reads).toBe(1)
+    })
+
+    it('shows the request without a sound when the settings cannot be read', async () => {
+        alertPrefs.fails = true
+        await renderIsland(viewWith([]))
+        peekState.current = approvalPeek
+        await publish(viewWith([approval]))
+        expect(button('allow')).toBeDefined()
+        expect(played).toEqual([])
     })
 
     it('picks an option with the key of its digit, whatever the keyboard prints on it', async () => {

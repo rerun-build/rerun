@@ -8,7 +8,7 @@ import type { IslandAlert, IslandDone, IslandRequest } from '@/components/deskto
 import { deployedBuildChanged, reloadAtMostEvery, VERSION_CHECK_INTERVAL_MS } from '@/components/deploy-update/deployed-build'
 import { islandCrew } from '@/components/desktop-shell/notch-island/island-state'
 import { NotchIsland } from '@/components/desktop-shell/notch-island/NotchIsland'
-import { useIslandAlert, useIslandRequest } from '@/components/desktop-shell/notch-island/useIsland'
+import { useIslandAlert, useIslandAlertPrefs, useIslandRequest } from '@/components/desktop-shell/notch-island/useIsland'
 import { HolidayTheme } from '@/components/festive/HolidayTheme'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { dockEntryIdOf, dockLooksOf } from '@/lib/desktop-shell/coworker-dock'
@@ -97,7 +97,9 @@ export function NotchIslandWindow() {
     const looks = useMemo(() => dockLooksOf(coworkers), [coworkers])
     const nameOf = useCallback((agentId: string) => coworkers.find(coworker => coworker.id === dockEntryIdOf(agentId))?.name ?? '', [coworkers])
 
-    const { note, dismiss } = useIslandAlert(view?.state?.notes, workspaceKey, over, view?.sounds === true)
+    // Read as notes come in, after the workspace is pinned above: the settings of the workspace shown.
+    const readAlertPrefs = useIslandAlertPrefs(workspaceKey)
+    const { note, dismiss } = useIslandAlert(view?.state?.notes, workspaceKey, over, view?.sounds === true, readAlertPrefs)
     const { request, send } = useIslandRequest(note, note ? nameOf(note.agentId) : '')
 
     const alert = useMemo((): IslandAlert | null => {

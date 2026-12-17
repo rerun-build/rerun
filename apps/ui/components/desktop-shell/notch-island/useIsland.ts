@@ -1,8 +1,9 @@
 'use client'
 
-import { bestEffort, type CoworkerDockNote } from '@rerun/contracts'
+import { bestEffort, reportBestEffortFailure, type CoworkerDockNote } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { islandAlertPrefsAction, type IslandAlertPrefs } from '@/app/api/_actions/notifications.actions'
 import { useInboxPeek, type InboxPeek, type PeekAnswerOutcome } from '@/hooks/useInboxPeek'
 import { DOCK_CLOCK_SKEW_MS, freshNotes } from '@/lib/desktop-shell/coworker-dock-notes'
 
@@ -28,13 +29,49 @@ function playIslandSound(sound: IslandSound): void {
     bestEffort(audio.play(), 'notch island sound')
 }
 
+// Read as notes come in, never at rest: a burst of notes asks once, and a setting the person changed
+// applies to the next note after this long.
+const ALERT_PREFS_FRESH_MS = 30_000
+
+// A read that fails with nothing known shows the request rather than lose it, without a sound.
+const UNREAD: IslandAlertPrefs = { opens: true, sound: false, loud: [] }
+
+export type ReadIslandAlertPrefs = () => Promise<IslandAlertPrefs>
+
+/** Reads what the person's notification settings in the workspace shown let the island do. */
+export function useIslandAlertPrefs(workspaceKey: string | undefined): ReadIslandAlertPrefs {
+    const cached = useRef<{ workspaceKey: string | undefined; at: number; prefs: Promise<IslandAlertPrefs> } | null>(null)
+    const known = useRef<{ workspaceKey: string | undefined; prefs: IslandAlertPrefs } | null>(null)
+    return useCallback(() => {
+        const now = Date.now()
+        const hit = cached.current
+        if (hit && hit.workspaceKey === workspaceKey && now - hit.at < ALERT_PREFS_FRESH_MS) return hit.prefs
+        const prefs = islandAlertPrefsAction().then(
+            next => {
+                known.current = { workspaceKey, prefs: next }
+                return next
+            },
+            (err: unknown) => {
+                reportBestEffortFailure(err, 'notch island alert settings')
+                if (cached.current?.prefs === prefs) cached.current = null
+                const last = known.current
+                return last && last.workspaceKey === workspaceKey ? last.prefs : UNREAD
+            }
+        )
+        cached.current = { workspaceKey, at: now, prefs }
+        return prefs
+    }, [workspaceKey])
+}
+
 /**
  * The note the island opens on by itself, out of what a coworker said since the window opened, or
- * since the main window moved to another workspace: never what already waited. A request stays until
- * it is answered, here or anywhere else, folded away by the person, or left alone a few seconds, and
- * the next one waits its turn; a run that ended goes sooner. One short sound as each note comes in.
+ * since the main window moved to another workspace: never what already waited, nor what the person's
+ * notification settings keep quiet. A request stays until it is answered, here or anywhere else,
+ * folded away by the person, or left alone a few seconds, and the next one waits its turn; a run that
+ * ended goes sooner. One short sound as each note comes in, when both `sounds` (the desktop app's
+ * Island sounds) and the person's Sound channel are on.
  */
-export function useIslandAlert(published: readonly CoworkerDockNote[] | undefined, workspaceKey: string | undefined, held: boolean, sounds: boolean) {
+export function useIslandAlert(published: readonly CoworkerDockNote[] | undefined, workspaceKey: string | undefined, held: boolean, sounds: boolean, readPrefs: ReadIslandAlertPrefs) {
     const notes = published ?? NO_NOTES
     const [openedAt] = useState(() => Date.now())
     const seen = useRef(new Set<string>())
@@ -50,9 +87,17 @@ export function useIslandAlert(published: readonly CoworkerDockNote[] | undefine
         }
         const arrivals = freshNotes(published, seen.current, since.current.at - DOCK_CLOCK_SKEW_MS).filter(opensIsland)
         if (arrivals.length === 0) return
-        setQueue(current => enqueueAlerts(current, arrivals))
-        if (sounds) playIslandSound(arrivals.some(isIslandRequest) ? 'request' : 'done')
-    }, [published, workspaceKey, openedAt, sounds])
+        // Not cancelled when `published` changes again: these notes are already seen, and only a move
+        // to another workspace drops them.
+        const arrivedIn = since.current
+        void readPrefs().then(prefs => {
+            if (since.current !== arrivedIn) return
+            const allowed = arrivals.filter(note => prefs.opens || prefs.loud.includes(note.agentId))
+            if (allowed.length === 0) return
+            setQueue(current => enqueueAlerts(current, allowed))
+            if (sounds && prefs.sound) playIslandSound(allowed.some(isIslandRequest) ? 'request' : 'done')
+        })
+    }, [published, workspaceKey, openedAt, sounds, readPrefs])
 
     const current = currentAlert(queue, notes)
     const currentId = current?.id
