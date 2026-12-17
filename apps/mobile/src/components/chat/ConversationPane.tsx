@@ -186,6 +186,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const machine = useChatMachineGate()
     const [attachments, setAttachments] = useState<ComposerAttachment[]>([])
     const [uploading, setUploading] = useState(false)
+    // A tap lands before the re-render that marks the files as on their way: the ref holds them back at once.
+    const uploadingRef = useRef(false)
     const [footerHeight, setFooterHeight] = useState(0)
     const thread = useThreadScroll({ initialSessionId, sessionId: chat.sessionId, history: chat.history, messageCount: chat.messages.length, focusMessageId, topInset: insets.top, footerHeight })
     const { scroll, stick } = thread
@@ -341,6 +343,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             return
         }
         if (!message && attachments.length === 0 && !quote) return
+        if (uploadingRef.current) return
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
         if (caller) askForPushOnce(caller).catch(() => {})
         if (attachments.length === 0 || !caller) {
@@ -349,6 +352,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             send(prependQuote(message, quote))
             return
         }
+        uploadingRef.current = true
         setUploading(true)
         try {
             await sendWithAttachments(caller, message)
@@ -356,6 +360,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         } catch (error) {
             Alert.alert(t('attachFailed'), attachFailureMessage(error))
         } finally {
+            uploadingRef.current = false
             setUploading(false)
         }
     }
@@ -562,7 +567,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         side={side} queue={queue} queued={!!queued} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
                         editing={!!messageActions.editingId} onCancelEdit={cancelEdit} quote={quote} onShowQuoteSource={showQuoteSource} onRemoveQuote={() => setQuote(null)}
                         sessionId={chat.sessionId} mentionsShown={focused && chat.history === 'ready'}
-                        composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked} />}
+                        composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked} />}
                     />
                 </View>
             </Animated.View>

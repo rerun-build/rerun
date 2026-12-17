@@ -42,10 +42,18 @@ export function attachFailureMessage(error: unknown): string {
     return translatorFor('mobileChat')('pane.attachConnectionLost')
 }
 
+// Uploads share one connection to the hub: sent together, big videos starve each other until the phone
+// gives up on one of them. One after the other, each has the whole connection.
+export async function oneAfterAnother<T, R>(items: readonly T[], run: (item: T) => Promise<R>): Promise<R[]> {
+    const results: R[] = []
+    for (const item of items) results.push(await run(item))
+    return results
+}
+
 // The files go to the coworker's folder before the message, which only names their paths. The parts
 // stay on the phone, for the bubble to show what was just sent.
 export async function uploadAttachments(caller: Caller, agentId: string, attachments: ComposerAttachment[]): Promise<{ paths: string[]; files: FileUIPart[] }> {
-    const paths = await Promise.all(attachments.map(attachment => uploadChatFile(caller, agentId, attachment.uri, attachment.name)))
+    const paths = await oneAfterAnother(attachments, attachment => uploadChatFile(caller, agentId, attachment.uri, attachment.name))
     const files = attachments.map(attachment => ({ type: 'file' as const, mediaType: attachment.mimeType, filename: attachment.name, url: attachment.uri }))
     return { paths, files }
 }

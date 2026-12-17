@@ -33,6 +33,8 @@ type ComposerProps = {
     onSend: () => void
     onStop: () => void
     running: boolean
+    // The files of the message are on their way: send shows it, and takes no second tap.
+    sending?: boolean
     placeholder: string
     // Left out until the conversation can carry them: no model chip, no attachments, no voice messages.
     model?: Model
@@ -61,7 +63,7 @@ type ComposerProps = {
 const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
-export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, sendDisabled = false, ref }: ComposerProps) {
+export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, sending = false, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, sendDisabled = false, ref }: ComposerProps) {
     noteRender('Composer')
     const theme = useTheme()
     const glass = useGlassStyle()
@@ -135,7 +137,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     const onHardwareReturn = useEffectEvent(() => {
         const first = mention ? suggestions.find(pickable) : undefined
         if (first) pickMention(first)
-        else if (canSend) onSend()
+        else if (canSend && !sending) onSend()
     })
     useEffect(() => {
         if (!focused) return
@@ -154,11 +156,12 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     // As on the web: with nothing to send the mic is the main action, or stop while a turn runs (a question
     // on the side can still be spoken beside it); once there is something to send, send takes over and the
     // mic steps back (or out, for text).
+    const sendButton = <RoundButton symbol="arrow-up" label={t('send')} tone="primary" busy={sending} onPress={() => onSend()} />
     const actions = running ? (
         canSend ? (
             <>
                 <RoundButton symbol="stop-fill" label={t('stop')} onPress={stop} />
-                <RoundButton symbol="arrow-up" label={t('send')} tone="primary" onPress={() => onSend()} />
+                {sendButton}
             </>
         ) : (
             <>
@@ -166,6 +169,8 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                 <RoundButton symbol="stop-fill" label={t('stop')} tone="primary" onPress={stop} />
             </>
         )
+    ) : sending ? (
+        sendButton
     ) : !canSend ? (
         canRecord ? (
             <RoundButton symbol="mic" label={t('recordVoice')} tone="primary" onPress={startRecording} />
@@ -175,7 +180,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
     ) : (
         <>
             {!hasText && canRecord && <RoundButton symbol="mic" label={t('recordVoice')} onPress={startRecording} />}
-            <RoundButton symbol="arrow-up" label={t('send')} tone="primary" onPress={() => onSend()} />
+            {sendButton}
         </>
     )
 

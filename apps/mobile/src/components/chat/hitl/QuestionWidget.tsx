@@ -11,7 +11,7 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { AttachmentStrip } from '../AttachmentStrip'
-import { attachFailureMessage, type ComposerAttachment } from '../attachments'
+import { attachFailureMessage, oneAfterAnother, type ComposerAttachment } from '../attachments'
 import { AttachMenu, RoundButton } from '../ComposerControls'
 import { Markdown } from '../Markdown'
 import { useAttachmentPicker } from '../useAttachmentPicker'
@@ -128,7 +128,7 @@ export function QuestionWidget({ pending, onAnswer, onDismiss, upload, transcrib
         sent.current = true
         setSending(true)
         try {
-            const paths = upload ? await Promise.all(next.map(answer => Promise.all(answer.files.map(file => upload(file))))) : next.map(() => [])
+            const paths = upload ? await oneAfterAnother(next, answer => oneAfterAnother(answer.files, upload)) : next.map(() => [])
             onAnswer(serializeAnswers(questions.map((item, at) => ({ question: item.question, answers: [...(next[at]?.picked ?? []), next[at]?.typed.trim() ?? ''], attachments: paths[at] }))))
         } catch (error) {
             sent.current = false

@@ -1,4 +1,5 @@
 import { CHAT_ATTACHMENTS_DIR, hubPath, mobileApi, uniqueAttachmentName, type HubPathParams, type HubQueryValues, type HubResponse } from '@rerun/contracts'
+import { File } from 'expo-file-system'
 
 import { apiErrorOf, clientHeader, hubHeaders, readUploadAnswer, type Caller } from '@/api/client'
 import type { FileOwner } from '@/api/files'
@@ -13,19 +14,39 @@ async function bytesOf(uri: string): Promise<Blob> {
 
 type UploadEndpoint = typeof mobileApi.uploadAgentFile | typeof mobileApi.uploadForemanFile | typeof mobileApi.transcribeVoice
 
-async function postBytes<E extends UploadEndpoint>(caller: Caller, endpoint: E, query: HubQueryValues, body: Blob): Promise<HubResponse<E>> {
-    const response = await fetch(`${environment.apiUrl}${hubPath(endpoint, {} as HubPathParams<E>, query)}`, { method: 'POST', headers: { ...hubHeaders(clientHeader, caller), 'Content-Type': 'application/octet-stream' }, body })
-    const payload: unknown = await response.json().catch(() => null)
-    if (!response.ok) throw apiErrorOf(response.status, payload, translatorFor('mobileCommon')('errors.uploadFailed', { status: response.status }))
+const uploadUrl = <E extends UploadEndpoint>(endpoint: E, query: HubQueryValues) => `${environment.apiUrl}${hubPath(endpoint, {} as HubPathParams<E>, query)}`
+const uploadHeaders = (caller: Caller) => ({ ...hubHeaders(clientHeader, caller), 'Content-Type': 'application/octet-stream' })
+
+function uploadAnswer<E extends UploadEndpoint>(endpoint: E, status: number, payload: unknown): HubResponse<E> {
+    if (status < 200 || status >= 300) throw apiErrorOf(status, payload, translatorFor('mobileCommon')('errors.uploadFailed', { status }))
     return readUploadAnswer(endpoint, payload)
 }
 
-// A photo goes to the coworker's own folder on its machine, under chat-uploads like the web's, and the
-// message names its path.
+async function postBytes<E extends UploadEndpoint>(caller: Caller, endpoint: E, query: HubQueryValues, body: Blob): Promise<HubResponse<E>> {
+    const response = await fetch(uploadUrl(endpoint, query), { method: 'POST', headers: uploadHeaders(caller), body })
+    return uploadAnswer(endpoint, response.status, await response.json().catch(() => null))
+}
+
+const jsonOf = (body: string): unknown => {
+    try {
+        return JSON.parse(body)
+    } catch {
+        return null
+    }
+}
+
+// Streamed from the disk by the native side: an attachment weighs up to 100 MB, too much to hold in memory.
+async function postFile<E extends UploadEndpoint>(caller: Caller, endpoint: E, query: HubQueryValues, file: File): Promise<HubResponse<E>> {
+    const { status, body } = await file.upload(uploadUrl(endpoint, query), { headers: uploadHeaders(caller), sessionType: 'foreground' })
+    return uploadAnswer(endpoint, status, jsonOf(body))
+}
+
+// A photo, a video or a file goes to the coworker's own folder on its machine, under chat-uploads like
+// the web's, and the message names its path.
 export async function uploadChatFile(caller: Caller, agentId: string, uri: string, fileName: string): Promise<string> {
-    const blob = await bytesOf(uri)
+    const file = new File(uri)
     const name = uniqueAttachmentName(fileName, randomToken())
-    const { path } = await postBytes(caller, mobileApi.uploadAgentFile, { agentId, name, size: String(blob.size), dir: CHAT_ATTACHMENTS_DIR }, blob)
+    const { path } = await postFile(caller, mobileApi.uploadAgentFile, { agentId, name, size: String(file.size), dir: CHAT_ATTACHMENTS_DIR }, file)
     return path
 }
 

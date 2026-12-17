@@ -1,8 +1,9 @@
 import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 
 import { ApiError } from '@/api/client'
+import { uploadChatFile } from '@/api/uploads'
 
-import { attachFailureMessage, fitAttachments, imageAttachment, isImage, libraryAttachment, MAX_ATTACHMENTS, type ComposerAttachment } from './attachments'
+import { attachFailureMessage, fitAttachments, imageAttachment, isImage, libraryAttachment, MAX_ATTACHMENTS, uploadAttachments, type ComposerAttachment } from './attachments'
 
 jest.mock('@/api/uploads', () => ({ uploadChatFile: jest.fn() }))
 
@@ -46,6 +47,21 @@ describe('libraryAttachment', () => {
 
     it('keeps a photo a JPEG named after its file, with its size', () => {
         expect(libraryAttachment({ uri: 'file:///tmp/IMG_1.jpg', type: 'image', fileName: 'IMG_1.HEIC', fileSize: 1200 }, 0)).toEqual({ uri: 'file:///tmp/IMG_1.jpg', name: 'IMG_1.jpg', mimeType: 'image/jpeg', size: 1200 })
+    })
+})
+
+describe('uploadAttachments', () => {
+    it('sends the files one after the other, each once the one before has arrived, and names them in order', async () => {
+        const arrivals: ((path: string) => void)[] = []
+        jest.mocked(uploadChatFile).mockImplementation(() => new Promise<string>(resolve => arrivals.push(resolve)))
+        const sent = uploadAttachments({ accessToken: 'jwt', workspaceId: 7 }, 'agent-1', [file('a.mp4'), file('b.mp4')])
+        await Promise.resolve()
+        expect(uploadChatFile).toHaveBeenCalledTimes(1)
+        arrivals[0]('chat-uploads/a.mp4')
+        await new Promise(resolve => setTimeout(resolve, 0))
+        expect(uploadChatFile).toHaveBeenCalledTimes(2)
+        arrivals[1]('chat-uploads/b.mp4')
+        await expect(sent).resolves.toMatchObject({ paths: ['chat-uploads/a.mp4', 'chat-uploads/b.mp4'] })
     })
 })
 
