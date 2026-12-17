@@ -1,4 +1,4 @@
-import { isPaidDataCapability, paidDataEntry, RERUN_TIERS, type PaidDataCapability, type RerunTier } from '@rerun/contracts'
+import { DAY_MS, isPaidDataCapability, paidDataEntry, RERUN_TIERS, type PaidDataCapability, type RerunTier } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 
 export type CreditKind = 'ai' | 'data'
@@ -20,8 +20,6 @@ export type CreditUsage = {
 export type CreditUsageRow = { day: string; kind: string; source: string; engine_agent_id: string | null; micros: number; calls: number }
 
 type AgentRow = { id: string; name: string; engine_agent_id: string | null }
-
-const DAY_MS = 86_400_000
 
 const TIER_LABEL: Record<RerunTier, string> = { fast: 'Fast', balanced: 'Balanced', smart: 'Smart' }
 

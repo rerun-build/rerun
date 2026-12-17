@@ -1,4 +1,4 @@
-import { AGY_MODEL_PREFIX, AGY_THIRD_PARTY_WINDOW_LABEL, agyModelId, antigravityQuotaGroup, antigravityWindowMeters, modelLabel, opencodeUsageSchema, type PlanLimitWindow, type PlanLimits } from '@rerun/contracts'
+import { DAY_MS, AGY_MODEL_PREFIX, AGY_THIRD_PARTY_WINDOW_LABEL, agyModelId, antigravityQuotaGroup, antigravityWindowMeters, modelLabel, opencodeUsageSchema, type PlanLimitWindow, type PlanLimits } from '@rerun/contracts'
 
 // Kept in memory on purpose: a reading is only as good as its age, and the next run or the next
 // read refills it. Nothing here is worth a file a restored data-dir would have to carry.
@@ -109,8 +109,6 @@ type GrokPeriod = { type?: unknown; start?: unknown; end?: unknown } | null | un
 type GrokBilling = { config?: { creditUsagePercent?: unknown; currentPeriod?: GrokPeriod } | null } | null
 
 const GROK_PERIOD_KINDS: Record<string, PlanLimitWindow['kind']> = { USAGE_PERIOD_TYPE_WEEKLY: 'weekly', USAGE_PERIOD_TYPE_MONTHLY: 'monthly' }
-const DAY_MS = 86_400_000
-
 // A period of a type the proxy did not name yet is read off its length, and only when it looks
 // like a week or a month.
 function grokPeriodKind(period: NonNullable<GrokPeriod>): PlanLimitWindow['kind'] | null {

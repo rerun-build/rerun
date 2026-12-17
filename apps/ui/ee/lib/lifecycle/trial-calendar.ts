@@ -5,9 +5,7 @@
 // still not done, never both within a day.
 import { LAST_ACTION_DAY } from '@/lib/whatsapp/trial-sequence-decide'
 import { isTemplateApproved, type WhatsAppTemplateKey } from '@/lib/whatsapp/templates'
-
-const HOUR_MS = 60 * 60_000
-const DAY_MS = 24 * HOUR_MS
+import { DAY_MS } from '@rerun/contracts'
 
 const WHATSAPP_HEAD_START_MS = DAY_MS
 

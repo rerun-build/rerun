@@ -5,8 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { TEAM_EMAIL_DOMAINS } from '@rerun/cloud/senders'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-
-const DAY_MS = 24 * 60 * 60_000
+import { DAY_MS } from '@rerun/contracts'
 
 // Nobody who has not opened the app, on the web or on a phone, for this long hears from Rerun's
 // marketing: writing to them is what spends a domain's reputation.

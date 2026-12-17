@@ -1,9 +1,8 @@
+import { DAY_MS } from '@rerun/contracts'
 // Which WhatsApp a trial owner gets today, if any: one a day at most, at the hour they signed up,
 // each picked by what they did. Pure, so every rule of the sequence is read and tested here.
 
 const HOUR_MS = 60 * 60_000
-const DAY_MS = 24 * HOUR_MS
-
 // The first job has had time to finish, and the evening of the signup is still the same day.
 const DAY_ZERO_DELAY_MS = 3 * HOUR_MS
 // A slot missed by more than this is dropped: a late deploy or a stalled cron sends nothing stale.

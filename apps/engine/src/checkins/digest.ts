@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, type CheckinDigest } from '@rerun/contracts'
+import { DAY_MS, FOREMAN_AGENT_ID, type CheckinDigest } from '@rerun/contracts'
 import type { ModelMessage } from 'ai'
 import { listAgentIndex } from '../db/repos/agents.js'
 import { listMembers } from '../db/repos/members.js'
@@ -13,7 +13,6 @@ import { findPendingHitl } from '../tools/builtin/hitl.js'
 import { listVaultItems } from '../vault/store.js'
 import { logger } from '../lib/logger.js'
 
-const DAY_MS = 24 * 60 * 60_000
 // A coworker that has not run for this long, though it has been around for longer, sits idle.
 const INACTIVE_AFTER_DAYS = 14
 // A question older than this was answered elsewhere or forgotten for good: it says nothing new.

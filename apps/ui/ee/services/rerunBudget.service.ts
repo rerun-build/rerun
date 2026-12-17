@@ -1,4 +1,4 @@
-import { LOW_CREDIT_SHARE, type RerunTier } from '@rerun/contracts'
+import { DAY_MS, LOW_CREDIT_SHARE, type RerunTier } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { billedMicros } from '@/lib/paid-data/pricing'
@@ -198,8 +198,6 @@ export async function recordPaidDataUsage(event: Database['public']['Tables']['p
 }
 
 export type PendingPaidCall = { capability: string; outcome: string; providerCostMicros: number }
-
-const DAY_MS = 24 * 60 * 60_000
 
 // What the generations of a workspace still being made will bill once they are: the credit check
 // counts it, or a batch started side by side would pass on the credit none of them has spent yet.

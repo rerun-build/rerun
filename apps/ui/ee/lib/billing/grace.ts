@@ -1,7 +1,7 @@
+import { DAY_MS } from '@rerun/contracts'
 // How long a workspace keeps its machine once its access is gone, before the teardown archives it.
 
 const HOUR_MS = 60 * 60_000
-const DAY_MS = 24 * HOUR_MS
 const AVERAGE_MONTH_MS = (365.25 / 12) * DAY_MS
 
 // Counted from the `trial_ended` send, or from the trial's end when that notice never went out.

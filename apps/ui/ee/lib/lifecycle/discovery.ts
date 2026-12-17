@@ -26,11 +26,10 @@ import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './deci
 import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
 import { CANDIDATE_LIMIT, foundersOf, loadSentIndex, rowsOrThrow, sendsFor } from './store'
 import { findCustomerCandidates, loadAgencyFacts, loadRedeemedAt, planIntervalOf } from './discovery-customers'
+import { DAY_MS } from '@rerun/contracts'
 
 const RUN_SCAN_LIMIT = 5000
 const RUN_SCAN_PAGE = 1000
-const DAY_MS = 24 * 60 * 60_000
-
 // Every run the engine reports ends on one of these, whatever started it.
 export const RUN_COMPLETION_EVENTS = ['agent.message.completed', 'agent.schedule.completed', 'agent.trigger.completed']
 

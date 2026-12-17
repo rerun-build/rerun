@@ -1,7 +1,6 @@
+import { DAY_MS } from '@rerun/contracts'
 // How much a paying customer comes back, read off the days they had the web app open on their
 // workspace or the mobile app open (`LifecycleSnapshot.activeDays`, `YYYY-MM-DD` in UTC).
-const DAY_MS = 24 * 60 * 60_000
-
 // The days among `daysBack` days ending today (today counting as one) this person was active on.
 export function activeDaysWithin(activeDays: ReadonlySet<string>, now: Date, daysBack: number): number {
     return activeDaysBetween(activeDays, now, 0, daysBack)

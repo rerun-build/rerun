@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { WHITE_LABEL_DELETION_NOTICE_DAYS } from '@rerun/contracts'
+import { DAY_MS, WHITE_LABEL_DELETION_NOTICE_DAYS } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { stopBilling } from '@/ee/lib/billing/stop-billing'
@@ -19,8 +19,6 @@ import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
-
-const DAY_MS = 86_400_000
 
 export type RetentionOutcome = { noticed: string[]; deleted: string[]; failed: string[] }
 

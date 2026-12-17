@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
-import { RERUN_CONNECTION_ID, type VaultItemSummary } from '@rerun/contracts'
+import { DAY_MS, RERUN_CONNECTION_ID, type VaultItemSummary } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { isSubscriptionEntitled } from '@rerun/cloud/billing'
@@ -208,8 +208,6 @@ export async function catchUpPaymentMethod(supabase: ServiceRoleClient, workspac
 }
 
 const STEP_KEYS: Record<RewardedStepId, string> = { ai_provider: 'ai', work_tool: 'tool', invite: 'invite' }
-
-const DAY_MS = 24 * 60 * 60_000
 
 /**
  * Adds a trial day for each rewarded step that is done and has not had its day, while a trial runs

@@ -9,10 +9,10 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { DAY_MS } from '@rerun/contracts'
 
 export const MORE_TIME_DAYS = 3
 
-const DAY_MS = 24 * 60 * 60_000
 const FIRST_DAYS = 4
 const ACTIVE_DAYS_NEEDED = 3
 

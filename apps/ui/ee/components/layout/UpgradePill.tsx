@@ -9,8 +9,7 @@ import { cn } from '@/lib/utils'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSession } from '@/supabase/session/SessionProvider'
-
-const DAY_MS = 86_400_000
+import { DAY_MS } from '@rerun/contracts'
 
 function trialDaysLeftLabel(t: ReturnType<typeof useTranslations<'billing'>>, trialEndsAt: string, now: number): string | null {
     const remaining = new Date(trialEndsAt).getTime() - now

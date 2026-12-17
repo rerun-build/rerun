@@ -7,13 +7,12 @@ import { isMachineEntitled, isPausedAt } from '@rerun/cloud/billing'
 import { formatDate } from '@rerun/i18n/format'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useLocale, useTranslations } from 'next-intl'
+import { DAY_MS } from '@rerun/contracts'
 
 // `paused`: the plan ended, or its owner paused it from the cancel flow, and the machine was archived
 // away; the board still draws every agent, locked. `restoring`: the workspace pays again and its
 // archive is on its way back to a machine.
 export type WorkspaceAccess = 'live' | 'paused' | 'restoring'
-
-const DAY_MS = 86_400_000
 
 type WorkspaceAccessState = {
     access: WorkspaceAccess

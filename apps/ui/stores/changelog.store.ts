@@ -2,10 +2,10 @@ import { create } from 'zustand'
 
 import { markChangelogSeenAction } from '@/app/api/_actions/changelog.actions'
 import type { ChangelogEntryView, ChangelogFeed, ChangelogFeedSide } from '@/lib/changelog/feed.server'
+import { DAY_MS } from '@rerun/contracts'
 
 // Beyond this it is no longer news, it is catching up. The rest waits in the menu.
 const MAX_SHOWN = 3
-const DAY_MS = 24 * 60 * 60 * 1000
 // Past this delay, an unread announcement no longer shows as a thumbnail: it stays in the menu.
 const CORNER_WINDOW_MS = 30 * DAY_MS
 

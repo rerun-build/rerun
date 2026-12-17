@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, type CheckinReason } from '@rerun/contracts'
+import { DAY_MS, FOREMAN_AGENT_ID, type CheckinReason } from '@rerun/contracts'
 import { and, eq, gte } from 'drizzle-orm'
 import { automationModel } from '../agents/availability.js'
 import type { ModelOverride } from '../agents/providers.js'
@@ -90,8 +90,6 @@ async function launch(reason: CheckinReason, schedule: Promised | undefined, man
 // and a check-in costs the workspace a run of the model. One set for a given time counts here but is
 // never held back.
 export const PROMISE_DAILY_CAP = 3
-
-const DAY_MS = 24 * 60 * 60_000
 
 export async function promisesInLastDay(now = Date.now()): Promise<number> {
     const { db } = await getSystemDb(FOREMAN_AGENT_ID)

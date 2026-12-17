@@ -1,5 +1,6 @@
 import { creditsFromUsd } from './credits.js'
 import { INCLUDED_MACHINE_SIZE, MAX_STORAGE_PACKS, type MachineSize, type PaidMachineSize } from './machine.js'
+import { DAY_MS } from './durations.js'
 
 // The subscription plan Rerun sells: one base plan extended by add-on quantities carried as items
 // on the same Stripe subscription. Shared rather than app-local because the landing quotes the same
@@ -26,8 +27,6 @@ export const TRIAL_ACTIVE_AGENTS = 4
 export const TRIAL_CREDIT_USD = 3.5
 
 export const TRIAL_CREDITS = creditsFromUsd(TRIAL_CREDIT_USD)
-
-const DAY_MS = 86_400_000
 
 // When a trial started now is charged: Stripe counts whole days from the moment the card is saved.
 export function trialEndDate(from: Date = new Date()): Date {

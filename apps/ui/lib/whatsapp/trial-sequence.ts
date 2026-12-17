@@ -1,7 +1,7 @@
 // The WhatsApp sequence between the start and the end of a trial: one message a day at most, to ask
 // its owner for the actions that make a trial pay off, then offer more days to those who need them.
 // No 'server-only', like the rest of this folder: a Trigger.dev task runs it.
-import { CLIENT_PLATFORMS, errorMessage } from '@rerun/contracts'
+import { DAY_MS, CLIENT_PLATFORMS, errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { earliestMember } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
@@ -36,8 +36,6 @@ import {
 type Client = SupabaseClient<Database>
 
 const RUN_LOG_LIMIT = 500
-const DAY_MS = 24 * 60 * 60_000
-
 // The redirect that sends a phone to its own store (app/get-app/route.ts).
 const GET_APP_PATH = 'get-app'
 

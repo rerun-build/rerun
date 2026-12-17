@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { DAY_MS } from './durations.js'
 
 // The pop-in that asks a workspace running on nothing of its own to connect its AI plan: shown once
 // after this much active use, and once more no sooner than the gap after that. The count lives on the
@@ -8,8 +9,6 @@ export const PLAN_NUDGE_MAX_SHOWS = 2
 export const PLAN_NUDGE_GAP_DAYS = 3
 // Never on load: a session first has to be in use for this long.
 export const PLAN_NUDGE_SESSION_MINUTES = 1
-
-const DAY_MS = 24 * 60 * 60 * 1000
 
 // GET /api/v1/plan-nudge: when the pop-in was shown on this workspace, oldest first.
 export const planNudgeStateSchema = z.object({ shownAt: z.array(z.string()) })

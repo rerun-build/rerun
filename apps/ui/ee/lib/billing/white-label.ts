@@ -1,4 +1,4 @@
-import { isSelfServeWorkspaceCount, WHITE_LABEL_DELETION_NOTICE_DAYS, WHITE_LABEL_RETENTION_DAYS, WHITE_LABEL_TRIAL_RETENTION_DAYS } from '@rerun/contracts'
+import { DAY_MS, isSelfServeWorkspaceCount, WHITE_LABEL_DELETION_NOTICE_DAYS, WHITE_LABEL_RETENTION_DAYS, WHITE_LABEL_TRIAL_RETENTION_DAYS } from '@rerun/contracts'
 import type Stripe from 'stripe'
 
 // What Stripe carries for an organization billed on its own: the subscription whose quantity is how
@@ -103,8 +103,6 @@ export function retentionDaysOf(organization: { trial_ends_at: string | null; tr
 export function isHeldByRerun({ status, suspended_by }: { status: string; suspended_by: string | null }): boolean {
     return status !== 'active' && suspended_by !== 'billing'
 }
-
-export const DAY_MS = 86_400_000
 
 // When an organization whose subscription ended is deleted: 90 days after the end (30 for a trial
 // never paid), and never sooner than 14 days after its owners were told.

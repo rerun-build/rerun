@@ -13,6 +13,7 @@ import { AppError } from '@/lib/i18n/action-error'
 import type Stripe from 'stripe'
 import { releasePendingSwitch, withTrialExtension } from './plan-change'
 import { requireEditablePlanSubscription, subscriptionHasPaymentMethod } from './subscription'
+import { DAY_MS } from '@rerun/contracts'
 
 export type CancelFlowOffer =
     // `startsAt` is the end of the period already paid, which the workspace runs to; each option's
@@ -40,7 +41,6 @@ export type CancelFlowState = {
     paused: boolean
 }
 
-const DAY_MS = 24 * 60 * 60_000
 const DAY_SECONDS = 24 * 60 * 60
 
 type CancellableSubscription = { workspaceId: number; subscription: Stripe.Subscription; phase: CancelPhase; endsAt: Date }

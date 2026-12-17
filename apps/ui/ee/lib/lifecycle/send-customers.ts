@@ -19,7 +19,7 @@ import { REFERRAL_MONTHS_CAP, referralLink } from '@/ee/lib/billing/referral'
 import { ensureReferralCode, userById } from '@/ee/services/referral-attach.service'
 import { arePaidAppsOffered, isStoragePackOffered, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { intervalOfItems, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
-import { formatAmount, isWhiteLabel, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, yearlySavingPercent, type Brand } from '@rerun/contracts'
+import { DAY_MS, formatAmount, isWhiteLabel, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, yearlySavingPercent, type Brand } from '@rerun/contracts'
 import { DEFAULT_LOCALE } from '@rerun/i18n'
 import type { TeamStatus } from '@/lib/og/team-board'
 import { PAID_APP_PARAM } from '@/lib/apps/types'
@@ -74,7 +74,6 @@ const USAGE_REVIEW_RUNS_MS = 90 * 24 * 60 * 60_000
 // Rerun's page on Trustpilot, where a customer writes their review.
 const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/evaluate/rerun.build'
 
-const DAY_MS = 24 * 60 * 60_000
 // The runs of a routine: a schedule or a trigger, never a chat.
 const ROUTINE_EVENTS = ['agent.schedule.completed', 'agent.trigger.completed']
 

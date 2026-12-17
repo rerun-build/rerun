@@ -1,12 +1,11 @@
 import type { RemoteAccessMode, RemoteComputerSettings, RemoteCoworkerApproval } from './remote-computer.js'
+import { DAY_MS } from './durations.js'
 
 export const APPROVAL_DURATIONS = ['none', 'hour', 'tonight', 'week'] as const
 export type ApprovalDuration = (typeof APPROVAL_DURATIONS)[number]
 
 const MINUTE_MS = 60_000
 const HOUR_MS = 60 * MINUTE_MS
-const DAY_MS = 24 * HOUR_MS
-
 // "Until tonight" ends at 23:59 in the time zone of whoever picks it.
 export function expiryOf(duration: ApprovalDuration, now: Date = new Date()): string | null {
     if (duration === 'none') return null

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { DAY_MS, FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { getAgent } from '../agents/registry.js'
 import { boxHasChiefOfStaff } from '../brand/brand.js'
 import { checkinsEnabled, env } from '../config/env.js'
@@ -82,8 +82,6 @@ export async function runPulseIfDue(now = new Date()): Promise<void> {
         taking = false
     }
 }
-
-const DAY_MS = 24 * 60 * 60_000
 
 // When the pulse next looks, in the owner's day: today's window when it has not looked yet and the
 // window is not over, tomorrow's otherwise. Null without a time zone to wait for. Read for the

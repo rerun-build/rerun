@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { sessionWithMembership } from '@/test/session-membership'
+import { DAY_MS } from '@rerun/contracts'
 
 const mocks = vi.hoisted(() => ({ revokeMemberComputers: vi.fn(async () => {}), getServerSession: vi.fn(), getAuthUser: vi.fn(), sendWorkspaceInviteEmail: vi.fn(), afterTasks: [] as Promise<unknown>[], emailDelivery: true, scope: null as { organizationId: string | null } | null }))
 
@@ -23,8 +24,6 @@ type Row = Record<string, unknown>
 
 const WORKSPACE_ID = 7
 const ME = 'user-me'
-const DAY_MS = 24 * 60 * 60 * 1000
-
 // Answers each read, and each write that returns its rows, from in-memory rows filtered on the chain's eq/in/is calls, the way PostgREST would.
 function tableResolver(rows: Record<string, Row[]>) {
     return (table: string, calls: readonly SupabaseCall[]) => {

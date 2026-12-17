@@ -14,10 +14,9 @@ import { RightTitle } from '../parts'
 import { CoworkerAvatar, KIND_FILL, SourceChip, Swatch, useSourceLabel } from './parts'
 import { UsageChart, type ChartMode } from './UsageChart'
 import type { CreditUsageState } from './useCreditUsage'
+import { DAY_MS } from '@rerun/contracts'
 
 type Breakdown = 'source' | 'coworker'
-
-const DAY_MS = 86_400_000
 
 function BySource({ usage }: { usage: CreditUsage }) {
     const locale = useLocale()

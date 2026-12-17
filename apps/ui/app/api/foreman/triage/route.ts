@@ -1,4 +1,4 @@
-import { checkinTriageRequestSchema } from '@rerun/contracts'
+import { DAY_MS, checkinTriageRequestSchema } from '@rerun/contracts'
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { triageCheckin } from '@/lib/foreman/checkin-triage'
@@ -11,7 +11,6 @@ export const dynamic = 'force-dynamic'
 
 const BODY_MAX_BYTES = 8 * 1024
 const CALLS_PER_DAY = 4
-const DAY_MS = 24 * 60 * 60_000
 const calls = new Map<number, number[]>()
 
 function takeCall(workspaceId: number, now = Date.now()): boolean {

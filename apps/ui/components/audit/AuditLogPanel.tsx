@@ -1,6 +1,6 @@
 'use client'
 
-import { AUDIT_EVENTS_LIMIT, type AuditEvent, auditCategoryOf } from '@rerun/contracts'
+import { DAY_MS, AUDIT_EVENTS_LIMIT, type AuditEvent, auditCategoryOf } from '@rerun/contracts'
 import { EmptyState, Skeleton } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -20,8 +20,6 @@ type AuditLogProps = { events: AuditEvent[]; workspaceName: string; now: number;
 
 // The filters cover a year at most: the log is read once, as the dialog opens, and filtered here.
 const LOADED_DAYS = 365
-const DAY_MS = 86_400_000
-
 type Loaded = { result: WorkspaceAuditResult; now: number }
 
 // The Audit log page of the Settings dialog. Mounted each time the page opens, so every opening

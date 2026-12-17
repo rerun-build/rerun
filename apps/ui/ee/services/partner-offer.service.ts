@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { PARTNER_OFFERS, isPartnerOfferSlug, type PartnerOfferSlug } from '@rerun/contracts'
+import { DAY_MS, PARTNER_OFFERS, isPartnerOfferSlug, type PartnerOfferSlug } from '@rerun/contracts'
 import { isLocale } from '@rerun/i18n'
 import type Stripe from 'stripe'
 import type { Database } from '@/app/api/database.types'
@@ -27,8 +27,6 @@ type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 // then claimed by the workspace the buyer signs in to. The first months cost one small charge, the
 // plan then renews at its usual price.
 const PARTNER_OFFER_KIND = 'partner_offer'
-
-const DAY_MS = 24 * 60 * 60_000
 
 // Stripe has no coupon for "these months for this amount": the base plan's monthly price is taken off
 // for those months, and the offer's price is a one-time line on the first invoice. An amount and never

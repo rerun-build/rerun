@@ -1,3 +1,5 @@
+import { DAY_MS } from './durations.js'
+
 // A routine that runs one week out of N: its cron says the days and the time, `everyWeeks` how many
 // weeks apart, `weeksFrom` the first week it runs. Weeks run Monday to Sunday on the calendar of the
 // routine's zone, so a change of clock never moves a run into another week.
@@ -6,7 +8,6 @@ export const EVERY_WEEKS_MAX = 52
 
 export type WeeksCadence = { everyWeeks?: number | null; weeksFrom?: string | null; timezone: string | null }
 
-const DAY_MS = 86_400_000
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/
 // The search gives up after this many candidates, a cron firing every minute included.
 const MAX_CANDIDATES = 2000

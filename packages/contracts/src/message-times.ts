@@ -1,6 +1,6 @@
 import type { AuthorTurn } from './chat-author.js'
+import { DAY_MS } from './durations.js'
 
-const DAY_MS = 24 * 60 * 60 * 1000
 export const TIME_BREAK_GAP_MS = 60 * 60 * 1000
 
 export function calendarDaysBetween(earlier: Date, later: Date): number {

@@ -1,4 +1,4 @@
-import { MICROS_PER_CREDIT } from '@rerun/contracts'
+import { DAY_MS, MICROS_PER_CREDIT } from '@rerun/contracts'
 
 import { INCLUDED_MACHINE_SIZE, ZERO_QUANTITIES, planDiscountCents, planPriceCents, type AddonQuantities, type BillingInterval } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
@@ -42,8 +42,6 @@ export function yearlySavingsCents(state: Pick<SubscriptionState, 'interval' | '
     const base: Pick<SubscriptionState, 'interval' | 'monthlyDiscountCents' | 'addonDiscountCents' | 'machineSize'> = { ...state, machineSize: INCLUDED_MACHINE_SIZE }
     return Math.max(0, planBillCents(base, ZERO_QUANTITIES, 'monthly') * 12 - planBillCents(base, ZERO_QUANTITIES, 'yearly'))
 }
-
-const DAY_MS = 86_400_000
 
 export function daysLeft(until: string, now: number): number {
     return Math.max(0, Math.ceil((Date.parse(until) - now) / DAY_MS))

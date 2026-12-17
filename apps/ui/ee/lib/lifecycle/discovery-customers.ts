@@ -25,11 +25,10 @@ import {
     USAGE_REVIEW_MONTHS,
 } from './sequences'
 import { CANDIDATE_LIMIT, foundersOf, rowsOrThrow } from './store'
+import { DAY_MS } from '@rerun/contracts'
 
 type Client = SupabaseClient<Database>
 type Window = { fromMs: number; toMs: number }
-
-const DAY_MS = 24 * 60 * 60_000
 
 // The workspaces whose first payment falls inside one of these windows, each `[from, to)` ago: the
 // moments of a customer's life the plan emails speak at.

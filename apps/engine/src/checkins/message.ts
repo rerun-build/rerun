@@ -1,4 +1,4 @@
-import type { CheckinEntry, CheckinReason } from '@rerun/contracts'
+import { DAY_MS, type CheckinEntry, type CheckinReason } from '@rerun/contracts'
 import type { Member } from '../db/repos/members.js'
 import { buildScheduledRunMessage } from '../schedules/message.js'
 
@@ -7,8 +7,6 @@ const REASON_LINES: Record<CheckinReason, string> = {
     promise: 'a routine you set yourself to come back to something came due',
     manual: 'someone asked you to check in now',
 }
-
-const DAY_MS = 24 * 60 * 60_000
 
 function localTime(timezone: string, now: Date): string {
     return new Intl.DateTimeFormat('en-GB', { timeZone: timezone, weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now)

@@ -2,10 +2,10 @@ import { BARE_PARAM, bareSideOf, PORTRAIT_SIZE, PORTRAIT_VERSION, portraitOfSlug
 import { createOgCache } from '@/lib/og/render-cache'
 import { capturePage, type Capture } from '@/lib/og/shot'
 import { CARD_SCALE } from '@/lib/og/size'
+import { DAY_MS } from '@rerun/contracts'
 
 export const runtime = 'nodejs'
 
-const DAY_MS = 24 * 60 * 60 * 1000
 const portraits = createOgCache({ ttlMs: DAY_MS, maxEntries: 500 })
 
 // One capture per look at a time: the hub asks for a portrait as it sends the push, then every phone that

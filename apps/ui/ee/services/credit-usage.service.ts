@@ -6,8 +6,7 @@ import type { Database } from '@/app/api/database.types'
 import { addOneMonth } from '@/ee/lib/billing/cancel-flow'
 import { summarizeCreditUsage, type CreditUsage } from '@/ee/lib/billing/credit-usage'
 import { selectAll, selectSingle } from '@/supabase/supabase-helpers'
-
-const DAY_MS = 86_400_000
+import { DAY_MS } from '@rerun/contracts'
 
 type PeriodColumns = { rerun_period_anchor: string | null; subscription_status: string | null; trial_ends_at: string | null }
 
