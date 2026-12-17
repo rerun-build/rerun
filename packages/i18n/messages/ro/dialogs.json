@@ -318,17 +318,6 @@
         "typeToConfirm": "Tastați <b>{name}</b> pentru a confirma.",
         "confirm": "Ștergeți"
     },
-    "importAgent": {
-        "title": "Importați un coworker",
-        "description": "Agentul dumneavoastră se mută singur aici, cu skill-urile, sarcinile și memoria sa.",
-        "connectorUrl": "URL-ul conectorului",
-        "copyConnectorUrl": "Copiați URL-ul conectorului",
-        "pasteIn": "Lipiți în {source}",
-        "expires": "Expiră în 24 de ore.",
-        "copyPrompt": "Copiați promptul",
-        "otherSource": "Altul",
-        "grokConnectorStep": "Adăugați URL-ul în grok.com/connectors ca un conector personalizat, apoi lipiți promptul."
-    },
     "agentShare": {
         "unavailable": "Acest link de partajare nu mai este disponibil",
         "titleNamed": "Adăugați {name}",

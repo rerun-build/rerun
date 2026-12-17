@@ -318,17 +318,6 @@
         "typeToConfirm": "Scrivi <b>{name}</b> per confermare.",
         "confirm": "Elimina"
     },
-    "importAgent": {
-        "title": "Importa un coworker",
-        "description": "Il tuo agente si sposta qui da solo, con le sue skill, attività e memoria.",
-        "connectorUrl": "URL del connettore",
-        "copyConnectorUrl": "Copia l'URL del connettore",
-        "pasteIn": "Incolla in {source}",
-        "expires": "Scade tra 24 ore.",
-        "copyPrompt": "Copia il prompt",
-        "otherSource": "Altro",
-        "grokConnectorStep": "Aggiungi l'URL in grok.com/connectors come connettore personalizzato, poi incolla il prompt."
-    },
     "agentShare": {
         "unavailable": "Questo link di condivisione non è più disponibile",
         "titleNamed": "Aggiungi {name}",

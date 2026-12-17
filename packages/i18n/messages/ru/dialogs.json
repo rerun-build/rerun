@@ -318,17 +318,6 @@
         "typeToConfirm": "Введите <b>{name}</b> для подтверждения.",
         "confirm": "Удалить"
     },
-    "importAgent": {
-        "title": "Импорт коллеги",
-        "description": "Ваш агент переедет сюда сам, вместе с навыками, задачами и памятью.",
-        "connectorUrl": "Адрес коннектора",
-        "copyConnectorUrl": "Скопировать адрес коннектора",
-        "pasteIn": "Вставьте в {source}",
-        "expires": "Действует 24 часа.",
-        "copyPrompt": "Скопировать промпт",
-        "otherSource": "Другое",
-        "grokConnectorStep": "Добавьте адрес на grok.com/connectors как пользовательский коннектор, затем вставьте промпт."
-    },
     "agentShare": {
         "unavailable": "Эта ссылка больше недоступна",
         "titleNamed": "Добавить: {name}",

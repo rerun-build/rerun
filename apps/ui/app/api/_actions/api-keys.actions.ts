@@ -2,20 +2,15 @@
 
 import { brandSignature } from '@/app/api/_auth/signature'
 import { accountLabel } from '@/lib/auth/placeholder-email'
-import { actorFromContext, keepVisible, manageableSpaceIds } from '@/app/api/_auth/access'
 import { requireAdminContext, requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { appOriginOf } from '@/lib/app-origin'
-import { getBrand } from '@/lib/brand/server'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
-import { apiKeyPrefix, generateApiKey, hashApiKey, issueApiKey } from '@/lib/mcp/api-keys'
+import { issueApiKey } from '@/lib/mcp/api-keys'
 import { mcpAccountUrl } from '@/lib/mcp/connect'
-import { IMPORT_KEY_TTL_MS } from '@/lib/mcp/import-scope'
 import type { ApiKeyAccess } from '@/lib/mcp/key-access'
-import { buildImportPrompt } from '@/lib/agent-import/prompt'
-import { importSource, isImportSourceId, type ImportSourceId } from '@/lib/agent-import/sources'
-import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { AppError, failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
@@ -107,51 +102,6 @@ export async function createApiKeyAction(rawName: string, access: ApiKeyAccess):
     } catch (err) {
         return failureOf(err, 'createKeyFailed')
     }
-}
-
-// Import keys stay off MAX_ACTIVE_KEYS: each one lives a day and reaches a single coworker, and a
-// member trying several sources should never be told to revoke a real key first.
-export async function createImportKeyAction(sourceId: ImportSourceId, requestedSpaceId: string | null = null): Promise<ActionResult<{ connectorUrl: string; prompt: string; expiresAt: string }>> {
-    try {
-        await requireFeatureContext('createCoworkers')
-        if (!isImportSourceId(sourceId)) return failure('unknownSource')
-        const ctx = await requireWorkspaceContext()
-        if (!isWorkspaceApiEntitled(ctx.workspace)) {
-            return failure(isManagedWorkspace(ctx.workspace) ? 'managedWorkspacePaused' : 'importNeedsSubscription')
-        }
-
-        const spaceId = await importDestination(ctx, requestedSpaceId)
-        const key = generateApiKey()
-        const expiresAt = new Date(Date.now() + IMPORT_KEY_TTL_MS).toISOString()
-        const { error } = await ctx.supabase.from('api_keys').insert<Database['public']['Tables']['api_keys']['Insert']>({
-            workspace_id: ctx.workspace.id,
-            name: `Import · ${importSource(sourceId).label}`,
-            key_prefix: apiKeyPrefix(key),
-            key_hash: hashApiKey(key),
-            created_by: (await brandSignature(ctx))?.name ?? accountLabel(ctx.authUser.email),
-            created_by_user_id: ctx.userId,
-            scope: 'agent_import',
-            expires_at: expiresAt,
-        })
-        if (error) return { ok: false, error: error.message }
-
-        const connectorUrl = `${mcpAccountUrl(await appOriginOf(ctx.workspace.id))}/${key}`
-        return { ok: true, connectorUrl, prompt: buildImportPrompt(sourceId, connectorUrl, spaceId, (await getBrand()).name), expiresAt }
-    } catch (err) {
-        return failureOf(err, 'prepareImportFailed')
-    }
-}
-
-// The Box the coworker lands in, named in the prompt so create_agent never has to guess between
-// several. The one asked for when the member manages it, otherwise the first one they manage.
-async function importDestination(ctx: WorkspaceContext, requested: string | null): Promise<string> {
-    const [{ data: all }, manageable] = await Promise.all([
-        selectMany(ctx.supabase, 'spaces', ['id'] as const, { workspace_id: ctx.workspace.id }, { column: 'created_at', ascending: true }),
-        manageableSpaceIds(actorFromContext(ctx)),
-    ])
-    const spaces = keepVisible(all ?? [], manageable, space => space.id)
-    if (spaces.length === 0) throw new AppError('noManagedBox')
-    return spaces.find(space => space.id === requested)?.id ?? spaces[0].id
 }
 
 export async function revokeApiKeyAction(id: string): Promise<ActionResult> {

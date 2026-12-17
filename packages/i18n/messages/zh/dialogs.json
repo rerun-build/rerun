@@ -318,17 +318,6 @@
         "typeToConfirm": "输入 <b>{name}</b> 以确认。",
         "confirm": "删除"
     },
-    "importAgent": {
-        "title": "导入同事",
-        "description": "您的智能体会自行迁移到这里，连同其技能、任务和记忆。",
-        "connectorUrl": "连接器 URL",
-        "copyConnectorUrl": "复制连接器 URL",
-        "pasteIn": "粘贴到 {source}",
-        "expires": "24 小时后过期。",
-        "copyPrompt": "复制提示词",
-        "otherSource": "其他",
-        "grokConnectorStep": "在 grok.com/connectors 中将该 URL 添加为自定义连接器，然后粘贴提示词。"
-    },
     "agentShare": {
         "unavailable": "此分享链接已失效",
         "titleNamed": "添加 {name}",

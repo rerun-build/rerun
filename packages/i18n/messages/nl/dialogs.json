@@ -318,17 +318,6 @@
         "typeToConfirm": "Typ <b>{name}</b> om te bevestigen.",
         "confirm": "Verwijderen"
     },
-    "importAgent": {
-        "title": "Coworker importeren",
-        "description": "Je agent verhuist zichzelf hierheen, met zijn skills, taken en geheugen.",
-        "connectorUrl": "Connector-URL",
-        "copyConnectorUrl": "Connector-URL kopiëren",
-        "pasteIn": "Plakken in {source}",
-        "expires": "Verloopt over 24 uur.",
-        "copyPrompt": "Prompt kopiëren",
-        "otherSource": "Anders",
-        "grokConnectorStep": "Voeg de URL toe in grok.com/connectors als eigen connector en plak dan de prompt."
-    },
     "agentShare": {
         "unavailable": "Deze deellink is niet meer beschikbaar",
         "titleNamed": "{name} toevoegen",

@@ -318,17 +318,6 @@
         "typeToConfirm": "יש להקליד <b>{name}</b> לאישור.",
         "confirm": "למחוק"
     },
-    "importAgent": {
-        "title": "לייבא עמית",
-        "description": "הסוכן שלך עובר לכאן בעצמו, עם המיומנויות, המשימות והזיכרון שלו.",
-        "connectorUrl": "כתובת המחבר",
-        "copyConnectorUrl": "להעתיק את כתובת המחבר",
-        "pasteIn": "להדביק ב-{source}",
-        "expires": "תוקף של 24 שעות.",
-        "copyPrompt": "להעתיק את הפרומפט",
-        "otherSource": "אחר",
-        "grokConnectorStep": "להוסיף את הכתובת ב-grok.com/connectors כמחבר מותאם אישית, ואז להדביק את הפרומפט."
-    },
     "agentShare": {
         "unavailable": "קישור השיתוף הזה כבר לא זמין",
         "titleNamed": "להוסיף את {name}",

@@ -318,17 +318,6 @@
         "typeToConfirm": "Gib <b>{name}</b> zur Bestätigung ein.",
         "confirm": "Löschen"
     },
-    "importAgent": {
-        "title": "Coworker importieren",
-        "description": "Dein Agent zieht selbst hierher um, mit seinen Skills, Aufgaben und seinem Gedächtnis.",
-        "connectorUrl": "Connector-URL",
-        "copyConnectorUrl": "Connector-URL kopieren",
-        "pasteIn": "In {source} einfügen",
-        "expires": "Läuft in 24 Stunden ab.",
-        "copyPrompt": "Prompt kopieren",
-        "otherSource": "Andere",
-        "grokConnectorStep": "Füge die URL unter grok.com/connectors als eigenen Connector hinzu und füge dann den Prompt ein."
-    },
     "agentShare": {
         "unavailable": "Dieser Freigabelink ist nicht mehr verfügbar",
         "titleNamed": "{name} hinzufügen",

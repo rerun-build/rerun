@@ -318,17 +318,6 @@
         "typeToConfirm": "اكتب <b>{name}</b> للتأكيد.",
         "confirm": "حذف"
     },
-    "importAgent": {
-        "title": "استيراد زميل",
-        "description": "ينتقل وكيلك إلى هنا بنفسه، مع مهاراته ومهامه وذاكرته.",
-        "connectorUrl": "رابط الموصل",
-        "copyConnectorUrl": "نسخ رابط الموصل",
-        "pasteIn": "الصق في {source}",
-        "expires": "تنتهي صلاحيته خلال 24 ساعة.",
-        "copyPrompt": "نسخ الموجّه",
-        "otherSource": "آخر",
-        "grokConnectorStep": "أضف الرابط في grok.com/connectors كموصل مخصص، ثم الصق الموجّه."
-    },
     "agentShare": {
         "unavailable": "رابط المشاركة هذا لم يعد متاحًا",
         "titleNamed": "إضافة {name}",

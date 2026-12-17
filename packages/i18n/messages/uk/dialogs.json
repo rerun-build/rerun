@@ -318,17 +318,6 @@
         "typeToConfirm": "Введіть <b>{name}</b> для підтвердження.",
         "confirm": "Видалити"
     },
-    "importAgent": {
-        "title": "Імпортувати колегу",
-        "description": "Ваш агент сам переїде сюди разом із навичками, завданнями та памʼяттю.",
-        "connectorUrl": "URL конектора",
-        "copyConnectorUrl": "Копіювати URL конектора",
-        "pasteIn": "Вставте в {source}",
-        "expires": "Діє 24 години.",
-        "copyPrompt": "Копіювати промпт",
-        "otherSource": "Інше",
-        "grokConnectorStep": "Додайте URL у grok.com/connectors як власний конектор, а потім вставте промпт."
-    },
     "agentShare": {
         "unavailable": "Це посилання для поширення більше недоступне",
         "titleNamed": "Додати {name}",

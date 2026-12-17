@@ -318,17 +318,6 @@
         "typeToConfirm": "Nhập <b>{name}</b> để xác nhận.",
         "confirm": "Xóa"
     },
-    "importAgent": {
-        "title": "Nhập coworker",
-        "description": "Agent của bạn tự chuyển sang đây, cùng với skill, tác vụ và bộ nhớ.",
-        "connectorUrl": "URL trình kết nối",
-        "copyConnectorUrl": "Sao chép URL trình kết nối",
-        "pasteIn": "Dán vào {source}",
-        "expires": "Hết hạn sau 24 giờ.",
-        "copyPrompt": "Sao chép prompt",
-        "otherSource": "Khác",
-        "grokConnectorStep": "Thêm URL vào grok.com/connectors dưới dạng trình kết nối tùy chỉnh, rồi dán prompt."
-    },
     "agentShare": {
         "unavailable": "Liên kết chia sẻ này không còn khả dụng",
         "titleNamed": "Thêm {name}",

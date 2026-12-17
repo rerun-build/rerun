@@ -318,17 +318,6 @@
         "typeToConfirm": "확인하려면 <b>{name}</b> 입력",
         "confirm": "삭제"
     },
-    "importAgent": {
-        "title": "동료 가져오기",
-        "description": "에이전트가 스킬, 작업, 기억을 가지고 직접 이곳으로 옮겨 와요.",
-        "connectorUrl": "커넥터 URL",
-        "copyConnectorUrl": "커넥터 URL 복사",
-        "pasteIn": "{source}에 붙여 넣기",
-        "expires": "24시간 후 만료돼요.",
-        "copyPrompt": "프롬프트 복사",
-        "otherSource": "기타",
-        "grokConnectorStep": "grok.com/connectors에서 URL을 사용자 지정 커넥터로 추가한 다음 프롬프트를 붙여 넣으세요."
-    },
     "agentShare": {
         "unavailable": "이 공유 링크는 더 이상 사용할 수 없어요",
         "titleNamed": "{name} 추가",

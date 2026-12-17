@@ -318,17 +318,6 @@
         "typeToConfirm": "輸入 <b>{name}</b> 以確認。",
         "confirm": "刪除"
     },
-    "importAgent": {
-        "title": "匯入同事",
-        "description": "您的代理會自行搬到這裡，連同其技能、任務與記憶。",
-        "connectorUrl": "連接器網址",
-        "copyConnectorUrl": "複製連接器網址",
-        "pasteIn": "貼到 {source}",
-        "expires": "24 小時後失效。",
-        "copyPrompt": "複製提示詞",
-        "otherSource": "其他",
-        "grokConnectorStep": "在 grok.com/connectors 將此網址新增為自訂連接器，然後貼上提示詞。"
-    },
     "agentShare": {
         "unavailable": "此分享連結已無法使用",
         "titleNamed": "新增 {name}",

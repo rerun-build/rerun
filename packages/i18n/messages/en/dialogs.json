@@ -25,8 +25,6 @@
         "newBox.createNamed": "Submit button once the Box has a name. {name} is the name typed.",
         "newBox.placeholderName": "Example Box name (a department) shown in the empty name field.",
         "deleteAgent.typeToConfirm": "{name} is the coworker's name, wrapped in <b> to stand out. The user must type it.",
-        "importAgent.pasteIn": "Label above the prompt to paste. {source} is the agent product it comes from (OpenClaw, Grok, Other).",
-        "importAgent.otherSource": "Choice of the import source: any other AI agent.",
         "agentShare.sentBy": "{name} is the person who shared the coworker.",
         "createTemplate.helperWithSlug": "Under the title field: characters typed / limit, then the public path of the template.",
         "createTemplate.titlePlaceholder": "Example title of a template: an outbound sales development rep.",
@@ -409,17 +407,6 @@
         "description": "This will permanently delete the coworker and its data on the engine. This action cannot be undone.",
         "typeToConfirm": "Type <b>{name}</b> to confirm.",
         "confirm": "Delete"
-    },
-    "importAgent": {
-        "title": "Import a coworker",
-        "description": "Your agent moves itself here, with its skills, tasks and memory.",
-        "connectorUrl": "Connector URL",
-        "copyConnectorUrl": "Copy the connector URL",
-        "pasteIn": "Paste in {source}",
-        "expires": "Expires in 24 hours.",
-        "copyPrompt": "Copy the prompt",
-        "otherSource": "Other",
-        "grokConnectorStep": "Add the URL in grok.com/connectors as a custom connector, then paste the prompt."
     },
     "agentShare": {
         "unavailable": "This share link is no longer available",

@@ -318,17 +318,6 @@
         "typeToConfirm": "Onaylamak için <b>{name}</b> yazın.",
         "confirm": "Sil"
     },
-    "importAgent": {
-        "title": "Coworker içe aktar",
-        "description": "Ajanınız skill'leri, görevleri ve hafızasıyla birlikte kendini buraya taşır.",
-        "connectorUrl": "Bağlayıcı URL'si",
-        "copyConnectorUrl": "Bağlayıcı URL'sini kopyala",
-        "pasteIn": "Şuraya yapıştırın: {source}",
-        "expires": "24 saatte sona erer.",
-        "copyPrompt": "Prompt'u kopyala",
-        "otherSource": "Diğer",
-        "grokConnectorStep": "URL'yi grok.com/connectors sayfasında özel bağlayıcı olarak ekleyin, ardından prompt'u yapıştırın."
-    },
     "agentShare": {
         "unavailable": "Bu paylaşım bağlantısı artık kullanılamıyor",
         "titleNamed": "Ekle: {name}",

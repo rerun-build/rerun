@@ -318,17 +318,6 @@
         "typeToConfirm": "確認のため<b>{name}</b>と入力してください。",
         "confirm": "削除"
     },
-    "importAgent": {
-        "title": "コワーカーをインポート",
-        "description": "あなたのエージェントが、スキル、タスク、メモリごと自分でここに移ってきます。",
-        "connectorUrl": "コネクタURL",
-        "copyConnectorUrl": "コネクタURLをコピー",
-        "pasteIn": "{source}に貼り付け",
-        "expires": "24時間後に期限切れになります。",
-        "copyPrompt": "プロンプトをコピー",
-        "otherSource": "その他",
-        "grokConnectorStep": "grok.com/connectorsでこのURLをカスタムコネクタとして追加してから、プロンプトを貼り付けてください。"
-    },
     "agentShare": {
         "unavailable": "この共有リンクは利用できなくなりました",
         "titleNamed": "{name}を追加",

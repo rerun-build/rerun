@@ -21,8 +21,6 @@ export const IMPORT_TOOL_NAMES: ReadonlySet<string> = new Set([
     'upload_workspace_file',
 ])
 
-export const IMPORT_KEY_TTL_MS = 24 * 60 * 60_000
-
 export function isImportKey(key: Pick<AuthenticatedApiKey, 'scope'>): boolean {
     return key.scope === 'agent_import'
 }
