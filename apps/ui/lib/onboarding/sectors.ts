@@ -1,4 +1,4 @@
-import type { TemplateCategory } from '@rerun/contracts'
+import { foldText, type TemplateCategory } from '@rerun/contracts'
 
 // The lines of work the sign-up offers, wider than the template categories so that more people find
 // themselves in one: each still lands on the closest category, whose starter pack it gets. `about` is
@@ -47,15 +47,9 @@ export function isOwnUse(id: string | null | undefined): boolean {
     return id === 'personal' || id === 'student'
 }
 
-const searchable = (text: string) =>
-    text
-        .normalize('NFD')
-        .replace(/\p{Diacritic}/gu, '')
-        .toLowerCase()
-
 /** The sectors whose words hold what was typed, accents and case aside. */
 export function searchSectors(query: string, wordsOf: (id: SectorId) => string): Sector[] {
-    const needle = searchable(query.trim())
+    const needle = foldText(query.trim())
     if (!needle) return []
-    return SECTORS.filter(sector => searchable(wordsOf(sector.id)).includes(needle))
+    return SECTORS.filter(sector => foldText(wordsOf(sector.id)).includes(needle))
 }

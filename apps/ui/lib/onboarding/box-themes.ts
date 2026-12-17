@@ -1,6 +1,6 @@
 import { toAgentSuggestion, type StoredIdea } from '@/lib/agent-ideas/stored'
 import type { Lens } from '@/lib/agent-ideas/types'
-import { isTemplateCategory } from '@rerun/contracts'
+import { foldText, isTemplateCategory } from '@rerun/contracts'
 
 import { agentSuggestionsForIndustry, DEFAULT_AGENT_SUGGESTIONS, INDUSTRY_AGENT_SUGGESTIONS, type AgentSuggestion } from './agent-suggestions'
 
@@ -67,10 +67,7 @@ const THEME_WORDS: [string, BoxTheme][] = [
 ]
 
 function words(name: string): string {
-    const flat = name
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .toLowerCase()
+    const flat = foldText(name)
         .replace(/[^a-z0-9]+/g, ' ')
         .trim()
     return ` ${flat} `

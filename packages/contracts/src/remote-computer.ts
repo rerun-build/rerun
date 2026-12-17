@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { foldText, slugify } from './slug.js'
+
 // A computer a person linked to a workspace from the desktop app: the hands of the workspace's
 // coworkers on that machine. The coworker stays on the box; the computer runs what it is asked
 // (commands, files, long jobs, its screen) over one WebSocket it opens to the engine. Shared by the
@@ -72,14 +74,7 @@ export const remoteHandleSchema = z.string().regex(REMOTE_HANDLE_PATTERN)
 
 // The handle a name gives: accents dropped, anything else turned into dashes. Empty when nothing is left.
 export function remoteHandleFromName(name: string): string {
-    return name
-        .normalize('NFKD')
-        .replace(/[̀-ͯ]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, 32)
-        .replace(/-+$/g, '')
+    return slugify(name, { maxLength: 32 })
 }
 
 // What a computer says about itself: the coworker reads it to pick the machine and write commands
@@ -295,7 +290,7 @@ export function screenKeysRefusal(combo: string, os: RemoteOs, app?: string): st
     return `${combo} would leave ${window}.`
 }
 
-const comparable = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim()
+const comparable = (value: string) => foldText(value).replace(/\s+/g, ' ').trim()
 const APP_SYNONYMS: Record<string, string> = { chrome: 'google chrome', 'google chrome': 'google chrome', vscode: 'code', 'vs code': 'code', 'visual studio code': 'code' }
 const appKey = (app: string) => {
     const key = comparable(app)

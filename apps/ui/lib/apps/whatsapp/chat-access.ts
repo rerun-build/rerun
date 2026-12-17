@@ -1,3 +1,4 @@
+import { foldText } from '@rerun/contracts'
 import { baseMime, isAudioAttachment } from '@/lib/apps/attachments'
 import type { LinkupAttachment } from '@/lib/apps/linkup/envelope'
 import type { InboxPage } from './inbox'
@@ -36,19 +37,11 @@ export function rowOfAccess(access: WhatsappChatAccess): ChatAccessRow {
     return { allowed_chats: access.chats, hidden_chats: access.chats === null ? access.hidden : [], wake_keywords: access.keywords, wake_types: access.types, read_only: access.readOnly }
 }
 
-// Lowercase, without accents: "Delivery" matches "delivery", a word typed without its accents matches the accented one.
-function folded(text: string): string {
-    return text
-        .normalize('NFD')
-        .replace(/\p{Diacritic}/gu, '')
-        .toLowerCase()
-}
-
 // Saved as typed, trimmed, without a second spelling of the same word: matching folds both sides.
 export function normalizedKeywords(keywords: string[]): string[] {
     const kept = new Map<string, string>()
     for (const word of keywords.map(keyword => keyword.trim().slice(0, MAX_KEYWORD_LENGTH))) {
-        if (word && !kept.has(folded(word))) kept.set(folded(word), word)
+        if (word && !kept.has(foldText(word))) kept.set(foldText(word), word)
     }
     return [...kept.values()].slice(0, MAX_KEYWORDS)
 }
@@ -90,8 +83,8 @@ export function wakesOnChatAndType(access: WhatsappChatAccess, message: InboundM
 // `text` holds the message, its caption and the transcript of its voice notes.
 export function wakesOnKeywords(access: WhatsappChatAccess, text: string): boolean {
     if (access.keywords.length === 0) return true
-    const haystack = folded(text)
-    return access.keywords.some(word => haystack.includes(folded(word)))
+    const haystack = foldText(text)
+    return access.keywords.some(word => haystack.includes(foldText(word)))
 }
 
 // --- Tools ---

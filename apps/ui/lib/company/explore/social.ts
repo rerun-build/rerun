@@ -1,3 +1,5 @@
+import { foldText } from '@rerun/contracts'
+
 export const SOCIAL_NETWORKS = ['linkedin', 'instagram', 'x', 'facebook', 'youtube', 'tiktok', 'github', 'pinterest', 'threads'] as const
 export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number]
 export type SocialProfiles = Partial<Record<SocialNetwork, string>>
@@ -33,18 +35,11 @@ export function linkedinPeople(urls: string[]): string[] {
     return [...new Set(people)]
 }
 
-function foldAccents(text: string): string {
-    return text
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .toLowerCase()
-}
-
 // True when every word of the name shows up in the text, accents and case aside. Loose on
 // purpose: "Hélène Dubois" has to match the slug "helenedubois" as well as a page title.
 export function mentionsName(text: string, name: string): boolean {
-    const haystack = foldAccents(text).replace(/[^a-z0-9]/g, '')
-    const words = foldAccents(name)
+    const haystack = foldText(text).replace(/[^a-z0-9]/g, '')
+    const words = foldText(name)
         .split(/[^a-z0-9]+/)
         .filter(word => word.length > 1)
     return words.length > 0 && words.every(word => haystack.includes(word))

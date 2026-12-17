@@ -20,6 +20,8 @@ describe('chat access rules', () => {
         expect(wakesOnKeywords({ ...OPEN_ACCESS, keywords: ['livraison'] }, 'La LIVRAISON est décalée')).toBe(true)
         expect(wakesOnKeywords({ ...OPEN_ACCESS, keywords: ['livraison'] }, 'Merci')).toBe(false)
         expect(wakesOnKeywords(OPEN_ACCESS, '')).toBe(true)
+        expect(wakesOnKeywords({ ...OPEN_ACCESS, keywords: ['مرحبا'] }, 'مَرْحَبًا يا صديقي')).toBe(true)
+        expect(wakesOnKeywords({ ...OPEN_ACCESS, keywords: ['שלום'] }, 'שָׁלוֹם לכולם')).toBe(true)
     })
 
     it('names every chat of a call, by its id and its number', () => {

@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { slugify } from './slug.js'
+
 // A member of the workspace as the `@` list of a conversation offers them. `canSee` is false for a
 // member the coworker's Box is closed to: they are shown, greyed out, and a mention never reaches them.
 export const mentionMemberSchema = z.object({
@@ -13,17 +15,6 @@ export type MentionMember = z.infer<typeof mentionMemberSchema>
 
 const MAX_HANDLE_LENGTH = 32
 
-function slugOf(text: string): string {
-    return text
-        .normalize('NFD')
-        .replace(/\p{M}/gu, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
-        .slice(0, MAX_HANDLE_LENGTH)
-        .replace(/-+$/, '')
-}
-
 // The `@handle` of each member, never stored: the first name, then the full name when a coworker or
 // someone older in the workspace already answers to it, then a number. `members` comes oldest first, so
 // a newcomer never takes the handle someone was already mentioned by. `taken` holds the coworkers'.
@@ -31,7 +22,7 @@ export function memberHandlesOf(members: readonly { id: string; name: string }[]
     const used = new Set([...taken].map(handle => handle.toLowerCase()))
     const handles = new Map<string, string>()
     for (const member of members) {
-        const full = slugOf(member.name) || 'member'
+        const full = slugify(member.name, { maxLength: MAX_HANDLE_LENGTH }) || 'member'
         const first = full.split('-')[0]
         let handle = [first, full].find(candidate => !used.has(candidate))
         for (let copy = 2; !handle; copy++) {

@@ -1,3 +1,5 @@
+import { foldText } from '@rerun/contracts'
+
 import type { SiteFindings } from './site'
 import { domainLabel } from './social'
 import type { StackFindings } from './stack'
@@ -5,11 +7,7 @@ import type { ExploreInput } from './types'
 
 const GENERIC_TITLE_PARTS = /^(home|accueil|homepage|welcome|bienvenue|page d'accueil)$/i
 
-const squash = (text: string) =>
-    text
-        .normalize('NFD')
-        .toLowerCase()
-        .replace(/[^a-z0-9]/g, '')
+const squash = (text: string) => foldText(text).replace(/[^a-z0-9]/g, '')
 
 // "Home | Acme", "Acme - Book a demo" and ". x X    Acme    X x ." all name Acme: the part that is
 // not boilerplate and overlaps the domain wins.
