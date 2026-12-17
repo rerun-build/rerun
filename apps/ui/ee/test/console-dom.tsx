@@ -51,7 +51,8 @@ export async function type(selector: string, value: string) {
     })
 }
 
-export const submit = () => act(async () => void [...document.querySelectorAll('form')].at(-1)!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
+// The last form unless told which: a dialog is portaled after the page.
+export const submit = (form: Element = [...document.querySelectorAll('form')].at(-1)!) => act(async () => void form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
 
 // A disabled button sits in a focusable wrapper whose tooltip says why.
 export async function reasonOf(control: HTMLElement): Promise<string> {
