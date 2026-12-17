@@ -1,5 +1,4 @@
-import { mapWithConcurrency } from '@rerun/contracts'
-import { decodeEntities, htmlToText } from '@/lib/html-to-text'
+import { decodeEntities, htmlToText, mapWithConcurrency } from '@rerun/contracts'
 import { firecrawl } from '../firecrawl'
 import { fetchPublic } from './public-fetch'
 import { productUrlsOf } from './site'

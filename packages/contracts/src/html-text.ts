@@ -1,4 +1,6 @@
-// Plain text out of a page or a mail written in HTML, for a model or a summary to read.
+// Plain text out of a page or a mail written in HTML, for a model or a summary to read: `htmlToText` keeps
+// paragraphs and list items on their own lines, `stripHtml` flattens everything onto one line and leaves
+// the entities as written.
 
 const ENTITIES: Record<string, string> = {
     amp: '&',
@@ -49,5 +51,14 @@ export function htmlToText(html: string): string {
         .replace(/[ \t ]+/g, ' ')
         .replace(/ *\n */g, '\n')
         .replace(/\n{3,}/g, '\n\n')
+        .trim()
+}
+
+export function stripHtml(html: string): string {
+    return html
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/<style[\s\S]*?<\/style>/gi, '')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/\s+/g, ' ')
         .trim()
 }

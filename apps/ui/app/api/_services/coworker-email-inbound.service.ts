@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { organizationsOfCoworkerDomains } from '@rerun/cloud/organizations.server'
-import { reportBestEffortFailure } from '@rerun/contracts'
+import { htmlToText, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { memberIdsByEmail } from '@/app/api/_services/member-emails.service'
@@ -20,7 +20,6 @@ import { addressOf, coworkerEmailDomain } from '@/lib/email/sender'
 import { createTrigger, fireTrigger, supportsHeldTrigger, type TriggerFireOutcome } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { openForemanRoutineThread } from '@/lib/foreman/conversation'
-import { htmlToText } from '@/lib/html-to-text'
 import { selectMany } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>

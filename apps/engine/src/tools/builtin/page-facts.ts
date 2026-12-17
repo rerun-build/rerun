@@ -1,3 +1,5 @@
+import { decodeEntities, stripHtml } from '@rerun/contracts'
+
 import { productText } from '../../brand/brand.js'
 
 const MAX_H1 = 3
@@ -12,32 +14,6 @@ export type PageSource = 'served' | 'rendered'
 type PageFactsOptions = { url: string; source: PageSource; xRobotsTag?: string | null; redirectedTo?: string | null }
 
 type Attributes = Record<string, string>
-
-export function stripHtml(html: string): string {
-    return html
-        .replace(/<script[\s\S]*?<\/script>/gi, '')
-        .replace(/<style[\s\S]*?<\/style>/gi, '')
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-}
-
-// An entity past the last code point is left as written: String.fromCodePoint would throw on it.
-function codePointOrText(entity: string, code: number): string {
-    return Number.isFinite(code) && code <= 0x10ffff ? String.fromCodePoint(code) : entity
-}
-
-function decodeEntities(text: string): string {
-    return text
-        .replace(/&#x([0-9a-f]+);/gi, (entity, hex: string) => codePointOrText(entity, parseInt(hex, 16)))
-        .replace(/&#(\d+);/g, (entity, dec: string) => codePointOrText(entity, Number(dec)))
-        .replace(/&quot;/g, '"')
-        .replace(/&apos;|&#39;/g, "'")
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&nbsp;/g, ' ')
-        .replace(/&amp;/g, '&')
-}
 
 function textOf(html: string): string {
     return decodeEntities(stripHtml(html))

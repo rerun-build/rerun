@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { htmlToText } from '@/lib/html-to-text'
+import { htmlToText } from '@rerun/contracts'
 import { catalogCollector, MAX_CATALOG_PRODUCTS, rankProducts, readProductPage, readShopifyProduct, readWooProduct, type CatalogProduct } from './catalog-collector'
 import type { SiteFindings } from './site'
 import type { StackFindings } from './stack'
