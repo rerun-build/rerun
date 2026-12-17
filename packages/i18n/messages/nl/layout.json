@@ -278,6 +278,12 @@
         "action": "Download de app",
         "dismiss": "Niet nu"
     },
+    "discordCard": {
+        "title": "Doe mee op Discord",
+        "description": "De {brand}-community",
+        "join": "Meedoen",
+        "dismiss": "Niet nu"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Korte video's om meer uit je coworkers te halen.",

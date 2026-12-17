@@ -278,6 +278,12 @@
         "action": "להוריד את האפליקציה",
         "dismiss": "לא עכשיו"
     },
+    "discordCard": {
+        "title": "הצטרפו אלינו ב-Discord",
+        "description": "קהילת {brand}",
+        "join": "הצטרפות",
+        "dismiss": "לא עכשיו"
+    },
     "academy": {
         "title": "האקדמיה של {brand}",
         "description": "סרטונים קצרים כדי להפיק יותר מהעמיתים שלך.",

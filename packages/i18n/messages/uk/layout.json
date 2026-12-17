@@ -278,6 +278,12 @@
         "action": "Отримати застосунок",
         "dismiss": "Не зараз"
     },
+    "discordCard": {
+        "title": "Приєднуйтеся до нас у Discord",
+        "description": "Спільнота {brand}",
+        "join": "Приєднатися",
+        "dismiss": "Не зараз"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Короткі відео, щоб отримати більше від ваших колег.",

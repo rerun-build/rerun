@@ -278,6 +278,12 @@
         "action": "App holen",
         "dismiss": "Nicht jetzt"
     },
+    "discordCard": {
+        "title": "Komm zu uns auf Discord",
+        "description": "Die {brand}-Community",
+        "join": "Beitreten",
+        "dismiss": "Nicht jetzt"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Kurze Videos, mit denen du mehr aus deinen Coworkern holst.",

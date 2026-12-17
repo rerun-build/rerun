@@ -278,6 +278,12 @@
         "action": "アプリを入手",
         "dismiss": "今はしない"
     },
+    "discordCard": {
+        "title": "Discord で参加しよう",
+        "description": "{brand} コミュニティ",
+        "join": "参加する",
+        "dismiss": "今はしない"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "コワーカーをもっと活用するための短い動画。",

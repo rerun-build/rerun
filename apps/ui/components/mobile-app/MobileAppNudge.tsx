@@ -27,10 +27,14 @@ export function useOfferMobileApp() {
 
 // The nudges speak to a computer, to someone who never opened the app: on a phone the person is
 // already where the app would take them.
-export function useNudgeMobileApp() {
+function useNudgeAsked() {
     const offer = useOfferMobileApp()
     const computer = useClientValue(() => detectMobileOs(navigator.userAgent) === null, false)
-    const asked = offer && computer
+    return offer && computer
+}
+
+export function useNudgeMobileApp() {
+    const asked = useNudgeAsked()
     const loadNudge = useMobileAppStore(s => s.loadNudge)
     const nudge = useMobileAppStore(s => s.nudge)
     useEffect(() => {
@@ -60,6 +64,14 @@ function useNudgeNow() {
     const snoozedUntil = useMobileAppStore(s => s.nudge?.snoozedUntil ?? null)
     const snoozed = useClientValue(() => mobileAppSnoozed(snoozedUntil, Date.now()), true)
     return nudged && activeUse && !snoozed
+}
+
+// For the cards that give way to the nudge: null while the hub has not said whether the app was used.
+export function useMobileAppNudgeShown(): boolean | null {
+    const asked = useNudgeAsked()
+    const answered = useMobileAppStore(s => s.nudge !== null)
+    const shown = useNudgeNow()
+    return asked && !answered ? null : shown
 }
 
 function openFromNudge() {

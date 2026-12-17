@@ -278,6 +278,12 @@
         "action": "Tải ứng dụng",
         "dismiss": "Để sau"
     },
+    "discordCard": {
+        "title": "Tham gia cùng chúng tôi trên Discord",
+        "description": "Cộng đồng {brand}",
+        "join": "Tham gia",
+        "dismiss": "Để sau"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Video ngắn giúp bạn tận dụng coworker tốt hơn.",

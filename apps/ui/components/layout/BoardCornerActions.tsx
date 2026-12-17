@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
+import { DiscordInviteCornerCard } from '@/components/community/DiscordCornerCard'
 import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
 import { RewindCornerCard } from '@/components/rewind/RewindEntry'
 import { MobileAppCornerCard } from '@/components/mobile-app/MobileAppNudge'
@@ -35,6 +36,7 @@ export function BoardCornerActions() {
                 <RewindCornerCard />
                 <WhatsNewCornerCard />
                 <MobileAppCornerCard />
+                <DiscordInviteCornerCard />
             </div>
             <WorkspaceInbox />
             <GettingStartedPill />

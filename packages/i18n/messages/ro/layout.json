@@ -278,6 +278,12 @@
         "action": "Descărcați aplicația",
         "dismiss": "Nu acum"
     },
+    "discordCard": {
+        "title": "Alătură-te nouă pe Discord",
+        "description": "Comunitatea {brand}",
+        "join": "Alătură-te",
+        "dismiss": "Nu acum"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Videoclipuri scurte ca să obții mai mult de la coworkerii tăi.",

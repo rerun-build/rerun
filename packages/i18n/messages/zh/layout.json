@@ -278,6 +278,12 @@
         "action": "获取应用",
         "dismiss": "以后再说"
     },
+    "discordCard": {
+        "title": "在 Discord 上加入我们",
+        "description": "{brand} 社区",
+        "join": "加入",
+        "dismiss": "以后再说"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "简短视频，助你更好地发挥同事的作用。",

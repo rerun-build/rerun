@@ -278,6 +278,12 @@
         "action": "احصل على التطبيق",
         "dismiss": "ليس الآن"
     },
+    "discordCard": {
+        "title": "انضم إلينا على Discord",
+        "description": "مجتمع {brand}",
+        "join": "انضمام",
+        "dismiss": "ليس الآن"
+    },
     "academy": {
         "title": "أكاديمية {brand}",
         "description": "فيديوهات قصيرة لتستفيد أكثر من زملائك.",

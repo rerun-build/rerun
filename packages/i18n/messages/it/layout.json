@@ -278,6 +278,12 @@
         "action": "Scarica l'app",
         "dismiss": "Non ora"
     },
+    "discordCard": {
+        "title": "Unisciti a noi su Discord",
+        "description": "La community di {brand}",
+        "join": "Unisciti",
+        "dismiss": "Non ora"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Brevi video per ottenere di più dai tuoi coworker.",

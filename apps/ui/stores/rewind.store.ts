@@ -1,6 +1,7 @@
 import { hubPath, mobileApi, rewindViewSchema, type RewindView, type RewindYear } from '@rerun/contracts'
 import { create } from 'zustand'
 
+import { readLocalFlag, setLocalFlag } from '@/lib/local-flag'
 import { rewindYearOpen } from '@/lib/rewind/period'
 
 const seenKey = (year: number, workspaceId: number) => `rerun_rewind_${year}_seen:${workspaceId}`
@@ -19,20 +20,6 @@ async function readRewind(): Promise<RewindView | null> {
     }
 }
 
-function stored(key: string): boolean {
-    try {
-        return localStorage.getItem(key) === '1'
-    } catch {
-        return false
-    }
-}
-
-function store(key: string) {
-    try {
-        localStorage.setItem(key, '1')
-    } catch {}
-}
-
 type RewindState = {
     workspaceId: number | null
     year: RewindYear | null
@@ -41,6 +28,9 @@ type RewindState = {
     open: boolean
     // The corner card waits until the story is watched or the card is closed.
     cornerShown: boolean
+    // True once the workspace's Rewind is known (read, out of season or unreadable): the corner's last
+    // card waits for it.
+    settled: boolean
     load: (workspaceId: number) => Promise<RewindYear | null>
     // True once the story opened on its own for this workspace and year.
     alreadySeen: () => boolean
@@ -56,30 +46,38 @@ export const useRewindStore = create<RewindState>((set, get) => ({
     shareUrl: null,
     open: false,
     cornerShown: false,
+    settled: false,
     load: async workspaceId => {
         if (get().workspaceId === workspaceId) return get().year
-        set({ workspaceId, year: null, shareUrl: null, open: false, cornerShown: false })
-        if (rewindYearOpen() === null) return null
+        set({ workspaceId, year: null, shareUrl: null, open: false, cornerShown: false, settled: false })
+        if (rewindYearOpen() === null) {
+            set({ settled: true })
+            return null
+        }
         const view = await readRewind()
-        if (get().workspaceId !== workspaceId || !view?.year) return null
-        set({ year: view.year, shareUrl: view.shareUrl, cornerShown: !stored(cornerKey(view.year.year, workspaceId)) })
+        if (get().workspaceId !== workspaceId) return null
+        if (!view?.year) {
+            set({ settled: true })
+            return null
+        }
+        set({ year: view.year, shareUrl: view.shareUrl, cornerShown: !readLocalFlag(cornerKey(view.year.year, workspaceId)), settled: true })
         return view.year
     },
     alreadySeen: () => {
         const { year, workspaceId } = get()
-        return !year || workspaceId === null || stored(seenKey(year.year, workspaceId))
+        return !year || workspaceId === null || readLocalFlag(seenKey(year.year, workspaceId))
     },
     openRewind: () => {
         const { year, workspaceId } = get()
         if (!year || workspaceId === null) return
-        store(seenKey(year.year, workspaceId))
-        store(cornerKey(year.year, workspaceId))
+        setLocalFlag(seenKey(year.year, workspaceId))
+        setLocalFlag(cornerKey(year.year, workspaceId))
         set({ open: true, cornerShown: false })
     },
     close: () => set({ open: false }),
     dismissCorner: () => {
         const { year, workspaceId } = get()
-        if (year && workspaceId !== null) store(cornerKey(year.year, workspaceId))
+        if (year && workspaceId !== null) setLocalFlag(cornerKey(year.year, workspaceId))
         set({ cornerShown: false })
     },
     setShareUrl: shareUrl => set({ shareUrl }),

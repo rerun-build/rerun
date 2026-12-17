@@ -331,6 +331,12 @@
         "action": "Get the app",
         "dismiss": "Not now"
     },
+    "discordCard": {
+        "title": "Join us on Discord",
+        "description": "The {brand} community",
+        "join": "Join",
+        "dismiss": "Not now"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Short videos to get more out of your coworkers.",

@@ -278,6 +278,12 @@
         "action": "Baixar o app",
         "dismiss": "Agora não"
     },
+    "discordCard": {
+        "title": "Junte-se a nós no Discord",
+        "description": "A comunidade {brand}",
+        "join": "Entrar",
+        "dismiss": "Agora não"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Vídeos curtos para tirar mais dos seus coworkers.",

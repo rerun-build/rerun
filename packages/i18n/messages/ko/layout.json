@@ -278,6 +278,12 @@
         "action": "앱 받기",
         "dismiss": "나중에"
     },
+    "discordCard": {
+        "title": "Discord에서 함께해요",
+        "description": "{brand} 커뮤니티",
+        "join": "참여하기",
+        "dismiss": "나중에"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "동료를 더 잘 활용하는 짧은 동영상.",

@@ -278,6 +278,12 @@
         "action": "Uygulamayı edinin",
         "dismiss": "Şimdi değil"
     },
+    "discordCard": {
+        "title": "Discord'da bize katıl",
+        "description": "{brand} topluluğu",
+        "join": "Katıl",
+        "dismiss": "Şimdi değil"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Coworker'larınızdan daha fazlasını almak için kısa videolar.",
