@@ -211,7 +211,7 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
             callOptions.abortSignal?.throwIfAborted()
         } catch (error) {
             await endSession()
-            throw error
+            throw await kimiErrorOf(error, connection, model)
         }
         const blocks = [...kimiPromptBlocks(callOptions.prompt as Prompt, resumed, system), ...jsonAnswerBlock(callOptions)]
 

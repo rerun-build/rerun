@@ -199,6 +199,11 @@ describe('a turn on Kimi Code', () => {
         await expect(kimiLanguageModel({ connection, model: 'kimi/kimi-for-coding', agentId: 'agent-1' }).model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow(KIMI_SIGN_IN_REFUSED)
     })
 
+    it('says a sign-in the CLI could not renew while it set up the session is to be done again', async () => {
+        fake.set({ acp: { configError: { code: -32603, message: 'Stored token for "kimi-code-env-0e4f99c69cc27850" was rejected; re-login required.' } } })
+        await expect(kimiLanguageModel({ connection, model: 'kimi/k3.1-pro', agentId: 'agent-1' }).model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow(KIMI_SIGN_IN_REFUSED)
+    })
+
     it('refuses a model outside the account with the model it named', async () => {
         fake.set({ acp: { refusedModels: ['kimi-code/k3.1-pro-highspeed'] } })
         await expect(kimiLanguageModel({ connection, model: 'kimi/k3.1-pro-highspeed', agentId: 'agent-1' }).model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow('Kimi Code plan does not include `kimi/k3.1-pro-highspeed`')

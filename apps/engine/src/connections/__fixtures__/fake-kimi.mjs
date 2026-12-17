@@ -194,6 +194,7 @@ function serveAcp() {
         }
         if (method === 'session/set_config_option') {
             if ((acp.refusedModels ?? []).includes(params.value)) return send({ id, error: { code: -32602, message: `Unknown model: ${params.value}` } })
+            if (acp.configError) return send({ id, error: acp.configError })
             const session = sessions.get(params.sessionId)
             if (session) session.current[params.configId] = params.value
             return send({ id, result: { configOptions: configOptions(session?.current ?? {}) } })

@@ -12,6 +12,8 @@ export type FakeKimiAcp = {
     noPlan?: boolean
     // Any refusal of `session/prompt`, as Kimi Code passes on an answer of the API.
     promptError?: { code: number; message: string }
+    // A refusal of `session/set_config_option`, where the CLI renews its sign-in before a model or a level.
+    configError?: { code: number; message: string }
     signedOut?: boolean
     mode?: string
     // A turn that goes on past `session/cancel`, as a CLI stuck on a call would.

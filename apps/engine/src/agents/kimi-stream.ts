@@ -44,6 +44,9 @@ export type KimiFailure =
 const NO_PLAN = /does not have access to Kimi Code|unable to verify your membership/i
 const MODEL_REFUSED = /does not have access to (?!Kimi Code)\S|supports only \S+ up to \d+K context/i
 const SIGNED_OUT = /authentication required|invalid authentication|api key appears to be invalid|may have expired/i
+// The CLI's own sign-in refused (`OAuthUnauthorizedError`, 2.10.1): its stored token rejected at refresh,
+// or no token at all. It comes in its words whatever the ACP code, and no retry brings the token back.
+const CLI_SIGNED_OUT = /re-login required|run \/login to authenticate|token refresh unauthorized/i
 
 function limitWindowOf(text: string): KimiWindow | null {
     if (!/usage limit/i.test(text)) return null
@@ -56,7 +59,8 @@ function limitWindowOf(text: string): KimiWindow | null {
 // them and the CLI carries them, 2.10.1). Anything else (a 429 of a busy service, an engine
 // overloaded) goes on in Kimi's words, which the engine already reads as a provider to retry.
 export function kimiFailureOf(error: unknown): KimiFailure | null {
-    const text = error instanceof Error ? error.message : typeof error === 'string' ? error : ''
+    const detail = error instanceof AcpRequestError && error.rpc.data !== undefined ? ` ${JSON.stringify(error.rpc.data)}` : ''
+    const text = (error instanceof Error ? error.message : typeof error === 'string' ? error : '') + detail
     if (/access_terminated_error/i.test(text)) return { kind: 'client_refused' }
     if (/concurrent request limit/i.test(text)) return { kind: 'concurrency' }
     if (NO_PLAN.test(text)) return { kind: 'no_plan' }
@@ -65,6 +69,7 @@ export function kimiFailureOf(error: unknown): KimiFailure | null {
     if (window) return { kind: 'limit', window }
     if (/exceeded model token limit/i.test(text)) return { kind: 'context' }
     if (error instanceof AcpRequestError && error.rpc.code === -32000 && SIGNED_OUT.test(text)) return { kind: 'signed_out' }
+    if (CLI_SIGNED_OUT.test(text)) return { kind: 'signed_out' }
     if (/\b401\b/.test(text) && SIGNED_OUT.test(text)) return { kind: 'signed_out' }
     return null
 }
