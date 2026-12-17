@@ -5,16 +5,23 @@
 @import "./iso-grid/styles.css";
 @import "./foreman/styles.css";
 
-/* Brand logos and glints of the <Icon> box. Source colours are the default rendering.
+/* Brand logos and the <Icon> tile. Source colours are the default rendering.
    Only assets classed as too dark use --dark-brand-icon-filter on a dark surface, and assets classed
    as too light use --light-brand-icon-filter on a light surface.
-   `--icon-glint` is an rgb triplet, not a colour. In light mode the glint is black on a near-white
-   background: at equal intensity it carries more, hence the lower opacities. */
+   The tile is a variable, not a `dark:` class, so a caller's own `bg-*` wins in both themes. In light
+   mode it is white with a soft shadow, so it lifts off the grey page; its ring and stripes then need
+   less and more ink than on dark.
+   `--icon-glint` (an rgb triplet) is the radial highlight the tile used to carry, still worn by the
+   landing's Discord button. */
 :root,
 .light {
     --icon-glint: 0 0 0;
     --icon-glint-core: 0.05;
     --icon-glint-halo: 0.012;
+    --icon-tile: var(--card);
+    --icon-tile-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+    --icon-beam-opacity: 0.35;
+    --icon-stripes-opacity: 1;
     --dark-brand-icon-filter: none;
     --light-brand-icon-filter: brightness(0);
     --stripes-ink: rgb(0 0 0 / 0.03);
@@ -25,6 +32,10 @@
     --icon-glint: 255 255 255;
     --icon-glint-core: 0.18;
     --icon-glint-halo: 0.04;
+    --icon-tile: color-mix(in oklab, var(--primary) 5%, transparent);
+    --icon-tile-shadow: 0 0 #0000;
+    --icon-beam-opacity: 0.5;
+    --icon-stripes-opacity: 0.5;
     --dark-brand-icon-filter: brightness(0) invert(1);
     --light-brand-icon-filter: none;
     --stripes-ink: rgb(255 255 255 / 0.025);
@@ -168,22 +179,34 @@ html:not(.dark) .border-beam--arcs.border-beam--white { --beam-1: rgba(0, 0, 0, 
 .border-beam--arcs.border-beam--cyan { --beam-1: #22d3ee; --beam-2: color-mix(in oklab, #22d3ee 20%, transparent); }
 .border-beam--arcs.border-beam--yellow { --beam-1: #facc15; --beam-2: color-mix(in oklab, #facc15 20%, transparent); }
 
-/* Badge (Badge component): text colour (--badge-fg) + soft background (--badge-soft)
-   per tone, aligned with the BorderBeam colours. */
-.badge-beam { color: var(--badge-fg, currentColor); }
-.badge-beam--brand { --badge-fg: var(--brand-mark, var(--color-brand)); --badge-soft: color-mix(in oklab, var(--color-brand) 10%, transparent); }
-.dark .badge-beam--brand { --badge-fg: var(--brand-text); }
-.badge-beam--white { --badge-fg: #fff; --badge-soft: rgba(255, 255, 255, 0.08); }
-html:not(.dark) .badge-beam--white { --badge-fg: #111; --badge-soft: rgba(0, 0, 0, 0.05); }
-.badge-beam--neutral { --badge-fg: rgba(0, 0, 0, 0.7); --badge-soft: rgba(0, 0, 0, 0.05); }
-.dark .badge-beam--neutral { --badge-fg: rgba(255, 255, 255, 0.8); --badge-soft: rgba(255, 255, 255, 0.07); }
-.badge-beam--green { --badge-fg: #34d399; --badge-soft: color-mix(in oklab, #34d399 12%, transparent); }
-.badge-beam--red { --badge-fg: #f87171; --badge-soft: color-mix(in oklab, #f87171 12%, transparent); }
-.badge-beam--orange { --badge-fg: #f97316; --badge-soft: color-mix(in oklab, #f97316 12%, transparent); }
-.badge-beam--cyan { --badge-fg: #0e7490; --badge-soft: color-mix(in oklab, #22d3ee 12%, transparent); }
-.dark .badge-beam--cyan { --badge-fg: #22d3ee; }
-.badge-beam--yellow { --badge-fg: #facc15; --badge-soft: color-mix(in oklab, #facc15 12%, transparent); }
-html:not(.dark) .badge-beam--yellow { --badge-fg: #a16207; --badge-soft: color-mix(in oklab, #eab308 14%, transparent); }
+/* Badge (Badge component): one hue per tone, read from the theme. The text (--badge-fg) is the hue
+   deepened in light mode and lifted in dark mode, the fill (--badge-soft) a light tint of it, and the
+   ring fades from the top down under a thin highlight (--badge-relief, worn through a `shadow-*` class
+   so a caller's own shadow wins). A caller may still force --badge-fg or --badge-soft. */
+.badge-beam--brand { --badge-hue: var(--brand-mark, var(--brand)); }
+.dark .badge-beam--brand { --badge-hue: var(--brand-mark, var(--brand-text)); }
+.badge-beam--white { --badge-hue: #111; }
+.dark .badge-beam--white { --badge-hue: #fff; }
+.badge-beam--neutral { --badge-hue: var(--muted-foreground); }
+.badge-beam--green { --badge-hue: var(--success); }
+.badge-beam--red { --badge-hue: var(--destructive); }
+.badge-beam--orange { --badge-hue: var(--attention); }
+.badge-beam--cyan { --badge-hue: var(--info); }
+.badge-beam--yellow { --badge-hue: var(--warning); }
+.badge-beam {
+    --badge-fg: color-mix(in oklab, var(--badge-hue) 92%, black);
+    --badge-soft: color-mix(in oklab, var(--badge-hue) 6%, transparent);
+    --badge-fade-top: color-mix(in oklab, var(--badge-hue) 60%, transparent);
+    --badge-fade-bottom: color-mix(in oklab, var(--badge-hue) 8%, transparent);
+    --badge-relief: inset 0 1px 0 0 rgb(255 255 255 / 0.7), 0 1px 2px -1px color-mix(in oklab, var(--badge-hue) 40%, transparent);
+    color: var(--badge-fg, currentColor);
+}
+.dark .badge-beam {
+    --badge-fg: color-mix(in oklab, var(--badge-hue) 78%, white);
+    --badge-soft: color-mix(in oklab, var(--badge-hue) 9%, transparent);
+    --badge-relief: inset 0 1px 0 0 rgb(255 255 255 / 0.12), 0 1px 3px -1px rgb(0 0 0 / 0.5);
+}
+.badge-fade-ring { border-radius: inherit; background: linear-gradient(to bottom, var(--badge-fade-top), var(--badge-fade-bottom)); }
 
 /* Animation and optional glow. The gradient turns as a block instead of having its angle animated: a
    centred square, large enough to cover the box at every angle, carries the conic and turns with

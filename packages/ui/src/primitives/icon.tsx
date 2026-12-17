@@ -4,9 +4,10 @@ import * as React from 'react'
 import { brandIconFilter } from '../brand-icon'
 import { BorderBeam, type BorderBeamProps } from '../BorderBeam'
 import { cn } from '../cn'
+import { Stripes } from './stripes'
 
 const iconVariants = cva(
-    'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-primary/5 text-foreground',
+    'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(--icon-tile) text-foreground shadow-(--icon-tile-shadow)',
     {
         variants: {
             size: {
@@ -17,7 +18,7 @@ const iconVariants = cva(
                 xl: "size-16 [&_svg:not([class*='size-'])]:size-[1.875rem]",
                 // The cell holding the icon already carries border and background (connector wall): the box clears
                 // itself and just fills, the glyph follows in percent.
-                fill: "size-full rounded-none bg-transparent [&_svg:not([class*='size-'])]:size-[38%]",
+                fill: "size-full rounded-none bg-transparent shadow-none [&_svg:not([class*='size-'])]:size-[38%]",
             },
         },
         defaultVariants: { size: 'md' },
@@ -33,6 +34,15 @@ const GLYPH_SIZE: Record<NonNullable<VariantProps<typeof iconVariants>['size']>,
     lg: 'size-[1.375rem]',
     xl: 'size-[1.875rem]',
     fill: 'size-[38%]',
+}
+
+// The hatch tightens with the box so a 20px tile still reads as stripes, not as two blocks.
+const STRIPE_PITCH: Record<Exclude<NonNullable<VariantProps<typeof iconVariants>['size']>, 'fill'>, { band: number; period: number }> = {
+    xs: { band: 1, period: 3 },
+    sm: { band: 1.5, period: 4 },
+    md: { band: 2, period: 5 },
+    lg: { band: 2, period: 5.5 },
+    xl: { band: 2.5, period: 6.5 },
 }
 
 // Either a Lucide icon or a brand image (logo), mutually exclusive. Source colours stay intact; only an
@@ -60,16 +70,12 @@ function Icon({ size = 'md', tone = 'neutral', className, glyphClassName, loadin
     const id = React.useId()
     return (
         <span data-slot="icon" data-size={size} className={cn(iconVariants({ size }), className)} {...rest}>
-            {size !== 'fill' && <BorderBeam tone={tone} animated={false} angle={beamAngle(id)} />}
-            {/* light effect: soft centred highlight */}
-            <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{
-                    background:
-                        'radial-gradient(circle at 50% 50%, rgb(var(--icon-glint) / var(--icon-glint-core)), rgb(var(--icon-glint) / var(--icon-glint-halo)) 45%, transparent 70%)',
-                }}
-            />
+            {size !== 'fill' && (
+                <>
+                    <BorderBeam tone={tone} animated={false} angle={beamAngle(id)} className="opacity-(--icon-beam-opacity)" />
+                    <Stripes fade="bottom" color="var(--stripes-gutter-ink)" className="opacity-(--icon-stripes-opacity)" {...STRIPE_PITCH[size ?? 'md']} />
+                </>
+            )}
             {src ? (
                 // Brand logo: native colours, centred, undistorted. The adaptive filter is only applied to a logo that is
                 // too dark or too light, and inherits the theme of the nearest surface.
