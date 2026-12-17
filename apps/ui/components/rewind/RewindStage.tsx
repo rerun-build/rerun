@@ -2,8 +2,9 @@
 
 import { MeshGradient } from '@paper-design/shaders-react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
+import { useDrawsWebGl } from '@/hooks/useDrawsWebGl'
 import { cn } from '@/lib/utils'
 
 import { hexOf, rgbOf, type RewindPalette } from './palettes'
@@ -65,10 +66,6 @@ function useStageTween(palette: RewindPalette, position: number, still: boolean)
     return still ? frameOf(palette, position) : frame
 }
 
-let webGl: boolean | null = null
-const drawsWebGl = () => (webGl ??= document.createElement('canvas').getContext('webgl2') !== null)
-const noChange = () => () => {}
-
 type RewindStageProps = {
     palette: RewindPalette
     // The slide's place in the story: where the stage is turned to.
@@ -79,8 +76,7 @@ type RewindStageProps = {
 export function RewindStage({ palette, position = 0, className }: RewindStageProps) {
     const still = usePrefersReducedMotion()
     const frame = useStageTween(palette, position, still)
-    // False on the server, which has no canvas, so the first client render matches it.
-    const drawn = useSyncExternalStore(noChange, drawsWebGl, () => false)
+    const drawn = useDrawsWebGl()
 
     const back = hexOf(frame.back)
     const front = hexOf(frame.front)

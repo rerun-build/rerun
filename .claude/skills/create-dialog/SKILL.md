@@ -28,6 +28,11 @@ one line, under the tabs.
   hand-rolled title row. The body uses `p-4` too, the footer is the plain `DialogFooter`.
 - Exceptions, on purpose: `ConfirmDialog`, the hero and marketing dialogs (sign-in, billing and
   plans, new coworker, subscription offer, changelog, deep links) and the full-screen viewers.
+- A hero or announcement dialog opens on colour (17/12/2026): in its lab, one variant at least tries
+  `ShaderBand` (`components/ui/shader-band.tsx`) as its top band, in the brand's colours
+  (`BRAND_BAND_COLORS`) or the service's own, faded into the dialog, the marks on it in white.
+  Examples: `/render/kit` › Surfaces. It is the only colourful ground allowed: never a CSS gradient
+  or a blurred halo instead.
 
 ## Two frames, both already exist
 

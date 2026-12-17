@@ -74,6 +74,12 @@ quelques pages qui lisent une vraie base).
 - Les variantes de la première version diffèrent vraiment (disposition, idée). Un retour sur un détail
   (libellé, taille, icône, espacement, style d'une case) se tranche en un tour : la version suivante
   montre 3 ou 4 options de ce détail côte à côte, numérotées, et la question les propose toutes.
+- De la couleur (décidé le 17/12/2026, RER-1281) : un lab dont la surface s'ouvre sur une image (un
+  dialog héros ou d'annonce, l'onboarding, une offre, une carte mise en avant, un état vide) essaie
+  toujours, dans une de ses variantes, l'en-tête coloré `ShaderBand` (`components/ui/shader-band.tsx`) :
+  le grain animé aux couleurs de la marque (`BRAND_BAND_COLORS`) ou du service concerné, fondu dans la
+  surface, le contenu en blanc par-dessus. Exemples : `/render/kit` › Surfaces. Jamais un dégradé CSS ni
+  un halo flou à la place, et jamais derrière du texte courant ou une liste.
 - La retouche d'un écran qui existe déjà (un dialog, un panneau, le chat) se fait dans l'écran
   lui-même, sans lab : `pnpm verify:ui` le capture dans le vrai shell, aux vraies largeurs.
 - Interdit : partir d'un lab existant (beaucoup figent un ancien design system), ou redessiner en
