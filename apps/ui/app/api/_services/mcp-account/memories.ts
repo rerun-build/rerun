@@ -2,7 +2,7 @@ import { MAX_MEMORY_CHARS } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { createMemory as engineCreateMemory } from '@/lib/engine/client'
-import { MAX_MEMORIES_PER_CALL } from '@/lib/mcp/account-tools'
+import { MAX_MEMORIES_PER_CALL } from '@/lib/mcp/agent-tools'
 import { mcpArg, parseArgs } from '@/lib/mcp/args'
 
 import { resolveAgentTarget } from '../chat.service'

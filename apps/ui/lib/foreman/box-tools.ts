@@ -2,7 +2,7 @@ import 'server-only'
 
 import { workspaceActor, type Actor } from '@/app/api/_auth/access'
 import { createBoxes, deleteBox, renameBox } from '@/app/api/_services/box.service'
-import { MAX_BOXES_PER_CALL } from '@/lib/mcp/account-tools'
+import { MAX_BOXES_PER_CALL } from '@/lib/mcp/agent-tools'
 import { asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 
 // No MCP tool covers the Boxes, but the app's own server actions do: the engine foreman's Box tools

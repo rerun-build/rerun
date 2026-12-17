@@ -2,7 +2,7 @@ import { MAX_TEXT_WRITE_CHARS } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { agentFilesBase, uploadFile as engineUploadFile, writeFileText as engineWriteFileText } from '@/lib/engine/client'
-import { MAX_UPLOAD_MB } from '@/lib/mcp/account-tools'
+import { MAX_UPLOAD_MB } from '@/lib/mcp/agent-tools'
 import { mcpArg, parseArgs } from '@/lib/mcp/args'
 
 import { resolveAgentTarget } from '../chat.service'

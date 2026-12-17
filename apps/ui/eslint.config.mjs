@@ -8,9 +8,7 @@ import { MAX_LINES_WARN, repoRuleConfigs } from "../../scripts/lint/repo-rules.m
 const MAX_LINES_ERROR = 1000;
 // The files already over MAX_LINES_ERROR, each held at its size of 07/12/2026: it may only shrink. Lower the
 // number when a split makes it shorter, and drop the entry once the file is under MAX_LINES_ERROR.
-const FROZEN_LONG_FILES = {
-  "lib/apps/linkedin/tools.ts": 1296,
-};
+const FROZEN_LONG_FILES = {};
 const TEST_FILES = ["**/*.test.{ts,tsx,mts,mjs}"];
 
 // The public files that imported ee/ when the rule below came in. Frozen: this list can only shrink.
