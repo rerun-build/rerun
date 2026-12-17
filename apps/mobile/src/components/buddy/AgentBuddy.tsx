@@ -116,7 +116,8 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
     const face = (part: FacePart) => <BuddyFace uid={uid} eyes={eyes} mouth={mouth} mood={mood} depth={faceDepth} light={resting ? shade(identity, 0.35) : '#ffffff'} lit={!small} tint={resting ? identity : box.color} part={part} />
     const faceDrawn = multiplied(wall, faceFrame)
     const faceOnWall = <G transform={svgTransform(faceDrawn)}>{face(blinks ? 'still' : 'all')}</G>
-    const hat = dressed ? <SantaHat uid={uid} fit={buddyHatFit({ top: boxTop(geometry), ...geometry })} lit={!small} /> : null
+    // The hat would cover the sticker printed on the top.
+    const hat = dressed && !look.sticker ? <SantaHat uid={uid} fit={buddyHatFit({ top: boxTop(geometry), ...geometry })} lit={!small} /> : null
     const lids = motion && blinks && (
         <BuddyLids {...frame} drawn={faceDrawn} eyeLine={buddyEyeLine({ mouth, mood, depth: faceDepth })} blinkOffset={motion.blinkOffset}>
             {face('blinking')}

@@ -45,6 +45,13 @@ describe('the holidays on the phone', () => {
         expect((await drawn(<AgentBuddy agentId="scout" size={64} mood="working" />, true)).hat).toBe(true)
     })
 
+    // The hat sits on the top of the block, where a sticker is printed (RER-1268).
+    it('leaves the hat off a coworker wearing a sticker, so its sticker shows', async () => {
+        const look = { sticker: { kind: 'emoji' as const, emoji: '🦊' } }
+        expect((await drawn(<AgentBuddy agentId="scout" look={look} size={64} animated={false} />, true)).hat).toBe(false)
+        expect((await drawn(<AgentBuddy agentId="scout" look={look} size={12} animated={false} />, true)).hat).toBe(false)
+    })
+
     it('dresses the Chief of Staff as Santa: red suit, hat and beard', async () => {
         expect(await drawn(<ForemanOrb size={64} animated={false} />, true)).toEqual({ hat: true, beard: true, suit: true })
     })
