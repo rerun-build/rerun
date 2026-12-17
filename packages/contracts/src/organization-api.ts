@@ -7,6 +7,7 @@ import { organizationModelsSchema, updateOrganizationModelsSchema, updateWorkspa
 import { workspaceSettingsInputSchema, workspaceSettingsSchema } from './workspace-features.js'
 
 import { captureOrganizationTemplateSchema, confirmation, createOrganizationTemplateSchema, creditChangeSchema, creditMovementSchema, emailSchema, imageUploadSchema, installedOrganizationTemplatesSchema, installOrganizationTemplatesSchema, operation, organizationTemplateSchema, organizationUsageSchema, organizationViewSchema, organizationWebhookSchema, pageQuery, teamInvitationSchema, teamMemberSchema, teamRoleSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationBrandSchema, updateOrganizationTemplateSchema, templatePath, workspacePath, workspaceToolSchema, workspaceUsageSchema } from './organization-api-schemas.js'
+import { domainOperations } from './organization-api-domains.js'
 import { workspaceOperations } from './organization-api-workspaces.js'
 
 // The API of an organization: what an agency runs from its own code (a script, Zapier, its backend) or
@@ -92,6 +93,7 @@ export const organizationApi = {
         body: updateOrganizationBrandSchema,
         response: organizationViewSchema,
     }),
+    ...domainOperations,
 
     listCoworkerImages: operation({
         method: 'GET',

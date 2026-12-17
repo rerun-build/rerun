@@ -207,6 +207,40 @@ describe('updateOrganizationBrand icon', () => {
     })
 })
 
+describe('domains', () => {
+    beforeEach(() => {
+        vi.stubEnv('ORGANIZATION_ROOT_DOMAIN', 'rerun.work')
+        open({ organization_domains: [], organization_email_domains: [], published_files: [] })
+        return () => vi.unstubAllEnvs()
+    })
+
+    it('answers every domain with the records to publish after adding one', async () => {
+        const answer = await run('addDomain', { body: { hostname: 'app.nordlys.test' } })
+        expect(answer.defaultHostname).toBe('nordlys.rerun.work')
+        expect(answer.domains).toEqual([expect.objectContaining({ hostname: 'app.nordlys.test', status: 'pending', records: [expect.objectContaining({ type: 'CNAME' }), expect.objectContaining({ type: 'TXT' })] })])
+        expect((await run('getDomains')).domains).toHaveLength(1)
+    })
+
+    it('adds the domain of the pages apart from the ones of the app', async () => {
+        const answer = await run('addDomain', { body: { hostname: 'pages.nordlys.test', kind: 'pages' } })
+        expect(answer.domains).toEqual([])
+        expect(answer.pages).toMatchObject({ hostname: 'pages.nordlys.test' })
+    })
+
+    it('removes a domain, and answers one it does not know as missing', async () => {
+        await run('addDomain', { body: { hostname: 'app.nordlys.test' } })
+        // The fake database numbers its rows; Postgres gives a uuid, which the path checks.
+        const domainId = '00000000-0000-4000-8000-0000000d0001'
+        world.rows('organization_domains')[0].id = domainId
+        expect((await run('removeDomain', { params: { domainId } })).domains).toEqual([])
+        await expect(run('removeDomain', { params: { domainId } })).rejects.toMatchObject({ code: 'domainNotFound' })
+    })
+
+    it('says an email domain cannot be set where emails have no domains of their own', async () => {
+        await expect(run('setEmailDomain', { params: { purpose: 'sending' }, body: { domain: 'mail.nordlys.test' } })).rejects.toMatchObject({ code: 'emailDomainsUnavailable' })
+    })
+})
+
 describe('updateWorkspaceMember', () => {
     const CLIENT_MEMBER = '00000000-0000-4000-8000-0000000a0099'
     const memberOf = () => world.rows('workspace_members').find(row => row.user_id === CLIENT_MEMBER)

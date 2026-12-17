@@ -76,7 +76,7 @@ function viewOf(row: DomainRow): OrganizationDomain {
         status: toDomainStatus(row.status),
         problem: toDomainProblem(row.problem),
         records: recordsOf(row),
-        lastCheckedAt: row.last_checked_at,
+        lastCheckedAt: row.last_checked_at ?? null,
     }
 }
 

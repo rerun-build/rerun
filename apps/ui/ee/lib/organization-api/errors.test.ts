@@ -25,8 +25,11 @@ describe('apiFailureOf', () => {
         expect(body.error.issues).toEqual(parsed.error!.issues)
     })
 
-    it('tells an agent setting the brand what to correct', () => {
+    it('tells an agent setting the brand and the domains what to correct', () => {
         expect(apiFailureOf(new AppError('brandIconNotSquare'), 'x')).toMatchObject({ status: 400, body: { error: { code: 'invalid_request', reason: 'brandIconNotSquare' } } })
+        expect(apiFailureOf(new AppError('domainTaken'), 'x')).toMatchObject({ status: 409, body: { error: { code: 'conflict', reason: 'domainTaken' } } })
+        expect(apiFailureOf(new AppError('domainNotFound'), 'x')).toMatchObject({ status: 404, body: { error: { code: 'not_found' } } })
+        expect(apiFailureOf(new AppError('domainsUnavailable'), 'x')).toMatchObject({ status: 422, body: { error: { code: 'refused', reason: 'domainsUnavailable' } } })
     })
 
     it('answers a missing identity with a 401, before any other refusal of the hub', () => {

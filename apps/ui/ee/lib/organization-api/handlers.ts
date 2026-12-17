@@ -15,6 +15,8 @@ import { allocateOrganizationCredit, loadOrganizationCredit, reserveBalanceMicro
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, pendingInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { hostCoworkerImage, readCoworkerImageLibrary, writeCoworkerImageLibrary } from '@/ee/services/organization-coworker-images.service'
 import { brandSettingsOf, saveOrganizationBrand } from '@/ee/services/organization-settings.service'
+import { addOrganizationDomain, checkOrganizationDomain, listOrganizationDomains, removeOrganizationDomain } from '@/ee/services/organization-domains.service'
+import { checkOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
 import { BRAND_ICON_MIN } from '@/ee/components/organization/input'
 import { fetchLogoBytes, rasterizeVectorLogo } from '@/lib/workspace/fetch-logo'
 import { saveOrganizationTheme } from '@/ee/services/organization-theme.service'
@@ -175,6 +177,32 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
         const { data: organization, error } = await readOrganization(ctx.supabase, ctx.organization.id)
         if (error || !organization) throw new Error(error?.message ?? 'The organization could not be read')
         return organizationView({ ...ctx, organization })
+    },
+
+    getDomains: async ({ ctx }) => listOrganizationDomains(ctx),
+    addDomain: async ({ ctx }, { body }) => {
+        await addOrganizationDomain(ctx, body.hostname, body.kind)
+        return listOrganizationDomains(ctx)
+    },
+    checkDomain: async ({ ctx }, { params }) => {
+        await checkOrganizationDomain(ctx, params.domainId)
+        return listOrganizationDomains(ctx)
+    },
+    removeDomain: async ({ ctx }, { params }) => {
+        await removeOrganizationDomain(ctx, params.domainId)
+        return listOrganizationDomains(ctx)
+    },
+    setEmailDomain: async ({ ctx }, { params, body }) => {
+        await setOrganizationEmailDomain(ctx, body.domain, params.purpose)
+        return listOrganizationDomains(ctx)
+    },
+    checkEmailDomain: async ({ ctx }, { params }) => {
+        await checkOrganizationEmailDomain(ctx, params.purpose)
+        return listOrganizationDomains(ctx)
+    },
+    removeEmailDomain: async ({ ctx }, { params }) => {
+        await removeOrganizationEmailDomain(ctx, params.purpose)
+        return listOrganizationDomains(ctx)
     },
 
     listCoworkerImages: async ({ ctx }) => ({ images: parseCoworkerImageLibrary(ctx.organization.coworker_images), chiefOfStaffImageUrl: ctx.organization.chief_of_staff_image_url }),
