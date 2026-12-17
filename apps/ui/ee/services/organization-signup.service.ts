@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { isSelfServeWorkspaceCount, TRIAL_DAYS, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES } from '@rerun/contracts'
+import { isSelfServeWorkspaceCount, normalizeHex, TRIAL_DAYS, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TRIAL_WORKSPACES } from '@rerun/contracts'
 import { isLocale, type Locale } from '@rerun/i18n'
 import type Stripe from 'stripe'
 
@@ -19,6 +19,7 @@ import { checkoutPaymentMethodId, recordTermsAccepted, TERMS_ACCEPTED_METADATA_K
 import { reportWhiteLabelTrial } from '@/ee/services/billing-analytics.service'
 import { noticeOrganizationTrialStarted, welcomeOrganization } from '@/ee/services/organization-billing-notices.service'
 import { resyncOrganizationItems } from '@/ee/services/organization-items.service'
+import { hostIcon } from '@/ee/services/organization-settings.service'
 import { resumeOrganization } from '@/ee/services/organization-workspaces.service'
 import { getAppOrigin } from '@/lib/app-origin'
 import { realEmail } from '@/lib/auth/placeholder-email'
@@ -32,9 +33,9 @@ import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 import { announceNewOrganization } from '@rerun/cloud/organizations.server'
 
 // An agency opens its organization alone: an account first, then a name and how many client
-// workspaces, then Stripe; its address comes from its name. A new organization starts on a free trial
-// of TRIAL_DAYS with one workspace, its card taken by Checkout; the workspaces it chose are billed at
-// the end of the trial.
+// workspaces, then its icon and colour, then Stripe; its address comes from its name. A new
+// organization starts on a free trial of TRIAL_DAYS with one workspace, its card taken by Checkout;
+// the workspaces it chose are billed at the end of the trial.
 // The organization is only written once Checkout is complete, by whichever comes first of the webhook
 // and the agency's browser back from Checkout.
 
@@ -75,9 +76,10 @@ export async function ownedOrganization(supabase: Client, userId: string): Promi
 const addressOfName = (name: string) => suggestSlug(name) || `org-${randomUuid().slice(0, 6)}`
 
 // `trial: false` for an account whose card already had its trial: it subscribes with the first month paid.
-export type OrganizationStart = { name: string; workspaces: number; trial: boolean }
+// `color` and `icon`: the look it gave its app before paying, none when it skipped them.
+export type OrganizationStart = { name: string; workspaces: number; trial: boolean; color: string | null; icon: File | null }
 
-function assertStart({ name, workspaces }: Omit<OrganizationStart, 'trial'>): void {
+function assertStart({ name, workspaces }: Pick<OrganizationStart, 'name' | 'workspaces'>): void {
     if (!isOrganizationName(name)) throw new AppError('organizationNameInvalid', { max: ORGANIZATION_NAME_MAX })
     if (!isSelfServeWorkspaceCount(workspaces)) throw new AppError('organizationWorkspaceCount', { min: WHITE_LABEL_MIN_WORKSPACES, max: WHITE_LABEL_SELF_SERVE_MAX })
 }
@@ -87,6 +89,9 @@ export type OrganizationCheckoutSession = { clientSecret: string; sessionId: str
 // The Checkout of a new organization, with its free trial unless the agency asked for none. Refused to
 // an account that already owns one: its console is where it grows. The renewal of an ended organization
 // never has a trial.
+//
+// The icon is hosted now, under the account: the organization does not exist yet, and a card that leaves
+// the page to authenticate comes back without the file.
 //
 // Rendered by the sign-up page itself (`ui_mode: 'elements'`), like the plan: Stripe's own page names
 // its button for a binding order even when nothing is due. The terms are the page's own checkbox,
@@ -99,9 +104,10 @@ export async function createOrganizationCheckout(start: OrganizationStart): Prom
     const supabase = createServiceRoleClient()
     if (await ownedOrganization(supabase, account.userId)) throw new AppError('organizationAlreadyOwned')
     const slug = addressOfName(input.name)
+    const iconUrl = start.icon ? await hostIcon(supabase, `start/${account.userId}`, start.icon) : null
 
     const locale = await requestLocale()
-    const metadata = organizationCheckoutMetadata({ userId: account.userId, ...input, slug, termsVersion: WHITE_LABEL_TERMS_VERSION, locale, organizationId: null })
+    const metadata = organizationCheckoutMetadata({ userId: account.userId, ...input, slug, termsVersion: WHITE_LABEL_TERMS_VERSION, locale, organizationId: null, color: normalizeHex(start.color), iconUrl })
     const origin = await getAppOrigin()
     const checkout = await stripe.checkout.sessions.create({
         mode: 'subscription',
@@ -226,7 +232,15 @@ async function openOrganization(supabase: Client, meta: OrganizationCheckoutMeta
         return 'trialUsed'
     }
 
-    const columns = { ...subscriptionColumns(subscription), billing: 'stripe', terms_version: meta.termsVersion, terms_accepted_at: acceptedAt, trial_card_fingerprint: fingerprint } satisfies OrganizationUpdate
+    const columns = {
+        ...subscriptionColumns(subscription),
+        billing: 'stripe',
+        terms_version: meta.termsVersion,
+        terms_accepted_at: acceptedAt,
+        trial_card_fingerprint: fingerprint,
+        color: meta.color,
+        icon_url: meta.iconUrl,
+    } satisfies OrganizationUpdate
     for (let attempt = 0; attempt < SLUG_ATTEMPTS; attempt++) {
         const slug = slugCandidate(meta.slug, attempt)
         if (slugProblem(slug)) continue

@@ -402,7 +402,7 @@ export async function createOrganizationRenewalCheckout(ctx: OrganizationContext
     // renewal. A line of Checkout carries no metadata: the seats and the add-ons are told apart by their price.
     const [proApps, machines] = await Promise.all([proAppSlotsOf(supabase, row.id), machineCountsOf(supabase, row.id)])
     const addOnLines = [...proAppItemsFor(proApps), ...machineItemsFor(machines)].filter(item => item.quantity > 0).map(({ price, quantity }) => ({ price: price(), quantity }))
-    const metadata = organizationCheckoutMetadata({ userId, name: row.name, slug: organization.slug, workspaces, termsVersion: WHITE_LABEL_TERMS_VERSION, locale: await requestLocale(), organizationId: row.id })
+    const metadata = organizationCheckoutMetadata({ userId, name: row.name, slug: organization.slug, workspaces, termsVersion: WHITE_LABEL_TERMS_VERSION, locale: await requestLocale(), organizationId: row.id, color: null, iconUrl: null })
     const origin = await getAppOrigin()
     const checkout = await stripe.checkout.sessions.create({
         mode: 'subscription',

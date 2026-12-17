@@ -37,6 +37,14 @@ vi.mock('@/supabase/serviceRole')
 const SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
 const REQUEST_ID = '00000000-0000-4000-8000-000000000001'
 
+function startForm(): FormData {
+    const form = new FormData()
+    form.set('name', 'Nordlys')
+    form.set('workspaces', '3')
+    form.set('trial', 'true')
+    return form
+}
+
 const SALES: [string, () => Promise<unknown>][] = [
     ['a plan through its Checkout', () => createPlanCheckoutAction(SELECTION)],
     ['a plan through the card form', () => createPlanCardSetupAction()],
@@ -44,7 +52,7 @@ const SALES: [string, () => Promise<unknown>][] = [
     ['a trial', () => startTrialAction()],
     ['a pack of Rerun credit', () => buyCreditAction(1)],
     ['a machine size of a lifetime workspace', () => changeLifetimeMachineAction({ machineSize: 'medium', storagePacks: 0 }, REQUEST_ID)],
-    ['an organization', () => startOrganizationAction({ name: 'Nordlys', workspaces: 3, trial: true })],
+    ['an organization', () => startOrganizationAction(startForm())],
     ['the renewal of an organization', () => renewOrganizationAction(3)],
     ['more workspaces for an organization', () => changeOrganizationSeatsAction(4)],
     ['credit for an organization', () => buyOrganizationCreditAction({ dollars: 100 })],

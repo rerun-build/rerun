@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
     announce: vi.fn(async () => {}),
     sendEmail: vi.fn(async () => ({ ok: true, id: 'email' })),
     restore: vi.fn(async () => {}),
+    hostIcon: vi.fn(async (_supabase: unknown, folder: string) => `https://cdn.test/organization-icons/${folder}/icon.png`),
 }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: async () => mocks.identity }))
@@ -36,6 +37,7 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
     readOrganizationMachine: vi.fn(async () => null),
     readOrganizationMachines: vi.fn(async () => new Map()),
 }))
+vi.mock('@/ee/services/organization-settings.service', () => ({ hostIcon: mocks.hostIcon }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: vi.fn(async () => {}) }))
 
 const signup = await import('./organization-signup.service')
@@ -89,6 +91,16 @@ describe('opening a paid organization', () => {
         await signup.deliverOrganizationCheckout(session())
         expect(world.rows('organizations').filter(row => row.stripe_subscription_id === 'sub_new')).toHaveLength(1)
         expect(mocks.announce).toHaveBeenCalledTimes(1)
+    })
+
+    it('wears the icon and colour picked before the payment', async () => {
+        await signup.deliverOrganizationCheckout(session({ meta: { color: '#7c3aed', icon_url: 'https://cdn.test/organization-icons/start/u/icon.png' } }))
+        expect(opened()).toMatchObject({ color: '#7c3aed', icon_url: 'https://cdn.test/organization-icons/start/u/icon.png' })
+    })
+
+    it('opens without a look when none was picked', async () => {
+        await signup.deliverOrganizationCheckout(session())
+        expect(opened()).toMatchObject({ color: null, icon_url: null })
     })
 
     it('takes the next free address when its own was taken meanwhile', async () => {
@@ -223,7 +235,7 @@ describe('the checkout', () => {
     beforeEach(() => mocks.stripe.checkout.sessions.create.mockResolvedValue({ id: 'cs_new', client_secret: 'cs_new_secret' }))
 
     it('renders the payment in the page, for the workspaces asked at the white label price, with the account in it', async () => {
-        expect(await signup.createOrganizationCheckout({ name: ' Studio Nova ', workspaces: 12, trial: true })).toEqual({ clientSecret: 'cs_new_secret', sessionId: 'cs_new' })
+        expect(await signup.createOrganizationCheckout({ name: ' Studio Nova ', workspaces: 12, trial: true, color: null, icon: null })).toEqual({ clientSecret: 'cs_new_secret', sessionId: 'cs_new' })
         const params = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
         expect(params).toMatchObject({
             mode: 'subscription',
@@ -242,17 +254,31 @@ describe('the checkout', () => {
         expect(params.payment_method_collection).toBe('always')
     })
 
+    it('hosts the icon picked under the account before Stripe, and carries it with the colour', async () => {
+        const icon = new File(['png'], 'logo.png', { type: 'image/png' })
+        await signup.createOrganizationCheckout({ name: 'Studio Nova', workspaces: 12, trial: true, color: '#7C3AED', icon })
+        expect(mocks.hostIcon).toHaveBeenCalledExactlyOnceWith(expect.anything(), `start/${STRANGER}`, icon)
+        const { metadata } = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
+        expect(metadata).toMatchObject({ color: '#7c3aed', icon_url: `https://cdn.test/organization-icons/start/${STRANGER}/icon.png` })
+    })
+
+    it('opens no session when the icon is refused', async () => {
+        mocks.hostIcon.mockRejectedValueOnce(Object.assign(new Error('not square'), { code: 'brandIconNotSquare' }))
+        await expect(signup.createOrganizationCheckout({ name: 'Studio Nova', workspaces: 12, trial: true, color: null, icon: new File(['x'], 'x.png', { type: 'image/png' }) })).rejects.toMatchObject({ code: 'brandIconNotSquare' })
+        expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
+    })
+
     it('bills the first month today for an account whose card already had its trial', async () => {
-        await signup.createOrganizationCheckout({ name: 'Studio Nova', workspaces: 12, trial: false })
+        await signup.createOrganizationCheckout({ name: 'Studio Nova', workspaces: 12, trial: false, color: null, icon: null })
         const params = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
         expect(params.subscription_data.trial_period_days).toBeUndefined()
     })
 
     it.each([
-        [{ name: 'Studio', workspaces: 4, trial: true }, 'organizationWorkspaceCount'],
-        [{ name: 'Studio', workspaces: 61, trial: true }, 'organizationWorkspaceCount'],
-        [{ name: '', workspaces: 5, trial: true }, 'organizationNameInvalid'],
-        [{ name: 'A <b>', workspaces: 5, trial: true }, 'organizationNameInvalid'],
+        [{ name: 'Studio', workspaces: 4, trial: true, color: null, icon: null }, 'organizationWorkspaceCount'],
+        [{ name: 'Studio', workspaces: 61, trial: true, color: null, icon: null }, 'organizationWorkspaceCount'],
+        [{ name: '', workspaces: 5, trial: true, color: null, icon: null }, 'organizationNameInvalid'],
+        [{ name: 'A <b>', workspaces: 5, trial: true, color: null, icon: null }, 'organizationNameInvalid'],
     ])('refuses %j', async (start, code) => {
         await expect(signup.createOrganizationCheckout(start)).rejects.toMatchObject({ code })
         expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
@@ -260,12 +286,12 @@ describe('the checkout', () => {
 
     it('sends an account that already owns an organization to its console', async () => {
         mocks.identity = { id: OWNER, email: 'owner@nordlys.test', is_anonymous: false }
-        await expect(signup.createOrganizationCheckout({ name: 'Second', workspaces: 5, trial: true })).rejects.toMatchObject({ code: 'organizationAlreadyOwned' })
+        await expect(signup.createOrganizationCheckout({ name: 'Second', workspaces: 5, trial: true, color: null, icon: null })).rejects.toMatchObject({ code: 'organizationAlreadyOwned' })
     })
 
     it('needs a real account', async () => {
         mocks.identity = { id: STRANGER, email: '', is_anonymous: true }
-        await expect(signup.createOrganizationCheckout({ name: 'Studio', workspaces: 5, trial: true })).rejects.toMatchObject({ code: 'notAuthenticated' })
+        await expect(signup.createOrganizationCheckout({ name: 'Studio', workspaces: 5, trial: true, color: null, icon: null })).rejects.toMatchObject({ code: 'notAuthenticated' })
     })
 })
 
@@ -321,12 +347,12 @@ describe('the address', () => {
         ['Studio Nova', 'studio-nova'],
         ['Nordlys', 'nordlys'],
     ])('comes from the name, made free by the delivery only: %s gets %s', async (name, slug) => {
-        await signup.createOrganizationCheckout({ name, workspaces: 5, trial: true })
+        await signup.createOrganizationCheckout({ name, workspaces: 5, trial: true, color: null, icon: null })
         expect(slugSent()).toBe(slug)
     })
 
     it.each(['PayPal Agency', 'Support', 'AB', '株式会社'])('is made up for a name that gives none: %s', async name => {
-        await signup.createOrganizationCheckout({ name, workspaces: 5, trial: true })
+        await signup.createOrganizationCheckout({ name, workspaces: 5, trial: true, color: null, icon: null })
         expect(slugSent()).toMatch(/^org-[a-f0-9]{6}$/)
     })
 })

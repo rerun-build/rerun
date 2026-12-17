@@ -1,4 +1,4 @@
-import { DAY_MS, isSelfServeWorkspaceCount, WHITE_LABEL_DELETION_NOTICE_DAYS, WHITE_LABEL_RETENTION_DAYS, WHITE_LABEL_TRIAL_RETENTION_DAYS } from '@rerun/contracts'
+import { DAY_MS, isSelfServeWorkspaceCount, normalizeHex, WHITE_LABEL_DELETION_NOTICE_DAYS, WHITE_LABEL_RETENTION_DAYS, WHITE_LABEL_TRIAL_RETENTION_DAYS } from '@rerun/contracts'
 import type Stripe from 'stripe'
 
 // What Stripe carries for an organization billed on its own: the subscription whose quantity is how
@@ -50,8 +50,19 @@ export function seatItemOf(subscription: Pick<Stripe.Subscription, 'items'>): St
     return items.find(candidate => isWhiteLabelPriceId(candidate.price?.id)) ?? items.find(candidate => !ADD_ON_ITEM_KINDS.includes(candidate.metadata?.kind ?? '')) ?? null
 }
 
-// A new organization, or the renewal of one whose subscription ended (`organizationId`).
-export type OrganizationCheckoutMetadata = { userId: string; name: string; slug: string; workspaces: number; termsVersion: string; locale: string | null; organizationId: string | null }
+// A new organization, or the renewal of one whose subscription ended (`organizationId`). `color` and
+// `iconUrl`: the look a new organization was given before its payment, opened with it.
+export type OrganizationCheckoutMetadata = {
+    userId: string
+    name: string
+    slug: string
+    workspaces: number
+    termsVersion: string
+    locale: string | null
+    organizationId: string | null
+    color: string | null
+    iconUrl: string | null
+}
 
 export function organizationCheckoutMetadata(meta: OrganizationCheckoutMetadata): Stripe.MetadataParam {
     return {
@@ -63,6 +74,8 @@ export function organizationCheckoutMetadata(meta: OrganizationCheckoutMetadata)
         terms_version: meta.termsVersion,
         ...(meta.locale ? { locale: meta.locale } : {}),
         ...(meta.organizationId ? { organization_id: meta.organizationId } : {}),
+        ...(meta.color ? { color: meta.color } : {}),
+        ...(meta.iconUrl ? { icon_url: meta.iconUrl } : {}),
     }
 }
 
@@ -70,7 +83,17 @@ export function readOrganizationCheckoutMetadata(metadata: Stripe.Metadata | nul
     if (metadata?.kind !== ORGANIZATION_SUBSCRIPTION_KIND) return null
     const workspaces = Number(metadata.workspaces)
     if (!metadata.user_id || !metadata.name || !metadata.slug || !metadata.terms_version || !isSelfServeWorkspaceCount(workspaces)) return null
-    return { userId: metadata.user_id, name: metadata.name, slug: metadata.slug, workspaces, termsVersion: metadata.terms_version, locale: metadata.locale ?? null, organizationId: metadata.organization_id ?? null }
+    return {
+        userId: metadata.user_id,
+        name: metadata.name,
+        slug: metadata.slug,
+        workspaces,
+        termsVersion: metadata.terms_version,
+        locale: metadata.locale ?? null,
+        organizationId: metadata.organization_id ?? null,
+        color: normalizeHex(metadata.color),
+        iconUrl: metadata.icon_url || null,
+    }
 }
 
 // A subscription that no longer pays for anything: Stripe gave up on its invoices, or it was cancelled.

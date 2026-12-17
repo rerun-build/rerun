@@ -277,7 +277,8 @@ describe('the white label sign-up', () => {
         await act(async () => vi.advanceTimersByTimeAsync(400))
 
         await submitForm()
-        expect(actions.startOrganizationAction).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 12, trial: true })
+        expect(actions.startOrganizationAction).toHaveBeenCalledOnce()
+        expect(Object.fromEntries(actions.startOrganizationAction.mock.calls[0]![0] as FormData)).toEqual({ name: 'Studio', workspaces: '12', trial: 'true' })
         expect(analytics.track).toHaveBeenCalledWith('white_label_start_submitted', { workspaces: 12, trial: true })
         expect(text()).toContain('then $165 a month.')
         expect(document.querySelector('[data-client-secret="cs_1_secret"] [data-stripe-fields]')).not.toBeNull()

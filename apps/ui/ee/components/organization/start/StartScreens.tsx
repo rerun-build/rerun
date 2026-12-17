@@ -51,7 +51,7 @@ export function StartScreen(props: StartScreenProps) {
             onContinue={async values => {
                 const key = sessionKey(values)
                 if (session?.key === key) return { ok: true }
-                const result = await startOrganizationAction(values)
+                const result = await startOrganizationAction(startForm(values))
                 if (!result.ok) return result
                 track('white_label_start_submitted', { workspaces: values.workspaces, trial: values.trial })
                 setLoaded(null)
@@ -74,6 +74,14 @@ export function StartScreen(props: StartScreenProps) {
 type PaymentSession = { key: string; clientSecret: string; sessionId: string }
 
 const sessionKey = ({ name, workspaces, trial }: StartValues) => JSON.stringify([name, workspaces, trial])
+
+function startForm({ name, workspaces, trial }: StartValues): FormData {
+    const form = new FormData()
+    form.set('name', name)
+    form.set('workspaces', String(workspaces))
+    form.set('trial', String(trial))
+    return form
+}
 
 // `email`: only for a session opened without one, Stripe refuses to confirm it otherwise.
 type LoadedPayment = { confirm: (email: string | null) => Promise<ConsoleResult>; charge: StripeCharge }

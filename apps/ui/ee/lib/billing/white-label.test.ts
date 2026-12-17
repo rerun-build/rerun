@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { deletionDayOf, organizationBillingStatus, PRO_APP_ITEM_KIND, readOrganizationCheckoutMetadata, retentionDaysOf, seatsOfSubscription } from './white-label'
+import { deletionDayOf, organizationBillingStatus, organizationCheckoutMetadata, PRO_APP_ITEM_KIND, readOrganizationCheckoutMetadata, retentionDaysOf, seatsOfSubscription } from './white-label'
 
 describe('organizationBillingStatus', () => {
     it.each([
@@ -34,8 +34,16 @@ describe('the metadata of a checkout', () => {
     const subscription = { kind: 'organization_subscription', user_id: 'u1', name: 'Studio', slug: 'studio', workspaces: '12', terms_version: '2026-11-30' }
 
     it('reads a new organization, and a renewal', () => {
-        expect(readOrganizationCheckoutMetadata(subscription)).toEqual({ userId: 'u1', name: 'Studio', slug: 'studio', workspaces: 12, termsVersion: '2026-11-30', locale: null, organizationId: null })
+        expect(readOrganizationCheckoutMetadata(subscription)).toEqual({ userId: 'u1', name: 'Studio', slug: 'studio', workspaces: 12, termsVersion: '2026-11-30', locale: null, organizationId: null, color: null, iconUrl: null })
         expect(readOrganizationCheckoutMetadata({ ...subscription, organization_id: 'o1' })?.organizationId).toBe('o1')
+    })
+
+    it('carries the look picked before the payment, and drops a colour that is not one', () => {
+        const meta = { userId: 'u1', name: 'Studio', slug: 'studio', workspaces: 12, termsVersion: '2026-11-30', locale: null, organizationId: null, color: '#7C3AED', iconUrl: 'https://cdn.test/organization-icons/start/u1/a.png' }
+        const written = organizationCheckoutMetadata(meta) as Record<string, string>
+        expect(readOrganizationCheckoutMetadata(written)).toEqual({ ...meta, color: '#7c3aed' })
+        expect(readOrganizationCheckoutMetadata({ ...written, color: 'purple' })?.color).toBeNull()
+        expect(organizationCheckoutMetadata({ ...meta, color: null, iconUrl: null })).not.toHaveProperty('color')
     })
 
     it.each([{ ...subscription, workspaces: '61' }, { ...subscription, kind: 'lifetime_deal' }, { ...subscription, user_id: '' }])('refuses %j', metadata => {

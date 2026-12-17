@@ -24,7 +24,13 @@ type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
 const seatsSchema = z.number().int().min(1).max(1000)
 const sessionIdSchema = z.string().min(3).max(200)
 const workspaceIdSchema = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
-const startSchema = z.object({ name: z.string().max(200), workspaces: seatsSchema, trial: z.boolean() })
+const startSchema = z.object({
+    name: z.string().max(200),
+    workspaces: z.coerce.number().pipe(seatsSchema),
+    trial: z.enum(['true', 'false']).transform(value => value === 'true'),
+    color: z.string().max(20).nullable(),
+    icon: z.instanceof(File).nullable(),
+})
 
 // What an agency reads is one of ours: a Stripe or a database error stays in the logs.
 async function attempt<T extends object>(work: () => Promise<T>, fallback: ErrorCode = 'generic'): Promise<Result<T>> {
@@ -40,8 +46,13 @@ async function attempt<T extends object>(work: () => Promise<T>, fallback: Error
 
 // --- Signing up -----------------------------------------------------------------------------------
 
-export async function startOrganizationAction(start: { name: string; workspaces: number; trial: boolean }): Promise<Result<OrganizationCheckoutSession>> {
-    return attempt(() => createOrganizationCheckout(startSchema.parse(start)))
+// name, workspaces, trial, and the look picked before paying: color, and `icon` when one was given.
+export async function startOrganizationAction(formData: FormData): Promise<Result<OrganizationCheckoutSession>> {
+    return attempt(() => {
+        const form = z.instanceof(FormData).parse(formData)
+        const field = (key: string) => form.get(key)
+        return createOrganizationCheckout(startSchema.parse({ name: field('name'), workspaces: field('workspaces'), trial: field('trial'), color: field('color') || null, icon: field('icon') || null }))
+    })
 }
 
 export async function acceptOrganizationTermsAction(sessionId: string): Promise<Result> {

@@ -1,4 +1,5 @@
 import 'server-only'
+import { createHash } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { COWORKER_IMAGE_LIMIT, normalizeHex, parseCoworkerImageLibrary, type OrganizationCoworkerImage } from '@rerun/contracts'
 import { z } from 'zod'
@@ -103,15 +104,18 @@ export async function saveOrganizationBrand({ supabase, organization }: Organiza
     forgetOrganizationBrands()
 }
 
-// A PNG at the size of an installed app: what a mail client and a phone's home screen both draw.
-async function hostIcon(supabase: SupabaseClient<Database>, organizationId: string, file: File): Promise<string> {
+// A PNG at the size of an installed app: what a mail client and a phone's home screen both draw. Named
+// after its content: the same icon saved twice is one file, and its address never changes.
+// `folder`: the organization's id, or `start/<userId>` for the icon an agency picks before its organization
+// exists, which the organization keeps where it is once opened.
+export async function hostIcon(supabase: SupabaseClient<Database>, folder: string, file: File): Promise<string> {
     if (!BRAND_ICON_ACCEPT.split(',').includes(file.type)) throw new AppError('chooseImage')
     if (file.size > LOGO_MAX_BYTES) throw new AppError('imageTooLarge', { max: LOGO_MAX_BYTES / (1024 * 1024) })
     const bytes = await drawIcon(new Uint8Array(await file.arrayBuffer()))
 
     await supabase.storage.createBucket(ICON_BUCKET, { public: true }).catch(() => {})
-    const path = `${organizationId}/${randomUuid()}.png`
-    const { error } = await supabase.storage.from(ICON_BUCKET).upload(path, bytes, { contentType: 'image/png', cacheControl: IMMUTABLE_CACHE_CONTROL })
+    const path = `${folder}/${createHash('sha256').update(bytes).digest('hex').slice(0, 32)}.png`
+    const { error } = await supabase.storage.from(ICON_BUCKET).upload(path, bytes, { contentType: 'image/png', cacheControl: IMMUTABLE_CACHE_CONTROL, upsert: true })
     if (error) throw new Error(error.message)
     return supabase.storage.from(ICON_BUCKET).getPublicUrl(path).data.publicUrl
 }
