@@ -83,15 +83,6 @@
             "addedTitle": "Đã thêm credit",
             "addedBody": "{count, plural, other {# credit}} đã có trong workspace của bạn. Credit không hết hạn, và các coworker sẽ tiếp tục từ chỗ đã dừng.",
             "title": "Mua credit {brand}",
-            "eachPack": "Mỗi gói thêm {count, plural, other {# credit}} với giá {price}, thanh toán một lần. Credit không hết hạn.",
-            "packs": "{count, plural, other {# gói}}",
-            "packCredits": "{count, plural, other {# credit}}, không hết hạn",
-            "lessAria": "Bớt một gói",
-            "moreAria": "Thêm một gói",
-            "dueBeforeTax": "Thanh toán hôm nay, chưa gồm thuế",
-            "buy": "Mua credit",
-            "payOnStripe": "Thanh toán trên Stripe",
-            "chargedOnce": "Chỉ tính phí một lần vào thẻ này.",
             "checkoutFootnote": "Bạn thanh toán trên trang Stripe bảo mật, rồi quay lại đây."
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "Tháng này, đặt lại vào {date}",
             "monthOf": "{left} trên {total}",
             "fromPacks": "Từ các gói, không bao giờ hết hạn",
-            "packs": "Gói credit",
-            "packLine": "{count, plural, other {# credit}} giá {price}, trả một lần",
-            "lessAria": "Bớt một gói",
-            "moreAria": "Thêm một gói",
-            "addsCredits": "+<n></n> {count, plural, other {credit}}",
             "seeUsage": "Xem mức sử dụng",
-            "pay": "Thanh toán <amount></amount>",
-            "payOnStripe": "Thanh toán trên Stripe",
-            "chargedOnce": "Chỉ tính phí một lần. Credit được cộng ngay.",
-            "checkoutFootnote": "Bạn thanh toán trên một trang Stripe bảo mật, rồi quay lại đây.",
             "acceptTerms": "Hãy chấp nhận điều khoản trước",
             "trialLeft": "Credit dùng thử còn lại, trên tổng {trial}. Pro cộng thêm {monthly} mỗi tháng.",
             "packsAfterTrial": "Gói credit sẽ mở khi Pro bắt đầu.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, other {Đã thêm # credit}}",
                 "body": "Bạn hiện có {count, plural, other {# credit}}.",
                 "chargedTo": "Đã tính vào {card}"
-            }
+            },
+            "popular": "Phổ biến nhất",
+            "creditsWord": "{count, plural, other {credit}}",
+            "payAmount": "Thanh toán {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, other {# ngày}} qua · {credits} credit",

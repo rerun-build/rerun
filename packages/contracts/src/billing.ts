@@ -120,6 +120,9 @@ export const CREDIT_PACK_PRICE_CENTS = 1000
 
 export const MAX_CREDIT_PACKS_PER_PURCHASE = 100
 
+// The amounts the Rerun credits page sells, in whole dollars: each one is a number of packs.
+export const CREDIT_PACK_OFFERS_USD = [10, 20, 50, 100, 200, 500] as const
+
 // What an organization buys for its reserve, in whole dollars at the same price as a workspace's
 // credit. The ceiling bounds one payment, not the reserve: a team buys again past it.
 export const ORGANIZATION_CREDIT_PACKS_USD = [50, 100, 250, 500] as const

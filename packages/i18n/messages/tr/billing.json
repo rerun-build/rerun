@@ -65,15 +65,6 @@
             "addedTitle": "Kredi eklendi",
             "addedBody": "{count, plural, one {# kredi çalışma alanınızda.} other {# kredi çalışma alanınızda.}} Süreleri asla dolmaz ve coworker'larınız kaldıkları yerden devam eder.",
             "title": "{brand} kredisi satın alın",
-            "eachPack": "Her paket, tek seferlik {price} karşılığında {count, plural, one {# kredi} other {# kredi}} ekler. Süreleri asla dolmaz.",
-            "packs": "{count, plural, one {# paket} other {# paket}}",
-            "packCredits": "{count, plural, one {# kredi} other {# kredi}}, süresi dolmaz",
-            "lessAria": "Bir paket eksik",
-            "moreAria": "Bir paket fazla",
-            "dueBeforeTax": "Bugün ödenecek, vergi hariç",
-            "buy": "Kredi satın al",
-            "payOnStripe": "Stripe'ta öde",
-            "chargedOnce": "Bu karttan bir kez tahsil edilir.",
             "checkoutFootnote": "Güvenli bir Stripe sayfasında ödeyip buraya geri dönersiniz."
         },
         "referrals": {
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "Bu ay, sıfırlama: {date}",
             "monthOf": "{left} / {total}",
             "fromPacks": "Paketlerden, süresi dolmaz",
-            "packs": "Kredi paketleri",
-            "packLine": "{price} karşılığında {count, plural, one {# kredi} other {# kredi}}, tek seferlik ödeme",
-            "lessAria": "Bir paket eksik",
-            "moreAria": "Bir paket fazla",
-            "addsCredits": "+<n></n> {count, plural, one {kredi} other {kredi}}",
             "seeUsage": "Kullanımı gör",
-            "pay": "<amount></amount> öde",
-            "payOnStripe": "Stripe'ta öde",
-            "chargedOnce": "Tek seferlik ücret. Krediler hemen yüklenir.",
-            "checkoutFootnote": "Güvenli bir Stripe sayfasında ödeme yapar, ardından buraya dönersiniz.",
             "acceptTerms": "Önce koşulları kabul edin",
             "trialLeft": "Kalan deneme kredisi, toplam {trial}. Pro her ay {monthly} daha ekler.",
             "packsAfterTrial": "Kredi paketleri Pro başladığında açılır.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {# kredi eklendi} other {# kredi eklendi}}",
                 "body": "Artık {count, plural, one {# krediniz} other {# krediniz}} var.",
                 "chargedTo": "Ücretin alındığı kart: {card}"
-            }
+            },
+            "popular": "En popüler",
+            "creditsWord": "{count, plural, one {kredi} other {kredi}}",
+            "payAmount": "{amount} öde"
         },
         "usage": {
             "lastDays": "{count, plural, one {Son gün} other {Son # gün}} · {credits} kredi",

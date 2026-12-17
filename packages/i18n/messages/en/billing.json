@@ -195,15 +195,6 @@
             "addedTitle": "Credits added",
             "addedBody": "{count, plural, one {# credit is} other {# credits are}} in your workspace. They never expire, and your coworkers pick up where they stopped.",
             "title": "Buy {brand} credits",
-            "eachPack": "Each pack adds {count, plural, one {# credit} other {# credits}} for {price}, paid once. They never expire.",
-            "packs": "{count, plural, one {# pack} other {# packs}}",
-            "packCredits": "{count, plural, one {# credit} other {# credits}}, never expire",
-            "lessAria": "One pack less",
-            "moreAria": "One pack more",
-            "dueBeforeTax": "Due today, before tax",
-            "buy": "Buy credits",
-            "payOnStripe": "Pay on Stripe",
-            "chargedOnce": "Charged once to this card.",
             "checkoutFootnote": "You pay on a secure Stripe page, then come back here."
         }
     },
@@ -1228,16 +1219,7 @@
             "thisMonthResets": "This month, resets {date}",
             "monthOf": "{left} of {total}",
             "fromPacks": "From packs, never expire",
-            "packs": "Credit packs",
-            "packLine": "{count, plural, one {# credit} other {# credits}} for {price}, paid once",
-            "lessAria": "One pack less",
-            "moreAria": "One pack more",
-            "addsCredits": "+<n></n> {count, plural, one {credit} other {credits}}",
             "seeUsage": "See usage",
-            "pay": "Pay <amount></amount>",
-            "payOnStripe": "Pay on Stripe",
-            "chargedOnce": "Charged once. The credits land right away.",
-            "checkoutFootnote": "You pay on a secure Stripe page, then come back here.",
             "acceptTerms": "Accept the terms first",
             "trialLeft": "Trial credits left, of {trial}. Pro adds {monthly} more every month.",
             "packsAfterTrial": "Credit packs open once Pro starts.",
@@ -1250,7 +1232,10 @@
                 "title": "{count, plural, one {# credit added} other {# credits added}}",
                 "body": "You now have {count, plural, one {# credit} other {# credits}}.",
                 "chargedTo": "Charged to {card}"
-            }
+            },
+            "popular": "Most popular",
+            "creditsWord": "{count, plural, one {credit} other {credits}}",
+            "payAmount": "Pay {amount}"
         },
         "usage": {
             "lastDays": "Last {count, plural, one {day} other {# days}} · {credits} credits",

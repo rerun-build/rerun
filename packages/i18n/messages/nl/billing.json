@@ -83,15 +83,6 @@
             "addedTitle": "Credits toegevoegd",
             "addedBody": "{count, plural, one {# credit staat} other {# credits staan}} in je workspace. Ze verlopen nooit, en je coworkers gaan verder waar ze gestopt waren.",
             "title": "{brand}-credits kopen",
-            "eachPack": "Elk pakket voegt {count, plural, one {# credit} other {# credits}} toe voor {price}, eenmalig betaald. Ze verlopen nooit.",
-            "packs": "{count, plural, one {# pakket} other {# pakketten}}",
-            "packCredits": "{count, plural, one {# credit} other {# credits}}, verlopen nooit",
-            "lessAria": "Eén pakket minder",
-            "moreAria": "Eén pakket meer",
-            "dueBeforeTax": "Vandaag te betalen, excl. btw",
-            "buy": "Credits kopen",
-            "payOnStripe": "Betalen via Stripe",
-            "chargedOnce": "Eenmalig van deze kaart afgeschreven.",
             "checkoutFootnote": "Je betaalt op een beveiligde Stripe-pagina en komt daarna hier terug."
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "Deze maand, reset op {date}",
             "monthOf": "{left} van {total}",
             "fromPacks": "Uit pakketten, verlopen nooit",
-            "packs": "Creditpakketten",
-            "packLine": "{count, plural, one {# credit} other {# credits}} voor {price}, eenmalig betaald",
-            "lessAria": "Eén pakket minder",
-            "moreAria": "Eén pakket meer",
-            "addsCredits": "+<n></n> {count, plural, one {credit} other {credits}}",
             "seeUsage": "Verbruik bekijken",
-            "pay": "<amount></amount> betalen",
-            "payOnStripe": "Betalen via Stripe",
-            "chargedOnce": "Eenmalig afgeschreven. De credits staan er meteen.",
-            "checkoutFootnote": "Je betaalt op een beveiligde Stripe-pagina en komt daarna hier terug.",
             "acceptTerms": "Accepteer eerst de voorwaarden",
             "trialLeft": "Proefcredits over, van {trial}. Pro voegt elke maand {monthly} toe.",
             "packsAfterTrial": "Creditpakketten komen beschikbaar zodra Pro start.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {# credit toegevoegd} other {# credits toegevoegd}}",
                 "body": "Je hebt nu {count, plural, one {# credit} other {# credits}}.",
                 "chargedTo": "Afgeschreven van {card}"
-            }
+            },
+            "popular": "Populairst",
+            "creditsWord": "{count, plural, one {credit} other {credits}}",
+            "payAmount": "{amount} betalen"
         },
         "usage": {
             "lastDays": "{count, plural, one {Afgelopen dag} other {Afgelopen # dagen}} · {credits} credits",

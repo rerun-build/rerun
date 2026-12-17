@@ -65,15 +65,6 @@
             "addedTitle": "Crédits ajoutés",
             "addedBody": "{count, plural, one {# crédit est} other {# crédits sont}} dans votre workspace. Ils n'expirent jamais, et vos coworkers reprennent là où ils s'étaient arrêtés.",
             "title": "Acheter des crédits {brand}",
-            "eachPack": "Chaque pack ajoute {count, plural, one {# crédit} other {# crédits}} pour {price}, payé une fois. Ils n'expirent jamais.",
-            "packs": "{count, plural, one {# pack} other {# packs}}",
-            "packCredits": "{count, plural, one {# crédit} other {# crédits}}, sans expiration",
-            "lessAria": "Un pack de moins",
-            "moreAria": "Un pack de plus",
-            "dueBeforeTax": "À payer aujourd'hui, hors taxes",
-            "buy": "Acheter des crédits",
-            "payOnStripe": "Payer sur Stripe",
-            "chargedOnce": "Prélevé une seule fois sur cette carte.",
             "checkoutFootnote": "Vous payez sur une page Stripe sécurisée, puis revenez ici."
         },
         "referrals": {
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "Ce mois-ci, remise à zéro le {date}",
             "monthOf": "{left} sur {total}",
             "fromPacks": "En packs, n'expirent jamais",
-            "packs": "Packs de crédits",
-            "packLine": "{count, plural, one {# crédit} other {# crédits}} pour {price}, payé une fois",
-            "lessAria": "Un pack de moins",
-            "moreAria": "Un pack de plus",
-            "addsCredits": "+<n></n> {count, plural, one {crédit} other {crédits}}",
             "seeUsage": "Voir l'utilisation",
-            "pay": "Payer <amount></amount>",
-            "payOnStripe": "Payer sur Stripe",
-            "chargedOnce": "Prélevé une seule fois. Les crédits arrivent tout de suite.",
-            "checkoutFootnote": "Vous payez sur une page Stripe sécurisée, puis revenez ici.",
             "acceptTerms": "Acceptez d'abord les conditions",
             "trialLeft": "Crédits d'essai restants, sur {trial}. Pro en ajoute {monthly} chaque mois.",
             "packsAfterTrial": "Les packs de crédits s'ouvrent quand Pro démarre.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {# crédit ajouté} other {# crédits ajoutés}}",
                 "body": "Vous avez maintenant {count, plural, one {# crédit} other {# crédits}}.",
                 "chargedTo": "Prélevé sur {card}"
-            }
+            },
+            "popular": "Le plus populaire",
+            "creditsWord": "{count, plural, one {crédit} other {crédits}}",
+            "payAmount": "Payer {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, one {Dernier jour} other {# derniers jours}} · {credits} crédits",

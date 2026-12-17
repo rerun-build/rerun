@@ -83,15 +83,6 @@
             "addedTitle": "クレジットを追加しました",
             "addedBody": "{count, plural, other {#クレジット}}がワークスペースに追加されました。有効期限はなく、コワーカーは中断したところから再開します。",
             "title": "{brand}クレジットを購入",
-            "eachPack": "1パックで{count, plural, other {#クレジット}}が{price}で追加されます。お支払いは1回のみで、有効期限はありません。",
-            "packs": "{count, plural, other {#パック}}",
-            "packCredits": "{count, plural, other {#クレジット}}、有効期限なし",
-            "lessAria": "1パック減らす",
-            "moreAria": "1パック増やす",
-            "dueBeforeTax": "本日のお支払い（税抜）",
-            "buy": "クレジットを購入",
-            "payOnStripe": "Stripeで支払う",
-            "chargedOnce": "このカードに1回だけ請求されます。",
             "checkoutFootnote": "安全なStripeのページでお支払い後、こちらに戻ります。"
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "今月、{date}にリセット",
             "monthOf": "{total}中{left}",
             "fromPacks": "パック分、有効期限なし",
-            "packs": "クレジットパック",
-            "packLine": "{count, plural, other {#クレジット}}で{price}、1回払い",
-            "lessAria": "1パック減らす",
-            "moreAria": "1パック増やす",
-            "addsCredits": "+<n></n>{count, plural, other {クレジット}}",
             "seeUsage": "使用状況を見る",
-            "pay": "<amount></amount>を支払う",
-            "payOnStripe": "Stripeで支払う",
-            "chargedOnce": "1回のみの請求です。クレジットはすぐに追加されます。",
-            "checkoutFootnote": "安全なStripeのページでお支払い後、こちらに戻ります。",
             "acceptTerms": "先に利用規約に同意してください",
             "trialLeft": "トライアルの{trial}クレジットの残りです。Proでは毎月{monthly}クレジットが追加されます。",
             "packsAfterTrial": "クレジットパックはProの開始後に購入できます。",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, other {#クレジットを追加しました}}",
                 "body": "現在のクレジットは{count, plural, other {#クレジット}}です。",
                 "chargedTo": "{card}に請求"
-            }
+            },
+            "popular": "一番人気",
+            "creditsWord": "{count, plural, other {クレジット}}",
+            "payAmount": "{amount}を支払う"
         },
         "usage": {
             "lastDays": "{count, plural, =1 {過去1日} other {過去#日間}} · {credits}クレジット",

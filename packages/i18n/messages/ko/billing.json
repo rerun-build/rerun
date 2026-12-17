@@ -83,15 +83,6 @@
             "addedTitle": "크레딧 추가됨",
             "addedBody": "{count, plural, other {#크레딧이 워크스페이스에 추가됐어요}}. 크레딧은 만료되지 않고, 동료는 멈춘 곳부터 다시 일해요.",
             "title": "{brand} 크레딧 구매",
-            "eachPack": "팩 하나당 {count, plural, other {#크레딧}}, 가격 {price}, 1회 결제예요. 만료되지 않아요.",
-            "packs": "{count, plural, other {#팩}}",
-            "packCredits": "{count, plural, other {#크레딧}}, 만료 없음",
-            "lessAria": "팩 하나 빼기",
-            "moreAria": "팩 하나 추가",
-            "dueBeforeTax": "오늘 결제 금액, 세금 별도",
-            "buy": "크레딧 구매",
-            "payOnStripe": "Stripe에서 결제",
-            "chargedOnce": "이 카드로 한 번만 결제돼요.",
             "checkoutFootnote": "안전한 Stripe 페이지에서 결제한 뒤 여기로 돌아와요."
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "이번 달, {date} 초기화",
             "monthOf": "{total} 중 {left}",
             "fromPacks": "팩 크레딧, 만료 없음",
-            "packs": "크레딧 팩",
-            "packLine": "{count, plural, other {#크레딧}}, 가격 {price}, 1회 결제",
-            "lessAria": "팩 하나 빼기",
-            "moreAria": "팩 하나 추가",
-            "addsCredits": "+<n></n>{count, plural, other {크레딧}}",
             "seeUsage": "사용량 보기",
-            "pay": "<amount></amount> 결제",
-            "payOnStripe": "Stripe에서 결제",
-            "chargedOnce": "한 번만 결제돼요. 크레딧은 바로 추가돼요.",
-            "checkoutFootnote": "안전한 Stripe 페이지에서 결제한 뒤 여기로 돌아와요.",
             "acceptTerms": "먼저 약관에 동의하세요",
             "trialLeft": "남은 체험 크레딧 (총 {trial}). Pro는 매달 {monthly}크레딧을 더 줘요.",
             "packsAfterTrial": "크레딧 팩은 Pro를 시작하면 열려요.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, other {#크레딧 추가됨}}",
                 "body": "이제 {count, plural, other {#크레딧}}이 있어요.",
                 "chargedTo": "결제 카드: {card}"
-            }
+            },
+            "popular": "가장 인기",
+            "creditsWord": "{count, plural, other {크레딧}}",
+            "payAmount": "{amount} 결제"
         },
         "usage": {
             "lastDays": "{count, plural, one {최근 하루} other {최근 #일}} · {credits}크레딧",

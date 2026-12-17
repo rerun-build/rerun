@@ -83,15 +83,6 @@
             "addedTitle": "Кредиты добавлены",
             "addedBody": "{count, plural, one {# кредит уже} few {# кредита уже} many {# кредитов уже} other {# кредита уже}} в вашем пространстве. Они не сгорают, а коллеги продолжат с того места, где остановились.",
             "title": "Купить кредиты {brand}",
-            "eachPack": "Каждый пакет добавляет {count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} за {price}, оплата один раз. Они не сгорают.",
-            "packs": "{count, plural, one {# пакет} few {# пакета} many {# пакетов} other {# пакета}}",
-            "packCredits": "{count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}, не сгорают",
-            "lessAria": "На один пакет меньше",
-            "moreAria": "На один пакет больше",
-            "dueBeforeTax": "К оплате сегодня, до налога",
-            "buy": "Купить кредиты",
-            "payOnStripe": "Оплатить в Stripe",
-            "chargedOnce": "Спишется один раз с этой карты.",
             "checkoutFootnote": "Вы платите на защищённой странице Stripe, затем возвращаетесь сюда."
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "В этом месяце, обновится {date}",
             "monthOf": "{left} из {total}",
             "fromPacks": "Из пакетов, не сгорают",
-            "packs": "Пакеты кредитов",
-            "packLine": "{count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} за {price}, оплата один раз",
-            "lessAria": "На один пакет меньше",
-            "moreAria": "На один пакет больше",
-            "addsCredits": "+<n></n> {count, plural, one {кредит} few {кредита} many {кредитов} other {кредита}}",
             "seeUsage": "Расход",
-            "pay": "Оплатить <amount></amount>",
-            "payOnStripe": "Оплатить в Stripe",
-            "chargedOnce": "Списывается один раз. Кредиты поступят сразу.",
-            "checkoutFootnote": "Вы платите на защищённой странице Stripe, затем возвращаетесь сюда.",
             "acceptTerms": "Сначала примите условия",
             "trialLeft": "Осталось пробных кредитов, из {trial}. Pro добавляет ещё {monthly} каждый месяц.",
             "packsAfterTrial": "Пакеты кредитов откроются, когда начнётся Pro.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {Добавлен # кредит} few {Добавлено # кредита} many {Добавлено # кредитов} other {Добавлено # кредита}}",
                 "body": "Теперь у вас {count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}.",
                 "chargedTo": "Списано с {card}"
-            }
+            },
+            "popular": "Самый популярный",
+            "creditsWord": "{count, plural, one {кредит} few {кредита} many {кредитов} other {кредита}}",
+            "payAmount": "Оплатить {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, =1 {Последний день} one {Последний # день} few {Последние # дня} many {Последние # дней} other {Последние # дня}} · кредитов: {credits}",

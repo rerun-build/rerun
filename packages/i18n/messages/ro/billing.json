@@ -83,15 +83,6 @@
             "addedTitle": "Credite adăugate",
             "addedBody": "{count, plural, one {# credit este} few {# credite sunt} other {# de credite sunt}} în spațiul de lucru. Nu expiră niciodată, iar coworkerii dvs. continuă de unde au rămas.",
             "title": "Cumpărați credite {brand}",
-            "eachPack": "Fiecare pachet adaugă {count, plural, one {# credit} few {# credite} other {# de credite}} pentru {price}, plătit o singură dată. Nu expiră niciodată.",
-            "packs": "{count, plural, one {# pachet} few {# pachete} other {# de pachete}}",
-            "packCredits": "{count, plural, one {# credit} few {# credite} other {# de credite}}, fără expirare",
-            "lessAria": "Un pachet mai puțin",
-            "moreAria": "Un pachet în plus",
-            "dueBeforeTax": "De plată azi, fără taxe",
-            "buy": "Cumpărați credite",
-            "payOnStripe": "Plătiți pe Stripe",
-            "chargedOnce": "Plată unică pe acest card.",
             "checkoutFootnote": "Plătiți pe o pagină Stripe securizată, apoi reveniți aici."
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "Luna aceasta, resetare pe {date}",
             "monthOf": "{left} din {total}",
             "fromPacks": "Din pachete, fără expirare",
-            "packs": "Pachete de credite",
-            "packLine": "{count, plural, one {# credit} few {# credite} other {# de credite}} pentru {price}, plătit o dată",
-            "lessAria": "Un pachet mai puțin",
-            "moreAria": "Un pachet în plus",
-            "addsCredits": "+<n></n> {count, plural, one {credit} few {credite} other {de credite}}",
             "seeUsage": "Vedeți consumul",
-            "pay": "Plătiți <amount></amount>",
-            "payOnStripe": "Plătiți pe Stripe",
-            "chargedOnce": "Plată unică. Creditele ajung imediat.",
-            "checkoutFootnote": "Plătiți pe o pagină Stripe securizată, apoi reveniți aici.",
             "acceptTerms": "Acceptați mai întâi termenii",
             "trialLeft": "Credite de probă rămase, din {trial}. Pro adaugă încă {monthly} în fiecare lună.",
             "packsAfterTrial": "Pachetele de credite apar odată cu Pro.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {# credit adăugat} few {# credite adăugate} other {# de credite adăugate}}",
                 "body": "Acum aveți {count, plural, one {# credit} few {# credite} other {# de credite}}.",
                 "chargedTo": "Debitat de pe {card}"
-            }
+            },
+            "popular": "Cel mai popular",
+            "creditsWord": "{count, plural, one {credit} few {credite} other {de credite}}",
+            "payAmount": "Plătiți {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, one {Ultima zi} few {Ultimele # zile} other {Ultimele # de zile}} · credite: {credits}",

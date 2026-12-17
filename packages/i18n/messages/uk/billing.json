@@ -83,15 +83,6 @@
             "addedTitle": "Кредити додано",
             "addedBody": "{count, plural, one {# кредит уже} few {# кредити вже} many {# кредитів уже} other {# кредиту вже}} у вашому робочому просторі. Вони не згоряють, а ваші колеги продовжать з того місця, де зупинилися.",
             "title": "Купити кредити {brand}",
-            "eachPack": "Кожен пакет додає {count, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}} за {price}, разовий платіж. Вони не згоряють.",
-            "packs": "{count, plural, one {# пакет} few {# пакети} many {# пакетів} other {# пакета}}",
-            "packCredits": "{count, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}}, не згоряють",
-            "lessAria": "На один пакет менше",
-            "moreAria": "На один пакет більше",
-            "dueBeforeTax": "До сплати сьогодні, без податку",
-            "buy": "Купити кредити",
-            "payOnStripe": "Сплатити в Stripe",
-            "chargedOnce": "Одноразове списання з цієї картки.",
             "checkoutFootnote": "Ви сплачуєте на захищеній сторінці Stripe, а потім повертаєтеся сюди."
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "Цього місяця, скидання {date}",
             "monthOf": "{left} з {total}",
             "fromPacks": "З пакетів, не згоряють",
-            "packs": "Пакети кредитів",
-            "packLine": "{count, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}} за {price}, разовий платіж",
-            "lessAria": "На один пакет менше",
-            "moreAria": "На один пакет більше",
-            "addsCredits": "+<n></n> {count, plural, one {кредит} few {кредити} many {кредитів} other {кредиту}}",
             "seeUsage": "Використання",
-            "pay": "Сплатити <amount></amount>",
-            "payOnStripe": "Сплатити в Stripe",
-            "chargedOnce": "Одноразове списання. Кредити надходять одразу.",
-            "checkoutFootnote": "Ви сплачуєте на захищеній сторінці Stripe, а потім повертаєтеся сюди.",
             "acceptTerms": "Спершу прийміть умови",
             "trialLeft": "Залишок пробних кредитів із {trial}. Pro щомісяця додає ще {monthly}.",
             "packsAfterTrial": "Пакети кредитів стануть доступні, коли почнеться Pro.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {Додано # кредит} few {Додано # кредити} many {Додано # кредитів} other {Додано # кредиту}}",
                 "body": "Тепер у вас {count, plural, one {# кредит} few {# кредити} many {# кредитів} other {# кредиту}}.",
                 "chargedTo": "Списано з {card}"
-            }
+            },
+            "popular": "Найпопулярніший",
+            "creditsWord": "{count, plural, one {кредит} few {кредити} many {кредитів} other {кредиту}}",
+            "payAmount": "Сплатити {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, one {Останній день} few {Останні # дні} many {Останні # днів} other {Останні # дня}} · кредитів: {credits}",

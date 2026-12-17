@@ -83,15 +83,6 @@
             "addedTitle": "הקרדיטים נוספו",
             "addedBody": "{count, plural, one {קרדיט אחד נמצא} two {# קרדיטים נמצאים} other {# קרדיטים נמצאים}} בסביבת העבודה שלך. הם לא פגים, והעמיתים שלך ממשיכים מהמקום שבו עצרו.",
             "title": "לקנות קרדיטים של {brand}",
-            "eachPack": "כל חבילה מוסיפה {count, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} ב-{price}, בתשלום חד-פעמי. הם לא פגים.",
-            "packs": "{count, plural, one {חבילה אחת} two {# חבילות} other {# חבילות}}",
-            "packCredits": "{count, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}}, ללא תפוגה",
-            "lessAria": "חבילה אחת פחות",
-            "moreAria": "חבילה אחת יותר",
-            "dueBeforeTax": "לתשלום היום, לפני מס",
-            "buy": "לקנות קרדיטים",
-            "payOnStripe": "לשלם ב-Stripe",
-            "chargedOnce": "חיוב חד-פעמי בכרטיס הזה.",
             "checkoutFootnote": "התשלום מתבצע בדף מאובטח של Stripe, ואז חוזרים לכאן."
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "החודש, מתאפס ב-{date}",
             "monthOf": "{left} מתוך {total}",
             "fromPacks": "מחבילות, ללא תפוגה",
-            "packs": "חבילות קרדיטים",
-            "packLine": "{count, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}} ב-{price}, תשלום חד־פעמי",
-            "lessAria": "חבילה אחת פחות",
-            "moreAria": "חבילה אחת יותר",
-            "addsCredits": "+<n></n> {count, plural, one {קרדיט} two {קרדיטים} other {קרדיטים}}",
             "seeUsage": "לראות שימוש",
-            "pay": "לשלם <amount></amount>",
-            "payOnStripe": "לשלם ב-Stripe",
-            "chargedOnce": "חיוב חד־פעמי. הקרדיטים נכנסים מיד.",
-            "checkoutFootnote": "התשלום מתבצע בדף מאובטח של Stripe, ואז חוזרים לכאן.",
             "acceptTerms": "יש לאשר קודם את התנאים",
             "trialLeft": "קרדיטי ניסיון שנותרו, מתוך {trial}. Pro מוסיף עוד {monthly} כל חודש.",
             "packsAfterTrial": "חבילות קרדיטים נפתחות כש-Pro מתחיל.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {נוסף קרדיט אחד} two {נוספו # קרדיטים} other {נוספו # קרדיטים}}",
                 "body": "יש לך עכשיו {count, plural, one {קרדיט אחד} two {# קרדיטים} other {# קרדיטים}}.",
                 "chargedTo": "חויב בכרטיס {card}"
-            }
+            },
+            "popular": "הכי פופולרי",
+            "creditsWord": "{count, plural, one {קרדיט} two {קרדיטים} other {קרדיטים}}",
+            "payAmount": "לשלם {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, one {היום האחרון} two {היומיים האחרונים} other {# הימים האחרונים}} · {credits} קרדיטים",

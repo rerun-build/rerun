@@ -1,25 +1,22 @@
 'use client'
 
-import { BASE_PLAN_CREDITS, CREDIT_PACK_PRICE_CENTS, CREDITS_PER_PACK, MAX_CREDIT_PACKS_PER_PURCHASE, TRIAL_CREDITS, creditsFromMicros, formatCredits } from '@rerun/contracts'
+import { BASE_PLAN_CREDITS, TRIAL_CREDITS, creditsFromMicros, formatCredits } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
 
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
-import { runCreditPurchase } from '@/ee/lib/billing/plan-payment'
 import type { SubscriptionState } from '@/ee/services/billing'
-import { useErrorText } from '@/hooks/useErrorText'
-import { cn } from '@/lib/utils'
 import { useSession } from '@/supabase/session/SessionProvider'
 
-import { useCreditQuote } from '../CreditPane'
+import { ShowcasePacks } from '../credit-packs/ShowcasePacks'
+import { useCreditPackPurchase } from '../credit-packs/useCreditPackPurchase'
 import { RerunCreditSwitch } from '../credit-usage/RerunCreditSwitch'
 import { UsageChart } from '../credit-usage/UsageChart'
 import type { CreditUsageState } from '../credit-usage/useCreditUsage'
-import { CountFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd } from '../parts'
+import { CountFlow, PayFooter, SummaryRows, usd } from '../parts'
 import { LOW_CREDITS } from './account'
-import { billingDate, CardLine, Explain, Note, Panel, Stepper, TILE_FRAME } from './bits'
+import { billingDate, CardLine, Explain, Note, Panel } from './bits'
 import type { PanelProps, TilesData } from './views'
 
 export function creditsLeftOf(credit: CreditUsageState): { left: number; whole: number } {
@@ -50,23 +47,7 @@ export function CreditsPanel({
     onDone: PanelProps['onDone']
 }) {
     const t = useTranslations('billing.tiles.credits')
-    const locale = useLocale()
-    const errorText = useErrorText()
-    const { workspace } = useSession()
-    const credit = data.credit
-    const balance = credit.balance
-    const figures = creditsLeftOf(credit)
-    const [packs, setPacks] = useState(1)
-    const [accepted, setAccepted] = useState(false)
-    const [submitting, setSubmitting] = useState(false)
-    const [error, setError] = useState<string | null>(null)
-    const { quote, loading, settled } = useCreditQuote(packs)
-    const onCheckout = !!quote && !quote.card
-    const needsConsent = settled && !onCheckout && !accepted
-    const lockedReason = lockedReasonOf(state, t)
-    const listCents = packs * CREDIT_PACK_PRICE_CENTS
-    const card = quote?.card ?? state.card
-    const monthlyMicros = workspace?.rerun_budget_micros ?? 0
+    const figures = creditsLeftOf(data.credit)
 
     if (state.status === 'trialing') {
         return (
@@ -82,25 +63,29 @@ export function CreditsPanel({
         )
     }
 
-    const buy = async () => {
-        setSubmitting(true)
-        setError(null)
-        const result = await runCreditPurchase(packs)
-        if (!result.ok) {
-            setSubmitting(false)
-            return setError(errorText(result))
-        }
-        if (result.kind === 'checkout') return window.location.assign(result.url)
-        setSubmitting(false)
-        const added = packs * CREDITS_PER_PACK
-        onDone({
-            title: t('success.title', { count: added }),
-            body: t('success.body', { count: figures.left + added }),
-            rows: card ? [{ label: t('success.chargedTo', { card: `${cardBrandName(card.brand)} •••• ${card.last4}` }), value: usd(quote?.dueTodayCents ?? listCents) }] : undefined,
-        })
-    }
+    return <PaidCreditsPanel state={state} data={data} go={go} onDone={onDone} />
+}
 
-    const price = loading ? <Skeleton className="inline-block h-4 w-14" /> : <UsdFlow cents={quote?.dueTodayCents ?? listCents} />
+// Mounted only once packs are on sale, so a trial quotes nothing with Stripe.
+function PaidCreditsPanel({ state, data, go, onDone }: Parameters<typeof CreditsPanel>[0]) {
+    const t = useTranslations('billing.tiles.credits')
+    const locale = useLocale()
+    const { workspace } = useSession()
+    const credit = data.credit
+    const balance = credit.balance
+    const figures = creditsLeftOf(credit)
+    const monthlyMicros = workspace?.rerun_budget_micros ?? 0
+    const purchase = useCreditPackPurchase({
+        lockedReason: lockedReasonOf(state, t),
+        onPaid: ({ added, chargedCents, card }) => {
+            const charged = card ?? state.card
+            onDone({
+                title: t('success.title', { count: added }),
+                body: t('success.body', { count: figures.left + added }),
+                rows: charged ? [{ label: t('success.chargedTo', { card: `${cardBrandName(charged.brand)} •••• ${charged.last4}` }), value: usd(chargedCents) }] : undefined,
+            })
+        },
+    })
 
     return (
         <Panel>
@@ -122,35 +107,20 @@ export function CreditsPanel({
                     { label: t('fromPacks'), value: formatCredits(balance?.topupLeftMicros ?? 0, locale) },
                 ]}
             />
-            <div className={cn('flex flex-col gap-3 p-4', TILE_FRAME)}>
-                <div className="flex items-center gap-3">
-                    <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium">{t('packs')}</p>
-                        <p className="text-xs text-muted-foreground">{t('packLine', { count: CREDITS_PER_PACK, price: usd(CREDIT_PACK_PRICE_CENTS) })}</p>
-                    </div>
-                    <Stepper value={packs} min={1} max={lockedReason ? 1 : MAX_CREDIT_PACKS_PER_PURCHASE} onChange={setPacks} lessLabel={t('lessAria')} moreLabel={t('moreAria')} moreReason={lockedReason} />
-                </div>
-                <div className="flex items-baseline justify-between border-t border-border pt-3 text-sm">
-                    <span className="text-muted-foreground">{t.rich('addsCredits', { count: packs * CREDITS_PER_PACK, n: () => <CountFlow value={packs * CREDITS_PER_PACK} /> })}</span>
-                    <span className="text-base font-medium tabular-nums">{price}</span>
-                </div>
-            </div>
+            <ShowcasePacks
+                onPay={purchase.pay}
+                prices={purchase.prices}
+                paying={purchase.paying}
+                disabled={!purchase.settled}
+                disabledReason={purchase.disabledReason}
+                error={purchase.error}
+                consent={purchase.consent}
+            />
+            {purchase.settled && !purchase.onCheckout && <CardLine card={purchase.card ?? state.card} />}
             <RerunCreditSwitch paused={credit.paused} />
             <button type="button" onClick={() => go('usage')} className="w-fit text-sm text-brand underline-offset-4 hover:underline">
                 {t('seeUsage')}
             </button>
-            {!onCheckout && <CardLine card={card} />}
-            <PayFooter
-                cta={onCheckout ? t('payOnStripe') : t.rich('pay', { amount: () => price })}
-                footnote={onCheckout ? t('checkoutFootnote') : t('chargedOnce')}
-                onClick={() => void buy()}
-                loading={submitting}
-                disabled={!!lockedReason || needsConsent || loading}
-                disabledReason={lockedReason ?? (needsConsent ? t('acceptTerms') : undefined)}
-                error={error}
-            >
-                {settled && !onCheckout && !lockedReason && <TermsConsent checked={accepted} onChange={setAccepted} />}
-            </PayFooter>
         </Panel>
     )
 }

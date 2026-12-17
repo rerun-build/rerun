@@ -83,15 +83,6 @@
             "addedTitle": "تمت إضافة الأرصدة",
             "addedBody": "{count, plural, zero {لا أرصدة في مساحة عملك} one {رصيد واحد في مساحة عملك} two {رصيدان في مساحة عملك} few {# أرصدة في مساحة عملك} many {# رصيدًا في مساحة عملك} other {# رصيد في مساحة عملك}}. لا تنتهي صلاحيتها أبدًا، ويستأنف زملاؤك من حيث توقفوا.",
             "title": "شراء أرصدة {brand}",
-            "eachPack": "تضيف كل حزمة {count, plural, zero {لا أرصدة} one {رصيدًا واحدًا} two {رصيدين} few {# أرصدة} many {# رصيدًا} other {# رصيد}} مقابل {price}، تُدفع مرة واحدة. لا تنتهي صلاحيتها أبدًا.",
-            "packs": "{count, plural, zero {لا حزم} one {حزمة واحدة} two {حزمتان} few {# حزم} many {# حزمة} other {# حزمة}}",
-            "packCredits": "{count, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}}، لا تنتهي صلاحيتها",
-            "lessAria": "حزمة أقل",
-            "moreAria": "حزمة أخرى",
-            "dueBeforeTax": "المستحق اليوم، قبل الضريبة",
-            "buy": "شراء أرصدة",
-            "payOnStripe": "الدفع عبر Stripe",
-            "chargedOnce": "يُخصم مرة واحدة من هذه البطاقة.",
             "checkoutFootnote": "تدفع على صفحة Stripe آمنة، ثم تعود إلى هنا."
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "هذا الشهر، يُعاد الضبط في {date}",
             "monthOf": "{left} من {total}",
             "fromPacks": "من الحزم، لا تنتهي صلاحيتها أبدًا",
-            "packs": "حزم الأرصدة",
-            "packLine": "{count, plural, zero {لا أرصدة} one {رصيد واحد} two {رصيدان} few {# أرصدة} many {# رصيدًا} other {# رصيد}} مقابل {price}، تُدفع مرة واحدة",
-            "lessAria": "حزمة أقل",
-            "moreAria": "حزمة أخرى",
-            "addsCredits": "+<n></n> {count, plural, zero {رصيد} one {رصيد} two {رصيد} few {أرصدة} many {رصيدًا} other {رصيد}}",
             "seeUsage": "عرض الاستخدام",
-            "pay": "ادفع <amount></amount>",
-            "payOnStripe": "الدفع عبر Stripe",
-            "chargedOnce": "يُخصم مرة واحدة. تصل الأرصدة فورًا.",
-            "checkoutFootnote": "تدفع على صفحة Stripe آمنة، ثم تعود إلى هنا.",
             "acceptTerms": "وافق على الشروط أولًا",
             "trialLeft": "أرصدة التجربة المتبقية من أصل {trial}. تضيف خطة Pro {monthly} أخرى كل شهر.",
             "packsAfterTrial": "تُتاح حزم الأرصدة عند بدء Pro.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, zero {لم تُضف أي أرصدة} one {أُضيف رصيد واحد} two {أُضيف رصيدان} few {أُضيفت # أرصدة} many {أُضيف # رصيدًا} other {أُضيف # رصيد}}",
                 "body": "{count, plural, zero {ليس لديك أي رصيد الآن.} one {لديك الآن رصيد واحد.} two {لديك الآن رصيدان.} few {لديك الآن # أرصدة.} many {لديك الآن # رصيدًا.} other {لديك الآن # رصيد.}}",
                 "chargedTo": "خُصم من {card}"
-            }
+            },
+            "popular": "الأكثر شيوعًا",
+            "creditsWord": "{count, plural, zero {رصيد} one {رصيد} two {رصيدان} few {أرصدة} many {رصيدًا} other {رصيد}}",
+            "payAmount": "ادفع {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, zero {آخر 0 يوم} one {آخر يوم} two {آخر يومين} few {آخر # أيام} many {آخر # يومًا} other {آخر # يوم}} · {credits} رصيد",

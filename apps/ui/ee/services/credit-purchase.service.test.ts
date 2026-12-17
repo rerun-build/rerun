@@ -5,7 +5,7 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { fakeSupabase, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { assertPaymentAwaitsConfirmation, ensureStripeCustomer } from './billing'
-import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPurchase, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase, settleCreditInvoice } from './credit-purchase.service'
+import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPacks, recordCreditCheckoutSession, recordCreditInvoice, refundCreditPurchase, settleCreditInvoice } from './credit-purchase.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
@@ -51,10 +51,10 @@ beforeEach(() => {
     vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.stripe.test/cs_1' } as never)
 })
 
-describe('quoteCreditPurchase', () => {
+describe('quoteCreditPacks', () => {
     it('quotes the invoice the card is about to pay, tax included', async () => {
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ total: 2400, total_taxes: [{ amount: 400 }] } as never)
-        await expect(quoteCreditPurchase(2)).resolves.toEqual({ dueTodayCents: 2400, taxCents: 400, taxIncluded: true, card: { brand: 'visa', last4: '4242', expMonth: 12, expYear: 2030 } })
+        await expect(quoteCreditPacks([2])).resolves.toEqual([{ dueTodayCents: 2400, taxCents: 400, taxIncluded: true, card: { brand: 'visa', last4: '4242', expMonth: 12, expYear: 2030 } }])
         expect(vi.mocked(stripe.invoices.createPreview).mock.calls[0][0]).toMatchObject({ invoice_items: [{ price: 'price_credit_once', quantity: 2 }], automatic_tax: { enabled: true } })
     })
 
@@ -63,7 +63,7 @@ describe('quoteCreditPurchase', () => {
             customer({ address: { line1: '1 rue de Rivoli', city: 'Paris', postal_code: '75001', country: 'FR' }, tax_ids: { data: [{ type: 'eu_vat', value: 'FR12345678901' }] } }) as never,
         )
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ total: 1000, total_taxes: [] } as never)
-        await quoteCreditPurchase(1)
+        await quoteCreditPacks([1])
         const params = vi.mocked(stripe.invoices.createPreview).mock.calls[0][0]!
         expect(params).not.toHaveProperty('customer')
         expect(params.customer_details).toMatchObject({ address: { line1: '1 rue de Rivoli', city: 'Paris', postal_code: '75001', country: 'FR' }, tax_exempt: 'none', tax_ids: [{ type: 'eu_vat', value: 'FR12345678901' }] })
@@ -72,17 +72,31 @@ describe('quoteCreditPurchase', () => {
     it('takes a credit balance off what the card pays', async () => {
         vi.mocked(stripe.customers.retrieve).mockResolvedValue(customer({ balance: -500 }) as never)
         vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ total: 1200, total_taxes: [{ amount: 200 }] } as never)
-        await expect(quoteCreditPurchase(1)).resolves.toMatchObject({ dueTodayCents: 700, taxCents: 200 })
+        await expect(quoteCreditPacks([1])).resolves.toMatchObject([{ dueTodayCents: 700, taxCents: 200 }])
     })
 
     it('quotes the bare price for a workspace that will pay on Checkout', async () => {
         workspace = { stripe_customer_id: null, stripe_subscription_id: null }
-        await expect(quoteCreditPurchase(3)).resolves.toEqual({ dueTodayCents: 3000, taxCents: 0, taxIncluded: false, card: null })
+        await expect(quoteCreditPacks([3, 5])).resolves.toEqual([
+            { dueTodayCents: 3000, taxCents: 0, taxIncluded: false, card: null },
+            { dueTodayCents: 5000, taxCents: 0, taxIncluded: false, card: null },
+        ])
         expect(stripe.invoices.createPreview).not.toHaveBeenCalled()
     })
 
+    it('loads the customer once and previews every amount, in order', async () => {
+        vi.mocked(stripe.invoices.createPreview).mockImplementation((async (params: { invoice_items: { quantity: number }[] }) => {
+            const cents = params.invoice_items[0].quantity * 1000
+            return { total: cents * 1.2, total_taxes: [{ amount: cents * 0.2 }] }
+        }) as never)
+        const quotes = await quoteCreditPacks([1, 5, 50])
+        expect(quotes.map(quote => quote.dueTodayCents)).toEqual([1200, 6000, 60000])
+        expect(stripe.customers.retrieve).toHaveBeenCalledTimes(1)
+        expect(stripe.invoices.createPreview).toHaveBeenCalledTimes(3)
+    })
+
     it.each([[0], [101], [1.5]])('refuses %s packs', async packs => {
-        await expect(quoteCreditPurchase(packs)).rejects.toThrow()
+        await expect(quoteCreditPacks([1, packs])).rejects.toThrow()
     })
 })
 

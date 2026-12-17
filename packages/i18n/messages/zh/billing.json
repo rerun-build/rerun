@@ -83,15 +83,6 @@
             "addedTitle": "积分已添加",
             "addedBody": "{count, plural, other {# 积分已存入您的工作区。}}积分永不过期，您的同事会从停下的地方继续。",
             "title": "购买 {brand} 积分",
-            "eachPack": "每个积分包以 {price} 一次性付款，增加 {count, plural, other {# 积分}}，永不过期。",
-            "packs": "{count, plural, other {# 个积分包}}",
-            "packCredits": "{count, plural, other {# 积分}}，永不过期",
-            "lessAria": "减少一个积分包",
-            "moreAria": "增加一个积分包",
-            "dueBeforeTax": "今日应付，税前",
-            "buy": "购买积分",
-            "payOnStripe": "在 Stripe 上付款",
-            "chargedOnce": "从此卡一次性扣款。",
             "checkoutFootnote": "您将在安全的 Stripe 页面付款，然后返回此处。"
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "本月，{date} 重置",
             "monthOf": "{left} / {total}",
             "fromPacks": "来自积分包，永不过期",
-            "packs": "积分包",
-            "packLine": "{count, plural, other {# 积分}}，{price}，一次性付款",
-            "lessAria": "减少一个积分包",
-            "moreAria": "增加一个积分包",
-            "addsCredits": "+<n></n> {count, plural, other {积分}}",
             "seeUsage": "查看用量",
-            "pay": "支付 <amount></amount>",
-            "payOnStripe": "在 Stripe 上付款",
-            "chargedOnce": "一次性扣款。积分立即到账。",
-            "checkoutFootnote": "您将在安全的 Stripe 页面付款，然后返回此处。",
             "acceptTerms": "请先接受条款",
             "trialLeft": "剩余试用积分，共 {trial}。Pro 每月再增加 {monthly}。",
             "packsAfterTrial": "Pro 开始后即可购买积分包。",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, other {已添加 # 积分}}",
                 "body": "您现在有 {count, plural, other {# 积分}}。",
                 "chargedTo": "已从 {card} 扣款"
-            }
+            },
+            "popular": "最受欢迎",
+            "creditsWord": "{count, plural, other {积分}}",
+            "payAmount": "支付 {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, other {最近 # 天}} · {credits} 积分",

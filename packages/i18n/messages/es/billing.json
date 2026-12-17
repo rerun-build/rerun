@@ -65,15 +65,6 @@
             "addedTitle": "Créditos añadidos",
             "addedBody": "{count, plural, one {# crédito está} other {# créditos están}} en tu workspace. No caducan nunca, y tus coworkers retoman donde se quedaron.",
             "title": "Comprar créditos de {brand}",
-            "eachPack": "Cada pack añade {count, plural, one {# crédito} other {# créditos}} por {price}, en un solo pago. No caducan nunca.",
-            "packs": "{count, plural, one {# pack} other {# packs}}",
-            "packCredits": "{count, plural, one {# crédito} other {# créditos}}, sin caducidad",
-            "lessAria": "Un pack menos",
-            "moreAria": "Un pack más",
-            "dueBeforeTax": "A pagar hoy, sin impuestos",
-            "buy": "Comprar créditos",
-            "payOnStripe": "Pagar en Stripe",
-            "chargedOnce": "Se cobra una sola vez a esta tarjeta.",
             "checkoutFootnote": "Pagas en una página segura de Stripe y luego vuelves aquí."
         },
         "referrals": {
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "Este mes, se reinicia el {date}",
             "monthOf": "{left} de {total}",
             "fromPacks": "De packs, nunca caducan",
-            "packs": "Packs de créditos",
-            "packLine": "{count, plural, one {# crédito} other {# créditos}} por {price}, pago único",
-            "lessAria": "Un pack menos",
-            "moreAria": "Un pack más",
-            "addsCredits": "+<n></n> {count, plural, one {crédito} other {créditos}}",
             "seeUsage": "Ver uso",
-            "pay": "Pagar <amount></amount>",
-            "payOnStripe": "Pagar en Stripe",
-            "chargedOnce": "Se cobra una vez. Los créditos llegan al instante.",
-            "checkoutFootnote": "Pagas en una página segura de Stripe y luego vuelves aquí.",
             "acceptTerms": "Primero acepta las condiciones",
             "trialLeft": "Créditos de prueba restantes, de {trial}. Pro añade {monthly} más cada mes.",
             "packsAfterTrial": "Los packs de créditos se abren cuando empieza Pro.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {# crédito añadido} other {# créditos añadidos}}",
                 "body": "Ahora tienes {count, plural, one {# crédito} other {# créditos}}.",
                 "chargedTo": "Cobrado en {card}"
-            }
+            },
+            "popular": "Más popular",
+            "creditsWord": "{count, plural, one {crédito} other {créditos}}",
+            "payAmount": "Pagar {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, one {Último día} other {Últimos # días}} · {credits} créditos",

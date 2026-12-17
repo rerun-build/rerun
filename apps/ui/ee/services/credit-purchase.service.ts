@@ -73,11 +73,16 @@ function taxedCustomerDetails(customer: Stripe.Customer): Stripe.InvoiceCreatePr
     }
 }
 
-export async function quoteCreditPurchase(packs: number): Promise<CreditQuote> {
-    assertPacks(packs)
+// What Stripe would charge today for each of these numbers of packs, in their order: the customer is
+// loaded once and the previews run side by side.
+export async function quoteCreditPacks(packsList: number[]): Promise<CreditQuote[]> {
+    packsList.forEach(assertPacks)
     const context = await loadPurchaseContext()
-    if (!chargeable(context)) return { dueTodayCents: packs * CREDIT_PACK_PRICE_CENTS, taxCents: 0, taxIncluded: false, card: null }
+    if (!chargeable(context)) return packsList.map(packs => ({ dueTodayCents: packs * CREDIT_PACK_PRICE_CENTS, taxCents: 0, taxIncluded: false, card: null }))
+    return Promise.all(packsList.map(packs => previewQuote(context, packs)))
+}
 
+async function previewQuote(context: PurchaseContext & { customer: Stripe.Customer; paymentMethod: Stripe.PaymentMethod }, packs: number): Promise<CreditQuote> {
     const preview = await stripe.invoices.createPreview({
         customer_details: taxedCustomerDetails(context.customer),
         currency: PLAN_CURRENCY,

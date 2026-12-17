@@ -37,7 +37,7 @@ import {
     type SubscriptionState,
 } from '@/ee/services/billing'
 import { loadCancelFlowActivity, type CancelFlowActivity } from '@/ee/services/cancel-flow-activity.service'
-import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPurchase, settleCreditInvoice, type CreditPurchaseResult, type CreditQuote } from '@/ee/services/credit-purchase.service'
+import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPacks, settleCreditInvoice, type CreditPurchaseResult, type CreditQuote } from '@/ee/services/credit-purchase.service'
 import { getCreditUsage } from '@/ee/services/credit-usage.service'
 import { changeLifetimeMachine, getLifetimeBillingState, settleLifetimeAddonsCheckout, type LifetimeBillingState, type LifetimeMachineChange, type LifetimeMachineSelection } from '@/ee/services/lifetime-addons.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
@@ -46,7 +46,7 @@ import { readCancelReason } from '@/ee/lib/billing/read-cancel-reason'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import type { CreditUsage } from '@/ee/lib/billing/credit-usage'
 import { ADDON_MAX_QUANTITIES, BILLING_INTERVALS, MACHINE_SIZES } from '@/ee/lib/billing/plans'
-import { MAX_CREDIT_PACKS_PER_PURCHASE } from '@rerun/contracts'
+import { CREDIT_PACK_OFFERS_USD, MAX_CREDIT_PACKS_PER_PURCHASE } from '@rerun/contracts'
 import { stripe } from '@/ee/lib/billing/stripe'
 import type { TaxIdType } from '@/ee/lib/billing/tax-id'
 import { z } from 'zod'
@@ -66,6 +66,7 @@ async function requireBuyer(): Promise<WorkspaceContext> {
 }
 
 const creditPacksSchema = z.number().int().min(1).max(MAX_CREDIT_PACKS_PER_PURCHASE)
+const creditPacksListSchema = z.array(creditPacksSchema).min(1).max(CREDIT_PACK_OFFERS_USD.length)
 
 const planSelectionSchema = z.object({
     quantities: z.object({
@@ -348,10 +349,10 @@ function planChargeFailure(err: unknown, fallback: ErrorCode = 'changePlanFailed
 
 // --- Rerun credit bought once ---
 
-export async function quoteCreditPurchaseAction(packs: number): Promise<({ ok: true } & CreditQuote) | ActionFailure> {
+export async function quoteCreditPacksAction(packsList: number[]): Promise<{ ok: true; quotes: CreditQuote[] } | ActionFailure> {
     try {
         await requireBuyer()
-        return { ok: true, ...(await quoteCreditPurchase(creditPacksSchema.parse(packs))) }
+        return { ok: true, quotes: await quoteCreditPacks(creditPacksListSchema.parse(packsList)) }
     } catch (err) {
         return failureOf(err, 'quoteCreditFailed')
     }

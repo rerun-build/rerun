@@ -83,15 +83,6 @@
             "addedTitle": "已新增點數",
             "addedBody": "{count, plural, other {# 點數}}已加入您的工作區。點數永不過期，您的同事會從中斷處繼續工作。",
             "title": "購買 {brand} 點數",
-            "eachPack": "每個點數包以 {price} 一次付清，可新增 {count, plural, other {# 點數}}，永不過期。",
-            "packs": "{count, plural, other {# 個點數包}}",
-            "packCredits": "{count, plural, other {# 點數}}，永不過期",
-            "lessAria": "減少一個點數包",
-            "moreAria": "增加一個點數包",
-            "dueBeforeTax": "今日應付，未稅",
-            "buy": "購買點數",
-            "payOnStripe": "在 Stripe 付款",
-            "chargedOnce": "從這張信用卡扣款一次。",
             "checkoutFootnote": "您會在安全的 Stripe 頁面付款，然後回到這裡。"
         }
     },
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "本月，{date} 重設",
             "monthOf": "{left} / {total}",
             "fromPacks": "來自點數包，永不過期",
-            "packs": "點數包",
-            "packLine": "{count, plural, other {# 點數}}，{price}，一次付清",
-            "lessAria": "減少一個點數包",
-            "moreAria": "增加一個點數包",
-            "addsCredits": "+<n></n> {count, plural, other {點數}}",
             "seeUsage": "查看用量",
-            "pay": "支付 <amount></amount>",
-            "payOnStripe": "在 Stripe 付款",
-            "chargedOnce": "只扣款一次，點數會立即入帳。",
-            "checkoutFootnote": "您會在安全的 Stripe 頁面付款，然後回到這裡。",
             "acceptTerms": "請先接受條款",
             "trialLeft": "剩餘試用點數，共 {trial}。Pro 每月再增加 {monthly}。",
             "packsAfterTrial": "Pro 開始後即可購買點數包。",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, other {已新增 # 點數}}",
                 "body": "您現在有 {count, plural, other {# 點數}}。",
                 "chargedTo": "已從 {card} 扣款"
-            }
+            },
+            "popular": "最受歡迎",
+            "creditsWord": "{count, plural, other {點數}}",
+            "payAmount": "支付 {amount}"
         },
         "usage": {
             "lastDays": "{count, plural, other {最近 # 天}} · {credits} 點數",

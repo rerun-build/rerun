@@ -65,15 +65,6 @@
             "addedTitle": "Guthaben hinzugefügt",
             "addedBody": "{count, plural, one {# Credit ist} other {# Credits sind}} in deinem Workspace. Sie verfallen nie, und deine Coworker machen dort weiter, wo sie aufgehört haben.",
             "title": "{brand}-Guthaben kaufen",
-            "eachPack": "Jedes Paket fügt {count, plural, one {# Credit} other {# Credits}} für {price} hinzu, einmal bezahlt. Sie verfallen nie.",
-            "packs": "{count, plural, one {# Paket} other {# Pakete}}",
-            "packCredits": "{count, plural, one {# Credit} other {# Credits}}, verfallen nie",
-            "lessAria": "Ein Paket weniger",
-            "moreAria": "Ein Paket mehr",
-            "dueBeforeTax": "Heute fällig, zzgl. Steuern",
-            "buy": "Guthaben kaufen",
-            "payOnStripe": "Bei Stripe bezahlen",
-            "chargedOnce": "Einmalig von dieser Karte abgebucht.",
             "checkoutFootnote": "Du bezahlst auf einer sicheren Stripe-Seite und kommst dann hierher zurück."
         },
         "referrals": {
@@ -1116,16 +1107,7 @@
             "thisMonthResets": "Diesen Monat, setzt sich am {date} zurück",
             "monthOf": "{left} von {total}",
             "fromPacks": "Aus Paketen, verfallen nie",
-            "packs": "Guthabenpakete",
-            "packLine": "{count, plural, one {# Credit} other {# Credits}} für {price}, einmal bezahlt",
-            "lessAria": "Ein Paket weniger",
-            "moreAria": "Ein Paket mehr",
-            "addsCredits": "+<n></n> {count, plural, one {Credit} other {Credits}}",
             "seeUsage": "Nutzung ansehen",
-            "pay": "<amount></amount> bezahlen",
-            "payOnStripe": "Bei Stripe bezahlen",
-            "chargedOnce": "Einmalig berechnet. Das Guthaben ist sofort da.",
-            "checkoutFootnote": "Du bezahlst auf einer sicheren Stripe-Seite und kommst dann hierher zurück.",
             "acceptTerms": "Akzeptiere zuerst die Bedingungen",
             "trialLeft": "Verbleibendes Testguthaben, von {trial}. Pro fügt jeden Monat {monthly} hinzu.",
             "packsAfterTrial": "Guthabenpakete gibt es, sobald Pro startet.",
@@ -1138,7 +1120,10 @@
                 "title": "{count, plural, one {# Credit hinzugefügt} other {# Credits hinzugefügt}}",
                 "body": "Du hast jetzt {count, plural, one {# Credit} other {# Credits}}.",
                 "chargedTo": "Abgebucht von {card}"
-            }
+            },
+            "popular": "Am beliebtesten",
+            "creditsWord": "{count, plural, one {Credit} other {Credits}}",
+            "payAmount": "{amount} bezahlen"
         },
         "usage": {
             "lastDays": "{count, plural, one {Letzter Tag} other {Letzte # Tage}} · {credits} Credits",
