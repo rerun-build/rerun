@@ -15,6 +15,15 @@ vi.mock('@rerun/cloud/testimonials', () => ({
     testimonialCopy: (testimonial: { quote: string; role: string }) => testimonial,
 }))
 
+// happy-dom cancels motion's animations between steps, and each cancel is an unhandled rejection: the
+// steps swap at once here.
+vi.mock('@rerun/ui/steps', async importOriginal => ({ ...(await importOriginal<object>()), StepTransition: ({ children }: { children: ReactNode }) => <>{children}</> }))
+
+// The app drawn in the brand step's preview reaches the board's stores: the fields are what is tested here.
+vi.mock('../preview/AppPreview', () => ({ AppPreview: () => <div data-app-preview /> }))
+vi.mock('../preview/AuthPreview', () => ({ AuthPreview: () => <div data-auth-preview /> }))
+vi.mock('../preview/PhonePreview', () => ({ PhonePreview: () => <div data-phone-preview /> }))
+
 const actions = vi.hoisted(() => ({ startOrganizationAction: vi.fn(), acceptOrganizationTermsAction: vi.fn(), readOrganizationCheckoutAction: vi.fn() }))
 vi.mock('@/ee/actions/organization-billing.actions', () => actions)
 
@@ -44,6 +53,17 @@ const input = (id: string) => document.getElementById(id) as HTMLInputElement
 const stop = (count: number) => buttons().find(candidate => new RegExp(`^${count}\\D`).test(candidate.textContent ?? ''))
 const slider = () => document.querySelector('[role="slider"]')!
 const submitForm = () => act(async () => (document.getElementById('white-label-start') as HTMLFormElement).requestSubmit())
+// The details, then the brand step: two steps to the payment.
+const continueToPayment = async () => {
+    await submitForm()
+    await submitForm()
+}
+const pickLogo = (file: File) =>
+    act(async () => {
+        const picker = document.querySelector('input[type="file"]') as HTMLInputElement
+        Object.defineProperty(picker, 'files', { value: [file], configurable: true })
+        picker.dispatchEvent(new Event('change', { bubbles: true }))
+    })
 const tickTerms = () => act(async () => (document.querySelector('[role="checkbox"]') as HTMLButtonElement).click())
 const ctas = (label: string) => buttons().filter(candidate => candidate.textContent === label)
 
@@ -130,8 +150,11 @@ describe('the white label sign-up', () => {
         expect(ctas('Continue').some(candidate => !candidate.disabled)).toBe(true)
 
         await submitForm()
+        expect(onContinue).not.toHaveBeenCalled()
+        expect(text()).toContain('Make it yours')
+        await submitForm()
         const values = { name: 'Nordlys', workspaces: 10, trial: true }
-        expect(onContinue).toHaveBeenCalledExactlyOnceWith(values)
+        expect(onContinue).toHaveBeenCalledExactlyOnceWith(values, { color: '#3B6BF6', icon: null })
         expect(text()).toContain('Payment')
         expect(text()).toContain('nordlys.rerun.work · 10 workspaces')
         expect(text()).toContain('Cancel anytime')
@@ -151,7 +174,7 @@ describe('the white label sign-up', () => {
         const { onStart, rendered } = start({ charge: null, initial: { name: 'Studio', workspaces: 10, trial: false } })
         await rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
-        await submitForm()
+        await continueToPayment()
         await tickTerms()
         expect(text()).toContain('$150 today, then every month.')
         expect(text()).toContain('Cancel anytime')
@@ -170,7 +193,7 @@ describe('the white label sign-up', () => {
         vi.useFakeTimers()
         await start({ charge: { todayCents: 0, nextCents: 18000, trialEnd: new Date(Date.UTC(2026, 11, 22, 12)) }, initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
-        await submitForm()
+        await continueToPayment()
         expect(text()).toMatch(/Free until .*22.*, then \$180 a month\./)
     })
 
@@ -180,7 +203,7 @@ describe('the white label sign-up', () => {
         await rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
         expect(input('white-label-email')).toBeNull()
-        await submitForm()
+        await continueToPayment()
         await tickTerms()
         expect(ctas('Start my free trial').every(candidate => candidate.disabled)).toBe(true)
         await act(async () => type(input('white-label-email'), 'not an address'))
@@ -195,15 +218,18 @@ describe('the white label sign-up', () => {
         vi.useFakeTimers()
         await start({ initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
-        await submitForm()
+        await continueToPayment()
         await tickTerms()
         await act(async () => button('Edit')!.click())
         expect(input('white-label-name').value).toBe('Studio')
         expect(document.querySelector('[data-payment]')).not.toBeNull()
+        await continueToPayment()
+        expect((document.querySelector('[role="checkbox"]') as HTMLButtonElement).getAttribute('aria-checked')).toBe('false')
+        await tickTerms()
+        await act(async () => button('Back')!.click())
+        expect(text()).toContain('Make it yours')
         await submitForm()
         expect((document.querySelector('[role="checkbox"]') as HTMLButtonElement).getAttribute('aria-checked')).toBe('false')
-        await act(async () => button('Back')!.click())
-        expect(text()).toContain('Continue')
     })
 
     it('offers the free trial, with nothing due today', async () => {
@@ -218,7 +244,7 @@ describe('the white label sign-up', () => {
         await start({ initial: { name: 'Studio', workspaces: 10, trial: false } }).rendered
         expect(text()).not.toContain('Due today')
         await act(async () => vi.advanceTimersByTimeAsync(400))
-        await submitForm()
+        await continueToPayment()
         expect(ctas('Subscribe').length).toBeGreaterThan(0)
         expect(text()).toContain('$150 today, then every month.')
     })
@@ -235,14 +261,53 @@ describe('the white label sign-up', () => {
         expect(slider().getAttribute('aria-valuetext')).toBe('20 workspaces')
     })
 
-    it('keeps a refusal of the details on the details, and lets the agency try again', async () => {
+    it('keeps a refusal on the step it came from, and lets the agency try again', async () => {
         vi.useFakeTimers()
         const onContinue = vi.fn(async () => ({ ok: false as const, error: 'taken', code: 'organizationAlreadyOwned' as const }))
         await start({ onContinue, initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
-        await submitForm()
+        await continueToPayment()
         expect(text()).toContain('You already run an organization.')
-        expect(input('white-label-name')).not.toBeNull()
+        expect(text()).toContain('Make it yours')
+        expect(document.querySelector('[role="checkbox"]')).toBeNull()
         expect(ctas('Continue').some(candidate => !candidate.disabled)).toBe(true)
+    })
+
+    it('gives the logo and the colour picked on the brand step to the payment', async () => {
+        vi.useFakeTimers()
+        vi.stubGlobal('createImageBitmap', vi.fn(async () => ({ width: 512, height: 512 })))
+        const { onContinue, rendered } = start({ initial: { name: 'Studio', workspaces: 10, trial: true } })
+        await rendered
+        await submitForm()
+        const logo = new File(['png'], 'logo.png', { type: 'image/png' })
+        await pickLogo(logo)
+        expect(text()).toContain('Replace')
+        await act(async () => button('#7C3AED')!.click())
+        await submitForm()
+        expect(onContinue).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 10, trial: true }, { color: '#7C3AED', icon: logo })
+        expect(text()).toContain('Payment')
+        expect(document.querySelector('img[src^="blob:"]')).not.toBeNull()
+        vi.unstubAllGlobals()
+    })
+
+    it('holds the way back while the payment is being prepared', async () => {
+        vi.useFakeTimers()
+        const onContinue = vi.fn(() => new Promise<never>(() => {}))
+        await start({ onContinue, initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
+        await continueToPayment()
+        expect(onContinue).toHaveBeenCalledOnce()
+        expect(button('Back')!.disabled).toBe(true)
+    })
+
+    it('refuses a logo it cannot use, and goes on without one or without a colour', async () => {
+        vi.useFakeTimers()
+        const { onContinue, rendered } = start({ initial: { name: 'Studio', workspaces: 10, trial: true } })
+        await rendered
+        await submitForm()
+        await pickLogo(new File(['gif'], 'logo.gif', { type: 'image/gif' }))
+        expect(text()).toContain('Use a PNG, JPEG or WebP image')
+        await act(async () => button('No color')!.click())
+        await submitForm()
+        expect(onContinue).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 10, trial: true }, { color: null, icon: null })
     })
 
     it('unticks the terms they could not be recorded, and says a declined card', async () => {
@@ -251,7 +316,7 @@ describe('the white label sign-up', () => {
         const onStart = vi.fn(async () => ({ ok: false as const, error: 'Your card was declined.' }))
         await start({ onAcceptTerms, onStart, initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
-        await submitForm()
+        await continueToPayment()
         await tickTerms()
         expect(text()).toContain('This checkout is already closed.')
         expect((document.querySelector('[role="checkbox"]') as HTMLButtonElement).getAttribute('aria-checked')).toBe('false')
@@ -276,14 +341,15 @@ describe('the white label sign-up', () => {
         expect(document.querySelector('[data-stripe-skeleton]')).not.toBeNull()
         await act(async () => vi.advanceTimersByTimeAsync(400))
 
-        await submitForm()
+        await continueToPayment()
         expect(actions.startOrganizationAction).toHaveBeenCalledOnce()
-        expect(Object.fromEntries(actions.startOrganizationAction.mock.calls[0]![0] as FormData)).toEqual({ name: 'Studio', workspaces: '12', trial: 'true' })
-        expect(analytics.track).toHaveBeenCalledWith('white_label_start_submitted', { workspaces: 12, trial: true })
+        const sent = actions.startOrganizationAction.mock.calls[0]![0] as FormData
+        expect(Object.fromEntries(sent)).toEqual({ name: 'Studio', workspaces: '12', trial: 'true', color: '#3B6BF6' })
+        expect(analytics.track).toHaveBeenCalledWith('white_label_start_submitted', { workspaces: 12, trial: true, logo: false, color: 'default' })
         expect(text()).toContain('then $165 a month.')
         expect(document.querySelector('[data-client-secret="cs_1_secret"] [data-stripe-fields]')).not.toBeNull()
         await act(async () => button('Edit')!.click())
-        await submitForm()
+        await continueToPayment()
         expect(actions.startOrganizationAction).toHaveBeenCalledOnce()
 
         await tickTerms()
@@ -304,10 +370,10 @@ describe('the white label sign-up', () => {
         stripe.confirm.mockResolvedValue({ type: 'error', error: { message: 'Your card was declined.' } })
         await render(<StartScreen initial={{ name: 'Studio', workspaces: 12, trial: true }} rootDomain="rerun.work" email={null} closeHref="/" />)
         await act(async () => vi.advanceTimersByTimeAsync(400))
-        await submitForm()
+        await continueToPayment()
         await act(async () => button('Edit')!.click())
         await act(async () => type(input('white-label-name'), 'Studio Nova'))
-        await submitForm()
+        await continueToPayment()
         expect(actions.startOrganizationAction).toHaveBeenCalledTimes(2)
         expect(document.querySelector('[data-client-secret="cs_2_secret"]')).not.toBeNull()
 

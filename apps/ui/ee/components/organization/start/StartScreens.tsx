@@ -18,8 +18,9 @@ import { personProperties } from '@/lib/analytics'
 import { ClockIcon, InfoIcon, XIcon } from '@/lib/icons'
 
 import type { ConsoleResult } from '../types'
+import { DEFAULT_BRAND_COLOR } from './BrandLook'
 import type { StripeCharge } from './StartPayment'
-import { StartView, type StartValues } from './StartView'
+import { StartView, type StartLook, type StartValues } from './StartView'
 
 type StartScreenProps = { initial: StartValues; rootDomain: string | null; email: string | null; closeHref: string }
 
@@ -48,12 +49,12 @@ export function StartScreen(props: StartScreenProps) {
                     <StripePaymentFieldsSkeleton />
                 )
             }
-            onContinue={async values => {
-                const key = sessionKey(values)
+            onContinue={async (values, look) => {
+                const key = sessionKey(values, look)
                 if (session?.key === key) return { ok: true }
-                const result = await startOrganizationAction(startForm(values))
+                const result = await startOrganizationAction(startForm(values, look))
                 if (!result.ok) return result
-                track('white_label_start_submitted', { workspaces: values.workspaces, trial: values.trial })
+                track('white_label_start_submitted', { workspaces: values.workspaces, trial: values.trial, logo: !!look.icon, color: colorChoice(look.color) })
                 setLoaded(null)
                 setSession({ key, clientSecret: result.clientSecret, sessionId: result.sessionId })
                 return { ok: true }
@@ -70,16 +71,21 @@ export function StartScreen(props: StartScreenProps) {
     )
 }
 
+// The first swatch is picked from the start: only another one, or none, says the agency chose.
+const colorChoice = (color: string | null): 'default' | 'picked' | 'none' => (color === null ? 'none' : color === DEFAULT_BRAND_COLOR ? 'default' : 'picked')
+
 // What the session was opened with: the same details reuse it, others open a new one.
 type PaymentSession = { key: string; clientSecret: string; sessionId: string }
 
-const sessionKey = ({ name, workspaces, trial }: StartValues) => JSON.stringify([name, workspaces, trial])
+const sessionKey = ({ name, workspaces, trial }: StartValues, { color, icon }: StartLook) => JSON.stringify([name, workspaces, trial, color, icon && [icon.name, icon.size, icon.lastModified]])
 
-function startForm({ name, workspaces, trial }: StartValues): FormData {
+function startForm({ name, workspaces, trial }: StartValues, { color, icon }: StartLook): FormData {
     const form = new FormData()
     form.set('name', name)
     form.set('workspaces', String(workspaces))
     form.set('trial', String(trial))
+    if (color) form.set('color', color)
+    if (icon) form.set('icon', icon)
     return form
 }
 

@@ -45,14 +45,14 @@
         "count": "{count} trên {max}",
         "new": "Workspace mới",
         "limitReached": "{max, plural, other {Tổ chức của bạn bị giới hạn ở # workspace}}",
+        "limitReachedTrial": "{max, plural, other {Bản dùng thử miễn phí chứa # workspace}}. Hãy thanh toán ngay từ mục Thanh toán để mở các workspace còn lại.",
         "search": "Tìm workspace",
         "noMatch": "Không có workspace nào khớp với “{query}”",
         "showMore": "Xem thêm",
         "board": "{count, plural, other {Board của {name}, # coworker}}",
         "credit": "{count, plural, other {{amount} credit, {runway}}}",
         "unnamed": "Workspace chưa đặt tên",
-        "ownAi": "AI riêng · không cấp credit",
-        "limitReachedTrial": "{max, plural, other {Bản dùng thử miễn phí chứa # workspace}}. Hãy thanh toán ngay từ mục Thanh toán để mở các workspace còn lại."
+        "ownAi": "AI riêng · không cấp credit"
     },
     "create": {
         "title": "Workspace mới",
@@ -744,6 +744,17 @@
         "more": "Thêm một workspace",
         "moreThanMax": "Cần hơn {max}? <call>Liên hệ đội ngũ của chúng tôi</call>.",
         "terms": "Tôi chấp nhận <terms>Điều khoản dịch vụ</terms> và <partner>Điều khoản đối tác White Label</partner> thay mặt doanh nghiệp của tôi.",
+        "submitTrial": "Bắt đầu dùng thử miễn phí",
+        "cancelAnytime": "Hủy bất cứ lúc nào",
+        "noChargeToday": "Không trừ tiền hôm nay",
+        "subscribe": "Đăng ký",
+        "next": "Tiếp tục",
+        "back": "Quay lại",
+        "edit": "Chỉnh sửa",
+        "payment": "Thanh toán",
+        "email": "Email thanh toán",
+        "chargeLine": "Miễn phí đến {date}, sau đó <amount></amount> mỗi tháng.",
+        "chargeNow": "<amount></amount> hôm nay, sau đó hàng tháng.",
         "missing": {
             "name": "Hãy đặt tên cho tổ chức của bạn",
             "terms": "Hãy chấp nhận các điều khoản",
@@ -758,32 +769,33 @@
             "saved": "Bạn tiết kiệm <amount></amount> mỗi tháng",
             "line": "{count, plural, other {<n></n> workspace}} × <price></price>",
             "total": "Tổng mỗi tháng",
+            "dueToday": "Cần thanh toán hôm nay",
             "terms": "Thanh toán hằng tháng bằng đô la Mỹ, chưa gồm thuế. Tháng đầu tiên tính phí ngay hôm nay, hủy bất cứ lúc nào.",
+            "trialTerms": "Miễn phí {days} ngày với {count, plural, other {# workspace khách hàng}}, cần có thẻ. Sau đó tính phí hằng tháng bằng đô la Mỹ từ {date}, chưa gồm thuế. Hủy trước đó thì sẽ không bị tính phí.",
             "included": {
                 "brand": "Logo, màu sắc và tên miền riêng của bạn",
                 "clients": "Một workspace và một máy riêng cho mỗi khách hàng",
                 "team": "Đội của bạn có mặt trong mọi workspace khách hàng, mà khách không thấy",
                 "credit": "Credit model mua riêng, từ 20 $"
-            },
-            "dueToday": "Cần thanh toán hôm nay",
-            "trialTerms": "Miễn phí {days} ngày với {count, plural, other {# workspace khách hàng}}, cần có thẻ. Sau đó tính phí hằng tháng bằng đô la Mỹ từ {date}, chưa gồm thuế. Hủy trước đó thì sẽ không bị tính phí."
+            }
         },
         "owned": {
             "title": "Bạn đã vận hành {name}",
             "description": "Mở rộng từ bảng điều khiển của nó: thêm workspace, credit cho khách hàng, thương hiệu và đội của bạn.",
             "open": "Mở bảng điều khiển"
         },
-        "submitTrial": "Bắt đầu dùng thử miễn phí",
-        "cancelAnytime": "Hủy bất cứ lúc nào",
-        "noChargeToday": "Không trừ tiền hôm nay",
-        "subscribe": "Đăng ký",
-        "next": "Tiếp tục",
-        "back": "Quay lại",
-        "edit": "Chỉnh sửa",
-        "payment": "Thanh toán",
-        "email": "Email thanh toán",
-        "chargeLine": "Miễn phí đến {date}, sau đó <amount></amount> mỗi tháng.",
-        "chargeNow": "<amount></amount> hôm nay, sau đó hàng tháng."
+        "brand": {
+            "title": "Mang dấu ấn của bạn",
+            "logo": "Logo",
+            "logoUpload": "Thêm logo",
+            "custom": "Màu khác",
+            "surface": "Màn hình"
+        },
+        "steps": {
+            "details": "Agency",
+            "brand": "Thương hiệu",
+            "trial": "Dùng thử miễn phí"
+        }
     },
     "startDone": {
         "title": "Đang mở tổ chức của bạn",
@@ -813,10 +825,10 @@
         "payment": "Thanh toán",
         "status": {
             "active": "Đang hoạt động",
+            "trialing": "Dùng thử miễn phí",
             "past_due": "Đến hạn thanh toán",
             "canceling": "Đã hủy",
-            "ended": "Đã kết thúc",
-            "trialing": "Dùng thử miễn phí"
+            "ended": "Đã kết thúc"
         },
         "seats": "{count, plural, other {# workspace khách hàng}}",
         "running": "{count, plural, =0 {Chưa có workspace nào đang chạy} other {# đang chạy}}, không tính các workspace đã lưu trữ",
@@ -827,6 +839,11 @@
         "perWorkspaceAndMachines": "{workspace} mỗi workspace và {machines} cho máy lớn hơn, chưa gồm thuế",
         "perWorkspaceAppsAndMachines": "{workspace} mỗi workspace, {apps} cho Ứng dụng Pro và {machines} cho máy lớn hơn, chưa gồm thuế",
         "renews": "Gia hạn vào {date}",
+        "trialEnds": "Dùng thử miễn phí đến {date}",
+        "trialHint": "Đến lúc đó chỉ có một workspace khách hàng. Các workspace bạn đã chọn sẽ được tính phí vào ngày đó, trừ khi bạn hủy trước từ Thẻ và hóa đơn.",
+        "cancelingTrialHint": "Không có khoản nào bị tính phí. Workspace khách hàng của bạn sẽ dừng vào ngày đó, rồi bị xóa sau 30 ngày.",
+        "payNowLead": "{count, plural, other {Mở # workspace khách hàng của bạn ngay hôm nay}}, không cần chờ hết thời gian dùng thử.",
+        "payNow": "Thanh toán ngay",
         "pastDue": "Lần thanh toán gần nhất của bạn đã thất bại",
         "endsOn": "Kết thúc vào {date}",
         "deletedOn": "Bị xóa vào {date}",
@@ -847,14 +864,14 @@
         "manual": {
             "title": "Do đội ngũ của chúng tôi lập hóa đơn",
             "description": "Tổ chức của bạn được đội ngũ của chúng tôi lập hóa đơn. Hãy viết thư đến <email></email> để thay đổi gói."
-        },
-        "trialEnds": "Dùng thử miễn phí đến {date}",
-        "trialHint": "Đến lúc đó chỉ có một workspace khách hàng. Các workspace bạn đã chọn sẽ được tính phí vào ngày đó, trừ khi bạn hủy trước từ Thẻ và hóa đơn.",
-        "cancelingTrialHint": "Không có khoản nào bị tính phí. Workspace khách hàng của bạn sẽ dừng vào ngày đó, rồi bị xóa sau 30 ngày.",
-        "payNowLead": "{count, plural, other {Mở # workspace khách hàng của bạn ngay hôm nay}}, không cần chờ hết thời gian dùng thử.",
-        "payNow": "Thanh toán ngay"
+        }
     },
     "seats": {
+        "trial": {
+            "title": "Thanh toán ngay",
+            "description": "Kết thúc dùng thử miễn phí và mở mọi workspace khách hàng bạn trả phí.",
+            "due": "Bản dùng thử miễn phí của bạn kết thúc ngay bây giờ: {amount} được tính hôm nay, đã gồm thuế, rồi hằng tháng."
+        },
         "title": "Workspace của khách hàng",
         "description": "Mọi người trả theo mức giá mà tổng số đạt tới.",
         "count": "Số workspace bạn trả tiền",
@@ -870,14 +887,19 @@
         "unchanged": "Hãy chọn một số khác",
         "max": "Hơn {max}? <call>Liên hệ đội ngũ của chúng tôi</call>.",
         "pay": "Thanh toán {amount}",
-        "confirm": "Xác nhận",
-        "trial": {
-            "title": "Thanh toán ngay",
-            "description": "Kết thúc dùng thử miễn phí và mở mọi workspace khách hàng bạn trả phí.",
-            "due": "Bản dùng thử miễn phí của bạn kết thúc ngay bây giờ: {amount} được tính hôm nay, đã gồm thuế, rồi hằng tháng."
-        }
+        "confirm": "Xác nhận"
+    },
+    "trialEnd": {
+        "title": "Kết thúc dùng thử miễn phí?",
+        "description": "Thay đổi này vượt quá những gì bản dùng thử miễn phí có. Bản dùng thử của bạn kết thúc ngay và {amount} được tính hôm nay, đã gồm thuế, cho mọi workspace khách hàng bạn đã chọn và thay đổi này.",
+        "confirm": "Thanh toán {amount}"
     },
     "billingNotice": {
+        "trialing": {
+            "title": "Dùng thử miễn phí đến {date}",
+            "description": "Đã dùng {taken} trên {max, plural, other {# workspace}}. Hãy thanh toán ngay để mở mọi workspace bạn đã chọn.",
+            "action": "Thanh toán ngay"
+        },
         "past_due": {
             "title": "Lần thanh toán gần nhất của bạn đã thất bại",
             "description": "Hãy cập nhật thẻ hoặc thanh toán hóa đơn để các workspace khách hàng tiếp tục chạy.",
@@ -892,11 +914,6 @@
             "title": "Gói đăng ký của bạn đã kết thúc",
             "description": "Các workspace khách hàng của bạn đã được lưu trữ, và sẽ bị xóa vào {date}.",
             "action": "Đăng ký lại"
-        },
-        "trialing": {
-            "title": "Dùng thử miễn phí đến {date}",
-            "description": "Đã dùng {taken} trên {max, plural, other {# workspace}}. Hãy thanh toán ngay để mở mọi workspace bạn đã chọn.",
-            "action": "Thanh toán ngay"
         }
     },
     "access": {
@@ -1403,10 +1420,5 @@
                 "linux": "Ứng dụng Linux"
             }
         }
-    },
-    "trialEnd": {
-        "title": "Kết thúc dùng thử miễn phí?",
-        "description": "Thay đổi này vượt quá những gì bản dùng thử miễn phí có. Bản dùng thử của bạn kết thúc ngay và {amount} được tính hôm nay, đã gồm thuế, cho mọi workspace khách hàng bạn đã chọn và thay đổi này.",
-        "confirm": "Thanh toán {amount}"
     }
 }

@@ -864,6 +864,18 @@
             "title": "You already run {name}",
             "description": "Grow it from its console: more workspaces, credit for your clients, your brand and your team.",
             "open": "Open the console"
+        },
+        "brand": {
+            "title": "Make it yours",
+            "logo": "Logo",
+            "logoUpload": "Add your logo",
+            "custom": "Another color",
+            "surface": "Screen"
+        },
+        "steps": {
+            "details": "Agency",
+            "brand": "Brand",
+            "trial": "Free trial"
         }
     },
     "startDone": {

@@ -45,14 +45,14 @@
         "count": "{count} / {max}",
         "new": "新建工作区",
         "limitReached": "{max, plural, other {您的组织最多可有 # 个工作区}}",
+        "limitReachedTrial": "{max, plural, other {免费试用最多包含 # 个工作区}}。请在“账单”中立即付款，以开通其余工作区。",
         "search": "搜索工作区",
         "noMatch": "没有符合“{query}”的工作区",
         "showMore": "显示更多",
         "board": "{count, plural, other {{name} 的看板，# 位同事}}",
         "credit": "{count, plural, other {{amount} 积分，{runway}}}",
         "unnamed": "未命名工作区",
-        "ownAi": "自有 AI · 未分配积分",
-        "limitReachedTrial": "{max, plural, other {免费试用最多包含 # 个工作区}}。请在“账单”中立即付款，以开通其余工作区。"
+        "ownAi": "自有 AI · 未分配积分"
     },
     "create": {
         "title": "新建工作区",
@@ -744,6 +744,17 @@
         "more": "增加一个工作区",
         "moreThanMax": "需要超过 {max} 个？<call>联系我们的团队</call>。",
         "terms": "我代表我的企业接受<terms>服务条款</terms>和<partner>白标合作伙伴条款</partner>。",
+        "submitTrial": "开始我的免费试用",
+        "cancelAnytime": "随时取消",
+        "noChargeToday": "今天不扣款",
+        "subscribe": "订阅",
+        "next": "继续",
+        "back": "返回",
+        "edit": "编辑",
+        "payment": "付款",
+        "email": "账单邮箱",
+        "chargeLine": "{date} 前免费，之后每月 <amount></amount>。",
+        "chargeNow": "今天 <amount></amount>，之后每月扣费。",
         "missing": {
             "name": "请为您的组织命名",
             "terms": "请接受条款",
@@ -758,32 +769,33 @@
             "saved": "每月节省 <amount></amount>",
             "line": "{count, plural, other {<n></n> 个工作区}} × <price></price>",
             "total": "每月合计",
+            "dueToday": "今日应付",
             "terms": "以美元按月计费，不含税。首月费用今天扣款，可随时取消。",
+            "trialTerms": "免费 {days} 天，含 {count, plural, other {# 个客户工作区}}，需绑定银行卡。之后自 {date} 起按月以美元计费，不含税。在此之前取消，不会收取任何费用。",
             "included": {
                 "brand": "您的标志、您的品牌色和您自己的域名",
                 "clients": "每个客户一个工作区和一台专属机器",
                 "team": "您的团队可进入每个客户工作区，客户看不到",
                 "credit": "模型积分单独购买，$20 起"
-            },
-            "dueToday": "今日应付",
-            "trialTerms": "免费 {days} 天，含 {count, plural, other {# 个客户工作区}}，需绑定银行卡。之后自 {date} 起按月以美元计费，不含税。在此之前取消，不会收取任何费用。"
+            }
         },
         "owned": {
             "title": "您已经在运营 {name}",
             "description": "在其控制台中扩容：更多工作区、为客户购买积分、管理您的品牌和团队。",
             "open": "打开控制台"
         },
-        "submitTrial": "开始我的免费试用",
-        "cancelAnytime": "随时取消",
-        "noChargeToday": "今天不扣款",
-        "subscribe": "订阅",
-        "next": "继续",
-        "back": "返回",
-        "edit": "编辑",
-        "payment": "付款",
-        "email": "账单邮箱",
-        "chargeLine": "{date} 前免费，之后每月 <amount></amount>。",
-        "chargeNow": "今天 <amount></amount>，之后每月扣费。"
+        "brand": {
+            "title": "打造你的品牌",
+            "logo": "Logo",
+            "logoUpload": "添加 Logo",
+            "custom": "其他颜色",
+            "surface": "界面"
+        },
+        "steps": {
+            "details": "代理商",
+            "brand": "品牌",
+            "trial": "免费试用"
+        }
     },
     "startDone": {
         "title": "正在开通您的组织",
@@ -813,10 +825,10 @@
         "payment": "付款",
         "status": {
             "active": "生效中",
+            "trialing": "免费试用",
             "past_due": "待付款",
             "canceling": "已取消",
-            "ended": "已结束",
-            "trialing": "免费试用"
+            "ended": "已结束"
         },
         "seats": "{count, plural, other {# 个客户工作区}}",
         "running": "{count, plural, =0 {暂无运行中} other {# 个运行中}}，不含已归档",
@@ -827,6 +839,11 @@
         "perWorkspaceAndMachines": "每个工作区 {workspace}，更大的机器 {machines}，不含税",
         "perWorkspaceAppsAndMachines": "每个工作区 {workspace}，Pro 应用 {apps}，更大的机器 {machines}，不含税",
         "renews": "将于 {date} 续订",
+        "trialEnds": "免费试用至 {date}",
+        "trialHint": "在此之前仅有一个客户工作区。您选择的工作区将在当天计费，除非您提前在“银行卡和账单”中取消。",
+        "cancelingTrialHint": "不会收取任何费用。您的客户工作区将在当天停止，30 天后删除。",
+        "payNowLead": "{count, plural, other {今天就开通您的 # 个客户工作区}}，无需等到试用结束。",
+        "payNow": "立即付款",
         "pastDue": "您上一次付款失败",
         "endsOn": "将于 {date} 结束",
         "deletedOn": "将于 {date} 删除",
@@ -847,14 +864,14 @@
         "manual": {
             "title": "由我们的团队开具账单",
             "description": "您的组织由我们的团队开具账单。如需更改方案，请写信至 <email></email>。"
-        },
-        "trialEnds": "免费试用至 {date}",
-        "trialHint": "在此之前仅有一个客户工作区。您选择的工作区将在当天计费，除非您提前在“银行卡和账单”中取消。",
-        "cancelingTrialHint": "不会收取任何费用。您的客户工作区将在当天停止，30 天后删除。",
-        "payNowLead": "{count, plural, other {今天就开通您的 # 个客户工作区}}，无需等到试用结束。",
-        "payNow": "立即付款"
+        }
     },
     "seats": {
+        "trial": {
+            "title": "立即付款",
+            "description": "结束免费试用，并开通您付费的所有客户工作区。",
+            "due": "您的免费试用即将结束：今天将扣款 {amount}（含税），之后每月扣款。"
+        },
         "title": "客户工作区",
         "description": "所有工作区都按总数对应的价格计费。",
         "count": "您付费的工作区数量",
@@ -870,14 +887,19 @@
         "unchanged": "请选择其他数量",
         "max": "超过 {max} 个？<call>联系我们的团队</call>。",
         "pay": "支付 {amount}",
-        "confirm": "确认",
-        "trial": {
-            "title": "立即付款",
-            "description": "结束免费试用，并开通您付费的所有客户工作区。",
-            "due": "您的免费试用即将结束：今天将扣款 {amount}（含税），之后每月扣款。"
-        }
+        "confirm": "确认"
+    },
+    "trialEnd": {
+        "title": "结束您的免费试用？",
+        "description": "这超出了免费试用的范围。您的试用将立即结束，今天将为您选择的所有客户工作区和本次更改扣款 {amount}（含税）。",
+        "confirm": "支付 {amount}"
     },
     "billingNotice": {
+        "trialing": {
+            "title": "免费试用至 {date}",
+            "description": "{max, plural, other {# 个工作区}}中已使用 {taken} 个。立即付款，开通您选择的所有工作区。",
+            "action": "立即付款"
+        },
         "past_due": {
             "title": "您上一次付款失败",
             "description": "请更新银行卡或支付账单，以保持您的客户工作区正常运行。",
@@ -892,11 +914,6 @@
             "title": "您的订阅已结束",
             "description": "您的客户工作区已归档，并将于 {date} 删除。",
             "action": "重新订阅"
-        },
-        "trialing": {
-            "title": "免费试用至 {date}",
-            "description": "{max, plural, other {# 个工作区}}中已使用 {taken} 个。立即付款，开通您选择的所有工作区。",
-            "action": "立即付款"
         }
     },
     "access": {
@@ -1403,10 +1420,5 @@
                 "linux": "Linux 应用"
             }
         }
-    },
-    "trialEnd": {
-        "title": "结束您的免费试用？",
-        "description": "这超出了免费试用的范围。您的试用将立即结束，今天将为您选择的所有客户工作区和本次更改扣款 {amount}（含税）。",
-        "confirm": "支付 {amount}"
     }
 }

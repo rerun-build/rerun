@@ -45,14 +45,14 @@
         "count": "{count}/{max}",
         "new": "새 워크스페이스",
         "limitReached": "{max, plural, other {조직의 워크스페이스는 최대 #개예요}}",
+        "limitReachedTrial": "{max, plural, other {무료 체험에서는 워크스페이스를 #개까지 쓸 수 있어요}}. 나머지를 열려면 결제에서 지금 결제하세요.",
         "search": "워크스페이스 찾기",
         "noMatch": "일치하는 워크스페이스가 없어요: “{query}”",
         "showMore": "더 보기",
         "board": "{count, plural, other {{name} 보드, 동료 #명}}",
         "credit": "{count, plural, other {크레딧 {amount}, {runway}}}",
         "unnamed": "이름 없는 워크스페이스",
-        "ownAi": "자체 AI · 크레딧 없음",
-        "limitReachedTrial": "{max, plural, other {무료 체험에서는 워크스페이스를 #개까지 쓸 수 있어요}}. 나머지를 열려면 결제에서 지금 결제하세요."
+        "ownAi": "자체 AI · 크레딧 없음"
     },
     "create": {
         "title": "새 워크스페이스",
@@ -744,6 +744,17 @@
         "more": "워크스페이스 하나 늘리기",
         "moreThanMax": "{max}개 이상이 필요하신가요? <call>팀에 문의하세요</call>.",
         "terms": "사업체를 대표하여 <terms>이용약관</terms>과 <partner>화이트 라벨 파트너 약관</partner>에 동의합니다.",
+        "submitTrial": "무료 체험 시작",
+        "cancelAnytime": "언제든 해지",
+        "noChargeToday": "오늘은 결제 없음",
+        "subscribe": "구독",
+        "next": "계속",
+        "back": "뒤로",
+        "edit": "편집",
+        "payment": "결제",
+        "email": "청구용 이메일",
+        "chargeLine": "{date}까지 무료, 이후 매월 <amount></amount>.",
+        "chargeNow": "오늘 <amount></amount>, 이후 매월 결제.",
         "missing": {
             "name": "조직 이름을 입력하세요",
             "terms": "약관에 동의하세요",
@@ -758,32 +769,33 @@
             "saved": "매월 <amount></amount> 절약",
             "line": "워크스페이스 {count, plural, other {<n></n>개}} × <price></price>",
             "total": "월 합계",
+            "dueToday": "오늘 결제 금액",
             "terms": "미국 달러로 매월 청구되며 세금은 별도입니다. 첫 달 요금은 오늘 청구되며 언제든지 취소할 수 있습니다.",
+            "trialTerms": "{days}일 동안 고객 워크스페이스 {count, plural, other {#개}}를 무료로 써요. 카드 등록이 필요해요. 이후 {date}부터 매달 미국 달러로 청구되며, 세금은 별도예요. 그 전에 취소하면 아무것도 청구되지 않아요.",
             "included": {
                 "brand": "내 로고, 내 색상, 내 도메인",
                 "clients": "고객마다 워크스페이스와 전용 머신 하나",
                 "team": "모든 고객 워크스페이스에 내 팀 참여, 고객에게는 보이지 않아요",
                 "credit": "모델 크레딧은 $20부터 별도 구매"
-            },
-            "dueToday": "오늘 결제 금액",
-            "trialTerms": "{days}일 동안 고객 워크스페이스 {count, plural, other {#개}}를 무료로 써요. 카드 등록이 필요해요. 이후 {date}부터 매달 미국 달러로 청구되며, 세금은 별도예요. 그 전에 취소하면 아무것도 청구되지 않아요."
+            }
         },
         "owned": {
             "title": "이미 {name}을 운영 중이에요",
             "description": "콘솔에서 키워 보세요. 워크스페이스 추가, 고객용 크레딧, 브랜드, 팀 관리까지 할 수 있어요.",
             "open": "콘솔 열기"
         },
-        "submitTrial": "무료 체험 시작",
-        "cancelAnytime": "언제든 해지",
-        "noChargeToday": "오늘은 결제 없음",
-        "subscribe": "구독",
-        "next": "계속",
-        "back": "뒤로",
-        "edit": "편집",
-        "payment": "결제",
-        "email": "청구용 이메일",
-        "chargeLine": "{date}까지 무료, 이후 매월 <amount></amount>.",
-        "chargeNow": "오늘 <amount></amount>, 이후 매월 결제."
+        "brand": {
+            "title": "나만의 브랜드로",
+            "logo": "로고",
+            "logoUpload": "로고 추가",
+            "custom": "다른 색상",
+            "surface": "화면"
+        },
+        "steps": {
+            "details": "에이전시",
+            "brand": "브랜드",
+            "trial": "무료 체험"
+        }
     },
     "startDone": {
         "title": "조직을 여는 중",
@@ -813,10 +825,10 @@
         "payment": "결제 수단",
         "status": {
             "active": "활성",
+            "trialing": "무료 체험",
             "past_due": "결제 필요",
             "canceling": "취소됨",
-            "ended": "종료됨",
-            "trialing": "무료 체험"
+            "ended": "종료됨"
         },
         "seats": "{count, plural, other {고객 워크스페이스 #개}}",
         "running": "{count, plural, =0 {아직 실행 중인 것 없음} other {#개 실행 중}}, 보관된 것 제외",
@@ -827,6 +839,11 @@
         "perWorkspaceAndMachines": "워크스페이스당 {workspace}, 더 큰 머신 {machines}, 세금 별도",
         "perWorkspaceAppsAndMachines": "워크스페이스당 {workspace}, Pro 앱 {apps}, 더 큰 머신 {machines}, 세금 별도",
         "renews": "{date} 갱신",
+        "trialEnds": "무료 체험 종료일: {date}",
+        "trialHint": "그때까지는 고객 워크스페이스 1개만 쓸 수 있어요. 선택한 워크스페이스는 그날 청구되며, 그 전에 카드 및 청구서에서 취소하면 청구되지 않아요.",
+        "cancelingTrialHint": "청구되는 금액은 없어요. 그날 고객 워크스페이스가 중지되고, 30일 뒤 삭제돼요.",
+        "payNowLead": "체험이 끝나길 기다리지 않고 {count, plural, other {고객 워크스페이스 #개}}를 오늘 열어요.",
+        "payNow": "지금 결제",
         "pastDue": "마지막 결제에 실패했어요",
         "endsOn": "{date} 종료",
         "deletedOn": "{date} 삭제",
@@ -847,14 +864,14 @@
         "manual": {
             "title": "저희 팀이 청구해요",
             "description": "조직은 저희 팀이 직접 청구해요. 요금제를 바꾸려면 <email></email>로 문의하세요."
-        },
-        "trialEnds": "무료 체험 종료일: {date}",
-        "trialHint": "그때까지는 고객 워크스페이스 1개만 쓸 수 있어요. 선택한 워크스페이스는 그날 청구되며, 그 전에 카드 및 청구서에서 취소하면 청구되지 않아요.",
-        "cancelingTrialHint": "청구되는 금액은 없어요. 그날 고객 워크스페이스가 중지되고, 30일 뒤 삭제돼요.",
-        "payNowLead": "체험이 끝나길 기다리지 않고 {count, plural, other {고객 워크스페이스 #개}}를 오늘 열어요.",
-        "payNow": "지금 결제"
+        }
     },
     "seats": {
+        "trial": {
+            "title": "지금 결제",
+            "description": "무료 체험을 끝내고 결제한 고객 워크스페이스를 모두 열어요.",
+            "due": "무료 체험이 지금 끝나요. 오늘 청구 금액(세금 포함): {amount}. 이후 매달 청구돼요."
+        },
         "title": "고객 워크스페이스",
         "description": "모두 합계에 해당하는 가격을 내요.",
         "count": "결제 중인 워크스페이스",
@@ -870,14 +887,19 @@
         "unchanged": "다른 숫자를 선택하세요",
         "max": "{max}개가 넘나요? <call>팀에 문의하세요</call>.",
         "pay": "{amount} 결제",
-        "confirm": "확인",
-        "trial": {
-            "title": "지금 결제",
-            "description": "무료 체험을 끝내고 결제한 고객 워크스페이스를 모두 열어요.",
-            "due": "무료 체험이 지금 끝나요. 오늘 청구 금액(세금 포함): {amount}. 이후 매달 청구돼요."
-        }
+        "confirm": "확인"
+    },
+    "trialEnd": {
+        "title": "무료 체험을 끝낼까요?",
+        "description": "무료 체험 한도를 넘는 변경이에요. 체험이 지금 끝나고, 선택한 모든 고객 워크스페이스와 이번 변경에 대해 오늘 청구 금액(세금 포함): {amount}.",
+        "confirm": "{amount} 결제"
     },
     "billingNotice": {
+        "trialing": {
+            "title": "무료 체험 종료일: {date}",
+            "description": "워크스페이스 {max, plural, other {#개}} 중 {taken}개를 사용 중이에요. 지금 결제하면 선택한 워크스페이스를 모두 열 수 있어요.",
+            "action": "지금 결제"
+        },
         "past_due": {
             "title": "마지막 결제에 실패했어요",
             "description": "고객 워크스페이스를 계속 운영하려면 카드를 업데이트하거나 청구서를 결제하세요.",
@@ -892,11 +914,6 @@
             "title": "구독이 종료됐어요",
             "description": "고객 워크스페이스는 보관되며 {date}에 삭제돼요.",
             "action": "다시 구독"
-        },
-        "trialing": {
-            "title": "무료 체험 종료일: {date}",
-            "description": "워크스페이스 {max, plural, other {#개}} 중 {taken}개를 사용 중이에요. 지금 결제하면 선택한 워크스페이스를 모두 열 수 있어요.",
-            "action": "지금 결제"
         }
     },
     "access": {
@@ -1403,10 +1420,5 @@
                 "linux": "Linux 앱"
             }
         }
-    },
-    "trialEnd": {
-        "title": "무료 체험을 끝낼까요?",
-        "description": "무료 체험 한도를 넘는 변경이에요. 체험이 지금 끝나고, 선택한 모든 고객 워크스페이스와 이번 변경에 대해 오늘 청구 금액(세금 포함): {amount}.",
-        "confirm": "{amount} 결제"
     }
 }

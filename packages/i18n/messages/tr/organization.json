@@ -45,14 +45,14 @@
         "count": "{count} / {max}",
         "new": "Yeni çalışma alanı",
         "limitReached": "{max, plural, one {Kuruluşunuz # çalışma alanıyla sınırlı} other {Kuruluşunuz # çalışma alanıyla sınırlı}}",
+        "limitReachedTrial": "Ücretsiz deneme {max, plural, one {# çalışma alanı} other {# çalışma alanı}} içerir. Diğerlerini açmak için Faturalandırma bölümünden şimdi ödeyin.",
         "search": "Çalışma alanı ara",
         "noMatch": "“{query}” ile eşleşen çalışma alanı yok",
         "showMore": "Daha fazla göster",
         "board": "{count, plural, one {{name} panosu, # coworker} other {{name} panosu, # coworker}}",
         "credit": "{count, plural, one {{amount} kredi, {runway}} other {{amount} kredi, {runway}}}",
         "unnamed": "Adsız çalışma alanı",
-        "ownAi": "Kendi yapay zekâsı · kredi verilmedi",
-        "limitReachedTrial": "Ücretsiz deneme {max, plural, one {# çalışma alanı} other {# çalışma alanı}} içerir. Diğerlerini açmak için Faturalandırma bölümünden şimdi ödeyin."
+        "ownAi": "Kendi yapay zekâsı · kredi verilmedi"
     },
     "create": {
         "title": "Yeni çalışma alanı",
@@ -744,6 +744,17 @@
         "more": "Bir çalışma alanı daha fazla",
         "moreThanMax": "{max} üzerinde mi gerekiyor? <call>Ekibimizle konuş</call>.",
         "terms": "İşletmem adına <terms>Hizmet Şartları</terms>'nı ve <partner>White Label Ortak Şartları</partner>'nı kabul ediyorum.",
+        "submitTrial": "Ücretsiz denememi başlat",
+        "cancelAnytime": "İstediğiniz zaman iptal",
+        "noChargeToday": "Bugün ücret alınmaz",
+        "subscribe": "Abone ol",
+        "next": "Devam et",
+        "back": "Geri",
+        "edit": "Düzenle",
+        "payment": "Ödeme",
+        "email": "Fatura e-postası",
+        "chargeLine": "{date} tarihine kadar ücretsiz, ardından ayda <amount></amount>.",
+        "chargeNow": "Bugün <amount></amount>, ardından her ay.",
         "missing": {
             "name": "Kuruluşunuza bir ad verin",
             "terms": "Şartları kabul edin",
@@ -758,32 +769,33 @@
             "saved": "Ayda <amount></amount> tasarruf edersin",
             "line": "{count, plural, one {<n></n> çalışma alanı} other {<n></n> çalışma alanı}} × <price></price>",
             "total": "Aylık toplam",
+            "dueToday": "Bugün ödenecek",
             "terms": "ABD doları cinsinden aylık faturalandırılır, vergiler hariç. İlk ay bugün tahsil edilir, istediğin zaman iptal et.",
+            "trialTerms": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} ile {days} gün ücretsiz, kart gerekli. Ardından {date} tarihinden itibaren ABD doları cinsinden aylık faturalandırılır, vergiler hariç. Öncesinde iptal ederseniz hiçbir şey tahsil edilmez.",
             "included": {
                 "brand": "Logonuz, renginiz ve kendi alan adınız",
                 "clients": "Her müşteri için bir çalışma alanı ve özel bir makine",
                 "team": "Ekibiniz her müşteri çalışma alanında, onlara görünmeden",
                 "credit": "Model kredisi ayrıca satın alınır, 20 $'dan başlayarak"
-            },
-            "dueToday": "Bugün ödenecek",
-            "trialTerms": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} ile {days} gün ücretsiz, kart gerekli. Ardından {date} tarihinden itibaren ABD doları cinsinden aylık faturalandırılır, vergiler hariç. Öncesinde iptal ederseniz hiçbir şey tahsil edilmez."
+            }
         },
         "owned": {
             "title": "Zaten {name} yönetiyorsunuz",
             "description": "Konsolundan büyütün: daha fazla çalışma alanı, müşterileriniz için kredi, markanız ve ekibiniz.",
             "open": "Konsolu aç"
         },
-        "submitTrial": "Ücretsiz denememi başlat",
-        "cancelAnytime": "İstediğiniz zaman iptal",
-        "noChargeToday": "Bugün ücret alınmaz",
-        "subscribe": "Abone ol",
-        "next": "Devam et",
-        "back": "Geri",
-        "edit": "Düzenle",
-        "payment": "Ödeme",
-        "email": "Fatura e-postası",
-        "chargeLine": "{date} tarihine kadar ücretsiz, ardından ayda <amount></amount>.",
-        "chargeNow": "Bugün <amount></amount>, ardından her ay."
+        "brand": {
+            "title": "Kendinize göre",
+            "logo": "Logo",
+            "logoUpload": "Logonuzu ekleyin",
+            "custom": "Başka renk",
+            "surface": "Ekran"
+        },
+        "steps": {
+            "details": "Ajans",
+            "brand": "Marka",
+            "trial": "Ücretsiz deneme"
+        }
     },
     "startDone": {
         "title": "Kuruluşunuz açılıyor",
@@ -813,10 +825,10 @@
         "payment": "Ödeme",
         "status": {
             "active": "Etkin",
+            "trialing": "Ücretsiz deneme",
             "past_due": "Ödeme bekleniyor",
             "canceling": "İptal edildi",
-            "ended": "Sona erdi",
-            "trialing": "Ücretsiz deneme"
+            "ended": "Sona erdi"
         },
         "seats": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
         "running": "{count, plural, =0 {Henüz çalışan yok} one {# çalışıyor} other {# çalışıyor}}, arşivlenenler hariç",
@@ -827,6 +839,11 @@
         "perWorkspaceAndMachines": "Çalışma alanı başına {workspace} ve daha büyük makineler için {machines}, vergiler hariç",
         "perWorkspaceAppsAndMachines": "Çalışma alanı başına {workspace}, Pro uygulamalar için {apps} ve daha büyük makineler için {machines}, vergiler hariç",
         "renews": "{date} tarihinde yenilenir",
+        "trialEnds": "{date} tarihine kadar ücretsiz deneme",
+        "trialHint": "O zamana kadar bir müşteri çalışma alanı. Seçtiğiniz çalışma alanları, öncesinde Kart ve faturalar bölümünden iptal etmezseniz o gün faturalandırılır.",
+        "cancelingTrialHint": "Hiçbir şey tahsil edilmez. Müşteri çalışma alanınız o gün durur, 30 gün sonra silinir.",
+        "payNowLead": "Denemenin bitmesini beklemeden {count, plural, one {# müşteri çalışma alanınızı} other {# müşteri çalışma alanınızı}} bugün açın.",
+        "payNow": "Şimdi öde",
         "pastDue": "Son ödemeniz başarısız oldu",
         "endsOn": "{date} tarihinde sona erer",
         "deletedOn": "{date} tarihinde silinir",
@@ -847,14 +864,14 @@
         "manual": {
             "title": "Faturaları ekibimiz düzenliyor",
             "description": "Kuruluşunuzun faturalarını ekibimiz düzenliyor. Planınızı değiştirmek için <email></email> adresine yazın."
-        },
-        "trialEnds": "{date} tarihine kadar ücretsiz deneme",
-        "trialHint": "O zamana kadar bir müşteri çalışma alanı. Seçtiğiniz çalışma alanları, öncesinde Kart ve faturalar bölümünden iptal etmezseniz o gün faturalandırılır.",
-        "cancelingTrialHint": "Hiçbir şey tahsil edilmez. Müşteri çalışma alanınız o gün durur, 30 gün sonra silinir.",
-        "payNowLead": "Denemenin bitmesini beklemeden {count, plural, one {# müşteri çalışma alanınızı} other {# müşteri çalışma alanınızı}} bugün açın.",
-        "payNow": "Şimdi öde"
+        }
     },
     "seats": {
+        "trial": {
+            "title": "Şimdi öde",
+            "description": "Ücretsiz denemeyi bitirin ve ödediğiniz tüm müşteri çalışma alanlarını açın.",
+            "due": "Ücretsiz denemeniz şimdi bitiyor: bugün vergiler dahil {amount} tahsil edilir, ardından her ay."
+        },
         "title": "Müşteri çalışma alanları",
         "description": "Herkes toplamın ulaştığı fiyatı öder.",
         "count": "Ödediğiniz çalışma alanları",
@@ -870,14 +887,19 @@
         "unchanged": "Başka bir sayı seçin",
         "max": "{max} üzerinde mi? <call>Ekibimizle görüşün</call>.",
         "pay": "{amount} öde",
-        "confirm": "Onayla",
-        "trial": {
-            "title": "Şimdi öde",
-            "description": "Ücretsiz denemeyi bitirin ve ödediğiniz tüm müşteri çalışma alanlarını açın.",
-            "due": "Ücretsiz denemeniz şimdi bitiyor: bugün vergiler dahil {amount} tahsil edilir, ardından her ay."
-        }
+        "confirm": "Onayla"
+    },
+    "trialEnd": {
+        "title": "Ücretsiz denemeniz bitsin mi?",
+        "description": "Bu, ücretsiz denemenin kapsadığını aşıyor. Denemeniz şimdi biter ve seçtiğiniz her müşteri çalışma alanı ile bu değişiklik için bugün vergiler dahil {amount} tahsil edilir.",
+        "confirm": "{amount} öde"
     },
     "billingNotice": {
+        "trialing": {
+            "title": "{date} tarihine kadar ücretsiz deneme",
+            "description": "{max, plural, one {# çalışma alanının} other {# çalışma alanının}} {taken} tanesi kullanıldı. Seçtiğiniz tüm çalışma alanlarını açmak için şimdi ödeyin.",
+            "action": "Şimdi öde"
+        },
         "past_due": {
             "title": "Son ödemeniz başarısız oldu",
             "description": "Müşteri çalışma alanlarınızın çalışmaya devam etmesi için kartınızı güncelleyin ya da faturayı ödeyin.",
@@ -892,11 +914,6 @@
             "title": "Aboneliğiniz sona erdi",
             "description": "Müşteri çalışma alanlarınız arşivlendi ve {date} tarihinde silinecek.",
             "action": "Yeniden abone ol"
-        },
-        "trialing": {
-            "title": "{date} tarihine kadar ücretsiz deneme",
-            "description": "{max, plural, one {# çalışma alanının} other {# çalışma alanının}} {taken} tanesi kullanıldı. Seçtiğiniz tüm çalışma alanlarını açmak için şimdi ödeyin.",
-            "action": "Şimdi öde"
         }
     },
     "access": {
@@ -1403,10 +1420,5 @@
                 "linux": "Linux uygulaması"
             }
         }
-    },
-    "trialEnd": {
-        "title": "Ücretsiz denemeniz bitsin mi?",
-        "description": "Bu, ücretsiz denemenin kapsadığını aşıyor. Denemeniz şimdi biter ve seçtiğiniz her müşteri çalışma alanı ile bu değişiklik için bugün vergiler dahil {amount} tahsil edilir.",
-        "confirm": "{amount} öde"
     }
 }

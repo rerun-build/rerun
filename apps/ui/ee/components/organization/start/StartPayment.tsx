@@ -8,6 +8,8 @@ import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { UsdFlow } from '@/ee/components/dialogs/billing/parts'
 
+import { BrandMark, type BrandLook } from './BrandLook'
+
 // The card, the address and the tax ID, drawn by Stripe inside the page: the slot holds them.
 export function PaymentSection({ payment }: { payment: ReactNode }) {
     const t = useTranslations('organization.start')
@@ -38,13 +40,11 @@ export function ChargeLine({ workspaces, trial, charge }: { workspaces: number; 
 }
 
 // The step before, folded into one row once the agency is on the payment.
-export function StepRecap({ name, address, workspaces, onEdit }: { name: string; address: string; workspaces: number; onEdit: () => void }) {
+export function StepRecap({ name, address, workspaces, look, onEdit }: { name: string; address: string; workspaces: number; look: BrandLook; onEdit: () => void }) {
     const t = useTranslations('organization.start')
     return (
         <div className="flex items-center gap-3 rounded-xl p-3 ring-1 ring-border">
-            <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand text-sm font-semibold text-brand-ink">
-                {name.charAt(0).toUpperCase()}
-            </span>
+            <BrandMark name={name} look={look} className="size-9 rounded-lg text-sm" />
             <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium">{name}</p>
                 <p className="truncate text-xs text-muted-foreground">

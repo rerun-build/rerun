@@ -45,14 +45,14 @@
         "count": "{count}/{max}",
         "new": "新しいワークスペース",
         "limitReached": "{max, plural, other {この組織のワークスペースは#件までです}}",
+        "limitReachedTrial": "{max, plural, other {無料トライアルで使えるワークスペースは#件までです}}。ほかを開くには、請求から今すぐ支払ってください。",
         "search": "ワークスペースを検索",
         "noMatch": "「{query}」に一致するワークスペースはありません",
         "showMore": "さらに表示",
         "board": "{count, plural, other {{name}のボード、コワーカー#人}}",
         "credit": "{count, plural, other {{amount}クレジット、{runway}}}",
         "unnamed": "無題のワークスペース",
-        "ownAi": "独自のAI · クレジット付与なし",
-        "limitReachedTrial": "{max, plural, other {無料トライアルで使えるワークスペースは#件までです}}。ほかを開くには、請求から今すぐ支払ってください。"
+        "ownAi": "独自のAI · クレジット付与なし"
     },
     "create": {
         "title": "新しいワークスペース",
@@ -744,6 +744,17 @@
         "more": "ワークスペースを1つ増やす",
         "moreThanMax": "{max}を超える数が必要ですか？<call>チームにご相談ください</call>。",
         "terms": "事業者として<terms>利用規約</terms>と<partner>ホワイトラベルパートナー規約</partner>に同意します。",
+        "submitTrial": "無料トライアルを始める",
+        "cancelAnytime": "いつでも解約可能",
+        "noChargeToday": "本日のお支払いなし",
+        "subscribe": "契約する",
+        "next": "続ける",
+        "back": "戻る",
+        "edit": "編集",
+        "payment": "お支払い",
+        "email": "請求先メールアドレス",
+        "chargeLine": "{date}まで無料、その後は月額<amount></amount>。",
+        "chargeNow": "本日<amount></amount>、その後は毎月。",
         "missing": {
             "name": "組織に名前を付けてください",
             "terms": "規約に同意してください",
@@ -758,32 +769,33 @@
             "saved": "毎月<amount></amount>お得",
             "line": "{count, plural, other {<n></n>ワークスペース}} × <price></price>",
             "total": "月額合計",
+            "dueToday": "本日のお支払い",
             "terms": "米ドルで毎月請求、税抜。初月分は本日請求され、いつでも解約できます。",
+            "trialTerms": "{days}日間無料で、{count, plural, other {クライアントのワークスペース#件}}をお試しいただけます。カードが必要です。{date}から米ドルで毎月請求、税抜。それまでに解約すれば請求されません。",
             "included": {
                 "brand": "あなたのロゴ、カラー、独自ドメイン",
                 "clients": "クライアントごとにワークスペースと専用マシン",
                 "team": "クライアントからは見えない形で、すべてのワークスペースにあなたのチームが参加",
                 "credit": "モデル用クレジットは別途購入、$20から"
-            },
-            "dueToday": "本日のお支払い",
-            "trialTerms": "{days}日間無料で、{count, plural, other {クライアントのワークスペース#件}}をお試しいただけます。カードが必要です。{date}から米ドルで毎月請求、税抜。それまでに解約すれば請求されません。"
+            }
         },
         "owned": {
             "title": "すでに{name}を運営しています",
             "description": "コンソールから拡大しましょう：ワークスペースの追加、クライアントへのクレジット、ブランド、チーム。",
             "open": "コンソールを開く"
         },
-        "submitTrial": "無料トライアルを始める",
-        "cancelAnytime": "いつでも解約可能",
-        "noChargeToday": "本日のお支払いなし",
-        "subscribe": "契約する",
-        "next": "続ける",
-        "back": "戻る",
-        "edit": "編集",
-        "payment": "お支払い",
-        "email": "請求先メールアドレス",
-        "chargeLine": "{date}まで無料、その後は月額<amount></amount>。",
-        "chargeNow": "本日<amount></amount>、その後は毎月。"
+        "brand": {
+            "title": "あなたらしく",
+            "logo": "ロゴ",
+            "logoUpload": "ロゴを追加",
+            "custom": "その他の色",
+            "surface": "画面"
+        },
+        "steps": {
+            "details": "エージェンシー",
+            "brand": "ブランド",
+            "trial": "無料トライアル"
+        }
     },
     "startDone": {
         "title": "組織を開設しています",
@@ -813,10 +825,10 @@
         "payment": "お支払い",
         "status": {
             "active": "有効",
+            "trialing": "無料トライアル",
             "past_due": "支払い期限超過",
             "canceling": "解約済み",
-            "ended": "終了",
-            "trialing": "無料トライアル"
+            "ended": "終了"
         },
         "seats": "{count, plural, other {#件のクライアントワークスペース}}",
         "running": "{count, plural, =0 {稼働中のものはまだありません} other {#件が稼働中}}（アーカイブ済みを除く）",
@@ -827,6 +839,11 @@
         "perWorkspaceAndMachines": "ワークスペースあたり{workspace}、大きなマシン{machines}、税抜",
         "perWorkspaceAppsAndMachines": "ワークスペースあたり{workspace}、Proアプリ{apps}、大きなマシン{machines}、税抜",
         "renews": "{date}に更新",
+        "trialEnds": "無料トライアルは{date}まで",
+        "trialHint": "それまではクライアントのワークスペースは1つです。選択したワークスペースはその日に請求されます。それまでにカードと請求書から解約した場合は請求されません。",
+        "cancelingTrialHint": "請求はありません。クライアントのワークスペースはその日に停止し、30日後に削除されます。",
+        "payNowLead": "{count, plural, other {クライアントのワークスペース#件}}を、トライアルの終了を待たずに今日開きます。",
+        "payNow": "今すぐ支払う",
         "pastDue": "前回のお支払いに失敗しました",
         "endsOn": "{date}に終了",
         "deletedOn": "{date}に削除",
@@ -847,14 +864,14 @@
         "manual": {
             "title": "当社チームによる請求",
             "description": "この組織は当社チームから請求されます。プランを変更するには<email></email>までご連絡ください。"
-        },
-        "trialEnds": "無料トライアルは{date}まで",
-        "trialHint": "それまではクライアントのワークスペースは1つです。選択したワークスペースはその日に請求されます。それまでにカードと請求書から解約した場合は請求されません。",
-        "cancelingTrialHint": "請求はありません。クライアントのワークスペースはその日に停止し、30日後に削除されます。",
-        "payNowLead": "{count, plural, other {クライアントのワークスペース#件}}を、トライアルの終了を待たずに今日開きます。",
-        "payNow": "今すぐ支払う"
+        }
     },
     "seats": {
+        "trial": {
+            "title": "今すぐ支払う",
+            "description": "無料トライアルを終了し、お支払いのクライアントのワークスペースをすべて開きます。",
+            "due": "無料トライアルは今終了します。税込で{amount}が本日請求され、その後は毎月請求されます。"
+        },
         "title": "クライアントのワークスペース",
         "description": "全ワークスペースに、合計数に応じた料金が適用されます。",
         "count": "支払い対象のワークスペース",
@@ -870,14 +887,19 @@
         "unchanged": "別の数を選んでください",
         "max": "{max}を超える数が必要ですか？<call>チームにご相談ください</call>。",
         "pay": "{amount}を支払う",
-        "confirm": "確定",
-        "trial": {
-            "title": "今すぐ支払う",
-            "description": "無料トライアルを終了し、お支払いのクライアントのワークスペースをすべて開きます。",
-            "due": "無料トライアルは今終了します。税込で{amount}が本日請求され、その後は毎月請求されます。"
-        }
+        "confirm": "確定"
+    },
+    "trialEnd": {
+        "title": "無料トライアルを終了しますか？",
+        "description": "無料トライアルの範囲を超えています。トライアルは今終了し、選択したすべてのクライアントのワークスペースとこの変更の分として、税込で{amount}が本日請求されます。",
+        "confirm": "{amount}を支払う"
     },
     "billingNotice": {
+        "trialing": {
+            "title": "無料トライアルは{date}まで",
+            "description": "{max, plural, other {#個のワークスペース}}のうち{taken}個を使用中です。選択したすべてのワークスペースを開くには、今すぐ支払ってください。",
+            "action": "今すぐ支払う"
+        },
         "past_due": {
             "title": "前回のお支払いに失敗しました",
             "description": "クライアントのワークスペースを動かし続けるには、カードを更新するか請求書をお支払いください。",
@@ -892,11 +914,6 @@
             "title": "ご契約は終了しました",
             "description": "クライアントのワークスペースはアーカイブされ、{date}に削除されます。",
             "action": "再度契約"
-        },
-        "trialing": {
-            "title": "無料トライアルは{date}まで",
-            "description": "{max, plural, other {#個のワークスペース}}のうち{taken}個を使用中です。選択したすべてのワークスペースを開くには、今すぐ支払ってください。",
-            "action": "今すぐ支払う"
         }
     },
     "access": {
@@ -1403,10 +1420,5 @@
                 "linux": "Linuxアプリ"
             }
         }
-    },
-    "trialEnd": {
-        "title": "無料トライアルを終了しますか？",
-        "description": "無料トライアルの範囲を超えています。トライアルは今終了し、選択したすべてのクライアントのワークスペースとこの変更の分として、税込で{amount}が本日請求されます。",
-        "confirm": "{amount}を支払う"
     }
 }

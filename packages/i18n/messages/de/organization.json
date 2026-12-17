@@ -45,14 +45,14 @@
         "count": "{count} von {max}",
         "new": "Neuer Workspace",
         "limitReached": "{max, plural, one {Deine Organisation ist auf # Workspace begrenzt} other {Deine Organisation ist auf # Workspaces begrenzt}}",
+        "limitReachedTrial": "{max, plural, one {Der kostenlose Test umfasst # Workspace} other {Der kostenlose Test umfasst # Workspaces}}. Zahle jetzt unter Abrechnung, um die anderen zu öffnen.",
         "search": "Workspace suchen",
         "noMatch": "Kein Workspace passt zu „{query}“",
         "showMore": "Mehr anzeigen",
         "board": "{count, plural, one {Board von {name}, # Coworker} other {Board von {name}, # Coworker}}",
         "credit": "{count, plural, one {{amount} Credit, {runway}} other {{amount} Credits, {runway}}}",
         "unnamed": "Unbenannter Workspace",
-        "ownAi": "Eigene KI · kein Guthaben gegeben",
-        "limitReachedTrial": "{max, plural, one {Der kostenlose Test umfasst # Workspace} other {Der kostenlose Test umfasst # Workspaces}}. Zahle jetzt unter Abrechnung, um die anderen zu öffnen."
+        "ownAi": "Eigene KI · kein Guthaben gegeben"
     },
     "create": {
         "title": "Neuer Workspace",
@@ -744,6 +744,17 @@
         "more": "Einen Workspace mehr",
         "moreThanMax": "Mehr als {max} nötig? <call>Sprich mit unserem Team</call>.",
         "terms": "Ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <partner>White-Label-Partnerbedingungen</partner> im Namen meines Unternehmens.",
+        "submitTrial": "Kostenlosen Test starten",
+        "cancelAnytime": "Jederzeit kündbar",
+        "noChargeToday": "Heute keine Abbuchung",
+        "subscribe": "Abonnieren",
+        "next": "Weiter",
+        "back": "Zurück",
+        "edit": "Bearbeiten",
+        "payment": "Zahlung",
+        "email": "Rechnungs-E-Mail",
+        "chargeLine": "Kostenlos bis {date}, danach <amount></amount> pro Monat.",
+        "chargeNow": "<amount></amount> heute, danach jeden Monat.",
         "missing": {
             "name": "Gib deiner Organisation einen Namen",
             "terms": "Akzeptiere die Bedingungen",
@@ -758,32 +769,33 @@
             "saved": "Du sparst <amount></amount> im Monat",
             "line": "{count, plural, one {<n></n> Workspace} other {<n></n> Workspaces}} × <price></price>",
             "total": "Gesamt pro Monat",
+            "dueToday": "Heute fällig",
             "terms": "Monatliche Abrechnung in US-Dollar, zzgl. Steuern. Der erste Monat wird heute berechnet, jederzeit kündbar.",
+            "trialTerms": "{days} Tage kostenlos mit {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, Karte erforderlich. Danach monatliche Abrechnung in US-Dollar ab dem {date}, zzgl. Steuern. Kündige vorher und es wird nichts abgebucht.",
             "included": {
                 "brand": "Dein Logo, deine Farbe und deine eigene Domain",
                 "clients": "Ein Workspace und eine private Maschine pro Kunde",
                 "team": "Dein Team in jedem Kunden-Workspace, für Kunden unsichtbar",
                 "credit": "Modell-Guthaben separat, ab $20"
-            },
-            "dueToday": "Heute fällig",
-            "trialTerms": "{days} Tage kostenlos mit {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, Karte erforderlich. Danach monatliche Abrechnung in US-Dollar ab dem {date}, zzgl. Steuern. Kündige vorher und es wird nichts abgebucht."
+            }
         },
         "owned": {
             "title": "Du betreibst bereits {name}",
             "description": "Baue es über die Konsole aus: mehr Workspaces, Guthaben für deine Kunden, deine Marke und dein Team.",
             "open": "Konsole öffnen"
         },
-        "submitTrial": "Kostenlosen Test starten",
-        "cancelAnytime": "Jederzeit kündbar",
-        "noChargeToday": "Heute keine Abbuchung",
-        "subscribe": "Abonnieren",
-        "next": "Weiter",
-        "back": "Zurück",
-        "edit": "Bearbeiten",
-        "payment": "Zahlung",
-        "email": "Rechnungs-E-Mail",
-        "chargeLine": "Kostenlos bis {date}, danach <amount></amount> pro Monat.",
-        "chargeNow": "<amount></amount> heute, danach jeden Monat."
+        "brand": {
+            "title": "Ihr eigener Look",
+            "logo": "Logo",
+            "logoUpload": "Logo hinzufügen",
+            "custom": "Andere Farbe",
+            "surface": "Ansicht"
+        },
+        "steps": {
+            "details": "Agentur",
+            "brand": "Marke",
+            "trial": "Gratis-Test"
+        }
     },
     "startDone": {
         "title": "Deine Organisation wird eröffnet",
@@ -813,10 +825,10 @@
         "payment": "Zahlung",
         "status": {
             "active": "Aktiv",
+            "trialing": "Kostenloser Test",
             "past_due": "Zahlung fällig",
             "canceling": "Gekündigt",
-            "ended": "Beendet",
-            "trialing": "Kostenloser Test"
+            "ended": "Beendet"
         },
         "seats": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}",
         "running": "{count, plural, =0 {Noch keiner aktiv} one {# aktiv} other {# aktiv}}, archivierte nicht mitgezählt",
@@ -827,6 +839,11 @@
         "perWorkspaceAndMachines": "{workspace} pro Workspace und {machines} für größere Maschinen, zzgl. Steuern",
         "perWorkspaceAppsAndMachines": "{workspace} pro Workspace, {apps} für Pro-Apps und {machines} für größere Maschinen, zzgl. Steuern",
         "renews": "Verlängert sich am {date}",
+        "trialEnds": "Kostenloser Test bis {date}",
+        "trialHint": "Bis dahin ein Kunden-Workspace. Die Workspaces, die du gewählt hast, werden an diesem Tag abgerechnet, es sei denn, du kündigst vorher unter Karte und Rechnungen.",
+        "cancelingTrialHint": "Es wird nichts abgebucht. Dein Kunden-Workspace wird an diesem Tag gestoppt und 30 Tage später gelöscht.",
+        "payNowLead": "{count, plural, one {Öffne heute deinen # Kunden-Workspace} other {Öffne heute deine # Kunden-Workspaces}}, ohne das Ende des Tests abzuwarten.",
+        "payNow": "Jetzt bezahlen",
         "pastDue": "Deine letzte Zahlung ist fehlgeschlagen",
         "endsOn": "Endet am {date}",
         "deletedOn": "Gelöscht am {date}",
@@ -847,14 +864,14 @@
         "manual": {
             "title": "Abrechnung durch unser Team",
             "description": "Deine Organisation wird von unserem Team in Rechnung gestellt. Schreib an <email></email>, um deinen Tarif zu ändern."
-        },
-        "trialEnds": "Kostenloser Test bis {date}",
-        "trialHint": "Bis dahin ein Kunden-Workspace. Die Workspaces, die du gewählt hast, werden an diesem Tag abgerechnet, es sei denn, du kündigst vorher unter Karte und Rechnungen.",
-        "cancelingTrialHint": "Es wird nichts abgebucht. Dein Kunden-Workspace wird an diesem Tag gestoppt und 30 Tage später gelöscht.",
-        "payNowLead": "{count, plural, one {Öffne heute deinen # Kunden-Workspace} other {Öffne heute deine # Kunden-Workspaces}}, ohne das Ende des Tests abzuwarten.",
-        "payNow": "Jetzt bezahlen"
+        }
     },
     "seats": {
+        "trial": {
+            "title": "Jetzt bezahlen",
+            "description": "Beende den kostenlosen Test und öffne alle Kunden-Workspaces, die du bezahlst.",
+            "due": "Dein kostenloser Test endet jetzt: {amount} werden heute abgebucht, inkl. Steuern, danach jeden Monat."
+        },
         "title": "Kunden-Workspaces",
         "description": "Alle zahlen den Preis, den die Gesamtzahl erreicht.",
         "count": "Workspaces, für die du zahlst",
@@ -870,14 +887,19 @@
         "unchanged": "Wähle eine andere Zahl",
         "max": "Mehr als {max}? <call>Sprich mit unserem Team</call>.",
         "pay": "{amount} bezahlen",
-        "confirm": "Bestätigen",
-        "trial": {
-            "title": "Jetzt bezahlen",
-            "description": "Beende den kostenlosen Test und öffne alle Kunden-Workspaces, die du bezahlst.",
-            "due": "Dein kostenloser Test endet jetzt: {amount} werden heute abgebucht, inkl. Steuern, danach jeden Monat."
-        }
+        "confirm": "Bestätigen"
+    },
+    "trialEnd": {
+        "title": "Kostenlosen Test beenden?",
+        "description": "Das geht über das hinaus, was der kostenlose Test umfasst. Dein Test endet jetzt und {amount} werden heute abgebucht, inkl. Steuern, für jeden gewählten Kunden-Workspace und diese Änderung.",
+        "confirm": "{amount} bezahlen"
     },
     "billingNotice": {
+        "trialing": {
+            "title": "Kostenloser Test bis {date}",
+            "description": "{taken} von {max, plural, one {# Workspace} other {# Workspaces}} belegt. Zahle jetzt, um alle gewählten Workspaces zu öffnen.",
+            "action": "Jetzt bezahlen"
+        },
         "past_due": {
             "title": "Deine letzte Zahlung ist fehlgeschlagen",
             "description": "Aktualisiere deine Karte oder bezahle die Rechnung, damit deine Kunden-Workspaces weiterlaufen.",
@@ -892,11 +914,6 @@
             "title": "Dein Abo ist beendet",
             "description": "Deine Kunden-Workspaces sind archiviert und werden am {date} gelöscht.",
             "action": "Erneut abonnieren"
-        },
-        "trialing": {
-            "title": "Kostenloser Test bis {date}",
-            "description": "{taken} von {max, plural, one {# Workspace} other {# Workspaces}} belegt. Zahle jetzt, um alle gewählten Workspaces zu öffnen.",
-            "action": "Jetzt bezahlen"
         }
     },
     "access": {
@@ -1403,10 +1420,5 @@
                 "linux": "Linux-App"
             }
         }
-    },
-    "trialEnd": {
-        "title": "Kostenlosen Test beenden?",
-        "description": "Das geht über das hinaus, was der kostenlose Test umfasst. Dein Test endet jetzt und {amount} werden heute abgebucht, inkl. Steuern, für jeden gewählten Kunden-Workspace und diese Änderung.",
-        "confirm": "{amount} bezahlen"
     }
 }

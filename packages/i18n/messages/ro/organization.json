@@ -45,14 +45,14 @@
         "count": "{count} din {max}",
         "new": "Spațiu de lucru nou",
         "limitReached": "{max, plural, one {Organizația este limitată la # spațiu de lucru} few {Organizația este limitată la # spații de lucru} other {Organizația este limitată la # de spații de lucru}}",
+        "limitReachedTrial": "{max, plural, one {Perioada de probă gratuită include # spațiu de lucru} few {Perioada de probă gratuită include # spații de lucru} other {Perioada de probă gratuită include # de spații de lucru}}. Plătiți acum din Facturare pentru a le deschide pe celelalte.",
         "search": "Găsiți un spațiu de lucru",
         "noMatch": "Niciun spațiu de lucru nu corespunde cu „{query}”",
         "showMore": "Afișați mai multe",
         "board": "{count, plural, one {Panoul pentru {name}, # coworker} few {Panoul pentru {name}, # coworkeri} other {Panoul pentru {name}, # de coworkeri}}",
         "credit": "{count, plural, one {{amount} credit, {runway}} few {{amount} credite, {runway}} other {{amount} de credite, {runway}}}",
         "unnamed": "Spațiu de lucru fără nume",
-        "ownAi": "AI propriu · fără credit acordat",
-        "limitReachedTrial": "{max, plural, one {Perioada de probă gratuită include # spațiu de lucru} few {Perioada de probă gratuită include # spații de lucru} other {Perioada de probă gratuită include # de spații de lucru}}. Plătiți acum din Facturare pentru a le deschide pe celelalte."
+        "ownAi": "AI propriu · fără credit acordat"
     },
     "create": {
         "title": "Spațiu de lucru nou",
@@ -744,6 +744,17 @@
         "more": "Cu un spațiu de lucru în plus",
         "moreThanMax": "Aveți nevoie de mai mult de {max}? <call>Vorbiți cu echipa noastră</call>.",
         "terms": "Accept <terms>Termenii și condițiile</terms> și <partner>Termenii pentru parteneri White Label</partner> în numele companiei mele.",
+        "submitTrial": "Începeți perioada de probă gratuită",
+        "cancelAnytime": "Anulezi oricând",
+        "noChargeToday": "Nicio plată astăzi",
+        "subscribe": "Abonați-vă",
+        "next": "Continuă",
+        "back": "Înapoi",
+        "edit": "Editează",
+        "payment": "Plată",
+        "email": "E-mail de facturare",
+        "chargeLine": "Gratuit până pe {date}, apoi <amount></amount> pe lună.",
+        "chargeNow": "<amount></amount> astăzi, apoi în fiecare lună.",
         "missing": {
             "name": "Dați un nume organizației",
             "terms": "Acceptați termenii",
@@ -758,32 +769,33 @@
             "saved": "Economisiți <amount></amount> pe lună",
             "line": "{count, plural, one {<n></n> spațiu de lucru} few {<n></n> spații de lucru} other {<n></n> de spații de lucru}} × <price></price>",
             "total": "Total pe lună",
+            "dueToday": "De plată astăzi",
             "terms": "Facturat lunar în dolari americani, fără taxe. Prima lună se încasează astăzi, puteți anula oricând.",
+            "trialTerms": "Gratuit timp de {days, plural, one {# zi} few {# zile} other {# de zile}}, cu {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, cardul este necesar. Apoi se facturează lunar în dolari americani începând cu {date}, taxe excluse. Anulați înainte și nu se percepe nimic.",
             "included": {
                 "brand": "Logoul, culoarea și domeniul dumneavoastră",
                 "clients": "Un spațiu de lucru și o mașină privată pentru fiecare client",
                 "team": "Echipa dumneavoastră în fiecare spațiu de lucru al clienților, invizibilă pentru ei",
                 "credit": "Creditele pentru modele se cumpără separat, de la 20 $"
-            },
-            "dueToday": "De plată astăzi",
-            "trialTerms": "Gratuit timp de {days, plural, one {# zi} few {# zile} other {# de zile}}, cu {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, cardul este necesar. Apoi se facturează lunar în dolari americani începând cu {date}, taxe excluse. Anulați înainte și nu se percepe nimic."
+            }
         },
         "owned": {
             "title": "Administrați deja {name}",
             "description": "Dezvoltați-o din consola ei: mai multe spații de lucru, credit pentru clienți, brandul și echipa dumneavoastră.",
             "open": "Deschideți consola"
         },
-        "submitTrial": "Începeți perioada de probă gratuită",
-        "cancelAnytime": "Anulezi oricând",
-        "noChargeToday": "Nicio plată astăzi",
-        "subscribe": "Abonați-vă",
-        "next": "Continuă",
-        "back": "Înapoi",
-        "edit": "Editează",
-        "payment": "Plată",
-        "email": "E-mail de facturare",
-        "chargeLine": "Gratuit până pe {date}, apoi <amount></amount> pe lună.",
-        "chargeNow": "<amount></amount> astăzi, apoi în fiecare lună."
+        "brand": {
+            "title": "Fă-l al tău",
+            "logo": "Logo",
+            "logoUpload": "Adaugă logo-ul",
+            "custom": "Altă culoare",
+            "surface": "Ecran"
+        },
+        "steps": {
+            "details": "Agenție",
+            "brand": "Brand",
+            "trial": "Probă gratuită"
+        }
     },
     "startDone": {
         "title": "Deschidem organizația",
@@ -813,10 +825,10 @@
         "payment": "Plată",
         "status": {
             "active": "Activ",
+            "trialing": "Probă gratuită",
             "past_due": "Plată restantă",
             "canceling": "Anulat",
-            "ended": "Încheiat",
-            "trialing": "Probă gratuită"
+            "ended": "Încheiat"
         },
         "seats": "{count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}",
         "running": "{count, plural, =0 {Niciunul activ deocamdată} one {# activ} few {# active} other {# de active}}, fără cele arhivate",
@@ -827,6 +839,11 @@
         "perWorkspaceAndMachines": "{workspace} per spațiu de lucru și {machines} pentru mașini mai mari, fără taxe",
         "perWorkspaceAppsAndMachines": "{workspace} per spațiu de lucru, {apps} pentru Aplicații Pro și {machines} pentru mașini mai mari, fără taxe",
         "renews": "Se reînnoiește pe {date}",
+        "trialEnds": "Perioadă de probă gratuită până la {date}",
+        "trialHint": "Un singur spațiu de lucru pentru clienți până atunci. Spațiile de lucru alese de dumneavoastră se facturează în acea zi, dacă nu anulați înainte din Card și facturi.",
+        "cancelingTrialHint": "Nu se percepe nimic. Spațiul de lucru pentru clienți se oprește în acea zi, apoi este șters după 30 de zile.",
+        "payNowLead": "{count, plural, one {Deschideți astăzi # spațiu de lucru pentru clienți} few {Deschideți astăzi # spații de lucru pentru clienți} other {Deschideți astăzi # de spații de lucru pentru clienți}}, fără să așteptați sfârșitul perioadei de probă.",
+        "payNow": "Plătiți acum",
         "pastDue": "Ultima plată a eșuat",
         "endsOn": "Se încheie pe {date}",
         "deletedOn": "Șters pe {date}",
@@ -847,14 +864,14 @@
         "manual": {
             "title": "Facturat de echipa noastră",
             "description": "Organizația este facturată de echipa noastră. Scrieți la <email></email> ca să schimbați abonamentul."
-        },
-        "trialEnds": "Perioadă de probă gratuită până la {date}",
-        "trialHint": "Un singur spațiu de lucru pentru clienți până atunci. Spațiile de lucru alese de dumneavoastră se facturează în acea zi, dacă nu anulați înainte din Card și facturi.",
-        "cancelingTrialHint": "Nu se percepe nimic. Spațiul de lucru pentru clienți se oprește în acea zi, apoi este șters după 30 de zile.",
-        "payNowLead": "{count, plural, one {Deschideți astăzi # spațiu de lucru pentru clienți} few {Deschideți astăzi # spații de lucru pentru clienți} other {Deschideți astăzi # de spații de lucru pentru clienți}}, fără să așteptați sfârșitul perioadei de probă.",
-        "payNow": "Plătiți acum"
+        }
     },
     "seats": {
+        "trial": {
+            "title": "Plătiți acum",
+            "description": "Încheiați perioada de probă și deschideți fiecare spațiu de lucru pentru clienți pe care îl plătiți.",
+            "due": "Perioada de probă se încheie acum: {amount} se percep astăzi, taxe incluse, apoi în fiecare lună."
+        },
         "title": "Spații de lucru pentru clienți",
         "description": "Toți plătesc prețul la care ajunge totalul.",
         "count": "Spații de lucru plătite",
@@ -870,14 +887,19 @@
         "unchanged": "Alegeți alt număr",
         "max": "Mai mult de {max}? <call>Vorbiți cu echipa noastră</call>.",
         "pay": "Plătiți {amount}",
-        "confirm": "Confirmați",
-        "trial": {
-            "title": "Plătiți acum",
-            "description": "Încheiați perioada de probă și deschideți fiecare spațiu de lucru pentru clienți pe care îl plătiți.",
-            "due": "Perioada de probă se încheie acum: {amount} se percep astăzi, taxe incluse, apoi în fiecare lună."
-        }
+        "confirm": "Confirmați"
+    },
+    "trialEnd": {
+        "title": "Încheiați perioada de probă gratuită?",
+        "description": "Aceasta depășește ce include perioada de probă. Perioada de probă se încheie acum și se percep astăzi {amount}, taxe incluse, pentru fiecare spațiu de lucru pentru clienți ales și pentru această modificare.",
+        "confirm": "Plătiți {amount}"
     },
     "billingNotice": {
+        "trialing": {
+            "title": "Probă gratuită până la {date}",
+            "description": "{taken} din {max, plural, one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}} folosite. Plătiți acum pentru a deschide toate spațiile de lucru alese.",
+            "action": "Plătiți acum"
+        },
         "past_due": {
             "title": "Ultima plată a eșuat",
             "description": "Actualizați cardul sau plătiți factura ca spațiile de lucru ale clienților să funcționeze în continuare.",
@@ -892,11 +914,6 @@
             "title": "Abonamentul s-a încheiat",
             "description": "Spațiile de lucru ale clienților sunt arhivate și vor fi șterse pe {date}.",
             "action": "Abonați-vă din nou"
-        },
-        "trialing": {
-            "title": "Probă gratuită până la {date}",
-            "description": "{taken} din {max, plural, one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}} folosite. Plătiți acum pentru a deschide toate spațiile de lucru alese.",
-            "action": "Plătiți acum"
         }
     },
     "access": {
@@ -1403,10 +1420,5 @@
                 "linux": "Aplicație Linux"
             }
         }
-    },
-    "trialEnd": {
-        "title": "Încheiați perioada de probă gratuită?",
-        "description": "Aceasta depășește ce include perioada de probă. Perioada de probă se încheie acum și se percep astăzi {amount}, taxe incluse, pentru fiecare spațiu de lucru pentru clienți ales și pentru această modificare.",
-        "confirm": "Plătiți {amount}"
     }
 }

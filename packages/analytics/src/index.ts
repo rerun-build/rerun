@@ -195,7 +195,7 @@ export interface AnalyticsEventMap {
     // of workspaces picked. `created` on the form is an account born on the way to it.
     white_label_cta_clicked: { placement: 'pricing'; workspaces: number; locale: string }
     white_label_start_viewed: { account: 'signed_in' | 'created' }
-    white_label_start_submitted: { workspaces: number; trial: boolean }
+    white_label_start_submitted: { workspaces: number; trial: boolean; logo: boolean; color: 'default' | 'picked' | 'none' }
     // A Checkout of the white label that expired unpaid. `organization_id` is an ended organization
     // renewing; without it, an agency that never opened one.
     white_label_checkout_abandoned: { checkout_session_id: string; workspaces: number; organization_id?: string }
