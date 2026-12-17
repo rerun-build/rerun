@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI auf dieser Box veraltet",
             "notInChatgptPlan": "Nicht in deinem ChatGPT-Tarif",
             "notInGrokPlan": "Nicht in deinem Grok-Abo enthalten",
-            "notInGooglePlan": "Nicht in deinem Google-AI-Abo enthalten"
+            "notInGooglePlan": "Nicht in deinem Google-AI-Abo enthalten",
+            "azureNoQuota": "Noch kein Kontingent im Azure-Abonnement"
         },
         "pricePerMillion": "{input} rein · {output} raus /M",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "Einfügen",
         "pasteHint": "Füge ihn mit ⌘V oder Strg+V in das Feld ein.",
         "freeTier": "Mit dem kostenlosen Kontingent von Antigravity. Google AI Pro und Ultra gibt es mit einem persönlichen Google-Konto."
+    },
+    "azure": {
+        "endpoint": "Endpunkt",
+        "deployments": "Bereitstellungen",
+        "connect": "Verbinden",
+        "endpointInvalid": "Füge den Endpunkt deiner Azure AI Foundry-Ressource ein.",
+        "limits": "Limits",
+        "perMinute": "{requests} Anfragen · {tokens} Tokens pro Minute",
+        "noQuota": "Noch kein Kontingent",
+        "requestQuota": "Kontingent anfragen",
+        "addHint": "Neue Bereitstellung aus Azure AI Foundry hinzufügen.",
+        "deploymentPlaceholder": "Name der Bereitstellung",
+        "addDeployment": "Bereitstellung hinzufügen"
     }
 }

@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "רק מנהל מערכת או מנהל של ה-Box הזה יכול לשנות את זה",
         "creditPaused": "קרדיטי {brand} מושהים",
-        "creditNotIncluded": "המנוי שלך לא כולל קרדיטים של {brand}"
+        "creditNotIncluded": "המנוי שלך לא כולל קרדיטים של {brand}",
+        "requestQuota": "בקשת מכסה"
     },
     "modelSelector": {
         "setUp": "להגדיר מודל",
@@ -692,7 +693,8 @@
             "google": "מודלים של Gemini",
             "openrouter": "כל המודלים",
             "grok": "SuperGrok",
-            "antigravity": "Pro או Ultra"
+            "antigravity": "Pro או Ultra",
+            "azure": "התקציב של החברה שלך"
         },
         "pitchHeading": "לפעול על התוכנית שאתה כבר משלם עליה",
         "connect": "להתחבר",

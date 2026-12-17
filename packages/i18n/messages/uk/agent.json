@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "Змінити це може лише адміністратор або менеджер цього Box",
         "creditPaused": "Кредити {brand} призупинено",
-        "creditNotIncluded": "Ваш план не містить кредитів {brand}"
+        "creditNotIncluded": "Ваш план не містить кредитів {brand}",
+        "requestQuota": "Запросити квоту"
     },
     "modelSelector": {
         "setUp": "Налаштувати модель",
@@ -692,7 +693,8 @@
             "google": "Моделі Gemini",
             "openrouter": "Усі моделі",
             "grok": "SuperGrok",
-            "antigravity": "Pro або Ultra"
+            "antigravity": "Pro або Ultra",
+            "azure": "Бюджет вашої компанії"
         },
         "pitchHeading": "Працюйте на плані, за який уже платите",
         "connect": "Підключити",

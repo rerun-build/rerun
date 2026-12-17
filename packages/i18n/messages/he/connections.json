@@ -86,7 +86,8 @@
             "codexOutdated": "גרסת Codex CLI ישנה ב-Box הזה",
             "notInChatgptPlan": "לא כלול במנוי ChatGPT שלך",
             "notInGrokPlan": "לא כלול במינוי ה-Grok שלכם",
-            "notInGooglePlan": "לא כלול במינוי Google AI שלכם"
+            "notInGooglePlan": "לא כלול במינוי Google AI שלכם",
+            "azureNoQuota": "עדיין אין מכסה במנוי Azure"
         },
         "pricePerMillion": "{input} קלט · {output} פלט /M",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "הדבקה",
         "pasteHint": "הדביקו אותו בשדה עם ⌘V או Ctrl+V.",
         "freeTier": "במכסה החינמית של Antigravity. Google AI Pro ו-Ultra מגיעים עם חשבון Google אישי."
+    },
+    "azure": {
+        "endpoint": "נקודת קצה",
+        "deployments": "פריסות",
+        "connect": "חיבור",
+        "endpointInvalid": "להדביק את נקודת הקצה של משאב Azure AI Foundry שלך.",
+        "limits": "מגבלות",
+        "perMinute": "{requests} בקשות · {tokens} טוקנים לדקה",
+        "noQuota": "עדיין אין מכסה",
+        "requestQuota": "בקשת מכסה",
+        "addHint": "להוסיף פריסה שנוצרה מאז ב-Azure AI Foundry.",
+        "deploymentPlaceholder": "שם הפריסה",
+        "addDeployment": "הוספת פריסה"
     }
 }

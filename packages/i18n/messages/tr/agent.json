@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "Bunu yalnızca bu Box'ın yöneticisi veya sorumlusu değiştirebilir",
         "creditPaused": "{brand} kredileri duraklatıldı",
-        "creditNotIncluded": "Planınız {brand} kredisi içermiyor"
+        "creditNotIncluded": "Planınız {brand} kredisi içermiyor",
+        "requestQuota": "Kota iste"
     },
     "modelSelector": {
         "setUp": "Model kur",
@@ -692,7 +693,8 @@
             "google": "Gemini modelleri",
             "openrouter": "Tüm modeller",
             "grok": "SuperGrok",
-            "antigravity": "Pro veya Ultra"
+            "antigravity": "Pro veya Ultra",
+            "azure": "Şirketinizin bütçesi"
         },
         "pitchHeading": "Zaten ödediğiniz planla çalıştırın",
         "connect": "Bağla",

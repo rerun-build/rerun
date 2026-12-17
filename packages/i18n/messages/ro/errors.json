@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google nu a acceptat acest cod. Obțineți un link nou și conectați-vă din nou.",
     "antigravityAccountAlreadyConnected": "Acest cont Google este deja conectat la acest spațiu de lucru.",
     "antigravitySignInBusy": "Prea multe conectări la Google sunt în curs. Încercați din nou în câteva minute.",
-    "antigravityRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Google. Încercați din nou puțin mai târziu."
+    "antigravityRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Google. Încercați din nou puțin mai târziu.",
+    "azureNeedsUpdate": "Microsoft Azure ajunge cu următoarea actualizare a acestei mașini. Reîncercați peste puțin timp.",
+    "azureEndpointInvalid": "Lipiți endpointul resursei dumneavoastră Azure AI Foundry, de exemplu https://name.services.ai.azure.com.",
+    "azureKeyRefused": "Azure a refuzat această cheie. Copiați din nou Key 1 a resursei sau întrebați administratorul dacă cheile sunt dezactivate.",
+    "azureDeploymentMissing": "Această resursă nu are nicio implementare numită {deployment}. Verificați numele în Azure AI Foundry."
 }

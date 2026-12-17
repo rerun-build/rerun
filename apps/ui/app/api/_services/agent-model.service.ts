@@ -51,7 +51,8 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
             label: group.label,
             provider: group.provider,
             defaultModel: group.defaultModel,
-            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description, ...(group.connectionId === RERUN_CONNECTION_ID && credit.none && creditGatesModels(credit) ? { locked: true } : {}) })),
+            // A model to ask quota for is a row of the web picker: the app lists what runs.
+            models: group.models.filter(model => !model.requestUrl).map(model => ({ id: model.id, label: model.label, description: model.description, ...(group.connectionId === RERUN_CONNECTION_ID && credit.none && creditGatesModels(credit) ? { locked: true } : {}) })),
             planWindows: group.connectionId === RERUN_CONNECTION_ID ? (creditWindow ? [creditWindow] : []) : group.planWindows.map(window => planWindowView(window, t, group.provider, locale)),
         })),
         pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),

@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI verouderd op deze box",
             "notInChatgptPlan": "Niet in je ChatGPT-abonnement",
             "notInGrokPlan": "Niet in je Grok-abonnement",
-            "notInGooglePlan": "Niet in je Google AI-abonnement"
+            "notInGooglePlan": "Niet in je Google AI-abonnement",
+            "azureNoQuota": "Nog geen quotum op het Azure-abonnement"
         },
         "pricePerMillion": "{input} in · {output} uit /M",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "Plakken",
         "pasteHint": "Plak hem in het veld met ⌘V of Ctrl+V.",
         "freeTier": "Op het gratis quotum van Antigravity. Google AI Pro en Ultra horen bij een persoonlijk Google-account."
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Deployments",
+        "connect": "Verbinden",
+        "endpointInvalid": "Plak het endpoint van je Azure AI Foundry-resource.",
+        "limits": "Limieten",
+        "perMinute": "{requests} aanvragen · {tokens} tokens per minuut",
+        "noQuota": "Nog geen quotum",
+        "requestQuota": "Quotum aanvragen",
+        "addHint": "Voeg een nieuwe deployment uit Azure AI Foundry toe.",
+        "deploymentPlaceholder": "naam van deployment",
+        "addDeployment": "Deployment toevoegen"
     }
 }

@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Googleがこのコードを受け付けませんでした。新しいリンクを取得して、もう一度サインインしてください。",
     "antigravityAccountAlreadyConnected": "このGoogleアカウントはすでにこのワークスペースに接続されています。",
     "antigravitySignInBusy": "Googleのサインインが多数進行中です。数分後にもう一度お試しください。",
-    "antigravityRuntimeUnavailable": "このマシンでGoogleのサインインを開始できませんでした。しばらくしてから再試行してください。"
+    "antigravityRuntimeUnavailable": "このマシンでGoogleのサインインを開始できませんでした。しばらくしてから再試行してください。",
+    "azureNeedsUpdate": "Microsoft Azureはこのマシンの次回アップデートで利用できるようになります。しばらくしてからもう一度お試しください。",
+    "azureEndpointInvalid": "Azure AI Foundryリソースのエンドポイントを貼り付けてください。例：https://name.services.ai.azure.com",
+    "azureKeyRefused": "Azureがこのキーを拒否しました。リソースのKey 1をもう一度コピーするか、キーが無効になっていないか管理者に確認してください。",
+    "azureDeploymentMissing": "このリソースには{deployment}という名前のデプロイがありません。Azure AI Foundryで名前を確認してください。"
 }

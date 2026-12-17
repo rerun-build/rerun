@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "Alleen een admin of een manager van deze Box kan dit wijzigen",
         "creditPaused": "{brand}-credits zijn gepauzeerd",
-        "creditNotIncluded": "Je abonnement bevat geen {brand}-credits"
+        "creditNotIncluded": "Je abonnement bevat geen {brand}-credits",
+        "requestQuota": "Quotum aanvragen"
     },
     "modelSelector": {
         "setUp": "Model instellen",
@@ -692,7 +693,8 @@
             "google": "Gemini-modellen",
             "openrouter": "Elk model",
             "grok": "SuperGrok",
-            "antigravity": "Pro of Ultra"
+            "antigravity": "Pro of Ultra",
+            "azure": "Het budget van je bedrijf"
         },
         "pitchHeading": "Draai op het abonnement waarvoor je al betaalt",
         "connect": "Koppelen",

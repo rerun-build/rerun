@@ -86,7 +86,8 @@
             "codexOutdated": "Bu Box'taki Codex CLI eski",
             "notInChatgptPlan": "ChatGPT planınızda yok",
             "notInGrokPlan": "Grok planınıza dahil değil",
-            "notInGooglePlan": "Google AI planınıza dahil değil"
+            "notInGooglePlan": "Google AI planınıza dahil değil",
+            "azureNoQuota": "Azure aboneliğinde henüz kota yok"
         },
         "pricePerMillion": "{input} giriş · {output} çıkış /M",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "Yapıştır",
         "pasteHint": "⌘V veya Ctrl+V ile alana yapıştırın.",
         "freeTier": "Antigravity'nin ücretsiz kotasında. Google AI Pro ve Ultra, kişisel bir Google hesabıyla gelir."
+    },
+    "azure": {
+        "endpoint": "Uç nokta",
+        "deployments": "Dağıtımlar",
+        "connect": "Bağla",
+        "endpointInvalid": "Azure AI Foundry kaynağınızın uç noktasını yapıştırın.",
+        "limits": "Sınırlar",
+        "perMinute": "Dakikada {requests} istek · {tokens} token",
+        "noQuota": "Henüz kota yok",
+        "requestQuota": "Kota iste",
+        "addHint": "Azure AI Foundry'de sonradan oluşturulan bir dağıtım ekleyin.",
+        "deploymentPlaceholder": "dağıtım adı",
+        "addDeployment": "Dağıtım ekle"
     }
 }

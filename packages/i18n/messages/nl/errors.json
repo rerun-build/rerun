@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google accepteerde deze code niet. Haal een nieuwe link op en log opnieuw in.",
     "antigravityAccountAlreadyConnected": "Dit Google-account is al gekoppeld aan deze workspace.",
     "antigravitySignInBusy": "Er lopen te veel Google-logins tegelijk. Probeer het over een paar minuten opnieuw.",
-    "antigravityRuntimeUnavailable": "Deze machine kon het inloggen bij Google niet starten. Probeer het straks opnieuw."
+    "antigravityRuntimeUnavailable": "Deze machine kon het inloggen bij Google niet starten. Probeer het straks opnieuw.",
+    "azureNeedsUpdate": "Microsoft Azure komt met de volgende update van deze machine. Probeer het over een poosje opnieuw.",
+    "azureEndpointInvalid": "Plak het endpoint van je Azure AI Foundry-resource, zoals https://name.services.ai.azure.com.",
+    "azureKeyRefused": "Azure heeft deze sleutel geweigerd. Kopieer Key 1 van de resource opnieuw of vraag je beheerder of sleutels zijn uitgezet.",
+    "azureDeploymentMissing": "Deze resource heeft geen deployment met de naam {deployment}. Controleer de naam in Azure AI Foundry."
 }

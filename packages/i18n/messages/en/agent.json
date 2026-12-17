@@ -738,7 +738,8 @@
     "modelsShared": {
         "boxManageReason": "Only an admin or a manager of this Box can change this",
         "creditPaused": "{brand} credits are paused",
-        "creditNotIncluded": "Your plan includes no {brand} credits"
+        "creditNotIncluded": "Your plan includes no {brand} credits",
+        "requestQuota": "Ask for quota"
     },
     "modelSelector": {
         "setUp": "Set up a model",
@@ -807,7 +808,8 @@
             "google": "Gemini models",
             "openrouter": "Every model",
             "grok": "SuperGrok",
-            "antigravity": "Pro or Ultra"
+            "antigravity": "Pro or Ultra",
+            "azure": "Your company's budget"
         },
         "pitchHeading": "Run on the plan you already pay for",
         "connect": "Connect",

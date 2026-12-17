@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google에서 이 코드를 받아들이지 않았어요. 새 링크를 받아 다시 로그인하세요.",
     "antigravityAccountAlreadyConnected": "이 Google 계정은 이미 이 워크스페이스에 연결되어 있어요.",
     "antigravitySignInBusy": "진행 중인 Google 로그인이 너무 많아요. 몇 분 후 다시 시도하세요.",
-    "antigravityRuntimeUnavailable": "이 머신에서 Google 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요."
+    "antigravityRuntimeUnavailable": "이 머신에서 Google 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요.",
+    "azureNeedsUpdate": "Microsoft Azure는 이 머신의 다음 업데이트에 추가돼요. 잠시 후 다시 시도하세요.",
+    "azureEndpointInvalid": "Azure AI Foundry 리소스의 엔드포인트를 붙여넣으세요. 예: https://name.services.ai.azure.com",
+    "azureKeyRefused": "Azure가 이 키를 거부했어요. 리소스의 Key 1을 다시 복사하거나, 키가 꺼져 있는지 관리자에게 문의하세요.",
+    "azureDeploymentMissing": "이 리소스에 배포가 없어요: {deployment}. Azure AI Foundry에서 이름을 확인하세요."
 }

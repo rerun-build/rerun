@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google hat diesen Code nicht akzeptiert. Hol dir einen neuen Link und melde dich erneut an.",
     "antigravityAccountAlreadyConnected": "Dieses Google-Konto ist bereits mit diesem Workspace verbunden.",
     "antigravitySignInBusy": "Zu viele Google-Anmeldungen laufen gerade. Versuche es in ein paar Minuten erneut.",
-    "antigravityRuntimeUnavailable": "Diese Maschine konnte die Google-Anmeldung nicht starten. Versuche es gleich noch einmal."
+    "antigravityRuntimeUnavailable": "Diese Maschine konnte die Google-Anmeldung nicht starten. Versuche es gleich noch einmal.",
+    "azureNeedsUpdate": "Microsoft Azure kommt mit dem nächsten Update dieser Maschine. Versuche es in Kürze erneut.",
+    "azureEndpointInvalid": "Füge den Endpunkt deiner Azure AI Foundry-Ressource ein, z. B. https://name.services.ai.azure.com.",
+    "azureKeyRefused": "Azure hat diesen Schlüssel abgelehnt. Kopiere Key 1 der Ressource erneut oder frage deinen Admin, ob Schlüssel deaktiviert sind.",
+    "azureDeploymentMissing": "Diese Ressource hat keine Bereitstellung namens {deployment}. Prüfe den Namen in Azure AI Foundry."
 }

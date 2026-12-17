@@ -21,6 +21,7 @@ const engine = vi.hoisted(() => ({
     supportsCustomProvider: vi.fn<EngineClient['supportsCustomProvider']>(),
     supportsGrok: vi.fn<EngineClient['supportsGrok']>(),
     supportsAntigravity: vi.fn<EngineClient['supportsAntigravity']>(),
+    supportsAzure: vi.fn<EngineClient['supportsAzure']>(),
     startAntigravitySignIn: vi.fn<EngineClient['startAntigravitySignIn']>(),
     submitAntigravitySignInCode: vi.fn<EngineClient['submitAntigravitySignInCode']>(),
     cancelAntigravitySignIn: vi.fn<EngineClient['cancelAntigravitySignIn']>(),
@@ -124,6 +125,7 @@ export function resetAiConnectionsContract(): void {
     engine.supportsCustomProvider.mockResolvedValue(true)
     engine.supportsGrok.mockResolvedValue(true)
     engine.supportsAntigravity.mockResolvedValue(false)
+    engine.supportsAzure.mockResolvedValue(false)
     engine.createConnection.mockImplementation(async (_conn, params: CreateBoxConnectionInput) => boxConnection({ id: `cnx-${params.provider}-2`, name: params.name, provider: params.provider, models: params.models }))
     engine.patchConnection.mockImplementation(async (_conn, id, patch) => ({ ...claude, id, ...patch }))
     engine.updateConnectionKeys.mockResolvedValue(['CLAUDE_CODE_OAUTH_TOKEN'])

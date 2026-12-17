@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "Solo un admin o un manager di questo Box può cambiarlo",
         "creditPaused": "I crediti {brand} sono in pausa",
-        "creditNotIncluded": "Il tuo piano non include crediti {brand}"
+        "creditNotIncluded": "Il tuo piano non include crediti {brand}",
+        "requestQuota": "Chiedi quota"
     },
     "modelSelector": {
         "setUp": "Configura un modello",
@@ -692,7 +693,8 @@
             "google": "Modelli Gemini",
             "openrouter": "Tutti i modelli",
             "grok": "SuperGrok",
-            "antigravity": "Pro o Ultra"
+            "antigravity": "Pro o Ultra",
+            "azure": "Il budget della tua azienda"
         },
         "pitchHeading": "Usa il piano che già paghi",
         "connect": "Collega",

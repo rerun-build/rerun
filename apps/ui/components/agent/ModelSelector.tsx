@@ -391,7 +391,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
     const { name: brandName } = useBrand()
     const rerunCredit = useRerunCredit()
     const claudePlanOffered = useClaudePlanOffered()
-    const { grokOffered, antigravityOffered } = useWorkspaceConnections()
+    const { grokOffered, antigravityOffered, azureOffered } = useWorkspaceConnections()
     const connectedProviders = useMemo(() => new Set(groups.map(group => group.provider)), [groups])
     const missingSubscriptions = SUBSCRIPTION_PROVIDERS.filter(provider => !connectedProviders.has(provider) && (claudePlanOffered || provider !== 'claude') && (grokOffered || provider !== 'grok') && (antigravityOffered || provider !== 'antigravity'))
     const hasOwnConnection = groups.some(group => group.connectionId !== RERUN_CONNECTION_ID)
@@ -421,7 +421,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
             // A pin is the person's own: they pin even what they may not pick, and take off a pin the
             // credit or the provider greyed since.
             return (
-                <TooltipDisabledReason key={key} reason={disabledReason} side="right" className="group/model flex w-full">
+                <TooltipDisabledReason key={key} reason={disabledReason} link={m.requestUrl && !lockedReason ? { href: m.requestUrl, label: tShared('requestQuota') } : undefined} side="right" className="group/model flex w-full">
                     <CommandItem className={cn('flex-1', LEADING_CHECK_ROW)} value={value} disabled>
                         <LeadingCheck checked={false} />
                         {label ?? <ModelTierRow label={m.label} description={m.description} />}
@@ -538,7 +538,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
                     <>
                         <CommandSeparator />
                         <CommandGroup>
-                            <AddProviderItem connectedProviders={connectedProviders} claudePlanOffered={claudePlanOffered} grokOffered={grokOffered} antigravityOffered={antigravityOffered} onConnect={onAddProvider} onManage={onManage} />
+                            <AddProviderItem connectedProviders={connectedProviders} claudePlanOffered={claudePlanOffered} grokOffered={grokOffered} antigravityOffered={antigravityOffered} azureOffered={azureOffered} onConnect={onAddProvider} onManage={onManage} />
                         </CommandGroup>
                     </>
                 )}

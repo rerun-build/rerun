@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google không chấp nhận mã này. Hãy lấy liên kết mới và đăng nhập lại.",
     "antigravityAccountAlreadyConnected": "Tài khoản Google này đã được kết nối với workspace này.",
     "antigravitySignInBusy": "Có quá nhiều lượt đăng nhập Google đang diễn ra. Vui lòng thử lại sau vài phút.",
-    "antigravityRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Google. Vui lòng thử lại sau ít phút."
+    "antigravityRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Google. Vui lòng thử lại sau ít phút.",
+    "azureNeedsUpdate": "Microsoft Azure sẽ có trong bản cập nhật tới của máy này. Hãy thử lại sau ít phút.",
+    "azureEndpointInvalid": "Dán endpoint của tài nguyên Azure AI Foundry, ví dụ https://name.services.ai.azure.com.",
+    "azureKeyRefused": "Azure đã từ chối khóa này. Hãy sao chép lại Key 1 của tài nguyên hoặc hỏi quản trị viên xem khóa có bị tắt không.",
+    "azureDeploymentMissing": "Tài nguyên này không có deployment nào tên {deployment}. Hãy kiểm tra tên trong Azure AI Foundry."
 }

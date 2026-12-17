@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI desactualizado en esta box",
             "notInChatgptPlan": "No está en tu plan de ChatGPT",
             "notInGrokPlan": "No incluido en tu plan de Grok",
-            "notInGooglePlan": "No está en tu plan de Google AI"
+            "notInGooglePlan": "No está en tu plan de Google AI",
+            "azureNoQuota": "Aún no hay cuota en la suscripción de Azure"
         },
         "pricePerMillion": "{input} entrada · {output} salida /M",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "Pegar",
         "pasteHint": "Pégalo en el campo con ⌘V o Ctrl+V.",
         "freeTier": "Con la cuota gratuita de Antigravity. Google AI Pro y Ultra se usan con una cuenta de Google personal."
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Implementaciones",
+        "connect": "Conectar",
+        "endpointInvalid": "Pega el endpoint de tu recurso de Azure AI Foundry.",
+        "limits": "Límites",
+        "perMinute": "{requests} solicitudes · {tokens} tokens por minuto",
+        "noQuota": "Aún sin cuota",
+        "requestQuota": "Pedir cuota",
+        "addHint": "Añade una implementación creada después en Azure AI Foundry.",
+        "deploymentPlaceholder": "nombre de la implementación",
+        "addDeployment": "Añadir un despliegue"
     }
 }

@@ -16,12 +16,14 @@ type CustomModelListProps = {
     // How the ids it takes are spelled: OpenRouter's `vendor/model`, or whatever a custom server calls its own.
     hint?: ReactNode
     placeholder?: string
+    // What the button that opens the field says, when it adds something other than a model id.
+    addLabel?: string
 }
 
 // The connection's library of model ids beyond the curated catalog, so a custom OpenRouter-
 // compatible router's own ids reach the engine. Added models become selectable everywhere a model
 // is picked: the in-chat selector and the scheduler.
-export function CustomModelList({ models, onChange, reserved, hint, placeholder = 'vendor/model' }: CustomModelListProps) {
+export function CustomModelList({ models, onChange, reserved, hint, placeholder = 'vendor/model', addLabel }: CustomModelListProps) {
     const t = useTranslations('connections.customModels')
     const [adding, setAdding] = useState(false)
     const form = useForm<{ draft: string }>({ defaultValues: { draft: '' } })
@@ -66,7 +68,7 @@ export function CustomModelList({ models, onChange, reserved, hint, placeholder 
             ) : (
                 <Button type="button" size="sm" variant="outline" onClick={() => setAdding(true)} className="w-full gap-1.5">
                     <PlusIcon className="size-3.5" />
-                    {t('addCustom')}
+                    {addLabel ?? t('addCustom')}
                 </Button>
             )}
         </div>

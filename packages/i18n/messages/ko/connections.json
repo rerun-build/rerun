@@ -86,7 +86,8 @@
             "codexOutdated": "이 머신의 Codex CLI가 오래됨",
             "notInChatgptPlan": "ChatGPT 요금제에 없음",
             "notInGrokPlan": "Grok 요금제에 없음",
-            "notInGooglePlan": "Google AI 요금제에 없음"
+            "notInGooglePlan": "Google AI 요금제에 없음",
+            "azureNoQuota": "Azure 구독에 아직 할당량이 없어요"
         },
         "pricePerMillion": "입력 {input} · 출력 {output} /M",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "붙여넣기",
         "pasteHint": "⌘V 또는 Ctrl+V로 입력란에 붙여 넣으세요.",
         "freeTier": "Antigravity 무료 사용량이에요. Google AI Pro와 Ultra는 개인 Google 계정에서 쓸 수 있어요."
+    },
+    "azure": {
+        "endpoint": "엔드포인트",
+        "deployments": "배포",
+        "connect": "연결",
+        "endpointInvalid": "Azure AI Foundry 리소스의 엔드포인트를 붙여넣으세요.",
+        "limits": "한도",
+        "perMinute": "분당 요청 {requests}건 · 토큰 {tokens}개",
+        "noQuota": "아직 할당량 없음",
+        "requestQuota": "할당량 요청하기",
+        "addHint": "이후 Azure AI Foundry에서 만든 배포를 추가하세요.",
+        "deploymentPlaceholder": "배포 이름",
+        "addDeployment": "배포 추가"
     }
 }

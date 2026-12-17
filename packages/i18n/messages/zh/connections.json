@@ -86,7 +86,8 @@
             "codexOutdated": "此 Box 上的 Codex CLI 版本过旧",
             "notInChatgptPlan": "不在您的 ChatGPT 方案中",
             "notInGrokPlan": "不在你的 Grok 套餐中",
-            "notInGooglePlan": "不在您的 Google AI 套餐中"
+            "notInGooglePlan": "不在您的 Google AI 套餐中",
+            "azureNoQuota": "Azure 订阅暂无配额"
         },
         "pricePerMillion": "输入 {input} · 输出 {output} /百万",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "粘贴",
         "pasteHint": "使用 ⌘V 或 Ctrl+V 粘贴到输入框中。",
         "freeTier": "使用 Antigravity 的免费额度。Google AI Pro 和 Ultra 需要个人 Google 账号。"
+    },
+    "azure": {
+        "endpoint": "终结点",
+        "deployments": "部署",
+        "connect": "连接",
+        "endpointInvalid": "请粘贴您的 Azure AI Foundry 资源的终结点。",
+        "limits": "限制",
+        "perMinute": "每分钟 {requests} 个请求 · {tokens} 个 token",
+        "noQuota": "暂无配额",
+        "requestQuota": "申请配额",
+        "addHint": "添加之后在 Azure AI Foundry 中创建的部署。",
+        "deploymentPlaceholder": "部署名称",
+        "addDeployment": "添加部署"
     }
 }

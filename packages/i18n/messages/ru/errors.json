@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google не принял этот код. Получите новую ссылку и войдите снова.",
     "antigravityAccountAlreadyConnected": "Этот аккаунт Google уже подключён к этому рабочему пространству.",
     "antigravitySignInBusy": "Сейчас выполняется слишком много входов в Google. Попробуйте через несколько минут.",
-    "antigravityRuntimeUnavailable": "Этой машине не удалось начать вход в Google. Попробуйте чуть позже."
+    "antigravityRuntimeUnavailable": "Этой машине не удалось начать вход в Google. Попробуйте чуть позже.",
+    "azureNeedsUpdate": "Microsoft Azure появится с ближайшим обновлением этой машины. Попробуйте ещё раз чуть позже.",
+    "azureEndpointInvalid": "Вставьте эндпоинт ресурса Azure AI Foundry, например https://name.services.ai.azure.com.",
+    "azureKeyRefused": "Azure отклонил этот ключ. Скопируйте Key 1 ресурса ещё раз или спросите администратора, не отключены ли ключи.",
+    "azureDeploymentMissing": "В этом ресурсе нет развёртывания с названием {deployment}. Проверьте название в Azure AI Foundry."
 }

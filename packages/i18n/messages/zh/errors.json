@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google 未接受此代码。请获取新链接并重新登录。",
     "antigravityAccountAlreadyConnected": "此 Google 账号已连接到此工作区。",
     "antigravitySignInBusy": "正在进行的 Google 登录过多。请几分钟后再试。",
-    "antigravityRuntimeUnavailable": "此机器无法启动 Google 登录。请稍后再试。"
+    "antigravityRuntimeUnavailable": "此机器无法启动 Google 登录。请稍后再试。",
+    "azureNeedsUpdate": "Microsoft Azure 将随这台机器的下一次更新到来。请稍后再试。",
+    "azureEndpointInvalid": "请粘贴您的 Azure AI Foundry 资源的终结点，例如 https://name.services.ai.azure.com。",
+    "azureKeyRefused": "Azure 拒绝了此密钥。请重新复制资源的 Key 1，或询问您的管理员是否已停用密钥。",
+    "azureDeploymentMissing": "此资源没有名为 {deployment} 的部署。请在 Azure AI Foundry 中检查其名称。"
 }

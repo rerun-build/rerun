@@ -6,6 +6,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { AddProviderPage } from '@/components/connections/AddProviderPage'
 import { AddCustomProviderPage } from '@/components/connections/custom/AddCustomProviderPage'
+import { AddAzureProviderPage } from '@/components/connections/azure/AddAzureProviderPage'
 import { AiProvidersAside, AiSectionBody, useSectionHeader } from '@/components/connections/AiProvidersList'
 import { ConnectionDetail } from '@/components/connections/ConnectionDetail'
 import { DefaultModelPicker } from '@/components/connections/DefaultModelPicker'
@@ -86,7 +87,7 @@ export function AiProvidersPanel({
     const t = useTranslations('connections')
     const tDialog = useTranslations('dialogs.aiProviders')
     const errorText = useErrorText()
-    const { connections, boxDefault, backups, routes, routingOffered, opencodeOffered, customOffered, grokOffered, antigravityOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes } = useWorkspaceConnections({ revalidate: true })
+    const { connections, boxDefault, backups, routes, routingOffered, opencodeOffered, customOffered, grokOffered, antigravityOffered, azureOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes } = useWorkspaceConnections({ revalidate: true })
     const credit = useRerunCredit()
     const needsPlan = useNeedsPlanToConnect()
     const claudePlanOffered = useClaudePlanOffered()
@@ -218,6 +219,8 @@ export function AiProvidersPanel({
         <PanelSteps stepKey={pageKey} depth={depth}>
             {page.kind === 'add' && page.provider === 'custom' ? (
                 <AddCustomProviderPage onCreate={createFromPage} onOpen={open} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
+            ) : page.kind === 'add' && page.provider === 'azure' ? (
+                <AddAzureProviderPage onCreate={createFromPage} onOpen={open} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
             ) : page.kind === 'add' ? (
                 <AddProviderPage key={page.provider} provider={page.provider} onCreate={createFromPage} onOpen={open} onRename={rename} onSignedIn={signedInFromPage} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
             ) : selected ? (
@@ -258,7 +261,7 @@ export function AiProvidersPanel({
                     readOnlyReason={readOnlyReason}
                     onAdd={needsPlan ? undefined : add}
                     plans={offeredPlans}
-                    keys={keyProviders(customOffered)}
+                    keys={keyProviders(customOffered, azureOffered)}
                     onOpen={open}
                     onPickDefault={pickDefault}
                     onSaveBackups={saveBackups}

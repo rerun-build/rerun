@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "只有此 Box 的管理员或经理可以更改",
         "creditPaused": "{brand} 积分已暂停",
-        "creditNotIncluded": "您的方案不含 {brand} 积分"
+        "creditNotIncluded": "您的方案不含 {brand} 积分",
+        "requestQuota": "申请配额"
     },
     "modelSelector": {
         "setUp": "设置模型",
@@ -692,7 +693,8 @@
             "google": "Gemini 模型",
             "openrouter": "所有模型",
             "grok": "SuperGrok",
-            "antigravity": "Pro 或 Ultra"
+            "antigravity": "Pro 或 Ultra",
+            "azure": "贵公司的预算"
         },
         "pitchHeading": "使用您已付费的套餐运行",
         "connect": "连接",

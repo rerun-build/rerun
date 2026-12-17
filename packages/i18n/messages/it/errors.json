@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google non ha accettato questo codice. Ottieni un nuovo link e accedi di nuovo.",
     "antigravityAccountAlreadyConnected": "Questo account Google è già collegato a questo workspace.",
     "antigravitySignInBusy": "Ci sono troppi accessi a Google in corso. Riprova tra qualche minuto.",
-    "antigravityRuntimeUnavailable": "Questa macchina non ha potuto avviare l'accesso a Google. Riprova tra un po'."
+    "antigravityRuntimeUnavailable": "Questa macchina non ha potuto avviare l'accesso a Google. Riprova tra un po'.",
+    "azureNeedsUpdate": "Microsoft Azure arriva con il prossimo aggiornamento di questa macchina. Riprova tra poco.",
+    "azureEndpointInvalid": "Incolla l'endpoint della tua risorsa Azure AI Foundry, come https://name.services.ai.azure.com.",
+    "azureKeyRefused": "Azure ha rifiutato questa chiave. Copia di nuovo la Key 1 della risorsa oppure chiedi al tuo admin se le chiavi sono disattivate.",
+    "azureDeploymentMissing": "Questa risorsa non ha nessun deployment chiamato {deployment}. Controlla il nome in Azure AI Foundry."
 }

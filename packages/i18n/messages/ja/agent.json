@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "このBoxの管理者またはマネージャーのみ変更できます",
         "creditPaused": "{brand}のクレジットは一時停止中です",
-        "creditNotIncluded": "ご利用のプランには{brand}のクレジットが含まれていません"
+        "creditNotIncluded": "ご利用のプランには{brand}のクレジットが含まれていません",
+        "requestQuota": "クォータを申請"
     },
     "modelSelector": {
         "setUp": "モデルを設定",
@@ -692,7 +693,8 @@
             "google": "Geminiモデル",
             "openrouter": "すべてのモデル",
             "grok": "SuperGrok",
-            "antigravity": "ProまたはUltra"
+            "antigravity": "ProまたはUltra",
+            "azure": "会社の予算"
         },
         "pitchHeading": "すでに契約中のプランで実行",
         "connect": "接続",

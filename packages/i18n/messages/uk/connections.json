@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI на цій машині застарів",
             "notInChatgptPlan": "Немає у вашому тарифі ChatGPT",
             "notInGrokPlan": "Немає у вашому тарифі Grok",
-            "notInGooglePlan": "Немає у вашому тарифі Google AI"
+            "notInGooglePlan": "Немає у вашому тарифі Google AI",
+            "azureNoQuota": "У підписці Azure ще немає квоти"
         },
         "pricePerMillion": "{input} вхід · {output} вихід /млн",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "Вставити",
         "pasteHint": "Вставте його в поле через ⌘V або Ctrl+V.",
         "freeTier": "На безкоштовній квоті Antigravity. Google AI Pro і Ultra доступні з особистим акаунтом Google."
+    },
+    "azure": {
+        "endpoint": "Кінцева точка",
+        "deployments": "Розгортання",
+        "connect": "Підключити",
+        "endpointInvalid": "Вставте кінцеву точку ресурсу Azure AI Foundry.",
+        "limits": "Ліміти",
+        "perMinute": "{requests} запитів · {tokens} токенів на хвилину",
+        "noQuota": "Квоти ще немає",
+        "requestQuota": "Запросити квоту",
+        "addHint": "Додайте розгортання, створене в Azure AI Foundry пізніше.",
+        "deploymentPlaceholder": "назва розгортання",
+        "addDeployment": "Додати розгортання"
     }
 }

@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "Chỉ quản trị viên hoặc người quản lý của Box này mới có thể thay đổi",
         "creditPaused": "Credit {brand} đang tạm dừng",
-        "creditNotIncluded": "Gói của bạn không bao gồm credit {brand}"
+        "creditNotIncluded": "Gói của bạn không bao gồm credit {brand}",
+        "requestQuota": "Yêu cầu hạn mức"
     },
     "modelSelector": {
         "setUp": "Thiết lập model",
@@ -692,7 +693,8 @@
             "google": "Các model Gemini",
             "openrouter": "Mọi model",
             "grok": "SuperGrok",
-            "antigravity": "Pro hoặc Ultra"
+            "antigravity": "Pro hoặc Ultra",
+            "azure": "Ngân sách của công ty bạn"
         },
         "pitchHeading": "Chạy bằng gói bạn đã trả tiền",
         "connect": "Kết nối",

@@ -715,5 +715,9 @@
     "antigravityCodeRefused": "Google no aceptó este código. Obtén un enlace nuevo e inicia sesión de nuevo.",
     "antigravityAccountAlreadyConnected": "Esta cuenta de Google ya está conectada a este workspace.",
     "antigravitySignInBusy": "Hay demasiados inicios de sesión de Google en curso. Vuelve a intentarlo en unos minutos.",
-    "antigravityRuntimeUnavailable": "Esta máquina no pudo iniciar el inicio de sesión de Google. Vuelve a intentarlo en un rato."
+    "antigravityRuntimeUnavailable": "Esta máquina no pudo iniciar el inicio de sesión de Google. Vuelve a intentarlo en un rato.",
+    "azureNeedsUpdate": "Microsoft Azure llegará con la próxima actualización de esta máquina. Inténtalo de nuevo en un rato.",
+    "azureEndpointInvalid": "Pega el endpoint de tu recurso de Azure AI Foundry, como https://name.services.ai.azure.com.",
+    "azureKeyRefused": "Azure rechazó esta clave. Vuelve a copiar la Key 1 del recurso o pregunta a tu admin si las claves están desactivadas.",
+    "azureDeploymentMissing": "Este recurso no tiene ninguna implementación llamada {deployment}. Comprueba su nombre en Azure AI Foundry."
 }

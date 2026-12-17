@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI trên box này đã cũ",
             "notInChatgptPlan": "Không có trong gói ChatGPT của bạn",
             "notInGrokPlan": "Không có trong gói Grok của bạn",
-            "notInGooglePlan": "Không có trong gói Google AI của bạn"
+            "notInGooglePlan": "Không có trong gói Google AI của bạn",
+            "azureNoQuota": "Gói đăng ký Azure chưa có hạn mức"
         },
         "pricePerMillion": "{input} vào · {output} ra /M",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "Dán",
         "pasteHint": "Dán vào ô bằng ⌘V hoặc Ctrl+V.",
         "freeTier": "Đang dùng hạn mức miễn phí của Antigravity. Google AI Pro và Ultra đi kèm tài khoản Google cá nhân."
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Deployment",
+        "connect": "Kết nối",
+        "endpointInvalid": "Dán endpoint của tài nguyên Azure AI Foundry.",
+        "limits": "Giới hạn",
+        "perMinute": "{requests} yêu cầu · {tokens} token mỗi phút",
+        "noQuota": "Chưa có hạn mức",
+        "requestQuota": "Yêu cầu hạn mức",
+        "addHint": "Thêm deployment đã tạo trong Azure AI Foundry từ đó đến nay.",
+        "deploymentPlaceholder": "tên deployment",
+        "addDeployment": "Thêm bản triển khai"
     }
 }

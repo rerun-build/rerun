@@ -5,7 +5,7 @@ import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
 import { shortUntil } from '@/lib/time'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { formatNumber, shortDate } from '@rerun/i18n/format'
-import { PROVIDER_LABELS, RERUN_BRAND, RERUN_CONNECTION_ID, RERUN_MODEL, RERUN_MODELS, RERUN_TIERS, OPENCODE_SNAPSHOT, canonicalModelId, cliServesModel, isFreeOpencodeModel, isWhiteLabel, opencodePlanOf, opencodeServesModel, toProviderModel, type Brand, type OpencodePlan, type ProviderModel, type PlanLimitWindow, type PlanRings, type PlanWindowView, type Provider, type RerunTier, planRings } from '@rerun/contracts'
+import { PROVIDER_LABELS, RERUN_BRAND, azureModelOf, RERUN_CONNECTION_ID, RERUN_MODEL, RERUN_MODELS, RERUN_TIERS, OPENCODE_SNAPSHOT, canonicalModelId, cliServesModel, isFreeOpencodeModel, isWhiteLabel, opencodePlanOf, opencodeServesModel, toProviderModel, type Brand, type OpencodePlan, type ProviderModel, type PlanLimitWindow, type PlanRings, type PlanWindowView, type Provider, type RerunTier, planRings } from '@rerun/contracts'
 
 // The AI providers dialog sorts every connection by who pays for it: the credit included with
 // Rerun, the user's own subscription, or the user's own API key.
@@ -47,7 +47,7 @@ export function signInProviderOf(method: Exclude<ConnectMethod, 'key'>): Subscri
 }
 
 type PlanWindowCopy = 'session' | 'fiveHour' | 'groupFiveHour' | 'weekly' | 'monthly' | 'modelWeekly' | 'modelWeeklyUnnamed' | 'monthlyCredit' | 'credit'
-type CliUnavailableCopy = 'opencodeRetired' | 'codexOutdated' | 'notInChatgptPlan' | 'notInGrokPlan' | 'notInGooglePlan'
+type CliUnavailableCopy = 'opencodeRetired' | 'codexOutdated' | 'notInChatgptPlan' | 'notInGrokPlan' | 'notInGooglePlan' | 'azureNoQuota'
 
 export type SourceCopy = (
     key:
@@ -96,9 +96,9 @@ export function planProviders(opencodeOffered: boolean, { claude = true, grok = 
 }
 export const KEY_PROVIDERS: KeyProvider[] = ['anthropic', 'openai', 'google', 'openrouter']
 
-// A custom endpoint joins the API keys only on a machine whose engine runs it.
-export function keyProviders(customOffered: boolean): AddableProvider[] {
-    return customOffered ? [...KEY_PROVIDERS, 'custom'] : KEY_PROVIDERS
+// A custom endpoint and an Azure resource join the API keys only on a machine whose engine runs them.
+export function keyProviders(customOffered: boolean, azureOffered = false): AddableProvider[] {
+    return [...KEY_PROVIDERS, ...(azureOffered ? (['azure'] as const) : []), ...(customOffered ? (['custom'] as const) : [])]
 }
 
 const PLAN_NAMES: Partial<Record<Provider, string>> = { claude: 'Claude', codex: 'ChatGPT', grok: 'Grok', antigravity: 'Google AI', opencode: 'OpenCode' }
@@ -191,6 +191,8 @@ export function isHiddenModel(connectionId: string, model: string): boolean {
 function catalogOf(source: BoxConnection, brandName?: string): CatalogModel[] {
     if (source.providerModels) return source.providerModels.map(m => ({ id: m.id, label: m.label }))
     if (source.discoveredModels) return source.discoveredModels.map(m => ({ id: m.id, label: m.id }))
+    // An Azure resource's deployments, switched off ones included: the one list nobody but its owner can add to.
+    if (source.provider === 'azure') return Object.keys(source.azure?.deployments ?? {}).map(id => ({ id, label: modelLabel(id, brandName), power: modelPower(azureModelOf(source.azure?.deployments, id)) }))
     return catalogFor(source.provider, brandName).models
 }
 
@@ -400,7 +402,7 @@ export function sourceSummary(source: BoxConnection, credit: RerunCredit, t: Sou
     if (source.id === RERUN_CONNECTION_ID) return creditSummary(credit, t, locale)
     const planWindows = livePlanWindows(source).filter(window => window.kind !== 'model')
     if (planWindows.length) return planWindows.map(window => t('sources.summaryWindow', { name: planWindowName(window, t, source.provider), percent: planWindowPercent(window) })).join(' · ')
-    const kind = source.provider === 'custom' ? t('sources.pitch.custom.title') : t(`sources.kinds.${sourceKind(source.provider)}`)
+    const kind = source.provider === 'custom' || source.provider === 'azure' ? t(`sources.pitch.${source.provider}.title`) : t(`sources.kinds.${sourceKind(source.provider)}`)
     return t('sources.summary', { kind, count: enabledModels(source).length })
 }
 

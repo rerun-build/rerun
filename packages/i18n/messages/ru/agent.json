@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "Это может изменить только администратор или менеджер этого Box",
         "creditPaused": "Кредиты {brand} приостановлены",
-        "creditNotIncluded": "В вашем тарифе нет кредитов {brand}"
+        "creditNotIncluded": "В вашем тарифе нет кредитов {brand}",
+        "requestQuota": "Запросить квоту"
     },
     "modelSelector": {
         "setUp": "Настроить модель",
@@ -692,7 +693,8 @@
             "google": "Модели Gemini",
             "openrouter": "Все модели",
             "grok": "SuperGrok",
-            "antigravity": "Pro или Ultra"
+            "antigravity": "Pro или Ultra",
+            "azure": "Бюджет вашей компании"
         },
         "pitchHeading": "Работайте на подписке, за которую уже платите",
         "connect": "Подключить",

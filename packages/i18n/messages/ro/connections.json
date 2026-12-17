@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI învechit pe această mașină",
             "notInChatgptPlan": "Nu este inclus în planul ChatGPT",
             "notInGrokPlan": "Nu este inclus în planul Grok",
-            "notInGooglePlan": "Nu este inclus în planul Google AI"
+            "notInGooglePlan": "Nu este inclus în planul Google AI",
+            "azureNoQuota": "Abonamentul Azure nu are încă nicio cotă"
         },
         "pricePerMillion": "{input} intrare · {output} ieșire /M",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "Lipiți",
         "pasteHint": "Lipiți-l în câmp cu ⌘V sau Ctrl+V.",
         "freeTier": "Pe cota gratuită Antigravity. Google AI Pro și Ultra vin cu un cont Google personal."
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Implementări",
+        "connect": "Conectați",
+        "endpointInvalid": "Lipiți endpointul resursei dumneavoastră Azure AI Foundry.",
+        "limits": "Limite",
+        "perMinute": "{requests} solicitări · {tokens} tokeni pe minut",
+        "noQuota": "Încă fără cotă",
+        "requestQuota": "Cere cotă",
+        "addHint": "Adăugați o implementare creată între timp în Azure AI Foundry.",
+        "deploymentPlaceholder": "numele implementării",
+        "addDeployment": "Adaugă o implementare"
     }
 }

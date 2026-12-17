@@ -623,7 +623,8 @@
     "modelsShared": {
         "boxManageReason": "يمكن للمسؤول أو مدير هذا Box فقط تغيير هذا",
         "creditPaused": "رصيد {brand} متوقف",
-        "creditNotIncluded": "لا يتضمن اشتراكك أي رصيد {brand}"
+        "creditNotIncluded": "لا يتضمن اشتراكك أي رصيد {brand}",
+        "requestQuota": "اطلب حصة"
     },
     "modelSelector": {
         "setUp": "إعداد نموذج",
@@ -692,7 +693,8 @@
             "google": "نماذج Gemini",
             "openrouter": "كل النماذج",
             "grok": "SuperGrok",
-            "antigravity": "Pro أو Ultra"
+            "antigravity": "Pro أو Ultra",
+            "azure": "ميزانية شركتك"
         },
         "pitchHeading": "اعمل على الخطة التي تدفع مقابلها بالفعل",
         "connect": "ربط",

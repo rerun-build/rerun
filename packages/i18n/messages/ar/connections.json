@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI قديم على هذا الـ Box",
             "notInChatgptPlan": "غير متاح في اشتراك ChatGPT",
             "notInGrokPlan": "غير مشمول في اشتراك Grok الخاص بك",
-            "notInGooglePlan": "غير مشمول في خطة Google AI الخاصة بك"
+            "notInGooglePlan": "غير مشمول في خطة Google AI الخاصة بك",
+            "azureNoQuota": "لا توجد حصة بعد في اشتراك Azure"
         },
         "pricePerMillion": "{input} إدخال · {output} إخراج /مليون",
         "guide": {
@@ -563,5 +564,18 @@
         "paste": "الصق",
         "pasteHint": "الصقه في الحقل بـ ⌘V أو Ctrl+V.",
         "freeTier": "ضمن الحصة المجانية من Antigravity. يأتي Google AI Pro وUltra مع حساب Google شخصي."
+    },
+    "azure": {
+        "endpoint": "نقطة النهاية",
+        "deployments": "عمليات النشر",
+        "connect": "اتصال",
+        "endpointInvalid": "الصق نقطة النهاية لمورد Azure AI Foundry الخاص بك.",
+        "limits": "الحدود",
+        "perMinute": "{requests} طلب · {tokens} رمز في الدقيقة",
+        "noQuota": "لا توجد حصة بعد",
+        "requestQuota": "اطلب حصة",
+        "addHint": "أضف عملية نشر أُنشئت لاحقًا في Azure AI Foundry.",
+        "deploymentPlaceholder": "اسم عملية النشر",
+        "addDeployment": "إضافة نشر"
     }
 }

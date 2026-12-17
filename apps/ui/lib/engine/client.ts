@@ -31,6 +31,7 @@ export {
     supportsForemanVault,
     supportsGrok,
     supportsAntigravity,
+    supportsAzure,
     supportsHeldTrigger,
     supportsMcpFileSecrets,
     supportsMemberInstructions,
