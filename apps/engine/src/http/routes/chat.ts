@@ -1,4 +1,4 @@
-import { chatRequestSchema, ENGINE_SESSION_NOT_FOUND, isCoworkerIntro, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, type SessionSource } from '@rerun/contracts'
+import { approvalApproverId, APPROVER_ONLY, chatRequestSchema, ENGINE_SESSION_NOT_FOUND, isRecord, isCoworkerIntro, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, type SessionSource } from '@rerun/contracts'
 import { Hono } from 'hono'
 import { getAgent } from '../../agents/registry.js'
 import { claimInstallSession } from '../../agents/setup.js'
@@ -15,6 +15,9 @@ import { dropHeldMessage } from '../../runtime/held-trigger.js'
 import { claimSession, releaseSession, sessionClaim } from '../../runtime/run-control.js'
 import { mergeRunStream } from '../../runtime/run-stream-merge.js'
 import { toResumableStreamResponse } from '../../runtime/stream.js'
+import { storedPendingHitl } from '../../runtime/conversation-free.js'
+import { decodeJsonString } from '../../lib/json.js'
+import type { LoadedAgent } from '../../agents/types.js'
 
 export const chatRoutes = new Hono()
 
@@ -24,6 +27,18 @@ async function resolveSession(agentId: string, sessionId: string | undefined, so
         return session ?? null
     }
     return createSession(agentId, undefined, undefined, source)
+}
+
+// The approver of a card the conversation waits on, when the message comes from anyone else: whatever
+// they wrote would read as the answer. Only a card addressed to the approver the coworker still has
+// counts, so a cleared or changed setting (a member who left) frees the cards it addressed.
+async function awaitedApprover(agent: LoadedAgent, sessionId: string, authorId: string | undefined) {
+    const approver = agent.config.approver
+    if (!approver || authorId === approver.id) return null
+    const pending = await storedPendingHitl(agent.id, sessionId)
+    const input = decodeJsonString(pending?.input)
+    if (pending?.toolName !== 'request_approval' || !isRecord(input)) return null
+    return approvalApproverId(input) === approver.id ? approver : null
 }
 
 chatRoutes.post('/chat', async c => {
@@ -40,6 +55,8 @@ chatRoutes.post('/chat', async c => {
     const session = claim ? claim.session : await resolveSession(agentId, body.sessionId, source)
     if (!session) return c.json({ error: ENGINE_SESSION_NOT_FOUND }, 404)
     if (isArchived(session)) return c.json({ error: 'this conversation is archived', code: SESSION_ARCHIVED, sessionId: session.id }, 409)
+    const approver = await awaitedApprover(agent, session.id, body.author?.id)
+    if (approver) return c.json({ error: `only ${approver.name} answers the approval this conversation waits on`, code: APPROVER_ONLY, approver }, 403)
     const override = { connectionId: body.connectionId, provider: body.provider, model: body.model, effort: body.effort }
     const runId = newId()
     const holder = claimSession(session.id, runId, body.author?.id)

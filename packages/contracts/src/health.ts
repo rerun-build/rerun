@@ -179,6 +179,10 @@ export const ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS = 'browser.keepConse
 // profile. An older engine drops the field from a PATCH without a word and keeps the agent's cookies.
 export const ENGINE_CAPABILITY_BROWSER_FRESH_SESSION = 'browser.freshSession'
 
+// An agent's config keeps `approver`, and request_approval then addresses every card to that member.
+// An older engine drops the field from a PATCH without a word and leaves cards to whoever is in the chat.
+export const ENGINE_CAPABILITY_APPROVER = 'agent.approver'
+
 // An agent's config keeps its own `backups`, checked like the box's chain, and its runs move along it
 // once their subscription is out. An older engine drops the field from a PATCH without a word.
 export const ENGINE_CAPABILITY_AGENT_BACKUPS = 'agent.backups'

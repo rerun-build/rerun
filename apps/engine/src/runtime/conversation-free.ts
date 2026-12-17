@@ -14,13 +14,16 @@ export type ConversationWait = { pollMs?: number; giveUpMs?: number; until?: num
 
 export const conversationDeadline = (wait: ConversationWait): number => wait.until ?? Date.now() + (wait.giveUpMs ?? CONVERSATION_GIVE_UP_MS)
 
+export async function storedPendingHitl(agentId: string, sessionId: string) {
+    const stored = await listMessages(agentId, sessionId)
+    return findPendingHitl(stored.map(message => ({ role: message.role, content: JSON.parse(message.contentJson) })) as ModelMessage[])
+}
+
 // A run in flight, or a card waiting for the person: a message landing under that card would read as
 // their answer.
 export async function conversationBusy(agentId: string, sessionId: string): Promise<boolean> {
     if (sessionClaim(sessionId)) return true
-    const stored = await listMessages(agentId, sessionId)
-    const messages = stored.map(message => ({ role: message.role, content: JSON.parse(message.contentJson) })) as ModelMessage[]
-    return findPendingHitl(messages) !== null
+    return (await storedPendingHitl(agentId, sessionId)) !== null
 }
 
 // False once the conversation stayed busy past the give-up delay. A coworker deleted meanwhile ends

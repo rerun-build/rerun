@@ -214,24 +214,34 @@ export function askUserTool(ctx: RunContext): ToolSet {
     }
 }
 
-export function requestApprovalTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet {
+const APPROVAL_DESCRIPTION = 'Ask for explicit approval before one or more consequential or irreversible actions, then END YOUR TURN until the user decides each one. Every approval needed now goes in one call, without filler. Perform only the approved actions, and never work around a declined one. A standing go-ahead the user gave for this kind of action is that approval: no card for what it covers.'
+
+const approvalItems = jsonTolerantArray(
+    z
+        .array(
+            z.object({
+                action: z.string().min(1).describe('One action, in one short line.'),
+                detail: nullTolerantOptional(z.string()).describe('Its concrete specifics: a command, a diff, a target.'),
+            }),
+        )
+        .min(1)
+        .max(20),
+).describe('Every approval needed now.')
+
+// With an approver set, every card goes to that one member, whoever is in the chat: the hub shows it to
+// them alone and refuses anyone else's answer. The card names them through `approverId`.
+export function requestApprovalTool(ctx: Pick<RunContext, 'turnOrder'> & { agent?: Pick<RunContext['agent'], 'config'> }): ToolSet {
+    const approver = ctx.agent?.config.approver ?? null
+    if (!approver) return { request_approval: hitlTool(ctx.turnOrder, APPROVAL_DESCRIPTION, z.object({ approvals: approvalItems })) }
     return {
         request_approval: hitlTool(
             ctx.turnOrder,
-            'Ask for explicit approval before one or more consequential or irreversible actions, then END YOUR TURN until the user decides each one. Every approval needed now goes in one call, without filler. Perform only the approved actions, and never work around a declined one. A standing go-ahead the user gave for this kind of action is that approval: no card for what it covers.',
+            `${APPROVAL_DESCRIPTION} Only ${approver.name} answers your approvals, whoever you are talking with: set approverId to "${approver.id}", and say in your message that ${approver.name} has to approve. An approval from anyone else in the chat is not one.`,
             z.object({
-                approvals: jsonTolerantArray(
-                    z
-                        .array(
-                            z.object({
-                                action: z.string().min(1).describe('One action, in one short line.'),
-                                detail: nullTolerantOptional(z.string()).describe('Its concrete specifics: a command, a diff, a target.'),
-                            }),
-                        )
-                        .min(1)
-                        .max(20),
-                ).describe('Every approval needed now.'),
+                approvals: approvalItems,
+                approverId: nullTolerantOptional(z.string()).describe(`Always "${approver.id}" (${approver.name}).`),
             }),
+            parsed => (parsed.approverId === approver.id ? null : `Your approvals are answered by ${approver.name} only: call request_approval again with approverId "${approver.id}".`),
         ),
     }
 }

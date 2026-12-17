@@ -2338,6 +2338,27 @@
                                             "properties": {
                                                 "config": {
                                                     "properties": {
+                                                        "approver": {
+                                                            "default": null,
+                                                            "nullable": true,
+                                                            "properties": {
+                                                                "id": {
+                                                                    "maxLength": 64,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "name": {
+                                                                    "maxLength": 80,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "name"
+                                                            ],
+                                                            "type": "object"
+                                                        },
                                                         "backups": {
                                                             "default": null,
                                                             "items": {

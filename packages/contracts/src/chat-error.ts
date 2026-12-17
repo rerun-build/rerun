@@ -181,6 +181,11 @@ export const SESSION_NOT_FOUND = 'session_not_found'
 // it is restored.
 export const SESSION_ARCHIVED = 'session_archived'
 
+// The engine's code for a message sent under an approval card its coworker addressed to another member
+// (`approver` of its config): that member alone answers it, and nothing else lands in the conversation
+// until they do. The body names them (`approver`).
+export const APPROVER_ONLY = 'approver_only'
+
 // A bare 402 is the Rerun proxy's: the SDK drops its `rerun_budget_exhausted` body for the status
 // text. A custom endpoint's 402 comes under the engine's own sentence: what the server wrote after it
 // can quote a "402" of its own (a team id) and says nothing of the Rerun credit. Neither does a "402"

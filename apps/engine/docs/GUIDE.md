@@ -360,7 +360,7 @@ Tools are built per run and gated by `config.tools` (`src/tools/registry.ts`, th
 | `cards` | `card_table`, `card_file`, `table_view_save`, `table_view_delete` | Shows a table or a file as a card in the conversation |
 | `quickReplies` | (none) | Lets the agent end a message with up to three one-click replies |
 | `askUser` | `ask_user` | Asks a question with suggested answers and pauses the run |
-| `requestApproval` | `request_approval` | Asks for a go-ahead before a consequential action and pauses the run |
+| `requestApproval` | `request_approval` | Asks for a go-ahead before a consequential action and pauses the run. An agent whose config sets `approver` (`{ id, name }`, a hub user id) addresses every card to that member: the call must carry `approverId`, and `POST /agents/:id/chat` answers 403 `approver_only` to a message from anyone else while the card waits |
 | `suggestService` | `suggest_service` | Suggests catalog apps to set up and pauses the run |
 | `requestSecret` | `request_secret` | Asks for a key through a masked form that stores it as an agent variable |
 

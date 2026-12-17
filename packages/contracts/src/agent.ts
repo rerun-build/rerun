@@ -177,6 +177,9 @@ export const PINNED_DISPLAY_PATTERN = /^:\d+$/
 // than a flag on each connection.json: "exactly one of them is true" is an invariant nothing can
 // hold across N independent writes, and the default is a pair anyway.
 export const boxDefaultModelSchema = z.object({ connectionId: z.string(), model: z.string() })
+
+export const approverSchema = z.object({ id: z.string().min(1).max(64), name: z.string().min(1).max(80) })
+export type Approver = z.infer<typeof approverSchema>
 export type BoxDefaultModel = z.infer<typeof boxDefaultModelSchema>
 
 export const MAX_BOX_BACKUPS = 5
@@ -224,6 +227,9 @@ export const agentConfigSchema = z.object({
     // Set when the user picks "Always allow" on a spend approval: paid data then runs without asking
     // again, which is what lets a delegate spend credit with nobody watching.
     paidDataAlwaysAllow: z.boolean().default(false),
+    // The one member who answers its approval cards, by hub user id. The hub writes the name for the
+    // prompt and shows the card to that member only; null leaves them to whoever is in the chat.
+    approver: approverSchema.nullable().default(null),
     // The sites its browser may open, each with its subdomains (`siteAllows`); empty opens every site.
     // Only the browser: web_fetch, download and the shell are not held to it.
     browserAllowedSites: z.array(z.string().refine(site => siteOfInput(site) === site, 'must be a site like yorby.ai')).default([]),

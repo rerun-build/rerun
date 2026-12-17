@@ -1120,6 +1120,10 @@ Errors, before the stream opens:
   setup already runs in another conversation.
 - `409 { "error": "this conversation is archived", "code": "session_archived", "sessionId" }` for a
   session archived with `PATCH /agents/:id/sessions/:sid`, until it is restored.
+- `403 { "error": "...", "code": "approver_only", "approver": { "id", "name" } }` when the session
+  waits on a `request_approval` card addressed to the agent's `approver` and `author.id` is someone
+  else: only that member's message goes in until they answer. Clearing or changing `approver`
+  frees the cards it addressed.
 
 A client that lost the stream picks it up with `GET /agents/:id/runs/:rid/stream`.
 
