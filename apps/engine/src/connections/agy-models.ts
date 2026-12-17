@@ -3,7 +3,7 @@ import { agyHost } from '../agents/acp/host.js'
 import { logger } from '../lib/logger.js'
 import { ensureAgyAuth } from './agy-auth.js'
 import { recordAgySession } from './agy-account.js'
-import { onAgyHomeReplaced, onConnectionDeleting } from './connection-hooks.js'
+import { onCliHomeReplaced, onConnectionDeleting } from './connection-hooks.js'
 import type { LoadedConnection } from './types.js'
 
 const STALE_AFTER_MS = 24 * 60 * 60_000
@@ -45,4 +45,4 @@ async function forgetAgyModelsAttempt(connectionId: string): Promise<void> {
 }
 
 onConnectionDeleting(forgetAgyModelsAttempt)
-onAgyHomeReplaced(forgetAgyModelsAttempt)
+onCliHomeReplaced(forgetAgyModelsAttempt)

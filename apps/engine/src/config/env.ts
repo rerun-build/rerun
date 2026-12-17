@@ -15,6 +15,9 @@ const schema = z.object({
     // Absolute path to the Antigravity CLI (\`agy\`). Unset, the engine downloads the version it pins on
     // the first Google AI plan connected, under the data dir.
     RERUN_AGY_PATH: z.string().optional(),
+    // Absolute path to Kimi Code CLI (`kimi`). Unset, the engine downloads the version it pins on the
+    // first Kimi Code plan connected, under the data dir.
+    RERUN_KIMI_PATH: z.string().optional(),
     // `on` opens the desktop of the agents on this box ahead of the release, `off` keeps it shut after.
     RERUN_DESKTOP: z.string().optional(),
     // `on` accepts linked computers on this box ahead of the release, `off` refuses them after.

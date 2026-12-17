@@ -23,6 +23,8 @@ import { probeConnectionBaseUrl, probeCustomEndpoint, refreshCustomCatalog, refr
 import type { LoadedConnection } from '../../connections/types.js'
 import { AgySignInError, cancelAgySignIn, finishAgySignIn, startAgySignIn } from '../../connections/agy-sign-in.js'
 import { AgyUnavailableError } from '../../runtime/agy-cli.js'
+import { KimiSignInError, cancelKimiSignIn, pollKimiSignIn, startKimiSignIn } from '../../connections/kimi-sign-in.js'
+import { KimiUnavailableError } from '../../runtime/kimi-cli.js'
 import { sendNotification } from '../../runtime/notify.js'
 import { logger } from '../../lib/logger.js'
 
@@ -129,6 +131,52 @@ connectionRoutes.post('/antigravity/sign-in/:signInId/code', async c => {
 
 connectionRoutes.delete('/antigravity/sign-in/:signInId', async c => {
     await cancelAgySignIn(c.req.param('signInId'))
+    return c.body(null, 204)
+})
+
+// A Kimi Code plan signs in on the box too, with a device code: `kimi login` prints Kimi's link and
+// code, then waits for the person to approve it on kimi.ai. The tokens never leave the box.
+const KIMI_SIGN_IN_STATUS: Record<KimiSignInError['code'], 400 | 409 | 410 | 429> = { expired: 410, account_already_connected: 409, not_kimi: 400, busy: 429 }
+
+function kimiSignInFailure(error: unknown): { body: { error: string; code: string }; status: 400 | 409 | 410 | 429 | 503 } | null {
+    if (error instanceof KimiSignInError) return { body: { error: error.message, code: error.code }, status: KIMI_SIGN_IN_STATUS[error.code] }
+    if (error instanceof KimiUnavailableError) return { body: { error: error.message, code: 'runtime_unavailable' }, status: 503 }
+    return null
+}
+
+const kimiPollSchema = z.object({ connectionId: z.string().optional(), name: z.string().trim().min(1).optional() })
+
+connectionRoutes.post('/kimi/sign-in', async c => {
+    try {
+        return c.json(await startKimiSignIn(), 201)
+    } catch (error) {
+        const failure = kimiSignInFailure(error)
+        if (failure) return c.json(failure.body, failure.status)
+        logger.warn({ err: error }, 'kimi sign-in did not start')
+        return c.json({ error: error instanceof Error ? error.message : 'The Kimi sign-in did not start', code: 'runtime_unavailable' }, 503)
+    }
+})
+
+// Pending until the person approves the code on kimi.ai; the poll that finds the CLI done stores the connection.
+connectionRoutes.post('/kimi/sign-in/:signInId/poll', async c => {
+    const input = kimiPollSchema.parse(await c.req.json().catch(() => ({})))
+    try {
+        const answer = await pollKimiSignIn(c.req.param('signInId'), input)
+        if (answer.status === 'pending') return c.json({ status: 'pending' })
+        if (answer.justConnected) {
+            await adoptBoxDefault(answer.connection)
+            announceConnected(answer.connection)
+        }
+        return c.json({ status: 'connected', connectionId: answer.connection.id, connection: toSummary(answer.connection) })
+    } catch (error) {
+        const failure = kimiSignInFailure(error)
+        if (failure) return c.json(failure.body, failure.status)
+        throw error
+    }
+})
+
+connectionRoutes.delete('/kimi/sign-in/:signInId', async c => {
+    await cancelKimiSignIn(c.req.param('signInId'))
     return c.body(null, 204)
 })
 

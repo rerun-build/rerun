@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile, chmod, rename } from 'node:fs/promises'
 import { CONNECTION_TOKEN_KEY } from '@rerun/contracts'
 import { codexAuthPath, codexHomeDir, connectionEnvPath } from '../config/paths.js'
 import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
+import { jwtClaims } from '../lib/jwt.js'
 import { logger } from '../lib/logger.js'
 import { forgetCredentialRejected, recordCredentialRejected } from './credential-rejections.js'
 import { withConnectionLock } from './lock.js'
@@ -90,15 +91,8 @@ async function refresh(connection: LoadedConnection, refreshToken: string): Prom
 }
 
 function jwtTime(jwt: string, claim: 'exp' | 'iat'): number | undefined {
-    const payload = jwt.split('.')[1]
-    if (!payload) return undefined
-    try {
-        const claims = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as Record<string, unknown>
-        const seconds = claims[claim]
-        return typeof seconds === 'number' ? seconds * 1000 : undefined
-    } catch {
-        return undefined
-    }
+    const seconds = jwtClaims(jwt)?.[claim]
+    return typeof seconds === 'number' ? seconds * 1000 : undefined
 }
 
 // The access token is a JWT; its `exp` claim is the only expiry the token endpoint gives us.

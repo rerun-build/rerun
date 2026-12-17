@@ -105,6 +105,10 @@ export const mcpPackagesDir = () => resolve(dataDir(), 'mcp-packages')
 
 // Binaries the engine downloads on demand, one folder per version (the backups of a box leave it out).
 export const agyToolsDir = (version: string) => resolve(dataDir(), 'tools', 'agy', pathSegment(version, 'agy version'))
+export const kimiToolsDir = (version: string) => resolve(dataDir(), 'tools', 'kimi', pathSegment(version, 'kimi version'))
+
+// First on the PATH of a CLI that opens a browser to sign in: an `open` and an `xdg-open` that open nothing.
+export const noBrowserDir = () => resolve(dataDir(), 'tools', 'no-browser')
 
 // Where the files a `${file:VAR}` of an MCP server points at lived before they moved to memory. Still
 // what data-dir step 11 creates; the engine empties it at start.
@@ -199,6 +203,11 @@ export const agyTokenPath = (home: string) => resolve(agyStateDir(home), 'antigr
 
 // A sign-in in progress, before it has a connection to move into. Under the data dir, so the move is a rename.
 export const agySignInDir = (signInId: string) => resolve(dataDir(), 'agy-sign-in', pathSegment(signInId, 'sign-in id'))
+
+// Every `kimi` process of a Kimi Code plan runs with this folder as its `KIMI_CODE_HOME`: the CLI keeps
+// its tokens (`credentials/`), its settings (`config.toml`) and its sessions there.
+export const kimiHomeDir = (connectionId: string) => resolve(connectionDir(connectionId), '.kimi-code')
+export const kimiSignInDir = (signInId: string) => resolve(dataDir(), 'kimi-sign-in', pathSegment(signInId, 'sign-in id'))
 
 export const mcpDir = (id: string) => resolve(agentDir(id), 'mcp')
 

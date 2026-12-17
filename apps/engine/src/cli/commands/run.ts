@@ -17,6 +17,7 @@ import { reconcileInterruptedRuns } from '../../runtime/reconcile.js'
 import { installBrowserInBackground, installDesktopInBackground, installPipInBackground, updateCliToolsInBackground } from './update.js'
 import { CODEX_VERSION } from '../../runtime/codex-cli.js'
 import { AGY_VERSION, updateInstalledAgy } from '../../runtime/agy-cli.js'
+import { KIMI_VERSION, updateInstalledKimi } from '../../runtime/kimi-cli.js'
 import { forgetConnectionCache, listConnections } from '../../connections/registry.js'
 import { reconcileConnections } from '../../connections/migrate.js'
 import { forgetVaultCache } from '../../vault/store.js'
@@ -29,6 +30,7 @@ import { env, remoteComputersEnabled } from '../../config/env.js'
 import { logger } from '../../lib/logger.js'
 import { closeAllMcp } from '../../tools/mcp-pool.js'
 import { clearAbandonedAgySignIns, closeAgySignIns } from '../../connections/agy-sign-in.js'
+import { clearAbandonedKimiSignIns, closeKimiSignIns } from '../../connections/kimi-sign-in.js'
 import { stopAllAgyHosts } from '../../agents/acp/host.js'
 import { closeAllCalls } from '../../runtime/call/call-session.js'
 import { resetCredentialFiles } from '../../tools/mcp-file-secrets.js'
@@ -100,6 +102,7 @@ export async function runCommand(): Promise<void> {
     else logger.info({ state: secrets.state, reason: secrets.reason }, 'credentials')
     await prepareDataDir()
     await clearAbandonedAgySignIns()
+    await clearAbandonedKimiSignIns()
     await resetCredentialFiles()
     const lastUpdate = settleLastUpdateOnBoot()
     if (lastUpdate?.status === 'error') logger.warn({ error: lastUpdate.error, commit: lastUpdate.commit }, 'last update did not land')
@@ -118,6 +121,10 @@ export async function runCommand(): Promise<void> {
     void updateInstalledAgy().then(
         outcome => outcome === 'updated' && logger.info({ agy: AGY_VERSION }, 'antigravity CLI moved to its pin'),
         err => logger.warn({ err, agy: AGY_VERSION }, 'antigravity CLI not moved to its pin'),
+    )
+    void updateInstalledKimi().then(
+        outcome => outcome === 'updated' && logger.info({ kimi: KIMI_VERSION }, 'kimi CLI moved to its pin'),
+        err => logger.warn({ err, kimi: KIMI_VERSION }, 'kimi CLI not moved to its pin'),
     )
     let stopScheduler = () => {}
     if (secrets.state === 'locked') {
@@ -159,6 +166,7 @@ export async function runCommand(): Promise<void> {
         stopScheduler()
         closeAllCalls()
         void closeAgySignIns()
+        void closeKimiSignIns()
         stopAllAgyHosts()
         const grace = new Promise<void>(resolve => setTimeout(resolve, 2_000).unref())
         void Promise.race([closeAllMcp(), grace]).finally(() => process.exit(0))

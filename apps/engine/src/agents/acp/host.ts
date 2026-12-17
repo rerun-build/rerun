@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { mkdir, readdir, rm, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { agyGeminiDir, agyHomeDir, agyStateDir } from '../../config/paths.js'
-import { onAgyHomeReplaced, onConnectionDeleting } from '../../connections/connection-hooks.js'
+import { onCliHomeReplaced, onConnectionDeleting } from '../../connections/connection-hooks.js'
 import { logger } from '../../lib/logger.js'
 import { bestEffort } from '@rerun/contracts'
 import { newId } from '../../lib/ids.js'
@@ -288,4 +288,4 @@ async function releaseConnection(connectionId: string): Promise<void> {
 }
 
 onConnectionDeleting(releaseConnection)
-onAgyHomeReplaced(releaseConnection)
+onCliHomeReplaced(releaseConnection)

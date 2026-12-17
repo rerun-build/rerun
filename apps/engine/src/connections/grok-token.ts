@@ -1,6 +1,7 @@
 import { CONNECTION_TOKEN_KEY, GROK_AUTH_ORIGIN, GROK_OAUTH_CLIENT_ID } from '@rerun/contracts'
 import { connectionEnvPath } from '../config/paths.js'
 import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
+import { jwtClaims } from '../lib/jwt.js'
 import { logger } from '../lib/logger.js'
 import { withRetry } from '../lib/retry.js'
 import { forgetCredentialRejected, recordCredentialRejected } from './credential-rejections.js'
@@ -61,12 +62,8 @@ function stillValid(env: Record<string, string>): boolean {
 }
 
 function jwtExpiry(token: string): number | null {
-    try {
-        const exp = (JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString('utf8')) as { exp?: unknown }).exp
-        return typeof exp === 'number' ? exp * 1000 : null
-    } catch {
-        return null
-    }
+    const exp = jwtClaims(token)?.exp
+    return typeof exp === 'number' ? exp * 1000 : null
 }
 
 function expiryOf(answer: TokenAnswer, accessToken: string): number {
