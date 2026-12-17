@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { agentViewSchema, boardAgentSchema, buildCallEndMessage, buildForkedFromMessage, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, serializeServiceSetupResult, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { shippedBeforeAntigravity, shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
+import { shippedBeforeAntigravity, shippedBeforeAzure, shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
 import { agentModelsForClient, agentViewForClient, aiConnectionsForClient, boardAgentsForClient, clientKnowsProvider, clientReadsForemanRuns, messagesForClient } from './legacy-client'
 
 const request = (client?: string) => new Request('https://app.rerun.build/api/v1/agents/a1', { headers: client ? { 'x-rerun-client': client } : {} })
@@ -136,6 +136,7 @@ describe('responses for an older build', () => {
         vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
         vi.stubEnv('MOBILE_IOS_GROK_BUILD', '40')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_AZURE_BUILD', '40')
         const current = request('ios/1.4.0 (40)')
         expect(aiConnectionsForClient(current, view)).toBe(view)
         expect(agentModelsForClient(current, models)).toBe(models)
@@ -172,6 +173,8 @@ describe('responses for a build from before Grok', () => {
         vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '60')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '25')
+        vi.stubEnv('MOBILE_IOS_AZURE_BUILD', '60')
+        vi.stubEnv('MOBILE_ANDROID_AZURE_BUILD', '25')
         expect(aiConnectionsForClient(request('ios/1.6.0 (60)'), grokView)).toBe(grokView)
         expect(aiConnectionsForClient(request('android/1.6.0 (25)'), grokView)).toBe(grokView)
     })
@@ -208,8 +211,50 @@ describe('responses for a build from before Antigravity', () => {
         vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
+        vi.stubEnv('MOBILE_IOS_AZURE_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_AZURE_BUILD', '50')
         expect(aiConnectionsForClient(request('ios/1.9.0 (90)'), agyView)).toBe(agyView)
         expect(aiConnectionsForClient(request('android/1.9.0 (50)'), agyView)).toBe(agyView)
+    })
+})
+
+// Microsoft Azure came after every build in people's hands, Android ones included.
+describe('responses for a build from before Azure', () => {
+    const azureView: AiConnectionsView = {
+        ...view,
+        connections: [...view.connections, { id: 'cnx-azure', name: 'Microsoft Azure', provider: 'azure', kind: 'key', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: 'https://acme.services.ai.azure.com', extraModels: [], planWindows: [] }],
+        addable: [...view.addable, { provider: 'azure', kind: 'key', title: 'Microsoft Azure', hint: '', suggestedName: 'Microsoft Azure', guide: null }],
+    }
+    const azureModels: AgentModels = { ...models, groups: [...models.groups, { connectionId: 'cnx-azure', label: 'Microsoft Azure', provider: 'azure', models: [{ id: 'gpt-5.4-mini', label: 'GPT-5.4 mini' }], defaultModel: 'gpt-5.4-mini' }] }
+    const onAzure: AgentView = agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { name: 'Scout', provider: 'azure', connectionId: 'cnx-azure', model: 'gpt-5.4-mini' }, resolvedConnectionId: 'cnx-azure', resolvedProvider: 'azure', resolvedModel: 'gpt-5.4-mini' } })
+    const knowEverythingElse = () => {
+        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
+        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '80')
+        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '40')
+    }
+
+    it.each(['android/1.1.0 (50)', 'ios/1.1.0 (87)', 'ios/1.0.6'])('leaves Azure out for %s, which then parses the answer', client => {
+        knowEverythingElse()
+        vi.stubEnv('MOBILE_IOS_AZURE_BUILD', '95')
+        vi.stubEnv('MOBILE_ANDROID_AZURE_BUILD', '55')
+        const req = request(client)
+        expect(shippedBeforeAzure.connectionsView.safeParse(azureView).success).toBe(false)
+        expect(shippedBeforeAzure.connectionsView.safeParse(aiConnectionsForClient(req, azureView)).success).toBe(true)
+        expect(shippedBeforeAzure.agentModels.safeParse(agentModelsForClient(req, azureModels)).success).toBe(true)
+        expect(shippedBeforeAzure.agentView.safeParse(onAzure).success).toBe(false)
+        expect(shippedBeforeAzure.agentView.safeParse(agentViewForClient(req, onAzure)).success).toBe(true)
+        expect(agentViewForClient(req, onAzure).detail).toMatchObject({ resolvedProvider: null, config: { provider: null, model: null } })
+    })
+
+    it('hands Azure to the builds that know it, on either platform', () => {
+        knowEverythingElse()
+        vi.stubEnv('MOBILE_IOS_AZURE_BUILD', '95')
+        vi.stubEnv('MOBILE_ANDROID_AZURE_BUILD', '55')
+        expect(aiConnectionsForClient(request('ios/1.9.0 (95)'), azureView)).toBe(azureView)
+        expect(aiConnectionsForClient(request('android/1.9.0 (55)'), azureView)).toBe(azureView)
     })
 })
 

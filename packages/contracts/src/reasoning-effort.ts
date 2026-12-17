@@ -72,6 +72,20 @@ function antigravityEfforts(model: string): readonly ReasoningEffort[] {
     return LOW_TO_HIGH
 }
 
+// A deployment of an Azure resource is named after its model when Rerun created it; a name chosen by
+// hand says nothing, and gets no level rather than one the model may answer with a 400. Azure takes
+// `xhigh` and `max` on GPT-5.6 and later over Responses, and Claude the levels Anthropic gives it.
+function azureEfforts(deployment: string): readonly ReasoningEffort[] {
+    if (/^claude-/i.test(deployment)) return claudeEfforts(deployment)
+    const version = /^gpt-(\d+)(?:\.(\d+))?/i.exec(deployment)
+    if (version) {
+        const release = Number(version[1]) * 100 + Number(version[2] ?? 0)
+        if (release >= 506) return LOW_TO_MAX
+        return release >= 500 ? LOW_TO_HIGH : NONE
+    }
+    return /^o\d/i.test(deployment) ? LOW_TO_HIGH : NONE
+}
+
 // The levels a model takes on this connection, lightest first; empty when it takes none. The Rerun
 // tiers set their own on the hub and OpenCode serves models nobody vouches for: neither gets one.
 // The OpenAI API, Gemini, Grok, OpenRouter and custom endpoints keep the three common levels; a custom
@@ -86,6 +100,8 @@ export function reasoningEffortsOf(provider: Provider | null | undefined, model:
             return codexEfforts(model)
         case 'antigravity':
             return antigravityEfforts(model)
+        case 'azure':
+            return azureEfforts(model)
         case 'grok':
         case 'custom':
             return LOW_TO_HIGH

@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro 或 Ultra",
                 "hint": "使用您的 Google 账号登录"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "贵公司的 Azure 预算"
             }
         },
         "summary": "{kind} · {count, plural, other {# 个模型}}",
@@ -496,14 +500,14 @@
             "unreachableCloud": "无法连接到 {host}。它必须是一个可以响应的公网地址。",
             "unreachableLocal": "无法连接到 {host}。请检查服务器是否正在运行，且引擎可以访问。",
             "unauthorized": "服务器拒绝了此密钥。请检查是否完整复制。",
-            "unauthorizedHeaders": "服务器拒绝了请求（{status}）。请检查密钥和请求头是否完整复制。",
-            "cloudflareAccess": "Cloudflare Access 拒绝了请求。请将它的服务令牌添加为请求头：CF-Access-Client-Id 和 CF-Access-Client-Secret。",
             "forbiddenNoKey": "服务器拒绝了不带密钥的请求（{status}）。在隧道后面，Ollama 需要在隧道上加 --http-host-header localhost:11434。在 Cloudflare Access 后面，请把它的服务令牌添加为请求头。否则，请粘贴服务器需要的密钥。",
             "notListed": "此服务器未列出其模型。请输入要运行的模型 ID。",
             "refused": "服务器拒绝了 {model}：{detail}",
             "refusedPlain": "服务器拒绝了 {model}。",
             "refusedUnnamedDetail": "服务器拒绝了此模型：{detail}",
-            "refusedUnnamed": "服务器拒绝了此模型。"
+            "refusedUnnamed": "服务器拒绝了此模型。",
+            "unauthorizedHeaders": "服务器拒绝了请求（{status}）。请检查密钥和请求头是否完整复制。",
+            "cloudflareAccess": "Cloudflare Access 拒绝了请求。请将它的服务令牌添加为请求头：CF-Access-Client-Id 和 CF-Access-Client-Secret。"
         },
         "headers": {
             "add": "添加请求头",

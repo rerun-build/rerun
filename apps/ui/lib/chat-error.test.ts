@@ -388,6 +388,27 @@ describe('Grok limits', () => {
     })
 })
 
+describe('Azure refusals', () => {
+    const keyRefused = 'AI_APICallError: Azure refused the key of this resource: Access denied due to invalid subscription key or wrong API endpoint.'
+    const deploymentGone = 'AI_APICallError: Azure resource has no deployment `gpt-6.2-sol`'
+    const filtered = "AI_APICallError: The response was filtered due to the prompt triggering Azure OpenAI's content management policy."
+
+    it('reads a refused key as a connection to sign in again', () => {
+        expect(classifyChatError(keyRefused)).toBe('unauthorized')
+    })
+
+    it('names the deployment that is gone, without calling it a plan', () => {
+        expect(classifyChatError(deploymentGone)).toBe('usage_limit')
+        expect(describeSubscriptionLimit(deploymentGone)).toEqual({ plan: null, scope: 'not_in_plan', modelName: 'GPT-6.2 Sol' })
+        expect(chatErrorTitle('usage_limit', deploymentGone)).not.toContain('plan')
+    })
+
+    it('reads the content filter as a refusal another try meets again', () => {
+        expect(classifyChatError(filtered)).toBe('provider_error')
+        expect(classifyChatError('AI_APICallError: Data retention required')).toBe('provider_error')
+    })
+})
+
 // What OpenCode answers an account whose settings or plan turn a Go model away, as the engine stores it
 // (RER-139). The generic "switch to another model" sent people round every model of the catalog.
 describe('OpenCode account refusals', () => {

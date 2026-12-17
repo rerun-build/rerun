@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro sau Ultra",
                 "hint": "Conectați-vă cu contul Google"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Bugetul Azure al companiei tale"
             }
         },
         "summary": "{kind} · {count, plural, one {# model} few {# modele} other {# de modele}}",
@@ -496,14 +500,14 @@
             "unreachableCloud": "{host} nu a putut fi accesat. Trebuie să fie o adresă publică ce răspunde.",
             "unreachableLocal": "{host} nu a putut fi accesat. Verificați dacă serverul rulează și poate fi accesat de motor.",
             "unauthorized": "Serverul a respins această cheie. Verificați dacă a fost copiată integral.",
-            "unauthorizedHeaders": "Serverul a respins cererea ({status}). Verificați dacă cheia și anteturile au fost copiate integral.",
-            "cloudflareAccess": "Cloudflare Access a respins cererea. Adăugați tokenul său de serviciu ca anteturi: CF-Access-Client-Id și CF-Access-Client-Secret.",
             "forbiddenNoKey": "Serverul a respins cererea fără cheie ({status}). În spatele unui tunel, Ollama are nevoie de --http-host-header localhost:11434 pe tunel. În spatele Cloudflare Access, adăugați tokenul său de serviciu ca anteturi. Altfel, lipiți cheia pe care o așteaptă serverul.",
             "notListed": "Acest server nu își listează modelele. Introduceți ID-ul celui de rulat.",
             "refused": "Serverul a refuzat {model}: {detail}",
             "refusedPlain": "Serverul a refuzat {model}.",
             "refusedUnnamedDetail": "Serverul a refuzat acest model: {detail}",
-            "refusedUnnamed": "Serverul a refuzat acest model."
+            "refusedUnnamed": "Serverul a refuzat acest model.",
+            "unauthorizedHeaders": "Serverul a respins cererea ({status}). Verificați dacă cheia și anteturile au fost copiate integral.",
+            "cloudflareAccess": "Cloudflare Access a respins cererea. Adăugați tokenul său de serviciu ca anteturi: CF-Access-Client-Id și CF-Access-Client-Secret."
         },
         "headers": {
             "add": "Adăugați anteturi",
