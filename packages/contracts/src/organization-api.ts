@@ -6,7 +6,7 @@ import { COWORKER_IMAGE_LIMIT, organizationCoworkerImageSchema } from './organiz
 import { organizationModelsSchema, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, workspaceModelsSchema } from './organization-models.js'
 import { workspaceSettingsInputSchema, workspaceSettingsSchema } from './workspace-features.js'
 
-import { captureOrganizationTemplateSchema, confirmation, createOrganizationTemplateSchema, creditChangeSchema, creditMovementSchema, emailSchema, installedOrganizationTemplatesSchema, installOrganizationTemplatesSchema, operation, organizationTemplateSchema, organizationUsageSchema, organizationViewSchema, organizationWebhookSchema, pageQuery, teamInvitationSchema, teamMemberSchema, teamRoleSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationBrandSchema, updateOrganizationTemplateSchema, templatePath, workspacePath, workspaceToolSchema, workspaceUsageSchema } from './organization-api-schemas.js'
+import { captureOrganizationTemplateSchema, confirmation, createOrganizationTemplateSchema, creditChangeSchema, creditMovementSchema, emailSchema, imageUploadSchema, installedOrganizationTemplatesSchema, installOrganizationTemplatesSchema, operation, organizationTemplateSchema, organizationUsageSchema, organizationViewSchema, organizationWebhookSchema, pageQuery, teamInvitationSchema, teamMemberSchema, teamRoleSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationBrandSchema, updateOrganizationTemplateSchema, templatePath, workspacePath, workspaceToolSchema, workspaceUsageSchema } from './organization-api-schemas.js'
 import { workspaceOperations } from './organization-api-workspaces.js'
 
 // The API of an organization: what an agency runs from its own code (a script, Zapier, its backend) or
@@ -72,14 +72,6 @@ export type {
     CreateOrganizationWorkspaceInput,
 } from './organization-api-schemas.js'
 
-// A picture sent through the API, in base64: the proxy in front of the hub cuts a body past 10 MB,
-// so a file of some 6 MB at most. It is cut to its centred square and resized like an upload.
-const COWORKER_IMAGE_API_MAX_CHARS = 8_000_000
-const imageUploadSchema = z.object({
-    contentType: z.enum(['image/png', 'image/jpeg', 'image/webp']),
-    data: z.string().min(1).max(COWORKER_IMAGE_API_MAX_CHARS).regex(/^[A-Za-z0-9+/]+={0,2}$/, 'Send the file in base64, without a data: prefix'),
-})
-
 const coworkerImagesViewSchema = z.object({ images: z.array(organizationCoworkerImageSchema), chiefOfStaffImageUrl: z.string().nullable() })
 const coworkerImagePath = { imageId: z.string().min(1).max(64) }
 
@@ -96,7 +88,7 @@ export const organizationApi = {
         path: '/organization/brand',
         access: 'write',
         ownerOnly: true,
-        description: 'Change what the clients read under the brand: the name of the product, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme. Only the fields sent change; null clears one. Owner keys only.',
+        description: 'Change what the clients read under the brand: the name of the product, its icon, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme. Only the fields sent change; null clears one. Owner keys only.',
         body: updateOrganizationBrandSchema,
         response: organizationViewSchema,
     }),

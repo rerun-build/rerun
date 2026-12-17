@@ -108,6 +108,17 @@ export type OrganizationView = z.infer<typeof organizationViewSchema>
 
 const httpsUrl = z.string().trim().max(500).url().startsWith('https://')
 
+// A picture sent through the API, in base64: the proxy in front of the hub cuts a body past 10 MB,
+// so a file of some 6 MB at most.
+const IMAGE_API_MAX_CHARS = 8_000_000
+export const imageUploadSchema = z.object({
+    contentType: z.enum(['image/png', 'image/jpeg', 'image/webp']),
+    data: z.string().min(1).max(IMAGE_API_MAX_CHARS).regex(/^[A-Za-z0-9+/]+={0,2}$/, 'Send the file in base64, without a data: prefix'),
+})
+
+const ICON_DESCRIPTION =
+    'The icon of the app, on its sign-in page, in the emails and on a phone home screen: `{ "url": "https://…" }` of a public image (an SVG is drawn at 512 px), or a PNG, JPEG or WebP file in base64. A square of 512 px or more; anything else is refused with its reason.'
+
 const THEME_DESCRIPTION =
     'The full theme: `light` and `dark` map a variable of the app (`background`, `primary`, `radius`, `relief-solid`…) to its value, `fonts` sets `text`, `heading` and `code` (`{ "source": "google", "family": "Fraunces" }`; a font file is uploaded from the console only and kept while its `fileName` is sent again), `css` is added after it as it is, without `@import` nor links to other sites. Every value is checked against its kind. Null goes back to the single `color`.'
 
@@ -123,6 +134,7 @@ export const updateOrganizationBrandSchema = z
         termsUrl: httpsUrl.nullable(),
         privacyUrl: httpsUrl.nullable(),
         billingUrl: httpsUrl.nullable(),
+        icon: z.union([z.object({ url: httpsUrl }), imageUploadSchema]).describe(ICON_DESCRIPTION),
         theme: organizationThemeSchema.nullable().describe(THEME_DESCRIPTION),
     })
     .partial()

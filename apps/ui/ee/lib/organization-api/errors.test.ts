@@ -25,6 +25,10 @@ describe('apiFailureOf', () => {
         expect(body.error.issues).toEqual(parsed.error!.issues)
     })
 
+    it('tells an agent setting the brand what to correct', () => {
+        expect(apiFailureOf(new AppError('brandIconNotSquare'), 'x')).toMatchObject({ status: 400, body: { error: { code: 'invalid_request', reason: 'brandIconNotSquare' } } })
+    })
+
     it('answers a missing identity with a 401, before any other refusal of the hub', () => {
         expect(apiFailureOf(new UnauthenticatedError(), 'x')).toMatchObject({ status: 401, body: { error: { code: 'unauthorized' } } })
     })

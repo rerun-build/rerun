@@ -15,6 +15,8 @@ import { allocateOrganizationCredit, loadOrganizationCredit, reserveBalanceMicro
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, pendingInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { hostCoworkerImage, readCoworkerImageLibrary, writeCoworkerImageLibrary } from '@/ee/services/organization-coworker-images.service'
 import { brandSettingsOf, saveOrganizationBrand } from '@/ee/services/organization-settings.service'
+import { BRAND_ICON_MIN } from '@/ee/components/organization/input'
+import { fetchLogoBytes, rasterizeVectorLogo } from '@/lib/workspace/fetch-logo'
 import { saveOrganizationTheme } from '@/ee/services/organization-theme.service'
 import { forgetOrganizationBrands, storedTheme } from '@/ee/services/organization-brand.service'
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
@@ -132,6 +134,20 @@ async function invitationUrl(ctx: OrganizationContext, workspaceId: number, emai
 const freshLibrary = (ctx: OrganizationContext) => readCoworkerImageLibrary(ctx.supabase, ctx.organization.id)
 const imageFile = ({ data, contentType }: { data: string; contentType: string }) => ({ bytes: new Uint8Array(Buffer.from(data, 'base64')), type: contentType })
 
+// A link is downloaded like a workspace logo (public addresses only) and a vector drawn at the icon's
+// size; the hosting then checks it like an upload of the console.
+async function brandIconFile(icon: { url: string } | { data: string; contentType: string }): Promise<File> {
+    if ('data' in icon) return new File([Buffer.from(icon.data, 'base64')], 'icon', { type: icon.contentType })
+    const fetched = await fetchLogoBytes(icon.url)
+    if (!fetched.ok) throw new AppError(fetched.code ?? 'noLogoFound', fetched.params)
+    const bytes = await rasterizeVectorLogo(fetched.bytes, BRAND_ICON_MIN).catch(() => {
+        throw new AppError('imageUnreadable')
+    })
+    const { default: sharp } = await import('sharp')
+    const format = (await sharp(bytes).metadata().catch(() => null))?.format
+    return new File([Buffer.from(bytes)], 'icon', { type: format ? `image/${format}` : 'application/octet-stream' })
+}
+
 function libraryImage(library: OrganizationCoworkerImage[], imageId: string) {
     const image = library.find(candidate => candidate.id === imageId)
     if (!image) throw new AppError('coworkerImageNotFound')
@@ -149,10 +165,11 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     getOrganization: async ({ ctx }) => organizationView(ctx),
 
     updateOrganizationBrand: async ({ ctx }, { body }) => {
-        const { theme, ...sent } = body
-        if (Object.keys(sent).length > 0) {
+        const { theme, icon, ...sent } = body
+        const iconFile = icon ? await brandIconFile(icon) : null
+        if (Object.keys(sent).length > 0 || iconFile) {
             const fields = brandSettingsOf(ctx.organization).fields
-            await saveOrganizationBrand(ctx, { ...fields, ...Object.fromEntries(Object.entries(sent).map(([field, value]) => [field, value ?? ''])) })
+            await saveOrganizationBrand(ctx, { ...fields, ...Object.fromEntries(Object.entries(sent).map(([field, value]) => [field, value ?? ''])) }, iconFile)
         }
         if (theme !== undefined) await saveOrganizationTheme(ctx, theme ?? EMPTY_THEME)
         const { data: organization, error } = await readOrganization(ctx.supabase, ctx.organization.id)

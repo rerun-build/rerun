@@ -2,12 +2,12 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AGENCY_HOME, CLIENT, memberRow, NORDLYS, organizationContext, organizationTables, organizationWorld, RIVAL_WORKSPACE, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 import { FULL_ACCESS, type OrganizationApi, type OrganizationOperationName } from '@rerun/contracts'
-import type { z } from 'zod'
+import { ZodError, type z } from 'zod'
 import type { OrganizationApiCall } from './handlers'
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
 import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ applyMachineSize: vi.fn<(workspaceId: number) => Promise<void>>(async () => {}), startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[], regions: vi.fn(async () => [] as WorkspaceRegion[]) }))
+const mocks = vi.hoisted(() => ({ fetchLogo: vi.fn(), icons: [] as (File | null)[], applyMachineSize: vi.fn<(workspaceId: number) => Promise<void>>(async () => {}), startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[], regions: vi.fn(async () => [] as WorkspaceRegion[]) }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn(), getSessionWorkspace: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
@@ -27,6 +27,12 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOrigi
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))
 vi.mock('@/lib/workspace/read-logo', () => ({ readWorkspaceLogo: async () => ({ ok: true }) }))
+vi.mock('@/lib/workspace/fetch-logo', async importOriginal => ({ ...(await importOriginal<object>()), fetchLogoBytes: mocks.fetchLogo }))
+vi.mock('@/ee/services/organization-settings.service', async importOriginal => {
+    const original = await importOriginal<typeof import('@/ee/services/organization-settings.service')>()
+    // Storage is not part of the fake world: the icon is caught on its way in, the fields still written.
+    return { ...original, saveOrganizationBrand: vi.fn((ctx: never, fields: never, icon: File | null) => (mocks.icons.push(icon), original.saveOrganizationBrand(ctx, fields))) }
+})
 vi.mock('@/lib/apps/lifecycle', () => ({ syncWorkspaceAppsSafely: vi.fn(async () => {}) }))
 vi.mock('@/ee/lib/billing/stop-billing', () => ({ stopBilling: async () => null }))
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: vi.fn(async () => {}) }))
@@ -159,6 +165,45 @@ describe('updateOrganizationBrand', () => {
         const view = await run('updateOrganizationBrand', { body: { color: '#112233', supportEmail: null } })
         expect(view.brand).toEqual({ name: 'Nordlys', color: '#112233', iconUrl: 'https://cdn.test/nordlys.webp', supportEmail: null, docsUrl: 'https://docs.nordlys.test', termsUrl: null, privacyUrl: null, billingUrl: null, theme: null })
         expect(world.rows('organizations').find(row => row.id === NORDLYS)).toMatchObject({ color: '#112233', support_email: null, docs_url: 'https://docs.nordlys.test', name: 'Nordlys' })
+    })
+})
+
+describe('updateOrganizationBrand icon', () => {
+    // A 1×1 PNG: the size is checked when the icon is hosted, past what this test reaches.
+    const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+
+    beforeEach(() => {
+        mocks.icons.length = 0
+    })
+
+    it('takes a file in base64, alone, and keeps every other field', async () => {
+        await run('updateOrganizationBrand', { body: { icon: { contentType: 'image/png', data: PNG } } })
+        expect(mocks.icons[0]).toMatchObject({ type: 'image/png', size: Buffer.from(PNG, 'base64').byteLength })
+        expect(world.rows('organizations').find(row => row.id === NORDLYS)).toMatchObject({ name: 'Nordlys' })
+    })
+
+    it('downloads a link and names the format it found', async () => {
+        mocks.fetchLogo.mockResolvedValue({ ok: true, bytes: new Uint8Array(Buffer.from(PNG, 'base64')) })
+        await run('updateOrganizationBrand', { body: { icon: { url: 'https://nordlys.test/logo.png' }, color: '#112233' } })
+        expect(mocks.fetchLogo).toHaveBeenCalledWith('https://nordlys.test/logo.png')
+        expect(mocks.icons[0]).toMatchObject({ type: 'image/png' })
+        expect(world.rows('organizations').find(row => row.id === NORDLYS)).toMatchObject({ color: '#112233' })
+    })
+
+    it('says why a link gave no image', async () => {
+        mocks.fetchLogo.mockResolvedValue({ ok: false, error: 'No logo found', code: 'noLogoFound' })
+        await expect(run('updateOrganizationBrand', { body: { icon: { url: 'https://nordlys.test/missing.png' } } })).rejects.toMatchObject({ code: 'noLogoFound' })
+        expect(mocks.icons).toEqual([])
+    })
+
+    it('says an image it cannot read is unreadable, rather than failing', async () => {
+        mocks.fetchLogo.mockResolvedValue({ ok: true, bytes: new Uint8Array(Buffer.from('not an image')) })
+        await expect(run('updateOrganizationBrand', { body: { icon: { url: 'https://nordlys.test/favicon.ico' } } })).rejects.toMatchObject({ code: 'imageUnreadable' })
+        expect(mocks.icons).toEqual([])
+    })
+
+    it('refuses a link that is not https', async () => {
+        await expect(run('updateOrganizationBrand', { body: { icon: { url: 'http://nordlys.test/logo.png' } } })).rejects.toBeInstanceOf(ZodError)
     })
 })
 

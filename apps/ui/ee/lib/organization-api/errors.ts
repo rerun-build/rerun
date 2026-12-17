@@ -30,6 +30,12 @@ const REASON_FAILURES: Partial<Record<ErrorCode, { status: number; code: Organiz
     coworkerImageNotFound: { status: 404, code: 'not_found' },
     coworkerImageLimit: { status: 409, code: 'conflict' },
     regionUnknown: { status: 400, code: 'invalid_request' },
+    brandIconNotSquare: { status: 400, code: 'invalid_request' },
+    brandIconTooSmall: { status: 400, code: 'invalid_request' },
+    imageUnreadable: { status: 400, code: 'invalid_request' },
+    imageTooLarge: { status: 400, code: 'invalid_request' },
+    chooseImage: { status: 400, code: 'invalid_request' },
+    noLogoFound: { status: 400, code: 'invalid_request' },
 }
 
 export type ApiFailureAnswer = { status: number; body: OrganizationApiError }

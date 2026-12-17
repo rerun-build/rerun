@@ -1765,7 +1765,7 @@
         },
         "/organization/brand": {
             "patch": {
-                "description": "Change what the clients read under the brand: the name of the product, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme. Only the fields sent change; null clears one. Owner keys only.",
+                "description": "Change what the clients read under the brand: the name of the product, its icon, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme. Only the fields sent change; null clears one. Owner keys only.",
                 "operationId": "updateOrganizationBrand",
                 "parameters": [],
                 "requestBody": {
@@ -1809,6 +1809,48 @@
                                                 "type": "null"
                                             }
                                         ]
+                                    },
+                                    "icon": {
+                                        "anyOf": [
+                                            {
+                                                "properties": {
+                                                    "url": {
+                                                        "format": "starts_with",
+                                                        "maxLength": 500,
+                                                        "pattern": "^https:\\/\\/.*",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "url"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "properties": {
+                                                    "contentType": {
+                                                        "enum": [
+                                                            "image/png",
+                                                            "image/jpeg",
+                                                            "image/webp"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "data": {
+                                                        "maxLength": 8000000,
+                                                        "minLength": 1,
+                                                        "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "contentType",
+                                                    "data"
+                                                ],
+                                                "type": "object"
+                                            }
+                                        ],
+                                        "description": "The icon of the app, on its sign-in page, in the emails and on a phone home screen: `{ \"url\": \"https://…\" }` of a public image (an SVG is drawn at 512 px), or a PNG, JPEG or WebP file in base64. A square of 512 px or more; anything else is refused with its reason."
                                     },
                                     "name": {
                                         "maxLength": 40,
@@ -2794,7 +2836,7 @@
                         ]
                     }
                 ],
-                "summary": "Change what the clients read under the brand: the name of the product, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme.",
+                "summary": "Change what the clients read under the brand: the name of the product, its icon, its colour, the support address, the links to the docs, terms, privacy and billing pages, and the full theme.",
                 "tags": [
                     "organization"
                 ],
