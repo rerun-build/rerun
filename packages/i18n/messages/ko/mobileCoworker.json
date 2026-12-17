@@ -1,11 +1,10 @@
 {
     "access": {
         "boxManage": "이 Box의 관리자나 매니저만 변경할 수 있어요.",
-        "aiProvidersAdminOnly": "관리자만 AI 제공자를 변경할 수 있어요.",
+        "role": "내 역할로는 할 수 없어요",
         "noManagedBox": "동료를 추가하려면 내가 관리하는 Box가 필요해요. {host}에서 만들거나 관리자에게 요청하세요.",
         "boxesFailed": "Boxes를 불러오지 못했어요. 잠시 후 다시 시도하세요.",
-        "noBoxYet": "이 워크스페이스에는 아직 Box가 없어요. {host}에서 만드세요.",
-        "foremanAdminOnly": "관리자만 Chief of Staff를 변경할 수 있어요."
+        "noBoxYet": "이 워크스페이스에는 아직 Box가 없어요. {host}에서 만드세요."
     },
     "page": {
         "loadFailed": "불러오지 못했어요. 잠시 후 다시 시도하세요."

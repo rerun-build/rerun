@@ -7,7 +7,7 @@ import { AppState } from 'react-native'
 import { fetchAiConnections } from '@/api/aiConnections'
 import type { Caller } from '@/api/client'
 import { fetchPlanNudge, recordPlanNudgeShown } from '@/api/plan-nudge'
-import { useAuth, useIsWorkspaceAdmin } from '@/auth/AuthProvider'
+import { useAuth, useCan } from '@/auth/AuthProvider'
 import { cachedAiConnections } from '@/data/local-cache'
 import { track } from '@/lib/analytics'
 
@@ -29,14 +29,14 @@ function quietScreen(pathname: string): boolean {
     return pathname === '/' || pathname.startsWith('/chat/')
 }
 
-// The web's PlanNudge: after a while of use, the sheet that offers an admin whose workspace runs on
-// nothing of its own to connect its AI plan. The count of shows is the workspace's, shared with the web.
+// The web's PlanNudge: after a while of use, the sheet that offers whoever may connect AI providers, in
+// a workspace that runs on nothing of its own, to connect its AI plan. The count of shows is the workspace's, shared with the web.
 export function PlanNudgeWatch() {
     const { session, me } = useAuth()
-    const admin = useIsWorkspaceAdmin()
+    const allowed = useCan('ai.providers')
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
-    if (!admin || !accessToken || !workspaceId) return null
+    if (!allowed || !accessToken || !workspaceId) return null
     return <PlanNudgeClock key={workspaceId} accessToken={accessToken} workspaceId={workspaceId} />
 }
 

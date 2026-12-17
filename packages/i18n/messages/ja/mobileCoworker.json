@@ -1,11 +1,10 @@
 {
     "access": {
         "boxManage": "これを変更できるのは、このBoxの管理者またはマネージャーのみです。",
-        "aiProvidersAdminOnly": "AIプロバイダーを変更できるのは管理者のみです。",
+        "role": "お使いのロールでは許可されていません",
         "noManagedBox": "コワーカーを追加するには、管理しているBoxが必要です。{host}で作成するか、管理者に依頼してください。",
         "boxesFailed": "Boxesを読み込めませんでした。しばらくしてから再試行してください。",
-        "noBoxYet": "このワークスペースにはまだBoxがありません。{host}で作成してください。",
-        "foremanAdminOnly": "Chief of Staffを変更できるのは管理者のみです。"
+        "noBoxYet": "このワークスペースにはまだBoxがありません。{host}で作成してください。"
     },
     "page": {
         "loadFailed": "読み込めませんでした。しばらくしてから再試行してください。"

@@ -6,8 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { fetchAgentModels, setAgentModel, setAgentSmartRouting, setModelPin } from '@/api/models'
-import { AI_PROVIDERS_ADMIN_ONLY, manageLock, type ManageLock } from '@/auth/access'
-import { useIsWorkspaceAdmin } from '@/auth/AuthProvider'
+import { modelLock, ROLE_REASON, type ManageLock } from '@/auth/access'
+import { useWorkspacePermissions } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { PlanWindowRow, ReadOnlyNote } from '@/components/providers/bits'
 import { AppText } from '@/components/ui/AppText'
@@ -62,10 +62,11 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
     // A refused pin says why on its own: the machine has nothing to do with it.
     const [pinError, setPinError] = useState<string | null>(null)
     const [failed, setFailed] = useState(false)
-    // A coworker the caller only uses keeps the model its managers picked; the rows stay greyed until
-    // the caller's level is known.
-    const lock = manageLock(useCoworkerAccess(agentId))
-    const workspaceAdmin = useIsWorkspaceAdmin()
+    // A coworker the caller only uses, or whose role does not edit coworkers, keeps the model its
+    // managers picked; the rows stay greyed until the caller's level is known.
+    const permissions = useWorkspacePermissions()
+    const lock = modelLock(agentId, useCoworkerAccess(agentId), permissions)
+    const addsProviders = permissions.has('ai.providers')
     const caller = useCaller()
     const accessToken = caller?.accessToken
     const workspaceId = caller?.workspaceId
@@ -119,11 +120,11 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
         router.back()
     }
 
-    return <AgentModelPicker models={models} failed={failed} pinError={pinError} lock={lock} workspaceAdmin={workspaceAdmin} onPick={pick} onPickSmartRouting={pickSmartRouting} onTogglePin={togglePin} onAddProvider={addProvider} onClose={() => router.back()} />
+    return <AgentModelPicker models={models} failed={failed} pinError={pinError} lock={lock} addsProviders={addsProviders} onPick={pick} onPickSmartRouting={pickSmartRouting} onTogglePin={togglePin} onAddProvider={addProvider} onClose={() => router.back()} />
 }
 
 // What the sheet draws, apart from where its models come from.
-function AgentModelPicker({ models, failed, pinError, lock, workspaceAdmin, onPick, onPickSmartRouting, onTogglePin, onAddProvider, onClose }: { models: AgentModels | null; failed: boolean; pinError: string | null; lock: ManageLock; workspaceAdmin: boolean; onPick: (choice: SetAgentModelInput) => void; onPickSmartRouting: () => void; onTogglePin: (choice: ModelChoice) => void; onAddProvider: () => void; onClose: () => void }) {
+function AgentModelPicker({ models, failed, pinError, lock, addsProviders, onPick, onPickSmartRouting, onTogglePin, onAddProvider, onClose }: { models: AgentModels | null; failed: boolean; pinError: string | null; lock: ManageLock; addsProviders: boolean; onPick: (choice: SetAgentModelInput) => void; onPickSmartRouting: () => void; onTogglePin: (choice: ModelChoice) => void; onAddProvider: () => void; onClose: () => void }) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileProviders.modelSheet')
@@ -246,9 +247,9 @@ function AgentModelPicker({ models, failed, pinError, lock, workspaceAdmin, onPi
                 {models && (
                     <View style={{ gap: spacing.sm }}>
                         <Card>
-                            <ModelRow id="model-add-provider" label={t('addProvider')} selected={false} disabled={!workspaceAdmin} leading={<Icon name="plus" size={15} bold color={theme.foreground} />} onPress={onAddProvider} />
+                            <ModelRow id="model-add-provider" label={t('addProvider')} selected={false} disabled={!addsProviders} leading={<Icon name="plus" size={15} bold color={theme.foreground} />} onPress={onAddProvider} />
                         </Card>
-                        {!workspaceAdmin && <ReadOnlyNote reason={AI_PROVIDERS_ADMIN_ONLY} />}
+                        {!addsProviders && <ReadOnlyNote reason={ROLE_REASON} />}
                     </View>
                 )}
         </ScrollView>

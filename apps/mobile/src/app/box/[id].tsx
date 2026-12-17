@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { canManage } from '@/auth/access'
+import { useCan } from '@/auth/AuthProvider'
 import { generalHref } from '@/components/chat/conversation-pages'
 import { lineOf, minutesSince, moodStatus, type HomeCoworker } from '@/components/home/board'
 import { CoworkerRow, HOME_GUTTER } from '@/components/home/CoworkerRow'
@@ -28,6 +29,7 @@ export default function BoxScreen() {
     const insets = useSafeAreaInsets()
     const topBar = usePaneInsets({ clearWindowControls: true })
     const board = useBoard()
+    const createsCoworkers = useCan('coworkers.create')
     const tHome = useTranslations('mobileHome')
     const t = useTranslations('mobileHome.boxes')
     const section = board.state === 'ready' ? sectionsByBox(board.coworkers, board.boxes, tHome('untitledBox'), { keepEmpty: true }).find(entry => entry.key === id) : undefined
@@ -78,7 +80,7 @@ export default function BoxScreen() {
                         )}
                     </View>
 
-                    {canManage(section.box.access) && (
+                    {createsCoworkers && canManage(section.box.access) && (
                         <View style={{ paddingHorizontal: HOME_GUTTER }}>
                             <PillButton label={t('newCoworkerIn', { box: section.label })} variant={section.members.length === 0 ? 'primary' : 'secondary'} icon={<Icon name="plus" size={16} color={section.members.length === 0 ? theme.primaryForeground : theme.foreground} />} onPress={addCoworker} />
                         </View>

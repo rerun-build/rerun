@@ -18,6 +18,14 @@ export const workspaceSummarySchema = z.object({
     // The caller's role in it. Absent from a server older than roles, where every member ran the
     // workspace.
     role: workspaceRoleSchema.optional(),
+    // The role the caller holds (`role` above reads any role but Admin as `member`): its id, its name
+    // where someone wrote one (null for Admin and for a default role, which the app names), and the
+    // permissions it grants before the organization's switches (`features`), as keys of
+    // PERMISSION_KEYS. Strings, not an enum: a key this build does not know is skipped. Absent from a
+    // server older than roles made of permissions, and from the list of workspaces.
+    roleId: z.string().optional(),
+    roleName: z.string().nullable().optional(),
+    permissions: z.array(z.string()).optional(),
     // Whether a member uses every Box open to the workspace or only the ones named to them. Absent
     // from a server older than access by Box.
     boxScope: z.enum(['all', 'assigned']).optional(),

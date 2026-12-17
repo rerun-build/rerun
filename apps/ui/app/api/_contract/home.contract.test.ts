@@ -1,4 +1,4 @@
-import { mobileApi } from '@rerun/contracts'
+import { mobileApi, PERMISSION_KEYS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -37,6 +37,10 @@ const tables = {
     ],
     workspaces: [{ id: 7, name: 'Atelier Nord', icon_url: null, plan: 'pro', subscription_status: 'active' }],
     users: [{ id: 'user-ada', support_token: '0b6c1f3e-5a2d-4c8e-9f17-3d2a6b8e4c51' }],
+    workspace_roles: [
+        { id: 'role-admin', workspace_id: 7, kind: 'admin', default_key: null, name: null, permissions: [] },
+        { id: 'role-support', workspace_id: 7, kind: 'custom', default_key: null, name: 'Support', permissions: ['coworkers.use', 'brain.read'] },
+    ],
 }
 
 const users: Record<string, { id: string; email: string; user_metadata: Record<string, string> }> = {
@@ -121,6 +125,21 @@ describe('the Home of the mobile app', () => {
         expect(me.workspace.subscribed).toBe(true)
         expect(me.workspace.chiefOfStaff).toBe(true)
         expect(me.user.supportChatToken).toBe('0b6c1f3e-5a2d-4c8e-9f17-3d2a6b8e4c51')
+    })
+
+    it('reads the role the caller holds, its name and what it grants', async () => {
+        state.ctx = contractContext(state.db!, { role: 'member', roleId: 'role-support', permissions: new Set(['coworkers.use', 'brain.read'] as const) })
+        const { GET } = await import('@/app/api/v1/me/route')
+        const me = (await expectContract(mobileApi.getMe, await callRoute(GET, mobileApi.getMe))) as { workspace: object }
+        expect(me.workspace).toMatchObject({ role: 'member', roleId: 'role-support', roleName: 'Support', permissions: ['coworkers.use', 'brain.read'] })
+    })
+
+    it('leaves the Admin role unnamed, for the app to name it', async () => {
+        state.ctx = contractContext(state.db!, { roleId: 'role-admin', permissions: new Set(PERMISSION_KEYS) })
+        const { GET } = await import('@/app/api/v1/me/route')
+        const me = (await expectContract(mobileApi.getMe, await callRoute(GET, mobileApi.getMe))) as { workspace: { roleName?: string | null; permissions?: string[] } }
+        expect(me.workspace.roleName).toBeNull()
+        expect(me.workspace.permissions).toEqual([...PERMISSION_KEYS])
     })
 
     it('lists the workspaces the account can switch to, with how many coworkers each holds', async () => {

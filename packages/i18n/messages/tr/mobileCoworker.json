@@ -1,11 +1,10 @@
 {
     "access": {
         "boxManage": "Bunu yalnızca bir yönetici veya bu Box'ın sorumlusu değiştirebilir.",
-        "aiProvidersAdminOnly": "Yapay zeka sağlayıcılarını yalnızca bir yönetici değiştirebilir.",
+        "role": "Rolünüz buna izin vermiyor",
         "noManagedBox": "Coworker eklemek için yönettiğiniz bir Box gerekir. Şu adreste oluşturun: {host}. Ya da bir yöneticiye sorun.",
         "boxesFailed": "Boxes listeniz yüklenemedi. Birazdan tekrar deneyin.",
-        "noBoxYet": "Bu çalışma alanında henüz Box yok. Şu adreste oluşturun: {host}.",
-        "foremanAdminOnly": "Chief of Staff'u yalnızca bir yönetici değiştirebilir."
+        "noBoxYet": "Bu çalışma alanında henüz Box yok. Şu adreste oluşturun: {host}."
     },
     "page": {
         "loadFailed": "Bu yüklenemedi. Birazdan tekrar deneyin."

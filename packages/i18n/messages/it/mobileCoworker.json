@@ -1,11 +1,10 @@
 {
     "access": {
         "boxManage": "Solo un admin o un manager di questo Box può modificarlo.",
-        "aiProvidersAdminOnly": "Solo un admin può modificare i provider AI.",
+        "role": "Il tuo ruolo non lo consente",
         "noManagedBox": "Ti serve un Box che gestisci per aggiungere un coworker. Creane uno su {host} o chiedi a un admin.",
         "boxesFailed": "Non siamo riusciti a caricare i tuoi Boxes. Riprova tra un attimo.",
-        "noBoxYet": "Questo workspace non ha ancora un Box. Creane uno su {host}.",
-        "foremanAdminOnly": "Solo un admin può modificare il Chief of Staff."
+        "noBoxYet": "Questo workspace non ha ancora un Box. Creane uno su {host}."
     },
     "page": {
         "loadFailed": "Impossibile caricare. Riprova tra un attimo."

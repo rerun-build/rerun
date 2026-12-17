@@ -1,11 +1,10 @@
 {
     "access": {
         "boxManage": "Doar un administrator sau un manager al acestui Box poate modifica asta.",
-        "aiProvidersAdminOnly": "Doar un administrator poate modifica furnizorii AI.",
+        "role": "Rolul dvs. nu permite asta",
         "noManagedBox": "Pentru a adăuga un coworker aveți nevoie de un Box pe care îl gestionați. Creați unul pe {host} sau întrebați un administrator.",
         "boxesFailed": "Nu am putut încărca Boxes. Încercați din nou peste câteva momente.",
-        "noBoxYet": "Acest spațiu de lucru nu are încă niciun Box. Creați unul pe {host}.",
-        "foremanAdminOnly": "Doar un administrator poate modifica Chief of Staff."
+        "noBoxYet": "Acest spațiu de lucru nu are încă niciun Box. Creați unul pe {host}."
     },
     "page": {
         "loadFailed": "Încărcare eșuată. Reîncercați în curând."

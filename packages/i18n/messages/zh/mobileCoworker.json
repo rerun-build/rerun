@@ -1,11 +1,10 @@
 {
     "access": {
         "boxManage": "只有此 Box 的管理员或经理可以更改此项。",
-        "aiProvidersAdminOnly": "只有管理员可以更改 AI 提供商。",
+        "role": "您的角色不允许此操作",
         "noManagedBox": "您需要一个由您管理的 Box 才能添加同事。请在 {host} 创建，或联系管理员。",
         "boxesFailed": "无法加载您的 Boxes。请稍后重试。",
-        "noBoxYet": "此工作区还没有 Box。请在 {host} 创建。",
-        "foremanAdminOnly": "只有管理员可以更改 Chief of Staff。"
+        "noBoxYet": "此工作区还没有 Box。请在 {host} 创建。"
     },
     "page": {
         "loadFailed": "无法加载此内容。请稍后重试。"

@@ -7,14 +7,13 @@ import { useTranslations } from 'use-intl'
 import { fetchBoard } from '@/api/board'
 import { fetchSavedCoworkerLook, setCoworkerLook } from '@/api/coworker'
 import { listStickerIcons, shrinkStickerPicture } from '@/api/sticker-icons'
-import { manageLock } from '@/auth/access'
 import { useCaller } from '@/auth/useCaller'
 import { CoworkerLookEditor } from '@/components/coworker/CoworkerLookEditor'
 import { loadHub } from '@/data/hub-store'
 import { cachedBoard } from '@/data/local-cache'
 import { useStickerIcons } from '@/data/sticker-icons'
 import { boardKey } from '@/data/useBoard'
-import { useCoworkerAccess } from '@/data/useCoworkerAccess'
+import { useCoworkerManageLock } from '@/data/useCoworkerAccess'
 
 // A coworker's appearance, from its card: saved where the web saves it, so every buddy of the board,
 // the web and the other phones wears it once the board is read again.
@@ -42,7 +41,7 @@ export default function CoworkerLookSheet() {
     const look = saved?.look ?? null
     const wornIcon = look?.sticker?.kind === 'icon' ? look.sticker.icon : null
     const icons = useStickerIcons(wornIcon ? [wornIcon] : [], caller, saved !== null)
-    const lock = manageLock(useCoworkerAccess(agentId))
+    const lock = useCoworkerManageLock(agentId)
     const [saving, setSaving] = useState(false)
     const iconSvg = wornIcon ? (icons.get(wornIcon) ?? null) : null
 

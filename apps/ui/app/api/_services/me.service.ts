@@ -1,6 +1,6 @@
 import { displayNameOf, PROFILE_NAME_MAX, readProfile } from '@/lib/auth/user-profile'
 import { isSubscriptionEntitled } from '@rerun/cloud/billing'
-import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { contextPermissions, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { brandSignature, type Signer } from '@/app/api/_auth/signature'
 import { isWhiteLabel, ORGANIZATION_AUTHOR_ID, type Me, type MessageAuthor } from '@rerun/contracts'
 import { getAuthUser } from '@/supabase/session/getServerSession'
@@ -9,6 +9,7 @@ import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
+import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 export { displayNameOf, readProfile, type UserProfile } from '@/lib/auth/user-profile'
 
@@ -39,6 +40,8 @@ export function readMe(ctx: WorkspaceContext, locale: string | null = null): Me 
             plan: ctx.workspace.plan,
             subscribed: isSubscriptionEntitled(ctx.workspace.subscription_status),
             role: ctx.role,
+            ...(ctx.roleId ? { roleId: ctx.roleId } : {}),
+            permissions: [...contextPermissions(ctx)],
             boxScope: ctx.boxScope,
         },
     }
@@ -48,9 +51,17 @@ export function readMe(ctx: WorkspaceContext, locale: string | null = null): Me 
 // A token issued before the account had a name does not carry it until its next refresh: the auth
 // server is asked for that account, and only for it.
 export async function loadMe(ctx: WorkspaceContext): Promise<Me> {
-    const [authUser, supportChatToken, brand, chiefOfStaff] = await Promise.all([readProfile(ctx.authUser).name ? ctx.authUser : getAuthUser().then(user => user ?? ctx.authUser), supportChatTokenOf(ctx.supabase, ctx.userId), workspaceBrand(ctx.workspace.id), workspaceHasChiefOfStaff(ctx.workspace.id)])
+    const [authUser, supportChatToken, brand, chiefOfStaff, roleName] = await Promise.all([readProfile(ctx.authUser).name ? ctx.authUser : getAuthUser().then(user => user ?? ctx.authUser), supportChatTokenOf(ctx.supabase, ctx.userId), workspaceBrand(ctx.workspace.id), workspaceHasChiefOfStaff(ctx.workspace.id), roleNameOf(ctx)])
     const me = readMe({ ...ctx, authUser }, ctx.userLocale)
     const features = isManagedWorkspace(ctx.workspace) && !ctx.organizationStaff ? await workspaceFeaturesOf(ctx.workspace.id) : null
     const ownBrand = isWhiteLabel(brand) ? { brand: { name: brand.name, supportEmail: brand.supportEmail, privacyUrl: brand.links.privacy, termsUrl: brand.links.terms } } : {}
-    return { ...me, user: { ...me.user, supportChatToken }, workspace: { ...me.workspace, chiefOfStaff, ...ownBrand, ...(features ? { features } : {}) } }
+    return { ...me, user: { ...me.user, supportChatToken }, workspace: { ...me.workspace, chiefOfStaff, ...(ctx.roleId ? { roleName } : {}), ...ownBrand, ...(features ? { features } : {}) } }
+}
+
+// The name someone wrote for the caller's role, null for Admin and for a default role nobody renamed:
+// the app names those in the person's language.
+async function roleNameOf(ctx: WorkspaceContext): Promise<string | null> {
+    if (!ctx.roleId) return null
+    const { data: role } = await selectMaybeSingle(ctx.supabase, 'workspace_roles', ['kind', 'name'] as const, { id: ctx.roleId, workspace_id: ctx.workspace.id })
+    return role && role.kind !== 'admin' ? role.name : null
 }

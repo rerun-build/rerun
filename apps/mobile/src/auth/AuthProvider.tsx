@@ -1,10 +1,10 @@
-import type { Me } from '@rerun/contracts'
+import type { Me, PermissionKey } from '@rerun/contracts'
 import type { Session } from '@supabase/supabase-js'
 import * as SecureStore from 'expo-secure-store'
-import { createContext, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { fetchMe } from '@/api/account'
-import { isAdminRole } from '@/auth/access'
+import { workspacePermissions } from '@/auth/access'
 import { ApiError } from '@/api/client'
 import { forgetGoogleAccount } from '@/auth/google'
 import { readOwesSecondStep } from '@/auth/second-step'
@@ -226,6 +226,11 @@ export function useAuth(): AuthState {
 }
 
 // Read off the active workspace's account, so switching workspace switches the role with it.
-export function useIsWorkspaceAdmin(): boolean {
-    return isAdminRole(useAuth().me?.workspace.role)
+export function useWorkspacePermissions(): ReadonlySet<PermissionKey> {
+    const workspace = useAuth().me?.workspace
+    return useMemo(() => workspacePermissions(workspace), [workspace])
+}
+
+export function useCan(key: PermissionKey): boolean {
+    return useWorkspacePermissions().has(key)
 }

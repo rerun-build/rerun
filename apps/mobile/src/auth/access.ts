@@ -1,20 +1,33 @@
-import { FOREMAN_AGENT_ID, type BoardAgent, type Box, type BoxAccessLevel, type WorkspaceRole } from '@rerun/contracts'
+import { DEFAULT_ROLE_PERMISSIONS, effectivePermissions, FOREMAN_AGENT_ID, type BoardAgent, type Box, type BoxAccessLevel, type PermissionKey, type RolePermissionSource, type WorkspaceRole, type WorkspaceSummary } from '@rerun/contracts'
 
 // The app's copy of the web's rules. They only decide which controls are open: the hub checks every
 // write again and answers 403.
 
 // Why a control is closed, as a key of `mobileCoworker.access`: the screen that shows it says it in
 // the reader's language.
-export type AccessReason = 'boxManage' | 'aiProvidersAdminOnly' | 'foremanAdminOnly' | 'noManagedBox' | 'boxesFailed' | 'noBoxYet'
+export type AccessReason = 'boxManage' | 'role' | 'noManagedBox' | 'boxesFailed' | 'noBoxYet'
 
 export const BOX_MANAGE_REASON: AccessReason = 'boxManage'
-export const AI_PROVIDERS_ADMIN_ONLY: AccessReason = 'aiProvidersAdminOnly'
+export const ROLE_REASON: AccessReason = 'role'
 export const NO_MANAGED_BOX: AccessReason = 'noManagedBox'
-export const FOREMAN_ADMIN_ONLY: AccessReason = 'foremanAdminOnly'
 
 // A hub older than roles sends none, and a copy of the account cached before them has none: both
 // meant every member ran the workspace.
 export const isAdminRole = (role: WorkspaceRole | undefined): boolean => role !== 'member'
+
+type RoleCopy = Pick<WorkspaceSummary, 'role' | 'permissions' | 'features'>
+
+// What the caller may do in the workspace: the permissions of their role, within the organization's
+// switches. A hub older than roles made of permissions sends only `role`: an admin held everything, a
+// member what the Member role grants.
+export function workspacePermissions(workspace: RoleCopy | null | undefined): ReadonlySet<PermissionKey> {
+    return effectivePermissions(roleOf(workspace), workspace?.features)
+}
+
+function roleOf(workspace: RoleCopy | null | undefined): RolePermissionSource {
+    if (workspace?.permissions) return { kind: 'custom', permissions: workspace.permissions }
+    return isAdminRole(workspace?.role) ? { kind: 'admin', permissions: null } : { kind: 'default', permissions: DEFAULT_ROLE_PERMISSIONS.member }
+}
 
 // An older hub sends no access: every member managed every Box.
 export const canManage = (access: BoxAccessLevel | undefined): boolean => access !== 'use'
@@ -30,12 +43,14 @@ export function boxForNewCoworker(manageable: readonly Box[], wanted: string | n
     return manageable[0]?.id ?? null
 }
 
-// Why the new coworker sheet offers no form, or null when it can: the Boxes are read, and one of them
-// takes a coworker from the caller.
-export function newCoworkerBlocker({ failed, manageable, admin }: { failed: boolean; manageable: readonly Box[] | null; admin: boolean }): AccessReason | null {
+// Why the new coworker sheet offers no form, or null when it can: the role creates coworkers, the Boxes
+// are read, and one of them takes a coworker from the caller. Who manages every Box and has none is
+// told the workspace has none.
+export function newCoworkerBlocker({ failed, manageable, permissions }: { failed: boolean; manageable: readonly Box[] | null; permissions: ReadonlySet<PermissionKey> }): AccessReason | null {
+    if (!permissions.has('coworkers.create')) return ROLE_REASON
     if (failed) return 'boxesFailed'
     if (!manageable || manageable.length > 0) return null
-    return admin ? 'noBoxYet' : NO_MANAGED_BOX
+    return permissions.has('boxes.manageAll') ? 'noBoxYet' : NO_MANAGED_BOX
 }
 
 // The caller's level on a coworker. `known` is false until a copy of the coworker, the phone's or the
@@ -56,17 +71,26 @@ export function knownCoworkerAccess(agentId: string, sources: AccessSources): Co
     return view ? { access: view.agent.access, known: true } : UNKNOWN_ACCESS
 }
 
-// How a control that changes the coworker shows: greyed with no word until the level is known, greyed
-// with the reason when the caller only uses the Box, open otherwise.
+// How a control that changes the coworker shows: greyed with the reason when the role does not edit
+// coworkers, greyed with no word until the level is known, greyed with the reason when the caller only
+// uses the Box, open otherwise.
 export type ManageLock = { locked: boolean; reason: AccessReason | null }
 
 export const OPEN_LOCK: ManageLock = { locked: false, reason: null }
 
-export function manageLock({ access, known }: CoworkerAccess): ManageLock {
+const ROLE_LOCK: ManageLock = { locked: true, reason: ROLE_REASON }
+
+export function manageLock({ access, known }: CoworkerAccess, permissions: ReadonlySet<PermissionKey>): ManageLock {
+    if (!permissions.has('coworkers.edit')) return ROLE_LOCK
     if (!known) return { locked: true, reason: null }
     return { locked: !canManage(access), reason: manageReason(access) }
 }
 
-// What a workspace admin alone changes on the Chief of Staff: its name, its routines, its apps. Its
-// model stays every member's to pick.
-export const foremanManageLock = (admin: boolean): ManageLock => ({ locked: !admin, reason: admin ? null : FOREMAN_ADMIN_ONLY })
+// What changes the Chief of Staff (its name, its routines, its apps) is for a role that configures it.
+export const foremanManageLock = (permissions: ReadonlySet<PermissionKey>): ManageLock => (permissions.has('chiefOfStaff.configure') ? OPEN_LOCK : ROLE_LOCK)
+
+// The model a coworker runs is changed through its Box; the Chief of Staff's stays every member's to
+// pick, as the hub has it.
+export const modelLock = (agentId: string, access: CoworkerAccess, permissions: ReadonlySet<PermissionKey>): ManageLock => (agentId === FOREMAN_AGENT_ID ? OPEN_LOCK : manageLock(access, permissions))
+
+export const coworkerManageLock = (agentId: string, access: CoworkerAccess, permissions: ReadonlySet<PermissionKey>): ManageLock => (agentId === FOREMAN_AGENT_ID ? foremanManageLock(permissions) : manageLock(access, permissions))

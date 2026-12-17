@@ -1,11 +1,10 @@
 {
     "access": {
         "boxManage": "Only an admin or a manager of this Box can change this.",
-        "aiProvidersAdminOnly": "Only an admin can change the AI providers.",
+        "role": "Your role doesn't allow this",
         "noManagedBox": "You need a Box you manage to add a coworker. Create one at {host}, or ask an admin.",
         "boxesFailed": "We could not load your Boxes. Try again in a moment.",
-        "noBoxYet": "This workspace has no Box yet. Create one at {host}.",
-        "foremanAdminOnly": "Only an admin can change the Chief of Staff."
+        "noBoxYet": "This workspace has no Box yet. Create one at {host}."
     },
     "page": {
         "loadFailed": "Could not load this. Try again in a moment."

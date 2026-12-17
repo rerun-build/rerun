@@ -2,8 +2,8 @@ import { FOREMAN_AGENT_ID, type AgentView, type Approver } from '@rerun/contract
 import { useEffect, useMemo, useState } from 'react'
 
 import { fetchAgentView } from '@/api/chat'
-import { foremanManageLock, knownCoworkerAccess, manageLock, UNKNOWN_ACCESS, type CoworkerAccess, type ManageLock } from '@/auth/access'
-import { useAuth, useIsWorkspaceAdmin } from '@/auth/AuthProvider'
+import { coworkerManageLock, knownCoworkerAccess, UNKNOWN_ACCESS, type CoworkerAccess, type ManageLock } from '@/auth/access'
+import { useAuth, useWorkspacePermissions } from '@/auth/AuthProvider'
 import { cachedBoard, loadCoworkerDetail, readCoworkerDetails, readCoworkerScreen } from '@/data/local-cache'
 
 // The coworker as the hub answers it now, null until it has: every screen that reads it asks once
@@ -59,10 +59,8 @@ export function useCoworkerApprover(agentId: string, wanted: boolean): Approver 
     return view ? (view.detail?.config.approver ?? null) : undefined
 }
 
-// The lock on what changes a coworker itself (its routines, its apps): its Box's managers, or for
-// the Chief of Staff the workspace's admins.
+// The lock on what changes a coworker itself (its routines, its apps, its look): a role that edits
+// coworkers and manages its Box, or for the Chief of Staff a role that configures it.
 export function useCoworkerManageLock(agentId: string): ManageLock {
-    const access = useCoworkerAccess(agentId)
-    const admin = useIsWorkspaceAdmin()
-    return agentId === FOREMAN_AGENT_ID ? foremanManageLock(admin) : manageLock(access)
+    return coworkerManageLock(agentId, useCoworkerAccess(agentId), useWorkspacePermissions())
 }

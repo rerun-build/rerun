@@ -9,7 +9,7 @@ import { useTranslations } from 'use-intl'
 import { createCoworker, fetchBoard, fetchBoxes } from '@/api/board'
 import { listStickerIcons, shrinkStickerPicture } from '@/api/sticker-icons'
 import { boxForNewCoworker, manageableBoxes, newCoworkerBlocker } from '@/auth/access'
-import { useAuth, useIsWorkspaceAdmin } from '@/auth/AuthProvider'
+import { useAuth, useWorkspacePermissions } from '@/auth/AuthProvider'
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { CoworkerLookChoices, hashedLook, LookActions, previewOf } from '@/components/coworker/CoworkerLookEditor'
 import { SheetChrome } from '@/components/layout/SheetChrome'
@@ -66,7 +66,7 @@ export default function NewCoworker() {
     const [step, setStep] = useState<Step>('name')
     const [creating, setCreating] = useState(false)
     const [failed, setFailed] = useState(false)
-    const workspaceAdmin = useIsWorkspaceAdmin()
+    const permissions = useWorkspacePermissions()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
 
@@ -81,7 +81,7 @@ export default function NewCoworker() {
             .catch(() => setFailed(true))
     }, [accessToken, workspaceId])
 
-    const blocked = newCoworkerBlocker({ failed, manageable: boxes, admin: workspaceAdmin })
+    const blocked = newCoworkerBlocker({ failed, manageable: boxes, permissions })
     const trimmed = name.trim()
     const worn = look ?? hashedLook(previewId)
     const caller = accessToken && workspaceId ? { accessToken, workspaceId } : null

@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native'
 import { CallEndDivider, ForkedFromDivider, RouteDivider } from './RunOrigins'
 
 jest.mock('@/config/environment', () => ({ environment: { apiUrl: 'https://hub.test' } }))
-jest.mock('@/auth/AuthProvider', () => ({ AuthProvider: ({ children }: { children: unknown }) => children, useAuth: () => ({ status: 'signedIn', workspaceId: 1, caller: {} }), useIsWorkspaceAdmin: () => false }))
+jest.mock('@/auth/AuthProvider', () => ({ AuthProvider: ({ children }: { children: unknown }) => children, useAuth: () => ({ status: 'signedIn', workspaceId: 1, caller: {} }), useWorkspacePermissions: () => new Set(), useCan: () => false }))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null }))
 

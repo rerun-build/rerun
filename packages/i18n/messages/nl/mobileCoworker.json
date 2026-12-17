@@ -1,11 +1,10 @@
 {
     "access": {
         "boxManage": "Alleen een admin of een beheerder van deze Box kan dit wijzigen.",
-        "aiProvidersAdminOnly": "Alleen een admin kan de AI-providers wijzigen.",
+        "role": "Je rol staat dit niet toe",
         "noManagedBox": "Je hebt een Box nodig die je beheert om een coworker toe te voegen. Maak er een aan op {host} of vraag het een admin.",
         "boxesFailed": "We konden je Boxes niet laden. Probeer het zo opnieuw.",
-        "noBoxYet": "Deze workspace heeft nog geen Box. Maak er een aan op {host}.",
-        "foremanAdminOnly": "Alleen een admin kan de Chief of Staff wijzigen."
+        "noBoxYet": "Deze workspace heeft nog geen Box. Maak er een aan op {host}."
     },
     "page": {
         "loadFailed": "Kon dit niet laden. Probeer het zo opnieuw."

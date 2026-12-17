@@ -5,8 +5,8 @@ import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { deleteAiConnection, fetchAiConnectionUsage, replaceAiConnectionKey, setWorkspaceDefault, updateAiConnection } from '@/api/aiConnections'
-import { AI_PROVIDERS_ADMIN_ONLY } from '@/auth/access'
-import { useIsWorkspaceAdmin } from '@/auth/AuthProvider'
+import { ROLE_REASON } from '@/auth/access'
+import { useCan } from '@/auth/AuthProvider'
 import { promptText } from '@/components/ui/system-dialogs'
 import { messageOf, useAiConnections } from '@/data/useAiConnections'
 import { track } from '@/lib/analytics'
@@ -19,15 +19,16 @@ import { DefaultModelPicker } from './DefaultModelPicker'
 import { ProvidersList } from './ProvidersList'
 import { connectHref, leave } from './routes'
 
-// The providers are the workspace's: a member reads them, only an admin changes them.
-const useReadOnlyReason = () => (useIsWorkspaceAdmin() ? null : AI_PROVIDERS_ADMIN_ONLY)
+// The providers are the workspace's: every member reads them, a role that holds `ai.providers` changes
+// them, and the default model is `ai.routing`'s.
+const useReadOnlyReason = (key: 'ai.providers' | 'ai.routing' = 'ai.providers') => (useCan(key) ? null : ROLE_REASON)
 
-// A step only an admin takes, reached by a link that does not know the caller's role.
-export function ProvidersAdminOnly() {
+// A step the role does not allow, reached by a link that does not know the caller's role.
+export function ProvidersNotAllowed() {
     const t = useTranslations('mobileProviders.list')
     return (
         <SheetFrame title={t('title')} onBack={() => leave()}>
-            <ReadOnlyNote reason={AI_PROVIDERS_ADMIN_ONLY} />
+            <ReadOnlyNote reason={ROLE_REASON} />
         </SheetFrame>
     )
 }
@@ -52,16 +53,16 @@ export function ProvidersListScreen() {
 export function AddProviderScreen({ only }: { only?: Exclude<AiConnectionKind, 'included'> }) {
     const { view } = useAiConnections()
     const readOnlyReason = useReadOnlyReason()
-    if (readOnlyReason) return <ProvidersAdminOnly />
+    if (readOnlyReason) return <ProvidersNotAllowed />
     if (!view) return null
     return <AddProvider addable={view.addable} only={only} onPick={provider => router.push(connectHref(provider))} onBack={() => leave()} />
 }
 
 export function DefaultModelScreen() {
     const { view, caller } = useAiConnections()
-    const readOnlyReason = useReadOnlyReason()
+    const readOnlyReason = useReadOnlyReason('ai.routing')
     const t = useTranslations('mobileProviders.defaultModel')
-    if (readOnlyReason) return <ProvidersAdminOnly />
+    if (readOnlyReason) return <ProvidersNotAllowed />
     if (!view) return null
     const pick = async (choice: { connectionId: string; model: string }) => {
         if (!caller) return

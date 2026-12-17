@@ -1,4 +1,4 @@
-import type { AgentModels } from '@rerun/contracts'
+import { PERMISSION_KEYS, type AgentModels, type PermissionKey } from '@rerun/contracts'
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native'
 import { router } from 'expo-router'
 import type { ReactElement, ReactNode } from 'react'
@@ -9,13 +9,13 @@ import { useModelConfirmation } from '@/data/model-confirmation'
 
 import { AgentModelSheet } from './AgentModelSheet'
 
-const mocks = { fetchAgentModels: jest.fn(), setAgentModel: jest.fn(), setModelPin: jest.fn(), access: { access: 'manage', known: true } as CoworkerAccess }
+const mocks = { fetchAgentModels: jest.fn(), setAgentModel: jest.fn(), setModelPin: jest.fn(), access: { access: 'manage', known: true } as CoworkerAccess, permissions: new Set<PermissionKey>(PERMISSION_KEYS) }
 
 jest.mock('expo-router', () => ({ router: { back: jest.fn(), push: jest.fn() }, useFocusEffect: (effect: () => void) => jest.requireActual('react').useEffect(effect, [effect]) }))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null }))
 jest.mock('@/api/models', () => ({ fetchAgentModels: (...args: unknown[]) => mocks.fetchAgentModels(...args), setAgentModel: (...args: unknown[]) => mocks.setAgentModel(...args), setModelPin: (...args: unknown[]) => mocks.setModelPin(...args) }))
-jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 'token' }, me: { workspace: { id: 7, role: 'owner' } } }), useIsWorkspaceAdmin: () => true }))
+jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_token: 'token' }, me: { workspace: { id: 7, role: 'admin' } } }), useWorkspacePermissions: () => mocks.permissions }))
 jest.mock('@/data/useCoworkerAccess', () => ({ useCoworkerAccess: () => mocks.access }))
 jest.mock('@/components/ui/NativeMenu', () => {
     const { Pressable, Text, View } = jest.requireActual('react-native')
@@ -77,6 +77,7 @@ describe('the reasoning effort of the model sheet', () => {
         mocks.fetchAgentModels.mockReset()
         mocks.setAgentModel.mockReset().mockResolvedValue(undefined)
         mocks.access = { access: 'manage', known: true }
+        mocks.permissions = new Set(PERMISSION_KEYS)
     })
 
     it('offers it on a model that takes one, never on Haiku 4.5 nor on Rerun', async () => {
@@ -133,6 +134,13 @@ describe('the reasoning effort of the model sheet', () => {
         expect(screen.queryByText('Reasoning')).toBeNull()
         expect(screen.queryByText('High')).toBeNull()
     })
+
+    it('leaves no level to a role that does not edit coworkers, and says why', async () => {
+        mocks.permissions = new Set(['coworkers.use'])
+        await open(null)
+        expect(screen.queryByText('Reasoning')).toBeNull()
+        expect(screen.getAllByText("Your role doesn't allow this").length).toBeGreaterThan(0)
+    })
 })
 
 // RER-624: a saved pick tells the chat it goes back to, which says "Default for" the coworker; a refused
@@ -142,6 +150,7 @@ describe('the model sheet once a model is picked', () => {
         mocks.fetchAgentModels.mockReset()
         mocks.setAgentModel.mockReset().mockResolvedValue(undefined)
         mocks.access = { access: 'manage', known: true }
+        mocks.permissions = new Set(PERMISSION_KEYS)
         jest.mocked(router.back).mockClear()
     })
 
@@ -186,6 +195,7 @@ describe('the pinned models of the model sheet', () => {
         mocks.setAgentModel.mockReset().mockResolvedValue(undefined)
         mocks.setModelPin.mockReset()
         mocks.access = { access: 'manage', known: true }
+        mocks.permissions = new Set(PERMISSION_KEYS)
     })
 
     it('shows no section while nothing is pinned', async () => {
@@ -264,6 +274,7 @@ describe('Smart routing in the model sheet', () => {
     beforeEach(() => {
         mocks.fetchAgentModels.mockReset()
         mocks.access = { access: 'manage', known: true }
+        mocks.permissions = new Set(PERMISSION_KEYS)
     })
 
     it('names the model and the connection it falls back to', async () => {

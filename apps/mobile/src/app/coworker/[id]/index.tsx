@@ -7,8 +7,8 @@ import { useTranslations } from 'use-intl'
 import { fetchBoxes } from '@/api/board'
 import { fetchAgentView } from '@/api/chat'
 import { clearCoworkerErrors, deleteCoworker, fetchCoworkerEmail, fetchCoworkerFiles, fetchInstalledServices, fetchRoutines, renameCoworker } from '@/api/coworker'
-import { foremanManageLock, knownCoworkerAccess, manageLock } from '@/auth/access'
-import { useAuth, useIsWorkspaceAdmin } from '@/auth/AuthProvider'
+import { coworkerManageLock, knownCoworkerAccess } from '@/auth/access'
+import { useAuth, useWorkspacePermissions } from '@/auth/AuthProvider'
 import { generalHref, LAST_CONVERSATION } from '@/components/chat/conversation-pages'
 import { CoworkerDetails } from '@/components/coworker/CoworkerDetails'
 import { ruleValue } from '@/components/notifications/NotificationCenter'
@@ -48,7 +48,7 @@ export default function CoworkerDetailsScreen() {
     // The Chief of Staff sits in no Box and is named by the workspace: its card reads both from there.
     const isForeman = agentId === FOREMAN_AGENT_ID
     const foremanName = useForemanName()
-    const admin = useIsWorkspaceAdmin()
+    const permissions = useWorkspacePermissions()
     // A read of the coworker sent before its error was cleared would bring the card back.
     const clears = useRef(0)
 
@@ -85,7 +85,7 @@ export default function CoworkerDetailsScreen() {
     const switchedOff = !!agent?.disabledAt
     const boxName = boxes.find(box => box.id === agent?.spaceId)?.name ?? null
     // The level comes with the coworker's copy: until one is read, the board the chat came from answers.
-    const lock = isForeman ? foremanManageLock(admin) : manageLock(agent ? { access: agent.access, known: true } : knownCoworkerAccess(agentId, { agents: workspaceId ? cachedBoard(workspaceId).read()?.agents : null }))
+    const lock = coworkerManageLock(agentId, agent ? { access: agent.access, known: true } : knownCoworkerAccess(agentId, { agents: workspaceId ? cachedBoard(workspaceId).read()?.agents : null }), permissions)
     const shownName = isForeman ? foremanLabel(foremanName) : name
 
     const openScreen = () => {

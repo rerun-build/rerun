@@ -9856,6 +9856,12 @@
                                                     "nullable": true,
                                                     "type": "string"
                                                 },
+                                                "permissions": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
                                                 "plan": {
                                                     "type": "string"
                                                 },
@@ -9864,6 +9870,13 @@
                                                         "admin",
                                                         "member"
                                                     ],
+                                                    "type": "string"
+                                                },
+                                                "roleId": {
+                                                    "type": "string"
+                                                },
+                                                "roleName": {
+                                                    "nullable": true,
                                                     "type": "string"
                                                 },
                                                 "subscribed": {
@@ -17383,6 +17396,12 @@
                                                     "nullable": true,
                                                     "type": "string"
                                                 },
+                                                "permissions": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
                                                 "plan": {
                                                     "type": "string"
                                                 },
@@ -17391,6 +17410,13 @@
                                                         "admin",
                                                         "member"
                                                     ],
+                                                    "type": "string"
+                                                },
+                                                "roleId": {
+                                                    "type": "string"
+                                                },
+                                                "roleName": {
+                                                    "nullable": true,
                                                     "type": "string"
                                                 },
                                                 "subscribed": {
@@ -20868,6 +20894,12 @@
                                                 "nullable": true,
                                                 "type": "string"
                                             },
+                                            "permissions": {
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "type": "array"
+                                            },
                                             "plan": {
                                                 "type": "string"
                                             },
@@ -20876,6 +20908,13 @@
                                                     "admin",
                                                     "member"
                                                 ],
+                                                "type": "string"
+                                            },
+                                            "roleId": {
+                                                "type": "string"
+                                            },
+                                            "roleName": {
+                                                "nullable": true,
                                                 "type": "string"
                                             },
                                             "subscribed": {

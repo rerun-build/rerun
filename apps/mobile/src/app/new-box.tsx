@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { createBox, fetchBoard } from '@/api/board'
+import { useCan } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { SheetChrome } from '@/components/layout/SheetChrome'
 import { SheetHeader } from '@/components/ui/SheetHeader'
@@ -29,6 +30,8 @@ export default function NewBox() {
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileHome.boxes.create')
     const tCommon = useTranslations('mobileCommon')
+    const tAccess = useTranslations('mobileCoworker.access')
+    const allowed = useCan('boxes.create')
     const [name, setName] = useState('')
     const [creating, setCreating] = useState(false)
     const trimmed = name.trim()
@@ -36,7 +39,7 @@ export default function NewBox() {
 
     // The Box opens once the board has it, empty, its button to add a coworker first in line.
     const create = async () => {
-        if (!caller || !trimmed || creating) return
+        if (!caller || !allowed || !trimmed || creating) return
         setCreating(true)
         try {
             const box = await createBox(caller, trimmed)
@@ -79,7 +82,12 @@ export default function NewBox() {
                     </AppText>
                 </View>
 
-                <PillButton label={t('submit')} onPress={() => void create()} loading={creating} disabled={!trimmed} />
+                {!allowed && (
+                    <AppText variant="footnote" tone="muted" style={{ textAlign: 'center' }}>
+                        {tAccess('role')}
+                    </AppText>
+                )}
+                <PillButton label={t('submit')} onPress={() => void create()} loading={creating} disabled={!allowed || !trimmed} />
             </ScrollView>
             <SheetChrome />
         </>
