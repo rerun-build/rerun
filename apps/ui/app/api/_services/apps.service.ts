@@ -23,7 +23,7 @@ import { appDefinition, linkupApp } from '@/lib/apps/registry'
 import { canRemoveSlot, type ConnectAllowance } from '@/lib/apps/slots'
 import { SLOT_PAUSE_REASONS, subscriberTrialOpen } from '@/lib/apps/slots-sync'
 import { addPaidSlot, addTrialSlot, slotQuantity } from '@/lib/apps/stripe-slots'
-import { APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, type AppConnectionStatus, type AppSlug, type AppsOverview } from '@/lib/apps/types'
+import { APP_CONNECTION_COLUMNS, SLOT_HOLDING_STATUSES, type AgentAppAccount, type AppConnectionStatus, type AppSlug, type AppsOverview, type ConnectOutcome } from '@/lib/apps/types'
 import { subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import {
     adoptPendingLifetimeAddonsSubscription,
@@ -185,10 +185,6 @@ export async function settleSlotsCheckout(sessionId: string): Promise<void> {
 }
 
 // --- Connecting an account ---
-
-export type ConnectOutcome =
-    | { status: 'connected'; connectionId: string; label: string | null; trialEndsAt: string | null }
-    | { status: 'checkpoint'; connectionId: string; checkpointType: string; sentTo: string | null; link: LinkupLinkCode | null }
 
 function refusal(slug: AppSlug, err: unknown): AppActionError {
     if (err instanceof AppActionError) return err
@@ -487,8 +483,6 @@ async function restorePreviousSetup(supabase: Client, slug: AppSlug, workspaceId
 }
 
 // --- A coworker's accounts and their wake-ups ---
-
-export type AgentAppAccount = { connectionId: string; label: string | null; status: string; wakeOnEvents: string[] }
 
 export async function getAgentAppAccounts(slug: AppSlug, agentId: string): Promise<AgentAppAccount[]> {
     const agent = await assertAgentInWorkspace(agentId)

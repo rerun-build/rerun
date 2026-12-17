@@ -16,8 +16,7 @@ import {
     setUnlistedRouteAction,
     submitAppCheckpointAction,
 } from '@/app/api/_actions/apps.actions'
-import type { ConnectOutcome } from '@/app/api/_services/apps.service'
-import type { AppConnectionView, AppsOverview } from '@/lib/apps/types'
+import type { AppConnectionView, AppsOverview, ConnectOutcome } from '@/lib/apps/types'
 import type { SenderRoute, SenderRoutingView, UnlistedRoute } from '@/app/api/_services/sender-routes.service'
 import type { NewSender } from '@/components/apps/WhatsappRoutingScreen'
 import type { WhatsappConnectInput, WhatsappLinkMethod } from '@/components/apps/WhatsappProViews'

@@ -1,4 +1,5 @@
 import type { AddonKey } from '@rerun/contracts'
+import type { LinkupLinkCode } from './linkup/client'
 import type { ConnectAllowance } from './slots'
 
 // Paid apps follow the workspace the way a Shopify app follows its store: frozen while the box is
@@ -99,3 +100,9 @@ export type AppsOverview = {
     canRemoveSlot: boolean
     connections: AppConnectionView[]
 }
+
+export type ConnectOutcome =
+    | { status: 'connected'; connectionId: string; label: string | null; trialEndsAt: string | null }
+    | { status: 'checkpoint'; connectionId: string; checkpointType: string; sentTo: string | null; link: LinkupLinkCode | null }
+
+export type AgentAppAccount = { connectionId: string; label: string | null; status: string; wakeOnEvents: string[] }
