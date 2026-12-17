@@ -160,11 +160,15 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                     return `(error calling ${calledAs}: ${reason})`
                 }
 
+                // What an API client reading this call (get_run includeToolCalls) follows the called run with.
+                // First, so the 2,000 characters that client gets of a long answer still hold it.
+                const calledRun = `Called run: runId ${run.runId}, sessionId ${session.id}, agentId ${callee.id}.\n\n`
+
                 if (!wait) {
                     // The run drains itself, so a dispatched call needs nothing here to keep going.
                     progress.status = 'dispatched'
                     emit()
-                    return `Message dispatched to ${calledAs}. It is handling it in its own session; you will not receive the answer here.`
+                    return `${calledRun}Message dispatched to ${calledAs}. It is handling it in its own session; you will not receive the answer here.`
                 }
 
                 const stopHeartbeat = startHeartbeat(emit)
@@ -172,12 +176,12 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                     const outcome = await followSubRun(run, progress, { onChange: emit, parentSignal: ctx.abortSignal ?? abortSignal })
                     endSubRun(progress, outcome.stopReason)
                     emit()
-                    return outcome.stopReason === undefined ? outcome.text || '(the coworker returned no text)' : `(error calling ${calledAs}: ${renderSubRunOutcome(outcome, progress)})`
+                    return calledRun + (outcome.stopReason === undefined ? outcome.text || '(the coworker returned no text)' : `(error calling ${calledAs}: ${renderSubRunOutcome(outcome, progress)})`)
                 } catch (err) {
                     const reason = errorMessage(err)
                     endSubRun(progress, reason)
                     emit()
-                    return `(error calling ${calledAs}: ${reason})`
+                    return `${calledRun}(error calling ${calledAs}: ${reason})`
                 } finally {
                     stopHeartbeat()
                 }

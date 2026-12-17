@@ -1999,7 +1999,9 @@ them out: it only holds the agent's own turns.
 One run plus its final assistant `output` (the text produced during the run, from the session
 transcript). For a script's run, `output` is the end of what the command printed. `toolCallCount` and
 `lastToolCallAt` are the tool calls written so far and when the last of them came back (`null` before
-the first): on `claude` and `codex` they move while the turn runs, see `/tools` below. `404` if the run is unknown or belongs to another agent.
+the first): on `claude` and `codex` they move while the turn runs, see `/tools` below. `originAgentId` and
+`originSessionId` name the agent and the session that called this run through `call_agent`, `null` for
+a run nobody called. `404` if the run is unknown or belongs to another agent.
 
 To see the full transcript (tool calls included), use the run's `sessionId` with
 `GET /agents/:id/sessions/:sid/messages`.

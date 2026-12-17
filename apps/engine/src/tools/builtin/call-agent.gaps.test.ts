@@ -61,6 +61,8 @@ async function callBob(args: { message?: string; context?: string; wait?: boolea
     return { answer, written }
 }
 
+const calledRun = () => `Called run: runId run-callee, sessionId ${state.runs[0].sessionId}, agentId agent-bob.\n\n`
+
 beforeEach(() => {
     state.notifications = []
     state.runs = []
@@ -98,6 +100,11 @@ describe('call_agent', () => {
         expect(state.runs[0].prompt).toBe('The client is angry\n\n---\n\nDraft the reply')
     })
 
+    it('hands back the run and the session it started on the coworker, to follow with get_run', async () => {
+        const { answer } = await callBob({ wait: false })
+        expect(answer).toBe(`${calledRun()}Message dispatched to Bob. It is handling it in its own session; you will not receive the answer here.`)
+    })
+
     it('opens an agent-sourced session that records who called', async () => {
         await callBob({ message: 'x'.repeat(200), wait: false })
         const session = await getSession('agent-bob', state.runs[0].sessionId)
@@ -133,27 +140,27 @@ describe('call_agent with wait', () => {
             { type: 'finish-step' },
         ])
         const { answer, written } = await callBob({})
-        expect(answer).toBe('Revenue is up.')
+        expect(answer).toBe(`${calledRun()}Revenue is up.`)
         expect(written.map(w => w.data.preview).filter(Boolean)).toContain('Revenue is up.')
         expect(written.at(-1)?.data).toMatchObject({ agentName: 'Bob', status: 'done' })
         expect(written.at(-1)?.data.sessionId).toBe(state.runs[0].sessionId)
     })
 
     it('says so when the callee answers with no text', async () => {
-        expect((await callBob({})).answer).toBe('(the coworker returned no text)')
+        expect((await callBob({})).answer).toBe(`${calledRun()}(the coworker returned no text)`)
     })
 
     it('reports a stream error when the callee said nothing', async () => {
         state.stream = streamOf([{ type: 'error', error: new Error('rate limited') }])
         const { answer, written } = await callBob({})
-        expect(answer).toBe('(error calling Bob: (stopped: rate limited))')
+        expect(answer).toBe(`${calledRun()}(error calling Bob: (stopped: rate limited))`)
         expect(written.at(-1)?.data).toMatchObject({ status: 'error', error: 'rate limited' })
     })
 
     it('reports a stream that throws mid-way', async () => {
         state.stream = streamOf([{ type: 'text-delta', text: 'partial' }], new Error('socket hang up'))
         const { answer, written } = await callBob({})
-        expect(answer).toBe('(error calling Bob: socket hang up)')
+        expect(answer).toBe(`${calledRun()}(error calling Bob: socket hang up)`)
         expect(written.at(-1)?.data).toMatchObject({ status: 'error', error: 'socket hang up' })
     })
 
@@ -164,7 +171,7 @@ describe('call_agent with wait', () => {
         await new Promise(resolve => setTimeout(resolve, 10))
         controller.abort()
         const { answer, written } = await pending
-        expect(answer).toBe('(error calling Bob: (stopped: stopped along with the calling run))')
+        expect(answer).toBe(`${calledRun()}(error calling Bob: (stopped: stopped along with the calling run))`)
         expect(written.at(-1)?.data).toMatchObject({ status: 'stopped' })
     })
 })

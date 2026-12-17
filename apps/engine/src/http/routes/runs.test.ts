@@ -211,6 +211,15 @@ describe('GET /agents/:id/runs/:rid', () => {
         const rid = await seedRun(id, sessionId)
         expect(await (await api(`/runs/${rid}`)).json()).toMatchObject({ toolCallCount: 0, lastToolCallAt: null })
     })
+
+    it('names the conversation of the coworker that called it, and none for a run nobody called', async () => {
+        const called = await createSession(id, 'from caller: hi', { originAgentId: 'caller', originSessionId: 'caller-session' }, 'agent')
+        const calledRun = await seedRun(id, called.id)
+        expect(await (await api(`/runs/${calledRun}`)).json()).toMatchObject({ originAgentId: 'caller', originSessionId: 'caller-session' })
+
+        const plain = await seedRun(id, sessionId)
+        expect(await (await api(`/runs/${plain}`)).json()).toMatchObject({ originAgentId: null, originSessionId: null })
+    })
 })
 
 describe('GET /agents/:id/runs/:rid/stream', () => {

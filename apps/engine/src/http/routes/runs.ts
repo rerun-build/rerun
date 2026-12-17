@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { aggregateUsageByDay, cancelRun, getRun, listRunsByAgent, SCRIPT_RUN_SESSION_ID } from '../../db/repos/runs.js'
 import { listRunSteps, listToolCalls, toolCallProgress } from '../../db/repos/telemetry.js'
 import { collectAssistantText } from '../../db/repos/messages.js'
+import { getSession } from '../../db/repos/sessions.js'
 import { resumeStreamResponse } from '../../runtime/stream.js'
 import { abortRun } from '../../runtime/run-control.js'
 import { abortSubRun } from '../../tools/builtin/sub-run-watch.js'
@@ -103,6 +104,8 @@ runRoutes.get('/:rid', async c => {
     if (!run || run.agentId !== agentId) return c.json({ error: 'run not found' }, 404)
     const { scriptOutput, ...row } = run
     // A script run has no conversation: what it printed is its output.
-    const [output, progress] = await Promise.all([run.sessionId === SCRIPT_RUN_SESSION_ID ? scriptOutput : collectAssistantText(agentId, run.sessionId, run.startedAt, run.finishedAt), toolCallProgress(agentId, rid)])
-    return c.json({ ...row, output, toolCallCount: progress.count, lastToolCallAt: progress.lastAt })
+    const scripted = run.sessionId === SCRIPT_RUN_SESSION_ID
+    const [output, progress, session] = await Promise.all([scripted ? scriptOutput : collectAssistantText(agentId, run.sessionId, run.startedAt, run.finishedAt), toolCallProgress(agentId, rid), scripted ? undefined : getSession(agentId, run.sessionId)])
+    // The conversation of the coworker that called this one, when it was called (`call_agent`).
+    return c.json({ ...row, output, toolCallCount: progress.count, lastToolCallAt: progress.lastAt, originAgentId: session?.originAgentId ?? null, originSessionId: session?.originSessionId ?? null })
 })
