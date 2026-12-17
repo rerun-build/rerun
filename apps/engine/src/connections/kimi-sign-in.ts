@@ -4,6 +4,7 @@ import { mkdir, rename, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { DEFAULT_CONNECTION_MODELS, KIMI_REGION, PROVIDER_LABELS } from '@rerun/contracts'
 import { connectionDir, kimiHomeDir, kimiSignInDir } from '../config/paths.js'
+import { withoutAnsi } from '../lib/ansi.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { ensureKimiInstalled, kimiLoginArgs, kimiProcessEnv } from '../runtime/kimi-cli.js'
@@ -58,12 +59,11 @@ const sessions = new Map<string, Session>()
 // Sign-ins between their call and their process (the CLI downloads on the first one): they count already.
 let starting = 0
 
-const ANSI = /\u001b\[[0-9;?]*[A-Za-z]/g
 const KIMI_LINK = /https:\/\/www\.kimi\.ai\/code\/authorize_device\?user_code=([A-Za-z0-9-]+)/
 const CODE_LIFETIME = /expires in (\d+)\s*s/i
 const LOGGED_IN = /Logged in to managed:kimi-code\./
 
-const plainOutput = (session: Session) => session.output.replace(ANSI, '')
+const plainOutput = (session: Session) => withoutAnsi(session.output)
 
 function keepFor(session: Session, ms: number): void {
     clearTimeout(session.timer)

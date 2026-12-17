@@ -11,7 +11,7 @@ import { acpHost, type AcpCliSpec, type AcpHost } from './cli-host.js'
 // relays), none of Kimi's own: no shell, no file tools, no search. Rerun's prompt changes with every
 // run while one process serves every coworker of the connection, so it comes in the conversation
 // itself (see `kimiPromptBlocks`), not here.
-export const KIMI_AGENT_FILE = [
+const KIMI_AGENT_FILE = [
     '---',
     'name: agent',
     'description: A coworker of Rerun.',
@@ -57,7 +57,7 @@ async function prepare(home: string): Promise<void> {
 // is (a resumed thread must find its session).
 const keepEverySession = async () => {}
 
-export type KimiAgent = 'agent'
+type KimiAgent = 'agent'
 
 const KIMI_SPEC: AcpCliSpec<KimiAgent> = {
     label: 'Kimi Code',

@@ -1,9 +1,7 @@
 import type { ToolSet } from 'ai'
 import { geminiCompatibleSchema } from '../agents/google-tool-schema.js'
 import type { ScreenshotLookup } from '../agents/cli-mcp-config.js'
-import { ACP_WAIT_TOOL, serveAcpBridge, type AcpBridge } from './acp-bridge.js'
-
-export { charsWithinBytes } from './acp-bridge.js'
+import { serveAcpBridge, type AcpBridge } from './acp-bridge.js'
 
 // Rerun's tools as Antigravity reaches them: MCP over loopback HTTP is the only transport `agy` takes
 // from a client. Two limits of `agy` shape it:
@@ -13,7 +11,6 @@ export { charsWithinBytes } from './acp-bridge.js'
 //   below that here and saved whole in the workspace, for `tool_result_read` to read on.
 export const AGY_TOOL_ANSWER_MS = 165_000
 export const AGY_RESULT_MAX_BYTES = 9_000
-export const AGY_WAIT_TOOL = ACP_WAIT_TOOL
 export const AGY_WAIT_MS = 150_000
 
 export type AgyBridge = AcpBridge

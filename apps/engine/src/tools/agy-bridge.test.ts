@@ -11,7 +11,8 @@ const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
 const { StreamableHTTPClientTransport } = await import('@modelcontextprotocol/sdk/client/streamableHttp.js')
 const { AjvJsonSchemaValidator } = await import('@modelcontextprotocol/sdk/validation/ajv-provider.js')
 const { TOOL_CALL_TOOL, bridgedToolCallTool } = await import('./tool-search.js')
-const { AGY_RESULT_MAX_BYTES, AGY_WAIT_TOOL, charsWithinBytes, serveAgyBridge } = await import('./agy-bridge.js')
+const { AGY_RESULT_MAX_BYTES, serveAgyBridge } = await import('./agy-bridge.js')
+const { ACP_WAIT_TOOL, charsWithinBytes } = await import('./acp-bridge.js')
 const { mkdir } = await import('node:fs/promises')
 const { workspaceDir } = await import('../config/paths.js')
 const { saveToolResult, toolResultReadTool, TOOL_RESULT_READ_TOOL } = await import('./builtin/tool-result-file.js')
@@ -67,7 +68,7 @@ describe('the MCP server of Rerun tools for Antigravity', () => {
     it('lists the tools with their schemas and the wait tool', async () => {
         const { client } = await connect()
         const { tools: listed } = await client.listTools()
-        expect(listed.map(t => t.name)).toEqual([TOOL_RESULT_READ_TOOL, 'echo', 'long', 'slow', 'failing', 'list', 'shot', 'stuck', AGY_WAIT_TOOL])
+        expect(listed.map(t => t.name)).toEqual([TOOL_RESULT_READ_TOOL, 'echo', 'long', 'slow', 'failing', 'list', 'shot', 'stuck', ACP_WAIT_TOOL])
         expect(listed[1]!.inputSchema).toMatchObject({ type: 'object', properties: { text: { type: 'string' } }, required: ['text'] })
     })
 
@@ -95,10 +96,10 @@ describe('the MCP server of Rerun tools for Antigravity', () => {
         const { client } = await connect(50)
         const first = textOf(await client.callTool({ name: 'slow', arguments: {} }))
         const id = /id "([^"]+)"/.exec(first)?.[1]
-        expect(first).toContain(`slow is still running. Call ${AGY_WAIT_TOOL}`)
+        expect(first).toContain(`slow is still running. Call ${ACP_WAIT_TOOL}`)
         gate()
-        expect(textOf(await client.callTool({ name: AGY_WAIT_TOOL, arguments: { id } }))).toBe('slow done')
-        expect(textOf(await client.callTool({ name: AGY_WAIT_TOOL, arguments: { id } }))).toContain('No call is waiting')
+        expect(textOf(await client.callTool({ name: ACP_WAIT_TOOL, arguments: { id } }))).toBe('slow done')
+        expect(textOf(await client.callTool({ name: ACP_WAIT_TOOL, arguments: { id } }))).toContain('No call is waiting')
     })
 
     it('reports an error as an error, and a tool it does not have', async () => {

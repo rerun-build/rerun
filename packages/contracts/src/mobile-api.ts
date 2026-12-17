@@ -35,6 +35,17 @@ import {
     agentModelsSchema,
     aiConnectionCreatedSchema,
     aiConnectionsViewSchema,
+    connectionUsageSchema,
+    modelPinInputSchema,
+    modelPinsSchema,
+    createAiConnectionInputSchema,
+    replaceAiConnectionKeyInputSchema,
+    setAgentModelSchema,
+    setAgentSmartRoutingSchema,
+    updateConnectionSchema,
+    workspaceDefaultInputSchema,
+} from './connection.js'
+import {
     claudeSignInFinishInputSchema,
     claudeSignInStartSchema,
     codexSignInPollInputSchema,
@@ -46,16 +57,7 @@ import {
     kimiSignInPollInputSchema,
     kimiSignInPollSchema,
     kimiSignInStartSchema,
-    connectionUsageSchema,
-    modelPinInputSchema,
-    modelPinsSchema,
-    createAiConnectionInputSchema,
-    replaceAiConnectionKeyInputSchema,
-    setAgentModelSchema,
-    setAgentSmartRoutingSchema,
-    updateConnectionSchema,
-    workspaceDefaultInputSchema,
-} from './connection.js'
+} from './connection-sign-in.js'
 import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationListQuerySchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, generalThreadPageQuerySchema, generalThreadPageSchema, threadPlacesSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, forkedConversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
 import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema, takeoverResultSchema } from './desktop.js'
 import { coworkerStickerSchema, stickerIconSchema } from './coworker-look.js'

@@ -21,7 +21,7 @@ const { getConnection } = await import('../connections/registry.js')
 const { parseAgyTokenFile } = await import('../connections/agy-auth.js')
 const { writeEnvFile } = await import('../lib/env-file.js')
 const { antigravityLanguageModel } = await import('./antigravity.js')
-const { stopAllAgyHosts } = await import('./acp/host.js')
+const { stopAllAcpHosts } = await import('./acp/cli-host.js')
 const { serveRelaysOverHttp } = await import('../tools/mcp-relay.js')
 
 const HOME = process.env.AGY_LIVE_HOME ?? ''
@@ -39,7 +39,7 @@ async function connection() {
     return getConnection(ID)
 }
 
-afterAll(() => stopAllAgyHosts())
+afterAll(() => stopAllAcpHosts())
 
 describe.skipIf(!LIVE)('Antigravity on a real Google AI plan', () => {
     it('answers a one-shot call, from a token written back from the connection alone', async () => {

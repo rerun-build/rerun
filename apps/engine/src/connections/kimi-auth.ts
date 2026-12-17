@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { chmod, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
-import { CONNECTION_TOKEN_KEY } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, reportBestEffortFailure } from '@rerun/contracts'
 import { connectionEnvPath, kimiHomeDir } from '../config/paths.js'
 import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
 import { logger } from '../lib/logger.js'
@@ -65,7 +65,7 @@ export async function readKimiToken(home: string): Promise<KimiToken | null> {
 }
 
 export async function lockKimiCredentials(home: string): Promise<void> {
-    await chmod(kimiCredentialsPath(home), 0o600).catch(() => {})
+    await chmod(kimiCredentialsPath(home), 0o600).catch(error => reportBestEffortFailure(error, 'kimi credentials not locked to the engine user'))
 }
 
 // An empty access token is how the CLI marks a sign-in Kimi revoked, and an `expires_at` of 0 one it

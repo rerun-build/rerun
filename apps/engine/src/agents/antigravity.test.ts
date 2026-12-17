@@ -12,7 +12,7 @@ const { generateText, tool } = await import('ai')
 const { z } = await import('zod')
 const { connectionConfigSchema } = await import('@rerun/contracts')
 const { antigravityLanguageModel, agyMcpServers, withoutCodeFence } = await import('./antigravity.js')
-const { stopAllAgyHosts } = await import('./acp/host.js')
+const { stopAllAcpHosts } = await import('./acp/cli-host.js')
 const { readAccountTier } = await import('../connections/agy-account.js')
 const { readCliModels } = await import('../connections/cli-models.js')
 
@@ -50,12 +50,12 @@ const TOOL_TURN = [
 ]
 
 beforeEach(() => {
-    stopAllAgyHosts()
+    stopAllAcpHosts()
     fake.set({ acp: { turn: TOOL_TURN } })
     fake.clearLog()
 })
 
-afterAll(() => stopAllAgyHosts())
+afterAll(() => stopAllAcpHosts())
 
 describe('a turn on Antigravity', () => {
     it('streams the thought, the calls already run, the answer, the usage and the session it ran on', async () => {
@@ -347,7 +347,7 @@ describe('MCP servers across runs of one connection', () => {
         const { stream } = await runWithGithub(4006).model.doStream({ prompt: [userTurn('Wait')] } as never)
         await vi.waitFor(() => expect(sent('session/prompt')).toHaveLength(1))
         const [run] = processes()
-        stopAllAgyHosts()
+        stopAllAcpHosts()
         await vi.waitFor(() => expect(alive(run!)).toBe(false))
         await stream.cancel()
     })

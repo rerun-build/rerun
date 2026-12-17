@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { agyGeminiDir, agyHomeDir, agyStateDir } from '../../config/paths.js'
 import { writeFileAtomic } from '../../lib/atomic-write.js'
 import { agyAcpArgs, agyProcessEnv, ensureAgyInstalled } from '../../runtime/agy-cli.js'
-import { acpHost, acpRunHost, stopAllAcpHosts, type AcpCliSpec, type AcpHost } from './cli-host.js'
+import { acpHost, acpRunHost, type AcpCliSpec, type AcpHost } from './cli-host.js'
 
 // The agent `agy` runs every session of a process as. Rerun's prompt and tools replace Antigravity's
 // own (`excludeDefaultComponents`). `rerun` keeps `read_file`, the one way the model sees an image a
@@ -87,6 +87,3 @@ export function agyHost(connectionId: string, agent: AgyAgent): AgyHost {
 export function agyRunHost(connectionId: string, agent: AgyAgent): AgyHost {
     return acpRunHost(AGY_SPEC, connectionId, agent)
 }
-
-// What the Antigravity tests stop between two cases; the engine stops every ACP host at once (`stopAllAcpHosts`).
-export const stopAllAgyHosts = stopAllAcpHosts

@@ -38,7 +38,7 @@ export type PinnedCli = {
     updateInstalled: () => Promise<'absent' | 'current' | 'updated'>
 }
 
-export function sha256Of(file: string): Promise<string> {
+function sha256Of(file: string): Promise<string> {
     return new Promise((resolveHash, reject) => {
         const hash = createHash('sha256')
         createReadStream(file)
