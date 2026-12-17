@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "Cerrar",
+        "back": "Atrás",
         "cancel": "Cancelar",
         "done": "Listo",
         "share": "Compartir",

@@ -1,7 +1,6 @@
 {
     "preferences": {
         "title": "Preferências",
-        "close": "Fechar",
         "yourAccount": "Sua conta",
         "workspace": "Workspace",
         "aiProviders": "Provedores de IA",

@@ -1,8 +1,4 @@
 {
-    "sheet": {
-        "back": "חזרה",
-        "close": "לסגור"
-    },
     "badge": {
         "creditsUsedUp": "הקרדיטים נגמרו",
         "signInAgain": "להתחבר מחדש",
@@ -109,7 +105,6 @@
         "connect": "לחבר"
     },
     "modelSheet": {
-        "close": "לסגור",
         "title": "בחירת מודל",
         "notAnswering": "המכונה של סביבת העבודה הזו לא מגיבה. כדאי לנסות שוב בעוד רגע.",
         "workspaceDefault": "ברירת המחדל של סביבת העבודה",

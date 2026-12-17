@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "關閉",
+        "back": "返回",
         "cancel": "取消",
         "done": "完成",
         "share": "分享",

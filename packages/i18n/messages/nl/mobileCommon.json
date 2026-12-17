@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "Sluiten",
+        "back": "Terug",
         "cancel": "Annuleren",
         "done": "Klaar",
         "share": "Delen",

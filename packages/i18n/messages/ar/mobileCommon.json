@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "إغلاق",
+        "back": "رجوع",
         "cancel": "إلغاء",
         "done": "تم",
         "share": "مشاركة",

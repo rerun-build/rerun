@@ -1,8 +1,4 @@
 {
-    "sheet": {
-        "back": "뒤로",
-        "close": "닫기"
-    },
     "badge": {
         "creditsUsedUp": "크레딧 소진",
         "signInAgain": "다시 로그인",
@@ -109,7 +105,6 @@
         "connect": "연결"
     },
     "modelSheet": {
-        "close": "닫기",
         "title": "모델 선택",
         "notAnswering": "이 워크스페이스의 머신이 응답하지 않아요. 잠시 후 다시 시도하세요.",
         "workspaceDefault": "워크스페이스 기본값",

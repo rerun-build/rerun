@@ -1,7 +1,6 @@
 {
     "preferences": {
         "title": "Настройки",
-        "close": "Закрыть",
         "yourAccount": "Ваш аккаунт",
         "workspace": "Рабочее пространство",
         "aiProviders": "ИИ-провайдеры",

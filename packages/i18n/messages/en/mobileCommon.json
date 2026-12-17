@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "Close",
+        "back": "Back",
         "cancel": "Cancel",
         "done": "Done",
         "share": "Share",

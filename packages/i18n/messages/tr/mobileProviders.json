@@ -1,8 +1,4 @@
 {
-    "sheet": {
-        "back": "Geri",
-        "close": "Kapat"
-    },
     "badge": {
         "creditsUsedUp": "Krediler tükendi",
         "signInAgain": "Yeniden giriş yapın",
@@ -109,7 +105,6 @@
         "connect": "Bağla"
     },
     "modelSheet": {
-        "close": "Kapat",
         "title": "Model seçin",
         "notAnswering": "Bu çalışma alanının makinesi yanıt vermiyor. Birazdan tekrar deneyin.",
         "workspaceDefault": "Çalışma alanı varsayılanı",

@@ -10,7 +10,7 @@ import { AI_PROVIDERS_ADMIN_ONLY, manageLock, type ManageLock } from '@/auth/acc
 import { useAuth, useIsWorkspaceAdmin } from '@/auth/AuthProvider'
 import { PlanWindowRow, ReadOnlyNote } from '@/components/providers/bits'
 import { AppText } from '@/components/ui/AppText'
-import { GlassButton, GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
+import { SheetHeader } from '@/components/ui/SheetHeader'
 import { Card, SectionTitle, Separator } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
 import { ModelRow } from '@/components/ui/ModelRow'
@@ -185,13 +185,7 @@ function AgentModelPicker({ models, failed, pinError, lock, workspaceAdmin, onPi
     // A form sheet lays out its scroll view itself: wrapped in a view, it is laid out at no height.
     return (
         <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <GlassButton symbol="x" label={t('close')} onPress={onClose} />
-                    <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flex: 1, textAlign: 'center' }}>
-                        {t('title')}
-                    </AppText>
-                    <View style={{ width: GLASS_BUTTON_SIZE }} />
-                </View>
+                <SheetHeader title={t('title')} onClose={onClose} />
 
                 {(failed || pinError) && (
                     <AppText variant="callout" tone="muted" style={{ textAlign: 'center' }}>

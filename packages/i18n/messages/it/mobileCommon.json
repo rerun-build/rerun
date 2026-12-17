@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "Chiudi",
+        "back": "Indietro",
         "cancel": "Annulla",
         "done": "Fine",
         "share": "Condividi",

@@ -1,8 +1,4 @@
 {
-    "sheet": {
-        "back": "Zurück",
-        "close": "Schließen"
-    },
     "badge": {
         "creditsUsedUp": "Guthaben aufgebraucht",
         "signInAgain": "Neu anmelden",
@@ -109,7 +105,6 @@
         "connect": "Verbinden"
     },
     "modelSheet": {
-        "close": "Schließen",
         "title": "Modell auswählen",
         "notAnswering": "Die Maschine dieses Workspace antwortet nicht. Versuch es gleich noch einmal.",
         "workspaceDefault": "Workspace-Standard",

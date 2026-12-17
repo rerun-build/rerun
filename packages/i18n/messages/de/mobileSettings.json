@@ -1,7 +1,6 @@
 {
     "preferences": {
         "title": "Einstellungen",
-        "close": "Schließen",
         "yourAccount": "Dein Konto",
         "workspace": "Workspace",
         "aiProviders": "KI-Anbieter",

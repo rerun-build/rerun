@@ -1,8 +1,4 @@
 {
-    "sheet": {
-        "back": "Înapoi",
-        "close": "Închideți"
-    },
     "badge": {
         "creditsUsedUp": "Credite epuizate",
         "signInAgain": "Reconectați-vă",
@@ -109,7 +105,6 @@
         "connect": "Conectați"
     },
     "modelSheet": {
-        "close": "Închideți",
         "title": "Alegeți modelul",
         "notAnswering": "Mașina acestui spațiu de lucru nu răspunde. Încercați din nou peste câteva momente.",
         "workspaceDefault": "Implicit pentru spațiul de lucru",

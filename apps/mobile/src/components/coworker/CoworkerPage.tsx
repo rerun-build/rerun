@@ -4,7 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { usePaneInsets } from '@/components/layout/PaneSize'
-import { SheetHeader } from '@/components/providers/bits'
+import { SheetHeader } from '@/components/ui/SheetHeader'
 import { AppText } from '@/components/ui/AppText'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'

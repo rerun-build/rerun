@@ -1,7 +1,6 @@
 {
     "preferences": {
         "title": "Voorkeuren",
-        "close": "Sluiten",
         "yourAccount": "Je account",
         "workspace": "Workspace",
         "aiProviders": "AI-providers",

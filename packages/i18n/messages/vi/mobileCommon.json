@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "Đóng",
+        "back": "Quay lại",
         "cancel": "Hủy",
         "done": "Xong",
         "share": "Chia sẻ",

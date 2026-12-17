@@ -18,7 +18,7 @@ import { askToDeleteAccount, askToLeaveServer, initialsOf, supportAction } from 
 import { useGroupMode, type GroupMode } from '@/components/home/useGroupMode'
 import { workspaceLabel } from '@/components/home/workspace-logos'
 import { AppText } from '@/components/ui/AppText'
-import { GlassButton, GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
+import { SheetHeader } from '@/components/ui/SheetHeader'
 import { Card, Section, SectionTitle, Separator, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { environment, onCustomServer, webHost } from '@/config/environment'
@@ -89,13 +89,7 @@ export function PreferencesSheet() {
     // A form sheet lays out its scroll view itself: wrapped in a view, it is laid out at no height.
     return (
         <ScrollView style={{ backgroundColor: theme.background }} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <GlassButton symbol="x" label={t('close')} onPress={() => router.back()} />
-                <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flex: 1, textAlign: 'center' }}>
-                    {t('title')}
-                </AppText>
-                <View style={{ width: GLASS_BUTTON_SIZE }} />
-            </View>
+            <SheetHeader title={t('title')} onClose={() => router.back()} />
 
             <Card>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg }}>

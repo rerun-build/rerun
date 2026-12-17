@@ -1,7 +1,6 @@
 {
     "preferences": {
         "title": "偏好设置",
-        "close": "关闭",
         "yourAccount": "您的账号",
         "workspace": "工作区",
         "aiProviders": "AI 提供商",

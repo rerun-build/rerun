@@ -15,7 +15,7 @@ import { CoworkerLookChoices, hashedLook, LookActions, previewOf } from '@/compo
 import { SheetChrome } from '@/components/layout/SheetChrome'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
-import { GlassButton, GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
+import { SheetHeader } from '@/components/ui/SheetHeader'
 import { Icon } from '@/components/ui/Icon'
 import { PillButton } from '@/components/ui/PillButton'
 import { TextField } from '@/components/ui/TextField'
@@ -116,13 +116,7 @@ export default function NewCoworker() {
     return (
         <>
             <ScrollView style={{ backgroundColor: theme.background }} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: insets.bottom + spacing.xl, gap: spacing.xl }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <GlassButton symbol="x" label={tCommon('actions.close')} onPress={() => router.back()} />
-                    <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flex: 1, textAlign: 'center' }}>
-                        {t('title')}
-                    </AppText>
-                    <View style={{ width: GLASS_BUTTON_SIZE }} />
-                </View>
+                <SheetHeader title={t('title')} onClose={() => router.back()} />
 
                 {blocked ? (
                     <AppText variant="callout" tone="muted">

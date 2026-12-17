@@ -9,30 +9,16 @@ import type { AccessReason } from '@/auth/access'
 
 import { AppText } from '@/components/ui/AppText'
 import { Badge, TONES } from '@/components/ui/Badge'
-import { GlassButton, GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { GROUPED_ROW_HEIGHT } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
+import { SheetHeader } from '@/components/ui/SheetHeader'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 import { webHost } from '@/config/environment'
 import { signsIn } from './routes'
 
 export const LOGO_TILE = 36
-
-// A form sheet's header lives inside its scroll view: above it, the scroll view covers it.
-export function SheetHeader({ title, onBack, onClose }: { title: string; onBack?: () => void; onClose?: () => void }) {
-    const t = useTranslations('mobileProviders.sheet')
-    return (
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            {onBack ? <GlassButton symbol="chevron-left" label={t('back')} onPress={onBack} /> : onClose ? <GlassButton symbol="x" label={t('close')} onPress={onClose} /> : <View style={{ width: GLASS_BUTTON_SIZE }} />}
-            <AppText variant="headline" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flex: 1, textAlign: 'center', paddingHorizontal: spacing.sm }}>
-                {title}
-            </AppText>
-            <View style={{ width: GLASS_BUTTON_SIZE }} />
-        </View>
-    )
-}
 
 // A form sheet lays out its scroll view itself: wrapped in a view, it is laid out at no height.
 export function SheetFrame({ title, onBack, onClose, children }: { title: string; onBack?: () => void; onClose?: () => void; children: ReactNode }) {

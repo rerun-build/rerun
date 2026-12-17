@@ -1,8 +1,4 @@
 {
-    "sheet": {
-        "back": "Quay lại",
-        "close": "Đóng"
-    },
     "badge": {
         "creditsUsedUp": "Đã hết credit",
         "signInAgain": "Đăng nhập lại",
@@ -109,7 +105,6 @@
         "connect": "Kết nối"
     },
     "modelSheet": {
-        "close": "Đóng",
         "title": "Chọn model",
         "notAnswering": "Máy của workspace này không phản hồi. Hãy thử lại sau giây lát.",
         "workspaceDefault": "Mặc định của workspace",

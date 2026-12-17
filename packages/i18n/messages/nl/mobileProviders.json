@@ -1,8 +1,4 @@
 {
-    "sheet": {
-        "back": "Terug",
-        "close": "Sluiten"
-    },
     "badge": {
         "creditsUsedUp": "Credits op",
         "signInAgain": "Opnieuw inloggen",
@@ -109,7 +105,6 @@
         "connect": "Verbinden"
     },
     "modelSheet": {
-        "close": "Sluiten",
         "title": "Model kiezen",
         "notAnswering": "De machine van deze workspace reageert niet. Probeer het zo opnieuw.",
         "workspaceDefault": "Standaard van de workspace",

@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "Kapat",
+        "back": "Geri",
         "cancel": "İptal",
         "done": "Bitti",
         "share": "Paylaş",

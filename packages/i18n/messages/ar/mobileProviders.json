@@ -1,8 +1,4 @@
 {
-    "sheet": {
-        "back": "رجوع",
-        "close": "إغلاق"
-    },
     "badge": {
         "creditsUsedUp": "نفد الرصيد",
         "signInAgain": "سجّل الدخول مجددًا",
@@ -109,7 +105,6 @@
         "connect": "ربط"
     },
     "modelSheet": {
-        "close": "إغلاق",
         "title": "اختر النموذج",
         "notAnswering": "جهاز مساحة العمل هذه لا يستجيب. حاول مرة أخرى بعد قليل.",
         "workspaceDefault": "افتراضي مساحة العمل",

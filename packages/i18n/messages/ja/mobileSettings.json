@@ -1,7 +1,6 @@
 {
     "preferences": {
         "title": "環境設定",
-        "close": "閉じる",
         "yourAccount": "アカウント",
         "workspace": "ワークスペース",
         "aiProviders": "AIプロバイダー",

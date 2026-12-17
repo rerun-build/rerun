@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "閉じる",
+        "back": "戻る",
         "cancel": "キャンセル",
         "done": "完了",
         "share": "共有",

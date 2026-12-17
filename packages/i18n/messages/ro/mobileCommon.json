@@ -9,6 +9,7 @@
     },
     "actions": {
         "close": "Închideți",
+        "back": "Înapoi",
         "cancel": "Anulați",
         "done": "Gata",
         "share": "Partajați",
