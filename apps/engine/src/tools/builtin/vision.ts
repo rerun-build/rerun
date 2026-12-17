@@ -107,10 +107,10 @@ export function imagesForModel(ctx: RunContext) {
     }
 }
 
-export const NO_VISION_MODEL =
+const NO_VISION_MODEL =
     'None of the models switched on for this OpenCode connection can read images. Switch one on that can (most Go models do), or go on without the image.'
 
-export const NO_GROK_VISION_MODEL = 'None of the models switched on for this Grok connection can read images. Switch on Grok 4.6 or later, or go on without the image.'
+const NO_GROK_VISION_MODEL = 'None of the models switched on for this Grok connection can read images. Switch on Grok 4.6 or later, or go on without the image.'
 
 const NO_VISION_MODEL_OF: Partial<Record<Provider, string>> = { grok: NO_GROK_VISION_MODEL, azure: NO_AZURE_VISION_MODEL }
 

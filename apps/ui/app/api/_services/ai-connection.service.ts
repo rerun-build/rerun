@@ -37,7 +37,6 @@ import { type ClaudeOAuthStart, buildClaudeAuthorize, exchangeClaudeCode } from 
 import {
     EngineRequestError,
     engineErrorBody,
-    engineRefusal,
     createConnection as engineCreateConnection,
     deleteConnection as engineDeleteConnection,
     getConnectionUsage as engineGetConnectionUsage,
@@ -66,24 +65,18 @@ import { NoPlanError } from '@/app/api/_services/capacity.service'
 import type { BoxBackupModels, BoxConnection, BoxConnectionsList, BoxConnectionUsage, BoxDefault, CreateBoxConnectionInput, EngineConnection, UpdateBoxConnectionInput } from '@/lib/engine/types'
 import { providerKeyProblem } from '@/lib/engine/verify-provider-key'
 import { assertPublicUrl } from '@/lib/net/public-fetch'
-import { AppError, type ActionFailure, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
+import type { ActionFailure } from '@/lib/i18n/action-error'
+import { ConnectionInputError } from '@/app/api/_services/connection-input-error'
+import { azureProbeRefusal, withAzureEndpoint } from '@/app/api/_services/azure-connection-input'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { isAzureSignInOffered } from '@/lib/azure/entra'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { type BoxRoutes, type ModelRoute, NO_BOX_ROUTES, AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, CLOUDFLARE_ACCESS_DETAIL, azureEndpointOf, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { type BoxRoutes, type ModelRoute, NO_BOX_ROUTES, CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 import { z } from 'zod'
 
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
 // routes. They live at the root of the engine's data dir, never under a Box: the workspace is the
 // whole scope.
-
-// A credential the user handed in that cannot be stored: the message is for them, as is.
-export class ConnectionInputError extends AppError {
-    constructor(code: ErrorCode, params?: ErrorParams) {
-        super(code, params)
-        this.name = 'ConnectionInputError'
-    }
-}
 
 // A workspace without a machine whose claim failed: the message stays the claim's own (no free machine,
 // a restore under way, no server paired on a self-hosted install).
@@ -174,19 +167,19 @@ async function assertPublicBaseUrl(baseUrl: string | undefined): Promise<void> {
 // OpenCode runs inside the engine's own loop, so a machine on an older engine would store the key and
 // fail every run with it. A workspace with no machine yet is offered it like any provider: plugging
 // one in claims its machine, which runs the current engine.
-export async function isOpencodeOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+async function isOpencodeOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
     return !conn || (await supportsOpencode(conn))
 }
 
 // A custom endpoint is run by the engine's own loop too, and probed by it: an older engine would
 // refuse the provider outright. Offered without a machine yet, for the same reason as OpenCode.
-export async function isCustomOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+async function isCustomOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
     return !conn || (await supportsCustomProvider(conn))
 }
 
 // Grok runs in the engine's own loop too, and only an engine that announces it keeps its tokens fresh.
 // Offered without a machine yet, for the same reason as OpenCode.
-export async function isGrokOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+async function isGrokOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
     return !conn || (await supportsGrok(conn))
 }
 
@@ -258,7 +251,7 @@ function assertNotPastedAntigravity(provider: CreateBoxConnectionInput['provider
     if (provider === 'antigravity') throw new ConnectionInputError('antigravitySignInOnly')
 }
 
-type SignInOrigin = { signedIn?: boolean }
+export type SignInOrigin = { signedIn?: boolean }
 
 // An engine that predates regional OpenAI endpoints would keep the address and still send every
 // request to api.openai.com, outside the data residency the person switched it on for.
@@ -274,26 +267,6 @@ async function assertCustomHeaders(conn: EngineConnection, headers: Record<strin
     const found = customHeadersProblem(headers)
     if (found) throw new ConnectionInputError('customHeaderInvalid', { header: found.header })
     if (!(await supportsCustomHeaders(conn))) throw new ConnectionInputError('customHeadersNeedUpdate')
-}
-
-// An Azure resource is reached at the one address its key belongs to, whichever of the portal's three
-// the person pasted; an address that is not Azure's is refused before the key goes anywhere.
-// The Microsoft sign-in hands over the address Azure itself gave the resource it made.
-function withAzureEndpoint<Input extends { baseUrl?: string }>(provider: string, params: Input, { signedIn }: SignInOrigin = {}): Input {
-    if (provider !== 'azure' || params.baseUrl === undefined || signedIn) return params
-    const endpoint = azureEndpointOf(params.baseUrl)
-    if (!endpoint) throw new ConnectionInputError('azureEndpointInvalid')
-    return { ...params, baseUrl: endpoint }
-}
-
-// What the machine's probe of the deployments answered, in the person's words: the key Azure turned
-// away, or a deployment the resource does not have.
-function azureProbeRefusal(err: unknown): ConnectionInputError | null {
-    const refusal = engineRefusal(err)
-    if (!refusal) return null
-    if (refusal.startsWith(AZURE_KEY_REFUSED)) return new ConnectionInputError('azureKeyRefused')
-    if (refusal.startsWith(AZURE_DEPLOYMENT_MISSING)) return new ConnectionInputError('azureDeploymentMissing', { deployment: /`([^`]+)`/.exec(refusal)?.[1] ?? '' })
-    return null
 }
 
 // Throws NoPlanError (capacity.service) when the workspace has no plan: without one there is no machine to hold a

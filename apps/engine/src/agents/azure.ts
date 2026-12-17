@@ -13,7 +13,7 @@ type LanguageModelV3 = Parameters<typeof wrapLanguageModel>[0]['model']
 // `/openai/v1` and Anthropic's at `/anthropic/v1`, and each deployment is spoken to in the format of
 // the model it serves. The key goes as a bearer to the first, as `x-api-key` to the second.
 
-export class AzureModelError extends Error {
+class AzureModelError extends Error {
     constructor(message: string) {
         super(message)
         this.name = 'AzureModelError'
@@ -79,7 +79,7 @@ function rewrittenRefusal(status: number, text: string, connection: LoadedConnec
     return null
 }
 
-export function azureFetch(connection: LoadedConnection, deployment: string, inner: typeof fetch = customEndpointFetch()): typeof fetch {
+function azureFetch(connection: LoadedConnection, deployment: string, inner: typeof fetch = customEndpointFetch()): typeof fetch {
     return async (input, init) => {
         const response = await inner(input, init)
         if (response.ok) return response

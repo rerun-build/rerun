@@ -1,4 +1,5 @@
-import { ConnectionInputError, startClaudeSignIn } from '@/app/api/_services/ai-connection.service'
+import { startClaudeSignIn } from '@/app/api/_services/ai-connection.service'
+import { ConnectionInputError } from '@/app/api/_services/connection-input-error'
 import { answeringConnectionErrors } from '@/app/api/v1/_lib/ai-connection-errors'
 import { apiRoute } from '@/app/api/v1/_lib/api-route'
 import { mintClaudeSignIn } from '@/lib/engine/sign-in-ticket'

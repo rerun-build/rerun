@@ -1,4 +1,4 @@
-import { ConnectionInputError } from '@/app/api/_services/ai-connection.service'
+import { ConnectionInputError } from '@/app/api/_services/connection-input-error'
 import { NoPlanError } from '@/app/api/_services/capacity.service'
 import { ApiError } from '@/app/api/v1/_lib/api-route'
 import { EngineRequestError } from '@/lib/engine/client'

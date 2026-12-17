@@ -1,6 +1,7 @@
 import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { LoadedAgent } from './types.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-azure-'))
 // A developer routing their own SDK calls through a gateway has these set: an Azure resource must not follow.
@@ -45,7 +46,7 @@ function agentOn(model: string, connection: ReturnType<typeof connectionOf> | nu
         install: '',
         env: {},
         resolved: { connection, provider: 'azure' as const, model },
-    } as any
+    } as unknown as LoadedAgent
 }
 
 const realFetch = globalThis.fetch
@@ -55,7 +56,9 @@ function streamWith(body: string) {
     fetchMock.mockImplementation(async () => new Response(body, { status: 200, headers: { 'Content-Type': 'text/event-stream' } }))
 }
 
-function sent(call = 0): { url: string; headers: Headers; body: Record<string, any> } {
+type SentBody = { model?: string; store?: boolean; max_tokens?: number; reasoning?: { effort?: string }; tools?: { name?: string }[] }
+
+function sent(call = 0): { url: string; headers: Headers; body: SentBody } {
     const [url, init] = fetchMock.mock.calls[call] as [string | URL, RequestInit]
     return { url: String(url), headers: new Headers(init.headers), body: JSON.parse(String(init.body)) }
 }

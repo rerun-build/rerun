@@ -191,18 +191,7 @@ export const connectionsListSchema = z.object({
 })
 export type ConnectionsList = z.infer<typeof connectionsListSchema>
 
-export const createConnectionSchema = z.object({
-    name: z.string().min(1),
-    provider: providerSchema,
-    models: z.array(z.string()).default([]),
-    baseUrl: z.url().or(z.literal('')).optional(),
-    extraModels: z.array(z.string()).default([]),
-    contextWindow: z.number().int().positive().nullable().optional(),
-    vision: z.boolean().optional(),
-    wire: customWireSchema.optional(),
-    azure: azureConfigSchema.optional(),
-    keys: z.record(z.string(), z.string()).default({}),
-})
+export const createConnectionSchema = connectionConfigSchema.omit({ createdAt: true }).extend({ keys: z.record(z.string(), z.string()).default({}) })
 export type CreateConnectionInput = z.infer<typeof createConnectionSchema>
 
 // The provider is fixed at creation: changing it would leave the connection holding a credential

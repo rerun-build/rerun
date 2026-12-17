@@ -8,6 +8,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { crc32, deflateSync } from 'node:zlib'
+import type { LoadedAgent } from './types.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-azure-live-'))
 
@@ -31,7 +32,7 @@ async function agentOn(deployment: string) {
     const probed: AzureDeployment = await probeAzureDeployment(HOST, KEY, deployment)
     const config = connectionConfigSchema.parse({ name: 'Microsoft Azure', provider: 'azure', baseUrl: HOST, models: [deployment], azure: { deployments: { [deployment]: probed } }, createdAt: new Date().toISOString() })
     const resolved = { connection: { id: 'azure-live', config, env: { AZURE_API_KEY: KEY } }, provider: 'azure' as const, model: deployment }
-    return { id: 'live', config: agentConfigSchema.parse({ name: 'live', provider: 'azure', model: deployment }), soul: '', install: '', env: {}, resolved } as any
+    return { id: 'live', config: agentConfigSchema.parse({ name: 'live', provider: 'azure', model: deployment }), soul: '', install: '', env: {}, resolved } as unknown as LoadedAgent
 }
 
 function red(size = 64): Buffer {
@@ -87,7 +88,7 @@ describe.skipIf(!LIVE)('Azure refusals, live', () => {
     function agentWith(deployment: string, format: AzureDeployment['format'], key: string) {
         const config = connectionConfigSchema.parse({ name: 'Microsoft Azure', provider: 'azure', baseUrl: HOST, models: [deployment], azure: { deployments: { [deployment]: { format } } }, createdAt: new Date().toISOString() })
         const resolved = { connection: { id: 'azure-live-refusals', config, env: { AZURE_API_KEY: key } }, provider: 'azure' as const, model: deployment }
-        return { id: 'live', config: agentConfigSchema.parse({ name: 'live', provider: 'azure', model: deployment }), soul: '', install: '', env: {}, resolved } as any
+        return { id: 'live', config: agentConfigSchema.parse({ name: 'live', provider: 'azure', model: deployment }), soul: '', install: '', env: {}, resolved } as unknown as LoadedAgent
     }
 
     async function refusal(deployment: string, format: AzureDeployment['format'], key = KEY): Promise<string> {

@@ -1,5 +1,6 @@
 import 'server-only'
-import { ConnectionInputError, connectionForCreate, takenNames } from '@/app/api/_services/ai-connection.service'
+import { connectionForCreate, takenNames } from '@/app/api/_services/ai-connection.service'
+import { ConnectionInputError } from '@/app/api/_services/connection-input-error'
 import { findWorkspaceEngine, getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { suggestName } from '@/lib/engine/ai-sources'
 import { openAntigravitySignIn } from '@/lib/engine/sign-in-ticket'

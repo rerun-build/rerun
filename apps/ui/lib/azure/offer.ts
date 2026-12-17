@@ -22,7 +22,7 @@ export const AZURE_RECOMMENDED_MODEL = 'gpt-5.4-mini'
 // A deployment takes the subscription's quota for its model in this region; more than this is never asked.
 const MAX_CAPACITY = 1000
 
-export type AzureSku = 'DataZoneStandard' | 'GlobalStandard'
+type AzureSku = 'DataZoneStandard' | 'GlobalStandard'
 
 export type AzureOfferModel = {
     model: string

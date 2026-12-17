@@ -17,7 +17,7 @@ const TOKEN_COOKIE = 'azure_arm'
 // Entra's tokens last about an hour; a set-up left longer starts over with a new sign-in.
 const TOKEN_TTL_MS = 50 * 60_000
 
-export function azureAuthority(): string {
+function azureAuthority(): string {
     return (process.env.RERUN_AZURE_AUTHORITY || 'https://login.microsoftonline.com').replace(/\/+$/, '')
 }
 

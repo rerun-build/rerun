@@ -11,7 +11,7 @@ const RESOURCE_GROUPS_VERSION = '2021-04-01'
 const PROVIDERS_VERSION = '2021-04-01'
 const COGNITIVE_SERVICES = 'Microsoft.CognitiveServices'
 
-export function azureArmUrl(): string {
+function azureArmUrl(): string {
     return (process.env.RERUN_AZURE_ARM_URL || 'https://management.azure.com').replace(/\/+$/, '')
 }
 

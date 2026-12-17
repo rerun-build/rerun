@@ -12,7 +12,7 @@ import type { BoxConnection } from '@/lib/engine/types'
 // connection. Every call carries the ARM token of that sign-in; none of it is stored.
 
 // A new resource is made in the EU, where GPT-5.4 mini runs in the Data Zone (decided 17/12/2026).
-export const AZURE_NEW_RESOURCE_REGION = 'swedencentral'
+const AZURE_NEW_RESOURCE_REGION = 'swedencentral'
 const RESOURCE_GROUP = 'rerun'
 
 // The refusals Azure answers in words the person can act on. Measured: `InsufficientQuota` names the

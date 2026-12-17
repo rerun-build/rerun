@@ -3,7 +3,7 @@
     "ignore": ["**/database.types.ts", "**/__fixtures__/**", "**/__snapshots__/**", "apps/mobile/api-contract/**"],
     "workspaces": {
         ".": {
-            "entry": ["scripts/*.mjs", "scripts/**/*.test.mjs", "scripts/docs-media/scenes/*.mjs", "scripts/perf/{bench-ui,load,compare}.mjs"],
+            "entry": ["scripts/*.mjs", "scripts/**/*.test.mjs", "scripts/docs-media/scenes/*.mjs", "scripts/perf/{bench-ui,load,compare}.mjs", "scripts/verify/fake-*.mjs"],
             "project": ["scripts/**/*.{mjs,js,ts}"],
             "ignoreDependencies": ["vitest", "jscpd", "@react-email/preview-server"]
         },

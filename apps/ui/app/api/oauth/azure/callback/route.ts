@@ -11,9 +11,8 @@ const CHANNEL = 'azure-oauth'
 // Entra's codes for a tenant that keeps the consent to its admin: the admin approves Rerun once.
 const NEEDS_ADMIN = /AADSTS(?:65001|90094|90008|90099)\b/
 
-async function popup(result: { ok: true } | ({ ok: false } & ActionRefusal)): Promise<NextResponse> {
-    if (result.ok) return oauthPopupResponse({ channel: CHANNEL, message: { type: 'azure-oauth-success' }, label: await popupSuccessLabel() })
-    const { ok: _ok, ...failure } = result
+async function popup(failure: ActionRefusal | null): Promise<NextResponse> {
+    if (!failure) return oauthPopupResponse({ channel: CHANNEL, message: { type: 'azure-oauth-success' }, label: await popupSuccessLabel() })
     return oauthPopupResponse({ channel: CHANNEL, message: { type: 'azure-oauth-error', ...failure }, label: await popupFailureLabel(failure) })
 }
 
@@ -33,22 +32,22 @@ export async function GET(req: Request) {
     if (providerError) {
         const description = url.searchParams.get('error_description') ?? ''
         const client = azureClient()
-        if (NEEDS_ADMIN.test(description) && client) return finish(await popup({ ok: false, ...refusal('azureAdminConsent', { url: azureAdminConsentUrl(client.clientId) }) }))
-        return finish(await popup({ ok: false, error: description ? `${providerError}: ${description.split('\n')[0]}` : providerError }))
+        if (NEEDS_ADMIN.test(description) && client) return finish(await popup(refusal('azureAdminConsent', { url: azureAdminConsentUrl(client.clientId) })))
+        return finish(await popup({ error: description ? `${providerError}: ${description.split('\n')[0]}` : providerError }))
     }
-    if (!code || !state) return finish(await popup({ ok: false, ...refusal('missingCodeOrState') }))
-    if (!raw) return finish(await popup({ ok: false, ...refusal('oauthSessionExpired') }))
+    if (!code || !state) return finish(await popup(refusal('missingCodeOrState')))
+    if (!raw) return finish(await popup(refusal('oauthSessionExpired')))
 
     try {
         const ctx = openSignInContext(raw)
         const session = await requireWorkspaceContext()
-        if (session.workspace.id !== ctx.workspaceId || session.userId !== ctx.userId) return finish(await popup({ ok: false, ...refusal('oauthSessionExpired') }))
+        if (session.workspace.id !== ctx.workspaceId || session.userId !== ctx.userId) return finish(await popup(refusal('oauthSessionExpired')))
         const client = azureClient()
-        if (!client) return finish(await popup({ ok: false, ...refusal('azureNotConfigured') }))
+        if (!client) return finish(await popup(refusal('azureNotConfigured')))
         const token = await exchangeManagedCode({ tokenEndpoint: azureTokenEndpoint() }, client.clientId, client.clientSecret, ctx, code)
-        return finish(withArmToken(await popup({ ok: true }), { workspaceId: ctx.workspaceId, userId: ctx.userId }, token.accessToken, token.expiresAt))
+        return finish(withArmToken(await popup(null), { workspaceId: ctx.workspaceId, userId: ctx.userId }, token.accessToken, token.expiresAt))
     } catch (err) {
         console.warn('[azure] sign-in failed:', err instanceof Error ? err.message : err)
-        return finish(await popup({ ok: false, ...refusal('azureSignInFailed') }))
+        return finish(await popup(refusal('azureSignInFailed')))
     }
 }
