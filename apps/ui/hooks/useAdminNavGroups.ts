@@ -2,6 +2,8 @@
 
 import { useCallback, useSyncExternalStore } from 'react'
 
+import { storedPreferenceListeners } from '@/lib/stored-preference'
+
 // Which admin sidebar groups the user has folded/unfolded. Only stores the
 // deviations from each group's `defaultOpen`, so a group added later keeps its
 // intended default instead of inheriting a stale entry.
@@ -21,8 +23,10 @@ function load(): GroupState {
     }
 }
 
+const preference = storedPreferenceListeners(STORAGE_KEY)
+
 let current: GroupState | null = null
-const listeners = new Set<() => void>()
+let writingHere = false
 
 function getSnapshot(): GroupState {
     if (current === null) current = load()
@@ -34,22 +38,18 @@ function setState(next: GroupState) {
     try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
     } catch {}
-    for (const l of listeners) l()
+    writingHere = true
+    preference.notify()
+    writingHere = false
 }
 
+// A change from another window (a write, or the storage cleared) is read again from the storage. This
+// window's own keeps what it set, even where the storage refused to save it.
 function subscribe(listener: () => void) {
-    listeners.add(listener)
-    const onStorage = (e: StorageEvent) => {
-        if (e.key === STORAGE_KEY) {
-            current = load()
-            listener()
-        }
-    }
-    window.addEventListener('storage', onStorage)
-    return () => {
-        listeners.delete(listener)
-        window.removeEventListener('storage', onStorage)
-    }
+    return preference.subscribe(() => {
+        if (!writingHere) current = null
+        listener()
+    })
 }
 
 const SERVER_SNAPSHOT: GroupState = {}
