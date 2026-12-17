@@ -13,16 +13,16 @@ export type ForemanDockSide = 'left' | 'right'
 export type ForemanPlacement = ({ mode: 'dock'; side: ForemanDockSide } | { mode: 'float'; corner: ForemanCorner }) & ForemanSizes
 type ForemanSizes = { width: number; height: number; dockWidth: number }
 
-export const FOREMAN_PLACEMENT_STORAGE_KEY = 'rerun:foreman-placement'
+const FOREMAN_PLACEMENT_STORAGE_KEY = 'rerun:foreman-placement'
 export const FOREMAN_PLACEMENT_COOKIE = 'rerun-foreman-placement'
 const FOREMAN_PLACEMENT_COOKIE_MAX_AGE = 365 * 24 * 60 * 60
 
-export const FOREMAN_ORB_CORNER_STORAGE_KEY = 'rerun:foreman-orb-corner'
+const FOREMAN_ORB_CORNER_STORAGE_KEY = 'rerun:foreman-orb-corner'
 
 export const FOREMAN_FLOAT_DEFAULT_SIZE = { width: 480, height: 720 }
-export const FOREMAN_FLOAT_MIN_SIZE = { width: 360, height: 420 }
+const FOREMAN_FLOAT_MIN_SIZE = { width: 360, height: 420 }
 export const FOREMAN_DOCK_DEFAULT_WIDTH = 480
-export const FOREMAN_DOCK_MIN_WIDTH = 360
+const FOREMAN_DOCK_MIN_WIDTH = 360
 const FOREMAN_DOCK_MAX_WIDTH = 800
 /** The share of the screen the docked track may take from the board. Must stay in line with the `60vw` of the track classes. */
 const FOREMAN_DOCK_MAX_VIEWPORT_SHARE = 0.6
@@ -37,7 +37,7 @@ const CORNERS: readonly ForemanCorner[] = ['top-left', 'top-right', 'bottom-left
 // The dock width suffix came later: a cookie written without it stays valid.
 const PLACEMENT_PATTERN = /^(dock|float)-(left|right|top-left|top-right|bottom-left|bottom-right):(\d{2,4})x(\d{2,4})(?::(\d{2,4}))?$/
 
-export function isForemanCorner(value: unknown): value is ForemanCorner {
+function isForemanCorner(value: unknown): value is ForemanCorner {
     return typeof value === 'string' && (CORNERS as readonly string[]).includes(value)
 }
 

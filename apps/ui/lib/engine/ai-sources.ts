@@ -122,7 +122,7 @@ export function brandConnections(list: BoxConnectionsList, brand: Brand): BoxCon
     return { ...list, connections: list.connections.map(connection => brandConnection(connection, brand)) }
 }
 
-export const RERUN_FALLBACK: BoxDefault = { connectionId: RERUN_CONNECTION_ID, model: RERUN_MODEL }
+const RERUN_FALLBACK: BoxDefault = { connectionId: RERUN_CONNECTION_ID, model: RERUN_MODEL }
 
 // What agents with no model of their own run on: a fresh workspace has no default, and runs on Rerun.
 export function effectiveDefault(boxDefault: BoxDefault | null): BoxDefault {
@@ -255,7 +255,7 @@ const RERUN_TIER_DESCRIPTION: Partial<Record<RerunTier, 'fast' | 'smart'>> = { f
 // What an OpenCode model costs on top of the plan, beside its name in every picker: a Go model is
 // paid by the subscription, a Console one by the account's credits, and a free one by nobody, which
 // the connection dialog already badges. Plan-scoped ids only.
-export function opencodePlanDescription(connection: Pick<BoxConnection, 'provider' | 'providerModels'>, model: string, t: SourceCopy): string | undefined {
+function opencodePlanDescription(connection: Pick<BoxConnection, 'provider' | 'providerModels'>, model: string, t: SourceCopy): string | undefined {
     if (connection.provider !== 'opencode') return undefined
     const plan = opencodePlanOf(model)
     if (!plan) return undefined
@@ -304,7 +304,7 @@ export function pricePerMillion(price: ProviderModel['price'], t: SourceCopy, lo
 
 // The hint beside a Rerun tier's name. Nothing for any other model: only the tiers get one, a
 // provider's own list is too long for it.
-export function rerunTierDescription(connectionId: string, model: string, t: SourceCopy): string | undefined {
+function rerunTierDescription(connectionId: string, model: string, t: SourceCopy): string | undefined {
     if (connectionId !== RERUN_CONNECTION_ID) return undefined
     const id = canonicalModelId(model)
     const tier = RERUN_TIERS.find(candidate => RERUN_MODELS[candidate] === id)
@@ -371,7 +371,7 @@ export function planWindowPercent(window: PlanLimitWindow): string {
     return `${Math.round(window.usedPercent)}%`
 }
 
-export function planWindowReset(window: PlanLimitWindow, t: SourceCopy, locale: string): string | null {
+function planWindowReset(window: PlanLimitWindow, t: SourceCopy, locale: string): string | null {
     return window.resetsAt ? t('sources.windowResets', { when: shortUntil(window.resetsAt, locale) }) : null
 }
 

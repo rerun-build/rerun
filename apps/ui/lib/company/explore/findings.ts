@@ -7,7 +7,7 @@ import type { CollectorId } from './catalog'
 // `profile` is the quick read of the home page the welcome card already runs, not a collector.
 export type DiscoverySource = CollectorId | 'profile'
 
-export type SpottedTool = { name: string; iconUrl: string | null }
+type SpottedTool = { name: string; iconUrl: string | null }
 
 export type CompanyFinding =
     | { kind: 'identity'; source: DiscoverySource; name: string; oneLiner: string | null; logoUrl: string | null; domain: string }
@@ -26,7 +26,6 @@ export type CompanyFinding =
     // The outline is missing from the rows written before the card listed its pages.
     | { kind: 'brain'; source: DiscoverySource; pages: number; topics?: string[]; products?: number; competitors?: number }
 
-export type FindingKind = CompanyFinding['kind']
 
 export type DiscoveryEvent =
     | { type: 'pending'; source: DiscoverySource }
@@ -46,10 +45,10 @@ export const EMPTY_DISCOVERIES: DiscoveriesState = { entries: [], nextOrder: 0, 
 
 const teaserId = (source: DiscoverySource) => `teaser:${source}`
 
-export const findingId = (finding: CompanyFinding) => `finding:${finding.kind}`
+const findingId = (finding: CompanyFinding) => `finding:${finding.kind}`
 
 // Findings are plain JSON, built by the same code on every pass, so their serialisations compare.
-export const sameFinding = (a: CompanyFinding, b: CompanyFinding) => JSON.stringify(a) === JSON.stringify(b)
+const sameFinding = (a: CompanyFinding, b: CompanyFinding) => JSON.stringify(a) === JSON.stringify(b)
 
 // A finding takes the place of the teaser that announced it, so the card lands where the eye was
 // already waiting. A kind seen before is updated where it stands: the quick read of the site and the

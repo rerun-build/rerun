@@ -1,13 +1,9 @@
 import type { Database } from '@/app/api/database.types'
 import { type AgentKind, type CoworkerLook, parseCoworkerLook } from '@rerun/contracts'
 
-export type AgentRow = Database['public']['Tables']['agents']['Row']
-export type AgentInsert = Database['public']['Tables']['agents']['Insert']
-export type SessionRow = Database['public']['Tables']['sessions']['Row']
-export type SpaceRow = Database['public']['Tables']['spaces']['Row']
+type AgentRow = Database['public']['Tables']['agents']['Row']
+type SpaceRow = Database['public']['Tables']['spaces']['Row']
 export type SpacePublic = Pick<SpaceRow, 'id' | 'workspace_id' | 'name' | 'col_start' | 'row_start' | 'col_end' | 'row_end' | 'created_at'> & Partial<Pick<SpaceRow, 'visibility' | 'sidebar_order'>>
-export type SpaceInsert = Database['public']['Tables']['spaces']['Insert']
-export type SpaceUpdate = Database['public']['Tables']['spaces']['Update']
 export type SessionStatus = Database['public']['Enums']['session_status']
 export type AgentStatus = Database['public']['Enums']['agent_status']
 export type InteractionMode = 'select' | 'space'

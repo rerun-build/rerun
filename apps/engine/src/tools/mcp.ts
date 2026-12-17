@@ -217,7 +217,7 @@ export async function prepareMcpServer(agentId: string, server: AgentMcpServer, 
     return installed(withHubHeaders(resolveServerSecrets(withFiles, resolvable), hubAgentId))
 }
 
-export class McpProbeTimeoutError extends Error {
+class McpProbeTimeoutError extends Error {
     constructor(timeoutMs: number) {
         super(`no answer within ${Math.round(timeoutMs / 1000)}s`)
     }

@@ -9,13 +9,13 @@ import { z } from 'zod'
 
 // The install-form field lives in @rerun/contracts so templates can describe the very
 // same "value the user must supply" without depending on apps/ui.
-export { inputDefSchema, inputOptionSchema, type InputDef, type InputOption } from '@rerun/contracts'
+export { inputDefSchema, type InputDef } from '@rerun/contracts'
 
 // Marks an mcp server that authenticates via browser OAuth (authorization-code + PKCE)
 // instead of a pasted credential. The user signs in through a popup; the resulting token
 // is stored in the engine token store (never in Supabase) and injected at connect time.
 // Endpoints are discovered from the server at connect — only overrides live here.
-export const mcpOAuthSchema = z.object({
+const mcpOAuthSchema = z.object({
     scopes: z.array(z.string()).optional(),
     // Fallback client id for providers without Dynamic Client Registration.
     clientId: z.string().optional(),
@@ -27,7 +27,7 @@ export type McpOAuth = z.infer<typeof mcpOAuthSchema>
 
 // Mirrors the engine's mcpServerSchema, but url/headers/env/args/command may contain
 // `${input.KEY}` placeholders substituted from the user's input values at compile time.
-export const mcpServerTemplateSchema = z.object({
+const mcpServerTemplateSchema = z.object({
     name: mcpServerNameSchema,
     transport: z.enum(['stdio', 'sse', 'http']).optional(),
     command: z.string().optional(),
@@ -41,7 +41,7 @@ export type McpServerTemplate = z.infer<typeof mcpServerTemplateSchema>
 
 // Behavioural instructions are delivered as engine skills (POST /agents/:id/skills),
 // not as soul fragments — this keeps the engine untouched.
-export const serviceSkillSchema = z.object({
+const serviceSkillSchema = z.object({
     name: z.string(),
     description: z.string().default(''),
     body: z.string(),
@@ -50,7 +50,7 @@ export type ServiceSkill = z.infer<typeof serviceSkillSchema>
 
 // Maps an input value to an engine .env variable (for secrets that the MCP server or
 // an installed package reads from the environment rather than from a header).
-export const envKeyMappingSchema = z.object({
+const envKeyMappingSchema = z.object({
     key: z.string(),
     fromInput: z.string(),
 })
@@ -60,7 +60,7 @@ export type EnvKeyMapping = z.infer<typeof envKeyMappingSchema>
 // proxies its API calls through Rerun (/api/mcp/managed/<provider>). The user just signs in;
 // no developer console, no pasted credential. `provider` selects the Rerun-side provider
 // (lib/managed/registry.ts) that owns the OAuth config + toolset.
-export const managedSchema = z.object({
+const managedSchema = z.object({
     provider: z.string(),
 })
 export type Managed = z.infer<typeof managedSchema>
@@ -71,7 +71,7 @@ export type Managed = z.infer<typeof managedSchema>
 // the toolkit in Rerun's project, `whiteLabelAuthConfigId` the one in the unbranded project white
 // label workspaces sign in through: a method offers the editions it has a config for.
 // `allowedTools` optionally trims the toolkit's tool list.
-export const composioSchema = z
+const composioSchema = z
     .object({
         toolkit: z.string(),
         authConfigId: z.string().optional(),
@@ -85,7 +85,7 @@ export type Composio = z.infer<typeof composioSchema>
 // A paid Rerun app (LinkedIn Pro first): the account belongs to the workspace and is billed by the
 // slot, the coworker picks which connected account it acts with, and its tool calls go through
 // Rerun (/api/mcp/apps/<appSlug>).
-export const appSchema = z.object({
+const appSchema = z.object({
     appSlug: z.string(),
 })
 export type AppRef = z.infer<typeof appSchema>

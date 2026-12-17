@@ -8,14 +8,14 @@ import { BlocksIcon, BrainIcon, CalendarClockIcon, FolderIcon, GaugeIcon, GlobeI
 
 export type Tab = SidePanelTab & { id: AgentFocusTab }
 
-export const CHAT_TAB: Tab = { id: 'chat', icon: MessageCircle, label: AGENT_TAB_LABELS.chat, description: 'Talk with this coworker' }
-export const ACTIONS_TAB: Tab = { id: 'actions', icon: InboxIcon, label: AGENT_TAB_LABELS.actions, description: 'Items that need your attention' }
-export const SERVICES_TAB: Tab = { id: 'services', icon: BlocksIcon, label: AGENT_TAB_LABELS.services, description: 'Ready-made integrations this coworker can use' }
-export const MCP_TAB: Tab = { id: 'mcp', icon: PlugSparkleIcon, label: AGENT_TAB_LABELS.mcp, description: 'Model Context Protocol servers' }
-export const SKILLS_TAB: Tab = { id: 'skills', icon: Layers, label: AGENT_TAB_LABELS.skills, description: 'Reusable skills the coworker can run' }
-export const DATA_TAB: Tab = { id: 'data', icon: TableIcon, label: AGENT_TAB_LABELS.data, description: "This coworker's data" }
-export const MEMORIES_TAB: Tab = { id: 'memories', icon: BrainIcon, label: AGENT_TAB_LABELS.memories, description: 'What this coworker remembers' }
-export const FILES_TAB: Tab = { id: 'files', icon: FolderIcon, label: AGENT_TAB_LABELS.files, description: "This coworker's files" }
+const CHAT_TAB: Tab = { id: 'chat', icon: MessageCircle, label: AGENT_TAB_LABELS.chat, description: 'Talk with this coworker' }
+const ACTIONS_TAB: Tab = { id: 'actions', icon: InboxIcon, label: AGENT_TAB_LABELS.actions, description: 'Items that need your attention' }
+const SERVICES_TAB: Tab = { id: 'services', icon: BlocksIcon, label: AGENT_TAB_LABELS.services, description: 'Ready-made integrations this coworker can use' }
+const MCP_TAB: Tab = { id: 'mcp', icon: PlugSparkleIcon, label: AGENT_TAB_LABELS.mcp, description: 'Model Context Protocol servers' }
+const SKILLS_TAB: Tab = { id: 'skills', icon: Layers, label: AGENT_TAB_LABELS.skills, description: 'Reusable skills the coworker can run' }
+const DATA_TAB: Tab = { id: 'data', icon: TableIcon, label: AGENT_TAB_LABELS.data, description: "This coworker's data" }
+const MEMORIES_TAB: Tab = { id: 'memories', icon: BrainIcon, label: AGENT_TAB_LABELS.memories, description: 'What this coworker remembers' }
+const FILES_TAB: Tab = { id: 'files', icon: FolderIcon, label: AGENT_TAB_LABELS.files, description: "This coworker's files" }
 export const PUBLISHED_TAB: Tab = { id: 'published', icon: GlobeIcon, label: AGENT_TAB_LABELS.published, description: 'What this coworker published, and who can open it' }
 export const SCHEDULED_TAB: Tab = { id: 'scheduled', icon: CalendarClockIcon, label: AGENT_TAB_LABELS.scheduled, description: 'Recurring and scheduled tasks' }
 export const TRIGGERS_TAB: Tab = { id: 'triggers', icon: WebhookIcon, label: AGENT_TAB_LABELS.triggers, description: 'Public URLs that start a run when called' }

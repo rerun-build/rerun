@@ -18,16 +18,16 @@ import { logger } from '../../lib/logger.js'
 // Nothing here is required: without a delegated cgroup v2 (Docker, macOS, an older systemd) the engine
 // runs as before, and the measures of the monitor still work from /proc.
 
-export const CGROUP_FS = '/sys/fs/cgroup'
+const CGROUP_FS = '/sys/fs/cgroup'
 
 const GIB = 1024 ** 3
 const MIB = 1024 ** 2
 
-export const ENGINE_CPU_WEIGHT = 1000
-export const WORK_CPU_WEIGHT = 100
+const ENGINE_CPU_WEIGHT = 1000
+const WORK_CPU_WEIGHT = 100
 // Inside work/: a person who writes keeps the hand over the routines, which slow down without stopping.
-export const INTERACTIVE_CPU_WEIGHT = 100
-export const BACKGROUND_CPU_WEIGHT = 20
+const INTERACTIVE_CPU_WEIGHT = 100
+const BACKGROUND_CPU_WEIGHT = 20
 // Chromium gives its tabs 300 and more: at the ceiling the tabs go first, then the commands of the
 // routines, then those of a run a person started.
 export const BACKGROUND_OOM_SCORE_ADJ = 200
@@ -35,7 +35,7 @@ export const BACKGROUND_OOM_SCORE_ADJ = 200
 // the engine holds ~790 MB resident and ~190 MB of swap). This ceiling is what keeps the engine its
 // memory: a memory.low on engine/ would protect nothing, the kernel caps it by the memory.low of
 // rerun.service and system.slice, which have none.
-export const WORK_MEMORY_RESERVE = 1.25 * GIB
+const WORK_MEMORY_RESERVE = 1.25 * GIB
 export const WORK_SWAP_MAX = 512 * MIB
 // A fork bomb guard, not a quota: pids.max counts threads, and 50 Chromium processes alone hold ~1,000.
 export const WORK_PIDS_MAX = 16_384
@@ -50,7 +50,7 @@ export type CgroupIo = {
     writable: (path: string) => boolean
 }
 
-export const nodeCgroupIo: CgroupIo = {
+const nodeCgroupIo: CgroupIo = {
     read: path => {
         try {
             return readFileSync(path, 'utf8')
@@ -189,7 +189,7 @@ export function sweepIntoWork(cgroup: WorkCgroup, enginePid: number = process.pi
     })
 }
 
-export const SWEEP_INTERVAL_MS = 1000
+const SWEEP_INTERVAL_MS = 1000
 
 export function startWorkCgroupSweep(cgroup: WorkCgroup, io: CgroupIo = nodeCgroupIo): () => void {
     const timer = setInterval(() => sweepIntoWork(cgroup, process.pid, io), SWEEP_INTERVAL_MS)

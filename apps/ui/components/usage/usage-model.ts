@@ -36,7 +36,7 @@ export const UNKNOWN_MODEL = 'unknown'
 const SUBSCRIPTION_SUFFIX = '::subscription'
 
 // The same model on a subscription and on an API key are two rows: only one of them has a price.
-export function modelKeyOf(model: string, provider: string | null): string {
+function modelKeyOf(model: string, provider: string | null): string {
     return isSubscriptionProvider(provider) ? `${model}${SUBSCRIPTION_SUFFIX}` : model
 }
 
@@ -46,7 +46,7 @@ export function splitModelKey(key: string): { model: string; subscription: boole
 
 // A person is one row of "Started by"; the coworkers that call one another, the schedules, the
 // webhooks... are each one row, whoever they are: no person is charged for them.
-export function starterKeyOf(kind: RunStarterKind | null, id: string | null): string {
+function starterKeyOf(kind: RunStarterKind | null, id: string | null): string {
     if (kind === null) return NOT_RECORDED
     if (kind === 'person') return `person:${id ?? ''}`
     return kind
@@ -91,7 +91,7 @@ export const spendOf = (row: UsageRow) => row.costMicros ?? 0
 
 export type Totals = { runs: number; input: number; cached: number; output: number; cost: number; unpriced: number; unattributed: number; running: number }
 
-export const EMPTY_TOTALS: Totals = { runs: 0, input: 0, cached: 0, output: 0, cost: 0, unpriced: 0, unattributed: 0, running: 0 }
+const EMPTY_TOTALS: Totals = { runs: 0, input: 0, cached: 0, output: 0, cost: 0, unpriced: 0, unattributed: 0, running: 0 }
 
 export function totalsOf(rows: UsageRow[]): Totals {
     return rows.reduce<Totals>(
@@ -216,7 +216,7 @@ export function matches(row: UsageRow, values: FilterValues): boolean {
 
 export type Granularity = 'hour' | 'day' | 'week'
 
-export const GRANULARITIES: Granularity[] = ['hour', 'day', 'week']
+const GRANULARITIES: Granularity[] = ['hour', 'day', 'week']
 
 // Past these lengths a bar is too thin to read: Hourly stops at two weeks, Daily at a year.
 const GRANULARITY_MAX_DAYS: Record<Granularity, number> = { hour: 14, day: 366, week: Infinity }
