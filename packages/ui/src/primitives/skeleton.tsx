@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 
 import { cn } from '../cn'
-import { PANEL_CARD } from './panel-row'
+import { PANEL_CARD, PANEL_ROW_SEPARATOR } from './panel-row'
 
 export function Skeleton({ className, ...props }: ComponentProps<'div'>) {
     return <div data-slot="skeleton" className={cn('animate-pulse rounded-md bg-accent', className)} {...props} />
@@ -41,20 +41,22 @@ export function SkeletonPanelRows({
   ...props
 }: ComponentProps<"div"> & { rows?: number; lines?: 2 | 3; badge?: boolean; leading?: boolean }) {
   return (
-    <div className={cn("space-y-2 p-3", className)} {...props}>
-      {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className={cn("flex items-center gap-3 p-3", PANEL_CARD)}>
-          {leading && <Skeleton className="size-8 shrink-0 rounded-md" />}
-          <div className="flex flex-1 flex-col gap-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <Skeleton className="h-3.5 w-1/3" />
-              {badge && <Skeleton className="h-3 w-10 shrink-0" />}
+    <div className={cn("p-3", className)} {...props}>
+      <div className={cn("overflow-hidden", PANEL_CARD)}>
+        {Array.from({ length: rows }).map((_, i) => (
+          <div key={i} className="group/row flex items-center gap-3 ps-4">
+            {leading && <Skeleton className="size-10 shrink-0 rounded-lg" />}
+            <div className={cn("flex flex-1 flex-col gap-1.5 py-3 pe-4", PANEL_ROW_SEPARATOR)}>
+              <div className="flex items-center justify-between gap-2">
+                <Skeleton className="h-3.5 w-1/3" />
+                {badge && <Skeleton className="h-3 w-10 shrink-0" />}
+              </div>
+              <Skeleton className="h-3 w-2/3" />
+              {lines === 3 && <Skeleton className="h-3 w-1/4" />}
             </div>
-            <Skeleton className="h-3 w-2/3" />
-            {lines === 3 && <Skeleton className="h-3 w-1/4" />}
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   )
 }
@@ -72,10 +74,10 @@ export function SkeletonCardGrid({
       {...props}
     >
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className={cn("flex flex-col gap-2 p-3", PANEL_CARD)}>
+        <div key={i} className={cn("flex flex-col gap-3 p-4", PANEL_CARD)}>
           <div className="flex items-start justify-between gap-2">
-            <Skeleton className="size-10 rounded-md" />
-            <Skeleton className="h-5 w-9 rounded-full" />
+            <Skeleton className="size-10 rounded-lg" />
+            <Skeleton className="h-[22px] w-10 rounded-full" />
           </div>
           <div className="space-y-1.5">
             <Skeleton className="h-3.5 w-2/3" />

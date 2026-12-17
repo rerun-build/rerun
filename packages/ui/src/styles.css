@@ -208,6 +208,17 @@ html:not(.dark) .border-beam--arcs.border-beam--white { --beam-1: rgba(0, 0, 0, 
 }
 .badge-fade-ring { border-radius: inherit; background: linear-gradient(to bottom, var(--badge-fade-top), var(--badge-fade-bottom)); }
 
+/* Switch: the track wears the neutral Badge when off and the green one when on (two layers that
+   cross-fade); the thumb takes the green chip's text colour, or the neutral one when off. */
+.switch-chip-thumb {
+    background: color-mix(in oklab, var(--muted-foreground) 75%, transparent);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.35), 0 1px 2px 0 rgb(0 0 0 / 0.2);
+}
+.switch-chip-thumb[data-state="checked"] {
+    background: var(--badge-fg);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.35), 0 1px 3px -1px color-mix(in oklab, var(--badge-hue) 70%, transparent);
+}
+
 /* Animation and optional glow. The gradient turns as a block instead of having its angle animated: a
    centred square, large enough to cover the box at every angle, carries the conic and turns with
    `rotate`, which the compositor animates alone. Animating --border-beam-angle recalculated style and

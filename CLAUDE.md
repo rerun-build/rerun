@@ -89,6 +89,23 @@ the admin.
 - A component of the kit is shown in the gallery (`/render/kit` of the admin, `/brand/ui` of the
   landing), and two components never do the same job under two names.
 
+# Lists share one look
+
+Every list of the app, with or without switches (settings, panels, dialogs, the admin), is built
+from the kit's `PanelSection`, `PanelList`, `PanelRow`, `PanelToggle` and `PanelGrid`
+(`packages/ui/src/primitives/panel-list.tsx`, `panel-row.tsx`):
+
+- A group opens on `PanelSection`: a `text-sm font-medium` title and, if needed, one
+  `text-xs text-muted-foreground` line. Never an uppercase label nor a title written by hand.
+- Its rows sit in one `PanelList`: a grey block, no border, a hairline between rows that starts after
+  the icon, a hover that fades in from the left. Never a bordered card per row, never `divide-y`.
+- A setting that is on or off is a `PanelToggle`: the whole row moves the switch, its striped `icon`
+  fades to 35 % while it is off, and what it opens once on goes in its `children`. Never
+  `Field orientation="row"` + `Switch`, nor a `SwitchRow` of your own.
+- Features to switch on that read better side by side go in a `PanelGrid` (tiles, fading in from the
+  top-left corner), one column on a narrow surface.
+- There is one `Switch`, the green chip: it takes no colour of its own.
+
 # Dialogs share one header
 
 Every dialog of `apps/ui` opens on the same header: `DialogHeaderBar`

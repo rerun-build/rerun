@@ -4,40 +4,21 @@ import * as React from 'react'
 import { Switch as SwitchPrimitive } from 'radix-ui'
 
 import { cn } from '../cn'
-import { BorderBeam } from '../BorderBeam'
+
+// The track wears the Badge: the neutral chip when off, the green one when on, the two layers
+// cross-fading. The thumb's colours live in `.switch-chip-thumb` (styles.css), read off the chip.
+const CHIP_LAYER = 'absolute inset-0 rounded-full bg-[var(--badge-soft)] shadow-(--badge-relief) transition-opacity ease-standard duration-(--motion-fast)'
 
 function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimitive.Root>) {
     return (
-        <SwitchPrimitive.Root
-            data-slot="switch"
-            className={cn(
-                'group peer relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-[colors,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=unchecked]:bg-muted data-[state=unchecked]:inset-ring data-[state=unchecked]:inset-ring-border data-[state=checked]:bg-success/15',
-                className
-            )}
-            {...props}
-        >
-            <BorderBeam
-                tone="green"
-                pattern="arcs"
-                glow
-                radius="9999px"
-                className="opacity-0 transition-opacity group-data-[state=checked]:opacity-100"
-                animated
-            />
-            <SwitchPrimitive.Thumb
-                className={cn(
-                    'pointer-events-none relative block size-4 rounded-full bg-foreground shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-4.5 data-[state=unchecked]:translate-x-0.5 rtl:data-[state=checked]:-translate-x-4.5 rtl:data-[state=unchecked]:-translate-x-0.5 data-[state=checked]:bg-success data-[state=checked]:shadow-[0_0_8px_2px_color-mix(in_oklab,var(--success)_70%,transparent)]'
-                )}
-            >
-                <BorderBeam
-                    tone="white"
-                    pattern="ring"
-                    glow
-                    radius="9999px"
-                    className="opacity-0 transition-opacity group-data-[state=checked]:opacity-100"
-                    animated
-                />
-            </SwitchPrimitive.Thumb>
+        <SwitchPrimitive.Root data-slot="switch" className={cn('group/switch peer badge-beam badge-beam--green relative inline-flex h-[22px] w-10 shrink-0 cursor-pointer items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50', className)} {...props}>
+            <span aria-hidden className={cn(CHIP_LAYER, 'badge-beam badge-beam--neutral group-data-[state=checked]/switch:opacity-0')}>
+                <span className="border-beam badge-fade-ring" />
+            </span>
+            <span aria-hidden className={cn(CHIP_LAYER, 'opacity-0 group-data-[state=checked]/switch:opacity-100')}>
+                <span className="border-beam badge-fade-ring" />
+            </span>
+            <SwitchPrimitive.Thumb className="switch-chip-thumb pointer-events-none relative block size-4 rounded-full transition-[translate,background-color] ease-standard duration-(--motion-fast) data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-[3px] rtl:data-[state=checked]:-translate-x-5 rtl:data-[state=unchecked]:-translate-x-[3px]" />
         </SwitchPrimitive.Root>
     )
 }

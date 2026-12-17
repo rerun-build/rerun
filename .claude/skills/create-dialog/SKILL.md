@@ -7,7 +7,7 @@ description: "Create a dialog in apps/ui with the existing primitives, on a sing
 
 Every new dialog is **on a single column**. Two-column dialogs with an explainer on the right were judged heavy (feedback from 14/10/2026).
 
-**No invented building blocks.** A dialog is assembled from what the kit (`/render/kit`, `app/render/kit/surfaces/`) already shows: `PanelRow`, `PanelList`, `PanelSection`, `PanelSteps`, `EmptyState`, `Alert`, `Badge`, `Icon`, `Progress`, `Field`, `Button`. No hardcoded brand color, no halo, colored avatar, homemade chip or tile, no added animation: a "handmade" look reads as AI slop.
+**No invented building blocks.** A dialog is assembled from what the kit (`/render/kit`, `app/render/kit/surfaces/`) already shows: `PanelRow`, `PanelToggle`, `PanelList`, `PanelGrid`, `PanelSection`, `PanelSteps`, `EmptyState`, `Alert`, `Badge`, `Icon`, `Progress`, `Field`, `Button`. No hardcoded brand color, no halo, colored avatar, homemade chip or tile, no added animation: a "handmade" look reads as AI slop.
 
 ## One header, everywhere
 
