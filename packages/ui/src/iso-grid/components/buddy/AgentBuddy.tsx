@@ -71,8 +71,9 @@ export function AgentBuddy(props: AgentBuddyProps) {
 
 function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated = true, alive = false, facing = 'left', closesEyesAtRest = false, badge, className }: AgentBuddyProps) {
     const worn = useBuddyLookOf(agentId)
-    const santaHat = useFestive()
     const look = shownLook ?? worn
+    // The hat would cover the sticker printed on the top.
+    const santaHat = useFestive() && !look.sticker
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const reducedMotion = usePrefersReducedMotion()
     useBuddyBlinks()

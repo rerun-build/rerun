@@ -155,7 +155,7 @@ export function FrontBuddy({ agentId, look: shownLook, mood = 'idle', size }: Fr
                 </g>
             </g>
 
-            {santaHat && <SantaHat uid={uid} fit={{ cx: CX, cy: TOP_Y + TOP_DEPTH * 0.55, rx: BACK_W * 0.48, ry: TOP_DEPTH * 0.32, height: 36 }} lit />}
+            {santaHat && !worn.sticker && <SantaHat uid={uid} fit={{ cx: CX, cy: TOP_Y + TOP_DEPTH * 0.55, rx: BACK_W * 0.48, ry: TOP_DEPTH * 0.32, height: 36 }} lit />}
         </svg>
     )
 }
