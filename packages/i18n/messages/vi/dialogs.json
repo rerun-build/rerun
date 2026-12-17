@@ -229,7 +229,6 @@
         "teammate": "Đồng đội",
         "adminOnly": "Chỉ quản trị viên mới đổi được ai có quyền truy cập một Box",
         "adminsAlways": "Quản trị viên luôn có quyền truy cập",
-        "manageReason": "Chỉ quản trị viên hoặc người quản lý Box này mới đổi được mục này",
         "outcome": {
             "admin": "Quản trị viên vẫn giữ quyền truy cập mọi Box; thao tác này chỉ xóa dòng này.",
             "restricted": "Họ sẽ mất quyền truy cập Box này và các coworker của Box ngay lập tức.",

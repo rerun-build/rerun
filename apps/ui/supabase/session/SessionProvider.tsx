@@ -573,9 +573,3 @@ export function useSession() {
     }
     return context
 }
-
-// An admin of the tab's workspace, as opposed to `useIsAdmin`, which is Rerun staff. False while the
-// role is still loading, so an admin-only control starts disabled rather than flashing open.
-export function useIsWorkspaceAdmin(): boolean {
-    return useSession().role === 'admin'
-}

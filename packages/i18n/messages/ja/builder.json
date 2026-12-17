@@ -10,7 +10,6 @@
         "delete": "削除",
         "manageAccess": "アクセスを管理",
         "boxAccessAdminOnly": "Boxにアクセスできるユーザーを変更できるのは管理者のみです",
-        "manageReason": "この操作ができるのは、このBoxの管理者またはマネージャーのみです",
         "untitledBox": "無題のBox",
         "thisCoworker": "このコワーカー"
     },

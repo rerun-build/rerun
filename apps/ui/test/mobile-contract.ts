@@ -131,10 +131,9 @@ export function contractContext(db: FakeSupabase, overrides: Partial<WorkspaceCo
 type ContractState = { db?: FakeSupabase | null; ctx: WorkspaceContext | null }
 type ImportOriginal = <T>() => Promise<T>
 
-export async function ownershipMock(state: ContractState, importOriginal: ImportOriginal, { admin = false } = {}) {
+export async function ownershipMock(state: ContractState, importOriginal: ImportOriginal) {
     const original = await importOriginal<typeof import('@/app/api/_auth/ownership')>()
-    const requireContext = async () => state.ctx
-    return { ...original, requireWorkspaceContext: requireContext, ...(admin ? { requireAdminContext: requireContext } : {}) }
+    return { ...original, requireWorkspaceContext: async () => state.ctx }
 }
 
 export function serverClientMock(state: ContractState) {

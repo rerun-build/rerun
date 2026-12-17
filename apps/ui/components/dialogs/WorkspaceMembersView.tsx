@@ -104,9 +104,8 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
     )
 }
 
-// The role a member holds, read from the legacy column while their row names none.
 function roleOfMember(member: WorkspaceMember, roles: Role[]): Role | null {
-    return roles.find(role => role.id === member.roleId) ?? roles.find(role => (member.role === 'admin' ? role.kind === 'admin' : role.defaultKey === 'member')) ?? null
+    return roles.find(role => role.id === member.roleId) ?? null
 }
 
 function MembersList({ loading, members, invites, currentUserId, roles, maxSeats, inviteLink, busy, profileOf, onInvite, onRoleChange, onRemove, onRevoke, onOpenMember }: WorkspaceMembersViewProps) {

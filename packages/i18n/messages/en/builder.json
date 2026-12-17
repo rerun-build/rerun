@@ -38,7 +38,6 @@
         "delete": "Delete",
         "manageAccess": "Manage access",
         "boxAccessAdminOnly": "Only an admin can change who can access a Box",
-        "manageReason": "Only an admin or a manager of this Box can do this",
         "untitledBox": "Untitled Box",
         "thisCoworker": "this coworker"
     },

@@ -19,11 +19,6 @@ vi.mock('@/app/api/_auth/ownership', async importOriginal => {
     return {
         ...actual,
         requireWorkspaceContext,
-        requireAdminContext: async () => {
-            const ctx = await requireWorkspaceContext()
-            if (ctx.role !== 'admin') throw new actual.AuthorizationError(actual.ADMIN_ONLY)
-            return ctx
-        },
     }
 })
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))

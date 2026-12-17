@@ -10,7 +10,6 @@
         "delete": "حذف",
         "manageAccess": "إدارة الوصول",
         "boxAccessAdminOnly": "يمكن للمسؤول فقط تغيير من يصل إلى Box",
-        "manageReason": "يمكن للمسؤول أو مدير هذا Box فقط القيام بذلك",
         "untitledBox": "Box بلا عنوان",
         "thisCoworker": "هذا الزميل"
     },

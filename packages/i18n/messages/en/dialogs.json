@@ -319,7 +319,6 @@
         "teammate": "Teammate",
         "adminOnly": "Only an admin can change who can access a Box",
         "adminsAlways": "Admins always have access",
-        "manageReason": "Only an admin or a manager of this Box can change this",
         "outcome": {
             "admin": "Admins keep access to every Box; this only removes the row.",
             "restricted": "They lose access to this Box and its coworkers right away.",

@@ -56,17 +56,18 @@ describe('useAgentAccess', () => {
 })
 
 describe('useCanOnAgent and useCanInSpace', () => {
-    let gestures: Record<string, boolean>
+    type GestureMap = Record<string, boolean>
+    let gestures: GestureMap
 
-    function Gestures() {
-        gestures = { edit: useCanOnAgent('coworkers.edit', 'c1'), remove: useCanOnAgent('coworkers.delete', 'c1'), create: useCanInSpace('coworkers.create', 'b1'), arrange: useCanInSpace('boxes.delete', 'b1') }
+    function Gestures({ onRender }: { onRender: (gestures: GestureMap) => void }) {
+        onRender({ edit: useCanOnAgent('coworkers.edit', 'c1'), remove: useCanOnAgent('coworkers.delete', 'c1'), create: useCanInSpace('coworkers.create', 'b1'), arrange: useCanInSpace('boxes.delete', 'b1') })
         return null
     }
 
     async function gesturesOf(permissions: readonly PermissionKey[]) {
         session.role = 'member'
         session.permissions = new Set(permissions)
-        await act(async () => root.render(createElement(Gestures, { key: permissions.join() })))
+        await act(async () => root.render(createElement(Gestures, { key: permissions.join(), onRender: rendered => (gestures = rendered) })))
         return gestures
     }
 

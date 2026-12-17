@@ -10,7 +10,6 @@
         "delete": "Verwijderen",
         "manageAccess": "Toegang beheren",
         "boxAccessAdminOnly": "Alleen een admin kan wijzigen wie toegang heeft tot een Box",
-        "manageReason": "Alleen een admin of een beheerder van deze Box kan dit doen",
         "untitledBox": "Naamloze Box",
         "thisCoworker": "deze coworker"
     },

@@ -391,8 +391,7 @@
             "nobody": "Nobody yet"
         },
         "editors": {
-            "peopleOnly": "People only",
-            "adminOnly": "Only an admin chooses which coworkers can edit it"
+            "peopleOnly": "People only"
         },
         "shareDialog": {
             "title": "Share {name} to the Brain",

@@ -20,7 +20,7 @@ export function useBoxViewer(): BoxViewer {
 
 // The caller's level on a Box, from the board's own rows. `none` while the session is still loading,
 // so a manage-only control starts disabled rather than flashing open.
-export function useSpaceAccess(spaceId: string | null | undefined): BoxAccess {
+function useSpaceAccess(spaceId: string | null | undefined): BoxAccess {
     const viewer = useBoxViewer()
     const space = useBoardStore(state => (spaceId ? state.spaces.find(s => s.id === spaceId) : undefined))
     const grants = useBoardStore(state => state.spaceGrants)
@@ -63,10 +63,6 @@ export function useCanOnAgent(key: PermissionKey, agentId: string | null | undef
     return useRefusalOnAgent(key, agentId) === null
 }
 
-export function useCanManageAgent(agentId: string | null | undefined): boolean {
-    return useAgentAccess(agentId) === 'manage'
-}
-
 // The model a coworker runs is managed through its Box. An agent off the board (the Chief of Staff)
 // has its model picked by every member, which the server enforces too (resolveRunTarget).
 export function useCanPickAgentModel(agentId: string): boolean {
@@ -74,18 +70,6 @@ export function useCanPickAgentModel(agentId: string): boolean {
     const onBoard = useBoardStore(state => state.agents.some(agent => agent.id === agentId))
     const modelPicker = useWorkspaceFeature('modelPicker')
     return modelPicker && (canManage || !onBoard)
-}
-
-export function useCanManageSpace(spaceId: string | null | undefined): boolean {
-    return useSpaceAccess(spaceId) === 'manage'
-}
-
-// The Boxes a coworker may be created in or moved to.
-export function useManageableSpaceIds(): Set<string> {
-    const viewer = useBoxViewer()
-    const spaces = useBoardStore(state => state.spaces)
-    const grants = useBoardStore(state => state.spaceGrants)
-    return useMemo(() => new Set(spaces.filter(space => boxAccessFor(viewer, space, grants) === 'manage').map(space => space.id)), [viewer, spaces, grants])
 }
 
 // The Boxes where the caller's role holds a permission of a Box, at the level it asks: where a coworker

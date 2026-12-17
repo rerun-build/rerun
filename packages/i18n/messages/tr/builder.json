@@ -10,7 +10,6 @@
         "delete": "Sil",
         "manageAccess": "Erişimi yönet",
         "boxAccessAdminOnly": "Box erişimini yalnızca bir yönetici değiştirebilir",
-        "manageReason": "Bunu yalnızca bir yönetici ya da bu Box'ın sorumlusu yapabilir",
         "untitledBox": "Adsız Box",
         "thisCoworker": "bu coworker"
     },

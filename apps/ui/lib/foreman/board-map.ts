@@ -69,7 +69,7 @@ const GROUP_LABELS: Record<PermissionGroupId, string> = {
 const listed = (labels: string[]): string => (labels.length < 2 ? labels.join('') : `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}`)
 
 // What the role of the person lacks, by group: a group it holds none of, then one it holds part of.
-export function roleGapsNote(held: ReadonlySet<PermissionKey>): string | null {
+function roleGapsNote(held: ReadonlySet<PermissionKey>): string | null {
     const none: string[] = []
     const part: string[] = []
     for (const group of PERMISSION_GROUPS) {

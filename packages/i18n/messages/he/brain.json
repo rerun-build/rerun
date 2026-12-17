@@ -340,8 +340,7 @@
             "nobody": "עדיין אף אחד"
         },
         "editors": {
-            "peopleOnly": "אנשים בלבד",
-            "adminOnly": "רק מנהל בוחר אילו עמיתים יכולים לערוך אותה"
+            "peopleOnly": "אנשים בלבד"
         },
         "shareDialog": {
             "title": "לשתף את {name} ב-Brain",

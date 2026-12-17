@@ -30,14 +30,14 @@ export function BoxAccessPersonRow({ person, member, profile, visibility, busy, 
     const copy = useBoxAccessCopy()
     const accessOptions = useAccessOptions()
     const { title, email, named } = personLabel(profile, member?.email ?? null, copy.teammate)
-    const isAdmin = member?.role === 'admin'
+    const reachesEveryBox = !!member?.reachesEveryBox
 
     return (
         <PanelRow
             leading={<CardAvatar src={profile?.photo} fileUrl={asIs} name={title} className="size-8" />}
             title={title}
             meta={
-                isAdmin ? (
+                reachesEveryBox ? (
                     <Badge size="xs" tone="brand" glow={false}>
                         {t('admin')}
                     </Badge>
@@ -47,8 +47,8 @@ export function BoxAccessPersonRow({ person, member, profile, visibility, busy, 
             footer={person.createdBox ? t('createdBox') : undefined}
             actions={
                 <>
-                    <TooltipDisabledReason reason={isAdmin ? copy.adminsAlways : undefined}>
-                        <Select value={person.access} onValueChange={value => onAccessChange(value as AccessLevel)} disabled={busy || isAdmin}>
+                    <TooltipDisabledReason reason={reachesEveryBox ? copy.adminsAlways : undefined}>
+                        <Select value={person.access} onValueChange={value => onAccessChange(value as AccessLevel)} disabled={busy || reachesEveryBox}>
                             <SelectTrigger size="sm" className="w-32 shrink-0" aria-label={t('accessOf', { person: title })}>
                                 <SelectValue>{accessOptions[person.access].label}</SelectValue>
                             </SelectTrigger>
@@ -64,7 +64,7 @@ export function BoxAccessPersonRow({ person, member, profile, visibility, busy, 
                     </TooltipDisabledReason>
                     <ConfirmDialog
                         title={t('remove.title', { person: title })}
-                        description={copy.removalOutcome(visibility, person.access, isAdmin)}
+                        description={copy.removalOutcome(visibility, person.access, reachesEveryBox)}
                         confirmLabel={t('remove.confirm')}
                         onConfirm={onRemove}
                     >

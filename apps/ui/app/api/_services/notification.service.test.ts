@@ -59,6 +59,13 @@ describe('membersReachingBox', () => {
         expect(mocks.selectMany.mock.calls[0][3]).toEqual({ space_id: 'box' })
     })
 
+    it('reads the role of each member: a Manager reaches a restricted Box whatever its legacy column says', async () => {
+        boxIs('restricted')
+        mocks.selectMany.mockImplementation(async (_db: unknown, table: string) => ({ data: table === 'workspace_roles' ? [{ id: 'role-manager', kind: 'default', permissions: ['boxes.seeAll'] }] : [], error: null }))
+        const manager = { user_id: 'manager', role: 'member' as const, role_id: 'role-manager', box_scope: 'assigned' }
+        expect(ids(await membersReachingBox({} as never, 1, 'box', [...members, manager]))).toEqual(['admin', 'manager'])
+    })
+
     it('keeps only the admins when the Box is gone', async () => {
         boxIs(null)
         expect(ids(await membersReachingBox({} as never, 1, 'box', members))).toEqual(['admin'])

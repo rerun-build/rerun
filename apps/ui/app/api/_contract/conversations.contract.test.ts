@@ -43,7 +43,7 @@ vi.mock('@rerun/cloud/feature-requests', () => ({
         return cloud.featureRequests
     },
 }))
-vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal, { admin: true }))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
 vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
 vi.mock('@/supabase/session/getServerSession', async importOriginal => ({

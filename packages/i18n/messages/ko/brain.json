@@ -340,8 +340,7 @@
             "nobody": "아직 아무도 없어요"
         },
         "editors": {
-            "peopleOnly": "사람만",
-            "adminOnly": "편집할 수 있는 동료는 관리자만 고를 수 있어요"
+            "peopleOnly": "사람만"
         },
         "shareDialog": {
             "title": "{name}을(를) 브레인에 공유",

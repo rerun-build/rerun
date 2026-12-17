@@ -340,8 +340,7 @@
             "nobody": "暂无"
         },
         "editors": {
-            "peopleOnly": "仅限人员",
-            "adminOnly": "只有管理员可以选择哪些同事能编辑它"
+            "peopleOnly": "仅限人员"
         },
         "shareDialog": {
             "title": "将 {name} 共享到 Brain",

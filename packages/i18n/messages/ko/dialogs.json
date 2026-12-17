@@ -229,7 +229,6 @@
         "teammate": "팀원",
         "adminOnly": "관리자만 Box 접근 권한을 바꿀 수 있어요",
         "adminsAlways": "관리자는 항상 접근할 수 있어요",
-        "manageReason": "관리자나 이 Box의 관리자만 바꿀 수 있어요",
         "outcome": {
             "admin": "관리자는 모든 Box에 계속 접근할 수 있어요. 목록에서 행만 삭제돼요.",
             "restricted": "이 Box와 동료에 대한 접근 권한이 즉시 사라져요.",

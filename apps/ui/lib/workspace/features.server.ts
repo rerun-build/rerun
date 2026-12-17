@@ -50,7 +50,7 @@ export async function turnRulesFor(actor: Actor, workspace?: { organization_id: 
     return { modelChoice: features.modelPicker, privateSetup: features.coworkerConfig === 'hidden' }
 }
 
-export async function assertActorNeeds(actor: Actor, needs: FeatureNeed[]): Promise<void> {
+async function assertActorNeeds(actor: Actor, needs: FeatureNeed[]): Promise<void> {
     if (!needs.length) return
     const features = await featuresForActor(actor)
     if (!needs.every(need => meetsNeed(features, need))) throw new FeatureUnavailableError()

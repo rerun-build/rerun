@@ -1,11 +1,12 @@
--- Roles made of permissions (migration 20261217125347_workspace_roles): the seeds, the mirror of `role`,
--- has_workspace_permission() and the Box functions read through the role. Runs with
+-- Roles made of permissions (migrations 20261217125347_workspace_roles and 20261217183517_workspace_roles_cleanup):
+-- the seeds, the mirror of `role`, has_workspace_permission(), the Box functions and the access rows of a
+-- Box read through the role. Runs with
 -- `pnpm exec supabase test db` on the local stack; everything is rolled back.
 begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(24);
+select plan(30);
 
 insert into auth.users (id, email) values
     ('00000000-0000-0000-0000-00000000e001', 'roles-admin@rerun.test'),
@@ -51,6 +52,10 @@ insert into public.agents (id, workspace_id, space_id, name, col, "row") values
     ('00000000-0000-0000-0000-0000000f1001', 991001, '00000000-0000-0000-0000-0000000f0001', 'open-agent', 1, 1),
     ('00000000-0000-0000-0000-0000000f1002', 991001, '00000000-0000-0000-0000-0000000f0002', 'closed-agent', 1, 1);
 
+select col_not_null('public', 'workspace_members', 'role_id', 'every membership names its role');
+select col_not_null('public', 'workspace_invitations', 'role_id', 'every invitation names its role');
+select hasnt_function('public', 'current_admin_workspace_ids', 'the legacy admins are read nowhere any more');
+
 create function pg_temp.act_as(uid uuid) returns void language sql as $$
     select set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated')::text, true);
 $$;
@@ -67,15 +72,18 @@ select ok(public.has_workspace_permission(991001, 'coworkers.edit'), 'Member may
 select ok(not public.has_workspace_permission(991001, 'members.roles'), 'Member does not write roles');
 select set_eq($$ select * from public.visible_space_ids() $$, array['00000000-0000-0000-0000-0000000f0001']::uuid[], 'Member sees the open Box only');
 select set_eq($$ select * from public.manageable_space_ids() $$, array['00000000-0000-0000-0000-0000000f0001']::uuid[], 'Member manages the Box it is named manage on');
+select is((select count(*)::int from public.space_members where workspace_id = 991001), 1, 'Member reads only its own access rows');
 
 select pg_temp.act_as('00000000-0000-0000-0000-00000000e003');
 select set_eq($$ select * from public.visible_space_ids() $$, array['00000000-0000-0000-0000-0000000f0001', '00000000-0000-0000-0000-0000000f0002']::uuid[], 'a Viewer named on a Box sees it');
 select is((select count(*)::int from public.manageable_space_ids()), 0, 'a Viewer named manage manages nothing: the role is a ceiling');
 select is((select count(*)::int from public.workspace_roles where workspace_id = 991001), 5, 'every member reads the roles of the workspace');
+select is((select count(*)::int from public.space_members where workspace_id = 991001), 1, 'a Viewer reads only its own access rows');
 
 select pg_temp.act_as('00000000-0000-0000-0000-00000000e004');
 select set_eq($$ select * from public.visible_agent_ids() $$, array['00000000-0000-0000-0000-0000000f1001', '00000000-0000-0000-0000-0000000f1002']::uuid[], 'Manager sees every coworker');
 select set_eq($$ select * from public.manageable_space_ids() $$, array['00000000-0000-0000-0000-0000000f0001', '00000000-0000-0000-0000-0000000f0002']::uuid[], 'Manager manages every Box');
+select is((select count(*)::int from public.space_members where workspace_id = 991001), 2, 'Manager, who decides who reaches a Box, reads every access row');
 
 select pg_temp.act_as('00000000-0000-0000-0000-00000000e003');
 select throws_ok($$ insert into public.workspace_roles (workspace_id, kind, name) values (991001, 'custom', 'Mine') $$, '42501', null, 'nobody writes a role from the browser');

@@ -39,7 +39,6 @@ export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, 
     const copy = useBoxAccessCopy()
     const { title } = personLabel(profile, member.email, copy.teammate)
     const readOnlyReason = viewerIsAdmin ? undefined : copy.adminOnly
-    const targetIsAdmin = (access?.role ?? member.role) === 'admin'
     // Opening every Box is free; closing them asks first.
     const [confirmingAssigned, setConfirmingAssigned] = useState(false)
 
@@ -47,7 +46,7 @@ export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, 
         <div className="flex min-h-0 flex-1 flex-col">
             {!access ? (
                 <MemberBoxesSkeleton />
-            ) : targetIsAdmin ? (
+            ) : access.reachesEveryBox ? (
                 <PanelScroller className="p-4">
                     <Alert>
                         <ShieldCheckIcon />

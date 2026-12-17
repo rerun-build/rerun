@@ -63,7 +63,7 @@ export type RoleEditor = { supabase: Client; workspaceId: number; selfId: string
 
 async function editorOf(ctx: WorkspaceContext): Promise<RoleEditor> {
     const own = ctx.roleId ? await readRole(ctx.supabase, ctx.workspace.id, ctx.roleId) : null
-    return { supabase: ctx.supabase, workspaceId: ctx.workspace.id, selfId: ctx.userId, held: contextPermissions(ctx), isAdmin: own ? own.kind === 'admin' : ctx.role === 'admin', by: { kind: 'member', userId: ctx.userId } }
+    return { supabase: ctx.supabase, workspaceId: ctx.workspace.id, selfId: ctx.userId, held: contextPermissions(ctx), isAdmin: own?.kind === 'admin', by: { kind: 'member', userId: ctx.userId } }
 }
 
 export function adminEditor(supabase: Client, workspaceId: number, by: AuditBy): RoleEditor {
@@ -224,13 +224,13 @@ export async function assignMemberRoleAs(editor: RoleEditor, targetUserId: strin
     if (targetUserId === editor.selfId) return failure('cannotChangeOwnRole')
     const { supabase, workspaceId } = editor
     const [{ data: target }, roles] = await Promise.all([
-        selectMaybeSingle(supabase, 'workspace_members', ['role', 'role_id'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false }),
+        selectMaybeSingle(supabase, 'workspace_members', ['role_id'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false }),
         listWorkspaceRoles(supabase, workspaceId),
     ])
     if (!target) return failure('userNotMember')
     const next = roles.find(role => role.id === roleId)
     if (!next) return failure('roleNotFound')
-    const current = roles.find(role => role.id === target.role_id) ?? roles.find(role => (target.role === 'admin' ? role.kind === 'admin' : role.defaultKey === 'member'))
+    const current = roles.find(role => role.id === target.role_id)
     if (current?.id === next.id) return { ok: true }
     if ((next.kind === 'admin' || current?.kind === 'admin') && !editor.isAdmin) return failure('adminOnlyAdminRole')
     if (!canGive(editor, next)) return failure('missingPermission')

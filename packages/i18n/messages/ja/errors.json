@@ -74,8 +74,6 @@
     "accountNotFound": "アカウントが見つかりません",
     "adminOnlyDefaultModel": "ワークスペースのデフォルトモデルを変更できるのは管理者のみです。",
     "adminOnlyBackupModels": "ワークスペースのバックアップモデルを変更できるのは管理者のみです。",
-    "adminOnlyBrainSkillDelete": "Brainのスキルを削除できるのは管理者のみです。",
-    "adminOnlyBrainSkillEditors": "Brainのスキルを編集できるコワーカーを選べるのは管理者のみです。",
     "missingFileTarget": "agentIdまたはscope=sharedがありません",
     "signInToEditAccount": "アカウントを編集するにはサインインしてください。",
     "saveNameFailed": "名前を保存できませんでした。",

@@ -71,7 +71,7 @@ async function moveEveryoneOut(supabase: Client, workspaceId: number): Promise<v
     for (const user of users) await moveToOtherWorkspace(supabase, user.id, workspaceId, { openOne: true })
 }
 
-export type WorkspaceDeletionBlocker = 'organization' | 'member' | 'only' | 'renews' | 'busy'
+type WorkspaceDeletionBlocker = 'organization' | 'member' | 'only' | 'renews' | 'busy'
 export type WorkspaceDeletionStatus = { blocked: WorkspaceDeletionBlocker | null; lifetime: boolean }
 
 const DELETION_COLUMNS = ['id', 'name', 'plan', 'organization_id', 'stripe_customer_id', 'stripe_subscription_id', 'subscription_status'] as const

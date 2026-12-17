@@ -229,7 +229,6 @@
         "teammate": "Compañero",
         "adminOnly": "Solo un admin puede cambiar quién accede a una Box",
         "adminsAlways": "Los admins siempre tienen acceso",
-        "manageReason": "Solo un admin o un gestor de esta Box puede cambiar esto",
         "outcome": {
             "admin": "Los admins conservan el acceso a todas las Boxes; esto solo quita la fila.",
             "restricted": "Pierde al instante el acceso a esta Box y a sus coworkers.",

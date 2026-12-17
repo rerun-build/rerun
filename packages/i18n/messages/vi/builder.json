@@ -10,7 +10,6 @@
         "delete": "Xóa",
         "manageAccess": "Quản lý quyền truy cập",
         "boxAccessAdminOnly": "Chỉ quản trị viên mới có thể thay đổi ai được truy cập một Box",
-        "manageReason": "Chỉ quản trị viên hoặc người quản lý của Box này mới làm được điều này",
         "untitledBox": "Box chưa đặt tên",
         "thisCoworker": "coworker này"
     },

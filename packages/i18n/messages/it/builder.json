@@ -10,7 +10,6 @@
         "delete": "Elimina",
         "manageAccess": "Gestisci l'accesso",
         "boxAccessAdminOnly": "Solo un admin può cambiare chi ha accesso a un Box",
-        "manageReason": "Solo un admin o un manager di questo Box può farlo",
         "untitledBox": "Box senza titolo",
         "thisCoworker": "questo coworker"
     },

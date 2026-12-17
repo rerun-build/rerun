@@ -10,7 +10,6 @@
         "delete": "删除",
         "manageAccess": "管理访问权限",
         "boxAccessAdminOnly": "只有管理员可以更改谁能访问 Box",
-        "manageReason": "只有此 Box 的管理员或经理可以执行此操作",
         "untitledBox": "未命名 Box",
         "thisCoworker": "此同事"
     },

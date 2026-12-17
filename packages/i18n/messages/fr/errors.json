@@ -74,8 +74,6 @@
     "accountNotFound": "Compte introuvable",
     "adminOnlyDefaultModel": "Seul un admin peut changer le modèle par défaut du workspace.",
     "adminOnlyBackupModels": "Seul un admin peut changer les modèles de secours du workspace.",
-    "adminOnlyBrainSkillDelete": "Seul un admin peut supprimer un skill du Brain.",
-    "adminOnlyBrainSkillEditors": "Seul un admin choisit les coworkers qui peuvent modifier un skill du Brain.",
     "missingFileTarget": "agentId ou scope=shared manquant",
     "signInToEditAccount": "Connectez-vous pour modifier votre compte.",
     "saveNameFailed": "Impossible d'enregistrer votre nom.",

@@ -1,40 +1,12 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
-
 import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
+
+import { appSources, everyNode } from '@/test/app-sources'
 
 // The team of an organization is invisible in the workspaces of its clients, and one list read past
 // the helper is enough to show them. This reads the source: a list of `workspace_members` goes through
 // workspace-members.ts, a name is never read without knowing whose it is, and whoever acts says
 // whether they are there for the organization.
-
-const UI = process.cwd()
-const CLOUD = join(UI, '../../cloud/packages/cloud/src')
-const SKIPPED = new Set(['node_modules', '.next', 'test', '__tests__', 'database.types.ts'])
-// The static files of the app, at its root alone: `app/api/public` holds routes anyone may call.
-const STATIC_FILES = 'public'
-
-function sourcesIn(root: string, top = true): string[] {
-    if (!existsSync(root)) return []
-    return readdirSync(root, { withFileTypes: true }).flatMap(entry => {
-        if (SKIPPED.has(entry.name) || entry.name.startsWith('.') || (top && entry.name === STATIC_FILES)) return []
-        const path = join(root, entry.name)
-        if (entry.isDirectory()) return sourcesIn(path, false)
-        return /\.tsx?$/.test(entry.name) && !/\.(test|spec|d)\.tsx?$/.test(entry.name) ? [path] : []
-    })
-}
-
-const files = [...sourcesIn(UI).map(path => ({ name: relative(UI, path), path })), ...sourcesIn(CLOUD).map(path => ({ name: `cloud/${relative(CLOUD, path)}`, path }))]
-const parsed = files.map(({ name, path }) => {
-    const text = readFileSync(path, 'utf8')
-    return { name, text, tree: () => ts.createSourceFile(path, text, ts.ScriptTarget.Latest, true, path.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS) }
-})
-
-function every(node: ts.Node, visit: (node: ts.Node) => void): void {
-    visit(node)
-    node.forEachChild(child => every(child, visit))
-}
 
 const called = (node: ts.CallExpression) => (ts.isIdentifier(node.expression) ? node.expression.text : ts.isPropertyAccessExpression(node.expression) ? node.expression.name.text : '')
 
@@ -131,15 +103,15 @@ const UNSIGNED_ACTORS = new Set(['app/api/_actions/space-access.actions.ts', 'ap
 
 describe('the source', () => {
     it('is really read', () => {
-        expect(parsed.length).toBeGreaterThan(1000)
-        expect(parsed.some(file => file.name === 'app/api/_auth/workspace-members.ts')).toBe(true)
+        expect(appSources.length).toBeGreaterThan(1000)
+        expect(appSources.some(file => file.name === 'app/api/_auth/workspace-members.ts')).toBe(true)
     })
 
     it('lists the people of a workspace through the helper alone', () => {
         const found: Record<string, string[]> = {}
-        for (const { name, text, tree } of parsed) {
+        for (const { name, text, tree } of appSources) {
             if (!text.includes('workspace_members')) continue
-            every(tree(), node => {
+            everyNode(tree(), node => {
                 if (!ts.isStringLiteralLike(node) && !ts.isTemplateHead(node)) return
                 if (!node.text.includes('workspace_members')) return
                 const read = ts.isStringLiteralLike(node) && node.text === 'workspace_members' ? listRead(node) : `inside "${node.text}"`
@@ -147,28 +119,28 @@ describe('the source', () => {
             })
         }
         const counts = Object.fromEntries(Object.entries(found).map(([name, reads]) => [name, reads.length]))
-        const allowed = Object.fromEntries(Object.entries(LISTS_ALLOWED).flatMap(([name, { reads }]) => (parsed.some(file => file.name === name) ? [[name, reads]] : [])))
+        const allowed = Object.fromEntries(Object.entries(LISTS_ALLOWED).flatMap(([name, { reads }]) => (appSources.some(file => file.name === name) ? [[name, reads]] : [])))
         expect(counts, JSON.stringify(found, null, 2)).toEqual(allowed)
     })
 
     it('reads a name or an address only where whose it is was settled', () => {
         const found = new Set<string>()
-        for (const { name, text, tree } of parsed) {
+        for (const { name, text, tree } of appSources) {
             if (![...READS_A_NAME].some(read => text.includes(read))) continue
-            every(tree(), node => {
+            everyNode(tree(), node => {
                 if (ts.isCallExpression(node) && READS_A_NAME.has(called(node))) found.add(name)
             })
         }
         const unexpected = [...found].filter(name => !(name in NAMES_ALLOWED))
-        const stale = Object.keys(NAMES_ALLOWED).filter(name => !found.has(name) && parsed.some(file => file.name === name))
+        const stale = Object.keys(NAMES_ALLOWED).filter(name => !found.has(name) && appSources.some(file => file.name === name))
         expect({ unexpected, stale }).toEqual({ unexpected: [], stale: [] })
     })
 
     it('says of whoever acts whether they are there for the organization', () => {
         const silent: string[] = []
-        for (const { name, text, tree } of parsed) {
+        for (const { name, text, tree } of appSources) {
             if (UNSIGNED_ACTORS.has(name) || !text.includes('boxScope')) continue
-            every(tree(), node => {
+            everyNode(tree(), node => {
                 if (!ts.isObjectLiteralExpression(node)) return
                 const keys = keysOf(node)
                 const acts = keys.includes('userId') && keys.includes('boxScope') && (keys.includes('workspaceId') || keys.includes('workspace'))

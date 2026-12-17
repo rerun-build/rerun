@@ -229,7 +229,6 @@
         "teammate": "队友",
         "adminOnly": "只有管理员可以更改谁能访问 Box",
         "adminsAlways": "管理员始终拥有访问权限",
-        "manageReason": "只有管理员或此 Box 的管理者可以更改",
         "outcome": {
             "admin": "管理员保留对所有 Box 的访问权限；此操作只会移除这一行。",
             "restricted": "对方将立即失去对此 Box 及其同事的访问权限。",

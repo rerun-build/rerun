@@ -74,8 +74,6 @@
     "accountNotFound": "Account non trovato",
     "adminOnlyDefaultModel": "Solo un admin può cambiare il modello predefinito del workspace.",
     "adminOnlyBackupModels": "Solo un admin può cambiare i modelli di riserva del workspace.",
-    "adminOnlyBrainSkillDelete": "Solo un admin può eliminare una skill del Brain.",
-    "adminOnlyBrainSkillEditors": "Solo un admin sceglie quali coworker possono modificare una skill del Brain.",
     "missingFileTarget": "Manca agentId o scope=shared",
     "signInToEditAccount": "Accedi per modificare il tuo account.",
     "saveNameFailed": "Impossibile salvare il tuo nome.",

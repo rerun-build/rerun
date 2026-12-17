@@ -1,5 +1,5 @@
 import { toBoxScope, type BoxScope } from '@/app/api/_auth/box-scope'
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { selectWorkspaceMembersWithRole } from '@/app/api/_auth/workspace-members'
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import { realEmail } from '@/lib/auth/placeholder-email'
 import type { Database, Enums } from '@/app/api/database.types'
@@ -9,7 +9,7 @@ import { selectSingle } from '@/supabase/supabase-helpers'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { ErrorCode } from '@/lib/i18n/action-error'
 import type { PermissionKey } from '@rerun/contracts'
-import { legacyPermissions } from '@/lib/auth/role-permissions'
+import { isAdminMembership, legacyPermissions } from '@/lib/auth/role-permissions'
 
 // Why this module exists: every mutation/read in the API goes through the
 // service-role client (createServiceRoleClient), which BYPASSES Row Level
@@ -70,14 +70,6 @@ export function contextPermissions(ctx: Pick<WorkspaceContext, 'role' | 'permiss
     return ctx.permissions ?? legacyPermissions(ctx.role)
 }
 
-export const ADMIN_ONLY = 'adminOnly' satisfies ErrorCode
-
-export async function requireAdminContext(code: ErrorCode = ADMIN_ONLY): Promise<WorkspaceContext> {
-    const ctx = await requireWorkspaceContext()
-    if (ctx.role !== 'admin') throw new AuthorizationError(code)
-    return ctx
-}
-
 type OwnedSpace = { workspace_id: number }
 
 // The workspace comes in explicitly for the callers that proved their identity with an API key
@@ -98,10 +90,10 @@ export async function assertSpaceInWorkspace(spaceId: string): Promise<OwnedSpac
 // or the earliest member should no admin be left. Answers null so each caller writes its own refusal.
 export async function workspaceFounderUserId(workspaceId: number): Promise<string | null> {
     const supabase = createServiceRoleClient()
-    const { data: members } = await selectWorkspaceMembers(supabase, ['user_id', 'role'] as const, { workspace_id: workspaceId })
+    const { data: members } = await selectWorkspaceMembersWithRole(supabase, ['user_id', 'role'] as const, { workspace_id: workspaceId })
     return earliestAdminFirst(members ?? [])?.user_id ?? null
 }
 
-export function earliestAdminFirst<T extends { role: WorkspaceRole }>(membersByAge: T[]): T | undefined {
-    return membersByAge.find(m => m.role === 'admin') ?? membersByAge[0]
+export function earliestAdminFirst<T extends Parameters<typeof isAdminMembership>[0]>(membersByAge: T[]): T | undefined {
+    return membersByAge.find(isAdminMembership) ?? membersByAge[0]
 }

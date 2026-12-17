@@ -74,8 +74,6 @@
     "accountNotFound": "未找到账户",
     "adminOnlyDefaultModel": "只有管理员可以更改工作区的默认模型。",
     "adminOnlyBackupModels": "只有管理员可以更改工作区的备用模型。",
-    "adminOnlyBrainSkillDelete": "只有管理员可以删除 Brain 中的技能。",
-    "adminOnlyBrainSkillEditors": "只有管理员可以选择哪些同事能编辑 Brain 中的技能。",
     "missingFileTarget": "缺少 agentId 或 scope=shared",
     "signInToEditAccount": "请登录以编辑您的账户。",
     "saveNameFailed": "无法保存您的名称。",

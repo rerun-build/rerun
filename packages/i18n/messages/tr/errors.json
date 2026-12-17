@@ -74,8 +74,6 @@
     "accountNotFound": "Hesap bulunamadı",
     "adminOnlyDefaultModel": "Çalışma alanının varsayılan modelini yalnızca bir yönetici değiştirebilir.",
     "adminOnlyBackupModels": "Çalışma alanının yedek modellerini yalnızca bir yönetici değiştirebilir.",
-    "adminOnlyBrainSkillDelete": "Brain'deki bir skill'i yalnızca bir yönetici silebilir.",
-    "adminOnlyBrainSkillEditors": "Bir Brain skill'ini hangi coworker'ların düzenleyebileceğini yalnızca bir yönetici seçer.",
     "missingFileTarget": "agentId veya scope=shared eksik",
     "signInToEditAccount": "Hesabınızı düzenlemek için giriş yapın.",
     "saveNameFailed": "Adınız kaydedilemedi.",

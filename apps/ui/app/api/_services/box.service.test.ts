@@ -8,7 +8,7 @@ const state = vi.hoisted(() => ({
     detachError: null as { message: string } | null,
     calls: [] as string[],
     assertPermissionInSpace: vi.fn(async () => ({})),
-    can: vi.fn((_actor: unknown, _key: string) => true),
+    can: vi.fn<(actor: unknown, key: string) => boolean>(() => true),
 }))
 
 vi.mock('@/app/api/_auth/access', () => ({ BOX_NOT_FOUND: 'boxNotFound', assertSpaceAccess: async () => ({}), can: state.can }))

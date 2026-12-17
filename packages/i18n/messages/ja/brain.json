@@ -340,8 +340,7 @@
             "nobody": "まだ誰もいません"
         },
         "editors": {
-            "peopleOnly": "人のみ",
-            "adminOnly": "編集できるコワーカーを選べるのは管理者のみです"
+            "peopleOnly": "人のみ"
         },
         "shareDialog": {
             "title": "{name}をBrainに共有",

@@ -74,8 +74,6 @@
     "accountNotFound": "Không tìm thấy tài khoản",
     "adminOnlyDefaultModel": "Chỉ quản trị viên mới có thể đổi model mặc định của workspace.",
     "adminOnlyBackupModels": "Chỉ quản trị viên mới có thể đổi các model dự phòng của workspace.",
-    "adminOnlyBrainSkillDelete": "Chỉ quản trị viên mới có thể xóa skill của Brain.",
-    "adminOnlyBrainSkillEditors": "Chỉ quản trị viên mới chọn coworker nào được sửa một skill của Brain.",
     "missingFileTarget": "Thiếu agentId hoặc scope=shared",
     "signInToEditAccount": "Hãy đăng nhập để chỉnh sửa tài khoản.",
     "saveNameFailed": "Không thể lưu tên của bạn.",

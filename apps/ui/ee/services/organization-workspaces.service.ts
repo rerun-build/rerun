@@ -203,7 +203,7 @@ export type StartingCredit = { credits: number; requestId: string }
 export type CreatedWorkspace = { workspaceId: number; inviteUrl?: string; creditFailed?: true }
 
 // `roleId`, a role of the workspace or of the organization, wins over `role`.
-export type NewWorkspaceMember = { email: string; role: WorkspaceRole; roleId?: string; boxScope: BoxScope; notify: boolean }
+type NewWorkspaceMember = { email: string; role: WorkspaceRole; roleId?: string; boxScope: BoxScope; notify: boolean }
 
 export type NewOrganizationWorkspace = {
     name: string

@@ -74,8 +74,6 @@
     "accountNotFound": "Account niet gevonden",
     "adminOnlyDefaultModel": "Alleen een admin kan het standaardmodel van de workspace wijzigen.",
     "adminOnlyBackupModels": "Alleen een admin kan de reservemodellen van de workspace wijzigen.",
-    "adminOnlyBrainSkillDelete": "Alleen een admin kan een skill van het Brain verwijderen.",
-    "adminOnlyBrainSkillEditors": "Alleen een admin kiest welke coworkers een skill van het Brain mogen bewerken.",
     "missingFileTarget": "agentId of scope=shared ontbreekt",
     "signInToEditAccount": "Log in om je account te bewerken.",
     "saveNameFailed": "Kan je naam niet opslaan.",

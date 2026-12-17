@@ -340,8 +340,7 @@
             "nobody": "Încă nimeni"
         },
         "editors": {
-            "peopleOnly": "Doar oameni",
-            "adminOnly": "Doar un administrator alege ce coworkeri îl pot edita"
+            "peopleOnly": "Doar oameni"
         },
         "shareDialog": {
             "title": "Partajați {name} în Brain",

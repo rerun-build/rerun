@@ -25,9 +25,9 @@ export function canInBoxes(state: { spaces: SpacePublic[]; spaceGrants: SpaceGra
     return viewerCanInSpaces(viewer, key, state.spaces, state.spaceGrants, spaceIds)
 }
 
-export const BOX_REFUSAL_TOAST_ID = 'box-manage-refused'
+const BOX_REFUSAL_TOAST_ID = 'box-manage-refused'
 
-export function refuseUnmanagedBox() {
+function refuseUnmanagedBox() {
     toast.error(refusalText({ error: BOX_MANAGE_ACTION_REASON, code: 'boxManagerOnly' }), { id: BOX_REFUSAL_TOAST_ID })
 }
 

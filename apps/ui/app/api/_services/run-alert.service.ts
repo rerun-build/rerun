@@ -23,7 +23,7 @@ import { readMembersNotificationPrefs } from '@/app/api/_services/notification-p
 
 type Client = SupabaseClient<Database>
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
-type Membership = { user_id: string; role: Database['public']['Enums']['workspace_role']; box_scope: string; run_alerts: Json }
+type Membership = { user_id: string; role: Database['public']['Enums']['workspace_role']; role_id?: string | null; box_scope: string; run_alerts: Json }
 
 const HOUR_MS = 3_600_000
 
@@ -77,7 +77,7 @@ export async function alertOnRunEnd(workspaceId: number, end: RunEndAlertInput):
             if (routine) await closeStreaks(supabase, end.agent.id, routine)
             return
         }
-        const { data: members } = await selectWorkspaceMembers(supabase, ['user_id', 'role', 'box_scope', 'run_alerts'] as const, { workspace_id: workspaceId })
+        const { data: members } = await selectWorkspaceMembers(supabase, ['user_id', 'role', 'role_id', 'box_scope', 'run_alerts'] as const, { workspace_id: workspaceId })
         const watching = (members ?? []).filter(member => alertsOf(member, ['failures', 'routine']).some(alert => alertCovers(alert, end.agent.id)))
         const reaching = await membersReachingBox(supabase, workspaceId, end.agent.space_id, watching)
         if (!reaching.length) return
@@ -160,7 +160,7 @@ async function closeStreaks(supabase: Client, agentId: string, routine: Routine)
  * sweep lists them all, and a request is told about once.
  */
 export async function sweepWaitingRequests(supabase: Client, now: number = Date.now()): Promise<{ workspaces: number; fired: number }> {
-    const { data: members, error } = await selectWorkspaceMembers(supabase, ['workspace_id', 'user_id', 'role', 'box_scope', 'run_alerts'] as const, { run_alerts: { contains: JSON.stringify([{ kind: 'approvals', enabled: true }]) } })
+    const { data: members, error } = await selectWorkspaceMembers(supabase, ['workspace_id', 'user_id', 'role', 'role_id', 'box_scope', 'run_alerts'] as const, { run_alerts: { contains: JSON.stringify([{ kind: 'approvals', enabled: true }]) } })
     if (error) throw new Error(error.message)
     const byWorkspace = new Map<number, Membership[]>()
     for (const member of members ?? []) byWorkspace.set(member.workspace_id, [...(byWorkspace.get(member.workspace_id) ?? []), member])
@@ -240,7 +240,7 @@ export async function workspaceCoworkers(supabase: Client, workspaceId: number):
 }
 
 // "Counted on the runs you can see": the coworkers of the Boxes each member reaches.
-export async function coworkersReachedBy<M extends Pick<Membership, 'user_id' | 'role' | 'box_scope'>>(supabase: Client, workspaceId: number, coworkers: Coworker[], members: M[]): Promise<Map<string, Set<string>>> {
+export async function coworkersReachedBy<M extends Pick<Membership, 'user_id' | 'role' | 'role_id' | 'box_scope'>>(supabase: Client, workspaceId: number, coworkers: Coworker[], members: M[]): Promise<Map<string, Set<string>>> {
     const reached = new Map(members.map(member => [member.user_id, new Set<string>()]))
     const bySpace = new Map<string | null, string[]>()
     for (const coworker of coworkers) bySpace.set(coworker.space_id, [...(bySpace.get(coworker.space_id) ?? []), coworker.id])

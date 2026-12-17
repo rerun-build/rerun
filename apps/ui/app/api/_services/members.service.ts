@@ -1,9 +1,9 @@
-import { isWhiteLabel, ORGANIZATION_AUTHOR_ID, rolePermissions, type MemberProfile, type WorkspaceRoleKind } from '@rerun/contracts'
+import { isWhiteLabel, ORGANIZATION_AUTHOR_ID, type MemberProfile } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { after } from 'next/server'
 
 import { toBoxScope, type BoxScope, type WorkspaceContext, type WorkspaceRole } from '@/app/api/_auth/ownership'
-import { countWorkspaceMembers, organizationStaffAmong, selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { organizationStaffAmong, selectWorkspaceMembers, workspaceAdminIds } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { recordAudit, type AuditBy } from '@/app/api/_services/audit.service'
 import { moveToOtherWorkspace } from '@/app/api/_services/default-workspace.service'
@@ -18,15 +18,13 @@ import { workspaceLocale } from '@/lib/i18n/recipient-locale'
 import { randomUuid } from '@/lib/random-uuid'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectCount, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { emailTranslator } from '@rerun/emails/i18n'
 import { emitMemberEvent } from '@/lib/webhooks/hub-events'
-import { roleLabelOf } from '@/lib/auth/role-permissions'
+import { ROLE_OF_MEMBERSHIP, isAdminMembership, permissionsOfMembership, roleLabelOf } from '@/lib/auth/role-permissions'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-// Stored in the audit log as a person reads it, in English like everything the database keeps.
-const roleLabel = (role: WorkspaceRole) => (role === 'admin' ? 'Admin' : 'Member')
 export const BOX_SCOPE_LABELS: Record<BoxScope, string> = { all: 'Every Box', assigned: 'Assigned Boxes' }
 export const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
@@ -74,15 +72,12 @@ export async function listMemberProfiles({ workspace, supabase, userId, organiza
     ]
 }
 
-export const LAST_ADMIN = 'The workspace needs at least one admin'
-
-// Whether taking `userId` out of the admins (removal, demotion, departure) would leave the
-// workspace with none. A member is never the last admin.
+// Whether taking `userId` out of the Admins (removal, departure) would leave the workspace with none.
+// Someone of any other role is never the last admin.
 export async function isLastAdmin(supabase: SupabaseClient<Database>, workspaceId: number, userId: string): Promise<boolean> {
-    const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role'] as const, { workspace_id: workspaceId, user_id: userId, organization_staff: false })
-    if (target?.role !== 'admin') return false
-    const { data: admins } = await countWorkspaceMembers(supabase, { workspace_id: workspaceId, role: 'admin' })
-    return (admins ?? 0) <= 1
+    const { data: target } = await selectMaybeSingleWithJoins(supabase, 'workspace_members', ['role'] as const, ROLE_OF_MEMBERSHIP, { workspace_id: workspaceId, user_id: userId, organization_staff: false })
+    if (!target || !isAdminMembership(target)) return false
+    return (await workspaceAdminIds(supabase, workspaceId)).length <= 1
 }
 
 export async function setMemberRole(supabase: SupabaseClient<Database>, workspaceId: number, userId: string, role: WorkspaceRole): Promise<{ error: string | null }> {
@@ -92,17 +87,6 @@ export async function setMemberRole(supabase: SupabaseClient<Database>, workspac
         .eq('workspace_id', workspaceId)
         .eq('user_id', userId)
     return { error: error?.message ?? null }
-}
-
-// Two admins stepping down at the same time both pass `isLastAdmin`, so the admins are counted
-// again once the demotion is written: the one who finds none left takes the role back.
-export async function demoteKeepingAnAdmin(supabase: SupabaseClient<Database>, workspaceId: number, userId: string): Promise<{ error: string | null }> {
-    const { error } = await setMemberRole(supabase, workspaceId, userId, 'member')
-    if (error) return { error }
-    const { data: admins } = await countWorkspaceMembers(supabase, { workspace_id: workspaceId, role: 'admin' })
-    if ((admins ?? 0) > 0) return { error: null }
-    const { error: restoreError } = await setMemberRole(supabase, workspaceId, userId, 'admin')
-    return { error: restoreError ?? LAST_ADMIN }
 }
 
 export type MemberEntry = { userId: string; email: string | null; name: string | null; role: WorkspaceRole; roleId: string | null; boxScope: BoxScope }
@@ -133,16 +117,19 @@ export async function revokeInvitation(supabase: SupabaseClient<Database>, works
     return { ok: true }
 }
 
+// How the audit log names the role a row holds, in English like everything the database keeps.
+async function auditLabelOfRole(supabase: SupabaseClient<Database>, workspaceId: number, roleId: string | null | undefined): Promise<string | null> {
+    if (!roleId) return null
+    const { data } = await selectMaybeSingle(supabase, 'workspace_roles', ['kind', 'default_key', 'name'] as const, { id: roleId, workspace_id: workspaceId })
+    return data ? roleLabelOf({ kind: data.kind, defaultKey: data.default_key, name: data.name }) : null
+}
+
 // Told to the workspace's webhooks once an invitation became a membership: an ordinary member, whom
 // the workspace already lists, never someone of the organization's team. The audit log keeps the role
 // they arrived with.
 export async function announceMemberJoined(supabase: SupabaseClient<Database>, workspaceId: number, userId: string, role: WorkspaceRole, roleId?: string | null): Promise<void> {
-    const [identities, { data: roleRow }] = await Promise.all([
-        resolveMemberIdentities(supabase, [userId]).catch(() => null),
-        roleId ? selectMaybeSingle(supabase, 'workspace_roles', ['kind', 'default_key', 'name'] as const, { id: roleId, workspace_id: workspaceId }) : Promise.resolve({ data: null }),
-    ])
+    const [identities, arrivedAs] = await Promise.all([resolveMemberIdentities(supabase, [userId]).catch(() => null), auditLabelOfRole(supabase, workspaceId, roleId)])
     const identity = identities?.get(userId)
-    const arrivedAs = roleRow ? roleLabelOf({ kind: roleRow.kind, defaultKey: roleRow.default_key, name: roleRow.name }) : roleLabel(role)
     void recordAudit(workspaceId, { kind: 'member', userId }, { action: 'roleChanged', target: identity?.name ?? identity?.email ?? userId, before: null, after: arrivedAs })
     await emitMemberEvent(workspaceId, 'member.joined', { id: userId, email: identity?.email, name: identity?.name, role })
 }
@@ -170,32 +157,13 @@ export async function removeMember(supabase: SupabaseClient<Database>, workspace
     return { ok: true }
 }
 
-export async function changeMemberRole(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, role: WorkspaceRole, by: AuditBy): Promise<MemberChange> {
-    const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
-    if (!target) return failure('userNotMember')
-    if (target.role === role) return { ok: true }
-    if (role === 'member' && (await isLastAdmin(supabase, workspaceId, targetUserId))) return failure('needsAdmin')
-
-    const { error } = role === 'member' ? await demoteKeepingAnAdmin(supabase, workspaceId, targetUserId) : await setMemberRole(supabase, workspaceId, targetUserId, role)
-    if (error) return error === LAST_ADMIN ? failure('needsAdmin') : { ok: false, error }
-    const identity = (await resolveMemberIdentities(supabase, [targetUserId]).catch(() => null))?.get(targetUserId)
-    void recordAudit(workspaceId, by, { action: 'roleChanged', target: identity?.name ?? identity?.email ?? targetUserId, before: roleLabel(target.role), after: roleLabel(role) })
-    return { ok: true }
-}
-
-// Whether a role reaches every Box whatever the scope: Admin, and any role with `boxes.manageAll`.
-async function roleManagesEveryBox(supabase: SupabaseClient<Database>, workspaceId: number, roleId: string | null, legacyRole: WorkspaceRole): Promise<boolean> {
-    if (!roleId) return legacyRole === 'admin'
-    const { data } = await selectMaybeSingle(supabase, 'workspace_roles', ['kind', 'permissions'] as const, { id: roleId, workspace_id: workspaceId })
-    return data ? rolePermissions({ kind: data.kind as WorkspaceRoleKind, permissions: data.permissions }).has('boxes.manageAll') : legacyRole === 'admin'
-}
-
 // Whether a member uses every Box open to the workspace or only the ones named to them. A role that
 // manages every Box reaches them whatever the scope, so theirs is not changed.
 export async function changeMemberBoxScope(supabase: SupabaseClient<Database>, workspaceId: number, targetUserId: string, boxScope: BoxScope, by: AuditBy): Promise<MemberChange> {
-    const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role', 'role_id', 'box_scope'] as const, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
+    const { data: target } = await selectMaybeSingleWithJoins(supabase, 'workspace_members', ['role', 'box_scope'] as const, ROLE_OF_MEMBERSHIP, { user_id: targetUserId, workspace_id: workspaceId, organization_staff: false })
     if (!target) return failure('userNotMember')
-    if (await roleManagesEveryBox(supabase, workspaceId, target.role_id, target.role)) return failure('adminsReachEveryBox')
+    // Admin, and any role with `boxes.manageAll`, reaches every Box whatever the scope.
+    if (permissionsOfMembership(target).has('boxes.manageAll')) return failure('adminsReachEveryBox')
     if (toBoxScope(target.box_scope) === boxScope) return { ok: true }
 
     const { error } = await supabase.from('workspace_members').update<Database['public']['Tables']['workspace_members']['Update']>({ box_scope: boxScope }).eq('user_id', targetUserId).eq('workspace_id', workspaceId)
@@ -263,7 +231,9 @@ export async function inviteMember({ supabase, workspace, invitedBy, auditBy }: 
 
     // After the response: the invitation is saved, and the board the email opens on can take a cold
     // capture without holding the caller.
-    void recordAudit(workspace.id, auditBy ?? { kind: 'member', userId: invitedBy.userId }, { action: 'memberInvited', target: email, after: chosenLabel ?? roleLabel(role ?? existingInvite?.role ?? 'member') })
+    // A new invitation named no role is a Member's; a pending one keeps its own.
+    const invitedAs = chosenLabel ?? (existingInvite ? await auditLabelOfRole(supabase, workspace.id, existingInvite.role_id) : 'Member')
+    void recordAudit(workspace.id, auditBy ?? { kind: 'member', userId: invitedBy.userId }, { action: 'memberInvited', target: email, after: invitedAs })
     const brand = await workspaceBrand(workspace.id)
     const inviteUrl = `${brandAppUrl(brand)}/invite/${token}`
     if (!notify) return { ok: true, inviteUrl }

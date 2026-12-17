@@ -340,8 +340,7 @@
             "nobody": "Personne pour l'instant"
         },
         "editors": {
-            "peopleOnly": "Personnes uniquement",
-            "adminOnly": "Seul un admin choisit les coworkers qui peuvent le modifier"
+            "peopleOnly": "Personnes uniquement"
         },
         "shareDialog": {
             "title": "Partager {name} dans le Brain",

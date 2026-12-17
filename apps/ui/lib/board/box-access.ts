@@ -1,4 +1,4 @@
-import { accessReaches, boxAccessOf as roleBoxAccess, permissionBoxLevel, type PermissionKey } from '@rerun/contracts'
+import { accessReaches, boxAccessOf as roleBoxAccess, permissionBoxLevel, type BoxAccess, type PermissionKey } from '@rerun/contracts'
 
 import { toBoxScope, type BoxScope } from '@/app/api/_auth/box-scope'
 import { legacyPermissions } from '@/lib/auth/role-permissions'
@@ -6,7 +6,7 @@ import { legacyPermissions } from '@/lib/auth/role-permissions'
 // The access rule of a Box, for the server (app/api/_auth/access.ts) and the board alike; the database
 // holds the same in visible_space_ids(). The board only decides which buttons are open with it: every
 // write is checked again on the server and by RLS.
-export type BoxAccess = 'none' | 'use' | 'manage'
+export type { BoxAccess }
 export type AccessLevel = 'use' | 'manage'
 export type SpaceVisibility = 'workspace' | 'restricted'
 
@@ -60,6 +60,5 @@ export function viewerCanInSpaces(viewer: BoxViewer, key: PermissionKey, spaces:
     return spaceIds.every(spaceId => permissionRefusal({ permissions, key, access: boxAccessFor(viewer, spaceId ? spaces.find(space => space.id === spaceId) : undefined, grants) }) === null)
 }
 
-export const BOX_MANAGE_REASON = 'Only an admin or a manager of this Box can change this'
 export const BOX_MANAGE_ACTION_REASON = 'Only an admin or a manager of this Box can do this'
 export const ACCESS_LOST_MESSAGE = 'You no longer have access to this Box'

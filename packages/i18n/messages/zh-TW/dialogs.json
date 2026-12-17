@@ -229,7 +229,6 @@
         "teammate": "團隊成員",
         "adminOnly": "只有管理員可以變更 Box 的存取權",
         "adminsAlways": "管理員一律擁有存取權",
-        "manageReason": "只有管理員或此 Box 的管理者可以變更此設定",
         "outcome": {
             "admin": "管理員保有所有 Box 的存取權；這只會移除這一列。",
             "restricted": "對方會立即失去此 Box 及其同事的存取權。",

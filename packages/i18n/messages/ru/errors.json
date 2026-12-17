@@ -74,8 +74,6 @@
     "accountNotFound": "Аккаунт не найден",
     "adminOnlyDefaultModel": "Менять модель рабочего пространства по умолчанию может только администратор.",
     "adminOnlyBackupModels": "Менять резервные модели рабочего пространства может только администратор.",
-    "adminOnlyBrainSkillDelete": "Удалять навык Brain может только администратор.",
-    "adminOnlyBrainSkillEditors": "Только администратор выбирает, какие коллеги могут редактировать навык Brain.",
     "missingFileTarget": "Не указан agentId или scope=shared",
     "signInToEditAccount": "Войдите, чтобы изменить аккаунт.",
     "saveNameFailed": "Не удалось сохранить ваше имя.",

@@ -10,7 +10,6 @@
         "delete": "למחוק",
         "manageAccess": "לנהל גישה",
         "boxAccessAdminOnly": "רק מנהל מערכת יכול לשנות למי יש גישה ל-Box",
-        "manageReason": "רק מנהל מערכת או מנהל של ה-Box הזה יכול לעשות את זה",
         "untitledBox": "Box ללא שם",
         "thisCoworker": "העמית הזה"
     },

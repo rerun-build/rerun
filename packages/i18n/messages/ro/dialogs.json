@@ -229,7 +229,6 @@
         "teammate": "Coleg",
         "adminOnly": "Doar un administrator poate schimba cine are acces la un Box",
         "adminsAlways": "Administratorii au întotdeauna acces",
-        "manageReason": "Doar un administrator sau un manager al acestui Box poate schimba acest lucru",
         "outcome": {
             "admin": "Administratorii păstrează accesul la fiecare Box; acest lucru elimină doar rândul.",
             "restricted": "Persoana pierde imediat accesul la acest Box și la coworkerii lui.",

@@ -350,7 +350,7 @@ async function reachOf(supabase: ServiceRoleClient, workspaceId: number, agent: 
     const agentId = agent?.id ?? null
     const [{ data: session }, { data: memberships }] = await Promise.all([
         agentId && notification.sessionId ? selectMaybeSingle(supabase, 'sessions', ['id', 'source', 'owner_user_id'] as const, { agent_id: agentId, engine_session_id: notification.sessionId }) : Promise.resolve({ data: null }),
-        selectWorkspaceMembers(supabase, ['user_id', 'role', 'box_scope'] as const, { workspace_id: workspaceId }),
+        selectWorkspaceMembers(supabase, ['user_id', 'role', 'role_id', 'box_scope'] as const, { workspace_id: workspaceId }),
     ])
     // A conversation held by one member is theirs alone, and a run of a coworker whose conversations
     // are private reaches nobody when the hub does not know whose it is.

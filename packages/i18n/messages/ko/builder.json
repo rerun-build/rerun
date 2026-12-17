@@ -10,7 +10,6 @@
         "delete": "삭제",
         "manageAccess": "접근 권한 관리",
         "boxAccessAdminOnly": "관리자만 Box 접근 권한을 바꿀 수 있어요",
-        "manageReason": "관리자나 이 Box의 관리자만 할 수 있어요",
         "untitledBox": "이름 없는 Box",
         "thisCoworker": "이 동료"
     },

@@ -3,7 +3,7 @@ import type { Database } from '@/app/api/database.types'
 import { legacyRoleOf } from '@rerun/contracts'
 
 import type { BoxScope, WorkspaceRole } from '@/app/api/_auth/ownership'
-import { changeMemberRole, INVITE_TTL_MS, inviteMember, listMembersAndInvites, removeMember, revokeInvitation, type InviteResult, type InviteEntry, type InviteScope, type MemberEntry } from '@/app/api/_services/members.service'
+import { INVITE_TTL_MS, inviteMember, isLastAdmin, listMembersAndInvites, removeMember, revokeInvitation, setMemberRole, type InviteResult, type InviteEntry, type InviteScope, type MemberEntry } from '@/app/api/_services/members.service'
 import { adminEditor, assignMemberRoleAs, listWorkspaceRoles, resolveWorkspaceRole, type WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
 import { roleLabelOf } from '@/lib/auth/role-permissions'
 import { requireOrganizationWorkspace, type OrganizationContext } from '@/ee/services/organization-context.service'
@@ -37,8 +37,8 @@ export async function inviteWithRole(ctx: OrganizationContext, workspace: Invite
     const scope: InviteScope = { supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null }, auditBy: BY_ORGANIZATION }
     const chosen = await resolveWorkspaceRole(ctx.supabase, workspace.id, role)
     if (chosen) return inviteMember(scope, email, boxScope, legacyRoleOf(chosen.kind), { notify, roleId: chosen.id, roleLabel: roleLabelOf(chosen) })
-    // A workspace whose roles are not written yet (a database behind) takes the legacy value, which the
-    // database turns into its role.
+    // A workspace with no roles to read (a fixture: the database seeds every workspace) takes the legacy
+    // value, which the database turns into its role.
     return isLegacyRole(role) ? inviteMember(scope, email, boxScope, role, { notify }) : failure('roleNotFound')
 }
 
@@ -97,6 +97,16 @@ export async function removeOrganizationWorkspaceMember(ctx: OrganizationContext
 export async function setOrganizationWorkspaceMemberRole(ctx: OrganizationContext, workspaceId: number, userId: string, role: RoleRef): Promise<Change> {
     await requireOrganizationWorkspace(ctx, workspaceId)
     const chosen = await resolveWorkspaceRole(ctx.supabase, workspaceId, role)
-    if (!chosen) return isLegacyRole(role) ? changeMemberRole(ctx.supabase, workspaceId, userId, role, BY_ORGANIZATION) : failure('roleNotFound')
+    if (!chosen) return isLegacyRole(role) ? setLegacyRole(ctx, workspaceId, userId, role) : failure('roleNotFound')
     return assignMemberRoleAs(adminEditor(ctx.supabase, workspaceId, BY_ORGANIZATION), userId, chosen.id)
+}
+
+// The legacy value, for a workspace with no roles to read (a fixture), as inviteWithRole takes it.
+async function setLegacyRole({ supabase }: OrganizationContext, workspaceId: number, userId: string, role: WorkspaceRole): Promise<Change> {
+    const { data: target } = await selectMaybeSingle(supabase, 'workspace_members', ['role'] as const, { user_id: userId, workspace_id: workspaceId, organization_staff: false })
+    if (!target) return failure('userNotMember')
+    if (target.role === role) return { ok: true }
+    if (role === 'member' && (await isLastAdmin(supabase, workspaceId, userId))) return failure('needsAdmin')
+    const { error } = await setMemberRole(supabase, workspaceId, userId, role)
+    return error ? { ok: false, error } : { ok: true }
 }

@@ -229,7 +229,6 @@
         "teammate": "Ekip arkadaşı",
         "adminOnly": "Bir Box'a kimin erişebileceğini yalnızca bir yönetici değiştirebilir",
         "adminsAlways": "Yöneticiler her zaman erişebilir",
-        "manageReason": "Bunu yalnızca bir yönetici veya bu Box'ın yöneticisi değiştirebilir",
         "outcome": {
             "admin": "Yöneticiler her Box'a erişimini korur; bu yalnızca satırı kaldırır.",
             "restricted": "Bu Box'a ve coworker'larına erişimini hemen kaybeder.",

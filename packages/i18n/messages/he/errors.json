@@ -74,8 +74,6 @@
     "accountNotFound": "החשבון לא נמצא",
     "adminOnlyDefaultModel": "רק מנהל יכול לשנות את מודל ברירת המחדל של סביבת העבודה.",
     "adminOnlyBackupModels": "רק מנהל יכול לשנות את מודלי הגיבוי של סביבת העבודה.",
-    "adminOnlyBrainSkillDelete": "רק מנהל יכול למחוק מיומנות מה-Brain.",
-    "adminOnlyBrainSkillEditors": "רק מנהל בוחר אילו עמיתים יכולים לערוך מיומנות של ה-Brain.",
     "missingFileTarget": "חסר agentId או scope=shared",
     "signInToEditAccount": "יש להתחבר כדי לערוך את החשבון שלך.",
     "saveNameFailed": "לא ניתן היה לשמור את השם שלך.",

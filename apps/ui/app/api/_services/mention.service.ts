@@ -32,7 +32,7 @@ type MentionedAgent = Pick<AccessedAgent, 'id' | 'workspace_id' | 'kind' | 'spac
 // open to them. Handles are worked out over the whole workspace, so each member reads the same ones.
 async function membersWithHandles(supabase: ServiceRoleClient, agent: MentionedAgent): Promise<MentionMember[]> {
     const [{ data: memberships }, { data: agents }] = await Promise.all([
-        selectWorkspaceMembers(supabase, ['user_id', 'role', 'box_scope'] as const, { workspace_id: agent.workspace_id }),
+        selectWorkspaceMembers(supabase, ['user_id', 'role', 'role_id', 'box_scope'] as const, { workspace_id: agent.workspace_id }),
         selectMany(supabase, 'agents', ['handle'] as const, { workspace_id: agent.workspace_id }),
     ])
     const rows = memberships ?? []

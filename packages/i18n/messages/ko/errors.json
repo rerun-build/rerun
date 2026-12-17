@@ -74,8 +74,6 @@
     "accountNotFound": "계정을 찾을 수 없어요",
     "adminOnlyDefaultModel": "관리자만 워크스페이스의 기본 모델을 바꿀 수 있어요.",
     "adminOnlyBackupModels": "관리자만 워크스페이스의 백업 모델을 바꿀 수 있어요.",
-    "adminOnlyBrainSkillDelete": "관리자만 브레인의 스킬을 삭제할 수 있어요.",
-    "adminOnlyBrainSkillEditors": "브레인 스킬을 편집할 수 있는 동료는 관리자만 고를 수 있어요.",
     "missingFileTarget": "agentId 또는 scope=shared가 없어요",
     "signInToEditAccount": "계정을 수정하려면 로그인하세요.",
     "saveNameFailed": "이름을 저장하지 못했어요.",

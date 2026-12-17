@@ -340,8 +340,7 @@
             "nobody": "Chưa có ai"
         },
         "editors": {
-            "peopleOnly": "Chỉ con người",
-            "adminOnly": "Chỉ quản trị viên mới chọn coworker nào được sửa skill này"
+            "peopleOnly": "Chỉ con người"
         },
         "shareDialog": {
             "title": "Chia sẻ {name} vào Brain",

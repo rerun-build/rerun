@@ -11,7 +11,7 @@ vi.mock('next/server', () => ({ after: vi.fn() }))
 vi.mock('@/app/api/_services/remote-computers.service', () => ({ revokeMemberComputers: vi.fn(async () => {}) }))
 vi.mock('@/app/api/_services/audit.service', () => ({ recordAudit: mocks.recordAudit }))
 
-const { changeMemberRole, removeMember } = await import('./members.service')
+const { removeMember } = await import('./members.service')
 
 let world: OrganizationWorld
 const BY = { kind: 'member', userId: OWNER } as const
@@ -23,17 +23,6 @@ beforeEach(() => {
 })
 
 describe('the audit log of the members', () => {
-    it('keeps a role change, from and to, signed by who made it', async () => {
-        await expect(changeMemberRole(world.client, AGENCY_HOME, ADMIN, 'admin', BY)).resolves.toEqual({ ok: true })
-        expect(mocks.recordAudit).toHaveBeenCalledExactlyOnceWith(AGENCY_HOME, BY, expect.objectContaining({ action: 'roleChanged', before: 'Member', after: 'Admin' }))
-    })
-
-    it('writes nothing for a role that does not change, nor for one refused', async () => {
-        await changeMemberRole(world.client, AGENCY_HOME, OWNER, 'admin', BY)
-        await changeMemberRole(world.client, AGENCY_HOME, 'nobody', 'admin', BY)
-        expect(mocks.recordAudit).not.toHaveBeenCalled()
-    })
-
     it('keeps a member removed', async () => {
         // A member who has another workspace to go to, so they can leave this one.
         world = organizationWorld({ workspace_members: [memberRow(OWNER, AGENCY_HOME), memberRow(ADMIN, AGENCY_HOME, { role: 'member' }), memberRow(ADMIN, CLIENT, { role: 'member' })] })

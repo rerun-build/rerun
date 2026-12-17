@@ -340,8 +340,7 @@
             "nobody": "Henüz kimse yok"
         },
         "editors": {
-            "peopleOnly": "Yalnızca kişiler",
-            "adminOnly": "Hangi coworker'ların düzenleyebileceğini yalnızca bir yönetici seçer"
+            "peopleOnly": "Yalnızca kişiler"
         },
         "shareDialog": {
             "title": "{name} skill'ini Brain ile paylaş",

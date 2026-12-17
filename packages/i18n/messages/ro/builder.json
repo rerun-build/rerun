@@ -10,7 +10,6 @@
         "delete": "Ștergeți",
         "manageAccess": "Gestionați accesul",
         "boxAccessAdminOnly": "Doar un administrator poate schimba cine are acces la un Box",
-        "manageReason": "Doar un administrator sau un manager al acestui Box poate face asta",
         "untitledBox": "Box fără nume",
         "thisCoworker": "acest coworker"
     },

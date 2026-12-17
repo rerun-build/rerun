@@ -340,8 +340,7 @@
             "nobody": "Nog niemand"
         },
         "editors": {
-            "peopleOnly": "Alleen mensen",
-            "adminOnly": "Alleen een admin kiest welke coworkers deze mogen bewerken"
+            "peopleOnly": "Alleen mensen"
         },
         "shareDialog": {
             "title": "{name} delen met het Brain",

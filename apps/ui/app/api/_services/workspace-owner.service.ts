@@ -1,5 +1,5 @@
 import { earliestAdminFirst } from '@/app/api/_auth/ownership'
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { selectWorkspaceMembersWithRole } from '@/app/api/_auth/workspace-members'
 import { accountEmail } from '@/lib/auth/account-email'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -10,7 +10,7 @@ export type WorkspaceOwner = { userId: string; email: string }
 // events attach to the same person. Ignores email prefs — this is analytics identity, not a mailing.
 export async function resolveWorkspaceOwner(workspaceId: number): Promise<WorkspaceOwner | null> {
     const supabase = createServiceRoleClient()
-    const { data: members } = await selectWorkspaceMembers(supabase, ['user_id', 'role'] as const, { workspace_id: workspaceId })
+    const { data: members } = await selectWorkspaceMembersWithRole(supabase, ['user_id', 'role'] as const, { workspace_id: workspaceId })
     const owner = earliestAdminFirst(members ?? [])
     if (!owner) return null
     const email = await accountEmail(supabase, owner.user_id)

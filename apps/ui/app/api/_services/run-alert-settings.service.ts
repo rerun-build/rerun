@@ -11,7 +11,7 @@ import { coworkersReachedBy, ROUTINE_END_EVENTS, routineOf, RUN_END_EVENTS, work
 type Client = SupabaseClient<Database>
 type MemberUpdate = Database['public']['Tables']['workspace_members']['Update']
 
-export type AlertOwner = { workspaceId: number; userId: string; role: Database['public']['Enums']['workspace_role']; boxScope: string; organizationStaff?: boolean }
+export type AlertOwner = { workspaceId: number; userId: string; role: Database['public']['Enums']['workspace_role']; roleId?: string | null; boxScope: string; organizationStaff?: boolean }
 
 export async function readRunAlerts(supabase: Client, { workspaceId, userId }: AlertOwner): Promise<RunAlert[]> {
     const { data, error } = await selectMaybeSingle(supabase, 'workspace_members', ['run_alerts'] as const, { workspace_id: workspaceId, user_id: userId })
@@ -61,7 +61,7 @@ export async function firedThisWeek(supabase: Client, { workspaceId, userId }: A
 // decide when it goes off. Null when the history cannot tell.
 export async function estimateRunAlert(supabase: Client, owner: AlertOwner, alert: RunAlert, now: number = Date.now()): Promise<number | null> {
     const coworkers = await workspaceCoworkers(supabase, owner.workspaceId)
-    const reached = (await coworkersReachedBy(supabase, owner.workspaceId, coworkers, [{ user_id: owner.userId, role: owner.role, box_scope: owner.boxScope }])).get(owner.userId)
+    const reached = (await coworkersReachedBy(supabase, owner.workspaceId, coworkers, [{ user_id: owner.userId, role: owner.role, role_id: owner.roleId, box_scope: owner.boxScope }])).get(owner.userId)
     const agentIds = [...(reached ?? [])]
     if (!agentIds.length) return 0
     const since = new Date(now - ESTIMATE_WINDOW_MS).toISOString()

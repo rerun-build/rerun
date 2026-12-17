@@ -20,7 +20,6 @@ vi.mock('@/lib/foreman/profile', () => ({ mergeForeman: (...args: unknown[]) => 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
     requireWorkspaceContext: async () => ({ userId: 'user-1', authUser: { id: 'user-1' }, workspace, role: 'admin', supabase: {} }),
-    requireAdminContext: async () => ({ userId: 'user-1', authUser: { id: 'user-1' }, workspace, role: 'admin', supabase: {} }),
 }))
 
 const { POST } = await import('./route')

@@ -74,8 +74,6 @@
     "accountNotFound": "Contul nu a fost găsit",
     "adminOnlyDefaultModel": "Doar un administrator poate schimba modelul implicit al spațiului de lucru.",
     "adminOnlyBackupModels": "Doar un administrator poate schimba modelele de rezervă ale spațiului de lucru.",
-    "adminOnlyBrainSkillDelete": "Doar un administrator poate șterge un skill din Brain.",
-    "adminOnlyBrainSkillEditors": "Doar un administrator alege ce coworkeri pot edita un skill din Brain.",
     "missingFileTarget": "Lipsește agentId sau scope=shared",
     "signInToEditAccount": "Conectați-vă pentru a vă edita contul.",
     "saveNameFailed": "Numele nu a putut fi salvat.",

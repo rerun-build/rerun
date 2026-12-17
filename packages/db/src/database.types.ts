@@ -5062,7 +5062,7 @@ export type Database = {
           id: string
           invited_by: string | null
           role: Database["public"]["Enums"]["workspace_role"]
-          role_id: string | null
+          role_id: string
           status: string
           token: string
           workspace_id: number
@@ -5076,7 +5076,7 @@ export type Database = {
           id?: string
           invited_by?: string | null
           role?: Database["public"]["Enums"]["workspace_role"]
-          role_id?: string | null
+          role_id?: string
           status?: string
           token: string
           workspace_id: number
@@ -5090,7 +5090,7 @@ export type Database = {
           id?: string
           invited_by?: string | null
           role?: Database["public"]["Enums"]["workspace_role"]
-          role_id?: string | null
+          role_id?: string
           status?: string
           token?: string
           workspace_id?: number
@@ -5127,7 +5127,7 @@ export type Database = {
           organization_staff: boolean
           pinned_models: Json
           role: Database["public"]["Enums"]["workspace_role"]
-          role_id: string | null
+          role_id: string
           run_alerts: Json
           user_id: string
           workspace_id: number
@@ -5139,7 +5139,7 @@ export type Database = {
           organization_staff?: boolean
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
-          role_id?: string | null
+          role_id?: string
           run_alerts?: Json
           user_id: string
           workspace_id: number
@@ -5151,7 +5151,7 @@ export type Database = {
           organization_staff?: boolean
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
-          role_id?: string | null
+          role_id?: string
           run_alerts?: Json
           user_id?: string
           workspace_id?: number
@@ -5653,7 +5653,6 @@ export type Database = {
           updated_at: string | null
         }[]
       }
-      current_admin_workspace_ids: { Args: never; Returns: number[] }
       current_workspace_ids: { Args: never; Returns: number[] }
       email_domain_is_blocked: { Args: { p_email: string }; Returns: boolean }
       engine_box_disk_latest: {

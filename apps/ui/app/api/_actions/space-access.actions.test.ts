@@ -101,9 +101,9 @@ describe('getSpaceAccessAction', () => {
                 { userId: 'user-3', access: 'use', grantedBy: ME, createdBox: false },
             ],
             members: [
-                { userId: ME, email: 'me@acme.test', role: 'admin' },
-                { userId: 'user-2', email: 'two@acme.test', role: 'member' },
-                { userId: 'user-3', email: null, role: 'member' },
+                { userId: ME, email: 'me@acme.test', reachesEveryBox: true },
+                { userId: 'user-2', email: 'two@acme.test', reachesEveryBox: false },
+                { userId: 'user-3', email: null, reachesEveryBox: false },
             ],
         })
     })
@@ -230,7 +230,7 @@ describe('listMemberAccessAction', () => {
         expect(result).toEqual({
             ok: true,
             userId: 'user-2',
-            role: 'member',
+            reachesEveryBox: false,
             boxScope: 'all',
             boxes: [
                 { spaceId: 'open', name: 'Box open', agentCount: 2, visibility: 'workspace', access: 'use', source: 'workspace' },
@@ -254,7 +254,7 @@ describe('listMemberAccessAction', () => {
 
         const result = await listMemberAccessAction('user-2')
 
-        expect(result).toMatchObject({ ok: true, role: 'admin', boxes: [{ spaceId: 'closed', access: 'manage', source: 'admin' }] })
+        expect(result).toMatchObject({ ok: true, reachesEveryBox: true, boxes: [{ spaceId: 'closed', access: 'manage', source: 'admin' }] })
     })
 
     it('lets a member read themselves, without the Boxes closed to them', async () => {

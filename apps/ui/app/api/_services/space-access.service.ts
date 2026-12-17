@@ -2,10 +2,11 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { toAccessLevel, type AccessLevel } from '@/app/api/_auth/access'
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { selectWorkspaceMembers, selectWorkspaceMembersWithRole } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import type { AuditBy } from '@/app/api/_services/audit.service'
 import { recordMemberBoxAccess } from '@/app/api/_services/members.service'
+import { permissionsOfMembership } from '@/lib/auth/role-permissions'
 import { failure, type ActionFailure } from '@/lib/i18n/action-error'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -46,12 +47,12 @@ export async function grantSpaceAccess(supabase: Client, { workspaceId, spaceId,
     if (!space) return failure('boxNotFound')
 
     const [{ data: memberRows }, { data: existingRows }] = await Promise.all([
-        selectWorkspaceMembers(supabase, ['user_id', 'role'] as const, { workspace_id: workspaceId, user_id: targets }),
+        selectWorkspaceMembersWithRole(supabase, ['user_id', 'role'] as const, { workspace_id: workspaceId, user_id: targets }),
         selectMany(supabase, 'space_members', ['user_id', 'granted_by', 'access'] as const, { space_id: spaceId, user_id: targets }),
     ])
-    const roleOf = new Map((memberRows ?? []).map(m => [m.user_id, m.role]))
-    if (targets.some(id => !roleOf.has(id))) return failure('userNotMember')
-    if (targets.some(id => roleOf.get(id) === 'admin')) return failure('adminsAlwaysReachBoxes')
+    const reachesEveryBox = new Map((memberRows ?? []).map(m => [m.user_id, permissionsOfMembership(m).has('boxes.manageAll')]))
+    if (targets.some(id => !reachesEveryBox.has(id))) return failure('userNotMember')
+    if (targets.some(id => reachesEveryBox.get(id))) return failure('adminsAlwaysReachBoxes')
 
     const grantedBy = new Map((existingRows ?? []).map(row => [row.user_id, row.granted_by]))
     const rows: SpaceMemberInsert[] = targets.map(id => ({ space_id: spaceId, user_id: id, workspace_id: workspaceId, access, granted_by: grantedBy.has(id) ? grantedBy.get(id) : grantor }))

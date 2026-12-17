@@ -41,14 +41,13 @@ export function BoxAccessAddPeople({ members, listedUserIds, profileOf, onBack, 
                 .map((member): ComboboxOption => {
                     const profile = profileOf(member.userId)
                     const { title, email } = personLabel(profile, member.email, copy.teammate)
-                    const isAdmin = member.role === 'admin'
                     return {
                         value: member.userId,
                         label: title,
                         keywords: [title, email ?? ''],
                         leading: <CardAvatar src={profile?.photo} fileUrl={asIs} name={title} className="size-5" />,
-                        disabled: isAdmin,
-                        hint: isAdmin ? copy.adminsAlways : undefined,
+                        disabled: member.reachesEveryBox,
+                        hint: member.reachesEveryBox ? copy.adminsAlways : undefined,
                     }
                 })
                 .sort((a, b) => Number(!!a.disabled) - Number(!!b.disabled)),

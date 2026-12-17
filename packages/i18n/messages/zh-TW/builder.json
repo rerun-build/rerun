@@ -10,7 +10,6 @@
         "delete": "刪除",
         "manageAccess": "管理存取權",
         "boxAccessAdminOnly": "只有管理員可以變更誰能存取 Box",
-        "manageReason": "只有管理員或此 Box 的管理者可以執行此操作",
         "untitledBox": "未命名的 Box",
         "thisCoworker": "這位同事"
     },

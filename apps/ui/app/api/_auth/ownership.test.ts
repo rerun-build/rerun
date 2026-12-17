@@ -5,19 +5,19 @@ const mocks = vi.hoisted(() => ({
     selectSingle: vi.fn(),
     selectMaybeSingle: vi.fn(),
     selectAll: vi.fn(),
+    selectManyWithJoins: vi.fn(),
     client: {},
 }))
 
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => mocks.client }))
-vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle: mocks.selectSingle, selectMaybeSingle: mocks.selectMaybeSingle, selectAll: mocks.selectAll }))
+vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle: mocks.selectSingle, selectMaybeSingle: mocks.selectMaybeSingle, selectAll: mocks.selectAll, selectManyWithJoins: mocks.selectManyWithJoins }))
 
 const {
     AuthorizationError,
     UnauthenticatedError,
     assertSpaceInWorkspace,
     assertSpaceOwnedBy,
-    requireAdminContext,
     requireWorkspaceContext,
     requireWorkspaceId,
     workspaceFounderUserId,
@@ -115,42 +115,30 @@ describe('assertSpaceInWorkspace', () => {
     })
 })
 
-describe('requireAdminContext', () => {
-    it('hands an admin their context', async () => {
-        mocks.getServerSession.mockResolvedValue({ ...sessionIn(1), membership: { role: 'admin', box_scope: 'all' } })
-        await expect(requireAdminContext()).resolves.toMatchObject({ userId: 'u1', role: 'admin' })
-    })
-
-    it('refuses a member with the reason given', async () => {
-        const error = await requireAdminContext('adminOnlyMembers').catch(e => e)
-        expect(error).toBeInstanceOf(AuthorizationError)
-        expect(error.message).toBe('Only an admin can manage members')
-        expect(error.code).toBe('adminOnlyMembers')
-    })
-})
-
 describe('workspaceFounderUserId', () => {
-    it('answers the earliest admin, ordered by created_at', async () => {
-        mocks.selectAll.mockResolvedValue({ data: [{ user_id: 'first', role: 'member' }, { user_id: 'second', role: 'admin' }, { user_id: 'third', role: 'admin' }], error: null })
+    const roleRow = (kind: string) => ({ id: `role-${kind}`, kind, permissions: [] })
+
+    it('answers the earliest Admin, ordered by created_at, whatever the legacy column says', async () => {
+        mocks.selectManyWithJoins.mockResolvedValue({ data: [{ user_id: 'first', role: 'member', roleRow: roleRow('default') }, { user_id: 'second', role: 'member', roleRow: roleRow('admin') }, { user_id: 'third', role: 'admin', roleRow: roleRow('admin') }], error: null })
         await expect(workspaceFounderUserId(1)).resolves.toBe('second')
     })
 
     it('falls back on the earliest member when no admin is left', async () => {
-        mocks.selectAll.mockResolvedValue({ data: [{ user_id: 'first', role: 'member' }, { user_id: 'second', role: 'member' }], error: null })
+        mocks.selectManyWithJoins.mockResolvedValue({ data: [{ user_id: 'first', role: 'member', roleRow: roleRow('default') }, { user_id: 'second', role: 'member', roleRow: roleRow('custom') }], error: null })
         await expect(workspaceFounderUserId(1)).resolves.toBe('first')
-        const [, table, , filters, orderBy] = mocks.selectAll.mock.calls[0]
+        const [, table, , , filters, orderBy] = mocks.selectManyWithJoins.mock.calls[0]
         expect(table).toBe('workspace_members')
         expect(filters).toEqual({ workspace_id: 1, organization_staff: false })
         expect(orderBy).toEqual({ column: 'created_at', ascending: true })
     })
 
     it('answers null when the workspace has no member', async () => {
-        mocks.selectAll.mockResolvedValue({ data: [], error: null })
+        mocks.selectManyWithJoins.mockResolvedValue({ data: [], error: null })
         await expect(workspaceFounderUserId(1)).resolves.toBeNull()
     })
 
     it('answers null when the read fails', async () => {
-        mocks.selectAll.mockResolvedValue({ data: null, error: { message: 'boom' } })
+        mocks.selectManyWithJoins.mockResolvedValue({ data: null, error: { message: 'boom' } })
         await expect(workspaceFounderUserId(1)).resolves.toBeNull()
     })
 })

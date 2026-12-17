@@ -6,12 +6,6 @@ import { useTranslations } from 'next-intl'
 import { useRefusalInSpace, useRefusalOnAgent } from '@/hooks/useBoxAccess'
 import type { PermissionRefusal } from '@/lib/board/box-access'
 
-// Why a control of a coworker is disabled for someone who only uses its Box. The Chief of Staff sits
-// in no Box: what it keeps is a workspace admin's to change.
-export function useBoxManageReason(agentId?: string): string {
-    return useTranslations('errors')(agentId === FOREMAN_AGENT_ID ? 'adminOnly' : 'boxManagerOnlyChange')
-}
-
 // The sentence of a refusal, read without a session: a lab draws the cards that call it.
 export function useRefusalText(refusal: PermissionRefusal, agentId?: string | null): string {
     const t = useTranslations('errors')

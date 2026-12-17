@@ -28,9 +28,10 @@ export function consoleMachinePerformanceOf({ sizing: { reading, saturation } }:
 
 export type WorkspacePeople = { members: MemberEntry[]; invites: InviteEntry[]; roles: WorkspaceRoleEntry[] }
 
-// Each person by the id of their role; a row the database has not given one yet by its legacy role.
+// Each person by the id of their role; a row read without one (a fixture) by its legacy role, which the
+// organization's API takes as a role too.
 export function consoleMembersOf({ members, invites, roles }: WorkspacePeople, selfId: string): { members: ConsolePerson<string>[]; invitations: ConsoleInvitation[]; roles: WorkspaceRoleEntry[] } {
-    const roleOf = ({ role, roleId }: { role: MemberEntry['role']; roleId: string | null }) => roleId ?? roles.find(candidate => (role === 'admin' ? candidate.kind === 'admin' : candidate.defaultKey === 'member'))?.id ?? role
+    const roleOf = ({ role, roleId }: { role: MemberEntry['role']; roleId: string | null }) => roleId ?? role
     return {
         members: members.map(member => ({ userId: member.userId, name: member.name, email: member.email, photo: null, role: roleOf(member), isSelf: member.userId === selfId })),
         invitations: invites.map(invite => ({ id: invite.id, email: invite.email, role: roleOf(invite) })),

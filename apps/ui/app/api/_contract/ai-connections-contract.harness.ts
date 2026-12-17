@@ -38,10 +38,6 @@ vi.mock('@/app/api/_auth/ownership', async importOriginal => {
     return {
         ...actual,
         requireWorkspaceContext: async () => state.ctx,
-        requireAdminContext: async () => {
-            if (state.ctx?.role !== 'admin') throw new actual.AuthorizationError(actual.ADMIN_ONLY)
-            return state.ctx
-        },
     }
 })
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))

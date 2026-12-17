@@ -3,7 +3,7 @@ import type { SupabaseClient, User } from '@supabase/supabase-js'
 
 import { reconcileAgentActivation } from '@/app/api/_services/agent-activation.service'
 import { isEmailAddress, resolveMemberIdentities } from '@/app/api/_services/members.service'
-import { countWorkspaceMembers, selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { selectWorkspaceMembers, workspaceAdminIds } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { BASE_PLAN_SLUG, baseLimitsToColumns, isLifetimePlan, ORGANIZATION_PLAN_SLUG, organizationLimitsToColumns } from '@/ee/lib/billing/plans'
@@ -334,9 +334,7 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
 export async function detachWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<void> {
     const { supabase, organization } = ctx
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    const { data: admins, error: adminsError } = await countWorkspaceMembers(supabase, { workspace_id: workspaceId, role: 'admin' })
-    if (adminsError) throw new Error(adminsError.message)
-    if (!admins) throw new OrganizationAdminError('noClientAdmin')
+    if ((await workspaceAdminIds(supabase, workspaceId)).length === 0) throw new OrganizationAdminError('noClientAdmin')
     await assertMachineIdle(supabase, workspaceId)
 
     const { error: cutError } = await supabase.from('workspaces').update<WorkspaceUpdate>({ subscription_status: 'canceled' }).eq('id', workspaceId).eq('organization_id', organization.id)

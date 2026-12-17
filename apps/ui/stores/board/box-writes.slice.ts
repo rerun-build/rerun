@@ -1,7 +1,7 @@
 import { claimSpaceAction, deleteSpaceAction, renameSpaceAction } from '@/app/api/_actions/space.actions'
 import type { Database } from '@/app/api/database.types'
 import { RefusalError } from '@/hooks/useErrorText'
-import type { BoxViewer } from '@/lib/board/box-access'
+import { viewerPermissions, type BoxViewer } from '@/lib/board/box-access'
 import { isPlaced } from '@/lib/board/iso'
 import type { SpaceRect, SpaceSide } from '@/lib/board/space-layout'
 import type { SpacePublic } from '@/lib/board/types'
@@ -51,7 +51,8 @@ export const createBoxWritesSlice: BoardSlice<BoxWritesSlice> = (set, get) => ({
         const result = await claimSpaceAction({ workspaceId, name: name.trim() || null, from })
         if (!result.ok) throw new RefusalError(result)
         const userId = viewer?.userId
-        if (!userId || viewer.role !== 'member') return
+        // A role that manages every Box needs no row naming it on the new one.
+        if (!userId || !viewer.role || viewerPermissions(viewer).has('boxes.manageAll')) return
         set(state => ({
             spaceGrants: [...state.spaceGrants.filter(row => row.space_id !== result.spaceId || row.user_id !== userId), { space_id: result.spaceId, user_id: userId, access: 'manage' }],
         }))

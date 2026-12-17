@@ -74,8 +74,6 @@
     "accountNotFound": "Акаунт не знайдено",
     "adminOnlyDefaultModel": "Лише адміністратор може змінити модель робочого простору за замовчуванням.",
     "adminOnlyBackupModels": "Лише адміністратор може змінити резервні моделі робочого простору.",
-    "adminOnlyBrainSkillDelete": "Лише адміністратор може видалити навичку з Brain.",
-    "adminOnlyBrainSkillEditors": "Лише адміністратор обирає, які колеги можуть редагувати навичку з Brain.",
     "missingFileTarget": "Бракує agentId або scope=shared",
     "signInToEditAccount": "Увійдіть, щоб змінити акаунт.",
     "saveNameFailed": "Не вдалося зберегти ваше імʼя.",

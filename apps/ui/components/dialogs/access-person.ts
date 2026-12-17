@@ -32,7 +32,6 @@ export function useBoxAccessCopy() {
         teammate: t('teammate'),
         adminOnly: t('adminOnly'),
         adminsAlways: t('adminsAlways'),
-        manageReason: t('manageReason'),
         removalOutcome: (visibility: SpaceVisibility, access: AccessLevel, isAdmin: boolean) => t(`outcome.${removalOutcomeKey(visibility, access, isAdmin)}`),
         scopeOutcome: t('outcome.scope'),
         levelOutcome: (box: { visibility: SpaceVisibility }, boxScope: BoxScope) => (levelOutcomeApplies(box, boxScope) ? t('outcome.level') : null),

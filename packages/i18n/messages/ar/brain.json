@@ -340,8 +340,7 @@
             "nobody": "لا أحد بعد"
         },
         "editors": {
-            "peopleOnly": "الأشخاص فقط",
-            "adminOnly": "المسؤول وحده يختار الزملاء الذين يمكنهم تعديلها"
+            "peopleOnly": "الأشخاص فقط"
         },
         "shareDialog": {
             "title": "مشاركة {name} مع Brain",

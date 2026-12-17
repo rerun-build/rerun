@@ -10,7 +10,6 @@
         "delete": "Видалити",
         "manageAccess": "Керувати доступом",
         "boxAccessAdminOnly": "Лише адміністратор може змінювати доступ до Box",
-        "manageReason": "Це може зробити лише адміністратор або менеджер цього Box",
         "untitledBox": "Box без назви",
         "thisCoworker": "цей колега"
     },

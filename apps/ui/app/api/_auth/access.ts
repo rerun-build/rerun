@@ -109,10 +109,6 @@ export function signerIdOf(actor: Actor): string | null {
     return actor.organizationStaff ? ORGANIZATION_AUTHOR_ID : actor.userId
 }
 
-export function isAdminActor(actor: Actor): boolean {
-    return actor.kind === 'workspace' || actor.role === 'admin'
-}
-
 // The signed-in caller as an actor, in a single read: the membership row the session already proves.
 export async function requireLightSessionActor(): Promise<UserActor> {
     const { user, workspaceRefused, membership } = await getSessionWorkspace()
@@ -242,12 +238,6 @@ export async function visibleSpaceIds(actor: Actor): Promise<'all' | Set<string>
     if (can(actor, 'boxes.manageAll') || can(actor, 'boxes.seeAll')) return 'all'
     const map = await spaceAccessMap(actor)
     return new Set([...map].filter(([, access]) => access !== 'none').map(([id]) => id))
-}
-
-export async function manageableSpaceIds(actor: Actor): Promise<'all' | Set<string>> {
-    if (managesEveryBox(actor)) return 'all'
-    const map = await spaceAccessMap(actor)
-    return new Set([...map].filter(([, access]) => access === 'manage').map(([id]) => id))
 }
 
 // The coworkers of the Boxes the actor reaches, and the Chief of Staff, whom every member reaches.
