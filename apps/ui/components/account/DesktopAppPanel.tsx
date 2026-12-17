@@ -2,13 +2,13 @@
 
 import { ThisComputerSection } from '@/components/computers/ThisComputer'
 import { Button } from '@/components/ui/button'
-import { Field } from '@/components/ui/field'
-import { Switch } from '@/components/ui/switch'
+import { PanelList } from '@/components/ui/panel-list'
+import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { ShortcutRecorder } from '@/components/account/ShortcutRecorder'
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
 import { desktopAppName, desktopShell } from '@/lib/desktop-shell/client'
 import { type DesktopSettings, type DesktopUpdateState, type QuickAskShortcutKind } from '@rerun/contracts'
-import { Skeleton } from '@rerun/ui/primitives'
+import { SkeletonPanelRows } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
@@ -59,86 +59,82 @@ export function DesktopAppPanel() {
             {desktopShell('remoteComputer') && <ThisComputerSection />}
             {settings ? (
                 <>
-                    <Field orientation="row" label={t('openAtLogin')} helperText={shell.platform === 'mac' ? t('openAtLoginMac', { app: desktopAppName() }) : t('openAtLoginOther', { app: desktopAppName() })} htmlFor="desktop-open-at-login">
-                        <Switch id="desktop-open-at-login" checked={settings.openAtLogin} onCheckedChange={(openAtLogin) => void change({ openAtLogin })} />
-                    </Field>
-                    {/* Quick ask speaks to the Chief of Staff, which an organization's workspace has only once the organization gave it. */}
-                    {chiefOfStaff && (
-                        <>
-                        {shortcuts ? (
-                            <Field orientation="row" label={t('quickAsk')} helperText={quickAskShortcut ? t('quickAskOn') : t('quickAskOff')} htmlFor="desktop-quick-ask">
-                                <ShortcutRecorder
-                                    id="desktop-quick-ask"
-                                    allowDoubleControl={doubleControl}
-                                    value={quickAskShortcut}
-                                    platform={shell.platform}
-                                    onRecordingChange={(recording) => shortcuts.quickAsk.pauseShortcuts(recording)}
-                                    onChange={(accelerator) => changeShortcut('text', accelerator)}
+                    <PanelList>
+                        <PanelToggle
+                            id="desktop-open-at-login"
+                            title={t('openAtLogin')}
+                            description={shell.platform === 'mac' ? t('openAtLoginMac', { app: desktopAppName() }) : t('openAtLoginOther', { app: desktopAppName() })}
+                            checked={settings.openAtLogin}
+                            onCheckedChange={(openAtLogin) => void change({ openAtLogin })}
+                        />
+                        {/* Quick ask speaks to the Chief of Staff, which an organization's workspace has only once the organization gave it. */}
+                        {chiefOfStaff &&
+                            (shortcuts ? (
+                                <PanelRow
+                                    title={t('quickAsk')}
+                                    description={quickAskShortcut ? t('quickAskOn') : t('quickAskOff')}
+                                    actions={
+                                        <ShortcutRecorder
+                                            id="desktop-quick-ask"
+                                            allowDoubleControl={doubleControl}
+                                            value={quickAskShortcut}
+                                            platform={shell.platform}
+                                            onRecordingChange={(recording) => shortcuts.quickAsk.pauseShortcuts(recording)}
+                                            onChange={(accelerator) => changeShortcut('text', accelerator)}
+                                        />
+                                    }
                                 />
-                            </Field>
-                        ) : (
-                            <Field orientation="row" label={t('quickAsk')} helperText={t('quickAskHint', { shortcut: shortcutLabel })} htmlFor="desktop-quick-ask">
-                                <Switch id="desktop-quick-ask" checked={settings.quickAsk} onCheckedChange={(quickAsk) => void change({ quickAsk })} />
-                            </Field>
+                            ) : (
+                                <PanelToggle id="desktop-quick-ask" title={t('quickAsk')} description={t('quickAskHint', { shortcut: shortcutLabel })} checked={settings.quickAsk} onCheckedChange={(quickAsk) => void change({ quickAsk })} />
+                            ))}
+                        {chiefOfStaff && voiceShortcuts && (
+                            <PanelRow
+                                title={t('quickAskVoice')}
+                                description={quickAskVoiceShortcut ? t('quickAskVoiceOn') : t('quickAskOff')}
+                                actions={
+                                    <ShortcutRecorder
+                                        id="desktop-quick-ask-voice"
+                                        allowDoubleControl={doubleControl}
+                                        value={quickAskVoiceShortcut}
+                                        platform={shell.platform}
+                                        onRecordingChange={(recording) => voiceShortcuts.quickAsk.pauseShortcuts(recording)}
+                                        onChange={(accelerator) => changeShortcut('voice', accelerator)}
+                                    />
+                                }
+                            />
                         )}
-                        {voiceShortcuts && (
-                            <Field orientation="row" label={t('quickAskVoice')} helperText={quickAskVoiceShortcut ? t('quickAskVoiceOn') : t('quickAskOff')} htmlFor="desktop-quick-ask-voice">
-                                <ShortcutRecorder
-                                    id="desktop-quick-ask-voice"
-                                    allowDoubleControl={doubleControl}
-                                    value={quickAskVoiceShortcut}
-                                    platform={shell.platform}
-                                    onRecordingChange={(recording) => voiceShortcuts.quickAsk.pauseShortcuts(recording)}
-                                    onChange={(accelerator) => changeShortcut('voice', accelerator)}
-                                />
-                            </Field>
+                        {settings.coworkerDock !== undefined && <PanelToggle id="desktop-coworker-dock" title={t('coworkerDock')} description={t('coworkerDockHint')} checked={settings.coworkerDock} onCheckedChange={(coworkerDock) => void change({ coworkerDock })} />}
+                        {settings.notchIsland !== undefined && <PanelToggle id="desktop-notch-island" title={t('notchIsland')} description={t('notchIslandHint')} checked={settings.notchIsland} onCheckedChange={(notchIsland) => void change({ notchIsland })} />}
+                        {settings.notchIsland && settings.notchIslandSounds !== undefined && (
+                            <PanelToggle id="desktop-notch-island-sounds" title={t('notchIslandSounds')} description={t('notchIslandSoundsHint')} checked={settings.notchIslandSounds} onCheckedChange={(notchIslandSounds) => void change({ notchIslandSounds })} />
                         )}
-                        </>
-                    )}
-                    {settings.coworkerDock !== undefined && (
-                        <Field orientation="row" label={t('coworkerDock')} helperText={t('coworkerDockHint')} htmlFor="desktop-coworker-dock">
-                            <Switch id="desktop-coworker-dock" checked={settings.coworkerDock} onCheckedChange={(coworkerDock) => void change({ coworkerDock })} />
-                        </Field>
-                    )}
-                    {settings.notchIsland !== undefined && (
-                        <Field orientation="row" label={t('notchIsland')} helperText={t('notchIslandHint')} htmlFor="desktop-notch-island">
-                            <Switch id="desktop-notch-island" checked={settings.notchIsland} onCheckedChange={(notchIsland) => void change({ notchIsland })} />
-                        </Field>
-                    )}
-                    {settings.notchIsland && settings.notchIslandSounds !== undefined && (
-                        <Field orientation="row" label={t('notchIslandSounds')} helperText={t('notchIslandSoundsHint')} htmlFor="desktop-notch-island-sounds">
-                            <Switch id="desktop-notch-island-sounds" checked={settings.notchIslandSounds} onCheckedChange={(notchIslandSounds) => void change({ notchIslandSounds })} />
-                        </Field>
-                    )}
-                    {settings.reduceMotionOnBattery !== undefined && (
-                        <Field orientation="row" label={t('reduceMotionOnBattery')} helperText={t('reduceMotionOnBatteryHint')} htmlFor="desktop-reduce-motion-on-battery">
-                            <Switch id="desktop-reduce-motion-on-battery" checked={settings.reduceMotionOnBattery} onCheckedChange={(reduceMotionOnBattery) => void change({ reduceMotionOnBattery })} />
-                        </Field>
-                    )}
-                    {settings.linkTarget !== undefined && <LinkTargetField value={settings.linkTarget} onChange={(linkTarget) => void change({ linkTarget })} />}
-                    {shell.platform !== 'mac' && (
-                        <Field orientation="row" label={t('closeToTray')} helperText={t('closeToTrayHint', { app: desktopAppName() })} htmlFor="desktop-close-to-tray">
-                            <Switch id="desktop-close-to-tray" checked={settings.closeToTray} onCheckedChange={(closeToTray) => void change({ closeToTray })} />
-                        </Field>
-                    )}
+                        {settings.reduceMotionOnBattery !== undefined && (
+                            <PanelToggle id="desktop-reduce-motion-on-battery" title={t('reduceMotionOnBattery')} description={t('reduceMotionOnBatteryHint')} checked={settings.reduceMotionOnBattery} onCheckedChange={(reduceMotionOnBattery) => void change({ reduceMotionOnBattery })} />
+                        )}
+                        {shell.platform !== 'mac' && (
+                            <PanelToggle id="desktop-close-to-tray" title={t('closeToTray')} description={t('closeToTrayHint', { app: desktopAppName() })} checked={settings.closeToTray} onCheckedChange={(closeToTray) => void change({ closeToTray })} />
+                        )}
+                        {settings.linkTarget !== undefined && <LinkTargetField value={settings.linkTarget} onChange={(linkTarget) => void change({ linkTarget })} />}
+                    </PanelList>
                 </>
             ) : (
-                <div className="flex flex-col gap-6">
-                    <Skeleton className="h-10 w-full" />
-                    <Skeleton className="h-10 w-full" />
-                </div>
+                <SkeletonPanelRows rows={2} className="p-0" />
             )}
-            <Field orientation="row" label={t('updates')} helperText={updateLine}>
-                {update.status === 'ready' ? (
-                    <Button size="sm" onClick={() => updates?.update.install()}>
-                        {t('restart', { version: update.version })}
-                    </Button>
-                ) : (
-                    <Button size="sm" variant="outline" disabled={!updates || update.status === 'checking' || update.status === 'downloading'} onClick={() => updates?.update.check()}>
-                        {t('check')}
-                    </Button>
-                )}
-            </Field>
+            <PanelRow
+                title={t('updates')}
+                description={updateLine}
+                actions={
+                    update.status === 'ready' ? (
+                        <Button size="sm" onClick={() => updates?.update.install()}>
+                            {t('restart', { version: update.version })}
+                        </Button>
+                    ) : (
+                        <Button size="sm" variant="outline" disabled={!updates || update.status === 'checking' || update.status === 'downloading'} onClick={() => updates?.update.check()}>
+                            {t('check')}
+                        </Button>
+                    )
+                }
+            />
         </div>
     )
 }

@@ -4,14 +4,13 @@ import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { MobileAppSettingsCard } from '@/components/mobile-app/MobileAppNudge'
 import type { SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
-import { Icon } from '@/components/ui/icon'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { ChevronRight, LogOutIcon, Settings2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { WorkspaceLogoImage } from '@rerun/ui/chrome'
 import { CardAvatar } from '@rerun/ui/chat'
-import { PANEL_CARD, ScrollFade } from '@rerun/ui/primitives'
+import { PanelList, PanelRow, PanelSection, ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import type { ComponentType, ReactNode, Ref } from 'react'
 
@@ -137,7 +136,7 @@ function EntryPage({ children }: { children: ReactNode }) {
 export function SettingsPageSection({ ref, title, tone = 'default', children }: { ref?: Ref<HTMLElement>; title?: string; tone?: 'default' | 'destructive'; children: ReactNode }) {
     return (
         <section ref={ref} className="border-b last:border-b-0">
-            {title && <h3 className={cn('px-4 pt-5 text-xs font-medium', tone === 'destructive' ? 'text-destructive' : 'text-muted-foreground')}>{title}</h3>}
+            {title && <h3 className={cn('px-4 pt-5 text-sm font-medium', tone === 'destructive' ? 'text-destructive' : 'text-foreground')}>{title}</h3>}
             {children}
         </section>
     )
@@ -252,19 +251,9 @@ function SettingsSidebar({ entries, active, onSelect, workspace, account, onSign
     )
 }
 
+// A phone has no hover: why an entry is closed is read under its name.
 function PhoneRow({ entry, onSelect }: { entry: SettingsEntry; onSelect: () => void }) {
-    return (
-        <TooltipDisabledReason reason={entry.disabledReason}>
-            <button type="button" disabled={!!entry.disabledReason} onClick={onSelect} className="flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors hover:bg-accent/40 disabled:opacity-50">
-                <Icon size="sm" icon={entry.icon} />
-                <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-foreground">{entry.title ?? entry.label}</span>
-                    <span className="block truncate text-xs text-muted-foreground">{entry.description}</span>
-                </span>
-                <ChevronRight className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" />
-            </button>
-        </TooltipDisabledReason>
-    )
+    return <PanelRow icon={entry.icon} title={entry.title ?? entry.label} description={entry.disabledReason ?? entry.description} disabled={!!entry.disabledReason} onClick={onSelect} actions={<ChevronRight className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" />} />
 }
 
 function SettingsPhoneList({ entries, active, onSelect, workspace, account, onSignOut, subPage, children }: SettingsDialogBodyProps) {
@@ -288,31 +277,20 @@ function SettingsPhoneList({ entries, active, onSelect, workspace, account, onSi
             <DialogHeaderBar icon={Settings2Icon} title={t('title')} description={t('description')} page={{ key: 'list', depth: 0 }} />
             <PanelSteps stepKey="list" depth={0}>
                 <ScrollFade className="min-h-0 flex-1">
-                    <div className="grid gap-4 p-4">
+                    <div className="grid gap-6 p-4">
                         {SCOPES.map(scope => (
-                            <section key={scope} className="flex min-w-0 flex-col gap-2">
-                                <p className="px-1 text-xs font-medium text-muted-foreground">{scopeLabel(scope)}</p>
-                                <div className={cn(PANEL_CARD, 'overflow-hidden')}>
-                                    <div className="flex min-w-0 items-center gap-3 border-b p-3">
-                                        <IdentityMark scope={scope} identity={identities[scope]} size="md" />
-                                        <span className="min-w-0">
-                                            <span dir="auto" className="block truncate text-sm font-medium text-foreground">
-                                                {identities[scope].name}
-                                            </span>
-                                            {identities[scope].detail && <span className="block truncate text-xs text-muted-foreground">{identities[scope].detail}</span>}
-                                        </span>
-                                    </div>
-                                    <div className="divide-y">
-                                        {entries
-                                            .filter(entry => entry.scope === scope)
-                                            .flatMap(entry => subEntries(entry) ?? [entry])
-                                            .map(entry => (
-                                                <PhoneRow key={entry.id} entry={entry} onSelect={() => onSelect(entry.id)} />
-                                            ))}
-                                    </div>
-                                </div>
-                                {scope === 'account' && <SignOutButton onSignOut={onSignOut} className="mt-1" />}
-                            </section>
+                            <PanelSection key={scope} label={scopeLabel(scope)} className="min-w-0">
+                                <PanelList>
+                                    <PanelRow leading={<IdentityMark scope={scope} identity={identities[scope]} size="md" />} title={<span dir="auto">{identities[scope].name}</span>} description={identities[scope].detail} />
+                                    {entries
+                                        .filter(entry => entry.scope === scope)
+                                        .flatMap(entry => subEntries(entry) ?? [entry])
+                                        .map(entry => (
+                                            <PhoneRow key={entry.id} entry={entry} onSelect={() => onSelect(entry.id)} />
+                                        ))}
+                                </PanelList>
+                                {scope === 'account' && <SignOutButton onSignOut={onSignOut} />}
+                            </PanelSection>
                         ))}
                     </div>
                 </ScrollFade>

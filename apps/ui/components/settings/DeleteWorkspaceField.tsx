@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl'
 
 import { useWorkspaceDeletion } from '@/components/settings/useWorkspaceDeletion'
 import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { Trash2Icon } from '@/lib/icons'
@@ -40,8 +39,7 @@ export function DeleteWorkspaceField({ workspaceName, onOpenBilling }: { workspa
 
     return (
         <>
-            <div className="h-px bg-border" />
-            <PanelRow leading={<Icon icon={Trash2Icon} size="sm" />} title={t('title')} description={blockedReason ?? t('description')} actions={action} />
+            <PanelRow icon={Trash2Icon} title={t('title')} description={blockedReason ?? t('description')} actions={action} />
             {dialog}
         </>
     )

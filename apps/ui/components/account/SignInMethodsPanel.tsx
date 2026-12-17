@@ -3,7 +3,7 @@
 import type { ConnectedIdentity, SignInMethods } from '@/app/api/_actions/account.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
+import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -38,7 +38,7 @@ function OAuthRow({
 
     return (
         <PanelRow
-            leading={<Icon icon={PROVIDER_GLYPHS[provider]} size="sm" />}
+            icon={PROVIDER_GLYPHS[provider]}
             title={label}
             description={identity ? (identity.email ?? t('connected')) : t('notConnected')}
             actions={
@@ -96,43 +96,43 @@ export function SignInMethodsPanel({ methods, unavailableReasons, busyProvider =
     const { email, oauth, phone } = methods
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 py-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-            <PanelRow
-                leading={<Icon icon={Mail} size="sm" />}
-                title={t('email.title')}
-                description={email ?? t('email.empty')}
-                actions={
-                    <Button type="button" variant="outline" size="sm" onClick={onChangeEmail}>
-                        {email ? t('change') : t('add')}
-                    </Button>
-                }
-            />
-
-            {(emailOnly ? [] : ENABLED_OAUTH_PROVIDERS).map(provider => (
-                <OAuthRow
-                    key={provider}
-                    provider={provider}
-                    identity={oauth[provider]}
-                    unavailableReason={unavailableReasons?.[provider]}
-                    busy={busyProvider === provider}
-                    onConnect={() => onConnect(provider)}
-                    onDisconnect={() => onDisconnect(provider)}
-                />
-            ))}
-
-            {onChangePhone && (
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+            <PanelList>
                 <PanelRow
-                    leading={<Icon icon={Smartphone} size="sm" />}
-                    title={t('phone.title')}
-                    description={phone ? phone.number : t('phone.empty')}
-                    footer={phone && !phone.signsInHere ? t('phone.otherAccount') : undefined}
+                    icon={Mail}
+                    title={t('email.title')}
+                    description={email ?? t('email.empty')}
                     actions={
-                        <Button type="button" variant="outline" size="sm" onClick={onChangePhone}>
-                            {phone ? t('change') : t('add')}
+                        <Button type="button" variant="outline" size="sm" onClick={onChangeEmail}>
+                            {email ? t('change') : t('add')}
                         </Button>
                     }
                 />
-            )}
+                {(emailOnly ? [] : ENABLED_OAUTH_PROVIDERS).map(provider => (
+                    <OAuthRow
+                        key={provider}
+                        provider={provider}
+                        identity={oauth[provider]}
+                        unavailableReason={unavailableReasons?.[provider]}
+                        busy={busyProvider === provider}
+                        onConnect={() => onConnect(provider)}
+                        onDisconnect={() => onDisconnect(provider)}
+                    />
+                ))}
+                {onChangePhone && (
+                    <PanelRow
+                        icon={Smartphone}
+                        title={t('phone.title')}
+                        description={phone ? phone.number : t('phone.empty')}
+                        footer={phone && !phone.signsInHere ? t('phone.otherAccount') : undefined}
+                        actions={
+                            <Button type="button" variant="outline" size="sm" onClick={onChangePhone}>
+                                {phone ? t('change') : t('add')}
+                            </Button>
+                        }
+                    />
+                )}
+            </PanelList>
         </div>
     )
 }

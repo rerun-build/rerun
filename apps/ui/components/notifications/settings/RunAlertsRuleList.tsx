@@ -3,6 +3,8 @@
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
+import { PANEL_CARD, PANEL_CARD_INTERACTIVE, PanelRow, PANEL_ROW_SEPARATOR } from '@/components/ui/panel-row'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -14,7 +16,6 @@ import { AlertKindTile, AlertSummary } from './RunAlertParts'
 import { newRunAlert, RUN_ALERT_KINDS, RUN_ALERTS_MAX, upsertAlert, type RunAlert, type RunAlertKind } from '@/lib/notifications/run-alerts'
 
 import { RUN_ALERT_ICONS, type RunAlertsProps } from './run-alerts'
-import { SettingsSection } from './SettingsSection'
 
 const SUGGESTIONS: { kind: RunAlertKind; patch: Partial<RunAlert> }[] = [
     { kind: 'failures', patch: { threshold: 3, windowHours: 24 } },
@@ -35,33 +36,33 @@ export function RunAlertsRuleList({ alerts, coworkers, onChange, onEdit, fired }
 
     if (alerts.length === 0) {
         return (
-            <SettingsSection title={t('rules.startTitle')} detail={t('rules.startDetail')}>
+            <PanelSection label={t('rules.startTitle')} description={t('rules.startDetail')}>
                 <div className="@container">
                     <div className="grid gap-2 @lg:grid-cols-3">
-                    {SUGGESTIONS.map(({ kind, patch }) => {
-                        const suggestion = newRunAlert(kind, { ...patch, id: `suggestion-${kind}` })
-                        return (
-                            <button key={kind} type="button" onClick={() => create(kind, patch)} className="group flex flex-col items-start gap-3 rounded-xl border bg-card p-3 text-start transition-colors outline-none hover:border-foreground/20 focus-visible:ring-3 focus-visible:ring-ring/50">
-                                <AlertKindTile kind={kind} />
-                                <AlertSummary alert={suggestion} coworkers={coworkers} />
-                                <span className="mt-auto flex items-center gap-1 text-xs font-medium text-muted-foreground group-hover:text-foreground">
-                                    <Plus className="size-3" />
-                                    {t('rules.use')}
-                                </span>
-                            </button>
-                        )
-                    })}
+                        {SUGGESTIONS.map(({ kind, patch }) => {
+                            const suggestion = newRunAlert(kind, { ...patch, id: `suggestion-${kind}` })
+                            return (
+                                <button key={kind} type="button" onClick={() => create(kind, patch)} className={cn('group flex flex-col items-start gap-3 p-4 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50', PANEL_CARD, PANEL_CARD_INTERACTIVE)}>
+                                    <AlertKindTile kind={kind} />
+                                    <AlertSummary alert={suggestion} coworkers={coworkers} />
+                                    <span className="mt-auto flex items-center gap-1 text-xs font-medium text-muted-foreground group-hover:text-foreground">
+                                        <Plus className="size-3" />
+                                        {t('rules.use')}
+                                    </span>
+                                </button>
+                            )
+                        })}
+                    </div>
                 </div>
-                </div>
-            </SettingsSection>
+            </PanelSection>
         )
     }
 
     return (
-        <SettingsSection
-            title={t('title')}
-            detail={t('detail')}
-            action={
+        <PanelSection
+            label={t('title')}
+            description={t('detail')}
+            aside={
                 <DropdownMenu>
                     <TooltipDisabledReason reason={full ? t('rules.limit', { max: RUN_ALERTS_MAX }) : undefined}>
                         <DropdownMenuTrigger asChild>
@@ -85,55 +86,60 @@ export function RunAlertsRuleList({ alerts, coworkers, onChange, onEdit, fired }
                 </DropdownMenu>
             }
         >
-            <div className="divide-y overflow-hidden rounded-xl border bg-card">
+            <PanelList>
                 {alerts.map(alert => {
                     const ChannelIcon = alert.email ? MailIcon : InboxIcon
                     const firedCount = fired ? (fired[alert.id] ?? 0) : null
                     return (
-                        <div key={alert.id} className="flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-muted/30">
-                            <button type="button" onClick={() => onEdit(alert.id)} className={cn('flex min-w-0 flex-1 items-center gap-3 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring/50', !alert.enabled && 'opacity-50')}>
-                                <AlertKindTile kind={alert.kind} />
-                                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                                    <AlertSummary alert={alert} coworkers={coworkers} />
-                                    <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-                                        <span className="flex items-center gap-1">
-                                            <ChannelIcon className="size-3" />
-                                            {t(alert.email ? 'channel.email' : 'channel.app')}
-                                        </span>
-                                        {firedCount !== null && <span className={cn(firedCount > 0 && 'text-foreground')}>{t('rules.fired', { count: firedCount })}</span>}
-                                    </span>
+                        <PanelRow
+                            key={alert.id}
+                            onClick={() => onEdit(alert.id)}
+                            leading={<AlertKindTile kind={alert.kind} className={cn('transition-opacity duration-(--motion-fast) ease-standard', !alert.enabled && 'opacity-35')} />}
+                            actions={
+                                <>
+                                    <Switch aria-label={t('rules.toggle')} checked={alert.enabled} onCheckedChange={enabled => onChange(upsertAlert(alerts, { ...alert, enabled }))} onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()} />
+                                    <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+                                </>
+                            }
+                        >
+                            <AlertSummary alert={alert} coworkers={coworkers} />
+                            <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
+                                <span className="flex items-center gap-1">
+                                    <ChannelIcon className="size-3" />
+                                    {t(alert.email ? 'channel.email' : 'channel.app')}
                                 </span>
-                            </button>
-                            <Switch aria-label={t('rules.toggle')} checked={alert.enabled} onCheckedChange={enabled => onChange(upsertAlert(alerts, { ...alert, enabled }))} />
-                            <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
-                        </div>
+                                {firedCount !== null && <span className={cn(firedCount > 0 && 'text-foreground')}>{t('rules.fired', { count: firedCount })}</span>}
+                            </span>
+                        </PanelRow>
                     )
                 })}
-            </div>
-        </SettingsSection>
+            </PanelList>
+        </PanelSection>
     )
 }
 
 // The same section, rows and switches as the list, while it is read.
 export function RunAlertsSkeleton() {
     return (
-        <section className="flex flex-col gap-2" aria-busy>
-            <div className="flex items-end justify-between gap-3 px-1">
+        <section className="flex flex-col gap-2.5" aria-busy>
+            <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-col gap-1.5">
-                    <Skeleton className="h-3 w-28" />
+                    <Skeleton className="h-3.5 w-28" />
                     <Skeleton className="h-3 w-44" />
                 </div>
                 <Skeleton className="h-7 w-24" />
             </div>
-            <div className="divide-y overflow-hidden rounded-xl border bg-card">
+            <div className={cn('overflow-hidden', PANEL_CARD)}>
                 {[0, 1, 2].map(row => (
-                    <div key={row} className="flex items-center gap-3 px-3 py-2.5">
+                    <div key={row} className="group/row flex items-center gap-3 ps-4">
                         <Skeleton className="size-8 shrink-0 rounded-lg" />
-                        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                            <Skeleton className="h-3.5 w-3/4" />
-                            <Skeleton className="h-3 w-1/3" />
+                        <div className={cn('flex min-w-0 flex-1 items-center gap-3 py-3 pe-4', PANEL_ROW_SEPARATOR)}>
+                            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                                <Skeleton className="h-3.5 w-3/4" />
+                                <Skeleton className="h-3 w-1/3" />
+                            </div>
+                            <Skeleton className="h-[22px] w-10 rounded-full" />
                         </div>
-                        <Skeleton className="h-5 w-9 rounded-full" />
                     </div>
                 ))}
             </div>

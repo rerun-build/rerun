@@ -2,13 +2,13 @@
 
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Button } from '@/components/ui/button'
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
+import { PanelToggle } from '@/components/ui/panel-row'
 import { Bell, CreditCard, MailIcon, Package, Play, Volume2, type LucideIcon } from '@/lib/icons'
 import { playNotificationSound } from '@/lib/notifications/browser'
 import { EMAIL_CATEGORIES, type EmailCategory, type NotificationPrefs } from '@/lib/notifications/prefs'
 import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
-
-import { SETTINGS_CARD, SettingsSection, SwitchRow } from './SettingsSection'
 
 type Channel = 'toast' | 'sound' | 'email'
 
@@ -18,25 +18,25 @@ export function NotificationChannels({ prefs, onChange }: { prefs: ChannelPrefs;
     const t = useTranslations('notifications.settings.channels')
     const silent = prefs.scope === 'nothing'
     return (
-        <SettingsSection title={t('title')}>
-            <div className={SETTINGS_CARD}>
-                <SwitchRow icon={Bell} label={t('toast.label')} description={t('toast.description')} checked={prefs.toast} disabled={silent} onChange={toast => onChange({ toast })} />
-                <SwitchRow
+        <PanelSection label={t('title')}>
+            <PanelList>
+                <PanelToggle icon={Bell} title={t('toast.label')} description={t('toast.description')} checked={prefs.toast} disabled={silent} onCheckedChange={toast => onChange({ toast })} />
+                <PanelToggle
                     icon={Volume2}
-                    label={t('sound.label')}
+                    title={t('sound.label')}
                     description={t('sound.description')}
                     checked={prefs.sound}
                     disabled={silent}
-                    onChange={sound => onChange({ sound })}
-                    extra={
+                    onCheckedChange={sound => onChange({ sound })}
+                    trailing={
                         <Button type="button" variant="ghost" size="icon-sm" aria-label={t('sound.play')} disabled={silent} onClick={() => playNotificationSound()} className="text-muted-foreground hover:text-foreground">
                             <Play />
                         </Button>
                     }
                 />
-                <SwitchRow icon={MailIcon} label={t('email.label')} description={t('email.description')} checked={prefs.email} disabled={silent} onChange={email => onChange({ email })} />
-            </div>
-        </SettingsSection>
+                <PanelToggle icon={MailIcon} title={t('email.label')} description={t('email.description')} checked={prefs.email} disabled={silent} onCheckedChange={email => onChange({ email })} />
+            </PanelList>
+        </PanelSection>
     )
 }
 
@@ -50,10 +50,10 @@ export function AccountEmails({ categories, onChange }: { categories: Notificati
     // Rerun's news and its billing notices: neither is sent about a workspace an organization runs.
     if (isWhiteLabel(useBrand())) return null
     return (
-        <div className={SETTINGS_CARD}>
+        <PanelList>
             {EMAIL_CATEGORIES.map(category => (
-                <SwitchRow key={category} icon={CATEGORY_ICONS[category]} label={t(`${category}.label`)} description={t(`${category}.description`)} checked={categories[category]} onChange={value => onChange(category, value)} />
+                <PanelToggle key={category} icon={CATEGORY_ICONS[category]} title={t(`${category}.label`)} description={t(`${category}.description`)} checked={categories[category]} onCheckedChange={value => onChange(category, value)} />
             ))}
-        </div>
+        </PanelList>
     )
 }

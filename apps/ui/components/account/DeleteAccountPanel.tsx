@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 
 import { DeleteAccountDialog } from '@/components/dialogs/DeleteAccountDialog'
 import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/ui/icon'
+import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import type { AccountDeletionBlocker } from '@/lib/auth/account-deletion'
@@ -54,26 +54,32 @@ export function DeleteAccountPanel({ blockers, currentWorkspaceId, onOpenBilling
 
     return (
         <div className="flex min-h-0 flex-1 flex-col">
-            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-4 py-5">
-                {CONSEQUENCES.map(consequence => (
-                    <PanelRow key={consequence.key} leading={<Icon icon={consequence.icon} size="sm" />} title={t(`consequences.${consequence.key}.title`)} description={t(`consequences.${consequence.key}.description`)} />
-                ))}
+            <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-5">
+                <PanelList>
+                    {CONSEQUENCES.map(consequence => (
+                        <PanelRow key={consequence.key} icon={consequence.icon} title={t(`consequences.${consequence.key}.title`)} description={t(`consequences.${consequence.key}.description`)} />
+                    ))}
+                </PanelList>
 
-                {blockers.map(blocker => (
-                    <PanelRow
-                        key={blocker.workspaceId}
-                        leading={<Icon icon={CreditCard} size="sm" />}
-                        title={blocker.name}
-                        description={blocker.workspaceId === currentWorkspaceId ? t('blocker.current') : t('blocker.other')}
-                        actions={
-                            blocker.workspaceId === currentWorkspaceId && (
-                                <Button type="button" variant="outline" size="sm" onClick={onOpenBilling}>
-                                    {t('blocker.openBilling')}
-                                </Button>
-                            )
-                        }
-                    />
-                ))}
+                {blockers.length > 0 && (
+                    <PanelList>
+                        {blockers.map(blocker => (
+                            <PanelRow
+                                key={blocker.workspaceId}
+                                icon={CreditCard}
+                                title={blocker.name}
+                                description={blocker.workspaceId === currentWorkspaceId ? t('blocker.current') : t('blocker.other')}
+                                actions={
+                                    blocker.workspaceId === currentWorkspaceId && (
+                                        <Button type="button" variant="outline" size="sm" onClick={onOpenBilling}>
+                                            {t('blocker.openBilling')}
+                                        </Button>
+                                    )
+                                }
+                            />
+                        ))}
+                    </PanelList>
+                )}
             </div>
 
             <div className="flex justify-end border-t px-4 py-3 max-sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
