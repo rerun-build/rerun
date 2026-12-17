@@ -559,5 +559,15 @@
         "paste": "Вставити",
         "pasteHint": "Вставте його в поле через ⌘V або Ctrl+V.",
         "freeTier": "На безкоштовній квоті Antigravity. Google AI Pro і Ultra доступні з особистим акаунтом Google."
+    },
+    "foundPlans": {
+        "onComputer": "Виконано вхід на цьому комп'ютері",
+        "connect": "Підключити",
+        "later": "Не зараз",
+        "pair": {
+            "title": "Використовувати {plan} у {brand}?",
+            "titleMany": "Використовувати ваші плани ШІ у {brand}?",
+            "linked": "Ваш план ШІ підключено до {brand}"
+        }
     }
 }

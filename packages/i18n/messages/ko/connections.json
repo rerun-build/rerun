@@ -559,5 +559,15 @@
         "paste": "붙여넣기",
         "pasteHint": "⌘V 또는 Ctrl+V로 입력란에 붙여 넣으세요.",
         "freeTier": "Antigravity 무료 사용량이에요. Google AI Pro와 Ultra는 개인 Google 계정에서 쓸 수 있어요."
+    },
+    "foundPlans": {
+        "onComputer": "이 컴퓨터에 로그인됨",
+        "connect": "연결",
+        "later": "나중에",
+        "pair": {
+            "title": "{brand}에서 {plan} 사용할까요?",
+            "titleMany": "{brand}에서 AI 플랜을 사용할까요?",
+            "linked": "{brand}에 연결된 AI 플랜"
+        }
     }
 }

@@ -358,6 +358,10 @@ export interface AnalyticsEventMap {
     // connected as `ai_connection_connected`.
     plan_nudge_shown: { show: number; plans: string[] }
     plan_nudge_later: { show: number }
+    // The desktop app's one-time offer to connect an AI plan it found signed in on this computer
+    // (RER-1281). A pick goes out as `connection_cta_clicked` with `source: 'found_plans_<plan>'`.
+    found_plans_shown: { plans: string[] }
+    found_plans_later: { plans: string[] }
     // A workspace's own AI credential saved, which is what `connection_cta_clicked` cannot say. A
     // `reconnect` is the same connection signed in again, so a first connection is the first of
     // these for a person, or any with another surface.

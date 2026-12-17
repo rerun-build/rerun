@@ -559,5 +559,15 @@
         "paste": "הדבקה",
         "pasteHint": "הדביקו אותו בשדה עם ⌘V או Ctrl+V.",
         "freeTier": "במכסה החינמית של Antigravity. Google AI Pro ו-Ultra מגיעים עם חשבון Google אישי."
+    },
+    "foundPlans": {
+        "onComputer": "מחובר במחשב הזה",
+        "connect": "חיבור",
+        "later": "לא עכשיו",
+        "pair": {
+            "title": "להשתמש ב-{plan} ב-{brand}?",
+            "titleMany": "להשתמש במינויי ה-AI שלך ב-{brand}?",
+            "linked": "מינוי ה-AI שלך מחובר ל-{brand}"
+        }
     }
 }

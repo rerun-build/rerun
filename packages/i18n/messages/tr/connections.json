@@ -559,5 +559,15 @@
         "paste": "Yapıştır",
         "pasteHint": "⌘V veya Ctrl+V ile alana yapıştırın.",
         "freeTier": "Antigravity'nin ücretsiz kotasında. Google AI Pro ve Ultra, kişisel bir Google hesabıyla gelir."
+    },
+    "foundPlans": {
+        "onComputer": "Bu bilgisayarda oturum açılmış",
+        "connect": "Bağlan",
+        "later": "Şimdi değil",
+        "pair": {
+            "title": "{brand} içinde {plan} kullanılsın mı?",
+            "titleMany": "{brand} içinde yapay zeka aboneliklerin kullanılsın mı?",
+            "linked": "Yapay zeka aboneliğin {brand} ile bağlı"
+        }
     }
 }

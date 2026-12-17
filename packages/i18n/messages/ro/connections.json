@@ -559,5 +559,15 @@
         "paste": "Lipiți",
         "pasteHint": "Lipiți-l în câmp cu ⌘V sau Ctrl+V.",
         "freeTier": "Pe cota gratuită Antigravity. Google AI Pro și Ultra vin cu un cont Google personal."
+    },
+    "foundPlans": {
+        "onComputer": "Autentificat pe acest computer",
+        "connect": "Conectează",
+        "later": "Nu acum",
+        "pair": {
+            "title": "Folosești {plan} în {brand}?",
+            "titleMany": "Folosești planurile tale AI în {brand}?",
+            "linked": "Planul tău AI conectat la {brand}"
+        }
     }
 }

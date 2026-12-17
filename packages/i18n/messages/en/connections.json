@@ -640,5 +640,15 @@
         "paste": "Paste",
         "pasteHint": "Paste it in the field with ⌘V or Ctrl+V.",
         "freeTier": "On the free quota of Antigravity. Google AI Pro and Ultra come with a personal Google account."
+    },
+    "foundPlans": {
+        "onComputer": "Signed in on this computer",
+        "connect": "Connect",
+        "later": "Not now",
+        "pair": {
+            "title": "Use {plan} in {brand}?",
+            "titleMany": "Use your AI plans in {brand}?",
+            "linked": "Your AI plan linked to {brand}"
+        }
     }
 }

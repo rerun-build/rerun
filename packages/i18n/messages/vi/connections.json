@@ -559,5 +559,15 @@
         "paste": "Dán",
         "pasteHint": "Dán vào ô bằng ⌘V hoặc Ctrl+V.",
         "freeTier": "Đang dùng hạn mức miễn phí của Antigravity. Google AI Pro và Ultra đi kèm tài khoản Google cá nhân."
+    },
+    "foundPlans": {
+        "onComputer": "Đã đăng nhập trên máy tính này",
+        "connect": "Kết nối",
+        "later": "Để sau",
+        "pair": {
+            "title": "Dùng {plan} trong {brand}?",
+            "titleMany": "Dùng các gói AI của bạn trong {brand}?",
+            "linked": "Gói AI của bạn được liên kết với {brand}"
+        }
     }
 }

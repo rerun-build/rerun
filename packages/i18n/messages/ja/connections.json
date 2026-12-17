@@ -559,5 +559,15 @@
         "paste": "貼り付け",
         "pasteHint": "⌘VまたはCtrl+Vで入力欄に貼り付けてください。",
         "freeTier": "Antigravityの無料枠で利用中です。Google AI ProとUltraは個人のGoogleアカウントで利用できます。"
+    },
+    "foundPlans": {
+        "onComputer": "このパソコンでログイン済み",
+        "connect": "接続",
+        "later": "後で",
+        "pair": {
+            "title": "{brand} で {plan} を使いますか？",
+            "titleMany": "{brand} で AI プランを使いますか？",
+            "linked": "{brand} に接続された AI プラン"
+        }
     }
 }

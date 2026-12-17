@@ -559,5 +559,15 @@
         "paste": "الصق",
         "pasteHint": "الصقه في الحقل بـ ⌘V أو Ctrl+V.",
         "freeTier": "ضمن الحصة المجانية من Antigravity. يأتي Google AI Pro وUltra مع حساب Google شخصي."
+    },
+    "foundPlans": {
+        "onComputer": "مسجّل الدخول على هذا الكمبيوتر",
+        "connect": "ربط",
+        "later": "ليس الآن",
+        "pair": {
+            "title": "استخدام {plan} في {brand}؟",
+            "titleMany": "استخدام خطط الذكاء الاصطناعي في {brand}؟",
+            "linked": "خطة الذكاء الاصطناعي مرتبطة بـ {brand}"
+        }
     }
 }

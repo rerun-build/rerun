@@ -559,5 +559,15 @@
         "paste": "Plakken",
         "pasteHint": "Plak hem in het veld met ⌘V of Ctrl+V.",
         "freeTier": "Op het gratis quotum van Antigravity. Google AI Pro en Ultra horen bij een persoonlijk Google-account."
+    },
+    "foundPlans": {
+        "onComputer": "Aangemeld op deze computer",
+        "connect": "Verbinden",
+        "later": "Niet nu",
+        "pair": {
+            "title": "{plan} in {brand} gebruiken?",
+            "titleMany": "Je AI-abonnementen in {brand} gebruiken?",
+            "linked": "Je AI-abonnement gekoppeld aan {brand}"
+        }
     }
 }

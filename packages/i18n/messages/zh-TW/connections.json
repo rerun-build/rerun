@@ -559,5 +559,15 @@
         "paste": "貼上",
         "pasteHint": "使用 ⌘V 或 Ctrl+V 貼到欄位中。",
         "freeTier": "使用 Antigravity 的免費額度。Google AI Pro 和 Ultra 需要個人 Google 帳號。"
+    },
+    "foundPlans": {
+        "onComputer": "已在這台電腦登入",
+        "connect": "連接",
+        "later": "暫不",
+        "pair": {
+            "title": "在 {brand} 中使用 {plan}？",
+            "titleMany": "在 {brand} 中使用你的 AI 方案？",
+            "linked": "你的 AI 方案已連結到 {brand}"
+        }
     }
 }

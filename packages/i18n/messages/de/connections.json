@@ -559,5 +559,15 @@
         "paste": "Einfügen",
         "pasteHint": "Füge ihn mit ⌘V oder Strg+V in das Feld ein.",
         "freeTier": "Mit dem kostenlosen Kontingent von Antigravity. Google AI Pro und Ultra gibt es mit einem persönlichen Google-Konto."
+    },
+    "foundPlans": {
+        "onComputer": "Auf diesem Computer angemeldet",
+        "connect": "Verbinden",
+        "later": "Jetzt nicht",
+        "pair": {
+            "title": "{plan} in {brand} verwenden?",
+            "titleMany": "Deine KI-Abos in {brand} verwenden?",
+            "linked": "Dein KI-Abo mit {brand} verbunden"
+        }
     }
 }

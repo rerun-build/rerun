@@ -4,6 +4,7 @@ import { BillingDialog } from '@rerun/cloud/billing.client'
 import { ToolbarAcademyDialog } from '@/components/academy/AcademyDialog'
 import { DISCORD_INVITE_URL } from '@/components/community/DiscordCornerCard'
 import { NotificationPermissionDialog } from '@/components/dialogs/NotificationPermissionDialog'
+import { FoundPlans } from '@/components/connections/found-plans/FoundPlansMount'
 import { PlanNudge } from '@/components/dialogs/subscription-offer/PlanNudge'
 import { ShortcutsDialog } from '@/components/dialogs/ShortcutsDialog'
 import { MobileAppDialog } from '@/components/mobile-app/MobileAppDialog'
@@ -132,6 +133,7 @@ export function ToolbarDialogs() {
             {billing && <BillingDialog />}
             {offerMobileApp && <MobileAppDialog />}
             <NotificationPermissionDialog />
+            <FoundPlans />
             <PlanNudge />
             <ShortcutsDialog />
             {RERUN_CLOUD && <ToolbarAcademyDialog />}

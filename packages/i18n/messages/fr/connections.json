@@ -559,5 +559,15 @@
         "paste": "Coller",
         "pasteHint": "Collez-le dans le champ avec ⌘V ou Ctrl+V.",
         "freeTier": "Quota gratuit d’Antigravity. Google AI Pro et Ultra s’utilisent avec un compte Google personnel."
+    },
+    "foundPlans": {
+        "onComputer": "Connecté sur cet ordinateur",
+        "connect": "Connecter",
+        "later": "Pas maintenant",
+        "pair": {
+            "title": "Utiliser {plan} dans {brand} ?",
+            "titleMany": "Utiliser vos abonnements IA dans {brand} ?",
+            "linked": "Votre abonnement IA relié à {brand}"
+        }
     }
 }

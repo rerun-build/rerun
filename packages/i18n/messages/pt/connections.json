@@ -559,5 +559,15 @@
         "paste": "Colar",
         "pasteHint": "Cole no campo com ⌘V ou Ctrl+V.",
         "freeTier": "Na cota gratuita do Antigravity. O Google AI Pro e o Ultra funcionam com uma conta pessoal do Google."
+    },
+    "foundPlans": {
+        "onComputer": "Com sessão iniciada neste computador",
+        "connect": "Conectar",
+        "later": "Agora não",
+        "pair": {
+            "title": "Usar o {plan} no {brand}?",
+            "titleMany": "Usar os seus planos de IA no {brand}?",
+            "linked": "O seu plano de IA ligado ao {brand}"
+        }
     }
 }
