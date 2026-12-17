@@ -617,6 +617,16 @@
             "team": "Mời đội của bạn"
         }
     },
+    "agentSetup": {
+        "title": "Để agent của bạn thiết lập",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Sao chép prompt",
+        "copied": "Đã sao chép",
+        "copyFailed": "Không sao chép được",
+        "show": "Hiện prompt",
+        "hide": "Ẩn prompt",
+        "prompt": "Hãy thiết lập tổ chức white label {name} của tôi qua API tổ chức của nó.\n\nHãy kết nối trước. Nếu bạn không tự kết nối được, hãy cho tôi biết nên làm cách nào dưới đây:\n- Trong Claude, ChatGPT hoặc Cursor: thêm connector tùy chỉnh với URL {mcpUrl}, và đăng nhập khi được yêu cầu.\n- Trong Claude Code: {command}\n- Trong Codex: {codex}\n- Ở nơi khác: máy chủ MCP {mcpUrl} hoặc REST API {restUrl}, với header Authorization: Bearer {key}. Tham khảo: {docs}\n\nSau đó hỏi tôi website của agency, đọc nó, chỉ hỏi tôi những gì website không nói, và thiết lập:\n1. Thương hiệu: tên, logo, màu và giao diện, email hỗ trợ, liên kết điều khoản, quyền riêng tư, tài liệu và thanh toán.\n2. Các tên miền của ứng dụng, các trang và email. Đưa tôi mọi bản ghi DNS cần thêm.\n3. Nhóm: mời những người tôi nêu tên.\n4. Workspace khách hàng đầu tiên, với các template phù hợp.\n\nCuối cùng, cho tôi xem những gì bạn đã thiết lập."
+    },
     "setup": {
         "title": "Đưa vào hoạt động",
         "progress": "{done} trên {total}",

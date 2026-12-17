@@ -617,6 +617,16 @@
             "team": "Invitați-vă echipa"
         }
     },
+    "agentSetup": {
+        "title": "Lasă agentul tău să o configureze",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Copiază promptul",
+        "copied": "Copiat",
+        "copyFailed": "Copierea a eșuat",
+        "show": "Arată promptul",
+        "hide": "Ascunde promptul",
+        "prompt": "Configurează organizația mea white label {name} prin API-ul ei de organizație.\n\nConectează-te mai întâi. Dacă nu te poți conecta singur, spune-mi pe care dintre aceste variante să o urmez:\n- În Claude, ChatGPT sau Cursor: adaugă un conector personalizat cu URL-ul {mcpUrl} și autentifică-te când ți se cere.\n- În Claude Code: {command}\n- În Codex: {codex}\n- Oriunde altundeva: serverul MCP {mcpUrl} sau API-ul REST {restUrl}, cu antetul Authorization: Bearer {key}. Referință: {docs}\n\nApoi cere-mi site-ul agenției mele, citește-l, întreabă-mă doar ce nu spune și configurează:\n1. Brandul: nume, logo, culoare și temă, e-mail de suport, linkuri către termeni, confidențialitate, documentație și facturare.\n2. Domeniile aplicației, ale paginilor și ale e-mailurilor. Dă-mi fiecare înregistrare DNS de adăugat.\n3. Echipa: invită persoanele pe care le numesc.\n4. Un prim spațiu de lucru pentru un client, cu șabloanele potrivite.\n\nLa final, arată-mi ce ai configurat."
+    },
     "setup": {
         "title": "Punere în funcțiune",
         "progress": "{done} din {total}",

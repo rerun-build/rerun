@@ -617,6 +617,16 @@
             "team": "邀请您的团队"
         }
     },
+    "agentSetup": {
+        "title": "让你的智能体来设置",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "复制提示词",
+        "copied": "已复制",
+        "copyFailed": "复制失败",
+        "show": "显示提示词",
+        "hide": "隐藏提示词",
+        "prompt": "通过组织 API 设置我的白标组织 {name}。\n\n先连接。如果你无法自行连接，请告诉我该用下面哪种方式：\n- 在 Claude、ChatGPT 或 Cursor 中：用 URL {mcpUrl} 添加自定义连接器，并在提示时登录。\n- 在 Claude Code 中：{command}\n- 在 Codex 中：{codex}\n- 其他地方：MCP 服务器 {mcpUrl} 或 REST API {restUrl}，带上请求头 Authorization: Bearer {key}。参考：{docs}\n\n然后向我要我代理机构的网站，阅读它，只问我网站上没有的信息，并设置：\n1. 品牌：名称、标志、颜色和主题、支持邮箱、条款、隐私、文档和账单链接。\n2. 应用、页面和邮件的域名。把需要添加的每条 DNS 记录都给我。\n3. 团队：邀请我点名的人。\n4. 第一个客户工作区，以及适合它的模板。\n\n最后告诉我你设置了什么。"
+    },
     "setup": {
         "title": "上线",
         "progress": "{done} / {total}",

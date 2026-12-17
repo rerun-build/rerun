@@ -617,6 +617,16 @@
             "team": "邀請您的團隊"
         }
     },
+    "agentSetup": {
+        "title": "讓你的代理來設定",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "複製提示詞",
+        "copied": "已複製",
+        "copyFailed": "複製失敗",
+        "show": "顯示提示詞",
+        "hide": "隱藏提示詞",
+        "prompt": "透過組織 API 設定我的白標組織 {name}。\n\n先連線。如果你無法自行連線，請告訴我該用下面哪種方式：\n- 在 Claude、ChatGPT 或 Cursor 中：以 URL {mcpUrl} 新增自訂連接器，並在提示時登入。\n- 在 Claude Code 中：{command}\n- 在 Codex 中：{codex}\n- 其他地方：MCP 伺服器 {mcpUrl} 或 REST API {restUrl}，加上標頭 Authorization: Bearer {key}。參考：{docs}\n\n接著向我索取我代理商的網站，閱讀它，只問我網站上沒有的資訊，並設定：\n1. 品牌：名稱、標誌、顏色與主題、支援信箱、條款、隱私、文件與帳單連結。\n2. 應用程式、頁面與電子郵件的網域。把需要新增的每筆 DNS 記錄都給我。\n3. 團隊：邀請我指名的人。\n4. 第一個客戶工作區，以及適合它的範本。\n\n最後告訴我你設定了什麼。"
+    },
     "setup": {
         "title": "準備上線",
         "progress": "{done}/{total}",

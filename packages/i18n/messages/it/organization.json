@@ -617,6 +617,16 @@
             "team": "Invita il tuo team"
         }
     },
+    "agentSetup": {
+        "title": "Lascia che sia il tuo agente a configurarla",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Copia il prompt",
+        "copied": "Copiato",
+        "copyFailed": "Copia non riuscita",
+        "show": "Mostra il prompt",
+        "hide": "Nascondi il prompt",
+        "prompt": "Configura la mia organizzazione white label {name} tramite la sua API di organizzazione.\n\nPrima collegati. Se non riesci a collegarti da solo, dimmi quale di queste opzioni seguire:\n- In Claude, ChatGPT o Cursor: aggiungi un connettore personalizzato con l'URL {mcpUrl} e accedi quando richiesto.\n- In Claude Code: {command}\n- In Codex: {codex}\n- Altrove: il server MCP {mcpUrl} o l'API REST {restUrl}, con l'intestazione Authorization: Bearer {key}. Riferimento: {docs}\n\nPoi chiedimi il sito web della mia agenzia, leggilo, chiedimi solo ciò che non dice e configura:\n1. Il brand: nome, logo, colore e tema, email di supporto, link a termini, privacy, documentazione e fatturazione.\n2. I domini dell'app, delle pagine e delle email. Dammi ogni record DNS da aggiungere.\n3. Il team: invita le persone che nomino.\n4. Un primo workspace cliente, con i template adatti.\n\nAlla fine mostrami cosa hai configurato."
+    },
     "setup": {
         "title": "Messa online",
         "progress": "{done} di {total}",

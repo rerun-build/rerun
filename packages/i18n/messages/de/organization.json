@@ -617,6 +617,16 @@
             "team": "Lade dein Team ein"
         }
     },
+    "agentSetup": {
+        "title": "Lass deinen Agenten das einrichten",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Prompt kopieren",
+        "copied": "Kopiert",
+        "copyFailed": "Kopieren fehlgeschlagen",
+        "show": "Prompt anzeigen",
+        "hide": "Prompt ausblenden",
+        "prompt": "Richte meine White-Label-Organisation {name} über ihre Organisations-API ein.\n\nVerbinde dich zuerst. Wenn du dich nicht selbst verbinden kannst, sag mir, welchen dieser Wege ich nehmen soll:\n- In Claude, ChatGPT oder Cursor: füge einen benutzerdefinierten Connector mit der URL {mcpUrl} hinzu und melde dich an, wenn du dazu aufgefordert wirst.\n- In Claude Code: {command}\n- In Codex: {codex}\n- Überall sonst: der MCP-Server {mcpUrl} oder die REST-API {restUrl}, mit dem Header Authorization: Bearer {key}. Referenz: {docs}\n\nFrag mich dann nach der Website meiner Agentur, lies sie, frag mich nur, was dort nicht steht, und richte ein:\n1. Die Marke: Name, Logo, Farbe und Theme, Support-E-Mail, Links zu AGB, Datenschutz, Dokumentation und Abrechnung.\n2. Die Domains der App, der Seiten und der E-Mails. Gib mir jeden DNS-Eintrag, den ich hinzufügen muss.\n3. Das Team: lade die Personen ein, die ich nenne.\n4. Einen ersten Kunden-Workspace mit den passenden Templates.\n\nZeig mir am Ende, was du eingerichtet hast."
+    },
     "setup": {
         "title": "Livegang",
         "progress": "{done} von {total}",

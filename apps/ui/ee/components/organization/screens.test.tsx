@@ -1,10 +1,12 @@
 // @vitest-environment happy-dom
+import { MotionGlobalConfig } from 'motion/react'
 import { DEFAULT_WORKSPACE_SETTINGS, MICROS_PER_CREDIT, RERUN_BRAND, RERUN_CATALOG_ENTRIES } from '@rerun/contracts'
 import { act, Suspense, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { stubClipboard } from '@/ee/test/clipboard'
 import type { CreditMovement, OrganizationCredit } from '@/ee/services/organization-credit.service'
 import type { OrganizationWorkspaceDetail } from '@/ee/services/organization-workspaces.service'
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
@@ -17,9 +19,11 @@ const actions = vi.hoisted(() => Object.fromEntries(
         'takeBackOrganizationCreditAction', 'listOrganizationTeamAction', 'inviteOrganizationTeamMemberAction', 'revokeOrganizationTeamInvitationAction', 'setOrganizationTeamRoleAction', 'removeOrganizationTeamMemberAction',
         'loadOrganizationBrandAction', 'updateOrganizationBrandAction', 'listOrganizationDomainsAction', 'addOrganizationDomainAction', 'checkOrganizationDomainAction', 'removeOrganizationDomainAction',
         'buyOrganizationCreditAction', 'confirmOrganizationCreditCheckoutAction', 'loadWorkspaceAccessAction', 'saveWorkspaceAccessAction', 'loadWorkspaceModelsAction', 'saveWorkspaceModelsAction',
-        'loadWorkspaceProAppsAction', 'saveWorkspaceProAppsAction',
+        'loadWorkspaceProAppsAction', 'saveWorkspaceProAppsAction', 'createOrganizationApiKeyAction',
     ].map(name => [name, vi.fn()]),
 ))
+// The copied tick and the region picker animate; happy-dom cancels each animation with an AbortError.
+MotionGlobalConfig.skipAnimations = true
 const place = vi.hoisted(() => ({ pathname: '/organization', search: new URLSearchParams() }))
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }))
 const toast = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn(), info: vi.fn() }))
@@ -91,6 +95,7 @@ afterEach(() => {
     act(() => root.unmount())
     document.body.innerHTML = ''
     vi.useRealTimers()
+    vi.unstubAllGlobals()
 })
 
 const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, creditGiven: true, machine: 'running', locale: 'en', hardware: null, sizing: { size: 'small', storagePacks: 0, giftedStorageGib: 0, resizing: false, reading: null, saturation: null }, region: null, ...overrides })
@@ -190,7 +195,7 @@ describe('WorkspacesScreen', () => {
     const invited = workspace({ memberCount: 0, machine: 'none', pendingAdmin: { invitationId: LEA, email: 'lea@acme.test', expired: false } })
 
     it('sends an invitation again, and says to whom', async () => {
-        await inConsole(<WorkspacesScreen setup={null} />, { shown: overview([invited]) })
+        await inConsole(<WorkspacesScreen setup={null} origin="https://app.test" />, { shown: overview([invited]) })
         await click(button('Resend invite'))
         expect(actions.resendOrganizationWorkspaceInvitationAction).toHaveBeenCalledExactlyOnceWith(7, LEA)
         expect(toast.success).toHaveBeenCalledWith('Invitation sent to lea@acme.test')
@@ -198,7 +203,7 @@ describe('WorkspacesScreen', () => {
     })
 
     it('gives credit to one that is out of it, then reads the console again', async () => {
-        await inConsole(<WorkspacesScreen setup={null} />, { shown: overview([workspace({ leftMicros: 0 })]) })
+        await inConsole(<WorkspacesScreen setup={null} origin="https://app.test" />, { shown: overview([workspace({ leftMicros: 0 })]) })
         await click(button('Add credit'))
         await type('#credit-amount', '20')
         actions.loadOrganizationOverviewAction.mockResolvedValue({ ok: true, ...overview() })
@@ -208,10 +213,23 @@ describe('WorkspacesScreen', () => {
         expect(document.querySelector('form')).toBeNull()
     })
 
+    const welcome = (options: Console = {}) => inConsole(<WorkspacesScreen setup={{ brand: true, domain: null, emailDomain: null, team: false }} origin="https://app.test" />, { shown: overview([]), ...options })
+
     it('walks an agency with no client through what is left to do', async () => {
-        await inConsole(<WorkspacesScreen setup={{ brand: true, domain: null, emailDomain: null, team: false }} />, { shown: overview([]) })
+        await welcome()
         expect(container.textContent).toContain('Nordlys is almost open.')
         expect([...container.querySelectorAll('ol a')].map(link => link.getAttribute('href'))).toEqual(['/organization/brand', '/organization/workspaces/new', '/organization/team'])
+    })
+
+    it('offers an owner the prompt for an agent, with a write key of a week', async () => {
+        const copied = stubClipboard()
+        actions.createOrganizationApiKeyAction.mockResolvedValue({ ok: true, key: 'rko_fresh', id: 'k1' })
+        await welcome({ role: 'admin' })
+        expect(button('Copy prompt').disabled).toBe(true)
+        await welcome()
+        await click(button('Copy prompt'))
+        expect(actions.createOrganizationApiKeyAction).toHaveBeenCalledExactlyOnceWith({ name: 'Agent setup', access: 'write', expiresInDays: 7 })
+        expect(copied[0]).toContain('https://app.test/api/mcp/organization')
     })
 })
 

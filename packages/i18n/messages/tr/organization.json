@@ -617,6 +617,16 @@
             "team": "Ekibinizi davet edin"
         }
     },
+    "agentSetup": {
+        "title": "Kurulumu ajanına bırak",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Prompt'u kopyala",
+        "copied": "Kopyalandı",
+        "copyFailed": "Kopyalanamadı",
+        "show": "Prompt'u göster",
+        "hide": "Prompt'u gizle",
+        "prompt": "Beyaz etiket kuruluşum {name} için kurulumu, kuruluş API'si üzerinden yap.\n\nÖnce bağlan. Kendin bağlanamıyorsan, bunlardan hangisini yapmam gerektiğini söyle:\n- Claude, ChatGPT veya Cursor'da: {mcpUrl} URL'siyle özel bir bağlayıcı ekle ve istendiğinde oturum aç.\n- Claude Code'da: {command}\n- Codex'te: {codex}\n- Başka bir yerde: MCP sunucusu {mcpUrl} veya REST API {restUrl}, Authorization: Bearer {key} başlığıyla. Başvuru: {docs}\n\nSonra bana ajansımın web sitesini sor, oku, yalnızca sitede olmayanları sor ve şunları kur:\n1. Marka: ad, logo, renk ve tema, destek e-postası, koşullar, gizlilik, dokümantasyon ve faturalandırma bağlantıları.\n2. Uygulamanın, sayfaların ve e-postaların alan adları. Eklenecek her DNS kaydını bana ver.\n3. Ekip: adını verdiğim kişileri davet et.\n4. Uygun şablonlarla ilk müşteri çalışma alanı.\n\nSonunda neleri kurduğunu göster."
+    },
     "setup": {
         "title": "Yayına alma",
         "progress": "{done} / {total}",

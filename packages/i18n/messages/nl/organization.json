@@ -617,6 +617,16 @@
             "team": "Je team uitnodigen"
         }
     },
+    "agentSetup": {
+        "title": "Laat je agent het instellen",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Prompt kopiëren",
+        "copied": "Gekopieerd",
+        "copyFailed": "Kopiëren mislukt",
+        "show": "Prompt tonen",
+        "hide": "Prompt verbergen",
+        "prompt": "Stel mijn white-label-organisatie {name} in via de organisatie-API.\n\nMaak eerst verbinding. Als je zelf geen verbinding kunt maken, zeg me welke van deze opties ik moet volgen:\n- In Claude, ChatGPT of Cursor: voeg een aangepaste connector toe met de URL {mcpUrl} en log in wanneer daarom wordt gevraagd.\n- In Claude Code: {command}\n- In Codex: {codex}\n- Ergens anders: de MCP-server {mcpUrl} of de REST-API {restUrl}, met de header Authorization: Bearer {key}. Referentie: {docs}\n\nVraag me daarna om de website van mijn bureau, lees die, vraag me alleen wat er niet op staat en stel in:\n1. Het merk: naam, logo, kleur en thema, supportmail, links naar de voorwaarden, privacy, documentatie en facturering.\n2. De domeinen van de app, de pagina's en de e-mails. Geef me elk DNS-record dat ik moet toevoegen.\n3. Het team: nodig de mensen uit die ik noem.\n4. Een eerste klantworkspace, met de templates die erbij passen.\n\nLaat me aan het eind zien wat je hebt ingesteld."
+    },
     "setup": {
         "title": "Live gaan",
         "progress": "{done} van {total}",

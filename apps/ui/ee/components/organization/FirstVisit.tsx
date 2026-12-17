@@ -11,10 +11,13 @@ import { CONSOLE_NEW_WORKSPACE, CONSOLE_SECTIONS } from '@/ee/lib/organizations/
 import { ArrowRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
+import { AgentSetupCard, type AgentSetupConnection } from './AgentSetup'
 import { BrandScreenPreview } from './BrandScreenPreview'
 import { Page } from './parts'
 
-export function FirstVisit({ brand, setup }: { brand: Brand; setup: ConsoleSetup }) {
+type FirstVisitProps = { brand: Brand; setup: ConsoleSetup; agent?: AgentSetupConnection }
+
+export function FirstVisit({ brand, setup, agent }: FirstVisitProps) {
     const t = useTranslations('organization.firstVisit')
     const steps = [
         { id: 'brand' as const, href: CONSOLE_SECTIONS.brand!, done: setup.brand },
@@ -24,32 +27,36 @@ export function FirstVisit({ brand, setup }: { brand: Brand; setup: ConsoleSetup
         { id: 'team' as const, href: CONSOLE_SECTIONS.team!, done: setup.team },
     ]
     const next = steps.findIndex(step => !step.done && !('optional' in step))
+    const list = (
+        <ol className="border-t border-border">
+            {steps.map((step, index) => {
+                const { id, href, done } = step
+                return (
+                    <li key={id} className="border-b border-border">
+                        <Link href={href} className="group flex min-h-14 items-center gap-4">
+                            <span className="flex w-5 justify-center text-sm text-muted-foreground tabular-nums">{done ? <GlassStatus label={t('done')} /> : index + 1}</span>
+                            <span className={cn('min-w-0 flex-1 text-sm', done ? 'text-muted-foreground' : 'font-medium')}>{t(`steps.${id}`)}</span>
+                            {'optional' in step && !done && <span className="shrink-0 text-xs text-muted-foreground">{t('optional')}</span>}
+                            {index === next ? (
+                                <Button size="sm" asChild>
+                                    <span>{t('start')}</span>
+                                </Button>
+                            ) : (
+                                !done && <ArrowRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />
+                            )}
+                        </Link>
+                    </li>
+                )
+            })}
+        </ol>
+    )
     return (
         <Page>
             <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
                 <div className="min-w-0 space-y-8">
                     <h1 className="text-3xl font-medium tracking-tight text-balance break-words sm:text-4xl">{t('title', { name: brand.name })}</h1>
-                    <ol className="border-t border-border">
-                        {steps.map((step, index) => {
-                            const { id, href, done } = step
-                            return (
-                            <li key={id} className="border-b border-border">
-                                <Link href={href} className="group flex min-h-14 items-center gap-4">
-                                    <span className="flex w-5 justify-center text-sm text-muted-foreground tabular-nums">{done ? <GlassStatus label={t('done')} /> : index + 1}</span>
-                                    <span className={cn('min-w-0 flex-1 text-sm', done ? 'text-muted-foreground' : 'font-medium')}>{t(`steps.${id}`)}</span>
-                                    {'optional' in step && !done && <span className="shrink-0 text-xs text-muted-foreground">{t('optional')}</span>}
-                                    {index === next ? (
-                                        <Button size="sm" asChild>
-                                            <span>{t('start')}</span>
-                                        </Button>
-                                    ) : (
-                                        !done && <ArrowRightIcon className="size-4 text-muted-foreground rtl:rotate-180" />
-                                    )}
-                                </Link>
-                            </li>
-                            )
-                        })}
-                    </ol>
+                    {agent && <AgentSetupCard connection={agent} />}
+                    {list}
                 </div>
                 <BrandScreenPreview surface="auth" brand={brand} className="max-lg:order-first" frameClassName="aspect-[1.5]" />
             </div>

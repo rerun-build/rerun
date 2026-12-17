@@ -617,6 +617,16 @@
             "team": "팀 초대"
         }
     },
+    "agentSetup": {
+        "title": "에이전트에게 설정을 맡기세요",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "프롬프트 복사",
+        "copied": "복사됨",
+        "copyFailed": "복사하지 못했어요",
+        "show": "프롬프트 보기",
+        "hide": "프롬프트 숨기기",
+        "prompt": "내 화이트 라벨 조직 {name}을(를) 조직 API로 설정해 줘.\n\n먼저 연결해 줘. 직접 연결할 수 없다면 아래 중 무엇을 하면 되는지 알려 줘:\n- Claude, ChatGPT, Cursor에서: URL {mcpUrl}(으)로 사용자 지정 커넥터를 추가하고, 요청되면 로그인해.\n- Claude Code에서: {command}\n- Codex에서: {codex}\n- 그 밖의 곳에서: MCP 서버 {mcpUrl} 또는 REST API {restUrl}, 헤더 Authorization: Bearer {key} 사용. 참고: {docs}\n\n그다음 내 에이전시 웹사이트를 물어보고, 읽고, 거기에 없는 것만 물어본 뒤 설정해 줘:\n1. 브랜드: 이름, 로고, 색상과 테마, 지원 이메일, 약관·개인정보·문서·결제 링크.\n2. 앱, 페이지, 이메일의 도메인. 추가해야 할 DNS 레코드를 모두 알려 줘.\n3. 팀: 내가 말하는 사람들을 초대해.\n4. 첫 번째 고객 워크스페이스와 그에 맞는 템플릿.\n\n마지막에 설정한 내용을 보여 줘."
+    },
     "setup": {
         "title": "오픈 준비",
         "progress": "{done}/{total}",

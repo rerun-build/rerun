@@ -617,6 +617,16 @@
             "team": "Inviter votre équipe"
         }
     },
+    "agentSetup": {
+        "title": "Laissez votre agent s'en charger",
+        "description": "Claude, ChatGPT, Cursor",
+        "copy": "Copier le prompt",
+        "copied": "Copié",
+        "copyFailed": "Échec de la copie",
+        "show": "Afficher le prompt",
+        "hide": "Masquer le prompt",
+        "prompt": "Configure mon organisation en marque blanche {name} avec son API d'organisation.\n\nConnecte-toi d'abord. Si tu ne peux pas te connecter toi-même, dis-moi laquelle de ces options suivre :\n- Dans Claude, ChatGPT ou Cursor : ajoute un connecteur personnalisé avec l'URL {mcpUrl}, et connecte-toi quand c'est demandé.\n- Dans Claude Code : {command}\n- Dans Codex : {codex}\n- Ailleurs : le serveur MCP {mcpUrl} ou l'API REST {restUrl}, avec l'en-tête Authorization: Bearer {key}. Référence : {docs}\n\nEnsuite, demande-moi le site web de mon agence, lis-le, ne me demande que ce qu'il ne dit pas, et configure :\n1. La marque : nom, logo, couleur et thème, e-mail de support, liens vers les CGU, la confidentialité, la documentation et la facturation.\n2. Les domaines de l'app, des pages et des e-mails. Donne-moi chaque enregistrement DNS à ajouter.\n3. L'équipe : invite les personnes que je nomme.\n4. Un premier workspace client, avec les templates qui lui conviennent.\n\nMontre-moi ce que tu as configuré à la fin."
+    },
     "setup": {
         "title": "Mise en ligne",
         "progress": "{done} sur {total}",
