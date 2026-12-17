@@ -47,7 +47,7 @@ vi.mock('@/components/connections/NoPlanNotice', () => ({ useClaudePlanOffered: 
 vi.mock('@/supabase/session/SessionProvider', () => ({
     useSession: () => ({ workspace: nudge.workspace, workspaceAnswers: nudge.answers, refreshWorkspaceAnswers: nudge.refreshAnswers }),
 }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCan: () => nudge.admin }))
+vi.mock('@/hooks/useCan', () => ({ useCan: () => nudge.admin }))
 vi.mock('@/stores/workspace-settings.store', () => ({ useWorkspaceSettingsStore: { getState: () => nudge.settings } }))
 vi.mock('@/app/api/_actions/foreman-subscription-offer.actions', () => ({ recordPlanNudgeShownAction: nudge.record }))
 

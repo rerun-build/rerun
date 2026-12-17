@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { getAgentBackupsSupportAction, updateAgentBackupsAction } from '@/app/api/_actions/agent-backups.actions'
 import { CoworkerBackups } from '@/components/agent/backups/CoworkerBackups'
 import { Skeleton } from '@/components/ui/skeleton'

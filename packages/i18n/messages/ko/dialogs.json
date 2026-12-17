@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "멤버",
-        "description": "관리자는 결제, 멤버, 설정을 관리해요. 멤버는 동료를 사용해요.",
+        "description": "워크스페이스에 누가 있고 어떤 역할인지예요.",
         "adminOnly": "관리자만 멤버를 관리할 수 있어요",
         "seatsFullOne": "이 워크스페이스는 좌석이 1개로 제한돼요.",
         "seatsFull": "이 워크스페이스는 좌석이 {count, plural, other {#개로}} 제한돼요.",
         "fallbackLabel": "멤버",
-        "nowAdmin": "{name} 님이 이제 관리자예요",
-        "nowMember": "{name} 님이 이제 멤버예요",
         "removed": "워크스페이스에서 {name} 님을 내보냈어요",
         "unknownUser": "알 수 없는 사용자",
         "lastAdmin": "워크스페이스에는 관리자가 한 명 이상 있어야 해요",
         "you": "나",
         "adminBadge": "관리자",
         "manage": "{email} 관리",
-        "makeAdmin": "관리자로 변경",
-        "makeMember": "멤버로 변경",
         "remove": "내보내기",
         "removeConfirm": {
             "title": "{email} 님을 내보낼까요?",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "teammate@{domain}",
             "boxes": "Boxes",
             "submit": "초대",
-            "sent": "{email} 님에게 초대를 보냈어요"
+            "sent": "{email} 님에게 초대를 보냈어요",
+            "role": "역할"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "삭제"
             }
         },
-        "descriptionManaged": "관리자는 멤버와 설정을 관리해요. 멤버는 동료를 사용해요."
+        "descriptionManaged": "관리자는 멤버와 설정을 관리해요. 멤버는 동료를 사용해요.",
+        "role": "역할",
+        "ownRole": "내 역할은 변경할 수 없어요",
+        "adminGivesAdmin": "관리자만 관리자 역할을 줄 수 있어요",
+        "roleTooWide": "내 역할 범위를 넘어요",
+        "nowRole": "{name}님의 새 역할: {role}"
     },
     "createWorkspace": {
         "nameRequired": "이름을 입력하세요",
@@ -543,7 +545,8 @@
                 "member_joined": "누군가 워크스페이스에 참여할 때 발생해요.",
                 "member_removed": "멤버가 나가거나 제거될 때 발생해요.",
                 "machine_alert": "머신 디스크 사용량이 80% 또는 95%를 넘을 때 발생해요.",
-                "machine_recovered": "머신 디스크 사용량이 경고 기준 아래로 돌아올 때 발생해요."
+                "machine_recovered": "머신 디스크 사용량이 경고 기준 아래로 돌아올 때 발생해요.",
+                "member_roleChanged": "멤버에게 다른 역할이 지정될 때 발생해요."
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "{target} 초대 취소",
             "memberRemoved": "워크스페이스에서 {target} 제거",
             "roleChanged": "{target} 역할 변경: {before} → {after}",
+            "roleCreated": "역할 생성: {target}",
+            "roleUpdated": "역할 권한 변경: {target}",
+            "roleRenamed": "역할 이름 변경: {before} → {after}",
+            "roleDeleted": "역할 삭제: {target}",
             "boxAccessChanged": "접근 가능한 Boxes 변경 (대상: {target})",
             "boxVisibilityChanged": "Box 열람 권한 변경 (대상: {target})",
             "actionApproved": "{target} 승인",
@@ -1002,5 +1009,139 @@
         "description": "체험을 알차게 쓰도록 WhatsApp으로 팁 몇 가지와 모바일 앱 링크를 보내 드려요.",
         "later": "나중에",
         "descriptionUnblock": "동료가 시작하는 데 필요한 것이 없을 때, 예를 들어 AI나 연결할 도구가 없을 때 WhatsApp으로 알려 줘요."
+    },
+    "roles": {
+        "title": "역할",
+        "description": "역할별 권한",
+        "newRole": "새 역할",
+        "duplicate": "복제",
+        "delete": "삭제",
+        "memberCount": "{count, plural, =0 {없음} other {멤버 #명}}",
+        "locked": {
+            "admin": "관리자는 항상 모든 권한을 가져요",
+            "organization": "설정한 곳: {organization}"
+        },
+        "kind": {
+            "custom": "사용자 지정"
+        },
+        "custom": "사용자 지정",
+        "levels": {
+            "none": "없음",
+            "read": "읽기",
+            "write": "쓰기",
+            "manage": "관리"
+        },
+        "defaults": {
+            "admin": {
+                "name": "관리자"
+            },
+            "manager": {
+                "name": "매니저"
+            },
+            "member": {
+                "name": "멤버"
+            },
+            "viewer": {
+                "name": "뷰어"
+            },
+            "billing": {
+                "name": "결제"
+            }
+        },
+        "groups": {
+            "coworkers": "동료",
+            "conversations": "대화",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "앱 및 Vault",
+            "publishing": "게시",
+            "computers": "컴퓨터",
+            "ai": "AI 제공업체",
+            "members": "멤버",
+            "workspace": "워크스페이스"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "동료와 대화",
+                "create": "동료 만들기",
+                "edit": "지침, 스킬, 루틴 편집",
+                "delete": "동료 삭제",
+                "share": "동료 공유"
+            },
+            "conversations": {
+                "answer": "질문에 답하고 작업 승인"
+            },
+            "chiefOfStaff": {
+                "use": "Chief of Staff와 대화",
+                "configure": "Chief of Staff 설정"
+            },
+            "boxes": {
+                "seeAll": "제한된 Boxes 보기",
+                "create": "Boxes 만들기",
+                "delete": "Boxes 이름 변경 및 삭제",
+                "manageAll": "모든 Box 관리",
+                "access": "Box 접근 권한 관리"
+            },
+            "brain": {
+                "read": "Brain 읽기",
+                "edit": "Brain 편집",
+                "approve": "제안된 변경 승인"
+            },
+            "apps": {
+                "connect": "앱 연결",
+                "manageShared": "공유 자격 증명 관리",
+                "paid": "유료 앱 켜기"
+            },
+            "publishing": {
+                "workspace": "워크스페이스에 게시",
+                "public": "공개 링크 게시"
+            },
+            "computers": {
+                "use": "컴퓨터 사용",
+                "manage": "컴퓨터 추가 및 제거"
+            },
+            "ai": {
+                "providers": "AI 제공업체 관리",
+                "routing": "모델 라우팅 변경"
+            },
+            "members": {
+                "invite": "멤버 초대",
+                "manage": "역할 변경 및 멤버 제거",
+                "roles": "역할 만들기 및 편집"
+            },
+            "workspace": {
+                "usage": "사용량 보기",
+                "audit": "감사 로그 보기",
+                "settings": "워크스페이스 설정 편집",
+                "machine": "머신 재시작 및 크기 조정",
+                "developers": "API 키와 웹훅 관리",
+                "billing": "결제 관리"
+            }
+        },
+        "rename": "이름 변경",
+        "reset": "초기화",
+        "readOnly": "내 역할로는 할 수 없어요",
+        "copyName": "{name} 사본",
+        "boxScope": {
+            "manage": "관리하는 Boxes에서만",
+            "use": "접근할 수 있는 Boxes에서만"
+        },
+        "nameDialog": {
+            "createTitle": "새 역할",
+            "renameTitle": "역할 이름 변경",
+            "label": "이름",
+            "placeholder": "영업팀",
+            "required": "역할 이름을 입력하세요",
+            "tooLong": "최대 {max}자",
+            "create": "만들기",
+            "save": "저장"
+        },
+        "deleteDialog": {
+            "title": "{name} 삭제할까요?",
+            "heldBy": "{count, plural, other {멤버 #명이 이 역할을 가지고 있어요.}} 새 역할을 지정하세요:",
+            "replacement": "새 역할",
+            "confirm": "삭제"
+        }
     }
 }

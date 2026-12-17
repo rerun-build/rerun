@@ -6,7 +6,9 @@ import { requirePermission } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { INVITATION_COLUMNS, takeInvitation } from '@/app/api/_services/invitation.service'
 import { listMentionMembers } from '@/app/api/_services/mention.service'
-import { changeMemberBoxScope, changeMemberRole, inviteMember, listMemberProfiles, listMembersAndInvites, removeMember, revokeInvitation, type InviteEntry, type MemberEntry } from '@/app/api/_services/members.service'
+import { givableRole } from '@/app/api/_services/roles.service'
+import { roleLabelOf } from '@/lib/auth/role-permissions'
+import { changeMemberBoxScope, inviteMember, listMemberProfiles, listMembersAndInvites, removeMember, revokeInvitation, type InviteEntry, type MemberEntry } from '@/app/api/_services/members.service'
 import { ownsEmail } from '@/lib/auth/account-emails'
 import { requestHostScope } from '@/lib/brand/host-scope'
 import { workspaceAppUrl } from '@/lib/brand/workspace'
@@ -14,7 +16,7 @@ import { opensOnHost } from '@/lib/workspace/host-workspace'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getAuthUser } from '@/supabase/session/getServerSession'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import type { MemberProfile, MentionMember } from '@rerun/contracts'
+import { legacyRoleOf, type MemberProfile, type MentionMember } from '@rerun/contracts'
 
 import { failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import type { ActionResult } from './space.actions'
@@ -46,10 +48,15 @@ export async function listWorkspaceMembersAction(): Promise<ActionResult<{ membe
     }
 }
 
-export async function inviteToWorkspaceAction(rawEmail: string, rawBoxScope: BoxScope = 'all'): Promise<ActionResult<{ inviteUrl?: string }>> {
+// `roleId`: the role the person gets once in, Member when none is named. One the inviter could not
+// give is refused.
+export async function inviteToWorkspaceAction(rawEmail: string, rawBoxScope: BoxScope = 'all', roleId?: string): Promise<ActionResult<{ inviteUrl?: string }>> {
     try {
-        const { userId, userEmail, organizationStaff, workspace, supabase } = await requirePermission('members.invite', MEMBERS_ADMIN_ONLY)
-        const result = await inviteMember({ supabase, workspace, invitedBy: { userId, email: organizationStaff ? null : userEmail } }, rawEmail, rawBoxScope)
+        const ctx = await requirePermission('members.invite', MEMBERS_ADMIN_ONLY)
+        const { userId, userEmail, organizationStaff, workspace, supabase } = ctx
+        const role = roleId ? await givableRole(ctx, roleId) : null
+        if (roleId && !role) return failure('missingPermission')
+        const result = await inviteMember({ supabase, workspace, invitedBy: { userId, email: organizationStaff ? null : userEmail } }, rawEmail, rawBoxScope, role ? legacyRoleOf(role.kind) : undefined, role ? { roleId: role.id, roleLabel: roleLabelOf(role) } : {})
         if (result.ok) return result
         return 'code' in result ? failure(result.code) : result
     } catch (err) {
@@ -76,15 +83,6 @@ export async function removeMemberAction(targetUserId: string): Promise<ActionRe
         return await removeMember(supabase, workspace.id, targetUserId, { openOne: false, by: { kind: 'member', userId } })
     } catch (err) {
         return failureOf(err, 'removeMemberFailed')
-    }
-}
-
-export async function setMemberRoleAction(targetUserId: string, role: WorkspaceRole): Promise<ActionResult> {
-    try {
-        const { userId, workspace, supabase } = await requirePermission('members.manage', MEMBERS_ADMIN_ONLY)
-        return await changeMemberRole(supabase, workspace.id, targetUserId, role, { kind: 'member', userId })
-    } catch (err) {
-        return failureOf(err, 'changeRoleFailed')
     }
 }
 

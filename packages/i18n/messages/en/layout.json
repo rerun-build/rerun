@@ -368,6 +368,10 @@
                 "label": "Members",
                 "description": "Who is in the workspace, and their role."
             },
+            "roles": {
+                "label": "Roles",
+                "description": "What each role can do"
+            },
             "billing": {
                 "label": "Billing",
                 "description": "Plan, credit and invoices."

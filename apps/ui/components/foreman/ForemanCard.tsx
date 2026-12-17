@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { Orb } from '@rerun/ui/foreman'
 import { useTranslations } from 'next-intl'

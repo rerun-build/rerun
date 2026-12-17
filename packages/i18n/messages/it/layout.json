@@ -315,6 +315,10 @@
                 "label": "Membri",
                 "description": "Chi fa parte del workspace e con quale ruolo."
             },
+            "roles": {
+                "label": "Ruoli",
+                "description": "Cosa può fare ogni ruolo"
+            },
             "billing": {
                 "label": "Fatturazione",
                 "description": "Piano, credito e fatture."

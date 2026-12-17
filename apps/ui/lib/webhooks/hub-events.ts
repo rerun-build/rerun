@@ -115,7 +115,7 @@ export async function emitCoworkerDeleted(workspaceId: number, agent: { id: stri
 
 // Someone joining or leaving the workspace. The identity is read before a removal: after it, the
 // member is no longer the workspace's to name.
-export async function emitMemberEvent(workspaceId: number, type: 'member.joined' | 'member.removed', member: { id: string; email?: string | null; name?: string | null; role?: string | null }): Promise<void> {
+export async function emitMemberEvent(workspaceId: number, type: 'member.joined' | 'member.removed' | 'member.roleChanged', member: { id: string; email?: string | null; name?: string | null; role?: string | null }): Promise<void> {
     await emitWebhookEvent(workspaceId, { type, dedupKey: `member:${member.id}:${type}:${Date.now()}`, data: { member: { id: member.id, email: member.email ?? null, name: member.name ?? null, role: member.role ?? null } } })
 }
 

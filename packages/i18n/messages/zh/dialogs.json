@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "成员",
-        "description": "管理员管理账单、成员和设置。成员使用同事。",
+        "description": "工作区里有谁，以及他们的角色。",
         "adminOnly": "只有管理员可以管理成员",
         "seatsFullOne": "您的工作区限一个席位。",
         "seatsFull": "您的工作区限 {count, plural, other {# 个席位}}。",
         "fallbackLabel": "成员",
-        "nowAdmin": "{name} 现在是管理员",
-        "nowMember": "{name} 现在是成员",
         "removed": "已将 {name} 移出工作区",
         "unknownUser": "未知用户",
         "lastAdmin": "工作区至少需要一位管理员",
         "you": "您",
         "adminBadge": "管理员",
         "manage": "管理 {email}",
-        "makeAdmin": "设为管理员",
-        "makeMember": "设为成员",
         "remove": "移除",
         "removeConfirm": {
             "title": "移除 {email}？",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "teammate@{domain}",
             "boxes": "Boxes",
             "submit": "邀请",
-            "sent": "已向 {email} 发送邀请"
+            "sent": "已向 {email} 发送邀请",
+            "role": "角色"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "移除"
             }
         },
-        "descriptionManaged": "管理员管理成员和设置。成员使用同事。"
+        "descriptionManaged": "管理员管理成员和设置。成员使用同事。",
+        "role": "角色",
+        "ownRole": "您无法更改自己的角色",
+        "adminGivesAdmin": "只有管理员才能授予管理员角色",
+        "roleTooWide": "超出您自己的角色权限",
+        "nowRole": "{name} 现在是{role}"
     },
     "createWorkspace": {
         "nameRequired": "名称为必填项",
@@ -543,7 +545,8 @@
                 "member_joined": "当有人加入工作区时触发。",
                 "member_removed": "当成员离开或被移除时触发。",
                 "machine_alert": "当机器磁盘使用率超过 80% 或 95% 时触发。",
-                "machine_recovered": "当机器磁盘回落到警戒线以下时触发。"
+                "machine_recovered": "当机器磁盘回落到警戒线以下时触发。",
+                "member_roleChanged": "成员被授予其他角色时触发。"
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "撤销了对 {target} 的邀请",
             "memberRemoved": "将 {target} 移出了工作区",
             "roleChanged": "将 {target} 的角色从 {before} 改为 {after}",
+            "roleCreated": "创建了角色 {target}",
+            "roleUpdated": "更改了角色 {target} 的权限",
+            "roleRenamed": "将角色 {before} 重命名为 {after}",
+            "roleDeleted": "删除了角色 {target}",
             "boxAccessChanged": "更改了 {target} 可访问的 Boxes",
             "boxVisibilityChanged": "更改了谁可以打开 Box {target}",
             "actionApproved": "批准了 {target}",
@@ -1002,5 +1009,139 @@
         "description": "我们会通过 WhatsApp 发送一些小技巧，帮您充分利用试用，并附上移动应用的链接。",
         "later": "稍后",
         "descriptionUnblock": "当您的同事缺少启动所需的东西时，比如您的 AI 或要连接的工具，会通过 WhatsApp 联系您。"
+    },
+    "roles": {
+        "title": "角色",
+        "description": "各角色可执行的操作",
+        "newRole": "新建角色",
+        "duplicate": "复制",
+        "delete": "删除",
+        "memberCount": "{count, plural, =0 {无人} other {# 名成员}}",
+        "locked": {
+            "admin": "管理员始终拥有所有权限",
+            "organization": "由 {organization} 设置"
+        },
+        "kind": {
+            "custom": "自定义"
+        },
+        "custom": "自定义",
+        "levels": {
+            "none": "无",
+            "read": "读取",
+            "write": "写入",
+            "manage": "管理"
+        },
+        "defaults": {
+            "admin": {
+                "name": "管理员"
+            },
+            "manager": {
+                "name": "经理"
+            },
+            "member": {
+                "name": "成员"
+            },
+            "viewer": {
+                "name": "查看者"
+            },
+            "billing": {
+                "name": "账单"
+            }
+        },
+        "groups": {
+            "coworkers": "同事",
+            "conversations": "对话",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "应用和 Vault",
+            "publishing": "发布",
+            "computers": "计算机",
+            "ai": "AI 提供商",
+            "members": "成员",
+            "workspace": "工作区"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "与同事对话",
+                "create": "创建同事",
+                "edit": "编辑指令、技能和例行任务",
+                "delete": "删除同事",
+                "share": "共享同事"
+            },
+            "conversations": {
+                "answer": "回答问题并批准操作"
+            },
+            "chiefOfStaff": {
+                "use": "与 Chief of Staff 对话",
+                "configure": "配置 Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "查看受限的 Boxes",
+                "create": "创建 Boxes",
+                "delete": "重命名和删除 Boxes",
+                "manageAll": "管理所有 Box",
+                "access": "管理谁可以访问 Box"
+            },
+            "brain": {
+                "read": "读取 Brain",
+                "edit": "编辑 Brain",
+                "approve": "批准建议的更改"
+            },
+            "apps": {
+                "connect": "连接应用",
+                "manageShared": "管理共享凭据",
+                "paid": "开启付费应用"
+            },
+            "publishing": {
+                "workspace": "发布到工作区",
+                "public": "发布公开链接"
+            },
+            "computers": {
+                "use": "使用计算机",
+                "manage": "添加和移除计算机"
+            },
+            "ai": {
+                "providers": "管理 AI 提供商",
+                "routing": "更改模型路由"
+            },
+            "members": {
+                "invite": "邀请成员",
+                "manage": "更改角色和移除成员",
+                "roles": "创建和编辑角色"
+            },
+            "workspace": {
+                "usage": "查看用量",
+                "audit": "查看审计日志",
+                "settings": "编辑工作区设置",
+                "machine": "重启并调整机器大小",
+                "developers": "管理 API 密钥和 webhook",
+                "billing": "管理账单"
+            }
+        },
+        "rename": "重命名",
+        "reset": "重置",
+        "readOnly": "您的角色不允许此操作",
+        "copyName": "{name} 副本",
+        "boxScope": {
+            "manage": "仅限他们管理的 Boxes",
+            "use": "仅限他们可访问的 Boxes"
+        },
+        "nameDialog": {
+            "createTitle": "新建角色",
+            "renameTitle": "重命名角色",
+            "label": "名称",
+            "placeholder": "销售团队",
+            "required": "请为角色命名",
+            "tooLong": "最多 {max} 个字符",
+            "create": "创建",
+            "save": "保存"
+        },
+        "deleteDialog": {
+            "title": "删除 {name}？",
+            "heldBy": "{count, plural, other {# 名成员拥有此角色。}}请为他们选择：",
+            "replacement": "他们的新角色",
+            "confirm": "删除"
+        }
     }
 }

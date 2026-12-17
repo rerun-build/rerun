@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { cloneElement, type ComponentProps, type ComponentType, type ReactElement, type ReactNode } from 'react'
 import { TRIAL_DAYS } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'

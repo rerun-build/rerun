@@ -315,6 +315,10 @@
                 "label": "Thành viên",
                 "description": "Ai đang ở trong workspace và vai trò của họ."
             },
+            "roles": {
+                "label": "Vai trò",
+                "description": "Mỗi vai trò làm được gì"
+            },
             "billing": {
                 "label": "Thanh toán",
                 "description": "Gói, credit và hóa đơn."

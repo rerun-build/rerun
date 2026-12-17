@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { bestEffort } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'

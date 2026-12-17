@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { getAgentRoutesSupportAction, updateAgentRoutesAction } from '@/app/api/_actions/agent-routes.actions'
 import { RoutesTree } from '@/components/connections/routes/RoutesTree'
 import { Button } from '@/components/ui/button'

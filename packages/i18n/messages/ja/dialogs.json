@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "メンバー",
-        "description": "管理者は請求、メンバー、設定を管理します。メンバーはコワーカーを利用します。",
+        "description": "ワークスペースにいる人と、その役割。",
         "adminOnly": "メンバーを管理できるのは管理者のみです",
         "seatsFullOne": "このワークスペースのシート数は1つまでです。",
         "seatsFull": "このワークスペースのシート数は{count, plural, other {#}}つまでです。",
         "fallbackLabel": "メンバー",
-        "nowAdmin": "{name}を管理者にしました",
-        "nowMember": "{name}をメンバーにしました",
         "removed": "{name}をワークスペースから削除しました",
         "unknownUser": "不明なユーザー",
         "lastAdmin": "ワークスペースには少なくとも1人の管理者が必要です",
         "you": "あなた",
         "adminBadge": "管理者",
         "manage": "{email}を管理",
-        "makeAdmin": "管理者にする",
-        "makeMember": "メンバーにする",
         "remove": "削除",
         "removeConfirm": {
             "title": "{email}を削除しますか？",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "teammate@{domain}",
             "boxes": "Boxes",
             "submit": "招待",
-            "sent": "{email}に招待を送信しました"
+            "sent": "{email}に招待を送信しました",
+            "role": "ロール"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "削除"
             }
         },
-        "descriptionManaged": "管理者はメンバーと設定を管理します。メンバーはコワーカーを利用します。"
+        "descriptionManaged": "管理者はメンバーと設定を管理します。メンバーはコワーカーを利用します。",
+        "role": "ロール",
+        "ownRole": "自分のロールは変更できません",
+        "adminGivesAdmin": "管理者のみが管理者を付与できます",
+        "roleTooWide": "自分のロールを超えています",
+        "nowRole": "{name}さんは{role}になりました"
     },
     "createWorkspace": {
         "nameRequired": "名前は必須です",
@@ -543,7 +545,8 @@
                 "member_joined": "誰かがワークスペースに参加したときに発生します。",
                 "member_removed": "メンバーが退出したとき、または削除されたときに発生します。",
                 "machine_alert": "マシンのディスク使用率が80 %または95 %を超えたときに発生します。",
-                "machine_recovered": "マシンのディスク使用率がアラートの基準を下回ったときに発生します。"
+                "machine_recovered": "マシンのディスク使用率がアラートの基準を下回ったときに発生します。",
+                "member_roleChanged": "メンバーに別のロールが付与されたときに発生します。"
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "{target}への招待を取り消しました",
             "memberRemoved": "{target}をワークスペースから削除しました",
             "roleChanged": "{target}のロールを{before}から{after}に変更しました",
+            "roleCreated": "ロール{target}を作成しました",
+            "roleUpdated": "ロール{target}の権限を変更しました",
+            "roleRenamed": "ロール{before}の名前を{after}に変更しました",
+            "roleDeleted": "ロール{target}を削除しました",
             "boxAccessChanged": "{target}がアクセスできるBoxesを変更しました",
             "boxVisibilityChanged": "Box {target}を開けるユーザーを変更しました",
             "actionApproved": "{target}を承認しました",
@@ -1002,5 +1009,139 @@
         "description": "トライアルを活用できるよう、WhatsAppでいくつかのヒントとモバイルアプリへのリンクをお送りします。",
         "later": "あとで",
         "descriptionUnblock": "コワーカーは、AIや接続するツールなど、始めるのに足りないものがあるとWhatsAppでメッセージを送ります。"
+    },
+    "roles": {
+        "title": "ロール",
+        "description": "各ロールでできること",
+        "newRole": "新しいロール",
+        "duplicate": "複製",
+        "delete": "削除",
+        "memberCount": "{count, plural, =0 {なし} other {#人のメンバー}}",
+        "locked": {
+            "admin": "管理者は常にすべての権限を持ちます",
+            "organization": "{organization}が設定"
+        },
+        "kind": {
+            "custom": "カスタム"
+        },
+        "custom": "カスタム",
+        "levels": {
+            "none": "なし",
+            "read": "閲覧",
+            "write": "書き込み",
+            "manage": "管理"
+        },
+        "defaults": {
+            "admin": {
+                "name": "管理者"
+            },
+            "manager": {
+                "name": "マネージャー"
+            },
+            "member": {
+                "name": "メンバー"
+            },
+            "viewer": {
+                "name": "閲覧者"
+            },
+            "billing": {
+                "name": "請求"
+            }
+        },
+        "groups": {
+            "coworkers": "コワーカー",
+            "conversations": "会話",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "アプリとVault",
+            "publishing": "公開",
+            "computers": "コンピューター",
+            "ai": "AIプロバイダー",
+            "members": "メンバー",
+            "workspace": "ワークスペース"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "コワーカーと会話する",
+                "create": "コワーカーを作成する",
+                "edit": "指示、スキル、ルーティンを編集する",
+                "delete": "コワーカーを削除する",
+                "share": "コワーカーを共有する"
+            },
+            "conversations": {
+                "answer": "質問に回答し、アクションを承認する"
+            },
+            "chiefOfStaff": {
+                "use": "Chief of Staffと会話する",
+                "configure": "Chief of Staffを設定する"
+            },
+            "boxes": {
+                "seeAll": "制限付きBoxesを表示する",
+                "create": "Boxesを作成する",
+                "delete": "Boxesの名前変更と削除",
+                "manageAll": "すべてのBoxを管理する",
+                "access": "Boxにアクセスできる人を管理する"
+            },
+            "brain": {
+                "read": "Brainを閲覧する",
+                "edit": "Brainを編集する",
+                "approve": "提案された変更を承認する"
+            },
+            "apps": {
+                "connect": "アプリを接続する",
+                "manageShared": "共有の認証情報を管理する",
+                "paid": "有料アプリを有効にする"
+            },
+            "publishing": {
+                "workspace": "ワークスペースに公開する",
+                "public": "公開リンクを公開する"
+            },
+            "computers": {
+                "use": "コンピューターを使用する",
+                "manage": "コンピューターを追加・削除する"
+            },
+            "ai": {
+                "providers": "AIプロバイダーを管理する",
+                "routing": "モデルのルーティングを変更する"
+            },
+            "members": {
+                "invite": "メンバーを招待する",
+                "manage": "ロールの変更とメンバーの削除",
+                "roles": "ロールを作成・編集する"
+            },
+            "workspace": {
+                "usage": "使用量を表示する",
+                "audit": "監査ログを表示する",
+                "settings": "ワークスペースの設定を編集する",
+                "machine": "マシンの再起動とサイズ変更",
+                "developers": "APIキーとWebhookを管理する",
+                "billing": "請求を管理する"
+            }
+        },
+        "rename": "名前を変更",
+        "reset": "リセット",
+        "readOnly": "お使いのロールでは許可されていません",
+        "copyName": "{name}のコピー",
+        "boxScope": {
+            "manage": "管理しているBoxesのみ",
+            "use": "アクセスできるBoxesのみ"
+        },
+        "nameDialog": {
+            "createTitle": "新しいロール",
+            "renameTitle": "ロール名を変更",
+            "label": "名前",
+            "placeholder": "営業チーム",
+            "required": "ロール名を入力してください",
+            "tooLong": "{max}文字以内",
+            "create": "作成",
+            "save": "保存"
+        },
+        "deleteDialog": {
+            "title": "{name}を削除しますか?",
+            "heldBy": "{count, plural, other {#人のメンバーがこのロールを持っています。}}新しいロールを選択してください：",
+            "replacement": "新しいロール",
+            "confirm": "削除"
+        }
     }
 }

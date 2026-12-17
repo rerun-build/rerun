@@ -315,6 +315,10 @@
                 "label": "メンバー",
                 "description": "ワークスペースにいる人と、その役割。"
             },
+            "roles": {
+                "label": "ロール",
+                "description": "各ロールでできること"
+            },
             "billing": {
                 "label": "請求",
                 "description": "プラン、クレジット、請求書。"

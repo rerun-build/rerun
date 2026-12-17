@@ -180,7 +180,7 @@ describe('what counts people leaves them out', () => {
 // A client that learned the id of someone of the team gets the answer of an id that does not exist.
 const AIMED: { what: string; run: (db: MemoryDatabase) => Promise<unknown>; answer: unknown }[] = [
     { what: 'remove', run: async () => (await import('@/app/api/_actions/members.actions')).removeMemberAction(STAFF), answer: { ok: false, code: 'userNotMember' } },
-    { what: 'demote', run: async () => (await import('@/app/api/_actions/members.actions')).setMemberRoleAction(STAFF, 'member'), answer: { ok: false, code: 'userNotMember' } },
+    { what: 'demote', run: async () => (await import('@/app/api/_actions/roles.actions')).setMemberRoleIdAction(STAFF, 'role-member'), answer: { ok: false, code: 'userNotMember' } },
     { what: 'narrow to some Boxes', run: async () => (await import('@/app/api/_actions/members.actions')).setMemberBoxScopeAction(STAFF, 'assigned'), answer: { ok: false, code: 'userNotMember' } },
     { what: 'give a Box to', run: async () => (await import('@/app/api/_actions/space-access.actions')).grantSpaceAccessAction(BOX, [STAFF], 'use'), answer: { ok: false, code: 'userNotMember' } },
     { what: 'read the Boxes of', run: async () => (await import('@/app/api/_actions/space-access.actions')).listMemberAccessAction(STAFF), answer: { ok: false, code: 'userNotMember' } },

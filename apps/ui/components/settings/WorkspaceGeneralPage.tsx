@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 

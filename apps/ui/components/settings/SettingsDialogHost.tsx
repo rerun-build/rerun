@@ -7,6 +7,7 @@ import { SecurityTab } from '@/components/account/SecurityTab'
 import { CoworkerNotificationsPage, RunAlertsPage } from '@/components/notifications/settings/NotificationsPage'
 import { AccountEmailsPage, AccountPreferencesPage, AccountProfilePage } from '@/components/settings/AccountSettingsPages'
 import { SettingsDialog, firstOpenEntry, resolveEntry, type SettingsEntry } from '@/components/settings/SettingsDialog'
+import { WorkspaceRolesPage } from '@/components/settings/roles/WorkspaceRolesPage'
 import { SettingsSubPageProvider, type SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { useSettingsEntries } from '@/components/settings/useSettingsEntries'
 import { WorkspaceGeneralPage } from '@/components/settings/WorkspaceGeneralPage'
@@ -88,6 +89,8 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
             return <WorkspacePrivacyPage />
         case 'members':
             return <WorkspaceMembersPage />
+        case 'roles':
+            return <WorkspaceRolesPage />
         case 'usage':
             return <UsagePage />
         case 'storage':

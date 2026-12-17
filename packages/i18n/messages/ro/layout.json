@@ -315,6 +315,10 @@
                 "label": "Membri",
                 "description": "Cine este în spațiul de lucru și ce rol are."
             },
+            "roles": {
+                "label": "Roluri",
+                "description": "Ce poate face fiecare rol"
+            },
             "billing": {
                 "label": "Facturare",
                 "description": "Plan, credit și facturi."

@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "الأعضاء",
-        "description": "يدير المشرفون الفوترة والأعضاء والإعدادات. ويستخدم الأعضاء الزملاء.",
+        "description": "من في مساحة العمل ودور كل منهم.",
         "adminOnly": "لا يمكن إدارة الأعضاء إلا لمشرف",
         "seatsFullOne": "مساحة العمل لديك محدودة بمقعد واحد.",
         "seatsFull": "مساحة العمل لديك محدودة بـ {count, plural, zero {# مقعد} one {مقعد واحد} two {مقعدين} few {# مقاعد} many {# مقعدًا} other {# مقعد}}.",
         "fallbackLabel": "عضو",
-        "nowAdmin": "أصبح {name} مشرفًا",
-        "nowMember": "أصبح {name} عضوًا",
         "removed": "تمت إزالة {name} من مساحة العمل",
         "unknownUser": "مستخدم غير معروف",
         "lastAdmin": "تحتاج مساحة العمل إلى مشرف واحد على الأقل",
         "you": "أنت",
         "adminBadge": "مشرف",
         "manage": "إدارة {email}",
-        "makeAdmin": "تعيين كمشرف",
-        "makeMember": "تعيين كعضو",
         "remove": "إزالة",
         "removeConfirm": {
             "title": "إزالة {email}؟",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "teammate@{domain}",
             "boxes": "Boxes",
             "submit": "دعوة",
-            "sent": "تم إرسال الدعوة إلى {email}"
+            "sent": "تم إرسال الدعوة إلى {email}",
+            "role": "الدور"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "إزالة"
             }
         },
-        "descriptionManaged": "يدير المشرفون الأعضاء والإعدادات. ويستخدم الأعضاء الزملاء."
+        "descriptionManaged": "يدير المشرفون الأعضاء والإعدادات. ويستخدم الأعضاء الزملاء.",
+        "role": "الدور",
+        "ownRole": "لا يمكنك تغيير دورك",
+        "adminGivesAdmin": "المسؤول فقط يمنح دور المسؤول",
+        "roleTooWide": "يتجاوز دورك",
+        "nowRole": "{name} أصبح الآن {role}"
     },
     "createWorkspace": {
         "nameRequired": "الاسم مطلوب",
@@ -543,7 +545,8 @@
                 "member_joined": "يحدث عندما ينضم شخص ما إلى مساحة العمل.",
                 "member_removed": "يحدث عندما يغادر عضو أو تتم إزالته.",
                 "machine_alert": "يحدث عندما يتجاوز امتلاء قرص الجهاز 80 % أو 95 %.",
-                "machine_recovered": "يحدث عندما يعود قرص الجهاز إلى ما دون حد التنبيه."
+                "machine_recovered": "يحدث عندما يعود قرص الجهاز إلى ما دون حد التنبيه.",
+                "member_roleChanged": "يحدث عند منح عضو دورًا آخر."
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "ألغى دعوة {target}",
             "memberRemoved": "أزال {target} من مساحة العمل",
             "roleChanged": "غيّر دور {target} من {before} إلى {after}",
+            "roleCreated": "أنشأ الدور {target}",
+            "roleUpdated": "غيّر ما يمكن للدور {target} فعله",
+            "roleRenamed": "غيّر اسم الدور {before} إلى {after}",
+            "roleDeleted": "حذف الدور {target}",
             "boxAccessChanged": "غيّر Boxes التي يمكن لـ {target} الوصول إليها",
             "boxVisibilityChanged": "غيّر مَن يمكنه فتح Box {target}",
             "actionApproved": "وافق على {target}",
@@ -1002,5 +1009,139 @@
         "description": "نرسل لك بعض النصائح عبر WhatsApp لتستفيد من تجربتك إلى أقصى حد، مع رابط تطبيق الجوال.",
         "later": "لاحقًا",
         "descriptionUnblock": "يراسلك زميلك على WhatsApp عندما ينقصه شيء ليبدأ، مثل ذكائك الاصطناعي أو أداة تربطها."
+    },
+    "roles": {
+        "title": "الأدوار",
+        "description": "ما يمكن لكل دور فعله",
+        "newRole": "دور جديد",
+        "duplicate": "تكرار",
+        "delete": "حذف",
+        "memberCount": "{count, plural, =0 {لا أحد} one {عضو} two {عضوان} few {# أعضاء} other {# عضو}}",
+        "locked": {
+            "admin": "للمسؤولين كل الأذونات دائمًا",
+            "organization": "تحدده {organization}"
+        },
+        "kind": {
+            "custom": "مخصص"
+        },
+        "custom": "مخصص",
+        "levels": {
+            "none": "بلا",
+            "read": "قراءة",
+            "write": "كتابة",
+            "manage": "إدارة"
+        },
+        "defaults": {
+            "admin": {
+                "name": "مسؤول"
+            },
+            "manager": {
+                "name": "مدير"
+            },
+            "member": {
+                "name": "عضو"
+            },
+            "viewer": {
+                "name": "مشاهد"
+            },
+            "billing": {
+                "name": "الفوترة"
+            }
+        },
+        "groups": {
+            "coworkers": "الزملاء",
+            "conversations": "المحادثات",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "التطبيقات وVault",
+            "publishing": "النشر",
+            "computers": "الحواسيب",
+            "ai": "مزودو الذكاء الاصطناعي",
+            "members": "الأعضاء",
+            "workspace": "مساحة العمل"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "التحدث إلى الزملاء",
+                "create": "إنشاء زملاء",
+                "edit": "تعديل التعليمات والمهارات والروتينات",
+                "delete": "حذف الزملاء",
+                "share": "مشاركة الزملاء"
+            },
+            "conversations": {
+                "answer": "الإجابة عن الأسئلة والموافقة على الإجراءات"
+            },
+            "chiefOfStaff": {
+                "use": "التحدث إلى Chief of Staff",
+                "configure": "إعداد Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "عرض Boxes المقيّدة",
+                "create": "إنشاء Boxes",
+                "delete": "إعادة تسمية Boxes وحذفها",
+                "manageAll": "إدارة كل Box",
+                "access": "إدارة من يصل إلى Box"
+            },
+            "brain": {
+                "read": "قراءة Brain",
+                "edit": "تعديل Brain",
+                "approve": "الموافقة على التغييرات المقترحة"
+            },
+            "apps": {
+                "connect": "ربط التطبيقات",
+                "manageShared": "إدارة بيانات الاعتماد المشتركة",
+                "paid": "تفعيل التطبيقات المدفوعة"
+            },
+            "publishing": {
+                "workspace": "النشر في مساحة العمل",
+                "public": "نشر روابط عامة"
+            },
+            "computers": {
+                "use": "استخدام الحواسيب",
+                "manage": "إضافة الحواسيب وإزالتها"
+            },
+            "ai": {
+                "providers": "إدارة مزودي الذكاء الاصطناعي",
+                "routing": "تغيير توجيه النماذج"
+            },
+            "members": {
+                "invite": "دعوة الأعضاء",
+                "manage": "تغيير الأدوار وإزالة الأعضاء",
+                "roles": "إنشاء الأدوار وتعديلها"
+            },
+            "workspace": {
+                "usage": "عرض الاستخدام",
+                "audit": "عرض سجل التدقيق",
+                "settings": "تعديل إعدادات مساحة العمل",
+                "machine": "إعادة تشغيل الجهاز وتغيير حجمه",
+                "developers": "إدارة مفاتيح API وwebhooks",
+                "billing": "إدارة الفوترة"
+            }
+        },
+        "rename": "إعادة التسمية",
+        "reset": "إعادة الضبط",
+        "readOnly": "دورك لا يسمح بذلك",
+        "copyName": "نسخة من {name}",
+        "boxScope": {
+            "manage": "فقط في Boxes التي يديرونها",
+            "use": "فقط في Boxes التي يصلون إليها"
+        },
+        "nameDialog": {
+            "createTitle": "دور جديد",
+            "renameTitle": "إعادة تسمية الدور",
+            "label": "الاسم",
+            "placeholder": "فريق المبيعات",
+            "required": "امنح الدور اسمًا",
+            "tooLong": "{max} حرفًا كحد أقصى",
+            "create": "إنشاء",
+            "save": "حفظ"
+        },
+        "deleteDialog": {
+            "title": "حذف {name}؟",
+            "heldBy": "{count, plural, one {لعضو هذا الدور} two {لعضوين هذا الدور} other {لـ # أعضاء هذا الدور}}. امنحهم:",
+            "replacement": "دورهم الجديد",
+            "confirm": "حذف"
+        }
     }
 }

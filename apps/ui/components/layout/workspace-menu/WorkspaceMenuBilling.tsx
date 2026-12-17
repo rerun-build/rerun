@@ -2,7 +2,7 @@
 
 import { DisabledWithReason } from '@/components/layout/workspace-menu/DisabledWithReason'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { UserPlus } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
 import { Badge } from '@rerun/ui/primitives'

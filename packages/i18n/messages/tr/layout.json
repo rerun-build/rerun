@@ -315,6 +315,10 @@
                 "label": "Üyeler",
                 "description": "Çalışma alanında kimlerin olduğu ve rolleri."
             },
+            "roles": {
+                "label": "Roller",
+                "description": "Her rolün neler yapabileceği"
+            },
             "billing": {
                 "label": "Faturalandırma",
                 "description": "Plan, kredi ve faturalar."

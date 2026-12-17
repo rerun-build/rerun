@@ -315,6 +315,10 @@
                 "label": "Leden",
                 "description": "Wie er in de workspace zit, en welke rol."
             },
+            "roles": {
+                "label": "Rollen",
+                "description": "Wat elke rol mag doen"
+            },
             "billing": {
                 "label": "Facturatie",
                 "description": "Abonnement, tegoed en facturen."

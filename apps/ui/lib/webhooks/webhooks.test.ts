@@ -62,9 +62,9 @@ describe('the attempts', () => {
 })
 
 describe('the catalog', () => {
-    it('holds the 42 events of the design, each once', () => {
-        expect(WEBHOOK_EVENT_TYPES).toHaveLength(42)
-        expect(new Set(WEBHOOK_EVENT_TYPES).size).toBe(42)
+    it('holds the 43 events of the design, each once', () => {
+        expect(WEBHOOK_EVENT_TYPES).toHaveLength(43)
+        expect(new Set(WEBHOOK_EVENT_TYPES).size).toBe(43)
     })
 
     it('names a request after the card the run stopped on', () => {

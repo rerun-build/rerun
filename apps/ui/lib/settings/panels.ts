@@ -37,6 +37,7 @@ export type SettingsPage =
     | 'general'
     | 'privacy'
     | 'members'
+    | 'roles'
     | 'billing'
     | 'usage'
     | 'storage'

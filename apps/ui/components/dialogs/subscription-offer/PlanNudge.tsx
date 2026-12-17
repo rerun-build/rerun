@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { track } from '@rerun/analytics/client'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { planNudgeDue, RERUN_CONNECTION_ID } from '@rerun/contracts'

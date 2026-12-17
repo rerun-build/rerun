@@ -105,21 +105,17 @@
     },
     "members": {
         "title": "Members",
-        "description": "Admins manage billing, members and settings. Members use the coworkers.",
+        "description": "Who is in the workspace, and their role.",
         "adminOnly": "Only an admin can manage members",
         "seatsFullOne": "Your workspace is capped at one seat.",
         "seatsFull": "Your workspace is capped at {count, plural, one {# seat} other {# seats}}.",
         "fallbackLabel": "Member",
-        "nowAdmin": "{name} is now an admin",
-        "nowMember": "{name} is now a member",
         "removed": "{name} removed from the workspace",
         "unknownUser": "Unknown user",
         "lastAdmin": "The workspace needs at least one admin",
         "you": "You",
         "adminBadge": "Admin",
         "manage": "Manage {email}",
-        "makeAdmin": "Make admin",
-        "makeMember": "Make member",
         "remove": "Remove",
         "removeConfirm": {
             "title": "Remove {email}?",
@@ -140,7 +136,8 @@
             "emailPlaceholder": "teammate@{domain}",
             "boxes": "Boxes",
             "submit": "Invite",
-            "sent": "Invitation sent to {email}"
+            "sent": "Invitation sent to {email}",
+            "role": "Role"
         },
         "scope": {
             "all": {
@@ -182,7 +179,12 @@
                 "confirm": "Remove"
             }
         },
-        "descriptionManaged": "Admins manage members and settings. Members use the coworkers."
+        "descriptionManaged": "Admins manage members and settings. Members use the coworkers.",
+        "role": "Role",
+        "ownRole": "You can't change your own role",
+        "adminGivesAdmin": "Only an Admin gives Admin",
+        "roleTooWide": "Beyond your own role",
+        "nowRole": "{name} is now {role}"
     },
     "createWorkspace": {
         "nameRequired": "Name is required",
@@ -633,7 +635,8 @@
                 "member_joined": "Occurs when someone joins the workspace.",
                 "member_removed": "Occurs when a member leaves or is removed.",
                 "machine_alert": "Occurs when the machine disk fills past 80 % or 95 %.",
-                "machine_recovered": "Occurs when the machine disk is back under its alert."
+                "machine_recovered": "Occurs when the machine disk is back under its alert.",
+                "member_roleChanged": "Occurs when a member is given another role."
             }
         }
     },
@@ -1075,6 +1078,10 @@
             "inviteRevoked": "Revoked the invitation of {target}",
             "memberRemoved": "Removed {target} from the workspace",
             "roleChanged": "Changed the role of {target} from {before} to {after}",
+            "roleCreated": "Created the role {target}",
+            "roleUpdated": "Changed what the role {target} can do",
+            "roleRenamed": "Renamed the role {before} to {after}",
+            "roleDeleted": "Deleted the role {target}",
             "boxAccessChanged": "Changed the Boxes {target} can reach",
             "boxVisibilityChanged": "Changed who can open the Box {target}",
             "actionApproved": "Approved {target}",
@@ -1092,5 +1099,139 @@
         "description": "We send you a few tips on WhatsApp to get the most out of your trial, and the link to the mobile app.",
         "later": "Later",
         "descriptionUnblock": "Your coworker messages you on WhatsApp when it's missing something to get going, like your AI or a tool to connect."
+    },
+    "roles": {
+        "title": "Roles",
+        "description": "What each role can do",
+        "newRole": "New role",
+        "duplicate": "Duplicate",
+        "delete": "Delete",
+        "memberCount": "{count, plural, =0 {No one} one {# member} other {# members}}",
+        "locked": {
+            "admin": "Admins always have every permission",
+            "organization": "Set by {organization}"
+        },
+        "kind": {
+            "custom": "Custom"
+        },
+        "custom": "Custom",
+        "levels": {
+            "none": "None",
+            "read": "Read",
+            "write": "Write",
+            "manage": "Manage"
+        },
+        "defaults": {
+            "admin": {
+                "name": "Admin"
+            },
+            "manager": {
+                "name": "Manager"
+            },
+            "member": {
+                "name": "Member"
+            },
+            "viewer": {
+                "name": "Viewer"
+            },
+            "billing": {
+                "name": "Billing"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkers",
+            "conversations": "Conversations",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "Apps and Vault",
+            "publishing": "Publishing",
+            "computers": "Computers",
+            "ai": "AI providers",
+            "members": "Members",
+            "workspace": "Workspace"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "Talk to coworkers",
+                "create": "Create coworkers",
+                "edit": "Edit instructions, skills and routines",
+                "delete": "Delete coworkers",
+                "share": "Share coworkers"
+            },
+            "conversations": {
+                "answer": "Answer questions and approve actions"
+            },
+            "chiefOfStaff": {
+                "use": "Talk to the Chief of Staff",
+                "configure": "Configure the Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "See restricted Boxes",
+                "create": "Create Boxes",
+                "delete": "Rename and delete Boxes",
+                "manageAll": "Manage every Box",
+                "access": "Manage who reaches a Box"
+            },
+            "brain": {
+                "read": "Read the Brain",
+                "edit": "Edit the Brain",
+                "approve": "Approve proposed changes"
+            },
+            "apps": {
+                "connect": "Connect apps",
+                "manageShared": "Manage shared credentials",
+                "paid": "Turn on paid apps"
+            },
+            "publishing": {
+                "workspace": "Publish to the workspace",
+                "public": "Publish public links"
+            },
+            "computers": {
+                "use": "Use computers",
+                "manage": "Add and remove computers"
+            },
+            "ai": {
+                "providers": "Manage AI providers",
+                "routing": "Change model routing"
+            },
+            "members": {
+                "invite": "Invite members",
+                "manage": "Change roles and remove members",
+                "roles": "Create and edit roles"
+            },
+            "workspace": {
+                "usage": "View usage",
+                "audit": "View the audit log",
+                "settings": "Edit workspace settings",
+                "machine": "Restart and resize the machine",
+                "developers": "Manage API keys and webhooks",
+                "billing": "Manage billing"
+            }
+        },
+        "rename": "Rename",
+        "reset": "Reset",
+        "readOnly": "Your role doesn't allow this",
+        "copyName": "{name} copy",
+        "boxScope": {
+            "manage": "Only in the Boxes they manage",
+            "use": "Only in the Boxes they reach"
+        },
+        "nameDialog": {
+            "createTitle": "New role",
+            "renameTitle": "Rename the role",
+            "label": "Name",
+            "placeholder": "Sales team",
+            "required": "Give the role a name",
+            "tooLong": "{max} characters at most",
+            "create": "Create",
+            "save": "Save"
+        },
+        "deleteDialog": {
+            "title": "Delete {name}?",
+            "heldBy": "{count, plural, one {# member has} other {# members have}} this role. Give them:",
+            "replacement": "Their new role",
+            "confirm": "Delete"
+        }
     }
 }

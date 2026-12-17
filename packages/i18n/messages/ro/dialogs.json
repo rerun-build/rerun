@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "Membri",
-        "description": "Administratorii gestionează facturarea, membrii și setările. Membrii folosesc coworkerii.",
+        "description": "Cine este în spațiul de lucru și ce rol are.",
         "adminOnly": "Doar un administrator poate gestiona membrii",
         "seatsFullOne": "Spațiul de lucru este limitat la un singur loc.",
         "seatsFull": "Spațiul de lucru este limitat la {count, plural, one {# loc} few {# locuri} other {# de locuri}}.",
         "fallbackLabel": "Membru",
-        "nowAdmin": "{name} este acum administrator",
-        "nowMember": "{name} este acum membru",
         "removed": "{name} a fost eliminat din spațiul de lucru",
         "unknownUser": "Utilizator necunoscut",
         "lastAdmin": "Spațiul de lucru are nevoie de cel puțin un administrator",
         "you": "Dumneavoastră",
         "adminBadge": "Admin",
         "manage": "Gestionați {email}",
-        "makeAdmin": "Faceți administrator",
-        "makeMember": "Faceți membru",
         "remove": "Eliminați",
         "removeConfirm": {
             "title": "Eliminați {email}?",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "coleg@{domain}",
             "boxes": "Boxes",
             "submit": "Invitați",
-            "sent": "Invitație trimisă către {email}"
+            "sent": "Invitație trimisă către {email}",
+            "role": "Rol"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "Eliminați"
             }
         },
-        "descriptionManaged": "Administratorii gestionează membrii și setările. Membrii folosesc coworkerii."
+        "descriptionManaged": "Administratorii gestionează membrii și setările. Membrii folosesc coworkerii.",
+        "role": "Rol",
+        "ownRole": "Nu vă puteți schimba propriul rol",
+        "adminGivesAdmin": "Doar un Admin poate acorda Admin",
+        "roleTooWide": "Dincolo de rolul dumneavoastră",
+        "nowRole": "{name} are acum rolul {role}"
     },
     "createWorkspace": {
         "nameRequired": "Numele este obligatoriu",
@@ -543,7 +545,8 @@
                 "member_joined": "Are loc când cineva se alătură spațiului de lucru.",
                 "member_removed": "Are loc când un membru pleacă sau este eliminat.",
                 "machine_alert": "Are loc când discul mașinii se umple peste 80 % sau 95 %.",
-                "machine_recovered": "Are loc când discul mașinii revine sub pragul de alertă."
+                "machine_recovered": "Are loc când discul mașinii revine sub pragul de alertă.",
+                "member_roleChanged": "Apare când un membru primește alt rol."
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "A revocat invitația pentru {target}",
             "memberRemoved": "L-a eliminat pe {target} din spațiul de lucru",
             "roleChanged": "A schimbat rolul pentru {target} din {before} în {after}",
+            "roleCreated": "A creat rolul {target}",
+            "roleUpdated": "A modificat ce poate face rolul {target}",
+            "roleRenamed": "A redenumit rolul {before} în {after}",
+            "roleDeleted": "A șters rolul {target}",
             "boxAccessChanged": "A schimbat Boxes la care are acces {target}",
             "boxVisibilityChanged": "A schimbat cine poate deschide Box-ul {target}",
             "actionApproved": "A aprobat {target}",
@@ -1002,5 +1009,139 @@
         "description": "Vă trimitem pe WhatsApp câteva sfaturi ca să folosiți la maximum proba, plus linkul către aplicația mobilă.",
         "later": "Mai târziu",
         "descriptionUnblock": "Coworkerul dumneavoastră vă scrie pe WhatsApp când îi lipsește ceva ca să înceapă, precum AI-ul dumneavoastră sau un instrument de conectat."
+    },
+    "roles": {
+        "title": "Roluri",
+        "description": "Ce poate face fiecare rol",
+        "newRole": "Rol nou",
+        "duplicate": "Duplicați",
+        "delete": "Ștergeți",
+        "memberCount": "{count, plural, =0 {Niciun membru} one {# membru} few {# membri} other {# de membri}}",
+        "locked": {
+            "admin": "Adminii au întotdeauna toate permisiunile",
+            "organization": "Setat de {organization}"
+        },
+        "kind": {
+            "custom": "Personalizat"
+        },
+        "custom": "Personalizat",
+        "levels": {
+            "none": "Niciunul",
+            "read": "Citire",
+            "write": "Scriere",
+            "manage": "Administrare"
+        },
+        "defaults": {
+            "admin": {
+                "name": "Admin"
+            },
+            "manager": {
+                "name": "Manager"
+            },
+            "member": {
+                "name": "Membru"
+            },
+            "viewer": {
+                "name": "Vizualizator"
+            },
+            "billing": {
+                "name": "Facturare"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkeri",
+            "conversations": "Conversații",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "Aplicații și Vault",
+            "publishing": "Publicare",
+            "computers": "Calculatoare",
+            "ai": "Furnizori AI",
+            "members": "Membri",
+            "workspace": "Spațiu de lucru"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "Discuții cu coworkerii",
+                "create": "Crearea de coworkeri",
+                "edit": "Editarea instrucțiunilor, skill-urilor și rutinelor",
+                "delete": "Ștergerea coworkerilor",
+                "share": "Partajarea coworkerilor"
+            },
+            "conversations": {
+                "answer": "Răspunsul la întrebări și aprobarea acțiunilor"
+            },
+            "chiefOfStaff": {
+                "use": "Discuții cu Chief of Staff",
+                "configure": "Configurarea Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "Vedeți Boxes restricționate",
+                "create": "Crearea de Boxes",
+                "delete": "Redenumirea și ștergerea Boxes",
+                "manageAll": "Administrarea oricărui Box",
+                "access": "Administrarea accesului la un Box"
+            },
+            "brain": {
+                "read": "Citirea Brain",
+                "edit": "Editarea Brain",
+                "approve": "Aprobarea modificărilor propuse"
+            },
+            "apps": {
+                "connect": "Conectarea aplicațiilor",
+                "manageShared": "Date de conectare comune",
+                "paid": "Aplicații cu plată"
+            },
+            "publishing": {
+                "workspace": "Publicarea în spațiul de lucru",
+                "public": "Publicarea de linkuri publice"
+            },
+            "computers": {
+                "use": "Folosirea calculatoarelor",
+                "manage": "Gestionați calculatoarele"
+            },
+            "ai": {
+                "providers": "Administrarea furnizorilor AI",
+                "routing": "Schimbarea rutării modelelor"
+            },
+            "members": {
+                "invite": "Invitarea membrilor",
+                "manage": "Roluri și eliminare membri",
+                "roles": "Crearea și editarea rolurilor"
+            },
+            "workspace": {
+                "usage": "Utilizare",
+                "audit": "Jurnal de audit",
+                "settings": "Setările spațiului",
+                "machine": "Repornirea și redimensionarea mașinii",
+                "developers": "Chei API și webhookuri",
+                "billing": "Administrarea facturării"
+            }
+        },
+        "rename": "Redenumiți",
+        "reset": "Resetați",
+        "readOnly": "Rolul dvs. nu permite asta",
+        "copyName": "{name} (copie)",
+        "boxScope": {
+            "manage": "Doar în Boxes pe care le administrează",
+            "use": "Doar în Boxes la care au acces"
+        },
+        "nameDialog": {
+            "createTitle": "Rol nou",
+            "renameTitle": "Redenumiți rolul",
+            "label": "Nume",
+            "placeholder": "Echipa de vânzări",
+            "required": "Dați un nume rolului",
+            "tooLong": "Cel mult {max} de caractere",
+            "create": "Creați",
+            "save": "Salvați"
+        },
+        "deleteDialog": {
+            "title": "Ștergeți {name}?",
+            "heldBy": "{count, plural, one {# membru are} few {# membri au} other {# de membri au}} acest rol. Dați-le:",
+            "replacement": "Noul lor rol",
+            "confirm": "Ștergeți"
+        }
     }
 }

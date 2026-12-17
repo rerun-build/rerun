@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "Leden",
-        "description": "Admins beheren facturering, leden en instellingen. Leden gebruiken de coworkers.",
+        "description": "Wie er in de workspace zit, en welke rol.",
         "adminOnly": "Alleen een admin kan leden beheren",
         "seatsFullOne": "Je workspace is beperkt tot één plek.",
         "seatsFull": "Je workspace is beperkt tot {count, plural, one {# plek} other {# plekken}}.",
         "fallbackLabel": "Lid",
-        "nowAdmin": "{name} is nu admin",
-        "nowMember": "{name} is nu lid",
         "removed": "{name} uit de workspace verwijderd",
         "unknownUser": "Onbekende gebruiker",
         "lastAdmin": "De workspace heeft minstens één admin nodig",
         "you": "Jij",
         "adminBadge": "Admin",
         "manage": "{email} beheren",
-        "makeAdmin": "Admin maken",
-        "makeMember": "Lid maken",
         "remove": "Verwijderen",
         "removeConfirm": {
             "title": "{email} verwijderen?",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "collega@{domain}",
             "boxes": "Boxes",
             "submit": "Uitnodigen",
-            "sent": "Uitnodiging gestuurd naar {email}"
+            "sent": "Uitnodiging gestuurd naar {email}",
+            "role": "Rol"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "Intrekken"
             }
         },
-        "descriptionManaged": "Admins beheren leden en instellingen. Leden gebruiken de coworkers."
+        "descriptionManaged": "Admins beheren leden en instellingen. Leden gebruiken de coworkers.",
+        "role": "Rol",
+        "ownRole": "Je kunt je eigen rol niet wijzigen",
+        "adminGivesAdmin": "Alleen een Admin geeft Admin",
+        "roleTooWide": "Buiten je eigen rol",
+        "nowRole": "{name} is nu {role}"
     },
     "createWorkspace": {
         "nameRequired": "Naam is verplicht",
@@ -543,7 +545,8 @@
                 "member_joined": "Treedt op wanneer iemand bij de workspace komt.",
                 "member_removed": "Treedt op wanneer een lid vertrekt of wordt verwijderd.",
                 "machine_alert": "Treedt op wanneer de schijf van de machine voller raakt dan 80 % of 95 %.",
-                "machine_recovered": "Treedt op wanneer de schijf van de machine weer onder de waarschuwingsgrens zit."
+                "machine_recovered": "Treedt op wanneer de schijf van de machine weer onder de waarschuwingsgrens zit.",
+                "member_roleChanged": "Gebeurt wanneer een lid een andere rol krijgt."
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "Heeft de uitnodiging van {target} ingetrokken",
             "memberRemoved": "Heeft {target} uit de workspace verwijderd",
             "roleChanged": "Heeft de rol van {target} gewijzigd van {before} naar {after}",
+            "roleCreated": "Rol {target} gemaakt",
+            "roleUpdated": "Gewijzigd wat de rol {target} mag doen",
+            "roleRenamed": "Rol {before} hernoemd naar {after}",
+            "roleDeleted": "Rol {target} verwijderd",
             "boxAccessChanged": "Heeft gewijzigd tot welke Boxes {target} toegang heeft",
             "boxVisibilityChanged": "Heeft gewijzigd wie de Box {target} kan openen",
             "actionApproved": "Heeft {target} goedgekeurd",
@@ -1002,5 +1009,139 @@
         "description": "We sturen je een paar tips via WhatsApp om het meeste uit je proefperiode te halen, plus de link naar de mobiele app.",
         "later": "Later",
         "descriptionUnblock": "Je coworker stuurt je een bericht via WhatsApp als er iets ontbreekt om te starten, zoals je AI of een tool om te koppelen."
+    },
+    "roles": {
+        "title": "Rollen",
+        "description": "Wat elke rol mag doen",
+        "newRole": "Nieuwe rol",
+        "duplicate": "Dupliceren",
+        "delete": "Verwijderen",
+        "memberCount": "{count, plural, =0 {Niemand} one {# lid} other {# leden}}",
+        "locked": {
+            "admin": "Admins hebben altijd alle rechten",
+            "organization": "Ingesteld door {organization}"
+        },
+        "kind": {
+            "custom": "Aangepast"
+        },
+        "custom": "Aangepast",
+        "levels": {
+            "none": "Geen",
+            "read": "Lezen",
+            "write": "Schrijven",
+            "manage": "Beheren"
+        },
+        "defaults": {
+            "admin": {
+                "name": "Admin"
+            },
+            "manager": {
+                "name": "Manager"
+            },
+            "member": {
+                "name": "Lid"
+            },
+            "viewer": {
+                "name": "Kijker"
+            },
+            "billing": {
+                "name": "Facturatie"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworkers",
+            "conversations": "Gesprekken",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "Apps en Vault",
+            "publishing": "Publiceren",
+            "computers": "Computers",
+            "ai": "AI-providers",
+            "members": "Leden",
+            "workspace": "Workspace"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "Praten met coworkers",
+                "create": "Coworkers maken",
+                "edit": "Instructies, skills en routines bewerken",
+                "delete": "Coworkers verwijderen",
+                "share": "Coworkers delen"
+            },
+            "conversations": {
+                "answer": "Vragen beantwoorden en acties goedkeuren"
+            },
+            "chiefOfStaff": {
+                "use": "Praten met de Chief of Staff",
+                "configure": "De Chief of Staff configureren"
+            },
+            "boxes": {
+                "seeAll": "Beperkte Boxes zien",
+                "create": "Boxes maken",
+                "delete": "Boxes hernoemen en verwijderen",
+                "manageAll": "Elke Box beheren",
+                "access": "Beheren wie bij een Box kan"
+            },
+            "brain": {
+                "read": "De Brain lezen",
+                "edit": "De Brain bewerken",
+                "approve": "Voorgestelde wijzigingen goedkeuren"
+            },
+            "apps": {
+                "connect": "Apps koppelen",
+                "manageShared": "Gedeelde inloggegevens beheren",
+                "paid": "Betaalde apps inschakelen"
+            },
+            "publishing": {
+                "workspace": "Publiceren in de workspace",
+                "public": "Openbare links publiceren"
+            },
+            "computers": {
+                "use": "Computers gebruiken",
+                "manage": "Computers toevoegen en verwijderen"
+            },
+            "ai": {
+                "providers": "AI-providers beheren",
+                "routing": "Modelroutering wijzigen"
+            },
+            "members": {
+                "invite": "Leden uitnodigen",
+                "manage": "Rollen wijzigen en leden verwijderen",
+                "roles": "Rollen maken en bewerken"
+            },
+            "workspace": {
+                "usage": "Gebruik bekijken",
+                "audit": "Het auditlogboek bekijken",
+                "settings": "Workspace-instellingen bewerken",
+                "machine": "De machine herstarten en aanpassen",
+                "developers": "API-sleutels en webhooks beheren",
+                "billing": "Facturatie beheren"
+            }
+        },
+        "rename": "Hernoemen",
+        "reset": "Herstellen",
+        "readOnly": "Je rol staat dit niet toe",
+        "copyName": "Kopie van {name}",
+        "boxScope": {
+            "manage": "Alleen in de Boxes die ze beheren",
+            "use": "Alleen in de Boxes waar ze bij kunnen"
+        },
+        "nameDialog": {
+            "createTitle": "Nieuwe rol",
+            "renameTitle": "De rol hernoemen",
+            "label": "Naam",
+            "placeholder": "Salesteam",
+            "required": "Geef de rol een naam",
+            "tooLong": "Maximaal {max} tekens",
+            "create": "Maken",
+            "save": "Opslaan"
+        },
+        "deleteDialog": {
+            "title": "{name} verwijderen?",
+            "heldBy": "{count, plural, one {# lid heeft} other {# leden hebben}} deze rol. Geef ze:",
+            "replacement": "Hun nieuwe rol",
+            "confirm": "Verwijderen"
+        }
     }
 }

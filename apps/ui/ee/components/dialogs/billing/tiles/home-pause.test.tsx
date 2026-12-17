@@ -12,7 +12,7 @@ import type { TilesData } from './views'
 
 const session = vi.hoisted(() => ({ workspace: {} as Record<string, unknown> }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: session.workspace, refreshWorkspace: vi.fn() }) }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCan: () => true }))
+vi.mock('@/hooks/useCan', () => ({ useCan: () => true }))
 vi.mock('@/hooks/useWorkspaceAccess', () => ({ useWorkspaceAccess: () => ({ access: 'live' }) }))
 vi.mock('@/ee/actions/billing.actions', () => ({ resumeSubscriptionAction: vi.fn(), resumePausedSubscriptionAction: vi.fn() }))
 vi.mock('./CreditsPanels', () => ({ creditsLeftOf: () => ({ left: 100, whole: 100 }), creditsPercent: () => 100 }))

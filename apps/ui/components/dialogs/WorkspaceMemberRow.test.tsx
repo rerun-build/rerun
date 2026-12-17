@@ -9,7 +9,7 @@ vi.mock('@/components/brand/useWorkspaceManager', () => ({ useWorkspaceManager: 
 
 const { WorkspaceInviteRowView } = await import('./WorkspaceMemberRow')
 
-const invite: WorkspaceInviteRow = { id: 'invite-1', email: 'teammate@example.com', status: 'pending', createdAt: '2026-11-11T00:00:00Z', boxScope: 'all' }
+const invite: WorkspaceInviteRow = { id: 'invite-1', email: 'teammate@example.com', status: 'pending', createdAt: '2026-11-11T00:00:00Z', boxScope: 'all', roleId: null }
 
 let container: HTMLDivElement
 let root: Root
@@ -27,7 +27,7 @@ afterEach(() => {
 })
 
 const show = (viewerIsAdmin: boolean, onRevoke = vi.fn()) => {
-    act(() => root.render(<WorkspaceInviteRowView invite={invite} viewerIsAdmin={viewerIsAdmin} onRevoke={onRevoke} />))
+    act(() => root.render(<WorkspaceInviteRowView invite={invite} revokeReason={viewerIsAdmin ? undefined : 'Only an admin can manage members'} onRevoke={onRevoke} />))
     return onRevoke
 }
 const revokeButton = () => document.querySelector<HTMLButtonElement>('button[aria-label="Revoke invitation"]')

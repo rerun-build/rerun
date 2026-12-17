@@ -315,6 +315,10 @@
                 "label": "멤버",
                 "description": "워크스페이스에 누가 있고 어떤 역할인지예요."
             },
+            "roles": {
+                "label": "역할",
+                "description": "역할별 권한"
+            },
             "billing": {
                 "label": "결제",
                 "description": "요금제, 크레딧, 청구서예요."

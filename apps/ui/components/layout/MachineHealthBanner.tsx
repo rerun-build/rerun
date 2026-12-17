@@ -9,7 +9,7 @@ import { MachineSaturationRecap } from '@/components/layout/MachineSaturationRec
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { isStoragePackOffered } from '@/ee/lib/billing/plans'
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { ServerIcon } from '@/lib/icons'
 import { pickMachineAlert } from '@/lib/machine/machine-alert'
 import { useBillingStore } from '@/stores/billing.store'

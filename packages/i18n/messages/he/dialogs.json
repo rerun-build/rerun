@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "חברים",
-        "description": "מנהלים מנהלים את החיוב, החברים וההגדרות. חברים משתמשים בעמיתים.",
+        "description": "מי נמצא בסביבת העבודה, ומה התפקיד שלו.",
         "adminOnly": "רק מנהל יכול לנהל חברים",
         "seatsFullOne": "סביבת העבודה שלך מוגבלת למושב אחד.",
         "seatsFull": "סביבת העבודה שלך מוגבלת ל{count, plural, one {מושב אחד} two {שני מושבים} other {־# מושבים}}.",
         "fallbackLabel": "חבר",
-        "nowAdmin": "{name} הוא עכשיו מנהל",
-        "nowMember": "{name} הוא עכשיו חבר",
         "removed": "{name} הוסר מסביבת העבודה",
         "unknownUser": "משתמש לא ידוע",
         "lastAdmin": "סביבת העבודה צריכה לפחות מנהל אחד",
         "you": "אתה",
         "adminBadge": "מנהל",
         "manage": "לנהל את {email}",
-        "makeAdmin": "להפוך למנהל",
-        "makeMember": "להפוך לחבר",
         "remove": "להסיר",
         "removeConfirm": {
             "title": "להסיר את {email}?",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "teammate@{domain}",
             "boxes": "Boxes",
             "submit": "להזמין",
-            "sent": "ההזמנה נשלחה אל {email}"
+            "sent": "ההזמנה נשלחה אל {email}",
+            "role": "תפקיד"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "להסיר"
             }
         },
-        "descriptionManaged": "מנהלים מנהלים את החברים וההגדרות. החברים עובדים עם העמיתים."
+        "descriptionManaged": "מנהלים מנהלים את החברים וההגדרות. החברים עובדים עם העמיתים.",
+        "role": "תפקיד",
+        "ownRole": "אי אפשר לשנות את התפקיד שלך",
+        "adminGivesAdmin": "רק מנהל נותן תפקיד מנהל",
+        "roleTooWide": "מעל התפקיד שלך",
+        "nowRole": "{name} הוא עכשיו {role}"
     },
     "createWorkspace": {
         "nameRequired": "חובה להזין שם",
@@ -543,7 +545,8 @@
                 "member_joined": "מתרחש כשמישהו מצטרף לסביבת העבודה.",
                 "member_removed": "מתרחש כשחבר עוזב או מוסר.",
                 "machine_alert": "מתרחש כשהדיסק של המכונה מתמלא מעבר ל-80% או ל-95%.",
-                "machine_recovered": "מתרחש כשהדיסק של המכונה חוזר אל מתחת לסף ההתראה."
+                "machine_recovered": "מתרחש כשהדיסק של המכונה חוזר אל מתחת לסף ההתראה.",
+                "member_roleChanged": "מתרחש כשניתן לחבר תפקיד אחר."
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "ביטל את ההזמנה של {target}",
             "memberRemoved": "הסיר את {target} מסביבת העבודה",
             "roleChanged": "שינה את התפקיד של {target} מ-{before} ל-{after}",
+            "roleCreated": "יצר את התפקיד {target}",
+            "roleUpdated": "שינה מה התפקיד {target} יכול לעשות",
+            "roleRenamed": "שינה את שם התפקיד {before} ל-{after}",
+            "roleDeleted": "מחק את התפקיד {target}",
             "boxAccessChanged": "שינה לאילו Boxes של {target} יש גישה",
             "boxVisibilityChanged": "שינה מי יכול לפתוח את ה-Box {target}",
             "actionApproved": "אישר את {target}",
@@ -1002,5 +1009,139 @@
         "description": "אנחנו שולחים לך כמה טיפים ב-WhatsApp כדי להפיק את המרב מהניסיון, ואת הקישור לאפליקציית המובייל.",
         "later": "אחר כך",
         "descriptionUnblock": "העמית שלך שולח לך הודעה ב-WhatsApp כשחסר לו משהו כדי להתחיל, כמו ה-AI שלך או כלי לחבר."
+    },
+    "roles": {
+        "title": "תפקידים",
+        "description": "מה כל תפקיד יכול לעשות",
+        "newRole": "תפקיד חדש",
+        "duplicate": "שכפול",
+        "delete": "מחיקה",
+        "memberCount": "{count, plural, =0 {אף אחד} one {חבר #} two {# חברים} other {# חברים}}",
+        "locked": {
+            "admin": "למנהלים תמיד יש את כל ההרשאות",
+            "organization": "נקבע על ידי {organization}"
+        },
+        "kind": {
+            "custom": "מותאם"
+        },
+        "custom": "מותאם",
+        "levels": {
+            "none": "ללא",
+            "read": "קריאה",
+            "write": "כתיבה",
+            "manage": "ניהול"
+        },
+        "defaults": {
+            "admin": {
+                "name": "מנהל"
+            },
+            "manager": {
+                "name": "מנהל צוות"
+            },
+            "member": {
+                "name": "חבר"
+            },
+            "viewer": {
+                "name": "צופה"
+            },
+            "billing": {
+                "name": "חיוב"
+            }
+        },
+        "groups": {
+            "coworkers": "עמיתים",
+            "conversations": "שיחות",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "אפליקציות ו-Vault",
+            "publishing": "פרסום",
+            "computers": "מחשבים",
+            "ai": "ספקי AI",
+            "members": "חברים",
+            "workspace": "סביבת העבודה"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "לשוחח עם עמיתים",
+                "create": "ליצור עמיתים",
+                "edit": "לערוך הנחיות, מיומנויות ושגרות",
+                "delete": "למחוק עמיתים",
+                "share": "לשתף עמיתים"
+            },
+            "conversations": {
+                "answer": "לענות על שאלות ולאשר פעולות"
+            },
+            "chiefOfStaff": {
+                "use": "לשוחח עם Chief of Staff",
+                "configure": "להגדיר את Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "לראות Boxes מוגבלים",
+                "create": "ליצור Boxes",
+                "delete": "לשנות שם ולמחוק Boxes",
+                "manageAll": "לנהל כל Box",
+                "access": "לנהל מי ניגש ל-Box"
+            },
+            "brain": {
+                "read": "לקרוא את Brain",
+                "edit": "לערוך את Brain",
+                "approve": "לאשר שינויים מוצעים"
+            },
+            "apps": {
+                "connect": "לחבר אפליקציות",
+                "manageShared": "לנהל פרטי גישה משותפים",
+                "paid": "להפעיל אפליקציות בתשלום"
+            },
+            "publishing": {
+                "workspace": "לפרסם בסביבת העבודה",
+                "public": "לפרסם קישורים ציבוריים"
+            },
+            "computers": {
+                "use": "להשתמש במחשבים",
+                "manage": "להוסיף ולהסיר מחשבים"
+            },
+            "ai": {
+                "providers": "לנהל ספקי AI",
+                "routing": "לשנות ניתוב מודלים"
+            },
+            "members": {
+                "invite": "להזמין חברים",
+                "manage": "לשנות תפקידים ולהסיר חברים",
+                "roles": "ליצור ולערוך תפקידים"
+            },
+            "workspace": {
+                "usage": "להציג שימוש",
+                "audit": "להציג את יומן הביקורת",
+                "settings": "לערוך הגדרות של סביבת העבודה",
+                "machine": "להפעיל מחדש ולשנות גודל של המכונה",
+                "developers": "לנהל מפתחות API ו-webhooks",
+                "billing": "לנהל חיוב"
+            }
+        },
+        "rename": "שינוי שם",
+        "reset": "איפוס",
+        "readOnly": "התפקיד שלך לא מאפשר זאת",
+        "copyName": "העתק של {name}",
+        "boxScope": {
+            "manage": "רק ב-Boxes שהם מנהלים",
+            "use": "רק ב-Boxes שהם ניגשים אליהם"
+        },
+        "nameDialog": {
+            "createTitle": "תפקיד חדש",
+            "renameTitle": "שינוי שם התפקיד",
+            "label": "שם",
+            "placeholder": "צוות מכירות",
+            "required": "תן שם לתפקיד",
+            "tooLong": "עד {max} תווים",
+            "create": "יצירה",
+            "save": "שמירה"
+        },
+        "deleteDialog": {
+            "title": "למחוק את {name}?",
+            "heldBy": "{count, plural, one {לחבר # יש} two {ל-# חברים יש} other {ל-# חברים יש}} את התפקיד הזה. תן להם:",
+            "replacement": "התפקיד החדש שלהם",
+            "confirm": "מחיקה"
+        }
     }
 }

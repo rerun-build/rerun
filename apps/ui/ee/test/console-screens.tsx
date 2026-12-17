@@ -24,8 +24,8 @@ export const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}):
 export const overview = (workspaces = [workspace()], reserve = 1000) => ({ workspaces, maxWorkspaces: 3, reserveMicros: reserve * MICROS_PER_CREDIT })
 export const people = () => ({
     members: [
-        { userId: LEA, email: 'lea@acme.test', name: null, role: 'admin' as const, boxScope: 'all' as const },
-        { userId: 'jo', email: 'jo@acme.test', name: null, role: 'member' as const, boxScope: 'all' as const },
+        { userId: LEA, email: 'lea@acme.test', name: null, role: 'admin' as const, roleId: null, boxScope: 'all' as const },
+        { userId: 'jo', email: 'jo@acme.test', name: null, role: 'member' as const, roleId: null, boxScope: 'all' as const },
     ],
     invites: [],
 })

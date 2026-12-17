@@ -14,7 +14,7 @@ export const WEBHOOK_EVENT_GROUPS = [
     { id: 'brain', events: ['brain_proposal.created', 'brain_proposal.accepted', 'brain_proposal.dismissed', 'published.created'] },
     { id: 'routine', events: ['schedule.fired', 'trigger.received'] },
     { id: 'coworker', events: ['coworker.created', 'coworker.updated', 'coworker.paused', 'coworker.resumed', 'coworker.deleted'] },
-    { id: 'workspace', events: ['member.joined', 'member.removed', 'machine.alert', 'machine.recovered'] },
+    { id: 'workspace', events: ['member.joined', 'member.removed', 'machine.alert', 'machine.recovered', 'member.roleChanged'] },
 ] as const
 
 export type WebhookEventGroupId = (typeof WEBHOOK_EVENT_GROUPS)[number]['id']

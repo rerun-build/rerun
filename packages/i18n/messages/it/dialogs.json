@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "Membri",
-        "description": "Gli admin gestiscono fatturazione, membri e impostazioni. I membri usano i coworker.",
+        "description": "Chi fa parte del workspace e con quale ruolo.",
         "adminOnly": "Solo un admin può gestire i membri",
         "seatsFullOne": "Il tuo workspace è limitato a un posto.",
         "seatsFull": "Il tuo workspace è limitato a {count, plural, one {# posto} other {# posti}}.",
         "fallbackLabel": "Membro",
-        "nowAdmin": "{name} ora è admin",
-        "nowMember": "{name} ora è membro",
         "removed": "{name} rimosso dal workspace",
         "unknownUser": "Utente sconosciuto",
         "lastAdmin": "Il workspace ha bisogno di almeno un admin",
         "you": "Tu",
         "adminBadge": "Admin",
         "manage": "Gestisci {email}",
-        "makeAdmin": "Rendi admin",
-        "makeMember": "Rendi membro",
         "remove": "Rimuovi",
         "removeConfirm": {
             "title": "Rimuovere {email}?",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "collega@{domain}",
             "boxes": "Boxes",
             "submit": "Invita",
-            "sent": "Invito inviato a {email}"
+            "sent": "Invito inviato a {email}",
+            "role": "Ruolo"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "Rimuovi"
             }
         },
-        "descriptionManaged": "Gli admin gestiscono membri e impostazioni. I membri usano i coworker."
+        "descriptionManaged": "Gli admin gestiscono membri e impostazioni. I membri usano i coworker.",
+        "role": "Ruolo",
+        "ownRole": "Non puoi cambiare il tuo ruolo",
+        "adminGivesAdmin": "Solo un Admin può dare Admin",
+        "roleTooWide": "Oltre il tuo ruolo",
+        "nowRole": "{name} ora è {role}"
     },
     "createWorkspace": {
         "nameRequired": "Il nome è obbligatorio",
@@ -543,7 +545,8 @@
                 "member_joined": "Si verifica quando qualcuno entra nel workspace.",
                 "member_removed": "Si verifica quando un membro se ne va o viene rimosso.",
                 "machine_alert": "Si verifica quando il disco della macchina supera l'80 % o il 95 %.",
-                "machine_recovered": "Si verifica quando il disco della macchina torna sotto la soglia di allarme."
+                "machine_recovered": "Si verifica quando il disco della macchina torna sotto la soglia di allarme.",
+                "member_roleChanged": "Si verifica quando a un membro viene dato un altro ruolo."
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "Ha revocato l'invito di {target}",
             "memberRemoved": "Ha rimosso {target} dal workspace",
             "roleChanged": "Ha cambiato il ruolo di {target} da {before} a {after}",
+            "roleCreated": "Ha creato il ruolo {target}",
+            "roleUpdated": "Ha cambiato cosa può fare il ruolo {target}",
+            "roleRenamed": "Ha rinominato il ruolo {before} in {after}",
+            "roleDeleted": "Ha eliminato il ruolo {target}",
             "boxAccessChanged": "Ha cambiato i Boxes a cui {target} può accedere",
             "boxVisibilityChanged": "Ha cambiato chi può aprire il Box {target}",
             "actionApproved": "Ha approvato {target}",
@@ -1002,5 +1009,139 @@
         "description": "Ti mandiamo qualche consiglio su WhatsApp per sfruttare al meglio la prova, e il link all'app mobile.",
         "later": "Più tardi",
         "descriptionUnblock": "Il tuo coworker ti scrive su WhatsApp quando gli manca qualcosa per partire, come la tua AI o uno strumento da collegare."
+    },
+    "roles": {
+        "title": "Ruoli",
+        "description": "Cosa può fare ogni ruolo",
+        "newRole": "Nuovo ruolo",
+        "duplicate": "Duplica",
+        "delete": "Elimina",
+        "memberCount": "{count, plural, =0 {Nessuno} one {# membro} other {# membri}}",
+        "locked": {
+            "admin": "Gli Admin hanno sempre tutti i permessi",
+            "organization": "Impostato da {organization}"
+        },
+        "kind": {
+            "custom": "Personalizzato"
+        },
+        "custom": "Personalizzato",
+        "levels": {
+            "none": "Nessuno",
+            "read": "Lettura",
+            "write": "Scrittura",
+            "manage": "Gestione"
+        },
+        "defaults": {
+            "admin": {
+                "name": "Admin"
+            },
+            "manager": {
+                "name": "Manager"
+            },
+            "member": {
+                "name": "Membro"
+            },
+            "viewer": {
+                "name": "Visualizzatore"
+            },
+            "billing": {
+                "name": "Fatturazione"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworker",
+            "conversations": "Conversazioni",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "App e Vault",
+            "publishing": "Pubblicazione",
+            "computers": "Computer",
+            "ai": "Provider AI",
+            "members": "Membri",
+            "workspace": "Workspace"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "Parlare con i coworker",
+                "create": "Creare coworker",
+                "edit": "Modificare istruzioni, skill e routine",
+                "delete": "Eliminare coworker",
+                "share": "Condividere coworker"
+            },
+            "conversations": {
+                "answer": "Rispondere alle domande e approvare le azioni"
+            },
+            "chiefOfStaff": {
+                "use": "Parlare con il Chief of Staff",
+                "configure": "Configurare il Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "Vedere i Boxes riservati",
+                "create": "Creare Boxes",
+                "delete": "Rinominare ed eliminare Boxes",
+                "manageAll": "Gestire ogni Box",
+                "access": "Gestire chi accede a un Box"
+            },
+            "brain": {
+                "read": "Leggere il Brain",
+                "edit": "Modificare il Brain",
+                "approve": "Approvare le modifiche proposte"
+            },
+            "apps": {
+                "connect": "Collegare app",
+                "manageShared": "Gestire le credenziali condivise",
+                "paid": "Attivare le app a pagamento"
+            },
+            "publishing": {
+                "workspace": "Pubblicare nel workspace",
+                "public": "Pubblicare link pubblici"
+            },
+            "computers": {
+                "use": "Usare i computer",
+                "manage": "Aggiungere e rimuovere computer"
+            },
+            "ai": {
+                "providers": "Gestire i provider AI",
+                "routing": "Cambiare il routing dei modelli"
+            },
+            "members": {
+                "invite": "Invitare membri",
+                "manage": "Cambiare ruoli e rimuovere membri",
+                "roles": "Creare e modificare ruoli"
+            },
+            "workspace": {
+                "usage": "Vedere l'utilizzo",
+                "audit": "Vedere il registro di audit",
+                "settings": "Modificare le impostazioni",
+                "machine": "Riavviare e ridimensionare la macchina",
+                "developers": "Gestire chiavi API e webhook",
+                "billing": "Gestire la fatturazione"
+            }
+        },
+        "rename": "Rinomina",
+        "reset": "Ripristina",
+        "readOnly": "Il tuo ruolo non lo consente",
+        "copyName": "Copia di {name}",
+        "boxScope": {
+            "manage": "Solo nei Boxes che gestiscono",
+            "use": "Solo nei Boxes a cui hanno accesso"
+        },
+        "nameDialog": {
+            "createTitle": "Nuovo ruolo",
+            "renameTitle": "Rinomina il ruolo",
+            "label": "Nome",
+            "placeholder": "Team vendite",
+            "required": "Dai un nome al ruolo",
+            "tooLong": "{max} caratteri al massimo",
+            "create": "Crea",
+            "save": "Salva"
+        },
+        "deleteDialog": {
+            "title": "Eliminare {name}?",
+            "heldBy": "{count, plural, one {# membro ha} other {# membri hanno}} questo ruolo. Assegna loro:",
+            "replacement": "Il loro nuovo ruolo",
+            "confirm": "Elimina"
+        }
     }
 }

@@ -7,7 +7,7 @@ import type { AppsOverview } from '@/lib/apps/types'
 
 vi.mock('@/hooks/useCatalogServices', () => ({ useCatalogServices: () => ({ resolved: new Map() }) }))
 vi.mock('@/supabase/session/SessionProvider', () => ({}))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCan: () => true }))
+vi.mock('@/hooks/useCan', () => ({ useCan: () => true }))
 vi.mock('@/components/brand/useWorkspaceManager', () => ({ useWorkspaceManager: () => ({ name: 'Nordlys', supportEmail: null, billingUrl: null }) }))
 
 const { WhatsappProDialogView } = await import('./WhatsappProDialogView')

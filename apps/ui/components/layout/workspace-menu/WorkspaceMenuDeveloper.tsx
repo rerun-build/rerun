@@ -2,7 +2,7 @@
 
 import { DisabledWithReason } from '@/components/layout/workspace-menu/DisabledWithReason'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
-import { useCan } from '@/hooks/useBoxAccess'
+import { useCan } from '@/hooks/useCan'
 import { ServerIcon } from '@/lib/icons'
 import { SERVERS_ENABLED } from '@rerun/cloud/servers'
 import { useTranslations } from 'next-intl'

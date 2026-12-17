@@ -4,13 +4,14 @@ import type { WorkspaceInviteRow, WorkspaceMember } from '@/app/api/_actions/mem
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import type { Role } from '@/components/settings/roles/permission-catalog'
+import { useRoleCopy } from '@/components/settings/roles/role-copy'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { UNNAMED } from '@/hooks/useMemberProfiles'
 import { ChevronRightIcon, EllipsisIcon, XIcon } from '@/lib/icons'
 import type { AuthorProfile } from '@/lib/chat/message-author'
-import type { WorkspaceRole } from '@/supabase/session/SessionProvider'
 import { Badge } from '@rerun/ui/primitives'
 import { CardAvatar } from '@rerun/ui/chat'
 import { useTranslations } from 'next-intl'
@@ -22,23 +23,28 @@ type MemberRowProps = {
     member: WorkspaceMember
     profile: AuthorProfile | null
     isSelf: boolean
-    viewerIsAdmin: boolean
+    // The member's role, and the ones the viewer may give them (`givable`), all listed.
+    role: Role | null
+    roles: Role[]
+    givable: (role: Role) => string | undefined
+    // Why the viewer may not change this member, undefined when they may.
+    manageReason: string | undefined
     isLastAdmin: boolean
     busy: boolean
-    onRoleChange: (role: WorkspaceRole) => void
+    onRoleChange: (roleId: string) => void
     onRemove: () => void
     // Opens the Boxes of this person. Absent where the viewer may not read them.
     onOpen?: () => void
 }
 
-export function WorkspaceMemberRow({ member, profile, isSelf, viewerIsAdmin, isLastAdmin, busy, onRoleChange, onRemove, onOpen }: MemberRowProps) {
+export function WorkspaceMemberRow({ member, profile, isSelf, role, roles, givable, manageReason, isLastAdmin, busy, onRoleChange, onRemove, onOpen }: MemberRowProps) {
     const t = useTranslations('dialogs.members')
     const tManaged = useTranslations('managed')
+    const roleCopy = useRoleCopy()
     const [confirmingRemoval, setConfirmingRemoval] = useState(false)
     const email = member.email ?? t('unknownUser')
     const name = profile?.name && profile.name !== UNNAMED ? profile.name : null
-    const nextRole: WorkspaceRole = member.role === 'admin' ? 'member' : 'admin'
-    const roleChangeBlocked = nextRole === 'member' && isLastAdmin ? t('lastAdmin') : undefined
+    const roleChangeBlocked = isSelf ? t('ownRole') : isLastAdmin ? t('lastAdmin') : undefined
     // The organization that runs the workspace lets its people go, from its console.
     const manager = useWorkspaceManager()
     const removalBlocked = manager ? tManaged('removeAsk', { manager: manager.name }) : undefined
@@ -57,26 +63,39 @@ export function WorkspaceMemberRow({ member, profile, isSelf, viewerIsAdmin, isL
                 description={name ? email : undefined}
                 actions={
                     <>
-                        {member.role === 'admin' && (
-                            <Badge size="xs" tone="brand" glow={false} className="me-1">
-                                {t('adminBadge')}
+                        {role && role.defaultKey !== 'member' && (
+                            <Badge size="xs" tone={role.kind === 'admin' ? 'brand' : 'neutral'} glow={false} className="me-1">
+                                {roleCopy.name(role)}
                             </Badge>
                         )}
                         {/* The menu is portaled, and React still bubbles its clicks to the row. */}
                         <div className="flex" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
                             <DropdownMenu>
-                                <TooltipDisabledReason reason={viewerIsAdmin ? undefined : t('adminOnly')}>
+                                <TooltipDisabledReason reason={manageReason}>
                                     <DropdownMenuTrigger asChild>
-                                        <Button type="button" variant="ghost" size="icon-xs" disabled={!viewerIsAdmin || busy} aria-label={t('manage', { email })} className="text-muted-foreground">
+                                        <Button type="button" variant="ghost" size="icon-xs" disabled={!!manageReason || busy} aria-label={t('manage', { email })} className="text-muted-foreground">
                                             <EllipsisIcon className="size-4" />
                                         </Button>
                                     </DropdownMenuTrigger>
                                 </TooltipDisabledReason>
                                 <DropdownMenuContent align="end" className="min-w-40">
                                     <TooltipDisabledReason reason={roleChangeBlocked} side="bottom" className="flex w-full">
-                                        <DropdownMenuItem disabled={!!roleChangeBlocked} onSelect={() => onRoleChange(nextRole)} className="w-full">
-                                            {nextRole === 'admin' ? t('makeAdmin') : t('makeMember')}
-                                        </DropdownMenuItem>
+                                        <DropdownMenuSub>
+                                            <DropdownMenuSubTrigger disabled={!!roleChangeBlocked} className="w-full">
+                                                {t('role')}
+                                            </DropdownMenuSubTrigger>
+                                            <DropdownMenuSubContent className="min-w-40">
+                                                <DropdownMenuRadioGroup value={role?.id ?? ''} onValueChange={onRoleChange}>
+                                                    {roles.map(option => (
+                                                        <TooltipDisabledReason key={option.id} reason={givable(option)} side="left" className="flex w-full">
+                                                            <DropdownMenuRadioItem value={option.id} disabled={!!givable(option)} className="w-full">
+                                                                {roleCopy.name(option)}
+                                                            </DropdownMenuRadioItem>
+                                                        </TooltipDisabledReason>
+                                                    ))}
+                                                </DropdownMenuRadioGroup>
+                                            </DropdownMenuSubContent>
+                                        </DropdownMenuSub>
                                     </TooltipDisabledReason>
                                     {!isSelf && (
                                         <>
@@ -107,7 +126,7 @@ export function WorkspaceMemberRow({ member, profile, isSelf, viewerIsAdmin, isL
     )
 }
 
-export function WorkspaceInviteRowView({ invite, viewerIsAdmin, onRevoke }: { invite: WorkspaceInviteRow; viewerIsAdmin: boolean; onRevoke: () => void }) {
+export function WorkspaceInviteRowView({ invite, revokeReason, onRevoke }: { invite: WorkspaceInviteRow; revokeReason: string | undefined; onRevoke: () => void }) {
     const t = useTranslations('dialogs.members')
     return (
         <PanelRow
@@ -120,12 +139,12 @@ export function WorkspaceInviteRowView({ invite, viewerIsAdmin, onRevoke }: { in
                 </Badge>
             }
             actions={
-                viewerIsAdmin ? (
+                !revokeReason ? (
                     <ConfirmDialog title={t('revokeConfirm.title', { email: invite.email })} description={t('revokeConfirm.description')} confirmLabel={t('revokeConfirm.confirm')} onConfirm={onRevoke}>
                         <RevokeButton />
                     </ConfirmDialog>
                 ) : (
-                    <TooltipDisabledReason reason={t('adminOnly')}>
+                    <TooltipDisabledReason reason={revokeReason}>
                         <RevokeButton disabled />
                     </TooltipDisabledReason>
                 )

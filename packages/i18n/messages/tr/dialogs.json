@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "Üyeler",
-        "description": "Yöneticiler faturalandırmayı, üyeleri ve ayarları yönetir. Üyeler coworker'ları kullanır.",
+        "description": "Çalışma alanında kimlerin olduğu ve rolleri.",
         "adminOnly": "Üyeleri yalnızca bir yönetici yönetebilir",
         "seatsFullOne": "Çalışma alanınız tek kullanıcıyla sınırlı.",
         "seatsFull": "Çalışma alanınız {count, plural, one {# kullanıcı} other {# kullanıcı}} ile sınırlı.",
         "fallbackLabel": "Üye",
-        "nowAdmin": "{name} artık yönetici",
-        "nowMember": "{name} artık üye",
         "removed": "{name} çalışma alanından çıkarıldı",
         "unknownUser": "Bilinmeyen kullanıcı",
         "lastAdmin": "Çalışma alanında en az bir yönetici olmalı",
         "you": "Siz",
         "adminBadge": "Yönetici",
         "manage": "Yönet: {email}",
-        "makeAdmin": "Yönetici yap",
-        "makeMember": "Üye yap",
         "remove": "Çıkar",
         "removeConfirm": {
             "title": "{email} çıkarılsın mı?",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "teammate@{domain}",
             "boxes": "Boxes",
             "submit": "Davet et",
-            "sent": "Davet gönderildi: {email}"
+            "sent": "Davet gönderildi: {email}",
+            "role": "Rol"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "Kaldır"
             }
         },
-        "descriptionManaged": "Yöneticiler üyeleri ve ayarları yönetir. Üyeler coworker'ları kullanır."
+        "descriptionManaged": "Yöneticiler üyeleri ve ayarları yönetir. Üyeler coworker'ları kullanır.",
+        "role": "Rol",
+        "ownRole": "Kendi rolünüzü değiştiremezsiniz",
+        "adminGivesAdmin": "Admin'i yalnızca Admin verir",
+        "roleTooWide": "Kendi rolünüzün ötesinde",
+        "nowRole": "{name} artık {role}"
     },
     "createWorkspace": {
         "nameRequired": "Ad gerekli",
@@ -543,7 +545,8 @@
                 "member_joined": "Biri çalışma alanına katıldığında gerçekleşir.",
                 "member_removed": "Bir üye ayrıldığında veya kaldırıldığında gerçekleşir.",
                 "machine_alert": "Makinenin diski %80 veya %95 doluluğu aştığında gerçekleşir.",
-                "machine_recovered": "Makinenin diski uyarı eşiğinin altına döndüğünde gerçekleşir."
+                "machine_recovered": "Makinenin diski uyarı eşiğinin altına döndüğünde gerçekleşir.",
+                "member_roleChanged": "Bir üyeye başka bir rol verildiğinde gerçekleşir."
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "{target} davetiyesi iptal edildi",
             "memberRemoved": "{target} çalışma alanından çıkarıldı",
             "roleChanged": "{target} rolü {before} yerine {after} olarak değiştirildi",
+            "roleCreated": "{target} rolü oluşturuldu",
+            "roleUpdated": "{target} rolünün yetkileri değiştirildi",
+            "roleRenamed": "{before} rolü {after} olarak yeniden adlandırıldı",
+            "roleDeleted": "{target} rolü silindi",
             "boxAccessChanged": "{target} için erişilebilen Boxes değiştirildi",
             "boxVisibilityChanged": "{target} Box'ını kimlerin açabileceği değiştirildi",
             "actionApproved": "{target} onaylandı",
@@ -1002,5 +1009,139 @@
         "description": "Denemenizden en iyi şekilde yararlanmanız için WhatsApp'ta birkaç ipucu ve mobil uygulamanın bağlantısını gönderiyoruz.",
         "later": "Daha sonra",
         "descriptionUnblock": "Coworker'ınız başlamak için bir şey eksik olduğunda, örneğin yapay zekanız ya da bağlanacak bir araç, size WhatsApp'tan yazar."
+    },
+    "roles": {
+        "title": "Roller",
+        "description": "Her rolün neler yapabileceği",
+        "newRole": "Yeni rol",
+        "duplicate": "Çoğalt",
+        "delete": "Sil",
+        "memberCount": "{count, plural, =0 {Kimse yok} one {# üye} other {# üye}}",
+        "locked": {
+            "admin": "Admin'ler her zaman tüm izinlere sahiptir",
+            "organization": "{organization} belirledi"
+        },
+        "kind": {
+            "custom": "Özel"
+        },
+        "custom": "Özel",
+        "levels": {
+            "none": "Yok",
+            "read": "Okuma",
+            "write": "Yazma",
+            "manage": "Yönetim"
+        },
+        "defaults": {
+            "admin": {
+                "name": "Admin"
+            },
+            "manager": {
+                "name": "Manager"
+            },
+            "member": {
+                "name": "Üye"
+            },
+            "viewer": {
+                "name": "Görüntüleyici"
+            },
+            "billing": {
+                "name": "Faturalandırma"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworker'lar",
+            "conversations": "Konuşmalar",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "Uygulamalar ve Vault",
+            "publishing": "Yayınlama",
+            "computers": "Bilgisayarlar",
+            "ai": "Yapay zeka sağlayıcıları",
+            "members": "Üyeler",
+            "workspace": "Çalışma alanı"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "Coworker'larla konuşma",
+                "create": "Coworker oluşturma",
+                "edit": "Talimatları, skill'leri ve rutinleri düzenleme",
+                "delete": "Coworker silme",
+                "share": "Coworker paylaşma"
+            },
+            "conversations": {
+                "answer": "Soruları yanıtlama ve eylemleri onaylama"
+            },
+            "chiefOfStaff": {
+                "use": "Chief of Staff ile konuşma",
+                "configure": "Chief of Staff'ı yapılandırma"
+            },
+            "boxes": {
+                "seeAll": "Kısıtlı Boxes görme",
+                "create": "Boxes oluşturma",
+                "delete": "Boxes silme ve adlandırma",
+                "manageAll": "Tüm Box'ları yönetme",
+                "access": "Boxes erişimini yönetme"
+            },
+            "brain": {
+                "read": "Brain'i okuma",
+                "edit": "Brain'i düzenleme",
+                "approve": "Önerilen değişiklikleri onaylama"
+            },
+            "apps": {
+                "connect": "Uygulama bağlama",
+                "manageShared": "Paylaşılan kimlik bilgilerini yönetme",
+                "paid": "Ücretli uygulamaları açma"
+            },
+            "publishing": {
+                "workspace": "Çalışma alanında yayınlama",
+                "public": "Herkese açık bağlantı yayınlama"
+            },
+            "computers": {
+                "use": "Bilgisayar kullanma",
+                "manage": "Bilgisayar ekleme ve kaldırma"
+            },
+            "ai": {
+                "providers": "YZ sağlayıcılarını yönetme",
+                "routing": "Model yönlendirmesini değiştirme"
+            },
+            "members": {
+                "invite": "Üye davet etme",
+                "manage": "Rolleri değiştirme ve üyeleri kaldırma",
+                "roles": "Rol oluşturma ve düzenleme"
+            },
+            "workspace": {
+                "usage": "Kullanımı görüntüleme",
+                "audit": "Denetim günlüğünü görüntüleme",
+                "settings": "Çalışma alanı ayarlarını düzenleme",
+                "machine": "Makineyi yeniden başlatma ve boyutlandırma",
+                "developers": "API anahtarı, webhook yönetimi",
+                "billing": "Faturalandırmayı yönetme"
+            }
+        },
+        "rename": "Yeniden adlandır",
+        "reset": "Sıfırla",
+        "readOnly": "Rolünüz buna izin vermiyor",
+        "copyName": "{name} kopyası",
+        "boxScope": {
+            "manage": "Yalnızca yönettikleri Boxes",
+            "use": "Yalnızca eriştikleri Boxes"
+        },
+        "nameDialog": {
+            "createTitle": "Yeni rol",
+            "renameTitle": "Rolü yeniden adlandır",
+            "label": "Ad",
+            "placeholder": "Satış ekibi",
+            "required": "Role bir ad verin",
+            "tooLong": "En fazla {max} karakter",
+            "create": "Oluştur",
+            "save": "Kaydet"
+        },
+        "deleteDialog": {
+            "title": "{name} silinsin mi?",
+            "heldBy": "{count, plural, one {# üyede} other {# üyede}} bu rol var. Onlara şunu verin:",
+            "replacement": "Yeni rolleri",
+            "confirm": "Sil"
+        }
     }
 }

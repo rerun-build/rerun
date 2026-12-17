@@ -142,6 +142,8 @@ export const WORKSPACE_ROLE_KINDS = ['admin', 'default', 'custom', 'organization
 export type WorkspaceRoleKind = (typeof WORKSPACE_ROLE_KINDS)[number]
 
 export const DEFAULT_ROLE_KEYS = ['manager', 'member', 'viewer', 'billing'] as const
+
+export const ROLE_NAME_MAX = 40
 export type DefaultRoleKey = (typeof DEFAULT_ROLE_KEYS)[number]
 
 export function isDefaultRoleKey(value: unknown): value is DefaultRoleKey {

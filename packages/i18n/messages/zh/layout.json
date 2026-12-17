@@ -315,6 +315,10 @@
                 "label": "成员",
                 "description": "工作区里有谁，以及他们的角色。"
             },
+            "roles": {
+                "label": "角色",
+                "description": "各角色可执行的操作"
+            },
             "billing": {
                 "label": "账单",
                 "description": "套餐、积分和发票。"

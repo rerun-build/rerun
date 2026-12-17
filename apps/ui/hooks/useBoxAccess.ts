@@ -3,10 +3,13 @@
 import { FOREMAN_AGENT_ID, permissionOpen, type PermissionKey } from '@rerun/contracts'
 
 import { useWorkspaceFeature, useWorkspaceFeatures } from '@/components/workspace/workspace-features'
+import { useCan } from '@/hooks/useCan'
 import { boxAccessFor, permissionRefusal, viewerPermissions, type BoxAccess, type BoxViewer, type PermissionRefusal } from '@/lib/board/box-access'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useMemo } from 'react'
+
+export { useCan }
 
 export function useBoxViewer(): BoxViewer {
     const { user, role, boxScope, permissions } = useSession()
@@ -14,14 +17,6 @@ export function useBoxViewer(): BoxViewer {
     return useMemo(() => ({ userId, role, boxScope, permissions }), [userId, role, boxScope, permissions])
 }
 
-// Whether the caller's role holds a permission the organization leaves open. False while the role is
-// still loading, so a control starts disabled rather than flashing open.
-export function useCan(key: PermissionKey): boolean {
-    const { role, permissions } = useSession()
-    const features = useWorkspaceFeatures()
-    if (!role) return false
-    return viewerPermissions({ role, permissions }).has(key) && permissionOpen(features, key)
-}
 
 // The caller's level on a Box, from the board's own rows. `none` while the session is still loading,
 // so a manage-only control starts disabled rather than flashing open.

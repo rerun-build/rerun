@@ -315,6 +315,10 @@
                 "label": "Membros",
                 "description": "Quem está no workspace e a função de cada um."
             },
+            "roles": {
+                "label": "Funções",
+                "description": "O que cada função pode fazer"
+            },
             "billing": {
                 "label": "Cobrança",
                 "description": "Plano, crédito e faturas."

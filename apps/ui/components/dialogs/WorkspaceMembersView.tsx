@@ -23,7 +23,10 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import type { AuthorProfile } from '@/lib/chat/message-author'
 import { Loader2Icon } from '@/lib/icons'
-import type { WorkspaceRole } from '@/supabase/session/SessionProvider'
+import type { Role } from '@/components/settings/roles/permission-catalog'
+import { useRoleCopy } from '@/components/settings/roles/role-copy'
+import { useCan } from '@/hooks/useCan'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { CardAvatar } from '@rerun/ui/chat'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
@@ -38,15 +41,16 @@ export type WorkspaceMembersViewProps = {
     members: WorkspaceMember[]
     invites: WorkspaceInviteRow[]
     currentUserId: string | null
-    currentRole: WorkspaceRole | null
+    // Every role of the workspace, for the picker of a member and of an invitation.
+    roles: Role[]
     // Null when the workspace has no cap, the case of every trial and paid plan.
     maxSeats: number | null
     inviteLink: { email: string; url: string } | null
     busy: boolean
     profileOf: (userId: string) => AuthorProfile | null
     // Resolves true once the invitation is out, so the field can be cleared.
-    onInvite: (email: string, boxScope: BoxScope) => Promise<boolean>
-    onRoleChange: (member: WorkspaceMember, role: WorkspaceRole) => void
+    onInvite: (email: string, boxScope: BoxScope, roleId: string | undefined) => Promise<boolean>
+    onRoleChange: (member: WorkspaceMember, roleId: string) => void
     onRemove: (member: WorkspaceMember) => void
     onRevoke: (invite: WorkspaceInviteRow) => void
     opened: OpenedMember | null
@@ -61,7 +65,8 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
     const t = useTranslations('dialogs.members')
     const managed = isWhiteLabel(useBrand())
     const copy = useBoxAccessCopy()
-    const { opened, currentRole, busy, profileOf, onCloseMember, onScopeChange, onBoxLevelChange, onRestrictBox } = props
+    const { opened, busy, profileOf, onCloseMember, onScopeChange, onBoxLevelChange, onRestrictBox } = props
+    const canSetAccess = useCan('boxes.access')
     const openedProfile = opened ? profileOf(opened.member.userId) : null
     const openedName = opened ? personLabel(openedProfile, opened.member.email, copy.teammate).title : ''
     useSettingsSubPage(
@@ -85,7 +90,7 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
                         member={opened.member}
                         profile={profileOf(opened.member.userId)}
                         access={opened.access}
-                        viewerIsAdmin={currentRole === 'admin'}
+                        viewerIsAdmin={canSetAccess}
                         busy={busy}
                         onScopeChange={scope => onScopeChange(opened.member, scope)}
                         onLevelChange={(box, level) => onBoxLevelChange(opened.member, box, level)}
@@ -99,24 +104,43 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
     )
 }
 
-function MembersList({ loading, members, invites, currentUserId, currentRole, maxSeats, inviteLink, busy, profileOf, onInvite, onRoleChange, onRemove, onRevoke, onOpenMember }: WorkspaceMembersViewProps) {
+// The role a member holds, read from the legacy column while their row names none.
+function roleOfMember(member: WorkspaceMember, roles: Role[]): Role | null {
+    return roles.find(role => role.id === member.roleId) ?? roles.find(role => (member.role === 'admin' ? role.kind === 'admin' : role.defaultKey === 'member')) ?? null
+}
+
+function MembersList({ loading, members, invites, currentUserId, roles, maxSeats, inviteLink, busy, profileOf, onInvite, onRoleChange, onRemove, onRevoke, onOpenMember }: WorkspaceMembersViewProps) {
     const t = useTranslations('dialogs.members')
+    const roleCopy = useRoleCopy()
+    const { permissions } = useSession()
+    const canInvite = useCan('members.invite')
+    const canManage = useCan('members.manage')
+    const canSetAccess = useCan('boxes.access')
+    const [roleId, setRoleId] = useState<string | undefined>(undefined)
+    const viewer = members.find(member => member.userId === currentUserId)
+    const viewerIsAdmin = !!viewer && roleOfMember(viewer, roles)?.kind === 'admin'
+    // Only an Admin gives Admin, and nobody gives a role wider than their own.
+    const givable = (role: Role): string | undefined => {
+        if (viewerIsAdmin) return undefined
+        if (role.kind === 'admin') return t('adminGivesAdmin')
+        return role.permissions.every(key => permissions?.has(key)) ? undefined : t('roleTooWide')
+    }
+    const inviteRoleId = roleId ?? roles.find(role => role.defaultKey === 'member')?.id
     const exampleDomain = exampleEmailDomain(useBrand())
     const [draft, setDraft] = useState('')
     const [boxScope, setBoxScope] = useState<BoxScope>('all')
     const [inviting, setInviting] = useState(false)
     const inviteMembers = useWorkspaceFeature('inviteMembers')
 
-    const isAdmin = currentRole === 'admin'
-    const adminCount = members.filter(m => m.role === 'admin').length
+    const adminCount = members.filter(m => roleOfMember(m, roles)?.kind === 'admin').length
     const seatsFull = !loading && maxSeats != null && members.length + invites.length >= maxSeats
-    const inviteDisabledReason = loading ? undefined : !isAdmin ? t('adminOnly') : seatsFull ? (maxSeats === 1 ? t('seatsFullOne') : t('seatsFull', { count: maxSeats })) : undefined
+    const inviteDisabledReason = loading ? undefined : !canInvite ? t('adminOnly') : seatsFull ? (maxSeats === 1 ? t('seatsFullOne') : t('seatsFull', { count: maxSeats })) : undefined
     const email = draft.trim().toLowerCase()
 
     const invite = async () => {
         if (!EMAIL_RE.test(email) || inviting || inviteDisabledReason) return
         setInviting(true)
-        const sent = await onInvite(email, boxScope)
+        const sent = await onInvite(email, boxScope, inviteRoleId)
         setInviting(false)
         if (sent) setDraft('')
     }
@@ -136,16 +160,19 @@ function MembersList({ loading, members, invites, currentUserId, currentRole, ma
                                 member={member}
                                 profile={profileOf(member.userId)}
                                 isSelf={member.userId === currentUserId}
-                                viewerIsAdmin={isAdmin}
-                                isLastAdmin={member.role === 'admin' && adminCount <= 1}
+                                role={roleOfMember(member, roles)}
+                                roles={roles}
+                                givable={givable}
+                                manageReason={canManage ? undefined : t('adminOnly')}
+                                isLastAdmin={roleOfMember(member, roles)?.kind === 'admin' && adminCount <= 1}
                                 busy={busy}
-                                onRoleChange={role => onRoleChange(member, role)}
+                                onRoleChange={next => onRoleChange(member, next)}
                                 onRemove={() => onRemove(member)}
-                                onOpen={isAdmin || member.userId === currentUserId ? () => onOpenMember(member) : undefined}
+                                onOpen={canSetAccess || member.userId === currentUserId ? () => onOpenMember(member) : undefined}
                             />
                         ))}
                         {invites.map(inv => (
-                            <WorkspaceInviteRowView key={inv.id} invite={inv} viewerIsAdmin={isAdmin} onRevoke={() => onRevoke(inv)} />
+                            <WorkspaceInviteRowView key={inv.id} invite={inv} revokeReason={canInvite ? undefined : t('adminOnly')} onRevoke={() => onRevoke(inv)} />
                         ))}
                     </PanelList>
                 </PanelScroller>
@@ -166,7 +193,7 @@ function MembersList({ loading, members, invites, currentUserId, currentRole, ma
                                 type="email"
                                 placeholder={t('invite.emailPlaceholder', { domain: exampleDomain })}
                                 value={draft}
-                                disabled={!loading && !isAdmin}
+                                disabled={!loading && !canInvite}
                                 onChange={e => setDraft(e.target.value)}
                                 onKeyDown={e => {
                                     if (e.key === 'Enter') {
@@ -177,7 +204,7 @@ function MembersList({ loading, members, invites, currentUserId, currentRole, ma
                             />
                         </div>
                         <Field label={t('invite.boxes')} htmlFor="invite-box-scope" className="sm:w-44">
-                            <Select value={boxScope} onValueChange={value => setBoxScope(value as BoxScope)} disabled={!loading && !isAdmin}>
+                            <Select value={boxScope} onValueChange={value => setBoxScope(value as BoxScope)} disabled={!loading && !canInvite}>
                                 <SelectTrigger id="invite-box-scope" className="w-full">
                                     <SelectValue>{t(`scope.${boxScope}.label`)}</SelectValue>
                                 </SelectTrigger>
@@ -188,6 +215,20 @@ function MembersList({ loading, members, invites, currentUserId, currentRole, ma
                                     <SelectItem value="assigned">
                                         <OptionWithDescription label={t('scope.assigned.label')} description={t('scope.assigned.description')} />
                                     </SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </Field>
+                        <Field label={t('invite.role')} htmlFor="invite-role" className="sm:w-36">
+                            <Select value={inviteRoleId ?? ''} onValueChange={setRoleId} disabled={!loading && !canInvite}>
+                                <SelectTrigger id="invite-role" className="w-full">
+                                    <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent position="popper" align="end">
+                                    {roles.map(role => (
+                                        <SelectItem key={role.id} value={role.id} disabled={!!givable(role)}>
+                                            {roleCopy.name(role)}
+                                        </SelectItem>
+                                    ))}
                                 </SelectContent>
                             </Select>
                         </Field>

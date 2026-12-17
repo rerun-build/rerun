@@ -21,3 +21,10 @@ export function permissionsOfMembership(row: { role: Enums<'workspace_role'>; ro
     if (!row.roleRow) return legacyPermissions(row.role)
     return rolePermissions({ kind: row.roleRow.kind as WorkspaceRoleKind, permissions: row.roleRow.permissions })
 }
+
+// How the audit log, which keeps English, names a role.
+export function roleLabelOf(role: { kind: string; defaultKey?: string | null; name?: string | null }): string {
+    if (role.kind === 'admin') return 'Admin'
+    if (role.name) return role.name
+    return role.defaultKey ? role.defaultKey[0].toUpperCase() + role.defaultKey.slice(1) : 'Role'
+}

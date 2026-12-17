@@ -13,9 +13,9 @@ type InvitationUpdate = Database['public']['Tables']['workspace_invitations']['U
 type MemberInsert = Database['public']['Tables']['workspace_members']['Insert']
 type MemberUpdate = Database['public']['Tables']['workspace_members']['Update']
 
-export const INVITATION_COLUMNS = ['id', 'workspace_id', 'email', 'status', 'expires_at', 'box_scope', 'role'] as const
+export const INVITATION_COLUMNS = ['id', 'workspace_id', 'email', 'status', 'expires_at', 'box_scope', 'role', 'role_id'] as const
 
-export type PendingInvitation = Pick<Database['public']['Tables']['workspace_invitations']['Row'], 'id' | 'workspace_id' | 'box_scope' | 'role'>
+export type PendingInvitation = Pick<Database['public']['Tables']['workspace_invitations']['Row'], 'id' | 'workspace_id' | 'box_scope' | 'role'> & { role_id?: string | null }
 
 export type InvitationOutcome = { ok: true } | { ok: false; reason: 'claimed' | 'noSeat' } | { ok: false; reason: 'failed'; message: string }
 
@@ -44,10 +44,10 @@ export async function takeInvitation(supabase: Client, userId: string, invitatio
         return { ok: false, reason: 'noSeat' }
     }
 
-    const membership = { role: invitation.role, box_scope: toBoxScope(invitation.box_scope) }
+    const membership = { role: invitation.role, ...(invitation.role_id ? { role_id: invitation.role_id } : {}), box_scope: toBoxScope(invitation.box_scope) }
     const refused = (await beforeMember?.()) ?? (await writeMember(supabase, userId, invitation.workspace_id, membership, !!existing))
     if (refused === null) {
-        void announceMemberJoined(supabase, invitation.workspace_id, userId, invitation.role)
+        void announceMemberJoined(supabase, invitation.workspace_id, userId, invitation.role, invitation.role_id)
         return { ok: true }
     }
     await release()
@@ -55,7 +55,7 @@ export async function takeInvitation(supabase: Client, userId: string, invitatio
 }
 
 // Someone of the organization's team who is invited by name becomes an ordinary member.
-async function writeMember(supabase: Client, userId: string, workspaceId: number, membership: Pick<MemberInsert, 'role' | 'box_scope'>, wasStaff: boolean): Promise<string | null> {
+async function writeMember(supabase: Client, userId: string, workspaceId: number, membership: Pick<MemberInsert, 'role' | 'role_id' | 'box_scope'>, wasStaff: boolean): Promise<string | null> {
     const { error } = wasStaff
         ? await supabase.from('workspace_members').update<MemberUpdate>({ ...membership, organization_staff: false }).eq('user_id', userId).eq('workspace_id', workspaceId)
         : await supabase.from('workspace_members').insert<MemberInsert>({ user_id: userId, workspace_id: workspaceId, ...membership })

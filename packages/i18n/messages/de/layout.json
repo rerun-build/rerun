@@ -315,6 +315,10 @@
                 "label": "Mitglieder",
                 "description": "Wer im Workspace ist und welche Rolle er hat."
             },
+            "roles": {
+                "label": "Rollen",
+                "description": "Was jede Rolle darf"
+            },
             "billing": {
                 "label": "Abrechnung",
                 "description": "Tarif, Guthaben und Rechnungen."

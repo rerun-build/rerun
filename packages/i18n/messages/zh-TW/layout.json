@@ -315,6 +315,10 @@
                 "label": "成員",
                 "description": "工作區裡有誰，以及他們的角色。"
             },
+            "roles": {
+                "label": "角色",
+                "description": "各角色可執行的操作"
+            },
             "billing": {
                 "label": "帳務",
                 "description": "方案、點數和發票。"

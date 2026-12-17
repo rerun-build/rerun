@@ -17,7 +17,7 @@ A workspace is a hard boundary. Nothing crosses it: not a coworker, not the shar
 
 ## Invite someone
 
-Only an admin can invite.
+Admins and Managers can invite, or anyone whose role allows it.
 
 <Shot src="/images/teams/members" alt="The Members dialog: the admin of the workspace, and the Invite by email field with its Boxes picker" />
 
@@ -26,16 +26,16 @@ Only an admin can invite.
     Click the workspace pill, then **Members**.
   </Step>
   <Step title="Enter an email address">
-    Type it under **Invite by email**, then pick the **Boxes** they reach: **All Boxes**, every Box open to the workspace, or **None, assign later**, only the Boxes you give them afterwards. Click **Invite**.
+    Type it under **Invite by email**, then pick the **Boxes** they reach: **All Boxes**, every Box open to the workspace, or **None, assign later**, only the Boxes you give them afterwards. Pick their **Role**, **Member** unless you choose another. Click **Invite**.
   </Step>
   <Step title="They accept">
-    The invitation link is valid for 7 days and works once, for that email only. They join as a **Member** and see the Boxes you gave them.
+    The invitation link is valid for 7 days and works once, for that email only. They join with the role you picked and see the Boxes you gave them.
   </Step>
 </Steps>
 
 On Rerun Cloud the invitation goes out by email. A self-hosted install that sends no email shows the link instead: click **Copy the invitation link** and pass it on yourself.
 
-Pending invitations are listed under the members, and an admin can revoke one before it is accepted. Inviting the same address again keeps the same link.
+Pending invitations are listed under the members, and whoever may invite can revoke one before it is accepted. Inviting the same address again keeps the same link.
 
 You can also ask the [Chief of Staff](/chief-of-staff) to invite them: it asks you for the addresses, shows them back to you, and only sends the invitations you confirm, with the same choice between every Box and the ones you give them later. Only an admin can.
 
@@ -43,12 +43,23 @@ Each member takes a seat. Neither Pro nor the free trial limits seats. See [Plan
 
 ## Roles
 
+A role is a set of permissions, and every member holds one. The role says what someone may do; their [access by Box](#access-by-box) says where. A role never widens a Box: someone named **Can manage** on a Box only changes its coworkers if their role allows it.
+
 | Role | What it means |
 | --- | --- |
-| **Admin** | Manages billing, members, Box access, the workspace settings, API keys, AI providers and paid apps. Reaches every Box |
-| **Member** | Uses the coworkers of the Boxes they reach. This is what an invited person becomes |
+| **Admin** | Every permission, present and future. Cannot be changed |
+| **Manager** | Runs every Box and its coworkers, invites people, reads the audit log. No billing, AI providers, settings, API keys nor roles |
+| **Member** | Talks to coworkers and answers them, creates and configures coworkers in the Boxes they manage, edits the Brain, publishes. This is what an invited person becomes unless you pick another role |
+| **Viewer** | Reads the Brain and the usage |
+| **Billing** | The plan, the invoices and the credit, and the usage |
 
-An admin changes a role from the member's row in **Members**: **Make admin** or **Make member**. The workspace always keeps at least one admin, so the last one cannot be made a member.
+Open **Settings**, then **Roles**, to see what each role can do. Every member can read the page; an Admin changes it.
+
+- Each row is a group of permissions, each column a role. Click a cell to move the role a level up: **Read**, **Write**, **Manage**, then none. Open a row with its arrow to set its permissions one by one.
+- A permission with a Box icon only works in the Boxes the person reaches at that level.
+- **New role** starts an empty role. From a role's menu: **Rename**, **Duplicate**, **Reset** (a default role goes back to what Rerun gives it) and **Delete** (a role you created; its members get the role you choose, **Member** by default).
+
+Change someone's role from their row in **Members**, under **Role**. Nobody gives a role wider than their own, only an Admin gives or takes Admin, nobody changes their own role, and the workspace always keeps at least one Admin.
 
 ## Access by Box
 
@@ -81,7 +92,7 @@ In a workspace an organization runs for you, **Remove** is off: ask the organiza
 
 Every setting lives in one **Settings** dialog, with the workspace on one side and you on the other. Open the workspace pill, then **Settings** (or **Members**) for the workspace's side, or your name at the foot of the menu for yours.
 
-- **Workspace**: **General** (name, logo, coworkers' language and time zone, public links, deleting the workspace), **Members**, **Billing**, **Usage**, **API & MCP** (**API keys** and **Webhooks**), **Audit log** and **Notifications** (**Coworkers** and **Alerts**), your own notification settings in this workspace. A page only an admin can use stays in the list, greyed out, and says why.
+- **Workspace**: **General** (name, logo, coworkers' language and time zone, public links, deleting the workspace), **Members**, **Roles**, **Billing**, **Usage**, **API & MCP** (**API keys** and **Webhooks**), **Audit log** and **Notifications** (**Coworkers** and **Alerts**), your own notification settings in this workspace. A page your role does not open stays in the list, greyed out, and says why.
 - **My account**: **Profile** (your photo, your name, the ways you sign in, and closing your account), **Security**, **Emails** (the emails of your account, the same in every workspace) and **Preferences** (language, theme, chat text size, open links, reduce motion and, from December 1 to January 6, holiday theme).
 - **Sign out** is at the bottom of the list.
 

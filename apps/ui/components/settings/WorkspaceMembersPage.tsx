@@ -7,7 +7,6 @@ import {
     removeMemberAction,
     revokeInvitationAction,
     setMemberBoxScopeAction,
-    setMemberRoleAction,
     type WorkspaceInviteRow,
     type WorkspaceMember,
 } from '@/app/api/_actions/members.actions'
@@ -17,7 +16,11 @@ import type { BoxScope } from '@/app/api/_auth/box-scope'
 import { WorkspaceMembersView, type OpenedMember } from '@/components/dialogs/WorkspaceMembersView'
 import { useMemberDirectory } from '@/hooks/useMemberProfiles'
 import { syncBoardGrant, syncBoardVisibility } from '@/lib/board/sync-space-access'
-import { useSession, type WorkspaceRole } from '@/supabase/session/SessionProvider'
+import { listRolesAction, setMemberRoleIdAction } from '@/app/api/_actions/roles.actions'
+import type { Role } from '@/components/settings/roles/permission-catalog'
+import { useRoleCopy } from '@/components/settings/roles/role-copy'
+import { useSession } from '@/supabase/session/SessionProvider'
+import { PERMISSION_KEYS } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
@@ -32,7 +35,8 @@ export function WorkspaceMembersPage() {
     const [inviteLink, setInviteLink] = useState<{ email: string; url: string } | null>(null)
     const [invites, setInvites] = useState<WorkspaceInviteRow[]>([])
     const [currentUserId, setCurrentUserId] = useState<string | null>(null)
-    const [currentRole, setCurrentRole] = useState<WorkspaceRole | null>(null)
+    const [roles, setRoles] = useState<Role[]>([])
+    const roleCopy = useRoleCopy()
     const [loading, setLoading] = useState(true)
     const [busy, setBusy] = useState(false)
     const [opened, setOpened] = useState<OpenedMember | null>(null)
@@ -40,7 +44,8 @@ export function WorkspaceMembersPage() {
     const profileOf = useMemberDirectory(workspace?.id)
 
     const refresh = useCallback(async () => {
-        const result = await listWorkspaceMembersAction()
+        const [result, rolesResult] = await Promise.all([listWorkspaceMembersAction(), listRolesAction()])
+        if (rolesResult.ok) setRoles(rolesResult.roles.map(role => ({ ...role, permissions: role.kind === 'admin' ? [...PERMISSION_KEYS] : role.permissions })))
         if (!result.ok) {
             toast.error(errorText(result))
             setLoading(false)
@@ -49,7 +54,6 @@ export function WorkspaceMembersPage() {
         setMembers(result.members)
         setInvites(result.invites)
         setCurrentUserId(result.currentUserId)
-        setCurrentRole(result.currentRole)
         setLoading(false)
     }, [errorText])
 
@@ -111,8 +115,8 @@ export function WorkspaceMembersPage() {
             return restricted
         })
 
-    const invite = async (email: string, boxScope: BoxScope) => {
-        const result = await inviteToWorkspaceAction(email, boxScope)
+    const invite = async (email: string, boxScope: BoxScope, roleId: string | undefined) => {
+        const result = await inviteToWorkspaceAction(email, boxScope, roleId)
         if (!result.ok) {
             toast.error(errorText(result))
             return false
@@ -141,13 +145,16 @@ export function WorkspaceMembersPage() {
             members={members}
             invites={invites}
             currentUserId={currentUserId}
-            currentRole={currentRole}
+            roles={roles}
             maxSeats={workspace?.max_seats ?? null}
             inviteLink={inviteLink}
             busy={busy}
             profileOf={profileOf}
             onInvite={invite}
-            onRoleChange={(member, role) => run(() => setMemberRoleAction(member.userId, role), role === 'admin' ? t('nowAdmin', { name: label(member) }) : t('nowMember', { name: label(member) }))}
+            onRoleChange={(member, roleId) => {
+                const role = roles.find(option => option.id === roleId)
+                void run(() => setMemberRoleIdAction(member.userId, roleId), role ? t('nowRole', { name: label(member), role: roleCopy.name(role) }) : undefined)
+            }}
             onRemove={member => run(() => removeMemberAction(member.userId), t('removed', { name: label(member) }))}
             onRevoke={inv => run(() => revokeInvitationAction(inv.id))}
             opened={opened}

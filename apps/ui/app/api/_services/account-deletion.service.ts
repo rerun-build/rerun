@@ -9,7 +9,8 @@ import { leaveOrganizations } from '@rerun/cloud/organizations.server'
 import { deletedAccountEmailFor } from '@/lib/auth/placeholder-email'
 import { DEFAULT_WORKSPACE_NAME } from '@/lib/naming/workspace-name'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
-import { isLastAdmin, setMemberRole } from '@/app/api/_services/members.service'
+import { isLastAdmin, resolveMemberIdentities, setMemberRole } from '@/app/api/_services/members.service'
+import { recordAudit } from '@/app/api/_services/audit.service'
 import { selectAll } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
@@ -74,6 +75,8 @@ async function leaveSharedWorkspace(admin: Client, userId: string, workspace: Ow
         if (heir) {
             const { error } = await setMemberRole(admin, workspace.id, heir.user_id, 'admin')
             if (error) throw new Error(error)
+            const identity = (await resolveMemberIdentities(admin, [heir.user_id]).catch(() => null))?.get(heir.user_id)
+            void recordAudit(workspace.id, { kind: 'member', userId }, { action: 'roleChanged', target: identity?.name ?? identity?.email ?? heir.user_id, after: 'Admin' })
         }
     }
     const { error } = await admin.from('workspace_members').delete().eq('workspace_id', workspace.id).eq('user_id', userId)

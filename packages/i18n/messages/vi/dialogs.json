@@ -15,21 +15,17 @@
     },
     "members": {
         "title": "Thành viên",
-        "description": "Quản trị viên quản lý thanh toán, thành viên và cài đặt. Thành viên sử dụng các coworker.",
+        "description": "Ai đang ở trong workspace và vai trò của họ.",
         "adminOnly": "Chỉ quản trị viên mới quản lý được thành viên",
         "seatsFullOne": "Workspace của bạn giới hạn ở một chỗ.",
         "seatsFull": "Workspace của bạn giới hạn ở {count, plural, other {# chỗ}}.",
         "fallbackLabel": "Thành viên",
-        "nowAdmin": "{name} hiện là quản trị viên",
-        "nowMember": "{name} hiện là thành viên",
         "removed": "Đã xóa {name} khỏi workspace",
         "unknownUser": "Người dùng không xác định",
         "lastAdmin": "Workspace cần ít nhất một quản trị viên",
         "you": "Bạn",
         "adminBadge": "Quản trị viên",
         "manage": "Quản lý {email}",
-        "makeAdmin": "Đặt làm quản trị viên",
-        "makeMember": "Đặt làm thành viên",
         "remove": "Xóa",
         "removeConfirm": {
             "title": "Xóa {email}?",
@@ -50,7 +46,8 @@
             "emailPlaceholder": "dongnghiep@{domain}",
             "boxes": "Boxes",
             "submit": "Mời",
-            "sent": "Đã gửi lời mời tới {email}"
+            "sent": "Đã gửi lời mời tới {email}",
+            "role": "Vai trò"
         },
         "scope": {
             "all": {
@@ -92,7 +89,12 @@
                 "confirm": "Gỡ"
             }
         },
-        "descriptionManaged": "Quản trị viên quản lý thành viên và cài đặt. Thành viên sử dụng các coworker."
+        "descriptionManaged": "Quản trị viên quản lý thành viên và cài đặt. Thành viên sử dụng các coworker.",
+        "role": "Vai trò",
+        "ownRole": "Bạn không thể đổi vai trò của chính mình",
+        "adminGivesAdmin": "Chỉ Admin cấp được Admin",
+        "roleTooWide": "Vượt quá vai trò của bạn",
+        "nowRole": "{name} hiện là {role}"
     },
     "createWorkspace": {
         "nameRequired": "Vui lòng nhập tên",
@@ -543,7 +545,8 @@
                 "member_joined": "Xảy ra khi ai đó tham gia workspace.",
                 "member_removed": "Xảy ra khi một thành viên rời đi hoặc bị xóa.",
                 "machine_alert": "Xảy ra khi ổ đĩa của máy đầy quá 80 % hoặc 95 %.",
-                "machine_recovered": "Xảy ra khi ổ đĩa của máy xuống lại dưới ngưỡng cảnh báo."
+                "machine_recovered": "Xảy ra khi ổ đĩa của máy xuống lại dưới ngưỡng cảnh báo.",
+                "member_roleChanged": "Xảy ra khi một thành viên được gán vai trò khác."
             }
         }
     },
@@ -985,6 +988,10 @@
             "inviteRevoked": "Đã thu hồi lời mời của {target}",
             "memberRemoved": "Đã xóa {target} khỏi workspace",
             "roleChanged": "Đã đổi vai trò của {target} từ {before} sang {after}",
+            "roleCreated": "Đã tạo vai trò {target}",
+            "roleUpdated": "Đã đổi quyền của vai trò {target}",
+            "roleRenamed": "Đã đổi tên vai trò {before} thành {after}",
+            "roleDeleted": "Đã xóa vai trò {target}",
             "boxAccessChanged": "Đã đổi các Boxes mà {target} có thể truy cập",
             "boxVisibilityChanged": "Đã đổi người có thể mở Box {target}",
             "actionApproved": "Đã phê duyệt {target}",
@@ -1002,5 +1009,139 @@
         "description": "Chúng tôi gửi bạn vài mẹo qua WhatsApp để tận dụng tối đa bản dùng thử, kèm liên kết đến ứng dụng di động.",
         "later": "Để sau",
         "descriptionUnblock": "Coworker của bạn nhắn cho bạn qua WhatsApp khi thiếu thứ gì đó để bắt đầu, như AI của bạn hoặc một công cụ cần kết nối."
+    },
+    "roles": {
+        "title": "Vai trò",
+        "description": "Mỗi vai trò làm được gì",
+        "newRole": "Vai trò mới",
+        "duplicate": "Nhân bản",
+        "delete": "Xóa",
+        "memberCount": "{count, plural, =0 {Chưa có ai} other {# thành viên}}",
+        "locked": {
+            "admin": "Admin luôn có mọi quyền",
+            "organization": "Do {organization} đặt"
+        },
+        "kind": {
+            "custom": "Tùy chỉnh"
+        },
+        "custom": "Tùy chỉnh",
+        "levels": {
+            "none": "Không có",
+            "read": "Đọc",
+            "write": "Ghi",
+            "manage": "Quản lý"
+        },
+        "defaults": {
+            "admin": {
+                "name": "Admin"
+            },
+            "manager": {
+                "name": "Quản lý"
+            },
+            "member": {
+                "name": "Thành viên"
+            },
+            "viewer": {
+                "name": "Người xem"
+            },
+            "billing": {
+                "name": "Thanh toán"
+            }
+        },
+        "groups": {
+            "coworkers": "Coworker",
+            "conversations": "Cuộc trò chuyện",
+            "chiefOfStaff": "Chief of Staff",
+            "boxes": "Boxes",
+            "brain": "Brain",
+            "apps": "Ứng dụng và Vault",
+            "publishing": "Xuất bản",
+            "computers": "Máy tính",
+            "ai": "Nhà cung cấp AI",
+            "members": "Thành viên",
+            "workspace": "Workspace"
+        },
+        "permissions": {
+            "coworkers": {
+                "use": "Trò chuyện với coworker",
+                "create": "Tạo coworker",
+                "edit": "Sửa hướng dẫn, skill và tác vụ định kỳ",
+                "delete": "Xóa coworker",
+                "share": "Chia sẻ coworker"
+            },
+            "conversations": {
+                "answer": "Trả lời câu hỏi và phê duyệt hành động"
+            },
+            "chiefOfStaff": {
+                "use": "Trò chuyện với Chief of Staff",
+                "configure": "Cấu hình Chief of Staff"
+            },
+            "boxes": {
+                "seeAll": "Xem Boxes bị hạn chế",
+                "create": "Tạo Boxes",
+                "delete": "Đổi tên và xóa Boxes",
+                "manageAll": "Quản lý mọi Box",
+                "access": "Quản lý ai được vào một Box"
+            },
+            "brain": {
+                "read": "Đọc Brain",
+                "edit": "Sửa Brain",
+                "approve": "Phê duyệt các thay đổi được đề xuất"
+            },
+            "apps": {
+                "connect": "Kết nối ứng dụng",
+                "manageShared": "Quản lý thông tin xác thực dùng chung",
+                "paid": "Bật ứng dụng trả phí"
+            },
+            "publishing": {
+                "workspace": "Xuất bản lên workspace",
+                "public": "Xuất bản liên kết công khai"
+            },
+            "computers": {
+                "use": "Dùng máy tính",
+                "manage": "Thêm và gỡ máy tính"
+            },
+            "ai": {
+                "providers": "Quản lý nhà cung cấp AI",
+                "routing": "Đổi định tuyến model"
+            },
+            "members": {
+                "invite": "Mời thành viên",
+                "manage": "Đổi vai trò và xóa thành viên",
+                "roles": "Tạo và sửa vai trò"
+            },
+            "workspace": {
+                "usage": "Xem mức sử dụng",
+                "audit": "Xem nhật ký kiểm tra",
+                "settings": "Sửa cài đặt workspace",
+                "machine": "Khởi động lại và đổi cấu hình máy",
+                "developers": "Quản lý khóa API và webhook",
+                "billing": "Quản lý thanh toán"
+            }
+        },
+        "rename": "Đổi tên",
+        "reset": "Đặt lại",
+        "readOnly": "Vai trò của bạn không cho phép việc này",
+        "copyName": "Bản sao của {name}",
+        "boxScope": {
+            "manage": "Chỉ trong Boxes họ quản lý",
+            "use": "Chỉ trong Boxes họ truy cập được"
+        },
+        "nameDialog": {
+            "createTitle": "Vai trò mới",
+            "renameTitle": "Đổi tên vai trò",
+            "label": "Tên",
+            "placeholder": "Đội kinh doanh",
+            "required": "Hãy đặt tên cho vai trò",
+            "tooLong": "Tối đa {max} ký tự",
+            "create": "Tạo",
+            "save": "Lưu"
+        },
+        "deleteDialog": {
+            "title": "Xóa {name}?",
+            "heldBy": "{count, plural, other {# thành viên}} đang có vai trò này. Gán cho họ:",
+            "replacement": "Vai trò mới của họ",
+            "confirm": "Xóa"
+        }
     }
 }
