@@ -94,6 +94,14 @@ describe('createPlanCheckoutSession', () => {
         expect(params.payment_method_types).toEqual(['card', 'link'])
     })
 
+    it('puts how the owner reached Rerun on the subscription', async () => {
+        useDb({ row: { stripe_customer_id: 'cus_1', trial_ends_at: null, subscription_status: null, attribution: { first: { utm_content: 'ad_b', fbclid: 'abc123' }, last: { utm_content: 'ad_c' } } } })
+        await createPlanCheckoutSession(BASE_SELECTION)
+
+        const params = vi.mocked(stripe.checkout.sessions.create).mock.calls[0][0]!
+        expect(params.subscription_data?.metadata).toMatchObject({ workspace_id: '7', first_utm_content: 'ad_b', first_fbclid: 'abc123', last_utm_content: 'ad_c' })
+    })
+
     it('refuses a trial while every machine is taken', async () => {
         useDb({ row: FRESH_WORKSPACE })
         m.resolveEngineWaitlist.mockResolvedValue(true)

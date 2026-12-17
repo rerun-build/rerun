@@ -93,6 +93,23 @@ describe('startCardlessTrial', () => {
         )
         expect(db.updates()).toContainEqual(expect.objectContaining({ subscription_status: 'trialing', stripe_subscription_id: 'sub_1' }))
     })
+
+    it('carries how the owner reached Rerun, first and last touch, without an empty key', async () => {
+        useDb({ row: { ...freshWorkspace, attribution: { first: { utm_source: 'meta', utm_content: 'ad_b', fbclid: 'abc123' }, last: { utm_source: 'google', gclid: 'g1', utm_term: 'dropped' } } } })
+
+        await expect(startCardlessTrial()).resolves.toBe(true)
+
+        expect(vi.mocked(stripe.subscriptions.create).mock.calls[0][0]!.metadata).toEqual({
+            workspace_id: String(cardlessId),
+            plan: 'base',
+            origin: 'web',
+            first_utm_source: 'meta',
+            first_utm_content: 'ad_b',
+            first_fbclid: 'abc123',
+            last_utm_source: 'google',
+            last_gclid: 'g1',
+        })
+    })
 })
 
 describe('extendTrial', () => {

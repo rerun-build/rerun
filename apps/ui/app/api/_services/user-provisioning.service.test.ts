@@ -53,6 +53,16 @@ describe('provisionUser', () => {
         expect(grantRerunTopup).toHaveBeenCalledWith(7, expect.any(Number))
     })
 
+    it('keeps on the workspace how its owner reached Rerun, and nothing when that is unknown', async () => {
+        service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
+        const attribution = { first: { utm_source: 'meta', utm_content: 'ad_b', fbclid: 'abc123' }, last: { utm_source: 'meta', utm_content: 'ad_b', fbclid: 'abc123' } }
+
+        await provisionUser(fakeSupabase().client, account, { attribution })
+        await provisionUser(fakeSupabase().client, account)
+
+        expect(service.writes('workspaces').map(write => (write.payload as Record<string, unknown>).attribution)).toEqual([attribution, null])
+    })
+
     it('writes the users row with the service role, never through the request client', async () => {
         service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
         const request = fakeSupabase()

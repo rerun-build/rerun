@@ -17,6 +17,7 @@ import { DESKTOP_AUTH_PATH, SESSION_HINT_COOKIE, SESSION_HINT_MAX_AGE, SESSION_H
 import { createServerClient } from '@supabase/ssr'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { LOCALE_COOKIE, resolveLocale } from '@rerun/i18n'
+import { ATTRIBUTION_COOKIE, LAST_ATTRIBUTION_COOKIE, attributionTouches, parseAttribution } from '@rerun/analytics'
 import { NextResponse, type NextRequest } from 'next/server'
 
 // Every page of the app needs an account. These are the ones a visitor without a session may open:
@@ -187,6 +188,7 @@ async function provision(request: NextRequest, supabase: SupabaseClient<Database
     return provisionUser(supabase, user, {
         locale,
         referralCode: request.cookies.get(REFERRAL_COOKIE)?.value,
+        attribution: attributionTouches(parseAttribution(request.cookies.get(ATTRIBUTION_COOKIE)?.value), parseAttribution(request.cookies.get(LAST_ATTRIBUTION_COOKIE)?.value)),
     })
 }
 

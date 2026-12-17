@@ -9,12 +9,13 @@ import { mergeNotificationPrefs, normalizeNotificationPrefs } from '@/lib/notifi
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { toJson } from '@rerun/db/json'
 import { DEFAULT_LOCALE, isStableLocale, type Locale } from '@rerun/i18n'
+import type { AttributionTouches } from '@rerun/analytics'
 
 type Client = SupabaseClient<Database>
 
 // The workspace of someone who has none. The plan's credit belongs to the plan: with no subscription
 // there is none, or a visitor who never pays walks off with it.
-export function insertDefaultWorkspace(supabase: Client, { locale }: { locale: Locale }) {
+export function insertDefaultWorkspace(supabase: Client, { locale, attribution = null }: { locale: Locale; attribution?: AttributionTouches | null }) {
     return supabase
         .from('workspaces')
         .insert<Database['public']['Tables']['workspaces']['Insert']>({
@@ -24,6 +25,7 @@ export function insertDefaultWorkspace(supabase: Client, { locale }: { locale: L
             ...baseLimitsToColumns(),
             rerun_budget_micros: 0,
             locale,
+            attribution: attribution && toJson(attribution),
         })
         .select()
         .single()

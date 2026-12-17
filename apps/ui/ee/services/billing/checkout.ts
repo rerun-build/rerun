@@ -3,6 +3,7 @@ import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { getAppOrigin } from '@/lib/app-origin'
 import { BASE_PLAN_SLUG, INCLUDED_MACHINE_SIZE, PLAN_CURRENCY, ZERO_QUANTITIES, isLifetimePlan } from '@/ee/lib/billing/plans'
 import { affiliateReferralMetadata } from '@/ee/lib/billing/affiliate'
+import { attributionMetadata } from '@/ee/lib/billing/attribution'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { isTemplateSubscription } from '@/ee/lib/billing/marketplace'
 import { isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
@@ -59,7 +60,7 @@ export async function planCheckoutParamsFor(workspaceId: number, customerId: str
     // the other way in here, and it must be billed from day one: a redeemed code left `trial_ends_at`
     // null, so without this check it would be handed a trial on top of the plan it already has.
     const supabase = createServiceRoleClient()
-    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status'] as const, { id: workspaceId })
+    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'attribution'] as const, { id: workspaceId })
     const trialEligible = !workspace?.trial_ends_at && !isSubscriptionEntitled(workspace?.subscription_status)
 
     const params: Omit<Stripe.Checkout.SessionCreateParams, 'line_items'> = {
@@ -74,7 +75,7 @@ export async function planCheckoutParamsFor(workspaceId: number, customerId: str
         // sold in two currencies, so a European buyer would be charged in euros.
         currency: PLAN_CURRENCY,
         subscription_data: {
-            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, ...referral },
+            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, ...referral, ...attributionMetadata(workspace?.attribution) },
             ...(trialEligible ? { trial_period_days: TRIAL_DAYS } : {}),
         },
         // Stripe's default in subscription mode, spelled out because it is the whole point: a trial
@@ -118,7 +119,7 @@ export async function startCardlessTrial(client: ForemanClient = 'web'): Promise
 // link of an email (`/go`), which starts it without a card whatever the arm of the workspace.
 export async function startCardlessTrialFor(workspaceId: number, client: ForemanClient, email: string | null): Promise<boolean> {
     const supabase = createServiceRoleClient()
-    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
+    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['trial_ends_at', 'subscription_status', 'organization_id', 'attribution'] as const, { id: workspaceId })
     if (!workspace) return false
     refuseManagedWorkspace(workspace)
     if (isSubscriptionEntitled(workspace.subscription_status)) return true
@@ -138,7 +139,7 @@ export async function startCardlessTrialFor(workspaceId: number, client: Foreman
             currency: PLAN_CURRENCY,
             trial_period_days: TRIAL_DAYS,
             trial_settings: { end_behavior: { missing_payment_method: 'cancel' } },
-            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, origin: client, ...referral },
+            metadata: { workspace_id: String(workspaceId), plan: BASE_PLAN_SLUG, origin: client, ...referral, ...attributionMetadata(workspace.attribution) },
             // No address yet, so there is nothing to calculate: tax is switched back on when the card
             // is collected (applyCardSetupSession).
             automatic_tax: { enabled: false },

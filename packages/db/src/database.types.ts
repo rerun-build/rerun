@@ -5157,6 +5157,7 @@ export type Database = {
       workspaces: {
         Row: {
           addons_current_period_end: string | null
+          attribution: Json | null
           boxes_archived_at: string | null
           boxes_deleted_at: string | null
           boxes_disabled_at: string | null
@@ -5217,6 +5218,7 @@ export type Database = {
         }
         Insert: {
           addons_current_period_end?: string | null
+          attribution?: Json | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
           boxes_disabled_at?: string | null
@@ -5277,6 +5279,7 @@ export type Database = {
         }
         Update: {
           addons_current_period_end?: string | null
+          attribution?: Json | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
           boxes_disabled_at?: string | null

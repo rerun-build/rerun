@@ -9,6 +9,7 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { toJson } from '@rerun/db/json'
 import { DEFAULT_LOCALE, type Locale } from '@rerun/i18n'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
+import type { AttributionTouches } from '@rerun/analytics'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 
 // Just-in-time provisioning: the first time an authenticated user is seen, seed
@@ -27,10 +28,13 @@ import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 //
 // `referralCode` is the code of the referral link the visitor came through, if any: only an account
 // born on this request becomes that member's friend.
+//
+// `attribution` is how the visitor reached Rerun, kept on the workspace born here for its Stripe
+// subscription to carry.
 export async function provisionUser(
     supabase: SupabaseClient<Database>,
     user: User,
-    { locale = DEFAULT_LOCALE, ownWorkspace = 'full', referralCode }: { locale?: Locale; ownWorkspace?: 'full' | 'bare'; referralCode?: string | null } = {},
+    { locale = DEFAULT_LOCALE, ownWorkspace = 'full', referralCode, attribution }: { locale?: Locale; ownWorkspace?: 'full' | 'bare'; referralCode?: string | null; attribution?: AttributionTouches | null } = {},
 ): Promise<{ signedUp: boolean } | null> {
     const existingUser = await selectMaybeSingle(supabase, 'users', ['id', 'workspace_id', 'signed_up_at'] as const, { id: user.id })
 
@@ -49,7 +53,7 @@ export async function provisionUser(
 
     const serviceSupabase = createServiceRoleClient()
 
-    const { data: workspace, error: workspaceError } = await insertDefaultWorkspace(serviceSupabase, { locale })
+    const { data: workspace, error: workspaceError } = await insertDefaultWorkspace(serviceSupabase, { locale, attribution })
 
     // Without a workspace the users row cannot satisfy its NOT NULL workspace_id, so bail out
     // and let the next request retry the whole provisioning rather than leave a half-seeded user.
