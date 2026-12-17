@@ -38,6 +38,7 @@
         "deleteMessage": "コワーカーとそのデータが完全に削除されます。この操作は元に戻せません。",
         "deleteConfirm": "削除",
         "deleteFailed": "削除できませんでした",
+        "clearErrorFailed": "エラーを消去できませんでした",
         "openConversation": "会話を開く",
         "chatWith": "{name}とチャット",
         "addApp": "アプリを追加",

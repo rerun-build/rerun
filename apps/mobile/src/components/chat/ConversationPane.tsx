@@ -22,6 +22,7 @@ import { endTiming } from '@/perf/timing'
 import type { ChatEndpoints } from '@/chat/endpoints'
 import type { FileOwner } from '@/api/files'
 import { useConversationDraft, useKeepDraft } from '@/chat/useConversationDraft'
+import { useAcknowledgeSeenError } from '@/chat/useAcknowledgeSeenError'
 import { useCoworkerChat } from '@/chat/useCoworkerChat'
 import { useMessageActions } from '@/chat/useMessageActions'
 import { useMessageTimes } from '@/chat/useMessageTimes'
@@ -401,8 +402,11 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const selfId = me?.user.id ?? null
     const mentionPeople: MentionPeople | null = mentionMembers.some(member => member.id !== selfId) ? { members: mentionMembers, boxName: boxes.find(box => box.id === coworkerBoxId)?.name ?? '', selfId } : null
     const errorActions = errorCardActions(coworker.id, models, 'chat')
+    // The failure of the run this screen followed, or else the one the newest run stopped on before it was opened.
+    const shownError = chat.error?.message ?? chat.replayedError ?? null
+    useAcknowledgeSeenError({ caller, sessionId: chat.sessionId, status, shown: chat.fresh && !chat.busy && chat.history === 'ready' && shownError !== null, focused, onAcknowledged: statusChanged })
     // Paused on its plan: the line stands for the limit, whether the chat saw the run stop or opened afterwards.
-    const limitPaused = !!limitResumesAt && !chat.busy && (!chat.error || classifyChatError(chat.error.message) === 'usage_limit')
+    const limitPaused = !!limitResumesAt && !chat.busy && (shownError === null || classifyChatError(shownError) === 'usage_limit')
     // The pause lifted: the engine carries the run on, which the chat follows instead of the limit. A
     // pause that ended on the limit after all leaves the conversation in error, and the card stays.
     const pausedUntil = useRef(limitResumesAt)
@@ -540,7 +544,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                         </Animated.View>
                                     )}
                                     {unknownCall && <UnknownCallBlock call={unknownCall} coworkerName={coworker.name} webUrl={webUrl} />}
-                                    {limitPaused ? <LimitPauseDivider message={chat.error?.message} resumesAt={limitResumesAt!} onSwitchModel={errorActions.onSwitchModel} /> : chat.error && <ErrorCard message={chat.error.message} onRetry={chat.regenerate} {...errorActions} />}
+                                    {limitPaused ? <LimitPauseDivider message={shownError ?? undefined} resumesAt={limitResumesAt!} onSwitchModel={errorActions.onSwitchModel} /> : shownError !== null && <ErrorCard message={shownError} onRetry={chat.regenerate} {...errorActions} />}
                                     {chat.busy && !liveScreen.inThread && !stepGroupShowsActivity(chat.messages.at(-1)) && <RunStatus coworker={coworker} phase={phase} />}
                                 </View>
                             </LayoutAnimationConfig>

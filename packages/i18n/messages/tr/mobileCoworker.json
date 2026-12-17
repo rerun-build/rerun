@@ -38,6 +38,7 @@
         "deleteMessage": "Bu işlem coworker'ı ve verilerini kalıcı olarak siler. Geri alınamaz.",
         "deleteConfirm": "Sil",
         "deleteFailed": "Silinemedi",
+        "clearErrorFailed": "Hata temizlenemedi",
         "openConversation": "Sohbeti aç",
         "chatWith": "{name} ile sohbet et",
         "addApp": "Uygulama ekle",

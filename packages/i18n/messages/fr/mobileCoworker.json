@@ -38,6 +38,7 @@
         "deleteMessage": "Cela supprime définitivement le coworker et ses données. Cette action est irréversible.",
         "deleteConfirm": "Supprimer",
         "deleteFailed": "Impossible de supprimer",
+        "clearErrorFailed": "Impossible d'effacer l'erreur",
         "openConversation": "Ouvrir la conversation",
         "chatWith": "Discuter avec {name}",
         "addApp": "Ajouter une app",

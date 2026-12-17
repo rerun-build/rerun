@@ -38,6 +38,7 @@
         "deleteMessage": "这将永久删除该同事及其数据，且无法撤销。",
         "deleteConfirm": "删除",
         "deleteFailed": "无法删除",
+        "clearErrorFailed": "无法清除错误",
         "openConversation": "打开对话",
         "chatWith": "与 {name} 聊天",
         "addApp": "添加应用",

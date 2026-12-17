@@ -52,6 +52,8 @@ type CoworkerDetailsProps = {
     onChat: () => void
     onAddApp: () => void
     onOpenConversation: (conversationId: string) => void
+    // Puts the coworker's error mark away; absent where it cannot be.
+    onClearError?: () => void
     onModel: () => void
     onRename: () => void
     onLook: () => void
@@ -96,7 +98,7 @@ function routinesValue(routines: RoutineView[], t: DetailsTranslator): string {
 
 // The coworker at a glance, from its conversation: the model it runs, what it made, what it is connected to, what runs on its own, its
 // screen, and what of it reaches you. Anything deeper stays on the web, or is asked in the chat.
-export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onChat, onAddApp, onOpenConversation, onModel, onRename, onLook, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
+export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onChat, onAddApp, onOpenConversation, onClearError, onModel, onRename, onLook, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
@@ -147,7 +149,7 @@ export function CoworkerDetails({ coworker, model, models, lastError, files, app
                 ) : null}
             </View>
 
-            {lastError ? <ErrorCard message={lastError.message} retryLabel={t('openConversation')} onRetry={() => onOpenConversation(lastError.conversationId)} {...errorCardActions(coworker.id, models, 'profile')} onSwitchModel={onModel} /> : null}
+            {lastError ? <ErrorCard message={lastError.message} retryLabel={t('openConversation')} onRetry={() => onOpenConversation(lastError.conversationId)} {...errorCardActions(coworker.id, models, 'profile')} onSwitchModel={onModel} onClear={onClearError} /> : null}
 
             <Card>
                 <SettingsRow testID="row-model" icon="cpu" label={t('model')} value={model?.label} valueIcon={model ? <ProviderLogo provider={model.provider} size={15} /> : undefined} loading={model === null} accessory="chevron" onPress={onModel} />

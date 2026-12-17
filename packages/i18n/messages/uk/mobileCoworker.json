@@ -38,6 +38,7 @@
         "deleteMessage": "Колегу та його дані буде видалено назавжди. Цю дію не можна скасувати.",
         "deleteConfirm": "Видалити",
         "deleteFailed": "Не вдалося видалити",
+        "clearErrorFailed": "Не вдалося прибрати помилку",
         "openConversation": "Відкрити розмову",
         "chatWith": "Чат з {name}",
         "addApp": "Додати застосунок",

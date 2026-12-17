@@ -38,6 +38,7 @@
         "deleteMessage": "פעולה זו מוחקת לצמיתות את העמית ואת הנתונים שלו. אי אפשר לבטל אותה.",
         "deleteConfirm": "למחוק",
         "deleteFailed": "לא ניתן למחוק",
+        "clearErrorFailed": "לא ניתן לנקות את השגיאה",
         "openConversation": "לפתוח שיחה",
         "chatWith": "צ׳אט עם {name}",
         "addApp": "הוספת אפליקציה",

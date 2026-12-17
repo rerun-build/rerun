@@ -38,6 +38,7 @@
         "deleteMessage": "Isso exclui permanentemente o coworker e os dados dele. Não é possível desfazer.",
         "deleteConfirm": "Excluir",
         "deleteFailed": "Não foi possível excluir",
+        "clearErrorFailed": "Não foi possível limpar o erro",
         "openConversation": "Abrir conversa",
         "chatWith": "Conversar com {name}",
         "addApp": "Adicionar app",

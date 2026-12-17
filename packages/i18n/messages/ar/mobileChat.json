@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "مسح الخطأ",
         "connectChatGpt": "ربط ChatGPT",
         "connectClaude": "ربط Claude",
         "creditsBody": "لقد استنفدت رصيد {brand} لهذه الفترة. تدفع بالفعل مقابل Claude أو ChatGPT؟ شغّل زملاءك على تلك الخطة، دون أي تكلفة إضافية هنا.",

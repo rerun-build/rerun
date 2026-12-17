@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "Effacer l'erreur",
         "connectChatGpt": "Connecter ChatGPT",
         "connectClaude": "Connecter Claude",
         "creditsBody": "Vous avez épuisé vos crédits {brand} pour cette période. Vous payez déjà Claude ou ChatGPT ? Faites tourner vos coworkers sur cet abonnement, sans frais supplémentaires ici.",

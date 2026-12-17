@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "Xóa lỗi",
         "connectChatGpt": "Kết nối ChatGPT",
         "connectClaude": "Kết nối Claude",
         "creditsBody": "Bạn đã dùng hết credit {brand} trong kỳ này. Đã trả tiền cho Claude hoặc ChatGPT? Hãy chạy coworker của bạn bằng gói đó, không tốn thêm chi phí ở đây.",

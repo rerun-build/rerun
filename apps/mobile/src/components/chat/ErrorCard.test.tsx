@@ -24,6 +24,15 @@ describe('ErrorCard', () => {
         expect(handlers.onReconnect).toHaveBeenCalled()
     })
 
+    it('offers to put the error away only where it is given the means to', async () => {
+        const onClear = jest.fn()
+        const { rerender } = await render(<ErrorCard message={SESSION_LIMIT} {...actions()} />)
+        expect(screen.queryByText('Clear the error')).toBeNull()
+        await rerender(<ErrorCard message={SESSION_LIMIT} {...actions()} onClear={onClear} />)
+        await fireEvent.press(screen.getByText('Clear the error'))
+        expect(onClear).toHaveBeenCalledTimes(1)
+    })
+
     it('sends a spent plan to another model', async () => {
         const handlers = actions()
         await render(<ErrorCard message={SESSION_LIMIT} {...handlers} />)

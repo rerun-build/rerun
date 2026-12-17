@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "Fehler ausblenden",
         "connectChatGpt": "ChatGPT verbinden",
         "connectClaude": "Claude verbinden",
         "creditsBody": "Du hast dein {brand}-Guthaben für diesen Zeitraum aufgebraucht. Zahlst du schon für Claude oder ChatGPT? Lass deine Coworker mit diesem Plan laufen, ohne Zusatzkosten hier.",

@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "Прибрати помилку",
         "connectChatGpt": "Підключити ChatGPT",
         "connectClaude": "Підключити Claude",
         "creditsBody": "Ви використали кредити {brand} за цей період. Уже платите за Claude чи ChatGPT? Запускайте колег на цьому плані без доплат тут.",

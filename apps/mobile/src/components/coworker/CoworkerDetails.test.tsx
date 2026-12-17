@@ -20,8 +20,8 @@ jest.mock('@/components/ui/NativeMenu', () => ({ NativeMenu: () => null, MenuIte
 
 const noop = () => {}
 
-function renderDetails(model: ShownModel, onModel = noop, lock: ManageLock = OPEN_LOCK, lastError: AgentView['lastError'] = null, onOpenConversation: (id: string) => void = noop) {
-    return render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: lastError ? 'error' : 'idle', boxName: 'Sales' }} model={model} models={null} lastError={lastError} onOpenConversation={onOpenConversation} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={onModel} onLook={noop} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
+function renderDetails(model: ShownModel, onModel = noop, lock: ManageLock = OPEN_LOCK, lastError: AgentView['lastError'] = null, onOpenConversation: (id: string) => void = noop, onClearError?: () => void) {
+    return render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: lastError ? 'error' : 'idle', boxName: 'Sales' }} model={model} models={null} lastError={lastError} onOpenConversation={onOpenConversation} onClearError={onClearError} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={onModel} onLook={noop} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
 }
 
 describe('the Model row of the coworker details', () => {
@@ -68,10 +68,18 @@ describe('a coworker in error', () => {
         expect(onModel).toHaveBeenCalledTimes(1)
     })
 
+    it('puts its error mark away, whatever the error offers besides', async () => {
+        const onClearError = jest.fn()
+        await renderDetails(null, noop, OPEN_LOCK, { message: 'Hit 5-hour usage limit, retried 3 times', conversationId: 'conv-failed' }, noop, onClearError)
+        await fireEvent.press(screen.getByText('Clear the error'))
+        expect(onClearError).toHaveBeenCalledTimes(1)
+    })
+
     it('shows nothing when it is not in error', async () => {
-        await renderDetails(null)
+        await renderDetails(null, noop, OPEN_LOCK, null, noop, jest.fn())
         expect(screen.queryByText('Open conversation')).toBeNull()
         expect(screen.queryByText('Switch model')).toBeNull()
+        expect(screen.queryByText('Clear the error')).toBeNull()
     })
 })
 

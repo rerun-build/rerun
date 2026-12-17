@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "오류 지우기",
         "connectChatGpt": "ChatGPT 연결",
         "connectClaude": "Claude 연결",
         "creditsBody": "이번 기간의 {brand} 크레딧을 모두 썼어요. 이미 Claude나 ChatGPT를 결제하고 있나요? 여기서 추가 비용 없이 그 요금제로 동료를 실행하세요.",

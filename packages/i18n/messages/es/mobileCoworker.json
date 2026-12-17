@@ -38,6 +38,7 @@
         "deleteMessage": "Esto elimina para siempre el coworker y sus datos. No se puede deshacer.",
         "deleteConfirm": "Eliminar",
         "deleteFailed": "No se pudo eliminar",
+        "clearErrorFailed": "No se pudo borrar el error",
         "openConversation": "Abrir conversación",
         "chatWith": "Chatear con {name}",
         "addApp": "Añadir app",

@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "Cancella l'errore",
         "connectChatGpt": "Collega ChatGPT",
         "connectClaude": "Collega Claude",
         "creditsBody": "Hai esaurito i crediti {brand} per questo periodo. Paghi già Claude o ChatGPT? Fai lavorare i tuoi coworker con quel piano, senza costi aggiuntivi qui.",

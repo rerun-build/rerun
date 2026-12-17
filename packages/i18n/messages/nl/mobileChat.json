@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "Fout wissen",
         "connectChatGpt": "ChatGPT koppelen",
         "connectClaude": "Claude koppelen",
         "creditsBody": "Je hebt je {brand}-credits voor deze periode opgebruikt. Betaal je al voor Claude of ChatGPT? Laat je coworkers op dat abonnement draaien, zonder extra kosten hier.",

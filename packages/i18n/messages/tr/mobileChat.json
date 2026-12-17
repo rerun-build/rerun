@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "Hatayı temizle",
         "connectChatGpt": "ChatGPT'yi bağla",
         "connectClaude": "Claude'u bağla",
         "creditsBody": "Bu dönem için {brand} kredilerinizi tükettiniz. Zaten Claude veya ChatGPT için ödeme yapıyor musunuz? Coworker'larınızı burada ek ücret ödemeden o planla çalıştırın.",

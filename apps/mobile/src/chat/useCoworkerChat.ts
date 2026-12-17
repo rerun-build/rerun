@@ -65,6 +65,9 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     const olderFailedAt = useRef(0)
     // When the run on screen began, for the timer under the last message.
     const [runStartedAt, setRunStartedAt] = useState(() => Date.now())
+    // The error the newest run stopped on before this screen followed it: the engine keeps it on the
+    // run, not in the transcript. Shown until the next send, as the web replays it.
+    const [replayedError, setReplayedError] = useState<string | null>(null)
 
     useEffect(() => {
         callerRef.current = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
@@ -108,7 +111,8 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
             // once the transcript is in place, since it goes on from the messages already there.
             const readPage = endpoints.page
             const load = readPage ? loadTranscriptPage(caller.workspaceId, id, query => readPage(caller, id, query), turnsToCover(shownRef.current)) : loadTranscript(caller.workspaceId, id, etag => endpoints.messages(caller, id, etag))
-            const [transcript, runId] = await Promise.all([load, resume ? endpoints.activeRun(caller, id).catch(() => null) : null])
+            const [transcript, run] = await Promise.all([load, resume ? endpoints.activeRun(caller, id).catch(() => null) : null])
+            const runId = run?.runId ?? null
             readAtRef.current = transcript.updatedAt
             if (readPage && transcript.replaced) setOlderLeft(transcript.olderLeft === true)
             setHistory('ready')
@@ -116,6 +120,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
             // A send left while the read was on its way: the hub's copy predates it, and the stream
             // on screen is already the one to follow. The end of that run reads the transcript again.
             if (statusRef.current === 'submitted' || statusRef.current === 'streaming') return
+            if (resume) setReplayedError(run && !runId ? (run.lastError ?? null) : null)
             // The hub's copy is set unless it is the very one on screen: a regenerate or a send that
             // failed since left the screen on something else, even when the hub's copy did not move.
             // The older turns read by scrolling stay above what the read brought.
@@ -207,8 +212,10 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         resumeOntoRef.current = streamedRef.current
         const lookedUp = endpoints
             .activeRun(caller, id)
-            .then(running => {
-                if (running && running !== followed) newerRunRef.current = true
+            .then(run => {
+                if (run.runId && run.runId !== followed) newerRunRef.current = true
+                // A run that failed while the app slept may have no stream left to replay its error.
+                if (!run.runId) setReplayedError(run.lastError ?? null)
             })
             .catch(() => {})
         await resumeStream()
@@ -344,6 +351,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     const send = useCallback(
         (text: string, files?: FileUIPart[], options?: { queued?: boolean; replaceFrom?: string }) => {
             setRunStartedAt(Date.now())
+            setReplayedError(null)
             lastSentRef.current = text
             const body = { ...(options?.queued && { queued: true }), ...(options?.replaceFrom && { replaceFrom: options.replaceFrom }) }
             return chat.sendMessage({ text, files, metadata: authorId ? { authorId } : undefined }, Object.keys(body).length > 0 ? { body } : undefined)
@@ -373,6 +381,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     const regenerate = useCallback(
         (options?: { replaceFrom?: string }) => {
             setRunStartedAt(Date.now())
+            setReplayedError(null)
             return chat.regenerate(options?.replaceFrom ? { body: { replaceFrom: options.replaceFrom } } : { messageId: turnOpenerId(chat.messages) })
         },
         [chat]
@@ -384,5 +393,5 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
     // What the app sent for the Chief of Staff to speak first is not theirs to read.
     const messages = useMemo(() => chat.messages.filter(message => message.role !== 'user' || messageText(message).trim() !== FOREMAN_KICKOFF_MARKER), [chat.messages])
 
-    return { messages, olderLeft, loadingOlder, loadOlder, setMessages, clearError, status, runStartedAt, activeRunId, regenerate, error: error && !error.message.includes('run_in_flight') ? error : undefined, busy, sessionId, history, fresh, send, stop, retry: () => refresh({ resume: true }).catch(() => setHistory('error')) }
+    return { messages, olderLeft, loadingOlder, loadOlder, setMessages, clearError, status, runStartedAt, activeRunId, regenerate, error: error && !error.message.includes('run_in_flight') ? error : undefined, replayedError, busy, sessionId, history, fresh, send, stop, retry: () => refresh({ resume: true }).catch(() => setHistory('error')) }
 }

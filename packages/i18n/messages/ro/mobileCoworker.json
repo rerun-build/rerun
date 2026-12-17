@@ -38,6 +38,7 @@
         "deleteMessage": "Coworkerul și datele lui vor fi șterse definitiv. Acțiunea nu poate fi anulată.",
         "deleteConfirm": "Ștergeți",
         "deleteFailed": "Ștergerea a eșuat",
+        "clearErrorFailed": "Eroarea nu a putut fi ștearsă",
         "openConversation": "Deschideți conversația",
         "chatWith": "Discută cu {name}",
         "addApp": "Adaugă o aplicație",

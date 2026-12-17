@@ -39,7 +39,8 @@ export function errorCardActions(agentId: string, models: AgentModels | null, fr
 // The web's ProviderErrorNotice and BudgetExhaustedNotice, without what the app cannot sell: a
 // refusal that repeats on every send is offered its fix instead of a retry. A fix the screen does not
 // offer falls back to Try again, or to `retryLabel` where the card sits outside the conversation that failed.
-export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchModel, onConnect }: { message: string; retryLabel?: string } & ErrorCardActions) {
+// `onClear`: where the card sits outside the conversation that failed, the coworker's error mark can be put away (RER-1328).
+export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchModel, onConnect, onClear }: { message: string; retryLabel?: string; onClear?: () => void } & ErrorCardActions) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.error')
     const tErrors = useTranslations('chatErrors')
@@ -66,6 +67,7 @@ export function ErrorCard({ message, retryLabel, onRetry, onReconnect, onSwitchM
                 {reconnect && <PillButton label={t('reconnect')} onPress={onReconnect} />}
                 {retry && <PillButton label={retryLabel ?? t('tryAgain')} variant="secondary" onPress={onRetry} />}
                 {switchable && <PillButton label={t('switchModel')} variant={retry ? 'secondary' : 'primary'} onPress={onSwitchModel} />}
+                {onClear && <PillButton label={t('clearError')} variant="secondary" onPress={onClear} />}
             </View>
         </View>
     )

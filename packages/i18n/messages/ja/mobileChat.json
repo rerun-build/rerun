@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "エラーを消去",
         "connectChatGpt": "ChatGPTを接続",
         "connectClaude": "Claudeを接続",
         "creditsBody": "今期の{brand}クレジットを使い切りました。すでにClaudeやChatGPTをお支払い中ですか？そのプランでコワーカーを動かせば、ここでの追加費用はかかりません。",

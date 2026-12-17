@@ -2,7 +2,7 @@ import type { QueuedMessage } from '@rerun/contracts'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native'
 import type { UIMessage } from 'ai'
 import { useMemo, type ReactNode } from 'react'
-import { Alert, Platform } from 'react-native'
+import { Alert, AppState, Platform } from 'react-native'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { ConversationPane, type ChatCoworker } from '@/components/chat/ConversationPane'
@@ -15,7 +15,7 @@ import type { VoiceSender } from '@/components/chat/useVoiceMessage'
 // composer is the real one.
 
 type ChatOptions = { onRefused?: (text: string, behindRunId: string | null) => void; onSessionCreated?: (id: string) => void; initialSessionId: string | null }
-type ChatState = { messages: UIMessage[]; busy: boolean; status: string; history: 'loading' | 'ready' | 'error'; fresh: boolean; error: Error | undefined; sessionId: string | null }
+type ChatState = { messages: UIMessage[]; busy: boolean; status: string; history: 'loading' | 'ready' | 'error'; fresh: boolean; error: Error | undefined; replayedError: string | null; sessionId: string | null }
 
 const mockChat = {
     state: null as unknown as ChatState,
@@ -178,7 +178,7 @@ jest.mock('react-native-svg', () => {
 
 const PULSE: ChatCoworker = { id: 'agent-1', kind: 'coworker', name: 'Pulse', role: '', status: 'idle' }
 const FOREMAN: ChatCoworker = { id: 'foreman', kind: 'foreman', name: 'Chief of Staff', role: '', status: 'idle' }
-const endpoints = { agentId: 'agent-1', sendPath: '/api/chat', sendBody: () => ({}), bornSessionOf: () => null, messages: async () => ({ messages: [], etag: null, updatedAt: null }), activeRun: async () => null, stop: async () => {}, fileOwner: () => ({ kind: 'agent' as const, agentId: 'agent-1' }) }
+const endpoints = { agentId: 'agent-1', sendPath: '/api/chat', sendBody: () => ({}), bornSessionOf: () => null, messages: async () => ({ messages: [], etag: null, updatedAt: null }), activeRun: async () => ({ runId: null }), stop: async () => {}, fileOwner: () => ({ kind: 'agent' as const, agentId: 'agent-1' }) }
 const makeEndpoints = () => endpoints as never
 
 const said = (id: string, role: 'user' | 'assistant', text: string): UIMessage => ({ id, role, parts: [{ type: 'text', text }] })
@@ -187,7 +187,7 @@ const callingUnknown: UIMessage = { id: 'a3', role: 'assistant', parts: [{ type:
 const conversation = [said('u1', 'user', 'Hi Pulse'), said('a1', 'assistant', 'Hello Ada')]
 
 function chatIs(state: Partial<ChatState>) {
-    mockChat.state = { messages: conversation, busy: false, status: 'ready', history: 'ready', fresh: true, error: undefined, sessionId: 's1', ...state }
+    mockChat.state = { messages: conversation, busy: false, status: 'ready', history: 'ready', fresh: true, error: undefined, replayedError: null, sessionId: 's1', ...state }
 }
 
 type PaneOptions = Partial<{ coworker: ChatCoworker; status: Parameters<typeof ConversationPane>[0]['status']; initialMessage: string; threads: ThreadItem[]; onStatusChange: () => void; onRunFinished: () => void }>
@@ -281,6 +281,30 @@ describeOnIos('what a conversation shows', () => {
         expect(screen.getByText('The provider is overloaded')).toBeTruthy()
         await fireEvent.press(screen.getByTestId('error-card'))
         expect(mockChat.regenerate).toHaveBeenCalledTimes(1)
+    })
+
+    describe('a conversation that stopped on an error before it was opened', () => {
+        const appState = Object.getOwnPropertyDescriptor(AppState, 'currentState')!
+        beforeEach(() => Object.defineProperty(AppState, 'currentState', { value: 'active', configurable: true }))
+        afterEach(() => Object.defineProperty(AppState, 'currentState', appState))
+
+        it('shows why it stopped, then sets it back to rest and reads the list again', async () => {
+            const { acknowledgeAlert } = jest.requireMock<{ acknowledgeAlert: jest.Mock }>('@/api/chat')
+            const onStatusChange = jest.fn()
+            chatIs({ replayedError: 'Hit 5-hour usage limit' })
+            await openPane({ status: 'error', onStatusChange })
+            expect(screen.getByText('Hit 5-hour usage limit')).toBeTruthy()
+            expect(acknowledgeAlert).toHaveBeenCalledTimes(1)
+            expect(acknowledgeAlert).toHaveBeenCalledWith(expect.objectContaining({ workspaceId: expect.any(Number) }), 's1')
+            expect(onStatusChange).toHaveBeenCalledTimes(1)
+        })
+
+        it('stays in error while nothing on screen says why', async () => {
+            const { acknowledgeAlert } = jest.requireMock<{ acknowledgeAlert: jest.Mock }>('@/api/chat')
+            await openPane({ status: 'error' })
+            expect(screen.queryByTestId('error-card')).toBeNull()
+            expect(acknowledgeAlert).not.toHaveBeenCalled()
+        })
     })
 })
 

@@ -38,6 +38,7 @@
         "deleteMessage": "This permanently deletes the coworker and its data. This cannot be undone.",
         "deleteConfirm": "Delete",
         "deleteFailed": "Could not delete",
+        "clearErrorFailed": "Could not clear the error",
         "openConversation": "Open conversation",
         "chatWith": "Chat with {name}",
         "addApp": "Add app",

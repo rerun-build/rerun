@@ -38,6 +38,7 @@
         "deleteMessage": "Der Coworker und seine Daten werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.",
         "deleteConfirm": "Löschen",
         "deleteFailed": "Löschen fehlgeschlagen",
+        "clearErrorFailed": "Fehler konnte nicht ausgeblendet werden",
         "openConversation": "Unterhaltung öffnen",
         "chatWith": "Mit {name} chatten",
         "addApp": "App hinzufügen",

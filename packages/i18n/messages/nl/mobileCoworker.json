@@ -38,6 +38,7 @@
         "deleteMessage": "Hiermee verwijder je de coworker en zijn gegevens definitief. Dit kan niet ongedaan worden gemaakt.",
         "deleteConfirm": "Verwijderen",
         "deleteFailed": "Kon niet verwijderen",
+        "clearErrorFailed": "Kon de fout niet wissen",
         "openConversation": "Gesprek openen",
         "chatWith": "Chatten met {name}",
         "addApp": "App toevoegen",

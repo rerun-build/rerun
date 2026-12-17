@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "Șterge eroarea",
         "connectChatGpt": "Conectați ChatGPT",
         "connectClaude": "Conectați Claude",
         "creditsBody": "Ați epuizat creditele {brand} pentru această perioadă. Plătiți deja pentru Claude sau ChatGPT? Rulați coworkerii pe acel abonament, fără cost suplimentar aici.",

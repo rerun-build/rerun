@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "清除錯誤",
         "connectChatGpt": "連結 ChatGPT",
         "connectClaude": "連結 Claude",
         "creditsBody": "您本期的 {brand} 點數已用完。已經在付費使用 Claude 或 ChatGPT 嗎？讓同事改用該方案執行，這裡不會另外收費。",

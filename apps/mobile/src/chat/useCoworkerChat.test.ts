@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react-native'
-import { MESSAGE_PAGE_TURNS } from '@rerun/contracts'
+import { MESSAGE_PAGE_TURNS, type ActiveRun } from '@rerun/contracts'
 import { AppState, type AppStateStatus } from 'react-native'
 
 import { clearLocalCache, saveTranscript } from '@/data/local-cache'
@@ -61,14 +61,14 @@ jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ session: { access_to
 
 let appStateListener: (state: AppStateStatus) => void = () => {}
 
-function fakeEndpoints(activeRunId: string | null): ChatEndpoints {
+function fakeEndpoints(activeRunId: string | null, lastError: string | null = null): ChatEndpoints {
     return {
         agentId: 'agent-1',
         sendPath: '/api/chat',
         sendBody: () => ({}),
         bornSessionOf: () => null,
         messages: jest.fn(async () => ({ messages: [], etag: null, updatedAt: null })),
-        activeRun: jest.fn(async () => activeRunId),
+        activeRun: jest.fn(async () => ({ runId: activeRunId, lastError })),
         stop: jest.fn(async () => {}),
         fileOwner: () => ({ kind: 'agent', agentId: 'agent-1' }),
     }
@@ -352,6 +352,25 @@ describe('useCoworkerChat opening a conversation', () => {
         expect(mockChat.setMessages).toHaveBeenCalledWith(stored)
         expect(mockChat.resumeStream).not.toHaveBeenCalled()
     })
+
+    it('replays the error the last run stopped on, until the next send', async () => {
+        const endpoints = fakeEndpoints(null, 'Hit 5-hour usage limit')
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        await act(async () => {})
+        expect(result.current.replayedError).toBe('Hit 5-hour usage limit')
+
+        await act(async () => {
+            await result.current.send('again')
+        })
+        expect(result.current.replayedError).toBeNull()
+    })
+
+    it('replays no error while a run holds the conversation', async () => {
+        const endpoints = fakeEndpoints('run-2', 'Hit 5-hour usage limit')
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1' }))
+        await act(async () => {})
+        expect(result.current.replayedError).toBeNull()
+    })
 })
 
 // A run followed from the opening of the conversation: its id is known and its message is on screen.
@@ -410,7 +429,7 @@ describe('useCoworkerChat back to a run it followed', () => {
     it('picks up a newer run holding the conversation once the replay ends', async () => {
         const endpoints = fakeEndpoints('run-1')
         await followRun(endpoints)
-        endpoints.activeRun = jest.fn(async () => 'run-9')
+        endpoints.activeRun = jest.fn(async () => ({ runId: 'run-9', lastError: null }))
 
         await act(async () => appStateListener('background'))
         await act(async () => appStateListener('active'))
@@ -423,8 +442,8 @@ describe('useCoworkerChat back to a run it followed', () => {
     it('picks up a newer run even when the replay ends before the lookup answers', async () => {
         const endpoints = fakeEndpoints('run-1')
         const { result } = await followRun(endpoints)
-        let answerLookup = (_running: string | null) => {}
-        endpoints.activeRun = jest.fn(() => new Promise<string | null>(resolve => (answerLookup = resolve)))
+        let answerLookup = (_run: ActiveRun) => {}
+        endpoints.activeRun = jest.fn(() => new Promise<ActiveRun>(resolve => (answerLookup = resolve)))
 
         await act(async () => appStateListener('background'))
         await act(async () => appStateListener('active'))
@@ -434,11 +453,25 @@ describe('useCoworkerChat back to a run it followed', () => {
         expect(endpoints.messages).not.toHaveBeenCalled()
         expect(result.current.busy).toBe(true)
 
-        endpoints.activeRun = jest.fn(async () => 'run-9')
-        await act(async () => answerLookup('run-9'))
+        endpoints.activeRun = jest.fn(async () => ({ runId: 'run-9', lastError: null }))
+        await act(async () => answerLookup({ runId: 'run-9', lastError: null }))
 
         expect(endpoints.messages).toHaveBeenCalledTimes(1)
         expect(mockChat.resumeStream).toHaveBeenCalledTimes(2)
+    })
+
+    it('shows the error the run stopped on when its stream is gone on return', async () => {
+        const endpoints = fakeEndpoints('run-1')
+        const { result } = await followRun(endpoints)
+        endpoints.activeRun = jest.fn(async () => ({ runId: null, lastError: 'Hit 5-hour usage limit' }))
+
+        await act(async () => appStateListener('background'))
+        await act(async () => appStateListener('active'))
+        await act(async () => mockChat.streamEnded())
+
+        expect(result.current.replayedError).toBe('Hit 5-hour usage limit')
+        expect(result.current.busy).toBe(false)
+        expect(mockChat.resumeStream).toHaveBeenCalledTimes(1)
     })
 
     it('falls back to the transcript when the reconnect cannot reach the hub on return', async () => {

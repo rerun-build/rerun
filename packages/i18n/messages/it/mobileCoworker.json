@@ -38,6 +38,7 @@
         "deleteMessage": "Il coworker e i suoi dati vengono eliminati in modo definitivo. Non si può annullare.",
         "deleteConfirm": "Elimina",
         "deleteFailed": "Impossibile eliminare",
+        "clearErrorFailed": "Impossibile cancellare l'errore",
         "openConversation": "Apri conversazione",
         "chatWith": "Chatta con {name}",
         "addApp": "Aggiungi app",

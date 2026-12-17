@@ -123,6 +123,7 @@
         }
     },
     "error": {
+        "clearError": "ניקוי השגיאה",
         "connectChatGpt": "לחבר את ChatGPT",
         "connectClaude": "לחבר את Claude",
         "creditsBody": "ניצלת את קרדיטי {brand} שלך לתקופה הזו. כבר משלם על Claude או ChatGPT? אפשר להריץ את העמיתים שלך על המינוי הזה, בלי עלות נוספת כאן.",

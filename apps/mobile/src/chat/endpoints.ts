@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, mobileApi, type ActiveRun } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { randomUUID } from 'expo-crypto'
 
@@ -24,7 +24,7 @@ export type ChatEndpoints = {
     messages: (caller: Caller, sessionId: string, etag: string | null) => Promise<TranscriptRead>
     // A conversation read a page at a time; without it, read whole through `messages`.
     page?: (caller: Caller, sessionId: string, query: PageQuery) => Promise<TranscriptPageRead>
-    activeRun: (caller: Caller, sessionId: string) => Promise<string | null>
+    activeRun: (caller: Caller, sessionId: string) => Promise<ActiveRun>
     stop: (caller: Caller, sessionId: string, runId: string | null) => Promise<void>
     // Where the conversation's uploads go, before its first send included.
     fileOwner: (sessionId: string | null) => FileOwner

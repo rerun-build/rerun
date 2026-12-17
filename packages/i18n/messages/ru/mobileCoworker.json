@@ -38,6 +38,7 @@
         "deleteMessage": "Коллега и его данные будут удалены навсегда. Это нельзя отменить.",
         "deleteConfirm": "Удалить",
         "deleteFailed": "Не удалось удалить",
+        "clearErrorFailed": "Не удалось сбросить ошибку",
         "openConversation": "Открыть разговор",
         "chatWith": "Чат с {name}",
         "addApp": "Добавить приложение",
