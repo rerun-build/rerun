@@ -1,8 +1,8 @@
 import type { ChildProcess } from 'node:child_process'
 import { createInterface } from 'node:readline'
 
-// The Agent Client Protocol as Antigravity's `agy acp` speaks it (version 1, newline-delimited
-// JSON-RPC 2.0 on stdio). Only what Rerun uses: the session calls, the updates they stream, and the
+// The Agent Client Protocol as Antigravity's `agy acp` and Kimi Code's `kimi acp` speak it (version 1,
+// newline-delimited JSON-RPC 2.0 on stdio). Only what Rerun uses: the session calls, the updates they stream, and the
 // requests the agent asks back (permissions), which Rerun answers itself.
 
 export type AcpError = { code: number; message: string; data?: unknown }
@@ -18,8 +18,11 @@ export class AcpRequestError extends Error {
 }
 
 class AcpClosedError extends Error {
-    constructor(readonly detail: string) {
-        super(`Antigravity stopped: ${detail}`)
+    constructor(
+        readonly detail: string,
+        label: string,
+    ) {
+        super(`${label} stopped: ${detail}`)
         this.name = 'AcpClosedError'
     }
 }
@@ -90,6 +93,7 @@ export class AcpConnection {
     constructor(
         private readonly child: ChildProcess,
         private readonly handlers: AcpHandlers,
+        private readonly label: string,
     ) {
         const lines = createInterface({ input: child.stdout!, crlfDelay: Infinity })
         lines.on('line', line => this.receive(line))
@@ -145,7 +149,7 @@ export class AcpConnection {
 
     private fail(detail: string): void {
         if (this.closedWith) return
-        this.closedWith = new AcpClosedError(detail)
+        this.closedWith = new AcpClosedError(detail, this.label)
         for (const pending of this.pending.values()) pending.reject(this.closedWith)
         this.pending.clear()
     }
