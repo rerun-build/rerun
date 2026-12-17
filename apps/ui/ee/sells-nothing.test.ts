@@ -44,7 +44,7 @@ const SALES: [string, () => Promise<unknown>][] = [
     ['a trial', () => startTrialAction()],
     ['a pack of Rerun credit', () => buyCreditAction(1)],
     ['a machine size of a lifetime workspace', () => changeLifetimeMachineAction({ machineSize: 'medium', storagePacks: 0 }, REQUEST_ID)],
-    ['an organization', () => startOrganizationAction({ name: 'Nordlys', slug: 'nordlys', workspaces: 3, trial: true })],
+    ['an organization', () => startOrganizationAction({ name: 'Nordlys', workspaces: 3, trial: true })],
     ['the renewal of an organization', () => renewOrganizationAction(3)],
     ['more workspaces for an organization', () => changeOrganizationSeatsAction(4)],
     ['credit for an organization', () => buyOrganizationCreditAction({ dollars: 100 })],

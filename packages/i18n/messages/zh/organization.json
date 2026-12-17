@@ -738,14 +738,6 @@
         "name": "组织名称",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "请使用 1 至 {max} 个字符，不含 '{' '}' < > # 或 |。",
-        "slug": "地址",
-        "slugHelper": "之后可连接您自己的域名。",
-        "slugStates": {
-            "available": "可用",
-            "taken": "已被占用",
-            "reserved": "此地址已被保留",
-            "invalid": "3 至 40 个小写字母、数字和单个短横线"
-        },
         "workspaces": "客户工作区",
         "workspacesValue": "{count, plural, other {# 个工作区}}",
         "fewer": "减少一个工作区",
@@ -754,7 +746,6 @@
         "terms": "我代表我的企业接受<terms>服务条款</terms>和<partner>白标合作伙伴条款</partner>。",
         "missing": {
             "name": "请为您的组织命名",
-            "slug": "请选择一个可用的地址",
             "terms": "请接受条款",
             "email": "请输入账单邮箱"
         },
@@ -783,6 +774,8 @@
             "open": "打开控制台"
         },
         "submitTrial": "开始我的免费试用",
+        "cancelAnytime": "随时取消",
+        "noChargeToday": "今天不扣款",
         "subscribe": "订阅",
         "next": "继续",
         "back": "返回",

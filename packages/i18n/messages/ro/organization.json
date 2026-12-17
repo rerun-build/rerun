@@ -738,14 +738,6 @@
         "name": "Numele organizației",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Folosiți între 1 și {max} caractere, fără '{' '}' < > # sau |.",
-        "slug": "Adresă",
-        "slugHelper": "Vă puteți conecta propriul domeniu mai târziu.",
-        "slugStates": {
-            "available": "Disponibilă",
-            "taken": "Deja ocupată",
-            "reserved": "Această adresă este rezervată",
-            "invalid": "Între 3 și 40 de litere mici, cifre și cratime simple"
-        },
         "workspaces": "Spații de lucru pentru clienți",
         "workspacesValue": "{count, plural, one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}}",
         "fewer": "Cu un spațiu de lucru mai puțin",
@@ -754,7 +746,6 @@
         "terms": "Accept <terms>Termenii și condițiile</terms> și <partner>Termenii pentru parteneri White Label</partner> în numele companiei mele.",
         "missing": {
             "name": "Dați un nume organizației",
-            "slug": "Alegeți o adresă disponibilă",
             "terms": "Acceptați termenii",
             "email": "Introduceți un e-mail de facturare"
         },
@@ -783,6 +774,8 @@
             "open": "Deschideți consola"
         },
         "submitTrial": "Începeți perioada de probă gratuită",
+        "cancelAnytime": "Anulezi oricând",
+        "noChargeToday": "Nicio plată astăzi",
         "subscribe": "Abonați-vă",
         "next": "Continuă",
         "back": "Înapoi",

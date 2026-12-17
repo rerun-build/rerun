@@ -5,10 +5,10 @@ import { AMOUNT_LOCALE, TRIAL_DAYS, trialEndDate, WHITE_LABEL_MIN_WORKSPACES, WH
 import { longDate } from '@rerun/i18n/format'
 import { ExpertAvatar, initialsFromName } from '@rerun/ui/experts'
 import { Logo } from '@rerun/ui/logo'
-import { Badge, Spinner, useScrollFade } from '@rerun/ui/primitives'
+import { Badge, GlassStatus, useScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -19,7 +19,6 @@ import { OnboardingPanel } from '@/components/onboarding/panels/OnboardingPanel'
 import { CountFlow, UsdFlow } from '@/ee/components/dialogs/billing/parts'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
 import { suggestSlug } from '@/ee/lib/organizations/slugs'
-import type { SlugAvailability } from '@/ee/services/organization-signup.service'
 import { useErrorText } from '@/hooks/useErrorText'
 import { ArrowLeftIcon, CheckIcon, XIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
@@ -32,12 +31,9 @@ import { ChargeLine, PaymentSection, StepRecap, type StripeCharge } from './Star
 import { WorkspacesPicker } from './WorkspacesPicker'
 
 const FORM_ID = 'white-label-start'
-const SLUG_CHECK_DELAY_MS = 350
 
 // `trial`: the free trial, unless the agency's card already had one.
-export type StartValues = { name: string; slug: string; workspaces: number; trial: boolean }
-
-export type SlugCheck = 'idle' | 'checking' | SlugAvailability
+export type StartValues = { name: string; workspaces: number; trial: boolean }
 
 type StartViewProps = {
     initial: StartValues
@@ -49,7 +45,6 @@ type StartViewProps = {
     payment: ReactNode
     // Null until Stripe's session has loaded: the payment cannot be confirmed before.
     charge: StripeCharge | null
-    onCheckSlug: (slug: string) => Promise<SlugAvailability | null>
     // From the details to the payment: the payment is prepared with what was chosen.
     onContinue: (values: StartValues) => Promise<ConsoleResult>
     onAcceptTerms: () => Promise<ConsoleResult>
@@ -59,14 +54,13 @@ type StartViewProps = {
 
 const clampWorkspaces = (count: number) => Math.min(WHITE_LABEL_SELF_SERVE_MAX, Math.max(WHITE_LABEL_MIN_WORKSPACES, Math.round(count) || WHITE_LABEL_MIN_WORKSPACES))
 
-// The agency's own sign-up: a name, an address, how many client workspaces, the card and the terms.
-// The price follows the count as it is typed, and the slug is checked as it is typed too.
-export function StartView({ initial, rootDomain, email, closeHref, payment, charge, onCheckSlug, onContinue, onAcceptTerms, onStart }: StartViewProps) {
+// The agency's own sign-up: a name, how many client workspaces, the card and the terms. The price
+// follows the count as it is typed. The address shown is the one the name gives: the server makes it
+// free with `-2`, `-3`... if another organization already has it.
+export function StartView({ initial, rootDomain, email, closeHref, payment, charge, onContinue, onAcceptTerms, onStart }: StartViewProps) {
     const t = useTranslations('organization.start')
     const errorText = useErrorText()
     const [name, setName] = useState(initial.name)
-    const [slug, setSlug] = useState(initial.slug || suggestSlug(initial.name))
-    const [slugEdited, setSlugEdited] = useState(!!initial.slug)
     const [workspaces, setWorkspaces] = useState(clampWorkspaces(initial.workspaces))
     const [accepted, setAccepted] = useState(false)
     const [payerEmail, setPayerEmail] = useState('')
@@ -75,24 +69,19 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
     const [error, setError] = useState<string | null>(null)
     const [starting, setStarting] = useState(false)
     const startingNow = useRef(false)
-    const slugCheck = useSlugCheck(slug, onCheckSlug)
 
-    const shownSlug = slug || suggestSlug(t('namePlaceholder'))
+    // A name that gives no address of its own gets `org-` and random characters from the server.
+    const shownSlug = name.trim() ? suggestSlug(name) || 'org-…' : suggestSlug(t('namePlaceholder'))
     const brand = { name: name.trim(), address: rootDomain ? `${shownSlug}.${rootDomain}` : shownSlug }
     const nameValid = isOrganizationName(name)
     const detailsStep = step === 'details'
     const emailValid = !!email || isEmail(payerEmail.trim())
     const paymentReady = !!charge && emailValid && accepted && !recordingTerms
-    const ready = nameValid && slugCheck === 'available' && (detailsStep || paymentReady)
+    const ready = nameValid && (detailsStep || paymentReady)
     // Nothing is said while Stripe's fields load: their skeleton already shows it.
-    const missing = !nameValid ? 'name' : slugCheck !== 'available' ? 'slug' : detailsStep ? null : !emailValid ? 'email' : !accepted ? 'terms' : null
+    const missing = !nameValid ? 'name' : detailsStep ? null : !emailValid ? 'email' : !accepted ? 'terms' : null
     const reason = missing ? t(`missing.${missing}`) : undefined
     const cta = detailsStep ? t('next') : t(initial.trial ? 'submitTrial' : 'subscribe')
-
-    const changeName = (value: string) => {
-        setName(value)
-        if (!slugEdited) setSlug(suggestSlug(value))
-    }
 
     const submit = async (event: FormEvent) => {
         event.preventDefault()
@@ -100,7 +89,7 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
         startingNow.current = true
         setStarting(true)
         setError(null)
-        const values = { name: name.trim(), slug, workspaces, trial: initial.trial }
+        const values = { name: name.trim(), workspaces, trial: initial.trial }
         const result = detailsStep ? await onContinue(values) : await onStart(values, { email: email ? null : payerEmail.trim() })
         // A payment that went through leaves the page: the button stays busy until it is gone.
         if (result.ok && !detailsStep) return
@@ -181,17 +170,8 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
                                         <p className="text-sm text-muted-foreground text-pretty">{t('lead')}</p>
                                     </div>
                                     <Field label={t('name')} htmlFor="white-label-name" error={name && !nameValid ? t('nameInvalid', { max: ORGANIZATION_NAME_MAX }) : undefined}>
-                                        <Input id="white-label-name" autoFocus required maxLength={ORGANIZATION_NAME_MAX + 10} placeholder={t('namePlaceholder')} value={name} onChange={event => changeName(event.target.value)} />
+                                        <Input id="white-label-name" autoFocus required maxLength={ORGANIZATION_NAME_MAX + 10} placeholder={t('namePlaceholder')} value={name} onChange={event => setName(event.target.value)} />
                                     </Field>
-                                    <SlugField
-                                        slug={slug}
-                                        check={slugCheck}
-                                        rootDomain={rootDomain}
-                                        onChange={value => {
-                                            setSlugEdited(true)
-                                            setSlug(value.toLowerCase())
-                                        }}
-                                    />
                                     <WorkspacesField workspaces={workspaces} onChange={setWorkspaces} />
                                     <div className="lg:hidden">
                                         <Summary workspaces={workspaces} brand={brand} trial={initial.trial} />
@@ -210,6 +190,16 @@ export function StartView({ initial, rootDomain, email, closeHref, payment, char
                                 {!detailsStep && terms}
                                 {errorLine}
                                 <div className="sm:hidden">{submitButton()}</div>
+                                {!detailsStep && (
+                                    <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+                                        {(initial.trial ? (['cancelAnytime', 'noChargeToday'] as const) : (['cancelAnytime'] as const)).map(reassurance => (
+                                            <li key={reassurance} className="flex items-center gap-1.5">
+                                                <GlassStatus size="xs" />
+                                                {t(reassurance)}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
                                 {!detailsStep && <ChargeLine workspaces={workspaces} trial={initial.trial} charge={charge} />}
                             </div>
                         </form>
@@ -248,57 +238,6 @@ function FadeScroller({ className, children }: { className?: string; children: R
         <div ref={setElement} style={{ maskImage: mask, WebkitMaskImage: mask }} className={cn('flex min-h-0 flex-col overflow-y-auto', className)}>
             {children}
         </div>
-    )
-}
-
-function useSlugCheck(slug: string, check: (slug: string) => Promise<SlugAvailability | null>): SlugCheck {
-    const [state, setState] = useState<{ slug: string; result: SlugCheck }>({ slug: '', result: 'idle' })
-    const latest = useRef(check)
-    useEffect(() => {
-        latest.current = check
-    })
-    useEffect(() => {
-        if (!slug) return
-        let left = false
-        const timer = setTimeout(async () => {
-            const answer = await latest.current(slug).catch(() => null)
-            if (!left) setState({ slug, result: answer ?? 'idle' })
-        }, SLUG_CHECK_DELAY_MS)
-        return () => {
-            left = true
-            clearTimeout(timer)
-        }
-    }, [slug])
-    if (!slug) return 'idle'
-    return state.slug === slug ? state.result : 'checking'
-}
-
-function SlugField({ slug, check, rootDomain, onChange }: { slug: string; check: SlugCheck; rootDomain: string | null; onChange: (slug: string) => void }) {
-    const t = useTranslations('organization.start')
-    const problem = check === 'taken' || check === 'reserved' || check === 'invalid' ? t(`slugStates.${check}`) : undefined
-    return (
-        <Field label={t('slug')} htmlFor="white-label-slug" error={problem} helperText={problem ? undefined : t('slugHelper')}>
-            <div className={cn('flex h-10 items-center overflow-hidden rounded-lg border border-input bg-background focus-within:ring-2 focus-within:ring-ring/40', problem && 'border-destructive')}>
-                <input
-                    id="white-label-slug"
-                    required
-                    autoComplete="off"
-                    spellCheck={false}
-                    inputMode="url"
-                    maxLength={40}
-                    value={slug}
-                    aria-invalid={!!problem}
-                    onChange={event => onChange(event.target.value)}
-                    className="h-full min-w-0 flex-1 bg-transparent ps-3 text-sm outline-none"
-                />
-                {rootDomain && <span className="shrink-0 pe-3 text-sm text-muted-foreground">.{rootDomain}</span>}
-                <span className="me-3 flex size-4 shrink-0 items-center justify-center empty:hidden">
-                    {check === 'checking' && <Spinner />}
-                    {check === 'available' && <CheckIcon aria-label={t('slugStates.available')} className="size-4 text-success" />}
-                    {problem && <XIcon aria-hidden className="size-4 text-destructive" />}
-                </span>
-            </div>
-        </Field>
     )
 }
 

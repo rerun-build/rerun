@@ -223,7 +223,7 @@ describe('the checkout', () => {
     beforeEach(() => mocks.stripe.checkout.sessions.create.mockResolvedValue({ id: 'cs_new', client_secret: 'cs_new_secret' }))
 
     it('renders the payment in the page, for the workspaces asked at the white label price, with the account in it', async () => {
-        expect(await signup.createOrganizationCheckout({ name: ' Studio Nova ', slug: 'studio-nova', workspaces: 12, trial: true })).toEqual({ clientSecret: 'cs_new_secret', sessionId: 'cs_new' })
+        expect(await signup.createOrganizationCheckout({ name: ' Studio Nova ', workspaces: 12, trial: true })).toEqual({ clientSecret: 'cs_new_secret', sessionId: 'cs_new' })
         const params = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
         expect(params).toMatchObject({
             mode: 'subscription',
@@ -243,19 +243,16 @@ describe('the checkout', () => {
     })
 
     it('bills the first month today for an account whose card already had its trial', async () => {
-        await signup.createOrganizationCheckout({ name: 'Studio Nova', slug: 'studio-nova', workspaces: 12, trial: false })
+        await signup.createOrganizationCheckout({ name: 'Studio Nova', workspaces: 12, trial: false })
         const params = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
         expect(params.subscription_data.trial_period_days).toBeUndefined()
     })
 
     it.each([
-        [{ name: 'Studio', slug: 'studio', workspaces: 4, trial: true }, 'organizationWorkspaceCount'],
-        [{ name: 'Studio', slug: 'studio', workspaces: 61, trial: true }, 'organizationWorkspaceCount'],
-        [{ name: '', slug: 'studio', workspaces: 5, trial: true }, 'organizationNameInvalid'],
-        [{ name: 'A <b>', slug: 'studio', workspaces: 5, trial: true }, 'organizationNameInvalid'],
-        [{ name: 'Studio', slug: 'Studio!', workspaces: 5, trial: true }, 'organizationSlugInvalid'],
-        [{ name: 'Studio', slug: 'paypal-login', workspaces: 5, trial: true }, 'organizationSlugReserved'],
-        [{ name: 'Studio', slug: 'nordlys', workspaces: 5, trial: true }, 'organizationSlugTaken'],
+        [{ name: 'Studio', workspaces: 4, trial: true }, 'organizationWorkspaceCount'],
+        [{ name: 'Studio', workspaces: 61, trial: true }, 'organizationWorkspaceCount'],
+        [{ name: '', workspaces: 5, trial: true }, 'organizationNameInvalid'],
+        [{ name: 'A <b>', workspaces: 5, trial: true }, 'organizationNameInvalid'],
     ])('refuses %j', async (start, code) => {
         await expect(signup.createOrganizationCheckout(start)).rejects.toMatchObject({ code })
         expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
@@ -263,12 +260,12 @@ describe('the checkout', () => {
 
     it('sends an account that already owns an organization to its console', async () => {
         mocks.identity = { id: OWNER, email: 'owner@nordlys.test', is_anonymous: false }
-        await expect(signup.createOrganizationCheckout({ name: 'Second', slug: 'second', workspaces: 5, trial: true })).rejects.toMatchObject({ code: 'organizationAlreadyOwned' })
+        await expect(signup.createOrganizationCheckout({ name: 'Second', workspaces: 5, trial: true })).rejects.toMatchObject({ code: 'organizationAlreadyOwned' })
     })
 
     it('needs a real account', async () => {
         mocks.identity = { id: STRANGER, email: '', is_anonymous: true }
-        await expect(signup.createOrganizationCheckout({ name: 'Studio', slug: 'studio', workspaces: 5, trial: true })).rejects.toMatchObject({ code: 'notAuthenticated' })
+        await expect(signup.createOrganizationCheckout({ name: 'Studio', workspaces: 5, trial: true })).rejects.toMatchObject({ code: 'notAuthenticated' })
     })
 })
 
@@ -317,13 +314,20 @@ describe('the return from Checkout', () => {
 })
 
 describe('the address', () => {
+    beforeEach(() => mocks.stripe.checkout.sessions.create.mockResolvedValue({ id: 'cs_new', client_secret: 'cs_new_secret' }))
+    const slugSent = () => mocks.stripe.checkout.sessions.create.mock.calls.at(-1)![0].metadata.slug
+
     it.each([
-        ['studio-nova', 'available'],
-        ['nordlys', 'taken'],
-        ['paypal', 'reserved'],
-        ['ab', 'invalid'],
-    ])('%s is %s', async (slug, availability) => {
-        expect(await signup.slugAvailability(world.client as never, slug)).toBe(availability)
+        ['Studio Nova', 'studio-nova'],
+        ['Nordlys', 'nordlys'],
+    ])('comes from the name, made free by the delivery only: %s gets %s', async (name, slug) => {
+        await signup.createOrganizationCheckout({ name, workspaces: 5, trial: true })
+        expect(slugSent()).toBe(slug)
+    })
+
+    it.each(['PayPal Agency', 'Support', 'AB', '株式会社'])('is made up for a name that gives none: %s', async name => {
+        await signup.createOrganizationCheckout({ name, workspaces: 5, trial: true })
+        expect(slugSent()).toMatch(/^org-[a-f0-9]{6}$/)
     })
 })
 

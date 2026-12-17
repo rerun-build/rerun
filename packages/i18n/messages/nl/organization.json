@@ -738,14 +738,6 @@
         "name": "Naam van de organisatie",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Gebruik 1 tot {max} tekens, zonder '{' '}' < > # of |.",
-        "slug": "Adres",
-        "slugHelper": "Je kunt later je eigen domein koppelen.",
-        "slugStates": {
-            "available": "Beschikbaar",
-            "taken": "Al in gebruik",
-            "reserved": "Dit adres is gereserveerd",
-            "invalid": "3 tot 40 kleine letters, cijfers en losse streepjes"
-        },
         "workspaces": "Klantworkspaces",
         "workspacesValue": "{count, plural, one {# workspace} other {# workspaces}}",
         "fewer": "Eén workspace minder",
@@ -754,7 +746,6 @@
         "terms": "Ik accepteer de <terms>Servicevoorwaarden</terms> en de <partner>White Label-partnervoorwaarden</partner> namens mijn bedrijf.",
         "missing": {
             "name": "Geef je organisatie een naam",
-            "slug": "Kies een adres dat beschikbaar is",
             "terms": "Accepteer de voorwaarden",
             "email": "Vul een factuur-e-mail in"
         },
@@ -783,6 +774,8 @@
             "open": "Console openen"
         },
         "submitTrial": "Mijn gratis proefperiode starten",
+        "cancelAnytime": "Altijd opzegbaar",
+        "noChargeToday": "Vandaag niets betalen",
         "subscribe": "Abonneren",
         "next": "Doorgaan",
         "back": "Terug",

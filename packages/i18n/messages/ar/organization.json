@@ -738,14 +738,6 @@
         "name": "اسم المنظمة",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "استخدم من 1 إلى {max} حرفًا، بدون '{' '}' < > # أو |.",
-        "slug": "العنوان",
-        "slugHelper": "يمكنك ربط نطاقك الخاص لاحقًا.",
-        "slugStates": {
-            "available": "متاح",
-            "taken": "مستخدم بالفعل",
-            "reserved": "هذا العنوان محجوز",
-            "invalid": "من 3 إلى 40 حرفًا لاتينيًا صغيرًا أو رقمًا أو شرطة مفردة"
-        },
         "workspaces": "مساحات عمل العملاء",
         "workspacesValue": "{count, plural, zero {لا مساحات عمل} one {مساحة عمل واحدة} two {مساحتا عمل} few {# مساحات عمل} many {# مساحة عمل} other {# مساحة عمل}}",
         "fewer": "مساحة عمل أقل",
@@ -754,7 +746,6 @@
         "terms": "أوافق على <terms>شروط الخدمة</terms> و<partner>شروط شريك White Label</partner> نيابةً عن عملي.",
         "missing": {
             "name": "سمِّ منظمتك",
-            "slug": "اختر عنوانًا متاحًا",
             "terms": "اقبل الشروط",
             "email": "أدخل بريدًا إلكترونيًا للفوترة"
         },
@@ -783,6 +774,8 @@
             "open": "افتح وحدة التحكم"
         },
         "submitTrial": "ابدأ تجربتي المجانية",
+        "cancelAnytime": "إلغاء في أي وقت",
+        "noChargeToday": "لا دفع اليوم",
         "subscribe": "اشترك",
         "next": "متابعة",
         "back": "رجوع",

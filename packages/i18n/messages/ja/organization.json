@@ -738,14 +738,6 @@
         "name": "組織名",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "1〜{max}文字で入力してください。'{' '}' < > # |は使用できません。",
-        "slug": "アドレス",
-        "slugHelper": "独自ドメインは後から接続できます。",
-        "slugStates": {
-            "available": "使用可能",
-            "taken": "すでに使用されています",
-            "reserved": "このアドレスは予約されています",
-            "invalid": "3〜40文字の英小文字、数字、単独のハイフン"
-        },
         "workspaces": "クライアントのワークスペース",
         "workspacesValue": "{count, plural, other {#ワークスペース}}",
         "fewer": "ワークスペースを1つ減らす",
@@ -754,7 +746,6 @@
         "terms": "事業者として<terms>利用規約</terms>と<partner>ホワイトラベルパートナー規約</partner>に同意します。",
         "missing": {
             "name": "組織に名前を付けてください",
-            "slug": "使用可能なアドレスを選んでください",
             "terms": "規約に同意してください",
             "email": "請求先メールアドレスを入力してください"
         },
@@ -783,6 +774,8 @@
             "open": "コンソールを開く"
         },
         "submitTrial": "無料トライアルを始める",
+        "cancelAnytime": "いつでも解約可能",
+        "noChargeToday": "本日のお支払いなし",
         "subscribe": "契約する",
         "next": "続ける",
         "back": "戻る",

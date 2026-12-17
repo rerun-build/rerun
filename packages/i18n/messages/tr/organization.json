@@ -738,14 +738,6 @@
         "name": "Kuruluş adı",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "1 ile {max} karakter arasında, '{' '}' < > # veya | olmadan yazın.",
-        "slug": "Adres",
-        "slugHelper": "Kendi alan adını daha sonra bağlayabilirsin.",
-        "slugStates": {
-            "available": "Uygun",
-            "taken": "Zaten alınmış",
-            "reserved": "Bu adres ayrılmış",
-            "invalid": "3 ile 40 arasında küçük harf, rakam ve tek tireler"
-        },
         "workspaces": "Müşteri çalışma alanları",
         "workspacesValue": "{count, plural, one {# çalışma alanı} other {# çalışma alanı}}",
         "fewer": "Bir çalışma alanı daha az",
@@ -754,7 +746,6 @@
         "terms": "İşletmem adına <terms>Hizmet Şartları</terms>'nı ve <partner>White Label Ortak Şartları</partner>'nı kabul ediyorum.",
         "missing": {
             "name": "Kuruluşunuza bir ad verin",
-            "slug": "Uygun bir adres seçin",
             "terms": "Şartları kabul edin",
             "email": "Bir fatura e-postası girin"
         },
@@ -783,6 +774,8 @@
             "open": "Konsolu aç"
         },
         "submitTrial": "Ücretsiz denememi başlat",
+        "cancelAnytime": "İstediğiniz zaman iptal",
+        "noChargeToday": "Bugün ücret alınmaz",
         "subscribe": "Abone ol",
         "next": "Devam et",
         "back": "Geri",

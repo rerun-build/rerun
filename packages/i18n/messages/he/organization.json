@@ -738,14 +738,6 @@
         "name": "שם הארגון",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "להשתמש ב-1 עד {max} תווים, בלי '{' '}' < > # או |.",
-        "slug": "כתובת",
-        "slugHelper": "אפשר לחבר דומיין משלכם בהמשך.",
-        "slugStates": {
-            "available": "זמינה",
-            "taken": "כבר תפוסה",
-            "reserved": "הכתובת הזאת שמורה",
-            "invalid": "3 עד 40 אותיות קטנות באנגלית, ספרות ומקפים בודדים"
-        },
         "workspaces": "סביבות עבודה של לקוחות",
         "workspacesValue": "{count, plural, one {# סביבת עבודה} two {# סביבות עבודה} other {# סביבות עבודה}}",
         "fewer": "סביבת עבודה אחת פחות",
@@ -754,7 +746,6 @@
         "terms": "אני מסכים ל<terms>תנאי השימוש</terms> ול<partner>תנאי השותפים של White Label</partner> בשם העסק שלי.",
         "missing": {
             "name": "לתת שם לארגון",
-            "slug": "לבחור כתובת זמינה",
             "terms": "לאשר את התנאים",
             "email": "להזין אימייל לחיובים"
         },
@@ -783,6 +774,8 @@
             "open": "לפתוח את הקונסולה"
         },
         "submitTrial": "להתחיל ניסיון חינם",
+        "cancelAnytime": "ביטול בכל עת",
+        "noChargeToday": "אין חיוב היום",
         "subscribe": "להירשם",
         "next": "המשך",
         "back": "חזרה",

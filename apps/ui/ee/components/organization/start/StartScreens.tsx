@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { acceptOrganizationTermsAction, checkOrganizationSlugAction, readOrganizationCheckoutAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
+import { acceptOrganizationTermsAction, readOrganizationCheckoutAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { StripeCheckoutProvider, StripePaymentFields, StripePaymentFieldsSkeleton } from '@/ee/components/dialogs/billing/StripeCheckout'
 import { CONSOLE_HOME, START_DONE_PATH, startWithoutTrialPath } from '@/ee/lib/organizations/console-routes'
 import { personProperties } from '@/lib/analytics'
@@ -48,10 +48,6 @@ export function StartScreen(props: StartScreenProps) {
                     <StripePaymentFieldsSkeleton />
                 )
             }
-            onCheckSlug={async slug => {
-                const result = await checkOrganizationSlugAction(slug)
-                return result.ok ? result.availability : null
-            }}
             onContinue={async values => {
                 const key = sessionKey(values)
                 if (session?.key === key) return { ok: true }
@@ -77,7 +73,7 @@ export function StartScreen(props: StartScreenProps) {
 // What the session was opened with: the same details reuse it, others open a new one.
 type PaymentSession = { key: string; clientSecret: string; sessionId: string }
 
-const sessionKey = ({ name, slug, workspaces, trial }: StartValues) => JSON.stringify([name, slug, workspaces, trial])
+const sessionKey = ({ name, workspaces, trial }: StartValues) => JSON.stringify([name, workspaces, trial])
 
 // `email`: only for a session opened without one, Stripe refuses to confirm it otherwise.
 type LoadedPayment = { confirm: (email: string | null) => Promise<ConsoleResult>; charge: StripeCharge }

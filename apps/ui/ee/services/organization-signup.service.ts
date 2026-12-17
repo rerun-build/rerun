@@ -14,7 +14,7 @@ import { subscriptionCancelAtIso, subscriptionPeriodEndIso } from '@/ee/lib/bill
 import { isHeldByRerun, isUnpaidTrial, organizationCheckoutMetadata, readOrganizationCheckoutMetadata, seatsOfSubscription, whiteLabelPriceId, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
 import { START_DONE_PATH } from '@/ee/lib/organizations/console-routes'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
-import { slugProblem } from '@/ee/lib/organizations/slugs'
+import { slugProblem, suggestSlug } from '@/ee/lib/organizations/slugs'
 import { checkoutPaymentMethodId, recordTermsAccepted, TERMS_ACCEPTED_METADATA_KEY } from '@/ee/services/billing'
 import { reportWhiteLabelTrial } from '@/ee/services/billing-analytics.service'
 import { noticeOrganizationTrialStarted, welcomeOrganization } from '@/ee/services/organization-billing-notices.service'
@@ -24,15 +24,17 @@ import { getAppOrigin } from '@/lib/app-origin'
 import { realEmail } from '@/lib/auth/placeholder-email'
 import { AppError } from '@/lib/i18n/action-error'
 import { requestLocale } from '@/lib/i18n/request-locale'
+import { randomUuid } from '@/lib/random-uuid'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getSessionIdentity } from '@/supabase/session/getServerSession'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 import { announceNewOrganization } from '@rerun/cloud/organizations.server'
 
-// An agency opens its organization alone: an account first, then a name, an address and how many
-// client workspaces, then Stripe. A new organization starts on a free trial of TRIAL_DAYS with one
-// workspace, its card taken by Checkout; the workspaces it chose are billed at the end of the trial.
+// An agency opens its organization alone: an account first, then a name and how many client
+// workspaces, then Stripe; its address comes from its name. A new organization starts on a free trial
+// of TRIAL_DAYS with one workspace, its card taken by Checkout; the workspaces it chose are billed at
+// the end of the trial.
 // The organization is only written once Checkout is complete, by whichever comes first of the webhook
 // and the agency's browser back from Checkout.
 
@@ -42,7 +44,7 @@ type OrganizationUpdate = Database['public']['Tables']['organizations']['Update'
 type MemberInsert = Database['public']['Tables']['organization_members']['Insert']
 
 const UNIQUE_VIOLATION = '23505'
-// A slug taken between the form and the payment gets `-2`, `-3`... Far more than ever needed.
+// A slug another organization already has gets `-2`, `-3`... Far more than ever needed.
 const SLUG_ATTEMPTS = 20
 const MAX_SLUG_LENGTH = 40
 
@@ -68,47 +70,38 @@ export async function ownedOrganization(supabase: Client, userId: string): Promi
     return data
 }
 
-export type SlugAvailability = 'available' | 'invalid' | 'reserved' | 'taken'
-
-export async function slugAvailability(supabase: Client, slug: string): Promise<SlugAvailability> {
-    const problem = slugProblem(slug)
-    if (problem) return problem
-    const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['id'] as const, { slug })
-    if (error) throw new Error(error.message)
-    return data ? 'taken' : 'available'
-}
+// The address the name gives, as it is: the delivery makes it free with `-2`, `-3`... A name that gives
+// none (a brand's, a word of ours, too short, another alphabet) gets `org-` and a few random characters.
+const addressOfName = (name: string) => suggestSlug(name) || `org-${randomUuid().slice(0, 6)}`
 
 // `trial: false` for an account whose card already had its trial: it subscribes with the first month paid.
-export type OrganizationStart = { name: string; slug: string; workspaces: number; trial: boolean }
+export type OrganizationStart = { name: string; workspaces: number; trial: boolean }
 
-function assertStart({ name, slug, workspaces }: Omit<OrganizationStart, 'trial'>): void {
+function assertStart({ name, workspaces }: Omit<OrganizationStart, 'trial'>): void {
     if (!isOrganizationName(name)) throw new AppError('organizationNameInvalid', { max: ORGANIZATION_NAME_MAX })
-    const problem = slugProblem(slug)
-    if (problem === 'invalid') throw new AppError('organizationSlugInvalid')
-    if (problem === 'reserved') throw new AppError('organizationSlugReserved')
     if (!isSelfServeWorkspaceCount(workspaces)) throw new AppError('organizationWorkspaceCount', { min: WHITE_LABEL_MIN_WORKSPACES, max: WHITE_LABEL_SELF_SERVE_MAX })
 }
 
 export type OrganizationCheckoutSession = { clientSecret: string; sessionId: string }
 
 // The Checkout of a new organization, with its free trial unless the agency asked for none. Refused to
-// an account that already owns one: its console is where it grows. The slug is only checked here, and
-// taken for real by the delivery. The renewal of an ended organization never has a trial.
+// an account that already owns one: its console is where it grows. The renewal of an ended organization
+// never has a trial.
 //
 // Rendered by the sign-up page itself (`ui_mode: 'elements'`), like the plan: Stripe's own page names
 // its button for a binding order even when nothing is due. The terms are the page's own checkbox,
 // recorded on the session by acceptOrganizationTerms, because this mode refuses `custom_text`.
 export async function createOrganizationCheckout(start: OrganizationStart): Promise<OrganizationCheckoutSession> {
     const account = await requireStartingAccount()
-    const input = { name: start.name.trim(), slug: start.slug.trim(), workspaces: start.workspaces }
+    const input = { name: start.name.trim(), workspaces: start.workspaces }
     assertStart(input)
 
     const supabase = createServiceRoleClient()
     if (await ownedOrganization(supabase, account.userId)) throw new AppError('organizationAlreadyOwned')
-    if ((await slugAvailability(supabase, input.slug)) === 'taken') throw new AppError('organizationSlugTaken')
+    const slug = addressOfName(input.name)
 
     const locale = await requestLocale()
-    const metadata = organizationCheckoutMetadata({ userId: account.userId, ...input, termsVersion: WHITE_LABEL_TERMS_VERSION, locale, organizationId: null })
+    const metadata = organizationCheckoutMetadata({ userId: account.userId, ...input, slug, termsVersion: WHITE_LABEL_TERMS_VERSION, locale, organizationId: null })
     const origin = await getAppOrigin()
     const checkout = await stripe.checkout.sessions.create({
         mode: 'subscription',

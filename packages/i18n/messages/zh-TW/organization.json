@@ -738,14 +738,6 @@
         "name": "組織名稱",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "請使用 1 至 {max} 個字元，不可包含 '{' '}' < > # 或 |。",
-        "slug": "網址",
-        "slugHelper": "之後可連結您自己的網域。",
-        "slugStates": {
-            "available": "可使用",
-            "taken": "已被使用",
-            "reserved": "此網址已被保留",
-            "invalid": "3 至 40 個小寫字母、數字與單一連字號"
-        },
         "workspaces": "客戶工作區",
         "workspacesValue": "{count, plural, other {# 個工作區}}",
         "fewer": "減少一個工作區",
@@ -754,7 +746,6 @@
         "terms": "我代表我的企業接受<terms>服務條款</terms>與 <partner>White Label 合作夥伴條款</partner>。",
         "missing": {
             "name": "請為您的組織命名",
-            "slug": "請選擇一個可使用的網址",
             "terms": "請接受條款",
             "email": "請輸入帳單電子郵件"
         },
@@ -783,6 +774,8 @@
             "open": "開啟主控台"
         },
         "submitTrial": "開始我的免費試用",
+        "cancelAnytime": "隨時取消",
+        "noChargeToday": "今天不扣款",
         "subscribe": "訂閱",
         "next": "繼續",
         "back": "返回",

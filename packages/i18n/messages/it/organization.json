@@ -738,14 +738,6 @@
         "name": "Nome dell'organizzazione",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Usa da 1 a {max} caratteri, senza '{' '}' < > # o |.",
-        "slug": "Indirizzo",
-        "slugHelper": "Potrai collegare il tuo dominio più avanti.",
-        "slugStates": {
-            "available": "Disponibile",
-            "taken": "Già preso",
-            "reserved": "Questo indirizzo è riservato",
-            "invalid": "Da 3 a 40 lettere minuscole, cifre e trattini singoli"
-        },
         "workspaces": "Workspace dei clienti",
         "workspacesValue": "{count, plural, one {# workspace} other {# workspace}}",
         "fewer": "Un workspace in meno",
@@ -754,7 +746,6 @@
         "terms": "Accetto i <terms>Termini di servizio</terms> e i <partner>Termini per i partner White Label</partner> a nome della mia azienda.",
         "missing": {
             "name": "Dai un nome alla tua organizzazione",
-            "slug": "Scegli un indirizzo disponibile",
             "terms": "Accetta i termini",
             "email": "Inserisci un'email di fatturazione"
         },
@@ -783,6 +774,8 @@
             "open": "Apri la console"
         },
         "submitTrial": "Inizia la mia prova gratuita",
+        "cancelAnytime": "Disdici quando vuoi",
+        "noChargeToday": "Nessun addebito oggi",
         "subscribe": "Abbonati",
         "next": "Continua",
         "back": "Indietro",

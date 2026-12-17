@@ -15,7 +15,7 @@ vi.mock('@rerun/cloud/testimonials', () => ({
     testimonialCopy: (testimonial: { quote: string; role: string }) => testimonial,
 }))
 
-const actions = vi.hoisted(() => ({ checkOrganizationSlugAction: vi.fn(), startOrganizationAction: vi.fn(), acceptOrganizationTermsAction: vi.fn(), readOrganizationCheckoutAction: vi.fn() }))
+const actions = vi.hoisted(() => ({ startOrganizationAction: vi.fn(), acceptOrganizationTermsAction: vi.fn(), readOrganizationCheckoutAction: vi.fn() }))
 vi.mock('@/ee/actions/organization-billing.actions', () => actions)
 
 // The card fields are Stripe's: the page only needs the session's confirm and its amounts, $165 with the
@@ -56,24 +56,21 @@ function type(element: HTMLInputElement, value: string) {
 
 describe('the white label sign-up', () => {
     const start = (overrides: Partial<Parameters<typeof StartView>[0]> = {}) => {
-        const onCheckSlug = vi.fn(async (slug: string) => (slug === 'nordlys' ? ('taken' as const) : ('available' as const)))
         const onContinue = vi.fn(async () => ({ ok: true as const }))
         const onAcceptTerms = vi.fn(async () => ({ ok: true as const }))
         const onStart = vi.fn(async () => ({ ok: true as const }))
         return {
-            onCheckSlug,
             onContinue,
             onAcceptTerms,
             onStart,
             rendered: render(
                 <StartView
-                    initial={{ name: '', slug: '', workspaces: 10, trial: true }}
+                    initial={{ name: '', workspaces: 10, trial: true }}
                     rootDomain="rerun.work"
                     email="founder@studio.test"
                     closeHref="/"
                     payment={<div data-payment />}
                     charge={{ todayCents: 15000, nextCents: 15000, trialEnd: null }}
-                    onCheckSlug={onCheckSlug}
                     onContinue={onContinue}
                     onAcceptTerms={onAcceptTerms}
                     onStart={onStart}
@@ -120,32 +117,25 @@ describe('the white label sign-up', () => {
         expect(text()).not.toContain('You save')
     })
 
-    it('makes the address from the name, checks it, then pays once the terms are ticked', async () => {
+    it('makes the address from the name, then pays once the terms are ticked', async () => {
         vi.useFakeTimers()
-        const { onCheckSlug, onContinue, onAcceptTerms, onStart, rendered } = start()
+        const { onContinue, onAcceptTerms, onStart, rendered } = start()
         await rendered
         expect(ctas('Continue').every(candidate => candidate.disabled)).toBe(true)
         expect(document.querySelector('[role="checkbox"]')).toBeNull()
 
         await act(async () => type(input('white-label-name'), 'Nordlys'))
-        expect(input('white-label-slug').value).toBe('nordlys')
-        expect(document.querySelector('[role="status"]')).not.toBeNull()
-        await act(async () => vi.advanceTimersByTimeAsync(400))
-        expect(onCheckSlug).toHaveBeenLastCalledWith('nordlys')
-        expect(document.querySelector('[role="status"]')).toBeNull()
-        expect(text()).toContain('Already taken')
-
-        await act(async () => type(input('white-label-slug'), 'nordlys-studio'))
-        await act(async () => vi.advanceTimersByTimeAsync(400))
-        expect(document.querySelector('[aria-label="Available"]')).not.toBeNull()
-        expect(text()).not.toContain('Available')
+        expect(document.getElementById('white-label-slug')).toBeNull()
+        expect(text()).toContain('nordlys.rerun.work')
         expect(ctas('Continue').some(candidate => !candidate.disabled)).toBe(true)
 
         await submitForm()
-        const values = { name: 'Nordlys', slug: 'nordlys-studio', workspaces: 10, trial: true }
+        const values = { name: 'Nordlys', workspaces: 10, trial: true }
         expect(onContinue).toHaveBeenCalledExactlyOnceWith(values)
         expect(text()).toContain('Payment')
-        expect(text()).toContain('nordlys-studio.rerun.work · 10 workspaces')
+        expect(text()).toContain('nordlys.rerun.work · 10 workspaces')
+        expect(text()).toContain('Cancel anytime')
+        expect(text()).toContain('No charge today')
         expect(text()).toMatch(/Free until .+, then \$150 a month\./)
         expect(ctas('Start my free trial').every(candidate => candidate.disabled)).toBe(true)
 
@@ -158,25 +148,27 @@ describe('the white label sign-up', () => {
 
     it('says what Stripe will charge, tax included, and waits for its fields to load', async () => {
         vi.useFakeTimers()
-        const { onStart, rendered } = start({ charge: null, initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: false } })
+        const { onStart, rendered } = start({ charge: null, initial: { name: 'Studio', workspaces: 10, trial: false } })
         await rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await submitForm()
         await tickTerms()
         expect(text()).toContain('$150 today, then every month.')
+        expect(text()).toContain('Cancel anytime')
+        expect(text()).not.toContain('No charge today')
         expect(ctas('Subscribe').every(candidate => candidate.disabled)).toBe(true)
         await submitForm()
         expect(onStart).not.toHaveBeenCalled()
 
         // The same view, once Stripe's session has loaded and the address put the tax in.
-        await start({ onStart, charge: { todayCents: 18000, nextCents: 18000, trialEnd: null }, initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: false } }).rendered
+        await start({ onStart, charge: { todayCents: 18000, nextCents: 18000, trialEnd: null }, initial: { name: 'Studio', workspaces: 10, trial: false } }).rendered
         expect(text()).toContain('$180 today, then every month.')
         expect(ctas('Subscribe').some(candidate => !candidate.disabled)).toBe(true)
     })
 
     it('dates the first charge of the trial from Stripe', async () => {
         vi.useFakeTimers()
-        await start({ charge: { todayCents: 0, nextCents: 18000, trialEnd: new Date(Date.UTC(2026, 11, 22, 12)) }, initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: true } }).rendered
+        await start({ charge: { todayCents: 0, nextCents: 18000, trialEnd: new Date(Date.UTC(2026, 11, 22, 12)) }, initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await submitForm()
         expect(text()).toMatch(/Free until .*22.*, then \$180 a month\./)
@@ -184,7 +176,7 @@ describe('the white label sign-up', () => {
 
     it('asks an account without an address for one, and pays with it', async () => {
         vi.useFakeTimers()
-        const { onStart, rendered } = start({ email: null, initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: true } })
+        const { onStart, rendered } = start({ email: null, initial: { name: 'Studio', workspaces: 10, trial: true } })
         await rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
         expect(input('white-label-email')).toBeNull()
@@ -196,12 +188,12 @@ describe('the white label sign-up', () => {
         await act(async () => type(input('white-label-email'), ' billing@studio.test '))
         expect(ctas('Start my free trial').some(candidate => !candidate.disabled)).toBe(true)
         await submitForm()
-        expect(onStart).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', slug: 'studio', workspaces: 10, trial: true }, { email: 'billing@studio.test' })
+        expect(onStart).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 10, trial: true }, { email: 'billing@studio.test' })
     })
 
     it('keeps the payment mounted on the way back, and asks for the terms again', async () => {
         vi.useFakeTimers()
-        await start({ initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: true } }).rendered
+        await start({ initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await submitForm()
         await tickTerms()
@@ -223,7 +215,7 @@ describe('the white label sign-up', () => {
 
     it('subscribes with the first month paid today for a card that had its trial', async () => {
         vi.useFakeTimers()
-        await start({ initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: false } }).rendered
+        await start({ initial: { name: 'Studio', workspaces: 10, trial: false } }).rendered
         expect(text()).not.toContain('Due today')
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await submitForm()
@@ -238,19 +230,17 @@ describe('the white label sign-up', () => {
     })
 
     it('fills the form with what the address carries', async () => {
-        await start({ initial: { name: 'Studio Nova', slug: 'studio-nova', workspaces: 20, trial: true } }).rendered
+        await start({ initial: { name: 'Studio Nova', workspaces: 20, trial: true } }).rendered
         expect(input('white-label-name').value).toBe('Studio Nova')
         expect(slider().getAttribute('aria-valuetext')).toBe('20 workspaces')
     })
 
     it('keeps a refusal of the details on the details, and lets the agency try again', async () => {
         vi.useFakeTimers()
-        const onContinue = vi.fn(async () => ({ ok: false as const, error: 'taken', code: 'organizationSlugTaken' as const }))
-        await start({ onContinue, initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: true } }).rendered
-        await act(async () => vi.advanceTimersByTimeAsync(400))
-        expect(document.querySelector('[aria-label="Available"]')).not.toBeNull()
+        const onContinue = vi.fn(async () => ({ ok: false as const, error: 'taken', code: 'organizationAlreadyOwned' as const }))
+        await start({ onContinue, initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
         await submitForm()
-        expect(text()).toContain('This address is already taken.')
+        expect(text()).toContain('You already run an organization.')
         expect(input('white-label-name')).not.toBeNull()
         expect(ctas('Continue').some(candidate => !candidate.disabled)).toBe(true)
     })
@@ -259,7 +249,7 @@ describe('the white label sign-up', () => {
         vi.useFakeTimers()
         const onAcceptTerms = vi.fn(async () => ({ ok: false as const, code: 'checkoutClosed' as const }))
         const onStart = vi.fn(async () => ({ ok: false as const, error: 'Your card was declined.' }))
-        await start({ onAcceptTerms, onStart, initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: true } }).rendered
+        await start({ onAcceptTerms, onStart, initial: { name: 'Studio', workspaces: 10, trial: true } }).rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await submitForm()
         await tickTerms()
@@ -277,18 +267,17 @@ describe('the white label sign-up', () => {
         vi.useFakeTimers()
         const assign = vi.spyOn(window.location, 'assign').mockImplementation(() => {})
         analytics.getCookie.mockReturnValue('email')
-        actions.checkOrganizationSlugAction.mockResolvedValue({ ok: true, availability: 'available' })
         actions.startOrganizationAction.mockResolvedValue({ ok: true, clientSecret: 'cs_1_secret', sessionId: 'cs_1' })
         actions.acceptOrganizationTermsAction.mockResolvedValue({ ok: true })
         stripe.confirm.mockResolvedValue({ type: 'success' })
-        await render(<StartScreen initial={{ name: 'Studio', slug: 'studio', workspaces: 12, trial: true }} rootDomain="rerun.work" email="founder@studio.test" closeHref="/" />)
+        await render(<StartScreen initial={{ name: 'Studio', workspaces: 12, trial: true }} rootDomain="rerun.work" email="founder@studio.test" closeHref="/" />)
         expect(analytics.identifyPerson).toHaveBeenCalledWith('founder@studio.test', expect.objectContaining({ email: 'founder@studio.test' }))
         expect(analytics.track).toHaveBeenCalledWith('white_label_start_viewed', { account: 'created' })
         expect(document.querySelector('[data-stripe-skeleton]')).not.toBeNull()
         await act(async () => vi.advanceTimersByTimeAsync(400))
 
         await submitForm()
-        expect(actions.startOrganizationAction).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', slug: 'studio', workspaces: 12, trial: true })
+        expect(actions.startOrganizationAction).toHaveBeenCalledExactlyOnceWith({ name: 'Studio', workspaces: 12, trial: true })
         expect(analytics.track).toHaveBeenCalledWith('white_label_start_submitted', { workspaces: 12, trial: true })
         expect(text()).toContain('then $165 a month.')
         expect(document.querySelector('[data-client-secret="cs_1_secret"] [data-stripe-fields]')).not.toBeNull()
@@ -309,11 +298,10 @@ describe('the white label sign-up', () => {
         vi.useFakeTimers()
         vi.clearAllMocks()
         const assign = vi.spyOn(window.location, 'assign').mockImplementation(() => {})
-        actions.checkOrganizationSlugAction.mockResolvedValue({ ok: true, availability: 'available' })
         actions.startOrganizationAction.mockResolvedValueOnce({ ok: true, clientSecret: 'cs_1_secret', sessionId: 'cs_1' }).mockResolvedValueOnce({ ok: true, clientSecret: 'cs_2_secret', sessionId: 'cs_2' })
         actions.acceptOrganizationTermsAction.mockResolvedValue({ ok: true })
         stripe.confirm.mockResolvedValue({ type: 'error', error: { message: 'Your card was declined.' } })
-        await render(<StartScreen initial={{ name: 'Studio', slug: 'studio', workspaces: 12, trial: true }} rootDomain="rerun.work" email={null} closeHref="/" />)
+        await render(<StartScreen initial={{ name: 'Studio', workspaces: 12, trial: true }} rootDomain="rerun.work" email={null} closeHref="/" />)
         await act(async () => vi.advanceTimersByTimeAsync(400))
         await submitForm()
         await act(async () => button('Edit')!.click())
@@ -335,7 +323,7 @@ describe('the white label sign-up', () => {
     it('tells an account that was already signed in apart from one born on the way', async () => {
         vi.clearAllMocks()
         analytics.getCookie.mockReturnValue(undefined)
-        await render(<StartScreen initial={{ name: '', slug: '', workspaces: 10, trial: true }} rootDomain={null} email={null} closeHref="/" />)
+        await render(<StartScreen initial={{ name: '', workspaces: 10, trial: true }} rootDomain={null} email={null} closeHref="/" />)
         expect(analytics.identifyPerson).not.toHaveBeenCalled()
         expect(analytics.track).toHaveBeenCalledWith('white_label_start_viewed', { account: 'signed_in' })
     })

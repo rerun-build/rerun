@@ -819,14 +819,6 @@
         "name": "Organization name",
         "namePlaceholder": "Nordlys Studio",
         "nameInvalid": "Use 1 to {max} characters, without '{' '}' < > # or |.",
-        "slug": "Address",
-        "slugHelper": "You can connect your own domain later.",
-        "slugStates": {
-            "available": "Available",
-            "taken": "Already taken",
-            "reserved": "This address is reserved",
-            "invalid": "3 to 40 lowercase letters, digits and single dashes"
-        },
         "workspaces": "Client workspaces",
         "workspacesValue": "{count, plural, one {# workspace} other {# workspaces}}",
         "fewer": "One workspace less",
@@ -834,6 +826,8 @@
         "moreThanMax": "Need more than {max}? <call>Talk to our team</call>.",
         "terms": "I accept the <terms>Terms of Service</terms> and the <partner>White Label Partner Terms</partner> on behalf of my business.",
         "submitTrial": "Start my free trial",
+        "cancelAnytime": "Cancel anytime",
+        "noChargeToday": "No charge today",
         "subscribe": "Subscribe",
         "next": "Continue",
         "back": "Back",
@@ -844,7 +838,6 @@
         "chargeNow": "<amount></amount> today, then every month.",
         "missing": {
             "name": "Name your organization",
-            "slug": "Choose an address that is available",
             "terms": "Accept the terms",
             "email": "Enter a billing email"
         },

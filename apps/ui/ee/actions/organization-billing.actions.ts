@@ -16,16 +16,15 @@ import {
 } from '@/ee/services/organization-billing.service'
 import { requireActiveOrganization, requireOrganizationContext } from '@/ee/services/organization-context.service'
 import { resizeOrganizationWorkspace } from '@/ee/services/organization-machines.service'
-import { acceptOrganizationTerms, createOrganizationCheckout, readOrganizationCheckout, requireStartingAccount, slugAvailability, type CheckoutReturn, type OrganizationCheckoutSession, type SlugAvailability } from '@/ee/services/organization-signup.service'
+import { acceptOrganizationTerms, createOrganizationCheckout, readOrganizationCheckout, type CheckoutReturn, type OrganizationCheckoutSession } from '@/ee/services/organization-signup.service'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
 
 const seatsSchema = z.number().int().min(1).max(1000)
 const sessionIdSchema = z.string().min(3).max(200)
 const workspaceIdSchema = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
-const startSchema = z.object({ name: z.string().max(200), slug: z.string().max(100), workspaces: seatsSchema, trial: z.boolean() })
+const startSchema = z.object({ name: z.string().max(200), workspaces: seatsSchema, trial: z.boolean() })
 
 // What an agency reads is one of ours: a Stripe or a database error stays in the logs.
 async function attempt<T extends object>(work: () => Promise<T>, fallback: ErrorCode = 'generic'): Promise<Result<T>> {
@@ -41,14 +40,7 @@ async function attempt<T extends object>(work: () => Promise<T>, fallback: Error
 
 // --- Signing up -----------------------------------------------------------------------------------
 
-export async function checkOrganizationSlugAction(slug: string): Promise<Result<{ availability: SlugAvailability }>> {
-    return attempt(async () => {
-        await requireStartingAccount()
-        return { availability: await slugAvailability(createServiceRoleClient(), z.string().max(100).parse(slug).trim()) }
-    })
-}
-
-export async function startOrganizationAction(start: { name: string; slug: string; workspaces: number; trial: boolean }): Promise<Result<OrganizationCheckoutSession>> {
+export async function startOrganizationAction(start: { name: string; workspaces: number; trial: boolean }): Promise<Result<OrganizationCheckoutSession>> {
     return attempt(() => createOrganizationCheckout(startSchema.parse(start)))
 }
 

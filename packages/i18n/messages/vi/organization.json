@@ -738,14 +738,6 @@
         "name": "Tên tổ chức",
         "namePlaceholder": "Studio Nordlys",
         "nameInvalid": "Dùng từ 1 đến {max} ký tự, không chứa '{' '}' < > # hoặc |.",
-        "slug": "Địa chỉ",
-        "slugHelper": "Bạn có thể kết nối tên miền riêng sau.",
-        "slugStates": {
-            "available": "Có thể dùng",
-            "taken": "Đã có người dùng",
-            "reserved": "Địa chỉ này đã được dành riêng",
-            "invalid": "3 đến 40 chữ thường, chữ số và dấu gạch ngang đơn"
-        },
         "workspaces": "Workspace của khách hàng",
         "workspacesValue": "{count, plural, other {# workspace}}",
         "fewer": "Bớt một workspace",
@@ -754,7 +746,6 @@
         "terms": "Tôi chấp nhận <terms>Điều khoản dịch vụ</terms> và <partner>Điều khoản đối tác White Label</partner> thay mặt doanh nghiệp của tôi.",
         "missing": {
             "name": "Hãy đặt tên cho tổ chức của bạn",
-            "slug": "Chọn một địa chỉ còn trống",
             "terms": "Hãy chấp nhận các điều khoản",
             "email": "Nhập email thanh toán"
         },
@@ -783,6 +774,8 @@
             "open": "Mở bảng điều khiển"
         },
         "submitTrial": "Bắt đầu dùng thử miễn phí",
+        "cancelAnytime": "Hủy bất cứ lúc nào",
+        "noChargeToday": "Không trừ tiền hôm nay",
         "subscribe": "Đăng ký",
         "next": "Tiếp tục",
         "back": "Quay lại",
