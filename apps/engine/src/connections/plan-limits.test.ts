@@ -47,6 +47,11 @@ describe('planLimitWindowsFromCodex', () => {
         expect(both.map(w => w.kind)).toEqual(['session', 'weekly'])
     })
 
+    it("names a ChatGPT Go plan's single 30-day window monthly", () => {
+        const go = planLimitWindowsFromCodex({ rateLimits: { primary: { usedPercent: 28, windowDurationMins: 43200, resetsAt: 1799644933 }, secondary: null } })
+        expect(go).toEqual([{ kind: 'monthly', label: null, usedPercent: 28, resetsAt: '2027-01-11T05:22:13.000Z' }])
+    })
+
     it('falls back on the slot when the duration is missing', () => {
         const windows = planLimitWindowsFromCodex({ rateLimits: { primary: { usedPercent: 5 }, secondary: { usedPercent: 60 } } })
         expect(windows.map(w => w.kind)).toEqual(['session', 'weekly'])
