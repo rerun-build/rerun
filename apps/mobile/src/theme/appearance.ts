@@ -1,10 +1,13 @@
+import { bestEffort } from '@rerun/contracts'
 import * as SecureStore from 'expo-secure-store'
 import { useEffect, useState } from 'react'
-import { Appearance } from 'react-native'
+import { Appearance, AppState } from 'react-native'
 
 export type AppearancePreference = 'system' | 'light' | 'dark'
 
 const APPEARANCE_KEY = 'rerun.appearance'
+// Readable by a launch on a locked phone, and unlike the session it follows the person to a new iPhone.
+const READABLE_WHEN_LOCKED = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK }
 
 let current: AppearancePreference = 'system'
 
@@ -19,10 +22,20 @@ export function applyAppearance(preference: AppearancePreference) {
     Appearance.setColorScheme(preference === 'system' ? 'unspecified' : preference)
 }
 
-// Read before the splash hides, so the app never shows a frame in the wrong theme.
-export async function loadAppearance(): Promise<AppearancePreference> {
-    const preference = parseAppearance(await SecureStore.getItemAsync(APPEARANCE_KEY).catch(() => null))
+// Read before the splash hides, so the app never shows a frame in the wrong theme. iOS launches the app
+// in the background after an update, often with the phone locked: `null` then, read again in front.
+export async function loadAppearance(): Promise<AppearancePreference | null> {
+    let stored: string | null
+    try {
+        stored = await SecureStore.getItemAsync(APPEARANCE_KEY)
+    } catch {
+        if (AppState.currentState !== 'active') return null
+        stored = null
+    }
+    const preference = parseAppearance(stored)
     applyAppearance(preference)
+    // Builds before RER-1343 saved it readable only while unlocked: saved again, the next locked launch reads it.
+    if (stored !== null) bestEffort(SecureStore.setItemAsync(APPEARANCE_KEY, stored, READABLE_WHEN_LOCKED), 'mobile.appearance.resave')
     return preference
 }
 
@@ -32,7 +45,7 @@ export function useAppearancePreference(): [AppearancePreference, (preference: A
     const choose = (next: AppearancePreference) => {
         setPreference(next)
         applyAppearance(next)
-        SecureStore.setItemAsync(APPEARANCE_KEY, next)
+        SecureStore.setItemAsync(APPEARANCE_KEY, next, READABLE_WHEN_LOCKED)
     }
 
     return [preference, choose]
@@ -42,7 +55,22 @@ export function useAppearanceLoaded(): boolean {
     const [loaded, setLoaded] = useState(false)
 
     useEffect(() => {
-        loadAppearance().finally(() => setLoaded(true))
+        let live = true
+        let read = false
+        const load = () =>
+            loadAppearance().then(preference => {
+                if (preference === null) return
+                read = true
+                if (live) setLoaded(true)
+            })
+        void load()
+        const subscription = AppState.addEventListener('change', state => {
+            if (state === 'active' && !read) void load()
+        })
+        return () => {
+            live = false
+            subscription.remove()
+        }
     }, [])
 
     return loaded

@@ -57,6 +57,14 @@ describe('ai consent', () => {
         expect(setItemAsync).toHaveBeenLastCalledWith('rerun.ai-consent.user-d', expect.any(String), AFTER_FIRST_UNLOCK)
     })
 
+    it('rewrites a consent an older build saved, so the next locked launch reads it too', async () => {
+        await grantAiConsent('user-e')
+        const [, stamp] = setItemAsync.mock.calls.at(-1)
+        setItemAsync.mockClear()
+        expect(await hasAiConsent('user-e')).toBe(true)
+        expect(setItemAsync).toHaveBeenCalledWith('rerun.ai-consent.user-e', stamp, AFTER_FIRST_UNLOCK)
+    })
+
     // RER-462: a push wakes the app in the background while the phone is locked, and the person then opens it.
     it('does not ask again when the phone was locked during a background launch', async () => {
         await grantAiConsent('user-f')

@@ -1,3 +1,4 @@
+import { bestEffort } from '@rerun/contracts'
 import * as SecureStore from 'expo-secure-store'
 import { useCallback, useEffect, useState } from 'react'
 import { AppState } from 'react-native'
@@ -10,7 +11,11 @@ export type AiConsentState = 'loading' | 'needed' | 'granted'
 const consentKey = (userId: string) => `rerun.ai-consent.${userId}`
 
 export async function hasAiConsent(userId: string): Promise<boolean> {
-    return (await SecureStore.getItemAsync(consentKey(userId))) !== null
+    const grantedAt = await SecureStore.getItemAsync(consentKey(userId))
+    if (grantedAt === null) return false
+    // Builds before RER-462 saved it readable only while unlocked: saved again, the next locked launch reads it.
+    bestEffort(SecureStore.setItemAsync(consentKey(userId), grantedAt, KEYCHAIN), 'mobile.aiConsent.resave')
+    return true
 }
 
 export async function grantAiConsent(userId: string): Promise<void> {
