@@ -16,6 +16,8 @@ vi.mock('../../remote/access.js', () => ({
     keptScreenGrant: (_ctx: unknown, computer: string) => granted.kept.get(computer) ?? null,
     takeUpKeptScreen: (_ctx: unknown, computer: string, grant: Grant) => void granted.kept.set(computer, grant),
 }))
+const brand = vi.hoisted(() => ({ name: 'Rerun' }))
+vi.mock('../../brand/brand.js', async importOriginal => ({ ...(await importOriginal<typeof import('../../brand/brand.js')>()), productName: () => brand.name }))
 
 const { afterEach, beforeEach, describe, expect, it } = await import('vitest')
 const { WebSocketServer } = await import('ws')
@@ -97,6 +99,35 @@ describe('request_computer_access for the screen', () => {
     it('shows no card for a window that is not open, and lists the ones that are', async () => {
         await connect({ handlers: screenHandlers() })
         await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Figma' } })).rejects.toThrow(/no Figma window is open on #studio-pc\. Open windows: Google Chrome \(ChatGPT\), Notes \(Video ideas\)/)
+    })
+
+    // RER-1344: told "not open", a Chief of Staff had the app reopened, then quit it and rewrote its settings.
+    it('says the Rerun app never offers its own windows, instead of calling it not open', async () => {
+        let listed = 0
+        await connect({ handlers: screenHandlers({ 'screen.windows': () => (listed++, { windows: [CHROME, NOTES] }) }) })
+        for (const app of ['Rerun', 'rerun staging', 'Rerun.app', 'rerun desktop']) {
+            await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app } })).rejects.toThrow(/never lets coworkers use its own windows.*do not quit nor reconfigure the app through commands/)
+        }
+        expect(listed).toBe(0)
+    })
+
+    it("refuses the desktop app of an organization, built under the workspace's brand", async () => {
+        brand.name = 'Nordlys'
+        try {
+            let listed = 0
+            await connect({ handlers: screenHandlers({ 'screen.windows': () => (listed++, { windows: [CHROME, NOTES] }) }) })
+            await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Nordlys' } })).rejects.toThrow(/Nordlys desktop app never lets coworkers use its own windows/)
+            expect(listed).toBe(0)
+        } finally {
+            brand.name = 'Rerun'
+        }
+    })
+
+    it('still finds a page of Rerun open in a browser', async () => {
+        const RERUN_TAB = { ...CHROME, id: 'w3', title: 'Dashboard | Rerun' }
+        await connect({ handlers: screenHandlers({ 'screen.windows': () => ({ windows: [RERUN_TAB, NOTES] }) }) })
+        const answer = (await run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Chrome', window: 'Rerun' } })) as { status: string }
+        expect(answer.status).toBe('delivered')
     })
 
     it('shows no card when the computer cannot share its screen, or nobody is there to watch', async () => {

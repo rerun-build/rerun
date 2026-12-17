@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { activeScreenGrants, alwaysAllowFor, bestEffort, findScreenWindow, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type RemoteComputerView, type RemoteScreenGrant } from '@rerun/contracts'
+import { activeScreenGrants, alwaysAllowFor, bestEffort, DESKTOP_SHELL_APP_NAMES, findScreenWindow, foldText, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type RemoteComputerView, type RemoteScreenGrant } from '@rerun/contracts'
 import { newId } from '../../lib/ids.js'
 import { commandGranted, takeUpKeptScreen } from '../../remote/access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
@@ -30,6 +30,21 @@ const OUTPUT_LIMIT = 50_000
 const ANSWER_GRACE_MS = 15_000
 
 const OS_LABEL = { mac: 'macOS', win: 'Windows', linux: 'Linux' } as const
+
+// The computer never lists the windows of the desktop app itself, so asking for it is refused for
+// that reason rather than as a window that is not open. An organization's build carries the brand of
+// the workspace; a page of the app in a browser is not the app.
+const desktopAppKey = (app: string) =>
+    foldText(app)
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/\.app$/, '')
+        .replace(/ desktop( app)?$/, '')
+
+function isDesktopApp(app: string): boolean {
+    const asked = desktopAppKey(app)
+    return [...Object.values(DESKTOP_SHELL_APP_NAMES), productName()].some(name => desktopAppKey(name) === asked)
+}
 
 function summary(view: RemoteComputerView) {
     const facts = view.facts
@@ -121,6 +136,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         const connection = liveConnection(view.id)
         if (!connection) return unavailable({ ...view, online: false }) as string
         if (!connection.offers('screen')) return `Not asked: ${name} does not let coworkers use its screen. Its owner turns Screen control on in the ${productName()} desktop app (account, Desktop app tab), on a Mac or a Windows PC. Tell the user; do not retry.`
+        if (isDesktopApp(wanted.app)) return `Not asked: the ${productName()} desktop app never lets coworkers use its own windows: they hold the approvals and the settings that govern you. Tell the user which setting to change and where, so they change it themselves; do not retry, and do not quit nor reconfigure the app through commands.`
         try {
             const { windows } = await connection.call('screen.windows', { author })
             const window = findScreenWindow(windows, wanted.app, wanted.window)
