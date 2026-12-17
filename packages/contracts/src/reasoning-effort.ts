@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { Provider } from './agent.js'
 import { agyCliModel } from './antigravity.js'
+import { kimiTakesEffort } from './kimi.js'
 
 // How long a model thinks before it answers, from the lightest level to the deepest. No level at all
 // (null) leaves the provider's own default, and the request exactly as it was before the setting
@@ -72,6 +73,10 @@ function antigravityEfforts(model: string): readonly ReasoningEffort[] {
     return LOW_TO_HIGH
 }
 
+// Kimi Code takes low, high and max (`think_efforts.valid_efforts`, 17/12/2026), never off: thinking
+// cannot be turned off on K3.1 Pro, and K2.8 without it is another model.
+const KIMI_EFFORTS: readonly ReasoningEffort[] = ['low', 'high', 'max']
+
 // The levels a model takes on this connection, lightest first; empty when it takes none. The Rerun
 // tiers set their own on the hub and OpenCode serves models nobody vouches for: neither gets one.
 // The OpenAI API, Gemini, Grok, OpenRouter and custom endpoints keep the three common levels; a custom
@@ -86,6 +91,8 @@ export function reasoningEffortsOf(provider: Provider | null | undefined, model:
             return codexEfforts(model)
         case 'antigravity':
             return antigravityEfforts(model)
+        case 'kimi':
+            return kimiTakesEffort(model) ? KIMI_EFFORTS : NONE
         case 'grok':
         case 'custom':
             return LOW_TO_HIGH

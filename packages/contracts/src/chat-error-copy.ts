@@ -10,6 +10,9 @@ import {
     GROK_MODEL_NOT_IN_PLAN,
     GROK_NO_SUBSCRIPTION,
     GROK_WEEKLY_LIMIT,
+    KIMI_LIMIT,
+    KIMI_MODEL_NOT_IN_PLAN,
+    KIMI_NO_PLAN,
     OPENAI_API_CREDITS,
     OPENCODE_CREDITS_USED_UP,
     OPENCODE_GO_LIMIT,
@@ -39,7 +42,7 @@ export function isBudgetExhausted(message: string): boolean {
 // credits), `spend` an organization's monthly cap, `no_subscription` an account with no plan at all,
 // `verify` an account Google holds back until its owner verifies it (`verifyUrl`, when Google gave one).
 export type SubscriptionLimit = {
-    plan: 'claude' | 'chatgpt' | 'opencode' | 'openai' | 'anthropic' | 'grok' | 'google' | 'antigravity' | null
+    plan: 'claude' | 'chatgpt' | 'opencode' | 'openai' | 'anthropic' | 'grok' | 'google' | 'antigravity' | 'kimi' | null
     scope: 'session' | 'weekly' | 'monthly' | 'model' | 'not_in_plan' | 'credits' | 'spend' | 'no_subscription' | 'verify'
     modelName?: string
     resetsAt?: string
@@ -47,7 +50,7 @@ export type SubscriptionLimit = {
 }
 
 // The provider whose mark stands for a plan that ran out, on the web and in the app.
-export const SUBSCRIPTION_PLAN_PROVIDERS = { claude: 'claude', anthropic: 'anthropic', opencode: 'opencode', grok: 'grok', chatgpt: 'openai', openai: 'openai', google: 'google', antigravity: 'antigravity' } as const satisfies Record<NonNullable<SubscriptionLimit['plan']>, Provider>
+export const SUBSCRIPTION_PLAN_PROVIDERS = { claude: 'claude', anthropic: 'anthropic', opencode: 'opencode', grok: 'grok', chatgpt: 'openai', openai: 'openai', google: 'google', antigravity: 'antigravity', kimi: 'kimi' } as const satisfies Record<NonNullable<SubscriptionLimit['plan']>, Provider>
 
 // Claude appends " · resets 6:50pm (UTC)", Codex ends on "or try again at 4:44 PM.".
 function resetTimeOf(message: string): string | undefined {
@@ -103,6 +106,18 @@ function antigravityLimit(message: string, m: string): SubscriptionLimit | null 
     return withReset({ plan: 'antigravity', scope: m.includes('weekly window') ? 'weekly' : 'session' }, message)
 }
 
+// The engine writes these in place of what Kimi answers (see `kimiRefusal`).
+function kimiLimit(message: string, m: string): SubscriptionLimit | null {
+    if (m.includes(KIMI_NO_PLAN.toLowerCase())) return { plan: 'kimi', scope: 'no_subscription' }
+    if (m.includes(KIMI_MODEL_NOT_IN_PLAN.toLowerCase())) {
+        const id = /kimi code plan does not include `([^`]+)`/i.exec(message)?.[1]
+        return { plan: 'kimi', scope: 'not_in_plan', ...(id ? { modelName: modelLabel(id) } : {}) }
+    }
+    if (!m.includes(KIMI_LIMIT.toLowerCase())) return null
+    const scope = m.includes('weekly window') ? 'weekly' : m.includes('monthly window') ? 'monthly' : 'session'
+    return withReset({ plan: 'kimi', scope }, message)
+}
+
 export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     const message = stripErrorPrefix(raw)
     const m = message.toLowerCase()
@@ -113,6 +128,8 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     if (grok) return grok
     const antigravity = antigravityLimit(message, m)
     if (antigravity) return antigravity
+    const kimi = kimiLimit(message, m)
+    if (kimi) return kimi
     if (OPENAI_API_CREDITS.test(message)) return { plan: 'openai', scope: 'credits' }
     if (ANTHROPIC_API_CREDITS.test(message)) return { plan: 'anthropic', scope: 'credits' }
     const google = googleQuotaOf(message)
@@ -136,15 +153,15 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     return { plan: null, scope: 'session' }
 }
 
-const PLAN_LABELS: Record<'claude' | 'chatgpt' | 'opencode' | 'grok' | 'antigravity', string> = { claude: 'Claude', chatgpt: 'ChatGPT', opencode: 'OpenCode Go', grok: 'Grok', antigravity: 'Google AI' }
+const PLAN_LABELS: Record<'claude' | 'chatgpt' | 'opencode' | 'grok' | 'antigravity' | 'kimi', string> = { claude: 'Claude', chatgpt: 'ChatGPT', opencode: 'OpenCode Go', grok: 'Grok', antigravity: 'Google AI', kimi: 'Kimi Code' }
 
 type TitledKind = Exclude<ChatErrorKind, 'generic' | 'usage_limit'>
 type ExplainedKind = Exclude<TitledKind, 'run_in_flight'>
 
 const EXPLAINED_KINDS: readonly ExplainedKind[] = ['budget', 'unauthorized', 'overloaded', 'context_window', 'provider_error', 'thinking_replay', 'interrupted', 'session_gone', 'session_archived', 'machine_memory', 'machine_disk', 'machine_busy', 'machine_starting', 'tool_loop']
 
-type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'credits' | 'spend' | 'window' | 'model' | 'claudeSession' | 'usage' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindow' | 'opencode' | 'openaiCredits' | 'anthropicCredits' | 'grokNoSubscription' | 'googleFreeTier' | 'antigravityVerify'
-type LimitMessageKey = 'googleFreeTier' | 'grokNoSubscription' | 'antigravityVerify' | 'antigravityVerifyLink' | 'openaiCredits' | 'anthropicCredits' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'
+type LimitTitleKey = 'usageLimit' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'credits' | 'spend' | 'window' | 'model' | 'claudeSession' | 'usage' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindow' | 'opencode' | 'openaiCredits' | 'anthropicCredits' | 'grokNoSubscription' | 'kimiNoPlan' | 'googleFreeTier' | 'antigravityVerify'
+type LimitMessageKey = 'googleFreeTier' | 'grokNoSubscription' | 'kimiNoPlan' | 'monthlyResets' | 'monthly' | 'antigravityVerify' | 'antigravityVerifyLink' | 'openaiCredits' | 'anthropicCredits' | 'chatgptCredits' | 'chatgptSpend' | 'opencodeCredits' | 'opencodeNoGo' | 'opencodeWindowResets' | 'opencodeWindow' | 'modelUnavailable' | 'anyModelUnavailable' | 'modelNotInPlan' | 'anyModelNotInPlan' | 'usageLimit' | 'credits' | 'spend' | 'weeklyResets' | 'weekly' | 'model' | 'sessionResets' | 'session'
 
 // The `chatErrors` namespace: next-intl's, use-intl's or the server's `t` of it fits as is.
 export type ChatErrorCopy = (key: 'generic' | 'modelAtCapacity.title' | 'modelAtCapacity.message' | 'providerRefusal.message' | 'anthropicKeyNotScoped.title' | 'anthropicKeyNotScoped.message' | 'opencodePrivacy.title' | 'opencodePrivacy.region' | 'opencodePrivacy.training' | `titles.${TitledKind}` | `messages.${ExplainedKind}` | `limits.titles.${LimitTitleKey}` | `limits.messages.${LimitMessageKey}`, values?: Record<string, string>) => string
@@ -166,7 +183,7 @@ function opencodeLimitTitle(limit: SubscriptionLimit, t: ChatErrorCopy): string 
 // "the provider", because a Box can hold both and only one of them is out.
 export function subscriptionLimitMessage(limit: SubscriptionLimit, t: ChatErrorCopy): string {
     if (limit.plan === 'opencode') return opencodeLimitMessage(limit, t)
-    if (limit.scope === 'no_subscription') return t('limits.messages.grokNoSubscription')
+    if (limit.scope === 'no_subscription') return limit.plan === 'kimi' ? t('limits.messages.kimiNoPlan') : t('limits.messages.grokNoSubscription')
     if (limit.scope === 'verify') return limit.verifyUrl ? t('limits.messages.antigravityVerifyLink', { url: limit.verifyUrl }) : t('limits.messages.antigravityVerify')
     if (limit.plan === 'openai') return t('limits.messages.openaiCredits')
     if (limit.plan === 'anthropic') return t('limits.messages.anthropicCredits')
@@ -184,13 +201,14 @@ export function subscriptionLimitMessage(limit: SubscriptionLimit, t: ChatErrorC
     if (limit.scope === 'credits') return t('limits.messages.credits', { plan })
     if (limit.scope === 'spend') return t('limits.messages.spend', { plan })
     if (limit.scope === 'weekly') return limit.resetsAt ? t('limits.messages.weeklyResets', { plan, resetsAt: limit.resetsAt }) : t('limits.messages.weekly', { plan })
+    if (limit.scope === 'monthly') return limit.resetsAt ? t('limits.messages.monthlyResets', { plan, resetsAt: limit.resetsAt }) : t('limits.messages.monthly', { plan })
     if (limit.scope === 'model') return t('limits.messages.model', { plan, model: limit.modelName ?? '' })
     return limit.resetsAt ? t('limits.messages.sessionResets', { plan, resetsAt: limit.resetsAt }) : t('limits.messages.session', { plan })
 }
 
 export function subscriptionLimitTitle(limit: SubscriptionLimit, t: ChatErrorCopy): string {
     if (limit.plan === 'opencode') return opencodeLimitTitle(limit, t)
-    if (limit.scope === 'no_subscription') return t('limits.titles.grokNoSubscription')
+    if (limit.scope === 'no_subscription') return limit.plan === 'kimi' ? t('limits.titles.kimiNoPlan') : t('limits.titles.grokNoSubscription')
     if (limit.scope === 'verify') return t('limits.titles.antigravityVerify')
     if (limit.plan === 'openai') return t('limits.titles.openaiCredits')
     if (limit.plan === 'anthropic') return t('limits.titles.anthropicCredits')

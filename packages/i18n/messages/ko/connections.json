@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro 또는 Ultra",
                 "hint": "Google 계정으로 로그인"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "Kimi 계정으로 로그인"
             }
         },
         "summary": "{kind} · {count, plural, other {모델 #개}}",
@@ -496,14 +500,14 @@
             "unreachableCloud": "{host}에 연결할 수 없어요. 응답하는 공개 주소여야 해요.",
             "unreachableLocal": "{host}에 연결할 수 없어요. 서버가 실행 중이고 엔진에서 접근할 수 있는지 확인하세요.",
             "unauthorized": "서버가 이 키를 거부했어요. 키를 빠짐없이 복사했는지 확인하세요.",
-            "unauthorizedHeaders": "서버가 요청을 거부했어요 ({status}). 키와 헤더를 빠짐없이 복사했는지 확인하세요.",
-            "cloudflareAccess": "Cloudflare Access가 요청을 거부했어요. 서비스 토큰을 헤더로 추가하세요: CF-Access-Client-Id, CF-Access-Client-Secret.",
             "forbiddenNoKey": "서버가 키 없는 요청을 거부했어요 ({status}). 터널 뒤에서는 Ollama 터널에 --http-host-header localhost:11434가 필요해요. Cloudflare Access 뒤에서는 서비스 토큰을 헤더로 추가하세요. 아니면 서버가 기대하는 키를 붙여 넣으세요.",
             "notListed": "이 서버는 모델 목록을 제공하지 않아요. 실행할 모델의 ID를 입력하세요.",
             "refused": "서버가 거부한 모델: {model}. {detail}",
             "refusedPlain": "서버가 거부한 모델: {model}",
             "refusedUnnamedDetail": "서버가 이 모델을 거부했어요: {detail}",
-            "refusedUnnamed": "서버가 이 모델을 거부했어요."
+            "refusedUnnamed": "서버가 이 모델을 거부했어요.",
+            "unauthorizedHeaders": "서버가 요청을 거부했어요 ({status}). 키와 헤더를 빠짐없이 복사했는지 확인하세요.",
+            "cloudflareAccess": "Cloudflare Access가 요청을 거부했어요. 서비스 토큰을 헤더로 추가하세요: CF-Access-Client-Id, CF-Access-Client-Secret."
         },
         "headers": {
             "add": "헤더 추가",

@@ -13,6 +13,7 @@ const FIRST_BUILD_ENV: Partial<Record<Provider, Partial<Record<ClientPlatform, s
     custom: { ios: 'MOBILE_IOS_CUSTOM_BUILD' },
     grok: { ios: 'MOBILE_IOS_GROK_BUILD', android: 'MOBILE_ANDROID_GROK_BUILD' },
     antigravity: { ios: 'MOBILE_IOS_ANTIGRAVITY_BUILD', android: 'MOBILE_ANDROID_ANTIGRAVITY_BUILD' },
+    kimi: { ios: 'MOBILE_IOS_KIMI_BUILD', android: 'MOBILE_ANDROID_KIMI_BUILD' },
 }
 
 const PROVIDERS_UNKNOWN_TO_LEGACY = Object.keys(FIRST_BUILD_ENV) as Provider[]

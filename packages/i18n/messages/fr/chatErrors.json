@@ -70,7 +70,8 @@
             "anthropicCredits": "Crédits de l'API Anthropic épuisés",
             "grokNoSubscription": "Aucun abonnement Grok",
             "googleFreeTier": "{model} n'est pas inclus dans l'offre gratuite de Google",
-            "antigravityVerify": "Google doit vérifier ce compte"
+            "antigravityVerify": "Google doit vérifier ce compte",
+            "kimiNoPlan": "Aucun forfait Kimi Code"
         },
         "messages": {
             "openaiCredits": "Votre compte API OpenAI n'a plus de crédits. Ajoutez des crédits sur platform.openai.com, ou passez ce coworker sur un autre modèle.",
@@ -96,7 +97,10 @@
             "sessionResets": "Votre forfait {plan} a épuisé sa fenêtre d'utilisation actuelle. Elle se recharge à {resetsAt} ; en attendant, passez ce coworker sur un autre modèle.",
             "session": "Votre forfait {plan} a épuisé sa fenêtre d'utilisation actuelle. Elle se recharge d'elle-même ; en attendant, passez ce coworker sur un autre modèle.",
             "antigravityVerify": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Connectez-vous à Antigravity avec ce compte sur un ordinateur, suivez les étapes de Google, puis renvoyez votre message.",
-            "antigravityVerifyLink": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Ouvrez {url}, suivez les étapes de Google, puis renvoyez votre message."
+            "antigravityVerifyLink": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Ouvrez {url}, suivez les étapes de Google, puis renvoyez votre message.",
+            "kimiNoPlan": "Ce compte Kimi n'a pas de forfait qui inclut Kimi Code. Souscrivez à Plus ou supérieur sur kimi.com, ou passez ce coworker sur un autre fournisseur.",
+            "monthlyResets": "Votre forfait {plan} a atteint sa limite mensuelle. Réinitialisation : {resetsAt}. D'ici là, passez ce coworker sur un autre modèle.",
+            "monthly": "Votre forfait {plan} a atteint sa limite mensuelle. Passez ce coworker sur un autre modèle jusqu'au mois prochain."
         }
     }
 }

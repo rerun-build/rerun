@@ -70,7 +70,8 @@
             "anthropicCredits": "Anthropic APIのクレジットを使い切りました",
             "grokNoSubscription": "Grokのサブスクリプションがありません",
             "googleFreeTier": "{model}はGoogleの無料枠に含まれていません",
-            "antigravityVerify": "Googleでこのアカウントの確認が必要です"
+            "antigravityVerify": "Googleでこのアカウントの確認が必要です",
+            "kimiNoPlan": "Kimi Codeのプランがありません"
         },
         "messages": {
             "openaiCredits": "OpenAI APIアカウントのクレジットが残っていません。platform.openai.comでクレジットを追加するか、このコワーカーを別のモデルに切り替えてください。",
@@ -96,7 +97,10 @@
             "sessionResets": "{plan}プランの現在の使用枠を使い切りました。{resetsAt}に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
             "session": "{plan}プランの現在の使用枠を使い切りました。自動的に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
             "antigravityVerify": "このアカウントは確認が済むまでGoogleに保留されています。コンピューターでこのアカウントからAntigravityにサインインし、Googleの手順に従ってから、もう一度メッセージを送信してください。",
-            "antigravityVerifyLink": "このアカウントは確認が済むまでGoogleに保留されています。{url}を開き、Googleの手順に従ってから、もう一度メッセージを送信してください。"
+            "antigravityVerifyLink": "このアカウントは確認が済むまでGoogleに保留されています。{url}を開き、Googleの手順に従ってから、もう一度メッセージを送信してください。",
+            "kimiNoPlan": "このKimiアカウントには、Kimi Codeを含むプランがありません。kimi.comでPlus以上に登録するか、このコワーカーを別のプロバイダーに切り替えてください。",
+            "monthlyResets": "{plan}プランが月間上限に達しました。リセット日時は{resetsAt}です。それまでは、このコワーカーを別のモデルに切り替えてください。",
+            "monthly": "{plan}プランが月間上限に達しました。月が切り替わるまで、このコワーカーを別のモデルに切り替えてください。"
         }
     }
 }

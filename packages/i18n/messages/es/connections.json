@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro o Ultra",
                 "hint": "Inicia sesión con tu cuenta de Google"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "Inicia sesión con tu cuenta de Kimi"
             }
         },
         "summary": "{kind} · {count, plural, one {# modelo} other {# modelos}}",
@@ -496,14 +500,14 @@
             "unreachableCloud": "No se pudo acceder a {host}. Tiene que ser una dirección pública que responda.",
             "unreachableLocal": "No se pudo acceder a {host}. Comprueba que el servidor está en marcha y que el engine puede acceder a él.",
             "unauthorized": "El servidor rechazó esta clave. Comprueba que se copió entera.",
-            "unauthorizedHeaders": "El servidor rechazó la solicitud ({status}). Comprueba que la clave y los encabezados se copiaron enteros.",
-            "cloudflareAccess": "Cloudflare Access rechazó la solicitud. Añade su token de servicio como encabezados: CF-Access-Client-Id y CF-Access-Client-Secret.",
             "forbiddenNoKey": "El servidor rechazó la solicitud sin clave ({status}). Detrás de un túnel, Ollama necesita --http-host-header localhost:11434 en el túnel. Detrás de Cloudflare Access, añade su token de servicio como encabezados. Si no, pega la clave que espera el servidor.",
             "notListed": "Este servidor no lista sus modelos. Escribe el id del que quieres usar.",
             "refused": "El servidor rechazó {model}: {detail}",
             "refusedPlain": "El servidor rechazó {model}.",
             "refusedUnnamedDetail": "El servidor rechazó este modelo: {detail}",
-            "refusedUnnamed": "El servidor rechazó este modelo."
+            "refusedUnnamed": "El servidor rechazó este modelo.",
+            "unauthorizedHeaders": "El servidor rechazó la solicitud ({status}). Comprueba que la clave y los encabezados se copiaron enteros.",
+            "cloudflareAccess": "Cloudflare Access rechazó la solicitud. Añade su token de servicio como encabezados: CF-Access-Client-Id y CF-Access-Client-Secret."
         },
         "headers": {
             "add": "Añadir encabezados",

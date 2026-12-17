@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro oder Ultra",
                 "hint": "Mit deinem Google-Konto anmelden"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "Mit deinem Kimi-Konto anmelden"
             }
         },
         "summary": "{kind} · {count, plural, one {# Modell} other {# Modelle}}",
@@ -496,14 +500,14 @@
             "unreachableCloud": "{host} war nicht erreichbar. Es muss eine öffentliche Adresse sein, die antwortet.",
             "unreachableLocal": "{host} war nicht erreichbar. Prüfe, ob der Server läuft und von der Engine erreichbar ist.",
             "unauthorized": "Der Server hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert wurde.",
-            "unauthorizedHeaders": "Der Server hat die Anfrage abgelehnt ({status}). Prüfe, ob der Schlüssel und die Header vollständig kopiert wurden.",
-            "cloudflareAccess": "Cloudflare Access hat die Anfrage abgewiesen. Füge sein Service-Token als Header hinzu: CF-Access-Client-Id und CF-Access-Client-Secret.",
             "forbiddenNoKey": "Der Server hat die Anfrage ohne Schlüssel abgelehnt ({status}). Hinter einem Tunnel braucht Ollama --http-host-header localhost:11434 am Tunnel. Hinter Cloudflare Access füge dessen Service-Token als Header hinzu. Sonst füge den Schlüssel ein, den der Server erwartet.",
             "notListed": "Dieser Server listet seine Modelle nicht auf. Gib die ID des Modells ein, das laufen soll.",
             "refused": "Der Server hat {model} abgelehnt: {detail}",
             "refusedPlain": "Der Server hat {model} abgelehnt.",
             "refusedUnnamedDetail": "Der Server hat dieses Modell abgelehnt: {detail}",
-            "refusedUnnamed": "Der Server hat dieses Modell abgelehnt."
+            "refusedUnnamed": "Der Server hat dieses Modell abgelehnt.",
+            "unauthorizedHeaders": "Der Server hat die Anfrage abgelehnt ({status}). Prüfe, ob der Schlüssel und die Header vollständig kopiert wurden.",
+            "cloudflareAccess": "Cloudflare Access hat die Anfrage abgewiesen. Füge sein Service-Token als Header hinzu: CF-Access-Client-Id und CF-Access-Client-Secret."
         },
         "headers": {
             "add": "Header hinzufügen",

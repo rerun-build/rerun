@@ -70,7 +70,8 @@
             "anthropicCredits": "Anthropic API 积分已用完",
             "grokNoSubscription": "没有 Grok 订阅",
             "googleFreeTier": "{model} 不在 Google 的免费层级中",
-            "antigravityVerify": "Google 需要验证此账号"
+            "antigravityVerify": "Google 需要验证此账号",
+            "kimiNoPlan": "没有 Kimi Code 套餐"
         },
         "messages": {
             "openaiCredits": "您的 OpenAI API 账号已没有积分。请在 platform.openai.com 上添加积分，或将此同事切换到其他模型。",
@@ -96,7 +97,10 @@
             "sessionResets": "您的 {plan} 套餐已用完当前用量窗口。它将于 {resetsAt} 恢复；在此期间，请将此同事切换到其他模型。",
             "session": "您的 {plan} 套餐已用完当前用量窗口。它会自动恢复；在此期间，请将此同事切换到其他模型。",
             "antigravityVerify": "在您验证之前，Google 会暂时限制此账号。请在电脑上用它登录 Antigravity，按 Google 的步骤操作，然后重新发送消息。",
-            "antigravityVerifyLink": "在您验证之前，Google 会暂时限制此账号。请打开 {url}，按 Google 的步骤操作，然后重新发送消息。"
+            "antigravityVerifyLink": "在您验证之前，Google 会暂时限制此账号。请打开 {url}，按 Google 的步骤操作，然后重新发送消息。",
+            "kimiNoPlan": "此 Kimi 账户没有包含 Kimi Code 的套餐。请在 kimi.com 订阅 Plus 或更高套餐，或将此同事切换到其他提供商。",
+            "monthlyResets": "您的 {plan} 套餐已达到每月上限。它将于 {resetsAt} 重置；在此之前，请将此同事切换到其他模型。",
+            "monthly": "您的 {plan} 套餐已达到每月上限。在新的一月开始之前，请将此同事切换到其他模型。"
         }
     }
 }

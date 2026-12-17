@@ -130,6 +130,10 @@ export const ENGINE_CAPABILITY_GROK = 'connections.grok'
 // (`POST /connections/antigravity/sign-in`): the hub offers Gemini by subscription only to a box that says so.
 export const ENGINE_CAPABILITY_ANTIGRAVITY = 'connections.antigravity'
 
+// The engine runs Kimi Code plan connections through Moonshot's CLI and signs them in on the box with a
+// device code (`POST /connections/kimi/sign-in`): the hub offers Kimi only to a box that says so.
+export const ENGINE_CAPABILITY_KIMI = 'connections.kimi'
+
 // The engine runs custom OpenAI-compatible connections and answers `POST /connections/probe`.
 export const ENGINE_CAPABILITY_CUSTOM = 'connections.custom'
 

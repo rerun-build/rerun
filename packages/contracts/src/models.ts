@@ -2,6 +2,7 @@ import { RERUN_MODEL, type Provider } from './agent.js'
 import { RERUN_BRAND } from './brand.js'
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
 import { agyModelId } from './antigravity.js'
+import { kimiModelId } from './kimi.js'
 
 // The models of a Google AI plan, by the id Antigravity's CLI gives them, with the window its
 // `usage_update.size` reports (1,048,576 for Gemini 4, 16/12/2026) and the name it shows.
@@ -13,6 +14,15 @@ const AGY_MODELS: Record<string, { window: number; label: string }> = {
     'claude-sonnet-5-5': { window: 1_000_000, label: 'Claude Sonnet 5.5' },
     'claude-opus-5-5': { window: 1_000_000, label: 'Claude Opus 5.5' },
     'gpt-oss-120b': { window: 128_000, label: 'GPT-OSS 120B' },
+}
+
+// The models of a Kimi Code plan, by the id Kimi Code CLI gives them, with the window `GET /coding/v1/models`
+// states (`context_length`, 17/12/2026) and the name Kimi shows. K3 leaves the plan on 18/12/2026: never listed.
+const KIMI_MODELS: Record<string, { window: number; label: string }> = {
+    'kimi-for-coding': { window: 1_048_576, label: 'Kimi K2.8' },
+    'k3.1-pro': { window: 1_048_576, label: 'Kimi K3.1 Pro' },
+    'k3.1-pro-highspeed': { window: 1_048_576, label: 'Kimi K3.1 Pro HighSpeed' },
+    'kimi-for-coding-highspeed': { window: 262_144, label: 'Kimi K2.7 HighSpeed' },
 }
 
 // What each model accepts when reached through its own API.
@@ -120,6 +130,7 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
     // is read off the engine's live catalog instead.
     ...Object.fromEntries(OPENCODE_SNAPSHOT.map(model => [model.id, model.contextWindow])),
     ...Object.fromEntries(Object.entries(AGY_MODELS).map(([id, model]) => [agyModelId(id), model.window])),
+    ...Object.fromEntries(Object.entries(KIMI_MODELS).map(([id, model]) => [kimiModelId(id), model.window])),
 }
 
 // A CLI provider does not serve the model's own window: it serves whatever its client allows on
@@ -138,11 +149,16 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
 //
 // Antigravity compacts a session on its own near 510k tokens of Gemini 4 (AG#1812): Rerun's window
 // stays under it, so Rerun is the one that summarises, and its history stays whole.
+//
+// Kimi serves K3.1 Pro its 1M window from the Pro tier only, 256K below it, and K2.7 HighSpeed 256K on
+// every tier; the tier cannot be read off the account's models. Rerun's window stays under the smallest,
+// so a session compacts before Kimi refuses it ("exceeded model token limit") or compacts it on its own.
 const CLI_CONTEXT_WINDOW: Partial<Record<Provider, (id: string) => number>> = {
     codex: () => 272_000,
     claude: id => (id.endsWith('[1m]') ? 1_000_000 : 200_000),
     grok: () => 256_000,
     antigravity: () => 500_000,
+    kimi: () => 240_000,
 }
 
 // Past this many tokens of prompt, cache reads included, the model bills every token of the call at a
@@ -255,6 +271,7 @@ export const MODEL_LABEL: Record<string, string> = {
     'minimax/minimax-m3': 'MiniMax M3',
     ...Object.fromEntries(OPENCODE_SNAPSHOT.map(model => [model.id, model.label])),
     ...Object.fromEntries(Object.entries(AGY_MODELS).map(([id, model]) => [agyModelId(id), model.label])),
+    ...Object.fromEntries(Object.entries(KIMI_MODELS).map(([id, model]) => [kimiModelId(id), model.label])),
 }
 
 // Friendly label for a model id; falls back to the raw id for custom/unknown models. Rerun's own

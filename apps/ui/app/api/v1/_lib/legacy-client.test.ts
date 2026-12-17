@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { agentViewSchema, boardAgentSchema, buildCallEndMessage, buildForkedFromMessage, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, serializeServiceSetupResult, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { shippedBeforeAntigravity, shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
+import { shippedBeforeAntigravity, shippedBeforeGrok, shippedBeforeKimi, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
 import { agentModelsForClient, agentViewForClient, aiConnectionsForClient, boardAgentsForClient, clientKnowsProvider, clientReadsForemanRuns, messagesForClient } from './legacy-client'
 
 const request = (client?: string) => new Request('https://app.rerun.build/api/v1/agents/a1', { headers: client ? { 'x-rerun-client': client } : {} })
@@ -136,6 +136,7 @@ describe('responses for an older build', () => {
         vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
         vi.stubEnv('MOBILE_IOS_GROK_BUILD', '40')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '40')
         const current = request('ios/1.4.0 (40)')
         expect(aiConnectionsForClient(current, view)).toBe(view)
         expect(agentModelsForClient(current, models)).toBe(models)
@@ -172,6 +173,8 @@ describe('responses for a build from before Grok', () => {
         vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '60')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '25')
+        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '60')
+        vi.stubEnv('MOBILE_ANDROID_KIMI_BUILD', '25')
         expect(aiConnectionsForClient(request('ios/1.6.0 (60)'), grokView)).toBe(grokView)
         expect(aiConnectionsForClient(request('android/1.6.0 (25)'), grokView)).toBe(grokView)
     })
@@ -208,8 +211,50 @@ describe('responses for a build from before Antigravity', () => {
         vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
         vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
         vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
+        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_KIMI_BUILD', '50')
         expect(aiConnectionsForClient(request('ios/1.9.0 (90)'), agyView)).toBe(agyView)
         expect(aiConnectionsForClient(request('android/1.9.0 (50)'), agyView)).toBe(agyView)
+    })
+})
+
+// Kimi by the Kimi Code plan came after every build in people's hands, Android ones included.
+describe('responses for a build from before Kimi', () => {
+    const kimiView: AiConnectionsView = {
+        ...view,
+        connections: [...view.connections, { id: 'cnx-kimi', name: 'Kimi', provider: 'kimi', kind: 'plan', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: '', extraModels: [], planWindows: [] }],
+        addable: [...view.addable, { provider: 'kimi', kind: 'plan', title: 'Kimi', hint: '', suggestedName: 'Kimi', guide: null }],
+    }
+    const kimiModels: AgentModels = { ...models, groups: [...models.groups, { connectionId: 'cnx-kimi', label: 'Kimi', provider: 'kimi', models: [{ id: 'kimi/kimi-for-coding', label: 'Kimi K2.8' }], defaultModel: 'kimi/kimi-for-coding' }] }
+    const onKimi: AgentView = agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { name: 'Scout', provider: 'kimi', connectionId: 'cnx-kimi', model: 'kimi/kimi-for-coding' }, resolvedConnectionId: 'cnx-kimi', resolvedProvider: 'kimi', resolvedModel: 'kimi/kimi-for-coding' } })
+
+    it.each(['android/1.1.0 (55)', 'ios/1.1.0 (95)', 'ios/1.0.6'])('leaves Kimi out for %s, which then parses the answer', client => {
+        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
+        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
+        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '100')
+        vi.stubEnv('MOBILE_ANDROID_KIMI_BUILD', '60')
+        const req = request(client)
+        expect(shippedBeforeKimi.connectionsView.safeParse(kimiView).success).toBe(false)
+        expect(shippedBeforeKimi.connectionsView.safeParse(aiConnectionsForClient(req, kimiView)).success).toBe(true)
+        expect(shippedBeforeKimi.agentModels.safeParse(agentModelsForClient(req, kimiModels)).success).toBe(true)
+        expect(shippedBeforeKimi.agentView.safeParse(onKimi).success).toBe(false)
+        expect(shippedBeforeKimi.agentView.safeParse(agentViewForClient(req, onKimi)).success).toBe(true)
+        expect(agentViewForClient(req, onKimi).detail).toMatchObject({ resolvedProvider: null, config: { provider: null, model: null } })
+    })
+
+    it('hands Kimi to the builds that know it, on either platform', () => {
+        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
+        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
+        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '100')
+        vi.stubEnv('MOBILE_ANDROID_KIMI_BUILD', '60')
+        expect(aiConnectionsForClient(request('ios/1.10.0 (100)'), kimiView)).toBe(kimiView)
+        expect(aiConnectionsForClient(request('android/1.10.0 (60)'), kimiView)).toBe(kimiView)
     })
 })
 

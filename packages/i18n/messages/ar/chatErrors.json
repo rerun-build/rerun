@@ -70,7 +70,8 @@
             "anthropicCredits": "نفد رصيد Anthropic API",
             "grokNoSubscription": "لا يوجد اشتراك Grok",
             "googleFreeTier": "{model} غير متاح في المستوى المجاني من Google",
-            "antigravityVerify": "يجب أن تتحقق Google من هذا الحساب"
+            "antigravityVerify": "يجب أن تتحقق Google من هذا الحساب",
+            "kimiNoPlan": "لا توجد خطة Kimi Code"
         },
         "messages": {
             "openaiCredits": "لم يتبقَّ أي رصيد في حسابك على OpenAI API. أضف رصيدًا على platform.openai.com، أو انقل هذا الزميل إلى نموذج آخر.",
@@ -96,7 +97,10 @@
             "sessionResets": "استنفدت خطة {plan} نافذة الاستخدام الحالية. تتجدد في {resetsAt}؛ انقل هذا الزميل إلى نموذج آخر في الأثناء.",
             "session": "استنفدت خطة {plan} نافذة الاستخدام الحالية. تتجدد تلقائيًا؛ انقل هذا الزميل إلى نموذج آخر في الأثناء.",
             "antigravityVerify": "تحتجز Google هذا الحساب حتى تتحقق منه. سجّل الدخول إلى Antigravity به على حاسوب، واتبع خطوات Google، ثم أعد إرسال رسالتك.",
-            "antigravityVerifyLink": "تحتجز Google هذا الحساب حتى تتحقق منه. افتح {url}، واتبع خطوات Google، ثم أعد إرسال رسالتك."
+            "antigravityVerifyLink": "تحتجز Google هذا الحساب حتى تتحقق منه. افتح {url}، واتبع خطوات Google، ثم أعد إرسال رسالتك.",
+            "kimiNoPlan": "لا يملك حساب Kimi هذا خطة تشمل Kimi Code. اشترك في Plus أو أعلى عبر kimi.com، أو انقل هذا الزميل إلى مزوّد آخر.",
+            "monthlyResets": "بلغت خطة {plan} حدها الشهري. يُعاد ضبطه {resetsAt}؛ انقل هذا الزميل إلى نموذج آخر حتى ذلك الحين.",
+            "monthly": "بلغت خطة {plan} حدها الشهري. انقل هذا الزميل إلى نموذج آخر حتى يبدأ شهر جديد."
         }
     }
 }

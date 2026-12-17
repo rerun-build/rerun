@@ -70,7 +70,8 @@
             "anthropicCredits": "קרדיטי Anthropic API נגמרו",
             "grokNoSubscription": "אין מינוי ל-Grok",
             "googleFreeTier": "{model} לא כלול בשכבה החינמית של Google",
-            "antigravityVerify": "Google צריכה לאמת את החשבון הזה"
+            "antigravityVerify": "Google צריכה לאמת את החשבון הזה",
+            "kimiNoPlan": "אין תוכנית Kimi Code"
         },
         "messages": {
             "openaiCredits": "לא נשארו קרדיטים בחשבון OpenAI API שלך. אפשר להוסיף קרדיטים ב-platform.openai.com, או להעביר את העמית הזה למודל אחר.",
@@ -96,7 +97,10 @@
             "sessionResets": "תוכנית {plan} שלך ניצלה את חלון השימוש הנוכחי. הוא מתמלא שוב ב-{resetsAt}; בינתיים אפשר להעביר את העמית הזה למודל אחר.",
             "session": "תוכנית {plan} שלך ניצלה את חלון השימוש הנוכחי. הוא מתמלא שוב מעצמו; בינתיים אפשר להעביר את העמית הזה למודל אחר.",
             "antigravityVerify": "Google מחזיקה את החשבון הזה עד שתאמתו אותו. התחברו ל-Antigravity עם החשבון במחשב, עקבו אחר השלבים של Google ושלחו את ההודעה שוב.",
-            "antigravityVerifyLink": "Google מחזיקה את החשבון הזה עד שתאמתו אותו. פתחו את {url}, עקבו אחר השלבים של Google ושלחו את ההודעה שוב."
+            "antigravityVerifyLink": "Google מחזיקה את החשבון הזה עד שתאמתו אותו. פתחו את {url}, עקבו אחר השלבים של Google ושלחו את ההודעה שוב.",
+            "kimiNoPlan": "בחשבון Kimi הזה אין תוכנית שכוללת את Kimi Code. הירשמו ל-Plus או לתוכנית גבוהה יותר ב-kimi.com, או העבירו את העמית הזה לספק אחר.",
+            "monthlyResets": "תוכנית {plan} שלך הגיעה למגבלה החודשית. היא מתאפסת {resetsAt}; עד אז אפשר להעביר את העמית הזה למודל אחר.",
+            "monthly": "תוכנית {plan} שלך הגיעה למגבלה החודשית. עד תחילת החודש הבא אפשר להעביר את העמית הזה למודל אחר."
         }
     }
 }

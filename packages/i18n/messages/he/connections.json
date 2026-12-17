@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro או Ultra",
                 "hint": "התחברו עם חשבון Google שלכם"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "התחברו עם חשבון Kimi שלכם"
             }
         },
         "summary": "{kind} · {count, plural, one {# מודל} two {# מודלים} other {# מודלים}}",
@@ -496,14 +500,14 @@
             "unreachableCloud": "לא ניתן להגיע אל {host}. זו צריכה להיות כתובת ציבורית שעונה.",
             "unreachableLocal": "לא ניתן להגיע אל {host}. צריך לבדוק שהשרת פועל ונגיש מהמנוע.",
             "unauthorized": "השרת דחה את המפתח הזה. צריך לבדוק שהוא הועתק במלואו.",
-            "unauthorizedHeaders": "השרת דחה את הבקשה ({status}). צריך לבדוק שהמפתח והכותרות הועתקו במלואם.",
-            "cloudflareAccess": "Cloudflare Access דחה את הבקשה. צריך להוסיף את אסימון השירות שלו ככותרות: CF-Access-Client-Id ו-CF-Access-Client-Secret.",
             "forbiddenNoKey": "השרת דחה את הבקשה בלי מפתח ({status}). מאחורי מנהרה, Ollama צריך את --http-host-header localhost:11434 במנהרה. מאחורי Cloudflare Access, צריך להוסיף את אסימון השירות שלו ככותרות. אחרת, צריך להדביק את המפתח שהשרת מצפה לו.",
             "notListed": "השרת הזה לא מציג את המודלים שלו. צריך להקליד את המזהה של המודל להרצה.",
             "refused": "השרת דחה את {model}: {detail}",
             "refusedPlain": "השרת דחה את {model}.",
             "refusedUnnamedDetail": "השרת דחה את המודל הזה: {detail}",
-            "refusedUnnamed": "השרת דחה את המודל הזה."
+            "refusedUnnamed": "השרת דחה את המודל הזה.",
+            "unauthorizedHeaders": "השרת דחה את הבקשה ({status}). צריך לבדוק שהמפתח והכותרות הועתקו במלואם.",
+            "cloudflareAccess": "Cloudflare Access דחה את הבקשה. צריך להוסיף את אסימון השירות שלו ככותרות: CF-Access-Client-Id ו-CF-Access-Client-Secret."
         },
         "headers": {
             "add": "הוספת כותרות",

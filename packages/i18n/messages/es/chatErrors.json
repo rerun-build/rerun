@@ -70,7 +70,8 @@
             "anthropicCredits": "Créditos de la API de Anthropic agotados",
             "grokNoSubscription": "Sin suscripción a Grok",
             "googleFreeTier": "{model} no está en el nivel gratuito de Google",
-            "antigravityVerify": "Google debe verificar esta cuenta"
+            "antigravityVerify": "Google debe verificar esta cuenta",
+            "kimiNoPlan": "Sin plan de Kimi Code"
         },
         "messages": {
             "openaiCredits": "Tu cuenta de la API de OpenAI no tiene créditos. Añade créditos en platform.openai.com, o cambia este coworker a otro modelo.",
@@ -96,7 +97,10 @@
             "sessionResets": "Tu plan de {plan} agotó su ventana de uso actual. Se recarga a las {resetsAt}; mientras tanto, cambia este coworker a otro modelo.",
             "session": "Tu plan de {plan} agotó su ventana de uso actual. Se recarga sola; mientras tanto, cambia este coworker a otro modelo.",
             "antigravityVerify": "Google retiene esta cuenta hasta que la verifiques. Inicia sesión en Antigravity con ella en un ordenador, sigue los pasos de Google y vuelve a enviar tu mensaje.",
-            "antigravityVerifyLink": "Google retiene esta cuenta hasta que la verifiques. Abre {url}, sigue los pasos de Google y vuelve a enviar tu mensaje."
+            "antigravityVerifyLink": "Google retiene esta cuenta hasta que la verifiques. Abre {url}, sigue los pasos de Google y vuelve a enviar tu mensaje.",
+            "kimiNoPlan": "Esta cuenta de Kimi no tiene un plan que incluya Kimi Code. Suscríbete a Plus o superior en kimi.com o cambia este coworker a otro proveedor.",
+            "monthlyResets": "Tu plan de {plan} alcanzó su límite mensual. Se reinicia: {resetsAt}. Hasta entonces, cambia este coworker a otro modelo.",
+            "monthly": "Tu plan de {plan} alcanzó su límite mensual. Cambia este coworker a otro modelo hasta que empiece el mes siguiente."
         }
     }
 }

@@ -69,6 +69,7 @@
             "openaiCredits": "Creditele OpenAI API s-au epuizat",
             "anthropicCredits": "Creditele Anthropic API s-au epuizat",
             "grokNoSubscription": "Niciun abonament Grok",
+            "kimiNoPlan": "Niciun plan Kimi Code",
             "googleFreeTier": "{model} nu este inclus în nivelul gratuit Google",
             "antigravityVerify": "Google trebuie să verifice acest cont"
         },
@@ -76,6 +77,8 @@
             "openaiCredits": "Contul dumneavoastră OpenAI API nu mai are credite. Adăugați credite pe platform.openai.com sau treceți acest coworker la alt model.",
             "anthropicCredits": "Contul dumneavoastră Anthropic API nu mai are credite. Adăugați credite în Anthropic Console, la Billing, sau treceți acest coworker la alt model.",
             "grokNoSubscription": "Acest cont xAI nu are un abonament Grok care include Grok Build. Abonați-vă pe grok.com sau treceți acest coworker la alt furnizor.",
+            "kimiNoPlan": "Acest cont Kimi nu are un plan care include Kimi Code. Abonați-vă la Plus sau superior pe kimi.com sau treceți acest coworker la alt furnizor.",
+            "googleFreeTier": "Nivelul gratuit Google nu include {model}. Activează facturarea pentru cheia ta AI Studio sau alege alt model.",
             "chatgptCredits": "Spațiul de lucru ChatGPT nu mai are credite. Adăugați credite în ChatGPT sau cereți-i proprietarului să o facă, ori treceți acest coworker la alt model.",
             "chatgptSpend": "Spațiul de lucru ChatGPT a atins plafonul de cheltuieli. Proprietarul îl poate mări; între timp, treceți acest coworker la alt model.",
             "opencodeCredits": "Nu mai aveți credite Console. Adăugați credite pe opencode.ai sau alegeți un model Go pentru a continua.",
@@ -91,12 +94,13 @@
             "spend": "Organizația dumneavoastră a atins limita lunară de cheltuieli {plan}. Un administrator o poate mări; între timp, treceți acest coworker la alt model.",
             "weeklyResets": "Planul dumneavoastră {plan} a atins limita săptămânală. Se resetează: {resetsAt}. Până atunci, treceți acest coworker la alt model.",
             "weekly": "Planul dumneavoastră {plan} a atins limita săptămânală. Treceți acest coworker la alt model până la începutul săptămânii următoare.",
+            "monthlyResets": "Planul dumneavoastră {plan} a atins limita lunară. Se resetează: {resetsAt}. Până atunci, treceți acest coworker la alt model.",
+            "monthly": "Planul dumneavoastră {plan} a atins limita lunară. Treceți acest coworker la alt model până la începutul lunii următoare.",
             "model": "Planul dumneavoastră {plan} a atins limita pentru {model}. Celelalte modele {plan} încă funcționează: treceți la unul dintre ele.",
             "sessionResets": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă la {resetsAt}; între timp, treceți acest coworker la alt model.",
             "session": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă automat; între timp, treceți acest coworker la alt model.",
             "antigravityVerify": "Google blochează acest cont până îl verificați. Conectați-vă cu el la Antigravity pe un computer, urmați pașii Google, apoi trimiteți din nou mesajul.",
-            "antigravityVerifyLink": "Google blochează acest cont până îl verificați. Deschideți {url}, urmați pașii Google, apoi trimiteți din nou mesajul.",
-            "googleFreeTier": "Nivelul gratuit Google nu include {model}. Activează facturarea pentru cheia ta AI Studio sau alege alt model."
+            "antigravityVerifyLink": "Google blochează acest cont până îl verificați. Deschideți {url}, urmați pașii Google, apoi trimiteți din nou mesajul."
         }
     }
 }

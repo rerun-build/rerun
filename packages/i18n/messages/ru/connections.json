@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro или Ultra",
                 "hint": "Войдите через аккаунт Google"
+            },
+            "kimi": {
+                "title": "Kimi Code",
+                "hint": "Войдите через аккаунт Kimi"
             }
         },
         "summary": "{kind} · {count, plural, one {# модель} few {# модели} many {# моделей} other {# модели}}",

@@ -70,7 +70,8 @@
             "anthropicCredits": "Anthropic API-tegoed op",
             "grokNoSubscription": "Geen Grok-abonnement",
             "googleFreeTier": "{model} zit niet in de gratis laag van Google",
-            "antigravityVerify": "Google moet dit account verifiëren"
+            "antigravityVerify": "Google moet dit account verifiëren",
+            "kimiNoPlan": "Geen Kimi Code-abonnement"
         },
         "messages": {
             "openaiCredits": "Je OpenAI API-account heeft geen tegoed meer. Voeg credits toe op platform.openai.com, of zet deze coworker op een ander model.",
@@ -96,7 +97,10 @@
             "sessionResets": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich weer om {resetsAt}; zet deze coworker in de tussentijd op een ander model.",
             "session": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich vanzelf weer; zet deze coworker in de tussentijd op een ander model.",
             "antigravityVerify": "Google houdt dit account tegen tot je het verifieert. Log er op een computer mee in bij Antigravity, volg de stappen van Google en verstuur je bericht opnieuw.",
-            "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw."
+            "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw.",
+            "kimiNoPlan": "Dit Kimi-account heeft geen abonnement met Kimi Code. Neem Plus of hoger op kimi.com, of zet deze coworker op een andere provider.",
+            "monthlyResets": "Je {plan}-abonnement heeft zijn maandlimiet bereikt. Die wordt gereset op {resetsAt}; zet deze coworker tot dan op een ander model.",
+            "monthly": "Je {plan}-abonnement heeft zijn maandlimiet bereikt. Zet deze coworker op een ander model tot de nieuwe maand begint."
         }
     }
 }

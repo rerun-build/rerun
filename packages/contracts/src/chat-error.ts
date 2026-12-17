@@ -68,6 +68,17 @@ export const ANTIGRAVITY_LIMIT = 'Google AI plan limit reached'
 export const ANTIGRAVITY_MODEL_NOT_IN_PLAN = 'Google AI plan does not include'
 export const ANTIGRAVITY_VERIFY_ACCOUNT = 'Google needs to verify this account'
 
+// What the engine stores when a Kimi Code plan refuses a run, in place of Kimi's own words: a spent window
+// ("Kimi Code limit reached: 5-hour window · resets Dec 18, 3:00 PM UTC", weekly or monthly), an account
+// whose plan has no Kimi Code (the Go tier, or no plan at all), a model the tier does not serve ("Kimi Code
+// plan does not include `kimi/k3.1-pro-highspeed`"), the account held to fewer requests at once, and a CLI
+// Kimi no longer serves.
+export const KIMI_LIMIT = 'Kimi Code limit reached'
+export const KIMI_NO_PLAN = 'No Kimi Code plan on this Kimi account'
+export const KIMI_MODEL_NOT_IN_PLAN = 'Kimi Code plan does not include'
+export const KIMI_CONCURRENCY = 'Kimi limits how many requests this account runs at once'
+export const KIMI_CLIENT_REFUSED = 'Kimi refused this version of Kimi Code CLI'
+
 // What the engine stores when a custom endpoint answers 402, ahead of the server's own sentence. What
 // a 402 means is up to each server, so the chat shows that sentence as it is.
 export const CUSTOM_ENDPOINT_REFUSED = 'Custom endpoint refused the request'
@@ -83,7 +94,7 @@ export const CUSTOM_ENDPOINT_REFUSED = 'Custom endpoint refused the request'
 // "The 'gpt-6-astra' model is not supported when using Codex with a ChatGPT account".
 // Shared with the engine's `classifyProviderError`, so both ends agree.
 export const SUBSCRIPTION_LIMIT =
-    /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include|google ai plan limit reached|google ai plan does not include|google needs to verify this account/i
+    /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include|google ai plan limit reached|google ai plan does not include|google needs to verify this account|kimi code limit reached|no kimi code plan on this kimi account|kimi code plan does not include/i
 
 // The subset of `SUBSCRIPTION_LIMIT` that names OpenAI: the engine's sentence, or OpenAI's own one,
 // which points at platform.openai.com. An OpenAI-compatible gateway answering `insufficient_quota`
@@ -108,7 +119,7 @@ export const CHATGPT_SPEND_CAP = /hit your spend cap set (?:in|by)/i
 // window that ran out. The chat words both the same way, but the engine reports it under its own
 // code: waiting for a reset does not bring the model back, and the funnel must not read it as a
 // spent quota.
-export const MODEL_NOT_IN_PLAN = /not supported when using codex with a chatgpt account|does not exist or you do not have access|requires usage credits|usage credits required|model_not_found|active opencode go subscription is required|grok plan does not include|google ai plan does not include/i
+export const MODEL_NOT_IN_PLAN = /not supported when using codex with a chatgpt account|does not exist or you do not have access|requires usage credits|usage credits required|model_not_found|active opencode go subscription is required|grok plan does not include|google ai plan does not include|kimi code plan does not include/i
 
 // OpenCode turns a Go model away when the account's privacy settings exclude it: served outside
 // Europe and the United States, or by an endpoint that trains on what it is sent. Only the account

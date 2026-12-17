@@ -70,7 +70,8 @@
             "anthropicCredits": "Anthropic API kredileri tükendi",
             "grokNoSubscription": "Grok aboneliği yok",
             "googleFreeTier": "{model}, Google'ın ücretsiz katmanında yok",
-            "antigravityVerify": "Google bu hesabı doğrulamalı"
+            "antigravityVerify": "Google bu hesabı doğrulamalı",
+            "kimiNoPlan": "Kimi Code planı yok"
         },
         "messages": {
             "openaiCredits": "OpenAI API hesabınızda kredi kalmadı. platform.openai.com üzerinden kredi ekleyin veya bu coworker'ı başka bir modele geçirin.",
@@ -96,7 +97,10 @@
             "sessionResets": "{plan} planınız mevcut kullanım penceresini tüketti. Yenilenme zamanı: {resetsAt}. Bu arada bu coworker'ı başka bir modele geçirin.",
             "session": "{plan} planınız mevcut kullanım penceresini tüketti. Kendiliğinden yenilenecek; bu arada bu coworker'ı başka bir modele geçirin.",
             "antigravityVerify": "Google, doğrulayana kadar bu hesabı bekletiyor. Bir bilgisayarda Antigravity'ye bu hesapla giriş yapın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin.",
-            "antigravityVerifyLink": "Google, doğrulayana kadar bu hesabı bekletiyor. {url} adresini açın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin."
+            "antigravityVerifyLink": "Google, doğrulayana kadar bu hesabı bekletiyor. {url} adresini açın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin.",
+            "kimiNoPlan": "Bu Kimi hesabının Kimi Code içeren bir planı yok. kimi.com üzerinden Plus veya üstüne abone olun ya da bu coworker'ı başka bir sağlayıcıya geçirin.",
+            "monthlyResets": "{plan} planınız aylık sınırına ulaştı. Sıfırlanma zamanı: {resetsAt}. O zamana kadar bu coworker'ı başka bir modele geçirin.",
+            "monthly": "{plan} planınız aylık sınırına ulaştı. Yeni ay başlayana kadar bu coworker'ı başka bir modele geçirin."
         }
     }
 }
