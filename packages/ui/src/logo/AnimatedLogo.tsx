@@ -3,7 +3,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 import { cn } from '../cn'
-import { BuddyArt, BuddyFigure } from './buddy/art'
+import { LogoBuddyArt, BuddyFigure } from './buddy/art'
 import { BRAND_BUDDY } from './buddy/config'
 
 const animatedLogoVariants = cva('relative inline-flex shrink-0 items-center justify-center', {
@@ -62,7 +62,7 @@ export function AnimatedLogo({ size = 'md', frame = true, loop = true, duration 
         <span data-slot="animated-logo" className={cn(animatedLogoVariants({ size, frame }), className)} {...rest}>
             <style>{KEYFRAMES}</style>
             <span data-buddy className="block size-full origin-bottom" style={{ animation }}>
-                {frame ? <BuddyArt config={BRAND_BUDDY} /> : <BuddyFigure config={BRAND_BUDDY} />}
+                {frame ? <LogoBuddyArt config={BRAND_BUDDY} /> : <BuddyFigure config={BRAND_BUDDY} />}
             </span>
         </span>
     )

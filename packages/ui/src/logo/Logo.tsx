@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import * as React from 'react'
 import { cn } from '../cn'
-import { BuddyArt } from './buddy/art'
+import { LogoBuddyArt } from './buddy/art'
 import { BRAND_BUDDY, COMPACT_BRAND_BUDDY } from './buddy/config'
 
 // The Buddy in one colour, in a 512 box: the round body, the visor cut out of it, the happy eyes inside.
@@ -31,7 +31,7 @@ type LogoProps = React.ComponentProps<'span'> &
 export function Logo({ size = 'md', compact = false, className, ...rest }: LogoProps) {
     return (
         <span data-slot="logo" className={cn(logoVariants({ size }), className)} {...rest}>
-            <BuddyArt config={compact ? COMPACT_BRAND_BUDDY : BRAND_BUDDY} />
+            <LogoBuddyArt config={compact ? COMPACT_BRAND_BUDDY : BRAND_BUDDY} />
         </span>
     )
 }

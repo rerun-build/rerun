@@ -579,7 +579,7 @@ const ORBIT = { cx: 512, cy: 520, r: 260 }
 const ANTENNA = { cx: 512, cy: 600, r: 300 }
 const DARKEST_BACKDROPS = ['ink', 'black']
 
-export function BuddyArt({ config }: { config: BuddyConfig }) {
+export function LogoBuddyArt({ config }: { config: BuddyConfig }) {
     const surface: Surface = { paint: COLORS[config.color], finish: config.finish, texture: config.texture }
     const backdrop = BACKDROPS[config.backdrop]
     const darkest = DARKEST_BACKDROPS.includes(config.backdrop)
