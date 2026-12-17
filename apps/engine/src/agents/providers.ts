@@ -29,13 +29,14 @@ import { openrouterStreamRetryMiddleware } from './openrouter-stream-retry.js'
 import { opencodeLanguageModel } from './opencode.js'
 import { grokLanguageModel } from './grok.js'
 import { antigravityLanguageModel } from './antigravity.js'
+import { kimiLanguageModel } from './kimi.js'
 import { customEndpointFetch } from './custom-endpoint-fetch.js'
 import { googleFetch } from './google-fetch.js'
 import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endpoint-wire.js'
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
 import { inlineThinkMiddleware } from './inline-think.js'
 import { agentProcessEnv } from './process-env.js'
-import { BRIDGE_SERVER_NAME, CLI_PROVIDERS, keepsAgyFileReader, type LoadedAgent } from './types.js'
+import { BRIDGE_SERVER_NAME, BRIDGE_TOOL_TIMEOUT_SEC, CLI_PROVIDERS, keepsAgyFileReader, type LoadedAgent } from './types.js'
 import { HUB_ROUTES, hubBaseUrl, hubCallerHeaders } from '../runtime/hub-fetch.js'
 import { COMPACTION_TRIGGER_RATIO } from '../runtime/compaction/config.js'
 
@@ -46,11 +47,6 @@ const OPENROUTER_DEFAULT_BASE_URL = 'https://openrouter.ai/api/v1'
 // Fail fast rather than let an older CLI misbehave: the app-server JSON-RPC protocol this provider
 // speaks landed in 0.144.
 const CODEX_MIN_VERSION = '0.144.0'
-
-// The bridged server carries Rerun's own tools, so a `tools/call` is a shell command or a whole
-// agent run, not an RPC. Both CLIs default to a 300s tool timeout, which abandons work the engine
-// finishes fine and leaves the caller with no way to recover the result.
-const BRIDGE_TOOL_TIMEOUT_SEC = 3600
 
 // The CLI is a transport for the subscription and nothing more: no built-in tool but its tool search and WebSearch
 // (Rerun's reach it bridged over MCP), no settings file, no prompt of its own. What it still does
@@ -432,6 +428,7 @@ export function modelFor(agent: LoadedAgent, override?: ModelOverride, tools?: T
     // A session of its own, closed with the call: nothing of a run, neither its tools nor its thread,
     // and none of Antigravity's own either.
     if (provider === 'antigravity') return antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system: options?.system }).model
+    if (provider === 'kimi') return kimiLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system: options?.system }).model
     if (provider === 'grok') {
         const grok = grokLanguageModel(agent.resolved.connection, model, oneShotSessionId(agent, options))
         return wrapLanguageModel({ model: grok.model, middleware: grok.middleware })
@@ -477,6 +474,11 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
     if (provider === 'antigravity') {
         const agy = antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system, effort, fileReader: keepsAgyFileReader(agent.config, !!readOnly), tools, mcpServers, screenshots, runSignal: call ? undefined : runSignal })
         return { model: wrapLanguageModel({ model: agy.model, middleware: [replies.middleware, cardTags, guard] }), close: agy.close, contextUsage: agy.contextUsage, quickReplies: replies.read }
+    }
+    // Kimi Code the same way, one turn at a time on each connection.
+    if (provider === 'kimi') {
+        const kimi = kimiLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system, effort, tools, mcpServers, screenshots, runSignal: call ? undefined : runSignal })
+        return { model: wrapLanguageModel({ model: kimi.model, middleware: [replies.middleware, cardTags, guard] }), close: kimi.close, contextUsage: kimi.contextUsage, quickReplies: replies.read }
     }
     if (provider === 'claude') {
         // A voice call keeps one CLI for all its turns: its context capture and its bridge are the call's.

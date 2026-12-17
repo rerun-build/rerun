@@ -54,7 +54,6 @@ const kimi = pinnedCli({
 // A machine Moonshot publishes no CLI for runs a Kimi Code plan only on a binary of its own (`RERUN_KIMI_PATH`).
 export const kimiRunsHere = kimi.runsHere
 export const installedKimiPath = kimi.installedPath
-export const kimiPath = kimi.path
 export const updateInstalledKimi = kimi.updateInstalled
 
 // `kimi login` opens a browser on the sign-in link before it prints it: a box has none, and a desktop

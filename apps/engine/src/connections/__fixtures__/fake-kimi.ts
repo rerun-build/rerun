@@ -1,7 +1,21 @@
 import { chmodSync, existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
+// What `kimi acp` plays: the steps of a turn (an update, `{ waitMs }`, `{ callTool }`), the end of a turn,
+// and the refusals measured on a real account.
+export type FakeKimiAcp = {
+    turn?: Array<Record<string, unknown>>
+    stopReason?: string
+    usage?: Record<string, number>
+    goneSessions?: string[]
+    refusedModels?: string[]
+    noPlan?: boolean
+    signedOut?: boolean
+    mode?: string
+}
+
 export type FakeKimiSettings = {
+    acp?: FakeKimiAcp
     accountId?: string
     refreshToken?: string
     approved?: string[]

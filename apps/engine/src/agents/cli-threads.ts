@@ -1,6 +1,6 @@
 import type { Provider } from '@rerun/contracts'
 
-// The thread a CLI session can pick up again: Codex's thread, Antigravity's session. Codex keys
+// The thread a CLI session can pick up again: Codex's thread, Antigravity's or Kimi Code's session. Codex keys
 // OpenAI's prompt cache on the thread id, so a session that opened a new thread on every message
 // never read its prompt from the cache; Antigravity resumes its session without the history being
 // sent again. Kept in memory: an engine restart costs one uncached message per session, nothing more.
@@ -12,11 +12,12 @@ type ProviderMetadata = Record<string, Record<string, unknown> | undefined> | un
 export function resumeThreadOptions(provider: Provider, threadId: string): Record<string, Record<string, string>> | undefined {
     if (provider === 'codex') return { 'codex-app-server': { threadId } }
     if (provider === 'antigravity') return { antigravity: { sessionId: threadId } }
+    if (provider === 'kimi') return { kimi: { sessionId: threadId } }
     return undefined
 }
 
 export function cliThreadIdOf(providerMetadata: ProviderMetadata): string | undefined {
-    const id = providerMetadata?.['codex-app-server']?.threadId ?? providerMetadata?.antigravity?.sessionId
+    const id = providerMetadata?.['codex-app-server']?.threadId ?? providerMetadata?.antigravity?.sessionId ?? providerMetadata?.kimi?.sessionId
     return typeof id === 'string' && id ? id : undefined
 }
 

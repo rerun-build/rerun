@@ -9,9 +9,14 @@ export type { McpServer, AgentConfig, AgentSetup, Verbosity } from '@rerun/contr
 // the server in its config and holds none of its tools.
 export const BRIDGE_SERVER_NAME = 'rerun'
 
+// The bridged server carries Rerun's own tools, so a `tools/call` is a shell command or a whole
+// agent run, not an RPC. The CLIs default to a 300s tool timeout (Kimi Code to 60 s), which abandons
+// work the engine finishes fine and leaves the caller with no way to recover the result.
+export const BRIDGE_TOOL_TIMEOUT_SEC = 3600
+
 // Providers that delegate the whole agentic loop to a local CLI: they run their own tools, so
 // Rerun's tools reach them bridged as an MCP server rather than through the AI SDK `tools` param.
-export const CLI_PROVIDERS = new Set<Provider>(['claude', 'codex', 'antigravity'])
+export const CLI_PROVIDERS = new Set<Provider>(['claude', 'codex', 'antigravity', 'kimi'])
 
 // Antigravity's own `read_file`, its permission granted by the engine, reads whatever the engine's
 // user can, past the root of the fs tools and the block an outside text is wrapped in. Only a run that

@@ -5,9 +5,11 @@
 // codes) or the code expires (`expiresInSec`); approved, it writes what the real CLI writes in
 // KIMI_CODE_HOME and exits 0. The engine hands the CLI an emptied environment, so the test's settings
 // come from `<this script>.json`, re-read while it waits; what it did goes to `<this script>.log`.
+// `acp` serves the protocol from the settings' `acp` (see serveAcp).
 import { spawnSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { createInterface } from 'node:readline'
 
 const settingsFile = `${process.argv[1]}.json`
 const readSettings = () => (existsSync(settingsFile) ? JSON.parse(readFileSync(settingsFile, 'utf8')) : {})
@@ -24,10 +26,14 @@ function accessTokenOf(accountId) {
     return `${part({ alg: 'HS256', typ: 'JWT' })}.${part({ user_id: accountId, exp: Math.floor(Date.now() / 1000) + 900 })}.signature`
 }
 
-function writeSignIn(settings) {
+function writeCredentials(settings) {
     mkdirSync(`${home}/credentials`, { recursive: true, mode: 0o700 })
     const token = { access_token: accessTokenOf(settings.accountId ?? 'user-1'), refresh_token: settings.refreshToken ?? 'refresh-1', expires_at: Math.floor(Date.now() / 1000) + 900, scope: 'kimi-code', token_type: 'Bearer', expires_in: 900 }
     writeFileSync(`${home}/credentials/${CREDENTIALS}.json`, `${JSON.stringify(token, null, 2)}\n`, { mode: 0o600 })
+}
+
+function writeSignIn(settings) {
+    writeCredentials(settings)
     writeFileSync(`${home}/config.toml`, `default_model = "kimi-code/kimi-for-coding"\n\n[providers."managed:kimi-code"]\nbase_url = "https://api.kimi.ai/coding/v1"\ntype = "kimi"\napi_key = ""\n\n[providers."managed:kimi-code".oauth]\nstorage = "file"\nkey = "oauth/${CREDENTIALS}"\noauth_host = "https://auth.kimi.ai"\n`, { mode: 0o600 })
     writeFileSync(`${home}/region.json`, JSON.stringify({ region: 'global' }), { mode: 0o600 })
 }
@@ -68,12 +74,147 @@ function login() {
     }, 25)
 }
 
+// What `session/prompt` answers on an account without a Kimi Code plan (measured on 17/12/2026).
+const NO_PLAN = 'Authentication required: Your current subscription does not have access to Kimi Code right now. Upgrade your plan to keep coding with Kimi Code: https://www.kimi.com/code/#pricing'
+
+const MODELS = [
+    ['kimi-for-coding', 'K2.8 Preview'],
+    ['kimi-for-coding-highspeed', 'K2.7 Code Highspeed'],
+    ['k3', 'K3 (Retiring Dec 18)'],
+    ['k3-256k', 'K3-256k (Retiring Dec 18)'],
+    ['k3.1-pro', 'K3.1 Pro'],
+    ['k3.1-pro-highspeed', 'K3.1 Pro Highspeed 2x Usage Cost'],
+]
+
+// The config options of `session/new` as 2.10.1 lists them.
+function configOptions(current) {
+    return [
+        { type: 'select', id: 'model', name: 'Model', category: 'model', currentValue: current.model, options: MODELS.map(([id, name]) => ({ value: `kimi-code/${id}`, name })) },
+        { type: 'select', id: 'thinking', name: 'Thinking', category: 'thought_level', currentValue: current.thinking, options: ['low', 'high', 'max'].map(value => ({ value, name: `Thinking ${value}` })) },
+        { type: 'select', id: 'mode', name: 'Mode', category: 'mode', currentValue: current.mode, options: ['default', 'plan', 'auto', 'yolo'].map(value => ({ value, name: value })) },
+    ]
+}
+
+// A tool of the MCP server the session was handed, called the way a client of Streamable HTTP does.
+async function callMcpTool(server, name, args) {
+    const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...Object.fromEntries((server.headers ?? []).map(header => [header.name, header.value])) }
+    const post = async (id, method, params) => (await fetch(server.url, { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', id, method, params }) })).json()
+    await post(1, 'initialize', { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'fake-kimi', version: '2.10.1' } })
+    const answer = await post(2, 'tools/call', { name, arguments: args })
+    return answer.result ?? { content: [{ type: 'text', text: answer.error?.message ?? 'no answer' }], isError: true }
+}
+
+// The ACP server, as far as 2.10.1 was measured without a plan (`acp-account-summary.json`): the
+// options of a session, the `-32000` of an account without Kimi Code. A turn plays `acp.turn`: an update
+// sent as it is, `{ waitMs }`, `{ askPermission: { title } }` for a tool of its own, `{ rotateRefreshTo }`
+// (a refresh of the sign-in, as the CLI does mid-turn), or `{ callTool: { name, arguments } }`, which
+// asks the permission, then calls that tool of the session's `rerun` server. Everything received is
+// written to the log.
+function serveAcp() {
+    const send = message => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`)
+    log({ argv: args, home })
+    const sessions = new Map()
+    let created = 0
+    let active = 0
+    let nextRequest = 1000
+    const answers = new Map()
+    const ask = (method, params) =>
+        new Promise(resolve => {
+            const id = nextRequest++
+            answers.set(id, resolve)
+            send({ id, method, params })
+        })
+    const turn = async (id, session) => {
+        const acp = readSettings().acp ?? {}
+        active++
+        log({ promptStarted: session.id, active })
+        for (const step of acp.turn ?? [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'ok' } }]) {
+            if (session.cancelled) break
+            if (step.waitMs) {
+                const until = Date.now() + step.waitMs
+                while (Date.now() < until && !session.cancelled) await new Promise(resolve => setTimeout(resolve, 20))
+                continue
+            }
+            if (step.askPermission) {
+                const toolCall = { sessionUpdate: 'tool_call', toolCallId: `call_${randomBytes(3).toString('hex')}`, title: step.askPermission.title, kind: 'execute', status: 'pending' }
+                const outcome = await ask('session/request_permission', { sessionId: session.id, toolCall, options: [{ optionId: 'approve', name: 'Approve', kind: 'allow_once' }, { optionId: 'reject', name: 'Reject', kind: 'reject_once' }] })
+                log({ permission: step.askPermission.title, outcome })
+                continue
+            }
+            if (step.rotateRefreshTo) {
+                writeCredentials({ ...readSettings(), refreshToken: step.rotateRefreshTo })
+                continue
+            }
+            if (step.callTool) {
+                const toolCallId = `call_${randomBytes(3).toString('hex')}`
+                const title = `mcp__rerun__${step.callTool.name}`
+                const toolCall = { sessionUpdate: 'tool_call', toolCallId, title, kind: 'other', status: 'pending', rawInput: step.callTool.arguments ?? {} }
+                send({ method: 'session/update', params: { sessionId: session.id, update: toolCall } })
+                const outcome = await ask('session/request_permission', { sessionId: session.id, toolCall, options: [{ optionId: 'approve', name: 'Approve', kind: 'allow_once' }, { optionId: 'reject', name: 'Reject', kind: 'reject_once' }] })
+                log({ permission: title, outcome })
+                if (outcome?.outcome?.optionId !== 'approve') {
+                    send({ method: 'session/update', params: { sessionId: session.id, update: { sessionUpdate: 'tool_call_update', toolCallId, status: 'failed', rawOutput: 'Rejected by the user' } } })
+                    continue
+                }
+                const server = session.mcpServers.find(entry => entry.name === 'rerun')
+                const result = await callMcpTool(server, step.callTool.name, step.callTool.arguments ?? {})
+                const text = (result.content ?? []).filter(part => part.type === 'text').map(part => part.text).join('\n')
+                send({ method: 'session/update', params: { sessionId: session.id, update: { sessionUpdate: 'tool_call_update', toolCallId, status: result.isError ? 'failed' : 'completed', rawOutput: text } } })
+                continue
+            }
+            send({ method: 'session/update', params: { sessionId: session.id, update: step } })
+        }
+        active--
+        log({ promptEnded: session.id })
+        const cancelled = session.cancelled
+        session.cancelled = false
+        if (acp.noPlan && !cancelled) return send({ id, error: { code: -32000, message: NO_PLAN } })
+        send({ id, result: { stopReason: cancelled ? 'cancelled' : (acp.stopReason ?? 'end_turn'), usage: acp.usage ?? { inputTokens: 100, outputTokens: 30, thoughtTokens: 10, cachedReadTokens: 400, totalTokens: 540 } } })
+    }
+    createInterface({ input: process.stdin }).on('line', line => {
+        const message = JSON.parse(line)
+        log(message)
+        if (message.id !== undefined && !message.method) return answers.get(message.id)?.(message.result ?? message.error)
+        const { id, method, params } = message
+        const acp = readSettings().acp ?? {}
+        if (method === 'initialize') return send({ id, result: { protocolVersion: 1, agentInfo: { name: 'Kimi Code CLI', version: '2.10.1' }, agentCapabilities: { loadSession: true, promptCapabilities: { image: true }, mcpCapabilities: { http: true, sse: true } }, authMethods: [{ id: 'login', name: 'Login', type: 'terminal', args: ['--login'] }] } })
+        if (method === 'session/new') {
+            if (acp.signedOut) return send({ id, error: { code: -32000, message: 'Authentication required' } })
+            const session = { id: `session_${++created}`, mcpServers: params.mcpServers ?? [], current: { model: 'kimi-code/kimi-for-coding', thinking: 'max', mode: acp.mode ?? 'default' }, cancelled: false }
+            sessions.set(session.id, session)
+            return send({ id, result: { sessionId: session.id, configOptions: configOptions(session.current) } })
+        }
+        if (method === 'session/resume') {
+            if ((acp.goneSessions ?? []).includes(params.sessionId)) return send({ id, error: { code: -32002, message: `Session not found: ${params.sessionId}` } })
+            const session = sessions.get(params.sessionId) ?? { id: params.sessionId, current: { model: 'kimi-code/kimi-for-coding', thinking: 'max', mode: 'default' }, cancelled: false }
+            session.mcpServers = params.mcpServers ?? []
+            sessions.set(session.id, session)
+            return send({ id, result: { configOptions: configOptions(session.current) } })
+        }
+        if (method === 'session/set_config_option') {
+            if ((acp.refusedModels ?? []).includes(params.value)) return send({ id, error: { code: -32602, message: `Unknown model: ${params.value}` } })
+            const session = sessions.get(params.sessionId)
+            if (session) session.current[params.configId] = params.value
+            return send({ id, result: { configOptions: configOptions(session?.current ?? {}) } })
+        }
+        if (method === 'session/prompt') return void turn(id, sessions.get(params.sessionId))
+        if (method === 'session/cancel') {
+            const session = sessions.get(params.sessionId)
+            if (session) session.cancelled = true
+            return
+        }
+        if (method === 'session/close') return send({ id, result: {} })
+        if (id !== undefined) send({ id, error: { code: -32601, message: `unknown ${method}` } })
+    })
+}
+
 const commands = {
     '--version': () => {
         process.stdout.write('2.10.1\n')
         process.exit(0)
     },
     login,
+    acp: serveAcp,
 }
 
 const command = commands[args[0]]
