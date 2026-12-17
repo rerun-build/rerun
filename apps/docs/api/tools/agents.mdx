@@ -349,6 +349,14 @@ Only an admin can call it. A key whose creator is no longer an admin is refused 
 }
 ```
 
+## enable_smart_routing_for_all
+
+Puts every coworker of the workspace on [Smart routing](/agents/configure#smart-routing) at once. Each one keeps its model, which runs the conversations no route fits, and its own routes if it has some; one already on it is left as it is. [`update_agent`](#update_agent) with a model takes a coworker off Smart routing again.
+
+Only an admin can call it ("Only an admin can manage AI providers"). It is refused until the workspace has Smart routing switched on with at least one route: "Switch on Smart routing and add a route first".
+
+It takes no parameter, and answers `switched` (how many moved), `alreadyOn` (how many were on it already) and `failed` (the names of the coworkers its machine did not move).
+
 ## delete_agent
 
 Permanently deletes a coworker with its skills, scheduled tasks, memory and workspace files. Irreversible.
