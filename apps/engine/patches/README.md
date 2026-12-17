@@ -26,6 +26,12 @@ Touches `dist/index.js` and `dist/index.cjs`, and the types `dist/index.d.ts`, `
   Why: the engine opens the CLI's tool search (`CLAUDE_TOOL_SEARCH`), so the servers of the coworker and
   of the Vault wait behind it instead of sending every schema on every call (RER-851); the bridge marks
   Rerun's own tools `alwaysLoad`, so they stay in every call. Covered by `src/agents/providers.test.ts`.
+- **The usage of the turn goes out as it grows.** Each `message_start` of a model call (its input and
+  cache) and each `message_delta` (its real output: the assistant message holds a placeholder) sends a
+  `raw` part `{ rerunTurnUsage }`, the sum of the turn's calls in the shape of the `finish` usage; a
+  sub-agent's calls are left out. Why: the usage only came with the CLI's `result`, so a turn stopped or
+  failed before it counted nothing (RER-1087); the engine reads the part and drops it
+  (`src/runtime/run/live-usage.ts`). Covered by `src/agents/claude-live-usage.test.ts`.
 
 ## `ai-sdk-provider-codex-cli@1.3.1.patch`
 
@@ -51,7 +57,13 @@ Touches `dist/index.js`, `dist/index.cjs` and the types `dist/index.d.ts`, `dist
 - **Usage counts the whole turn.** The `thread/tokenUsage/updated` handler reports the thread total less
   what the thread held before the turn, instead of `tokenUsage.last`. Why: a turn makes one model call
   per tool round and `last` is only the latest call, so the usage reported for a turn was
-  too low. It falls back to `last` when the app-server sends no total. No test covers this change yet.
+  too low. It falls back to `last` when the app-server sends no total. Covered by
+  `src/agents/codex-app-server-live-usage.test.ts`.
+- **The usage of the turn goes out as it grows.** Each usage update also sends a `raw` part
+  `{ rerunTurnUsage }` with the usage of the turn so far, whatever `includeRawChunks` says. Why: a turn
+  stopped or failed before its finish only sent an error, and what it spent was lost (RER-1087); the engine
+  reads the part and drops it (`src/runtime/run/live-usage.ts`). Covered by
+  `src/agents/codex-app-server-live-usage.test.ts`.
 - **The app-server is closed through stdin, and `close()` waits for it.** Every place that kills the
   app-server (`close()`, the two teardown paths, the idle timeout) first ends its stdin, and `close()`
   resolves only once the process has exited. Why: a refused signal (`kill` failing with `EACCES`) left the

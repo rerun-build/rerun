@@ -1,4 +1,4 @@
-import { and, desc, eq, getTableColumns, gte, isNull, ne, or, sql } from 'drizzle-orm'
+import { and, desc, eq, getTableColumns, gte, isNull, lte, ne, or, sql } from 'drizzle-orm'
 import type { SQLiteColumn } from 'drizzle-orm/sqlite-core'
 import { COMPACTION_FINISH_REASON, type ContextOccupancy, type RunStarter } from '@rerun/contracts'
 import { getSystemDb, type SystemDb } from '../systemDb.js'
@@ -203,7 +203,9 @@ const conversationTokens = (column: SQLiteColumn) => sql<number | null>`sum(CASE
 // A run that ends badly has no total from the provider: what its steps already spent is the sum
 // of their own rows. A column no step reported stays null rather than reading as zero. As in
 // `finishRun`, a compaction summary adds its cost to the run's, not its tokens.
-async function stepUsageOf(db: SystemDb['db'], runId: string) {
+// `throughStep`: only the model steps of the attempts a backup took the run over from. A summary is
+// left out, cost included: the backup numbers its own from the SDK's step, and counts their cost itself.
+async function stepUsageOf(db: SystemDb['db'], runId: string, throughStep?: number) {
     const [usage] = await db
         .select({
             inputTokens: conversationTokens(runSteps.inputTokens),
@@ -215,8 +217,15 @@ async function stepUsageOf(db: SystemDb['db'], runId: string) {
             costMicros: sql<number | null>`sum(${runSteps.costMicros})`,
         })
         .from(runSteps)
-        .where(eq(runSteps.runId, runId))
+        .where(throughStep === undefined ? eq(runSteps.runId, runId) : and(eq(runSteps.runId, runId), lte(runSteps.stepNumber, throughStep), or(isNull(runSteps.finishReason), ne(runSteps.finishReason, COMPACTION_FINISH_REASON))))
     return usage
+}
+
+export type StepsUsage = Awaited<ReturnType<typeof stepUsageOf>>
+
+export async function earlierAttemptsUsage(agentId: string, runId: string, throughStep: number): Promise<StepsUsage> {
+    const { db } = await getSystemDb(agentId)
+    return stepUsageOf(db, runId, throughStep)
 }
 
 export async function failRun(agentId: string, id: string, error: string): Promise<void> {

@@ -5,6 +5,7 @@ import { insertRunStep, insertToolCall } from '../../db/repos/telemetry.js'
 import { newId, nowIso } from '../../lib/ids.js'
 import { parseJsonOr } from '../../lib/json.js'
 import { cacheWriteSplit, notePrefix } from './cache-telemetry.js'
+import { liveUsageOf, type TurnUsage } from './live-usage.js'
 
 type WrapStream = NonNullable<LanguageModelMiddleware['wrapStream']>
 type StreamResult = Awaited<ReturnType<Parameters<WrapStream>[0]['doStream']>>
@@ -56,8 +57,9 @@ export type LiveToolCall = { toolCallId: string; toolName: string; input: unknow
 
 // A CLI runs its own tools inside one step that lasts the whole turn. The raw stream is read rather
 // than `onChunk`: the SDK turns a failed result into a `tool-error`, which `onChunk` never sees, and
-// drops the `preliminary` flag of the command output Codex streams before a call ends.
-export function liveToolCallMiddleware(onResult: (call: LiveToolCall) => void): LanguageModelMiddleware {
+// drops the `preliminary` flag of the command output Codex streams before a call ends. The usage of the
+// turn so far comes the same way, and goes no further: the SDK has no part for it.
+export function liveToolCallMiddleware(onResult: (call: LiveToolCall) => void, onUsage: (usage: TurnUsage) => void): LanguageModelMiddleware {
     return {
         specificationVersion: 'v3',
         async wrapStream({ doStream }) {
@@ -68,6 +70,8 @@ export function liveToolCallMiddleware(onResult: (call: LiveToolCall) => void): 
                 stream: result.stream.pipeThrough(
                     new TransformStream<StreamPart, StreamPart>({
                         transform(part, controller) {
+                            const usage = liveUsageOf(part)
+                            if (usage) return onUsage(usage)
                             controller.enqueue(part)
                             if (part.type === 'tool-call' && part.providerExecuted) {
                                 calls.set(part.toolCallId, { toolName: part.toolName, input: part.input === '' ? {} : parseJsonOr(part.input, part.input) })

@@ -51,6 +51,7 @@ import { prepareRun } from './run/preparation.js'
 import { settleRun, type Settlement } from './run/settlement.js'
 import type { AttemptState } from './run/state.js'
 import { liveToolCallMiddleware, recordStepTelemetry, recordToolCall, type LiveToolCall } from './run/step-telemetry.js'
+import { stepUsageOf, type TurnUsage } from './run/live-usage.js'
 import { continuationTurn, modelTurnText, turnContext, userTurn } from './run/turn-message.js'
 
 // `awaitingHuman`: the turn ended on a card (a question, an approval) and the work it was for has
@@ -182,6 +183,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         compactWhenIdle: undefined,
         lastContextTokens: 0,
         steps: handover?.steps ?? 0,
+        writeUnfinishedStep: async () => {},
         afterSignInRenewal: handover?.afterSignInRenewal ?? false,
         settled: false,
     }
@@ -288,7 +290,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     }
 
     const endRun = (settlement: Settlement): Promise<AttemptOutcome> =>
-        settleRun({ state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCliThread, closeOrForgetThread, handOver, resolveStored, resolveSettled }, settlement)
+        settleRun({ state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, stepsBefore: handover?.steps ?? 0, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCliThread, closeOrForgetThread, handOver, resolveStored, resolveSettled }, settlement)
 
     // The one and only terminal path of a run. `streamText` gives no guarantee that `onFinish` or
     // `onError` is ever called -- a CLI provider that wedges on an expired token simply stops
@@ -449,8 +451,23 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                 .then(() => recordToolCall({ agentId: agent.id, sessionId, runId: run.id }, stepNumber, call, call))
                 .catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'recording a tool call mid-turn failed'))
         }
+        // The usage of a CLI turn so far: its own step is written only once the turn ends (RER-1087).
+        let liveUsage: TurnUsage | undefined
+        let unfinishedStepWritten = false
+        const telemetryOf = (stepNumber: number, durationMs: number, costMicros: number | null) => ({ agentId: agent.id, sessionId, runId: run.id, provider, model, stepNumber, durationMs, costMicros })
+        state.writeUnfinishedStep = async finishReason => {
+            if (!liveUsage) return
+            const usage = stepUsageOf(liveUsage)
+            liveUsage = undefined
+            unfinishedStepWritten = true
+            state.steps += 1
+            await bumpRunStep(agent.id, run.id, state.steps).catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'bumping the run step failed'))
+            await liveToolWrites
+            const calls = [...liveToolCalls].map(toolCallId => ({ toolCallId, toolName: '' }))
+            await recordStepTelemetry(telemetryOf(state.steps, Date.now() - lastStepAt, null), { finishReason, usage, toolCalls: calls }, liveToolCalls).catch(err => logger.warn({ err, agent: agent.id }, 'record step telemetry failed'))
+        }
         const result = streamText({
-            model: runtime.cli ? wrapLanguageModel({ model: resolvedModel.model, middleware: liveToolCallMiddleware(recordLiveToolCall) }) : resolvedModel.model,
+            model: runtime.cli ? wrapLanguageModel({ model: resolvedModel.model, middleware: liveToolCallMiddleware(recordLiveToolCall, usage => (liveUsage = usage)) }) : resolvedModel.model,
             system: cached.system,
             // A call's Claude Code already holds the conversation: from its second turn on, only the new
             // message goes. Codex resumes its thread, which already sends only the new turn.
@@ -481,6 +498,11 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             experimental_onToolCallFinish: event => toolLoop.onToolCallFinish(event),
             onStepFinish: async step => {
                 streamed.stepFinished(step.response.messages)
+                // The empty step the SDK closes after a CLI error, once the end of the run wrote the turn.
+                if (unfinishedStepWritten) return
+                // A CLI that failed in the middle of its turn closes it with no usage: what it reported so far stands for it.
+                const stepUsage = step.usage.inputTokens === undefined && liveUsage ? stepUsageOf(liveUsage) : undefined
+                liveUsage = undefined
                 state.steps += 1
                 state.lastContextTokens = (step.usage.inputTokens ?? 0) + (step.usage.outputTokens ?? 0)
                 const now = Date.now()
@@ -490,7 +512,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                 if (stepCostMicros !== null) runCostMicros = (runCostMicros ?? 0) + stepCostMicros
                 await bumpRunStep(agent.id, run.id, state.steps).catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'bumping the run step failed'))
                 await liveToolWrites
-                await recordStepTelemetry({ agentId: agent.id, sessionId, runId: run.id, provider, model, stepNumber: state.steps, durationMs, costMicros: stepCostMicros }, step, liveToolCalls).catch(err => logger.warn({ err, agent: agent.id }, 'record step telemetry failed'))
+                const recorded = stepUsage ? { finishReason: step.finishReason, text: step.text, usage: stepUsage, providerMetadata: step.providerMetadata, request: step.request, toolCalls: step.toolCalls, toolResults: step.toolResults } : step
+                await recordStepTelemetry(telemetryOf(state.steps, durationMs, stepCostMicros), recorded, liveToolCalls).catch(err => logger.warn({ err, agent: agent.id }, 'record step telemetry failed'))
             },
             onError: async ({ error }) => {
                 if (controller.signal.aborted) {

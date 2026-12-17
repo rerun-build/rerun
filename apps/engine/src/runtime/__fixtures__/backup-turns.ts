@@ -52,7 +52,7 @@ export function toolsRegistryMock(turns: BackupTurns) {
     }
 }
 
-const finish = { type: 'finish', finishReason: { unified: 'stop' }, usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 } }
+const finish = { type: 'finish', finishReason: { unified: 'stop' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } } }
 
 export async function providersMock<Actual extends object>(actual: Actual, turns: BackupTurns) {
     const { MockLanguageModelV3 } = await import('ai/test')

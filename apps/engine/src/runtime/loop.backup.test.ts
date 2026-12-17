@@ -108,13 +108,14 @@ describe('a turn whose subscription runs out moves to a backup', () => {
     it('keeps what the first model said and asks the backup to carry on', async () => {
         answers.set(primary, 'limit-after-text')
 
-        const { outcome, sessionId } = await send('draft the report')
+        const { outcome, run, sessionId } = await send('draft the report')
 
         expect(outcome.kind).toBe('done')
         const rows = await listMessages(id, sessionId)
         expect(rows.map(row => row.role)).toEqual(['user', 'assistant', 'assistant'])
         expect(rows[1].contentJson).toContain('Pulling the deals.')
         expect(storedSwitches(rows)).toHaveLength(1)
+        expect(await getRun(id, run.runId)).toMatchObject({ status: 'done', stepCount: 2, inputTokens: 2, outputTokens: 2, totalTokens: 4 })
     })
 
     it('keeps the tools a turn ran before its plan ran out, and the backup carries on from them', async () => {

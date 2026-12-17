@@ -12,10 +12,11 @@ import { forgetCredentialRejected } from '../../connections/credential-rejection
 import { clearPlanLimitLatch } from '../../connections/plan-limits.js'
 import { setAgentStatus } from '../../db/repos/agents.js'
 import { appendMessage } from '../../db/repos/messages.js'
-import { cancelRun, failRun, finishRun } from '../../db/repos/runs.js'
+import { cancelRun, earlierAttemptsUsage, failRun, finishRun, type StepsUsage } from '../../db/repos/runs.js'
 import { touchSession } from '../../db/repos/sessions.js'
 import type { MessageRow } from '../../db/schema.js'
 import { nowIso } from '../../lib/ids.js'
+import { sum } from '../../lib/sum.js'
 import { logger } from '../../lib/logger.js'
 import { canonicalHitlName, findPendingHitl, isHitlToolName, type PendingHitl } from '../../tools/builtin/hitl.js'
 import { clearBudgetLatch } from '../budget-latch.js'
@@ -58,6 +59,8 @@ type RunEnd = {
     startedAt: number
     override: ModelOverride | undefined
     resume: LimitResume | undefined
+    // The steps of the attempts a backup took this run over from.
+    stepsBefore: number
     controller: AbortController
     tried: Set<string>
     triedModels: Set<string>
@@ -74,6 +77,22 @@ type RunEnd = {
     handOver: (to: RunModel, options?: { afterSignInRenewal?: boolean; reason?: SwitchReason }) => Promise<AttemptOutcome>
     resolveStored: () => void
     resolveSettled: (outcome: AttemptOutcome) => void
+}
+
+const counted = (value: number | null | undefined): number | undefined => value ?? undefined
+
+// The usage of a backup's turn is its own: the run also spent what the attempts before it did.
+function withEarlierAttempts(usage: LanguageModelUsage, earlier: StepsUsage): LanguageModelUsage {
+    return {
+        ...usage,
+        inputTokens: sum(usage.inputTokens, counted(earlier.inputTokens)),
+        outputTokens: sum(usage.outputTokens, counted(earlier.outputTokens)),
+        totalTokens: sum(usage.totalTokens, counted(earlier.totalTokens)),
+        reasoningTokens: sum(usage.reasoningTokens, counted(earlier.reasoningTokens)),
+        cachedInputTokens: sum(usage.cachedInputTokens, counted(earlier.cachedInputTokens)),
+        inputTokenDetails: { ...usage.inputTokenDetails, cacheReadTokens: sum(usage.inputTokenDetails.cacheReadTokens, counted(earlier.cachedInputTokens)), cacheWriteTokens: sum(usage.inputTokenDetails.cacheWriteTokens, counted(earlier.cacheWriteTokens)) },
+        outputTokenDetails: { ...usage.outputTokenDetails, reasoningTokens: sum(usage.outputTokenDetails.reasoningTokens, counted(earlier.reasoningTokens)) },
+    }
 }
 
 function canonicalizeHitlNames(messages: ModelMessage[]): ModelMessage[] {
@@ -95,7 +114,7 @@ function canonicalizeHitlNames(messages: ModelMessage[]): ModelMessage[] {
 // Writes what the turn leaves behind (the transcript, the run row, the session), frees the agent
 // and tells the hub, in that order.
 export async function settleRun(end: RunEnd, settlement: Settlement): Promise<AttemptOutcome> {
-    const { state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCliThread, closeOrForgetThread, handOver, resolveStored, resolveSettled } = end
+    const { state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, stepsBefore, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCliThread, closeOrForgetThread, handOver, resolveStored, resolveSettled } = end
     await state.appendP.catch(() => {})
     if (!readOnly) await fileRunWrites({ agentId: state.agent.id, author: fileAuthorOf(state.agent.config.name, routineOf(trigger)), sinceMs: startedAt })
 
@@ -126,19 +145,21 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         // A check-in's thread holds its read-only prompt: a reply in the thread it opened starts
         // a new one, on the chat's brief.
         if (providerRuntime(state.provider).keepsThread) await (readOnly ? Promise.resolve(forgetCliThread(state.agent.id, sessionId)) : keepCliThread()).catch(() => forgetCliThread(state.agent.id, sessionId))
-        await finishRun(state.agent.id, run.id, settlement.usage, state.steps, settlement.costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
+        const earlier = stepsBefore > 0 ? await earlierAttemptsUsage(state.agent.id, run.id, stepsBefore).catch(failed('reading the attempts before the backup')) : undefined
+        usage = earlier && settlement.usage ? withEarlierAttempts(settlement.usage, earlier) : settlement.usage
+        costMicros = earlier ? (sum(counted(settlement.costMicros), counted(earlier.costMicros)) ?? null) : settlement.costMicros
+        await finishRun(state.agent.id, run.id, usage, state.steps, costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
         await touchSession(state.agent.id, sessionId).catch(failed('touching the session'))
         // A conversation someone may come back to, and that the run did not just summarise itself.
         if (state.compactWhenIdle && !pending && !readOnly && trigger.source === 'chat' && !cachesBriefly(trigger) && !state.inRunSummary && !state.agent.config.ephemeral && state.lastContextTokens >= COMPACTION_IDLE_MIN_TOKENS) armIdleCompaction(state.agent.id, sessionId, state.compactWhenIdle)
         text = settlement.text
-        usage = settlement.usage
-        costMicros = settlement.costMicros
         if (state.connection) {
             forgetCredentialRejected(state.connection.id)
             clearPlanLimitLatch(state.connection.id, state.model)
         }
         outcome = pending ? { kind: 'done', awaitingHuman: true } : { kind: 'done' }
     } else if (settlement.kind === 'cancelled') {
+        await state.writeUnfinishedStep('cancelled')
         forgetCliThread(state.agent.id, sessionId)
         const stoppedBy = trigger.source === 'chat' && trigger.calledBy !== undefined ? 'the user or the calling coworker' : 'the user'
         await writeSidecar(await storeSwitches(await storeMessages(stoppedTurn(streamed.messages(), stoppedBy))))
@@ -148,6 +169,8 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     } else {
         const { error, errorCode, outOfCredits } = explainRunError(settlement, { provider: state.provider, connection: state.connection }, state.spawnToken)
         const errorMessage = errorMessageOf(error)
+        // Before a backup takes the turn over too: the run keeps what this attempt spent.
+        await state.writeUnfinishedStep('error')
         forgetCliThread(state.agent.id, sessionId)
         logger.error({ err: errorMessage, errorCode, agent: state.agent.id, run: run.id }, 'run error')
         await applyRunErrorEffects(errorCode, { provider: state.provider, connection: state.connection, model: state.model })

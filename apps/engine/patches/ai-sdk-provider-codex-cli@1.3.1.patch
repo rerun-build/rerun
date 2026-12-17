@@ -1,5 +1,5 @@
 diff --git a/dist/index.cjs b/dist/index.cjs
-index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..eccfc85c2251814b1100286f78dfd7610af0fc92 100644
+index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..ff7b02f73f37868d3f095cea15a462e02f97b065 100644
 --- a/dist/index.cjs
 +++ b/dist/index.cjs
 @@ -226,7 +226,8 @@ var appServerSettingsSchema = zod.z.object({
@@ -78,7 +78,17 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..eccfc85c2251814b1100286f78dfd761
          },
          raw: last ?? void 0
        });
-@@ -4237,20 +4262,35 @@ var contextCompactionItemSchema = zod.z.object({
+@@ -2925,6 +2950,9 @@ var TurnStreamController = class {
+       threadId: this.options.threadId,
+       onUsage: (nextUsage) => {
+         this.usage = nextUsage;
++        // rerun patch: the usage of the turn so far, after each model call. A turn stopped or failed
++        // before its finish only sends an error: without this, what it spent is lost.
++        this.emitter.safeEnqueue({ type: "raw", rawValue: { rerunTurnUsage: nextUsage } });
+       },
+       onThreadTurnCompleted: (turn) => {
+         this.options.session?.setInactive(turn.id);
+@@ -4237,20 +4265,35 @@ var contextCompactionItemSchema = zod.z.object({
    type: zod.z.literal("contextCompaction"),
    id: zod.z.string()
  }).passthrough();
@@ -128,7 +138,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..eccfc85c2251814b1100286f78dfd761
  ]);
  var codexHttpStatusCodeSchema = zod.z.object({
    httpStatusCode: zod.z.number().nullable()
-@@ -4270,7 +4310,11 @@ var codexErrorInfoSchema = zod.z.union([
+@@ -4270,7 +4313,11 @@ var codexErrorInfoSchema = zod.z.union([
    zod.z.object({ httpConnectionFailed: codexHttpStatusCodeSchema }).passthrough(),
    zod.z.object({ responseStreamConnectionFailed: codexHttpStatusCodeSchema }).passthrough(),
    zod.z.object({ responseStreamDisconnected: codexHttpStatusCodeSchema }).passthrough(),
@@ -141,7 +151,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..eccfc85c2251814b1100286f78dfd761
  ]);
  var turnSchema = zod.z.object({
    id: zod.z.string(),
-@@ -4766,12 +4810,21 @@ var AppServerRpcClient = class extends events.EventEmitter {
+@@ -4766,12 +4813,21 @@ var AppServerRpcClient = class extends events.EventEmitter {
      this.activeRequestContextsByTurn.clear();
      this.completedTurnIds.clear();
      this.serverCapabilities = void 0;
@@ -163,7 +173,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..eccfc85c2251814b1100286f78dfd761
    }
    async dispose() {
      await this.close();
-@@ -4931,6 +4984,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
+@@ -4931,6 +4987,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
      this.serverCapabilities = void 0;
      if (this.child) {
        this.expectedExitSignal = "SIGTERM";
@@ -171,7 +181,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..eccfc85c2251814b1100286f78dfd761
        this.child.kill("SIGTERM");
        this.child = void 0;
      }
-@@ -4944,6 +4998,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
+@@ -4944,6 +5001,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
      this.stdoutReader = void 0;
      if (this.child) {
        this.expectedExitSignal = "SIGTERM";
@@ -179,7 +189,7 @@ index 45ed4bd9287395a0a4e35f2f4a1f66da88341516..eccfc85c2251814b1100286f78dfd761
        this.child.kill("SIGTERM");
        this.child = void 0;
      }
-@@ -5340,6 +5395,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
+@@ -5340,6 +5398,7 @@ var AppServerRpcClient = class extends events.EventEmitter {
            `[codex-app-server] Closing idle app-server process after ${idleTimeoutMs}ms inactivity.`
          );
          this.expectedExitSignal = "SIGTERM";
@@ -214,7 +224,7 @@ index 14e99bfd22a6aed9be7e952f80d494a371490ecd..c7e5809dc61492d5db11d76dedf85927
      personality?: 'none' | 'friendly' | 'pragmatic' | null;
      outputSchema?: unknown;
 diff --git a/dist/index.js b/dist/index.js
-index 0e2c370883354cd782ab878f645170a87081c8a2..19083c10efc33fba486916988b0a0196934a123a 100644
+index 0e2c370883354cd782ab878f645170a87081c8a2..b13b0de2b72bccea1ccfcb3e3168cccd4b093d3a 100644
 --- a/dist/index.js
 +++ b/dist/index.js
 @@ -218,7 +218,8 @@ var appServerSettingsSchema = z.object({
@@ -293,7 +303,17 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..19083c10efc33fba486916988b0a0196
          },
          raw: last ?? void 0
        });
-@@ -4229,20 +4254,35 @@ var contextCompactionItemSchema = z.object({
+@@ -2917,6 +2942,9 @@ var TurnStreamController = class {
+       threadId: this.options.threadId,
+       onUsage: (nextUsage) => {
+         this.usage = nextUsage;
++        // rerun patch: the usage of the turn so far, after each model call. A turn stopped or failed
++        // before its finish only sends an error: without this, what it spent is lost.
++        this.emitter.safeEnqueue({ type: "raw", rawValue: { rerunTurnUsage: nextUsage } });
+       },
+       onThreadTurnCompleted: (turn) => {
+         this.options.session?.setInactive(turn.id);
+@@ -4229,20 +4257,35 @@ var contextCompactionItemSchema = z.object({
    type: z.literal("contextCompaction"),
    id: z.string()
  }).passthrough();
@@ -343,7 +363,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..19083c10efc33fba486916988b0a0196
  ]);
  var codexHttpStatusCodeSchema = z.object({
    httpStatusCode: z.number().nullable()
-@@ -4262,7 +4302,11 @@ var codexErrorInfoSchema = z.union([
+@@ -4262,7 +4305,11 @@ var codexErrorInfoSchema = z.union([
    z.object({ httpConnectionFailed: codexHttpStatusCodeSchema }).passthrough(),
    z.object({ responseStreamConnectionFailed: codexHttpStatusCodeSchema }).passthrough(),
    z.object({ responseStreamDisconnected: codexHttpStatusCodeSchema }).passthrough(),
@@ -356,7 +376,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..19083c10efc33fba486916988b0a0196
  ]);
  var turnSchema = z.object({
    id: z.string(),
-@@ -4758,12 +4802,21 @@ var AppServerRpcClient = class extends EventEmitter {
+@@ -4758,12 +4805,21 @@ var AppServerRpcClient = class extends EventEmitter {
      this.activeRequestContextsByTurn.clear();
      this.completedTurnIds.clear();
      this.serverCapabilities = void 0;
@@ -378,7 +398,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..19083c10efc33fba486916988b0a0196
    }
    async dispose() {
      await this.close();
-@@ -4923,6 +4976,7 @@ var AppServerRpcClient = class extends EventEmitter {
+@@ -4923,6 +4979,7 @@ var AppServerRpcClient = class extends EventEmitter {
      this.serverCapabilities = void 0;
      if (this.child) {
        this.expectedExitSignal = "SIGTERM";
@@ -386,7 +406,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..19083c10efc33fba486916988b0a0196
        this.child.kill("SIGTERM");
        this.child = void 0;
      }
-@@ -4936,6 +4990,7 @@ var AppServerRpcClient = class extends EventEmitter {
+@@ -4936,6 +4993,7 @@ var AppServerRpcClient = class extends EventEmitter {
      this.stdoutReader = void 0;
      if (this.child) {
        this.expectedExitSignal = "SIGTERM";
@@ -394,7 +414,7 @@ index 0e2c370883354cd782ab878f645170a87081c8a2..19083c10efc33fba486916988b0a0196
        this.child.kill("SIGTERM");
        this.child = void 0;
      }
-@@ -5332,6 +5387,7 @@ var AppServerRpcClient = class extends EventEmitter {
+@@ -5332,6 +5390,7 @@ var AppServerRpcClient = class extends EventEmitter {
            `[codex-app-server] Closing idle app-server process after ${idleTimeoutMs}ms inactivity.`
          );
          this.expectedExitSignal = "SIGTERM";

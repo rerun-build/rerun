@@ -2025,6 +2025,10 @@ A compaction adds a row of its own for its summary call, with `finishReason` `"c
 tool call. It carries the `stepNumber` of the step it follows, `0` when it ran before the turn, so
 it shares that number with a model step.
 
+On `claude` and `codex` the CLI runs the whole turn as one step. A turn stopped or failed before its
+end still leaves that step, with `finishReason` `"cancelled"` or `"error"` and the tokens of the model
+calls the CLI reported so far.
+
 ### `GET /agents/:id/runs/:rid/tools`
 
 `{ "tools": [...] }`, one per tool call in order: `stepNumber`, `toolCallId`, `toolName`,

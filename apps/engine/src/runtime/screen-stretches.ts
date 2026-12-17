@@ -8,6 +8,7 @@ import { repairToolPairs, withToolResultsInToolMessages } from './compaction/rep
 import { withoutReasoning } from './replayed-reasoning.js'
 import type { ScreenBudget } from './screen-budget.js'
 import { streamedTurn } from './streamed-turn.js'
+import { liveUsageOf, liveUsagePart } from './run/live-usage.js'
 
 type WrapStream = NonNullable<LanguageModelMiddleware['wrapStream']>
 type StreamOptions = Parameters<WrapStream>[0]
@@ -153,6 +154,12 @@ export function acrossScreenStretches(open: () => ResolvedModel, { budget, signa
                     if (stretch > 0 && raw.type === 'stream-start') continue
                     const part = rename(raw)
                     record(turn, part)
+                    // A session reports its own usage only: the turn's goes on from the sessions before it.
+                    const live = liveUsageOf(part)
+                    if (live) {
+                        yield liveUsagePart(addUsage(usage, live))
+                        continue
+                    }
                     if (part.type !== 'finish') {
                         yield* note.pass(part)
                         continue

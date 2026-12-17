@@ -1,5 +1,5 @@
 diff --git a/dist/index.cjs b/dist/index.cjs
-index 8e572ced98de7afa60e7d74ba21729fe3e32353d..3af970d330772d190faa6129c2479d1be6951440 100644
+index 8e572ced98de7afa60e7d74ba21729fe3e32353d..919ebed3e35e9b9345d1e2fe0eeaac82b6c7a4c7 100644
 --- a/dist/index.cjs
 +++ b/dist/index.cjs
 @@ -342,9 +342,15 @@ ${joinedMessages}` : finalPrompt;
@@ -29,7 +29,49 @@ index 8e572ced98de7afa60e7d74ba21729fe3e32353d..3af970d330772d190faa6129c2479d1b
    onQueryCreated: import_zod.z.any().refine((val) => val === void 0 || typeof val === "function", {
      message: "onQueryCreated must be a function"
    }).optional(),
-@@ -2988,11 +2998,23 @@ var ClaudeCodeLanguageModel = class _ClaudeCodeLanguageModel {
+@@ -1268,6 +1278,33 @@ function convertClaudeCodeUsage(usage) {
+     raw: usage
+   };
+ }
++// rerun patch: the usage of the turn so far, summed over its model calls. `message_start` opens a call
++// with its input and cache, `message_delta` gives its real output (the assistant message only holds a
++// placeholder). The CLI's own `result` is the same sum, but only comes once the turn is over.
++var RERUN_USAGE_FIELDS = ["input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"];
++var RERUN_CACHE_CREATION_FIELDS = ["ephemeral_5m_input_tokens", "ephemeral_1h_input_tokens"];
++function rerunTurnUsageOf(calls) {
++  const total = { cache_creation: {} };
++  for (const call of calls) {
++    for (const field of RERUN_USAGE_FIELDS) if (typeof call[field] === "number") total[field] = (total[field] ?? 0) + call[field];
++    for (const field of RERUN_CACHE_CREATION_FIELDS) {
++      const value = call.cache_creation?.[field];
++      if (typeof value === "number") total.cache_creation[field] = (total.cache_creation[field] ?? 0) + value;
++    }
++  }
++  return convertClaudeCodeUsage(total);
++}
++function rerunNoteCallUsage(calls, event) {
++  if (event.type === "message_start" && event.message?.usage) {
++    calls.push({ ...event.message.usage });
++    return true;
++  }
++  if (event.type === "message_delta" && event.usage && calls.length > 0) {
++    for (const [field, value] of Object.entries(event.usage)) if (value !== null && value !== void 0) calls[calls.length - 1][field] = value;
++    return true;
++  }
++  return false;
++}
+ function createMessageInjector() {
+   const queue = [];
+   let closed = false;
+@@ -2915,6 +2952,7 @@ var ClaudeCodeLanguageModel = class _ClaudeCodeLanguageModel {
+           toolStates.clear();
+         };
+         let usage = createEmptyUsage();
++        const rerunCallUsages = [];
+         let accumulatedText = "";
+         const textSegments = [];
+         let textPartId;
+@@ -2988,16 +3026,32 @@ var ClaudeCodeLanguageModel = class _ClaudeCodeLanguageModel {
            this.logger.debug(
              `[claude-code] Starting stream query with streamingInput: ${wantsStreamInput}, session: ${effectiveResume ?? "new"}`
            );
@@ -55,7 +97,16 @@ index 8e572ced98de7afa60e7d74ba21729fe3e32353d..3af970d330772d190faa6129c2479d1b
            for await (const message of response) {
              this.logger.debug(`[claude-code] Stream received message type: ${message.type}`);
              if (message.type === "stream_event") {
-@@ -3987,7 +4009,8 @@ function createCustomMcpServer(config) {
+               const streamEvent = message;
+               const event = streamEvent.event;
++              // rerun patch: sent after each model call, so a turn stopped or failed before its finish keeps it.
++              if (!streamEvent.parent_tool_use_id && rerunNoteCallUsage(rerunCallUsages, event)) {
++                controller.enqueue({ type: "raw", rawValue: { rerunTurnUsage: rerunTurnUsageOf(rerunCallUsages) } });
++              }
+               if (event.type === "content_block_delta" && event.delta.type === "text_delta" && "text" in event.delta && event.delta.text) {
+                 const deltaText = event.delta.text;
+                 hasReceivedStreamEvents = true;
+@@ -3987,7 +4041,8 @@ function createCustomMcpServer(config) {
        def.annotations ? { annotations: def.annotations } : void 0
      )
    );
@@ -122,7 +173,7 @@ index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..f34db8d10ade0f6eda00582a705a7cfe
  /**
   * Minimal per-call options passed to an AI SDK tool's `execute` function
 diff --git a/dist/index.js b/dist/index.js
-index a365cd15cdcb19ab37fc0f8388d53d4e8e841a25..c3bc12f3e5e1ab9d6ecc988c43d7505ae197672d 100644
+index a365cd15cdcb19ab37fc0f8388d53d4e8e841a25..3805c2c6dd742945428d8ab954767c663345ca8e 100644
 --- a/dist/index.js
 +++ b/dist/index.js
 @@ -288,9 +288,15 @@ ${joinedMessages}` : finalPrompt;
@@ -152,7 +203,49 @@ index a365cd15cdcb19ab37fc0f8388d53d4e8e841a25..c3bc12f3e5e1ab9d6ecc988c43d7505a
    onQueryCreated: z.any().refine((val) => val === void 0 || typeof val === "function", {
      message: "onQueryCreated must be a function"
    }).optional(),
-@@ -2934,11 +2944,23 @@ var ClaudeCodeLanguageModel = class _ClaudeCodeLanguageModel {
+@@ -1214,6 +1224,33 @@ function convertClaudeCodeUsage(usage) {
+     raw: usage
+   };
+ }
++// rerun patch: the usage of the turn so far, summed over its model calls. `message_start` opens a call
++// with its input and cache, `message_delta` gives its real output (the assistant message only holds a
++// placeholder). The CLI's own `result` is the same sum, but only comes once the turn is over.
++var RERUN_USAGE_FIELDS = ["input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"];
++var RERUN_CACHE_CREATION_FIELDS = ["ephemeral_5m_input_tokens", "ephemeral_1h_input_tokens"];
++function rerunTurnUsageOf(calls) {
++  const total = { cache_creation: {} };
++  for (const call of calls) {
++    for (const field of RERUN_USAGE_FIELDS) if (typeof call[field] === "number") total[field] = (total[field] ?? 0) + call[field];
++    for (const field of RERUN_CACHE_CREATION_FIELDS) {
++      const value = call.cache_creation?.[field];
++      if (typeof value === "number") total.cache_creation[field] = (total.cache_creation[field] ?? 0) + value;
++    }
++  }
++  return convertClaudeCodeUsage(total);
++}
++function rerunNoteCallUsage(calls, event) {
++  if (event.type === "message_start" && event.message?.usage) {
++    calls.push({ ...event.message.usage });
++    return true;
++  }
++  if (event.type === "message_delta" && event.usage && calls.length > 0) {
++    for (const [field, value] of Object.entries(event.usage)) if (value !== null && value !== void 0) calls[calls.length - 1][field] = value;
++    return true;
++  }
++  return false;
++}
+ function createMessageInjector() {
+   const queue = [];
+   let closed = false;
+@@ -2861,6 +2898,7 @@ var ClaudeCodeLanguageModel = class _ClaudeCodeLanguageModel {
+           toolStates.clear();
+         };
+         let usage = createEmptyUsage();
++        const rerunCallUsages = [];
+         let accumulatedText = "";
+         const textSegments = [];
+         let textPartId;
+@@ -2934,16 +2972,32 @@ var ClaudeCodeLanguageModel = class _ClaudeCodeLanguageModel {
            this.logger.debug(
              `[claude-code] Starting stream query with streamingInput: ${wantsStreamInput}, session: ${effectiveResume ?? "new"}`
            );
@@ -178,7 +271,16 @@ index a365cd15cdcb19ab37fc0f8388d53d4e8e841a25..c3bc12f3e5e1ab9d6ecc988c43d7505a
            for await (const message of response) {
              this.logger.debug(`[claude-code] Stream received message type: ${message.type}`);
              if (message.type === "stream_event") {
-@@ -3952,7 +3974,8 @@ function createCustomMcpServer(config) {
+               const streamEvent = message;
+               const event = streamEvent.event;
++              // rerun patch: sent after each model call, so a turn stopped or failed before its finish keeps it.
++              if (!streamEvent.parent_tool_use_id && rerunNoteCallUsage(rerunCallUsages, event)) {
++                controller.enqueue({ type: "raw", rawValue: { rerunTurnUsage: rerunTurnUsageOf(rerunCallUsages) } });
++              }
+               if (event.type === "content_block_delta" && event.delta.type === "text_delta" && "text" in event.delta && event.delta.text) {
+                 const deltaText = event.delta.text;
+                 hasReceivedStreamEvents = true;
+@@ -3952,7 +4006,8 @@ function createCustomMcpServer(config) {
        def.annotations ? { annotations: def.annotations } : void 0
      )
    );

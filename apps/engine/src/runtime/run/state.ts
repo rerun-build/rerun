@@ -40,6 +40,9 @@ export type AttemptState = {
     // What the last step of the attempt sent and received, as its provider counted it.
     lastContextTokens: number
     steps: number
+    // A Claude or ChatGPT turn is one step that ends with the turn: stopped or failed before, it is written
+    // with the usage the CLI reported so far.
+    writeUnfinishedStep: (finishReason: 'cancelled' | 'error') => Promise<void>
     // Already the go a turn gets after its Claude token was renewed under it: a second one fails.
     afterSignInRenewal: boolean
     settled: boolean
