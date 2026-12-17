@@ -83,3 +83,8 @@ export function azureModelOf(deployments: Record<string, AzureDeployment> | unde
 export function azureDeploymentFormat(deployments: Record<string, AzureDeployment> | undefined, deployment: string): AzureDeploymentFormat {
     return deployments?.[deployment]?.format ?? (/^claude-/i.test(deployment) ? 'anthropic' : /^(?:gpt-|o\d)/i.test(deployment) ? 'openai' : 'chat')
 }
+
+// The names of the deployments a person typed, one per comma, space or line: the key alone cannot list them.
+export function azureDeploymentNames(text: string): string[] {
+    return [...new Set(text.split(/[\s,]+/).map(name => name.trim()).filter(Boolean))]
+}

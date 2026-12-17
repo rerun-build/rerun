@@ -14,6 +14,7 @@ import { spacing } from '@/theme/tokens'
 import { ErrorLine, GuideSteps, LogoTile, SheetFrame } from './bits'
 
 export const CUSTOM_BASE_URL_PLACEHOLDER = 'https://your-server.com/v1'
+const AZURE_ENDPOINT_PLACEHOLDER = 'https://name.services.ai.azure.com'
 
 type ApiKeyFormProps = {
     entry: AiConnectionsView['addable'][number]
@@ -25,6 +26,8 @@ type ApiKeyFormProps = {
     onBaseUrl: (url: string) => void
     // The id of the model to run, asked once a custom endpoint turned out not to list its models.
     model?: { value: string; onChange: (model: string) => void }
+    // The names of an Azure resource's deployments, which its key alone cannot list.
+    deployments?: { value: string; onChange: (deployments: string) => void }
     busy: boolean
     error: string | null
     onConnect: () => void
@@ -34,13 +37,15 @@ type ApiKeyFormProps = {
 // The web's AddProviderPage for a key: a name, the key, its guide folded under it. OpenRouter also
 // takes the base URL of a router of the user's own; a custom endpoint needs its address, and its key
 // is optional, a local server taking requests without one.
-export function ApiKeyForm({ entry, name, onName, apiKey, onApiKey, baseUrl, onBaseUrl, model, busy, error, onConnect, onBack }: ApiKeyFormProps) {
+export function ApiKeyForm({ entry, name, onName, apiKey, onApiKey, baseUrl, onBaseUrl, model, deployments, busy, error, onConnect, onBack }: ApiKeyFormProps) {
     const theme = useTheme()
     const [guideOpen, setGuideOpen] = useState(false)
     const t = useTranslations('mobileProviders.apiKey')
     const tBaseUrl = useTranslations('mobileProviders.baseUrl')
+    const tAzure = useTranslations('mobileProviders.azure')
     const custom = entry.provider === 'custom'
-    const ready = !!name.trim() && (custom ? !!baseUrl.trim() : !!apiKey.trim()) && (!model || !!model.value.trim())
+    const azure = entry.provider === 'azure'
+    const ready = !!name.trim() && (custom ? !!baseUrl.trim() : !!apiKey.trim()) && (!model || !!model.value.trim()) && (!azure || (!!baseUrl.trim() && !!deployments?.value.trim()))
     return (
         <SheetFrame title={entry.title} onBack={onBack}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
@@ -52,8 +57,10 @@ export function ApiKeyForm({ entry, name, onName, apiKey, onApiKey, baseUrl, onB
 
             <View style={{ gap: spacing.lg }}>
                 <TextField id="connection-name" label={t('name')} value={name} onChangeText={onName} placeholder={entry.suggestedName} />
+                {azure && <TextField id="azure-endpoint" label={tAzure('endpoint')} value={baseUrl} onChangeText={onBaseUrl} placeholder={AZURE_ENDPOINT_PLACEHOLDER} verbatim />}
                 {custom && <TextField id="base-url" label={tBaseUrl('customLabel')} help={tBaseUrl('customHelp')} value={baseUrl} onChangeText={onBaseUrl} placeholder={CUSTOM_BASE_URL_PLACEHOLDER} verbatim />}
                 <TextField id="api-key" label={custom ? t('keyOptional') : t('keyLabel')} value={apiKey} onChangeText={onApiKey} placeholder={t('keyPlaceholder')} secret />
+                {azure && deployments && <TextField id="azure-deployments" label={tAzure('deployments')} value={deployments.value} onChangeText={deployments.onChange} placeholder="gpt-5.4-mini, grok-4.6" verbatim />}
                 {model && <TextField id="model-id" label={t('modelLabel')} value={model.value} onChangeText={model.onChange} placeholder="llama3.3:70b" verbatim />}
                 {entry.provider === 'openrouter' && <TextField id="base-url" label={tBaseUrl('label')} help={tBaseUrl('help')} value={baseUrl} onChangeText={onBaseUrl} placeholder="https://router.example.com/api/v1" verbatim />}
             </View>

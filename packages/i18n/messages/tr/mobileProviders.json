@@ -211,5 +211,11 @@
         "checking": "Kod kontrol ediliyor…",
         "paste": "Yapıştır",
         "connect": "Bağla"
+    },
+    "azure": {
+        "endpoint": "Uç nokta",
+        "deployments": "Dağıtımlar",
+        "addDeployment": "Dağıtım ekle",
+        "add": "Ekle"
     }
 }

@@ -21,10 +21,11 @@ export async function setModelPin(caller: Caller, input: ModelPinInput): Promise
     return (await hub(mobileApi.setModelPin, { ...caller, body: input })).pins
 }
 
-// The mark a connection's provider shows under: eight logos cover every provider the engine runs.
+// The mark a connection's provider shows under: nine logos cover every provider the engine runs.
 export function logoOf(provider: Provider): ModelProvider {
     if (provider === 'grok') return 'grok'
     if (provider === 'antigravity') return 'antigravity'
+    if (provider === 'azure') return 'azure'
     if (provider === 'custom') return 'custom'
     if (provider === 'rerun' || provider === 'openrouter') return 'rerun'
     if (provider === 'anthropic' || provider === 'claude') return 'claude'

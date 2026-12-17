@@ -211,5 +211,11 @@
         "checking": "코드를 확인하는 중…",
         "paste": "붙여 넣기",
         "connect": "연결"
+    },
+    "azure": {
+        "endpoint": "엔드포인트",
+        "deployments": "배포",
+        "addDeployment": "배포 추가",
+        "add": "추가"
     }
 }

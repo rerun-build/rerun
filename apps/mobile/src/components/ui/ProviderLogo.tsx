@@ -17,6 +17,13 @@ const OPENAI_PATH = 'M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0
 
 const GROK_PATH = 'M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815'
 
+// Microsoft Azure's "A" (lobehub, MIT), in the text colour like xAI's.
+const AZURE_PATHS = [
+    'M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z',
+    'M8.295.857c-.477 0-.9.304-1.053.756L.495 21.605a1.11 1.11 0 001.052 1.466h5.43c.477 0 .9-.304 1.053-.755l1.341-3.975-2.318-2.163a.51.51 0 01.347-.882h3L15.271.857H8.295z',
+    'M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z',
+]
+
 const APP_ICON = require('../../../assets/images/icon.png')
 // iOS's continuous corner, the share of the side the app icon's own rounding takes.
 const ICON_CORNER_SHARE = 0.2237
@@ -71,6 +78,15 @@ export function ProviderLogo({ provider, size = 16, color }: { provider: Provide
         return (
             <Svg width={size} height={size} viewBox="0 0 24 24">
                 <Path d={GROK_PATH} fill={ink} fillRule="evenodd" />
+            </Svg>
+        )
+    }
+    if (provider === 'azure') {
+        return (
+            <Svg width={size} height={size} viewBox="0 0 24 24">
+                {AZURE_PATHS.map(d => (
+                    <Path key={d} d={d} fill={ink} fillRule="evenodd" />
+                ))}
             </Svg>
         )
     }

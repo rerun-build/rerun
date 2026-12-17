@@ -72,6 +72,7 @@ export function ConnectionDetail({ connection, view, error, onBack, onRename, on
 
             {(isOpenRouter || isCustom) && <BaseUrl key={connection.baseUrl} baseUrl={connection.baseUrl} custom={isCustom} readOnly={readOnly} onCommit={onBaseUrl} />}
             {((isOpenRouter && connection.credentialOnFile) || isCustom) && <CustomModels connection={connection} readOnly={readOnly} onChange={onExtraModels} />}
+            {connection.provider === 'azure' && <AzureDeploymentField connection={connection} readOnly={readOnly} onModels={onModels} />}
 
             {!isRerun && <Button label={t('removeButton', { name: connection.name })} symbol="trash" variant="destructive" disabled={readOnly} onPress={onRemove} />}
         </SheetFrame>
@@ -269,6 +270,29 @@ function CustomModels({ connection, readOnly, onChange }: { connection: AiConnec
                 </Card>
             )}
             <TextField id="custom-model" label={t('addLabel')} help={connection.provider === 'custom' ? t('addHelpCustom') : t('addHelp')} value={draft} onChangeText={setDraft} placeholder={connection.provider === 'custom' ? 'llama3.3:70b' : 'vendor/model'} verbatim disabled={readOnly} />
+            {value !== '' && (
+                <View style={{ alignSelf: 'flex-start' }}>
+                    <Button label={t('add')} size="sm" variant="outline" onPress={add} />
+                </View>
+            )}
+        </View>
+    )
+}
+
+// A deployment made in Azure AI Foundry since the connection: the machine asks it what it is when it is added.
+function AzureDeploymentField({ connection, readOnly, onModels }: { connection: AiConnectionView; readOnly: boolean; onModels: (models: string[]) => void }) {
+    const [draft, setDraft] = useState('')
+    const t = useTranslations('mobileProviders.azure')
+    const value = draft.trim()
+    const enabled = connection.models.filter(model => model.enabled).map(model => model.id)
+    const add = () => {
+        if (!value || connection.models.some(model => model.id === value)) return
+        onModels([...enabled, value])
+        setDraft('')
+    }
+    return (
+        <View style={{ gap: spacing.sm }}>
+            <TextField id="azure-deployment" label={t('addDeployment')} value={draft} onChangeText={setDraft} placeholder="gpt-5.4-mini" verbatim disabled={readOnly} />
             {value !== '' && (
                 <View style={{ alignSelf: 'flex-start' }}>
                     <Button label={t('add')} size="sm" variant="outline" onPress={add} />

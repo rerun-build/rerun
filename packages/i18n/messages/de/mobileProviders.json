@@ -211,5 +211,11 @@
         "checking": "Code wird geprüft…",
         "paste": "Einfügen",
         "connect": "Verbinden"
+    },
+    "azure": {
+        "endpoint": "Endpunkt",
+        "deployments": "Bereitstellungen",
+        "addDeployment": "Bereitstellung hinzufügen",
+        "add": "Hinzufügen"
     }
 }

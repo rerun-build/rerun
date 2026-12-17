@@ -211,5 +211,11 @@
         "checking": "コードを確認中…",
         "paste": "貼り付け",
         "connect": "接続"
+    },
+    "azure": {
+        "endpoint": "エンドポイント",
+        "deployments": "デプロイ",
+        "addDeployment": "デプロイを追加",
+        "add": "追加"
     }
 }

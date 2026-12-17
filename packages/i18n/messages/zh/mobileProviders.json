@@ -211,5 +211,11 @@
         "checking": "正在检查代码…",
         "paste": "粘贴",
         "connect": "连接"
+    },
+    "azure": {
+        "endpoint": "终结点",
+        "deployments": "部署",
+        "addDeployment": "添加部署",
+        "add": "添加"
     }
 }

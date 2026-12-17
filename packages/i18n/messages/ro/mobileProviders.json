@@ -211,5 +211,11 @@
         "checking": "Se verifică codul…",
         "paste": "Lipiți",
         "connect": "Conectați"
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Implementări",
+        "addDeployment": "Adaugă o implementare",
+        "add": "Adăugați"
     }
 }

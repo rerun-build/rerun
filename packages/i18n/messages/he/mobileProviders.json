@@ -211,5 +211,11 @@
         "checking": "בודק את הקוד…",
         "paste": "להדביק",
         "connect": "לחבר"
+    },
+    "azure": {
+        "endpoint": "נקודת קצה",
+        "deployments": "פריסות",
+        "addDeployment": "הוספת פריסה",
+        "add": "להוסיף"
     }
 }

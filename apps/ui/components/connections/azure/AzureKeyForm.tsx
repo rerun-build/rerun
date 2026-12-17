@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { suggestName } from '@/lib/engine/ai-sources'
 import type { BoxConnection, CreateBoxConnectionInput } from '@/lib/engine/types'
-import { CONNECTION_TOKEN_KEY, azureEndpointOf } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, azureDeploymentNames, azureEndpointOf } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useId, useState } from 'react'
 
@@ -17,11 +17,6 @@ type AzureKeyFormProps = {
     onOpen: (connectionId: string) => void
     takenNames: string[]
     willBecomeBoxDefault: boolean
-}
-
-// The names of the deployments, as they are typed: one per comma, space or line.
-export function deploymentNames(text: string): string[] {
-    return [...new Set(text.split(/[\s,]+/).map(name => name.trim()).filter(Boolean))]
 }
 
 // An existing resource, by hand: its endpoint, its key and the names of its deployments, which the key
@@ -40,7 +35,7 @@ export function AzureKeyForm({ onCreate, onOpen, takenNames, willBecomeBoxDefaul
     const [error, setError] = useState<string | null>(null)
     const [needsPlan, setNeedsPlan] = useState(false)
 
-    const models = deploymentNames(deployments)
+    const models = azureDeploymentNames(deployments)
     const ready = !!name.trim() && !!apiKey.trim() && models.length > 0 && !!endpoint.trim()
 
     const connect = async () => {

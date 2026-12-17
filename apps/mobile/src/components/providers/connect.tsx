@@ -1,5 +1,5 @@
 import type { AiConnectionMethod } from '@rerun/analytics'
-import { claudeTokenIssue, GROK_SLOW_DOWN_STEP_MS, type AddableProvider, type AiConnectionsView, type AntigravitySignInStart, type ClaudeSignInStart, type CodexSignInStart, type GrokSignInStart } from '@rerun/contracts'
+import { azureDeploymentNames, claudeTokenIssue, GROK_SLOW_DOWN_STEP_MS, type AddableProvider, type AiConnectionsView, type AntigravitySignInStart, type ClaudeSignInStart, type CodexSignInStart, type GrokSignInStart } from '@rerun/contracts'
 import * as Clipboard from 'expo-clipboard'
 import * as WebBrowser from 'expo-web-browser'
 import { useEffect, useRef, useState } from 'react'
@@ -393,6 +393,7 @@ export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Excl
     const [baseUrl, setBaseUrl] = useState('')
     // Null until a custom endpoint turns out not to list its models: the form then asks which one to run.
     const [modelId, setModelId] = useState<string | null>(null)
+    const [deployments, setDeployments] = useState('')
     const [busy, setBusy] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const t = useTranslations('mobileProviders.connect')
@@ -404,7 +405,7 @@ export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Excl
         setError(null)
         try {
             if (reconnectId) await replaceAiConnectionKey(caller, reconnectId, apiKey.trim())
-            else await createAiConnection(caller, { provider, apiKey: apiKey.trim() || undefined, name: (name ?? entry.suggestedName).trim(), baseUrl: (provider === 'openrouter' || provider === 'custom') && baseUrl.trim() ? baseUrl.trim() : undefined, models: modelId?.trim() ? [modelId.trim()] : undefined })
+            else await createAiConnection(caller, { provider, apiKey: apiKey.trim() || undefined, name: (name ?? entry.suggestedName).trim(), baseUrl: (provider === 'openrouter' || provider === 'custom' || provider === 'azure') && baseUrl.trim() ? baseUrl.trim() : undefined, models: provider === 'azure' ? azureDeploymentNames(deployments) : modelId?.trim() ? [modelId.trim()] : undefined })
             connected(provider, 'api_key', reconnectId ? 'reconnect' : 'add_provider')
             leave()
         } catch (err) {
@@ -417,5 +418,5 @@ export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Excl
         }
     }
 
-    return <ApiKeyForm entry={entry} name={name ?? entry.suggestedName} onName={setName} apiKey={apiKey} onApiKey={setApiKey} baseUrl={baseUrl} onBaseUrl={setBaseUrl} model={modelId === null ? undefined : { value: modelId, onChange: setModelId }} busy={busy} error={error} onConnect={connect} onBack={() => leave()} />
+    return <ApiKeyForm entry={entry} name={name ?? entry.suggestedName} onName={setName} apiKey={apiKey} onApiKey={setApiKey} baseUrl={baseUrl} onBaseUrl={setBaseUrl} model={modelId === null ? undefined : { value: modelId, onChange: setModelId }} deployments={{ value: deployments, onChange: setDeployments }} busy={busy} error={error} onConnect={connect} onBack={() => leave()} />
 }

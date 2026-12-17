@@ -211,5 +211,11 @@
         "checking": "正在檢查代碼…",
         "paste": "貼上",
         "connect": "連線"
+    },
+    "azure": {
+        "endpoint": "端點",
+        "deployments": "部署",
+        "addDeployment": "新增部署",
+        "add": "新增"
     }
 }

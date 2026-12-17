@@ -211,5 +211,11 @@
         "checking": "جارٍ التحقق من الرمز…",
         "paste": "لصق",
         "connect": "ربط"
+    },
+    "azure": {
+        "endpoint": "نقطة النهاية",
+        "deployments": "عمليات النشر",
+        "addDeployment": "إضافة نشر",
+        "add": "أضف"
     }
 }

@@ -31,6 +31,12 @@ describe('how a connection is put back on its feet', () => {
         expect(logoOf('google')).toBe('google')
     })
 
+    // An Azure resource wears Microsoft Azure's mark, never Google's.
+    it('shows Microsoft Azure under its own mark, and pastes a new key to reconnect it', () => {
+        expect(logoOf('azure')).toBe('azure')
+        expect(signsIn('azure')).toBe(false)
+    })
+
     // Without its own entry a custom endpoint fell through to Google's mark.
     it('shows a custom endpoint under the server mark', () => {
         expect(logoOf('custom')).toBe('custom')

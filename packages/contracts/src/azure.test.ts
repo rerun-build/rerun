@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { azureDeploymentFormat, azureEndpointOf, azureFormatOf, azureModelOf } from './azure.js'
+import { azureDeploymentFormat, azureDeploymentNames, azureEndpointOf, azureFormatOf, azureModelOf } from './azure.js'
 import { createAiConnectionInputSchema } from './connection.js'
 import { reasoningEffortsOf } from './reasoning-effort.js'
 
@@ -38,6 +38,13 @@ describe('deployment formats', () => {
         expect(azureDeploymentFormat({}, 'claude-opus-5-5')).toBe('anthropic')
         expect(azureDeploymentFormat({}, 'gpt-5.4-mini')).toBe('openai')
         expect(azureDeploymentFormat({}, 'grok-4.6')).toBe('chat')
+    })
+})
+
+describe('azureDeploymentNames', () => {
+    it('reads one name per comma, space or line, once each', () => {
+        expect(azureDeploymentNames(' gpt-5.4-mini, grok-4.6\nprod-claude  gpt-5.4-mini ')).toEqual(['gpt-5.4-mini', 'grok-4.6', 'prod-claude'])
+        expect(azureDeploymentNames(' , ')).toEqual([])
     })
 })
 

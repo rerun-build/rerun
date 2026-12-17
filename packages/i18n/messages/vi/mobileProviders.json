@@ -211,5 +211,11 @@
         "checking": "Đang kiểm tra mã…",
         "paste": "Dán",
         "connect": "Kết nối"
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Deployment",
+        "addDeployment": "Thêm bản triển khai",
+        "add": "Thêm"
     }
 }

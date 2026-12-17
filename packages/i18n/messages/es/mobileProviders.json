@@ -211,5 +211,11 @@
         "checking": "Comprobando el código…",
         "paste": "Pegar",
         "connect": "Conectar"
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Implementaciones",
+        "addDeployment": "Añadir un despliegue",
+        "add": "Añadir"
     }
 }
