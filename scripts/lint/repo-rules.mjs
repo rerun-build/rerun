@@ -21,13 +21,6 @@ export const FROZEN = {
     'rerun/no-floating-catch': [
         'apps/desktop-app/src/main/remote-computer/screen/controller.ts',
         'apps/desktop-app/src/main/remote-computer/screen/index.ts',
-        'apps/engine/src/desktop/session.ts',
-        'apps/engine/src/lib/abort.ts',
-        'apps/engine/src/remote/screen-sessions.ts',
-        'apps/engine/src/schedules/script-run.ts',
-        'apps/engine/src/tools/builtin/remote.ts',
-        'apps/engine/src/tools/mcp-relay.ts',
-        'apps/engine/src/tools/mcp.ts',
         'apps/ui/app/api/chat/foreman/engine/route.ts',
         'apps/ui/app/api/chat/route.ts',
         'apps/ui/cloud-oss/tasks.ts',

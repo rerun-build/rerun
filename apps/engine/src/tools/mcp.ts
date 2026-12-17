@@ -7,7 +7,7 @@ import { extractWWWAuthenticateParams } from '@modelcontextprotocol/sdk/client/a
 import type { RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import type { FetchLike, Transport } from '@modelcontextprotocol/sdk/shared/transport.js'
 import { CallToolResultSchema, ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
-import type { Provider } from '@rerun/contracts'
+import { bestEffort, type Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS, type McpServer } from '../agents/types.js'
 import { agentMcpCredentialsDir, vaultMcpCredentialsDir, workspaceDir } from '../config/paths.js'
 import { serverCarriesCredential, withAuth } from './mcp-auth.js'
@@ -234,7 +234,8 @@ async function withDeadline<T extends { client: Client }>(opening: Promise<T>, t
     try {
         return await Promise.race([opening, deadline])
     } catch (e) {
-        if (e instanceof McpProbeTimeoutError) opening.then(({ client }) => client.close()).catch(() => {})
+        // An opening that fails past the deadline was already reported as the timeout.
+        if (e instanceof McpProbeTimeoutError) void opening.then(({ client }) => bestEffort(client.close(), 'closing an MCP server that opened past its deadline failed'), () => {})
         throw e
     } finally {
         clearTimeout(timer)

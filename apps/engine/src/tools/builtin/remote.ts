@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { activeScreenGrants, alwaysAllowFor, findScreenWindow, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type RemoteComputerView, type RemoteScreenGrant } from '@rerun/contracts'
+import { activeScreenGrants, alwaysAllowFor, bestEffort, findScreenWindow, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type RemoteComputerView, type RemoteScreenGrant } from '@rerun/contracts'
 import { newId } from '../../lib/ids.js'
 import { commandGranted, takeUpKeptScreen } from '../../remote/access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
@@ -212,7 +212,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                 if (background) return startJob(connection, view, command, cwd, label)
                 const execId = newId()
                 const timeoutMs = timeoutSeconds * 1000
-                const onAbort = () => void connection.call('exec.cancel', { execId }).catch(() => {})
+                const onAbort = () => bestEffort(connection.call('exec.cancel', { execId }), 'cancelling a command on a computer failed', { computer: view.id })
                 ctx.abortSignal?.addEventListener('abort', onAbort, { once: true })
                 try {
                     const result = await connection.call('exec.run', { execId, command, cwd, timeoutMs, author }, { timeoutMs: timeoutMs + ANSWER_GRACE_MS, signal: ctx.abortSignal })

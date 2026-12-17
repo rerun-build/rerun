@@ -1,7 +1,7 @@
 import { rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
-import type { RemoteScreenEndReason, RemoteScreenWindow } from '@rerun/contracts'
+import { bestEffort, type RemoteScreenEndReason, type RemoteScreenWindow } from '@rerun/contracts'
 import { logger } from '../lib/logger.js'
 import { newId } from '../lib/ids.js'
 import type { RunContext } from '../runtime/context.js'
@@ -136,7 +136,7 @@ export function endRunScreenSessions(run: RunContext): void {
         forgetScreenSession(session)
     }
     const dir = screensDirs.get(run)
-    if (dir) void rm(dir, { recursive: true, force: true }).catch(() => {})
+    if (dir) bestEffort(rm(dir, { recursive: true, force: true }), 'removing the screens of a run failed', { run: run.runId })
 }
 
 onRemoteEvent((computerId, event) => {

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { delimiter, resolve } from 'node:path'
 import { connect } from 'node:net'
-import { sleep, type EngineBrand } from '@rerun/contracts'
+import { bestEffort, sleep, type EngineBrand } from '@rerun/contracts'
 import { readAgentConfig } from '../agents/loader.js'
 import { boxBrand, onBrandChange, refreshBrand } from '../brand/brand.js'
 import { desktopEnabled, env } from '../config/env.js'
@@ -274,13 +274,16 @@ export async function ensureDesktop(agentId: string, options: DesktopOptions = {
 }
 
 export function trackDesktopChild(agentId: string, child: ChildProcess): void {
-    void screens
-        .get(agentId)
-        ?.desktop?.then(running => {
+    const desktop = screens.get(agentId)?.desktop
+    if (!desktop) return
+    bestEffort(
+        desktop.then(running => {
             running.children.push(child)
             liveChildren.add(child)
-        })
-        .catch(() => {})
+        }),
+        'tracking a process of the desktop failed',
+        { agent: agentId },
+    )
 }
 
 export async function stopDesktop(agentId: string): Promise<void> {

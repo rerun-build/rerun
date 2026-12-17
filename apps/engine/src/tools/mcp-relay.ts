@@ -1,4 +1,4 @@
-import { errorMessage } from '@rerun/contracts'
+import { bestEffort, errorMessage } from '@rerun/contracts'
 import { randomBytes } from 'node:crypto'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -94,7 +94,7 @@ export async function serveRelaysOverHttp(servers: RunMcpServer[], callOptions: 
         const { relay } = relayed
         const server = relayServer(relay, callOptions, relayed.guard)
         const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true })
-        res.on('close', () => void Promise.all([transport.close(), server.close()]).catch(() => {}))
+        res.on('close', () => bestEffort(Promise.all([transport.close(), server.close()]), 'closing an MCP relay request failed'))
         server
             .connect(transport)
             .then(() => transport.handleRequest(req, res))

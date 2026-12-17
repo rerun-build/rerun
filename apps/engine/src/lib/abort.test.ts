@@ -23,7 +23,7 @@ describe('raceAbort', () => {
         const controller = new AbortController()
         controller.abort()
         try {
-            await expect(raceAbort(Promise.reject(new Error('late')), controller.signal)).rejects.toBeDefined()
+            await expect(raceAbort(Promise.reject(new Error('late')), controller.signal)).rejects.toBe(controller.signal.reason)
             await new Promise(resolve => setTimeout(resolve, 0))
         } finally {
             process.off('unhandledRejection', onOrphan)

@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync } from 'node:fs'
 import { constants } from 'node:os'
 import { resolve, sep } from 'node:path'
-import { errorMessage, SCRIPT_DEFAULT_FOLDER, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
+import { bestEffort, errorMessage, SCRIPT_DEFAULT_FOLDER, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
 import { agentProcessEnv } from '../agents/process-env.js'
 import type { LoadedAgent } from '../agents/types.js'
 import { fileAuthorOf, fileRunWrites } from '../brain/files.js'
@@ -129,7 +129,7 @@ export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: 
     const firedAt = nowIso()
     if (stamped) await markFired(agent.id, schedule.slug, firedAt)
     const run = await startScriptRun(agent.id, schedule.slug)
-    void sendNotification({ event: 'agent.run.started', kind: 'info', agentId: agent.id, sessionId: null, runId: run.id, message: 'schedule', metadata: { starter: { kind: 'schedule', id: schedule.slug }, script: true }, source: 'schedule', title: schedule.name }).catch(() => {})
+    bestEffort(sendNotification({ event: 'agent.run.started', kind: 'info', agentId: agent.id, sessionId: null, runId: run.id, message: 'schedule', metadata: { starter: { kind: 'schedule', id: schedule.slug }, script: true }, source: 'schedule', title: schedule.name }), 'script routine start notification failed', { agent: agent.id, run: run.id })
     const { signal } = registerRunAbort(run.id, agent.id, { script: true })
     logger.info({ agent: agent.id, schedule: schedule.slug, runId: run.id, runsOn: script.runsOn ?? 'workspace' }, 'script routine fired')
 
