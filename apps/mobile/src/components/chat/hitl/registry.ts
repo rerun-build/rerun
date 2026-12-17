@@ -1,7 +1,10 @@
-import { hitlVersionOf, type HitlKind, type PendingHitl } from '@rerun/contracts'
+import { hitlVersionOf, type AuthorProfile, type HitlKind, type PendingHitl } from '@rerun/contracts'
 import type { ReactNode } from 'react'
 
 import type { ComposerAttachment } from '../attachments'
+
+// 'resolving': the coworker's setting is not known yet, so the card is drawn neither way.
+export type AwaitedApprover = AuthorProfile | 'resolving' | null
 
 export type HitlWidgetProps = {
     pending: PendingHitl
@@ -16,6 +19,8 @@ export type HitlWidgetProps = {
     onDismiss: () => void
     // Where the conversation opens on the web, for what only the web can do.
     webUrl: string
+    // The member an approval is addressed to, when it is not the person reading it: only they answer.
+    awaitedApprover?: AwaitedApprover
     // What an answer can carry on top of its text. The composer owns both while it is on screen; a
     // widget that takes its place has to be handed them, or it draws neither button.
     upload?: (attachment: ComposerAttachment) => Promise<string>

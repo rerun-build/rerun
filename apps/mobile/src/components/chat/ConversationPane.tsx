@@ -1,4 +1,4 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, ScrollView, StyleSheet, View } from 'react-native'
@@ -37,6 +37,7 @@ import { useMentionComputers } from '@/data/useMentionComputers'
 import { useCoworkerSkills } from '@/data/useCoworkerSkills'
 import { useMentionMembers } from '@/data/useMentionMembers'
 import { foremanLabel, useChiefOfStaff, useForemanName } from '@/data/useForemanName'
+import { useCoworkerApprover } from '@/data/useCoworkerAccess'
 import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
@@ -60,7 +61,7 @@ import { HitlBlock, UnknownCallBlock } from './hitl/HitlBlock'
 import { LinkAuthorScope } from './link-origin'
 import { PendingHitlPill } from './hitl/PendingHitlPill'
 import { RISE_IN, ScrollToEndButton, SINK_OUT } from './ScrollToEndButton'
-import { replacesComposer } from './hitl/registry'
+import { replacesComposer, type AwaitedApprover } from './hitl/registry'
 import { HITL_WIDGETS } from './hitl/widgets'
 import { foremanMention, mentionAgentsOf, type MentionPeople, type MentionTrigger } from './mentions'
 import { runPhase, stepGroupShowsActivity } from './run-phase'
@@ -237,7 +238,16 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // teammate: what acts on the run waits for the hub's own copy.
     const settled = chat.fresh && !chat.busy && !chat.error
     const pending = !settled || status === 'idle' ? null : findPendingHitl(chat.messages, dismissedCallId)
-    const composerReplaced = replacesComposer(pending, HITL_WIDGETS)
+    // An approval addressed to another member is theirs alone: the card reads as a line, and nothing
+    // sent here under it would be taken (the engine refuses it), so the composer stays, held. Only a
+    // card naming the approver the coworker has now counts, the engine frees the others; until that
+    // setting is known the card is drawn neither way.
+    const approverId = pending?.kind === 'approval' ? approvalApproverId(pending.input) : null
+    const addressedElsewhere = approverId !== null && approverId !== me?.user.id
+    const coworkerApprover = useCoworkerApprover(coworker.id, addressedElsewhere)
+    const approverProfile = useMemberProfiles(addressedElsewhere ? [approverId] : [])(approverId ?? '')
+    const awaitedApprover: AwaitedApprover = !addressedElsewhere ? null : coworkerApprover === undefined ? 'resolving' : coworkerApprover?.id !== approverId ? null : approverProfile && approverProfile !== FORMER_MEMBER ? approverProfile : { id: approverId, name: coworkerApprover.name }
+    const composerReplaced = !awaitedApprover && replacesComposer(pending, HITL_WIDGETS)
     // A request to the Rerun team is sent from its card: the composer under it stays the plain one.
     const answersBlock = pending !== null && pending.kind !== 'feature'
     // Scrolled up past the whole block: the cue says what waits down the thread, as on the web.
@@ -521,6 +531,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                                 agentId={coworker.id}
                                                 coworkerName={coworker.name}
                                                 webUrl={webUrl}
+                                                awaitedApprover={awaitedApprover}
                                                 upload={canAttach && caller ? attachment => uploadChatFile(caller, coworker.id, attachment.uri, attachment.name) : undefined}
                                                 transcribe={caller ? uri => transcribeRecording(caller, uri) : undefined}
                                                 onAnswer={text => send(text)}
@@ -572,7 +583,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         side={side} queue={queue} queued={!!queued} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
                         editing={!!messageActions.editingId} onCancelEdit={cancelEdit} quote={quote} onShowQuoteSource={showQuoteSource} onRemoveQuote={() => setQuote(null)}
                         sessionId={chat.sessionId} mentionsShown={focused && chat.history === 'ready'}
-                        composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked} />}
+                        composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked || awaitedApprover !== null} />}
                     />
                 </View>
             </Animated.View>

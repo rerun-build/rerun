@@ -8,6 +8,20 @@ jest.mock('@/components/ui/BorderBeam', () => ({ BorderBeam: () => null }))
 const props = (kind: 'approval', input: Record<string, unknown>, output?: unknown) => ({ pending: { kind, toolCallId: 'call-1', input, output }, onAnswer: jest.fn(), onDismiss: jest.fn(), agentId: 'a1', coworkerName: 'Scout', webUrl: '' })
 
 describe('ApprovalWidget', () => {
+    it('reads as one line, Approve held, for an approval another member answers', async () => {
+        const approval = props('approval', { approvals: [{ action: 'Run the migration' }, { action: 'Deploy' }], approverId: 'user-can' })
+        await render(<ApprovalWidget {...approval} awaitedApprover={{ id: 'user-can', name: 'Can' }} />)
+        expect(screen.getByText('Waiting for Can')).toBeTruthy()
+        expect(screen.getByLabelText('Approve')).toBeDisabled()
+        expect(screen.queryByLabelText('Not now')).toBeNull()
+    })
+
+    it('draws nothing while it is not known who answers it', async () => {
+        const approval = props('approval', { approvals: [{ action: 'Run the migration' }], approverId: 'user-can' })
+        await render(<ApprovalWidget {...approval} awaitedApprover="resolving" />)
+        expect(screen.queryByLabelText('Approve')).toBeNull()
+    })
+
     it('sends every decision at once, written as the web writes them, once each item is decided', async () => {
         const approval = props('approval', { approvals: [{ action: 'Send the newsletter' }, { action: 'Delete old drafts' }] })
         await render(<ApprovalWidget {...approval} />)

@@ -1,21 +1,57 @@
-import { pendingApprovals, serializeApprovalDecisions, type ApprovalDecision } from '@rerun/contracts'
+import { pendingApprovals, serializeApprovalDecisions, type ApprovalDecision, type ApprovalItem, type AuthorProfile } from '@rerun/contracts'
 import { useRef, useState } from 'react'
-import { ScrollView } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
+import { AuthorAvatar } from '@/components/chat/AuthorAvatar'
 import { AppText } from '@/components/ui/AppText'
 import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { DeclineReasonForm } from './DeclineReasonForm'
-import { HitlAction, HitlCard } from './HitlCard'
+import { HitlAction, HitlCard, HitlIcon } from './HitlCard'
 import { HitlSteps } from './HitlSteps'
 import type { HitlWidgetProps } from './registry'
 
 // What a coworker asks leave to do, item by item. The reply leaves on its own once every item has an
 // answer, written as the web writes it.
-export function ApprovalWidget({ pending, onAnswer }: HitlWidgetProps) {
+export function ApprovalWidget({ pending, onAnswer, awaitedApprover }: HitlWidgetProps) {
+    if (awaitedApprover === 'resolving') return null
+    if (awaitedApprover) return <WaitingApprovalRow approvals={pendingApprovals(pending.input)} approver={awaitedApprover} />
+    return <ApprovalCard pending={pending} onAnswer={onAnswer} />
+}
+
+// An approval addressed to another member: one line, what it asks and who it waits on, Approve held.
+function WaitingApprovalRow({ approvals, approver }: { approvals: ApprovalItem[]; approver: AuthorProfile }) {
+    const t = useTranslations('mobileHitl')
+    const theme = useTheme()
+    const first = approvals[0]
+    if (!first) return null
+    const more = approvals.length - 1
+    return (
+        <View style={{ gap: spacing.sm, padding: spacing.md, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, borderColor: theme.border, backgroundColor: theme.card }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                <HitlIcon symbol="shield-check" beam="orange" />
+                <AppText variant="callout" numberOfLines={1} style={{ flex: 1 }}>
+                    {first.action}
+                    {more > 0 && <AppText variant="callout" style={{ color: theme.mutedForeground }}>{` +${more}`}</AppText>}
+                </AppText>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                <AuthorAvatar author={approver} size={18} />
+                <AppText variant="footnote" numberOfLines={1} style={{ flex: 1, color: theme.mutedForeground }}>
+                    {t('approval.waitingFor', { name: approver.name })}
+                </AppText>
+                <View accessibilityHint={t('approval.onlyApprover', { name: approver.name })}>
+                    <HitlAction label={t('approval.approve')} disabled onPress={() => {}} />
+                </View>
+            </View>
+        </View>
+    )
+}
+
+function ApprovalCard({ pending, onAnswer }: Pick<HitlWidgetProps, 'pending' | 'onAnswer'>) {
     const t = useTranslations('mobileHitl')
     const theme = useTheme()
     const approvals = pendingApprovals(pending.input)
