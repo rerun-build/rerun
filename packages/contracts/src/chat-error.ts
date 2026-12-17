@@ -74,6 +74,11 @@ export const ANTIGRAVITY_VERIFY_ACCOUNT = 'Google needs to verify this account'
 // longer has ("Azure resource has no deployment `gpt-6.2-sol`").
 export const AZURE_KEY_REFUSED = 'Azure refused the key of this resource'
 export const AZURE_DEPLOYMENT_MISSING = 'Azure resource has no deployment'
+// What the engine stores when Azure answers the probe of a new deployment with anything else (a rate
+// limit, an outage, Claude on a subscription that keeps no data): nothing is recorded, Azure's reason follows.
+export const AZURE_PROBE_REFUSED = 'Azure could not tell what this deployment is'
+// One connection per resource: a second one would show every deployment twice in the picker.
+export const AZURE_RESOURCE_TAKEN = 'This Azure resource is already connected here'
 
 // Azure turning a request down for what it says, which another try sends the same way: its content
 // filter, and Claude on a subscription that keeps no data.

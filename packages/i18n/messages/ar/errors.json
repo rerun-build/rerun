@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "الصق نقطة النهاية لمورد Azure AI Foundry الخاص بك، مثل https://name.services.ai.azure.com.",
     "azureKeyRefused": "رفض Azure هذا المفتاح. انسخ Key 1 الخاص بالمورد مرة أخرى، أو اسأل مسؤولك عمّا إذا كانت المفاتيح معطّلة.",
     "azureDeploymentMissing": "لا توجد في هذا المورد عملية نشر باسم {deployment}. تحقق من اسمها في Azure AI Foundry.",
+    "azureResourceTaken": "هذا المورد متصل بالفعل باسم {name}. أضف عمليات النشر الخاصة به هناك.",
     "azureNotConfigured": "تسجيل الدخول عبر Microsoft غير مُعدّ على هذا الخادم. استخدم نقطة نهاية ومفتاحًا.",
     "azureSignInExpired": "انتهت صلاحية تسجيل الدخول عبر Microsoft. سجّل الدخول مرة أخرى.",
     "azureSignInFailed": "لم تُكمل Microsoft تسجيل الدخول. حاول مرة أخرى.",

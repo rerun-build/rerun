@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "Вставте кінцеву точку ресурсу Azure AI Foundry, наприклад https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure відхилив цей ключ. Скопіюйте Key 1 ресурсу ще раз або запитайте адміністратора, чи вимкнено ключі.",
     "azureDeploymentMissing": "У цього ресурсу немає розгортання з назвою {deployment}. Перевірте назву в Azure AI Foundry.",
+    "azureResourceTaken": "Цей ресурс уже підключено як {name}. Додайте його розгортання там.",
     "azureNotConfigured": "Вхід через Microsoft не налаштовано на цьому сервері. Використайте кінцеву точку та ключ.",
     "azureSignInExpired": "Сеанс входу через Microsoft завершився. Увійдіть ще раз.",
     "azureSignInFailed": "Microsoft не завершила вхід. Спробуйте ще раз.",

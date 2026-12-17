@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { azureDeploymentFormat, azureDeploymentNames, azureEndpointOf, azureFormatOf, azureModelOf } from './azure.js'
+import { azureAnthropicHost, azureDeploymentFormat, azureDeploymentNames, azureEndpointOf, azureFormatOf, azureModelOf } from './azure.js'
 import { createAiConnectionInputSchema } from './connection.js'
 import { reasoningEffortsOf } from './reasoning-effort.js'
 
 describe('azureEndpointOf', () => {
     it.each([
         ['https://acme-foundry.services.ai.azure.com/', 'https://acme-foundry.services.ai.azure.com'],
-        ['https://acme-foundry.openai.azure.com/openai/v1', 'https://acme-foundry.services.ai.azure.com'],
-        ['https://ACME-Foundry.cognitiveservices.azure.com', 'https://acme-foundry.services.ai.azure.com'],
+        ['https://acme-foundry.openai.azure.com/openai/v1', 'https://acme-foundry.openai.azure.com'],
+        ['https://ACME-Foundry.cognitiveservices.azure.com', 'https://acme-foundry.cognitiveservices.azure.com'],
         [' https://acme.services.ai.azure.com/anthropic/v1/messages ', 'https://acme.services.ai.azure.com'],
         ['https://acme.openai.azure.us/openai/v1', 'https://acme.openai.azure.us'],
     ])('keeps the resource of %s', (input, endpoint) => {
@@ -16,6 +16,18 @@ describe('azureEndpointOf', () => {
 
     it.each(['http://acme.openai.azure.com', 'https://api.openai.com/v1', 'https://evil.com/acme.openai.azure.com', 'https://acme.openai.azure.com.evil.com', 'not a url'])('refuses %s', input => {
         expect(azureEndpointOf(input)).toBeNull()
+    })
+})
+
+describe('azureAnthropicHost', () => {
+    it.each([
+        ['https://acme.openai.azure.com', 'https://acme.services.ai.azure.com'],
+        ['https://acme.cognitiveservices.azure.com', 'https://acme.services.ai.azure.com'],
+        ['https://acme.services.ai.azure.com', 'https://acme.services.ai.azure.com'],
+        ['https://acme.openai.azure.us', 'https://acme.openai.azure.us'],
+        ['http://127.0.0.1:4611', 'http://127.0.0.1:4611'],
+    ])('sends Anthropic requests of %s to %s', (endpoint, host) => {
+        expect(azureAnthropicHost(endpoint)).toBe(host)
     })
 })
 

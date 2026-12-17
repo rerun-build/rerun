@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "Azure AI Foundryリソースのエンドポイントを貼り付けてください。例：https://name.services.ai.azure.com",
     "azureKeyRefused": "Azureがこのキーを拒否しました。リソースのKey 1をもう一度コピーするか、キーが無効になっていないか管理者に確認してください。",
     "azureDeploymentMissing": "このリソースには{deployment}という名前のデプロイがありません。Azure AI Foundryで名前を確認してください。",
+    "azureResourceTaken": "このリソースはすでに {name} として接続されています。デプロイはそちらに追加してください。",
     "azureNotConfigured": "このサーバーではMicrosoftでのサインインが設定されていません。エンドポイントとキーを使ってください。",
     "azureSignInExpired": "Microsoftのサインインの有効期限が切れました。もう一度サインインしてください。",
     "azureSignInFailed": "Microsoftがサインインを完了しませんでした。もう一度お試しください。",

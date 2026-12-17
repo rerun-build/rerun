@@ -45,8 +45,9 @@ export type AzureConfig = z.infer<typeof azureConfigSchema>
 
 export const AZURE_QUOTA_REQUEST_URL = 'https://aka.ms/oai/stuquotarequest'
 
-// The hosts a Foundry resource answers on, in Azure's public cloud and its sovereign ones. Every one
-// carries the resource's subdomain, which is all the connection keeps.
+// The hosts a resource answers on, in Azure's public cloud and its sovereign ones. A Foundry resource
+// (`AIServices`) answers on all three of the public ones; a classic Azure OpenAI resource only on
+// `openai.azure.com`, so the host pasted is the one kept.
 const AZURE_RESOURCE_HOST = /^([a-z0-9][a-z0-9-]{0,62})\.(services\.ai\.azure\.com|openai\.azure\.com|cognitiveservices\.azure\.com)$/i
 const AZURE_SOVEREIGN_HOST = /^[a-z0-9][a-z0-9-]{0,62}\.(?:openai|cognitiveservices|services\.ai)\.azure\.(?:us|cn)$/i
 
@@ -62,9 +63,19 @@ export function azureEndpointOf(input: string): string | null {
     }
     if (url.protocol !== 'https:') return null
     const host = url.hostname.toLowerCase()
-    const resource = AZURE_RESOURCE_HOST.exec(host)?.[1]
-    if (resource) return `https://${resource}.services.ai.azure.com`
-    return AZURE_SOVEREIGN_HOST.test(host) ? `https://${host}` : null
+    return AZURE_RESOURCE_HOST.test(host) || AZURE_SOVEREIGN_HOST.test(host) ? `https://${host}` : null
+}
+
+// Where a resource serves Anthropic's API: only its Foundry host does, whichever of its hosts the
+// connection keeps. Any other address (a sovereign cloud, a test server) is taken as it is.
+export function azureAnthropicHost(endpoint: string): string {
+    const resource = AZURE_RESOURCE_HOST.exec(new URL(endpoint).hostname.toLowerCase())?.[1]
+    return resource ? `https://${resource}.services.ai.azure.com` : endpoint.replace(/\/+$/, '')
+}
+
+// Whichever of its hosts each address names (`.openai.azure.com`, `.services.ai.azure.com`).
+export function isSameAzureResource(a: string, b: string): boolean {
+    return azureAnthropicHost(a) === azureAnthropicHost(b)
 }
 
 // The format a deployment is spoken to in, from the `format` Azure gives its model.

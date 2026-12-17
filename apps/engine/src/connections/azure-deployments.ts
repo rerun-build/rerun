@@ -1,5 +1,6 @@
-import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, CONNECTION_TOKEN_KEY, trimBaseUrl, type AzureConfig, type AzureDeployment, type CreateConnectionInput, type UpdateConnectionInput } from '@rerun/contracts'
+import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, AZURE_PROBE_REFUSED, AZURE_RESOURCE_TAKEN, CONNECTION_TOKEN_KEY, azureAnthropicHost, isSameAzureResource, trimBaseUrl, type AzureConfig, type AzureDeployment, type CreateConnectionInput, type UpdateConnectionInput } from '@rerun/contracts'
 import type { LoadedConnection } from './types.js'
+import { listConnections } from './registry.js'
 import { badRequest } from '../lib/errors.js'
 import { refusalMessageOf } from '../lib/refusal-body.js'
 
@@ -44,17 +45,34 @@ const withoutVersion = (model: string) => model.replace(/-\d{4}-\d{2}-\d{2}$/, '
 
 const isOpenAiModel = (model: string) => /^(?:gpt-|o\d)/i.test(model)
 
+// The Anthropic route's answers that only mean "not a Claude deployment": `unknown_model` for an OpenAI
+// one, `api_not_supported` for the others. Anything else (a rate limit, an outage, "Data retention
+// required") says nothing of the format, and recording a guess would hold the deployment to it for good.
+const notClaude = (answer: Answer) => (answer.status === 400 && /unknown_model/.test(answer.text)) || (answer.status === 404 && /api_not_supported/.test(answer.text)) || isMissing(answer)
+
+const modelOf = (answer: Answer, fallback: string) => withoutVersion(String((JSON.parse(answer.text) as { model?: unknown }).model ?? fallback))
+
+// The host of a classic Azure OpenAI resource has no Foundry twin to serve Anthropic's API: a name that
+// does not resolve is a resource without Claude.
+async function askAnthropic(host: string, apiKey: string, deployment: string, fetcher: typeof fetch): Promise<Answer | null> {
+    try {
+        return await post(`${azureAnthropicHost(host)}/anthropic/v1/messages`, { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' }, { model: deployment, max_tokens: 1, messages: [{ role: 'user', content: 'OK' }] }, fetcher)
+    } catch (error) {
+        if ((error as { cause?: { code?: string } }).cause?.code === 'ENOTFOUND') return null
+        throw error
+    }
+}
+
 export async function probeAzureDeployment(baseUrl: string, apiKey: string, deployment: string, fetcher: typeof fetch = fetch): Promise<AzureDeployment> {
     const host = trimBaseUrl(baseUrl)
-    const anthropic = await post(`${host}/anthropic/v1/messages`, { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' }, { model: deployment, max_tokens: 1, messages: [{ role: 'user', content: 'OK' }] }, fetcher)
-    const anthropicRefusal = refused(anthropic, deployment)
-    if (answered(anthropic)) return { format: 'anthropic', ...limitsOf(anthropic.headers) }
-    if (anthropicRefusal && anthropic.status !== 404) throw anthropicRefusal
+    const anthropic = await askAnthropic(host, apiKey, deployment, fetcher)
+    if (anthropic && answered(anthropic)) return { format: 'anthropic', model: modelOf(anthropic, deployment), ...limitsOf(anthropic.headers) }
+    if (anthropic && !notClaude(anthropic)) throw refused(anthropic, deployment) ?? badRequest(`${AZURE_PROBE_REFUSED} \`${deployment}\`: ${refusalMessageOf(anthropic.text)}`)
     const chat = await post(`${host}/openai/v1/chat/completions`, { authorization: `Bearer ${apiKey}` }, { model: deployment, max_completion_tokens: 16, messages: [{ role: 'user', content: 'Say OK' }] }, fetcher)
     const chatRefusal = refused(chat, deployment)
     if (chatRefusal) throw chatRefusal
     if (answered(chat)) {
-        const model = withoutVersion(String((JSON.parse(chat.text) as { model?: unknown }).model ?? deployment))
+        const model = modelOf(chat, deployment)
         return { format: isOpenAiModel(model) ? 'openai' : 'chat', model, ...limitsOf(chat.headers) }
     }
     // A model Azure serves over Responses only points there; any other refusal is the model's own, not a missing deployment.
@@ -66,7 +84,23 @@ async function withProbed(azure: AzureConfig | undefined, models: string[], base
     const unknown = models.filter(model => !known[model])
     if (!unknown.length) return azure
     const probed = await Promise.all(unknown.map(async model => [model, await probeAzureDeployment(baseUrl, apiKey, model, fetcher)] as const))
-    return { unavailable: [], ...azure, deployments: { ...known, ...Object.fromEntries(probed) } }
+    const deployments = { ...known, ...Object.fromEntries(probed) }
+    // A model deployed since it had no quota is no longer one to ask quota for.
+    const served = new Set(Object.entries(deployments).flatMap(([name, deployment]) => [name, deployment.model ?? name]))
+    return { ...azure, deployments, unavailable: (azure?.unavailable ?? []).filter(entry => !served.has(entry.model)) }
+}
+
+async function assertAzureResourceFree(baseUrl: string): Promise<void> {
+    const taken = (await listConnections()).find(connection => connection.config.provider === 'azure' && sameResource(connection.config.baseUrl ?? '', baseUrl))
+    if (taken) throw badRequest(`${AZURE_RESOURCE_TAKEN} (${taken.config.name})`)
+}
+
+function sameResource(a: string, b: string): boolean {
+    try {
+        return isSameAzureResource(a, b)
+    } catch {
+        return false
+    }
 }
 
 // The deployments of a new Azure connection the hub did not describe (typed by hand): each is
@@ -74,6 +108,7 @@ async function withProbed(azure: AzureConfig | undefined, models: string[], base
 // Azure turns away, refuses the whole connection with Azure's reason.
 export async function withProbedAzureDeployments(input: CreateConnectionInput, fetcher: typeof fetch = fetch): Promise<CreateConnectionInput> {
     if (input.provider !== 'azure') return input
+    await assertAzureResourceFree(input.baseUrl ?? '')
     const azure = await withProbed(input.azure, input.models, input.baseUrl ?? '', input.keys[CONNECTION_TOKEN_KEY.azure] ?? '', fetcher)
     return azure === input.azure ? input : { ...input, azure }
 }

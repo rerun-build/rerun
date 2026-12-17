@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "Dán endpoint của tài nguyên Azure AI Foundry, ví dụ https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure đã từ chối khóa này. Hãy sao chép lại Key 1 của tài nguyên hoặc hỏi quản trị viên xem khóa có bị tắt không.",
     "azureDeploymentMissing": "Tài nguyên này không có deployment nào tên {deployment}. Hãy kiểm tra tên trong Azure AI Foundry.",
+    "azureResourceTaken": "Tài nguyên này đã được kết nối với tên {name}. Hãy thêm các bản triển khai của nó ở đó.",
     "azureNotConfigured": "Máy chủ này chưa thiết lập đăng nhập bằng Microsoft. Hãy dùng endpoint và khóa.",
     "azureSignInExpired": "Phiên đăng nhập Microsoft đã hết hạn. Hãy đăng nhập lại.",
     "azureSignInFailed": "Microsoft chưa hoàn tất đăng nhập. Hãy thử lại.",

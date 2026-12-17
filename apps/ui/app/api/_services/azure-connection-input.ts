@@ -1,7 +1,7 @@
 import type { SignInOrigin } from '@/app/api/_services/ai-connection.service'
 import { ConnectionInputError } from '@/app/api/_services/connection-input-error'
 import { engineRefusal } from '@/lib/engine/client'
-import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, azureEndpointOf } from '@rerun/contracts'
+import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, AZURE_PROBE_REFUSED, AZURE_RESOURCE_TAKEN, azureEndpointOf } from '@rerun/contracts'
 
 // An Azure resource is reached at the one address its key belongs to, whichever of the portal's three
 // the person pasted; an address that is not Azure's is refused before the key goes anywhere.
@@ -14,11 +14,14 @@ export function withAzureEndpoint<Input extends { baseUrl?: string }>(provider: 
 }
 
 // What the machine's probe of the deployments answered, in the person's words: the key Azure turned
-// away, or a deployment the resource does not have.
+// away, a deployment the resource does not have, a resource already connected here, or Azure's own
+// reason for not answering it.
 export function azureProbeRefusal(err: unknown): ConnectionInputError | null {
     const refusal = engineRefusal(err)
     if (!refusal) return null
     if (refusal.startsWith(AZURE_KEY_REFUSED)) return new ConnectionInputError('azureKeyRefused')
     if (refusal.startsWith(AZURE_DEPLOYMENT_MISSING)) return new ConnectionInputError('azureDeploymentMissing', { deployment: /`([^`]+)`/.exec(refusal)?.[1] ?? '' })
+    if (refusal.startsWith(AZURE_RESOURCE_TAKEN)) return new ConnectionInputError('azureResourceTaken', { name: /\((.+)\)$/.exec(refusal)?.[1] ?? '' })
+    if (refusal.startsWith(AZURE_PROBE_REFUSED)) return new ConnectionInputError('azureSetupFailed', { reason: refusal.split(': ').slice(1).join(': ') || refusal })
     return null
 }

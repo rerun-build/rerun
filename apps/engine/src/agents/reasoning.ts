@@ -2,6 +2,7 @@ import type { streamText } from 'ai'
 import { effortFor, type Provider, type ReasoningEffort } from '@rerun/contracts'
 import { opencodeModel } from '../connections/opencode-catalog.js'
 import { behaviourOf } from './opencode.js'
+import { azureServedModel } from './azure.js'
 import type { ModelOverride } from './providers.js'
 import type { LoadedAgent } from './types.js'
 
@@ -26,7 +27,7 @@ const takesAdaptiveThinking = (model: string) => !/claude-(?:haiku|sonnet|opus)-
 export function reasoningProviderOptions(provider: Provider, model = ''): ProviderOptions | undefined {
     if (provider === 'opencode' && !opencodeModel(model)?.reasoning) return undefined
     const behaviour = behaviourOf(provider, model)
-    if (behaviour === 'anthropic' && !takesAdaptiveThinking(model)) return undefined
+    if (behaviour === 'anthropic' && !takesAdaptiveThinking(provider === 'azure' ? azureServedModel(model) : model)) return undefined
     return REASONING_OPTIONS[behaviour]
 }
 

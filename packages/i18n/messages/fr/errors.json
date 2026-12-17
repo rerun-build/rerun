@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "Collez le point de terminaison de votre ressource Azure AI Foundry, par exemple https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure a refusé cette clé. Copiez de nouveau la Key 1 de la ressource, ou demandez à votre admin si les clés sont désactivées.",
     "azureDeploymentMissing": "Cette ressource n'a pas de déploiement nommé {deployment}. Vérifiez son nom dans Azure AI Foundry.",
+    "azureResourceTaken": "Cette ressource est déjà connectée sous le nom {name}. Ajoutez-y ses déploiements.",
     "azureNotConfigured": "La connexion avec Microsoft n'est pas configurée sur ce serveur. Utilisez un endpoint et une clé.",
     "azureSignInExpired": "La connexion Microsoft a expiré. Reconnectez-vous.",
     "azureSignInFailed": "Microsoft n'a pas terminé la connexion. Réessayez.",

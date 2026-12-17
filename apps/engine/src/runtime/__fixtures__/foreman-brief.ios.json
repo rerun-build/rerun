@@ -97,7 +97,7 @@
                     },
                     "provider": {
                         "type": "string",
-                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok | antigravity: instead of connectionId, only while the workspace has one connection of that provider."
+                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok | antigravity | azure: instead of connectionId, only while the workspace has one connection of that provider."
                     },
                     "model": {
                         "type": [
@@ -183,7 +183,7 @@
                     },
                     "provider": {
                         "type": "string",
-                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok | antigravity: instead of connectionId, only while the workspace has one connection of that provider."
+                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok | antigravity | azure: instead of connectionId, only while the workspace has one connection of that provider."
                     },
                     "model": {
                         "type": [

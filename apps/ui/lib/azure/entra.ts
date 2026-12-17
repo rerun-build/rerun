@@ -66,28 +66,45 @@ export function openSignInContext(raw: string): SignInContext {
 
 type SealedToken = AzureSignInOwner & { token: string; exp: number }
 
+// An ARM token carries the groups of whoever signed in: sealed, it outgrows the 4096 bytes a browser
+// keeps of one cookie for an admin in a few dozen groups, and the browser drops it without a word. It
+// is cut into pieces under that size, read back in order.
+const PIECE_BYTES = 3800
+const MAX_PIECES = 8
+
+const pieceName = (index: number) => `${TOKEN_COOKIE}.${index}`
+
 export function withArmToken(res: NextResponse, owner: AzureSignInOwner, token: string, expiresAt: number | undefined): NextResponse {
     const ttl = Math.max(60_000, Math.min(TOKEN_TTL_MS, (expiresAt ?? Date.now() + TOKEN_TTL_MS) - Date.now() - 5 * 60_000))
-    res.cookies.set(TOKEN_COOKIE, sealPrivate({ ...owner, token }, ttl), { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: AZURE_COOKIE_PATH, maxAge: Math.floor(ttl / 1000) })
+    const sealed = sealPrivate({ ...owner, token }, ttl)
+    const pieces = Array.from({ length: Math.ceil(sealed.length / PIECE_BYTES) }, (_, index) => sealed.slice(index * PIECE_BYTES, (index + 1) * PIECE_BYTES))
+    if (pieces.length > MAX_PIECES) throw new AppError('azureSignInFailed')
+    pieces.forEach((piece, index) => res.cookies.set(pieceName(index), piece, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: AZURE_COOKIE_PATH, maxAge: Math.floor(ttl / 1000) }))
+    // A shorter token than the last sign-in's must not be read with that one's tail.
+    for (let index = pieces.length; index < MAX_PIECES; index++) res.cookies.delete({ name: pieceName(index), path: AZURE_COOKIE_PATH })
     return res
 }
 
 export function withoutArmToken(res: NextResponse): NextResponse {
-    res.cookies.delete({ name: TOKEN_COOKIE, path: AZURE_COOKIE_PATH })
+    for (let index = 0; index < MAX_PIECES; index++) res.cookies.delete({ name: pieceName(index), path: AZURE_COOKIE_PATH })
     return res
 }
 
 // The token of the sign-in this same person started for this same workspace, or a refusal that sends
-// them back to the Microsoft step.
-export function armTokenOf(raw: string | undefined, owner: AzureSignInOwner): string {
+// them back to the Microsoft step. `cookie` reads one cookie of the request by its name.
+export function armTokenOf(cookie: (name: string) => string | undefined, owner: AzureSignInOwner): string {
+    const pieces: string[] = []
+    for (let index = 0; index < MAX_PIECES; index++) {
+        const piece = cookie(pieceName(index))
+        if (!piece) break
+        pieces.push(piece)
+    }
     let sealed: SealedToken
     try {
-        sealed = openPrivate<SealedToken>(raw, 'Azure sign-in')
+        sealed = openPrivate<SealedToken>(pieces.join(''), 'Azure sign-in')
     } catch {
         throw new AppError('azureSignInExpired')
     }
     if (sealed.workspaceId !== owner.workspaceId || sealed.userId !== owner.userId) throw new AppError('azureSignInExpired')
     return sealed.token
 }
-
-export const ARM_TOKEN_COOKIE = TOKEN_COOKIE

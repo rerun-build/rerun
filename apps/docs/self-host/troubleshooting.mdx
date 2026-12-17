@@ -204,6 +204,7 @@ See [Google AI](/self-host/models#google-ai).
 - A deployment reached its limit: the coworker waits as long as Azure asks, then carries on. The connection's page shows what each deployment may send a minute; raise it in Azure AI Foundry, under **Quota**.
 - **No quota yet** on a model: the subscription has no quota for it in the region. **Ask for quota** opens Microsoft's form; a new subscription has none for GPT-5.5 and later, GPT-6.x and Claude.
 - **"Your organization asks its admin to approve"**: the tenant keeps the consent to its admin. Send them the link from the message, or add Microsoft Azure with the endpoint and key of a resource.
+- **"This resource is already connected"**: a workspace connects a resource once. Open that connection in **AI providers** and add the deployment there, or sign in with Microsoft again on the same resource.
 - **"This account cannot create resources in this subscription"**: the account needs the Contributor role on the subscription, or pick another one.
 - **Sign in with Microsoft** missing: the server has no Entra app. See [Microsoft Azure](/self-host/configuration#microsoft-azure), or use the endpoint and key.
 - **Microsoft Azure** missing from **API keys**: the engine is older than Microsoft Azure. Update it.

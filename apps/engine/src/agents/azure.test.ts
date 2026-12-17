@@ -33,8 +33,8 @@ const DEPLOYMENTS: Record<string, AzureDeployment> = {
     'deepseek-v4-pro': { format: 'chat', model: 'deepseek-v4-pro' },
 }
 
-function connectionOf(models = Object.keys(DEPLOYMENTS), env: Record<string, string> = { AZURE_API_KEY: 'az-key' }) {
-    const config = connectionConfigSchema.parse({ name: 'Microsoft Azure', provider: 'azure', baseUrl: HOST, models, azure: { deployments: DEPLOYMENTS }, createdAt: '2026-12-17T00:00:00.000Z' })
+function connectionOf(models = Object.keys(DEPLOYMENTS), env: Record<string, string> = { AZURE_API_KEY: 'az-key' }, baseUrl = HOST) {
+    const config = connectionConfigSchema.parse({ name: 'Microsoft Azure', provider: 'azure', baseUrl, models, azure: { deployments: DEPLOYMENTS }, createdAt: '2026-12-17T00:00:00.000Z' })
     return { id: 'az-cnx', config, env }
 }
 
@@ -108,6 +108,12 @@ describe('resolveModel on Azure, one format per deployment', () => {
         expect(result.text).not.toBe('')
     })
 
+    it("sends Claude to the resource's Foundry host when the connection keeps its Azure OpenAI one", async () => {
+        streamWith(fixture('messages-console.sse'))
+        await run(resolveModel(agentOn('prod-claude', connectionOf(undefined, undefined, 'https://acme-foundry.openai.azure.com'))).model)
+        expect(sent().url).toBe(`${HOST}/anthropic/v1/messages`)
+    })
+
     it('speaks chat completions to the other deployments', async () => {
         streamWith(fixture('chat-go.sse'))
 
@@ -142,6 +148,11 @@ describe('what a deployment behaves like', () => {
         expect(reasoningProviderOptions('azure', 'prod-claude')).toEqual({ anthropic: { thinking: { type: 'adaptive', display: 'summarized' } } })
         expect(effortProviderOptions('azure', 'medium', 'deepseek-v4-pro')).toEqual({ openai: { reasoningEffort: 'medium' } })
         expect(effortProviderOptions('azure', 'max', 'prod-claude')).toEqual({ anthropic: { effort: 'max' } })
+    })
+
+    it('asks no adaptive thinking of a Claude 4.5 deployment named by hand', () => {
+        noteAzureDeployments(connectionConfigSchema.parse({ name: 'Microsoft Azure', provider: 'azure', baseUrl: HOST, models: ['team-claude'], azure: { deployments: { 'team-claude': { format: 'anthropic', model: 'claude-sonnet-4-5' } } }, createdAt: '2026-12-17T00:00:00.000Z' }))
+        expect(reasoningProviderOptions('azure', 'team-claude')).toBeUndefined()
     })
 
     it('sees images on GPT, Claude and Grok, and lends a deployment that does to one that does not', () => {

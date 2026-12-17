@@ -51,11 +51,16 @@ function newestFirst(a: string, b: string): number {
     return a.localeCompare(b)
 }
 
+// A model a coworker can talk to, from its publisher and its name: the catalogue's, and a deployment
+// already on a resource (embeddings, Whisper, images and the like stay out of the connection).
+export function isAzureChatModel(format: string, name: string): boolean {
+    if (!(PUBLISHERS as readonly string[]).includes(format) || NOT_A_CHAT_MODEL.test(name)) return false
+    return format !== 'Microsoft' || /^MAI-/i.test(name)
+}
+
 function isChatModel(model: ArmCatalogModel): boolean {
-    if (!(PUBLISHERS as readonly string[]).includes(model.format)) return false
-    if (model.capabilities?.chatCompletion !== 'true' || NOT_A_CHAT_MODEL.test(model.name)) return false
+    if (model.capabilities?.chatCompletion !== 'true' || !isAzureChatModel(model.format, model.name)) return false
     if (/deprecat|retir/i.test(model.lifecycleStatus ?? '')) return false
-    if (model.format === 'Microsoft' && !/^MAI-/i.test(model.name)) return false
     // Partners billed through the Marketplace other than Anthropic are left out (decided 17/12/2026).
     return model.format === 'Anthropic' || !model.isMarketplaceRequired
 }

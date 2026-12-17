@@ -125,9 +125,16 @@ export function useAzureSetup({ name, onConnected }: { name: string; onConnected
         setPhase('creating')
         setProgress([])
         const note = (line: string) => setProgress(current => [...current, line])
+        const existing = resources.find(account => account.name === resource)
+        let reached: AzureAccount | undefined = existing
         try {
-            const existing = resources.find(account => account.name === resource)
             let account = (await setup<{ resource: AzureAccount }>({ step: 'provision', subscriptionId, ...(existing ? { account: { name: existing.name, resourceGroup: existing.resourceGroup, region: existing.region } } : {}) })).resource
+            reached = account
+            if (!existing) {
+                // Picked from now on: a try after a failure takes this resource up again instead of making another.
+                setResources(current => [...current, account])
+                setResource(account.name)
+            }
             note(existing ? t('progress.reused', { name: account.name }) : t('progress.creating', { name: account.name }))
             for (let attempt = 0; account.provisioningState !== 'Succeeded' && attempt < POLL_ATTEMPTS; attempt++) {
                 await wait(POLL_MS)
@@ -141,7 +148,7 @@ export function useAzureSetup({ name, onConnected }: { name: string; onConnected
             }
             const unavailable = models.filter(model => !model.available && !model.deployed).map(model => model.model)
             for (let attempt = 0; attempt < POLL_ATTEMPTS; attempt++) {
-                const done = await setup<{ status: 'pending' } | { status: 'connected'; connectionId: string }>({ step: 'finish', subscriptionId, resourceGroup: account.resourceGroup, account: account.name, region: account.region, endpoint: account.endpoint, name, unavailable })
+                const done = await setup<{ status: 'pending' } | { status: 'connected'; connectionId: string }>({ step: 'finish', subscriptionId, resourceGroup: account.resourceGroup, account: account.name, region: account.region, name, unavailable })
                 if (done.status === 'connected') {
                     setPhase('connected')
                     return onConnected(done.connectionId)
@@ -152,6 +159,8 @@ export function useAzureSetup({ name, onConnected }: { name: string; onConnected
         } catch (err) {
             fail(err)
             setPhase('choosing')
+            // What is deployed on it now reads as such, so the next try does not deploy it twice.
+            if (reached) await loadOffer(subscriptionId, reached).catch(() => setModels(models))
         }
     }
 

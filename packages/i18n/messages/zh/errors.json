@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "请粘贴您的 Azure AI Foundry 资源的终结点，例如 https://name.services.ai.azure.com。",
     "azureKeyRefused": "Azure 拒绝了此密钥。请重新复制资源的 Key 1，或询问您的管理员是否已停用密钥。",
     "azureDeploymentMissing": "此资源没有名为 {deployment} 的部署。请在 Azure AI Foundry 中检查其名称。",
+    "azureResourceTaken": "此资源已作为 {name} 连接。请在那里添加它的部署。",
     "azureNotConfigured": "此服务器未设置 Microsoft 登录。请使用端点和密钥。",
     "azureSignInExpired": "Microsoft 登录已过期。请重新登录。",
     "azureSignInFailed": "Microsoft 未完成登录。请重试。",

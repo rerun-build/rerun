@@ -1,6 +1,6 @@
 import { requireAdminContext } from '@/app/api/_auth/ownership'
 import { armRefusal, azureDeploy, azureFinish, azureModelOffer, azureProvision, azureResources, azureSubscriptions } from '@/app/api/_services/azure-setup.service'
-import { ARM_TOKEN_COOKIE, armTokenOf, withoutArmToken } from '@/lib/azure/entra'
+import { armTokenOf, withoutArmToken } from '@/lib/azure/entra'
 import { refusalOf } from '@/lib/i18n/action-error'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 import { cookies } from 'next/headers'
@@ -23,7 +23,7 @@ const stepSchema = z.discriminatedUnion('step', [
         models: z.array(offerModelSchema).min(1),
         provider: z.object({ industry: z.string().trim().min(1), organizationName: z.string().trim().min(1), countryCode: z.string().trim().length(2) }).optional(),
     }),
-    z.object({ step: z.literal('finish'), subscriptionId: z.string().min(1), resourceGroup: z.string().min(1), account: z.string().min(1), region: z.string().min(1), endpoint: z.url(), name: z.string().trim().min(1), unavailable: z.array(z.string()).default([]) }),
+    z.object({ step: z.literal('finish'), subscriptionId: z.string().min(1), resourceGroup: z.string().min(1), account: z.string().min(1), region: z.string().min(1), name: z.string().trim().min(1), unavailable: z.array(z.string()).default([]) }),
 ])
 
 // Every step of the set-up after the Microsoft sign-in, on the ARM token that sign-in sealed for this
@@ -32,7 +32,8 @@ export async function POST(req: Request) {
     try {
         await requireFeatureContext('aiProviders')
         const ctx = await requireAdminContext('adminOnlyAiProviders')
-        const token = armTokenOf((await cookies()).get(ARM_TOKEN_COOKIE)?.value, { workspaceId: ctx.workspace.id, userId: ctx.userId })
+        const jar = await cookies()
+        const token = armTokenOf(name => jar.get(name)?.value, { workspaceId: ctx.workspace.id, userId: ctx.userId })
         const input = stepSchema.parse(await req.json())
         switch (input.step) {
             case 'subscriptions':

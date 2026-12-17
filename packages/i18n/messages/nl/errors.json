@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "Plak het endpoint van je Azure AI Foundry-resource, zoals https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure heeft deze sleutel geweigerd. Kopieer Key 1 van de resource opnieuw of vraag je beheerder of sleutels zijn uitgezet.",
     "azureDeploymentMissing": "Deze resource heeft geen deployment met de naam {deployment}. Controleer de naam in Azure AI Foundry.",
+    "azureResourceTaken": "Deze resource is al verbonden als {name}. Voeg de implementaties daar toe.",
     "azureNotConfigured": "Inloggen met Microsoft is niet ingesteld op deze server. Gebruik een endpoint en een sleutel.",
     "azureSignInExpired": "De Microsoft-login is verlopen. Log opnieuw in.",
     "azureSignInFailed": "Microsoft heeft het inloggen niet voltooid. Probeer het opnieuw.",

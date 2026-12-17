@@ -690,8 +690,9 @@ over the Agent Client Protocol:
 ### Azure connections
 
 `provider: "azure"` is a Microsoft Azure AI Foundry resource, paid on the customer's Azure bill. The
-connection keeps the resource's key in `.env` (`AZURE_API_KEY`) and its one host in `baseUrl`
-(`https://<resource>.services.ai.azure.com`, which serves `/openai/v1` and `/anthropic/v1`). Its models
+connection keeps the resource's key in `.env` (`AZURE_API_KEY`) and the host it was given in `baseUrl`
+(`<resource>.openai.azure.com`, `.cognitiveservices.azure.com` or `.services.ai.azure.com`), which serves
+`/openai/v1`; `/anthropic/v1` goes to `https://<resource>.services.ai.azure.com`, the only one that serves it. Its models
 are the resource's deployments, by name, and `azure` describes them:
 
 ```json
@@ -707,11 +708,15 @@ are the resource's deployments, by name, and `azure` describes them:
   Responses API at `/openai/v1`, the key as a bearer, `store: false`), `chat` (the others, chat
   completions, Responses when a model asks for it). Caching, reasoning and screenshots follow it.
 - `POST /connections` and `PATCH /connections/:id` probe every name of `models` that `deployments` does
-  not describe yet, with the key: Anthropic's route, then chat completions (`max_completion_tokens: 16`),
-  which gives the model and the `x-ratelimit-limit-*` of the deployment. A missing deployment answers
-  `400 { error: "Azure resource has no deployment \`<name>\`" }`, a refused key
-  `400 { error: "Azure refused the key of this resource: …" }`, and nothing is written.
-- `unavailable` and `resource` are what the hub's Microsoft sign-in recorded; the engine only keeps them.
+  not describe yet, with the key: Anthropic's route (which gives a Claude deployment's model), then, on
+  `400 unknown_model`, `404 api_not_supported` or a host without Anthropic's route, chat completions
+  (`max_completion_tokens: 16`), which gives the model and the `x-ratelimit-limit-*` of the deployment.
+  A missing deployment answers `400 { error: "Azure resource has no deployment \`<name>\`" }`, a refused
+  key `400 { error: "Azure refused the key of this resource: …" }`, any other answer of Anthropic's route
+  (a rate limit, an outage, "Data retention required") `400 { error: "Azure could not tell what this
+  deployment is \`<name>\`: …" }`, and nothing is written.
+- `unavailable` and `resource` are what the hub's Microsoft sign-in recorded; the engine only keeps them,
+  and drops from `unavailable` a model a probed deployment now serves.
 - A run's refusals are rewritten: a `401` becomes `Azure refused the key of this resource: …` (and marks
   the connection `credentialRejected`), a `404 DeploymentNotFound` becomes
   ``Azure resource has no deployment `<name>` `` (`modelNotInPlan`), the content filter and "Data

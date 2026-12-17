@@ -1,5 +1,5 @@
 import { createAnthropic } from '@ai-sdk/anthropic'
-import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, AZURE_REFUSAL, CONNECTION_TOKEN_KEY, azureDeploymentFormat, azureModelOf, trimBaseUrl, type AzureDeployment, type AzureDeploymentFormat, type ConnectionConfig, type Provider } from '@rerun/contracts'
+import { AZURE_DEPLOYMENT_MISSING, AZURE_KEY_REFUSED, AZURE_REFUSAL, CONNECTION_TOKEN_KEY, azureAnthropicHost, azureDeploymentFormat, azureModelOf, trimBaseUrl, type AzureDeployment, type AzureDeploymentFormat, type ConnectionConfig, type Provider } from '@rerun/contracts'
 import { recordCredentialRejected } from '../connections/credential-rejections.js'
 import type { LoadedConnection } from '../connections/types.js'
 import { refusalMessageOf, refusalResponse } from '../lib/refusal-body.js'
@@ -45,6 +45,12 @@ const BEHAVIOUR_OF_FORMAT: Record<AzureDeploymentFormat, Provider> = { anthropic
 // Responses, the OpenAI chat format (OpenRouter's) for the rest.
 export function azureBehaviour(deployment: string): Provider {
     return BEHAVIOUR_OF_FORMAT[formatOf(deployment)]
+}
+
+// The model a deployment serves, for the switches that read a model id (Claude's adaptive thinking):
+// a deployment named by hand says nothing of it.
+export function azureServedModel(deployment: string): string {
+    return azureModelOf(Object.fromEntries(recordedDeployments), deployment)
 }
 
 // OpenAI's and Anthropic's models read images; of the rest Azure sells, Grok does and the others
@@ -99,5 +105,5 @@ export function azureTarget(connection: LoadedConnection | null, deployment: str
 }
 
 export function azureAnthropicModel({ apiKey, host, fetch }: AzureTarget, deployment: string): { model: LanguageModelV3; middleware: LanguageModelMiddleware[] } {
-    return { model: createAnthropic({ apiKey, baseURL: `${host}/anthropic/v1`, fetch })(deployment), middleware: [maxOutputTokensMiddleware(AZURE_CLAUDE_OUTPUT_TOKENS)] }
+    return { model: createAnthropic({ apiKey, baseURL: `${azureAnthropicHost(host)}/anthropic/v1`, fetch })(deployment), middleware: [maxOutputTokensMiddleware(AZURE_CLAUDE_OUTPUT_TOKENS)] }
 }

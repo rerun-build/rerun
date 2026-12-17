@@ -7,6 +7,8 @@
 // Its catalogue and quotas are those of a new pay-as-you-go subscription in Sweden Central, measured on
 // 17/12/2026 (apps/ui/lib/azure/__fixtures__). FAKE_AZURE_ENDPOINT and FAKE_AZURE_KEY make the resource
 // it creates answer as a real one: the endpoint and the key it hands back.
+// FAKE_AZURE_FAIL_FIRST_DEPLOY=1 turns the first deployment down, as Azure does when another one is still
+// being made: the set-up fails once, and a second try has to take the same resource up again.
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { join } from 'node:path'
@@ -18,6 +20,7 @@ const usages = JSON.parse(readFileSync(join(FIXTURES, 'usages-swedencentral.json
 const SUBSCRIPTION = '00000000-0000-4000-8000-000000000001'
 
 const accounts = new Map()
+let failedOnce = false
 const deployments = new Map()
 // A new subscription: none of its quota taken yet (the fixture was read after a first deployment).
 const freeQuota = new Map(usages.value.map(usage => [usage.name.value, usage.limit]))
@@ -84,6 +87,10 @@ createServer(async (req, res) => {
         const body = await readBody(req)
         const model = catalog.value.map(entry => entry.model).find(entry => entry.name === body.properties.model.name && entry.version === body.properties.model.version)
         const usageName = model?.skus?.find(sku => sku.name === body.sku.name)?.usageName
+        if (process.env.FAKE_AZURE_FAIL_FIRST_DEPLOY === '1' && !failedOnce) {
+            failedOnce = true
+            return json(res, 409, { error: { code: 'RequestConflict', message: 'Another operation is being performed on the parent resource.' } })
+        }
         const free = freeQuota.get(usageName) ?? 0
         if (free < body.sku.capacity) return json(res, 400, { error: { code: 'InsufficientQuota', message: `Not enough quota is available to create this deployment. The deployment requires ${body.sku.capacity} quota units, but only ${free} quota units are available.` } })
         freeQuota.set(usageName, free - body.sku.capacity)

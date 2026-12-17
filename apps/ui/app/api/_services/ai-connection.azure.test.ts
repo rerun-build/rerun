@@ -50,9 +50,9 @@ beforeEach(() => {
 })
 
 describe('an Azure resource added by hand', () => {
-    it('keeps the one address of the resource, whichever of the portal the person pasted', async () => {
+    it('keeps the host the person pasted, without its path: a classic Azure OpenAI resource has no other', async () => {
         await create('https://acme.openai.azure.com/openai/v1/')
-        expect(engine.createConnection.mock.calls[0]?.[1]).toMatchObject({ provider: 'azure', baseUrl: 'https://acme.services.ai.azure.com', models: ['gpt-5.4-mini'] })
+        expect(engine.createConnection.mock.calls[0]?.[1]).toMatchObject({ provider: 'azure', baseUrl: 'https://acme.openai.azure.com', models: ['gpt-5.4-mini'] })
     })
 
     it('refuses an address that is not an Azure resource before the key goes anywhere', async () => {
@@ -70,6 +70,10 @@ describe('an Azure resource added by hand', () => {
         await expect(create('https://acme.services.ai.azure.com')).rejects.toMatchObject({ code: 'azureKeyRefused' })
         engine.createConnection.mockRejectedValueOnce(probeRefused('Azure resource has no deployment `gpt-9`'))
         await expect(create('https://acme.services.ai.azure.com')).rejects.toMatchObject({ code: 'azureDeploymentMissing', params: { deployment: 'gpt-9' } })
+        engine.createConnection.mockRejectedValueOnce(probeRefused('Azure could not tell what this deployment is `prod-claude`: Data retention required'))
+        await expect(create('https://acme.services.ai.azure.com')).rejects.toMatchObject({ code: 'azureSetupFailed', params: { reason: 'Data retention required' } })
+        engine.createConnection.mockRejectedValueOnce(probeRefused('This Azure resource is already connected here (Azure (prod))'))
+        await expect(create('https://acme.openai.azure.com')).rejects.toMatchObject({ code: 'azureResourceTaken', params: { name: 'Azure (prod)' } })
     })
 
     it('says so for a deployment added later too', async () => {

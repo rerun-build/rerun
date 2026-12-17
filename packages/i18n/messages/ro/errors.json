@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "Lipiți endpointul resursei dumneavoastră Azure AI Foundry, de exemplu https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure a refuzat această cheie. Copiați din nou Key 1 a resursei sau întrebați administratorul dacă cheile sunt dezactivate.",
     "azureDeploymentMissing": "Această resursă nu are nicio implementare numită {deployment}. Verificați numele în Azure AI Foundry.",
+    "azureResourceTaken": "Această resursă este deja conectată ca {name}. Adaugă implementările ei acolo.",
     "azureNotConfigured": "Conectarea cu Microsoft nu este configurată pe acest server. Utilizați un endpoint și o cheie.",
     "azureSignInExpired": "Conectarea cu Microsoft a expirat. Conectați-vă din nou.",
     "azureSignInFailed": "Microsoft nu a finalizat conectarea. Reîncercați.",

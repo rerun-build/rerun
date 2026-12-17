@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "Azure AI Foundry 리소스의 엔드포인트를 붙여넣으세요. 예: https://name.services.ai.azure.com",
     "azureKeyRefused": "Azure가 이 키를 거부했어요. 리소스의 Key 1을 다시 복사하거나, 키가 꺼져 있는지 관리자에게 문의하세요.",
     "azureDeploymentMissing": "이 리소스에 배포가 없어요: {deployment}. Azure AI Foundry에서 이름을 확인하세요.",
+    "azureResourceTaken": "이 리소스는 이미 {name}(으)로 연결되어 있습니다. 거기에 배포를 추가하세요.",
     "azureNotConfigured": "이 서버에는 Microsoft 로그인이 설정되어 있지 않아요. 엔드포인트와 키를 사용하세요.",
     "azureSignInExpired": "Microsoft 로그인이 만료됐어요. 다시 로그인하세요.",
     "azureSignInFailed": "Microsoft에서 로그인을 완료하지 못했어요. 다시 시도하세요.",

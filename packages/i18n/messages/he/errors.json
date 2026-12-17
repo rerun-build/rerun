@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "להדביק את נקודת הקצה של משאב Azure AI Foundry שלך, למשל https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure דחה את המפתח הזה. כדאי להעתיק שוב את Key 1 של המשאב, או לשאול את המנהל אם המפתחות כבויים.",
     "azureDeploymentMissing": "במשאב הזה אין פריסה בשם {deployment}. כדאי לבדוק את השם שלה ב-Azure AI Foundry.",
+    "azureResourceTaken": "המשאב הזה כבר מחובר בשם {name}. הוסף את הפריסות שלו שם.",
     "azureNotConfigured": "הכניסה עם Microsoft לא מוגדרת בשרת הזה. השתמש ב-endpoint ובמפתח.",
     "azureSignInExpired": "הכניסה עם Microsoft פגה. היכנס שוב.",
     "azureSignInFailed": "Microsoft לא סיימה את הכניסה. נסה שוב.",

@@ -720,6 +720,7 @@
     "azureEndpointInvalid": "Füge den Endpunkt deiner Azure AI Foundry-Ressource ein, z. B. https://name.services.ai.azure.com.",
     "azureKeyRefused": "Azure hat diesen Schlüssel abgelehnt. Kopiere Key 1 der Ressource erneut oder frage deinen Admin, ob Schlüssel deaktiviert sind.",
     "azureDeploymentMissing": "Diese Ressource hat keine Bereitstellung namens {deployment}. Prüfe den Namen in Azure AI Foundry.",
+    "azureResourceTaken": "Diese Ressource ist bereits als {name} verbunden. Füge ihre Bereitstellungen dort hinzu.",
     "azureNotConfigured": "Die Anmeldung mit Microsoft ist auf diesem Server nicht eingerichtet. Verwende einen Endpoint und einen Schlüssel.",
     "azureSignInExpired": "Die Microsoft-Anmeldung ist abgelaufen. Melde dich erneut an.",
     "azureSignInFailed": "Microsoft hat die Anmeldung nicht beendet.",
