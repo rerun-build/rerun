@@ -1,4 +1,5 @@
-import { BOX_MANAGE_ONLY, BOX_NOT_FOUND, COWORKER_NOT_FOUND, enforce, readSpaceAccess, type Actor } from '@/app/api/_auth/access'
+import { BOX_MANAGE_ONLY, BOX_NOT_FOUND, COWORKER_NOT_FOUND, actorPermissions, enforce, readSpaceAccess, type Actor } from '@/app/api/_auth/access'
+import { assertPermissionAt } from '@/app/api/_auth/permissions'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import {
@@ -13,7 +14,7 @@ import {
 import { removeCoworkerSlackApps } from '@/lib/apps/slack/connections'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
-import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure } from '@rerun/contracts'
+import { agentKindPolicy, canInBox, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 import { UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
 import { agentAnchorRange, grownSpaceRect, spaceBounds, type NewSpaceRect } from '@/lib/board/space-layout'
@@ -125,7 +126,8 @@ export async function landingCell(supabase: ServiceRoleClient, spaceId: string, 
 // anchor has to move with it: a tile is drawn at its own col/row whichever Box owns it, so keeping
 // the old one would park it in the rectangle it just left.
 // Moving changes who sees the coworker, so it takes `manage` on the Box it leaves and on the one it
-// joins. `sidebarOrder` places it in the new Box's list in the Simple view, at its end without it.
+// joins, with `coworkers.edit` in the first and `coworkers.create` in the second. Only the role and the
+// Boxes are read: the organization's switches cap creating and configuring, not where a coworker sits. `sidebarOrder` places it in the new Box's list in the Simple view, at its end without it.
 export async function moveAgentToBox(agentId: string, spaceId: string, actor: Actor, sidebarOrder?: number): Promise<{ ok: true; position: GridPosition } | ActionFailure> {
     const supabase = createServiceRoleClient()
     const { data: agent } = await selectSingle(supabase, 'agents', ['space_id', 'workspace_id'] as const, { id: agentId })
@@ -135,6 +137,8 @@ export async function moveAgentToBox(agentId: string, spaceId: string, actor: Ac
     if (from === 'none') return failure(COWORKER_NOT_FOUND)
     if (to === 'none') return failure(BOX_NOT_FOUND)
     if (from !== 'manage' || to !== 'manage') return failure(BOX_MANAGE_ONLY)
+    const permissions = actorPermissions(actor)
+    if (!canInBox(permissions, 'coworkers.edit', from) || !canInBox(permissions, 'coworkers.create', to)) return failure('missingPermission')
 
     const position = (await takeFreeCellInSpace(supabase, spaceId)) ?? (await cellOutsideTheGrid(supabase, agent.workspace_id))
     if (!position) return failure('boxFull')
@@ -160,7 +164,9 @@ async function cellOutsideTheGrid(supabase: ReturnType<typeof createServiceRoleC
 
 async function assertCanCreateIn(actor: Actor, workspaceId: number, spaceId: string): Promise<void> {
     if (actor.workspaceId !== workspaceId) throw new AuthorizationError(BOX_NOT_FOUND)
-    enforce(await readSpaceAccess(actor, spaceId), 'manage', BOX_NOT_FOUND)
+    const access = await readSpaceAccess(actor, spaceId)
+    enforce(access, 'manage', BOX_NOT_FOUND)
+    await assertPermissionAt(actor, 'coworkers.create', access)
 }
 
 function allocateHandle(displayName: string, taken: Set<string>): string {
@@ -358,6 +364,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
     if (!source || source.workspace_id !== workspaceId || !source.engine_agent_id) throw new AppError(COWORKER_NOT_FOUND)
     // A copy carries its source's whole setup, keys and connected services included, so both Boxes
     // have to be managed: the source like a share link, the copy's like any creation.
+    // The role's `coworkers.create` is asked in the Box of the copy.
     enforce(await readSpaceAccess(params.actor, source.space_id), 'manage', COWORKER_NOT_FOUND)
     await assertCanCreateIn(params.actor, workspaceId, spaceId)
     const enabled = await hasFreeAgentSlot(workspaceId)

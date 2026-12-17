@@ -1,6 +1,7 @@
 import 'server-only'
 
-import { AccessDeniedError, isAdminActor, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { assertPermission } from '@/app/api/_auth/permissions'
 import { deleteBrainSkill, EngineRequestError, listBrainSkills, readBrainSkill, shareSkillToBrain } from '@/lib/engine/client'
 import { asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 import type { SkillAudience } from '@/lib/brain/skill-audience'
@@ -65,6 +66,7 @@ function readIds(value: unknown): { boxes: string[]; coworkers: string[] } {
 }
 
 async function listSkills(actor: Actor) {
+    await assertPermission(actor, 'brain.read')
     const conn = await workspaceMachine(actor.workspaceId)
     const [skills, directory] = await Promise.all([listBrainSkills(conn).catch(err => Promise.reject(skillError(err, ''))), readAudienceDirectory(actor.workspaceId)])
     const visible = await visibleTo(actor, directory)
@@ -74,7 +76,8 @@ async function listSkills(actor: Actor) {
 async function shareSkill(actor: Actor, args: Record<string, unknown>) {
     const agentId = requireString(args.agentId, 'agentId')
     const slug = requireString(args.slug, 'slug')
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+    await assertPermission(actor, 'brain.approve')
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
     await requireSkillAudience(conn)
     const directory = await readAudienceDirectory(actor.workspaceId)
     const visible = await visibleTo(actor, directory)
@@ -94,6 +97,7 @@ async function shareSkill(actor: Actor, args: Record<string, unknown>) {
 }
 
 async function setAudience(actor: Actor, args: Record<string, unknown>) {
+    await assertPermission(actor, 'brain.approve')
     const slug = requireString(args.slug, 'slug')
     const conn = await workspaceMachine(actor.workspaceId)
     await requireSkillAudience(conn)
@@ -132,7 +136,7 @@ async function setAudience(actor: Actor, args: Record<string, unknown>) {
 }
 
 async function deleteSkill(actor: Actor, args: Record<string, unknown>) {
-    if (!isAdminActor(actor)) throw new AccessDeniedError('adminOnlyBrainSkillDelete')
+    await assertPermission(actor, 'brain.approve')
     const slug = requireString(args.slug, 'slug')
     requireConfirmation(args, 'the skill of the Brain and its files, which every coworker that uses it loses')
     const conn = await workspaceMachine(actor.workspaceId)

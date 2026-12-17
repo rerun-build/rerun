@@ -2,12 +2,12 @@ import 'server-only'
 
 import { vaultAccountLabel, type VaultCoworker, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 
-import { isAdminActor, type Actor } from '@/app/api/_auth/access'
+import type { Actor } from '@/app/api/_auth/access'
 import { asString, asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 import { dispatchShareTool } from './mcp-shares.service'
 import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from './vault-apps.service'
 import type { VaultPaidAccount } from '@/lib/vault/types'
-import { attachVaultEntry, deleteVaultEntry, detachVaultEntry, listVault, renameVaultEntry, shareVaultEntry, VaultConflictError, VaultUnavailableError } from './vault.service'
+import { attachVaultEntry, canManageShared, deleteVaultEntry, detachVaultEntry, listVault, renameVaultEntry, shareVaultEntry, VaultConflictError, VaultUnavailableError } from './vault.service'
 import { addVaultMcp, addVaultService } from './vault-install.service'
 import { NoEngineError } from './workspace-engine.service'
 
@@ -104,7 +104,7 @@ export async function addVaultEntry(actor: Actor, args: Record<string, unknown>)
     const agentIds = asStringArray(args.agentIds)
     const kind = asString(args.kind)
     const sharedWithAll = args.sharedWithAll === true
-    if (sharedWithAll && !isAdminActor(actor)) throw new Error('Only an admin gives an entry to every coworker. Add it for the coworkers you name instead, or ask an admin.')
+    if (sharedWithAll && !canManageShared(actor)) throw new Error('Their role does not let them give an entry to every coworker. Add it for the coworkers they name instead, or tell the user to ask someone whose role does.')
     let entryId: string
     if (kind === 'app') {
         entryId = (await addVaultService({ slug: requireString(args.slug, 'slug'), agentIds }, actor)).item.id

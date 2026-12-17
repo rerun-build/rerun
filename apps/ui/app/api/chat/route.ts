@@ -14,7 +14,7 @@ import { installSessionTitle, parseInstallMessage } from '@/lib/chat/install-mar
 import { nameThreadAfter } from '@/lib/foreman/conversation'
 import { preferredLanguage } from '@/lib/foreman/language'
 import { stripVoiceMarker } from '@/lib/voice/marker'
-import { FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseHitlReply, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 import { serverTiming, withServerTiming } from '@/lib/perf/server-timing'
 import { withRequestMemo } from '@/lib/server/request-memo'
@@ -134,7 +134,8 @@ async function send(request: Request) {
     // Its row named by its uuid comes this far.
     let target: Awaited<ReturnType<typeof resolveAgentTarget>>
     try {
-        target = await timing.measure('target', resolveAgentTarget(agentId, 'use', actor))
+        // Answering a card the coworker left waiting takes `conversations.answer`; any other message `coworkers.use`.
+        target = await timing.measure('target', resolveAgentTarget(agentId, parseHitlReply(text) ? 'conversations.answer' : 'coworkers.use', actor))
     } catch (err) {
         return agentTargetRefusal(err)
     }

@@ -1,5 +1,6 @@
 import { isUuid, resolveShareInclude, type AgentShareInclude } from '@rerun/contracts'
-import { assertAgentInWorkspace, keepVisible, type Actor } from '@/app/api/_auth/access'
+import { keepVisible, type Actor } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { workspaceFounderUserId } from '@/app/api/_auth/ownership'
 import { assertCanManageShare, shareManageableAgentIds } from '@/lib/agents/share-access'
 import { createAgentShare, planAgentShare } from '@/lib/agents/share-create'
@@ -35,7 +36,7 @@ export async function dispatchShareTool(actor: Actor, name: string, args: Record
     switch (name) {
         case 'plan_agent_share': {
             const agentId = requireId(args, 'agentId')
-            await assertAgentInWorkspace(agentId, 'manage', actor)
+            await assertPermissionOnAgent(agentId, 'coworkers.share', actor)
             const plan = await planAgentShare(supabase, agentId, workspaceId)
             return {
                 agentId,
@@ -51,7 +52,7 @@ export async function dispatchShareTool(actor: Actor, name: string, args: Record
         case 'create_agent_share': {
             const agentId = requireId(args, 'agentId')
             const include = resolveShareInclude(args.include)
-            await assertAgentInWorkspace(agentId, 'manage', actor)
+            await assertPermissionOnAgent(agentId, 'coworkers.share', actor)
 
             // Gated on the intention, not on the contents: unlike the dialog, which has already
             // priced the buckets on screen, knowing here whether a switch is empty would cost a

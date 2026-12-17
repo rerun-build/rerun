@@ -97,7 +97,7 @@ export const triggerTools: Record<string, AccountToolHandler> = {
 
     upsert_trigger: async ({ actor, workspaceId, args, followerId, listConnections }) => {
         const { agentId, slug, name, description, body, methods, enabled } = parseArgs(upsertTriggerArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         const checked = await checkedModelPin(conn, engineAgentId, args, listConnections)
         const effort = await automationEffort(conn, engineAgentId, args, checked?.pin, async () => (slug ? await engineGetTrigger(conn, engineAgentId, slug) : null))
 
@@ -153,7 +153,7 @@ export const triggerTools: Record<string, AccountToolHandler> = {
 
     rotate_trigger_token: async ({ actor, workspaceId, args }) => {
         const { agentId, slug } = parseArgs(agentSlugArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         const trigger = await engineRotateTriggerToken(conn, engineAgentId, slug)
         return { ...(await projectTrigger(agentId, workspaceId, trigger)), note: 'The previous URL no longer fires. Update every service configured with it.' }
     },
@@ -161,7 +161,7 @@ export const triggerTools: Record<string, AccountToolHandler> = {
     delete_trigger: async ({ actor, args }) => {
         requireConfirmation(args, 'the webhook trigger and its URL')
         const { agentId, slug } = parseArgs(agentSlugArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         await engineDeleteTrigger(conn, engineAgentId, slug)
         return { slug, deleted: true }
     },

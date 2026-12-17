@@ -2,7 +2,8 @@
 
 import { desktopAppSchema, desktopViewModeSchema, takeoverUrlSchema, type DesktopApp, type DesktopViewMode, type TakeoverResult } from '@rerun/contracts'
 
-import { assertAgentInWorkspace, deniedCode, type DeniedCode } from '@/app/api/_auth/access'
+import { deniedCode, type DeniedCode } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { DesktopUnavailableError, desktopSocketUrl, resolveWorkspaceDesktop, type WorkspaceDesktop } from '@/app/api/_services/desktop.service'
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
@@ -29,9 +30,10 @@ async function memberDesktop(): Promise<WorkspaceDesktop> {
     return resolveWorkspaceDesktop(ctx.workspace.id)
 }
 
-// The screen of a coworker, the Chief of Staff's included, under its id on the machine.
+// The screen of a coworker, the Chief of Staff's included, under its id on the machine: `computers.use`
+// in its Box.
 async function engineAgentId(agentId: string): Promise<string> {
-    const agent = await assertAgentInWorkspace(agentId)
+    const { agent } = await assertPermissionOnAgent(agentId, 'computers.use')
     if (!agent.engine_agent_id) throw new DesktopUnavailableError('coworkerNotOnMachine')
     return agent.engine_agent_id
 }

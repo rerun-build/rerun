@@ -9,8 +9,8 @@ import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/component
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
-import { useCan, useCanManageSpace } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCan, useCanInSpace } from '@/hooks/useBoxAccess'
+import { useSpacePermissionReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent, SpacePublic } from '@/lib/board/types'
 import { ChevronDownIcon, EllipsisIcon, PencilIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -84,8 +84,8 @@ export function SidebarBoxSection({ box, members, collapsed, onToggle, onDialog,
 // The Box's menu on the board, in the list: rename, who can access it, delete.
 function BoxItems({ boxId, onDialog, kit: { Item, Separator } }: { boxId: string; onDialog: (kind: BoxDialogKind) => void; kit: MenuKit }) {
     const tMenu = useTranslations('builder.contextMenu')
-    const canManage = useCanManageSpace(boxId)
-    const manageReason = useBoxManageReason()
+    const canManage = useCanInSpace('boxes.delete', boxId)
+    const manageReason = useSpacePermissionReason('boxes.delete', boxId)
     const canChangeAccess = useCan('boxes.access')
     const createCoworkers = useWorkspaceFeature('createCoworkers')
     const reason = canManage ? undefined : manageReason

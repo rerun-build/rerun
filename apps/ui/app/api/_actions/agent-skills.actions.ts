@@ -67,7 +67,7 @@ export async function getSkillAction(agentId: string, slug: string): Promise<Eng
 export async function createSkillAction(agentId: string, params: { name: string; description: string; body: string }): Promise<SuccessResult & { skill?: EngineSkill }> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const skill = await engineCreateSkill(conn, engineAgentId, params)
         return { success: true, skill }
     } catch (err) {
@@ -78,7 +78,7 @@ export async function createSkillAction(agentId: string, params: { name: string;
 export async function importSkillAction(agentId: string, content: string, files: EngineSkillFilePayload[] = []): Promise<SuccessResult & { skill?: EngineSkill }> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const skill = await engineImportSkill(conn, engineAgentId, content, files)
         return { success: true, skill }
     } catch (err) {
@@ -100,7 +100,7 @@ export async function readSkillFileAction(agentId: string, slug: string, path: s
 export async function writeSkillFileAction(agentId: string, slug: string, path: string, content: string): Promise<SuccessResult> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const readOnly = await connectorSkillError(conn, engineAgentId, slug)
         if (readOnly) return { success: false, ...readOnly }
         await engineWriteFileText(conn, skillFilesBase(engineAgentId, slug), path, content)
@@ -113,7 +113,7 @@ export async function writeSkillFileAction(agentId: string, slug: string, path: 
 export async function deleteSkillFileAction(agentId: string, slug: string, path: string): Promise<SuccessResult> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const readOnly = await connectorSkillError(conn, engineAgentId, slug)
         if (readOnly) return { success: false, ...readOnly }
         await engineDeleteFile(conn, skillFilesBase(engineAgentId, slug), path)
@@ -137,7 +137,7 @@ export async function downloadSkillArchiveAction(agentId: string, slug: string):
 export async function updateSkillAction(agentId: string, slug: string, patch: { description?: string; body?: string }): Promise<SuccessResult & { skill?: EngineSkill }> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const readOnly = await connectorSkillError(conn, engineAgentId, slug)
         if (readOnly) return { success: false, ...readOnly }
         const skill = await engineUpdateSkill(conn, engineAgentId, slug, patch)
@@ -150,7 +150,7 @@ export async function updateSkillAction(agentId: string, slug: string, patch: { 
 export async function deleteSkillAction(agentId: string, slug: string): Promise<SuccessResult> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const readOnly = await connectorSkillError(conn, engineAgentId, slug)
         if (readOnly) return { success: false, ...readOnly }
         await engineDeleteSkill(conn, engineAgentId, slug)

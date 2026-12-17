@@ -1,9 +1,9 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, canInBox, permissionOpen, type PermissionKey } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, permissionOpen, type PermissionKey } from '@rerun/contracts'
 
 import { useWorkspaceFeature, useWorkspaceFeatures } from '@/components/workspace/workspace-features'
-import { boxAccessFor, viewerPermissions, type BoxAccess, type BoxViewer } from '@/lib/board/box-access'
+import { boxAccessFor, permissionRefusal, viewerPermissions, type BoxAccess, type BoxViewer, type PermissionRefusal } from '@/lib/board/box-access'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useMemo } from 'react'
@@ -43,19 +43,29 @@ export function useAgentAccess(agentId: string | null | undefined): BoxAccess {
     return viewerPermissions(viewer).has('chiefOfStaff.configure') ? 'manage' : 'use'
 }
 
-// A permission of a Box, in one Box: the role holds it and the caller reaches the Box at its level.
-export function useCanInSpace(key: PermissionKey, spaceId: string | null | undefined): boolean {
+function useRefusal(key: PermissionKey, access: BoxAccess): PermissionRefusal {
     const viewer = useBoxViewer()
-    const access = useSpaceAccess(spaceId)
-    const open = useCan(key)
-    return open && canInBox(viewerPermissions(viewer), key, access)
+    const features = useWorkspaceFeatures()
+    if (!viewer.role) return 'box'
+    return permissionRefusal({ permissions: viewerPermissions(viewer), key, access, open: permissionOpen(features, key) })
+}
+
+// A permission of a Box, in one Box: why it is closed there, or null when the role holds it and the
+// caller reaches the Box at its level.
+export function useRefusalInSpace(key: PermissionKey, spaceId: string | null | undefined): PermissionRefusal {
+    return useRefusal(key, useSpaceAccess(spaceId))
+}
+
+export function useRefusalOnAgent(key: PermissionKey, agentId: string | null | undefined): PermissionRefusal {
+    return useRefusal(key, useAgentAccess(agentId))
+}
+
+export function useCanInSpace(key: PermissionKey, spaceId: string | null | undefined): boolean {
+    return useRefusalInSpace(key, spaceId) === null
 }
 
 export function useCanOnAgent(key: PermissionKey, agentId: string | null | undefined): boolean {
-    const viewer = useBoxViewer()
-    const access = useAgentAccess(agentId)
-    const open = useCan(key)
-    return open && canInBox(viewerPermissions(viewer), key, access)
+    return useRefusalOnAgent(key, agentId) === null
 }
 
 export function useCanManageAgent(agentId: string | null | undefined): boolean {
@@ -65,7 +75,7 @@ export function useCanManageAgent(agentId: string | null | undefined): boolean {
 // The model a coworker runs is managed through its Box. An agent off the board (the Chief of Staff)
 // has its model picked by every member, which the server enforces too (resolveRunTarget).
 export function useCanPickAgentModel(agentId: string): boolean {
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     const onBoard = useBoardStore(state => state.agents.some(agent => agent.id === agentId))
     const modelPicker = useWorkspaceFeature('modelPicker')
     return modelPicker && (canManage || !onBoard)
@@ -81,4 +91,18 @@ export function useManageableSpaceIds(): Set<string> {
     const spaces = useBoardStore(state => state.spaces)
     const grants = useBoardStore(state => state.spaceGrants)
     return useMemo(() => new Set(spaces.filter(space => boxAccessFor(viewer, space, grants) === 'manage').map(space => space.id)), [viewer, spaces, grants])
+}
+
+// The Boxes where the caller's role holds a permission of a Box, at the level it asks: where a coworker
+// may be created in or moved to with `coworkers.create`.
+export function useSpaceIdsWhereCan(key: PermissionKey): Set<string> {
+    const viewer = useBoxViewer()
+    const open = useCan(key)
+    const spaces = useBoardStore(state => state.spaces)
+    const grants = useBoardStore(state => state.spaceGrants)
+    return useMemo(() => {
+        if (!open) return new Set<string>()
+        const permissions = viewerPermissions(viewer)
+        return new Set(spaces.filter(space => permissionRefusal({ permissions, key, access: boxAccessFor(viewer, space, grants) }) === null).map(space => space.id))
+    }, [open, viewer, spaces, grants, key])
 }

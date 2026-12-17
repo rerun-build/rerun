@@ -1,5 +1,6 @@
 import 'server-only'
 import { actorFromContext, agentRowIdOf, assertAgentAccess, COWORKER_NOT_FOUND } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { agentKindOfEngineId, agentKindPolicy } from '@rerun/contracts'
 import { FOREMAN_NAME_MAX, sanitizeForemanName } from '@/lib/foreman/name'
@@ -24,7 +25,7 @@ import type { CoworkerFile, CoworkerFiles, CoworkerTable, CoworkerNotifications,
 // Renaming and deleting reach a coworker the engine may not answer for (switched off, not set up),
 // so they only check the caller's Box, without asking the engine.
 export async function updateCoworker(ctx: WorkspaceContext, agentId: string, input: UpdateCoworkerInput): Promise<void> {
-    const { agent } = await assertAgentAccess(agentId, 'manage', actorFromContext(ctx))
+    const { agent } = await assertPermissionOnAgent(agentId, 'coworkers.edit', actorFromContext(ctx))
     // The Chief of Staff wears its orb, and its name is the one the workspace gave it.
     if (agentKindPolicy(agent.kind).look === 'orb') return renameForeman(ctx, input)
     if (input.name !== undefined) await renameAgent(agentId, input.name)
@@ -40,7 +41,7 @@ async function renameForeman(ctx: WorkspaceContext, input: UpdateCoworkerInput):
 }
 
 export async function deleteCoworker(ctx: WorkspaceContext, agentId: string): Promise<void> {
-    await assertAgentAccess(agentId, 'manage', actorFromContext(ctx))
+    await assertPermissionOnAgent(agentId, 'coworkers.delete', actorFromContext(ctx))
     await deleteAgent(agentId)
 }
 
@@ -71,7 +72,7 @@ export async function listCoworkerSkills(ctx: WorkspaceContext, agentId: string)
 }
 
 export async function setCoworkerRoutineEnabled(ctx: WorkspaceContext, agentId: string, kind: RoutineKind, slug: string, enabled: boolean): Promise<void> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actorFromContext(ctx))
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actorFromContext(ctx))
     if (kind === 'schedule') await updateSchedule(conn, engineAgentId, slug, { enabled })
     else await updateTrigger(conn, engineAgentId, slug, { enabled })
 }
@@ -85,7 +86,7 @@ const missingRoutine = (err: unknown): never => {
 // enough. Its run is a conversation of the hub, opened like any other.
 export async function runCoworkerRoutine(ctx: WorkspaceContext, agentId: string, slug: string): Promise<RoutineRun> {
     const actor = actorFromContext(ctx)
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.use', actor)
     const [schedule, detail] = await Promise.all([getSchedule(conn, engineAgentId, slug).catch(missingRoutine), getAgent(conn, engineAgentId).catch(() => null)])
     if (!schedule.enabled && detail && isSetupPending(detail)) throw new ApiError(409, refusal('routineSetupPending'))
     const { runId, sessionId } = await runScheduleNow(conn, engineAgentId, slug)

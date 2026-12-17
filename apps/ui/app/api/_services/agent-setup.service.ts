@@ -16,7 +16,7 @@ import { installService, loadWorkspaceManifest, markServiceNeedsConfig, toAuthMe
 // to finish; the rest are compiled immediately. Unknown/disabled slugs are skipped.
 export async function installServiceSlugs(agentId: string, slugs: string[], actor?: Actor): Promise<ServiceChecklistItem[]> {
     const checklist: ServiceChecklistItem[] = []
-    const { workspaceId } = (await resolveAgentTarget(agentId, 'manage', actor)).conn
+    const { workspaceId } = (await resolveAgentTarget(agentId, 'apps.connect', actor)).conn
     for (const slug of slugs) {
         // An app the workspace's edition cannot connect is skipped like a disabled one.
         const manifest = await loadWorkspaceManifest(slug, workspaceId)
@@ -33,7 +33,7 @@ export async function installServiceSlugs(agentId: string, slugs: string[], acto
 // account of the app instead of its base one.
 export async function declareService(agentId: string, manifest: ServiceManifest, actor?: Actor, instance?: ServiceInstanceSeed): Promise<'compiled' | 'needs_config'> {
     const key = instance?.key ?? manifest.slug
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
     const held = (await readRegistry(conn, engineAgentId)).services[key]
     // An account the Vault already lends the coworker (shared with every coworker) is declared as it
     // is: installing it again would rewrite it for all of them, or be refused and stop the creation.

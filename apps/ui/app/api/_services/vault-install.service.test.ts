@@ -23,7 +23,7 @@ vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ o
 vi.mock('@/lib/net/public-fetch', () => ({ fetchPublic: vi.fn() }))
 vi.mock('./vault.service', async () => ({
     rethrowConflict: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).rethrowConflict,
-    requireAdmin: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).requireAdmin,
+    requireManageShared: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).requireManageShared,
     vaultContext: vi.fn(async (actor?: unknown) => {
         const alice = { id: 'alice', engineAgentId: 'e-alice', name: 'Alice', spaceId: 'box' }
         return { actor: actor ?? { kind: 'user', userId: 'user-1', workspaceId: 7 }, conn: {}, coworkers: [alice], byEngineId: new Map([[alice.engineAgentId, alice]]) }

@@ -1,5 +1,5 @@
 import { parseServiceRegistryKey } from '@rerun/contracts'
-import { assertAgentAccess } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { assertCanAdd, readItem, vaultContext } from '@/app/api/_services/vault.service'
 import { beginVaultComposio } from '@/app/api/_services/vault-sign-in.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
@@ -28,7 +28,7 @@ export async function POST(req: Request) {
         }
         const agentId = body.agentId ?? ''
         const key = body.key ?? body.slug ?? ''
-        const { actor } = await assertAgentAccess(agentId, 'manage')
+        const { actor } = await assertPermissionOnAgent(agentId, 'apps.connect')
 
         const project = await composioProjectOf(actor.workspaceId)
         if (!composioConfigured(project)) return NextResponse.json(refusal('composioNotConfigured'), { status: 400 })
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
         const manifest = await loadManifest(key)
         const method = manifest?.authMethods.find(m => m.kind === 'composio' && m.composio)
         // An extra account's server is `<template>-<instanceId>`, a name only its registry entry holds.
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
         const entry = resolveRegistryEntry(await readRegistry(conn, engineAgentId), key)?.entry
         const serverName = entry?.composio?.serverName ?? (instanceId ? undefined : method?.mcpServers[0]?.name)
         if (!manifest || !method?.composio || !serverName) {

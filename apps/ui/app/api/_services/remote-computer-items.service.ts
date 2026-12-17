@@ -1,6 +1,7 @@
 import 'server-only'
 import { remoteOsSchema, type ComputerApprovals } from '@rerun/contracts'
 
+import { MissingPermissionError } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { contextCan } from '@/app/api/_auth/permissions'
 import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
@@ -8,13 +9,15 @@ import { hasLinkedComputers, listWorkspaceComputers, type WorkspaceComputer } fr
 import type { ComputerItem, ComputersList, ComputerStatus } from '@/lib/computers/types'
 import { AppError } from '@/lib/i18n/action-error'
 
-// A visitor who has not created an account has a workspace too, and no computers.
+// A visitor who has not created an account has a workspace too, and no computers. Using them takes
+// `computers.use`.
 export function assertComputersFor(ctx: WorkspaceContext): void {
     if (ctx.authUser.is_anonymous) throw new AppError('computersOff')
+    if (!contextCan(ctx, 'computers.use')) throw new MissingPermissionError('computers.use')
 }
 
 export function computersOpenTo(ctx: WorkspaceContext): boolean {
-    return !ctx.authUser.is_anonymous
+    return !ctx.authUser.is_anonymous && contextCan(ctx, 'computers.use')
 }
 
 // A role that manages the computers, or the person who linked it.

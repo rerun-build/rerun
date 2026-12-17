@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Actor } from '@/app/api/_auth/access'
-import { assertAgentAccess, assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { fakeSupabase, tableResolver, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
@@ -14,7 +15,8 @@ import { addPaidSlot } from '@/lib/apps/stripe-slots'
 import { addAppSlot, attachAgentToConnection, detachAgentFromConnection, getAgentAppAccounts, getAppsOverview, removeAppSlot, setAgentWakeEvents, submitAppCheckpoint } from './apps.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
-vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn(), assertAgentInWorkspace: vi.fn() }))
+vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({
     AuthorizationError: class AuthorizationError extends Error {},
     requireWorkspaceContext: vi.fn(),
@@ -53,7 +55,7 @@ function workspaceHoldsTheAccount(holds: boolean) {
 
 beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(assertAgentAccess).mockImplementation(async agentId => ({ actor: KEY_ACTOR, agent: { id: agentId } }) as never)
+    vi.mocked(assertPermissionOnAgent).mockImplementation(async agentId => ({ actor: KEY_ACTOR, agent: { id: agentId, engine_agent_id: 'engine-1' } }) as never)
     vi.mocked(requireWorkspaceContext).mockRejectedValue(new Error('no browser session'))
 })
 
@@ -63,7 +65,7 @@ describe('attachAgentToConnection', () => {
 
         await attachAgentToConnection('linkedin', 'agent-1', 'conn-a', KEY_ACTOR)
 
-        expect(assertAgentAccess).toHaveBeenCalledWith('agent-1', 'manage', KEY_ACTOR)
+        expect(assertPermissionOnAgent).toHaveBeenCalledWith('agent-1', 'apps.connect', KEY_ACTOR)
         expect(requireWorkspaceContext).not.toHaveBeenCalled()
         expect(supabase.chainsOn('app_connections')[0]).toContainEqual({ table: 'app_connections', method: 'eq', args: ['workspace_id', 7] })
         expect(supabase.writes('app_connection_agents')).toEqual([expect.objectContaining({ method: 'upsert', payload: { agent_id: 'agent-1', app_slug: 'linkedin', connection_id: 'conn-a' } })])
@@ -131,7 +133,7 @@ describe('the accounts of a coworker', () => {
     it('are taken off one at a time', async () => {
         coworker()
         await detachAgentFromConnection('linkedin', 'agent-1', 'conn-a', KEY_ACTOR)
-        expect(assertAgentAccess).toHaveBeenCalledWith('agent-1', 'manage', KEY_ACTOR)
+        expect(assertPermissionOnAgent).toHaveBeenCalledWith('agent-1', 'apps.connect', KEY_ACTOR)
         expect(unbindAccount).toHaveBeenCalledExactlyOnceWith(supabase.client, 7, 'agent-1', 'conn-a', 'linkedin')
         expect(syncAppConnector).toHaveBeenCalledWith(supabase.client, 'agent-1', 'linkedin')
     })

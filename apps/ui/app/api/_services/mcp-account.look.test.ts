@@ -17,7 +17,10 @@ vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/access')>()),
     agentRowIdOfAnyId: async (agentId: string) => agentId,
-    assertAgentInWorkspace: async (agentId: string) => ({ id: `row-${agentId}`, workspace_id: 7, kind: agentId === 'chief' ? 'foreman' : 'coworker', space_id: null, engine_agent_id: 'engine-agent' }),
+}))
+vi.mock('@/app/api/_auth/permissions', () => ({
+    assertPermissionOnAgent: async (agentId: string) => ({ agent: { id: `row-${agentId}`, workspace_id: 7, kind: agentId === 'chief' ? 'foreman' : 'coworker', space_id: null, engine_agent_id: 'engine-agent' } }),
+    spaceIdsWhereCan: async () => 'all',
 }))
 vi.mock('@/lib/engine/client')
 vi.mock('@/lib/triggers/webhook', () => ({ MAX_TRIGGER_BODY_BYTES: 1, triggerWebhookUrl: vi.fn(async () => 'https://hook') }))

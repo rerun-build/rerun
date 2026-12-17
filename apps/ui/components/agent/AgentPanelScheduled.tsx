@@ -16,9 +16,9 @@ import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
 import type { EngineRun, EngineSchedule } from '@/lib/engine/types'
 import { humanCron, routineFrequency } from '@/lib/schedules/cron'
@@ -53,11 +53,11 @@ type AgentPanelScheduledProps = {
 type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; slug: string } | { mode: 'runs'; slug: string; script: boolean }
 
 export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSlug, onFocusConsumed }: AgentPanelScheduledProps) {
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelScheduled')
     const [outcomes, setOutcomes] = useState<Record<string, TaskOutcome>>({})
     const [view, setView] = useState<View>({ mode: 'list' })
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     const loadRoutines = useCallback(() => listAgentRoutinesAction(agentId), [agentId])
     const list = useRoutines({ load: loadRoutines, agentId, onRunStarted: (routine, sessionId, runId) => onOpenSession(sessionId, routine.name, runId) })
     const schedulesRefreshKey = useBoardStore(s => s.schedulesRefreshKey)
@@ -292,14 +292,14 @@ function SchedulePicker({
 }
 
 function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistory, onOpenSession }: { agentId: string; agentName: string; slug?: string; onDone: () => void; onBack: () => void; onShowHistory?: (script: boolean) => void; onOpenSession?: (sessionId: string, title: string, runId: string | null) => void }) {
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelScheduled.editor')
     const tScript = useTranslations('agent.agentPanelScheduled.script')
     const tErrors = useTranslations('errors')
     const errorText = useErrorText()
     const isEdit = !!slug
     const { pick, setPick, availableGroups, providerFor, agentModel, smartRoutingAvailable } = useRunModel(agentId)
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     const manageReason = canManage ? undefined : boxManageReason
     const [loading, setLoading] = useState(isEdit)
     const [name, setName] = useState('')

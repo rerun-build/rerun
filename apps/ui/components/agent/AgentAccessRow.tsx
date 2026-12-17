@@ -7,10 +7,9 @@ import { Button } from '@/components/ui/button'
 import { PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useAgentAccess } from '@/hooks/useBoxAccess'
+import { useAgentAccess, useCan } from '@/hooks/useBoxAccess'
 import type { IsoAgent } from '@/lib/board/types'
 import { useBoardStore } from '@/stores/board.store'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -19,7 +18,7 @@ export function AgentAccessRow({ agent }: { agent: Pick<IsoAgent, 'id' | 'spaceI
     const t = useTranslations('agent')
     const tSummary = useTranslations('agent.accessSummary')
     const { adminOnly } = useBoxAccessCopy()
-    const isAdmin = useIsWorkspaceAdmin()
+    const canChangeAccess = useCan('boxes.access')
     const access = useAgentAccess(agent.id)
     const space = useBoardStore(s => s.spaces.find(candidate => candidate.id === agent.spaceId))
     const grantCount = useBoardStore(s => s.spaceGrants.filter(grant => grant.space_id === agent.spaceId).length)
@@ -27,7 +26,7 @@ export function AgentAccessRow({ agent }: { agent: Pick<IsoAgent, 'id' | 'spaceI
 
     if (!space) return null
 
-    const { title, detail } = coworkerAccessSummary({ isAdmin, visibility: space.visibility, access, grantCount, boxName: space.name || t('untitledBox') }, tSummary)
+    const { title, detail } = coworkerAccessSummary({ isAdmin: canChangeAccess, visibility: space.visibility, access, grantCount, boxName: space.name || t('untitledBox') }, tSummary)
 
     return (
         <PanelSection label={t('agentAccessRow.label')}>
@@ -35,14 +34,14 @@ export function AgentAccessRow({ agent }: { agent: Pick<IsoAgent, 'id' | 'spaceI
                 title={title}
                 description={detail}
                 actions={
-                    <TooltipDisabledReason reason={isAdmin ? undefined : adminOnly}>
-                        <Button type="button" size="sm" variant="outline" disabled={!isAdmin} onClick={() => setDialogOpen(true)}>
+                    <TooltipDisabledReason reason={canChangeAccess ? undefined : adminOnly}>
+                        <Button type="button" size="sm" variant="outline" disabled={!canChangeAccess} onClick={() => setDialogOpen(true)}>
                             {t('agentAccessRow.manage')}
                         </Button>
                     </TooltipDisabledReason>
                 }
             />
-            {isAdmin && <BoxAccessDialog spaceId={space.id} boxName={space.name} open={dialogOpen} onOpenChange={setDialogOpen} />}
+            {canChangeAccess && <BoxAccessDialog spaceId={space.id} boxName={space.name} open={dialogOpen} onOpenChange={setDialogOpen} />}
         </PanelSection>
     )
 }

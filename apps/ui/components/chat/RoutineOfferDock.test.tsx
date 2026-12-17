@@ -11,8 +11,7 @@ const readRoutineOfferAction = vi.fn<(sessionId: string) => Promise<{ coworkerNa
 vi.mock('@/app/api/_actions/routine-offer.actions', () => ({ readRoutineOfferAction: (sessionId: string) => readRoutineOfferAction(sessionId), decideRoutineOfferAction: vi.fn() }))
 vi.mock('@rerun/ui/chat', () => ({ RoutineOfferBlock: ({ agentName }: { agentName: string }) => createElement('p', { 'data-offer': agentName }) }))
 vi.mock('motion/react', () => ({ AnimatePresence: ({ children }: { children: unknown }) => children, motion: { div: ({ children }: { children: unknown }) => createElement('div', null, children as never) } }))
-vi.mock('@/hooks/useBoxManageReason', () => ({ useBoxManageReason: () => '' }))
-vi.mock('@/hooks/useCanDecideForCoworker', () => ({ useCanDecideForCoworker: () => true }))
+vi.mock('@/hooks/useCanDecideForCoworker', () => ({ useCanDecideForCoworker: () => true, useDecideForCoworkerReason: () => '' }))
 vi.mock('@/hooks/useErrorText', () => ({ useErrorText: () => () => '' }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: () => vi.fn() }))
 

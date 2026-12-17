@@ -1,4 +1,6 @@
-import { BOX_MANAGE_ACTION_REASON, boxAccessFor, type BoxViewer, type SpaceGrant } from '@/lib/board/box-access'
+import type { PermissionKey } from '@rerun/contracts'
+
+import { BOX_MANAGE_ACTION_REASON, viewerCanInSpaces, viewerPermissions, type BoxViewer, type SpaceGrant } from '@/lib/board/box-access'
 import type { SpacePublic } from '@/lib/board/types'
 import { refusalText } from '@/lib/i18n/toast-text'
 import { createClient } from '@/supabase/client'
@@ -17,14 +19,20 @@ export type BoardSlice<Slice> = StateCreator<BoardState, [], [], Slice>
 
 export const boardDb = createClient()
 
-// The board's own writes go straight to the database: a Box the caller only uses is refused here,
-// before RLS would refuse it in silence.
-export function managesBoxes(state: { spaces: SpacePublic[]; spaceGrants: SpaceGrant[] }, viewer: BoxViewer, spaceIds: (string | null | undefined)[]) {
-    return spaceIds.every(spaceId => boxAccessFor(viewer, spaceId ? state.spaces.find(s => s.id === spaceId) : undefined, state.spaceGrants) === 'manage')
+// The board's own writes go straight to the database: a gesture the caller's role or Box does not
+// allow is refused here, before RLS would refuse it in silence.
+export function canInBoxes(state: { spaces: SpacePublic[]; spaceGrants: SpaceGrant[] }, viewer: BoxViewer, key: PermissionKey, spaceIds: (string | null | undefined)[]) {
+    return viewerCanInSpaces(viewer, key, state.spaces, state.spaceGrants, spaceIds)
 }
 
 export const BOX_REFUSAL_TOAST_ID = 'box-manage-refused'
 
 export function refuseUnmanagedBox() {
     toast.error(refusalText({ error: BOX_MANAGE_ACTION_REASON, code: 'boxManagerOnly' }), { id: BOX_REFUSAL_TOAST_ID })
+}
+
+// The same refusal, told by what is missing: the role's permission, or the Box.
+export function refuseGesture(viewer: BoxViewer, key: PermissionKey) {
+    if (viewer.role && !viewerPermissions(viewer).has(key)) toast.error(refusalText({ error: "Your role doesn't allow this", code: 'missingPermission' }), { id: BOX_REFUSAL_TOAST_ID })
+    else refuseUnmanagedBox()
 }

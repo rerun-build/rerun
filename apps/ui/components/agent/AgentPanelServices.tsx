@@ -26,8 +26,8 @@ import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { serviceIconProps } from '@/lib/services/icons'
 import { MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
 import type { AppTarget, AuthMethodSummary, ComposioTarget, CustomMcpServer, InstalledService, ManagedTarget, OAuthTarget, ServiceAlternative, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
@@ -94,7 +94,7 @@ const BROWSE_PAGE_SIZE = 60
 // Services tab: browse the library and manage installed services. Reuses the exact
 // same ServiceConfigForm shown inline in chat, so config is identical on both sides.
 export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('apps.connect', agentId)
     const t = useTranslations('agent.agentPanelServices')
     const tServices = useTranslations('services')
     const tMcp = useTranslations('services.customMcp')
@@ -117,7 +117,7 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
     const [confirm, setConfirm] = useState<Confirm | null>(null)
     // Bumped after every change of the list, so the Vault section below reads its own state again.
     const [revision, setRevision] = useState(0)
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('apps.connect', agentId)
     const manageReason = canManage ? undefined : boxManageReason
 
     // Paginated browse accumulation (empty query). A ref tracks server rows fetched so

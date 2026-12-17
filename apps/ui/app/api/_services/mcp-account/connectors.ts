@@ -55,7 +55,7 @@ export const connectorTools: Record<string, AccountToolHandler> = {
 
     attach_connector: async ({ actor, workspaceId, args }) => {
         const { agentId, slug, newInstance } = parseArgs(attachArgs, args)
-        const [, manifest] = await Promise.all([resolveAgentTarget(agentId, 'manage', actor), loadWorkspaceManifest(slug, workspaceId)])
+        const [, manifest] = await Promise.all([resolveAgentTarget(agentId, 'apps.connect', actor), loadWorkspaceManifest(slug, workspaceId)])
         if (!manifest || manifest.slug !== slug) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
 
         const instance = (newInstance === true && (await allocateServiceInstance(agentId, manifest, actor))) || undefined

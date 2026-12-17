@@ -43,7 +43,7 @@ export type ControlGates = {
     // Why the API panel is closed for now, null when nothing but a plan is.
     apiPausedReason?: string | null
     // What the caller's role opens among the settings it holds back.
-    allowed: { settings: boolean; billing: boolean; developers: boolean }
+    allowed: { settings: boolean; billing: boolean; developers: boolean; createBox: boolean }
     apiEntitled: boolean
     needsMachineReason: string | null
     assistantReady: boolean
@@ -68,9 +68,9 @@ const COMMAND_FEATURES: Partial<Record<ControlCommandId, WorkspaceFeature>> = {
 }
 
 // Why a command is disabled, in the reader's language. The English is for the tests and the labs.
-export type ControlReasons = { admin: string }
+export type ControlReasons = { admin: string; role: string }
 
-const ENGLISH_REASONS: ControlReasons = { admin: 'Admins only' }
+const ENGLISH_REASONS: ControlReasons = { admin: 'Admins only', role: "Your role doesn't allow this" }
 
 export function buildControlCommands(gates: ControlGates, reasons: ControlReasons = ENGLISH_REASONS): ControlCommand[] {
     const refusedUnless = (allowed: boolean) => (allowed ? null : reasons.admin)
@@ -80,7 +80,7 @@ export function buildControlCommands(gates: ControlGates, reasons: ControlReason
     const commands: (ControlCommand | false)[] = [
         command('new_agent', 'actions', 'New agent', ['create', 'add', 'hire'], gates.needsMachineReason),
         command('browse_templates', 'actions', 'Browse templates', ['library', 'install', 'marketplace'], gates.needsMachineReason),
-        command('new_box', 'actions', 'New Box', ['create', 'add', 'team', 'group']),
+        command('new_box', 'actions', 'New Box', ['create', 'add', 'team', 'group'], gates.allowed.createBox ? null : reasons.role),
         gates.assistantReady && command('ask_assistant', 'actions', 'Ask the assistant', ['help', 'foreman', 'chat']),
         gates.supportAvailable && command('contact_support', 'actions', 'Contact Support', ['help', 'chat', 'crisp', 'contact', 'bug', 'question', 'talk to us']),
         command('recenter_board', 'actions', 'Recenter the board', ['camera', 'zoom', 'fit', 'reset view']),

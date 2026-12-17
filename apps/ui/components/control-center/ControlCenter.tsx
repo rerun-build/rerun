@@ -1,7 +1,7 @@
 'use client'
 
 import { useAgentTabs } from '@/components/agent/agent-tabs'
-import { useBoxViewer, useCan, useManageableSpaceIds } from '@/hooks/useBoxAccess'
+import { useBoxViewer, useCan, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
@@ -105,6 +105,7 @@ export function ControlCenter() {
     const foremanName = useForemanName()
     const foremanLabel = useTranslations('workspaceView.foreman')('name', foremanName)
     const tReasons = useTranslations('workspace.access')
+    const tErrors = useTranslations('errors')
     const agentTabs = useAgentTabs()
     const features = useWorkspaceFeatures()
     const open = useControlCenterStore(s => s.open)
@@ -114,13 +115,13 @@ export function ControlCenter() {
     const agents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
     const boxViewer = useBoxViewer()
-    const manageableSpaceIds = useManageableSpaceIds()
+    const creatableSpaceIds = useSpaceIdsWhereCan('coworkers.create')
     const hydrated = useBoardStore(s => s.hydrated)
     const selectedAgentId = useBoardStore(s => s.selectedAgentId)
     const sessions = useBoardStore(s => s.sessions)
     const { workspace } = useSession()
     const support = useSupport()
-    const allowed = { settings: useCan('workspace.settings'), billing: useCan('workspace.billing'), developers: useCan('workspace.developers') }
+    const allowed = { settings: useCan('workspace.settings'), billing: useCan('workspace.billing'), developers: useCan('workspace.developers'), createBox: useCan('boxes.create') }
     const { needsMachineReason, manager } = useWorkspaceAccess()
     const foremanVisible = useForemanVisible()
     const assistantReady = useForemanStore(s => s.funnel === 'companion') && foremanVisible
@@ -373,7 +374,7 @@ export function ControlCenter() {
     }
 
     function rootSections(): ControlSection[] {
-        const commands = buildControlCommands({ features, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, allowed, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { admin: tReasons('adminsOnly') }).map(command => ({
+        const commands = buildControlCommands({ features, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, allowed, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { admin: tReasons('adminsOnly'), role: tErrors('missingPermission') }).map(command => ({
             ...command,
             label: command.id === 'toggle_theme' ? t(darkTheme ? 'commands.toggle_theme_light' : 'commands.toggle_theme_dark') : t(`commands.${command.id}`, foremanName),
         }))
@@ -478,7 +479,7 @@ export function ControlCenter() {
         }
         if (!pageAgent) return []
         if (page.kind === 'agent') return agentSections(pageAgent)
-        const destinations = spaces.filter(space => space.id !== pageAgent.spaceId && manageableSpaceIds.has(space.id)).map(space => ({ space, label: space.name || unnamedBox }))
+        const destinations = spaces.filter(space => space.id !== pageAgent.spaceId && creatableSpaceIds.has(space.id)).map(space => ({ space, label: space.name || unnamedBox }))
         return [
             {
                 id: 'move',

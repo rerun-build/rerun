@@ -15,6 +15,7 @@ import { POST } from './route'
 
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ organizationId: null, name: 'Rerun' })) }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
+vi.mock('@/app/api/_auth/permissions', async () => ({ assertPermissionOnAgent: (await import('@/app/api/_auth/access')).assertAgentAccess }))
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn(async () => ({ actor: { kind: 'workspace', workspaceId: 7 } })) }))
 vi.mock('@/app/api/_services/services.service', () => ({ loadManifest: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test', apiKey: null }, engineAgentId: 'engine-agent' })) }))

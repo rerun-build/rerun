@@ -2,7 +2,8 @@ import 'server-only'
 
 import { EMAIL_DELIVERY } from '@rerun/cloud/email'
 
-import { assertAgentInWorkspace, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
+import { visibleAgentIds, type Actor } from '@/app/api/_auth/access'
+import { assertPermission, assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AppError } from '@/lib/i18n/action-error'
 import { asString, asStringArray, requireConfirmation, requireString } from '@/lib/mcp/args'
 import { isPublishedAccess } from '@/lib/published/access'
@@ -38,10 +39,10 @@ async function listLinks(actor: Actor, args: Record<string, unknown>) {
     return { links: files.filter(file => !agentId || file.agentId === agentId).map(linkView) }
 }
 
-// As Publish in the Files tab: whoever may use the coworker, with the access the workspace gives a
-// new link.
+// As Publish in the Files tab: `publishing.workspace` in the coworker's Box, with the access the
+// workspace gives a new link.
 async function publish(actor: Actor, args: Record<string, unknown>) {
-    const agent = await assertAgentInWorkspace(requireString(args.agentId, 'agentId'), 'use', actor)
+    const { agent } = await assertPermissionOnAgent(requireString(args.agentId, 'agentId'), 'publishing.workspace', actor)
     const result = await publishWithThumbnail(agent.id, requireString(args.path, 'path'), undefined, { audit: auditByOf(actor) })
     return { slug: result.slug, url: result.url, ...(result.fileUrl ? { fileUrl: result.fileUrl } : {}), kind: result.kind, title: result.title, access: result.access, message: result.message }
 }
@@ -77,6 +78,7 @@ async function updateLink(actor: Actor, args: Record<string, unknown>) {
     const access = accessChangeOf(args)
     const grants = grantsOf(args)
     let file = await reachableLink(actor, slug)
+    await assertPermission(actor, 'publishing.workspace')
     const visible = await visibleAgentIds(actor)
 
     const data = grants ? await updatePageData(actor.workspaceId, slug, grants, visible) : null
@@ -94,6 +96,7 @@ async function unpublish(actor: Actor, args: Record<string, unknown>) {
     requireConfirmation(args, 'the published link, whose address stops answering')
     const slug = requireString(args.slug, 'slug')
     await assertPublishedLinkInReach(actor, slug)
+    await assertPermission(actor, 'publishing.workspace')
     await unpublishInWorkspace(actor.workspaceId, slug, auditByOf(actor))
     return { slug, unpublished: true }
 }

@@ -4,7 +4,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOrigi
 
 import { buildControlCommands, pushRecentAgent, type ControlGates } from './commands'
 
-const OPEN: ControlGates = { allowed: { settings: true, billing: true, developers: true }, apiEntitled: true, needsMachineReason: null, assistantReady: true, hasChangelog: true, darkTheme: false, supportAvailable: true }
+const OPEN: ControlGates = { allowed: { settings: true, billing: true, developers: true, createBox: true }, apiEntitled: true, needsMachineReason: null, assistantReady: true, hasChangelog: true, darkTheme: false, supportAvailable: true }
 
 function find(gates: Partial<ControlGates>, id: string) {
     return buildControlCommands({ ...OPEN, ...gates }).find(command => command.id === id)
@@ -23,13 +23,17 @@ describe('buildControlCommands', () => {
     })
 
     it('disables what the role does not hold, leaving the members list open', () => {
-        const member = { allowed: { settings: false, billing: false, developers: false } }
+        const member = { allowed: { settings: false, billing: false, developers: false, createBox: true } }
         for (const id of ['workspace', 'billing', 'api_keys']) expect(find(member, id)?.disabledReason).toBe('Admins only')
         for (const id of ['members', 'ai_providers', 'new_agent', 'new_box']) expect(find(member, id)?.disabledReason).toBeNull()
     })
 
+    it('keeps New Box in the list, disabled, for a role that may not create one', () => {
+        expect(find({ allowed: { ...OPEN.allowed, createBox: false } }, 'new_box')?.disabledReason).toBe("Your role doesn't allow this")
+    })
+
     it('opens each settings command on its own permission', () => {
-        const billingOnly = { allowed: { settings: false, billing: true, developers: false } }
+        const billingOnly = { allowed: { settings: false, billing: true, developers: false, createBox: true } }
         expect(find(billingOnly, 'billing')?.disabledReason).toBeNull()
         expect(find(billingOnly, 'workspace')?.disabledReason).toBe('Admins only')
         expect(find(billingOnly, 'api_keys')?.disabledReason).toBe('Admins only')

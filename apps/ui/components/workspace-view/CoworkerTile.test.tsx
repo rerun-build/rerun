@@ -10,7 +10,7 @@ import type { CoworkerPreview } from '@/stores/coworker-previews.store'
 // The menu reads the Boxes from the board; the tile itself does not.
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { spaces: never[] }) => unknown) => select({ spaces: [] }) }))
 const access = vi.hoisted(() => ({ canManage: true }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => access.canManage, useManageableSpaceIds: () => new Set() }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: () => access.canManage, useRefusalOnAgent: () => (access.canManage ? null : 'box'), useSpaceIdsWhereCan: () => new Set() }))
 vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: ({ mood }: { mood: string }) => createElement('span', { 'data-mood': mood }) }))
 
 const { CoworkerTile } = await import('@/components/workspace-view/CoworkerTile')

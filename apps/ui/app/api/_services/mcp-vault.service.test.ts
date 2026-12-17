@@ -2,6 +2,7 @@ import type { VaultItemSummary } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Actor } from '@/app/api/_auth/access'
+import { legacyPermissions } from '@/lib/auth/role-permissions'
 
 import { NoEngineError } from './no-engine-error'
 
@@ -31,6 +32,7 @@ class VaultConflictError extends Error {
 }
 
 vi.mock('./vault.service', () => ({
+    canManageShared: (actor: Actor) => actor.kind === 'workspace' || (actor.permissions ?? legacyPermissions(actor.role)).has('apps.manageShared'),
     listVault: mocks.listVault,
     attachVaultEntry: mocks.attachVaultEntry,
     detachVaultEntry: mocks.detachVaultEntry,
@@ -313,8 +315,8 @@ describe('add_vault_entry', () => {
         expect(mocks.shareVaultEntry).toHaveBeenCalledWith('item-gmail', true, ADMIN)
     })
 
-    it('refuses to give an entry to every coworker for a member, before adding it', async () => {
-        await expect(dispatchVaultTool(MEMBER, 'add_vault_entry', { kind: 'mcp', name: 'Company docs', url: 'https://docs.acme.test/mcp', sharedWithAll: true })).rejects.toThrow('Only an admin')
+    it('refuses to give an entry to every coworker for a member, whose role cannot manage the shared apps, before adding it', async () => {
+        await expect(dispatchVaultTool(MEMBER, 'add_vault_entry', { kind: 'mcp', name: 'Company docs', url: 'https://docs.acme.test/mcp', sharedWithAll: true })).rejects.toThrow('Their role does not let them give an entry to every coworker')
         expect(mocks.addVaultMcp).not.toHaveBeenCalled()
         expect(mocks.shareVaultEntry).not.toHaveBeenCalled()
     })

@@ -6,8 +6,8 @@ import { useRef, useState, type ReactNode } from 'react'
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
 import { Input } from '@/components/ui/input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxAccessCopy } from '@/components/dialogs/access-person'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { CopyChip } from '@/components/dialogs/CopyChip'
 import { useBoardStore } from '@/stores/board.store'
 
@@ -22,14 +22,14 @@ type DeleteAgentDialogProps = {
 export function DeleteAgentDialog({ agentId, agentName, children, open: controlledOpen, onOpenChange }: DeleteAgentDialogProps) {
     const t = useTranslations('dialogs.deleteAgent')
     const tCommon = useTranslations('common')
-    const { manageReason } = useBoxAccessCopy()
     const removeAgent = useBoardStore(s => s.removeAgent)
     const selectAgent = useBoardStore(s => s.selectAgent)
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false)
     const [confirmText, setConfirmText] = useState('')
     const confirmInput = useRef<HTMLInputElement>(null)
     const open = controlledOpen ?? uncontrolledOpen
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.delete', agentId)
+    const manageReason = useAgentPermissionReason('coworkers.delete', agentId)
 
     const canDelete = canManage && (!agentName || confirmText.trim() === agentName)
 

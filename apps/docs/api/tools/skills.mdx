@@ -113,7 +113,7 @@ A skill of the [Brain](/brain#skills) is one shared copy, used by the whole work
 
 ### list_brain_skills
 
-Lists the skills of the Brain with their `slug`, `name`, `description`, `author` and `audience`: `wholeWorkspace: true`, or the `boxes` and `coworkers` that use it, each with its `id` and `name`, and `editors`: the coworkers a workspace admin allowed to change its content, with their `id` and `name`. Boxes and coworkers the key's member cannot open are left out.
+Lists the skills of the Brain with their `slug`, `name`, `description`, `author` and `audience`: `wholeWorkspace: true`, or the `boxes` and `coworkers` that use it, each with its `id` and `name`, and `editors`: the coworkers allowed to change its content, with their `id` and `name`. Boxes and coworkers the key's member cannot open are left out.
 
 ### share_skill_to_brain
 
@@ -148,7 +148,7 @@ Changes who uses a skill of the Brain. Boxes and coworkers the key's member cann
 
 ### delete_brain_skill
 
-Deletes a skill of the Brain with its files: every coworker that used it loses it. A coworker that has a skill of its own under the same slug keeps its own. Only a key of a workspace admin can: any other is refused with `Only an admin can delete a skill of the Brain.`
+Deletes a skill of the Brain with its files: every coworker that used it loses it. A coworker that has a skill of its own under the same slug keeps its own. A key of an admin or a member can, as in the Brain: a key whose role does not allow it is refused with `Your role doesn't allow this`.
 
 <ParamField body="slug" type="string" required />
 <ParamField body="confirm" type="boolean" required>

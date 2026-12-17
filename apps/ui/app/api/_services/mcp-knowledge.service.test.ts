@@ -106,13 +106,13 @@ describe('memories', () => {
         expect(mocks.deleteMemory).not.toHaveBeenCalled()
 
         await expect(dispatchKnowledgeTool(MEMBER, 'delete_memory', { agentId: 'agent-lea', memoryId: 'm1', confirm: true })).resolves.toEqual({ memoryId: 'm1', deleted: true })
-        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('agent-lea', 'manage', MEMBER)
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('agent-lea', 'coworkers.edit', MEMBER)
     })
 
     it('rewrites one memory in place with Can manage', async () => {
         mocks.supportsMemoryUpdate.mockResolvedValue(true)
         await expect(dispatchKnowledgeTool(MEMBER, 'update_memory', { agentId: 'agent-lea', memoryId: 'm1', content: '  Reports go out on Mondays  ' })).resolves.toEqual({ memoryId: 'm1', updated: true })
-        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('agent-lea', 'manage', MEMBER)
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('agent-lea', 'coworkers.edit', MEMBER)
         expect(mocks.updateMemory).toHaveBeenCalledWith(conn, 'engine-lea', 'm1', 'Reports go out on Mondays')
     })
 

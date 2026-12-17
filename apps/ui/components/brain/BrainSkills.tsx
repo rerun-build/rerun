@@ -16,12 +16,12 @@ import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { SkeletonRows } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useCan } from '@/hooks/useBoxAccess'
 import { useErrorText } from '@/hooks/useErrorText'
 import { coworkerOfAuthor, type BrainFiling } from '@/lib/brain/items'
 import type { SkillAudience } from '@/lib/brain/skill-audience'
 import { FileTextIcon, LayersIcon, PencilIcon, PlusIcon, Share2Icon, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { shortRelativeTime } from '@rerun/i18n/format'
 import type { BrainSkill, ShareableSkills } from '@rerun/contracts'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
@@ -52,14 +52,21 @@ function AuthorBuddy({ author, filing }: { author: string | null; filing: BrainF
 
 export function BrainSkillsList({ skills, filing, onOpen, onShare, onNew }: { skills: BrainSkill[]; filing: BrainFiling; onOpen: (slug: string) => void; onShare: () => void; onNew: () => void }) {
     const t = useTranslations('brain.skills')
+    const tErrors = useTranslations('errors')
+    const canApprove = useCan('brain.approve')
+    const refusal = canApprove ? undefined : tErrors('missingPermission')
     const actions = (className?: string) => (
         <div className={cn('flex flex-wrap gap-2', className)}>
-            <Button size="sm" variant="outline" onClick={onShare}>
-                <Share2Icon className="size-3.5" /> {t('share')}
-            </Button>
-            <Button size="sm" variant="outline" onClick={onNew}>
-                <PlusIcon className="size-3.5" /> {t('newSkill')}
-            </Button>
+            <TooltipDisabledReason reason={refusal}>
+                <Button size="sm" variant="outline" disabled={!canApprove} onClick={onShare}>
+                    <Share2Icon className="size-3.5" /> {t('share')}
+                </Button>
+            </TooltipDisabledReason>
+            <TooltipDisabledReason reason={refusal}>
+                <Button size="sm" variant="outline" disabled={!canApprove} onClick={onNew}>
+                    <PlusIcon className="size-3.5" /> {t('newSkill')}
+                </Button>
+            </TooltipDisabledReason>
         </div>
     )
     return (
@@ -114,7 +121,9 @@ type SkillPageProps = {
 
 export function BrainSkillPage({ skill, filing, audienceAvailable, editorsAvailable, onOpenList, onSaved, onDeleted }: SkillPageProps) {
     const t = useTranslations('brain.skills')
-    const isAdmin = useIsWorkspaceAdmin()
+    const canApprove = useCan('brain.approve')
+    const tErrors = useTranslations('errors')
+    const refusal = canApprove ? undefined : tErrors('missingPermission')
     const locale = useLocale()
     const errorText = useErrorText()
     const skillsCrumb = useSkillsCrumb(onOpenList)
@@ -178,13 +187,17 @@ export function BrainSkillPage({ skill, filing, audienceAvailable, editorsAvaila
         <div className="flex min-h-0 flex-1 flex-col">
             <BrainTopBar crumbs={[skillsCrumb, { label: skill.name }]}>
                 {!editing && (
-                    <Button size="icon-sm" variant="ghost" onClick={startEditing} aria-label={t('edit')} title={t('edit')}>
-                        <PencilIcon />
-                    </Button>
+                    <TooltipDisabledReason reason={refusal}>
+                        <Button size="icon-sm" variant="ghost" disabled={!canApprove} onClick={startEditing} aria-label={t('edit')} title={t('edit')}>
+                            <PencilIcon />
+                        </Button>
+                    </TooltipDisabledReason>
                 )}
-                <Button size="icon-sm" variant="ghost" onClick={() => setConfirmingDelete(true)} aria-label={t('delete')} title={t('delete')}>
-                    <Trash2Icon />
-                </Button>
+                <TooltipDisabledReason reason={refusal}>
+                    <Button size="icon-sm" variant="ghost" disabled={!canApprove} onClick={() => setConfirmingDelete(true)} aria-label={t('delete')} title={t('delete')}>
+                        <Trash2Icon />
+                    </Button>
+                </TooltipDisabledReason>
             </BrainTopBar>
             <div className="min-h-0 flex-1 overflow-y-auto">
                 <PageColumn>
@@ -193,18 +206,18 @@ export function BrainSkillPage({ skill, filing, audienceAvailable, editorsAvaila
                     {!editing && skill.description && <p className="mt-2 text-sm text-muted-foreground">{skill.description}</p>}
                     <div className="mt-6 space-y-1 border-y py-3">
                         <PageProperty label={t('usedBy')}>
-                            <SkillUsedBy audience={skill.audience} directory={filing} editable={audienceAvailable} onChange={audience => void changeAudience(audience)} />
+                            <SkillUsedBy audience={skill.audience} directory={filing} editable={audienceAvailable && canApprove} onChange={audience => void changeAudience(audience)} />
                         </PageProperty>
                         {editorsAvailable && (
                             <PageProperty label={t('canEdit')}>
                                 <SkillUsedBy
                                     audience={{ boxes: [], coworkers: skill.editors }}
                                     directory={filing}
-                                    editable={isAdmin}
+                                    editable={canApprove}
                                     onChange={audience => void changeEditors(audience)}
                                     coworkersOnly
                                     emptyLabel={t('editors.peopleOnly')}
-                                    disabledReason={t('editors.adminOnly')}
+                                    disabledReason={tErrors('missingPermission')}
                                 />
                             </PageProperty>
                         )}

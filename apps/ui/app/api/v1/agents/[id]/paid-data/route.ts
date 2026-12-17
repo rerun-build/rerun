@@ -8,6 +8,6 @@ export const dynamic = 'force-dynamic'
 
 // What a coworker, or the Chief of Staff, may spend is part of what it is: like its tools on the web, setting it takes `manage`.
 export const PUT = apiRoute(mobileApi.setPaidDataAlwaysAllow, { auth: 'member' }, async ({ ctx, params, body }) => {
-    const { conn, engineAgentId } = await resolveAgentTarget(params.id, 'manage', actorFromContext(ctx))
+    const { conn, engineAgentId } = await resolveAgentTarget(params.id, 'coworkers.edit', actorFromContext(ctx))
     await enginePatchAgent(conn, engineAgentId, { paidDataAlwaysAllow: body.alwaysAllow })
 })

@@ -2,7 +2,7 @@ import 'server-only'
 import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
 import { agentKindPolicy, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { AppActionError, assertCanConnect, claimLoginAttempt, claimSubscriberTrial, ensureWorkspaceApp, openConnection } from '@/app/api/_services/apps.service'
@@ -132,7 +132,7 @@ export type AddToSlackOutcome = { connectionId: string; authorizeUrl: string }
  * be allowed, or to be allowed again) gets a fresh link to the same app.
  */
 export async function addCoworkerToSlack(agentId: string): Promise<AddToSlackOutcome> {
-    const owned = await assertAgentInWorkspace(agentId, 'manage')
+    const { agent: owned } = await assertPermissionOnAgent(agentId, 'apps.connect')
     // A conversation from Slack is shared by everyone in the thread, which one held per member is not.
     if (agentKindPolicy(owned.kind).conversations === 'per-member') throw new AppActionError('refused', 'slackCoworkersOnly')
     const { workspace, userId, supabase } = await requireWorkspaceContext()

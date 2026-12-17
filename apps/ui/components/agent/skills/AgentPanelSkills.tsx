@@ -11,8 +11,8 @@ import type { AudienceDirectory } from '@/components/brain/SkillAudiencePicker'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import type { EngineSkillWithSource } from '@/lib/engine/types'
 import { usesSkill, type AudienceMember } from '@/lib/brain/skill-audience'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
@@ -47,7 +47,7 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
     const t = useTranslations('agent.agentPanelSkills')
     const openBrainSkill = useWorkspaceSettingsStore(s => s.openBrainSkill)
     const errorText = useErrorText()
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const [skills, setSkills] = useState<EngineSkillWithSource[]>([])
     // Every skill of the Brain: the coworker uses the ones its audience reaches, and one of its own under
     // the same slug wins over it.
@@ -65,7 +65,7 @@ export function AgentPanelSkills({ agentId, agentName, focusSlug, onFocusConsume
     const [importNotice, setImportNotice] = useState<string | null>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
     const folderInputRef = useRef<HTMLInputElement>(null)
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     const manageReason = canManage ? undefined : boxManageReason
 
     // Kept in refs rather than in load's deps: the slug is honoured once, and the callback comes

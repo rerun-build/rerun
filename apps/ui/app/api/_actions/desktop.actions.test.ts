@@ -1,11 +1,11 @@
-import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { desktopSocketUrl, resolveWorkspaceDesktop } from '@/app/api/_services/desktop.service'
 import * as engine from '@/lib/engine/client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { finishTakeoverAction, openDesktopAction, startTakeoverAction } from './desktop.actions'
 
-vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/access')>()), assertAgentInWorkspace: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
 vi.mock('@/app/api/_services/desktop.service', () => ({
     DesktopUnavailableError: class extends Error {},
@@ -21,7 +21,7 @@ describe('openDesktopAction', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.mocked(requireWorkspaceContext).mockResolvedValue({ authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
-        vi.mocked(assertAgentInWorkspace).mockResolvedValue({ workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } as never)
+        vi.mocked(assertPermissionOnAgent).mockResolvedValue({ agent: { workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } } as never)
         vi.mocked(resolveWorkspaceDesktop).mockResolvedValue({ conn, socketBase: 'wss://host.test/box/10/desktop/ws' })
         vi.mocked(desktopSocketUrl).mockReturnValue('wss://host.test/box/10/desktop/ws?ticket=t')
     })
@@ -30,9 +30,9 @@ describe('openDesktopAction', () => {
     it('folds a refusal into the result with what the route turns back into a status', async () => {
         const { AuthorizationError } = await import('@/app/api/_auth/errors')
         const { AccessDeniedError } = await import('@/app/api/_auth/access')
-        vi.mocked(assertAgentInWorkspace).mockRejectedValueOnce(new AuthorizationError('coworkerNotFound'))
+        vi.mocked(assertPermissionOnAgent).mockRejectedValueOnce(new AuthorizationError('coworkerNotFound'))
         expect(await openDesktopAction('agent-1', 'watch')).toEqual({ ok: false, error: 'Coworker not found', code: 'coworkerNotFound', denied: 'not_found' })
-        vi.mocked(assertAgentInWorkspace).mockRejectedValueOnce(new AccessDeniedError())
+        vi.mocked(assertPermissionOnAgent).mockRejectedValueOnce(new AccessDeniedError())
         expect(await startTakeoverAction('agent-1')).toMatchObject({ ok: false, code: 'boxManagerOnly', denied: 'forbidden' })
     })
 
@@ -59,7 +59,7 @@ describe('startTakeoverAction', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.mocked(requireWorkspaceContext).mockResolvedValue({ authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
-        vi.mocked(assertAgentInWorkspace).mockResolvedValue({ workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } as never)
+        vi.mocked(assertPermissionOnAgent).mockResolvedValue({ agent: { workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } } as never)
         vi.mocked(resolveWorkspaceDesktop).mockResolvedValue({ conn, socketBase: 'wss://host.test/box/10/desktop/ws' })
         vi.mocked(engine.startTakeover).mockResolvedValue(undefined)
     })
@@ -79,7 +79,7 @@ describe('finishTakeoverAction', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.mocked(requireWorkspaceContext).mockResolvedValue({ authUser: { is_anonymous: false }, workspace: { id: 7 } } as never)
-        vi.mocked(assertAgentInWorkspace).mockResolvedValue({ workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } as never)
+        vi.mocked(assertPermissionOnAgent).mockResolvedValue({ agent: { workspace_id: 7, space_id: null, engine_agent_id: 'engine-agent' } } as never)
         vi.mocked(resolveWorkspaceDesktop).mockResolvedValue({ conn, socketBase: 'wss://host.test/box/10/desktop/ws' })
     })
 

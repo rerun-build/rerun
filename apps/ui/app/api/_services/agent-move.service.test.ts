@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { DEFAULT_ROLE_PERMISSIONS } from '@rerun/contracts'
+
 import type { Actor } from '@/app/api/_auth/access'
+import { legacyPermissions } from '@/lib/auth/role-permissions'
 import { UNPLACED_COL } from '@/lib/board/iso'
 
 const mocks = vi.hoisted(() => ({
@@ -17,9 +20,11 @@ vi.mock('@/app/api/_auth/access', () => ({
     BOX_MANAGE_ONLY: 'boxManagerOnly',
     BOX_NOT_FOUND: 'boxNotFound',
     COWORKER_NOT_FOUND: 'coworkerNotFound',
+    actorPermissions: (actor: Actor) => (actor.kind === 'user' ? (actor.permissions ?? legacyPermissions(actor.role)) : legacyPermissions('admin')),
     enforce: vi.fn(),
     readSpaceAccess: mocks.readSpaceAccess,
 }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionAt: vi.fn() }))
 vi.mock('@/lib/engine/client', () => ({}))
 vi.mock('@/lib/apps/slack/connections', () => ({ removeCoworkerSlackApps: vi.fn() }))
 vi.mock('@/lib/apps/slack/profile', () => ({ followCoworkerInSlack: vi.fn() }))
@@ -92,5 +97,20 @@ describe('moveAgentToBox into a full Box', () => {
         readRows('org-1', FULL.slice(1))
         await expect(moveAgentToBox('scout', 'roomy', ADMIN)).resolves.toEqual({ ok: true, position: { col: 0, row: 0 } })
         expect(mocks.update).toHaveBeenCalledWith(expect.objectContaining({ space_id: 'roomy', col: 0, row: 0 }))
+    })
+})
+
+describe('who may move a coworker between two Boxes', () => {
+    const named = (role: 'viewer' | 'member'): Actor => ({ kind: 'user', userId: `u-${role}`, workspaceId: 7, role: 'member', boxScope: 'assigned', permissions: new Set(DEFAULT_ROLE_PERMISSIONS[role]) })
+
+    it('refuses a Viewer named `manage` on both Boxes, and leaves the coworker where it is', async () => {
+        readRows(null, FULL.slice(1))
+        await expect(moveAgentToBox('scout', 'roomy', named('viewer'))).resolves.toMatchObject({ ok: false, code: 'missingPermission' })
+        expect(mocks.update).not.toHaveBeenCalled()
+    })
+
+    it('lets a Member who manages both Boxes move it', async () => {
+        readRows(null, FULL.slice(1))
+        await expect(moveAgentToBox('scout', 'roomy', named('member'))).resolves.toMatchObject({ ok: true })
     })
 })

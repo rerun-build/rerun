@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Actor } from '@/app/api/_auth/access'
 
 const mocks = vi.hoisted(() => ({
-    assertSpaceAccess: vi.fn(),
+    assertPermissionInSpace: vi.fn(),
     installTemplate: vi.fn(),
     assertTemplateInstallable: vi.fn(),
     libraryScopeOf: vi.fn(),
@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
     dispatchVaultTool: vi.fn(),
 }))
 
-vi.mock('@/app/api/_auth/access', () => ({ assertSpaceAccess: mocks.assertSpaceAccess }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionInSpace: mocks.assertPermissionInSpace }))
 vi.mock('@/lib/templates/install', () => ({ installTemplate: mocks.installTemplate }))
 vi.mock('@/lib/templates/install-guard', () => ({ assertTemplateInstallable: mocks.assertTemplateInstallable }))
 vi.mock('@/lib/templates/library', () => ({
@@ -57,7 +57,7 @@ describe('install_template', () => {
     it('checks the Box, then the template, before installing', async () => {
         mocks.installTemplate.mockResolvedValue({ imported: 2, inactive: 0, agentIds: ['a1', 'a2'], failed: [], warnings: [], alreadyInstalled: false })
         await expect(dispatchLibraryTool(MEMBER, 'install_template', { slug: 'crm', spaceId: 'box-sales' })).resolves.toEqual({ installed: 2, inactive: 0, agentIds: ['a1', 'a2'] })
-        expect(mocks.assertSpaceAccess).toHaveBeenCalledWith('box-sales', 'manage', MEMBER)
+        expect(mocks.assertPermissionInSpace).toHaveBeenCalledWith('box-sales', 'coworkers.create', MEMBER)
         expect(mocks.assertTemplateInstallable).toHaveBeenCalledWith({ service: true }, 'crm', { workspaceId: 7, userId: 'u-ada', isPlatformAdmin: false, organizationStaff: false })
         expect(mocks.installTemplate).toHaveBeenCalledWith({ service: true }, 'crm', { workspaceId: 7, spaceId: 'box-sales', actor: MEMBER })
     })
@@ -65,7 +65,7 @@ describe('install_template', () => {
     it('installs nothing when a check refuses', async () => {
         mocks.assertTemplateInstallable.mockRejectedValueOnce(new Error('No active plan.'))
         await expect(dispatchLibraryTool(MEMBER, 'install_template', { slug: 'crm', spaceId: 'box-sales' })).rejects.toThrow('No active plan')
-        mocks.assertSpaceAccess.mockRejectedValueOnce(new Error('Box not found'))
+        mocks.assertPermissionInSpace.mockRejectedValueOnce(new Error('Box not found'))
         await expect(dispatchLibraryTool(MEMBER, 'install_template', { slug: 'crm', spaceId: 'elsewhere' })).rejects.toThrow('Box not found')
         expect(mocks.installTemplate).not.toHaveBeenCalled()
     })

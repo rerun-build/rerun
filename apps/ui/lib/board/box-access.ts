@@ -1,4 +1,4 @@
-import { boxAccessOf as roleBoxAccess, type PermissionKey } from '@rerun/contracts'
+import { accessReaches, boxAccessOf as roleBoxAccess, permissionBoxLevel, type PermissionKey } from '@rerun/contracts'
 
 import { toBoxScope, type BoxScope } from '@/app/api/_auth/box-scope'
 import { legacyPermissions } from '@/lib/auth/role-permissions'
@@ -39,6 +39,25 @@ export function boxAccessFor(viewer: BoxViewer, space: { id: string; visibility?
     if (!space || !viewer.userId || !viewer.role) return 'none'
     const grant = grants.find(row => row.space_id === space.id && row.user_id === viewer.userId)
     return boxAccessRule({ permissions: viewerPermissions(viewer), grant: toAccessLevel(grant?.access), boxScope: toBoxScope(viewer.boxScope), visibility: space.visibility })
+}
+
+// Why a gesture is closed, or null when it is open: the organization switched it off, the role lacks
+// it, or the Box is not reached at the level it asks. The role comes before the Box: managing the Box
+// would not open what the role does not hold.
+export type PermissionRefusal = 'feature' | 'role' | 'box' | null
+
+export function permissionRefusal({ permissions, key, access, open = true }: { permissions: ReadonlySet<PermissionKey>; key: PermissionKey; access: BoxAccess; open?: boolean }): PermissionRefusal {
+    if (!open) return 'feature'
+    if (!permissions.has(key)) return 'role'
+    const need = permissionBoxLevel(key)
+    return need && !accessReaches(access, need) ? 'box' : null
+}
+
+// The board's own writes, outside React: the role holds the permission in every one of these Boxes.
+export function viewerCanInSpaces(viewer: BoxViewer, key: PermissionKey, spaces: readonly { id: string; visibility?: string | null }[], grants: readonly SpaceGrant[], spaceIds: (string | null | undefined)[]): boolean {
+    if (!viewer.role) return false
+    const permissions = viewerPermissions(viewer)
+    return spaceIds.every(spaceId => permissionRefusal({ permissions, key, access: boxAccessFor(viewer, spaceId ? spaces.find(space => space.id === spaceId) : undefined, grants) }) === null)
 }
 
 export const BOX_MANAGE_REASON = 'Only an admin or a manager of this Box can change this'

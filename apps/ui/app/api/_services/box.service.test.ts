@@ -7,9 +7,12 @@ const state = vi.hoisted(() => ({
     boundaries: [] as string[],
     detachError: null as { message: string } | null,
     calls: [] as string[],
+    assertPermissionInSpace: vi.fn(async () => ({})),
+    can: vi.fn((_actor: unknown, _key: string) => true),
 }))
 
-vi.mock('@/app/api/_auth/access', () => ({ BOX_NOT_FOUND: 'boxNotFound', assertSpaceAccess: async () => ({}), isAdminActor: () => true }))
+vi.mock('@/app/api/_auth/access', () => ({ BOX_NOT_FOUND: 'boxNotFound', assertSpaceAccess: async () => ({}), can: state.can }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionInSpace: state.assertPermissionInSpace }))
 vi.mock('@/app/api/_services/naming.service', () => ({ ensureWorkspaceNamed: vi.fn(), resolveBoxName: vi.fn() }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ ensureWorkspaceEngine: vi.fn() }))
 vi.mock('@/supabase/supabase-helpers', () => ({
@@ -44,9 +47,20 @@ vi.mock('@/supabase/serviceRole', () => ({
     }),
 }))
 
-const { deleteBox } = await import('./box.service')
+const { createBox, deleteBox } = await import('./box.service')
+const { ensureWorkspaceEngine } = await import('@/app/api/_services/workspace-engine.service')
 
 const actor: Actor = { kind: 'workspace', workspaceId: 1 }
+
+describe('creating a Box', () => {
+    it('refuses a role without boxes.create before it claims anything', async () => {
+        state.can.mockImplementationOnce((_actor, key) => key !== 'boxes.create')
+        const viewer: Actor = { kind: 'user', userId: 'viewer', workspaceId: 1, role: 'member', boxScope: 'all' }
+        expect(await createBox({ workspaceId: 1, userId: 'viewer', actor: viewer })).toMatchObject({ ok: false, code: 'missingPermission' })
+        expect(state.can).toHaveBeenCalledWith(viewer, 'boxes.create')
+        expect(ensureWorkspaceEngine).not.toHaveBeenCalled()
+    })
+})
 
 describe('deleting a Box', () => {
     beforeEach(() => {
@@ -60,6 +74,15 @@ describe('deleting a Box', () => {
         state.boundaries = ['t1', 't2']
         await deleteBox(actor, 'box')
         expect(state.calls).toEqual(['detach until t1', 'detach until t2', 'detach rest', 'delete spaces'])
+    })
+
+    it('asks boxes.delete in the Box, and touches nothing when the role lacks it', async () => {
+        await deleteBox(actor, 'box')
+        expect(state.assertPermissionInSpace).toHaveBeenCalledWith('box', 'boxes.delete', actor)
+        state.calls = []
+        state.assertPermissionInSpace.mockRejectedValueOnce(new Error('missingPermission'))
+        await expect(deleteBox(actor, 'box')).rejects.toThrow('missingPermission')
+        expect(state.calls).toEqual([])
     })
 
     it('keeps the Box when its notifications cannot be detached', async () => {

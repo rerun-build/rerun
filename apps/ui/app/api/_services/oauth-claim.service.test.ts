@@ -41,7 +41,7 @@ describe('finishParkedSignIn', () => {
     it('reads the Asana secret from the environment at the claim, the parked bundle never held it', async () => {
         await finishParkedSignIn('agent-1', ACTOR, parkedMcp())
 
-        expect(resolveAgentTarget).toHaveBeenCalledWith('agent-1', 'manage', ACTOR)
+        expect(resolveAgentTarget).toHaveBeenCalledWith('agent-1', 'apps.connect', ACTOR)
         expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'asana', { ...TOKEN, clientId: 'asana-id', clientSecret: 'asana-secret' })
     })
 

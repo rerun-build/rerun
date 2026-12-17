@@ -1,19 +1,21 @@
 import { visibleSpaceIds } from '@/app/api/_auth/access'
-import { requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createBrainSkillAction, listBrainProposalsAction, listBrainSkillsAction, loadBrainAction, saveBrainPageAction, setBrainFilesMetaAction, setBrainSkillAudienceAction, setBrainSkillEditorsAction, setCoworkerUsesBrainSkillAction, shareSkillToBrainAction } from './brain.actions'
+import { createBrainSkillAction, deleteBrainSkillAction, listBrainProposalsAction, listBrainSkillsAction, loadBrainAction, saveBrainPageAction, setBrainFilesMetaAction, setBrainSkillAudienceAction, setBrainSkillEditorsAction, setCoworkerUsesBrainSkillAction, shareSkillToBrainAction } from './brain.actions'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { listWorkspaceTablesAction } from './workspace-db.actions'
 import { listWorkspaceFilesAction } from './workspace-file.actions'
 
-vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn(), requireAdminContext: vi.fn() }))
+vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn(), spaceIdsWhereCan: vi.fn() }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => ({ name: 'Nordlys' }) }))
-vi.mock('@/app/api/_auth/access', () => ({ actorFromContext: (ctx: unknown) => ctx, visibleSpaceIds: vi.fn(), manageableSpaceIds: vi.fn() }))
+vi.mock('@/app/api/_auth/access', () => ({ actorFromContext: (ctx: unknown) => ctx, can: () => true, visibleSpaceIds: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
 vi.mock('@/app/api/_services/coworker-box.service', () => ({ syncCoworkerBoxes: vi.fn() }))
 const rows = vi.hoisted(() => ({ spaces: [] as unknown[], agents: [] as unknown[] }))
@@ -39,6 +41,7 @@ vi.mock('@/lib/engine/client', () => ({
     listBrainSkills: vi.fn(async () => []),
     readBrainSkill: vi.fn(),
     createBrainSkill: vi.fn(),
+    deleteBrainSkill: vi.fn(),
     setBrainSkillAudience: vi.fn(),
     setBrainSkillEditors: vi.fn(),
     shareSkillToBrain: vi.fn(),
@@ -57,6 +60,7 @@ const conn = { baseUrl: 'https://engine.test', apiKey: 'box-key' }
 describe('a workspace without a machine yet', () => {
     beforeEach(() => {
         vi.clearAllMocks()
+        vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
         vi.mocked(requireWorkspaceConnection).mockRejectedValue(new NoEngineError())
     })
 
@@ -74,6 +78,7 @@ describe('a workspace without a machine yet', () => {
 describe('a workspace with a machine', () => {
     beforeEach(() => {
         vi.clearAllMocks()
+        vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
         vi.mocked(requireWorkspaceConnection).mockResolvedValue(conn)
     })
 
@@ -117,6 +122,7 @@ describe('a workspace with a machine', () => {
 describe('the Boxes the Brain files under', () => {
     beforeEach(() => {
         vi.clearAllMocks()
+        vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
         vi.mocked(requireWorkspaceConnection).mockResolvedValue(conn)
         vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'u1', userEmail: 'theo@example.com', supabase: {} } as never)
         vi.mocked(engine.listBrainPages).mockResolvedValue([])
@@ -169,6 +175,7 @@ describe('the Boxes the Brain files under', () => {
     })
 
     it('signs what the team of the organization writes with its brand', async () => {
+        vi.mocked(requirePermission).mockResolvedValueOnce({} as never)
         vi.mocked(requireWorkspaceContext).mockResolvedValueOnce({ userId: 'staff', userEmail: 'solveig@nordlys.test', organizationStaff: true, workspace: { id: 7 } } as never)
         vi.mocked(getWorkspaceConnection).mockResolvedValueOnce(conn)
         vi.mocked(engine.createBrainSkill).mockResolvedValue({} as never)
@@ -198,6 +205,7 @@ describe('a page written from the Brain', () => {
 
     beforeEach(() => {
         vi.clearAllMocks()
+        vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
         vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'u1', userEmail: 'theo@example.com', supabase: {} } as never)
         vi.mocked(getWorkspaceConnection).mockResolvedValue(conn)
         vi.mocked(engine.writeBrainPage).mockResolvedValue(written)
@@ -226,6 +234,7 @@ describe('who uses a skill of the Brain', () => {
 
     beforeEach(() => {
         vi.clearAllMocks()
+        vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
         vi.mocked(requireWorkspaceConnection).mockResolvedValue(conn)
         vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'u1', userEmail: 'theo@example.com', supabase: {} } as never)
         vi.mocked(visibleSpaceIds).mockResolvedValue(new Set(['b1', 'b2']))
@@ -267,7 +276,7 @@ describe('who uses a skill of the Brain', () => {
         vi.mocked(engine.readBrainSkill).mockResolvedValue(skill({ boxes: ['b1'], coworkers: [] }))
         vi.mocked(engine.setBrainSkillAudience).mockImplementation(async (_conn, _slug, audience) => skill(audience))
         expect(await setCoworkerUsesBrainSkillAction('a3', 'planning-qc', true)).toMatchObject({ ok: true, skill: { audience: { boxes: ['b1'], coworkers: ['a3'] } } })
-        expect(resolveAgentTarget).toHaveBeenCalledWith('a3', 'manage')
+        expect(resolveAgentTarget).toHaveBeenCalledWith('a3', 'coworkers.edit')
         expect(await setCoworkerUsesBrainSkillAction('a1', 'planning-qc', false)).toMatchObject({ ok: false, code: 'brainSkillComesWithBox' })
     })
 
@@ -285,8 +294,9 @@ describe('which coworkers can edit a skill of the Brain', () => {
 
     beforeEach(() => {
         vi.clearAllMocks()
+        vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
         vi.mocked(requireWorkspaceConnection).mockResolvedValue(conn)
-        vi.mocked(requireAdminContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'u1', role: 'admin', supabase: {} } as never)
+        vi.mocked(requirePermission).mockResolvedValue({ workspace: { id: 7 }, userId: 'u1', role: 'admin', supabase: {} } as never)
         vi.mocked(engine.supportsBrainSkillEditors).mockResolvedValue(true)
         rows.spaces = [{ id: 'b1', name: 'Site', sidebar_order: 1, created_at: '2026-01-01' }]
         rows.agents = [
@@ -298,15 +308,15 @@ describe('which coworkers can edit a skill of the Brain', () => {
     it('saves them in the engine ids and hands them back in the hub ids, the audience untouched', async () => {
         vi.mocked(engine.setBrainSkillEditors).mockImplementation(async (_conn, _slug, editors) => skill([...editors, 'e-gone']))
         const result = await setBrainSkillEditorsAction('planning-qc', ['a3', 'a-unknown'])
-        expect(requireAdminContext).toHaveBeenCalledWith('adminOnlyBrainSkillEditors')
+        expect(requirePermission).toHaveBeenCalledWith('brain.approve')
         expect(engine.setBrainSkillEditors).toHaveBeenCalledWith(conn, 'planning-qc', ['e3'])
         expect(result).toMatchObject({ ok: true, skill: { editors: ['a3'], audience: { boxes: ['b1'], coworkers: [] } } })
         expect(engine.setBrainSkillAudience).not.toHaveBeenCalled()
     })
 
-    it('refuses a member who is not an admin', async () => {
-        vi.mocked(requireAdminContext).mockRejectedValue(new AuthorizationError('adminOnlyBrainSkillEditors'))
-        expect(await setBrainSkillEditorsAction('planning-qc', ['a3'])).toMatchObject({ ok: false, code: 'adminOnlyBrainSkillEditors' })
+    it('refuses a role without brain.approve', async () => {
+        vi.mocked(requirePermission).mockRejectedValue(new AuthorizationError('missingPermission'))
+        expect(await setBrainSkillEditorsAction('planning-qc', ['a3'])).toMatchObject({ ok: false, code: 'missingPermission' })
         expect(engine.setBrainSkillEditors).not.toHaveBeenCalled()
     })
 
@@ -314,5 +324,34 @@ describe('which coworkers can edit a skill of the Brain', () => {
         vi.mocked(engine.supportsBrainSkillEditors).mockResolvedValue(false)
         expect(await setBrainSkillEditorsAction('planning-qc', ['a3'])).toMatchObject({ ok: false, code: 'brainSkillEditorsOutdated' })
         expect(engine.setBrainSkillEditors).not.toHaveBeenCalled()
+    })
+})
+
+describe('the permission each part of the Brain asks', () => {
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(requireWorkspaceConnection).mockResolvedValue(conn)
+        vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'u1', userEmail: 'theo@example.com', supabase: {} } as never)
+    })
+
+    it('deletes a skill of the Brain only with brain.approve, as the MCP server does', async () => {
+        vi.mocked(requirePermission).mockImplementation(async key => {
+            if (key === 'brain.approve') throw new AuthorizationError('missingPermission')
+            return requireWorkspaceContext()
+        })
+        expect(await deleteBrainSkillAction('planning-qc')).toMatchObject({ ok: false, code: 'missingPermission' })
+        expect(engine.deleteBrainSkill).not.toHaveBeenCalled()
+        expect(requirePermission).toHaveBeenCalledWith('brain.approve')
+    })
+
+    it('reads the Brain with brain.read and writes a page with brain.edit', async () => {
+        vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
+        vi.mocked(engine.listBrainProposals).mockResolvedValue([])
+        await listBrainProposalsAction()
+        expect(requirePermission).toHaveBeenLastCalledWith('brain.read')
+        vi.mocked(engine.writeBrainPage).mockResolvedValue({} as never)
+        vi.mocked(getWorkspaceConnection).mockResolvedValue(conn as never)
+        await saveBrainPageAction('notes', { title: 'Notes', type: 'note', content: '', sources: [], baseHash: null } as never)
+        expect(requirePermission).toHaveBeenCalledWith('brain.edit')
     })
 })

@@ -124,7 +124,7 @@ describe('GET /api/oauth/composio/callback', () => {
 
         await callback({ state: STATE, status: 'success' })
 
-        expect(requireAgentWorkspaceId).toHaveBeenCalledWith('foreman', 'manage', 3)
+        expect(requireAgentWorkspaceId).toHaveBeenCalledWith('foreman', 'apps.connect', 3)
     })
 
     it('marks the extra account it was started for and names it in the popup message', async () => {

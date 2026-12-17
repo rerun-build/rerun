@@ -17,7 +17,7 @@ import { reportDuplicate, reportInstall, reportShareInstall } from '@/lib/templa
 import { track } from '@rerun/analytics/client'
 import type { CoworkerLook, PinnedModel } from '@rerun/contracts'
 import { toast } from 'sonner'
-import { boardDb, managesBoxes, refuseUnmanagedBox, type BoardSlice, type BoardState } from './shared'
+import { boardDb, canInBoxes, refuseGesture, type BoardSlice, type BoardState } from './shared'
 
 // A coworker waiting to be placed: the dialog collects these fields, then the board enters placement
 // mode. The coworker is only created (engine + database) on the drop, once its Box is read off the tile.
@@ -283,13 +283,13 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
             void get().placeInBox(request, asked, viewer)
             return
         }
-        const manageable = get().spaces.filter(space => managesBoxes(get(), viewer, [space.id]))
-        if (manageable.length === 0) {
-            refuseUnmanagedBox()
+        const creatable = get().spaces.filter(space => canInBoxes(get(), viewer, 'coworkers.create', [space.id]))
+        if (creatable.length === 0) {
+            refuseGesture(viewer, 'coworkers.create')
             return
         }
-        if (manageable.length === 1) {
-            void get().placeInBox(request, manageable[0].id, viewer)
+        if (creatable.length === 1) {
+            void get().placeInBox(request, creatable[0].id, viewer)
             return
         }
         set({ boxChoice: request })
@@ -304,8 +304,8 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
     placeInBox: async (request, spaceId, viewer) => {
         const space = get().spaces.find(s => s.id === spaceId)
         if (!space) return
-        if (!managesBoxes(get(), viewer, [space.id])) {
-            refuseUnmanagedBox()
+        if (!canInBoxes(get(), viewer, 'coworkers.create', [space.id])) {
+            refuseGesture(viewer, 'coworkers.create')
             return
         }
         await createFromSource(get(), sourceOf(request), space, null)
@@ -392,8 +392,8 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
         if (placement) {
             const space = spaceAtPosition(spaces, pos)
             if (!space) return // A tile outside every Box: the ghost was red, the drop is ignored.
-            if (!managesBoxes(get(), viewer, [space.id])) {
-                refuseUnmanagedBox()
+            if (!canInBoxes(get(), viewer, 'coworkers.create', [space.id])) {
+                refuseGesture(viewer, 'coworkers.create')
                 return
             }
 
@@ -418,8 +418,8 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
         // the anchor, a coworker dropped elsewhere would stay owned by the Box it just left.
         const target = spaceAtPosition(get().spaces, pos)
         if (!target) return
-        if (!managesBoxes(get(), viewer, [target.id])) {
-            refuseUnmanagedBox()
+        if (!canInBoxes(get(), viewer, 'coworkers.create', [target.id])) {
+            refuseGesture(viewer, 'coworkers.create')
             return
         }
 

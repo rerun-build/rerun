@@ -8,9 +8,9 @@ import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { formatKeptUntil } from '@/components/machine/MachineTransitionOverlay'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
 import { useEntitlements } from '@/hooks/useEntitlements'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { LoaderIcon, LockIcon } from '@/lib/icons'
 import { canSwitchBackOnReason, isSwitchedOffByHand, type IsoAgent } from '@/lib/board/types'
@@ -102,14 +102,14 @@ export function WorkspaceRestoringOverlay({ name }: { name: string }) {
 }
 
 function AgentSlotOverlay({ agent }: { agent: IsoAgent }) {
-    const boxManageReason = useBoxManageReason()
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agent.id)
     const t = useTranslations('agent.agentLockedOverlay')
     const tManaged = useTranslations('managed')
     const errorText = useErrorText()
     const { noFreeAgentSlot, activeAgentsCount, maxAgents, gate } = useEntitlements()
     const { workspace } = useSession()
     const localActivateAgent = useBoardStore(s => s._localActivateAgent)
-    const canManage = useCanManageAgent(agent.id)
+    const canManage = useCanOnAgent('coworkers.edit', agent.id)
     const [activating, setActivating] = useState(false)
 
     const fromTemplate = !canSwitchBackOnReason(agent.disabledReason)

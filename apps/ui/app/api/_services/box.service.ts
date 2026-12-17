@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { BOX_NOT_FOUND, assertSpaceAccess, isAdminActor, type Actor } from '@/app/api/_auth/access'
+import { BOX_NOT_FOUND, assertSpaceAccess, can, type Actor } from '@/app/api/_auth/access'
+import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { ensureWorkspaceNamed, resolveBoxName } from '@/app/api/_services/naming.service'
 import { ensureWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
@@ -30,9 +31,9 @@ function takenNames(spaces: { name: string | null }[] | null): string[] {
 }
 
 // A member who creates a Box manages it: the row is what lets them configure what they put in it,
-// and what keeps it in sight once they are scoped to named Boxes. An admin needs none.
+// and what keeps it in sight once they are scoped to named Boxes. A role that manages every Box needs none.
 async function grantCreatorManage(actor: Actor, spaceIds: string[]): Promise<void> {
-    if (isAdminActor(actor) || actor.kind !== 'user' || !spaceIds.length) return
+    if (actor.kind !== 'user' || can(actor, 'boxes.manageAll') || !spaceIds.length) return
     const rows = spaceIds.map(spaceId => ({ space_id: spaceId, user_id: actor.userId, workspace_id: actor.workspaceId, access: 'manage', granted_by: actor.userId }))
     const { error } = await createServiceRoleClient().from('space_members').upsert<Database['public']['Tables']['space_members']['Insert']>(rows, { onConflict: 'space_id,user_id' })
     if (error) throw new Error(`Failed to give you access to the Box: ${error.message}`)
@@ -41,6 +42,7 @@ async function grantCreatorManage(actor: Actor, spaceIds: string[]): Promise<voi
 export async function createBox(params: { workspaceId: number; userId: string; actor: Actor; name?: string | null; from?: { spaceId: string; side: SpaceSide } }): Promise<ClaimedBox> {
     const { workspaceId, userId, actor } = params
     if (actor.workspaceId !== workspaceId) return failure('boxNotInWorkspace')
+    if (!can(actor, 'boxes.create')) return failure('missingPermission')
 
     // Created from a face of an existing Box: the source's membership of the workspace is checked
     // before anything else.
@@ -110,7 +112,7 @@ export async function createBoxes(params: { workspaceId: number; userId: string;
 }
 
 export async function renameBox(actor: Actor, spaceId: string, newName: string): Promise<void> {
-    await assertSpaceAccess(spaceId, 'manage', actor)
+    await assertPermissionInSpace(spaceId, 'boxes.delete', actor)
     const supabase = createServiceRoleClient()
     const { error } = await supabase.from('spaces').update<Database['public']['Tables']['spaces']['Update']>({ name: newName }).eq('id', spaceId)
     if (error) throw new AppError('renameBoxFailedBecause', { message: error.message })
@@ -142,7 +144,7 @@ async function detachBoxNotifications(supabase: SupabaseClient<Database>, spaceI
 }
 
 export async function deleteBox(actor: Actor, spaceId: string): Promise<void> {
-    await assertSpaceAccess(spaceId, 'manage', actor)
+    await assertPermissionInSpace(spaceId, 'boxes.delete', actor)
 
     const supabase = createServiceRoleClient()
     await assertBoxHoldsNoCoworkers(supabase, spaceId)

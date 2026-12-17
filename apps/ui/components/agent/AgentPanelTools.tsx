@@ -10,8 +10,8 @@ import { applyCapabilityPresetAction, getReadOnlySupportAction } from '@/app/api
 import { getApproverChoicesAction, setAgentApproverAction, type ApproverChoices } from '@/app/api/_actions/approver.actions'
 import { ApproverSetting, type ApproverChoice } from '@/components/agent/ApproverSetting'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { ENGINE_SELF_IMPROVEMENT_KEYS } from '@/lib/engine/constants'
 import type { EngineSelfImprovement, EngineToolFamily } from '@/lib/engine/types'
 import type { SuccessResult } from '@/lib/i18n/action-error'
@@ -109,7 +109,7 @@ function metaFor(family: EngineToolFamily, capabilities: Record<string, Capabili
 }
 
 export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelTools')
     const errorText = useErrorText()
     const capabilities = useCapabilityMeta()
@@ -128,7 +128,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const [loading, setLoading] = useState(true)
     const [pending, setPending] = useState<Set<string>>(new Set())
     const [error, setError] = useState<string | null>(null)
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     const manageReason = canManage ? undefined : boxManageReason
     const lockedBy = useMemo(() => capabilityLockedBy(agentId), [agentId])
     const preset = matchingPreset(families, lockedBy, readOnly)

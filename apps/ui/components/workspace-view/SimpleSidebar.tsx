@@ -27,7 +27,7 @@ import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
 import { SidebarBoxList } from '@/components/workspace-view/SidebarBoxList'
 import type { BoxDialogKind } from '@/components/workspace-view/SidebarBoxSection'
-import { useBoxViewer } from '@/hooks/useBoxAccess'
+import { useBoxViewer, useCan } from '@/hooks/useBoxAccess'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { accountLabel } from '@/lib/auth/placeholder-email'
@@ -73,6 +73,8 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     const setNewBoxOpen = useBuilderDialogsStore(s => s.setNewBoxOpen)
     const { needsMachineReason } = useWorkspaceAccess()
     const createCoworkers = useWorkspaceFeature('createCoworkers')
+    const canCreateBox = useCan('boxes.create')
+    const tErrors = useTranslations('errors')
     const { user, workspace } = useSession()
     const workspaceId = workspace?.id ?? null
 
@@ -124,11 +126,13 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                 <span className="flex-1" />
                 {createCoworkers && (
                     <>
-                        <TooltipLabeled label={t('newBox')}>
-                            <Button variant="ghost" size="icon-sm" aria-label={t('newBox')} onClick={() => setNewBoxOpen(true)}>
-                                <BoxIcon className="size-4" />
-                            </Button>
-                        </TooltipLabeled>
+                        <TooltipDisabledReason reason={canCreateBox ? undefined : tErrors('missingPermission')}>
+                            <TooltipLabeled label={t('newBox')}>
+                                <Button variant="ghost" size="icon-sm" aria-label={t('newBox')} disabled={!canCreateBox} onClick={() => setNewBoxOpen(true)}>
+                                    <BoxIcon className="size-4" />
+                                </Button>
+                            </TooltipLabeled>
+                        </TooltipDisabledReason>
                         <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
                             <TooltipLabeled label={tBuilder('newCoworker')}>
                                 <Button variant="ghost" size="icon-sm" aria-label={tBuilder('newCoworker')} disabled={!!needsMachineReason} onClick={openNewAgent}>

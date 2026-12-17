@@ -1,6 +1,7 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { AuthorizationError } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { AppActionError, setAgentWakeEvents } from '@/app/api/_services/apps.service'
 import { attachVaultPaidAccount } from '@/app/api/_services/vault-apps.service'
@@ -21,7 +22,8 @@ type RouteInsert = Database['public']['Tables']['app_connection_routes']['Insert
 type RouteUpdate = Database['public']['Tables']['app_connection_routes']['Update']
 type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update']
 
-// Only WhatsApp routes its senders: a LinkedIn account is one person's.
+// Only WhatsApp routes its senders: a LinkedIn account is one person's. Every entry takes `apps.paid`,
+// whoever calls it.
 const SLUG = 'whatsapp'
 const ROUTED_EVENT: WakeEvent = 'message_received'
 
@@ -79,7 +81,7 @@ async function holdersAccess(supabase: Client, connectionId: string): Promise<Re
 }
 
 export async function getSenderRouting(connectionId: string): Promise<SenderRoutingView> {
-    const { workspace, supabase } = await requireWorkspaceContext()
+    const { workspace, supabase } = await requirePermission('apps.paid')
     return readRouting(supabase, workspace.id, connectionId)
 }
 
@@ -99,7 +101,7 @@ async function assertCoworkerOf(supabase: Client, workspaceId: number, agentId: 
 }
 
 export async function addSenderRoute(connectionId: string, input: { number: string; name: string | null; agentId: string }): Promise<SenderRoutingView> {
-    const { workspace, supabase } = await requireWorkspaceContext()
+    const { workspace, supabase } = await requirePermission('apps.paid')
     await heldConnection(supabase, workspace.id, connectionId)
     await assertCoworkerOf(supabase, workspace.id, input.agentId)
     const { data: listed } = await selectMaybeSingle(supabase, 'app_connection_routes', ['id'] as const, { connection_id: connectionId, sender_number: input.number })
@@ -122,7 +124,7 @@ async function routeOf(supabase: Client, workspaceId: number, routeId: string) {
 }
 
 export async function setSenderRouteAgent(routeId: string, agentId: string): Promise<SenderRoutingView> {
-    const { workspace, supabase } = await requireWorkspaceContext()
+    const { workspace, supabase } = await requirePermission('apps.paid')
     const route = await routeOf(supabase, workspace.id, routeId)
     await assertCoworkerOf(supabase, workspace.id, agentId)
     await ensureWakesOnMessages(supabase, agentId, route.connection_id)
@@ -133,7 +135,7 @@ export async function setSenderRouteAgent(routeId: string, agentId: string): Pro
 
 // The coworker keeps the account: it may still act with it, and wake for whoever the number sends its way.
 export async function removeSenderRoute(routeId: string): Promise<SenderRoutingView> {
-    const { workspace, supabase } = await requireWorkspaceContext()
+    const { workspace, supabase } = await requirePermission('apps.paid')
     const route = await routeOf(supabase, workspace.id, routeId)
     const { error } = await createServiceRoleClient().from('app_connection_routes').delete().eq('id', routeId)
     if (error) throw new Error(error.message)
@@ -142,7 +144,7 @@ export async function removeSenderRoute(routeId: string): Promise<SenderRoutingV
 
 // Not through updateConnection: its updated_at is what an unpaid pause is measured from.
 export async function setUnlistedRoute(connectionId: string, unlisted: UnlistedRoute): Promise<SenderRoutingView> {
-    const { workspace, supabase } = await requireWorkspaceContext()
+    const { workspace, supabase } = await requirePermission('apps.paid')
     await heldConnection(supabase, workspace.id, connectionId)
     if (unlisted.kind === 'agent') {
         await assertCoworkerOf(supabase, workspace.id, unlisted.agentId)
@@ -161,7 +163,7 @@ export async function setUnlistedRoute(connectionId: string, unlisted: UnlistedR
 // Saved once tidied: the chats without duplicates, the hidden ones only beside every chat, the
 // keywords folded.
 export async function setChatAccess(connectionId: string, agentId: string, access: WhatsappChatAccess): Promise<SenderRoutingView> {
-    const { workspace, supabase } = await requireWorkspaceContext()
+    const { workspace, supabase } = await requirePermission('apps.paid')
     await heldConnection(supabase, workspace.id, connectionId)
     const { data: binding } = await selectMaybeSingle(supabase, 'app_connection_agents', ['agent_id'] as const, { agent_id: agentId, connection_id: connectionId })
     if (!binding) throw new AuthorizationError('coworkerNotFound')
@@ -183,7 +185,7 @@ const INBOX_PAGES = 2
 // still be shown or hidden again. A chat no coworker reads comes without the words of its last
 // message: an admin picks what a coworker reads, not what the owner of the number writes in private.
 export async function getWhatsappChats(connectionId: string): Promise<WhatsappChat[]> {
-    const { workspace, supabase } = await requireWorkspaceContext()
+    const { workspace, supabase } = await requirePermission('apps.paid')
     const connection = await heldConnection(supabase, workspace.id, connectionId)
     if (!connection.provider_account_id) return []
     const accountId = connection.provider_account_id

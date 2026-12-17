@@ -96,7 +96,7 @@ export async function decideRoutineOffer(agentId: string, sessionId: string, dec
     const { data } = await selectMaybeSingle(supabase, 'agents', ['routine_offer'] as const, { id: agentId })
     const offer = parseRoutineOffer(data?.routine_offer)
     if (!offer || offer.decision || offer.sessionId !== sessionId) return null
-    const target = decision === 'create' ? await resolveAgentTarget(agentId, 'manage', actor) : null
+    const target = decision === 'create' ? await resolveAgentTarget(agentId, 'coworkers.edit', actor) : null
 
     // The answer is written before the routine is made, so a second click (the web and the phone)
     // finds it taken, and given back if the routine could not be made.

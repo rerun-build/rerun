@@ -3,7 +3,8 @@
 import { agentShareIncludeSchema, type AgentSharePreview } from '@rerun/contracts'
 import { z } from 'zod'
 import { getAdminEmail } from '@/lib/auth/admin'
-import { actorFromContext, assertAgentInWorkspace, assertSpaceAccess, keepVisible } from '@/app/api/_auth/access'
+import { actorFromContext, keepVisible } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent, assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { assertCanManageShare, shareManageableAgentIds } from '@/lib/agents/share-access'
 import { createAgentShare, planAgentShare, type AgentSharePlan } from '@/lib/agents/share-create'
@@ -27,7 +28,7 @@ export async function planAgentShareAction(agentId: string): Promise<ActionResul
     try {
         await requireFeatureContext('shareLinks')
         const id = z.string().uuid().parse(agentId)
-        const { workspace_id } = await assertAgentInWorkspace(id, 'manage')
+        const { workspace_id } = (await assertPermissionOnAgent(id, 'coworkers.share')).agent
         return { ok: true, plan: await planAgentShare(createServiceRoleClient(), id, workspace_id) }
     } catch (err) {
         return failureOf(err, 'inspectCoworkerFailed')
@@ -41,7 +42,7 @@ export async function createAgentShareAction(input: unknown): Promise<ActionResu
         await requireFeatureContext('shareLinks')
         const { agentId, include } = createInputSchema.parse(input)
         const ctx = await requireWorkspaceContext()
-        await assertAgentInWorkspace(agentId, 'manage', actorFromContext(ctx))
+        await assertPermissionOnAgent(agentId, 'coworkers.share', actorFromContext(ctx))
         const { url, warnings, reused } = await createAgentShare(ctx.supabase, { agentRowId: agentId, workspaceId: ctx.workspace.id, userId: ctx.userId, include })
         return { ok: true, url, warnings, reused }
     } catch (err) {
@@ -100,7 +101,7 @@ export async function installSharedAgentAction(input: unknown): Promise<InstallS
     try {
         await requireFeatureContext('createCoworkers')
         const { token, spaceId, position } = installInputSchema.parse(input)
-        const { actor } = await assertSpaceAccess(spaceId, 'manage')
+        const { actor } = await assertPermissionInSpace(spaceId, 'coworkers.create')
         const workspace_id = actor.workspaceId
         const supabase = createServiceRoleClient()
 

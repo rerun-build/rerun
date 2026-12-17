@@ -104,7 +104,7 @@ export const runTools: Record<string, AccountToolHandler> = {
         const { agentId, message, sessionId: continued, waitSeconds } = parseArgs(sendMessageArgs, args)
         if (agentId === FOREMAN_AGENT_ID) return await messageChiefOfStaff(actor, message, continued, waitSeconds)
 
-        const [{ conn, engineAgentId }, callableAgentIds, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'use', actor), callableEngineAgentIds(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
+        const [{ conn, engineAgentId }, callableAgentIds, recipient, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'coworkers.use', actor), callableEngineAgentIds(actor), assertAgentInWorkspace(agentId, 'use', actor), turnRulesFor(actor)])
         // Its conversations are each member's own: they go through the door that opens one of the member's.
         if (agentKindPolicy(recipient.kind).conversations === 'per-member') throw new Error(`Talk to the ${FOREMAN_DISPLAY_NAME} with agentId "${FOREMAN_AGENT_ID}".`)
 

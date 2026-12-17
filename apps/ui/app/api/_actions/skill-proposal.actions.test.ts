@@ -42,7 +42,7 @@ describe('the skill proposals of a conversation with the Chief of Staff', () => 
 
     it('lets a workspace admin decide one, touching no coworker session', async () => {
         expect(await decideSkillProposalAction('conversation-1', 'p1', 'accept')).toEqual({ success: true, proposal })
-        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('cos-row', 'manage')
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('cos-row', 'coworkers.edit')
         expect(mocks.decideSkillProposal).toHaveBeenCalledWith(conn, 'foreman', 'p1', 'accept', undefined)
         expect(mocks.decideCoworkerSkillProposal).not.toHaveBeenCalled()
     })

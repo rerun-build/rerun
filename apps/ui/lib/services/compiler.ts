@@ -219,7 +219,7 @@ export async function compileService(
     actor?: Actor,
     instance?: ServiceInstanceTarget,
 ): Promise<CompileResult> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
     // A recompile of an existing account keeps the label it already has (an email, or its ordinal).
     const instanceFields = instance ? await instanceRegistryFields(conn, engineAgentId, manifest, instance) : {}
     const compiled = compileServiceParts(manifest, values, authMethodId, engineAgentId, instanceFields)

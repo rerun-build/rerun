@@ -3,8 +3,8 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { deleteSkillFileAction, readSkillFileAction, writeSkillFileAction } from '@/app/api/_actions/agent-skills.actions'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
@@ -23,8 +23,8 @@ type SkillFileEditorProps = {
 export function SkillFileEditor({ agentId, slug, path, readOnly: readOnlyProp, onBack }: SkillFileEditorProps) {
     const t = useTranslations('agent.skillFileEditor')
     const errorText = useErrorText()
-    const boxManageReason = useBoxManageReason(agentId)
-    const canManage = useCanManageAgent(agentId)
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     const readOnly = readOnlyProp || !canManage
     const manageReason = canManage ? undefined : boxManageReason
     const [loading, setLoading] = useState(true)

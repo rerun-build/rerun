@@ -1,0 +1,103 @@
+import { DEFAULT_ROLE_PERMISSIONS, FULL_ACCESS, type DefaultRoleKey } from '@rerun/contracts'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const mocks = vi.hoisted(() => ({
+    selectMaybeSingle: vi.fn(),
+    selectAll: vi.fn(),
+    selectMany: vi.fn(),
+    features: vi.fn(),
+}))
+
+vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: vi.fn(), getSessionWorkspace: vi.fn() }))
+vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
+vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => 'cos-1' }))
+vi.mock('@/supabase/supabase-helpers', () => ({ selectSingle: vi.fn(), selectMaybeSingle: mocks.selectMaybeSingle, selectMaybeSingleWithJoins: vi.fn(), selectMany: mocks.selectMany, selectAll: mocks.selectAll }))
+vi.mock('@/lib/workspace/features.server', async () => {
+    const { AccessDeniedError } = await import('./access')
+    return { FeatureUnavailableError: class extends AccessDeniedError {}, featuresForActor: mocks.features, workspaceFeaturesOf: mocks.features }
+})
+
+const { AccessDeniedError, MissingPermissionError } = await import('./access')
+const { assertPermissionInSpace, assertPermissionOnAgent, spaceIdsWhereCan } = await import('./permissions')
+type Actor = import('./access').Actor
+
+// A person of the given default role, scoped to the Boxes they are named on.
+const person = (role: DefaultRoleKey): Actor => ({ kind: 'user', userId: `u-${role}`, workspaceId: 1, role: 'member', boxScope: 'assigned', permissions: new Set(DEFAULT_ROLE_PERMISSIONS[role]) })
+
+const box = { id: 'box-1', workspace_id: 1, visibility: 'restricted' }
+const coworker = { id: 'a1', workspace_id: 1, kind: 'coworker', space_id: 'box-1', engine_agent_id: 'e1' }
+
+// The person is named on box-1 at `grant`.
+function namedOnTheBox(grant: 'use' | 'manage') {
+    mocks.selectMaybeSingle.mockImplementation(async (_client: unknown, table: string) => {
+        if (table === 'spaces') return { data: box, error: null }
+        if (table === 'agents') return { data: coworker, error: null }
+        if (table === 'space_members') return { data: { access: grant }, error: null }
+        return { data: null, error: null }
+    })
+    mocks.selectAll.mockImplementation(async (_client: unknown, table: string) => ({ data: table === 'spaces' ? [box, { id: 'box-2', workspace_id: 1, visibility: 'restricted' }] : [], error: null }))
+    mocks.selectMany.mockImplementation(async (_client: unknown, table: string) => ({ data: table === 'space_members' ? [{ space_id: 'box-1', access: grant }] : [], error: null }))
+}
+
+beforeEach(() => {
+    mocks.selectMaybeSingle.mockReset()
+    mocks.selectAll.mockReset()
+    mocks.selectMany.mockReset()
+    mocks.features.mockReset()
+    mocks.features.mockResolvedValue(FULL_ACCESS)
+})
+
+describe('a permission of a Box', () => {
+    it('refuses a Viewer named `manage` on the Box: the Box never widens the role', async () => {
+        namedOnTheBox('manage')
+        await expect(assertPermissionOnAgent('a1', 'coworkers.edit', person('viewer'))).rejects.toBeInstanceOf(MissingPermissionError)
+        await expect(assertPermissionInSpace('box-1', 'boxes.delete', person('viewer'))).rejects.toBeInstanceOf(MissingPermissionError)
+        await expect(assertPermissionInSpace('box-1', 'coworkers.create', person('viewer'))).rejects.toBeInstanceOf(MissingPermissionError)
+        await expect(assertPermissionOnAgent('a1', 'apps.connect', person('viewer'))).rejects.toBeInstanceOf(MissingPermissionError)
+    })
+
+    it('leaves a Member everything it had in a Box it manages', async () => {
+        namedOnTheBox('manage')
+        for (const key of ['coworkers.edit', 'coworkers.delete', 'coworkers.share', 'apps.connect', 'coworkers.use', 'conversations.answer', 'publishing.workspace', 'computers.use'] as const) {
+            await expect(assertPermissionOnAgent('a1', key, person('member'))).resolves.toMatchObject({ access: 'manage' })
+        }
+        await expect(assertPermissionInSpace('box-1', 'boxes.delete', person('member'))).resolves.toMatchObject({ access: 'manage' })
+        await expect(assertPermissionInSpace('box-1', 'coworkers.create', person('member'))).resolves.toMatchObject({ access: 'manage' })
+    })
+
+    it('refuses a Member a change in a Box it only uses, as before', async () => {
+        namedOnTheBox('use')
+        const refused = assertPermissionOnAgent('a1', 'coworkers.edit', person('member'))
+        await expect(refused).rejects.toBeInstanceOf(AccessDeniedError)
+        await expect(refused).rejects.not.toBeInstanceOf(MissingPermissionError)
+        await expect(assertPermissionOnAgent('a1', 'coworkers.use', person('member'))).resolves.toMatchObject({ access: 'use' })
+    })
+
+    it('refuses talking to a coworker and answering its cards to a role without them', async () => {
+        namedOnTheBox('use')
+        await expect(assertPermissionOnAgent('a1', 'coworkers.use', person('viewer'))).rejects.toBeInstanceOf(MissingPermissionError)
+        await expect(assertPermissionOnAgent('a1', 'conversations.answer', person('viewer'))).rejects.toBeInstanceOf(MissingPermissionError)
+        await expect(assertPermissionOnAgent('a1', 'conversations.answer', person('billing'))).rejects.toBeInstanceOf(MissingPermissionError)
+    })
+
+    it('lets a Manager change every Box without being named on it', async () => {
+        namedOnTheBox('use')
+        await expect(assertPermissionInSpace('box-1', 'boxes.delete', person('manager'))).resolves.toMatchObject({ access: 'manage' })
+        await expect(assertPermissionOnAgent('a1', 'coworkers.edit', person('manager'))).resolves.toMatchObject({ access: 'manage' })
+    })
+})
+
+describe('spaceIdsWhereCan', () => {
+    it('lists the Boxes where the role and the Box both let it, none for a role without it', async () => {
+        namedOnTheBox('manage')
+        await expect(spaceIdsWhereCan(person('member'), 'coworkers.create')).resolves.toEqual(new Set(['box-1']))
+        await expect(spaceIdsWhereCan(person('viewer'), 'coworkers.create')).resolves.toEqual(new Set())
+        await expect(spaceIdsWhereCan(person('manager'), 'coworkers.create')).resolves.toBe('all')
+    })
+
+    it('lists nothing once the organization switched the permission off', async () => {
+        namedOnTheBox('manage')
+        mocks.features.mockResolvedValue({ ...FULL_ACCESS, createCoworkers: false })
+        await expect(spaceIdsWhereCan(person('member'), 'coworkers.create')).resolves.toEqual(new Set())
+    })
+})

@@ -5,13 +5,16 @@ import { publishWithThumbnail } from '@/lib/services/publish-thumbnail'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { assertPermission, assertPermissionOnAgent } from '@/app/api/_auth/permissions'
+import { legacyPermissions } from '@/lib/auth/role-permissions'
+import type { PermissionKey } from '@rerun/contracts'
 import { listWorkspacePublishedAction, publishFileAction, unpublishLinkAction, updatePublishedAccessAction } from './publish.actions'
 
 vi.mock('@/app/api/_auth/ownership', async () => ({ AuthorizationError: (await vi.importActual<typeof import('@/app/api/_auth/errors')>('@/app/api/_auth/errors')).AuthorizationError, requireWorkspaceContext: vi.fn() }))
-vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn(), assertPermission: vi.fn(), assertPermissionOnAgent: vi.fn(), contextCan: () => true }))
 vi.mock('@/app/api/_auth/access', () => ({
     assertAgentInWorkspace: vi.fn(),
-    isAdminActor: (actor: Actor) => actor.kind === 'workspace' || actor.role === 'admin',
+    can: (actor: Actor, key: PermissionKey) => actor.kind === 'workspace' || legacyPermissions(actor.role).has(key),
     requireLightSessionActor: vi.fn(),
     visibleAgentIds: vi.fn(),
 }))
@@ -35,7 +38,7 @@ const MEMBER: Actor = { kind: 'user', userId: 'user-2', workspaceId: 1, role: 'm
 describe('publishFileAction', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        vi.mocked(assertAgentInWorkspace).mockResolvedValue({ id: 'agent-1', workspace_id: 1, kind: 'coworker', space_id: 'space', engine_agent_id: 'engine-agent' })
+        vi.mocked(assertPermissionOnAgent).mockResolvedValue({ agent: { id: 'agent-1', workspace_id: 1, kind: 'coworker', space_id: 'space', engine_agent_id: 'engine-agent' } } as never)
     })
 
     it('publishes an owned agent file without a billing entitlement check', async () => {
@@ -60,14 +63,13 @@ describe('publishFileAction', () => {
             url: 'https://file.rerun.test',
             slug: 'file',
         })
-        expect(assertAgentInWorkspace).toHaveBeenCalledWith('agent')
-        expect(vi.mocked(assertAgentInWorkspace).mock.calls[0]).toHaveLength(1)
+        expect(assertPermissionOnAgent).toHaveBeenCalledWith('agent', 'publishing.workspace')
         // Under the row the access check read, which the alias of the Chief of Staff resolves to.
         expect(publishWithThumbnail).toHaveBeenCalledWith('agent-1', 'report.pdf', undefined, { audit: AUDIT_AUTHOR })
     })
 
     it('still refuses publishing when ownership verification fails', async () => {
-        vi.mocked(assertAgentInWorkspace).mockRejectedValue(new Error('Agent not found'))
+        vi.mocked(assertPermissionOnAgent).mockRejectedValue(new Error('Agent not found'))
 
         await expect(publishFileAction('other-agent', 'report.pdf')).resolves.toEqual({
             success: false,
@@ -105,6 +107,7 @@ describe('listWorkspacePublishedAction', () => {
 describe('links reached by their slug', () => {
     beforeEach(() => {
         vi.clearAllMocks()
+        vi.mocked(assertPermission).mockReset()
         withServiceRole(fakeSupabase(table => (table === 'published_files' ? { data: { agent_id: 'agent-hidden' } } : undefined)))
     })
 
@@ -125,6 +128,18 @@ describe('links reached by their slug', () => {
 
         await expect(unpublishLinkAction('report')).resolves.toEqual({ ok: true })
         expect(unpublishInWorkspace).toHaveBeenCalledWith(1, 'report', AUDIT_AUTHOR)
+        expect(assertPermission).toHaveBeenCalledWith(MEMBER, 'publishing.workspace')
+    })
+
+    it('refuses to take a link down or change it to a role without publishing.workspace', async () => {
+        vi.mocked(requireLightSessionActor).mockResolvedValue(MEMBER)
+        vi.mocked(assertAgentInWorkspace).mockResolvedValue({ id: 'agent-1', workspace_id: 1, kind: 'coworker', space_id: 'space', engine_agent_id: 'engine-agent' })
+        vi.mocked(assertPermission).mockRejectedValue(new AuthorizationError('missingPermission'))
+
+        await expect(unpublishLinkAction('report')).resolves.toMatchObject({ ok: false, code: 'missingPermission' })
+        await expect(updatePublishedAccessAction('report', { access: 'public' } as never)).resolves.toMatchObject({ ok: false, code: 'missingPermission' })
+        expect(unpublishInWorkspace).not.toHaveBeenCalled()
+        expect(updatePublishedAccess).not.toHaveBeenCalled()
     })
 
     it('lets an admin through without reading the coworker', async () => {

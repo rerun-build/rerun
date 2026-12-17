@@ -6,8 +6,8 @@ import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorHeade
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { SkillFileEditor } from '@/components/agent/skills/SkillFileEditor'
 import { SkillFilesSection } from '@/components/agent/skills/SkillFilesSection'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -29,9 +29,9 @@ type SkillEditorProps = {
 export function SkillEditor({ agentId, slug, readOnly: readOnlyProp, onDone, onBack }: SkillEditorProps) {
     const t = useTranslations('agent.skillEditor')
     const errorText = useErrorText()
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const isEdit = !!slug
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     const manageReason = canManage ? undefined : boxManageReason
     const readOnly = readOnlyProp || !canManage
     const [loading, setLoading] = useState(isEdit)

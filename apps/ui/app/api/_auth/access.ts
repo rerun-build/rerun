@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, PERMISSION_KEYS, agentKindPolicy, isUuid, type AgentKind, type PermissionKey } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, PERMISSION_KEYS, agentKindPolicy, canInBox, isUuid, permissionBoxLevel, type AgentKind, type PermissionKey } from '@rerun/contracts'
 
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import type { ErrorCode } from '@/lib/i18n/action-error'
@@ -311,10 +311,11 @@ export async function requireWorkspaceActor(workspaceId: number): Promise<Actor>
 
 // For an OAuth callback, which lands in a popup that names no workspace: the agent names its own,
 // held to the caller's membership like a workspace a tab names. Connecting an app to a coworker
-// changes what it is, so it takes `manage` on its Box. The Chief of Staff goes by `foreman` in every
-// workspace, which names none: its sign-in carries the one it started in (`startedIn`), never the
-// one the session last picked.
-export async function requireAgentWorkspaceId(agentId: string, need: AccessLevel = 'manage', startedIn?: number): Promise<number> {
+// changes what it is, so it takes `apps.connect` on its Box: the role holds it and the Box is reached
+// at its level (the organization's switches were read when the sign-in started). The Chief of Staff
+// goes by `foreman` in every workspace, which names none: its sign-in carries the one it started in
+// (`startedIn`), never the one the session last picked.
+export async function requireAgentWorkspaceId(agentId: string, key: PermissionKey = 'apps.connect', startedIn?: number): Promise<number> {
     const { user } = await getSessionWorkspace()
     if (!user?.id) throw new UnauthenticatedError()
     const supabase = createServiceRoleClient()
@@ -322,7 +323,8 @@ export async function requireAgentWorkspaceId(agentId: string, need: AccessLevel
     if (workspaceId === undefined) throw new AuthorizationError(COWORKER_NOT_FOUND)
     const actor = await sessionMemberOf(workspaceId)
     if (!actor) throw new AuthorizationError(COWORKER_NOT_FOUND)
-    await assertAgentAccess(agentId, need, actor)
+    const { access } = await assertAgentAccess(agentId, permissionBoxLevel(key) ?? 'use', actor)
+    if (!canInBox(actorPermissions(actor), key, access)) throw new MissingPermissionError(key)
     return workspaceId
 }
 

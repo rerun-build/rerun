@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { Actor } from '@/app/api/_auth/access'
-import type { BrainSkill } from '@rerun/contracts'
+import { DEFAULT_ROLE_PERMISSIONS, type BrainSkill, type PermissionKey } from '@rerun/contracts'
+import { legacyPermissions } from '@/lib/auth/role-permissions'
 
 const mocks = vi.hoisted(() => ({
     resolveAgentTarget: vi.fn(),
@@ -35,7 +36,13 @@ vi.mock('@/lib/engine/client', () => ({ EngineRequestError, readBrainSkill: mock
 vi.mock('./chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
 vi.mock('./workspace-engine.service', async () => ({ getWorkspaceConnection: mocks.getWorkspaceConnection, ...(await import('./no-engine-error')) }))
 vi.mock('./mcp-conversations.service', () => ({ dispatchConversationTool: mocks.dispatchConversationTool }))
-vi.mock('@/app/api/_auth/access', () => ({ visibleSpaceIds: mocks.visibleSpaceIds, AccessDeniedError, isAdminActor: (actor: Actor) => actor.kind === 'workspace' || actor.role === 'admin' }))
+vi.mock('@/app/api/_auth/access', () => ({ visibleSpaceIds: mocks.visibleSpaceIds, AccessDeniedError }))
+vi.mock('@/app/api/_auth/permissions', () => ({
+    assertPermission: async (actor: Actor, key: PermissionKey, code = 'missingPermission') => {
+        const held = actor.kind === 'user' ? (actor.permissions ?? legacyPermissions(actor.role)) : null
+        if (held && !held.has(key)) throw new AccessDeniedError(code)
+    },
+}))
 vi.mock('./brain-skill-audience.service', async importOriginal => ({
     ...(await importOriginal<typeof import('./brain-skill-audience.service')>()),
     readAudienceDirectory: mocks.readAudienceDirectory,
@@ -48,6 +55,7 @@ const { dispatchBrainSkillTool } = await import('./mcp-brain-skills.service')
 const conn = { baseUrl: 'https://engine.test', apiKey: null }
 const MEMBER: Actor = { kind: 'user', userId: 'u-ada', workspaceId: 7, role: 'member', boxScope: 'assigned' }
 const ADMIN: Actor = { kind: 'user', userId: 'u-bo', workspaceId: 7, role: 'admin', boxScope: 'all' }
+const VIEWER: Actor = { kind: 'user', userId: 'u-cy', workspaceId: 7, role: 'member', boxScope: 'assigned', permissions: new Set(DEFAULT_ROLE_PERMISSIONS.viewer) }
 
 const directory = {
     boxes: [
@@ -127,8 +135,13 @@ describe('delete_brain_skill', () => {
         expect(mocks.deleteBrainSkill).toHaveBeenCalledWith(conn, 'planning-qc')
     })
 
-    it('refuses a member who is not an admin', async () => {
-        await expect(dispatchBrainSkillTool(MEMBER, 'delete_brain_skill', { slug: 'planning-qc', confirm: true })).rejects.toMatchObject({ code: 'adminOnlyBrainSkillDelete' })
+    it('deletes it for a member, whose role holds brain.approve, as the Brain screen does', async () => {
+        mocks.deleteBrainSkill.mockResolvedValue(undefined)
+        await expect(dispatchBrainSkillTool(MEMBER, 'delete_brain_skill', { slug: 'planning-qc', confirm: true })).resolves.toEqual({ slug: 'planning-qc', deleted: true })
+    })
+
+    it('refuses a role without brain.approve', async () => {
+        await expect(dispatchBrainSkillTool(VIEWER, 'delete_brain_skill', { slug: 'planning-qc', confirm: true })).rejects.toMatchObject({ code: 'missingPermission' })
         expect(mocks.deleteBrainSkill).not.toHaveBeenCalled()
     })
 

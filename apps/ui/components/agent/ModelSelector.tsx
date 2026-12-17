@@ -23,6 +23,7 @@ import { patchAgentModel } from '@/hooks/useAgentContext'
 import { readAgentModel, useAgentModel, type ModelSelection } from '@/hooks/useAgentModel'
 import { useAvailableModels, type ConnectionGroup } from '@/hooks/useAvailableModels'
 import { useCanPickAgentModel } from '@/hooks/useBoxAccess'
+import { useModelPickReason } from '@/hooks/useBoxManageReason'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { SuccessResult } from '@/lib/i18n/action-error'
 import { pickedModelLabel, refusedModelReason } from '@/lib/engine/model-groups'
@@ -106,7 +107,6 @@ type ModelSelectorProps = {
 // every device: there is no choice that covers only this chat (RER-624). The pill confirms it.
 export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnectionChange, onConnectionChange, onRefusedModelChange, pickerKey, onPicked, conversationId }: ModelSelectorProps) {
     const t = useTranslations('agent.modelSelector')
-    const tShared = useTranslations('agent.modelsShared')
     const { name: brandName } = useBrand()
     const creditDetail = useRerunCreditDetail()
     const windowsSummary = usePlanWindowsSummary()
@@ -120,6 +120,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     const errorText = useErrorText()
     // Someone who only uses the coworker's Box sees the rows greyed.
     const canSetDefault = useCanPickAgentModel(agentId)
+    const lockedReason = useModelPickReason(agentId)
     const features = useWorkspaceFeatures()
     const rerunCredit = useRerunCredit()
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
@@ -341,16 +342,16 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
                     groups={availableGroups}
                     defaultRow={
                         supportsBoxDefault && boxDefaultPick
-                            ? { model: boxDefaultPick.model, checked: showingBoxDefault, disabledReason: canSetDefault ? undefined : tShared('boxManageReason') }
+                            ? { model: boxDefaultPick.model, checked: showingBoxDefault, disabledReason: canSetDefault ? undefined : lockedReason }
                             : null
                     }
                     onPickDefault={useBoxDefault}
-                    smartRow={smartRoutingOffered ? { checked: smartRouting, fallback: smartFallback, disabledReason: !canSetDefault ? tShared('boxManageReason') : !smartRoutingAvailable ? t('smartRoutingNoRoute') : undefined } : null}
+                    smartRow={smartRoutingOffered ? { checked: smartRouting, fallback: smartFallback, disabledReason: !canSetDefault ? lockedReason : !smartRoutingAvailable ? t('smartRoutingNoRoute') : undefined } : null}
                     onPickSmart={pickSmartRouting}
                     isChecked={(group, rowModel) => !smartRouting && active?.connectionId === group.connectionId && model === rowModel}
                     rowEffort={rowEffort}
                     onPick={selectModel}
-                    lockedReason={canSetDefault ? undefined : tShared('boxManageReason')}
+                    lockedReason={canSetDefault ? undefined : lockedReason}
                     onAddProvider={addProvider}
                     onManage={manage}
                 />

@@ -49,7 +49,7 @@ async function finish(back: HostReturn, claim: string): Promise<Finished> {
     if (identity?.id !== back.userId) throw new UnauthenticatedError()
     const { agentId, workspaceId, userId, target } = back
     const { vaultItem } = target
-    if (vaultItem === undefined) await requireAgentWorkspaceId(agentId, 'manage', workspaceId)
+    if (vaultItem === undefined) await requireAgentWorkspaceId(agentId, 'apps.connect', workspaceId)
 
     const parked = await claimParkedSignIn(claim, { agentId, workspaceId, userId })
     if (vaultItem !== undefined) await finishForVault(back, vaultItem, parked)

@@ -6,8 +6,8 @@ import { TaskOutcomeFooter } from '@/components/agent/TaskOutcomeFooter'
 import { TriggerEditor } from '@/components/agent/TriggerEditor'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
@@ -31,13 +31,13 @@ type AgentPanelTriggersProps = {
 type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; slug: string } | { mode: 'runs'; slug: string }
 
 export function AgentPanelTriggers({ agentId, onOpenSession, focusSlug, onFocusConsumed }: AgentPanelTriggersProps) {
-    const boxManageReason = useBoxManageReason()
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelTriggers')
     const [triggers, setTriggers] = useState<EngineTrigger[]>([])
     const [outcomes, setOutcomes] = useState<Record<string, TaskOutcome>>({})
     const [loading, setLoading] = useState(true)
     const [view, setView] = useState<View>({ mode: 'list' })
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     usePanelFocusRequest(focusSlug, onFocusConsumed, slug => setView({ mode: 'edit', slug }))
 
     const load = useCallback(async () => {

@@ -1,7 +1,7 @@
 import 'server-only'
 
 import type { Actor } from '@/app/api/_auth/access'
-import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { resolveAgentTarget, type TargetNeed } from '@/app/api/_services/chat.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { type Edition, servesEdition, workspaceEdition } from '@/lib/services/editions'
 import { serviceManifestSchema } from '@/lib/services/manifest'
@@ -58,9 +58,9 @@ export async function isServedInWorkspace(slug: string, workspaceId: number): Pr
 // The workspace whose machine the coworker runs on. Refused (no machine yet, switched off, out of
 // reach), nothing is filtered: the sign-in itself still refuses what the edition does not offer
 // (assertSignInOffered). Any other failure is thrown rather than read as "show everything".
-export async function workspaceOfAgent(agentId: string, access: 'use' | 'manage', actor?: Actor): Promise<number | undefined> {
+export async function workspaceOfAgent(agentId: string, need: TargetNeed, actor?: Actor): Promise<number | undefined> {
     try {
-        return (await resolveAgentTarget(agentId, access, actor)).conn.workspaceId
+        return (await resolveAgentTarget(agentId, need, actor)).conn.workspaceId
     } catch (err) {
         if (err instanceof AppError) return undefined
         throw err

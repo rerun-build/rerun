@@ -1,8 +1,8 @@
 import 'server-only'
-import { actorFromContext, type AccessLevel, type Actor } from '@/app/api/_auth/access'
+import { actorFromContext, type Actor } from '@/app/api/_auth/access'
 import { assertPermission } from '@/app/api/_auth/permissions'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
-import { resolveRunTarget } from '@/app/api/_services/chat.service'
+import { resolveRunTarget, type TargetNeed } from '@/app/api/_services/chat.service'
 import { readModelPins } from '@/app/api/_services/model-pins.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { ApiError } from '@/lib/api-error'
@@ -22,7 +22,7 @@ import { selectMany } from '@/supabase/supabase-helpers'
 
 // A coworker's model is part of what it is: setting it takes `manage`. On one whose conversations are
 // each member's own it stays every member's to set, as the web's picker has it.
-const targetOf = (ctx: WorkspaceContext, agentId: string, access: AccessLevel) => resolveRunTarget(agentId, access, actorFromContext(ctx))
+const targetOf = (ctx: WorkspaceContext, agentId: string, need: TargetNeed) => resolveRunTarget(agentId, need, actorFromContext(ctx))
 
 const choiceOf = (connectionId: string | null | undefined, model: string | null | undefined): ModelChoice | null => (connectionId && model ? { connectionId, model } : null)
 
@@ -68,7 +68,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
 // Smart routing on or off for one coworker. Its model stays: it is the fallback of every conversation
 // no route fits. An engine older than Smart routing would drop the field without a word.
 export async function setAgentSmartRouting(ctx: WorkspaceContext, agentId: string, on: boolean): Promise<void> {
-    const { conn, engineAgentId } = await targetOf(ctx, agentId, 'manage')
+    const { conn, engineAgentId } = await targetOf(ctx, agentId, 'coworkers.edit')
     if (on && !(await supportsModelRoutes(conn))) throw new ApiError(400, refusal('smartRoutingNeedsUpdate'))
     await switchSmartRouting(conn, engineAgentId, agentId, on)
 }
@@ -111,7 +111,7 @@ export async function enableSmartRoutingForAllCoworkers(actor: Actor, workspaceI
 // sends one: a build without the setting leaves it to the engine, and an engine older than the setting
 // refuses the field on the Chief of Staff.
 export async function setAgentModel(ctx: WorkspaceContext, agentId: string, choice: SetAgentModelInput): Promise<void> {
-    const { conn, engineAgentId } = await targetOf(ctx, agentId, 'manage')
+    const { conn, engineAgentId } = await targetOf(ctx, agentId, 'coworkers.edit')
     await assertModelOffered(ctx.workspace.id, choice)
     await enginePatchAgent(conn, engineAgentId, choice.model === null ? { connectionId: null, provider: null, model: null } : await modelPinOnMachine(conn, choice))
     void emitCoworkerChange(agentId, 'coworker.updated', { fields: ['model'], model: choice.model })

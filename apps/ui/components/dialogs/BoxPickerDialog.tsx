@@ -7,21 +7,21 @@ import { useMemo } from 'react'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { PanelList } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
-import { useBoxViewer, useManageableSpaceIds } from '@/hooks/useBoxAccess'
+import { useBoxViewer, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
 import { ChevronRightIcon, BoxIcon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
 
 // Where a coworker made from the Simple view lands, when the workspace has several Boxes the caller
-// manages. The list has no grid to drop it on: the server finds it a free spot in the Box picked.
+// may create one in. The list has no grid to drop it on: the server finds it a free spot in the Box picked.
 export function BoxPickerDialog() {
     const t = useTranslations('dialogs.boxPicker')
     const tAgent = useTranslations('agent')
     const request = useBoardStore(s => s.boxChoice)
     const spaces = useBoardStore(s => s.spaces)
     const agents = useBoardStore(s => s.agents)
-    const manageable = useManageableSpaceIds()
+    const creatable = useSpaceIdsWhereCan('coworkers.create')
     const viewer = useBoxViewer()
-    const boxes = useMemo(() => spaces.filter(space => manageable.has(space.id)).map(space => ({ space, coworkers: agents.filter(agent => agent.spaceId === space.id).length })), [spaces, manageable, agents])
+    const boxes = useMemo(() => spaces.filter(space => creatable.has(space.id)).map(space => ({ space, coworkers: agents.filter(agent => agent.spaceId === space.id).length })), [spaces, creatable, agents])
     const choose = (spaceId: string | null) => useBoardStore.getState().chooseBox(spaceId, viewer)
 
     return (

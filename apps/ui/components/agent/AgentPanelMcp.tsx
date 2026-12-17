@@ -13,8 +13,8 @@ import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { invalidateConnectorServices, useConnectorServices } from '@/hooks/useConnectorServices'
 import { refreshMcpServerStatuses, useMcpServerStatuses } from '@/hooks/useMcpServerStatuses'
 import type { EngineMcpServer } from '@/lib/engine/types'
@@ -47,7 +47,7 @@ function serverSummary(s: Pick<McpServer, 'transport' | 'url' | 'command' | 'arg
 }
 
 export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('apps.connect', agentId)
     const t = useTranslations('agent.agentPanelMcp')
     const tApps = useTranslations('agent.agentPanelServices')
     const tServices = useTranslations('services')
@@ -60,7 +60,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     const [view, setView] = useState<View>({ mode: 'list' })
     const [error, setError] = useState<string | null>(null)
     const errorText = useErrorText()
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('apps.connect', agentId)
     const { computers } = useMentionComputers()
     // A stdio server started on a linked computer says which one, by the handle the chat names it with.
     const summaryOf = (server: EngineMcpServer) => {

@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Actor } from '@/app/api/_auth/access'
 
 const mocks = vi.hoisted(() => ({
-    assertAgentInWorkspace: vi.fn(),
+    assertPermissionOnAgent: vi.fn(),
+    assertPermission: vi.fn(),
     visibleAgentIds: vi.fn(),
     assertPublishedLinkInReach: vi.fn(),
     getPublishedInWorkspace: vi.fn(),
@@ -22,7 +23,8 @@ vi.mock('@rerun/cloud/email', () => ({
         return mocks.emailDelivery.value
     },
 }))
-vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: mocks.assertAgentInWorkspace, visibleAgentIds: mocks.visibleAgentIds }))
+vi.mock('@/app/api/_auth/access', () => ({ visibleAgentIds: mocks.visibleAgentIds }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermission: mocks.assertPermission, assertPermissionOnAgent: mocks.assertPermissionOnAgent }))
 vi.mock('@/lib/services/publish', () => ({
     assertPublishedLinkInReach: mocks.assertPublishedLinkInReach,
     getPublishedInWorkspace: mocks.getPublishedInWorkspace,
@@ -56,11 +58,11 @@ it('lists the links of the coworkers the caller reaches', async () => {
     expect(JSON.stringify(out)).not.toContain('thumb')
 })
 
-it('publishes a file of a coworker it may use, as Publish in its Files tab', async () => {
-    mocks.assertAgentInWorkspace.mockResolvedValue({ id: 'agent-lea' })
+it('publishes a file of a coworker it may publish from, as Publish in its Files tab', async () => {
+    mocks.assertPermissionOnAgent.mockResolvedValue({ agent: { id: 'agent-lea' } })
     mocks.publishWithThumbnail.mockResolvedValue({ slug: 'q1-k3m9', url: 'https://q1-k3m9.rerun.site', fileUrl: null, kind: 'site', title: 'Q1', access: 'workspace', message: 'Only the members…' })
     await expect(dispatchPublishTool(MEMBER, 'publish_file', { agentId: 'agent-lea', path: 'site' })).resolves.toMatchObject({ slug: 'q1-k3m9', access: 'workspace' })
-    expect(mocks.assertAgentInWorkspace).toHaveBeenCalledWith('agent-lea', 'use', MEMBER)
+    expect(mocks.assertPermissionOnAgent).toHaveBeenCalledWith('agent-lea', 'publishing.workspace', MEMBER)
     expect(mocks.publishWithThumbnail).toHaveBeenCalledWith('agent-lea', 'site', undefined, { audit: { kind: 'member', userId: 'u-ada' } })
 })
 
@@ -133,6 +135,15 @@ it('takes a link down once confirmed', async () => {
     await expect(dispatchPublishTool(MEMBER, 'unpublish_page', { slug: 'q1-k3m9' })).rejects.toThrow('confirm: true')
     await expect(dispatchPublishTool(MEMBER, 'unpublish_page', { slug: 'q1-k3m9', confirm: true })).resolves.toEqual({ slug: 'q1-k3m9', unpublished: true })
     expect(mocks.unpublishInWorkspace).toHaveBeenCalledWith(7, 'q1-k3m9', { kind: 'member', userId: 'u-ada' })
+    expect(mocks.assertPermission).toHaveBeenCalledWith(MEMBER, 'publishing.workspace')
+})
+
+it('changes and takes down nothing for a role without publishing.workspace', async () => {
+    mocks.assertPermission.mockRejectedValue(new Error('missingPermission'))
+    await expect(dispatchPublishTool(MEMBER, 'unpublish_page', { slug: 'q1-k3m9', confirm: true })).rejects.toThrow('missingPermission')
+    await expect(dispatchPublishTool(MEMBER, 'update_published_page', { slug: 'q1-k3m9', access: 'public' })).rejects.toThrow('missingPermission')
+    expect(mocks.unpublishInWorkspace).not.toHaveBeenCalled()
+    expect(mocks.updatePublishedAccess).not.toHaveBeenCalled()
 })
 
 it('hands any other name to the template library', async () => {

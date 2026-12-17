@@ -3,7 +3,8 @@
 import { z } from 'zod'
 import { assertModelOffered } from '@/ee/services/organization-workspace-models.service'
 
-import { AccessDeniedError, actorFromContext, assertAgentInWorkspace, assertRunInReach, assertSessionInWorkspace, requireLightSessionActor, runSessionsInReach } from '@/app/api/_auth/access'
+import { AccessDeniedError, actorFromContext, assertRunInReach, assertSessionInWorkspace, requireLightSessionActor, runSessionsInReach } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
@@ -59,7 +60,7 @@ import { requireContextWith, requireCoworkerConfigContext, requireFeatureContext
 
 export async function deleteAgentAction(id: string) {
     await requireFeatureContext('createCoworkers')
-    await assertAgentInWorkspace(id, 'manage')
+    await assertPermissionOnAgent(id, 'coworkers.delete')
     return deleteAgent(id)
 }
 
@@ -105,7 +106,7 @@ export async function moveAgentAction(input: unknown): Promise<MoveAgentResult> 
 // on a disabled agent, which is precisely the agent this acts on.
 export async function activateAgentAction(agentId: string): Promise<{ ok: true } | ActionFailure> {
     try {
-        await assertAgentInWorkspace(agentId, 'manage')
+        await assertPermissionOnAgent(agentId, 'coworkers.edit')
         await activateAgent(agentId)
         return { ok: true }
     } catch (err) {
@@ -116,7 +117,7 @@ export async function activateAgentAction(agentId: string): Promise<{ ok: true }
 // The same ownership path as activateAgentAction: an agent already off is still the caller's to manage.
 export async function deactivateAgentAction(agentId: string): Promise<{ ok: true } | ActionFailure> {
     try {
-        await assertAgentInWorkspace(agentId, 'manage')
+        await assertPermissionOnAgent(agentId, 'coworkers.edit')
         await deactivateAgent(agentId)
         return { ok: true }
     } catch (err) {
@@ -125,12 +126,12 @@ export async function deactivateAgentAction(agentId: string): Promise<{ ok: true
 }
 
 export async function renameAgentAction(agentId: string, newName: string): Promise<{ name: string; handle: string | null }> {
-    await assertAgentInWorkspace(agentId, 'manage')
+    await assertPermissionOnAgent(agentId, 'coworkers.edit')
     return renameAgent(agentId, newName)
 }
 
 export async function setAgentLookAction(agentId: string, look: CoworkerLook | null): Promise<void> {
-    await assertAgentInWorkspace(agentId, 'manage')
+    await assertPermissionOnAgent(agentId, 'coworkers.edit')
     await setAgentLook(agentId, coworkerLookSchema.nullable().parse(look))
 }
 
@@ -161,7 +162,7 @@ export async function listAgentToolsAction(agentId: string): Promise<EngineToolF
 // unreachable box, or an engine too old to know the route, must not turn a skip into an error.
 export async function activateAgentAutomationsAction(agentId: string): Promise<void> {
     try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         await engineActivateAgentAutomations(conn, engineAgentId)
     } catch {}
 }
@@ -172,7 +173,7 @@ export async function updateAgentConfigAction(agentId: string, patch: EngineAgen
     try {
         await requireContextWith(agentConfigNeeds(patch))
         const onlyTheModel = Object.keys(patch).every(field => AGENT_MODEL_FIELDS.has(field))
-        const { conn, engineAgentId } = onlyTheModel ? await resolveRunTarget(agentId, 'manage') : await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = onlyTheModel ? await resolveRunTarget(agentId, 'coworkers.edit') : await resolveAgentTarget(agentId, 'coworkers.edit')
         await assertModelOffered(conn.workspaceId, patch)
         await enginePatchAgent(conn, engineAgentId, patch)
         void emitCoworkerChange(agentId, 'coworker.updated', { fields: Object.keys(patch) })
@@ -187,7 +188,7 @@ export async function updateAgentConfigAction(agentId: string, patch: EngineAgen
 // `manage`, a workspace admin, where its other settings take any member (resolveRunTarget).
 export async function allowForemanPaidDataAction(): Promise<SuccessResult> {
     try {
-        const { conn, engineAgentId } = await resolveAgentTarget(FOREMAN_AGENT_ID, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(FOREMAN_AGENT_ID, 'chiefOfStaff.configure')
         await enginePatchAgent(conn, engineAgentId, { paidDataAlwaysAllow: true })
         return { success: true }
     } catch (err) {
@@ -201,7 +202,7 @@ export async function allowForemanPaidDataAction(): Promise<SuccessResult> {
 export async function patchAgentMcpServersAction(agentId: string, body: { upsert?: EngineMcpServer[]; remove?: string[] }): Promise<SuccessResult & { detail?: EngineAgentDetail }> {
     try {
         await requireFeatureContext('connectApps')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect')
         const owned = connectorMcpServerNames(await readRegistry(conn, engineAgentId))
         const touched = [...(body.upsert ?? []).map(s => s.name), ...(body.remove ?? [])]
         const claimed = touched.find(name => owned.has(name))
@@ -216,7 +217,7 @@ export async function patchAgentMcpServersAction(agentId: string, body: { upsert
 export async function getAgentKeysAction(agentId: string): Promise<{ keys: string[]; engineKeys: string[] }> {
     try {
         await requireCoworkerConfigContext('view')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         return await engineGetAgentKeys(conn, engineAgentId)
     } catch {
         return { keys: [], engineKeys: [] }
@@ -291,7 +292,7 @@ export async function getAgentContextAction(agentId: string): Promise<AgentConte
 export async function updateAgentKeysAction(agentId: string, body: { set?: Record<string, string>; remove?: string[] }): Promise<SuccessResult> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         await engineUpdateAgentKeys(conn, engineAgentId, body)
         return { success: true }
     } catch (err) {
@@ -375,7 +376,7 @@ export async function readAgentTableRowsAction(agentId: string, table: string, p
 
 export async function deleteAgentTableRowsAction(agentId: string, table: string, rowids: (number | string)[]): Promise<SuccessResult & { deleted?: number }> {
     try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const { deleted } = await engineDeleteDbTableRows(conn, agentDataBase(engineAgentId), table, rowids)
         return { success: true, deleted }
     } catch (err) {
@@ -385,7 +386,7 @@ export async function deleteAgentTableRowsAction(agentId: string, table: string,
 
 export async function dropAgentTableAction(agentId: string, table: string): Promise<SuccessResult> {
     try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         await engineDropDbTable(conn, agentDataBase(engineAgentId), table)
         return { success: true }
     } catch (err) {
@@ -403,7 +404,7 @@ function describeDataError(err: unknown, fallback: ErrorCode): ActionRefusal {
 
 export async function purgeAgentTableAction(agentId: string, table: string): Promise<SuccessResult & { deleted?: number }> {
     try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         const { deleted } = await enginePurgeDbTable(conn, agentDataBase(engineAgentId), table)
         return { success: true, deleted }
     } catch (err) {
@@ -444,7 +445,7 @@ export async function createMemoryAction(agentId: string, params: { content: str
     try {
         await requireCoworkerConfigContext('edit')
         if (params.content.trim().length > MAX_MEMORY_CHARS) return { success: false, ...refusal('memoryTooLong', { max: MAX_MEMORY_CHARS }) }
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         await engineCreateMemory(conn, engineAgentId, params)
         return { success: true }
     } catch (err) {
@@ -465,7 +466,7 @@ export async function recallMemoriesAction(agentId: string, query: string, limit
 export async function deleteMemoryAction(agentId: string, memoryId: string): Promise<SuccessResult> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         await engineDeleteMemory(conn, engineAgentId, memoryId)
         return { success: true }
     } catch (err) {
@@ -476,7 +477,7 @@ export async function deleteMemoryAction(agentId: string, memoryId: string): Pro
 export async function clearMemoriesAction(agentId: string): Promise<SuccessResult> {
     try {
         await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit')
         await engineClearMemories(conn, engineAgentId)
         return { success: true }
     } catch (err) {

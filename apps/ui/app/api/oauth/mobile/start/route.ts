@@ -131,7 +131,7 @@ export async function GET(req: Request) {
             if (!method?.composio || !authConfigId) throw new Error(`${details.name} has no Composio connection to set up.`)
 
             const state = createComposioState()
-            const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+            const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
             const userId = await composioUserForKey(conn, workspaceId, engineAgentId, agentId, key)
             const { connectedAccountId, redirectUrl } = await initiateConnectedAccount(project, userId, authConfigId, composioCallbackUrl(req, state))
             const ctx: ComposioOAuthContext = { agentId, key, toolkit: method.composio.toolkit, serverName: details.composio.serverName, connectedAccountId, mobileGrant }

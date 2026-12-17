@@ -8,7 +8,7 @@ import { refusalText, translated } from '@/lib/i18n/toast-text'
 import type { SidebarOrderWrite } from '@/lib/workspace-view'
 import type { CoworkerImageRef, CoworkerLook } from '@rerun/contracts'
 import { toast } from 'sonner'
-import { boardDb, managesBoxes, refuseUnmanagedBox, type BoardSlice } from './shared'
+import { boardDb, canInBoxes, refuseGesture, type BoardSlice } from './shared'
 
 type AgentUpdate = Database['public']['Tables']['agents']['Update']
 
@@ -50,8 +50,13 @@ export const createAgentWritesSlice: BoardSlice<AgentWritesSlice> = (set, get) =
         // The board also carries containers that are not Boxes, like the onboarding's ghost block:
         // their id has no business in space_id.
         const target = spaceId && get().spaces.some(s => s.id === spaceId) ? spaceId : undefined
-        if (!managesBoxes(get(), viewer, [previous?.spaceId, target ?? previous?.spaceId])) {
-            refuseUnmanagedBox()
+        const into = target && target !== previous?.spaceId ? target : null
+        if (!canInBoxes(get(), viewer, 'coworkers.edit', [previous?.spaceId])) {
+            refuseGesture(viewer, 'coworkers.edit')
+            return
+        }
+        if (into && !canInBoxes(get(), viewer, 'coworkers.create', [into])) {
+            refuseGesture(viewer, 'coworkers.create')
             return
         }
 
@@ -79,8 +84,12 @@ export const createAgentWritesSlice: BoardSlice<AgentWritesSlice> = (set, get) =
     },
 
     moveAgentToBox: (id, spaceId, viewer, sidebarOrder) => {
-        if (!managesBoxes(get(), viewer, [get().agents.find(a => a.id === id)?.spaceId, spaceId])) {
-            refuseUnmanagedBox()
+        if (!canInBoxes(get(), viewer, 'coworkers.edit', [get().agents.find(a => a.id === id)?.spaceId])) {
+            refuseGesture(viewer, 'coworkers.edit')
+            return
+        }
+        if (!canInBoxes(get(), viewer, 'coworkers.create', [spaceId])) {
+            refuseGesture(viewer, 'coworkers.create')
             return
         }
         // No optimism: the server picks the free cell, and announcing one before knowing it would
@@ -97,8 +106,8 @@ export const createAgentWritesSlice: BoardSlice<AgentWritesSlice> = (set, get) =
     orderAgents: (writes, viewer) => {
         if (writes.length === 0) return
         const agents = get().agents
-        if (!managesBoxes(get(), viewer, writes.map(write => agents.find(agent => agent.id === write.id)?.spaceId))) {
-            refuseUnmanagedBox()
+        if (!canInBoxes(get(), viewer, 'coworkers.edit', writes.map(write => agents.find(agent => agent.id === write.id)?.spaceId))) {
+            refuseGesture(viewer, 'coworkers.edit')
             return
         }
         const previous = new Map(agents.map(agent => [agent.id, agent.sidebarOrder ?? null]))

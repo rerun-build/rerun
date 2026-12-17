@@ -2,6 +2,8 @@
 import { actions, ADMIN, agent, beginTemplate, db, MEMBER, resetBoard, space } from './board-store.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { DEFAULT_ROLE_PERMISSIONS } from '@rerun/contracts'
+
 import { UNPLACED_COL } from '@/lib/board/iso'
 import { toast } from 'sonner'
 import { type PlacementQueue, placementLabel, useBoardStore } from '../board.store'
@@ -287,6 +289,18 @@ describe('requestCreation', () => {
             useBoardStore.setState({ spaces: [space('used', 0, 7)] })
             useBoardStore.getState().requestCreation({ ...scratch, spaceId: 'used' }, MEMBER)
             expect(actions.createAgentWithSetupAction).not.toHaveBeenCalled()
+        })
+
+        // The role says what, the Box says where: being named `manage` never widens a role.
+        it('refuses a role without coworkers.create in a Box it is named to manage, and creates for a Member there', async () => {
+            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
+            useBoardStore.setState({ spaces: [space('managed', 0, 7)], spaceGrants: [{ space_id: 'managed', user_id: 'member', access: 'manage' }] })
+            useBoardStore.getState().requestCreation({ ...scratch, spaceId: 'managed' }, { ...MEMBER, permissions: new Set(DEFAULT_ROLE_PERMISSIONS.viewer) })
+            expect(toast.error).toHaveBeenCalled()
+            expect(actions.createAgentWithSetupAction).not.toHaveBeenCalled()
+
+            useBoardStore.getState().requestCreation({ ...scratch, spaceId: 'managed' }, { ...MEMBER, permissions: new Set(DEFAULT_ROLE_PERMISSIONS.member) })
+            await vi.waitFor(() => expect(actions.createAgentWithSetupAction).toHaveBeenCalledWith(expect.objectContaining({ spaceId: 'managed' })))
         })
     })
 

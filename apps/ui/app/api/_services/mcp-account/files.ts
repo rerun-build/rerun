@@ -18,7 +18,7 @@ const uploadArgs = z.object({
 export const fileTools: Record<string, AccountToolHandler> = {
     upload_workspace_file: async ({ actor, args }) => {
         const { agentId, path: rawPath, content, encoding } = parseArgs(uploadArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         const path = rawPath.replace(/^\/+/, '')
         const base = agentFilesBase(engineAgentId)
         const isBase64 = encoding === 'base64'

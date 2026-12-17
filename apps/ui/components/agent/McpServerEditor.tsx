@@ -11,8 +11,8 @@ import { Input } from '@/components/ui/input'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useAgentVariables } from '@/hooks/useAgentVariables'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { argsHaveSecret, externalizeArgs, externalizePairs, externalizeUrl, sanitize, separateKeys, urlHasSecret } from '@/lib/engine/mcp-secrets'
 import type { ParsedMcpServer } from '@/lib/engine/parse-mcp-config'
 import type { EngineMcpServer } from '@/lib/engine/types'
@@ -100,7 +100,7 @@ export function McpServerEditor({
     onDone: () => void
     onBack: () => void
 }) {
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('apps.connect', agentId)
     const t = useTranslations('agent.mcpServerEditor')
     const errorText = useErrorText()
     const isEdit = !!server
@@ -111,7 +111,7 @@ export function McpServerEditor({
     const [deleting, setDeleting] = useState(false)
     const [error, setError] = useState<string | null>(null)
     const vars = useAgentVariables(agentId)
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('apps.connect', agentId)
     const manageReason = canManage ? undefined : boxManageReason
     // `readOnly` is a server an app owns, with no footer at all. A use-only member keeps the footer, disabled, to read why.
     const fieldsLocked = readOnly || !canManage

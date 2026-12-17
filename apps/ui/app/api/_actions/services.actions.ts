@@ -1,6 +1,7 @@
 'use server'
 
-import { assertAgentAccess, assertSpaceAccess } from '@/app/api/_auth/access'
+import { assertAgentAccess } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent, assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { createAgentWithSetup } from '@/app/api/_services/agent-setup.service'
 import { readBoardAgents } from '@/app/api/_services/agent.service'
 import type { IsoAgent } from '@/lib/board/types'
@@ -29,7 +30,7 @@ export async function installServiceAction(
 ): Promise<{ ok: true; result: InstallResult } | ActionFailure> {
     try {
         await requireFeatureContext('connectApps')
-        const { actor } = await assertAgentAccess(agentId, 'manage')
+        const { actor } = await assertPermissionOnAgent(agentId, 'apps.connect')
         const result = await installService(agentId, key, values, authMethodId, actor, opts)
         if (result.status === 'installed') void emitConnectionEvent({ agentId }, 'connection.connected', { kind: 'app', key: result.key, label: result.name })
         return { ok: true, result }
@@ -107,7 +108,7 @@ export async function getServiceDetailsAction(agentId: string, key: string): Pro
 export async function markServiceAuthorizedAction(agentId: string, key: string): Promise<{ success: boolean }> {
     try {
         await requireFeatureContext('connectApps')
-        const { actor } = await assertAgentAccess(agentId, 'manage')
+        const { actor } = await assertPermissionOnAgent(agentId, 'apps.connect')
         await markServiceAuthorized(agentId, key, actor)
         void emitConnectionEvent({ agentId }, 'connection.connected', { kind: 'app', key })
         return { success: true }
@@ -121,7 +122,7 @@ export async function markServiceAuthorizedAction(agentId: string, key: string):
 export async function resetServiceConnectionAction(agentId: string, key: string): Promise<{ ok: true; result: ResetConnectionResult } | ActionFailure> {
     try {
         await requireFeatureContext('connectApps')
-        const { actor } = await assertAgentAccess(agentId, 'manage')
+        const { actor } = await assertPermissionOnAgent(agentId, 'apps.connect')
         return { ok: true, result: await resetServiceConnection(agentId, key, actor) }
     } catch (err) {
         return failureOf(err, 'resetAppFailed')
@@ -131,7 +132,7 @@ export async function resetServiceConnectionAction(agentId: string, key: string)
 export async function uninstallServiceAction(agentId: string, key: string): Promise<SuccessResult> {
     try {
         await requireFeatureContext('connectApps')
-        const { actor } = await assertAgentAccess(agentId, 'manage')
+        const { actor } = await assertPermissionOnAgent(agentId, 'apps.connect')
         await uninstallService(agentId, key, actor)
         return { success: true }
     } catch (err) {
@@ -146,7 +147,7 @@ export async function uninstallServiceAction(agentId: string, key: string): Prom
 export async function createAgentWithSetupAction(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; col?: number; row?: number; model?: PinnedModel }): Promise<{ ok: true; agentId: string; agents: IsoAgent[]; active: boolean; checklist: ServiceChecklistItem[] } | ActionFailure> {
     try {
         await requireFeatureContext('createCoworkers')
-        const { actor } = await assertSpaceAccess(params.spaceId, 'manage')
+        const { actor } = await assertPermissionInSpace(params.spaceId, 'coworkers.create')
         const model = params.model ? pinnedModelSchema.parse(params.model) : undefined
         const look = params.look ? coworkerLookSchema.parse(params.look) : undefined
         const { agentId, active, checklist } = await createAgentWithSetup({ name: params.name, description: params.description, look, serviceSlugs: params.serviceSlugs, spaceId: params.spaceId, col: params.col, row: params.row, workspaceId: actor.workspaceId, actor, model })

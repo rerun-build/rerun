@@ -57,7 +57,7 @@ export const dbTools: Record<string, AccountToolHandler> = {
 
     db_execute: async ({ actor, args }) => {
         const { agentId, ...input } = parseArgs(agentExecuteArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         return await execute(conn, agentDataBase(engineAgentId), input)
     },
 

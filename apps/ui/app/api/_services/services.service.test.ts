@@ -448,15 +448,15 @@ describe('access level', () => {
         for (const call of vi.mocked(resolveAgentTarget).mock.calls) expect(call).toEqual(['agent', 'use', MEMBER])
     })
 
-    it('asks manage to install, reset, authorize or uninstall', async () => {
+    it('asks apps.connect to install, reset, authorize or uninstall', async () => {
         await uninstallService('agent', 'gmail', MEMBER)
         await resetServiceConnection('agent', 'gmail', MEMBER)
         await markServiceAuthorized('agent', 'gmail', MEMBER)
 
         expect(vi.mocked(resolveAgentTarget).mock.calls).toEqual([
-            ['agent', 'manage', MEMBER],
-            ['agent', 'manage', MEMBER],
-            ['agent', 'manage', MEMBER],
+            ['agent', 'apps.connect', MEMBER],
+            ['agent', 'apps.connect', MEMBER],
+            ['agent', 'apps.connect', MEMBER],
         ])
     })
 

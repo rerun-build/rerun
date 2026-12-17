@@ -59,7 +59,7 @@ export const scheduleTools: Record<string, AccountToolHandler> = {
 
     upsert_schedule: async ({ actor, workspaceId, args, followerId, listConnections }) => {
         const { agentId, slug, script: scriptInput, everyWeeks, name, description, body, cron, runAt, timezone, weeksFrom, enabled } = parseArgs(upsertScheduleArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         if (scriptInput && (namesModelPin(args) || args.effort !== undefined)) throw new Error('A script runs no model: leave model, connectionId and effort out.')
         // An engine older than script routines would keep the command as an instruction for a model.
         if (scriptInput && !(await supportsScriptRoutines(conn))) throw new Error('This workspace runs an engine too old to run a command without a model: update it first.')
@@ -111,7 +111,7 @@ export const scheduleTools: Record<string, AccountToolHandler> = {
     delete_schedule: async ({ actor, args }) => {
         requireConfirmation(args, 'the scheduled task')
         const { agentId, slug } = parseArgs(agentSlugArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         await engineDeleteSchedule(conn, engineAgentId, slug)
         return { slug, deleted: true }
     },

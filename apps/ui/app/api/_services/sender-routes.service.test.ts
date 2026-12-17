@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { setAgentWakeEvents } from './apps.service'
@@ -13,6 +14,7 @@ vi.mock('@/app/api/_auth/ownership', () => ({
     AuthorizationError: class AuthorizationError extends Error {},
     requireWorkspaceContext: vi.fn(),
 }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
 vi.mock('./apps.service', () => ({
     AppActionError: class AppActionError extends Error {
         constructor(
@@ -54,7 +56,19 @@ function seed(tables: { bindings?: object[]; routes?: object[] } = {}) {
 
 beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
     seed()
+})
+
+describe('who routes the senders of a number', () => {
+    it('asks apps.paid on every entry, and changes nothing for a role without it', async () => {
+        vi.mocked(requirePermission).mockRejectedValue(new Error('missingPermission'))
+        await expect(addSenderRoute(NUMBER, { number: '+905330002207', name: 'Deniz', agentId: 'sales' })).rejects.toThrow('missingPermission')
+        await expect(getSenderRouting(NUMBER)).rejects.toThrow('missingPermission')
+        expect(requirePermission).toHaveBeenCalledWith('apps.paid')
+        expect(attachVaultPaidAccount).not.toHaveBeenCalled()
+        expect(supabase.writes('app_connection_routes')).toEqual([])
+    })
 })
 
 describe('addSenderRoute', () => {

@@ -219,7 +219,7 @@ describe('requireAgentWorkspaceId', () => {
 
     it("holds the Chief of Staff's sign-in to the workspace it started in, not to the one the session last picked", async () => {
         readsAnswering({ workspace_members: { role: 'admin', box_scope: 'all' }, agents: { id: 'cos-1', workspace_id: 2, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } })
-        await expect(requireAgentWorkspaceId('foreman', 'manage', 2)).resolves.toBe(2)
+        await expect(requireAgentWorkspaceId('foreman', 'apps.connect', 2)).resolves.toBe(2)
         const [, table, , , filters] = mocks.selectMaybeSingleWithJoins.mock.calls[0]
         expect(table).toBe('workspace_members')
         expect(filters).toEqual({ user_id: 'u-admin', workspace_id: 2 })
@@ -227,9 +227,9 @@ describe('requireAgentWorkspaceId', () => {
 
     it('refuses the Chief of Staff to a member of that workspace, and to someone who left it', async () => {
         readsAnswering({ workspace_members: { role: 'member', box_scope: 'all' }, agents: { id: 'cos-1', workspace_id: 2, kind: 'foreman', space_id: null, engine_agent_id: 'foreman' } })
-        await expect(requireAgentWorkspaceId('foreman', 'manage', 2)).rejects.toBeInstanceOf(AccessDeniedError)
+        await expect(requireAgentWorkspaceId('foreman', 'apps.connect', 2)).rejects.toBeInstanceOf(AccessDeniedError)
         readsAnswering({})
-        await expect(requireAgentWorkspaceId('foreman', 'manage', 2)).rejects.toThrow('Coworker not found')
+        await expect(requireAgentWorkspaceId('foreman', 'apps.connect', 2)).rejects.toThrow('Coworker not found')
     })
 
     it('refuses the Chief of Staff when the sign-in names no workspace', async () => {
@@ -240,7 +240,7 @@ describe('requireAgentWorkspaceId', () => {
 
     it("answers a coworker's own workspace, whatever the sign-in names", async () => {
         readsAnswering({ agents: { id: 'a1', workspace_id: 3, kind: 'coworker', space_id: 'box-1', engine_agent_id: 'e1' }, workspace_members: { role: 'admin', box_scope: 'all' }, spaces: { id: 'box-1', workspace_id: 3, visibility: 'workspace' } })
-        await expect(requireAgentWorkspaceId('a1', 'manage', 2)).resolves.toBe(3)
+        await expect(requireAgentWorkspaceId('a1', 'apps.connect', 2)).resolves.toBe(3)
     })
 })
 

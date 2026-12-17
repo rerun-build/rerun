@@ -3,7 +3,8 @@ import 'server-only'
 import { paidAppFlag, unbindAgent } from '@rerun/cloud/apps.server'
 import { agentAddress, agentKindPolicy } from '@rerun/contracts'
 
-import { assertAgentAccess, requireLightSessionActor, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { requireLightSessionActor, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { appInfo } from '@/lib/apps/catalog'
 import { isLinkupSlug } from '@/lib/apps/registry'
 import { APP_SLUGS, SLOT_HOLDING_STATUSES, type AppConnectionStatus, type AppSlug } from '@/lib/apps/types'
@@ -56,7 +57,7 @@ function assertLendable(slug: AppSlug): void {
 // has none yet, and the account next to those it already holds.
 export async function attachVaultPaidAccount(slug: AppSlug, connectionId: string, agentId: string, actor?: Actor): Promise<void> {
     assertLendable(slug)
-    const { actor: resolved } = await assertAgentAccess(agentId, 'manage', actor)
+    const { actor: resolved } = await assertPermissionOnAgent(agentId, 'apps.connect', actor)
     await installService(agentId, appInfo(slug).serviceSlug, {}, undefined, resolved)
     await attachAgentToConnection(slug, agentId, connectionId, resolved)
 }
@@ -65,7 +66,7 @@ export async function attachVaultPaidAccount(slug: AppSlug, connectionId: string
 // keep their wake-ups, and the connector only goes with the last one.
 export async function detachVaultPaidAccount(slug: AppSlug, connectionId: string, agentId: string, actor?: Actor): Promise<void> {
     assertLendable(slug)
-    const { actor: resolved, agent } = await assertAgentAccess(agentId, 'manage', actor)
+    const { actor: resolved, agent } = await assertPermissionOnAgent(agentId, 'apps.connect', actor)
     const supabase = createServiceRoleClient()
     const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['connection_id'] as const, { agent_id: agent.id, app_slug: slug })
     if (!bindings?.some(binding => binding.connection_id === connectionId)) return

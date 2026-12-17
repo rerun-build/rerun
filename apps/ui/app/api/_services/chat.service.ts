@@ -1,5 +1,6 @@
 import { COWORKER_NOT_FOUND, agentAccessFor, agentRowIdOf, assertSessionInWorkspace, enforce, requireLightSessionActor, visibleSpaceIds, type AccessLevel, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
+import { assertPermissionAt } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import type { SessionStatus } from '@/lib/board/types'
 import { seedSessionTitle } from '@/lib/chat/session-title'
@@ -8,7 +9,7 @@ import { decideSkillProposal, EngineRequestError, getRunSteps, listRuns, runHeld
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
-import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, type AgentKind, type SessionKind, type Usage, reportBestEffortFailure } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, permissionBoxLevel, type AgentKind, type PermissionKey, type SessionKind, type Usage, reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { isPlanLimited } from './capacity.service'
@@ -30,28 +31,37 @@ export type AgentChatTarget = {
 // the v1 routes and the MCP account server, all of which then talk to the engine/DB via the
 // service-role client (which bypasses RLS), so we re-establish object-level authz in code: the agent
 // has to sit in the caller's workspace, and the caller has to reach it at the level asked (`use` to
-// talk to it and read it, `manage` to change what it is), by the rule of its kind: its Box, or for
-// the Chief of Staff the workspace. `foreman` names the caller's Chief of Staff. Without `actor` it is
-// the signed-in browser session; a v1 route, an API key, an OAuth callback or a foreman turn pass theirs.
-export async function resolveAgentTarget(agentId: string, access: AccessLevel = 'use', actor?: Actor): Promise<AgentChatTarget> {
-    return resolveTarget(agentId, () => access, actor)
+// read it), by the rule of its kind: its Box, or for the Chief of Staff the workspace. A gesture names
+// its permission (`coworkers.edit`…): the role must hold it and the Box be reached at the level it asks.
+// `foreman` names the caller's Chief of Staff. Without `actor` it is the signed-in browser session; a v1
+// route, an API key, an OAuth callback or a foreman turn pass theirs.
+export type TargetNeed = AccessLevel | PermissionKey
+
+export async function resolveAgentTarget(agentId: string, need: TargetNeed = 'use', actor?: Actor): Promise<AgentChatTarget> {
+    return resolveTarget(agentId, () => need, actor)
 }
 
 // What reads or stops a run, picks a model or carries the files of a chat message. On a coworker
 // whose conversations are each member's own, every member does those whatever level the caller asks
 // for, and its model is the one setting any of them may change.
-export async function resolveRunTarget(agentId: string, access: AccessLevel = 'use', actor?: Actor): Promise<AgentChatTarget> {
-    return resolveTarget(agentId, kind => (agentKindPolicy(kind).conversations === 'per-member' ? 'use' : access), actor)
+export async function resolveRunTarget(agentId: string, need: TargetNeed = 'use', actor?: Actor): Promise<AgentChatTarget> {
+    return resolveTarget(agentId, kind => (agentKindPolicy(kind).conversations === 'per-member' ? 'use' : need), actor)
 }
 
-async function resolveTarget(agentId: string, accessFor: (kind: AgentKind) => AccessLevel, actor?: Actor): Promise<AgentChatTarget> {
+async function resolveTarget(agentId: string, needFor: (kind: AgentKind) => TargetNeed, actor?: Actor): Promise<AgentChatTarget> {
     // The caller's machine only depends on its workspace, so it is read beside the row. The machine
     // read before the ownership check is the caller's own.
     const resolvedActor = actor ?? (await requireLightSessionActor())
     const [row, engine] = await Promise.all([agentRowIdOf(agentId, resolvedActor.workspaceId).then(fetchAgentRow), findWorkspaceEngine(resolvedActor.workspaceId)])
     if (!row) throw new AuthorizationError(COWORKER_NOT_FOUND)
     if (row.kind === 'foreman' && !(await workspaceHasChiefOfStaff(row.workspace_id))) throw new AuthorizationError(COWORKER_NOT_FOUND)
-    enforce(await agentAccessFor(resolvedActor, row), accessFor(row.kind), COWORKER_NOT_FOUND)
+    const need = needFor(row.kind)
+    const access = await agentAccessFor(resolvedActor, row)
+    if (need === 'use' || need === 'manage') enforce(access, need, COWORKER_NOT_FOUND)
+    else {
+        enforce(access, permissionBoxLevel(need) ?? 'use', COWORKER_NOT_FOUND)
+        await assertPermissionAt(resolvedActor, need, access)
+    }
     return buildTarget(row, engine)
 }
 
@@ -298,7 +308,7 @@ export async function clearSkillProposalAttention(sessionId: string, agentId: st
 // Remembering a rule, or not, from a coworker's conversation: `manage` on its Box, then the wait the
 // proposal raised is cleared. A decision the engine refuses leaves the conversation as it was.
 export async function decideCoworkerSkillProposal(target: SessionEngineContext, sessionId: string, proposalId: string, decision: 'accept' | 'dismiss', actor?: Actor, model?: EngineModelPick): Promise<EngineSkillProposal> {
-    await resolveAgentTarget(target.agentId, 'manage', actor)
+    await resolveAgentTarget(target.agentId, 'coworkers.edit', actor)
     const proposal = await decideSkillProposal(target.conn, target.engineAgentId, proposalId, decision, model)
     await clearSkillProposalAttention(sessionId, target.agentId, target.engineSessionId).catch(err => reportBestEffortFailure(err, 'skill proposal attention not cleared', { sessionId }))
     const type = decision === 'accept' ? 'skill_proposal.accepted' : 'skill_proposal.dismissed'

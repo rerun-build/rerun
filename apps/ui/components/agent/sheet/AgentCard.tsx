@@ -16,8 +16,8 @@ import { Input } from '@/components/ui/input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useAgentBuddyMood } from '@/hooks/useAgentBuddyMood'
 import { useAgentCapabilityPreset } from '@/hooks/useAgentCapabilityPreset'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import type { AgentViewTab } from '@/lib/board/agent-sheet-views'
 import type { IsoAgent } from '@/lib/board/types'
 import { BlocksIcon, BrainIcon, CalendarClockIcon, ChevronRightIcon, EyeIcon, FolderIcon, GaugeIcon, Layers, Link2, SettingsIcon, TableIcon, Trash2Icon, XIcon } from '@/lib/icons'
@@ -81,17 +81,21 @@ type AgentCardProps = {
  * screen: a destination picked here grows out of its button to fill the panel, the card waiting behind.
  */
 export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenComputer, working, servicesNeedConfig, needsMachineReason, presentation = 'floating', identity, withoutDestinations, extraRows, children }: AgentCardProps) {
-    const boxManageReason = useBoxManageReason()
     const t = useTranslations('agent.agentCard')
     const policy = agentKindPolicy(agent.kind ?? 'coworker')
-    const canManage = useCanManageAgent(agent.id)
-    const manageDisabledReason = needsMachineReason ?? (canManage ? null : boxManageReason)
+    const canRename = useCanOnAgent('coworkers.edit', agent.id)
+    const canShare = useCanOnAgent('coworkers.share', agent.id)
+    const shareReason = useAgentPermissionReason('coworkers.share', agent.id)
+    const canDelete = useCanOnAgent('coworkers.delete', agent.id)
+    const deleteReason = useAgentPermissionReason('coworkers.delete', agent.id)
+    const shareDisabledReason = needsMachineReason ?? (canShare ? null : shareReason)
+    const deleteDisabledReason = needsMachineReason ?? (canDelete ? null : deleteReason)
     const allowed = useAgentTabAllowed()
     const features = useWorkspaceFeatures()
     const shown = (tab: CardDestination) => !withoutDestinations?.includes(tab) && allowed(tab)
     const footer = FOOTER.filter(shown)
     const deletable = policy.deletable && features.createCoworkers && onDelete
-    const actions = <CardActions agent={agent} onShare={policy.shareable && features.shareLinks ? onShare : undefined} shareDisabledReason={manageDisabledReason} />
+    const actions = <CardActions agent={agent} onShare={policy.shareable && features.shareLinks ? onShare : undefined} shareDisabledReason={shareDisabledReason} />
     const close = (
         <Button aria-label={t('close')} variant="ghost" size="icon-sm" onClick={onClose}>
             <XIcon className="size-4" />
@@ -105,7 +109,7 @@ export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenCom
                     <div className="absolute end-3 top-3 z-10">{close}</div>
                 </>
             )}
-            {identity ?? <CardIdentity agent={agent} canRename={canManage} />}
+            {identity ?? <CardIdentity agent={agent} canRename={canRename} />}
             <div className="grid shrink-0 grid-cols-4 gap-1.5 px-3 pb-3">
                 {TILES.filter(shown).map(tab => (
                     <DestinationTile key={tab} tab={tab} dot={tab === 'services' && servicesNeedConfig} onClick={event => onOpen(tab, event.currentTarget, 'tile')} />
@@ -136,10 +140,10 @@ export function AgentCard({ agent, onOpen, onClose, onShare, onDelete, onOpenCom
                         </div>
                     )}
                     {deletable && (
-                        <TooltipDisabledReason reason={manageDisabledReason ?? undefined} className="flex w-full">
+                        <TooltipDisabledReason reason={deleteDisabledReason ?? undefined} className="flex w-full">
                             <button
                                 type="button"
-                                disabled={!!manageDisabledReason}
+                                disabled={!!deleteDisabledReason}
                                 onClick={onDelete}
                                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-destructive/10 py-2.5 text-sm font-medium text-destructive transition-colors hover:bg-destructive/15 disabled:opacity-50 disabled:hover:bg-destructive/10"
                             >
@@ -185,7 +189,7 @@ function CardActions({ agent, onShare, shareDisabledReason }: { agent: IsoAgent;
 
 /** The name is the field that renames it: one click, Enter or a click away keeps it, Escape drops it. */
 function CardIdentity({ agent, canRename }: { agent: IsoAgent; canRename: boolean }) {
-    const boxManageReason = useBoxManageReason()
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agent.id)
     const t = useTranslations('agent.agentCard')
     const tAgent = useTranslations('agent')
     const renameAgent = useBoardStore(s => s.renameAgent)

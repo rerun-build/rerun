@@ -2,7 +2,7 @@ import 'server-only'
 
 import { FULL_ACCESS, canInBox, permissionBoxLevel, permissionOpen, type PermissionKey } from '@rerun/contracts'
 
-import { MissingPermissionError, actorPermissions, assertAgentAccess, assertSpaceAccess, can, type AccessedAgent, type Actor, type BoxAccess } from '@/app/api/_auth/access'
+import { MissingPermissionError, actorPermissions, assertAgentAccess, assertSpaceAccess, can, spaceAccessMap, type AccessedAgent, type Actor, type BoxAccess } from '@/app/api/_auth/access'
 import { contextPermissions, requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { ErrorCode } from '@/lib/i18n/action-error'
 import { FeatureUnavailableError, featuresForActor, workspaceFeaturesOf } from '@/lib/workspace/features.server'
@@ -38,18 +38,32 @@ function assertInBox(actor: Actor, key: PermissionKey, access: BoxAccess): void 
     if (!canInBox(actorPermissions(actor), key, access)) throw new MissingPermissionError(key)
 }
 
+// A permission of a Box once the Box is reached and its access read (a target resolved with its row).
+export async function assertPermissionAt(actor: Actor, key: PermissionKey, access: BoxAccess): Promise<void> {
+    await assertOpen(actor, key)
+    assertInBox(actor, key, access)
+}
+
 // A permission of a Box, used in one Box: the Box must be reached at the level the permission asks
 // (a Box the actor cannot see does not exist), and the role must hold it.
 export async function assertPermissionInSpace(spaceId: string, key: PermissionKey, actor?: Actor): Promise<{ actor: Actor; access: BoxAccess }> {
     const reached = await assertSpaceAccess(spaceId, permissionBoxLevel(key) ?? 'use', actor)
-    await assertOpen(reached.actor, key)
-    assertInBox(reached.actor, key, reached.access)
+    await assertPermissionAt(reached.actor, key, reached.access)
     return reached
 }
 
 export async function assertPermissionOnAgent(agentId: string, key: PermissionKey, actor?: Actor): Promise<{ actor: Actor; access: BoxAccess; agent: AccessedAgent }> {
     const reached = await assertAgentAccess(agentId, permissionBoxLevel(key) ?? 'use', actor)
-    await assertOpen(reached.actor, key)
-    assertInBox(reached.actor, key, reached.access)
+    await assertPermissionAt(reached.actor, key, reached.access)
     return reached
+}
+
+// The Boxes where a permission of a Box passes: none when the role lacks it or the organization switched
+// it off, every one when the role manages every Box.
+export async function spaceIdsWhereCan(actor: Actor, key: PermissionKey): Promise<'all' | Set<string>> {
+    if (!can(actor, key) || !permissionOpen(await featuresForActor(actor), key)) return new Set()
+    if (can(actor, 'boxes.manageAll')) return 'all'
+    const permissions = actorPermissions(actor)
+    const map = await spaceAccessMap(actor)
+    return new Set([...map].filter(([, access]) => canInBox(permissions, key, access)).map(([id]) => id))
 }

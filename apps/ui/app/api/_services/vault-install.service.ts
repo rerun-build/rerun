@@ -20,7 +20,7 @@ import type { AuthMethodSummary } from '@/lib/services/types'
 import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp } from '@/lib/vault/types'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { vaultServerName } from '@/lib/vault/server-name'
-import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, recordVaultAdded, requireAdmin, rethrowConflict, vaultContext } from './vault.service'
+import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, recordVaultAdded, requireManageShared, rethrowConflict, vaultContext } from './vault.service'
 import { loadManifest, loadWorkspaceManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
 import { composioProjectOf } from '@/lib/composio/project'
@@ -213,7 +213,7 @@ export async function addVaultSecret(input: AddVaultSecretInput, actor?: Actor):
 async function addVaultSecrets(input: { name: string; env: Record<string, string>; agentIds?: string[]; sharedWithAll?: boolean }, actor?: Actor): Promise<VaultItemSummary> {
     const ctx = await vaultContext(actor)
     await assertCanAdd(ctx.actor)
-    if (input.sharedWithAll) requireAdmin(ctx.actor)
+    if (input.sharedWithAll) requireManageShared(ctx.actor)
     const coworkers = await Promise.all((input.agentIds ?? []).map(id => assertManagesCoworker(ctx, id)))
     const createdBy = signerIdOf(ctx.actor)
     const item = await rethrowConflict(ctx, () =>
@@ -295,7 +295,7 @@ export async function addVaultMcp(input: AddVaultMcpInput, actor?: Actor): Promi
 export async function addTestedVaultMcp(input: AddVaultMcpInput, actor?: Actor): Promise<{ item: VaultItemSummary; test: ConnectionTest | null }> {
     const ctx = await vaultContext(actor)
     await assertCanAdd(ctx.actor)
-    if (input.sharedWithAll) requireAdmin(ctx.actor)
+    if (input.sharedWithAll) requireManageShared(ctx.actor)
     const coworkers = await Promise.all((input.agentIds ?? []).map(id => assertManagesCoworker(ctx, id)))
     const url = input.url?.trim()
     const command = input.command?.trim()

@@ -3,7 +3,7 @@
 import { isPublicStatus, type TemplateStatus } from '@rerun/contracts'
 import { z } from 'zod'
 import { getAdminEmail } from '@/lib/auth/admin'
-import { assertSpaceAccess } from '@/app/api/_auth/access'
+import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { onlyServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { loadServiceCatalog, type CatalogEntry } from '@/lib/templates/catalog'
@@ -88,7 +88,7 @@ export async function installTemplateAction(input: { slug: string; spaceId: stri
     try {
         await requireFeatureContext('createCoworkers')
         const { slug, spaceId, positions, again } = installInputSchema.parse(input)
-        const { actor } = await assertSpaceAccess(spaceId, 'manage')
+        const { actor } = await assertPermissionInSpace(spaceId, 'coworkers.create')
         const workspace_id = actor.workspaceId
         const supabase = createServiceRoleClient()
 

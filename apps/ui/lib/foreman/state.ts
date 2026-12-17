@@ -8,7 +8,7 @@ import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { accountFirstName } from '@/lib/naming/account-first-name'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { actorFromContext, isAdminActor, spaceAccessMap } from '@/app/api/_auth/access'
+import { actorFromContext, can, spaceAccessMap } from '@/app/api/_auth/access'
 import { AGENT_COLUMNS, SPACE_COLUMNS } from './board-map'
 import { foremanHubApiKey } from './hub-api-key'
 import { accountLanguage } from './language'
@@ -35,7 +35,7 @@ export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: str
         selectMaybeSingle(ctx.supabase, 'workspace_onboarding', ['answers'] as const, { workspace_id: ctx.workspace.id }),
         selectMany(ctx.supabase, 'spaces', SPACE_COLUMNS, { workspace_id: ctx.workspace.id }, { column: 'created_at' }),
         selectMany(ctx.supabase, 'agents', AGENT_COLUMNS, { workspace_id: ctx.workspace.id, kind: 'coworker' }, { column: 'created_at' }),
-        isAdminActor(actor) ? Promise.resolve(null) : spaceAccessMap(actor),
+        can(actor, 'boxes.manageAll') ? Promise.resolve(null) : spaceAccessMap(actor),
         accountFirstName(ctx.authUser),
         workspaceBrand(ctx.workspace.id),
     ])

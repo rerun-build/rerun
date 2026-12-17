@@ -27,7 +27,7 @@ const writeMemoryArgs = z.object({ agentId: mcpArg.required('agentId'), memories
 export const memoryTools: Record<string, AccountToolHandler> = {
     write_memory: async ({ actor, args }) => {
         const { agentId, memories } = parseArgs(writeMemoryArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         const written: string[] = []
         const failed: { index: number; error: string }[] = []
         // One at a time: each write embeds through the hub, and a burst of a hundred would

@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { useBoxViewer, useCanManageSpace } from '@/hooks/useBoxAccess'
+import { useBoxViewer, useCanInSpace } from '@/hooks/useBoxAccess'
 import { BOX_NAME_MAX, type SpacePublic } from '@/lib/board/types'
 import { useBoardStore } from '@/stores/board.store'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -25,7 +25,7 @@ export function RenameBoxDialog({ space, open, onOpenChange }: { space: SpacePub
     const schema = useMemo(() => z.object({ name: z.string().trim().min(1, t('nameRequired')).max(BOX_NAME_MAX, t('nameTooLong', { max: BOX_NAME_MAX })) }), [t])
     const renameSpace = useBoardStore(s => s.renameSpace)
     const viewer = useBoxViewer()
-    const canManage = useCanManageSpace(space?.id)
+    const canManage = useCanInSpace('boxes.delete', space?.id)
     const form = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: { name: space?.name ?? '' } })
 
     // The name catches up by realtime, so the field is rearmed on each opening rather than tracked.

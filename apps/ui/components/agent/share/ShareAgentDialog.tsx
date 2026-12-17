@@ -7,7 +7,8 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { formatBytes } from '@/lib/files/format'
 import { Link2 } from '@/lib/icons'
 import { useLocale, useTranslations } from 'next-intl'
@@ -95,14 +96,14 @@ function ShareAgentBody({ agentId, agentName, onClose }: { agentId: string; agen
 function CreateLinkButton({ flow, agentId, agentName }: { flow: ShareFlow; agentId: string; agentName: string }) {
     const locale = useLocale()
     const t = useTranslations('agent.shareAgentDialog')
-    const tShared = useTranslations('agent.modelsShared')
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.share', agentId)
+    const manageReason = useAgentPermissionReason('coworkers.share', agentId)
     const button = (
         <Button type="button" disabled={!canManage || flow.busy || flow.loading || !flow.plan} onClick={flow.carriesData ? undefined : () => void flow.create()}>
             {flow.busy ? t('packing') : t('createLink')}
         </Button>
     )
-    if (!canManage) return <TooltipDisabledReason reason={tShared('boxManageReason')}>{button}</TooltipDisabledReason>
+    if (!canManage) return <TooltipDisabledReason reason={manageReason}>{button}</TooltipDisabledReason>
     if (!flow.carriesData || !flow.plan) return button
 
     const carried = [

@@ -223,7 +223,7 @@ describe('dispatchAccountTool', () => {
             await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'attach_connector', { agentId: 'agent-own', slug: 'gmail' })).resolves.toMatchObject({ key: 'gmail', slug: 'gmail', label: 'me@work.com' })
 
             expect(allocateServiceInstance).not.toHaveBeenCalled()
-            expect(resolveAgentTarget).toHaveBeenCalledWith('agent-own', 'manage', ACTOR)
+            expect(resolveAgentTarget).toHaveBeenCalledWith('agent-own', 'apps.connect', ACTOR)
             expect(declareService).toHaveBeenCalledWith('agent-own', gmailManifest(), ACTOR, undefined)
         })
 
@@ -233,7 +233,7 @@ describe('dispatchAccountTool', () => {
 
             const result = await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'attach_connector', { agentId: 'foreman', slug: 'gmail' })
 
-            expect(resolveAgentTarget).toHaveBeenCalledWith('foreman', 'manage', ACTOR)
+            expect(resolveAgentTarget).toHaveBeenCalledWith('foreman', 'apps.connect', ACTOR)
             expect(declareService).toHaveBeenCalledWith('foreman', gmailManifest(), ACTOR, undefined)
             expect(result).toMatchObject({ key: 'gmail', status: 'needs_auth', message: expect.stringContaining("the Chief of Staff's card, Apps") })
         })
@@ -503,7 +503,7 @@ describe('dispatchAccountTool', () => {
                 memories: [{ content: 'Prefers tea', kind: 'preference', tags: ['food', 3] }, { content: 'Lives in Lyon' }, { content: 'Runs a bakery', kind: 'fact' }],
             })
 
-            expect(resolveAgentTarget).toHaveBeenCalledWith('agent-own', 'manage', actor)
+            expect(resolveAgentTarget).toHaveBeenCalledWith('agent-own', 'coworkers.edit', actor)
             expect(vi.mocked(createMemory).mock.calls.map(call => call[2])).toEqual([{ content: 'Prefers tea', kind: 'preference', tags: ['food'] }, { content: 'Lives in Lyon' }, { content: 'Runs a bakery', kind: 'fact' }])
             expect(out).toEqual({ written: 2, ids: ['m1', 'm3'], failed: [{ index: 1, error: 'hub down' }] })
         })

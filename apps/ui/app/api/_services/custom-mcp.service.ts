@@ -1,6 +1,6 @@
 import { reportBestEffortFailure } from '@rerun/contracts'
-import type { AccessLevel, Actor } from '@/app/api/_auth/access'
-import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import type { Actor } from '@/app/api/_auth/access'
+import { resolveAgentTarget, type TargetNeed } from '@/app/api/_services/chat.service'
 import { installedFromRegistry, withHeldAccountsStatus } from '@/app/api/_services/services.service'
 import { deleteMcpToken, getAgent, getMcpServerStatuses, patchMcpServers } from '@/lib/engine/client'
 import type { EngineConnection, EngineMcpServer } from '@/lib/engine/types'
@@ -42,8 +42,8 @@ export async function customMcpServersOf(conn: EngineConnection, engineAgentId: 
     return Promise.all(servers.map(async server => toCustomMcpServer(server, await lookOf(server, catalog))))
 }
 
-function targetOf(agentId: string, actor: Actor | undefined, access: AccessLevel = 'use') {
-    return resolveAgentTarget(agentId, access, actor)
+function targetOf(agentId: string, actor: Actor | undefined, need: TargetNeed = 'use') {
+    return resolveAgentTarget(agentId, need, actor)
 }
 
 // The catalog apps and the servers registered outside it, read off one registry so the two lists
@@ -75,7 +75,7 @@ export async function getCustomMcpServer(agentId: string, name: string, actor?: 
 }
 
 export async function removeCustomMcpServer(agentId: string, name: string, actor?: Actor): Promise<void> {
-    const { conn, engineAgentId } = await targetOf(agentId, actor, 'manage')
+    const { conn, engineAgentId } = await targetOf(agentId, actor, 'apps.connect')
     if (connectorMcpServerNames(await readRegistry(conn, engineAgentId)).has(name)) {
         throw new Error(`"${name}" belongs to an app. Manage it from the Apps tab.`)
     }

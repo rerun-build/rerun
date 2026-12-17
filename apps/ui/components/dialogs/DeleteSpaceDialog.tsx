@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { CopyChip } from '@/components/dialogs/CopyChip'
 import { Input } from '@/components/ui/input'
-import { useCanManageSpace } from '@/hooks/useBoxAccess'
+import { useCanInSpace } from '@/hooks/useBoxAccess'
 import { useTranslations } from 'next-intl'
 
 type DeleteSpaceDialogProps = {
@@ -32,7 +32,7 @@ export function DeleteSpaceDialog({ open, onOpenChange, onConfirm, spaceName, ag
     const tCommon = useTranslations('common')
     const [confirmText, setConfirmText] = useState('')
     const confirmInput = useRef<HTMLInputElement>(null)
-    const canManage = useCanManageSpace(spaceId)
+    const canManage = useCanInSpace('boxes.delete', spaceId)
     const refused = !!spaceId && !canManage
 
     useEffect(() => {

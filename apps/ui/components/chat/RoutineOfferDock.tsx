@@ -7,8 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { decideRoutineOfferAction, readRoutineOfferAction } from '@/app/api/_actions/routine-offer.actions'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
-import { useCanDecideForCoworker } from '@/hooks/useCanDecideForCoworker'
+import { useCanDecideForCoworker, useDecideForCoworkerReason } from '@/hooks/useCanDecideForCoworker'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useBoardStore } from '@/stores/board.store'
 
@@ -28,7 +27,7 @@ export function RoutineOfferDock({ agentId, nameShown, sessionId, runStatus }: {
     const [shown, setShown] = useState<Shown | null>(null)
     const errorText = useErrorText()
     const canDecide = useCanDecideForCoworker(agentId)
-    const manageReason = useBoxManageReason(agentId)
+    const manageReason = useDecideForCoworkerReason(agentId)
     const openAgentSchedule = useBoardStore(state => state.openAgentSchedule)
     const current = shown && shown.sessionId === sessionId ? shown : null
 

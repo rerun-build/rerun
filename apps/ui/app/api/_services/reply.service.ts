@@ -45,7 +45,8 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
     const text = replyTextOf(reply, pending)
     if (!text) throw new ApiError(400, refusal('invalidRequest'))
 
-    const [target, callableAgentIds, { privateSetup }] = await Promise.all([resolveAgentTarget(session.agentId, 'use', actor), callableEngineAgentIds(actor), turnRulesFor(actor)])
+    // Answering a card takes `conversations.answer`, a message of one's own `coworkers.use`.
+    const [target, callableAgentIds, { privateSetup }] = await Promise.all([resolveAgentTarget(session.agentId, toolCallId ? 'conversations.answer' : 'coworkers.use', actor), callableEngineAgentIds(actor), turnRulesFor(actor)])
     if (waitingAs && !(await claimWaitingSession(session.sessionId, waitingAs))) throw alreadyAnswered()
     // An answer the engine did not take gives the card back, a 409 included: were it left working
     // with no run behind it, nothing would ever move it again. A run really under way sets it itself.

@@ -7,8 +7,8 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { EngineMemory } from '@/lib/engine/types'
 import { BrainIcon, PlusIcon, SearchIcon, Trash2Icon, XIcon } from '@/lib/icons'
@@ -71,7 +71,7 @@ function MemoryRow({ memory, deleteDisabledReason, onDelete }: { memory: EngineM
 }
 
 export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
-    const boxManageReason = useBoxManageReason(agentId)
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agentId)
     const t = useTranslations('agent.agentPanelMemories')
     const errorText = useErrorText()
     const [memories, setMemories] = useState<EngineMemory[]>([])
@@ -86,7 +86,7 @@ export function AgentPanelMemories({ agentId }: AgentPanelMemoriesProps) {
     const [recall, setRecall] = useState<EngineMemory[] | null>(null)
     const [searching, setSearching] = useState(false)
     const [confirmClear, setConfirmClear] = useState(false)
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
     const manageReason = canManage ? undefined : boxManageReason
 
     const load = useCallback(async () => {

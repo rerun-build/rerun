@@ -72,11 +72,11 @@ describe('agent models', () => {
         expect(rerun.models.some(model => model.locked)).toBe(false)
     })
 
-    it("reads a coworker's models at the use level, and sets one only at the manage level", async () => {
+    it("reads a coworker's models at the use level, and sets one only with coworkers.edit", async () => {
         await readAgentModels(ctx, 'a1')
         expect(mocks.resolveRunTarget).toHaveBeenLastCalledWith('a1', 'use', actor)
         await setAgentModel(ctx, 'a1', { connectionId: null, model: null })
-        expect(mocks.resolveRunTarget).toHaveBeenLastCalledWith('a1', 'manage', actor)
+        expect(mocks.resolveRunTarget).toHaveBeenLastCalledWith('a1', 'coworkers.edit', actor)
     })
 
     it('reads a coworker that follows the box as pinned to nothing', async () => {

@@ -5,8 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
 import { getCoworkerEmailAction, updateCoworkerEmailAction } from '@/app/api/_actions/coworker-email.actions'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { CoworkerEmailSettings } from '@/lib/email/coworker-senders'
 
@@ -67,8 +67,8 @@ function useCoworkerEmail(agentId: string) {
 /** The coworker's own address under its name, with who may write to it. Nothing when mail is off. */
 export function CoworkerEmail({ agentId, name }: { agentId: string; name: string }) {
     const { email, loading, change } = useCoworkerEmail(agentId)
-    const canManage = useCanManageAgent(agentId)
-    const manageReason = useBoxManageReason(agentId)
+    const canManage = useCanOnAgent('coworkers.edit', agentId)
+    const manageReason = useAgentPermissionReason('coworkers.edit', agentId)
 
     if (loading && addressesShown) return <Skeleton className="my-1 h-4 w-44 rounded-md" />
     if (!email) return null

@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { paidAppFlag, unbindAgent } from '@rerun/cloud/apps.server'
 import type { Actor } from '@/app/api/_auth/access'
-import { assertAgentAccess, visibleSpaceIds } from '@/app/api/_auth/access'
+import { visibleSpaceIds } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { attachAgentToConnection, detachAgentFromConnection } from './apps.service'
 import { installService, uninstallService } from './services.service'
@@ -11,7 +12,8 @@ import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } fro
 vi.mock('@rerun/cloud/apps.server', () => ({ paidAppFlag: vi.fn(), unbindAgent: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => ({})) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn() }))
-vi.mock('@/app/api/_auth/access', () => ({ assertAgentAccess: vi.fn(), requireLightSessionActor: vi.fn(), visibleSpaceIds: vi.fn() }))
+vi.mock('@/app/api/_auth/access', () => ({ requireLightSessionActor: vi.fn(), visibleSpaceIds: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
 vi.mock('./apps.service', () => ({ attachAgentToConnection: vi.fn(), detachAgentFromConnection: vi.fn() }))
 vi.mock('./services.service', () => ({ installService: vi.fn(), uninstallService: vi.fn() }))
 
@@ -37,7 +39,7 @@ beforeEach(() => {
     vi.mocked(paidAppFlag).mockImplementation(async slug => slug === 'linkedin')
     vi.mocked(selectMany).mockImplementation((async (_client: unknown, table: string) => ({ data: TABLES[table] ?? [], error: null })) as never)
     vi.mocked(visibleSpaceIds).mockResolvedValue(new Set(['box-a']) as never)
-    vi.mocked(assertAgentAccess).mockImplementation(async agentId => ({ actor, agent: { id: agentId } }) as never)
+    vi.mocked(assertPermissionOnAgent).mockImplementation(async agentId => ({ actor, agent: { id: agentId } }) as never)
 })
 
 describe('vaultPaidAccounts', () => {
@@ -72,13 +74,13 @@ describe('vaultPaidAccounts', () => {
 describe('attachVaultPaidAccount', () => {
     it('installs the connector and adds the account', async () => {
         await attachVaultPaidAccount('linkedin', 'conn-a', 'bob', actor)
-        expect(assertAgentAccess).toHaveBeenCalledWith('bob', 'manage', actor)
+        expect(assertPermissionOnAgent).toHaveBeenCalledWith('bob', 'apps.connect', actor)
         expect(installService).toHaveBeenCalledWith('bob', 'linkedin-pro', {}, undefined, actor)
         expect(attachAgentToConnection).toHaveBeenCalledWith('linkedin', 'bob', 'conn-a', actor)
     })
 
     it('stops before anything when the caller does not manage the coworker', async () => {
-        vi.mocked(assertAgentAccess).mockRejectedValue(new Error('forbidden'))
+        vi.mocked(assertPermissionOnAgent).mockRejectedValue(new Error('forbidden'))
         await expect(attachVaultPaidAccount('linkedin', 'conn-a', 'bob', actor)).rejects.toThrow('forbidden')
         expect(installService).not.toHaveBeenCalled()
         expect(attachAgentToConnection).not.toHaveBeenCalled()
@@ -89,7 +91,7 @@ describe("a coworker's own Slack app", () => {
     it('is lent to no other coworker and taken off none: nothing is read nor written', async () => {
         await expect(attachVaultPaidAccount('slack', 'conn-slack', 'bob', actor)).rejects.toThrow('Slack app is its own')
         await expect(detachVaultPaidAccount('slack', 'conn-slack', 'alice', actor)).rejects.toThrow('Slack app is its own')
-        expect(assertAgentAccess).not.toHaveBeenCalled()
+        expect(assertPermissionOnAgent).not.toHaveBeenCalled()
         expect(installService).not.toHaveBeenCalled()
         expect(attachAgentToConnection).not.toHaveBeenCalled()
         expect(uninstallService).not.toHaveBeenCalled()

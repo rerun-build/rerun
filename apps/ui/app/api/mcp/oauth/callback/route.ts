@@ -153,10 +153,10 @@ export async function GET(req: Request) {
         }
         const grant = callbackGrant(ctx)
         desktop = grant?.desktop
-        const workspaceId = grant?.workspaceId ?? (await requireAgentWorkspaceId(ctx.agentId, 'manage', ctx.workspaceId))
+        const workspaceId = grant?.workspaceId ?? (await requireAgentWorkspaceId(ctx.agentId, 'apps.connect', ctx.workspaceId))
         // The session passed `manage` on the coworker's Box just above, or the grant was minted for someone who did.
         const actor = workspaceActor(workspaceId)
-        const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, 'apps.connect', actor)
         const bundle = tokenBundle(ctx, await exchange(ctx, code))
         if (grant) {
             await parkSignIn(grant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: bundle })

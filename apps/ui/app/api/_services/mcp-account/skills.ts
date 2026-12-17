@@ -89,7 +89,7 @@ export const skillTools: Record<string, AccountToolHandler> = {
 
     upsert_skill: async ({ actor, args }) => {
         const { agentId, files, name, body, slug, description, removeFiles: removals } = parseArgs(upsertSkillArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         // Both checks run before the write: a removal refused afterwards would fail the call
         // on a skill whose body had already been replaced.
         const removeFiles = planSkillFileRemovals(removals)
@@ -123,7 +123,7 @@ export const skillTools: Record<string, AccountToolHandler> = {
     delete_skill: async ({ actor, args }) => {
         requireConfirmation(args, 'the skill and its reference files')
         const { agentId, slug } = parseArgs(agentSlugArgs, args)
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
         const owner = connectorSkillOwners(await readRegistry(conn, engineAgentId)).get(slug)
         if (owner) throw new Error(connectorSkillReadOnlyError(slug, owner))
         await engineDeleteSkill(conn, engineAgentId, slug)

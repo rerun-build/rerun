@@ -19,8 +19,8 @@ export async function listSkillProposalsAction(sessionId: string): Promise<Engin
     }
 }
 
-// Deciding writes, or turns down, a procedure of the coworker: `manage` on its Box, either way. On
-// the Chief of Staff, which sits in no Box, a workspace admin. `model` is what the conversation is set to.
+// Deciding writes, or turns down, a procedure of the coworker: `coworkers.edit` in its Box, either way.
+// On the Chief of Staff, which sits in no Box, a role that also configures it. `model` is what the conversation is set to.
 export async function decideSkillProposalAction(
     sessionId: string,
     proposalId: string,
@@ -31,7 +31,7 @@ export async function decideSkillProposalAction(
         const ctx = await getSessionEngineContext(sessionId)
         if (!ctx) return { success: false, ...refusal('coworkerNotReachable') }
         if (ctx.engineAgentId !== FOREMAN_AGENT_ID) return { success: true, proposal: await decideCoworkerSkillProposal(ctx, sessionId, proposalId, decision, undefined, model) }
-        await resolveAgentTarget(ctx.agentId, 'manage')
+        await resolveAgentTarget(ctx.agentId, 'coworkers.edit')
         const proposal = await decideSkillProposal(ctx.conn, ctx.engineAgentId, proposalId, decision, model)
         await clearForemanSkillProposalAttention(ctx.conn, sessionId, ctx.engineSessionId).catch(err => reportBestEffortFailure(err, 'skill proposal attention not cleared', { sessionId }))
         return { success: true, proposal }

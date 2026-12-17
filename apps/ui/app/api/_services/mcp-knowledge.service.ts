@@ -66,7 +66,7 @@ async function updateAgentMemory(actor: Actor, args: Record<string, unknown>) {
     const memoryId = requireString(args.memoryId, 'memoryId')
     const content = requireString(asString(args.content)?.trim(), 'content')
     if (content.length > MAX_MEMORY_CHARS) throw new Error(`The content is over ${MAX_MEMORY_CHARS} characters. Keep the memory shorter, or write the rest as other memories with write_memory.`)
-    const { conn, engineAgentId } = await resolveAgentTarget(requireString(args.agentId, 'agentId'), 'manage', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(requireString(args.agentId, 'agentId'), 'coworkers.edit', actor)
     await requireCapability(conn, await supportsMemoryUpdate(conn), ENGINE_CAPABILITY_MEMORY_UPDATE, 'The machine of this workspace must be updated before a memory can be edited. Until then, delete it with delete_memory and write the right version with write_memory.')
     try {
         await updateMemory(conn, engineAgentId, memoryId, content)
@@ -79,7 +79,7 @@ async function updateAgentMemory(actor: Actor, args: Record<string, unknown>) {
 
 async function deleteAgentMemory(actor: Actor, args: Record<string, unknown>) {
     requireConfirmation(args, 'the memory')
-    const { conn, engineAgentId } = await resolveAgentTarget(requireString(args.agentId, 'agentId'), 'manage', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(requireString(args.agentId, 'agentId'), 'coworkers.edit', actor)
     const memoryId = requireString(args.memoryId, 'memoryId')
     try {
         await deleteMemory(conn, engineAgentId, memoryId)

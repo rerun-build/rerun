@@ -30,8 +30,8 @@ vi.mock('@/app/api/_actions/brain.actions', () => ({
 }))
 vi.mock('next-intl', () => ({ useTranslations: () => translate }))
 vi.mock('@/hooks/useErrorText', () => ({ useErrorText: () => errorText }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => true }))
-vi.mock('@/hooks/useBoxManageReason', () => ({ useBoxManageReason: () => undefined }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: () => true }))
+vi.mock('@/hooks/useBoxManageReason', () => ({ useAgentPermissionReason: () => undefined }))
 vi.mock('@/stores/workspace-settings.store', () => ({ useWorkspaceSettingsStore: () => openBrainSkill }))
 vi.mock('@/components/agent/skills/SkillEditor', () => ({
     SkillEditor: ({ onDone }: { onDone: () => void }) => {

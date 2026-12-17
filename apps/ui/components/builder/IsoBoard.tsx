@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { type PlacementQueue, placementLabel, refuseUnmanagedBox, useBoardStore } from '@/stores/board.store'
+import { type PlacementQueue, placementLabel, refuseGesture, useBoardStore } from '@/stores/board.store'
 import { useBoardCoverStore } from '@/stores/board-cover.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useBillingStore } from '@/stores/billing.store'
@@ -28,7 +28,8 @@ import { useTeamCursors } from '@/supabase/useTeamCursors'
 import { usePageAttention } from '@/hooks/usePageAttention'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
-import { useBoxViewer, useManageableSpaceIds } from '@/hooks/useBoxAccess'
+import { useBoxViewer, useCan, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
+import { viewerPermissions } from '@/lib/board/box-access'
 import { boxContainerFor, boxTileFor, emptyBoardOffersBox, placementNeedsBoxFirst } from '@/lib/board/box-controls'
 import { flushCamera, readCamera, writeCamera } from '@/lib/camera-storage'
 import { attentionCountByAgent } from '@/lib/board/attention'
@@ -125,7 +126,11 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     const _setResizingSpaceId = useBoardStore(s => s._setResizingSpaceId)
     const recenterBoard = useBoardStore(s => s.recenterBoard)
     const viewer = useBoxViewer()
-    const manageableSpaceIds = useManageableSpaceIds()
+    const canCreateBox = useCan('boxes.create')
+    const creatableSpaceIds = useSpaceIdsWhereCan('coworkers.create')
+    const arrangeableSpaceIds = useSpaceIdsWhereCan('boxes.delete')
+    const movableSpaceIds = useSpaceIdsWhereCan('coworkers.edit')
+    const createRefusal = viewer.role && !viewerPermissions(viewer).has('coworkers.create') ? tErrors('missingPermission') : tErrors('boxManagerOnly')
 
     // Before client hydration, use the data fetched on the server (no flash). After it, the store is
     // the source of truth and live changes take over.
@@ -137,7 +142,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     // stays the drop zone but switches to the "default" variant (a plain coloured zone that lights up
     // on hover), without the incentive visuals (border beam, glow, "Click to recruit" label).
     const showPlaceholder = realSpaces.length === 0
-    const memberWithoutBox = emptyBoardOffersBox(viewer.role, realSpaces.length)
+    const memberWithoutBox = emptyBoardOffersBox(viewer, realSpaces.length)
     const [ownBoxOpen, setOwnBoxOpen] = useState(false)
     // A queue whose last tile is placed is no longer a placement: it lives on only to keep its tiles on
     // screen until the real ones arrive.
@@ -198,7 +203,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                                 ? { ...PLACEHOLDER_CONTAINER, variant: 'default' as const, placeholderLabel: undefined, readOnly: memberWithoutBox }
                                 : parkedTitle
                                   ? { ...PLACEHOLDER_CONTAINER, placeholderLabel: t('installTemplate', { title: parkedTitle }) }
-                                  : !createCoworkers
+                                  : !createCoworkers || (memberWithoutBox && !canCreateBox)
                                     ? { ...PLACEHOLDER_CONTAINER, variant: 'default' as const, placeholderLabel: undefined, readOnly: true }
                                     : memberWithoutBox
                                       ? { ...MEMBER_PLACEHOLDER_CONTAINER, placeholderLabel: t('createBox') }
@@ -209,9 +214,9 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                       const container = containerFromSpace(space, tKit)
                       const number = shortcutNumbers.get(space.id)
                       const numbered = number ? { ...container, label: t('numberedBox', { number, name: container.label ?? '' }) } : container
-                      return boxContainerFor(invite ? { ...numbered, ...invite } : numbered, manageableSpaceIds.has(space.id), tErrors('boxManagerOnly'))
+                      return boxContainerFor(invite ? { ...numbered, ...invite } : numbered, { arrange: arrangeableSpaceIds.has(space.id), create: creatableSpaceIds.has(space.id) }, createRefusal)
                   }),
-        [showPlaceholder, emptyOnboardingBoard, startingFirstAgent, placing, parkedTitle, memberWithoutBox, createCoworkers, realSpaces, boxInvites, shortcutNumbers, manageableSpaceIds, t, tKit, tErrors]
+        [showPlaceholder, emptyOnboardingBoard, startingFirstAgent, placing, parkedTitle, memberWithoutBox, createCoworkers, canCreateBox, realSpaces, boxInvites, shortcutNumbers, arrangeableSpaceIds, creatableSpaceIds, createRefusal, t, tKit]
     )
     const containers = boardContainers
 
@@ -262,16 +267,16 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     return
                 }
                 if (memberWithoutBox) {
-                    setOwnBoxOpen(true)
+                    if (canCreateBox) setOwnBoxOpen(true)
                     return
                 }
                 onRequestRecruitAgent?.()
                 return
             }
             selectSpace(id)
-            if (id && boxInvites.has(id) && manageableSpaceIds.has(id)) onRequestBoxAgent?.(id)
+            if (id && boxInvites.has(id) && creatableSpaceIds.has(id)) onRequestBoxAgent?.(id)
         },
-        [dismissForemanSheet, startingFirstAgent, pendingTemplate, resumePendingStart, memberWithoutBox, onRequestRecruitAgent, selectSpace, boxInvites, manageableSpaceIds, onRequestBoxAgent]
+        [dismissForemanSheet, startingFirstAgent, pendingTemplate, resumePendingStart, memberWithoutBox, canCreateBox, onRequestRecruitAgent, selectSpace, boxInvites, creatableSpaceIds, onRequestBoxAgent]
     )
 
     // The prompt typed in the landing hero composer, `?prompt=<text>`: it becomes the agent's first
@@ -364,26 +369,29 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                 const boundBox = placement?.spaceId ? realSpaces.find(s => s.id === placement.spaceId) : undefined
                 if (boundBox) toast.info(tToasts('placeInBox', { box: boundBox.name || tKit('isoGrid.untitledBox') }), { id: PLACEMENT_REFUSED_TOAST_ID })
                 else if (placement?.spaceId) toast.info(tToasts('placeOutsideBox'), { id: PLACEMENT_REFUSED_TOAST_ID })
-                else refuseUnmanagedBox()
+                else refuseGesture(viewer, 'coworkers.create')
                 return
             }
             toast.info(tToasts(refusal === 'occupied' ? 'placeOnTakenSpot' : 'placeOutsideBox'), { id: PLACEMENT_REFUSED_TOAST_ID })
         },
-        [placement, realSpaces, tToasts, tKit]
+        [placement, realSpaces, tToasts, tKit, viewer]
     )
 
     const handleTileMove = useCallback((id: string, pos: Parameters<typeof moveAgent>[1], containerId?: string) => moveAgent(id, pos, containerId, viewer), [moveAgent, viewer])
-    const handleTileMoveRefused = useCallback((id: string) => {
-        if (useBoardStore.getState().agents.some(a => a.id === id)) refuseUnmanagedBox()
-    }, [])
+    const handleTileMoveRefused = useCallback(
+        (id: string) => {
+            if (useBoardStore.getState().agents.some(a => a.id === id)) refuseGesture(viewer, 'coworkers.edit')
+        },
+        [viewer]
+    )
     const handleContainerMove = useCallback((id: string, rect: Parameters<typeof moveSpace>[1]) => moveSpace(id, rect, viewer), [moveSpace, viewer])
 
     // The placement waits on the Box the member is naming: once it exists the ghost has somewhere
     // to land, and the board frames it, the realtime insert not reframing during a placement.
     const [boxNamedFor, setBoxNamedFor] = useState<PlacementQueue | null>(null)
-    const needsBoxFirst = hydrated && placementNeedsBoxFirst({ placing: placingFromQueue, role: viewer.role, manageableSpaceCount: manageableSpaceIds.size })
+    const needsBoxFirst = hydrated && placementNeedsBoxFirst({ placing: placingFromQueue, viewer, creatableSpaceCount: creatableSpaceIds.size })
     const boxFirstOpen = needsBoxFirst && boxNamedFor !== placement
-    const namedBoxArrived = !!placement && boxNamedFor === placement && manageableSpaceIds.size > 0
+    const namedBoxArrived = !!placement && boxNamedFor === placement && creatableSpaceIds.size > 0
     useEffect(() => {
         if (namedBoxArrived) recenterBoard()
     }, [namedBoxArrived, recenterBoard])
@@ -410,7 +418,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
         return byAgent
     }, [unseenGroups])
     const boardTiles = useMemo(() => {
-        const placed = agents.map(a => boxTileFor(tileFromAgent(a, a.id === justPlacedAgentId, attentionCounts[a.id] ?? 0, workspaceAccess, nextRuns[a.id], resultsByAgent[a.id], tKit), manageableSpaceIds.has(a.spaceId)))
+        const placed = agents.map(a => boxTileFor(tileFromAgent(a, a.id === justPlacedAgentId, attentionCounts[a.id] ?? 0, workspaceAccess, nextRuns[a.id], resultsByAgent[a.id], tKit), movableSpaceIds.has(a.spaceId)))
         if (!placement) return placed
 
         const reserved = placement.placed
@@ -418,7 +426,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
             .filter(({ position }) => !agents.some(a => a.position.col === position.col && a.position.row === position.row))
             .map(({ position, index }) => ({ id: `__reserved__${index}`, position, span: AGENT_SPAN, style: { ...agentTileStyle('idle', placement.labels[index]), opacity: 0.6 }, selectable: false, draggable: false }))
         return [...placed, ...reserved]
-    }, [agents, attentionCounts, justPlacedAgentId, placement, workspaceAccess, nextRuns, resultsByAgent, manageableSpaceIds, tKit])
+    }, [agents, attentionCounts, justPlacedAgentId, placement, workspaceAccess, nextRuns, resultsByAgent, movableSpaceIds, tKit])
     const tiles = boardTiles
     const computedLinks = useMemo(() => linksFromSessions(sessions, liveLinks), [sessions, liveLinks])
     const placingTile = useMemo(() => (placement ? { span: AGENT_SPAN, style: agentTileStyle('idle', placementLabel(placement)) } : undefined), [placement])
@@ -455,7 +463,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
     // Adding a Box from a face of an existing Box. Closed during onboarding (the placeholder is not a
     // real Box) and during an agent placement, when the
     // board is already telling something else.
-    const canAddSpace = !!workspace && createCoworkers && !showPlaceholder && !placing
+    const canAddSpace = !!workspace && createCoworkers && canCreateBox && !showPlaceholder && !placing
     const handleContainerAdd = useCallback((spaceId: string, side: ContainerSide) => setClaimTarget({ spaceId, side }), [])
     const handleContainerAddPreview = useCallback(
         (spaceId: string, side: ContainerSide) => {
@@ -501,7 +509,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     initialCamera={initialCamera}
                     // A member may reach only Boxes far from the centre of the board: their first view
                     // frames what they can see rather than the middle of the workspace.
-                    fitToContent={viewer.role === 'member'}
+                    fitToContent={!!viewer.role && !viewerPermissions(viewer).has('boxes.seeAll')}
                     recenterSignal={recenterSignal}
                     focusRequest={focusRequest}
                     viewRequest={viewRequest}

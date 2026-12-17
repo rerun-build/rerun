@@ -7,7 +7,7 @@ import { withServiceRole } from '@/test/service-role'
 const mocks = vi.hoisted(() => ({
     resolveAgentTarget: vi.fn(),
     resolveRunTarget: vi.fn(),
-    assertAgentInWorkspace: vi.fn(),
+    assertPermissionOnAgent: vi.fn(),
     assertSessionInWorkspace: vi.fn(),
     requireLightSessionActor: vi.fn(),
     visibleAgentIds: vi.fn(),
@@ -27,12 +27,12 @@ class AccessDeniedError extends AppError {}
 vi.mock('@/app/api/_auth/access', () => ({
     AccessDeniedError,
     actorFromContext: (ctx: { userId: string; role: string; workspace: { id: number } }) => ({ kind: 'user', userId: ctx.userId, workspaceId: ctx.workspace.id, role: ctx.role, boxScope: 'all' }),
-    assertAgentInWorkspace: mocks.assertAgentInWorkspace,
     assertSessionInWorkspace: mocks.assertSessionInWorkspace,
     requireLightSessionActor: mocks.requireLightSessionActor,
     visibleAgentIds: mocks.visibleAgentIds,
     keepVisible: <T,>(rows: T[], visible: 'all' | Set<string>, idOf: (row: T) => string) => (visible === 'all' ? rows : rows.filter(row => visible.has(idOf(row)))),
 }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: mocks.assertPermissionOnAgent }))
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: vi.fn(), requireWorkspaceContext: mocks.requireWorkspaceContext }))
 vi.mock('@/lib/foreman/conversation', () => ({ engineSessionOf: mocks.engineSessionOf }))
 vi.mock('@/app/api/_services/vault-install.service', () => ({ saveSecretsToVault: mocks.saveSecretsToVault }))
@@ -93,7 +93,7 @@ beforeEach(() => {
 })
 
 describe('the level each action asks of the Box', () => {
-    it('takes manage to change what the coworker is', async () => {
+    it('takes coworkers.edit to change what the coworker is, coworkers.delete to delete it', async () => {
         await skillActions.createSkillAction(AGENT, { name: 'Brief', description: 'd', body: 'b' })
         await routineActions.deleteScheduleAction(AGENT, 'daily')
         await actions.updateAgentKeysAction(AGENT, { set: { API_KEY: 'x' } })
@@ -103,37 +103,37 @@ describe('the level each action asks of the Box', () => {
         await actions.deleteAgentAction(AGENT)
 
         expect(mocks.resolveAgentTarget.mock.calls).toEqual([
-            [AGENT, 'manage'],
-            [AGENT, 'manage'],
-            [AGENT, 'manage'],
-            [AGENT, 'manage'],
+            [AGENT, 'coworkers.edit'],
+            [AGENT, 'coworkers.edit'],
+            [AGENT, 'coworkers.edit'],
+            [AGENT, 'coworkers.edit'],
         ])
-        expect(mocks.resolveRunTarget).toHaveBeenCalledWith(AGENT, 'manage')
-        expect(mocks.assertAgentInWorkspace.mock.calls).toEqual([
-            [AGENT, 'manage'],
-            [AGENT, 'manage'],
+        expect(mocks.resolveRunTarget).toHaveBeenCalledWith(AGENT, 'coworkers.edit')
+        expect(mocks.assertPermissionOnAgent.mock.calls).toEqual([
+            [AGENT, 'coworkers.edit'],
+            [AGENT, 'coworkers.delete'],
         ])
     })
 
-    it('takes manage to read its keys, to delete table rows and to switch its automations on', async () => {
+    it('takes coworkers.edit to read its keys, to delete table rows and to switch its automations on', async () => {
         await actions.getAgentKeysAction(AGENT)
         await actions.deleteAgentTableRowsAction(AGENT, 'leads', [1])
         await actions.activateAgentAutomationsAction(AGENT)
 
         expect(mocks.resolveAgentTarget.mock.calls).toEqual([
-            [AGENT, 'manage'],
-            [AGENT, 'manage'],
-            [AGENT, 'manage'],
+            [AGENT, 'coworkers.edit'],
+            [AGENT, 'coworkers.edit'],
+            [AGENT, 'coworkers.edit'],
         ])
     })
 
-    it('takes use to read it, to list its routines and its variables and to run one now', async () => {
+    it('takes use to read it and to list its routines and its variables, coworkers.use to run one now', async () => {
         await skillActions.listSkillsAction(AGENT)
         await routineActions.listAgentRoutinesAction(AGENT)
         await routineActions.testScheduleAction(AGENT, 'daily')
         await actions.listAgentVariablesAction(AGENT)
 
-        expect(mocks.resolveAgentTarget.mock.calls).toEqual([[AGENT], [AGENT], [AGENT], [AGENT]])
+        expect(mocks.resolveAgentTarget.mock.calls).toEqual([[AGENT], [AGENT], [AGENT, 'coworkers.use'], [AGENT]])
     })
 
     it('lists the keys of the coworker with what reads them, never the engine keys', async () => {

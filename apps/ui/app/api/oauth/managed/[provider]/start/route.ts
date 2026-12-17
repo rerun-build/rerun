@@ -1,4 +1,5 @@
-import { assertAgentAccess, signedInUserId } from '@/app/api/_auth/access'
+import { signedInUserId } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { assertCanAdd, readItem, vaultContext } from '@/app/api/_services/vault.service'
 import { beginVaultManaged } from '@/app/api/_services/vault-sign-in.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
@@ -35,12 +36,12 @@ export async function POST(req: Request, { params }: { params: Promise<{ provide
         }
         const agentId = body.agentId ?? ''
         const key = body.key ?? body.slug ?? ''
-        const { actor } = await assertAgentAccess(agentId, 'manage')
+        const { actor } = await assertPermissionOnAgent(agentId, 'apps.connect')
         await assertSignInOffered(actor.workspaceId, { managed: true, provider: provider.label })
 
         // The token is stored under this name and the compiled server reads it back from there, so
         // the registry entry wins over whatever the page sent.
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
         const entry = resolveRegistryEntry(await readRegistry(conn, engineAgentId), key)?.entry
         const serverName = entry?.managed?.serverName || body.serverName
         if (!serverName) return NextResponse.json(refusal('noProviderConnectionToSetUp', { key, provider: provider.label }), { status: 400 })

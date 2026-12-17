@@ -16,7 +16,7 @@ vi.mock('@/app/api/_services/chat.service', () => ({
         if (id === 'elsewhere') throw new AuthorizationError('sessionNotFound')
         return { sessionId: id, agentId: 'agent-1', engineSessionId: 'engine-session' }
     }),
-    resolveAgentTarget: async () => ({ engineAgentId: 'engine-agent', conn: { baseUrl: 'https://engine.test', apiKey: null, workspaceId: connWorkspaceId } }),
+    resolveAgentTarget: vi.fn(async () => ({ engineAgentId: 'engine-agent', conn: { baseUrl: 'https://engine.test', apiKey: null, workspaceId: connWorkspaceId } })),
     recordMessageSent: vi.fn(),
     claimWaitingSession: vi.fn(async () => claimed),
     updateSessionStatus: vi.fn(),
@@ -33,7 +33,7 @@ vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: async () => (
 vi.mock('@/app/api/_auth/workspace-members', () => ({ selectWorkspaceMembers: async () => ({ data: null, error: { message: 'timeout' } }) }))
 
 const { replyAs, replyToConversation } = await import('./reply.service')
-const { claimWaitingSession, getExistingSession, recordMessageSent, updateSessionStatus } = await import('@/app/api/_services/chat.service')
+const { claimWaitingSession, getExistingSession, recordMessageSent, resolveAgentTarget, updateSessionStatus } = await import('@/app/api/_services/chat.service')
 const { readSessionTranscript } = await import('@/app/api/_services/conversation.service')
 
 const ctx = {} as never
@@ -126,5 +126,22 @@ describe('replyToConversation', () => {
         expect(readSessionTranscript).toHaveBeenCalledWith('conv-1', member)
         expect(engineChat.mock.calls[0][2]).toMatchObject({ author: { id: 'u-2', name: 'Ada', via: 'foreman' } })
         expect(recordMessageSent).toHaveBeenCalledWith('conv-1', member, expect.stringContaining('**APPROVED**'))
+    })
+
+    it('answers a card with conversations.answer and sends a message of its own with coworkers.use', async () => {
+        vi.mocked(resolveAgentTarget).mockClear()
+        await replyToConversation(ctx, 'conv-1', { action: 'approve', toolCallId: 'call-1' })
+        expect(resolveAgentTarget).toHaveBeenLastCalledWith('agent-1', 'conversations.answer', expect.anything())
+        status = 'idle'
+        await replyToConversation(ctx, 'conv-1', { action: 'reply', text: 'Now the Spanish one' })
+        expect(resolveAgentTarget).toHaveBeenLastCalledWith('agent-1', 'coworkers.use', expect.anything())
+    })
+
+    it('leaves the card waiting when the role may not answer it', async () => {
+        vi.mocked(resolveAgentTarget).mockRejectedValueOnce(new AuthorizationError('missingPermission'))
+        vi.mocked(claimWaitingSession).mockClear()
+        await expect(replyToConversation(ctx, 'conv-1', { action: 'approve', toolCallId: 'call-1' })).rejects.toBeInstanceOf(AuthorizationError)
+        expect(claimWaitingSession).not.toHaveBeenCalled()
+        expect(engineChat).not.toHaveBeenCalled()
     })
 })

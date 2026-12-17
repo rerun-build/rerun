@@ -1,6 +1,7 @@
 'use server'
 
 import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { ensureCoworkerAddress } from '@/lib/email/coworker-address'
 import { isUnknownSenderPolicy, normalizeSenders, type CoworkerEmailSettings, type UnknownSenderPolicy } from '@/lib/email/coworker-senders'
@@ -25,7 +26,7 @@ export async function getCoworkerEmailAction(agentId: string): Promise<CoworkerE
 // admin for the Chief of Staff.
 export async function updateCoworkerEmailAction(agentId: string, input: { allowedSenders: string[]; unknownSenders: UnknownSenderPolicy }): Promise<SuccessResult & { email?: CoworkerEmailSettings }> {
     try {
-        const agent = await assertAgentInWorkspace(agentId, 'manage')
+        const { agent } = await assertPermissionOnAgent(agentId, 'coworkers.edit')
         const allowedSenders = normalizeSenders(input.allowedSenders)
         if (!allowedSenders || !isUnknownSenderPolicy(input.unknownSenders)) return { success: false, ...refusal('invalidEmail') }
         const supabase = createServiceRoleClient()

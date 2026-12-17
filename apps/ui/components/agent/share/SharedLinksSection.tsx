@@ -13,7 +13,8 @@ import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { CopyIcon, Trash2Icon } from '@/lib/icons'
 import type { WorkspaceShare } from '@/lib/agents/share-read'
 import { useCopy } from '@/lib/use-copy'
@@ -22,10 +23,10 @@ import { useTranslations } from 'next-intl'
 // A link has no expiry, so revoking is the only way it ever ends: it has to be reachable from the
 // agent it came from, not only from the dialog that created it.
 export function SharedLinksSection({ agentId }: { agentId: string }) {
-    const canManage = useCanManageAgent(agentId)
+    const canManage = useCanOnAgent('coworkers.share', agentId)
+    const manageReason = useAgentPermissionReason('coworkers.share', agentId)
     const t = useTranslations('agent.sharedLinksSection')
     const errorText = useErrorText()
-    const tShared = useTranslations('agent.modelsShared')
     // A workspace whose links are switched off refuses the read: nothing to list, nothing to say.
     const { shareLinks } = useWorkspaceFeatures()
     const { data: shares, error, retry, update } = useActionRead(shareLinks ? agentId : null, async () => {
@@ -55,7 +56,7 @@ export function SharedLinksSection({ agentId }: { agentId: string }) {
         <PanelSection label={t('label')} description={t('helper')}>
             <PanelList>
                 {shares.map(share => (
-                    <ShareRow key={share.id} share={share} revokeDisabledReason={canManage ? undefined : tShared('boxManageReason')} onRevoke={() => revoke(share.id)} />
+                    <ShareRow key={share.id} share={share} revokeDisabledReason={canManage ? undefined : manageReason} onRevoke={() => revoke(share.id)} />
                 ))}
             </PanelList>
         </PanelSection>

@@ -7,6 +7,7 @@ vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
     requireWorkspaceContext: async () => ({ userId: 'user-1', authUser: { id: 'user-1' }, workspace: { id: 7 }, role: 'member', boxScope: 'all', supabase: {} }),
 }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: (...args: unknown[]) => assertAgentAccess(...args) }))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/access')>()),
     assertAgentAccess: (...args: unknown[]) => assertAgentAccess(...args),
@@ -44,7 +45,7 @@ describe('/api/v1/agents/:id/mcp/:name', () => {
         const body = await (await connect.POST(request('POST'), segment)).json()
         expect(body.returnUrl).toBe('rerun://oauth/callback')
         expect(body.url).toMatch(/\/api\/oauth\/mobile\/start\?t=/)
-        expect(assertAgentAccess).toHaveBeenCalledWith('agent-1', 'manage', ACTOR)
+        expect(assertAgentAccess).toHaveBeenCalledWith('agent-1', 'apps.connect', ACTOR)
     })
 
     it('mints no ticket for a member who only uses the Box', async () => {

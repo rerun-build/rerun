@@ -16,7 +16,7 @@ vi.mock('@/lib/auth/admin', () => ({
         if (!(await mocks.getAdminEmail())) throw new Error('Unauthorized')
     },
 }))
-vi.mock('@/app/api/_auth/access', () => ({ assertSpaceAccess: mocks.assertSpaceAccess }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionInSpace: mocks.assertSpaceAccess }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: mocks.getServerSession, getSessionWorkspace: mocks.getServerSession }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
@@ -102,12 +102,12 @@ describe('installTemplateAction', () => {
         expect(db.chainsOn('templates')).toHaveLength(0)
     })
 
-    it('asks for manage on the Box, so a member who only uses it installs nothing', async () => {
+    it('asks for coworkers.create in the Box, so a member who only uses it installs nothing', async () => {
         database(template())
         mocks.assertSpaceAccess.mockRejectedValue(new Error('Only an admin or a manager of this Box can do this'))
 
         await expect(installTemplateAction({ slug: 'crm', spaceId: SPACE_ID })).resolves.toEqual({ ok: false, error: 'Only an admin or a manager of this Box can do this' })
-        expect(mocks.assertSpaceAccess).toHaveBeenCalledWith(SPACE_ID, 'manage')
+        expect(mocks.assertSpaceAccess).toHaveBeenCalledWith(SPACE_ID, 'coworkers.create')
         expect(mocks.installTemplate).not.toHaveBeenCalled()
     })
 

@@ -21,8 +21,8 @@ import { Skeleton, SkeletonForm } from '@/components/ui/skeleton'
 import { Segmented } from '@/components/ui/segmented'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanOnAgent } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import { useEntitlements } from '@/hooks/useEntitlements'
 import { MEMBER_INSTRUCTIONS_MAX, VERBOSITY_LEVELS, agentKindPolicy } from '@rerun/contracts'
 import { renameForemanAction } from '@/app/api/_actions/foreman-name.actions'
@@ -88,14 +88,16 @@ function AgentVariablesSection({ agentId, disabledReason }: { agentId: string; d
 }
 
 export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
-    const boxManageReason = useBoxManageReason(agent.id)
+    const boxManageReason = useAgentPermissionReason('coworkers.edit', agent.id)
+    const deleteReason = useAgentPermissionReason('coworkers.delete', agent.id)
     const t = useTranslations('agent.agentPanelSettings')
     const tInstructions = useTranslations('agent.memberInstructions')
     const errorText = useErrorText()
     const verbosityOptions = useMemo(() => VERBOSITY_LEVELS.map((value: EngineVerbosity) => ({ value, label: t(`verbosity.${value}`) })), [t])
     const renameAgent = useBoardStore(s => s.renameAgent)
     const openNotifications = useNotificationsStore(s => s.openNotifications)
-    const canManage = useCanManageAgent(agent.id)
+    const canManage = useCanOnAgent('coworkers.edit', agent.id)
+    const canDelete = useCanOnAgent('coworkers.delete', agent.id)
     const manageReason = canManage ? undefined : boxManageReason
     const policy = agentKindPolicy(agent.kind ?? 'coworker')
     // Switched back on, its configuration becomes readable again: the form is read anew.
@@ -305,9 +307,9 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
             </PanelEditorBody>
             <PanelEditorFooter>
                 {policy.deletable && (
-                    <TooltipDisabledReason reason={manageReason}>
+                    <TooltipDisabledReason reason={canDelete ? undefined : deleteReason}>
                         <DeleteAgentDialog agentId={agent.id} agentName={agent.name}>
-                            <PanelDeleteButton label={t('delete')} confirm={false} disabled={!canManage} />
+                            <PanelDeleteButton label={t('delete')} confirm={false} disabled={!canDelete} />
                         </DeleteAgentDialog>
                     </TooltipDisabledReason>
                 )}

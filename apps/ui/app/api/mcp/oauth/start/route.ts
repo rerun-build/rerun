@@ -1,4 +1,5 @@
-import { assertAgentAccess, signedInUserId, type Actor } from '@/app/api/_auth/access'
+import { signedInUserId, type Actor } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { assertCanAdd, vaultContext } from '@/app/api/_services/vault.service'
 import { getBrand } from '@/lib/brand/server'
 import { getVaultItem } from '@/lib/engine/vault-client'
@@ -37,7 +38,7 @@ export async function POST(req: Request) {
             vault = { itemId: item.id, workspaceId: ctx.actor.workspaceId }
             starter = ctx.actor
         } else {
-            starter = (await assertAgentAccess(agentId, 'manage')).actor
+            starter = (await assertPermissionOnAgent(agentId, 'apps.connect')).actor
             workspaceId = starter.workspaceId
         }
 

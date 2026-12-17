@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl'
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { type BoxDialogKind, SidebarBoxSection } from '@/components/workspace-view/SidebarBoxSection'
-import { useBoxViewer, useManageableSpaceIds } from '@/hooks/useBoxAccess'
+import { useBoxViewer, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
 import type { IsoAgent, SpacePublic } from '@/lib/board/types'
 import { ChevronDownIcon } from '@/lib/icons'
 import { sidebarOrderWrites, type SidebarSection } from '@/lib/workspace-view'
@@ -56,7 +56,8 @@ type SidebarBoxListProps = {
 /** The Simple view's Boxes and their coworkers, in the order the workspace arranged them by dragging. */
 export function SidebarBoxList({ sections, collapsed, onToggle, onDialog, renderTile }: SidebarBoxListProps) {
     const viewer = useBoxViewer()
-    const manageable = useManageableSpaceIds()
+    const arrangeable = useSpaceIdsWhereCan('boxes.delete')
+    const movable = useSpaceIdsWhereCan('coworkers.edit')
     const [active, setActive] = useState<string | null>(null)
     const [overId, setOverId] = useState<string | null>(null)
     const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(OwnKeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
@@ -114,7 +115,7 @@ export function SidebarBoxList({ sections, collapsed, onToggle, onDialog, render
     const activeAgent = activeKind === 'agent' ? sections.flatMap(section => section.members).find(member => member.id === idOf(active as string)) : undefined
     const activeBox = activeKind === 'box' ? sections.find(section => section.box.id === idOf(active as string)) : undefined
     // The order of the Boxes is the whole workspace's: moving one renumbers the others.
-    const managesEveryBox = sections.every(section => manageable.has(section.box.id))
+    const arrangesEveryBox = sections.every(section => arrangeable.has(section.box.id))
     // Where a coworker dragged out of its Box would land: that Box lights up, and the tile it would
     // sit before shows a line, since dnd-kit only makes room inside the list the drag started in.
     const overBoxId = !overId ? null : kindOf(overId) === 'agent' ? sections.find(section => section.members.some(member => member.id === idOf(overId)))?.box.id : idOf(overId)
@@ -128,13 +129,13 @@ export function SidebarBoxList({ sections, collapsed, onToggle, onDialog, render
                     <SortableBox
                         key={section.box.id}
                         section={section}
-                        draggable={managesEveryBox}
+                        draggable={arrangesEveryBox}
                         collapsed={collapsed.includes(section.box.id)}
                         landing={landingBoxId === section.box.id}
                         onToggle={() => onToggle(section.box.id)}
                         onDialog={kind => onDialog(kind, section.box.id)}
                         renderTile={agent => (
-                            <SortableTile key={agent.id} agent={agent} draggable={manageable.has(agent.spaceId)} landingBefore={landingBeforeId === agent.id}>
+                            <SortableTile key={agent.id} agent={agent} draggable={movable.has(agent.spaceId)} landingBefore={landingBeforeId === agent.id}>
                                 {renderTile(agent)}
                             </SortableTile>
                         )}

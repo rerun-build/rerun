@@ -118,10 +118,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ provider
             const { token, email } = await exchange()
             return finish({ ok: true, email, claim: await parkForHost(host, { kind: 'managed', key: ctx.key, provider: ctx.provider, serverName: ctx.serverName, token, email }) })
         }
-        const workspaceId = grant?.workspaceId ?? (await requireAgentWorkspaceId(ctx.agentId, 'manage', ctx.workspaceId))
+        const workspaceId = grant?.workspaceId ?? (await requireAgentWorkspaceId(ctx.agentId, 'apps.connect', ctx.workspaceId))
         // The session passed `manage` on the coworker's Box just above, or the grant was minted for someone who did.
         const actor = workspaceActor(workspaceId)
-        const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(ctx.agentId, 'apps.connect', actor)
         if (grant) return await park(grant)
 
         const { token, email } = await exchange()

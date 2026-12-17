@@ -3,7 +3,8 @@ import { z } from 'zod'
 
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { isServedInWorkspace } from '@/app/api/_services/service-editions.service'
-import { assertAgentInWorkspace, keepVisible, manageableSpaceIds, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { keepVisible, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent, spaceIdsWhereCan } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import { AppError } from '@/lib/i18n/action-error'
@@ -24,13 +25,14 @@ import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { agentIdArgs, connectorView, listWorkspaceAgents, type AccountToolHandler } from './context'
 import { checkedModelPin, coworkerBackupsView, coworkerEffortTarget, namesModelPin, newAgentEffort, newAgentModelPin, projectRunsOn, readConfigPatch, readCoworkerBackups } from './model-pin'
 
-// Only the Boxes the caller manages are candidates: a coworker is created where it can be set up.
+// Only the Boxes where the caller may create a coworker (`coworkers.create`) are candidates: a coworker
+// is created, or moved, where it can be set up.
 async function resolveSpaceId(actor: Actor, requested?: string): Promise<string> {
     const supabase = createServiceRoleClient()
-    const [{ data: all }, manageable] = await Promise.all([selectMany(supabase, 'spaces', ['id', 'name'] as const, { workspace_id: actor.workspaceId }), manageableSpaceIds(actor)])
+    const [{ data: all }, manageable] = await Promise.all([selectMany(supabase, 'spaces', ['id', 'name'] as const, { workspace_id: actor.workspaceId }), spaceIdsWhereCan(actor, 'coworkers.create')])
     const spaces = keepVisible(all ?? [], manageable, space => space.id)
 
-    if (spaces.length === 0) throw new Error(all?.length ? 'You manage no Box in this workspace. Create one first, or ask an admin to make you a manager of one.' : 'This account has no Box yet — create one in the Rerun app first.')
+    if (spaces.length === 0) throw new Error(all?.length ? 'You may create a coworker in no Box of this workspace. Create a Box first, or ask an admin to make you a manager of one.' : 'This account has no Box yet — create one in the Rerun app first.')
     if (requested) {
         if (!spaces.some(space => space.id === requested)) throw new Error('Box not found')
         return requested
@@ -85,7 +87,7 @@ function readLook(value: unknown): { look: CoworkerLook | null; keepsSticker: bo
 // `imageId` of update_agent: an image of the library, or null for its initials, checked before any change.
 async function readPicture(agentId: string, imageId: unknown, actor: Actor): Promise<{ agentRowId: string; image: CoworkerImageRef | null }> {
     if (imageId !== null && typeof imageId !== 'string') throw new Error('imageId must be the id of an image of the organization library, or null for its initials.')
-    const agent = await assertAgentInWorkspace(agentId, 'manage', actor)
+    const { agent } = await assertPermissionOnAgent(agentId, 'coworkers.edit', actor)
     if (agentKindPolicy(agent.kind).look !== 'buddy') throw new AppError('coworkerImagesWhiteLabelOnly')
     return { agentRowId: agent.id, image: imageId === null ? null : await libraryImageOf(agent.workspace_id, imageId) }
 }
@@ -233,7 +235,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
         const { agentId, active, soul, setup, description, name: newName, handle: newHandle, spaceId: requestedSpaceId } = parseArgs(updateAgentArgs, args)
         // Read by presence: a look sent as null takes the coworker's look off.
         const look = 'look' in args ? readLook(args.look) : undefined
-        if (active !== undefined) await assertAgentInWorkspace(agentId, 'manage', actor)
+        if (active !== undefined) await assertPermissionOnAgent(agentId, 'coworkers.edit', actor)
         const picture = 'imageId' in args ? await readPicture(agentId, args.imageId, actor) : undefined
         // Switched on first: the target below refuses a coworker that is off. Switched off last,
         // so the other changes still reach its engine.
@@ -242,7 +244,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
             if (active === false) await deactivateAgent(agentId)
             return { agentId, updated: ['active'], active }
         }
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
+        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'coworkers.edit', actor)
 
         // Checked before the rename and the move below: a refused pin or look must leave nothing done.
         const namesEffort = args.effort !== undefined
@@ -301,7 +303,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
         requireConfirmation(args, 'the coworker, its skills, its scheduled tasks, its memory and its files')
         // Not resolveAgentTarget: it goes through the engine, and a coworker whose engine side is
         // broken must still be deletable.
-        await assertAgentInWorkspace(agentId, 'manage', actor)
+        await assertPermissionOnAgent(agentId, 'coworkers.delete', actor)
         await deleteAgent(agentId)
         return { agentId, deleted: true }
     },

@@ -172,7 +172,7 @@ vi.mock('@/hooks/useTranscriptCatchUp', () => ({ useTranscriptCatchUp: () => {} 
 vi.mock('@/hooks/useSessionLimitPause', () => ({ useSessionLimitPause: () => null }))
 vi.mock('@/hooks/useAgentBuddyMood', () => ({ useAgentBuddyMood: () => 'idle' }))
 vi.mock('@/hooks/useConnectorServices', () => ({ useConnectorServices: () => ui.connectors }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCanPickAgentModel: () => true }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCanPickAgentModel: () => true, useRefusalOnAgent: () => null }))
 vi.mock('@/hooks/useSideQuestion', () => ({ useSideQuestion: () => ({}), useSideQuestionCommands: () => ui.noCommands }))
 vi.mock('@/hooks/useWorkspaceConnections', () => ({ refreshWorkspaceConnections: vi.fn(), useWorkspaceConnections: () => ui.connections }))
 vi.mock('@/hooks/useArriveByTop', () => ({ useArriveByTop: () => ui.arriveRef }))

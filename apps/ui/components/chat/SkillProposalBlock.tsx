@@ -3,8 +3,7 @@
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 import { SkillProposalBlock as SkillProposalBlockBase } from '@rerun/ui/chat'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
-import { useCanDecideForCoworker } from '@/hooks/useCanDecideForCoworker'
+import { useCanDecideForCoworker, useDecideForCoworkerReason } from '@/hooks/useCanDecideForCoworker'
 import { useBoardStore } from '@/stores/board.store'
 import type { EngineSkillProposal } from '@/lib/engine/types'
 
@@ -19,7 +18,7 @@ export type SkillProposalBlockProps = {
 }
 
 export function SkillProposalBlock({ agentId, proposal, pending, pinned, onDecide, onOpenSkill }: SkillProposalBlockProps) {
-    const manageReason = useBoxManageReason(agentId)
+    const manageReason = useDecideForCoworkerReason(agentId)
     const openAgentSkill = useBoardStore(s => s.openAgentSkill)
     const canManage = useCanDecideForCoworker(agentId)
     const decidable = Boolean(onDecide)

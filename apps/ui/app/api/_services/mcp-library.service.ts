@@ -1,6 +1,7 @@
 import 'server-only'
 
-import { assertSpaceAccess, type Actor } from '@/app/api/_auth/access'
+import { type Actor } from '@/app/api/_auth/access'
+import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { asString, requireString } from '@/lib/mcp/args'
 import { MAX_LIBRARY_RESULTS } from '@/lib/mcp/library-tools'
 import { installTemplate } from '@/lib/templates/install'
@@ -45,7 +46,7 @@ async function searchLibrary(actor: Actor, args: Record<string, unknown>) {
 async function install(actor: Actor, args: Record<string, unknown>) {
     const slug = requireString(args.slug, 'slug')
     const spaceId = requireString(args.spaceId, 'spaceId')
-    await assertSpaceAccess(spaceId, 'manage', actor)
+    await assertPermissionInSpace(spaceId, 'coworkers.create', actor)
     const supabase = createServiceRoleClient()
     await assertTemplateInstallable(supabase, slug, { workspaceId: actor.workspaceId, userId: userOf(actor), isPlatformAdmin: false, organizationStaff: staffOf(actor) })
     const outcome = await installTemplate(supabase, slug, { workspaceId: actor.workspaceId, spaceId, actor })

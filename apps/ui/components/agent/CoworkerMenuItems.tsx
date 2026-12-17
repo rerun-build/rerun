@@ -11,8 +11,8 @@ import { ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubCo
 import { DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
-import { useBoxViewer, useCanManageAgent, useManageableSpaceIds } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useBoxViewer, useCanOnAgent, useSpaceIdsWhereCan } from '@/hooks/useBoxAccess'
+import { useAgentPermissionReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent } from '@/lib/board/types'
 import { ArrowRightIcon, CheckCheckIcon, CopyPlusIcon, Library, Link2, PanelRightIcon, PencilIcon, PlusIcon, StarIcon, Trash2Icon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
@@ -52,13 +52,18 @@ export const CONTEXT_KIT: MenuKit = { Item: ContextMenuItem, Separator: ContextM
 export function CoworkerMenuItems({ agent, actions, kit: { Item, Separator, Sub, SubTrigger, SubContent } }: { agent: IsoAgent; actions: CoworkerMenuActions; kit: MenuKit }) {
     const t = useTranslations('workspaceView.tile')
     const tMenu = useTranslations('builder.contextMenu')
-    const canManage = useCanManageAgent(agent.id)
-    const manageReason = useBoxManageReason()
+    const canEdit = useCanOnAgent('coworkers.edit', agent.id)
+    const editReason = useAgentPermissionReason('coworkers.edit', agent.id)
+    const canShare = useCanOnAgent('coworkers.share', agent.id)
+    const shareReason = useAgentPermissionReason('coworkers.share', agent.id)
+    const canDuplicate = useCanOnAgent('coworkers.create', agent.id)
+    const duplicateReason = useAgentPermissionReason('coworkers.create', agent.id)
+    const canDelete = useCanOnAgent('coworkers.delete', agent.id)
+    const deleteReason = useAgentPermissionReason('coworkers.delete', agent.id)
     const spaces = useBoardStore(s => s.spaces)
-    const manageable = useManageableSpaceIds()
+    const creatable = useSpaceIdsWhereCan('coworkers.create')
     const features = useWorkspaceFeatures()
-    const otherBoxes = spaces.filter(space => space.id !== agent.spaceId && manageable.has(space.id))
-    const reason = canManage ? undefined : manageReason
+    const otherBoxes = spaces.filter(space => space.id !== agent.spaceId && creatable.has(space.id))
     const policy = agentKindPolicy(agent.kind ?? 'coworker')
     const renamable = policy.soulEditable && !!actions.onRename
     const shareable = policy.shareable && features.shareLinks && !!actions.onShare
@@ -96,24 +101,24 @@ export function CoworkerMenuItems({ agent, actions, kit: { Item, Separator, Sub,
             )}
             {opens && manages && <Separator />}
             {renamable && (
-                <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                    <Item disabled={!canManage} onSelect={actions.onRename} className="w-full gap-2 whitespace-nowrap">
+                <TooltipDisabledReason reason={canEdit ? undefined : editReason} side="right" className="flex w-full">
+                    <Item disabled={!canEdit} onSelect={actions.onRename} className="w-full gap-2 whitespace-nowrap">
                         <PencilIcon className="size-4" />
                         {tMenu('rename')}
                     </Item>
                 </TooltipDisabledReason>
             )}
             {shareable && (
-                <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                    <Item disabled={!canManage} onSelect={actions.onShare} className="w-full gap-2 whitespace-nowrap">
+                <TooltipDisabledReason reason={canShare ? undefined : shareReason} side="right" className="flex w-full">
+                    <Item disabled={!canShare} onSelect={actions.onShare} className="w-full gap-2 whitespace-nowrap">
                         <Link2 className="size-4" />
                         {tMenu('share')}
                     </Item>
                 </TooltipDisabledReason>
             )}
             {duplicable && (
-                <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                    <Item disabled={!canManage} onSelect={actions.onDuplicate} className="w-full gap-2 whitespace-nowrap">
+                <TooltipDisabledReason reason={canDuplicate ? undefined : duplicateReason} side="right" className="flex w-full">
+                    <Item disabled={!canDuplicate} onSelect={actions.onDuplicate} className="w-full gap-2 whitespace-nowrap">
                         <CopyPlusIcon className="size-4" />
                         {tMenu('duplicate')}
                     </Item>
@@ -127,8 +132,8 @@ export function CoworkerMenuItems({ agent, actions, kit: { Item, Separator, Sub,
             )}
             {movable && (
                 <Sub>
-                    <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                        <SubTrigger disabled={!canManage} className="w-full gap-2 whitespace-nowrap">
+                    <TooltipDisabledReason reason={canEdit ? undefined : editReason} side="right" className="flex w-full">
+                        <SubTrigger disabled={!canEdit} className="w-full gap-2 whitespace-nowrap">
                             <ArrowRightIcon className="size-4" />
                             {tMenu('moveToBox')}
                         </SubTrigger>
@@ -149,8 +154,8 @@ export function CoworkerMenuItems({ agent, actions, kit: { Item, Separator, Sub,
             {deletable && (
                 <>
                     {(opens || manages) && <Separator />}
-                    <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                        <Item variant="destructive" disabled={!canManage} onSelect={actions.onDelete} className="w-full gap-2 whitespace-nowrap">
+                    <TooltipDisabledReason reason={canDelete ? undefined : deleteReason} side="right" className="flex w-full">
+                        <Item variant="destructive" disabled={!canDelete} onSelect={actions.onDelete} className="w-full gap-2 whitespace-nowrap">
                             <Trash2Icon className="size-4" />
                             {tMenu('delete')}
                         </Item>

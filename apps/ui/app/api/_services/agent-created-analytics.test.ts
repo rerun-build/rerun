@@ -17,6 +17,7 @@ vi.mock('@/lib/engine/client', () => ({
     updateSchedule: vi.fn(),
 }))
 vi.mock('@/app/api/_auth/access', async importOriginal => ({ ...(await importOriginal<object>()), enforce: vi.fn(), readSpaceAccess: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionAt: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectSingle: vi.fn(), selectMaybeSingle: vi.fn() }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))

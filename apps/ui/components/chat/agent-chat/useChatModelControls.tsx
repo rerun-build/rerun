@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import type { ModelSelection } from '@/hooks/useAgentModel'
 import { useCanPickAgentModel } from '@/hooks/useBoxAccess'
+import { useModelPickReason } from '@/hooks/useBoxManageReason'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { toGroup } from '@/lib/engine/model-groups'
 import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
@@ -48,8 +49,8 @@ export function useChatModelControls({ pickerKey, agentId, sessionId, selectMode
     // not change the coworker's model sees the way out greyed, with the reason.
     const canPickModel = useCanPickAgentModel(agentId)
     const features = useWorkspaceFeatures()
-    const tModels = useTranslations('agent.modelsShared')
-    const switchDisabledReason = canPickModel ? undefined : tModels('boxManageReason')
+    const lockedReason = useModelPickReason(agentId)
+    const switchDisabledReason = canPickModel ? undefined : lockedReason
     // Only a spent plan picks the stopped turn back up on the model chosen: the other errors may have
     // failed before the engine stored the message, and Retry is what sends it again.
     const requestModelPicker = useModelPickerStore(state => state.request)

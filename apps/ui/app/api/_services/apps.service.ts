@@ -2,7 +2,8 @@ import { markWorkToolConnected } from '@/app/api/_services/getting-started.servi
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { PLAN_PRICES_CENTS, TRIAL_DAYS, basePriceCents } from '@rerun/contracts'
-import { assertAgentAccess, assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
+import { assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
@@ -499,7 +500,7 @@ export async function getAgentAppAccounts(slug: AppSlug, agentId: string): Promi
 // One more account for the coworker, next to those it holds. The actor comes in for a caller that
 // holds an API key rather than a browser session.
 export async function attachAgentToConnection(slug: AppSlug, agentId: string, connectionId: string, actor?: Actor): Promise<void> {
-    const { actor: resolved, agent } = await assertAgentAccess(agentId, 'manage', actor)
+    const { actor: resolved, agent } = await assertPermissionOnAgent(agentId, 'apps.connect', actor)
     const supabase = createServiceRoleClient()
     const { data: connection } = await selectMaybeSingle(supabase, 'app_connections', ['status'] as const, { id: connectionId, workspace_id: resolved.workspaceId, app_slug: slug })
     if (!connection || connection.status === 'deleted') throw new AuthorizationError('accountNotFound')
@@ -515,7 +516,7 @@ async function bindAccount(supabase: Client, agentId: string, slug: AppSlug, con
 }
 
 export async function detachAgentFromConnection(slug: AppSlug, agentId: string, connectionId: string, actor?: Actor): Promise<void> {
-    const { actor: resolved, agent } = await assertAgentAccess(agentId, 'manage', actor)
+    const { actor: resolved, agent } = await assertPermissionOnAgent(agentId, 'apps.connect', actor)
     const supabase = createServiceRoleClient()
     await unbindAccount(supabase, resolved.workspaceId, agent.id, connectionId, slug)
     await syncAppConnector(supabase, agent.id, slug)
@@ -550,7 +551,7 @@ async function recordAccountHolders(actor: Actor, slug: AppSlug, connectionId: s
 // The hub creates the trigger on the engine, and only it knows its token: the webhook fires it as
 // any caller of its public URL would. Turning every event off removes the trigger altogether.
 export async function setAgentWakeEvents(slug: AppSlug, agentId: string, connectionId: string, events: string[]): Promise<void> {
-    const owned = await assertAgentInWorkspace(agentId, 'manage')
+    const { agent: owned } = await assertPermissionOnAgent(agentId, 'apps.connect')
     const { workspace, supabase } = await requireWorkspaceContext()
     await applyWakeEvents(supabase, workspace.id, owned, slug, connectionId, events)
 }

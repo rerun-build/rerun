@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import { assertPermissionOnAgent } from '@/app/api/_auth/permissions'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { claimSubscriberTrial } from '@/app/api/_services/apps.service'
 import { installService } from '@/app/api/_services/services.service'
@@ -18,7 +18,7 @@ vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 // The state of the paid slots lives under ee/, which this public test does not import: its mocks are held here.
 const slots = vi.hoisted(() => ({ readSlotState: vi.fn(), allowanceOf: vi.fn() }))
 vi.mock('@/ee/services/app-slots.service', () => slots)
-vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ assertPermissionOnAgent: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ AuthorizationError: class AuthorizationError extends Error {}, requireWorkspaceContext: vi.fn() }))
 vi.mock('@/app/api/_services/apps.service', async importOriginal => ({
     AppActionError: (await importOriginal<typeof import('@/app/api/_services/apps.service')>()).AppActionError,
@@ -80,7 +80,7 @@ function workspace(rows: Record<string, Row[]>) {
 
 beforeEach(() => {
     vi.clearAllMocks()
-    vi.mocked(assertAgentInWorkspace).mockImplementation(async agentId => ({ id: agentId, kind: 'coworker', engine_agent_id: 'eng-1' }) as never)
+    vi.mocked(assertPermissionOnAgent).mockImplementation(async agentId => ({ agent: { id: agentId, kind: 'coworker', engine_agent_id: 'eng-1' } }) as never)
     slots.readSlotState.mockResolvedValue({ subscription: null, lifetime: false } as never)
     slots.allowanceOf.mockReturnValue('free_slot')
     vi.mocked(freshConfigToken).mockResolvedValue('xoxe.xoxp-config')
@@ -187,7 +187,7 @@ describe('addCoworkerToSlack', () => {
 
     it('keeps the Chief of Staff out of Slack', async () => {
         workspace({})
-        vi.mocked(assertAgentInWorkspace).mockResolvedValueOnce({ id: 'foreman-row', kind: 'foreman' } as never)
+        vi.mocked(assertPermissionOnAgent).mockResolvedValueOnce({ agent: { id: 'foreman-row', kind: 'foreman' } } as never)
         await expect(addCoworkerToSlack('foreman-row')).rejects.toMatchObject({ code: 'slackCoworkersOnly' })
         expect(createApp).not.toHaveBeenCalled()
     })
