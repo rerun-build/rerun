@@ -651,6 +651,7 @@
             "closeTab": "Fermer l'onglet actif",
             "sendMessage": "Envoyer le message",
             "newLine": "Nouvelle ligne",
+            "sendNow": "Envoyer tout de suite, arrête le run en cours",
             "selectMessage": "Sélectionner un message",
             "editMessage": "Modifier le message sélectionné",
             "regenerateReply": "Régénérer la réponse sélectionnée",

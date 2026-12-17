@@ -2,6 +2,7 @@
 
 import { PromptInputButton } from '@/components/ai-elements/prompt-input'
 import { TooltipDisabledReason, TooltipProvider } from '@/components/ui/tooltip'
+import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { queuedPreview, type QueuedMessage } from '@/lib/chat/queued-message'
 import { ClockIcon, CornerDownLeftIcon, PaperclipIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -24,10 +25,12 @@ type QueuedMessagePillProps = {
     onClear: () => void
 }
 
-type RowProps = { item: QueuedMessage } & Pick<QueuedMessagePillProps, 'busy' | 'pending' | 'onSendNow' | 'onRemove'>
+/** `first`: the message ⌘↵ sends from an empty composer during a run, whose tooltip then shows the shortcut. */
+type RowProps = { item: QueuedMessage; first: boolean } & Pick<QueuedMessagePillProps, 'busy' | 'pending' | 'onSendNow' | 'onRemove'>
 
-function QueuedRow({ item, busy, pending, onSendNow, onRemove }: RowProps) {
+function QueuedRow({ item, first, busy, pending, onSendNow, onRemove }: RowProps) {
     const t = useTranslations('chat.queued')
+    const mod = useModKeyLabel()
     const preview = queuedPreview(item.text)
     // A disabled button emits no hover of its own, so the reason has to come from the wrapper.
     const waiting = pending ? t('stopping') : undefined
@@ -43,7 +46,7 @@ function QueuedRow({ item, busy, pending, onSendNow, onRemove }: RowProps) {
                 </span>
             )}
             <TooltipDisabledReason reason={waiting} className="relative shrink-0">
-                <PromptInputButton className="relative" tooltip={waiting ? undefined : busy ? t('sendNowStops') : t('sendNow')} aria-label={t('sendNowLabel')} disabled={pending} onClick={() => onSendNow(item.id)}>
+                <PromptInputButton className="relative" tooltip={waiting ? undefined : { content: busy ? t('sendNowStops') : t('sendNow'), shortcut: first && busy ? `${mod}↵` : undefined }} aria-label={t('sendNowLabel')} disabled={pending} onClick={() => onSendNow(item.id)}>
                     {/* The composer's own send glyph: same action, so the same arrow. */}
                     <CornerDownLeftIcon className="size-4 rotate-90" />
                 </PromptInputButton>
@@ -85,7 +88,7 @@ export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, o
                                     <Badge className="relative shrink-0" tone="brand" size="xs" leading={<ClockIcon className="size-3" />}>
                                         {t('badge')}
                                     </Badge>
-                                    <QueuedRow item={shown[0]} {...rowProps} />
+                                    <QueuedRow item={shown[0]} first {...rowProps} />
                                 </div>
                             )
                         ) : (
@@ -106,7 +109,7 @@ export function QueuedMessagePill({ items, busy, pending, onSendNow, onRemove, o
                                         {shown.map((item, index) => (
                                             <li key={item.id} className="relative flex h-7 items-center gap-2">
                                                 {index > 0 && <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-border/70" style={{ maskImage: SEPARATOR_FADE, WebkitMaskImage: SEPARATOR_FADE }} />}
-                                                <QueuedRow item={item} {...rowProps} />
+                                                <QueuedRow item={item} first={index === 0} {...rowProps} />
                                             </li>
                                         ))}
                                     </ul>

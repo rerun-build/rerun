@@ -651,6 +651,7 @@
             "closeTab": "アクティブなタブを閉じる",
             "sendMessage": "メッセージを送信",
             "newLine": "改行",
+            "sendNow": "今すぐ送信（実行中の処理を停止）",
             "selectMessage": "メッセージを選択",
             "editMessage": "選択したメッセージを編集",
             "regenerateReply": "選択した返信を再生成",

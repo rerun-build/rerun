@@ -651,6 +651,7 @@
             "closeTab": "Chiudi la scheda attiva",
             "sendMessage": "Invia messaggio",
             "newLine": "A capo",
+            "sendNow": "Invia ora, interrompe l'esecuzione in corso",
             "selectMessage": "Seleziona un messaggio",
             "editMessage": "Modifica il messaggio selezionato",
             "regenerateReply": "Rigenera la risposta selezionata",

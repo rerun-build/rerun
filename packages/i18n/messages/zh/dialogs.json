@@ -651,6 +651,7 @@
             "closeTab": "关闭当前标签页",
             "sendMessage": "发送消息",
             "newLine": "换行",
+            "sendNow": "立即发送，并停止当前运行",
             "selectMessage": "选择消息",
             "editMessage": "编辑所选消息",
             "regenerateReply": "重新生成所选回复",

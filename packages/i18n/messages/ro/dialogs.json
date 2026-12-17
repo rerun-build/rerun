@@ -651,6 +651,7 @@
             "closeTab": "Închideți fila activă",
             "sendMessage": "Trimiteți mesajul",
             "newLine": "Rând nou",
+            "sendNow": "Trimite acum, oprește rularea în curs",
             "selectMessage": "Selectați un mesaj",
             "editMessage": "Editați mesajul selectat",
             "regenerateReply": "Regenerați răspunsul selectat",

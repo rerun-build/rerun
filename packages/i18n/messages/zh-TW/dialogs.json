@@ -651,6 +651,7 @@
             "closeTab": "關閉目前分頁",
             "sendMessage": "傳送訊息",
             "newLine": "換行",
+            "sendNow": "立即傳送，並停止目前的執行",
             "selectMessage": "選取訊息",
             "editMessage": "編輯選取的訊息",
             "regenerateReply": "重新產生選取的回覆",

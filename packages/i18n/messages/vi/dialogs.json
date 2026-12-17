@@ -651,6 +651,7 @@
             "closeTab": "Đóng tab đang mở",
             "sendMessage": "Gửi tin nhắn",
             "newLine": "Xuống dòng",
+            "sendNow": "Gửi ngay, dừng lượt chạy hiện tại",
             "selectMessage": "Chọn một tin nhắn",
             "editMessage": "Sửa tin nhắn đã chọn",
             "regenerateReply": "Tạo lại câu trả lời đã chọn",

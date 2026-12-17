@@ -24,6 +24,7 @@ import { MarkdownEditorDialog } from '@/components/ui/markdown-editor-dialog'
 import { useComposerDraft } from '@/hooks/useComposerDraft'
 import { useComposerLinks } from '@/hooks/useComposerLinks'
 import { useFileUploads, type UploadItem, type UploadTarget } from '@/hooks/useFileUploads'
+import { useSendNowKey } from '@/hooks/useSendNowKey'
 import type { SideQuestionController } from '@/hooks/useSideQuestion'
 import { useVoiceMessage, type VoiceTake } from '@/hooks/useVoiceMessage'
 import { appendAttachmentsRef, buildAttachmentsRef, CHAT_ATTACHMENTS_DIR, uniqueAttachmentName } from '@/lib/chat/attachments-marker'
@@ -54,7 +55,7 @@ export type ComposerQueue = {
     items: QueuedMessage[]
     /** A stop is under way: the strip waits rather than firing twice. */
     pending: boolean
-    enqueue: (text: string) => void
+    enqueue: (text: string, options?: { sendNow?: boolean }) => void
     onSendNow: (id: string) => void
     onRemove: (id: string) => void
     onClear: () => void
@@ -310,15 +311,12 @@ export function ChatComposer({
     )
 
     const deliver = useCallback(
-        (written: string) => {
+        (written: string, now = false) => {
             const text = prependQuote(written, quote)
             if (quote) onClearQuote?.()
             // A run still holds the conversation: the message waits rather than being dropped, and
             // leaves on its own once the run ends.
-            if (busy && queue) {
-                queue.enqueue(text)
-                return
-            }
+            if (busy && queue) return queue.enqueue(text, { sendNow: now })
             onSend(text)
             onSent?.()
         },
@@ -358,9 +356,11 @@ export function ChatComposer({
     )
 
     const sideMode = side?.mode ?? false
+    const { onKeyDown: onSendNowKey, take: takeSendNow } = useSendNowKey({ busy, queue, sideMode })
 
     const handleSubmit = useCallback(
         async ({ text, files }: { text: string; files: FileUIPart[] }) => {
+            const now = takeSendNow()
             // PromptInput has already emptied the textarea, and with it every label.
             const trimmed = expandLinks(text).trim()
             clearLinks()
@@ -382,14 +382,14 @@ export function ChatComposer({
 
             const messageText = await appendUploadedAttachments(trimmed, files.length)
             if (!messageText && !quote) return
-            deliver(messageText)
+            deliver(messageText, now)
             setAttachmentUploads({})
             uploads.clearFinished()
             clearDraft()
             setExpandable(false)
             setComposerEmpty(true)
         },
-        [gate, uploads, clearDraft, deliver, expandLinks, clearLinks, appendUploadedAttachments, quote, side]
+        [gate, uploads, clearDraft, deliver, expandLinks, clearLinks, appendUploadedAttachments, quote, side, takeSendNow]
     )
 
     // The chips live inside PromptInput, which only empties them on its own submit. A voice message
@@ -473,6 +473,7 @@ export function ChatComposer({
                                 }}
                                 onKeyDown={e => {
                                     textareaProps?.onKeyDown?.(e)
+                                    onSendNowKey(e, composerHasContent)
                                     if (!e.defaultPrevented && side?.mode && (e.key === 'Escape' || (e.key === 'Backspace' && e.currentTarget.value === ''))) {
                                         e.preventDefault()
                                         side.exit()

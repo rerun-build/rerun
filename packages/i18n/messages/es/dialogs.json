@@ -651,6 +651,7 @@
             "closeTab": "Cerrar la pestaña activa",
             "sendMessage": "Enviar mensaje",
             "newLine": "Nueva línea",
+            "sendNow": "Enviar ahora, detiene la ejecución en curso",
             "selectMessage": "Seleccionar un mensaje",
             "editMessage": "Editar el mensaje seleccionado",
             "regenerateReply": "Regenerar la respuesta seleccionada",

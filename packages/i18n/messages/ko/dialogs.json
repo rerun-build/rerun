@@ -651,6 +651,7 @@
             "closeTab": "현재 탭 닫기",
             "sendMessage": "메시지 보내기",
             "newLine": "줄 바꿈",
+            "sendNow": "지금 보내기, 현재 실행이 중지됩니다",
             "selectMessage": "메시지 선택",
             "editMessage": "선택한 메시지 편집",
             "regenerateReply": "선택한 답변 다시 생성",

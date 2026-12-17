@@ -35,6 +35,7 @@ import { useForemanSurface } from '@/components/foreman/useForemanSurface'
 import { useForemanSheetHeight } from '@/components/foreman/useForemanSheetHeight'
 import { useForemanSheetResize } from '@/components/foreman/useForemanSheetResize'
 import { useForemanFiles } from '@/components/foreman/useForemanFiles'
+import { useForemanComposerQueue } from '@/components/foreman/useForemanComposerQueue'
 import { useBoardCoverWhileMoving } from '@/components/foreman/useBoardCoverWhileMoving'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useMessageFeedback } from '@/hooks/useMessageFeedback'
@@ -60,7 +61,6 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import { useTranslations } from 'next-intl'
-import { toast } from 'sonner'
 
 const FOREMAN_MESSAGE_ACTIONS = ['copy', 'fork', 'delete'] as const satisfies readonly MessageAction[]
 const NO_REPLAY = () => {}
@@ -336,28 +336,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         onSent: removeQueued,
     })
 
-    const sendQueuedNow = useCallback(
-        async (id: string) => {
-            if (!queued) return
-            // A queue found at load that a draft kept out of the composer: the click lets it go.
-            if (restoredQueue) releasedRef.current = restoredKey
-            promoteQueued(id)
-            if (!(await stop())) toast.error(tChat('stopFailed'))
-        },
-        [queued, restoredQueue, restoredKey, promoteQueued, stop, tChat]
-    )
-
-    const queue = useMemo(
-        () => ({
-            items: queuedItems,
-            pending: stopping,
-            enqueue: (text: string) => enqueueMessage(text, activeRunId),
-            onSendNow: (id: string) => void sendQueuedNow(id),
-            onRemove: removeQueued,
-            onClear: clearQueued,
-        }),
-        [queuedItems, stopping, activeRunId, enqueueMessage, sendQueuedNow, removeQueued, clearQueued]
-    )
+    const queue = useForemanComposerQueue({ queue: queuedItems, enqueue: enqueueMessage, promote: promoteQueued, remove: removeQueued, clear: clearQueued, activeRunId, stopping, stop, restoredQueue, restoredKey, releasedRef })
 
     const { filesOnEngine, rawUrlFor, readFile, sharedFiles, answerAttachments } = useForemanFiles({ open, sessionId })
     const routineOfferSessionId = hasCard ? sessionId : null

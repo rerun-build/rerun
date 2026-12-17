@@ -99,15 +99,15 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
 
     // Sending a queued message right away means ending the run holding the conversation. The send
     // itself is left to the flush: starting a request in the same tick as `stopStream()` would leave
-    // two streams writing into the same transcript.
+    // two streams writing into the same transcript. `null`: the message ⌘↵ just put first in line.
     const sendQueuedNow = useCallback(
-        async (id: string) => {
-            if (!queued) return
+        async (id: string | null) => {
+            if (id !== null && !queued) return
             // A queue found at load and not judged yet (a draft kept it out of the composer) is the
             // user's to send: the click decides, or the stop would leave nothing behind it.
             if (restoredQueue) restoredJudgedRef.current = { key: restoredKey, kept: true }
             // Only the message picked leaves: it goes first in line, the others keep waiting behind it.
-            promote(id)
+            if (id !== null) promote(id)
             // This click is the user saying they want the message out regardless of a failed run.
             clearRunError()
             const stopped = await stopRun()
@@ -117,14 +117,15 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
     )
 
     const enqueueFromComposer = useCallback(
-        (text: string) => {
+        (text: string, options?: { sendNow?: boolean }) => {
             // Asked here, while the click is still a user activation: a queued message never goes
             // through the send, which is where the prompt is raised for a message that leaves.
             if (browserPermission() === 'default') askNotificationPermission()
-            enqueue(text, activeRunIdRef.current)
+            enqueue(text, activeRunIdRef.current, { front: options?.sendNow })
             conversationRef.current?.scrollToBottom()
+            if (options?.sendNow) void sendQueuedNow(null)
         },
-        [askNotificationPermission, enqueue, activeRunIdRef, conversationRef]
+        [askNotificationPermission, enqueue, activeRunIdRef, conversationRef, sendQueuedNow]
     )
 
     return { items: queue, pending: stopping, enqueue: enqueueFromComposer, onSendNow: (id: string) => void sendQueuedNow(id), onRemove: remove, onClear: clear }

@@ -743,6 +743,7 @@
             "closeTab": "Close active tab",
             "sendMessage": "Send message",
             "newLine": "New line",
+            "sendNow": "Send now, stopping the current run",
             "selectMessage": "Select a message",
             "editMessage": "Edit the selected message",
             "regenerateReply": "Regenerate the selected reply",

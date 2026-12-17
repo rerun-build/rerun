@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { appendAttachmentsRef, buildAttachmentsRef } from './attachments-marker'
 import { buildQuoteBlock } from '@rerun/contracts'
-import { mergeQueued, parseQueue, parseQueued, queuedPreview, shouldFlush, shouldKeepQueue, shouldKeepQueued, type QueuedMessage } from './queued-message'
+import { isSendNowKey, mergeQueued, parseQueue, parseQueued, queuedPreview, shouldFlush, shouldKeepQueue, shouldKeepQueued, type QueuedMessage } from './queued-message'
 
 const queued: QueuedMessage = { id: 'q1', text: 'Ship it', createdAt: 1_757_000_000_000, behindRunId: 'run-1' }
 
@@ -143,5 +143,26 @@ describe('shouldFlush', () => {
         ['the run ended on an error', { hasError: true }],
     ])('waits while %s', (_label, override) => {
         expect(shouldFlush({ ...free, ...override })).toBe(false)
+    })
+})
+
+describe('isSendNowKey', () => {
+    const enter = { key: 'Enter', metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, nativeEvent: { isComposing: false } }
+
+    it.each([
+        ['⌘↵', { metaKey: true }],
+        ['Ctrl+↵', { ctrlKey: true }],
+    ])('sends now on %s', (_label, override) => {
+        expect(isSendNowKey({ ...enter, ...override })).toBe(true)
+    })
+
+    it.each([
+        ['Enter alone', {}],
+        ['⌘⇧↵', { metaKey: true, shiftKey: true }],
+        ['⌘⌥↵', { metaKey: true, altKey: true }],
+        ['another key', { metaKey: true, key: 'k' }],
+        ['an IME composition', { metaKey: true, nativeEvent: { isComposing: true } }],
+    ])('leaves %s alone', (_label, override) => {
+        expect(isSendNowKey({ ...enter, ...override })).toBe(false)
     })
 })

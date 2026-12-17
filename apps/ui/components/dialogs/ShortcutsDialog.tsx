@@ -10,7 +10,7 @@ import { useForemanName } from '@/hooks/useForemanName'
 import { useTranslations } from 'next-intl'
 import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
-type ShortcutAction = 'controlCenter' | 'askRerun' | 'askRerunAnywhere' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
+type ShortcutAction = 'controlCenter' | 'askRerun' | 'askRerunAnywhere' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'sendNow' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
 type Shortcut = { keys: string[]; action: ShortcutAction }
 type ShortcutGroup = { title: 'general' | 'chat' | 'files' | 'board'; shortcuts: Shortcut[] }
 
@@ -36,6 +36,7 @@ function buildGroups(mod: string, chiefOfStaff: boolean): ShortcutGroup[] {
                 { keys: [mod, '⌫'], action: 'closeTab' },
                 { keys: ['Enter'], action: 'sendMessage' },
                 { keys: ['Shift', 'Enter'], action: 'newLine' },
+                { keys: [mod, 'Enter'], action: 'sendNow' },
                 { keys: ['↑', '↓'], action: 'selectMessage' },
                 { keys: ['E'], action: 'editMessage' },
                 { keys: ['R'], action: 'regenerateReply' },

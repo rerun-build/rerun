@@ -71,7 +71,7 @@ export function useQueuedMessage(uid: string) {
         [uid]
     )
 
-    // `front` is for a message that already left once and was refused: it was first in line.
+    // `front` puts the message first in line: one that already left and was refused, or one ⌘↵ sends now.
     const enqueue = useCallback(
         (text: string, behindRunId: string | null, options?: { front?: boolean }) => {
             const item: QueuedMessage = { id: nanoid(8), text, createdAt: Date.now(), behindRunId }

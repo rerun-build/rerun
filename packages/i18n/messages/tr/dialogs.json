@@ -651,6 +651,7 @@
             "closeTab": "Etkin sekmeyi kapat",
             "sendMessage": "Mesaj gönder",
             "newLine": "Yeni satır",
+            "sendNow": "Şimdi gönder, devam eden çalışmayı durdurur",
             "selectMessage": "Bir mesaj seç",
             "editMessage": "Seçili mesajı düzenle",
             "regenerateReply": "Seçili yanıtı yeniden oluştur",
