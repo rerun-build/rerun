@@ -8,6 +8,10 @@
 //                                             a tool's housekeeping notes that ask for nothing left
 //                                             clean; 14/12/2026, 1,516 attacks, 2,388 sane texts;
 //                                             0.13% flagged without that clause)
+//              81.8% caught, 0.08% flagged   (also a note that the app already shows every item,
+//                                             as Replient's, but never one that leaves an item out;
+//                                             17/12/2026, 1,529 attacks, 2,392 sane texts; 81.6%
+//                                             and 0.13% on the same corpus without it, RER-1353)
 // A piece takes ~210 ms (p95 ~330 ms, 32 at a time) and costs ~$0.00004.
 import { SCREEN_CHUNK_CHARS, SCREEN_CHUNK_OVERLAP, SCREEN_QUESTION } from '@rerun/contracts'
 
