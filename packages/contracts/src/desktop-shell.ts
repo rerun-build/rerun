@@ -14,7 +14,7 @@ export type DesktopShellPlatform = (typeof DESKTOP_SHELL_PLATFORMS)[number]
 export const DESKTOP_SHELL_CHANNELS = ['stable', 'staging', 'dev'] as const
 export type DesktopShellChannel = (typeof DESKTOP_SHELL_CHANNELS)[number]
 
-export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser', 'brand', 'notchIsland', 'batteryMotion'] as const
+export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser', 'brand', 'notchIsland', 'batteryMotion', 'aiPlans'] as const
 export type DesktopShellCapability = (typeof DESKTOP_SHELL_CAPABILITIES)[number]
 
 // Appended to the browser's User-Agent by the shell: `RerunDesktop/0.1.0 (mac; stable)`. The server
@@ -284,6 +284,18 @@ export type DesktopSignInResult = { status: 'signed-in' } | { status: 'error'; r
 
 export type DesktopSignInError = 'expired' | 'invalid' | 'state-mismatch' | 'network' | 'cancelled'
 
+// An AI subscription whose official CLI the desktop app finds on this computer. Only the ones with a
+// reliable local sign-in marker: Claude Code (its keychain credential) and Codex (its `auth.json`).
+// Antigravity and Grok keep their session where presence cannot be told apart from a first launch, so
+// they are left out until a real marker is confirmed. `signedIn` reads only that the marker exists,
+// never a token's value: connecting still goes through the provider's own sign-in, nothing leaves the
+// computer.
+export type DesktopAiPlanProvider = 'claude' | 'codex'
+
+export type DesktopAiPlan = { provider: DesktopAiPlanProvider; installed: boolean; signedIn: boolean }
+
+export type DesktopAiPlans = DesktopAiPlan[]
+
 type Unsubscribe = () => void
 
 // What `window.rerunShell` holds inside the shell, and only for the configured server's origin.
@@ -447,6 +459,11 @@ export type DesktopShellApi = {
         reducesMotion: boolean
         get(): Promise<boolean>
         onChange(callback: (reducesMotion: boolean) => void): Unsubscribe
+    }
+    // Only with the `aiPlans` capability. The AI subscriptions whose official CLI is signed in on this
+    // computer, so the app can offer to connect one in a click. Presence only, never a token's value.
+    aiPlans?: {
+        get(): Promise<DesktopAiPlans>
     }
     // Only with the `browser` capability, in the main window. The shell draws the page itself over the
     // box the web app gives it: nothing of the web app shows above it.

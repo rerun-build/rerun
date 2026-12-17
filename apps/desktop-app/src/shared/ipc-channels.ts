@@ -69,6 +69,7 @@ export const IPC = {
     notchIslandMarkRead: 'rerun-shell:notch-island:mark-read',
     notchIslandAsk: 'rerun-shell:notch-island:ask',
     batteryMotionGet: 'rerun-shell:battery-motion:get',
+    aiPlansGet: 'rerun-shell:ai-plans:get',
     browserAttach: 'rerun-shell:browser:attach',
     browserSetBounds: 'rerun-shell:browser:set-bounds',
     browserBack: 'rerun-shell:browser:back',

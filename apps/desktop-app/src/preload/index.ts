@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { QUICK_ASK_SHORTCUT } from '@rerun/contracts'
-import type { CoworkerDockView, DesktopAdminPasswordResult, DesktopBrowserState, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, NotchIslandView, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
+import type { CoworkerDockView, DesktopAdminPasswordResult, DesktopAiPlans, DesktopBrowserState, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, NotchIslandView, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
 import { IPC, IPC_EVENTS, type FindRequest, type FindResult, type ScreenOverlayMessage, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
 
 // Runs before any script of the page, in an isolated world, in the main frame only. It asks the
@@ -146,6 +146,9 @@ if (bootstrap?.audience === 'app') {
             reducesMotion: bootstrap.batteryReducesMotion === true,
             get: () => ipcRenderer.invoke(IPC.batteryMotionGet) as Promise<boolean>,
             onChange: (callback) => subscribe<boolean>(IPC_EVENTS.batteryMotion, callback),
+        },
+        aiPlans: {
+            get: () => ipcRenderer.invoke(IPC.aiPlansGet) as Promise<DesktopAiPlans>,
         },
         browser: {
             attach: () => void ipcRenderer.invoke(IPC.browserAttach),

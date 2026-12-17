@@ -116,6 +116,12 @@ follows the server the window shows, not only the configured one.
   and a second press sends instead of putting the window away. A window the shell puts away while it
   listens stops listening and sends nothing (`quickAsk.onHidden`). The text goes to the main window through the origin's localStorage, never a
   URL a link could forge, and the main window asks it in a new conversation.
+- The AI plans signed in on this computer (`ai-plans.ts`, capability `aiPlans`): `aiPlans.get` says,
+  for Claude Code and Codex, whether the CLI is on the login shell's PATH and whether its sign-in
+  marker exists (the `Claude Code-credentials` keychain item on macOS, `~/.claude/.credentials.json`
+  elsewhere, `~/.codex/auth.json`). Presence only: `security` runs without `-w` and no file is
+  opened, so no token is ever read. The web offers once to connect the plan through the provider's
+  own sign-in (`FoundPlans` in `apps/ui`).
 - The coworker dock (`coworker-dock.ts`, capability `coworkerDock`): a transparent window as tall as
   the screen, glued to an edge (`/coworker-dock`), on top of every app and every desktop. The page
   draws the rail; outside it the clicks go through (`setIgnoreMouseEvents` with forwarding, a pointer

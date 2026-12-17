@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain, session as electronSession } from 'electron'
 import { isDesktopOpenPath, type DesktopNotification, type DesktopSettings, type DesktopUpdateState } from '@rerun/contracts'
 import { IPC, type FindRequest, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
+import { aiPlans } from './ai-plans'
 import { batteryMotionSupported, batteryReducesMotion } from './battery-motion'
 import { completeFromPastedCode, startBrowserSignIn } from './browser-sign-in'
 import { coworkerDockHandlers, resetCoworkerDock } from './coworker-dock'
@@ -104,6 +105,7 @@ export function registerIpcHandlers(): void {
     handle(IPC.notchIslandMarkRead, ['app'], notchIslandHandlers.markRead)
     handle(IPC.notchIslandAsk, ['app'], notchIslandHandlers.ask)
     handle(IPC.batteryMotionGet, ['app'], () => batteryReducesMotion())
+    handle(IPC.aiPlansGet, ['app'], () => aiPlans())
     handle(IPC.localeSet, ['app'], (_event, locale: string) => setShellLocale(String(locale).slice(0, 16)))
     handle(IPC.brandSet, ['app'], (_event, name: string | null) => setShellBrand(typeof name === 'string' && name.trim() ? name.trim().slice(0, 80) : null))
 
