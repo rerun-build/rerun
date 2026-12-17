@@ -142,20 +142,9 @@ export type SubscriptionLifecycleProps = {
 // tests, which changes with every experiment.
 export type ExperimentExposure = Record<string, string>
 
-// `composer` and `video` are calls to action in their own right: the visual band and the input
-// field replace the two buttons rather than adding to them. On mobile the hero has no composer,
-// the two buttons (`start_trial`, `explore_library`) stand in for it.
-export type HeroCta =
-    | 'start_trial'
-    | 'explore_library'
-    | 'mockup'
-    | 'video'
-    | 'composer'
-
 export type AppDownloadPlatform = 'mac' | 'windows' | 'linux' | 'ios' | 'android'
-// Where the link sits: the top bar, a hero, a section's own button, the tiles of the download section
-// or of the /download page, the devices named under the workspace picture, the web app's own dialog.
-export type AppDownloadPlacement = 'nav' | 'hero' | 'section' | 'tiles' | 'devices' | 'download_page' | 'web_app' | 'install_banner'
+// Where the link sits: the web app's own dialog, or the install banner on a phone's browser.
+type AppDownloadPlacement = 'web_app' | 'install_banner'
 
 // A paying customer, or a trial whose end charges a card.
 export type CancelFlowPhase = 'paid' | 'trial'
@@ -173,9 +162,6 @@ export type AiConnectionProps = { provider: string; method: AiConnectionMethod; 
 
 // `workspaces`: how many client workspaces the end of the trial bills.
 export type WhiteLabelTrialProps = { organization_id: string; subscription_id: string; workspaces: number }
-
-// Where the white label page's button sits: its hero, the price card, the steps, the top bar.
-export type WhiteLabelCtaPlacement = 'hero' | 'pricing' | 'steps' | 'nav'
 
 export interface AnalyticsEventMap {
     // The first touch rides every event as `ft_*`; this one adds the last.
@@ -204,9 +190,10 @@ export interface AnalyticsEventMap {
     white_label_trial_converted: WhiteLabelTrialProps
     white_label_trial_canceled: WhiteLabelTrialProps
     white_label_trial_failed: WhiteLabelTrialProps
-    // The way to it, from the landing to Stripe (RER-1272). `workspaces` on the click is the count picked
-    // on the price card, absent elsewhere. `created` on the form is an account born on the way to it.
-    white_label_cta_clicked: { placement: WhiteLabelCtaPlacement; workspaces?: number; locale: string }
+    // The way to it, from the landing to Stripe (RER-1272): the landing's click is a `cta_clicked` with
+    // `cta_id` `white_label_start`, plus this one on the price card, the only one that carries the count
+    // of workspaces picked. `created` on the form is an account born on the way to it.
+    white_label_cta_clicked: { placement: 'pricing'; workspaces: number; locale: string }
     white_label_start_viewed: { account: 'signed_in' | 'created' }
     white_label_start_submitted: { workspaces: number; trial: boolean }
     // A Checkout of the white label that expired unpaid. `organization_id` is an ended organization
@@ -399,13 +386,8 @@ export interface AnalyticsEventMap {
 
     // Exposure to the test, the first step of every funnel split by arm.
     experiment_viewed: ExperimentExposure
-    // The prompt is truncated at the source: it is free text, and matters mostly for what it says
-    // about the agents people want, not for its exact length. The rest is what the composer read in
-    // that prompt, or the suggestion it started from.
-    hero_cta_clicked: { cta: HeroCta; prompt?: string; prompt_length?: number; agent_name?: string; apps_count?: number; scheduled?: boolean; suggestion?: string }
-    // A link of the landing that downloads the desktop app or opens the mobile app's store. `arch` is the
-    // desktop build's; a phone has none.
-    app_download_clicked: { platform: AppDownloadPlatform; arch?: 'arm64' | 'x64'; placement: AppDownloadPlacement }
+    // A link of the web app that opens the mobile app's store. The landing's are a `cta_clicked`.
+    app_download_clicked: { platform: AppDownloadPlatform; placement: AppDownloadPlacement }
     // Emitted once per visit. Without it, "the field attracts nobody" cannot be told from "the field
     // attracts but does not convert", two opposite verdicts on the same variant.
     hero_composer_engaged: { via: 'typing' | 'suggestion' }
@@ -426,13 +408,12 @@ export interface AnalyticsEventMap {
     // `away_seconds` is measured on the clock, not in ticks: timers of a hidden tab are clamped to
     // one minute after five minutes, so counting them would give nonsense.
     tab_nudge_returned: { away_seconds: number; nudge_index: number; bar_shown: boolean }
-    tab_nudge_cta_clicked: { signed_in: boolean; away_seconds: number }
     // The negative signal: a bar closed by hand says something other than an ignored bar, so
     // auto-hiding emits nothing.
     tab_nudge_dismissed: { seconds_visible: number }
 
     // A template's lead magnet panel, on a phone that landed straight on the page. Its click goes
-    // out in `template_cta_clicked` with `placement: 'lead_magnet'`.
+    // out in `cta_clicked` with `cta_id` `use_template` and `section` `lead_magnet`.
     template_lead_magnet_shown: { slug: string }
     template_lead_magnet_dismissed: { slug: string; seconds_visible: number }
 

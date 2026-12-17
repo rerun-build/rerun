@@ -100,7 +100,7 @@ export function serializeExperimentVariants(variants: ExperimentVariants): strin
         .join('|')
 }
 
-// Buckets go out as super-properties rather than dedicated events: every `hero_cta_clicked` or
+// Buckets go out as super-properties rather than dedicated events: every `cta_clicked` or
 // `account_created` then carries them on its own, which is enough to split the funnel down to
 // signup without instrumenting one more surface.
 export function experimentProperties(variants: ExperimentVariants): Record<string, string> {
