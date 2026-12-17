@@ -69,13 +69,13 @@ function listRead(literal: ts.StringLiteralLike): string | null {
 
 // One person's own memberships, or their organization's own reading of its team.
 const LISTS_ALLOWED: Record<string, { reads: number; why: string }> = {
-    'app/api/_auth/workspace-members.ts': { reads: 4, why: 'the helper itself' },
+    'app/api/_auth/workspace-members.ts': { reads: 5, why: 'the helper itself' },
     'app/api/_services/account-deletion.service.ts': { reads: 1, why: 'the workspaces of the account being deleted, the ones it only runs for an organization left out' },
     'app/api/_services/default-workspace.service.ts': { reads: 1, why: 'where one account is moved to, its own workspaces first' },
     'app/api/_services/workspace-deletion.service.ts': { reads: 1, why: 'where the person deleting it lands, their own workspaces first' },
     'app/api/_services/workspace.service.ts': { reads: 1, why: "the caller's own switcher, with the client workspaces they opened" },
     'app/(authflow)/(onboarding)/welcome/page.tsx': { reads: 1, why: "the caller's own switcher" },
-    'app/(authflow)/(onboarding)/auth/mcp/page.tsx': { reads: 1, why: "the caller's own admin workspaces, to pick the one a key is issued for" },
+    'app/(authflow)/(onboarding)/auth/mcp/page.tsx': { reads: 1, why: "the caller's own workspaces whose role issues keys, to pick the one a key is issued for" },
     'supabase/session/getServerSession.ts': { reads: 3, why: "the caller's own membership and workspaces, each read with the workspace it opens, to pick one the host opens" },
     'supabase/session/SessionProvider.tsx': { reads: 3, why: "the caller's own rows with their workspaces, all that RLS answers" },
     'ee/services/organization-brand.service.ts': { reads: 1, why: 'the workspaces one account works in, the ones it only runs left out, for the brand of its sign-in email' },

@@ -1,5 +1,6 @@
 'use client'
 
+import { useCan } from '@/hooks/useBoxAccess'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import { useErrorText } from '@/hooks/useErrorText'
 import { createApiKeyAction, listApiKeysAction, revokeApiKeyAction, type ApiKeyView } from '@/app/api/_actions/api-keys.actions'
@@ -16,7 +17,6 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { SkeletonList } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { KeyIcon, PlusIcon } from '@/lib/icons'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { track } from '@rerun/analytics/client'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
@@ -34,7 +34,7 @@ export function ApiKeysPage() {
     const [busy, setBusy] = useState(false)
     const [createdKey, setCreatedKey] = useState<string | null>(null)
     const [revoking, setRevoking] = useState<ApiKeyView | null>(null)
-    const adminReason = useIsWorkspaceAdmin() ? undefined : t('adminOnly')
+    const adminReason = useCan('workspace.developers') ? undefined : t('adminOnly')
 
     const refresh = useCallback(async () => {
         const result = await listApiKeysAction()

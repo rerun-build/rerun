@@ -170,6 +170,13 @@ describe('revokeApiKeyAction', () => {
 })
 
 describe('listApiKeysAction', () => {
+    it('refuses a member whose role lacks the developers permission', async () => {
+        const db = database(table => (table === 'api_keys' ? { data: [{ id: 'a', name: 'Live', key_prefix: 'rk_a', created_by: null, last_used_at: null, created_at: new Date().toISOString(), expires_at: null }] } : undefined), 'member')
+
+        await expect(listApiKeysAction()).resolves.toEqual({ ok: false, error: 'Only an admin can manage API keys', code: 'adminOnlyApiKeys' })
+        expect(db.chainsOn('api_keys')).toHaveLength(0)
+    })
+
     it('leaves out a key past its expiry', async () => {
         const past = new Date(Date.now() - 1000).toISOString()
         const future = new Date(Date.now() + 60_000).toISOString()

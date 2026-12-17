@@ -15,7 +15,6 @@ const mocks = vi.hoisted(() => ({ workspace: null as unknown, role: 'admin', ref
 vi.mock('@/supabase/session/SessionProvider', () => ({
     useSession: () => ({ workspace: mocks.workspace, role: mocks.role, user: { id: 'member' }, refreshWorkspace: async () => {}, session: null }),
     useOptionalSession: () => ({ workspace: mocks.workspace }),
-    useIsWorkspaceAdmin: () => mocks.role === 'admin',
 }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 vi.mock('@/app/api/_actions/workspace-brand.actions', () => ({ loadWorkspaceBrandAction: mocks.loadBrand }))
@@ -172,7 +171,7 @@ describe('a managed workspace put away by its organization', () => {
 
     it('has no upgrade pill, no billing command and a closed API panel', async () => {
         expect(await draw(createElement(UpgradePill))).toBe('')
-        const gates = { managed: true, apiPausedReason: 'paused', workspaceAdmin: true, apiEntitled: false, needsMachineReason: 'paused', assistantReady: false, hasChangelog: false, darkTheme: false, supportAvailable: true }
+        const gates = { managed: true, apiPausedReason: 'paused', allowed: { settings: true, billing: true, developers: true }, apiEntitled: false, needsMachineReason: 'paused', assistantReady: false, hasChangelog: false, darkTheme: false, supportAvailable: true }
         const commands = buildControlCommands(gates)
         expect(commands.map(command => command.id)).not.toContain('billing')
         expect(commands.find(command => command.id === 'api_keys')).toMatchObject({ paid: false, disabledReason: 'paused' })

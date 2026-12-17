@@ -31,7 +31,7 @@ type ToolOutput = { ok: true; note?: string } | { ok: false; error: string }
 // `managed`: an organization runs the workspace and handles its plan.
 // `features`: what that organization leaves its client, all of it when left out.
 // `simpleView`: the chat sits in the middle of the Simple view, so its own card opens beside it.
-export type ForemanClientGates = { apiEntitled: boolean; isAdmin: boolean; vaultOpen: boolean; managed?: boolean; features?: WorkspaceFeatures; simpleView?: boolean }
+export type ForemanClientGates = { apiEntitled: boolean; settingsAllowed: boolean; developersAllowed: boolean; vaultOpen: boolean; managed?: boolean; features?: WorkspaceFeatures; simpleView?: boolean }
 
 const PANEL_FEATURES: Partial<Record<SettingsPanel, WorkspaceFeature>> = {
     billing: 'billing',
@@ -108,8 +108,8 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
             if (!panel) return { ok: false, error: unknownTab(requested, SETTINGS_PANEL_LABELS, 'panel') }
             const panelFeature = PANEL_FEATURES[panel]
             if (panelFeature && !features[panelFeature]) return { ok: false, error: `The ${SETTINGS_PANEL_LABELS[panel]} panel ${CLOSED_BY_ORGANIZATION}` }
-            if ((panel === 'workspace' || panel === 'api_keys') && !gates.isAdmin) {
-                return { ok: false, error: `Only an admin of the workspace can open the ${SETTINGS_PANEL_LABELS[panel]} panel, and this user is a member. Say so, and suggest they ask an admin.` }
+            if ((panel === 'workspace' && !gates.settingsAllowed) || (panel === 'api_keys' && !gates.developersAllowed)) {
+                return { ok: false, error: `The role of this user does not open the ${SETTINGS_PANEL_LABELS[panel]} panel. Say so, and suggest they ask someone whose role does.` }
             }
             if (gates.managed && panel === 'billing') {
                 return { ok: false, error: 'This workspace has no billing panel: its plan, its credits and its payments are handled by the team that runs it. Say so in one line.' }

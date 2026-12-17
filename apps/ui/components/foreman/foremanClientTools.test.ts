@@ -18,8 +18,8 @@ const { runForemanClientTool } = await import('./foremanClientTools')
 const { useForemanStore } = await import('@/stores/foreman.store')
 const { useSimpleDetailsStore } = await import('@/stores/simple-details.store')
 
-const admin = { apiEntitled: true, isAdmin: true, vaultOpen: true }
-const member = { ...admin, isAdmin: false }
+const admin = { apiEntitled: true, settingsAllowed: true, developersAllowed: true, vaultOpen: true }
+const member = { ...admin, settingsAllowed: false, developersAllowed: false }
 
 describe('open_settings', () => {
     beforeEach(() => vi.clearAllMocks())
@@ -30,7 +30,7 @@ describe('open_settings', () => {
         for (const panel of ['workspace', 'api_keys']) {
             const out = runForemanClientTool('open_settings', { panel }, member)
             expect(out.ok).toBe(false)
-            expect(out.ok ? '' : out.error).toContain('Only an admin')
+            expect(out.ok ? '' : out.error).toContain('does not open')
         }
         expect(mocks.openWorkspacePanel).not.toHaveBeenCalled()
     })

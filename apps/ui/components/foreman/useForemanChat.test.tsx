@@ -38,7 +38,7 @@ vi.mock('@/components/foreman/useForemanSurface', () => ({ refreshForemanSurface
 vi.mock('@/components/foreman/foremanClientTools', () => ({ isForemanClientTool: () => false, runForemanClientTool: vi.fn() }))
 vi.mock('@/app/api/_actions/agent.actions', () => ({ getRunAction: vi.fn() }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
-vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: null }), useIsWorkspaceAdmin: () => true }))
+vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: null, role: 'admin' }) }))
 
 const { useForemanChat } = await import('@/components/foreman/useForemanChat')
 const { useForemanStore } = await import('@/stores/foreman.store')

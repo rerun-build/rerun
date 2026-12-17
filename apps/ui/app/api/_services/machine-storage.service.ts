@@ -2,7 +2,7 @@ import { isStoragePackOffered } from '@rerun/cloud/billing'
 import { agentAddress, OTHER_COWORKERS_PLACE_ID, type MachineStorage, type MachineStorageView, type StoragePlace, type StorageRef } from '@rerun/contracts'
 
 import { actorFromContext, visibleAgentIds } from '@/app/api/_auth/access'
-import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { contextPermissions, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { agentFilesBase, clearMachineStorage, deleteFile, getMachineStorage, SHARED_FILES_BASE } from '@/lib/engine/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -12,7 +12,7 @@ const STORAGE_AGENT_COLUMNS = ['name', 'kind', 'engine_agent_id'] as const
 
 function addStorageFor(ctx: WorkspaceContext): MachineStorageView['addStorage'] {
     if (!isStoragePackOffered(ctx.workspace)) return null
-    return ctx.role === 'admin' ? 'yes' : 'adminOnly'
+    return contextPermissions(ctx).has('workspace.billing') ? 'yes' : 'adminOnly'
 }
 
 // The coworkers by their name in the app. A member kept out of some Box sees what the coworkers there
@@ -41,7 +41,7 @@ async function asSeenBy(ctx: WorkspaceContext, storage: MachineStorage): Promise
 
 // The Storage page: what fills the disk of the workspace's machine, measured by its engine.
 export async function readMachineStorageView(ctx: WorkspaceContext, { fresh = false }: { fresh?: boolean } = {}): Promise<MachineStorageView> {
-    const base = { canFree: ctx.role === 'admin', addStorage: addStorageFor(ctx) }
+    const base = { canFree: contextPermissions(ctx).has('workspace.machine'), addStorage: addStorageFor(ctx) }
     try {
         const answer = await getMachineStorage(await getWorkspaceConnection(ctx.workspace.id), { fresh })
         if (!answer) return { ...base, state: 'outdated', storage: null, measuring: false }
@@ -52,7 +52,7 @@ export async function readMachineStorageView(ctx: WorkspaceContext, { fresh = fa
     }
 }
 
-// Frees what an admin picked, one after the other, then asks the engine to measure again. A file goes
+// Frees what a role that manages the machine picked, one after the other, then asks the engine to measure again. A file goes
 // through the files routes of the engine, which keep it inside the coworker's workspace or the shared
 // folder; a cache is only ever one the engine lists.
 export async function freeMachineStorage(ctx: WorkspaceContext, refs: readonly StorageRef[]): Promise<MachineStorageView> {

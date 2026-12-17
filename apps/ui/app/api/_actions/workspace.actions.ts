@@ -3,7 +3,8 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
-import { AuthorizationError, requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { BASE_PLAN_SLUG, baseLimitsToColumns, SIGNUP_BUDGET_MICROS } from '@rerun/cloud/billing'
 import { grantRerunTopup } from '@rerun/cloud/billing.server'
 import { BLOB_ILLUSTRATIONS, randomBlob } from '@/lib/blobs/catalog'
@@ -65,7 +66,7 @@ export async function switchWorkspaceAction(workspaceId: number): Promise<Action
 // `icon_url` is rendered as a bare <img>, down to anonymous pages, so a file or a link is fetched and
 // re-hosted in our bucket here, and only that address is written.
 export async function updateWorkspaceAction(formData: FormData): Promise<ActionResult> {
-    const ctx = await requireAdminContext('adminOnlySettings').catch((err: unknown) => {
+    const ctx = await requirePermission('workspace.settings', 'adminOnlySettings').catch((err: unknown) => {
         if (err instanceof AuthorizationError) return err
         throw err
     })
@@ -146,8 +147,8 @@ export async function createWorkspaceAction(name: string, iconUrl?: string): Pro
 // Why the open workspace cannot be deleted from its settings, if it cannot.
 export async function getWorkspaceDeletionStatusAction(): Promise<ActionResult<WorkspaceDeletionStatus>> {
     try {
-        const { supabase, userId, role, workspace } = await requireWorkspaceContext()
-        return { ok: true, ...(await workspaceDeletionStatus({ supabase, userId, role, workspaceId: workspace.id })) }
+        const { supabase, userId, role, permissions, workspace } = await requireWorkspaceContext()
+        return { ok: true, ...(await workspaceDeletionStatus({ supabase, userId, role, permissions, workspaceId: workspace.id })) }
     } catch (err) {
         return failureOf(err, 'generic')
     }
@@ -157,8 +158,8 @@ export async function getWorkspaceDeletionStatusAction(): Promise<ActionResult<W
 // theirs when this answers: the tab only has to follow.
 export async function deleteWorkspaceAction(params: { confirmation: string }): Promise<ActionResult> {
     try {
-        const { supabase, userId, role, workspace } = await requireWorkspaceContext()
-        await deletePersonalWorkspace({ supabase, userId, role, workspaceId: workspace.id }, params.confirmation)
+        const { supabase, userId, role, permissions, workspace } = await requireWorkspaceContext()
+        await deletePersonalWorkspace({ supabase, userId, role, permissions, workspaceId: workspace.id }, params.confirmation)
         return { ok: true }
     } catch (err) {
         if (err instanceof AppError) return failure(err.code, err.params)

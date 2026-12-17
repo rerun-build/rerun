@@ -3,7 +3,7 @@ import * as React from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { AppNotice as AppNoticeEmail, renderEmail } from '@rerun/emails'
 import { emailTranslator } from '@rerun/emails/i18n'
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { membersWithPermission } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -69,8 +69,7 @@ async function emailMembers(supabase: Client, workspaceId: number, notice: AppNo
     const resend = getResendClient()
     if (!resend) return
 
-    const { data: admins } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId, role: 'admin' })
-    const userIds = (admins ?? []).map(admin => admin.user_id)
+    const userIds = await membersWithPermission(supabase, workspaceId, 'apps.paid')
     if (userIds.length === 0) return
     const { data: users } = await selectMany(supabase, 'users', ['id', 'email_notification_prefs'] as const, { id: userIds })
     const recipients = (users ?? []).filter(user => wantsCategoryEmail(user.email_notification_prefs, 'billing'))

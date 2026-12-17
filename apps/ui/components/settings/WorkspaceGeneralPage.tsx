@@ -1,5 +1,6 @@
 'use client'
 
+import { useCan } from '@/hooks/useBoxAccess'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
@@ -22,7 +23,7 @@ import { CheckIcon, GlobeIcon, Loader2Icon, UploadIcon } from '@/lib/icons'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { cn } from '@/lib/utils'
 import { LOGO_ACCEPT, logoLinkImageUrl, NO_LOGO_FOUND, readLogoLink, type LogoLink } from '@/lib/workspace/logo-input'
-import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { DEFAULT_LOCALE, isStableLocale, localeNativeName, stableLocales, type Locale } from '@rerun/i18n'
 import { useTranslations } from 'next-intl'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -43,7 +44,7 @@ const VISIBLE_ILLUSTRATIONS = 10
 export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIconUrl?: string; onClose: () => void }) {
     const t = useTranslations('workspace.settings')
     const { workspace, refreshWorkspace } = useSession()
-    const isAdmin = useIsWorkspaceAdmin()
+    const canEdit = useCan('workspace.settings')
     const policy = usePublishPolicyDraft(!!workspace)
     if (!workspace) return null
 
@@ -68,7 +69,7 @@ export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIco
         </>
     )
 
-    return <WorkspaceSettingsForm workspace={workspace} fallbackIconUrl={fallbackIconUrl} onSave={save} onCancel={onClose} extra={extra} showLanguage disabledReason={isAdmin ? undefined : t('adminOnly')} />
+    return <WorkspaceSettingsForm workspace={workspace} fallbackIconUrl={fallbackIconUrl} onSave={save} onCancel={onClose} extra={extra} showLanguage disabledReason={canEdit ? undefined : t('adminOnly')} />
 }
 
 function WorkspaceSettingsForm({

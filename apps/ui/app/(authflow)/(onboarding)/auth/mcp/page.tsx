@@ -2,12 +2,13 @@ import type { Database } from '@/app/api/database.types'
 import { OnboardingHeading, OnboardingPage, OnboardingStepLayout } from '@/components/onboarding/OnboardingPage'
 import { LazyShowcase } from '@/components/onboarding/panels/LazyPanels'
 import { accountLabel } from '@/lib/auth/placeholder-email'
+import { ROLE_OF_MEMBERSHIP, permissionsOfMembership } from '@/lib/auth/role-permissions'
 import { readSettledUser } from '@/lib/auth/two-step/gate'
 import { MCP_ORGANIZATION_AUTHORIZE_PATH } from '@/lib/mcp/connect'
 import { audienceOfResource, authorizationRedirect, readAuthorizeRequest } from '@/lib/mcp/oauth-server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { createClient } from '@/supabase/server'
-import { selectMany } from '@/supabase/supabase-helpers'
+import { selectMany, selectManyWithJoins } from '@/supabase/supabase-helpers'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getTranslations } from 'next-intl/server'
@@ -36,7 +37,7 @@ export default async function McpAuthorizePage({ searchParams }: { searchParams:
     const supabase = await createClient()
     const settled = await readSettledUser(supabase)
     const user = settled && !settled.is_anonymous ? settled : null
-    const workspaces = user ? await adminWorkspaces(supabase, user.id) : []
+    const workspaces = user ? await developerWorkspaces(supabase, user.id) : []
 
     return (
         <McpConsent
@@ -50,11 +51,12 @@ export default async function McpAuthorizePage({ searchParams }: { searchParams:
     )
 }
 
-// Only an admin issues a key. A workspace that may not use the API is shown, refused, after the others.
-async function adminWorkspaces(supabase: SupabaseClient<Database>, userId: string): Promise<ConsentWorkspace[]> {
-    const { data: memberships, error } = await selectMany(supabase, 'workspace_members', ['workspace_id'] as const, { user_id: userId, role: 'admin' })
+// Only a role with the developers' permission issues a key. A workspace that may not use the API is
+// shown, refused, after the others.
+async function developerWorkspaces(supabase: SupabaseClient<Database>, userId: string): Promise<ConsentWorkspace[]> {
+    const { data: memberships, error } = await selectManyWithJoins(supabase, 'workspace_members', ['workspace_id', 'role'] as const, ROLE_OF_MEMBERSHIP, { user_id: userId })
     if (error) throw error
-    const ids = (memberships ?? []).map(membership => membership.workspace_id)
+    const ids = (memberships ?? []).filter(membership => permissionsOfMembership(membership).has('workspace.developers')).map(membership => membership.workspace_id)
     if (ids.length === 0) return []
     const { data } = await selectMany(createServiceRoleClient(), 'workspaces', ['id', 'name', 'subscription_status'] as const, { id: ids })
     return (data ?? [])

@@ -3,7 +3,7 @@ import type { VaultItemSummary } from '@rerun/contracts'
 import { pushNotification } from '@rerun/cloud/email'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { membersWithPermission } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -45,8 +45,7 @@ export async function alertLostVaultEntry(workspaceId: number, itemId: string): 
         })
         if (!item) return
         const supabase = createServiceRoleClient()
-        const { data: admins } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId, role: 'admin' })
-        const adminIds = (admins ?? []).map(admin => admin.user_id)
+        const adminIds = await membersWithPermission(supabase, workspaceId, 'apps.manageShared')
         if (!adminIds.length) return
         await notifyAdmins(supabase, workspaceId, item, adminIds)
         await emailAdmins(supabase, workspaceId, item)
@@ -105,7 +104,7 @@ async function emailAdmins(supabase: Client, workspaceId: number, item: VaultIte
     const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['name'] as const, { id: workspaceId })
     if (!workspace) return
     const brand = await workspaceBrand(workspaceId)
-    const alert = { workspaceId, key: alertKey(workspaceId, item.id), awayOnly: true, reopenAfterMs: FORGOTTEN_AFTER_MS, brand }
+    const alert = { workspaceId, permission: 'apps.manageShared' as const, key: alertKey(workspaceId, item.id), awayOnly: true, reopenAfterMs: FORGOTTEN_AFTER_MS, brand }
     const adminIds = await adminsToAlert(supabase, alert)
     if (!adminIds.length) return
     const coworkers = await holders(supabase, workspaceId, item)

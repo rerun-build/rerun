@@ -1,9 +1,9 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { RERUN_BRAND, type Brand } from '@rerun/contracts'
+import { RERUN_BRAND, type Brand, type PermissionKey } from '@rerun/contracts'
 import type { Locale } from '@rerun/i18n'
 
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { membersWithPermission } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import type { SendEmailResult } from '@/lib/email/client'
@@ -21,6 +21,8 @@ type IncidentUpdate = Database['public']['Tables']['notification_incidents']['Up
 
 export type AdminAlert = {
     workspaceId: number
+    /** Who it reaches: the members whose role holds the permission of its subject. */
+    permission: PermissionKey
     /** What stopped the coworkers. One email per admin for it, until `resolveAlert` closes it. */
     key: string
     /** Leaves alone the admins who have the app open: they see it there. */
@@ -32,9 +34,8 @@ export type AdminAlert = {
 }
 
 /** The admins this alert still has to reach. An alert is about the account, not about one run: the Email switch does not decide. */
-export async function adminsToAlert(supabase: Client, { workspaceId, key, awayOnly, reopenAfterMs }: AdminAlert, now: Date = new Date()): Promise<string[]> {
-    const { data: admins } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId, role: 'admin' })
-    const adminIds = (admins ?? []).map(admin => admin.user_id)
+export async function adminsToAlert(supabase: Client, { workspaceId, permission, key, awayOnly, reopenAfterMs }: AdminAlert, now: Date = new Date()): Promise<string[]> {
+    const adminIds = await membersWithPermission(supabase, workspaceId, permission)
     if (!adminIds.length) return []
 
     if (reopenAfterMs) {

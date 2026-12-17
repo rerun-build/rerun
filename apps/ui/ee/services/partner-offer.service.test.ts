@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { requireAdminContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { sendPartnerOfferEmail } from '@/app/api/_services/email.service'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { fakeSupabase, writeMethodOf, type FakeSupabase } from '@/test/supabase-fake'
@@ -10,7 +10,7 @@ import { claimPartnerOffer, createPartnerOfferCheckoutUrl, deliverPartnerOfferCh
 import { rewardReferral } from './referral.service'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()), requireAdminContext: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
 vi.mock('./billing/checkout', () => ({ refuseSecondPlanSubscription: vi.fn() }))
 vi.mock('./billing/webhooks', () => ({ applySubscriptionToWorkspace: vi.fn(), adoptCheckoutPaymentMethodAsDefault: vi.fn(), stampFirstPlanPayment: vi.fn() }))
 vi.mock('./referral.service', () => ({ rewardReferral: vi.fn() }))
@@ -28,7 +28,7 @@ let db: FakeSupabase
 let workspaceRow: Record<string, unknown>
 
 function signedIn({ anonymous = false } = {}) {
-    vi.mocked(requireAdminContext).mockResolvedValue({ workspace: { id: 7 }, authUser: { id: 'user-1', is_anonymous: anonymous }, supabase: db.client } as never)
+    vi.mocked(requirePermission).mockResolvedValue({ workspace: { id: 7 }, authUser: { id: 'user-1', is_anonymous: anonymous }, supabase: db.client } as never)
 }
 
 beforeEach(() => {

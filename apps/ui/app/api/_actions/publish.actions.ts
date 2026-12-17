@@ -1,7 +1,8 @@
 'use server'
 
 import { assertAgentInWorkspace, requireLightSessionActor, visibleAgentIds, type Actor } from '@/app/api/_auth/access'
-import { requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { EMAIL_DELIVERY } from '@rerun/cloud/email'
 import { effectivePolicy, isPublishPolicy, isPublishedAccess, type PublishPolicy } from '@/lib/published/access'
@@ -185,12 +186,12 @@ export async function getPublishSettingsAction(): Promise<PublishSettings | null
     }
 }
 
-// An admin's to change. "Nothing goes public" closes the links already public on the way.
+// The public publishing permission's to change. "Nothing goes public" closes the links already public on the way.
 export async function updatePublishPolicyAction(policy: PublishPolicy): Promise<ActionResult<{ closed: number }>> {
     try {
         await requireFeatureContext('publish')
         if (!isPublishPolicy(policy)) return failure('unknownPolicy')
-        const { workspace, supabase } = await requireAdminContext('adminOnlyPublishing')
+        const { workspace, supabase } = await requirePermission('publishing.public', 'adminOnlyPublishing')
         const { error } = await supabase
             .from('workspaces')
             .update<Database['public']['Tables']['workspaces']['Update']>({ publish_policy: policy })

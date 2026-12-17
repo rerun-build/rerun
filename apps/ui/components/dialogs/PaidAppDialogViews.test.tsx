@@ -6,7 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AppsOverview } from '@/lib/apps/types'
 
 vi.mock('@/hooks/useCatalogServices', () => ({ useCatalogServices: () => ({ resolved: new Map() }) }))
-vi.mock('@/supabase/session/SessionProvider', () => ({ useIsWorkspaceAdmin: () => true }))
+vi.mock('@/supabase/session/SessionProvider', () => ({}))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCan: () => true }))
 vi.mock('@/components/brand/useWorkspaceManager', () => ({ useWorkspaceManager: () => ({ name: 'Nordlys', supportEmail: null, billingUrl: null }) }))
 
 const { WhatsappProDialogView } = await import('./WhatsappProDialogView')

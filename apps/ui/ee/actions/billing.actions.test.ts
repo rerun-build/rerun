@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createTranslator } from 'use-intl'
 import frenchErrors from '@rerun/i18n/messages/fr/errors.json'
 
-import { requireAdminContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import * as billing from '@/ee/services/billing'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
 import { stripe } from '@/ee/lib/billing/stripe'
@@ -22,7 +22,7 @@ import {
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
-vi.mock('@/app/api/_auth/ownership', () => ({ requireAdminContext: vi.fn(), requireWorkspaceId: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getServerSession: async () => ({ workspace: { id: 42, organization_id: null } }) }))
 vi.mock('@/app/api/_services/getting-started.service', () => ({ markPaymentMethodAdded: vi.fn() }))
 vi.mock('@/lib/ads/server-conversions', () => ({ reportRequestConversion: vi.fn() }))
@@ -48,11 +48,10 @@ const SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 1, slack_slot
 
 beforeEach(() => {
     vi.resetAllMocks()
-    vi.mocked(requireWorkspaceId).mockResolvedValue(42)
-    vi.mocked(requireAdminContext).mockResolvedValue({ workspace: { id: 42 }, role: 'admin' } as never)
+    vi.mocked(requirePermission).mockResolvedValue({ workspace: { id: 42 }, role: 'admin' } as never)
 })
 
-describe('a member who is not an admin', () => {
+describe('a member whose role does not pay', () => {
     const writes: [string, () => Promise<unknown>][] = [
         ['createPlanCheckoutAction', () => createPlanCheckoutAction(SELECTION)],
         ['updatePlanCheckoutAction', () => updatePlanCheckoutAction('cs_1', SELECTION)],
@@ -65,20 +64,23 @@ describe('a member who is not an admin', () => {
     ]
 
     it.each(writes)('is refused %s before anything reaches Stripe', async (_name, action) => {
-        vi.mocked(requireAdminContext).mockRejectedValue(new Error('Only an admin can manage billing'))
+        vi.mocked(requirePermission).mockRejectedValue(new Error('Only an admin can manage billing'))
 
         await expect(action()).resolves.toEqual({ ok: false, error: 'Only an admin can manage billing' })
         expect(stripe.checkout.sessions.retrieve).not.toHaveBeenCalled()
         for (const fn of Object.values(billing)) if (vi.isMockFunction(fn)) expect(fn).not.toHaveBeenCalled()
     })
 
-    it('still reads the subscription and the invoices', async () => {
-        vi.mocked(requireAdminContext).mockRejectedValue(new Error('Only an admin can manage billing'))
-        vi.mocked(billing.getSubscriptionState).mockResolvedValue(null)
-        vi.mocked(billing.listInvoices).mockResolvedValue([])
+    it('reads neither the subscription, the invoices nor the price of a plan change', async () => {
+        vi.mocked(requirePermission).mockRejectedValue(new Error('Only an admin can manage billing'))
 
-        await expect(getSubscriptionStateAction()).resolves.toEqual({ ok: true, state: null })
-        await expect(listInvoicesAction()).resolves.toEqual({ ok: true, invoices: [] })
+        await expect(getSubscriptionStateAction()).resolves.toEqual({ ok: false, error: 'Only an admin can manage billing' })
+        await expect(listInvoicesAction()).resolves.toEqual({ ok: false, error: 'Only an admin can manage billing' })
+        await expect(previewPlanChangeAction(SELECTION)).resolves.toEqual({ ok: false, error: 'Only an admin can manage billing' })
+        expect(requirePermission).toHaveBeenCalledWith('workspace.billing', 'adminOnlyBilling')
+        expect(billing.getSubscriptionState).not.toHaveBeenCalled()
+        expect(billing.listInvoices).not.toHaveBeenCalled()
+        expect(billing.previewPlanChange).not.toHaveBeenCalled()
     })
 })
 

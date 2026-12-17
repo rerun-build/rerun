@@ -1,5 +1,7 @@
 'use server'
 
+import { memberActor } from '@/app/api/_auth/access'
+import { assertPermission } from '@/app/api/_auth/permissions'
 import { brandSignature } from '@/app/api/_auth/signature'
 import { readSettledUser } from '@/lib/auth/two-step/gate'
 import { accountLabel } from '@/lib/auth/placeholder-email'
@@ -28,15 +30,12 @@ export async function approveMcpAuthorization(authorization: McpAuthorization, w
         const user = await readSettledUser(await createClient())
         if (!user || user.is_anonymous) return failure('notAuthenticated')
 
-        const supabase = createServiceRoleClient()
-        const [{ data: membership }, { data: workspace }] = await Promise.all([
-            selectMaybeSingle(supabase, 'workspace_members', ['role', 'organization_staff'] as const, { user_id: user.id, workspace_id: workspaceId }),
-            selectMaybeSingle(supabase, 'workspaces', ['id', 'subscription_status', 'organization_id'] as const, { id: workspaceId }),
-        ])
-        if (!membership || membership.role !== 'admin' || !workspace) throw new AppError('adminOnlyApiKeys')
+        const [member, { data: workspace }] = await Promise.all([memberActor(workspaceId, user.id), selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['id', 'subscription_status', 'organization_id'] as const, { id: workspaceId })])
+        if (!member || !workspace) throw new AppError('adminOnlyApiKeys')
+        await assertPermission(member, 'workspace.developers', 'adminOnlyApiKeys')
         if (!isWorkspaceApiEntitled(workspace)) return failure(isManagedWorkspace(workspace) ? 'managedWorkspacePaused' : 'apiNeedsSubscription')
 
-        const signer = { organizationStaff: membership.organization_staff, workspace: { id: workspaceId } }
+        const signer = { organizationStaff: member.organizationStaff, workspace: { id: workspaceId } }
         const { key, keyId } = await issueApiKey({
             workspaceId,
             userId: user.id,

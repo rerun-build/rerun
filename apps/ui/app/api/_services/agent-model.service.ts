@@ -1,5 +1,6 @@
 import 'server-only'
-import { AccessDeniedError, actorFromContext, isAdminActor, type AccessLevel, type Actor } from '@/app/api/_auth/access'
+import { actorFromContext, type AccessLevel, type Actor } from '@/app/api/_auth/access'
+import { assertPermission } from '@/app/api/_auth/permissions'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { resolveRunTarget } from '@/app/api/_services/chat.service'
 import { readModelPins } from '@/app/api/_services/model-pins.service'
@@ -83,7 +84,7 @@ export type SmartRoutingForAll = { switched: number; alreadyOn: number; failed: 
 // Every coworker of the workspace on Smart routing at once, each keeping its model as its fallback and
 // its own routes. One that fails is named, and the others still go.
 export async function enableSmartRoutingForAllCoworkers(actor: Actor, workspaceId: number): Promise<SmartRoutingForAll> {
-    if (!isAdminActor(actor)) throw new AccessDeniedError('adminOnlyAiProviders')
+    await assertPermission(actor, 'ai.providers', 'adminOnlyAiProviders')
     const conn = await getWorkspaceConnection(workspaceId)
     if (!(await supportsModelRoutes(conn))) throw new AppError('smartRoutingNeedsUpdate')
     const { routes } = await listConnections(conn)

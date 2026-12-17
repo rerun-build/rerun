@@ -6,7 +6,8 @@ import { getMachineDiskAlertAction } from './machine.actions'
 vi.mock('@rerun/cloud/engines', () => ({ readMachine: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', async () => {
     const errors = await import('@/app/api/_auth/errors')
-    return { ...errors, requireWorkspaceContext: vi.fn() }
+    const { legacyPermissions } = await import('@/lib/auth/role-permissions')
+    return { ...errors, requireWorkspaceContext: vi.fn(), contextPermissions: (ctx: { role: 'admin' | 'member' }) => legacyPermissions(ctx.role) }
 })
 
 const PRO = { id: 7, plan: 'base', subscription_status: 'active', organization_id: null }

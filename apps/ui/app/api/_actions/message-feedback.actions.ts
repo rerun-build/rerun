@@ -1,7 +1,7 @@
 'use server'
 
 import type { Database } from '@/app/api/database.types'
-import { assertAgentInWorkspace, assertSessionInWorkspace, isAdminActor, requireLightSessionActor } from '@/app/api/_auth/access'
+import { assertAgentInWorkspace, assertSessionInWorkspace, can, requireLightSessionActor } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { conversationRef } from '@/app/api/_services/conversation-ref.service'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -72,11 +72,11 @@ export async function rateMessageAction(input: z.input<typeof rateSchema>): Prom
     return { ok: true, id: data.id }
 }
 
-// A vote on a coworker's message is reached through that coworker, like its conversation. The
-// foreman's have no coworker and stay the workspace's.
+// A vote on a coworker's message is reached through that coworker, like its conversation, unless the
+// role reaches every Box. The foreman's have no coworker and stay the workspace's.
 async function reachableFeedbackWorkspaceId(id: string): Promise<number> {
     const actor = await requireLightSessionActor()
-    if (isAdminActor(actor)) return actor.workspaceId
+    if (can(actor, 'boxes.manageAll')) return actor.workspaceId
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'message_feedback', ['agent_id'] as const, { id, workspace_id: actor.workspaceId })
     if (data?.agent_id) await assertAgentInWorkspace(data.agent_id, 'use', actor)
     return actor.workspaceId

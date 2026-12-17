@@ -39,7 +39,7 @@ describe('set_name', () => {
     })
 
     it('refuses a member, who cannot rename what the whole workspace reads', async () => {
-        await expect(dispatchForemanHubTool(member, 'set_name', { name: 'Max' })).rejects.toThrow(/Only an admin/)
+        await expect(dispatchForemanHubTool(member, 'set_name', { name: 'Max' })).rejects.toThrow(/role does not let them/)
         expect(saveForemanName).not.toHaveBeenCalled()
     })
 
@@ -80,7 +80,7 @@ describe('save_company_website', () => {
         await expect(dispatchForemanHubTool(admin, 'save_company_website', { url: 'linkedin.com/company/acme' })).rejects.toThrow(/linkedin\.com is a platform/)
         mocks.readCompanySite.mockResolvedValue(null)
         await expect(dispatchForemanHubTool(admin, 'save_company_website', { url: 'acme' })).rejects.toThrow(/website address/)
-        await expect(dispatchForemanHubTool(member, 'save_company_website', { url: 'acme.com' })).rejects.toThrow(/Only an admin/)
+        await expect(dispatchForemanHubTool(member, 'save_company_website', { url: 'acme.com' })).rejects.toThrow(/role does not let them/)
         expect(mocks.saveCompanySite).not.toHaveBeenCalled()
     })
 })
@@ -113,7 +113,7 @@ describe('invite_members', () => {
     })
 
     it('refuses a member, an empty list and a batch too large', async () => {
-        await expect(dispatchForemanHubTool(member, 'invite_members', { emails: ['bo@acme.test'] })).rejects.toThrow(/Only an admin/)
+        await expect(dispatchForemanHubTool(member, 'invite_members', { emails: ['bo@acme.test'] })).rejects.toThrow(/role does not let them/)
         await expect(dispatchForemanHubTool(admin, 'invite_members', { emails: [] })).rejects.toThrow(/confirmed/)
         await expect(dispatchForemanHubTool(admin, 'invite_members', { emails: Array.from({ length: 11 }, (_, i) => `p${i}@acme.test`) })).rejects.toThrow(/at most 10/)
         expect(mocks.inviteMember).not.toHaveBeenCalled()

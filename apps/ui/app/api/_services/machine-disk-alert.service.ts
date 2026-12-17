@@ -88,7 +88,7 @@ export async function alertMachineDisk(supabase: Client, workspace: DiskWorkspac
     if (email !== 'send') return false
 
     const brand = await workspaceBrand(workspace.id)
-    const alert: AdminAlert = { workspaceId: workspace.id, key: diskAlertKey(workspace.id), brand }
+    const alert: AdminAlert = { workspaceId: workspace.id, permission: 'workspace.machine', key: diskAlertKey(workspace.id), brand }
     const adminIds = await adminsToAlert(supabase, alert)
     if (!adminIds.length) return false
     const billingUrl = `${brandAppUrl(brand)}/?${WORKSPACE_PARAM}=${workspace.id}&billing=storage`

@@ -6,7 +6,7 @@ import type { BoxBackupModels, BoxConnection } from '@/lib/engine/types'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
 // The panel the group sits in reads the session; the group itself only needs its props.
-vi.mock('@/supabase/session/SessionProvider', () => ({ useIsWorkspaceAdmin: () => true }))
+vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ role: 'admin' }) }))
 vi.mock('@/hooks/useWorkspaceConnections', () => ({ useWorkspaceConnections: () => ({}) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 

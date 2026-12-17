@@ -20,7 +20,7 @@ const INVOICE: DeclinedInvoice = { id: 'in_1', amountDueCents: 1762, currency: '
 function database(overrides: Tables = {}) {
     const tables: Tables = {
         workspaces: { data: { id: 1, name: 'Acme', trial_ends_at: '2026-06-30T00:00:00Z', first_paid_at: '2026-07-05T06:10:00.000Z' } },
-        workspace_members: { data: [{ user_id: 'owner' }] },
+        workspace_members: { data: [{ user_id: 'owner', role: 'admin' }] },
         lifecycle_emails: {},
         ...overrides,
     }
@@ -58,12 +58,21 @@ describe('sendPaymentFailedNotice', () => {
     })
 
     it('writes to every admin', async () => {
-        const db = database({ workspace_members: { data: [{ user_id: 'owner' }, { user_id: 'second' }] } })
+        const db = database({ workspace_members: { data: [{ user_id: 'owner', role: 'admin' }, { user_id: 'second', role: 'admin' }] } })
 
         await sendPaymentFailedNotice(db.client, 1, INVOICE, NOW)
 
         expect(sendPaymentFailedEmail).toHaveBeenCalledTimes(2)
         expect(db.writes('lifecycle_emails').map(write => (write.payload as { user_id: string }).user_id)).toEqual(['owner', 'second'])
+    })
+
+    it('writes to the roles that pay, never to a member whose role does not', async () => {
+        const billing = { id: 'role-billing', kind: 'default', permissions: ['workspace.usage', 'workspace.billing'] }
+        const db = database({ workspace_members: { data: [{ user_id: 'owner', role: 'admin' }, { user_id: 'teammate', role: 'member' }, { user_id: 'accountant', role: 'member', roleRow: billing }] } })
+
+        await sendPaymentFailedNotice(db.client, 1, INVOICE, NOW)
+
+        expect(db.writes('lifecycle_emails').map(write => (write.payload as { user_id: string }).user_id)).toEqual(['owner', 'accountant'])
     })
 
     it('emails a first charge no trial_ended email would ever follow', async () => {

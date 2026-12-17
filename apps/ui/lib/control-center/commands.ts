@@ -42,7 +42,8 @@ export type ControlGates = {
     managed?: boolean
     // Why the API panel is closed for now, null when nothing but a plan is.
     apiPausedReason?: string | null
-    workspaceAdmin: boolean
+    // What the caller's role opens among the settings it holds back.
+    allowed: { settings: boolean; billing: boolean; developers: boolean }
     apiEntitled: boolean
     needsMachineReason: string | null
     assistantReady: boolean
@@ -72,8 +73,8 @@ export type ControlReasons = { admin: string }
 const ENGLISH_REASONS: ControlReasons = { admin: 'Admins only' }
 
 export function buildControlCommands(gates: ControlGates, reasons: ControlReasons = ENGLISH_REASONS): ControlCommand[] {
-    const adminReason = gates.workspaceAdmin ? null : reasons.admin
-    const apiReason = gates.workspaceAdmin ? (gates.apiPausedReason ?? null) : reasons.admin
+    const refusedUnless = (allowed: boolean) => (allowed ? null : reasons.admin)
+    const apiReason = gates.allowed.developers ? (gates.apiPausedReason ?? null) : reasons.admin
     const command = (id: ControlCommandId, group: ControlCommandGroup, label: string, keywords: string[], disabledReason: string | null = null, paid = false): ControlCommand => ({ id, group, label, keywords, disabledReason, paid })
 
     const commands: (ControlCommand | false)[] = [
@@ -85,9 +86,9 @@ export function buildControlCommands(gates: ControlGates, reasons: ControlReason
         command('recenter_board', 'actions', 'Recenter the board', ['camera', 'zoom', 'fit', 'reset view']),
         command('toggle_theme', 'actions', gates.darkTheme ? 'Switch to light theme' : 'Switch to dark theme', ['appearance', 'mode', 'dark', 'light']),
 
-        command('workspace', 'settings', 'Workspace settings', ['name', 'logo', 'rename', 'delete'], adminReason),
+        command('workspace', 'settings', 'Workspace settings', ['name', 'logo', 'rename', 'delete'], refusedUnless(gates.allowed.settings)),
         command('members', 'settings', 'Members', ['invite', 'team', 'seats', 'people', 'roles']),
-        BILLING_ENABLED && !gates.managed && command('billing', 'settings', 'Billing', ['plan', 'subscription', 'invoices', 'payment', 'upgrade', 'credits'], adminReason),
+        BILLING_ENABLED && !gates.managed && command('billing', 'settings', 'Billing', ['plan', 'subscription', 'invoices', 'payment', 'upgrade', 'credits'], refusedUnless(gates.allowed.billing)),
         command('ai_providers', 'settings', 'AI providers', ['models', 'claude', 'chatgpt', 'grok', 'gemini', 'google ai', 'openai', 'anthropic', 'api key', 'subscription']),
         command('api_keys', 'settings', 'API keys & MCP', ['token', 'developer', 'mcp client'], apiReason, !gates.apiEntitled && !gates.managed),
         command('webhooks', 'settings', 'Webhooks', ['outgoing', 'events', 'notify', 'slack', 'discord', 'ntfy', 'integration'], apiReason, !gates.apiEntitled && !gates.managed),

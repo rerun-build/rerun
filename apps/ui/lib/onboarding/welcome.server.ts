@@ -2,7 +2,7 @@ import 'server-only'
 
 import { cookies } from 'next/headers'
 
-import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { contextPermissions, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { PENDING_INVITE_COOKIE } from '@/lib/auth/pending-invite'
 import { foremanHubApiKey } from '@/lib/foreman/hub-api-key'
 import type { ForemanAnswers } from '@/lib/foreman/phase'
@@ -26,7 +26,7 @@ export async function readWelcomeState(ctx: WorkspaceContext): Promise<WelcomeSt
     ])
     const status = ctx.workspace.subscription_status
     const needed = needsOnboarding({
-        role: ctx.role,
+        setsUpWorkspace: contextPermissions(ctx).has('workspace.settings'),
         onboardedAt: ctx.workspace.onboarded_at,
         archived: !!workspace?.boxes_archived_at,
         agentCount: agentCount ?? 0,

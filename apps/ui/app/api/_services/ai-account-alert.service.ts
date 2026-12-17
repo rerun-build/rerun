@@ -55,7 +55,7 @@ export async function alertSignedOutAccounts(workspaceId: number, provider: stri
 
 async function alertSignedOut(supabase: Client, workspaceId: number, conn: EngineConnection, connection: BoxConnection): Promise<void> {
     const brand = await workspaceBrand(workspaceId)
-    const alert = { workspaceId, key: `${alertKeyPrefix(workspaceId)}${connection.id}`, awayOnly: true, reopenAfterMs: FORGOTTEN_AFTER_MS, brand }
+    const alert = { workspaceId, permission: 'ai.providers' as const, key: `${alertKeyPrefix(workspaceId)}${connection.id}`, awayOnly: true, reopenAfterMs: FORGOTTEN_AFTER_MS, brand }
     const adminIds = await adminsToAlert(supabase, alert)
     if (!adminIds.length) return
 

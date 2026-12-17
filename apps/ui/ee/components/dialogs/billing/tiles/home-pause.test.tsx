@@ -11,7 +11,8 @@ import type { TilesData } from './views'
 // nothing of it, kept promising a renewal that would be voided, and offered no way out.
 
 const session = vi.hoisted(() => ({ workspace: {} as Record<string, unknown> }))
-vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: session.workspace, refreshWorkspace: vi.fn() }), useIsWorkspaceAdmin: () => true }))
+vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: session.workspace, refreshWorkspace: vi.fn() }) }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCan: () => true }))
 vi.mock('@/hooks/useWorkspaceAccess', () => ({ useWorkspaceAccess: () => ({ access: 'live' }) }))
 vi.mock('@/ee/actions/billing.actions', () => ({ resumeSubscriptionAction: vi.fn(), resumePausedSubscriptionAction: vi.fn() }))
 vi.mock('./CreditsPanels', () => ({ creditsLeftOf: () => ({ left: 100, whole: 100 }), creditsPercent: () => 100 }))

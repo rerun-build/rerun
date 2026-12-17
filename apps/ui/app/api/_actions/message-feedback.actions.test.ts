@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: mocks.requireWorkspaceContext }))
 vi.mock('@/app/api/_auth/access', () => ({
     actorFromContext: (ctx: { userId: string; workspace: { id: number }; role: string; boxScope: string }) => ({ kind: 'user', userId: ctx.userId, workspaceId: ctx.workspace.id, role: ctx.role, boxScope: ctx.boxScope }),
-    isAdminActor: (actor: { kind: string; role?: string }) => actor.kind === 'workspace' || actor.role === 'admin',
+    can: (actor: { kind: string; role?: string }, key: string) => key === 'boxes.manageAll' && (actor.kind === 'workspace' || actor.role === 'admin'),
     requireLightSessionActor: mocks.requireLightSessionActor,
     assertSessionInWorkspace: mocks.assertSessionInWorkspace,
     assertAgentInWorkspace: mocks.assertAgentInWorkspace,

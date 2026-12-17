@@ -1,6 +1,7 @@
 'use server'
 
-import { requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { attachServerManually, createPairingToken, detachWorkspaceServer, readWorkspaceServer, ServerPairingError, type WorkspaceServer } from '@/app/api/_services/servers.service'
 import { SERVERS_ENABLED } from '@rerun/cloud/servers'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
@@ -27,7 +28,7 @@ export async function getWorkspaceServerAction(): Promise<Result<{ server: Works
 export async function createPairingTokenAction(): Promise<Result<{ token: string; expiresAt: string }>> {
     if (!SERVERS_ENABLED) return failure('serversManagedByCloud')
     try {
-        const ctx = await requireAdminContext(SERVERS_ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.machine', SERVERS_ADMIN_ONLY)
         return { ok: true, ...(await createPairingToken(ctx.workspace.id, ctx.userId)) }
     } catch (error) {
         return failed(error)
@@ -38,7 +39,7 @@ export async function attachServerManuallyAction(input: { url: string; apiKey: s
     if (!SERVERS_ENABLED) return failure('serversManagedByCloud')
     if (!input.url.trim() || !input.apiKey.trim()) return failure('enterServerAddressAndKey')
     try {
-        const ctx = await requireAdminContext(SERVERS_ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.machine', SERVERS_ADMIN_ONLY)
         await attachServerManually(ctx.workspace.id, input)
         return { ok: true }
     } catch (error) {
@@ -49,7 +50,7 @@ export async function attachServerManuallyAction(input: { url: string; apiKey: s
 export async function detachServerAction(): Promise<Result<object>> {
     if (!SERVERS_ENABLED) return failure('serversManagedByCloud')
     try {
-        const ctx = await requireAdminContext(SERVERS_ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.machine', SERVERS_ADMIN_ONLY)
         await detachWorkspaceServer(ctx.workspace.id)
         return { ok: true }
     } catch (error) {

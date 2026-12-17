@@ -1,5 +1,6 @@
 import { AuthorizationError } from '@/app/api/_auth/errors'
-import { requireAdminContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { NoPlanError } from '@/app/api/_services/capacity.service'
 import { ensureWorkspaceEngine, findWorkspaceEngine, getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
@@ -7,7 +8,7 @@ import { providerKeyProblem } from '@/lib/engine/verify-provider-key'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createAiConnectionAction, pollGrokSignInAction, setBackupModelsAction, startGrokSignInAction, updateAiConnectionKeysAction } from './workspace-connection.actions'
+import { createAiConnectionAction, exchangeClaudeSubscriptionAction, pollCodexDeviceAuthAction, pollGrokSignInAction, setBackupModelsAction, startClaudeOAuthAction, startCodexDeviceAuthAction, startGrokSignInAction, updateAiConnectionKeysAction } from './workspace-connection.actions'
 import { mintGrokSignIn } from '@/lib/engine/sign-in-ticket'
 
 // The lifetime plans only exist on Rerun Cloud: pinned to ee/, whatever the build resolves @rerun/cloud/billing to.
@@ -15,7 +16,8 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({
     ...(await importOriginal<object>()),
     isClaudePlanOffered: (await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')).isClaudePlanOffered,
 }))
-vi.mock('@/app/api/_auth/ownership', () => ({ requireAdminContext: vi.fn(), requireWorkspaceId: vi.fn() }))
+vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceId: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn() }))
 vi.mock('@/app/api/_services/capacity.service', () => ({
     NoPlanError: class NoPlanError extends Error {
         constructor(readonly code = 'noActivePlan') {
@@ -48,7 +50,7 @@ const created = { id: 'cnx', name: 'Anthropic', provider: 'anthropic', models: [
 beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(requireWorkspaceId).mockResolvedValue(7)
-    vi.mocked(requireAdminContext).mockResolvedValue({ workspace: { id: 7 }, role: 'admin' } as never)
+    vi.mocked(requirePermission).mockResolvedValue({ workspace: { id: 7 }, role: 'admin' } as never)
     vi.mocked(providerKeyProblem).mockResolvedValue(null)
     vi.mocked(engine.createConnection).mockResolvedValue(created as never)
 })
@@ -76,7 +78,7 @@ describe('createAiConnectionAction with the Claude plan', () => {
 
 describe('createAiConnectionAction', () => {
     it('refuses a member who is not an admin, before reaching the machine', async () => {
-        vi.mocked(requireAdminContext).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
+        vi.mocked(requirePermission).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
         await expect(createAiConnectionAction(params)).resolves.toEqual({ success: false, error: 'Only an admin can manage AI providers', code: 'adminOnlyAiProviders' })
         expect(findWorkspaceEngine).not.toHaveBeenCalled()
         expect(engine.createConnection).not.toHaveBeenCalled()
@@ -154,15 +156,35 @@ describe('setBackupModelsAction', () => {
         vi.mocked(getWorkspaceConnection).mockResolvedValue(conn as never)
 
         expect(await setBackupModelsAction(next)).toEqual({ success: true })
-        expect(requireAdminContext).toHaveBeenCalledWith('adminOnlyAiProviders')
+        expect(requirePermission).toHaveBeenCalledWith('ai.providers', 'adminOnlyAiProviders')
         expect(engine.setBoxBackups).toHaveBeenCalledWith(conn, next)
     })
 
     it('refuses a member before reaching the machine', async () => {
-        vi.mocked(requireAdminContext).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
+        vi.mocked(requirePermission).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
 
         expect(await setBackupModelsAction(next)).toMatchObject({ success: false })
         expect(engine.setBoxBackups).not.toHaveBeenCalled()
+    })
+})
+
+// The keys of a Claude or Codex plan come back to the browser: a role without the AI providers
+// permission never starts nor finishes the sign-in.
+describe('the Claude and Codex sign-ins of the web dialog', () => {
+    it('refuses a member before reaching the provider', async () => {
+        vi.mocked(requirePermission).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
+        const claude = await import('@/lib/engine/claude-oauth')
+        const codex = await import('@/lib/engine/codex-oauth')
+
+        await expect(startClaudeOAuthAction()).rejects.toMatchObject({ code: 'adminOnlyAiProviders' })
+        await expect(exchangeClaudeSubscriptionAction('code', 'verifier', 'state')).resolves.toMatchObject({ success: false, code: 'adminOnlyAiProviders' })
+        await expect(startCodexDeviceAuthAction()).resolves.toMatchObject({ ok: false, code: 'adminOnlyAiProviders' })
+        await expect(pollCodexDeviceAuthAction('device', 'ABCD-EFGH')).resolves.toMatchObject({ status: 'error', code: 'adminOnlyAiProviders' })
+        expect(requirePermission).toHaveBeenCalledWith('ai.providers', 'adminOnlyAiProviders')
+        expect(claude.buildClaudeAuthorize).not.toHaveBeenCalled()
+        expect(claude.exchangeClaudeCode).not.toHaveBeenCalled()
+        expect(codex.startCodexDeviceAuth).not.toHaveBeenCalled()
+        expect(codex.pollCodexDeviceAuth).not.toHaveBeenCalled()
     })
 })
 
@@ -171,7 +193,7 @@ describe('setBackupModelsAction', () => {
 describe('the Grok sign-in of the web dialog', () => {
     beforeEach(async () => {
         vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'actions-secret')
-        vi.mocked(requireAdminContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'user-ada', role: 'admin' } as never)
+        vi.mocked(requirePermission).mockResolvedValue({ workspace: { id: 7 }, userId: 'user-ada', role: 'admin' } as never)
         vi.mocked(findWorkspaceEngine).mockResolvedValue({ instanceId: 'i', conn, managed: true })
         vi.mocked(engine.supportsGrok).mockResolvedValue(true)
         vi.mocked(engine.listConnections).mockResolvedValue({ connections: [], default: null, backups: { backups: [], rerunCreditLastResort: false } } as never)
@@ -204,11 +226,11 @@ describe('the Grok sign-in of the web dialog', () => {
     })
 
     it('refuses a member who is not an admin, and a ticket from another workspace', async () => {
-        vi.mocked(requireAdminContext).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
+        vi.mocked(requirePermission).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
         await expect(startGrokSignInAction()).resolves.toMatchObject({ ok: false, code: 'adminOnlyAiProviders' })
         await expect(pollGrokSignInAction({ ticket: 'x' })).resolves.toMatchObject({ status: 'error', code: 'adminOnlyAiProviders' })
 
-        vi.mocked(requireAdminContext).mockResolvedValue({ workspace: { id: 8 }, userId: 'user-ada', role: 'admin' } as never)
+        vi.mocked(requirePermission).mockResolvedValue({ workspace: { id: 8 }, userId: 'user-ada', role: 'admin' } as never)
         await expect(pollGrokSignInAction({ ticket: mintGrokSignIn('user-ada', 7, { deviceCode: 'xai-device-code', expiresAt: Date.now() + 1_800_000 }) })).resolves.toMatchObject({ status: 'error' })
         expect(engine.createConnection).not.toHaveBeenCalled()
     })

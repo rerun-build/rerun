@@ -4,7 +4,7 @@
 //
 // No 'server-only', for the same reason as trial-receipt.ts.
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { membersWithPermission } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { alertBanner, BANNER_WARM_INLINE_MS } from '@/lib/email/board-banner'
 import { brandAppUrl } from '@/lib/brand/urls'
@@ -78,11 +78,11 @@ async function tellAdmin(supabase: SupabaseClient<Database>, workspace: NoticeWo
 }
 
 async function tellAdmins(supabase: SupabaseClient<Database>, workspace: NoticeWorkspace, invoice: DeclinedInvoice, now: Date): Promise<void> {
-    const { data: admins } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspace.id, role: 'admin' })
-    if (!admins?.length) return
+    const payers = await membersWithPermission(supabase, workspace.id, 'workspace.billing')
+    if (!payers.length) return
     const brand = await workspaceBrand(workspace.id)
     const boardUrl = await alertBanner(causeAlertBoard(supabase, workspace.id, 'payment'), BANNER_WARM_INLINE_MS, brand)
-    const results = await Promise.allSettled(admins.map(admin => tellAdmin(supabase, workspace, brand, boardUrl, admin.user_id, invoice, now)))
+    const results = await Promise.allSettled(payers.map(userId => tellAdmin(supabase, workspace, brand, boardUrl, userId, invoice, now)))
     for (const result of results) if (result.status === 'rejected') console.error('[lifecycle] payment failed email failed', result.reason)
 }
 

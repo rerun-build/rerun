@@ -12,7 +12,7 @@ const requestCompanyExplore = vi.fn()
 const ensureWorkspaceNamed = vi.fn()
 const ctx = { userId: 'user-1', authUser: { id: 'user-1', is_anonymous: false }, workspace: { id: 7 }, role: 'admin', supabase: {} }
 
-vi.mock('@/app/api/_auth/ownership', () => ({ requireAdminContext: async () => ctx }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: async () => ctx }))
 vi.mock('@/app/api/_services/naming.service', () => ({ ensureWorkspaceNamed: (...args: unknown[]) => ensureWorkspaceNamed(...args) }))
 vi.mock('@/lib/brain/request-seed', () => ({ requestCompanyBrainSeed: vi.fn(), requestCompanyExplore: (...args: unknown[]) => requestCompanyExplore(...args) }))
 vi.mock('@/lib/company/decide-industry', () => ({ decideIndustry: (...args: unknown[]) => decideIndustry(...args) }))

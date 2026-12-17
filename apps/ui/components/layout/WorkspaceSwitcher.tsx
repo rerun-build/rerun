@@ -34,7 +34,7 @@ import { useBrainProposalCount } from '@/hooks/useBrainProposalCount'
 import { useIsAdmin } from '@/hooks/useIsAdmin'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { useBrainStore } from '@/stores/brain.store'
-import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { ChevronDownIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { Fragment, useState } from 'react'
@@ -52,7 +52,6 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const paidApps = useEnabledPaidApps()
     const openApp = usePaidAppsStore(s => s.openApp)
     const isAdmin = useIsAdmin()
-    const workspaceAdmin = useIsWorkspaceAdmin()
     const [serversOpen, setServersOpen] = useState(false)
     const [createOpen, setCreateOpen] = useState(false)
     // The confirmation cannot live inside the menu: closing the menu would unmount it before it
@@ -97,7 +96,6 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
             workspacesSection={workspacesSection}
             showCredit={showCredit}
             credit={credit}
-            workspaceAdmin={workspaceAdmin}
             manager={manager}
         />
     )
@@ -105,8 +103,8 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const workspaceItemsSection = (
         <>
             <WorkspaceMenuMachine features={features} whiteLabel={whiteLabel} needsPlan={needsPlan} needsPlanReason={needsPlanReason} brainProposals={brainProposals} vaultSignedOut={vaultSignedOut} />
-            <WorkspaceMenuDeveloper workspaceAdmin={workspaceAdmin} onOpenServers={() => setServersOpen(true)} />
-            <WorkspaceMenuBilling workspaceAdmin={workspaceAdmin} canRefer={canRefer} />
+            <WorkspaceMenuDeveloper onOpenServers={() => setServersOpen(true)} />
+            <WorkspaceMenuBilling canRefer={canRefer} />
             <WhatsNewMenuItem />
             <RewindMenuItem />
             <OrganizationMenuItem offer={!managed} />

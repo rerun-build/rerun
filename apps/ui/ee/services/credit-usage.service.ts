@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { AccessDeniedError, isAdminActor, type Actor } from '@/app/api/_auth/access'
-import { ADMIN_ONLY } from '@/app/api/_auth/ownership'
+import { MissingPermissionError, can, type Actor } from '@/app/api/_auth/access'
 import type { Database } from '@/app/api/database.types'
 import { addOneMonth } from '@/ee/lib/billing/cancel-flow'
 import { summarizeCreditUsage, type CreditUsage } from '@/ee/lib/billing/credit-usage'
@@ -18,9 +17,9 @@ export function creditPeriod({ rerun_period_anchor, subscription_status, trial_e
     return { start, end: end > start ? end : now }
 }
 
-// Billing, and a spend per coworker across every Box: an admin's to read.
+// Billing, and a spend per coworker across every Box: read by whoever pays.
 export async function getCreditUsage(supabase: SupabaseClient<Database>, actor: Actor, now = new Date()): Promise<CreditUsage> {
-    if (!isAdminActor(actor)) throw new AccessDeniedError(ADMIN_ONLY)
+    if (!can(actor, 'workspace.billing')) throw new MissingPermissionError('workspace.billing', 'adminOnlyBilling')
     const { workspaceId } = actor
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['rerun_period_anchor', 'subscription_status', 'trial_ends_at'] as const, { id: workspaceId })
     const period = creditPeriod(workspace ?? { rerun_period_anchor: null, subscription_status: null, trial_ends_at: null }, now)

@@ -1,5 +1,6 @@
 'use client'
 
+import { useCan } from '@/hooks/useBoxAccess'
 import { cloneElement, type ComponentProps, type ComponentType, type ReactElement, type ReactNode } from 'react'
 import { TRIAL_DAYS } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
@@ -15,7 +16,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { appInfo } from '@/lib/apps/catalog'
 import type { AppConnectionView, AppSlug, AppsOverview } from '@/lib/apps/types'
 import { ArrowRightIcon, CheckIcon, LogOutIcon, PlusIcon, UsersIcon } from '@/lib/icons'
@@ -91,12 +91,12 @@ type IntroScreenProps = {
     onRemoveSlot: () => void
 }
 
-// Accounts and slots belong to the workspace and its bill: a member sees them, an admin changes them.
+// Accounts and slots belong to the workspace and its bill: a member sees them, a role with the paid apps permission changes them.
 function useBlockedReason(overview: AppsOverview): { reason: string | undefined; adminOnly: boolean } {
     const t = useTranslations('apps')
-    const isAdmin = useIsWorkspaceAdmin()
+    const canManagePaidApps = useCan('apps.paid')
     const manager = useManagerName()
-    return isAdmin ? { reason: blockedReason(t, overview, manager), adminOnly: false } : { reason: t('blocked.adminOnly'), adminOnly: true }
+    return canManagePaidApps ? { reason: blockedReason(t, overview, manager), adminOnly: false } : { reason: t('blocked.adminOnly'), adminOnly: true }
 }
 
 // What a workspace sees before its first account: what the app does, what it costs, one way in.

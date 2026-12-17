@@ -1,7 +1,8 @@
 'use server'
 
 import { actorFromContext } from '@/app/api/_auth/access'
-import { requireAdminContext, requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { requireWorkspaceContext, requireWorkspaceId, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { enableSmartRoutingForAllCoworkers, type SmartRoutingForAll } from '@/app/api/_services/agent-model.service'
 import {
     claudeKeysFromCode,
@@ -44,8 +45,12 @@ import { requireFeatureContext } from '@/lib/workspace/features.server'
 type Refusal = { success: false } & ActionRefusal
 type Result = { success: true } | Refusal
 
-async function requireProvidersAdminWorkspaceId(): Promise<number> {
-    return (await requireAdminContext('adminOnlyAiProviders')).workspace.id
+function requireProviders(): Promise<WorkspaceContext> {
+    return requirePermission('ai.providers', 'adminOnlyAiProviders')
+}
+
+async function requireProvidersWorkspaceId(): Promise<number> {
+    return (await requireProviders()).workspace.id
 }
 
 function refused(err: unknown, fallback: ErrorCode): Refusal {
@@ -93,8 +98,8 @@ export async function probeCustomEndpointAction(input: CustomProbeInput): Promis
 
 export async function setDefaultModelAction(pick: BoxDefault | null): Promise<Result> {
     try {
-        await requireFeatureContext('modelPicker')
-        await setWorkspaceDefaultModel(await requireProvidersAdminWorkspaceId(), pick)
+        const ctx = await requirePermission('ai.routing', 'adminOnlyAiProviders')
+        await setWorkspaceDefaultModel(ctx.workspace.id, pick)
         return { success: true }
     } catch (err) {
         return refused(err, 'setDefaultModelFailed')
@@ -127,8 +132,7 @@ export async function setRoutesAction(input: BoxRoutes): Promise<Result> {
     const parsed = boxRoutesSchema.safeParse(input)
     if (!parsed.success) return { success: false, ...refusal('setRoutesFailed') }
     try {
-        await requireFeatureContext('aiProviders')
-        await setWorkspaceRoutes(await requireProvidersAdminWorkspaceId(), parsed.data)
+        await setWorkspaceRoutes(await requireProvidersWorkspaceId(), parsed.data)
         return { success: true }
     } catch (err) {
         return refused(err, 'setRoutesFailed')
@@ -137,8 +141,7 @@ export async function setRoutesAction(input: BoxRoutes): Promise<Result> {
 
 export async function enableSmartRoutingForAllAction(): Promise<({ success: true } & SmartRoutingForAll) | Refusal> {
     try {
-        await requireFeatureContext('aiProviders')
-        const ctx = await requireAdminContext('adminOnlyAiProviders')
+        const ctx = await requireProviders()
         return { success: true, ...(await enableSmartRoutingForAllCoworkers(actorFromContext(ctx), ctx.workspace.id)) }
     } catch (err) {
         return refused(err, 'smartRoutingForAllFailed')
@@ -147,8 +150,7 @@ export async function enableSmartRoutingForAllAction(): Promise<({ success: true
 
 export async function setBackupModelsAction(next: BoxBackupModels): Promise<Result> {
     try {
-        await requireFeatureContext('aiProviders')
-        await setWorkspaceBackupModels(await requireProvidersAdminWorkspaceId(), next)
+        await setWorkspaceBackupModels(await requireProvidersWorkspaceId(), next)
         return { success: true }
     } catch (err) {
         return refused(err, 'setBackupModelsFailed')
@@ -157,8 +159,7 @@ export async function setBackupModelsAction(next: BoxBackupModels): Promise<Resu
 
 export async function createAiConnectionAction(params: CreateBoxConnectionInput): Promise<CreateResult> {
     try {
-        await requireFeatureContext('aiProviders')
-        return { success: true, connection: await createAiConnection(await requireProvidersAdminWorkspaceId(), params) }
+        return { success: true, connection: await createAiConnection(await requireProvidersWorkspaceId(), params) }
     } catch (err) {
         if (err instanceof NoPlanError) return refusedNoPlan(err, 'trialToConnectClaude')
         return refused(err, 'createConnectionFailed')
@@ -167,8 +168,7 @@ export async function createAiConnectionAction(params: CreateBoxConnectionInput)
 
 export async function updateAiConnectionAction(id: string, patch: UpdateBoxConnectionInput): Promise<{ success: true; connection: BoxConnection } | Refusal> {
     try {
-        await requireFeatureContext('aiProviders')
-        return { success: true, connection: await updateAiConnection(await requireProvidersAdminWorkspaceId(), id, patch) }
+        return { success: true, connection: await updateAiConnection(await requireProvidersWorkspaceId(), id, patch) }
     } catch (err) {
         return refused(err, 'updateConnectionFailed')
     }
@@ -176,8 +176,7 @@ export async function updateAiConnectionAction(id: string, patch: UpdateBoxConne
 
 export async function updateAiConnectionKeysAction(id: string, body: { set?: Record<string, string>; remove?: string[] }): Promise<Result> {
     try {
-        await requireFeatureContext('aiProviders')
-        await updateAiConnectionKeys(await requireProvidersAdminWorkspaceId(), id, body)
+        await updateAiConnectionKeys(await requireProvidersWorkspaceId(), id, body)
         return { success: true }
     } catch (err) {
         return refused(err, 'saveCredentialFailed')
@@ -195,24 +194,24 @@ export async function getAiConnectionUsageAction(id: string): Promise<BoxConnect
 
 export async function deleteAiConnectionAction(id: string): Promise<{ success: true; released: BoxConnectionUsage } | Refusal> {
     try {
-        await requireFeatureContext('aiProviders')
-        return { success: true, released: await deleteAiConnection(await requireProvidersAdminWorkspaceId(), id) }
+        return { success: true, released: await deleteAiConnection(await requireProvidersWorkspaceId(), id) }
     } catch (err) {
         return refused(err, 'deleteConnectionFailed')
     }
 }
 
 // The exchange returns the keys rather than persisting them: the caller either creates a
-// connection with them or patches an existing one, and only it knows which.
+// connection with them or patches an existing one, and only it knows which. The keys reach the
+// browser, so only a role that manages the AI providers starts or finishes a sign-in.
 
 export async function startClaudeOAuthAction(): Promise<ClaudeOAuthStart> {
-    await requireFeatureContext('aiProviders')
+    await requireProviders()
     return startClaudeSignIn()
 }
 
 export async function exchangeClaudeSubscriptionAction(code: string, verifier: string, state: string): Promise<{ success: true; keys: Record<string, string> } | Refusal> {
     try {
-        await requireFeatureContext('aiProviders')
+        await requireProviders()
         return { success: true, keys: await claudeKeysFromCode(code, verifier, state) }
     } catch (err) {
         return refused(err, 'tokenExchangeFailed')
@@ -221,7 +220,7 @@ export async function exchangeClaudeSubscriptionAction(code: string, verifier: s
 
 export async function startCodexDeviceAuthAction(): Promise<({ ok: true } & CodexDeviceAuthStart) | ActionFailure> {
     try {
-        await requireFeatureContext('aiProviders')
+        await requireProviders()
         return { ok: true, ...(await startCodexSignIn()) }
     } catch (err) {
         return failureOf(err, 'couldNotStartConnection')
@@ -230,7 +229,7 @@ export async function startCodexDeviceAuthAction(): Promise<({ ok: true } & Code
 
 export async function pollCodexDeviceAuthAction(deviceAuthId: string, userCode: string): Promise<{ status: 'pending' } | { status: 'ok'; keys: Record<string, string> } | ({ status: 'error' } & ActionRefusal)> {
     try {
-        await requireFeatureContext('aiProviders')
+        await requireProviders()
         const keys = await codexKeysWhenApproved(deviceAuthId, userCode)
         return keys ? { status: 'ok', keys } : { status: 'pending' }
     } catch (err) {
@@ -239,12 +238,11 @@ export async function pollCodexDeviceAuthAction(deviceAuthId: string, userCode: 
 }
 
 // The Grok sign-in runs on the same sealed ticket as the app's, and the hub stores the connection the
-// moment it is approved: unlike the two above, no key ever comes back to the browser. Admins only, as
-// every other change to the workspace's AI providers.
+// moment it is approved: unlike the two above, no key ever comes back to the browser. Held to the AI
+// providers permission, as every other change to them.
 export async function startGrokSignInAction(): Promise<({ ok: true } & GrokSignInStart) | ({ ok: false } & ActionRefusal & { reason?: 'no_plan' })> {
     try {
-        await requireFeatureContext('aiProviders')
-        const { workspace, userId } = await requireAdminContext('adminOnlyAiProviders')
+        const { workspace, userId } = await requireProviders()
         const start = await startGrokSignIn(workspace.id)
         return { ok: true, ticket: mintGrokSignIn(userId, workspace.id, start), userCode: start.userCode, verificationUrl: start.verificationUrl, pollIntervalMs: start.pollIntervalMs, expiresAt: start.expiresAt }
     } catch (err) {
@@ -254,8 +252,7 @@ export async function startGrokSignInAction(): Promise<({ ok: true } & GrokSignI
 
 export async function pollGrokSignInAction(input: GrokSignInPollInput): Promise<GrokSignInPoll | ({ status: 'error' } & ActionRefusal & { reason?: 'no_plan' })> {
     try {
-        await requireFeatureContext('aiProviders')
-        const { workspace, userId } = await requireAdminContext('adminOnlyAiProviders')
+        const { workspace, userId } = await requireProviders()
         const { ticket, connectionId, name } = grokSignInPollInputSchema.parse(input)
         const answer = await grokKeysWhenApproved(openGrokSignIn(ticket, userId, workspace.id).deviceCode)
         if (!('keys' in answer)) return answer
@@ -268,12 +265,11 @@ export async function pollGrokSignInAction(input: GrokSignInPollInput): Promise<
 
 // A Google AI plan signs in on the machine: the hub starts it, hands the link out under a sealed ticket
 // that names the machine's session, and relays the code pasted back. The machine creates the connection
-// itself: no token ever reaches the hub or the browser. Admins only, as every other change to the AI
-// providers. A new link lets the previous one go.
+// itself: no token ever reaches the hub or the browser. Held to the AI providers permission, as every
+// other change to them. A new link lets the previous one go.
 export async function startAntigravitySignInAction(previousTicket?: string): Promise<({ ok: true } & AntigravitySignInStart) | ({ ok: false } & ActionRefusal & { reason?: 'no_plan' })> {
     try {
-        await requireFeatureContext('aiProviders')
-        const { workspace, userId } = await requireAdminContext('adminOnlyAiProviders')
+        const { workspace, userId } = await requireProviders()
         const previous = previousTicket ? previousSignInId(previousTicket, userId, workspace.id) : undefined
         const start = await startAntigravitySignIn(workspace.id, previous)
         return { ok: true, ticket: mintAntigravitySignIn(userId, workspace.id, start), verificationUrl: start.verificationUrl, expiresAt: start.expiresAt }
@@ -294,8 +290,7 @@ function previousSignInId(ticket: string, userId: string, workspaceId: number): 
 
 export async function finishAntigravitySignInAction(input: AntigravitySignInFinishInput): Promise<({ ok: true; connectionId: string }) | ({ ok: false } & ActionRefusal)> {
     try {
-        await requireFeatureContext('aiProviders')
-        const { workspace, userId } = await requireAdminContext('adminOnlyAiProviders')
+        const { workspace, userId } = await requireProviders()
         const { ticket, code, connectionId, name } = antigravitySignInFinishInputSchema.parse(input)
         const signInId = openedAntigravitySignIn(ticket, userId, workspace.id)
         return { ok: true, connectionId: await finishAntigravitySignIn(workspace.id, { signInId, code, connectionId, name }) }
@@ -307,7 +302,7 @@ export async function finishAntigravitySignInAction(input: AntigravitySignInFini
 // The dialog closed before the code came: the machine lets its sign-in go now rather than in ten minutes.
 export async function cancelAntigravitySignInAction(ticket: string): Promise<void> {
     try {
-        const { workspace, userId } = await requireAdminContext('adminOnlyAiProviders')
+        const { workspace, userId } = await requireProviders()
         const signInId = previousSignInId(ticket, userId, workspace.id)
         if (signInId) await cancelAntigravitySignIn(workspace.id, signInId)
     } catch {

@@ -1,5 +1,6 @@
 'use client'
 
+import { useCan } from '@/hooks/useBoxAccess'
 import { enableSmartRoutingForAllAction } from '@/app/api/_actions/workspace-connection.actions'
 import { invalidateLoadedAgentContexts } from '@/hooks/useAgentContext'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -21,7 +22,6 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import {
     keyProviders,
@@ -91,8 +91,8 @@ export function AiProvidersPanel({
     const credit = useRerunCredit()
     const needsPlan = useNeedsPlanToConnect()
     const claudePlanOffered = useClaudePlanOffered()
-    const workspaceAdmin = useIsWorkspaceAdmin()
-    const readOnlyReason = workspaceAdmin ? undefined : t('panel.adminOnly')
+    const readOnlyReason = useCan('ai.providers') ? undefined : t('panel.adminOnly')
+    const defaultReadOnlyReason = useCan('ai.routing') ? undefined : t('panel.adminOnly')
     const [page, setPage] = useState<ConnectionsPage>({ kind: 'list' })
     const [section, setSection] = useState<AiSection>('models')
     const sectionHeader = useSectionHeader(section === 'included' ? 'models' : section)
@@ -257,6 +257,7 @@ export function AiProvidersPanel({
                     credit={credit}
                     backups={backups}
                     readOnlyReason={readOnlyReason}
+                    defaultReadOnlyReason={defaultReadOnlyReason}
                     onAdd={needsPlan ? undefined : add}
                     plans={offeredPlans}
                     keys={keyProviders(customOffered)}

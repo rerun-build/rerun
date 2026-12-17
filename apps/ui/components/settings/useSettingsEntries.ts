@@ -5,10 +5,11 @@ import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
 import type { SettingsEntry } from '@/components/settings/SettingsDialog'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
+import { useCan } from '@/hooks/useBoxAccess'
 import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, SunMoonIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import type { SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
-import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { BILLING_ENABLED, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
@@ -28,7 +29,7 @@ export function useSettingsEntries(): Entry[] {
     const menu = useTranslations('layout.workspaceMenu')
     const tManaged = useTranslations('managed.paused')
     const { workspace } = useSession()
-    const workspaceAdmin = useIsWorkspaceAdmin()
+    const allowed = { settings: useCan('workspace.settings'), billing: useCan('workspace.billing'), apiKeys: useCan('workspace.developers'), auditLog: useCan('workspace.audit') }
     const features = useWorkspaceFeatures()
     const manager = useWorkspaceManager()
     const needsPlan = useNeedsPlanToConnect()
@@ -39,7 +40,7 @@ export function useSettingsEntries(): Entry[] {
     const managed = manager !== null
     const apiEntitled = workspace ? isWorkspaceApiEntitled(workspace) : false
     const needsPlanReason = manager ? tManaged('reason', { manager: manager.name }) : menu('needsPlan')
-    const adminOnly = (key: 'settings' | 'billing' | 'apiKeys' | 'auditLog') => (workspaceAdmin ? undefined : menu(`adminOnly.${key}`))
+    const adminOnly = (key: keyof typeof allowed) => (allowed[key] ? undefined : menu(`adminOnly.${key}`))
 
     const entry = (id: SettingsPage, scope: SettingsEntry['scope'], icon: SettingsEntry['icon'], key: EntryText, extra?: Pick<Entry, 'disabledReason' | 'action' | 'children'>): Entry => ({ id, scope, icon, label: t(`${key}.label`), description: t(`${key}.description`), ...extra })
     const sub = (id: SettingsPage, icon: SettingsEntry['icon'], key: SubEntryText): Entry => ({ id, scope: 'workspace', icon, label: t(`${key}.label`), title: t(`${key}.title`), description: t(`${key}.description`) })

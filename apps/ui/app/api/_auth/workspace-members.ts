@@ -1,7 +1,9 @@
+import type { PermissionKey } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
-import { selectAll, selectCount, type Filters, type TableRow } from '@/supabase/supabase-helpers'
+import { ROLE_OF_MEMBERSHIP, permissionsOfMembership } from '@/lib/auth/role-permissions'
+import { selectAll, selectCount, selectManyWithJoins, type Filters, type TableRow } from '@/supabase/supabase-helpers'
 
 // Who is in a workspace, as its own people see it: oldest first, without the team of the organization
 // that runs it. Anything that lists, counts, notifies or mentions members reads them here. Checking
@@ -10,6 +12,13 @@ type MemberFilters = Omit<Filters<'workspace_members'>, 'organization_staff'>
 
 export function selectWorkspaceMembers<K extends keyof TableRow<'workspace_members'>, S extends readonly K[]>(supabase: SupabaseClient<Database>, columns: S, filters: MemberFilters) {
     return selectAll<'workspace_members', K, S>(supabase, 'workspace_members', columns, { ...filters, organization_staff: false }, { column: 'created_at', ascending: true })
+}
+
+// The members whose role holds a permission, oldest first: who an alert about its subject reaches.
+export async function membersWithPermission(supabase: SupabaseClient<Database>, workspaceId: number, key: PermissionKey): Promise<string[]> {
+    const { data, error } = await selectManyWithJoins(supabase, 'workspace_members', ['user_id', 'role'] as const, ROLE_OF_MEMBERSHIP, { workspace_id: workspaceId, organization_staff: false }, { column: 'created_at', ascending: true })
+    if (error) throw new Error(error.message)
+    return (data ?? []).filter(member => permissionsOfMembership(member).has(key)).map(member => member.user_id)
 }
 
 export function countWorkspaceMembers(supabase: SupabaseClient<Database>, filters: MemberFilters) {

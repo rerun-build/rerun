@@ -6,7 +6,8 @@ import type Stripe from 'stripe'
 import type { Database } from '@/app/api/database.types'
 import { sendPartnerOfferEmail } from '@/app/api/_services/email.service'
 import { refuseManagedWorkspace } from '@/app/api/_auth/managed-workspace'
-import { UnauthenticatedError, requireAdminContext } from '@/app/api/_auth/ownership'
+import { UnauthenticatedError } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { getAppOrigin } from '@/lib/app-origin'
 import { AppError } from '@/lib/i18n/action-error'
 import { requestLocale } from '@/lib/i18n/request-locale'
@@ -107,7 +108,7 @@ export async function paidPartnerOfferSession(sessionId: string): Promise<Stripe
 // subscription then carries its workspace, and any other workspace is refused. The same workspace
 // runs every step again, each of them safe to repeat, so a claim cut short finishes on the next visit.
 export async function claimPartnerOffer(sessionId: string): Promise<void> {
-    const { workspace: sessionWorkspace, authUser, supabase } = await requireAdminContext('adminOnlyBilling')
+    const { workspace: sessionWorkspace, authUser, supabase } = await requirePermission('workspace.billing', 'adminOnlyBilling')
     // A visitor the proxy signed in anonymously has a workspace of its own, which nobody would find again.
     if (authUser.is_anonymous) throw new UnauthenticatedError()
     const workspaceId = sessionWorkspace.id

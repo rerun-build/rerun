@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { isAdminActor, type Actor } from '@/app/api/_auth/access'
+import { can, type Actor } from '@/app/api/_auth/access'
 import { workspaceFounderUserId } from '@/app/api/_auth/ownership'
 import { earliestOrganizationStaff } from '@/app/api/_auth/workspace-members'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
@@ -62,7 +62,7 @@ async function founderOf(workspaceId: number): Promise<string> {
 }
 
 async function setName(actor: Actor, args: Record<string, unknown>): Promise<{ name: string }> {
-    if (!isAdminActor(actor)) throw new Error('Only an admin of the workspace can rename you. Tell the user to ask one.')
+    if (!can(actor, 'chiefOfStaff.configure')) throw new Error('Their role does not let them rename you. Tell the user to ask someone whose role does.')
     const name = sanitizeForemanName(args.name)
     if (!name) throw new Error(`That name cannot be used: 1 to ${FOREMAN_NAME_MAX} letters, digits, spaces, dots, apostrophes or hyphens.`)
     await saveForemanName({ supabase: createServiceRoleClient(), workspace: { id: actor.workspaceId } }, name)
@@ -70,7 +70,7 @@ async function setName(actor: Actor, args: Record<string, unknown>): Promise<{ n
 }
 
 async function saveCompanyWebsite(actor: Actor, args: Record<string, unknown>) {
-    if (!isAdminActor(actor)) throw new Error('Only an admin of the workspace can save its website. Tell the user to ask one.')
+    if (!can(actor, 'workspace.settings')) throw new Error('Their role does not let them save the website of the workspace. Tell the user to ask someone whose role does.')
     const supabase = createServiceRoleClient()
     const { workspaceId } = actor
     if (args.none === true) {
@@ -89,10 +89,10 @@ async function saveCompanyWebsite(actor: Actor, args: Record<string, unknown>) {
 
 const MAX_INVITES = 10
 
-// The invitations an admin confirmed in the conversation, sent as the dialog sends them, in the name
-// of the admin the turn speaks for (the founder for a turn with nobody behind it).
+// The invitations a person who may invite confirmed in the conversation, sent as the dialog sends
+// them, in the name of the person the turn speaks for (the founder for a turn with nobody behind it).
 async function inviteMembers(actor: Actor, args: Record<string, unknown>): Promise<{ invitations: Array<{ email: string; sent: boolean; inviteUrl?: string; error?: string }> }> {
-    if (!isAdminActor(actor)) throw new Error('Only an admin of the workspace can invite people. Tell the user to ask one.')
+    if (!can(actor, 'members.invite')) throw new Error('Their role does not let them invite people. Tell the user to ask someone whose role does.')
     const emails = [...new Set(asStringArray(args.emails).map(email => email.trim().toLowerCase()))]
     if (!emails.length) throw new Error('Pass the addresses the user confirmed in emails.')
     if (emails.length > MAX_INVITES) throw new Error(`Invite at most ${MAX_INVITES} people at once.`)

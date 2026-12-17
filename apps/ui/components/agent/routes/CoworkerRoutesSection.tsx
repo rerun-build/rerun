@@ -1,5 +1,6 @@
 'use client'
 
+import { useCan } from '@/hooks/useBoxAccess'
 import { getAgentRoutesSupportAction, updateAgentRoutesAction } from '@/app/api/_actions/agent-routes.actions'
 import { RoutesTree } from '@/components/connections/routes/RoutesTree'
 import { Button } from '@/components/ui/button'
@@ -13,7 +14,6 @@ import { effectiveDefault } from '@/lib/engine/ai-sources'
 import type { EngineAgentDetail } from '@/lib/engine/types'
 import { ChevronRightIcon } from '@/lib/icons'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { MAX_MODEL_ROUTES, type ModelRoute } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -36,7 +36,7 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
     const tSettings = useTranslations('agent.agentPanelSettings')
     const errorText = useErrorText()
     const features = useWorkspaceFeatures()
-    const admin = useIsWorkspaceAdmin()
+    const canManageProviders = useCan('ai.providers')
     const credit = useRerunCredit()
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
     const { connections, boxDefault, routes: workspace, loading } = useWorkspaceConnections()
@@ -123,7 +123,7 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
                                 {t('customize')}
                             </Button>
                         </TooltipDisabledReason>
-                        {admin && features.aiProviders && (
+                        {canManageProviders && features.aiProviders && (
                             <Button variant="link" size="xs" className="px-0" onClick={() => openAiProviders()}>
                                 {t('editWorkspace')}
                                 <ChevronRightIcon className="size-3" />

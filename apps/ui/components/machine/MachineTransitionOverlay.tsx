@@ -1,5 +1,6 @@
 'use client'
 
+import { useCan } from '@/hooks/useBoxAccess'
 import { bestEffort } from '@rerun/contracts'
 import { formatDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
@@ -18,7 +19,6 @@ import { ExternalLinkIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
 import { ResumePauseButton } from '@rerun/cloud/billing.client'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 
 const RESTORE_STEPS: readonly Exclude<RestoreStage, 'waiting' | 'failed'>[] = ['machine', 'data', 'agents']
 
@@ -80,12 +80,12 @@ function ArchivedCard() {
     return <MachineTransitionCard state="archived" eta={null} description={description} action={<Button onClick={() => useBillingStore.getState().openBilling(undefined, 'paused_banner')}>{paymentFailed ? t('paused.updatePayment') : t('machineState.reactivate')}</Button>} />
 }
 
-// Only an admin of the workspace pays: the others see why they cannot.
+// Only a role that pays does: the others see why they cannot.
 function PayManagerButton({ billingUrl }: { billingUrl: string }) {
     const t = useTranslations('managed')
     const tAdmin = useTranslations('layout.workspaceMenu.adminOnly')
-    const admin = useIsWorkspaceAdmin()
-    if (!admin)
+    const canPay = useCan('workspace.billing')
+    if (!canPay)
         return (
             <TooltipDisabledReason reason={tAdmin('billing')}>
                 <Button disabled>

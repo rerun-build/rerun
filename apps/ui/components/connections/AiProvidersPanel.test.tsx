@@ -13,7 +13,7 @@ function connection(id: string, name: string, provider: BoxConnection['provider'
 
 const state = vi.hoisted(() => ({ credit: { usedMicros: 4, budgetMicros: 10, resetAt: null, percent: 40, paused: false } as RerunCredit }))
 
-vi.mock('@/supabase/session/SessionProvider', () => ({ useIsWorkspaceAdmin: () => true, useSession: () => ({ workspace: null }) }))
+vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: null, role: 'admin' }) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/hooks/useRerunCredit', () => ({ useRerunCredit: () => state.credit }))
 vi.mock('@/app/api/_actions/workspace-connection.actions', () => ({ enableSmartRoutingForAllAction: vi.fn() }))

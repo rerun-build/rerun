@@ -118,7 +118,7 @@ async function emailAdmins(supabase: ReturnType<typeof createServiceRoleClient>,
     const { workspaceId } = budget
     const resetsAt = creditResetsAt(budget)
     const brand = await workspaceBrand(workspaceId)
-    const alert = { workspaceId, brand, key: `workspace:${workspaceId}:credits:${resetsAt?.toISOString().slice(0, 10) ?? 'once'}:${budget.budgetMicros}` }
+    const alert = { workspaceId, permission: 'workspace.billing' as const, brand, key: `workspace:${workspaceId}:credits:${resetsAt?.toISOString().slice(0, 10) ?? 'once'}:${budget.budgetMicros}` }
     const adminIds = await adminsToAlert(supabase, alert)
     if (!adminIds.length) return
 

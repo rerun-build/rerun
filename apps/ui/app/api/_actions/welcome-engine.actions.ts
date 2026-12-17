@@ -1,6 +1,7 @@
 'use server'
 
-import { requireAdminContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { applyAgentTimezone, workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
 import { ensureWorkspaceEngine, findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { getEngineHealth } from '@/lib/engine/client'
@@ -14,7 +15,7 @@ import type { ActionResult } from './space.actions'
 // is the engine of the compose. Either way the page shows each milestone as it really happens.
 
 async function welcomeContext(): Promise<WorkspaceContext> {
-    const ctx = await requireAdminContext()
+    const ctx = await requirePermission('workspace.settings')
     if (ctx.authUser.is_anonymous) throw new Error('Create your account first.')
     return ctx
 }

@@ -157,7 +157,7 @@ describe('Smart routing for every coworker', () => {
     })
 
     it('leaves it to admins', async () => {
-        await expect(enableSmartRoutingForAllCoworkers(actor as never, 7)).rejects.toMatchObject({ name: 'AccessDeniedError' })
+        await expect(enableSmartRoutingForAllCoworkers(actor as never, 7)).rejects.toMatchObject({ name: 'MissingPermissionError', permission: 'ai.providers' })
         expect(mocks.patchAgent).not.toHaveBeenCalled()
     })
 

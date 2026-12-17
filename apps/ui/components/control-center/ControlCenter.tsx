@@ -1,7 +1,7 @@
 'use client'
 
 import { useAgentTabs } from '@/components/agent/agent-tabs'
-import { useBoxViewer, useManageableSpaceIds } from '@/hooks/useBoxAccess'
+import { useBoxViewer, useCan, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
@@ -27,7 +27,7 @@ import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { useForemanName } from '@/hooks/useForemanName'
 import type { BadgeTone } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
@@ -120,7 +120,7 @@ export function ControlCenter() {
     const sessions = useBoardStore(s => s.sessions)
     const { workspace } = useSession()
     const support = useSupport()
-    const workspaceAdmin = useIsWorkspaceAdmin()
+    const allowed = { settings: useCan('workspace.settings'), billing: useCan('workspace.billing'), developers: useCan('workspace.developers') }
     const { needsMachineReason, manager } = useWorkspaceAccess()
     const foremanVisible = useForemanVisible()
     const assistantReady = useForemanStore(s => s.funnel === 'companion') && foremanVisible
@@ -373,7 +373,7 @@ export function ControlCenter() {
     }
 
     function rootSections(): ControlSection[] {
-        const commands = buildControlCommands({ features, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, workspaceAdmin, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { admin: tReasons('adminsOnly') }).map(command => ({
+        const commands = buildControlCommands({ features, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, allowed, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { admin: tReasons('adminsOnly') }).map(command => ({
             ...command,
             label: command.id === 'toggle_theme' ? t(darkTheme ? 'commands.toggle_theme_light' : 'commands.toggle_theme_dark') : t(`commands.${command.id}`, foremanName),
         }))

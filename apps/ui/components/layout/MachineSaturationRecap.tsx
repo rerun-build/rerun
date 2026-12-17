@@ -9,6 +9,7 @@ import { useCallback, useState } from 'react'
 import { readBootPart } from '@/lib/boot/read-boot-part'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
+import { useCan } from '@/hooks/useBoxAccess'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { ServerIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -34,7 +35,8 @@ export type MachineRecapUpgrade = 'admin' | 'member' | 'none'
 
 // Shown where the live machine banner sits, when that one has nothing to say right now.
 export function MachineSaturationRecap() {
-    const { workspace, role } = useSession()
+    const { workspace } = useSession()
+    const canPay = useCan('workspace.billing')
     const openBilling = useBillingStore(s => s.openBilling)
     const [recap, setRecap] = useState<SaturationRecap | null>(null)
     const [dismissedNow, setDismissedNow] = useState<string | null>(null)
@@ -45,9 +47,9 @@ export function MachineSaturationRecap() {
     const dismissed = dismissedNow ?? readDismissed(key)
     if (!recap || (dismissed && dismissed >= recap.lastSaturatedAt)) return null
 
-    // A plan that sells no machine has nothing to offer the admin, nor anything a member could ask for.
+    // A plan that sells no machine has nothing to offer whoever pays, nor anything the others could ask for.
     const sellsMachines = !!workspace && isStoragePackOffered(workspace)
-    const upgrade: MachineRecapUpgrade = !sellsMachines ? 'none' : role === 'admin' ? 'admin' : 'member'
+    const upgrade: MachineRecapUpgrade = !sellsMachines ? 'none' : canPay ? 'admin' : 'member'
     const dismiss = () => {
         try {
             localStorage.setItem(key, recap.lastSaturatedAt)

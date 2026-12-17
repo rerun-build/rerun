@@ -12,6 +12,7 @@ import { getRunAction } from '@/app/api/_actions/agent.actions'
 import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import { reReadAgentsChangedBy } from '@/hooks/useAgentContext'
 import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
+import { useCan } from '@/hooks/useBoxAccess'
 import { readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
 import { useEngineConversation, type EngineConversationTransport, type RefusedSend } from '@/hooks/useEngineConversation'
 import { tailQuery, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
@@ -20,7 +21,7 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isSubscriptionEntitled, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { findPendingEngineHitl } from '@/lib/foreman/pending-widget'
 import { selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
-import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
+import { useSession } from '@/supabase/session/SessionProvider'
 import type { EngineSkillProposal } from '@/lib/engine/types'
 
 // The Chief of Staff's chat, on the workspace's engine (app/api/chat/foreman/engine). The engine holds
@@ -63,16 +64,17 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     const open = useForemanStore(selectForemanOpen)
     const engaged = useForemanStore(state => state.engaged)
     const { workspace } = useSession()
-    const isAdmin = useIsWorkspaceAdmin()
+    const settingsAllowed = useCan('workspace.settings')
+    const developersAllowed = useCan('workspace.developers')
     const features = useWorkspaceFeatures()
 
     // A client tool that opens a locked panel has to know it is locked, and the session is a React
     // context. Kept in a ref rather than read in the closure below: the chat holds on to the options
     // it was given, and a workspace read there would be the one of the first render forever.
-    const gates = useRef<ForemanClientGates>({ apiEntitled: false, isAdmin: false, vaultOpen: false, features })
+    const gates = useRef<ForemanClientGates>({ apiEntitled: false, settingsAllowed: false, developersAllowed: false, vaultOpen: false, features })
     useEffect(() => {
-        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features, simpleView }
-    }, [workspace, isAdmin, features, simpleView])
+        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), settingsAllowed, developersAllowed, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features, simpleView }
+    }, [workspace, settingsAllowed, developersAllowed, features, simpleView])
 
     // The run the engine is streaming, so Stop can end it there and not only close the stream, and a
     // stream that drops can be picked up again. Kept in the store: the transport reads it when it

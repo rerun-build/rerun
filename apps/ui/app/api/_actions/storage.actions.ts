@@ -2,7 +2,8 @@
 
 import { freeMachineStorageRequestSchema, type MachineStorageView, type StorageRef } from '@rerun/contracts'
 
-import { requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { freeMachineStorage, readMachineStorageView } from '@/app/api/_services/machine-storage.service'
 
 // The Storage page of Settings: every member reads it, `fresh` measures again.
@@ -10,8 +11,8 @@ export async function readMachineStorageAction(fresh = false): Promise<MachineSt
     return readMachineStorageView(await requireWorkspaceContext(), { fresh })
 }
 
-// Only an admin deletes a file or empties a cache: nothing of it comes back.
+// Only a role that manages the machine deletes a file or empties a cache: nothing of it comes back.
 export async function freeMachineStorageAction(refs: StorageRef[]): Promise<MachineStorageView> {
-    const ctx = await requireAdminContext()
+    const ctx = await requirePermission('workspace.machine')
     return freeMachineStorage(ctx, freeMachineStorageRequestSchema.parse({ refs }).refs)
 }

@@ -9,6 +9,7 @@ import { MachineSaturationRecap } from '@/components/layout/MachineSaturationRec
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { isStoragePackOffered } from '@/ee/lib/billing/plans'
+import { useCan } from '@/hooks/useBoxAccess'
 import { ServerIcon } from '@/lib/icons'
 import { pickMachineAlert } from '@/lib/machine/machine-alert'
 import { useBillingStore } from '@/stores/billing.store'
@@ -29,14 +30,15 @@ export function MachineHealthBanner() {
 function MachineLoadAlert({ kind, resources }: { kind: Exclude<MachineAlertKind, 'disk'>; resources: MachineResources | null }) {
     const t = useTranslations('layout.machineHealth')
     const locale = useLocale()
-    const { workspace, role } = useSession()
+    const { workspace } = useSession()
+    const canPay = useCan('workspace.billing')
     const openBilling = useBillingStore(s => s.openBilling)
 
     // A plan that sells no machine (a trial, the restricted lifetime plan, an organization, a
-    // self-hosted server) has nothing to offer the admin, nor anything a member could ask them for.
+    // self-hosted server) has nothing to offer whoever pays, nor anything the others could ask them for.
     const sellsMachines = !!workspace && isStoragePackOffered(workspace)
-    const canUpgrade = sellsMachines && role === 'admin'
-    const canAskAdmin = sellsMachines && role !== 'admin'
+    const canUpgrade = sellsMachines && canPay
+    const canAskAdmin = sellsMachines && !canPay
     // Busy processors slow the coworkers down without stopping them: a warning, as on the mobile app.
     const warning = kind === 'cpu'
 

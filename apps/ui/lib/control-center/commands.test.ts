@@ -4,7 +4,7 @@ vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOrigi
 
 import { buildControlCommands, pushRecentAgent, type ControlGates } from './commands'
 
-const OPEN: ControlGates = { workspaceAdmin: true, apiEntitled: true, needsMachineReason: null, assistantReady: true, hasChangelog: true, darkTheme: false, supportAvailable: true }
+const OPEN: ControlGates = { allowed: { settings: true, billing: true, developers: true }, apiEntitled: true, needsMachineReason: null, assistantReady: true, hasChangelog: true, darkTheme: false, supportAvailable: true }
 
 function find(gates: Partial<ControlGates>, id: string) {
     return buildControlCommands({ ...OPEN, ...gates }).find(command => command.id === id)
@@ -22,9 +22,17 @@ describe('buildControlCommands', () => {
         expect(find({ needsMachineReason: reason }, 'billing')?.disabledReason).toBeNull()
     })
 
-    it('disables what only an admin runs for a member, leaving the members list open', () => {
-        for (const id of ['workspace', 'billing', 'api_keys']) expect(find({ workspaceAdmin: false }, id)?.disabledReason).toBe('Admins only')
-        for (const id of ['members', 'ai_providers', 'new_agent', 'new_box']) expect(find({ workspaceAdmin: false }, id)?.disabledReason).toBeNull()
+    it('disables what the role does not hold, leaving the members list open', () => {
+        const member = { allowed: { settings: false, billing: false, developers: false } }
+        for (const id of ['workspace', 'billing', 'api_keys']) expect(find(member, id)?.disabledReason).toBe('Admins only')
+        for (const id of ['members', 'ai_providers', 'new_agent', 'new_box']) expect(find(member, id)?.disabledReason).toBeNull()
+    })
+
+    it('opens each settings command on its own permission', () => {
+        const billingOnly = { allowed: { settings: false, billing: true, developers: false } }
+        expect(find(billingOnly, 'billing')?.disabledReason).toBeNull()
+        expect(find(billingOnly, 'workspace')?.disabledReason).toBe('Admins only')
+        expect(find(billingOnly, 'api_keys')?.disabledReason).toBe('Admins only')
     })
 
     it('marks API keys as paid rather than disabling it', () => {

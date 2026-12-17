@@ -1,5 +1,6 @@
 'use client'
 
+import { useCan } from '@/hooks/useBoxAccess'
 import { getAgentBackupsSupportAction, updateAgentBackupsAction } from '@/app/api/_actions/agent-backups.actions'
 import { CoworkerBackups } from '@/components/agent/backups/CoworkerBackups'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -10,7 +11,6 @@ import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { effectiveDefault } from '@/lib/engine/ai-sources'
 import type { BoxDefault, EngineAgentDetail } from '@/lib/engine/types'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -27,7 +27,7 @@ export function CoworkerBackupsSection({ agentId, detail, manageReason }: Cowork
     const t = useTranslations('agent.agentPanelSettings')
     const errorText = useErrorText()
     const features = useWorkspaceFeatures()
-    const admin = useIsWorkspaceAdmin()
+    const canManageProviders = useCan('ai.providers')
     const credit = useRerunCredit()
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
     const { connections, boxDefault, backups: workspace, loading, refresh } = useWorkspaceConnections()
@@ -87,7 +87,7 @@ export function CoworkerBackupsSection({ agentId, detail, manageReason }: Cowork
             main={main}
             credit={credit}
             onChange={change}
-            onOpenWorkspaceChain={admin && features.aiProviders ? () => openAiProviders() : undefined}
+            onOpenWorkspaceChain={canManageProviders && features.aiProviders ? () => openAiProviders() : undefined}
             readOnlyReason={manageReason}
         />
     )

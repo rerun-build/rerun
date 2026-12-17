@@ -6,7 +6,7 @@ import type { BoxBackupModels, BoxConnection } from '@/lib/engine/types'
 import type { AddableProvider, RerunCredit } from '@/lib/engine/ai-sources'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
-vi.mock('@/supabase/session/SessionProvider', () => ({ useIsWorkspaceAdmin: () => true, useSession: () => ({ workspace: null }) }))
+vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: null, role: 'admin' }) }))
 vi.mock('@/hooks/useWorkspaceConnections', () => ({ useWorkspaceConnections: () => ({}) }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 

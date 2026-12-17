@@ -2,7 +2,8 @@
 
 import { brandSignature } from '@/app/api/_auth/signature'
 import { accountLabel } from '@/lib/auth/placeholder-email'
-import { requireAdminContext, requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { appOriginOf } from '@/lib/app-origin'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
@@ -16,8 +17,8 @@ import { AppError, failure, failureOf, type ErrorCode } from '@/lib/i18n/action-
 import type { ActionResult } from './space.actions'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
-// A key acts as the whole workspace, so only an admin issues or revokes one; every member sees the
-// list. The subscription is gated too, trial included: see `isWorkspaceApiEntitled`.
+// A key acts as the whole workspace, so only a role with the developers' permission lists, issues or
+// revokes one. The subscription is gated too, trial included: see `isWorkspaceApiEntitled`.
 
 const API_KEYS_ADMIN_ONLY = 'adminOnlyApiKeys' satisfies ErrorCode
 
@@ -53,7 +54,7 @@ async function assertKeyInWorkspace(ctx: WorkspaceContext, id: string): Promise<
 export async function listApiKeysAction(): Promise<ActionResult<{ keys: ApiKeyView[]; mcpUrl: string; entitled: boolean }>> {
     try {
         await requireFeatureContext('apiKeys')
-        const ctx = await requireWorkspaceContext()
+        const ctx = await requirePermission('workspace.developers', API_KEYS_ADMIN_ONLY)
         // A revoked key is dead and cannot come back, so it only adds noise here. The row stays in
         // the database for the admin view, which is where its history is still worth something.
         const { data } = await selectAll(
@@ -87,7 +88,7 @@ export async function listApiKeysAction(): Promise<ActionResult<{ keys: ApiKeyVi
 export async function createApiKeyAction(rawName: string, access: ApiKeyAccess): Promise<ActionResult<{ key: string }>> {
     try {
         await requireFeatureContext('apiKeys')
-        const ctx = await requireAdminContext(API_KEYS_ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', API_KEYS_ADMIN_ONLY)
         if (!isWorkspaceApiEntitled(ctx.workspace)) {
             return failure(isManagedWorkspace(ctx.workspace) ? 'managedWorkspacePaused' : 'apiNeedsSubscription')
         }
@@ -107,7 +108,7 @@ export async function createApiKeyAction(rawName: string, access: ApiKeyAccess):
 export async function revokeApiKeyAction(id: string): Promise<ActionResult> {
     try {
         await requireFeatureContext('apiKeys')
-        const ctx = await requireAdminContext(API_KEYS_ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', API_KEYS_ADMIN_ONLY)
         await assertKeyInWorkspace(ctx, id)
 
         const { error } = await ctx.supabase.from('api_keys').update<Database['public']['Tables']['api_keys']['Update']>({ revoked_at: new Date().toISOString() }).eq('id', id)

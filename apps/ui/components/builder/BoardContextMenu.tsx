@@ -7,11 +7,10 @@ import { DeleteSpaceDialog } from '@/components/dialogs/DeleteSpaceDialog'
 import { RenameBoxDialog } from '@/components/dialogs/RenameBoxDialog'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
-import { useBoxViewer, useCanManageSpace } from '@/hooks/useBoxAccess'
+import { useBoxViewer, useCan, useCanManageSpace } from '@/hooks/useBoxAccess'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { CirclePlusIcon, PencilIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
 import { useBoardStore } from '@/stores/board.store'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
@@ -50,7 +49,7 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
     const agentsInSpaceToDelete = deleteSpaceId ? agents.filter(agent => agent.spaceId === deleteSpaceId).length : 0
     const spaceToRename = renameSpaceId ? spaces.find(space => space.id === renameSpaceId) : undefined
     const spaceForAccess = accessSpaceId ? spaces.find(space => space.id === accessSpaceId) : undefined
-    const workspaceAdmin = useIsWorkspaceAdmin()
+    const canChangeAccess = useCan('boxes.access')
     const canManageSpace = useCanManageSpace(targetSpace?.id)
     const viewer = useBoxViewer()
     const { needsMachineReason } = useWorkspaceAccess()
@@ -95,8 +94,8 @@ export function BoardContextMenu({ children, target, onTargetClear, onNewCoworke
                                 </Forbidden>
                             </>
                         )}
-                        <Forbidden reason={workspaceAdmin ? undefined : t('boxAccessAdminOnly')}>
-                            <ContextMenuItem disabled={!workspaceAdmin} className="w-full" onSelect={() => setAccessSpaceId(targetSpace.id)}>
+                        <Forbidden reason={canChangeAccess ? undefined : t('boxAccessAdminOnly')}>
+                            <ContextMenuItem disabled={!canChangeAccess} className="w-full" onSelect={() => setAccessSpaceId(targetSpace.id)}>
                                 <UsersIcon className="size-4" />
                                 {t('manageAccess')}
                             </ContextMenuItem>

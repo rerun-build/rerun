@@ -4,7 +4,7 @@ import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { z } from 'zod'
 import { paidAppFlag } from '@rerun/cloud/apps.server'
 import { refuseManagedSession } from '@/app/api/_auth/managed-workspace'
-import { requireAdminContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import {
     AppActionError,
     addAppSlot,
@@ -53,18 +53,18 @@ async function run<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>
     }
 }
 
-// Slots are billed and accounts are the workspace's: an admin adds and links them, a coworker's
+// Slots are billed and accounts are the workspace's: a role with the paid apps permission adds and links them, a coworker's
 // binding to an account stays with whoever configures the coworker.
-async function runAsAdmin<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
+async function runWithPaidApps<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
     return run(slug, fallback, async () => {
-        await requireAdminContext('adminOnlyPaidApps')
+        await requirePermission('apps.paid', 'adminOnlyPaidApps')
         return body()
     })
 }
 
 // A client workspace's accounts are given by its organization, from its console.
 async function runBuyingSlots<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
-    return runAsAdmin(slug, fallback, async () => {
+    return runWithPaidApps(slug, fallback, async () => {
         await refuseManagedSession()
         return body()
     })
@@ -105,7 +105,7 @@ export async function settleSlotsCheckoutAction(slug: AppSlug, sessionId: string
 
 // The password goes to Linkup and nowhere else: it is neither stored nor logged here.
 export async function connectLinkedinAction(input: z.input<typeof linkedinConnectSchema>): Promise<Result<ConnectOutcome>> {
-    return runAsAdmin('linkedin', 'connectLinkedinFailed', () => connectLinkedin(linkedinConnectSchema.parse(input)))
+    return runWithPaidApps('linkedin', 'connectLinkedinFailed', () => connectLinkedin(linkedinConnectSchema.parse(input)))
 }
 
 // E.164: a plus, a country code that never starts with 0, then digits.
@@ -113,26 +113,26 @@ const e164 = z.string().trim().regex(/^\+[1-9]\d{6,14}$/)
 const whatsappConnectSchema = z.object({ connectionId: id.optional(), phoneNumber: e164, pairingCode: z.boolean() })
 
 export async function connectWhatsappAction(input: z.input<typeof whatsappConnectSchema>): Promise<Result<ConnectOutcome>> {
-    return runAsAdmin('whatsapp', 'linkWhatsappFailed', () => connectWhatsapp(whatsappConnectSchema.parse(input)))
+    return runWithPaidApps('whatsapp', 'linkWhatsappFailed', () => connectWhatsapp(whatsappConnectSchema.parse(input)))
 }
 
 export async function submitAppCheckpointAction(slug: AppSlug, connectionId: string, code?: string): Promise<Result<ConnectOutcome>> {
-    return runAsAdmin(slug, 'verifyCodeFailed', () => submitAppCheckpoint(linkupAppSlug.parse(slug), id.parse(connectionId), z.string().trim().max(20).optional().parse(code)))
+    return runWithPaidApps(slug, 'verifyCodeFailed', () => submitAppCheckpoint(linkupAppSlug.parse(slug), id.parse(connectionId), z.string().trim().max(20).optional().parse(code)))
 }
 
 export async function resendAppCodeAction(slug: AppSlug, connectionId: string): Promise<Result<LinkupLinkCode | null>> {
-    return runAsAdmin(slug, 'sendNewCodeFailed', () => resendAppCode(linkupAppSlug.parse(slug), id.parse(connectionId)))
+    return runWithPaidApps(slug, 'sendNewCodeFailed', () => resendAppCode(linkupAppSlug.parse(slug), id.parse(connectionId)))
 }
 
 export async function cancelAppConnectAction(slug: AppSlug, connectionId: string): Promise<Result<null>> {
-    return runAsAdmin(slug, 'cancelFailed', async () => {
+    return runWithPaidApps(slug, 'cancelFailed', async () => {
         await cancelAppConnect(linkupAppSlug.parse(slug), id.parse(connectionId))
         return null
     })
 }
 
 export async function disconnectAppConnectionAction(slug: AppSlug, connectionId: string): Promise<Result<null>> {
-    return runAsAdmin(slug, 'disconnectAccountFailed', async () => {
+    return runWithPaidApps(slug, 'disconnectAccountFailed', async () => {
         // A coworker leaves Slack the way Slack Pro takes it out, which works without a configuration token.
         if (slug === 'slack') await removeCoworkerFromSlack(id.parse(connectionId))
         else await disconnectConnection(slug, id.parse(connectionId))
@@ -174,7 +174,7 @@ export async function getSlackWorkspaceAction(): Promise<Result<SlackWorkspaceVi
 
 // The admin pastes what api.slack.com/apps shows: both tokens, or the refresh token alone.
 export async function connectSlackWorkspaceAction(pasted: string): Promise<Result<{ teamId: string }>> {
-    return runAsAdmin('slack', 'connectionFailedRetry', async () => {
+    return runWithPaidApps('slack', 'connectionFailedRetry', async () => {
         const refreshToken = refreshTokenIn(z.string().max(2000).parse(pasted))
         if (!refreshToken) throw new AppActionError('refused', 'slackTokenRefused')
         return connectSlackWorkspace(refreshToken)
@@ -182,11 +182,11 @@ export async function connectSlackWorkspaceAction(pasted: string): Promise<Resul
 }
 
 export async function addCoworkerToSlackAction(agentId: string): Promise<Result<AddToSlackOutcome>> {
-    return runAsAdmin('slack', 'connectionFailedRetry', () => addCoworkerToSlack(id.parse(agentId)))
+    return runWithPaidApps('slack', 'connectionFailedRetry', () => addCoworkerToSlack(id.parse(agentId)))
 }
 
 export async function removeCoworkerFromSlackAction(connectionId: string): Promise<Result<null>> {
-    return runAsAdmin('slack', 'disconnectAccountFailed', async () => {
+    return runWithPaidApps('slack', 'disconnectAccountFailed', async () => {
         await removeCoworkerFromSlack(id.parse(connectionId))
         return null
     })
@@ -197,26 +197,26 @@ const senderRouteSchema = z.object({ number: e164, name: z.string().trim().max(8
 const unlistedRouteSchema = z.discriminatedUnion('kind', [z.object({ kind: z.literal('everyone') }), z.object({ kind: z.literal('nobody') }), z.object({ kind: z.literal('agent'), agentId: id })])
 
 export async function getSenderRoutingAction(connectionId: string): Promise<Result<SenderRoutingView>> {
-    return runAsAdmin('whatsapp', 'loadSenderRoutesFailed', () => getSenderRouting(id.parse(connectionId)))
+    return runWithPaidApps('whatsapp', 'loadSenderRoutesFailed', () => getSenderRouting(id.parse(connectionId)))
 }
 
 export async function addSenderRouteAction(connectionId: string, input: z.input<typeof senderRouteSchema>): Promise<Result<SenderRoutingView>> {
-    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => {
+    return runWithPaidApps('whatsapp', 'saveSenderRoutesFailed', () => {
         const route = senderRouteSchema.parse(input)
         return addSenderRoute(id.parse(connectionId), { ...route, name: route.name || null })
     })
 }
 
 export async function setSenderRouteAgentAction(routeId: string, agentId: string): Promise<Result<SenderRoutingView>> {
-    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => setSenderRouteAgent(id.parse(routeId), id.parse(agentId)))
+    return runWithPaidApps('whatsapp', 'saveSenderRoutesFailed', () => setSenderRouteAgent(id.parse(routeId), id.parse(agentId)))
 }
 
 export async function removeSenderRouteAction(routeId: string): Promise<Result<SenderRoutingView>> {
-    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => removeSenderRoute(id.parse(routeId)))
+    return runWithPaidApps('whatsapp', 'saveSenderRoutesFailed', () => removeSenderRoute(id.parse(routeId)))
 }
 
 export async function setUnlistedRouteAction(connectionId: string, unlisted: UnlistedRoute): Promise<Result<SenderRoutingView>> {
-    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => setUnlistedRoute(id.parse(connectionId), unlistedRouteSchema.parse(unlisted)))
+    return runWithPaidApps('whatsapp', 'saveSenderRoutesFailed', () => setUnlistedRoute(id.parse(connectionId), unlistedRouteSchema.parse(unlisted)))
 }
 
 // What a coworker reads on a WhatsApp number and whether it may reply: a setting of the number too.
@@ -229,9 +229,9 @@ const chatAccessSchema = z.object({
 })
 
 export async function getWhatsappChatsAction(connectionId: string): Promise<Result<WhatsappChat[]>> {
-    return runAsAdmin('whatsapp', 'loadWhatsappChatsFailed', () => getWhatsappChats(id.parse(connectionId)))
+    return runWithPaidApps('whatsapp', 'loadWhatsappChatsFailed', () => getWhatsappChats(id.parse(connectionId)))
 }
 
 export async function setChatAccessAction(connectionId: string, agentId: string, access: WhatsappChatAccess): Promise<Result<SenderRoutingView>> {
-    return runAsAdmin('whatsapp', 'saveSenderRoutesFailed', () => setChatAccess(id.parse(connectionId), id.parse(agentId), chatAccessSchema.parse(access)))
+    return runWithPaidApps('whatsapp', 'saveSenderRoutesFailed', () => setChatAccess(id.parse(connectionId), id.parse(agentId), chatAccessSchema.parse(access)))
 }

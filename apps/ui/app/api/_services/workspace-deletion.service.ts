@@ -1,7 +1,7 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { contextPermissions, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { stillCharges } from '@/app/api/_services/account-deletion.service'
 import { moveToOtherWorkspace } from '@/app/api/_services/default-workspace.service'
 import type { Database } from '@/app/api/database.types'
@@ -112,24 +112,24 @@ const BLOCKER_ERRORS = {
     busy: 'workspaceDeletionBusy',
 } as const satisfies Record<WorkspaceDeletionBlocker, ErrorCode>
 
-async function blockerOf(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'role'>, workspace: Awaited<ReturnType<typeof readDeletable>>): Promise<WorkspaceDeletionBlocker | null> {
-    const { supabase, userId, role } = ctx
+async function blockerOf(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'role' | 'permissions'>, workspace: Awaited<ReturnType<typeof readDeletable>>): Promise<WorkspaceDeletionBlocker | null> {
+    const { supabase, userId } = ctx
     if (workspace.organization_id) return 'organization'
-    if (role !== 'admin') return 'member'
+    if (!contextPermissions(ctx).has('workspace.settings')) return 'member'
     if ((await anotherWorkspaceOf(supabase, userId, workspace.id)) === null) return 'only'
     if (await stillCharges({ stripeSubscriptionId: workspace.stripe_subscription_id, subscriptionStatus: workspace.subscription_status })) return 'renews'
     if ((await machineBusy(supabase, workspace.id)) || (await coworkerRunning(supabase, workspace.id))) return 'busy'
     return null
 }
 
-export async function workspaceDeletionStatus(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'role'> & { workspaceId: number }): Promise<WorkspaceDeletionStatus> {
+export async function workspaceDeletionStatus(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'role' | 'permissions'> & { workspaceId: number }): Promise<WorkspaceDeletionStatus> {
     const workspace = await readDeletable(ctx.supabase, ctx.workspaceId)
     return { blocked: await blockerOf(ctx, workspace), lifetime: isLifetimePlan(workspace) }
 }
 
 // A person's own workspace, one of several: the account and the others stay. Everyone in it lands on
 // another workspace of theirs.
-export async function deletePersonalWorkspace(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'role'> & { workspaceId: number }, confirmation: string): Promise<void> {
+export async function deletePersonalWorkspace(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'role' | 'permissions'> & { workspaceId: number }, confirmation: string): Promise<void> {
     const { supabase } = ctx
     const workspace = await readDeletable(supabase, ctx.workspaceId)
     const name = workspace.name ?? DEFAULT_WORKSPACE_NAME

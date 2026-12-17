@@ -5,4 +5,4 @@ import { mobileApi } from '@rerun/contracts'
 export const dynamic = 'force-dynamic'
 
 export const GET = apiRoute(mobileApi.getPlanNudge, { auth: 'member' }, async ({ ctx }) => readPlanNudge(ctx))
-export const POST = apiRoute(mobileApi.recordPlanNudgeShown, { auth: { permission: 'workspace.billing' } }, async ({ ctx }) => recordPlanNudgeShown(ctx))
+export const POST = apiRoute(mobileApi.recordPlanNudgeShown, { auth: { permission: 'ai.providers' } }, async ({ ctx }) => recordPlanNudgeShown(ctx))

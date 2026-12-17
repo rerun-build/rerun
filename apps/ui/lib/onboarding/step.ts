@@ -25,7 +25,8 @@ export function onboardingStep({ answers, entitled, billing }: OnboardingStepInp
 }
 
 export type NeedsOnboardingInput = {
-    role: 'admin' | 'member' | null
+    // The role holds the workspace's settings, which the onboarding fills in.
+    setsUpWorkspace: boolean
     onboardedAt: string | null
     archived: boolean
     agentCount: number
@@ -39,7 +40,7 @@ export type NeedsOnboardingInput = {
 }
 
 export function needsOnboarding(input: NeedsOnboardingInput): boolean {
-    if (!input.hubForeman || input.role !== 'admin') return false
+    if (!input.hubForeman || !input.setsUpWorkspace) return false
     if (input.onboardedAt || input.archived) return false
     if (input.agentCount > 0 || input.paying) return false
     return !input.arrivingByInvite

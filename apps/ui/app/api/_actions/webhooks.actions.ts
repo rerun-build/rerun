@@ -3,7 +3,8 @@
 import { isWebhookEventType, WEBHOOK_DELIVERY_HEADER, WEBHOOK_EVENT_HEADER, WEBHOOK_MAX_ENDPOINTS, WEBHOOK_SIGNATURE_HEADER, WEBHOOK_TEST_EVENT, type WebhookDeliveryStatus } from '@rerun/contracts'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 
-import { requireAdminContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import type { Database } from '@/app/api/database.types'
 import { AppError, failure, failureOf, type ErrorCode } from '@/lib/i18n/action-error'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
@@ -23,7 +24,7 @@ type EndpointUpdate = Database['public']['Tables']['webhook_endpoints']['Update'
 type EventInsert = Database['public']['Tables']['webhook_events']['Insert']
 
 // A webhook sends what the whole workspace does, and its secret proves a request came from Rerun:
-// only an admin sees or changes one, like an API key.
+// only a role with the developers' permission sees or changes one, like an API key.
 const ADMIN_ONLY = 'adminOnlyWebhooks' satisfies ErrorCode
 
 const ENDPOINT_COLUMNS = ['id', 'workspace_id', 'name', 'url', 'events', 'agent_ids', 'enabled', 'created_at'] as const
@@ -95,7 +96,7 @@ async function validAgents(ctx: WorkspaceContext, agentIds: string[] | null): Pr
 export async function listWebhooksAction(): Promise<ActionResult<{ webhooks: WebhookView[] }>> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         const { data: endpoints } = await selectMany(ctx.supabase, 'webhook_endpoints', ENDPOINT_COLUMNS, { workspace_id: ctx.workspace.id }, { column: 'created_at', ascending: true })
         const lastByEndpoint = await lastDeliveries(ctx, (endpoints ?? []).map(endpoint => endpoint.id))
         return { ok: true, webhooks: (endpoints ?? []).map(endpoint => toView(endpoint, lastByEndpoint.get(endpoint.id))) }
@@ -118,7 +119,7 @@ async function lastDeliveries(ctx: WorkspaceContext, endpointIds: string[]): Pro
 export async function getWebhookAction(id: string): Promise<ActionResult<{ webhook: WebhookDetail }>> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         const endpoint = await ownedEndpoint(ctx, id)
         const secret = webhookSecretSealer.open(endpoint.secret_sealed)
         const { data: rows } = await selectMany(
@@ -172,7 +173,7 @@ function shortSignature(header: string): string {
 export async function createWebhookAction(input: WebhookInput): Promise<ActionResult<{ id: string }>> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         await requireEntitled(ctx)
         const { data: count } = await selectCount(ctx.supabase, 'webhook_endpoints', { workspace_id: ctx.workspace.id })
         if ((count ?? 0) >= WEBHOOK_MAX_ENDPOINTS) return failure('tooManyWebhooks', { max: WEBHOOK_MAX_ENDPOINTS })
@@ -197,7 +198,7 @@ export async function createWebhookAction(input: WebhookInput): Promise<ActionRe
 export async function updateWebhookAction(id: string, input: Pick<WebhookInput, 'events' | 'agentIds'>): Promise<ActionResult> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         await requireEntitled(ctx)
         await ownedEndpoint(ctx, id)
         const { error } = await ctx.supabase
@@ -214,7 +215,7 @@ export async function updateWebhookAction(id: string, input: Pick<WebhookInput, 
 export async function setWebhookEnabledAction(id: string, enabled: boolean): Promise<ActionResult> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         if (enabled) await requireEntitled(ctx)
         await ownedEndpoint(ctx, id)
         const { error } = await ctx.supabase.from('webhook_endpoints').update<EndpointUpdate>({ enabled, updated_at: new Date().toISOString() }).eq('id', id)
@@ -228,7 +229,7 @@ export async function setWebhookEnabledAction(id: string, enabled: boolean): Pro
 export async function deleteWebhookAction(id: string): Promise<ActionResult> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         await ownedEndpoint(ctx, id)
         const { error } = await ctx.supabase.from('webhook_endpoints').delete().eq('id', id)
         if (error) return failure('deleteWebhookFailed')
@@ -242,7 +243,7 @@ export async function deleteWebhookAction(id: string): Promise<ActionResult> {
 export async function rotateWebhookSecretAction(id: string): Promise<ActionResult<{ secret: string }>> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         await ownedEndpoint(ctx, id)
         const secret = generateWebhookSecret()
         const { error } = await ctx.supabase.from('webhook_endpoints').update<EndpointUpdate>({ secret_sealed: webhookSecretSealer.seal(secret), updated_at: new Date().toISOString() }).eq('id', id)
@@ -257,7 +258,7 @@ export async function rotateWebhookSecretAction(id: string): Promise<ActionResul
 export async function sendTestWebhookAction(id: string): Promise<ActionResult> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         await requireEntitled(ctx)
         await ownedEndpoint(ctx, id)
         const eventId = webhookId('evt')
@@ -279,7 +280,7 @@ export async function sendTestWebhookAction(id: string): Promise<ActionResult> {
 export async function redeliverWebhookAction(deliveryId: string): Promise<ActionResult> {
     try {
         await requireFeatureContext('webhooks')
-        const ctx = await requireAdminContext(ADMIN_ONLY)
+        const ctx = await requirePermission('workspace.developers', ADMIN_ONLY)
         await requireEntitled(ctx)
         const { data: delivery } = await selectMaybeSingle(ctx.supabase, 'webhook_deliveries', ['endpoint_id', 'event_id'] as const, { id: deliveryId, workspace_id: ctx.workspace.id })
         if (!delivery) return failure('webhookNotFound')

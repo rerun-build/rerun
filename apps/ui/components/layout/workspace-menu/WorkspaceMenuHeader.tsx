@@ -4,6 +4,7 @@ import { updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
 import { EditableName } from '@/components/ui/editable-name'
+import { useCan } from '@/hooks/useBoxAccess'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { RerunCredit } from '@/lib/engine/ai-sources'
 import { ChevronsUpDownIcon, SettingsIcon, UsersIcon } from '@/lib/icons'
@@ -74,7 +75,6 @@ export function WorkspaceMenuHeader({
     workspacesSection,
     showCredit,
     credit,
-    workspaceAdmin,
     manager,
 }: {
     workspace: SessionWorkspace
@@ -87,7 +87,6 @@ export function WorkspaceMenuHeader({
     workspacesSection: ReactNode
     showCredit: boolean
     credit: RerunCredit
-    workspaceAdmin: boolean
     manager: WorkspaceManager | null
 }) {
     const t = useTranslations('layout.workspaceMenu')
@@ -97,7 +96,8 @@ export function WorkspaceMenuHeader({
     const { refreshWorkspace } = useSession()
     const managed = manager !== null
     const trialing = workspace.subscription_status === 'trialing'
-    const renamable = workspaceAdmin
+    const renamable = useCan('workspace.settings')
+    const canBill = useCan('workspace.billing')
     const nameRef = useRef<HTMLSpanElement>(null)
     useHoldMenuWhileEditing(nameRef)
 
@@ -155,9 +155,9 @@ export function WorkspaceMenuHeader({
                             usedMicros={credit.usedMicros}
                             wholeMicros={credit.budgetMicros}
                             trial={trialing}
-                            onOpen={() => (workspaceAdmin ? openBilling(undefined, 'workspace_menu') : undefined)}
+                            onOpen={() => (canBill ? openBilling(undefined, 'workspace_menu') : undefined)}
                             manager={manager}
-                            onAdd={workspaceAdmin && !managed ? () => openBilling(trialing ? undefined : 'credit_pack', 'workspace_menu') : undefined}
+                            onAdd={canBill && !managed ? () => openBilling(trialing ? undefined : 'credit_pack', 'workspace_menu') : undefined}
                         />
                     )}
                     <div className="flex gap-1.5">

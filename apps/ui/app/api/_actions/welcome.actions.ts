@@ -4,7 +4,8 @@ import { cleanWorkTools } from '@/lib/onboarding/work-tools'
 import { isAgencySector, sectorById, type TemplateCategory } from '@rerun/contracts'
 
 import type { WelcomeProgress } from '@/app/actions/onboarding'
-import { requireAdminContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { ensureWorkspaceNamed } from '@/app/api/_services/naming.service'
 import { requestCompanyExplore } from '@/lib/brain/request-seed'
 import { decideIndustry } from '@/lib/company/decide-industry'
@@ -27,7 +28,7 @@ import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 // waits behind.
 
 async function welcomeContext(): Promise<WorkspaceContext> {
-    const ctx = await requireAdminContext()
+    const ctx = await requirePermission('workspace.settings')
     if (ctx.authUser.is_anonymous) throw new Error('Create your account first.')
     return ctx
 }

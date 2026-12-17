@@ -1,7 +1,7 @@
 'use server'
 
 import { refuseManagedWorkspace } from '@/app/api/_auth/managed-workspace'
-import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import { claimMoreTime, readMoreTimeOffer, type MoreTimeOffer } from '@/ee/services/billing/more-time.service'
 import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
@@ -10,7 +10,7 @@ import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 export async function readMoreTimeOfferAction(): Promise<MoreTimeOffer> {
     try {
         refuseWithoutBilling()
-        const ctx = await requireWorkspaceContext()
+        const ctx = await requirePermission('workspace.billing', 'adminOnlyBilling')
         refuseManagedWorkspace(ctx.workspace)
         return await readMoreTimeOffer(ctx.workspace.id, ctx.userId)
     } catch {
@@ -21,7 +21,7 @@ export async function readMoreTimeOfferAction(): Promise<MoreTimeOffer> {
 export async function claimMoreTimeAction(): Promise<{ ok: true; endsAt: string } | ActionFailure> {
     try {
         refuseWithoutBilling()
-        const ctx = await requireWorkspaceContext()
+        const ctx = await requirePermission('workspace.billing', 'adminOnlyBilling')
         refuseManagedWorkspace(ctx.workspace)
         return { ok: true, ...(await claimMoreTime(ctx.workspace.id, ctx.userId)) }
     } catch (err) {

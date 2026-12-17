@@ -9,12 +9,11 @@ import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/component
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
-import { useCanManageSpace } from '@/hooks/useBoxAccess'
+import { useCan, useCanManageSpace } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent, SpacePublic } from '@/lib/board/types'
 import { ChevronDownIcon, EllipsisIcon, PencilIcon, Trash2Icon, UsersIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 
 export type BoxDialogKind = 'rename' | 'access' | 'delete'
 
@@ -87,7 +86,7 @@ function BoxItems({ boxId, onDialog, kit: { Item, Separator } }: { boxId: string
     const tMenu = useTranslations('builder.contextMenu')
     const canManage = useCanManageSpace(boxId)
     const manageReason = useBoxManageReason()
-    const workspaceAdmin = useIsWorkspaceAdmin()
+    const canChangeAccess = useCan('boxes.access')
     const createCoworkers = useWorkspaceFeature('createCoworkers')
     const reason = canManage ? undefined : manageReason
     return (
@@ -100,8 +99,8 @@ function BoxItems({ boxId, onDialog, kit: { Item, Separator } }: { boxId: string
                     </Item>
                 </TooltipDisabledReason>
             )}
-            <TooltipDisabledReason reason={workspaceAdmin ? undefined : tMenu('boxAccessAdminOnly')} side="right" className="flex w-full">
-                <Item disabled={!workspaceAdmin} onSelect={() => onDialog('access')} className="w-full gap-2 whitespace-nowrap">
+            <TooltipDisabledReason reason={canChangeAccess ? undefined : tMenu('boxAccessAdminOnly')} side="right" className="flex w-full">
+                <Item disabled={!canChangeAccess} onSelect={() => onDialog('access')} className="w-full gap-2 whitespace-nowrap">
                     <UsersIcon className="size-4" />
                     {tMenu('manageAccess')}
                 </Item>

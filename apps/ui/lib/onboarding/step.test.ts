@@ -40,15 +40,14 @@ describe('onboardingStep', () => {
 })
 
 describe('needsOnboarding', () => {
-    const FRESH: NeedsOnboardingInput = { role: 'admin', onboardedAt: null, archived: false, agentCount: 0, paying: false, arrivingByInvite: false, hubForeman: true }
+    const FRESH: NeedsOnboardingInput = { setsUpWorkspace: true, onboardedAt: null, archived: false, agentCount: 0, paying: false, arrivingByInvite: false, hubForeman: true }
 
     it('walks the admin of a brand new workspace through it', () => {
         expect(needsOnboarding(FRESH)).toBe(true)
     })
 
-    it('leaves members and invited people alone', () => {
-        expect(needsOnboarding({ ...FRESH, role: 'member' })).toBe(false)
-        expect(needsOnboarding({ ...FRESH, role: null })).toBe(false)
+    it('leaves members whose role keeps out of the settings, and invited people, alone', () => {
+        expect(needsOnboarding({ ...FRESH, setsUpWorkspace: false })).toBe(false)
         expect(needsOnboarding({ ...FRESH, arrivingByInvite: true })).toBe(false)
     })
 

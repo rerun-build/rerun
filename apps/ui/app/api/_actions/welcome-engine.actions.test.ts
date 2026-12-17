@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
     writeAnswers: vi.fn(async () => {}),
 }))
 
-vi.mock('@/app/api/_auth/ownership', () => ({ requireAdminContext: async () => mocks.ctx }))
+vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: async () => mocks.ctx }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ ensureWorkspaceEngine: vi.fn(), findWorkspaceEngine: vi.fn() }))
 vi.mock('@/app/api/_services/agent-timezone.service', () => ({ workspaceTimezoneFor: async () => mocks.timezone, applyAgentTimezone: mocks.applyAgentTimezone }))
 vi.mock('@/lib/foreman/profile', () => ({ readAnswers: async () => ({ onboarding: {} }), writeAnswers: mocks.writeAnswers }))

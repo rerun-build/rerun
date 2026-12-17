@@ -25,9 +25,9 @@ vi.mock('./useConversationSearch', () => ({ useConversationSearch: () => mocks.c
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/lib/notifications/open-inbox-item', () => ({ openForemanConversation: vi.fn() }))
 vi.mock('@/components/agent/agent-tabs', () => ({ useAgentTabs: () => [] }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useBoxViewer: () => null, useManageableSpaceIds: () => new Set() }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useBoxViewer: () => null, useCan: () => true, useManageableSpaceIds: () => new Set() }))
 vi.mock('@/hooks/useWorkspaceAccess', () => ({ useWorkspaceAccess: () => ({ needsMachineReason: null }) }))
-vi.mock('@/supabase/session/SessionProvider', () => ({ useIsWorkspaceAdmin: () => true, useSession: () => ({ workspace: { id: 7 }, session: null }) }))
+vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspace: { id: 7 }, session: null }) }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), isWorkspaceApiEntitled: () => true }))
 
 const { ControlCenter } = await import('./ControlCenter')
