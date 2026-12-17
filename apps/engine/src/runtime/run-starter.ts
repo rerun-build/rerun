@@ -17,5 +17,7 @@ export function starterOf(trigger: RunTrigger): RunStarter {
             return { kind: 'checkin', id: trigger.slug }
         case 'job':
             return { kind: 'job', id: trigger.computer }
+        case 'call_end':
+            return { kind: 'coworker', id: trigger.coworker }
     }
 }

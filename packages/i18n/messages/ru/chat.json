@@ -736,6 +736,11 @@
         "viewReport": "Показать отчёт",
         "reportTitle": "Отчёт #{computer}"
     },
+    "callEnd": {
+        "failed": "Не удалось",
+        "answered": "Ответил",
+        "viewReport": "Открыть отчёт"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Функция",

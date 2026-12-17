@@ -19,6 +19,7 @@ import { TableCard } from '@/components/chat/TableCard'
 import { OpenTableContext, TouchedTablesContext } from '@/components/chat/TableLinks'
 import { useStableTableRefs } from '@/hooks/useTablesByTurn'
 import { ComputerJobCard } from '@/components/chat/computer/ComputerJobCard'
+import { CallEndBlock } from '@/components/chat/CallEndBlock'
 import { JobEndBlock } from '@/components/chat/computer/JobEndBlock'
 import { CompactionStep } from '@/components/chat/CompactionBlock'
 import { ExpandableMessage } from '@/components/chat/ExpandableMessage'
@@ -59,7 +60,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseForkedFrom, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseCallEnd, parseForkedFrom, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -207,8 +208,9 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     const scheduledRun = message.role === 'user' && !install && !hitlReply ? parseScheduledRun(messageText(message)) : null
     const triggerPayload = message.role === 'user' && !install && !hitlReply && !scheduledRun ? parseTriggerPayload(messageText(message)) : null
     const jobEnd = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload ? parseJobEnd(messageText(message)) : null
-    const forkedFrom = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload && !jobEnd ? parseForkedFrom(messageText(message)) : null
-    const automated = !!scheduledRun || !!triggerPayload || !!jobEnd
+    const callEnd = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload && !jobEnd ? parseCallEnd(messageText(message)) : null
+    const forkedFrom = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload && !jobEnd && !callEnd ? parseForkedFrom(messageText(message)) : null
+    const automated = !!scheduledRun || !!triggerPayload || !!jobEnd || !!callEnd
     // A reply opens on the passage it quotes; a voice message sent with files carries the attachments
     // marker after its voice marker.
     const spoken = message.role === 'user' && !install && !hitlReply && !automated
@@ -394,6 +396,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     if (scheduledRun) return <ScheduledRunBlock agentId={agentId} run={scheduledRun} name={<RunOriginLink agentId={agentId} kind="routine" slug={scheduledRun.slug} name={scheduledRun.name} />} />
     if (triggerPayload) return <WebhookRunBlock agentId={agentId} payload={triggerPayload} name={<RunOriginLink agentId={agentId} kind="webhook" slug={triggerPayload.slug} name={triggerPayload.slug} />} />
     if (jobEnd) return <JobEndBlock agentId={agentId} end={jobEnd} />
+    if (callEnd) return <CallEndBlock agentId={agentId} end={callEnd} />
     if (forkedFrom) return <ForkedFromDivider threadTitle={forkedFrom.title} onOpen={onOpenThread && (() => onOpenThread(forkedFrom.sessionId, forkedFrom.title))} />
 
     // A setup block answered: what the user decided, not the reply written for the agent.

@@ -243,6 +243,8 @@
         "jobEnded": "Tác vụ đã kết thúc trên #{computer}",
         "viewReport": "Xem báo cáo",
         "reportOf": "Báo cáo của #{computer}",
+        "callFailed": "Thất bại",
+        "callAnswered": "Đã trả lời",
         "smartRouting": "Định tuyến thông minh",
         "routeOtherwise": "Mọi trường hợp khác",
         "routeModelOn": "{model} qua {connection}",

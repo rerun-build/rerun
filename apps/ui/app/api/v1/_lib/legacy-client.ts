@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, parseForkedFrom, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, parseCallEnd, parseForkedFrom, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -192,8 +192,18 @@ function forkedFromInWords(text: string): string {
     return forkedFrom ? `Forked from **${forkedFrom.title}**` : text
 }
 
+// A coworker woken by the end of a task it sent another one opens on a block naming that coworker only
+// since these builds: an older one would show the block's tags in a bubble. It reads the report instead.
+const FIRST_CALL_END_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_CALL_END_BUILD', android: 'MOBILE_ANDROID_CALL_END_BUILD' }
+
+function callEndInWords(text: string): string {
+    const end = parseCallEnd(text)
+    return end ? `**${end.coworker}**: ${end.state === 'failed' ? 'failed' : 'answered'}\n\n${end.report}` : text
+}
+
 export function messagesForClient(req: Request, messages: ConversationMessage[]): ConversationMessage[] {
     const quoted = clientAtOrPast(req, FIRST_QUOTE_BUILD_ENV) ? messages : messages.map(withUserText(quoteAsMarkdown))
     const chosen = clientAtOrPast(req, FIRST_SERVICE_COMPUTER_BUILD_ENV) ? quoted : quoted.map(withUserText(computerChoiceAsSkipped))
-    return clientAtOrPast(req, FIRST_FORKED_FROM_BUILD_ENV) ? chosen : chosen.map(withUserText(forkedFromInWords))
+    const forked = clientAtOrPast(req, FIRST_FORKED_FROM_BUILD_ENV) ? chosen : chosen.map(withUserText(forkedFromInWords))
+    return clientAtOrPast(req, FIRST_CALL_END_BUILD_ENV) ? forked : forked.map(withUserText(callEndInWords))
 }

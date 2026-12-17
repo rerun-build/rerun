@@ -24,16 +24,21 @@ export type RunTrigger =
     | { source: 'schedule'; slug: string; name: string }
     | { source: 'trigger'; slug: string; name: string }
     | { source: 'job'; computer: string; jobId: string }
+    // A task the coworker sent another one with call_agent failed, or ended after the person answered it
+    // (`call-end-wake.ts`): `coworker` is the engine id of the coworker it was sent to. `chain`: the chain
+    // of the failed call, that coworker included, so waking up does not start a fresh one. `callableAgentIds`:
+    // the coworkers the person behind the call reaches.
+    | { source: 'call_end'; coworker: string; callSessionId: string; failed: boolean; chain?: string[]; callableAgentIds?: string[] }
     | { source: 'checkin'; slug: string; name: string; reason: CheckinReason }
 
-// No one is in the chat: a schedule, a trigger, a check-in, the end of a job on a linked computer, or
-// another coworker started the run.
+// No one is in the chat: a schedule, a trigger, a check-in, the end of a job on a linked computer or of
+// a call to another coworker, or another coworker started the run.
 // A run whose next step follows within minutes and that no one answers afterwards writes a cache that
 // lives five minutes. A job on a linked computer is left out: one run in five there waits more than
 // five minutes between two steps (prod, 06/12/2026), and a write lost after five minutes is paid again.
 export const cachesBriefly = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
 
-export const runsUnattended = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || trigger.source === 'job' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
+export const runsUnattended = (trigger: RunTrigger): boolean => trigger.source === 'schedule' || trigger.source === 'trigger' || trigger.source === 'checkin' || trigger.source === 'job' || trigger.source === 'call_end' || (trigger.source === 'chat' && trigger.calledBy !== undefined)
 
 // Someone is in the chat and the hub has a team at the other end (Rerun Cloud): the coworker may draft
 // a request for that team. A coworker another one called has nobody to send it, and an organization's
@@ -83,6 +88,10 @@ export type RunContext = {
     // Called by another coworker through call_agent, nobody of the workspace behind it.
     called?: boolean
     calledBy?: CalledBy
+    // Woken because a task sent to this coworker failed: it is not called again from this run.
+    callEndedFrom?: string
+    // The chain of calls a run woken by a failed call carries on, for a run with no `calledBy`.
+    callChain?: string[]
     // See `runsReadOnly`.
     readOnly?: boolean
     // The routine that started the run: what it writes in the shared folder is filed under it.

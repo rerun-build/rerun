@@ -736,6 +736,11 @@
         "viewReport": "להציג דוח",
         "reportTitle": "מה #{computer} דיווח"
     },
+    "callEnd": {
+        "failed": "נכשל",
+        "answered": "השיב",
+        "viewReport": "הצגת הדוח"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "פיצ'ר",

@@ -243,6 +243,8 @@
         "jobEnded": "Taak beëindigd op #{computer}",
         "viewReport": "Rapport bekijken",
         "reportOf": "Wat #{computer} meldde",
+        "callFailed": "Mislukt",
+        "callAnswered": "Beantwoord",
         "smartRouting": "Slimme routering",
         "routeOtherwise": "Al het andere",
         "routeModelOn": "{model} via {connection}",

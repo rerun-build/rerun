@@ -736,6 +736,11 @@
         "viewReport": "レポートを表示",
         "reportTitle": "#{computer}からの報告"
     },
+    "callEnd": {
+        "failed": "失敗",
+        "answered": "回答済み",
+        "viewReport": "レポートを見る"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "機能",

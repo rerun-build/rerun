@@ -243,6 +243,8 @@
         "jobEnded": "İş bitti: #{computer}",
         "viewReport": "Raporu gör",
         "reportOf": "#{computer} raporu",
+        "callFailed": "Başarısız",
+        "callAnswered": "Yanıtladı",
         "smartRouting": "Akıllı yönlendirme",
         "routeOtherwise": "Diğer her şey",
         "routeModelOn": "{connection} üzerinde {model}",

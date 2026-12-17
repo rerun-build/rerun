@@ -736,6 +736,11 @@
         "viewReport": "Ver relatório",
         "reportTitle": "O que #{computer} informou"
     },
+    "callEnd": {
+        "failed": "Falhou",
+        "answered": "Respondeu",
+        "viewReport": "Ver relatório"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Recurso",

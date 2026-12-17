@@ -1,4 +1,4 @@
-import { modelLabel, REASONING_EFFORT_KEY, RERUN_CONNECTION_ID, type ForkedFrom, type JobEnd, type RouteChoice, type ScheduledRun, type TriggerPayload } from '@rerun/contracts'
+import { modelLabel, REASONING_EFFORT_KEY, RERUN_CONNECTION_ID, type CallEnd, type ForkedFrom, type JobEnd, type RouteChoice, type ScheduledRun, type TriggerPayload } from '@rerun/contracts'
 import { fullDateTime } from '@rerun/i18n/format'
 import * as Clipboard from 'expo-clipboard'
 import { useState, type ReactNode } from 'react'
@@ -253,6 +253,31 @@ export function JobEndDivider({ end, owner }: { end: JobEnd; owner: FileOwner | 
                 ]}
             />
             <OriginSheet open={open} onClose={() => setOpen(false)} symbol="terminal" title={t('reportOf', { computer: end.computer })}>
+                <Markdown text={end.report} owner={owner} />
+            </OriginSheet>
+        </>
+    )
+}
+
+// A task sent to another coworker failed, or ended after the person answered it: the coworker that
+// sent it was woken here. A divider marks it, the report a tap away.
+export function CallEndDivider({ end, owner }: { end: CallEnd; owner: FileOwner | null }) {
+    const t = useTranslations('mobileChat.origins')
+    const theme = useTheme()
+    const [open, setOpen] = useState(false)
+    const symbol = end.state === 'failed' ? 'triangle-alert' : 'reply'
+    return (
+        <>
+            <ThreadDivider
+                symbol={symbol}
+                symbolTint={end.state === 'failed' ? theme.destructive : undefined}
+                pieces={[
+                    { kind: 'name', text: end.coworker },
+                    { kind: 'text', text: end.state === 'failed' ? t('callFailed') : t('callAnswered') },
+                    { kind: 'link', text: t('viewReport'), onPress: () => setOpen(true) },
+                ]}
+            />
+            <OriginSheet open={open} onClose={() => setOpen(false)} symbol={symbol} title={end.coworker}>
                 <Markdown text={end.report} owner={owner} />
             </OriginSheet>
         </>

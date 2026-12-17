@@ -243,6 +243,8 @@
         "jobEnded": "Sarcină încheiată pe #{computer}",
         "viewReport": "Vedeți raportul",
         "reportOf": "Ce a raportat #{computer}",
+        "callFailed": "Eșuat",
+        "callAnswered": "A răspuns",
         "smartRouting": "Rutare inteligentă",
         "routeOtherwise": "Orice altceva",
         "routeModelOn": "{model} prin {connection}",

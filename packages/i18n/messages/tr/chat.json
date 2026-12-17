@@ -736,6 +736,11 @@
         "viewReport": "Raporu görüntüle",
         "reportTitle": "#{computer} raporu"
     },
+    "callEnd": {
+        "failed": "Başarısız",
+        "answered": "Yanıtladı",
+        "viewReport": "Raporu görüntüle"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Özellik",

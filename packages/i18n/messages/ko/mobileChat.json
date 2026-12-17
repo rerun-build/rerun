@@ -243,6 +243,8 @@
         "jobEnded": "#{computer}에서 작업 종료",
         "viewReport": "보고서 보기",
         "reportOf": "#{computer}의 보고 내용",
+        "callFailed": "실패",
+        "callAnswered": "응답함",
         "smartRouting": "스마트 라우팅",
         "routeOtherwise": "그 밖의 경우",
         "routeModelOn": "{connection}의 {model}",

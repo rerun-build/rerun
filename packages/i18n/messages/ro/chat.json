@@ -736,6 +736,11 @@
         "viewReport": "Vedeți raportul",
         "reportTitle": "Ce a raportat #{computer}"
     },
+    "callEnd": {
+        "failed": "Eșuat",
+        "answered": "A răspuns",
+        "viewReport": "Vezi raportul"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Funcționalitate",

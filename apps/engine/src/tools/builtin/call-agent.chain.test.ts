@@ -52,8 +52,8 @@ const { callAgentTools, CALL_CHAIN_MAX_COWORKERS } = await import('./call-agent.
 
 const roster = ['a', 'b', 'c', 'd', 'e', 'f'].map(id => ({ id, name: id.toUpperCase() }))
 
-async function call(from: string, to: string, calledBy?: CalledBy, abortSignal?: AbortSignal, author?: { id: string; name: string }): Promise<string> {
-    const ctx = { agent: { id: from, config: { name: from.toUpperCase() } }, sessionId: `s-${from}`, callTargets: roster.filter(t => t.id !== from), calledBy, abortSignal, author, writer: { write: () => {} } }
+async function call(from: string, to: string, calledBy?: CalledBy, abortSignal?: AbortSignal, author?: { id: string; name: string }, callEndedFrom?: string, callChain?: string[]): Promise<string> {
+    const ctx = { agent: { id: from, config: { name: from.toUpperCase() } }, sessionId: `s-${from}`, callTargets: roster.filter(t => t.id !== from), calledBy, abortSignal, author, callEndedFrom, callChain, writer: { write: () => {} } }
     const tool = callAgentTools(ctx as never).call_agent as unknown as { execute: (input: unknown, options: unknown) => Promise<string> }
     return tool.execute({ agent: to.toUpperCase(), message: 'ping', wait: false }, { toolCallId: 'tc' })
 }
@@ -129,6 +129,23 @@ describe('call_agent chain of calls (RER-409)', () => {
         const refused = await call('e', 'f', calledBy)
         expect(refused).toBe(`Coworker "F" cannot be called: this chain of calls between coworkers already reached ${CALL_CHAIN_MAX_COWORKERS} coworkers. Finish the work with what you have.`)
         expect(state.started).toHaveLength(4)
+    })
+
+    // RER-1303: woken because what it sent B failed, A cannot send it to B again from that run.
+    it('refuses the coworker a run was woken for having failed, and only that one', async () => {
+        expect(await call('a', 'b', undefined, undefined, undefined, 'b')).toBe('Coworker "B" just failed on what you sent it and cannot be called again from this run. Do that part yourself, hand it to another coworker, or tell the user what blocks it.')
+        expect(await call('a', 'c', undefined, undefined, undefined, 'b')).toContain('dispatched')
+        expect(state.started.map(s => s.calleeId)).toEqual(['c'])
+    })
+
+    // RER-1303: a woken run carries on the chain of the call that failed, so failures cannot chain wakes without end.
+    it('keeps a woken run in the chain of the failed call, up to its limit', async () => {
+        expect(await call('a', 'c', undefined, undefined, undefined, 'b', ['a', 'b'])).toContain('dispatched')
+        expect(lastCalledBy()).toMatchObject({ id: 'a', chain: ['a', 'b', 'a'] })
+
+        expect(await call('a', 'b', undefined, undefined, undefined, 'c', ['a', 'b', 'a', 'c'])).toContain('Coworker "B" is already part of this chain of calls')
+        expect(await call('a', 'd', undefined, undefined, undefined, 'c', ['a', 'b', 'a', 'c'])).toContain(`already reached ${CALL_CHAIN_MAX_COWORKERS} coworkers`)
+        expect(state.started.map(s => s.calleeId)).toEqual(['c'])
     })
 
     it('refuses a coworker deleted since the run started, without opening a session', async () => {

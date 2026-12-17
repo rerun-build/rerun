@@ -1,0 +1,148 @@
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { resolve } from 'node:path'
+
+const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-callend-'))
+process.env.RERUN_DATA_DIR = dataDir
+
+const { describe, expect, it, beforeAll, beforeEach, vi } = await import('vitest')
+const { parseCallEnd } = await import('@rerun/contracts')
+
+const existing = new Set(['caller', 'callee'])
+vi.doMock('../agents/loader.js', async () => {
+    const original = await vi.importActual<typeof import('../agents/loader.js')>('../agents/loader.js')
+    return { ...original, agentExists: (id: string) => existing.has(id) }
+})
+vi.doMock('../agents/registry.js', () => ({
+    getAgent: async (id: string) => ({ id, config: { name: id === 'caller' ? 'Sales Head' : 'Enrich and Sync', enabled: true } }),
+}))
+
+const { migrate } = await import('../db/migrate.js')
+const { createSession, setSessionArchived } = await import('../db/repos/sessions.js')
+const { appendMessage } = await import('../db/repos/messages.js')
+const { wakeCallerOnCallEnd } = await import('./call-end-wake.js')
+const { claimSession, releaseSession, sessionClaim } = await import('./run-control.js')
+import type { RunTrigger } from './context.js'
+import type { RunOutcome } from './loop.js'
+
+type Started = { agentId: string; sessionId: string; message: string; trigger: RunTrigger; claimed: boolean }
+let started: Started[] = []
+// A real run frees the conversation once it settles.
+const start = (async (agent: { id: string }, sessionId: string, message: string, _override: unknown, trigger: RunTrigger, opts: { runId: string }) => {
+    started.push({ agentId: agent.id, sessionId, message, trigger, claimed: sessionClaim(sessionId)?.runId === opts.runId })
+    await appendMessage(agent.id, sessionId, { role: 'user', content: [{ type: 'text', text: message }] })
+    releaseSession(opts.runId)
+    return {}
+}) as never
+
+const dispatched = (waiting = false): RunTrigger => ({ source: 'chat', callableAgentIds: ['callee', 'other'], calledBy: { id: 'caller', name: 'Sales Head', waiting, chain: ['caller'], reply: false } })
+const byPerson: RunTrigger = { source: 'chat', author: { id: 'member-1', name: 'Ana' } }
+const failed: RunOutcome = { kind: 'error', error: 'AI_APICallError: This request requires more credits' }
+const done: RunOutcome = { kind: 'done' }
+
+async function aCall(): Promise<{ callerSession: string; callSession: string }> {
+    const callerSession = await createSession('caller', 'Ruling LG-13DEC-R8')
+    const callSession = await createSession('callee', 'from Sales Head: close the monitor', { originAgentId: 'caller', originSessionId: callerSession.id }, 'agent')
+    await appendMessage('callee', callSession.id, { role: 'user', content: 'Close the Fuse signal monitor now.' })
+    return { callerSession: callerSession.id, callSession: callSession.id }
+}
+
+async function askedACard(callSession: string): Promise<void> {
+    await appendMessage('callee', callSession, { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'card-1', toolName: 'ask_user', input: { question: 'Close it for good?' } }] })
+    await appendMessage('callee', callSession, { role: 'user', content: 'Yes, close it.' })
+}
+
+const end = (sessionId: string,trigger: RunTrigger, outcome: RunOutcome, text?: string) => ({ agentId: 'callee', agentName: 'Enrich and Sync', sessionId, trigger, outcome, text })
+
+beforeAll(async () => {
+    await migrate()
+})
+
+beforeEach(() => {
+    started = []
+    existing.add('caller')
+})
+
+describe('the end of a call between coworkers', () => {
+    it('wakes the coworker that sent a task without waiting, in its own conversation, when that task fails', async () => {
+        const { callerSession, callSession } = await aCall()
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1 })
+
+        expect(started).toHaveLength(1)
+        expect(started[0]).toMatchObject({ agentId: 'caller', sessionId: callerSession, claimed: true, trigger: { source: 'call_end', coworker: 'callee', callSessionId: callSession, failed: true, chain: ['caller', 'callee'], callableAgentIds: ['callee', 'other'] } })
+        const block = parseCallEnd(started[0].message)
+        expect(block).toMatchObject({ coworker: 'Enrich and Sync', callSessionId: callSession, state: 'failed' })
+        expect(block?.report).toContain('requires more credits')
+        expect(block?.report).toContain('Close the Fuse signal monitor now.')
+    })
+
+    it('leaves alone a caller that waited for the answer, and a call that went through', async () => {
+        const { callSession } = await aCall()
+        await wakeCallerOnCallEnd(end(callSession, dispatched(true), failed), { start, pollMs: 1 })
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), done, 'Closed.'), { start, pollMs: 1 })
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), { kind: 'cancelled' }), { start, pollMs: 1 })
+        expect(started).toHaveLength(0)
+    })
+
+    it('hands the caller the answer once the person answered what the called coworker asked, and only once', async () => {
+        const { callerSession, callSession } = await aCall()
+        await askedACard(callSession)
+        await wakeCallerOnCallEnd(end(callSession, byPerson, done, 'Monitor closed, 0 credits spent.'), { start, pollMs: 1 })
+        await wakeCallerOnCallEnd(end(callSession, byPerson, done, 'Anything else?'), { start, pollMs: 1 })
+
+        expect(started).toHaveLength(1)
+        expect(started[0]).toMatchObject({ sessionId: callerSession, trigger: { source: 'call_end', failed: false } })
+        expect(parseCallEnd(started[0].message)).toMatchObject({ state: 'answered', report: expect.stringContaining('Monitor closed, 0 credits spent.') })
+        expect(started[0].trigger).not.toHaveProperty('chain')
+    })
+
+    it('says nothing when the person wrote in the call without a card to answer', async () => {
+        const { callSession } = await aCall()
+        await appendMessage('callee', callSession, { role: 'assistant', content: 'Closed.' })
+        await appendMessage('callee', callSession, { role: 'user', content: 'Thanks, and the other one?' })
+        await wakeCallerOnCallEnd(end(callSession, byPerson, done, 'Which one?'), { start, pollMs: 1 })
+        await wakeCallerOnCallEnd(end(callSession, byPerson, failed), { start, pollMs: 1 })
+        expect(started).toHaveLength(0)
+    })
+
+    it('waits for the run in flight in the caller conversation, and starts nothing beside it', async () => {
+        const { callerSession, callSession } = await aCall()
+        claimSession(callerSession, 'run-in-flight')
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1, giveUpMs: 30 })
+        expect(started).toHaveLength(0)
+        expect(sessionClaim(callerSession)?.runId).toBe('run-in-flight')
+
+        releaseSession('run-in-flight')
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1 })
+        expect(started).toHaveLength(1)
+        expect(started[0].claimed).toBe(true)
+    })
+
+    it('frees the caller conversation when it ends up waking nobody', async () => {
+        const { callerSession, callSession } = await aCall()
+        await setSessionArchived('caller', callerSession, true)
+        await wakeCallerOnCallEnd(end(callSession, dispatched(), failed), { start, pollMs: 1 })
+        expect(sessionClaim(callerSession)).toBeNull()
+    })
+
+    it('says nothing for a reply, for a run nobody started by hand, nor outside a call', async () => {
+        const { callSession } = await aCall()
+        const reply: RunTrigger = { source: 'chat', calledBy: { id: 'caller', name: 'Sales Head', waiting: false, chain: ['caller'], reply: true } }
+        await wakeCallerOnCallEnd(end(callSession, reply, failed), { start, pollMs: 1 })
+        await wakeCallerOnCallEnd(end(callSession, { source: 'schedule', slug: 'daily', name: 'Daily' }, failed), { start, pollMs: 1 })
+        const ownConversation = await createSession('callee', 'Hello')
+        await wakeCallerOnCallEnd(end(ownConversation.id, byPerson, failed), { start, pollMs: 1 })
+        expect(started).toHaveLength(0)
+    })
+
+    it('wakes nobody once the caller is deleted or its conversation archived', async () => {
+        const archived = await aCall()
+        await setSessionArchived('caller', archived.callerSession, true)
+        await wakeCallerOnCallEnd(end(archived.callSession, dispatched(), failed), { start, pollMs: 1 })
+
+        const gone = await aCall()
+        existing.delete('caller')
+        await wakeCallerOnCallEnd(end(gone.callSession, dispatched(), failed), { start, pollMs: 1 })
+        expect(started).toHaveLength(0)
+    })
+})

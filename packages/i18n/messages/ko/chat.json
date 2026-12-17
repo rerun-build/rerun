@@ -736,6 +736,11 @@
         "viewReport": "보고서 보기",
         "reportTitle": "#{computer} 보고 내용"
     },
+    "callEnd": {
+        "failed": "실패",
+        "answered": "응답함",
+        "viewReport": "보고서 보기"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "기능",

@@ -736,6 +736,11 @@
         "viewReport": "Rapport bekijken",
         "reportTitle": "Wat #{computer} meldde"
     },
+    "callEnd": {
+        "failed": "Mislukt",
+        "answered": "Beantwoord",
+        "viewReport": "Rapport bekijken"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Functie",

@@ -736,6 +736,11 @@
         "viewReport": "عرض التقرير",
         "reportTitle": "ما أبلغ عنه #{computer}"
     },
+    "callEnd": {
+        "failed": "فشل",
+        "answered": "ردّ",
+        "viewReport": "عرض التقرير"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "ميزة",

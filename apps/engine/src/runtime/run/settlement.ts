@@ -1,5 +1,5 @@
 import type { LanguageModelUsage, ModelMessage } from 'ai'
-import { RERUN_CONNECTION_ID, RUN_ERROR_CODES, type MessageAuthor, type RunErrorCode } from '@rerun/contracts'
+import { FOREMAN_DISPLAY_NAME, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type MessageAuthor, type RunErrorCode } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
 import { pickBackup, type SwitchReason } from '../../agents/backups.js'
 import { forgetCliThread } from '../../agents/cli-threads.js'
@@ -21,6 +21,7 @@ import { canonicalHitlName, findPendingHitl, isHitlToolName, type PendingHitl } 
 import { clearBudgetLatch } from '../budget-latch.js'
 import { keepInRunSummary } from '../compaction/in-run.js'
 import { cachesBriefly, routineOf, type PartialResult, type RunTrigger, type SkillProposalNotice } from '../context.js'
+import { wakeCallerOnCallEnd } from '../call-end-wake.js'
 import { armIdleCompaction } from '../idle-compaction.js'
 import { COMPACTION_IDLE_MIN_TOKENS } from '../compaction/config.js'
 import { curateWhenDue } from '../curator-batch.js'
@@ -213,6 +214,11 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         })
         const proposed = skillProposals.at(-1)
         if (outcome.kind === 'done' && proposed) await emitSkillProposalEvent(state.agent, sessionId, run.id, proposed, author)
+        // A paused run ends later, on its resume.
+        if (!pausedUntil) {
+            const agentName = state.agent.config.kind === 'foreman' ? FOREMAN_DISPLAY_NAME : state.agent.config.name
+            void wakeCallerOnCallEnd({ agentId: state.agent.id, agentName, sessionId, trigger, outcome, text }).catch(err => logger.warn({ err, agent: state.agent.id, session: sessionId }, 'waking the caller of a call failed'))
+        }
     }
 
     if (outcome.kind === 'done' && !pending && state.agent.config.selfImprovement.enabled && userText && !readOnly) {

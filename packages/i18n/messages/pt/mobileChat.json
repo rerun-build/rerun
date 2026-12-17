@@ -243,6 +243,8 @@
         "jobEnded": "Tarefa concluída em #{computer}",
         "viewReport": "Ver relatório",
         "reportOf": "O que #{computer} informou",
+        "callFailed": "Falhou",
+        "callAnswered": "Respondeu",
         "smartRouting": "Roteamento inteligente",
         "routeOtherwise": "Todo o resto",
         "routeModelOn": "{model} em {connection}",

@@ -10,7 +10,7 @@ import { isKickoffText } from '@/lib/foreman/kickoff-marker'
 import { endsWell, type StoredNotification } from '@/lib/notifications/inbound'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { parseJobEnd, stripQuote } from '@rerun/contracts'
+import { parseCallEnd, parseJobEnd, stripQuote } from '@rerun/contracts'
 
 type AgentUpdate = Database['public']['Tables']['agents']['Update']
 
@@ -30,13 +30,13 @@ function parseRoutineOffer(value: Json | null | undefined): RoutineOffer | null 
 
 // What the person asked for in the run that just ended: the last thing they wrote, in their own
 // words. An install guide, a routine's own prompt, the cue that starts a conversation or the report of
-// a remote job is nothing to run again every morning.
+// a remote job or of a call to another coworker is nothing to run again every morning.
 async function lastRequestOf(conn: Parameters<typeof getSessionMessages>[0], engineAgentId: string, engineSessionId: string): Promise<string | null> {
     const history = toApiMessages(transformEngineMessages(await getSessionMessages(conn, engineAgentId, engineSessionId)))
     const asked = history.findLast(message => message.role === 'user')
     if (!asked || asked.metadata?.install || asked.metadata?.scheduledRun) return null
     const written = asked.parts.flatMap(part => (part.type === 'text' && typeof part.text === 'string' ? [part.text] : [])).join('\n')
-    if (isKickoffText(written) || parseJobEnd(written)) return null
+    if (isKickoffText(written) || parseJobEnd(written) || parseCallEnd(written)) return null
     return stripQuote(written).trim() || asked.metadata?.voice?.transcript.trim() || null
 }
 

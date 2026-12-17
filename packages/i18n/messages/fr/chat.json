@@ -736,6 +736,11 @@
         "viewReport": "Voir le rapport",
         "reportTitle": "Ce que #{computer} a renvoyé"
     },
+    "callEnd": {
+        "failed": "Échec",
+        "answered": "A répondu",
+        "viewReport": "Voir le rapport"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Fonctionnalité",

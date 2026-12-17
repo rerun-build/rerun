@@ -736,6 +736,11 @@
         "viewReport": "Переглянути звіт",
         "reportTitle": "Звіт від #{computer}"
     },
+    "callEnd": {
+        "failed": "Не вдалося",
+        "answered": "Відповів",
+        "viewReport": "Переглянути звіт"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Функція",

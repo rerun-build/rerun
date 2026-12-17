@@ -736,6 +736,11 @@
         "viewReport": "查看报告",
         "reportTitle": "#{computer} 的报告"
     },
+    "callEnd": {
+        "failed": "失败",
+        "answered": "已回复",
+        "viewReport": "查看报告"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "新功能",

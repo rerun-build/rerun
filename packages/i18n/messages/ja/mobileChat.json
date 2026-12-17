@@ -243,6 +243,8 @@
         "jobEnded": "#{computer}でジョブが終了しました",
         "viewReport": "レポートを表示",
         "reportOf": "#{computer}からの報告",
+        "callFailed": "失敗",
+        "callAnswered": "回答済み",
         "smartRouting": "スマートルーティング",
         "routeOtherwise": "その他すべて",
         "routeModelOn": "{connection} の {model}",

@@ -1,7 +1,7 @@
 import type { RouteChoice } from '@rerun/contracts'
 import { fireEvent, render, screen } from '@testing-library/react-native'
 
-import { ForkedFromDivider, RouteDivider } from './RunOrigins'
+import { CallEndDivider, ForkedFromDivider, RouteDivider } from './RunOrigins'
 
 jest.mock('@/config/environment', () => ({ environment: { apiUrl: 'https://hub.test' } }))
 jest.mock('@/auth/AuthProvider', () => ({ AuthProvider: ({ children }: { children: unknown }) => children, useAuth: () => ({ status: 'signedIn', workspaceId: 1, caller: {} }), useIsWorkspaceAdmin: () => false }))
@@ -37,5 +37,16 @@ describe('ForkedFromDivider', () => {
         expect(screen.getByText('Weekly agency follow-up')).toBeTruthy()
         fireEvent.press(screen.getByText('Open'))
         expect(onOpen).toHaveBeenCalledWith('s-origin')
+    })
+})
+
+// RER-1303: a coworker woken because a task it sent another one failed.
+describe('CallEndDivider', () => {
+    it('names the coworker and what became of the task, the report a tap away', async () => {
+        await render(<CallEndDivider end={{ coworker: 'Enrich and Sync', callSessionId: 's-call', state: 'failed', report: 'It ran out of credits.' }} owner={null} />)
+        expect(screen.getByText('Enrich and Sync')).toBeTruthy()
+        expect(screen.getByText('Failed')).toBeTruthy()
+        fireEvent.press(screen.getByText('View report'))
+        expect(await screen.findByText(/It ran out of credits/)).toBeTruthy()
     })
 })

@@ -871,6 +871,11 @@
         "viewReport": "View report",
         "reportTitle": "What #{computer} reported"
     },
+    "callEnd": {
+        "failed": "Failed",
+        "answered": "Answered",
+        "viewReport": "View report"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Feature",

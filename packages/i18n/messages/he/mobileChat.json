@@ -243,6 +243,8 @@
         "jobEnded": "העבודה הסתיימה ב-#{computer}",
         "viewReport": "להציג דוח",
         "reportOf": "מה ש-#{computer} דיווח",
+        "callFailed": "נכשל",
+        "callAnswered": "השיב",
         "smartRouting": "ניתוב חכם",
         "routeOtherwise": "כל דבר אחר",
         "routeModelOn": "{model} דרך {connection}",

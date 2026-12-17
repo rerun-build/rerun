@@ -736,6 +736,11 @@
         "viewReport": "Vedi il report",
         "reportTitle": "Cosa ha riportato #{computer}"
     },
+    "callEnd": {
+        "failed": "Non riuscito",
+        "answered": "Ha risposto",
+        "viewReport": "Vedi rapporto"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Funzionalità",

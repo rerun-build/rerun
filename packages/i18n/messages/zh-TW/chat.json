@@ -736,6 +736,11 @@
         "viewReport": "檢視報告",
         "reportTitle": "#{computer} 回報的內容"
     },
+    "callEnd": {
+        "failed": "失敗",
+        "answered": "已回覆",
+        "viewReport": "查看報告"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "功能",

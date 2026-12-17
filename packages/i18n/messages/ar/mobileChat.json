@@ -243,6 +243,8 @@
         "jobEnded": "انتهت المهمة على #{computer}",
         "viewReport": "عرض التقرير",
         "reportOf": "ما أبلغ عنه #{computer}",
+        "callFailed": "فشل",
+        "callAnswered": "ردّ",
         "smartRouting": "التوجيه الذكي",
         "routeOtherwise": "أي شيء آخر",
         "routeModelOn": "{model} عبر {connection}",

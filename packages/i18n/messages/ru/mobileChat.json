@@ -243,6 +243,8 @@
         "jobEnded": "Задание завершено на #{computer}",
         "viewReport": "Открыть отчёт",
         "reportOf": "Отчёт #{computer}",
+        "callFailed": "Не удалось",
+        "callAnswered": "Ответил",
         "smartRouting": "Умная маршрутизация",
         "routeOtherwise": "Всё остальное",
         "routeModelOn": "{model} через {connection}",

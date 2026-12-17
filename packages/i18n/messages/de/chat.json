@@ -736,6 +736,11 @@
         "viewReport": "Bericht ansehen",
         "reportTitle": "Was #{computer} gemeldet hat"
     },
+    "callEnd": {
+        "failed": "Fehlgeschlagen",
+        "answered": "Hat geantwortet",
+        "viewReport": "Bericht ansehen"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Funktion",

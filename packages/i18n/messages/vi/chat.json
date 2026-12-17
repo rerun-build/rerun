@@ -736,6 +736,11 @@
         "viewReport": "Xem báo cáo",
         "reportTitle": "Báo cáo của #{computer}"
     },
+    "callEnd": {
+        "failed": "Thất bại",
+        "answered": "Đã trả lời",
+        "viewReport": "Xem báo cáo"
+    },
     "featureRequest": {
         "kinds": {
             "feature": "Tính năng",

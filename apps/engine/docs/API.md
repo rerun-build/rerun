@@ -1154,7 +1154,8 @@ List the agent's sessions, most recently updated first.
 ```
 
 `originAgentId` and `originSessionId` name the coworker and conversation that opened it through
-`call_agent`.
+`call_agent`. When that call was not waited for, its failure, or the end of a run a person starts in it to
+answer a card it stopped on, wakes the caller in that conversation with a run whose `triggerSource` is `call_end`.
 
 ### `GET /agents/:id/sessions/:sid`
 

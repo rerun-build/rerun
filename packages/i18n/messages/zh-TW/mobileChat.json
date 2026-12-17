@@ -243,6 +243,8 @@
         "jobEnded": "#{computer} 上的工作已結束",
         "viewReport": "檢視報告",
         "reportOf": "#{computer} 回報的內容",
+        "callFailed": "失敗",
+        "callAnswered": "已回覆",
         "smartRouting": "智慧路由",
         "routeOtherwise": "其他情況",
         "routeModelOn": "{connection} 上的 {model}",

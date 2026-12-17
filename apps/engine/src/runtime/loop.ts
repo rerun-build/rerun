@@ -134,7 +134,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         if (resume || liftedPause) await started
     }
     // Registered before the route is awaited, so a Stop sent while the hub answers finds the run.
-    const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id, { chain: trigger.source === 'chat' ? trigger.calledBy?.chain : undefined })
+    const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id, { chain: trigger.source === 'chat' ? trigger.calledBy?.chain : trigger.source === 'call_end' ? trigger.chain : undefined })
     // A turn makes the summary of an idle conversation pointless, and waits for one already being
     // written; a Stop meanwhile already reaches the run.
     cancelIdleCompaction(baseAgent.id, sessionId)
