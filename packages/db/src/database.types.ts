@@ -5021,6 +5021,7 @@ export type Database = {
           id: string
           invited_by: string | null
           role: Database["public"]["Enums"]["workspace_role"]
+          role_id: string | null
           status: string
           token: string
           workspace_id: number
@@ -5034,6 +5035,7 @@ export type Database = {
           id?: string
           invited_by?: string | null
           role?: Database["public"]["Enums"]["workspace_role"]
+          role_id?: string | null
           status?: string
           token: string
           workspace_id: number
@@ -5047,6 +5049,7 @@ export type Database = {
           id?: string
           invited_by?: string | null
           role?: Database["public"]["Enums"]["workspace_role"]
+          role_id?: string | null
           status?: string
           token?: string
           workspace_id?: number
@@ -5058,6 +5061,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "users"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_invitations_role_fkey"
+            columns: ["role_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_roles"
+            referencedColumns: ["id", "workspace_id"]
           },
           {
             foreignKeyName: "workspace_invitations_workspace_id_fkey"
@@ -5076,6 +5086,7 @@ export type Database = {
           organization_staff: boolean
           pinned_models: Json
           role: Database["public"]["Enums"]["workspace_role"]
+          role_id: string | null
           run_alerts: Json
           user_id: string
           workspace_id: number
@@ -5087,6 +5098,7 @@ export type Database = {
           organization_staff?: boolean
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
+          role_id?: string | null
           run_alerts?: Json
           user_id: string
           workspace_id: number
@@ -5098,11 +5110,19 @@ export type Database = {
           organization_staff?: boolean
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
+          role_id?: string | null
           run_alerts?: Json
           user_id?: string
           workspace_id?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "workspace_members_role_fkey"
+            columns: ["role_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_roles"
+            referencedColumns: ["id", "workspace_id"]
+          },
           {
             foreignKeyName: "workspace_members_user_id_fkey"
             columns: ["user_id"]
@@ -5207,6 +5227,51 @@ export type Database = {
           },
         ]
       }
+      workspace_roles: {
+        Row: {
+          created_at: string
+          default_key: string | null
+          id: string
+          kind: string
+          name: string | null
+          permissions: string[]
+          template_id: string | null
+          updated_at: string
+          workspace_id: number
+        }
+        Insert: {
+          created_at?: string
+          default_key?: string | null
+          id?: string
+          kind: string
+          name?: string | null
+          permissions?: string[]
+          template_id?: string | null
+          updated_at?: string
+          workspace_id: number
+        }
+        Update: {
+          created_at?: string
+          default_key?: string | null
+          id?: string
+          kind?: string
+          name?: string | null
+          permissions?: string[]
+          template_id?: string | null
+          updated_at?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "workspace_roles_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+
       workspaces: {
         Row: {
           addons_current_period_end: string | null
@@ -5585,6 +5650,11 @@ export type Database = {
         Args: { p_micros: number; p_workspace_id: number }
         Returns: undefined
       }
+      has_workspace_permission: {
+        Args: { p_permission: string; p_workspace_id: number }
+        Returns: boolean
+      }
+
       manageable_agent_ids: { Args: never; Returns: string[] }
       manageable_space_ids: { Args: never; Returns: string[] }
       mark_getting_started: {
@@ -5641,6 +5711,11 @@ export type Database = {
         Args: { p_refunded_micros: number; p_stripe_ref: string }
         Returns: number
       }
+      seed_workspace_roles: {
+        Args: { p_workspace_id: number }
+        Returns: undefined
+      }
+
       touch_sandbox_activity: { Args: { p_user_id: string }; Returns: undefined }
       unseen_runs: {
         Args: { p_workspace_id: number }
@@ -5658,6 +5733,14 @@ export type Database = {
       }
       visible_agent_ids: { Args: never; Returns: string[] }
       visible_space_ids: { Args: never; Returns: string[] }
+      workspace_role_for_legacy: {
+        Args: {
+          p_role: Database["public"]["Enums"]["workspace_role"]
+          p_workspace_id: number
+        }
+        Returns: string
+      }
+
     }
     Enums: {
       agent_kind: "coworker" | "foreman"
