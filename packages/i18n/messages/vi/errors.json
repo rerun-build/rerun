@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Có quá nhiều lượt đăng nhập Google đang diễn ra. Vui lòng thử lại sau vài phút.",
     "antigravityRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Google. Vui lòng thử lại sau ít phút.",
     "aiDataSetByOrganization": "Tổ chức của bạn đặt mục này cho workspace.",
-    "openRouterKeyNotRegional": "Khóa OpenRouter này không truy cập được {host}. Tuyến theo khu vực cần tài khoản OpenRouter Business."
+    "openRouterKeyNotRegional": "Khóa OpenRouter này không truy cập được {host}. Tuyến theo khu vực cần tài khoản OpenRouter Business.",
+    "kimiNeedsUpdate": "Kimi Code sẽ có trong bản cập nhật tiếp theo của máy này. Vui lòng thử lại sau ít phút.",
+    "kimiSignInOnly": "Gói Kimi Code được kết nối bằng cách đăng nhập vào Kimi, không phải bằng khóa dán vào.",
+    "kimiSignInExpired": "Phiên đăng nhập Kimi này đã hết hạn. Hãy lấy mã mới và đăng nhập lại.",
+    "kimiAccountAlreadyConnected": "Tài khoản Kimi này đã được kết nối với workspace này.",
+    "kimiSignInBusy": "Có quá nhiều lượt đăng nhập Kimi đang diễn ra. Vui lòng thử lại sau vài phút.",
+    "kimiRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Kimi. Vui lòng thử lại sau ít phút."
 }

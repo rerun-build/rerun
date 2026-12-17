@@ -68,3 +68,23 @@ export function openAntigravitySignIn(ticket: string, userId: string, workspaceI
     if (claims.workspaceId !== workspaceId) throw new Error(ANOTHER_WORKSPACE)
     return { signInId: claims.signInId }
 }
+
+// A Kimi Code plan signs in on the machine as well, whose session holds the device code until Kimi
+// approves it. The ticket names that session for the person and the workspace that started it, with
+// the name a new connection takes, and outlives it by a last poll so the machine, not the ticket, says
+// how it ended.
+type KimiSignInTicket = { kind: 'kimi-sign-in'; userId: string; workspaceId: number; signInId: string; name: string; exp: number }
+
+const KIMI_TTL_GRACE_MS = 2 * 60_000
+
+export function mintKimiSignIn(userId: string, workspaceId: number, session: { signInId: string; expiresAt: number; name: string }): string {
+    return sealPrivate({ kind: 'kimi-sign-in', userId, workspaceId, signInId: session.signInId, name: session.name }, Math.max(session.expiresAt - Date.now(), 1) + KIMI_TTL_GRACE_MS)
+}
+
+export function openKimiSignIn(ticket: string, userId: string, workspaceId: number): { signInId: string; name: string } {
+    const claims = openPrivate<KimiSignInTicket>(ticket, 'sign-in')
+    if (claims.kind !== 'kimi-sign-in') throw new Error('Invalid sign-in')
+    if (claims.userId !== userId) throw new Error(SOMEONE_ELSE)
+    if (claims.workspaceId !== workspaceId) throw new Error(ANOTHER_WORKSPACE)
+    return { signInId: claims.signInId, name: claims.name }
+}

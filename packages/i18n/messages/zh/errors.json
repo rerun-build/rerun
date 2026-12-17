@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "正在进行的 Google 登录过多。请几分钟后再试。",
     "antigravityRuntimeUnavailable": "此机器无法启动 Google 登录。请稍后再试。",
     "aiDataSetByOrganization": "您的组织为工作区设定了此项。",
-    "openRouterKeyNotRegional": "此 OpenRouter 密钥无法访问 {host}。区域路由需要 OpenRouter Business 账户。"
+    "openRouterKeyNotRegional": "此 OpenRouter 密钥无法访问 {host}。区域路由需要 OpenRouter Business 账户。",
+    "kimiNeedsUpdate": "Kimi Code 将随此机器的下一次更新推出。请稍后再试。",
+    "kimiSignInOnly": "Kimi Code 套餐需通过登录 Kimi 来连接，而不是粘贴密钥。",
+    "kimiSignInExpired": "此 Kimi 登录已过期。请获取新代码并重新登录。",
+    "kimiAccountAlreadyConnected": "此 Kimi 账号已连接到此工作区。",
+    "kimiSignInBusy": "正在进行的 Kimi 登录过多。请几分钟后再试。",
+    "kimiRuntimeUnavailable": "此机器无法启动 Kimi 登录。请稍后再试。"
 }

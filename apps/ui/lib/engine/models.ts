@@ -6,7 +6,7 @@
 // per-agent API key that must be set for its models to be "available". Edit freely to
 // add/remove models.
 
-import { AGY_DEFAULT_MODEL, DEFAULT_CONNECTION_MODELS, MODEL_LABEL, agyModelId, OPENCODE_SNAPSHOT, RERUN_BRAND, isFreeOpencodeModel, modelLabel } from '@rerun/contracts'
+import { AGY_DEFAULT_MODEL, DEFAULT_CONNECTION_MODELS, KIMI_DEFAULT_MODEL, KIMI_PRICING_URL, MODEL_LABEL, agyModelId, kimiModelId, OPENCODE_SNAPSHOT, RERUN_BRAND, isFreeOpencodeModel, modelLabel } from '@rerun/contracts'
 
 import { RERUN_DEMO_MODEL_IDS } from './constants'
 
@@ -144,6 +144,15 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
             model(agyModelId('gemini-4-argon'), 6),
             model(agyModelId('gpt-oss-120b'), 3),
         ],
+    },
+    {
+        provider: 'kimi',
+        label: 'Kimi (Subscription)',
+        keyName: 'KIMI_OAUTH_REFRESH_TOKEN',
+        section: 'subscription',
+        apiKeyUrl: KIMI_PRICING_URL,
+        // What Kimi Code CLI lists for the account decides (`cliModels`); K2.8 is on every coding tier.
+        models: [model(KIMI_DEFAULT_MODEL, 3), model(kimiModelId('k3.1-pro'), 4), model(kimiModelId('k3.1-pro-highspeed'), 4), model(kimiModelId('kimi-for-coding-highspeed'), 3)],
     },
     {
         provider: 'openai',

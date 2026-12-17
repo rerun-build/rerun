@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Er lopen te veel Google-logins tegelijk. Probeer het over een paar minuten opnieuw.",
     "antigravityRuntimeUnavailable": "Deze machine kon het inloggen bij Google niet starten. Probeer het straks opnieuw.",
     "aiDataSetByOrganization": "Je organisatie bepaalt dit voor de workspace.",
-    "openRouterKeyNotRegional": "Deze OpenRouter-sleutel heeft geen toegang tot {host}. Regionale routes vereisen een OpenRouter Business-account."
+    "openRouterKeyNotRegional": "Deze OpenRouter-sleutel heeft geen toegang tot {host}. Regionale routes vereisen een OpenRouter Business-account.",
+    "kimiNeedsUpdate": "Kimi Code komt met de volgende update van deze machine. Probeer het straks opnieuw.",
+    "kimiSignInOnly": "Een Kimi Code-abonnement koppel je door in te loggen bij Kimi, niet met een geplakte sleutel.",
+    "kimiSignInExpired": "Dit Kimi-login is verlopen. Haal een nieuwe code op en log opnieuw in.",
+    "kimiAccountAlreadyConnected": "Dit Kimi-account is al gekoppeld aan deze workspace.",
+    "kimiSignInBusy": "Er lopen te veel Kimi-logins tegelijk. Probeer het over een paar minuten opnieuw.",
+    "kimiRuntimeUnavailable": "Deze machine kon het inloggen bij Kimi niet starten. Probeer het straks opnieuw."
 }

@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Ci sono troppi accessi a Google in corso. Riprova tra qualche minuto.",
     "antigravityRuntimeUnavailable": "Questa macchina non ha potuto avviare l'accesso a Google. Riprova tra un po'.",
     "aiDataSetByOrganization": "La tua organizzazione lo imposta per il workspace.",
-    "openRouterKeyNotRegional": "Questa chiave OpenRouter non raggiunge {host}. Le route regionali richiedono un account OpenRouter Business."
+    "openRouterKeyNotRegional": "Questa chiave OpenRouter non raggiunge {host}. Le route regionali richiedono un account OpenRouter Business.",
+    "kimiNeedsUpdate": "Kimi Code arriva con il prossimo aggiornamento di questa macchina. Riprova tra un po'.",
+    "kimiSignInOnly": "Un piano Kimi Code si collega accedendo a Kimi, non con una chiave incollata.",
+    "kimiSignInExpired": "Questo accesso a Kimi è scaduto. Ottieni un nuovo codice e accedi di nuovo.",
+    "kimiAccountAlreadyConnected": "Questo account Kimi è già collegato a questo workspace.",
+    "kimiSignInBusy": "Ci sono troppi accessi a Kimi in corso. Riprova tra qualche minuto.",
+    "kimiRuntimeUnavailable": "Questa macchina non ha potuto avviare l'accesso a Kimi. Riprova tra un po'."
 }

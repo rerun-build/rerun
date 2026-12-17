@@ -97,7 +97,9 @@
         "coworkerInactiveNoSlot": "Shown in the chat when someone sends a message to a coworker the plan switched off because it has no free coworker slot.",
         "proAppsBelowAccounts": "Said to an agency that tries to give a client workspace fewer WhatsApp/LinkedIn accounts or Slack slots than the client already uses.",
         "antigravitySignInOnly": "Google AI is the name of Google's paid AI plans (Pro, Ultra). Gemini is Google's model, a product name.",
-        "antigravityNeedsUpdate": "Gemini is Google's model; a Google AI plan is a paid Google subscription. The machine is the workspace's server."
+        "antigravityNeedsUpdate": "Gemini is Google's model; a Google AI plan is a paid Google subscription. The machine is the workspace's server.",
+        "kimiNeedsUpdate": "Kimi Code is the name of Moonshot AI's paid coding plan for its Kimi models, a product name. The machine is the workspace's server.",
+        "kimiSignInOnly": "Kimi Code is the name of Moonshot AI's paid coding plan, a product name. Kimi is Moonshot AI's product name."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -828,5 +830,11 @@
     "antigravitySignInBusy": "Too many Google sign-ins are under way. Try again in a few minutes.",
     "antigravityRuntimeUnavailable": "This machine could not start Google's sign-in. Try again in a little while.",
     "aiDataSetByOrganization": "Your organization sets this for the workspace.",
-    "openRouterKeyNotRegional": "This OpenRouter key does not reach {host}. Regional routes need an OpenRouter Business account."
+    "openRouterKeyNotRegional": "This OpenRouter key does not reach {host}. Regional routes need an OpenRouter Business account.",
+    "kimiNeedsUpdate": "Kimi Code arrives with the next update of this machine. Try again in a little while.",
+    "kimiSignInOnly": "A Kimi Code plan connects by signing in to Kimi, not with a pasted key.",
+    "kimiSignInExpired": "This Kimi sign-in has expired. Get a new code and sign in again.",
+    "kimiAccountAlreadyConnected": "This Kimi account is already connected to this workspace.",
+    "kimiSignInBusy": "Too many Kimi sign-ins are under way. Try again in a few minutes.",
+    "kimiRuntimeUnavailable": "This machine could not start Kimi's sign-in. Try again in a little while."
 }

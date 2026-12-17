@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Trop de connexions Google sont en cours. Réessayez dans quelques minutes.",
     "antigravityRuntimeUnavailable": "Cette machine n’a pas pu démarrer la connexion Google. Réessayez dans un moment.",
     "aiDataSetByOrganization": "Votre organisation définit ceci pour le workspace.",
-    "openRouterKeyNotRegional": "Cette clé OpenRouter n'atteint pas {host}. Les routes régionales demandent un compte OpenRouter Business."
+    "openRouterKeyNotRegional": "Cette clé OpenRouter n'atteint pas {host}. Les routes régionales demandent un compte OpenRouter Business.",
+    "kimiNeedsUpdate": "Kimi Code arrive avec la prochaine mise à jour de cette machine. Réessayez dans un moment.",
+    "kimiSignInOnly": "Un abonnement Kimi Code se connecte en vous connectant à Kimi, pas avec une clé collée.",
+    "kimiSignInExpired": "Cette connexion Kimi a expiré. Obtenez un nouveau code et reconnectez-vous.",
+    "kimiAccountAlreadyConnected": "Ce compte Kimi est déjà connecté à ce workspace.",
+    "kimiSignInBusy": "Trop de connexions Kimi sont en cours. Réessayez dans quelques minutes.",
+    "kimiRuntimeUnavailable": "Cette machine n’a pas pu démarrer la connexion Kimi. Réessayez dans un moment."
 }

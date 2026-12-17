@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "יותר מדי התחברויות ל-Google מתבצעות כרגע. נסו שוב בעוד כמה דקות.",
     "antigravityRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Google. נסו שוב בעוד רגע.",
     "aiDataSetByOrganization": "הארגון שלך מגדיר זאת עבור סביבת העבודה.",
-    "openRouterKeyNotRegional": "מפתח OpenRouter זה לא מגיע אל {host}. נתיבים אזוריים דורשים חשבון OpenRouter Business."
+    "openRouterKeyNotRegional": "מפתח OpenRouter זה לא מגיע אל {host}. נתיבים אזוריים דורשים חשבון OpenRouter Business.",
+    "kimiNeedsUpdate": "Kimi Code יגיע עם העדכון הבא של המכונה הזו. נסו שוב בעוד רגע.",
+    "kimiSignInOnly": "מינוי Kimi Code מתחבר דרך התחברות ל-Kimi, לא עם מפתח מודבק.",
+    "kimiSignInExpired": "ההתחברות הזו ל-Kimi פגה. קבלו קוד חדש והתחברו שוב.",
+    "kimiAccountAlreadyConnected": "חשבון Kimi הזה כבר מחובר לסביבת העבודה הזו.",
+    "kimiSignInBusy": "יותר מדי התחברויות ל-Kimi מתבצעות כרגע. נסו שוב בעוד כמה דקות.",
+    "kimiRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Kimi. נסו שוב בעוד רגע."
 }

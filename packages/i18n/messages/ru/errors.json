@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Сейчас выполняется слишком много входов в Google. Попробуйте через несколько минут.",
     "antigravityRuntimeUnavailable": "Этой машине не удалось начать вход в Google. Попробуйте чуть позже.",
     "aiDataSetByOrganization": "Это задаёт ваша организация для рабочего пространства.",
-    "openRouterKeyNotRegional": "Этот ключ OpenRouter не подходит для {host}. Региональные маршруты работают только с аккаунтом OpenRouter Business."
+    "openRouterKeyNotRegional": "Этот ключ OpenRouter не подходит для {host}. Региональные маршруты работают только с аккаунтом OpenRouter Business.",
+    "kimiNeedsUpdate": "Kimi Code появится с ближайшим обновлением этой машины. Попробуйте чуть позже.",
+    "kimiSignInOnly": "Тариф Kimi Code подключается входом в Kimi, а не вставкой ключа.",
+    "kimiSignInExpired": "Этот вход в Kimi истёк. Получите новый код и войдите заново.",
+    "kimiAccountAlreadyConnected": "Этот аккаунт Kimi уже подключён к этому рабочему пространству.",
+    "kimiSignInBusy": "Сейчас выполняется слишком много входов в Kimi. Попробуйте через несколько минут.",
+    "kimiRuntimeUnavailable": "Этой машине не удалось начать вход в Kimi. Попробуйте чуть позже."
 }

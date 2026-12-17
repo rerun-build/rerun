@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Zu viele Google-Anmeldungen laufen gerade. Versuche es in ein paar Minuten erneut.",
     "antigravityRuntimeUnavailable": "Diese Maschine konnte die Google-Anmeldung nicht starten. Versuche es gleich noch einmal.",
     "aiDataSetByOrganization": "Deine Organisation legt das für den Workspace fest.",
-    "openRouterKeyNotRegional": "Dieser OpenRouter-Schlüssel erreicht {host} nicht. Regionale Routen erfordern ein OpenRouter-Business-Konto."
+    "openRouterKeyNotRegional": "Dieser OpenRouter-Schlüssel erreicht {host} nicht. Regionale Routen erfordern ein OpenRouter-Business-Konto.",
+    "kimiNeedsUpdate": "Kimi Code kommt mit dem nächsten Update dieser Maschine. Versuche es gleich noch einmal.",
+    "kimiSignInOnly": "Kimi Code verbindest du per Kimi-Anmeldung, nicht mit einem Schlüssel.",
+    "kimiSignInExpired": "Diese Kimi-Anmeldung ist abgelaufen. Hole dir einen neuen Code und melde dich erneut an.",
+    "kimiAccountAlreadyConnected": "Dieses Kimi-Konto ist bereits mit diesem Workspace verbunden.",
+    "kimiSignInBusy": "Zu viele Kimi-Anmeldungen laufen gerade. Versuche es in ein paar Minuten erneut.",
+    "kimiRuntimeUnavailable": "Diese Maschine konnte die Kimi-Anmeldung nicht starten. Versuche es gleich noch einmal."
 }

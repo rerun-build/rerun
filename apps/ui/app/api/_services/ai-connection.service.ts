@@ -45,6 +45,7 @@ import {
     supportsCustomProvider,
     supportsGrok,
     supportsAntigravity,
+    supportsKimi,
     supportsModelRoutes,
     supportsOpenaiBaseUrl,
     supportsOpencode,
@@ -193,6 +194,12 @@ async function isAntigravityOffered(conn: EngineConnection | null | undefined): 
     return !conn || (await supportsAntigravity(conn))
 }
 
+// A Kimi Code plan runs through Moonshot's CLI, which only an engine that announces it installs and signs
+// in. Offered without a machine yet, for the same reason as OpenCode.
+async function isKimiOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+    return !conn || (await supportsKimi(conn))
+}
+
 // Smart routing needs an engine that keeps the routes and picks one per conversation. Not offered
 // without a machine: there is nothing to route yet.
 async function isRoutingOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
@@ -201,21 +208,22 @@ async function isRoutingOffered(conn: EngineConnection | null | undefined): Prom
 
 // `opencodeOffered`: whether this workspace's engine runs OpenCode. `customOffered`: whether it runs
 // custom endpoints. `grokOffered`: whether it runs a Grok plan. `antigravityOffered`: whether it runs a
-// Google AI plan. `routingOffered`: whether it routes.
-export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; routingOffered: boolean }
+// Google AI plan. `kimiOffered`: whether it runs a Kimi Code plan. `routingOffered`: whether it routes.
+export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; kimiOffered: boolean; routingOffered: boolean }
 
 // A workspace whose machine is not claimed yet has nothing plugged in, and is offered every provider.
 export async function listAiConnectionsWithOffers(workspaceId: number, { fresh = false }: { fresh?: boolean } = {}): Promise<AiConnectionsList> {
     const engine = await findWorkspaceEngine(workspaceId)
-    const [list, opencodeOffered, customOffered, grokOffered, antigravityOffered, routingOffered] = await Promise.all([
+    const [list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, routingOffered] = await Promise.all([
         engine ? listAiConnections(workspaceId, { fresh }) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES },
         isOpencodeOffered(engine?.conn).catch(() => false),
         isCustomOffered(engine?.conn).catch(() => false),
         isGrokOffered(engine?.conn).catch(() => false),
         isAntigravityOffered(engine?.conn).catch(() => false),
+        isKimiOffered(engine?.conn).catch(() => false),
         isRoutingOffered(engine?.conn).catch(() => false),
     ])
-    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, routingOffered }
+    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, routingOffered }
 }
 
 // The mobile app and the routes reach this without the web's list, so the rule is held here too.
@@ -229,6 +237,7 @@ async function assertProviderOffered(provider: CreateBoxConnectionInput['provide
     if (provider === 'custom' && !(await supportsCustomProvider(conn))) throw new ConnectionInputError('customNeedsUpdate')
     if (provider === 'grok' && !(await supportsGrok(conn))) throw new ConnectionInputError('grokNeedsUpdate')
     if (provider === 'antigravity' && !(await supportsAntigravity(conn))) throw new ConnectionInputError('antigravityNeedsUpdate')
+    if (provider === 'kimi' && !(await supportsKimi(conn))) throw new ConnectionInputError('kimiNeedsUpdate')
     if (provider !== 'opencode') return
     if (!(await supportsOpencode(conn))) throw new ConnectionInputError('opencodeNeedsUpdate')
 }
@@ -243,6 +252,11 @@ function assertNotPastedGrok(provider: CreateBoxConnectionInput['provider'], { s
 // nothing the hub or a person hands over ever becomes one.
 function assertNotPastedAntigravity(provider: CreateBoxConnectionInput['provider']): void {
     if (provider === 'antigravity') throw new ConnectionInputError('antigravitySignInOnly')
+}
+
+// A Kimi Code plan arrives the same way: the machine's own sign-in creates the connection there.
+function assertNotPastedKimi(provider: CreateBoxConnectionInput['provider']): void {
+    if (provider === 'kimi') throw new ConnectionInputError('kimiSignInOnly')
 }
 
 type SignInOrigin = { signedIn?: boolean }
@@ -268,6 +282,7 @@ async function assertCustomHeaders(conn: EngineConnection, headers: Record<strin
 export async function createAiConnection(workspaceId: number, params: CreateBoxConnectionInput, origin: SignInOrigin = {}): Promise<BoxConnection> {
     assertNotPastedGrok(params.provider, origin)
     assertNotPastedAntigravity(params.provider)
+    assertNotPastedKimi(params.provider)
     assertValidClaudeToken(params.keys)
     await assertPublicBaseUrl(params.baseUrl)
     await assertClaudePlanOffered(workspaceId, params.provider)
@@ -325,6 +340,7 @@ export async function updateAiConnectionKeys(workspaceId: number, id: string, bo
         const target = (await engineListConnections(conn)).connections.find(c => c.id === id)
         if (target) assertNotPastedGrok(target.provider, origin)
         if (target) assertNotPastedAntigravity(target.provider)
+        if (target) assertNotPastedKimi(target.provider)
         const keyProblem = target ? await providerKeyProblem(target.provider, body.set, target.baseUrl) : null
         if (keyProblem) throw new ConnectionInputError(keyProblem.code, keyProblem.params)
     }

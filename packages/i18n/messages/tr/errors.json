@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Çok fazla Google girişi sürüyor. Birkaç dakika sonra tekrar deneyin.",
     "antigravityRuntimeUnavailable": "Bu makine Google girişini başlatamadı. Biraz sonra tekrar deneyin.",
     "aiDataSetByOrganization": "Çalışma alanı için bunu kuruluşunuz belirler.",
-    "openRouterKeyNotRegional": "Bu OpenRouter anahtarı {host} adresine ulaşamıyor. Bölgesel rotalar için OpenRouter Business hesabı gerekir."
+    "openRouterKeyNotRegional": "Bu OpenRouter anahtarı {host} adresine ulaşamıyor. Bölgesel rotalar için OpenRouter Business hesabı gerekir.",
+    "kimiNeedsUpdate": "Kimi Code, bu makinenin bir sonraki güncellemesiyle geliyor. Biraz sonra tekrar deneyin.",
+    "kimiSignInOnly": "Bir Kimi Code planı, yapıştırılan bir anahtarla değil, Kimi'de oturum açılarak bağlanır.",
+    "kimiSignInExpired": "Bu Kimi girişinin süresi doldu. Yeni bir kod alın ve tekrar oturum açın.",
+    "kimiAccountAlreadyConnected": "Bu Kimi hesabı bu çalışma alanına zaten bağlı.",
+    "kimiSignInBusy": "Çok fazla Kimi girişi sürüyor. Birkaç dakika sonra tekrar deneyin.",
+    "kimiRuntimeUnavailable": "Bu makine Kimi girişini başlatamadı. Biraz sonra tekrar deneyin."
 }

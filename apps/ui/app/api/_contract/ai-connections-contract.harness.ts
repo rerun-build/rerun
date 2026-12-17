@@ -24,6 +24,10 @@ const engine = vi.hoisted(() => ({
     startAntigravitySignIn: vi.fn<EngineClient['startAntigravitySignIn']>(),
     submitAntigravitySignInCode: vi.fn<EngineClient['submitAntigravitySignInCode']>(),
     cancelAntigravitySignIn: vi.fn<EngineClient['cancelAntigravitySignIn']>(),
+    supportsKimi: vi.fn<EngineClient['supportsKimi']>(),
+    startKimiSignIn: vi.fn<EngineClient['startKimiSignIn']>(),
+    pollKimiSignIn: vi.fn<EngineClient['pollKimiSignIn']>(),
+    cancelKimiSignIn: vi.fn<EngineClient['cancelKimiSignIn']>(),
     createConnection: vi.fn<EngineClient['createConnection']>(),
     patchConnection: vi.fn<EngineClient['patchConnection']>(),
     updateConnectionKeys: vi.fn<EngineClient['updateConnectionKeys']>(),
@@ -120,6 +124,7 @@ export function resetAiConnectionsContract(): void {
     engine.supportsCustomProvider.mockResolvedValue(true)
     engine.supportsGrok.mockResolvedValue(true)
     engine.supportsAntigravity.mockResolvedValue(false)
+    engine.supportsKimi.mockResolvedValue(false)
     engine.createConnection.mockImplementation(async (_conn, params: CreateBoxConnectionInput) => boxConnection({ id: `cnx-${params.provider}-2`, name: params.name, provider: params.provider, models: params.models }))
     engine.patchConnection.mockImplementation(async (_conn, id, patch) => ({ ...claude, id, ...patch }))
     engine.updateConnectionKeys.mockResolvedValue(['CLAUDE_CODE_OAUTH_TOKEN'])

@@ -8,8 +8,8 @@ import { providerKeyProblem } from '@/lib/engine/verify-provider-key'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createAiConnectionAction, exchangeClaudeSubscriptionAction, pollCodexDeviceAuthAction, pollGrokSignInAction, setBackupModelsAction, startClaudeOAuthAction, startCodexDeviceAuthAction, startGrokSignInAction, updateAiConnectionKeysAction } from './workspace-connection.actions'
-import { mintGrokSignIn } from '@/lib/engine/sign-in-ticket'
+import { cancelKimiSignInAction, createAiConnectionAction, exchangeClaudeSubscriptionAction, pollCodexDeviceAuthAction, pollGrokSignInAction, pollKimiSignInAction, setBackupModelsAction, startClaudeOAuthAction, startCodexDeviceAuthAction, startGrokSignInAction, startKimiSignInAction, updateAiConnectionKeysAction } from './workspace-connection.actions'
+import { mintGrokSignIn, mintKimiSignIn } from '@/lib/engine/sign-in-ticket'
 
 // The lifetime plans only exist on Rerun Cloud: pinned to ee/, whatever the build resolves @rerun/cloud/billing to.
 vi.mock('@rerun/cloud/billing', async importOriginal => ({
@@ -36,6 +36,10 @@ vi.mock('@/lib/engine/client', () => ({
     setBoxBackups: vi.fn(),
     setBoxDefault: vi.fn(),
     supportsGrok: vi.fn(),
+    supportsKimi: vi.fn(),
+    startKimiSignIn: vi.fn(),
+    pollKimiSignIn: vi.fn(),
+    cancelKimiSignIn: vi.fn(),
     updateConnectionKeys: vi.fn(),
 }))
 vi.mock('@/lib/engine/verify-provider-key', () => ({ providerKeyProblem: vi.fn() }))
@@ -240,6 +244,77 @@ describe('the Grok sign-in of the web dialog', () => {
 
     it('never takes a Grok token pasted by hand', async () => {
         await expect(createAiConnectionAction({ name: 'Grok', provider: 'grok', models: [], extraModels: [], keys: { GROK_OAUTH_TOKEN: 'pasted' } })).resolves.toMatchObject({ success: false, code: 'grokSignInOnly' })
+        expect(engine.createConnection).not.toHaveBeenCalled()
+    })
+})
+
+// The browser holds a sealed ticket naming the machine's sign-in, and polls the machine through the hub
+// until Kimi approves. The machine stores the connection: no token ever comes back to the browser.
+describe('the Kimi Code sign-in of the web dialog', () => {
+    const kimiTicket = (signInId = 'kimi-session-1') => mintKimiSignIn('user-ada', 7, { signInId, expiresAt: Date.now() + 1_800_000, name: 'Kimi' })
+    const kimiList = (connections: object[]) => ({ connections, default: null, backups: { backups: [], rerunCreditLastResort: false } }) as never
+
+    beforeEach(() => {
+        vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'actions-secret')
+        vi.mocked(requirePermission).mockResolvedValue({ workspace: { id: 7 }, userId: 'user-ada', role: 'admin' } as never)
+        vi.mocked(findWorkspaceEngine).mockResolvedValue({ instanceId: 'i', conn, managed: true })
+        vi.mocked(getWorkspaceConnection).mockResolvedValue(conn)
+        vi.mocked(engine.supportsKimi).mockResolvedValue(true)
+        vi.mocked(engine.listConnections).mockResolvedValue(kimiList([]))
+        vi.mocked(engine.startKimiSignIn).mockResolvedValue({ signInId: 'kimi-session-1', verificationUrl: 'https://www.kimi.com/code/authorize_device', userCode: 'WXYZ-1234', expiresAt: Date.now() + 1_800_000, pollIntervalMs: 5000 })
+        vi.mocked(engine.pollKimiSignIn).mockResolvedValue({ status: 'pending' })
+        vi.mocked(engine.cancelKimiSignIn).mockResolvedValue(undefined)
+    })
+
+    it("starts with Kimi's code and a ticket that does not show the machine's session", async () => {
+        const start = await startKimiSignInAction()
+        expect(start).toMatchObject({ ok: true, userCode: 'WXYZ-1234', verificationUrl: 'https://www.kimi.com/code/authorize_device', pollIntervalMs: 5000, ticket: expect.any(String) })
+        expect(JSON.stringify(start)).not.toContain('kimi-session-1')
+    })
+
+    it('says the machine has to update first, and lets the previous code go when a new one is asked', async () => {
+        vi.mocked(engine.supportsKimi).mockResolvedValueOnce(false)
+        await expect(startKimiSignInAction()).resolves.toMatchObject({ ok: false, code: 'kimiNeedsUpdate' })
+        expect(engine.startKimiSignIn).not.toHaveBeenCalled()
+
+        await expect(startKimiSignInAction(kimiTicket('kimi-session-0'))).resolves.toMatchObject({ ok: true })
+        expect(engine.cancelKimiSignIn).toHaveBeenCalledWith(conn, 'kimi-session-0')
+    })
+
+    it('answers pending until Kimi approves, then the connection the machine stored', async () => {
+        const ticket = kimiTicket()
+        await expect(pollKimiSignInAction({ ticket })).resolves.toEqual({ status: 'pending' })
+        vi.mocked(engine.pollKimiSignIn).mockResolvedValue({ status: 'connected', connectionId: 'cnx-kimi' })
+        await expect(pollKimiSignInAction({ ticket })).resolves.toEqual({ status: 'connected', connectionId: 'cnx-kimi' })
+        expect(engine.pollKimiSignIn).toHaveBeenCalledWith(conn, 'kimi-session-1', { name: 'Kimi' })
+        expect(engine.createConnection).not.toHaveBeenCalled()
+    })
+
+    it('signs a Kimi connection in again, never another provider', async () => {
+        vi.mocked(engine.listConnections).mockResolvedValue(kimiList([{ ...created, id: 'cnx-kimi', provider: 'kimi' }, { ...created, id: 'cnx-claude', provider: 'claude' }]))
+        await pollKimiSignInAction({ ticket: kimiTicket(), connectionId: 'cnx-kimi' })
+        expect(engine.pollKimiSignIn).toHaveBeenCalledWith(conn, 'kimi-session-1', { connectionId: 'cnx-kimi' })
+        await expect(pollKimiSignInAction({ ticket: kimiTicket(), connectionId: 'cnx-claude' })).resolves.toMatchObject({ status: 'error', code: 'signInOtherProvider' })
+        expect(engine.pollKimiSignIn).toHaveBeenCalledTimes(1)
+    })
+
+    it('refuses a member who is not an admin, and a ticket from another workspace', async () => {
+        vi.mocked(requirePermission).mockRejectedValue(new AuthorizationError('adminOnlyAiProviders'))
+        await expect(startKimiSignInAction()).resolves.toMatchObject({ ok: false, code: 'adminOnlyAiProviders' })
+        await expect(pollKimiSignInAction({ ticket: 'x' })).resolves.toMatchObject({ status: 'error', code: 'adminOnlyAiProviders' })
+
+        vi.mocked(requirePermission).mockResolvedValue({ workspace: { id: 8 }, userId: 'user-ada', role: 'admin' } as never)
+        await expect(pollKimiSignInAction({ ticket: kimiTicket() })).resolves.toMatchObject({ status: 'error' })
+        expect(engine.pollKimiSignIn).not.toHaveBeenCalled()
+    })
+
+    it('lets the machine go of a sign-in the dialog closed on', async () => {
+        await cancelKimiSignInAction(kimiTicket())
+        expect(engine.cancelKimiSignIn).toHaveBeenCalledWith(conn, 'kimi-session-1')
+    })
+
+    it('never takes a Kimi token pasted by hand', async () => {
+        await expect(createAiConnectionAction({ name: 'Kimi', provider: 'kimi', models: [], extraModels: [], keys: { KIMI_OAUTH_REFRESH_TOKEN: 'pasted' } })).resolves.toMatchObject({ success: false, code: 'kimiSignInOnly' })
         expect(engine.createConnection).not.toHaveBeenCalled()
     })
 })

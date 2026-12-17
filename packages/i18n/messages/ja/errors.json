@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Googleのサインインが多数進行中です。数分後にもう一度お試しください。",
     "antigravityRuntimeUnavailable": "このマシンでGoogleのサインインを開始できませんでした。しばらくしてから再試行してください。",
     "aiDataSetByOrganization": "この設定はご利用の組織がワークスペースに対して指定しています。",
-    "openRouterKeyNotRegional": "このOpenRouterキーでは{host}にアクセスできません。リージョンルートにはOpenRouter Businessアカウントが必要です。"
+    "openRouterKeyNotRegional": "このOpenRouterキーでは{host}にアクセスできません。リージョンルートにはOpenRouter Businessアカウントが必要です。",
+    "kimiNeedsUpdate": "Kimi Codeは、このマシンの次回のアップデートで利用可能になります。しばらくしてから再試行してください。",
+    "kimiSignInOnly": "Kimi Codeプランは、貼り付けたキーではなく、Kimiへのサインインで接続します。",
+    "kimiSignInExpired": "このKimiのサインインは期限切れです。新しいコードを取得して、もう一度サインインしてください。",
+    "kimiAccountAlreadyConnected": "このKimiアカウントはすでにこのワークスペースに接続されています。",
+    "kimiSignInBusy": "Kimiのサインインが多数進行中です。数分後にもう一度お試しください。",
+    "kimiRuntimeUnavailable": "このマシンでKimiのサインインを開始できませんでした。しばらくしてから再試行してください。"
 }

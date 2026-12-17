@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "هناك عدد كبير من عمليات تسجيل الدخول إلى Google قيد التنفيذ. حاول مجددًا بعد بضع دقائق.",
     "antigravityRuntimeUnavailable": "تعذّر على هذا الجهاز بدء تسجيل الدخول إلى Google. حاول مجددًا بعد قليل.",
     "aiDataSetByOrganization": "تحدد مؤسستك هذا لمساحة العمل.",
-    "openRouterKeyNotRegional": "مفتاح OpenRouter هذا لا يصل إلى {host}. المسارات الإقليمية تتطلب حساب OpenRouter Business."
+    "openRouterKeyNotRegional": "مفتاح OpenRouter هذا لا يصل إلى {host}. المسارات الإقليمية تتطلب حساب OpenRouter Business.",
+    "kimiNeedsUpdate": "يصل Kimi Code مع التحديث القادم لهذا الجهاز. حاول مجددًا بعد قليل.",
+    "kimiSignInOnly": "تُربط خطة Kimi Code بتسجيل الدخول إلى Kimi، لا بمفتاح ملصق.",
+    "kimiSignInExpired": "انتهت صلاحية تسجيل الدخول إلى Kimi هذا. احصل على رمز جديد وسجّل الدخول من جديد.",
+    "kimiAccountAlreadyConnected": "حساب Kimi هذا متصل بالفعل بمساحة العمل هذه.",
+    "kimiSignInBusy": "هناك عدد كبير من عمليات تسجيل الدخول إلى Kimi قيد التنفيذ. حاول مجددًا بعد بضع دقائق.",
+    "kimiRuntimeUnavailable": "تعذّر على هذا الجهاز بدء تسجيل الدخول إلى Kimi. حاول مجددًا بعد قليل."
 }

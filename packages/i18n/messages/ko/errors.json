@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "진행 중인 Google 로그인이 너무 많아요. 몇 분 후 다시 시도하세요.",
     "antigravityRuntimeUnavailable": "이 머신에서 Google 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요.",
     "aiDataSetByOrganization": "조직에서 이 워크스페이스의 설정을 정해요.",
-    "openRouterKeyNotRegional": "이 OpenRouter 키로 접근할 수 없는 주소: {host}. 리전 경로에는 OpenRouter Business 계정이 필요해요."
+    "openRouterKeyNotRegional": "이 OpenRouter 키로 접근할 수 없는 주소: {host}. 리전 경로에는 OpenRouter Business 계정이 필요해요.",
+    "kimiNeedsUpdate": "Kimi Code는 이 머신의 다음 업데이트에 추가돼요. 잠시 후 다시 시도하세요.",
+    "kimiSignInOnly": "Kimi Code 요금제는 키를 붙여 넣는 대신 Kimi에 로그인해서 연결해요.",
+    "kimiSignInExpired": "이 Kimi 로그인이 만료되었어요. 새 코드를 받아 다시 로그인하세요.",
+    "kimiAccountAlreadyConnected": "이 Kimi 계정은 이미 이 워크스페이스에 연결되어 있어요.",
+    "kimiSignInBusy": "진행 중인 Kimi 로그인이 너무 많아요. 몇 분 후 다시 시도하세요.",
+    "kimiRuntimeUnavailable": "이 머신에서 Kimi 로그인을 시작하지 못했어요. 잠시 후 다시 시도하세요."
 }

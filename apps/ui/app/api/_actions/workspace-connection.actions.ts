@@ -26,12 +26,13 @@ import {
 } from '@/app/api/_services/ai-connection.service'
 import { cancelAntigravitySignIn, finishAntigravitySignIn, openedAntigravitySignIn, startAntigravitySignIn } from '@/app/api/_services/antigravity-sign-in.service'
 import { NoPlanError } from '@/app/api/_services/capacity.service'
+import { cancelKimiSignIn, openedKimiSignIn, pollKimiSignIn, startKimiSignIn } from '@/app/api/_services/kimi-sign-in.service'
 import { readModelPins, setModelPin } from '@/app/api/_services/model-pins.service'
 import type { ClaudeOAuthStart } from '@/lib/engine/claude-oauth'
 import type { CodexDeviceAuthStart } from '@/lib/engine/codex-oauth'
-import { mintAntigravitySignIn, mintGrokSignIn, openAntigravitySignIn, openGrokSignIn } from '@/lib/engine/sign-in-ticket'
+import { mintAntigravitySignIn, mintGrokSignIn, mintKimiSignIn, openAntigravitySignIn, openGrokSignIn, openKimiSignIn } from '@/lib/engine/sign-in-ticket'
 import type { BoxBackupModels, BoxConnection, BoxConnectionUsage, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
-import { NO_BOX_BACKUPS, NO_BOX_ROUTES, antigravitySignInFinishInputSchema, boxRoutesSchema, type AntigravitySignInFinishInput, type AntigravitySignInStart, customProbeInputSchema, grokSignInPollInputSchema, modelPinInputSchema, type BoxRoutes, type CustomProbeInput, type ModelChoice, type ModelPinInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart } from '@rerun/contracts'
+import { NO_BOX_BACKUPS, NO_BOX_ROUTES, antigravitySignInFinishInputSchema, boxRoutesSchema, type AntigravitySignInFinishInput, type AntigravitySignInStart, customProbeInputSchema, grokSignInPollInputSchema, modelPinInputSchema, type BoxRoutes, type CustomProbeInput, type ModelChoice, type ModelPinInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart, kimiSignInPollInputSchema, type KimiSignInPoll, type KimiSignInPollInput, type KimiSignInStart } from '@rerun/contracts'
 import { failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal, type ErrorCode } from '@/lib/i18n/action-error'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
@@ -79,7 +80,7 @@ export async function listAiConnectionsAction(): Promise<AiConnectionsList> {
     try {
         return await listAiConnectionsWithOffers(await requireWorkspaceId())
     } catch {
-        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, routingOffered: false }
+        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, kimiOffered: false, routingOffered: false }
     }
 }
 
@@ -277,7 +278,7 @@ export async function pollGrokSignInAction(input: GrokSignInPollInput): Promise<
 export async function startAntigravitySignInAction(previousTicket?: string): Promise<({ ok: true } & AntigravitySignInStart) | ({ ok: false } & ActionRefusal & { reason?: 'no_plan' })> {
     try {
         const { workspace, userId } = await requireProviders()
-        const previous = previousTicket ? previousSignInId(previousTicket, userId, workspace.id) : undefined
+        const previous = previousTicket ? previousSignInId(() => openAntigravitySignIn(previousTicket, userId, workspace.id)) : undefined
         const start = await startAntigravitySignIn(workspace.id, previous)
         return { ok: true, ticket: mintAntigravitySignIn(userId, workspace.id, start), verificationUrl: start.verificationUrl, expiresAt: start.expiresAt }
     } catch (err) {
@@ -287,9 +288,9 @@ export async function startAntigravitySignInAction(previousTicket?: string): Pro
 }
 
 // A ticket that no longer opens (expired, another tab) has nothing left to let go of.
-function previousSignInId(ticket: string, userId: string, workspaceId: number): string | undefined {
+function previousSignInId(openTicket: () => { signInId: string }): string | undefined {
     try {
-        return openAntigravitySignIn(ticket, userId, workspaceId).signInId
+        return openTicket().signInId
     } catch {
         return undefined
     }
@@ -310,8 +311,48 @@ export async function finishAntigravitySignInAction(input: AntigravitySignInFini
 export async function cancelAntigravitySignInAction(ticket: string): Promise<void> {
     try {
         const { workspace, userId } = await requireProviders()
-        const signInId = previousSignInId(ticket, userId, workspace.id)
+        const signInId = previousSignInId(() => openAntigravitySignIn(ticket, userId, workspace.id))
         if (signInId) await cancelAntigravitySignIn(workspace.id, signInId)
+    } catch {
+        // Nothing to undo: the machine lets the sign-in go on its own.
+    }
+}
+
+// A Kimi Code plan signs in on the machine too, with a device code: the hub starts it, hands out Kimi's
+// link and code under a sealed ticket that names the machine's session, then polls the machine until the
+// person has approved it on kimi.ai. The machine stores the connection itself: no token ever reaches
+// the hub or the browser. Admins only, as every other change to the AI providers. A new code lets the
+// previous one go.
+export async function startKimiSignInAction(previousTicket?: string): Promise<({ ok: true } & KimiSignInStart) | ({ ok: false } & ActionRefusal & { reason?: 'no_plan' })> {
+    try {
+        const { workspace, userId } = await requireProviders()
+        const previous = previousTicket ? previousSignInId(() => openKimiSignIn(previousTicket, userId, workspace.id)) : undefined
+        const start = await startKimiSignIn(workspace.id, previous)
+        return { ok: true, ticket: mintKimiSignIn(userId, workspace.id, start), userCode: start.userCode, verificationUrl: start.verificationUrl, pollIntervalMs: start.pollIntervalMs, expiresAt: start.expiresAt }
+    } catch (err) {
+        if (err instanceof NoPlanError) return { ok: false, ...refusal(err.code === 'managedWorkspacePaused' ? err.code : 'trialToConnectModel'), reason: 'no_plan' }
+        return { ok: false, ...refusalOf(err, 'couldNotStartConnection') }
+    }
+}
+
+export async function pollKimiSignInAction(input: KimiSignInPollInput): Promise<KimiSignInPoll | ({ status: 'error' } & ActionRefusal & { reason?: 'no_plan' })> {
+    try {
+        const { workspace, userId } = await requireProviders()
+        const { ticket, connectionId, name } = kimiSignInPollInputSchema.parse(input)
+        const opened = openedKimiSignIn(ticket, userId, workspace.id)
+        return await pollKimiSignIn(workspace.id, { signInId: opened.signInId, connectionId, name: name ?? opened.name })
+    } catch (err) {
+        if (err instanceof NoPlanError) return { status: 'error', ...refusal(err.code === 'managedWorkspacePaused' ? err.code : 'trialToConnectModel'), reason: 'no_plan' }
+        return { status: 'error', ...refusalOf(err, 'signInDidNotGoThrough') }
+    }
+}
+
+// The dialog closed before Kimi approved: the machine lets its sign-in go now rather than in half an hour.
+export async function cancelKimiSignInAction(ticket: string): Promise<void> {
+    try {
+        const { workspace, userId } = await requireProviders()
+        const signInId = previousSignInId(() => openKimiSignIn(ticket, userId, workspace.id))
+        if (signInId) await cancelKimiSignIn(workspace.id, signInId)
     } catch {
         // Nothing to undo: the machine lets the sign-in go on its own.
     }

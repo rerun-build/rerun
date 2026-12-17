@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Prea multe conectări la Google sunt în curs. Încercați din nou în câteva minute.",
     "antigravityRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Google. Încercați din nou puțin mai târziu.",
     "aiDataSetByOrganization": "Organizația dvs. decide pentru acest spațiu.",
-    "openRouterKeyNotRegional": "Această cheie OpenRouter nu ajunge la {host}. Rutele regionale necesită un cont OpenRouter Business."
+    "openRouterKeyNotRegional": "Această cheie OpenRouter nu ajunge la {host}. Rutele regionale necesită un cont OpenRouter Business.",
+    "kimiNeedsUpdate": "Kimi Code va fi disponibil cu următoarea actualizare a acestei mașini. Încercați din nou puțin mai târziu.",
+    "kimiSignInOnly": "Un plan Kimi Code se leagă prin conectarea la Kimi, nu cu o cheie lipită.",
+    "kimiSignInExpired": "Această conectare la Kimi a expirat. Obțineți un cod nou și conectați-vă din nou.",
+    "kimiAccountAlreadyConnected": "Acest cont Kimi este deja conectat la acest spațiu de lucru.",
+    "kimiSignInBusy": "Prea multe conectări la Kimi sunt în curs. Încercați din nou în câteva minute.",
+    "kimiRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Kimi. Încercați din nou puțin mai târziu."
 }

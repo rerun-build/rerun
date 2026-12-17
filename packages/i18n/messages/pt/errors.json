@@ -728,5 +728,11 @@
     "antigravitySignInBusy": "Há logins do Google demais em andamento. Tente de novo em alguns minutos.",
     "antigravityRuntimeUnavailable": "Esta máquina não conseguiu iniciar o login do Google. Tente de novo daqui a pouco.",
     "aiDataSetByOrganization": "Sua organização define isso para o workspace.",
-    "openRouterKeyNotRegional": "Esta chave do OpenRouter não alcança {host}. Rotas regionais exigem uma conta OpenRouter Business."
+    "openRouterKeyNotRegional": "Esta chave do OpenRouter não alcança {host}. Rotas regionais exigem uma conta OpenRouter Business.",
+    "kimiNeedsUpdate": "O Kimi Code chega com a próxima atualização desta máquina. Tente de novo daqui a pouco.",
+    "kimiSignInOnly": "Um plano do Kimi Code se conecta entrando no Kimi, não colando uma chave.",
+    "kimiSignInExpired": "Este login do Kimi expirou. Gere um novo código e entre de novo.",
+    "kimiAccountAlreadyConnected": "Esta conta do Kimi já está conectada a este workspace.",
+    "kimiSignInBusy": "Há logins do Kimi demais em andamento. Tente de novo em alguns minutos.",
+    "kimiRuntimeUnavailable": "Esta máquina não conseguiu iniciar o login do Kimi. Tente de novo daqui a pouco."
 }
