@@ -3,13 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const posthog = vi.hoisted(() => ({
     created: vi.fn(),
     captureException: vi.fn(),
+    capture: vi.fn(),
     flush: vi.fn(async () => undefined),
 }))
 
 vi.mock('posthog-node', () => ({
     PostHog: vi.fn(function (token: string) {
         posthog.created(token)
-        return { captureException: posthog.captureException, flush: posthog.flush }
+        return { capture: posthog.capture, captureException: posthog.captureException, flush: posthog.flush }
     }),
 }))
 
@@ -71,5 +72,35 @@ describe('captureServerException', () => {
         await expect(captureServerException(new Error('boom'))).resolves.toBeUndefined()
         expect(warn).toHaveBeenCalledWith('[posthog] server exception not sent', expect.any(Error))
         warn.mockRestore()
+    })
+})
+
+describe('captureServer', () => {
+    beforeEach(() => {
+        vi.stubEnv(TOKEN, 'phc_test')
+    })
+
+    it('puts the event in the workspace group its properties name', async () => {
+        const { captureServer } = await freshServer()
+
+        await captureServer('owner@example.com', 'coworker_created', { workspace_id: 42, origin: 'template' })
+
+        expect(posthog.capture).toHaveBeenCalledWith(expect.objectContaining({ event: 'coworker_created', groups: { workspace: '42' } }))
+    })
+
+    it('takes the workspace from the option when the properties do not carry it', async () => {
+        const { captureServer } = await freshServer()
+
+        await captureServer('owner@example.com', 'app_slot_added', { app: 'linkedin', trial_slot: false }, { workspaceId: 7 })
+
+        expect(posthog.capture).toHaveBeenCalledWith(expect.objectContaining({ groups: { workspace: '7' } }))
+    })
+
+    it('sends no group for an event without a workspace', async () => {
+        const { captureServer } = await freshServer()
+
+        await captureServer('owner@example.com', 'email_verification_completed', { via: 'link', delay_seconds: 3 })
+
+        expect(posthog.capture.mock.calls[0][0]).not.toHaveProperty('groups')
     })
 })

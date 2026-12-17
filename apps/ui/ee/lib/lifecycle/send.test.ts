@@ -158,7 +158,7 @@ describe('deliverLifecycleEmail', () => {
 
         expect(emails.sendOnboardingResumeEmail).toHaveBeenCalledWith(expect.objectContaining({ to: 'ada@example.com' }), expect.objectContaining({ firstName: 'Ada' }))
         expect(recordLifecycleEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ sequenceKey: 'onboarding_resume' }), 'sent', { emailId: 'email_1' })
-        expect(captureServer).toHaveBeenCalledWith('ada@example.com', 'lifecycle_email_sent', { sequence: 'onboarding_resume', category: 'product' }, { uuid: 'uuid:lifecycle_email_sent:email_1' })
+        expect(captureServer).toHaveBeenCalledWith('ada@example.com', 'lifecycle_email_sent', { sequence: 'onboarding_resume', category: 'product' }, { uuid: 'uuid:lifecycle_email_sent:email_1', workspaceId: 1 })
     })
 
     it('does nothing for an account without an address', async () => {

@@ -65,7 +65,7 @@ export async function claimMoreTime(workspaceId: number, userId: string, now = n
 
     const owner = await resolveWorkspaceOwner(workspaceId)
     if (owner) {
-        await captureServer(owner.email, 'trial_extended', { days: MORE_TIME_DAYS, source: 'more_time' }, { uuid: deterministicUuid(`trial_extended:more_time:${workspaceId}`) }).catch(err => console.error('[more time] capture failed', err))
+        await captureServer(owner.email, 'trial_extended', { days: MORE_TIME_DAYS, source: 'more_time' }, { uuid: deterministicUuid(`trial_extended:more_time:${workspaceId}`), workspaceId }).catch(err => console.error('[more time] capture failed', err))
     }
     return { endsAt: new Date(new Date(offer.endsAt).getTime() + MORE_TIME_DAYS * 24 * 60 * 60_000).toISOString() }
 }

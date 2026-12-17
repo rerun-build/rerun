@@ -18,7 +18,7 @@ import { clearTabWorkspace, forgetHostWorkspace, installWorkspaceHeader, pinTabW
 import { PHONE_STATUS_COLUMNS, phoneStatusOf, type PhoneStatus } from '@rerun/cloud/phone'
 import { awaitSignupStamp } from '@/supabase/session/signup-stamp'
 import { Session } from '@supabase/supabase-js'
-import { track, readAttribution, getCookie, identifyPerson, setSharedCookie, deleteSharedCookie } from '@rerun/analytics/client'
+import { track, readAttribution, getCookie, identifyPerson, joinWorkspaceGroup, setSharedCookie, deleteSharedCookie } from '@rerun/analytics/client'
 import { experimentProperties, readExperimentCookie, STALE_EXPERIMENT_PROPERTIES } from '@rerun/analytics/experiments'
 import { SIGNUP_INTENT_COOKIE, type SignupMethod } from '@rerun/analytics'
 import { reportAffiliateSignup } from '@rerun/contracts'
@@ -273,11 +273,14 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     }, [session?.user?.email])
 
     // Super property: every client event carries the workspace it happened in, which is the id
-    // Stripe metadata and the server-side lifecycle events are keyed on. Cleared by
+    // Stripe metadata and the server-side lifecycle events are keyed on. The group is what PostHog
+    // counts per workspace with, the server's events joining the same one. Both cleared by
     // posthog.reset() on sign-out.
     useEffect(() => {
-        if (workspace?.id) posthog.register({ workspace_id: workspace.id })
-    }, [workspace?.id])
+        if (!workspace?.id) return
+        posthog.register({ workspace_id: workspace.id })
+        joinWorkspaceGroup(workspace.id, { name: workspace.name })
+    }, [workspace?.id, workspace?.name])
 
     // The A/B test arm is drawn on the landing and lives in the `rerun-ab` cookie, set on `.rerun.build`:
     // reading it again here is what makes the app's events carry the arm, from signup to activation.

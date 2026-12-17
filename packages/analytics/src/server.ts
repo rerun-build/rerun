@@ -53,14 +53,30 @@ export async function captureServerException(error: unknown, context: ServerExce
     }
 }
 
+function workspaceOf(properties: object, workspaceId: number | undefined): number | undefined {
+    if (workspaceId !== undefined) return workspaceId
+    const fromProperties = (properties as { workspace_id?: unknown }).workspace_id
+    return typeof fromProperties === 'number' ? fromProperties : undefined
+}
+
+// The `workspace` group is what lets PostHog count per workspace rather than per person: taken from
+// `workspaceId`, or from the event's own `workspace_id`.
 export async function captureServer<E extends EventName>(
     distinctId: string,
     event: E,
     properties: AnalyticsEventMap[E],
-    opts?: { uuid?: string; timestamp?: Date },
+    opts?: { uuid?: string; timestamp?: Date; workspaceId?: number },
 ) {
     const ph = getClient()
     if (!ph) return
-    ph.capture({ distinctId, event, properties, uuid: opts?.uuid, timestamp: opts?.timestamp })
+    const workspaceId = workspaceOf(properties, opts?.workspaceId)
+    ph.capture({
+        distinctId,
+        event,
+        properties,
+        uuid: opts?.uuid,
+        timestamp: opts?.timestamp,
+        ...(workspaceId !== undefined && { groups: { workspace: String(workspaceId) } }),
+    })
     await ph.flush()
 }

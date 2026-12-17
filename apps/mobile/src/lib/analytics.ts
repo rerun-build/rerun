@@ -36,8 +36,10 @@ export function identifyPerson(email: string) {
     posthog.identify(email, { $set: { email, is_internal: environment.name !== 'production' } })
 }
 
+// The group is the web's and the server's: PostHog counts a workspace's events across all three.
 export function registerWorkspace(workspaceId: number) {
     posthog.register({ workspace_id: workspaceId })
+    posthog.group('workspace', String(workspaceId))
 }
 
 // The queue goes out first: reset empties it, and a sign-out right after a sign-in would lose the

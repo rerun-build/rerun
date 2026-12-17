@@ -73,7 +73,7 @@ export async function reportGettingStartedSteps(supabase: ServiceRoleClient, wor
         const owner = await resolveWorkspaceOwner(workspaceId)
         if (!owner) return
         for (const row of data) {
-            await captureServer(owner.email, 'getting_started_step_completed', { step: row.item }, { uuid: deterministicUuid(`getting_started:${workspaceId}:${row.item}`), timestamp: new Date(row.done_at) })
+            await captureServer(owner.email, 'getting_started_step_completed', { step: row.item }, { uuid: deterministicUuid(`getting_started:${workspaceId}:${row.item}`), timestamp: new Date(row.done_at), workspaceId })
         }
     } catch (err) {
         console.error('[getting started] step capture failed', err)
@@ -96,7 +96,7 @@ export async function skipGettingStartedStep(supabase: ServiceRoleClient, worksp
 
     try {
         const owner = await resolveWorkspaceOwner(workspaceId)
-        if (owner) await captureServer(owner.email, 'getting_started_step_skipped', { step }, { uuid: deterministicUuid(`getting_started_skipped:${workspaceId}:${step}`) })
+        if (owner) await captureServer(owner.email, 'getting_started_step_skipped', { step }, { uuid: deterministicUuid(`getting_started_skipped:${workspaceId}:${step}`), workspaceId })
     } catch (err) {
         console.error('[getting started] skip capture failed', err)
     }
@@ -262,7 +262,7 @@ async function grantStepDay(supabase: ServiceRoleClient, workspaceId: number, su
 
     try {
         const owner = await resolveWorkspaceOwner(workspaceId)
-        if (owner) await captureServer(owner.email, 'trial_extended', { days: DAYS_PER_STEP, source: 'getting_started', step }, { uuid: deterministicUuid(`trial_extended:getting_started:${workspaceId}:${step}`) })
+        if (owner) await captureServer(owner.email, 'trial_extended', { days: DAYS_PER_STEP, source: 'getting_started', step }, { uuid: deterministicUuid(`trial_extended:getting_started:${workspaceId}:${step}`), workspaceId })
     } catch (err) {
         console.error('[getting started] reward capture failed', err)
     }

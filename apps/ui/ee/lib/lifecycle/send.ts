@@ -539,7 +539,7 @@ export async function deliverLifecycleEmail(supabase: Client, input: DeliverInpu
         recipient.email,
         'lifecycle_email_sent',
         { sequence: input.candidate.sequenceKey, category: LIFECYCLE_SEQUENCES[input.candidate.sequenceKey].category },
-        { uuid: result.id ? deterministicUuid(`lifecycle_email_sent:${result.id}`) : undefined },
+        { uuid: result.id ? deterministicUuid(`lifecycle_email_sent:${result.id}`) : undefined, workspaceId: input.candidate.workspaceId },
     ).catch(err => console.error('[lifecycle] analytics capture failed', err))
 
     // The email is out, but without its row the next sweep picks the same candidate and sends it again.

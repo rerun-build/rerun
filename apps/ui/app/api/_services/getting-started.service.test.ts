@@ -127,7 +127,7 @@ describe('reportGettingStartedSteps', () => {
         await reportGettingStartedSteps(db.client, WORKSPACE_ID)
 
         expect(captureServer).toHaveBeenCalledTimes(1)
-        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'getting_started_step_completed', { step: 'first_agent' }, { uuid: expect.any(String), timestamp: new Date('2026-10-08T09:00:00.000Z') })
+        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'getting_started_step_completed', { step: 'first_agent' }, { uuid: expect.any(String), timestamp: new Date('2026-10-08T09:00:00.000Z'), workspaceId: WORKSPACE_ID })
     })
 
     it('only claims the steps nobody reported yet', async () => {
@@ -190,7 +190,7 @@ describe('skipGettingStartedStep', () => {
         expect(writes.map(write => write.method)).toEqual(['upsert'])
         expect(writes[0].payload).toEqual({ workspace_id: WORKSPACE_ID, item: 'invite', reported_at: expect.any(String) })
         expect(captureServer).toHaveBeenCalledTimes(1)
-        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'getting_started_step_skipped', { step: 'invite' }, { uuid: expect.any(String) })
+        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'getting_started_step_skipped', { step: 'invite' }, { uuid: expect.any(String), workspaceId: WORKSPACE_ID })
     })
 
     it('tells nobody when the step was already there', async () => {

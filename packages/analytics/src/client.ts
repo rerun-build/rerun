@@ -309,6 +309,27 @@ export function identifyPerson(
     posthog.identify(distinctId, properties, propertiesSetOnce)
 }
 
+let sentGroupProperties: { key: string; json: string } | null = null
+
+// Gated like `identifyPerson`: the group is written into the persistence, and in replay-only mode it
+// would end up on a recording. `posthog.reset()` drops it on sign-out.
+// Properties make posthog-js send a `$groupidentify` even for the group it already holds, so they go
+// out only for a group new to this person or a change seen in this page, never on every load.
+export function joinWorkspaceGroup(workspaceId: number, properties?: Record<string, unknown>) {
+    if (!storageAllowed) return
+    const key = String(workspaceId)
+    const json = JSON.stringify(properties ?? {})
+    const isNewGroup = posthog.getGroups().workspace !== key
+    const changedHere = sentGroupProperties?.key === key && sentGroupProperties.json !== json
+    if (properties && (isNewGroup || changedHere)) {
+        posthog.group('workspace', key, properties)
+        sentGroupProperties = { key, json }
+        return
+    }
+    if (sentGroupProperties?.key !== key) sentGroupProperties = { key, json }
+    posthog.group('workspace', key)
+}
+
 function deleteEverywhere(name: string) {
     const base = [`${name}=`, 'path=/', 'max-age=0']
     document.cookie = base.join('; ')

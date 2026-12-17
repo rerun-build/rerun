@@ -1,12 +1,12 @@
 import { Platform } from 'react-native'
 
-import { forgetPerson, identifyPerson, posthog, track } from '@/lib/analytics'
+import { forgetPerson, identifyPerson, posthog, registerWorkspace, track } from '@/lib/analytics'
 
 jest.mock('posthog-react-native', () =>
-    jest.fn().mockImplementation((_token: string, options: object) => ({ options, capture: jest.fn(), identify: jest.fn(), register: jest.fn(), reset: jest.fn(), screen: jest.fn(), flush: jest.fn().mockResolvedValue(undefined) }))
+    jest.fn().mockImplementation((_token: string, options: object) => ({ options, capture: jest.fn(), identify: jest.fn(), register: jest.fn(), group: jest.fn(), reset: jest.fn(), screen: jest.fn(), flush: jest.fn().mockResolvedValue(undefined) }))
 )
 
-const client = posthog as unknown as { options: Record<string, unknown>; capture: jest.Mock; identify: jest.Mock; register: jest.Mock; reset: jest.Mock; flush: jest.Mock }
+const client = posthog as unknown as { options: Record<string, unknown>; capture: jest.Mock; identify: jest.Mock; register: jest.Mock; group: jest.Mock; reset: jest.Mock; flush: jest.Mock }
 
 describe('analytics', () => {
     it('sends nothing from a development build, and reports to the EU host of the web project', () => {
@@ -26,6 +26,12 @@ describe('analytics', () => {
     it('identifies by email like the web, and flags a non-production person as internal', () => {
         identifyPerson('33600000422@phone.rerun.build')
         expect(client.identify).toHaveBeenCalledWith('33600000422@phone.rerun.build', { $set: { email: '33600000422@phone.rerun.build', is_internal: true } })
+    })
+
+    it('puts the person in the workspace group the web and the server report to', () => {
+        registerWorkspace(42)
+        expect(client.register).toHaveBeenCalledWith({ workspace_id: 42 })
+        expect(client.group).toHaveBeenCalledWith('workspace', '42')
     })
 
     it('sends what is queued before a sign-out wipes the person, and keeps the platform on every event after', async () => {

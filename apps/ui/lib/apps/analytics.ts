@@ -13,7 +13,7 @@ export async function reportWorkspaceEvent<E extends EventName>(supabase: Supaba
         const owner = members?.[0]
         if (!owner) return
         const { data } = await supabase.auth.admin.getUserById(owner.user_id)
-        if (data.user?.email) await captureServer(data.user.email, event, properties)
+        if (data.user?.email) await captureServer(data.user.email, event, properties, { workspaceId })
     } catch (err) {
         console.warn(`[apps] could not report ${event}`, err)
     }

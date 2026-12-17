@@ -6,6 +6,8 @@ const posthog = vi.hoisted(() => ({
     startSessionRecording: vi.fn(),
     stopSessionRecording: vi.fn(),
     set_config: vi.fn(),
+    group: vi.fn(),
+    getGroups: vi.fn((): Record<string, string> => ({})),
     config: {} as Record<string, unknown>,
 }))
 
@@ -24,6 +26,7 @@ function firstGesture() {
 beforeEach(() => {
     vi.clearAllMocks()
     posthog.config = {}
+    posthog.getGroups.mockReturnValue({})
 })
 
 describe('startAnalytics', () => {
@@ -116,5 +119,39 @@ describe('setSessionReplay', () => {
         setSessionReplay(false)
         startAnalytics({ token: 't' })
         expect(posthog.init.mock.calls[0][1]).toMatchObject({ disable_session_recording: true })
+    })
+})
+
+describe('joinWorkspaceGroup', () => {
+    it('stays closed until analytics is allowed', async () => {
+        const { joinWorkspaceGroup, startSessionReplay } = await freshClient()
+        joinWorkspaceGroup(42, { name: 'Acme' })
+        startSessionReplay({ token: 't' })
+        joinWorkspaceGroup(42, { name: 'Acme' })
+        expect(posthog.group).not.toHaveBeenCalled()
+    })
+
+    it('puts the person in the workspace group once analytics runs', async () => {
+        const { joinWorkspaceGroup, startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        joinWorkspaceGroup(42, { name: 'Acme' })
+        expect(posthog.group).toHaveBeenCalledWith('workspace', '42', { name: 'Acme' })
+    })
+
+    it('sends no group properties on a page load where the person is already in the group', async () => {
+        const { joinWorkspaceGroup, startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        posthog.getGroups.mockReturnValue({ workspace: '42' })
+        joinWorkspaceGroup(42, { name: 'Acme' })
+        expect(posthog.group).toHaveBeenCalledWith('workspace', '42')
+    })
+
+    it('sends the name again when the workspace is renamed in the page', async () => {
+        const { joinWorkspaceGroup, startAnalytics } = await freshClient()
+        startAnalytics({ token: 't' })
+        posthog.getGroups.mockReturnValue({ workspace: '42' })
+        joinWorkspaceGroup(42, { name: 'Acme' })
+        joinWorkspaceGroup(42, { name: 'Acme 2' })
+        expect(posthog.group).toHaveBeenLastCalledWith('workspace', '42', { name: 'Acme 2' })
     })
 })
