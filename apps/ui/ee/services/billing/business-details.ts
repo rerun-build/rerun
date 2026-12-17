@@ -3,6 +3,7 @@ import { normalizeTaxIdValue, taxIdTypesFor, type TaxIdStatus, type TaxIdType } 
 import { stripe } from '@/ee/lib/billing/stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { AppError } from '@/lib/i18n/action-error'
+import { countryName } from '@/lib/country-name'
 import { selectSingle } from '@/supabase/supabase-helpers'
 import type Stripe from 'stripe'
 
@@ -37,10 +38,6 @@ async function requireBillingCustomer(): Promise<Stripe.Customer> {
     return customer
 }
 
-function countryName(country: string): string {
-    return new Intl.DisplayNames(['en'], { type: 'region' }).of(country) ?? country
-}
-
 function isInvalidTaxIdError(err: unknown): boolean {
     return typeof err === 'object' && err !== null && (err as { code?: unknown }).code === 'tax_id_invalid'
 }
@@ -54,7 +51,7 @@ export async function saveBusinessDetails(input: BusinessDetailsInput): Promise<
     const customer = await requireBillingCustomer()
     const country = customer.address?.country
     if (!country) throw new AppError('addCardBeforeTaxId')
-    if (!taxIdTypesFor(country).includes(input.type)) throw new AppError('taxIdTypeMismatch', { country: countryName(country) })
+    if (!taxIdTypesFor(country).includes(input.type)) throw new AppError('taxIdTypeMismatch', { country: countryName(country, 'en') })
 
     const value = normalizeTaxIdValue(input.type, input.value, country)
     const existing = customerTaxIds(customer)
@@ -63,7 +60,7 @@ export async function saveBusinessDetails(input: BusinessDetailsInput): Promise<
         try {
             kept = await stripe.customers.createTaxId(customer.id, { type: input.type, value })
         } catch (err) {
-            if (isInvalidTaxIdError(err)) throw new AppError('taxIdInvalid', { country: countryName(country) })
+            if (isInvalidTaxIdError(err)) throw new AppError('taxIdInvalid', { country: countryName(country, 'en') })
             throw err
         }
     }

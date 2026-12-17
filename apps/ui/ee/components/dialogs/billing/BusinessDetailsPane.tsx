@@ -9,16 +9,13 @@ import { toast } from 'sonner'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { countryName } from '@/lib/country-name'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { removeTaxIdAction, saveBusinessDetailsAction } from '@/ee/actions/billing.actions'
 import { TAX_ID_STATUS_BADGE, taxIdPlaceholder, taxIdTypeLabel, taxIdTypesFor, type TaxIdStatus, type TaxIdType } from '@/ee/lib/billing/tax-id'
 import type { BusinessDetails } from '@/ee/services/billing'
 
 import { PayFooter } from './parts'
-
-export function countryName(country: string, locale: string): string {
-    return new Intl.DisplayNames([locale], { type: 'region' }).of(country) ?? country
-}
 
 export function TaxIdStatusBadge({ status }: { status: TaxIdStatus | null }) {
     const t = useTranslations('billing.business.status')

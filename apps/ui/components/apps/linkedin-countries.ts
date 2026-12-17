@@ -1,3 +1,5 @@
+import { countryName } from '@/lib/country-name'
+
 // The proxy countries Linkup can sign in from. LinkedIn trusts a login from where the person usually
 // is, so the default is read off the browser's locale and the user can change it.
 export const LINKUP_COUNTRIES: readonly { code: string; name: string }[] = [
@@ -40,11 +42,9 @@ const FALLBACK_COUNTRY = 'US'
 // (Linkup's UK is GB there).
 export function linkupCountryName(country: { code: string; name: string }, locale: string): string {
     if (locale.startsWith('en')) return country.name
-    try {
-        return new Intl.DisplayNames([locale], { type: 'region' }).of(country.code === 'UK' ? 'GB' : country.code) ?? country.name
-    } catch {
-        return country.name
-    }
+    const code = country.code === 'UK' ? 'GB' : country.code
+    const named = countryName(code, locale)
+    return named === code ? country.name : named
 }
 
 // Linkup says UK where the locale says GB.

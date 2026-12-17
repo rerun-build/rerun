@@ -2,6 +2,8 @@ import { AsYouType, getCountries, getCountryCallingCode, getExampleNumber, parse
 import metadata from 'libphonenumber-js/min/metadata'
 import mobileExamples from 'libphonenumber-js/mobile/examples'
 
+import { countryName } from '@/lib/country-name'
+
 export type PhoneCountry = { code: CountryCode; name: string; callingCode: string }
 
 const FALLBACK_COUNTRY: CountryCode = 'US'
@@ -13,9 +15,8 @@ const countriesByLocale = new Map<string, PhoneCountry[]>()
 export function phoneCountries(locale = 'en'): PhoneCountry[] {
     const known = countriesByLocale.get(locale)
     if (known) return known
-    const regionNames = new Intl.DisplayNames([locale, 'en'], { type: 'region' })
     const named = getCountries()
-        .map(code => ({ code, name: regionNames.of(code) ?? code, callingCode: getCountryCallingCode(code) }))
+        .map(code => ({ code, name: countryName(code, locale), callingCode: getCountryCallingCode(code) }))
         .sort((a, b) => a.name.localeCompare(b.name, locale))
     countriesByLocale.set(locale, named)
     return named

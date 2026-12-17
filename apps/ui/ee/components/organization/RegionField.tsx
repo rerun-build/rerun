@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Field } from '@/components/ui/field'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useNow } from '@/hooks/useNow'
+import { countryName } from '@/lib/country-name'
 import { cn } from '@/lib/utils'
 
 // The browser's time zone says which side of the Atlantic the agency works from. None on the server.
@@ -18,19 +19,13 @@ export function closestRegion(regions: WorkspaceRegion[], timeZone: string | nul
     return (open.find(region => region.continent === near) ?? open[0])?.id ?? null
 }
 
-function useCountryName(): (country: string) => string {
-    const locale = useLocale()
-    const names = new Intl.DisplayNames([locale, 'en'], { type: 'region' })
-    return country => names.of(country) ?? country
-}
-
 // Where a workspace's machine runs, as one line: its flag and its country.
 export function RegionLabel({ region }: { region: RegionPlace }) {
-    const countryName = useCountryName()
+    const locale = useLocale()
     return (
         <span className="inline-flex items-center gap-1.5">
             <CountryFlag country={region.country} className="h-3 w-4 shrink-0 rounded-[2px]" />
-            {countryName(region.country)}
+            {countryName(region.country, locale)}
         </span>
     )
 }
@@ -41,7 +36,6 @@ export function RegionField({ regions, value, onChange }: RegionFieldProps) {
     const t = useTranslations('organization.create')
     const locale = useLocale()
     const now = useNow(30_000)
-    const countryName = useCountryName()
     return (
         <Field label={t('region')}>
             <div role="radiogroup" aria-label={t('region')} className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -63,7 +57,7 @@ export function RegionField({ regions, value, onChange }: RegionFieldProps) {
                                 {selected && <BorderBeam animated pattern="arcs" tone="brand" glow width={1} duration={7} />}
                                 <CountryFlag country={region.country} className="h-6 w-8 shrink-0 rounded-[3px]" />
                                 <span className="min-w-0 flex-1">
-                                    <span className="block truncate text-sm font-medium">{countryName(region.country)}</span>
+                                    <span className="block truncate text-sm font-medium">{countryName(region.country, locale)}</span>
                                     <span className="block truncate text-xs text-muted-foreground">{region.city}</span>
                                 </span>
                                 <span suppressHydrationWarning className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
