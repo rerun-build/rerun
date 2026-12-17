@@ -37,9 +37,7 @@ import {
     ENGINE_PORT,
     PORT,
     REPO_ROOT,
-    UI_DIR,
     assertLocalProfile,
-    assertMigrated,
     chromium,
     ensureServer,
     fail,
@@ -47,6 +45,7 @@ import {
     listeningPid,
     localStack,
     log,
+    migrateLocalStack,
     processCwd,
     signInPage,
     startEngine,
@@ -144,16 +143,13 @@ if (picked.length === 0) {
 if (options.video && picked.some((scene) => scene.loops?.length)) assertFfmpeg()
 const stack = localStack()
 assertLocalProfile(stack)
-assertMigrated()
+const migrated = migrateLocalStack()
 
 const base = `http://localhost:${PORT}`
 const workDir = join(REPO_ROOT, '.context/docs-media', new Date().toISOString().replace(/[:.]/g, '-'))
 const dataDir = join(REPO_ROOT, '.context/docs-media/engine-data')
 mkdirSync(workDir, { recursive: true })
-// A `next dev` cache left by another branch can serve a sign-in page that reloads itself forever:
-// a hub this script starts begins from a clean one.
-if (!listeningPid(PORT)) rmSync(join(UI_DIR, '.next/dev'), { recursive: true, force: true })
-const server = await ensureServer(base, workDir)
+const server = await ensureServer(base, workDir, { restart: migrated, keep: options.keep })
 // A hub left by an interrupted run may still be compiling.
 await waitFor(`${base}/api/version`)
 
@@ -177,7 +173,7 @@ try {
     const engineLink = await linkTestEngine(account.admin, account.userId)
     stopLeftoverEngine()
     rmSync(dataDir, { recursive: true, force: true })
-    engine = await startEngine(base, engineLink.apiKey, workDir, dataDir)
+    engine = await startEngine(base, engineLink.apiKey, workDir, { dataDir, keep: options.keep })
     const { engineIds } = await seedDemoWorkspace({ admin: account.admin, workspaceId: engineLink.workspaceId, userId: account.userId, email: account.email, apiKey: engineLink.apiKey, dataDir })
     const demo = { coworkers: COWORKERS, engineIds, workspaceId: engineLink.workspaceId }
     const states = { demo: storageState }

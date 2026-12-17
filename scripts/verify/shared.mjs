@@ -2,8 +2,8 @@
 // stack and never on production, the hub itself, the throwaway test account and its engine, and how a
 // page is watched and judged settled.
 
-import { execFileSync, spawn } from 'node:child_process'
-import { createWriteStream, existsSync, readFileSync, readlinkSync } from 'node:fs'
+import { execFileSync, spawn, spawnSync } from 'node:child_process'
+import { createWriteStream, existsSync, readFileSync, readlinkSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -22,36 +22,87 @@ const fromUi = createRequire(join(UI_DIR, 'package.json'))
 export const { chromium } = fromEngine('patchright')
 const { createClient } = fromUi('@supabase/supabase-js')
 
-export function fail(message) {
+// Exit code of a run stopped by the machine (its database, a port, a hub left behind), not by the change:
+// the run goes again on another machine, or waits for one, and never counts as checked.
+export const ENVIRONMENT_FAILURE = 3
+
+export function fail(message, code = 1) {
     console.error(`\n[verify] ${message}\n`)
-    process.exit(1)
+    process.exit(code)
+}
+
+export function failEnvironment(message) {
+    fail(`ENVIRONMENT: ${message}`, ENVIRONMENT_FAILURE)
 }
 
 export function log(message) {
     console.log(`[verify] ${message}`)
 }
 
+function supabase(args) {
+    const run = spawnSync('pnpm', ['exec', 'supabase', ...args], { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+    return { ok: run.status === 0, stdout: run.stdout ?? '', output: `${run.stdout ?? ''}${run.stderr ?? ''}`.trim() }
+}
+
+const lastLines = (text, count = 15) => text.split('\n').slice(-count).join('\n')
+
+// A remote machine starts the stack itself. On this Mac the Docker is shared by every worktree: the
+// stack of this workspace comes from `remote db start`.
 export function localStack() {
-    let status
-    try {
-        status = execFileSync('pnpm', ['exec', 'supabase', 'status', '-o', 'env'], { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-    } catch {
-        fail('The local Supabase stack is not running. Start it with `pnpm db:start`.')
+    let status = supabase(['status', '-o', 'env'])
+    if (!status.ok && process.platform === 'linux') {
+        log('Starting the local Supabase stack.')
+        const started = supabase(['start'])
+        if (!started.ok) failEnvironment(`\`supabase start\` failed:\n${lastLines(started.output)}`)
+        status = supabase(['status', '-o', 'env'])
     }
-    const read = (key) => status.match(new RegExp(`^${key}="?([^"\n]*)"?$`, 'm'))?.[1]
+    if (!status.ok) failEnvironment('The local Supabase stack is not running. Start it with `remote db start` (this Mac) or `pnpm db:start`.')
+    const read = (key) => status.stdout.match(new RegExp(`^${key}="?([^"\n]*)"?$`, 'm'))?.[1]
     return { url: read('API_URL'), secretKey: read('SECRET_KEY') ?? read('SERVICE_ROLE_KEY') }
 }
 
-// The Docker stack is shared by every worktree of the Mac and lags behind the branch: a column the
-// code selects and the stack lacks answers 400 and the page renders as broken.
-export function assertMigrated() {
-    const listed = execFileSync('pnpm', ['exec', 'supabase', 'migration', 'list', '--local'], { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-    const pending = listed
-        .split('\n')
-        .map((line) => line.match(/^\s*`?(\d*)`?\s*\|\s*`?(\d*)`?\s*\|/))
-        .filter((match) => match && match[1] && !match[2])
-        .map((match) => match[1])
-    if (pending.length > 0) fail(`${pending.length} migrations are missing from the local stack (up to ${pending.at(-1)}). Run \`pnpm exec supabase migration up --local\`.`)
+// The stack lags behind the branch (a machine started from an older image, a branch rebased on a `dev`
+// that brought a migration): a column the hub writes and the stack lacks fails the sign-in itself.
+// Answers whether a migration was applied, so a hub started before it is restarted.
+export function migrateLocalStack() {
+    const up = supabase(['migration', 'up', '--local', '--include-all'])
+    if (!up.ok) {
+        if (/Remote migration versions not found/i.test(up.output)) {
+            failEnvironment('The database of this machine holds migrations this branch does not have: another branch shares it. Run on another machine, never repair nor reset its database.')
+        }
+        failEnvironment(`Could not apply the migrations of the branch:\n${lastLines(up.output)}`)
+    }
+    const applied = [...up.output.matchAll(/Applying migration (\S+)/g)].map((match) => match[1])
+    if (applied.length === 0) return false
+    log(`Applied ${applied.length} migrations the local stack lacked (up to ${applied.at(-1)}).`)
+    const reload = supabase(['db', 'query', '--local', "NOTIFY pgrst, 'reload schema'"])
+    if (!reload.ok) failEnvironment(`Could not reload the schema cache of PostgREST:\n${lastLines(reload.output)}`)
+    return true
+}
+
+const SCHEMA_CACHE_ERROR = /PGRST20[0-9]|schema cache/
+
+// What the hub logged when something broke on its side: the cause of a sign-in that never ends.
+export function hubErrors(outDir) {
+    const path = join(outDir, 'hub.log')
+    if (!existsSync(path)) return { text: '\nThe hub was reused from an earlier run: its log is not in this run.', schemaCache: false }
+    const lines = readFileSync(path, 'utf8').split('\n')
+    const errors = lines.filter((line, index) => /error|PGRST/i.test(line) || SCHEMA_CACHE_ERROR.test(lines[index - 1] ?? ''))
+    return { text: errors.length ? `\nhub.log:\n${errors.slice(-12).join('\n')}` : '', schemaCache: errors.some((line) => SCHEMA_CACHE_ERROR.test(line)) }
+}
+
+// A workspace the hub could not create is the machine's fault when the database lacks the branch's
+// schema, and the change's otherwise.
+export function failHub(message, outDir) {
+    const hub = hubErrors(outDir)
+    if (hub.schemaCache) failEnvironment(`${message} The database lacks a column or a table of the branch.${hub.text}`)
+    fail(`${message}${hub.text}`)
+}
+
+// The magic link page that never lets go comes from the machine (a stale `next dev`, a database behind
+// the branch, a watcher that never settles): a change to the sign-in itself reads hub.log.
+export function failSignIn(error, outDir) {
+    failEnvironment(`The sign-in did not finish: ${error.message.split('\n')[0]}${hubErrors(outDir).text}`)
 }
 
 export function assertLocalProfile(stack) {
@@ -124,25 +175,49 @@ export function spawnLogged(command, args, options, logPath) {
     return child
 }
 
-export async function ensureServer(base, outDir) {
+async function stopHub(pid) {
+    if (pid === 'unknown') failEnvironment(`The hub on port ${PORT} started before the migrations and its process cannot be found to restart it.`)
+    log(`Restarting the hub on port ${PORT}: it started before the migrations.`)
+    process.kill(Number(pid), 'SIGTERM')
+    const deadline = Date.now() + 15_000
+    while (listeningPid(PORT) && Date.now() < deadline) await new Promise((done) => setTimeout(done, 500))
+    if (listeningPid(PORT)) failEnvironment(`The hub on port ${PORT} did not stop.`)
+}
+
+// `restart`: a migration was just applied, a hub left by an earlier run has the old schema in memory.
+// The hub this run starts stops with it, even when the run fails half way, unless `keep`.
+export async function ensureServer(base, outDir, { restart = false, keep = false } = {}) {
     const pid = listeningPid(PORT)
     if (pid) {
         const cwd = processCwd(pid)
-        if (!cwd.startsWith(REPO_ROOT)) fail(`Port ${PORT} is served from ${cwd}, another worktree. Stop it or set CONDUCTOR_PORT.`)
+        if (!cwd.startsWith(REPO_ROOT)) failEnvironment(`Port ${PORT} is served from ${cwd}, another worktree. Stop it or set CONDUCTOR_PORT.`)
         const environ = execFileSync('ps', ['eww', '-o', 'command=', '-p', pid], { encoding: 'utf8' })
         if (/NEXT_PUBLIC_SUPABASE_URL=https:/.test(environ)) fail(`The server on port ${PORT} was started with a remote NEXT_PUBLIC_SUPABASE_URL in its environment. Restart it.`)
-        log(`Reusing the hub already running on port ${PORT}.`)
-        return null
+        if (!restart) {
+            log(`Reusing the hub already running on port ${PORT}.`)
+            return null
+        }
+        await stopHub(pid)
     }
+    // A `next dev` cache left by another branch can serve a sign-in page that reloads itself forever.
+    rmSync(join(UI_DIR, '.next/dev'), { recursive: true, force: true })
     log(`Starting next dev on port ${PORT}.`)
     const server = spawnLogged('pnpm', ['exec', 'next', 'dev', '-p', String(PORT)], { cwd: UI_DIR, env: cleanServerEnv() }, join(outDir, 'hub.log'))
+    if (!keep) process.once('exit', () => stopGroup(server))
     await waitFor(`${base}/api/version`)
     return server
 }
 
-export async function linkTestEngine(admin, userId) {
-    const { data: user, error } = await admin.from('users').select('workspace_id').eq('id', userId).single()
+export function stopGroup(child) {
+    try {
+        process.kill(-child.pid)
+    } catch {}
+}
+
+export async function linkTestEngine(admin, userId, outDir) {
+    const { data: user, error } = await admin.from('users').select('workspace_id').eq('id', userId).maybeSingle()
     if (error) fail(`Could not read the test account's workspace: ${error.message}`)
+    if (!user?.workspace_id) failHub(`The hub did not create the test account's workspace at sign-in.`, outDir)
     const workspaceId = user.workspace_id
     const apiKey = `verify-${WORKSPACE_NAME}-${workspaceId}`
     const { data: existing } = await admin.from('engine_pool').select('id').eq('claimed_by_workspace_id', workspaceId).maybeSingle()
@@ -158,11 +233,12 @@ export async function markOnboarded(admin, workspaceId) {
     if (error) fail(`Could not mark workspace ${workspaceId} onboarded: ${error.message}`)
 }
 
-export async function startEngine(base, apiKey, outDir, dataDir = join(REPO_ROOT, '.context/verify/engine-data')) {
-    if (listeningPid(ENGINE_PORT)) fail(`Port ${ENGINE_PORT} is already taken, the local engine needs it.`)
+export async function startEngine(base, apiKey, outDir, { dataDir = join(REPO_ROOT, '.context/verify/engine-data'), keep = false } = {}) {
+    if (listeningPid(ENGINE_PORT)) failEnvironment(`Port ${ENGINE_PORT} is already taken, the local engine needs it.`)
     log(`Starting the engine on port ${ENGINE_PORT}.`)
     const env = { ...process.env, RERUN_PORT: String(ENGINE_PORT), RERUN_HOST: '127.0.0.1', RERUN_API_KEY: apiKey, RERUN_HUB_BASE_URL: base, RERUN_DATA_DIR: dataDir }
     const engine = spawnLogged('pnpm', ['--filter', 'rerun-engine', 'dev'], { cwd: REPO_ROOT, env }, join(outDir, 'engine.log'))
+    if (!keep) process.once('exit', () => stopGroup(engine))
     await waitFor(`http://127.0.0.1:${ENGINE_PORT}/health`)
     return engine
 }

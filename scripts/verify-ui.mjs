@@ -13,6 +13,11 @@
 // Local stack only. The hub has to run on the Docker Supabase (`pnpm db:start`, then `pnpm cloud env:local`):
 // a hub on production provisions a real user and a real workspace on every page load, and the
 // production profile carries the live Stripe keys. The script checks both before the first request.
+// It brings the stack up to the branch itself: starts it on a remote machine, applies the migrations it
+// lacks, reloads PostgREST's schema cache and restarts a hub left running from before them.
+//
+// Exit codes: 0 checked, 1 the change failed (a scenario, a page error), 3 the machine failed (its
+// database, a port): run again on another machine or wait for one, it is never a check that passed.
 //
 // It signs in as a throwaway account of its own, `verify-<workspace>@rerun.local`, created on the
 // local stack through the admin API and opened through the app's own magic link page.
@@ -40,14 +45,15 @@ import {
     SHORT_VIEWPORT,
     VIEWPORTS,
     assertLocalProfile,
-    assertMigrated,
     chromium,
     ensureServer,
     fail,
+    failSignIn,
     linkTestEngine,
     localStack,
     log,
     markOnboarded,
+    migrateLocalStack,
     settle,
     signIn,
     slug,
@@ -136,12 +142,12 @@ async function runScenario(context, base, options, outDir, seed) {
 const options = parseArgs(process.argv.slice(2))
 const stack = localStack()
 assertLocalProfile(stack)
-assertMigrated()
+const migrated = migrateLocalStack()
 
 const base = `http://localhost:${PORT}`
 const outDir = join(REPO_ROOT, '.context/verify', new Date().toISOString().replace(/[:.]/g, '-'))
 mkdirSync(outDir, { recursive: true })
-const server = await ensureServer(base, outDir)
+await ensureServer(base, outDir, { restart: migrated, keep: options.keep })
 
 // Chromium's Local Network Access checks hold every request the page makes to the loopback stack
 // (127.0.0.1:54421) and the dev server's HMR socket behind a permission prompt nobody answers.
@@ -153,13 +159,12 @@ await context.addCookies([
     ...(options.locale ? [{ name: 'NEXT_LOCALE', value: options.locale, url: base }] : []),
 ])
 let failed = false
-let engine = null
 try {
     const account = await testAccount(stack, options)
-    await signIn(context, base, account)
-    const engineLink = await linkTestEngine(account.admin, account.userId)
+    await signIn(context, base, account).catch((error) => failSignIn(error, outDir))
+    const engineLink = await linkTestEngine(account.admin, account.userId, outDir)
     if (options.onboarded) await markOnboarded(account.admin, engineLink.workspaceId)
-    if (options.engine) engine = await startEngine(base, engineLink.apiKey, outDir)
+    if (options.engine) await startEngine(base, engineLink.apiKey, outDir, { keep: options.keep })
     log(`Signed in as ${account.email}, workspace ${engineLink.workspaceId}.`)
 
     const pages = options.paths.length > 0 ? await capturePaths(context, base, options, outDir) : []
@@ -169,6 +174,5 @@ try {
     log(`Report: ${join(outDir, 'report.json')}`)
 } finally {
     await browser.close()
-    if (!options.keep) for (const child of [server, engine]) if (child) process.kill(-child.pid)
 }
 process.exit(failed ? 1 : 0)

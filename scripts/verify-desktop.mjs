@@ -36,13 +36,14 @@ import {
     PORT,
     REPO_ROOT,
     assertLocalProfile,
-    assertMigrated,
     ensureServer,
     fail,
+    failSignIn,
     linkTestEngine,
     localStack,
     log,
     markOnboarded,
+    migrateLocalStack,
     settle,
     signInPage,
     slug,
@@ -192,27 +193,26 @@ async function runScenario(context, options, outDir) {
 const options = parseArgs(process.argv.slice(2))
 const stack = localStack()
 assertLocalProfile(stack)
-assertMigrated()
+const migrated = migrateLocalStack()
 
 const base = `http://localhost:${PORT}`
 const outDir = join(REPO_ROOT, '.context/verify', `${new Date().toISOString().replace(/[:.]/g, '-')}-desktop`)
 mkdirSync(outDir, { recursive: true })
-const server = await ensureServer(base, outDir)
+await ensureServer(base, outDir, { restart: migrated, keep: options.keep })
 if (options.build) buildShell(options.packaged)
 
 const { app, page } = await launchShell(base, join(outDir, 'user-data'), options.packaged)
 app.process().stdout?.on('data', (chunk) => process.env.VERIFY_DESKTOP_VERBOSE && process.stdout.write(chunk))
 const shell = shellHelpers(app, page)
 let failed = false
-let engine = null
 try {
     const seed = { app, page, shell, base, admin: null, workspaceId: null, account: null }
     if (!options.signedOut) {
         const account = await testAccount(stack, options)
-        await signInPage(page, base, account)
-        const engineLink = await linkTestEngine(account.admin, account.userId)
+        await signInPage(page, base, account).catch((error) => failSignIn(error, outDir))
+        const engineLink = await linkTestEngine(account.admin, account.userId, outDir)
         if (options.onboarded) await markOnboarded(account.admin, engineLink.workspaceId)
-        if (options.engine) engine = await startEngine(base, engineLink.apiKey, outDir)
+        if (options.engine) await startEngine(base, engineLink.apiKey, outDir, { keep: options.keep })
         Object.assign(seed, { admin: account.admin, workspaceId: engineLink.workspaceId, account })
         log(`Signed in as ${account.email}, workspace ${engineLink.workspaceId}.`)
     } else {
@@ -225,8 +225,5 @@ try {
     log(`Report: ${join(outDir, 'report.json')}`)
 } finally {
     await app.close().catch(() => {})
-    // A child that already exited (the hub's port was taken) has no group left: the throw would skip
-    // the exit below and leave the run hanging on the engine.
-    if (!options.keep) for (const child of [server, engine]) if (child) try { process.kill(-child.pid) } catch {}
 }
 process.exit(failed ? 1 : 0)
