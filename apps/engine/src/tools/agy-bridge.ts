@@ -5,7 +5,7 @@ import { Server as McpProtocolServer } from '@modelcontextprotocol/sdk/server/in
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js'
 import { CallToolRequestSchema, ListToolsRequestSchema, type CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { asSchema, type ToolSet } from 'ai'
-import { bestEffort, errorMessage } from '@rerun/contracts'
+import { bestEffort, errorMessage, isRecord } from '@rerun/contracts'
 import { geminiCompatibleSchema } from '../agents/google-tool-schema.js'
 import type { ScreenshotLookup } from '../agents/cli-mcp-config.js'
 import { BRIDGE_SERVER_NAME } from '../agents/types.js'
@@ -44,10 +44,22 @@ export function charsWithinBytes(text: string, bytes: number): number {
 
 const isZodLike = (schema: unknown) => !!schema && typeof schema === 'object' && ('_def' in schema || '~standard' in schema || 'jsonSchema' in schema)
 
+// The AI SDK closes every object of a zod schema (`additionalProperties: false`), a record too, which then
+// takes no key at all: `tool_call`'s `arguments`, `notify`'s `metadata`. Antigravity checks a call against
+// the schema it is listed with and refused them all (RER-1338). A record is listed open here; the bridge
+// still checks the call against the tool's own schema before it runs it.
+function withOpenRecords(schema: unknown): unknown {
+    if (Array.isArray(schema)) return schema.map(withOpenRecords)
+    if (!isRecord(schema)) return schema
+    const result = Object.fromEntries(Object.entries(schema).map(([key, value]) => [key, withOpenRecords(value)]))
+    if ('propertyNames' in result && result.additionalProperties === false) delete result.additionalProperties
+    return result
+}
+
 function listedTools(tools: ToolSet) {
     const listed = Object.entries(tools)
         .filter(([, t]) => typeof t.execute === 'function' && isZodLike(t.inputSchema))
-        .map(([name, t]) => ({ name, description: t.description ?? name, inputSchema: geminiCompatibleSchema(asSchema(t.inputSchema).jsonSchema) as { type: 'object'; [key: string]: unknown } }))
+        .map(([name, t]) => ({ name, description: t.description ?? name, inputSchema: geminiCompatibleSchema(withOpenRecords(asSchema(t.inputSchema).jsonSchema)) as { type: 'object'; [key: string]: unknown } }))
     listed.push({
         name: AGY_WAIT_TOOL,
         description: 'Wait for the result of a tool call that answered it was still running, by the id it gave.',

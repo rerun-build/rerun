@@ -9,6 +9,8 @@ const { tool } = await import('ai')
 const { z } = await import('zod')
 const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
 const { StreamableHTTPClientTransport } = await import('@modelcontextprotocol/sdk/client/streamableHttp.js')
+const { AjvJsonSchemaValidator } = await import('@modelcontextprotocol/sdk/validation/ajv-provider.js')
+const { TOOL_CALL_TOOL, bridgedToolCallTool } = await import('./tool-search.js')
 const { AGY_RESULT_MAX_BYTES, AGY_WAIT_TOOL, charsWithinBytes, serveAgyBridge } = await import('./agy-bridge.js')
 const { mkdir } = await import('node:fs/promises')
 const { workspaceDir } = await import('../config/paths.js')
@@ -47,9 +49,9 @@ afterEach(async () => {
     for (const close of closers.splice(0)) await close()
 })
 
-async function connect(answerMs = 10_000) {
+async function connect(answerMs = 10_000, served: Parameters<typeof serveAgyBridge>[0] = tools) {
     const screenshot = { image: Buffer.from('png'), mediaType: 'image/png' }
-    const bridge = await serveAgyBridge(tools, { agentId: AGENT, answerMs, waitMs: 2_000, screenshots: id => (id === 'shot-1' ? (screenshot as never) : undefined) })
+    const bridge = await serveAgyBridge(served, { agentId: AGENT, answerMs, waitMs: 2_000, screenshots: id => (id === 'shot-1' ? (screenshot as never) : undefined) })
     const client = new Client({ name: 'test', version: '1.0.0' })
     await client.connect(new StreamableHTTPClientTransport(new URL(bridge.url), { requestInit: { headers: { Authorization: `Bearer ${bridge.bearerToken}` } } }))
     closers.push(async () => {
@@ -125,6 +127,33 @@ describe('the MCP server of Rerun tools for Antigravity', () => {
         expect(textOf(await client.callTool({ name: 'stuck', arguments: {} }))).toContain('stuck is still running')
         await bridge.close()
         await vi.waitFor(() => expect(aborted).toBeInstanceOf(Error))
+    })
+
+    it('runs a tool held back through tool_call with its arguments, as agy checks them against the listed schema', async () => {
+        const held = { browser_navigate: tool({ description: 'Open a page.', inputSchema: z.object({ url: z.string() }), execute: async ({ url }) => ({ opened: url }) }) }
+        const { client } = await connect(10_000, bridgedToolCallTool(name => (name === 'browser_navigate' ? held.browser_navigate : undefined), () => false))
+        const listed = (await client.listTools()).tools.find(t => t.name === TOOL_CALL_TOOL)!
+        const call = { tool: 'browser_navigate', arguments: { url: 'https://flow.google.com/' } }
+        const validate = new AjvJsonSchemaValidator().getValidator(listed.inputSchema as never)
+        expect(validate(call)).toMatchObject({ valid: true })
+        expect(validate({ ...call, extra: 1 })).toMatchObject({ valid: false })
+        expect(JSON.parse(textOf(await client.callTool({ name: TOOL_CALL_TOOL, arguments: call })))).toEqual({ opened: 'https://flow.google.com/' })
+        const refused = await client.callTool({ name: TOOL_CALL_TOOL, arguments: { tool: 'browser_navigate', arguments: { nope: 1 } } })
+        expect(refused).toMatchObject({ isError: true })
+        expect(textOf(refused)).toMatch(/^These arguments do not fit browser_navigate: .+ Nothing was run\.$/s)
+    })
+
+    it('opens a record of a tool listed directly, as agy checks its call against it', async () => {
+        const inputSchema = z.object({ message: z.string(), metadata: z.record(z.string(), z.unknown()).optional(), headers: z.array(z.record(z.string(), z.string())).optional() })
+        const { client } = await connect(10_000, { notify_like: tool({ description: 'Notify.', inputSchema, execute: async input => input }) })
+        const listed = (await client.listTools()).tools.find(t => t.name === 'notify_like')!
+        const validate = new AjvJsonSchemaValidator().getValidator(listed.inputSchema as never)
+        const call = { message: 'hi', metadata: { url: 'https://rerun.build/' }, headers: [{ Authorization: 'Bearer x' }] }
+        expect(validate(call)).toMatchObject({ valid: true })
+        expect(validate({ message: 'hi', extra: 1 })).toMatchObject({ valid: false })
+        const refused = await client.callTool({ name: 'notify_like', arguments: { message: 'hi', headers: [{ a: 1 }] } })
+        expect(refused).toMatchObject({ isError: true })
+        expect(textOf(refused)).toMatch(/^These arguments do not fit notify_like: .+ Nothing was run\.$/s)
     })
 
     it('refuses a request without its token', async () => {
