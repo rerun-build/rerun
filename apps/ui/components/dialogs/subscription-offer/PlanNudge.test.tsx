@@ -14,6 +14,7 @@ const nudge = vi.hoisted(() => ({
     loading: false,
     grokOffered: true,
     antigravityOffered: false,
+    kimiOffered: false,
     claudePlanOffered: true,
     admin: true,
     needsPlan: false,
@@ -38,7 +39,7 @@ vi.mock('./PlanNudgeDialog', () => ({
 }))
 vi.mock('@/hooks/useActiveMinutes', () => ({ useActiveMinutes: () => nudge.minutes }))
 vi.mock('@/hooks/useWorkspaceConnections', () => ({
-    useWorkspaceConnections: () => ({ connections: nudge.connections, loading: nudge.loading, opencodeOffered: false, grokOffered: nudge.grokOffered, antigravityOffered: nudge.antigravityOffered }),
+    useWorkspaceConnections: () => ({ connections: nudge.connections, loading: nudge.loading, opencodeOffered: false, grokOffered: nudge.grokOffered, antigravityOffered: nudge.antigravityOffered, kimiOffered: nudge.kimiOffered }),
     refreshWorkspaceConnections: async () => {
         if (nudge.refreshed) nudge.connections = nudge.refreshed
     },
@@ -67,13 +68,18 @@ describe('PlanNudge', async () => {
     beforeEach(() => {
         vi.clearAllMocks()
         document.body.innerHTML = ''
-        Object.assign(nudge, { dialog: null, connections: [RERUN], refreshed: null, loading: false, grokOffered: true, antigravityOffered: false, claudePlanOffered: true, admin: true, needsPlan: false, answers: {}, minutes: due })
+        Object.assign(nudge, { dialog: null, connections: [RERUN], refreshed: null, loading: false, grokOffered: true, antigravityOffered: false, kimiOffered: false, claudePlanOffered: true, admin: true, needsPlan: false, answers: {}, minutes: due })
         nudge.workspace = { id: 7, onboarded_at: '2026-12-01T00:00:00Z' }
     })
 
     it('offers a Google AI plan on a machine that runs it', async () => {
         nudge.antigravityOffered = true
         expect((await render())!.plans).toEqual(['claude', 'codex', 'grok', 'antigravity'])
+    })
+
+    it('offers a Kimi Code plan on a machine that runs it', async () => {
+        nudge.kimiOffered = true
+        expect((await render())!.plans).toEqual(['claude', 'codex', 'grok', 'kimi'])
     })
 
     it('opens once the active minutes are reached, and keeps it on the workspace', async () => {

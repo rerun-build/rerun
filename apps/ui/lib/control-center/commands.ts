@@ -89,7 +89,7 @@ export function buildControlCommands(gates: ControlGates, reasons: ControlReason
         command('workspace', 'settings', 'Workspace settings', ['name', 'logo', 'rename', 'delete'], refusedUnless(gates.allowed.settings)),
         command('members', 'settings', 'Members', ['invite', 'team', 'seats', 'people', 'roles']),
         BILLING_ENABLED && !gates.managed && command('billing', 'settings', 'Billing', ['plan', 'subscription', 'invoices', 'payment', 'upgrade', 'credits'], refusedUnless(gates.allowed.billing)),
-        command('ai_providers', 'settings', 'AI providers', ['models', 'claude', 'chatgpt', 'grok', 'gemini', 'google ai', 'openai', 'anthropic', 'api key', 'subscription']),
+        command('ai_providers', 'settings', 'AI providers', ['models', 'claude', 'chatgpt', 'grok', 'gemini', 'google ai', 'kimi', 'openai', 'anthropic', 'api key', 'subscription']),
         command('api_keys', 'settings', 'API keys & MCP', ['token', 'developer', 'mcp client'], apiReason, !gates.apiEntitled && !gates.managed),
         command('webhooks', 'settings', 'Webhooks', ['outgoing', 'events', 'notify', 'slack', 'discord', 'ntfy', 'integration'], apiReason, !gates.apiEntitled && !gates.managed),
         command('company_brain', 'settings', 'Company Brain', ['knowledge', 'wiki', 'pages', 'context']),

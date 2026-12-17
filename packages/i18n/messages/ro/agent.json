@@ -687,6 +687,11 @@
                 "plan": "Google AI Pro sau Ultra",
                 "hint": "Conectați-vă cu contul Google",
                 "nudge": "Aveți Google AI Pro?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Conectați-vă cu contul Kimi",
+                "nudge": "Aveți Kimi Code?"
             }
         },
         "hints": {
@@ -697,7 +702,8 @@
             "google": "Modele Gemini",
             "openrouter": "Toate modelele",
             "grok": "SuperGrok",
-            "antigravity": "Pro sau Ultra"
+            "antigravity": "Pro sau Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "Folosiți abonamentul pe care îl plătiți deja",
         "connect": "Conectați",

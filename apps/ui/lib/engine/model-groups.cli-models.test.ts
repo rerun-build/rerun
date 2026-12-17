@@ -37,6 +37,11 @@ describe('cliUnavailableReason', () => {
         expect(cliUnavailableReason(codex(reading(['gpt-6-luna'], false)), 'gpt-6-sol', t)).toBe('Not in your ChatGPT plan')
     })
 
+    it("names the Kimi Code plan for a model the account's CLI does not list", () => {
+        expect(cliUnavailableReason({ provider: 'kimi', cliModels: reading(['kimi/kimi-for-coding'], false) }, 'kimi/k3.1-pro', t)).toBe('Not in your Kimi Code plan')
+        expect(cliUnavailableReason({ provider: 'kimi', cliModels: reading(['kimi/kimi-for-coding'], false) }, 'kimi/kimi-for-coding', t)).toBeUndefined()
+    })
+
     it('never blames a Claude reading, which lists the picker rather than the account', () => {
         expect(cliUnavailableReason({ provider: 'claude', cliModels: reading(['claude-opus-5-5'], false) }, 'claude-haiku-5-5', t)).toBeUndefined()
     })

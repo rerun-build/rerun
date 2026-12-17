@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI auf dieser Box veraltet",
             "notInChatgptPlan": "Nicht in deinem ChatGPT-Tarif",
             "notInGrokPlan": "Nicht in deinem Grok-Abo enthalten",
-            "notInGooglePlan": "Nicht in deinem Google-AI-Abo enthalten"
+            "notInGooglePlan": "Nicht in deinem Google-AI-Abo enthalten",
+            "notInKimiPlan": "Nicht in deinem Kimi-Abo"
         },
         "pricePerMillion": "{input} rein · {output} raus /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "Alles bereit!",
             "starting": "Code wird geholt",
             "waiting": "Warte auf xAI",
+            "expired": "Dieser Code ist abgelaufen.",
+            "retry": "Versuchen wir es noch mal.",
+            "grabCode": "Hol dir zuerst einen Code."
+        }
+    },
+    "kimi": {
+        "codeStep": "Hol dir einen Code von Kimi",
+        "approveStep": "Bestätige ihn bei Kimi",
+        "getCode": "Code holen",
+        "gettingCode": "Code wird geholt…",
+        "newCode": "Neuen Code holen",
+        "copyCode": "Code kopieren",
+        "enterCode": "Gib ihn auf <link>der Seite von Kimi</link> ein und bestätige.",
+        "opening": "Kimi öffnet sich in einem neuen Tab",
+        "plans": "Erfordert ein Kimi-Code-Abo.",
+        "remarks": {
+            "connected": "Alles bereit!",
+            "starting": "Code wird geholt",
+            "waiting": "Warte auf Kimi",
             "expired": "Dieser Code ist abgelaufen.",
             "retry": "Versuchen wir es noch mal.",
             "grabCode": "Hol dir zuerst einen Code."

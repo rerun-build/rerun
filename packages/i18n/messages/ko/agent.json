@@ -687,6 +687,11 @@
                 "plan": "Google AI Pro 또는 Ultra",
                 "hint": "Google 계정으로 로그인",
                 "nudge": "Google AI Pro를 쓰고 있나요?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Kimi 계정으로 로그인",
+                "nudge": "Kimi Code를 쓰고 있나요?"
             }
         },
         "hints": {
@@ -697,7 +702,8 @@
             "google": "Gemini 모델",
             "openrouter": "모든 모델",
             "grok": "SuperGrok",
-            "antigravity": "Pro 또는 Ultra"
+            "antigravity": "Pro 또는 Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "이미 결제 중인 요금제로 실행",
         "connect": "연결",

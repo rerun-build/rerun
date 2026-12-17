@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI на цій машині застарів",
             "notInChatgptPlan": "Немає у вашому тарифі ChatGPT",
             "notInGrokPlan": "Немає у вашому тарифі Grok",
-            "notInGooglePlan": "Немає у вашому тарифі Google AI"
+            "notInGooglePlan": "Немає у вашому тарифі Google AI",
+            "notInKimiPlan": "Немає у вашому тарифі Kimi Code"
         },
         "pricePerMillion": "{input} вхід · {output} вихід /млн",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "Готово!",
             "starting": "Отримую код",
             "waiting": "Чекаю на xAI",
+            "expired": "Термін дії коду минув.",
+            "retry": "Спробуймо ще раз.",
+            "grabCode": "Спершу отримайте код."
+        }
+    },
+    "kimi": {
+        "codeStep": "Отримайте код від Kimi",
+        "approveStep": "Підтвердьте на сайті Kimi",
+        "getCode": "Отримати код",
+        "gettingCode": "Отримання коду…",
+        "newCode": "Отримати новий код",
+        "copyCode": "Копіювати код",
+        "enterCode": "Введіть його на <link>сторінці Kimi</link> і підтвердьте.",
+        "opening": "Kimi відкривається в новій вкладці",
+        "plans": "Потрібен тариф Kimi Code.",
+        "remarks": {
+            "connected": "Готово!",
+            "starting": "Отримую код",
+            "waiting": "Чекаю на Kimi",
             "expired": "Термін дії коду минув.",
             "retry": "Спробуймо ще раз.",
             "grabCode": "Спершу отримайте код."

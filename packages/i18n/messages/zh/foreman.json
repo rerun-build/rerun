@@ -79,26 +79,26 @@
                 "description": "我们会通过 WhatsApp 发送一些小技巧，帮您充分利用试用，并附上移动应用的链接。",
                 "descriptionUnblock": "当您的同事缺少启动所需的东西时，比如您的 AI 或要连接的工具，会通过 WhatsApp 联系您。"
             },
+            "mobile_app": {
+                "title": "安装移动应用",
+                "description": "您的同事就在口袋里，他们的请求会出现在通知中。"
+            },
             "ai_provider": {
                 "title": "接入您的 AI 订阅",
-                "description": "Claude、ChatGPT、SuperGrok、Google AI 或您自己的 API 密钥。"
-            },
-            "invite": {
-                "title": "邀请一位团队成员",
-                "description": "与您的合作伙伴共享您的同事。"
+                "description": "Claude、ChatGPT、SuperGrok、Google AI、Kimi Code 或您自己的 API 密钥。"
             },
             "work_tool": {
                 "title": "为您的同事连接一个工作工具",
                 "description": "LinkedIn、WhatsApp、Gmail……让同事在您工作的地方工作。",
                 "titleNamed": "将 {tool} 连接到您的同事"
             },
-            "mobile_app": {
-                "title": "安装移动应用",
-                "description": "您的同事就在口袋里，他们的请求会出现在通知中。"
+            "invite": {
+                "title": "邀请一位团队成员",
+                "description": "与您的合作伙伴共享您的同事。"
             }
         },
         "prompts": {
-            "ai_provider": "帮我连接我的 Claude、ChatGPT、SuperGrok 或 Google AI 订阅，或一个 API 密钥",
+            "ai_provider": "帮我连接我的 Claude、ChatGPT、SuperGrok、Google AI 或 Kimi Code 订阅，或一个 API 密钥",
             "invite": "帮我邀请一位团队成员加入我的工作区",
             "work_tool": "帮我给同事连接一个工作工具，比如 LinkedIn、WhatsApp 或 Gmail"
         },

@@ -113,7 +113,8 @@
         "memberInstructions.placeholder": "Example instructions, written by the person to the Chief of Staff, in the first person.",
         "modelSelector.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name.",
         "resetGeneral.formerTitle": "Name given to a coworker's former main conversation (General) once it was reset and archived, so it can be told apart from the new General. {date} is a short day and month already formatted for the language, e.g. \"Dec 15\".",
-        "modelPickerProviders.pitch.antigravity.plan": "Google AI Pro and Google AI Ultra are the names of Google's paid AI plans: keep them as they are."
+        "modelPickerProviders.pitch.antigravity.plan": "Google AI Pro and Google AI Ultra are the names of Google's paid AI plans: keep them as they are.",
+        "modelPickerProviders.pitch.kimi.plan": "Kimi Code is the name of Moonshot AI's paid coding plan: a product name, keep it as it is."
     },
     "agentCard": {
         "destinations": {
@@ -802,6 +803,11 @@
                 "plan": "Google AI Pro or Ultra",
                 "hint": "Sign in with your Google account",
                 "nudge": "Have Google AI Pro?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Sign in with your Kimi account",
+                "nudge": "Have Kimi Code?"
             }
         },
         "hints": {
@@ -812,7 +818,8 @@
             "google": "Gemini models",
             "openrouter": "Every model",
             "grok": "SuperGrok",
-            "antigravity": "Pro or Ultra"
+            "antigravity": "Pro or Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "Run on the plan you already pay for",
         "connect": "Connect",

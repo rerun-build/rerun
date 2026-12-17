@@ -79,26 +79,26 @@
                 "description": "We sturen je een paar tips via WhatsApp om het meeste uit je proefperiode te halen, plus de link naar de mobiele app.",
                 "descriptionUnblock": "Je coworker stuurt je een bericht via WhatsApp als er iets ontbreekt om te starten, zoals je AI of een tool om te koppelen."
             },
+            "mobile_app": {
+                "title": "Installeer de mobiele app",
+                "description": "Je coworkers in je zak, hun verzoeken in je meldingen."
+            },
             "ai_provider": {
                 "title": "Koppel je AI-abonnement",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI of je eigen API-sleutel."
-            },
-            "invite": {
-                "title": "Nodig een teamgenoot uit",
-                "description": "Deel je coworkers met de mensen met wie je werkt."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code of je eigen API-sleutel."
             },
             "work_tool": {
                 "title": "Koppel een werktool aan je coworker",
                 "description": "LinkedIn, WhatsApp, Gmail… zodat hij werkt waar jij werkt.",
                 "titleNamed": "Koppel {tool} aan je coworker"
             },
-            "mobile_app": {
-                "title": "Installeer de mobiele app",
-                "description": "Je coworkers in je zak, hun verzoeken in je meldingen."
+            "invite": {
+                "title": "Nodig een teamgenoot uit",
+                "description": "Deel je coworkers met de mensen met wie je werkt."
             }
         },
         "prompts": {
-            "ai_provider": "Help me mijn Claude-, ChatGPT-, SuperGrok- of Google AI-abonnement of een API-sleutel te koppelen",
+            "ai_provider": "Help me mijn Claude-, ChatGPT-, SuperGrok-, Google AI- of Kimi Code-abonnement of een API-sleutel te koppelen",
             "invite": "Help me een teamgenoot uit te nodigen in mijn workspace",
             "work_tool": "Help me een werktool aan mijn coworker te koppelen, zoals LinkedIn, WhatsApp of Gmail"
         },

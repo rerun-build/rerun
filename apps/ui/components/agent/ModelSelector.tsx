@@ -392,9 +392,9 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
     const { name: brandName } = useBrand()
     const rerunCredit = useRerunCredit()
     const claudePlanOffered = useClaudePlanOffered()
-    const { grokOffered, antigravityOffered } = useWorkspaceConnections()
+    const { grokOffered, antigravityOffered, kimiOffered } = useWorkspaceConnections()
     const connectedProviders = useMemo(() => new Set(groups.map(group => group.provider)), [groups])
-    const missingSubscriptions = SUBSCRIPTION_PROVIDERS.filter(provider => !connectedProviders.has(provider) && (claudePlanOffered || provider !== 'claude') && (grokOffered || provider !== 'grok') && (antigravityOffered || provider !== 'antigravity'))
+    const missingSubscriptions = SUBSCRIPTION_PROVIDERS.filter(provider => !connectedProviders.has(provider) && (claudePlanOffered || provider !== 'claude') && (grokOffered || provider !== 'grok') && (antigravityOffered || provider !== 'antigravity') && (kimiOffered || provider !== 'kimi'))
     const hasOwnConnection = groups.some(group => group.connectionId !== RERUN_CONNECTION_ID)
     const aiProviders = useWorkspaceFeatures().aiProviders
 
@@ -539,7 +539,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
                     <>
                         <CommandSeparator />
                         <CommandGroup>
-                            <AddProviderItem connectedProviders={connectedProviders} claudePlanOffered={claudePlanOffered} grokOffered={grokOffered} antigravityOffered={antigravityOffered} onConnect={onAddProvider} onManage={onManage} />
+                            <AddProviderItem connectedProviders={connectedProviders} claudePlanOffered={claudePlanOffered} grokOffered={grokOffered} antigravityOffered={antigravityOffered} kimiOffered={kimiOffered} onConnect={onAddProvider} onManage={onManage} />
                         </CommandGroup>
                     </>
                 )}

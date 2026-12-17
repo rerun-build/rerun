@@ -86,7 +86,8 @@
             "codexOutdated": "此 Box 上的 Codex CLI 版本過舊",
             "notInChatgptPlan": "不在您的 ChatGPT 方案中",
             "notInGrokPlan": "不在您的 Grok 方案中",
-            "notInGooglePlan": "不在您的 Google AI 方案中"
+            "notInGooglePlan": "不在您的 Google AI 方案中",
+            "notInKimiPlan": "不在您的 Kimi Code 方案中"
         },
         "pricePerMillion": "輸入 {input} · 輸出 {output} /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "一切就緒！",
             "starting": "正在取得代碼",
             "waiting": "正在等待 xAI",
+            "expired": "這組代碼已過期。",
+            "retry": "我們再試一次。",
+            "grabCode": "先取得一組代碼。"
+        }
+    },
+    "kimi": {
+        "codeStep": "從 Kimi 取得代碼",
+        "approveStep": "在 Kimi 上核准",
+        "getCode": "取得代碼",
+        "gettingCode": "正在取得代碼…",
+        "newCode": "取得新代碼",
+        "copyCode": "複製代碼",
+        "enterCode": "在 <link>Kimi 頁面</link>上輸入並核准。",
+        "opening": "正在新分頁中開啟 Kimi",
+        "plans": "需要 Kimi Code 方案。",
+        "remarks": {
+            "connected": "一切就緒！",
+            "starting": "正在取得代碼",
+            "waiting": "正在等待 Kimi",
             "expired": "這組代碼已過期。",
             "retry": "我們再試一次。",
             "grabCode": "先取得一組代碼。"

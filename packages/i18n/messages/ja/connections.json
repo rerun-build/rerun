@@ -86,7 +86,8 @@
             "codexOutdated": "このBoxのCodex CLIが古くなっています",
             "notInChatgptPlan": "ご利用のChatGPTプランには含まれていません",
             "notInGrokPlan": "ご利用のGrokプランには含まれていません",
-            "notInGooglePlan": "ご利用のGoogle AIプランには含まれていません"
+            "notInGooglePlan": "ご利用のGoogle AIプランには含まれていません",
+            "notInKimiPlan": "ご利用のKimi Codeプランには含まれていません"
         },
         "pricePerMillion": "入力{input} · 出力{output} /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "準備完了です！",
             "starting": "コードを取得しています",
             "waiting": "xAIを待っています",
+            "expired": "そのコードは期限切れです。",
+            "retry": "もう一度試しましょう。",
+            "grabCode": "まずはコードを取得しましょう。"
+        }
+    },
+    "kimi": {
+        "codeStep": "Kimiからコードを取得",
+        "approveStep": "Kimiで承認",
+        "getCode": "コードを取得",
+        "gettingCode": "コードを取得中…",
+        "newCode": "新しいコードを取得",
+        "copyCode": "コードをコピー",
+        "enterCode": "<link>Kimiのページ</link>でコードを入力して承認してください。",
+        "opening": "Kimiを新しいタブで開いています",
+        "plans": "Kimi Codeプランが必要です。",
+        "remarks": {
+            "connected": "準備完了です！",
+            "starting": "コードを取得しています",
+            "waiting": "Kimiを待っています",
             "expired": "そのコードは期限切れです。",
             "retry": "もう一度試しましょう。",
             "grabCode": "まずはコードを取得しましょう。"

@@ -79,26 +79,26 @@
                 "description": "Ми надсилаємо кілька порад у WhatsApp, щоб ви отримали максимум від пробного періоду, і посилання на мобільний застосунок.",
                 "descriptionUnblock": "Ваш колега пише вам у WhatsApp, коли йому чогось бракує для старту, наприклад вашого ШІ чи інструмента для підключення."
             },
+            "mobile_app": {
+                "title": "Встановіть мобільний застосунок",
+                "description": "Ваші колеги в кишені, а їхні запити в сповіщеннях."
+            },
             "ai_provider": {
                 "title": "Підключіть ШІ-підписку",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI або власний API-ключ."
-            },
-            "invite": {
-                "title": "Запросіть учасника команди",
-                "description": "Поділіться колегами з людьми, з якими працюєте."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code або власний API-ключ."
             },
             "work_tool": {
                 "title": "Підключіть робочий інструмент до колеги",
                 "description": "LinkedIn, WhatsApp, Gmail… щоб він працював там, де працюєте ви.",
                 "titleNamed": "Підключіть {tool} до свого колеги"
             },
-            "mobile_app": {
-                "title": "Встановіть мобільний застосунок",
-                "description": "Ваші колеги в кишені, а їхні запити в сповіщеннях."
+            "invite": {
+                "title": "Запросіть учасника команди",
+                "description": "Поділіться колегами з людьми, з якими працюєте."
             }
         },
         "prompts": {
-            "ai_provider": "Допоможи мені підключити підписку Claude, ChatGPT, SuperGrok чи Google AI або API-ключ",
+            "ai_provider": "Допоможи мені підключити підписку Claude, ChatGPT, SuperGrok, Google AI чи Kimi Code або API-ключ",
             "invite": "Допоможи запросити учасника до мого робочого простору",
             "work_tool": "Допоможіть мені підключити робочий інструмент до колеги, наприклад LinkedIn, WhatsApp або Gmail"
         },

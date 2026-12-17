@@ -86,7 +86,8 @@
         "shortcuts.actions.holdToTalk": "{named} is yes once the workspace gave its Chief of Staff (the workspace's AI assistant) a name of its own, {name}; otherwise the default wording is used.",
         "headerBar.backTo": "Accessible label of the back button in a dialog header. {page} is the name of the page it goes back to, like Billing.",
         "deleteWorkspace.title": "{name} is the name of the workspace about to be deleted, like Acme.",
-        "deleteWorkspace.type": "<strong></strong> is replaced by the workspace name in a copyable chip. The user must type that name."
+        "deleteWorkspace.type": "<strong></strong> is replaced by the workspace name in a copyable chip. The user must type that name.",
+        "subscriptionOffer.plans.kimi": "Kimi Code is the name of Moonshot AI's paid coding plan: a product name, keep it as it is."
     },
     "account": {
         "emailChangeNeedsCurrentAddress": "This change still has to be confirmed from your current address.",
@@ -895,7 +896,8 @@
             "claude": "Claude Pro or Max",
             "codex": "ChatGPT Plus or Pro",
             "grok": "SuperGrok",
-            "antigravity": "Google AI"
+            "antigravity": "Google AI",
+            "kimi": "Kimi Code"
         },
         "arguments": {
             "ownPlan": {

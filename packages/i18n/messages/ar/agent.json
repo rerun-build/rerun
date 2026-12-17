@@ -687,6 +687,11 @@
                 "plan": "Google AI Pro أو Ultra",
                 "hint": "سجّل الدخول بحساب Google",
                 "nudge": "هل لديك Google AI Pro؟"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "سجّل الدخول بحساب Kimi الخاص بك",
+                "nudge": "هل لديك Kimi Code؟"
             }
         },
         "hints": {
@@ -697,7 +702,8 @@
             "google": "نماذج Gemini",
             "openrouter": "كل النماذج",
             "grok": "SuperGrok",
-            "antigravity": "Pro أو Ultra"
+            "antigravity": "Pro أو Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "اعمل على الخطة التي تدفع مقابلها بالفعل",
         "connect": "ربط",

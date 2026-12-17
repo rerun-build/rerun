@@ -79,26 +79,26 @@
                 "description": "Te enviamos algunos consejos por WhatsApp para sacar el máximo partido a tu prueba, y el enlace a la app móvil.",
                 "descriptionUnblock": "Tu coworker te escribe por WhatsApp cuando le falta algo para empezar, como tu IA o una herramienta que conectar."
             },
+            "mobile_app": {
+                "title": "Instala la app móvil",
+                "description": "Tus coworkers en tu bolsillo y sus solicitudes en tus notificaciones."
+            },
             "ai_provider": {
                 "title": "Conecta tu suscripción de IA",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI o tu propia clave de API."
-            },
-            "invite": {
-                "title": "Invita a un compañero",
-                "description": "Comparte tus coworkers con las personas con quienes trabajas."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code o tu propia clave de API."
             },
             "work_tool": {
                 "title": "Conecta una herramienta de trabajo a tu coworker",
                 "description": "LinkedIn, WhatsApp, Gmail… para que trabaje donde tú trabajas.",
                 "titleNamed": "Conecta {tool} a tu coworker"
             },
-            "mobile_app": {
-                "title": "Instala la app móvil",
-                "description": "Tus coworkers en tu bolsillo y sus solicitudes en tus notificaciones."
+            "invite": {
+                "title": "Invita a un compañero",
+                "description": "Comparte tus coworkers con las personas con quienes trabajas."
             }
         },
         "prompts": {
-            "ai_provider": "Ayúdame a conectar mi suscripción de Claude, ChatGPT, SuperGrok o Google AI, o una clave de API",
+            "ai_provider": "Ayúdame a conectar mi suscripción de Claude, ChatGPT, SuperGrok, Google AI o Kimi Code, o una clave de API",
             "invite": "Ayúdame a invitar a un compañero a mi workspace",
             "work_tool": "Ayúdame a conectar una herramienta de trabajo a mi coworker, como LinkedIn, WhatsApp o Gmail"
         },

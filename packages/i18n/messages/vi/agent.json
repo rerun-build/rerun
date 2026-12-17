@@ -687,6 +687,11 @@
                 "plan": "Google AI Pro hoặc Ultra",
                 "hint": "Đăng nhập bằng tài khoản Google của bạn",
                 "nudge": "Bạn có Google AI Pro?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Đăng nhập bằng tài khoản Kimi của bạn",
+                "nudge": "Bạn có Kimi Code?"
             }
         },
         "hints": {
@@ -697,7 +702,8 @@
             "google": "Các model Gemini",
             "openrouter": "Mọi model",
             "grok": "SuperGrok",
-            "antigravity": "Pro hoặc Ultra"
+            "antigravity": "Pro hoặc Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "Chạy bằng gói bạn đã trả tiền",
         "connect": "Kết nối",

@@ -12,15 +12,16 @@ type ComposerSubscriptionCtaProps = {
     claudePlanOffered: boolean
     grokOffered: boolean
     antigravityOffered: boolean
+    kimiOffered: boolean
     onClick: () => void
 }
 
 // Strip clipped under the composer while the chat runs on Rerun's own models: the one moment where
-// it is worth saying that the Claude, ChatGPT, SuperGrok or Google AI plan the user already pays for can run this agent
+// it is worth saying that the Claude, ChatGPT, SuperGrok, Google AI or Kimi Code plan the user already pays for can run this agent
 // instead. It says nothing about credits, on purpose.
 //
 // Opening and closing goes through grid rows rather than height, so no measurement is needed.
-export function ComposerSubscriptionCta({ open, claudePlanOffered, grokOffered, antigravityOffered, onClick }: ComposerSubscriptionCtaProps) {
+export function ComposerSubscriptionCta({ open, claudePlanOffered, grokOffered, antigravityOffered, kimiOffered, onClick }: ComposerSubscriptionCtaProps) {
     const t = useTranslations('chat')
     return (
         <div className={cn('-mt-px grid transition-[grid-template-rows] duration-300 ease-out', open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]')}>
@@ -32,6 +33,7 @@ export function ComposerSubscriptionCta({ open, claudePlanOffered, grokOffered, 
                     {claudePlanOffered && <ProviderIcon provider="claude" className="relative size-3.5 shrink-0" />}
                     {grokOffered && <ProviderIcon provider="grok" className="relative size-3.5 shrink-0" />}
                     {antigravityOffered && <ProviderIcon provider="antigravity" className="relative size-3.5 shrink-0" />}
+                    {kimiOffered && <ProviderIcon provider="kimi" className="relative size-3.5 shrink-0" />}
                     <span className="relative min-w-0 flex-1 truncate text-xs leading-normal text-muted-foreground">{t('composer.subscriptionCta')}</span>
                     <Button size="xs" variant="outline" onClick={onClick} className="relative">
                         {t('actions.connect')}

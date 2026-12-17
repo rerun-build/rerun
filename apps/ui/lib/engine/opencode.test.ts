@@ -33,6 +33,7 @@ describe('connectMethod', () => {
     it('connects OpenCode with a key, like every provider but the two CLIs', () => {
         expect(connectMethod('claude')).toBe('oauth-claude')
         expect(connectMethod('codex')).toBe('device-codex')
+        expect(connectMethod('kimi')).toBe('device-kimi')
         for (const provider of ['opencode', 'anthropic', 'openai', 'google', 'openrouter']) expect(connectMethod(provider), provider).toBe('key')
         expect(connectionMethod('opencode', { OPENCODE_API_KEY: 'oc_sk' })).toBe('api_key')
     })

@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI verouderd op deze box",
             "notInChatgptPlan": "Niet in je ChatGPT-abonnement",
             "notInGrokPlan": "Niet in je Grok-abonnement",
-            "notInGooglePlan": "Niet in je Google AI-abonnement"
+            "notInGooglePlan": "Niet in je Google AI-abonnement",
+            "notInKimiPlan": "Niet in je Kimi Code-abonnement"
         },
         "pricePerMillion": "{input} in · {output} uit /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "Helemaal klaar!",
             "starting": "Code ophalen",
             "waiting": "Wachten op xAI",
+            "expired": "Die code is verlopen.",
+            "retry": "Nog een poging.",
+            "grabCode": "Haal eerst een code op."
+        }
+    },
+    "kimi": {
+        "codeStep": "Haal een code op bij Kimi",
+        "approveStep": "Keur hem goed bij Kimi",
+        "getCode": "Code ophalen",
+        "gettingCode": "Code ophalen…",
+        "newCode": "Nieuwe code ophalen",
+        "copyCode": "Code kopiëren",
+        "enterCode": "Vul hem in op <link>de pagina van Kimi</link> en keur goed.",
+        "opening": "Kimi opent in een nieuw tabblad",
+        "plans": "Vereist een Kimi Code-abonnement.",
+        "remarks": {
+            "connected": "Helemaal klaar!",
+            "starting": "Code ophalen",
+            "waiting": "Wachten op Kimi",
             "expired": "Die code is verlopen.",
             "retry": "Nog een poging.",
             "grabCode": "Haal eerst een code op."

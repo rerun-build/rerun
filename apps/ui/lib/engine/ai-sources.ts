@@ -28,17 +28,18 @@ export function sourceKind(provider: string): SourceKind {
 
 // How a provider is connected, and therefore how it is connected again once its credential is
 // turned away. A comparison on the provider name alone sent OpenCode to Claude's sign-in.
-export type ConnectMethod = 'oauth-claude' | 'device-codex' | 'device-grok' | 'paste-antigravity' | 'key'
+export type ConnectMethod = 'oauth-claude' | 'device-codex' | 'device-grok' | 'paste-antigravity' | 'device-kimi' | 'key'
 
 export function connectMethod(provider: string): ConnectMethod {
     if (provider === 'claude') return 'oauth-claude'
     if (provider === 'codex') return 'device-codex'
     if (provider === 'grok') return 'device-grok'
     if (provider === 'antigravity') return 'paste-antigravity'
+    if (provider === 'kimi') return 'device-kimi'
     return 'key'
 }
 
-const PLAN_OF_METHOD: Record<Exclude<ConnectMethod, 'key'>, SubscriptionProvider> = { 'oauth-claude': 'claude', 'device-codex': 'codex', 'device-grok': 'grok', 'paste-antigravity': 'antigravity' }
+const PLAN_OF_METHOD: Record<Exclude<ConnectMethod, 'key'>, SubscriptionProvider> = { 'oauth-claude': 'claude', 'device-codex': 'codex', 'device-grok': 'grok', 'paste-antigravity': 'antigravity', 'device-kimi': 'kimi' }
 
 // The subscription whose sign-in a connect method runs.
 export function signInProviderOf(method: Exclude<ConnectMethod, 'key'>): SubscriptionProvider {
@@ -46,7 +47,7 @@ export function signInProviderOf(method: Exclude<ConnectMethod, 'key'>): Subscri
 }
 
 type PlanWindowCopy = 'session' | 'fiveHour' | 'groupFiveHour' | 'weekly' | 'monthly' | 'modelWeekly' | 'modelWeeklyUnnamed' | 'monthlyCredit' | 'credit'
-type CliUnavailableCopy = 'opencodeRetired' | 'codexOutdated' | 'notInChatgptPlan' | 'notInGrokPlan' | 'notInGooglePlan'
+type CliUnavailableCopy = 'opencodeRetired' | 'codexOutdated' | 'notInChatgptPlan' | 'notInGrokPlan' | 'notInGooglePlan' | 'notInKimiPlan'
 
 export type SourceCopy = (
     key:
@@ -84,14 +85,14 @@ export function providerGuide(provider: GuidedProvider, t: SourceCopy): { title:
     return { title: t(`sources.guide.${provider}.title`), steps: steps.join('\n') }
 }
 
-export const PLAN_PROVIDERS: AddableProvider[] = ['claude', 'codex', 'grok', 'antigravity']
+export const PLAN_PROVIDERS: AddableProvider[] = ['claude', 'codex', 'grok', 'antigravity', 'kimi']
 
-// OpenCode, Grok and a Google AI plan join the subscriptions only where they can run: on a machine whose
+// OpenCode, Grok, a Google AI plan and a Kimi Code plan join the subscriptions only where they can run: on a machine whose
 // engine says it knows the provider. A workspace on the restricted lifetime plan is not offered the Claude
 // plan: AppSumo will not list a deal that signs buyers in with their Claude subscription.
-export function planProviders(opencodeOffered: boolean, { claude = true, grok = false, antigravity = false }: { claude?: boolean; grok?: boolean; antigravity?: boolean } = {}): AddableProvider[] {
+export function planProviders(opencodeOffered: boolean, { claude = true, grok = false, antigravity = false, kimi = false }: { claude?: boolean; grok?: boolean; antigravity?: boolean; kimi?: boolean } = {}): AddableProvider[] {
     const providers = opencodeOffered ? [...PLAN_PROVIDERS, 'opencode' as const] : PLAN_PROVIDERS
-    return providers.filter(provider => (claude || provider !== 'claude') && (grok || provider !== 'grok') && (antigravity || provider !== 'antigravity'))
+    return providers.filter(provider => (claude || provider !== 'claude') && (grok || provider !== 'grok') && (antigravity || provider !== 'antigravity') && (kimi || provider !== 'kimi'))
 }
 export const KEY_PROVIDERS: KeyProvider[] = ['anthropic', 'openai', 'google', 'openrouter']
 
@@ -100,7 +101,7 @@ export function keyProviders(customOffered: boolean): AddableProvider[] {
     return customOffered ? [...KEY_PROVIDERS, 'custom'] : KEY_PROVIDERS
 }
 
-const PLAN_NAMES: Partial<Record<Provider, string>> = { claude: 'Claude', codex: 'ChatGPT', grok: 'Grok', antigravity: 'Google AI', opencode: 'OpenCode' }
+const PLAN_NAMES: Partial<Record<Provider, string>> = { claude: 'Claude', codex: 'ChatGPT', grok: 'Grok', antigravity: 'Google AI', kimi: 'Kimi', opencode: 'OpenCode' }
 
 // What a person calls the plan behind a connection: "Claude", "ChatGPT", or the connection's own name.
 // Rerun's own connection is named by the machine, which knows no other brand.
@@ -246,6 +247,7 @@ export function cliUnavailableReason(connection: Pick<BoxConnection, 'provider' 
     if (cliServesModel(connection.provider, connection.cliModels, model)) return undefined
     if (connection.provider === 'grok') return t('sources.unavailable.notInGrokPlan')
     if (connection.provider === 'antigravity') return t('sources.unavailable.notInGooglePlan')
+    if (connection.provider === 'kimi') return t('sources.unavailable.notInKimiPlan')
     return connection.cliModels?.outdated ? t('sources.unavailable.codexOutdated') : t('sources.unavailable.notInChatgptPlan')
 }
 
@@ -356,11 +358,11 @@ export function pillUsage(group: { connectionId: string; planWindows: PlanLimitW
     return planRings(group.planWindows)
 }
 
-// OpenCode Go's and a Google AI plan's rolling windows are five hours long, and their plans say so. A
+// OpenCode Go's, a Google AI plan's and a Kimi Code plan's rolling windows are five hours long, and their plans say so. A
 // Google AI plan meters Claude and GPT apart: those windows carry the name of their group.
 export function planWindowName(window: PlanLimitWindow, t: SourceCopy, provider?: string): string {
     if (window.kind === 'session' && window.label) return t('sources.windows.groupFiveHour', { label: window.label })
-    if (window.kind === 'session') return provider === 'opencode' || provider === 'antigravity' ? t('sources.windows.fiveHour') : t('sources.windows.session')
+    if (window.kind === 'session') return provider === 'opencode' || provider === 'antigravity' || provider === 'kimi' ? t('sources.windows.fiveHour') : t('sources.windows.session')
     if (window.kind === 'weekly' && window.label) return t('sources.windows.modelWeekly', { label: window.label })
     if (window.kind === 'weekly') return t('sources.windows.weekly')
     if (window.kind === 'monthly') return t('sources.windows.monthly')

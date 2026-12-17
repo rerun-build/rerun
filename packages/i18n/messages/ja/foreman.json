@@ -79,26 +79,26 @@
                 "description": "トライアルを活用できるよう、WhatsAppでいくつかのヒントとモバイルアプリへのリンクをお送りします。",
                 "descriptionUnblock": "コワーカーは、AIや接続するツールなど、始めるのに足りないものがあるとWhatsAppでメッセージを送ります。"
             },
+            "mobile_app": {
+                "title": "モバイルアプリをインストール",
+                "description": "コワーカーをいつもポケットに。リクエストは通知で届きます。"
+            },
             "ai_provider": {
                 "title": "AIサブスクリプションを接続",
-                "description": "Claude、ChatGPT、SuperGrok、Google AI、またはご自身のAPIキー。"
-            },
-            "invite": {
-                "title": "チームメイトを招待",
-                "description": "一緒に働く人とコワーカーを共有しましょう。"
+                "description": "Claude、ChatGPT、SuperGrok、Google AI、Kimi Code、またはご自身のAPIキー。"
             },
             "work_tool": {
                 "title": "仕事のツールをコワーカーに接続",
                 "description": "LinkedIn、WhatsApp、Gmail…普段の仕事の場でコワーカーが働きます。",
                 "titleNamed": "{tool} をコワーカーに接続する"
             },
-            "mobile_app": {
-                "title": "モバイルアプリをインストール",
-                "description": "コワーカーをいつもポケットに。リクエストは通知で届きます。"
+            "invite": {
+                "title": "チームメイトを招待",
+                "description": "一緒に働く人とコワーカーを共有しましょう。"
             }
         },
         "prompts": {
-            "ai_provider": "Claude、ChatGPT、SuperGrok、Google AIのサブスクリプション、またはAPIキーの接続を手伝って",
+            "ai_provider": "Claude、ChatGPT、SuperGrok、Google AI、Kimi Codeのサブスクリプション、またはAPIキーの接続を手伝って",
             "invite": "ワークスペースにチームメイトを招待するのを手伝って",
             "work_tool": "LinkedIn、WhatsApp、Gmail などの仕事のツールをコワーカーに接続するのを手伝ってください"
         },

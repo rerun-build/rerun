@@ -101,6 +101,12 @@ describe('planWindowName', () => {
         expect(planWindowName({ ...weekly, kind: 'monthly' }, englishTranslator('connections'), 'opencode')).toBe('Monthly')
         expect(planWindowName(weekly, englishTranslator('connections'), 'opencode')).toBe('Weekly')
     })
+
+    it("names a Kimi Code plan's five hours, week and month the way its plan does", () => {
+        expect(planWindowName(session, englishTranslator('connections'), 'kimi')).toBe('5-hour')
+        expect(planWindowName(weekly, englishTranslator('connections'), 'kimi')).toBe('Weekly')
+        expect(planWindowName({ ...weekly, kind: 'monthly' }, englishTranslator('connections'), 'kimi')).toBe('Monthly')
+    })
 })
 
 describe('sourceSummary of a plan', () => {

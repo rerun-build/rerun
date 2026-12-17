@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI pas à jour sur cette box",
             "notInChatgptPlan": "Pas inclus dans votre forfait ChatGPT",
             "notInGrokPlan": "Pas inclus dans votre abonnement Grok",
-            "notInGooglePlan": "Pas inclus dans votre abonnement Google AI"
+            "notInGooglePlan": "Pas inclus dans votre abonnement Google AI",
+            "notInKimiPlan": "Hors de votre forfait Kimi Code"
         },
         "pricePerMillion": "{input} entrée · {output} sortie /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "C’est prêt !",
             "starting": "Obtention d’un code",
             "waiting": "En attente de xAI",
+            "expired": "Ce code a expiré.",
+            "retry": "On réessaie.",
+            "grabCode": "Commencez par obtenir un code."
+        }
+    },
+    "kimi": {
+        "codeStep": "Obtenez un code de Kimi",
+        "approveStep": "Approuvez-le sur Kimi",
+        "getCode": "Obtenir le code",
+        "gettingCode": "Obtention du code…",
+        "newCode": "Obtenir un nouveau code",
+        "copyCode": "Copier le code",
+        "enterCode": "Saisissez-le sur <link>la page de Kimi</link> et approuvez.",
+        "opening": "Kimi s’ouvre dans un nouvel onglet",
+        "plans": "Nécessite un abonnement Kimi Code.",
+        "remarks": {
+            "connected": "C’est prêt !",
+            "starting": "Obtention d’un code",
+            "waiting": "En attente de Kimi",
             "expired": "Ce code a expiré.",
             "retry": "On réessaie.",
             "grabCode": "Commencez par obtenir un code."

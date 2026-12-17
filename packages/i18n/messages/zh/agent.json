@@ -687,6 +687,11 @@
                 "plan": "Google AI Pro 或 Ultra",
                 "hint": "使用您的 Google 账号登录",
                 "nudge": "有 Google AI Pro 吗？"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "使用你的 Kimi 账户登录",
+                "nudge": "有 Kimi Code 吗？"
             }
         },
         "hints": {
@@ -697,7 +702,8 @@
             "google": "Gemini 模型",
             "openrouter": "所有模型",
             "grok": "SuperGrok",
-            "antigravity": "Pro 或 Ultra"
+            "antigravity": "Pro 或 Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "使用您已付费的套餐运行",
         "connect": "连接",

@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI trên box này đã cũ",
             "notInChatgptPlan": "Không có trong gói ChatGPT của bạn",
             "notInGrokPlan": "Không có trong gói Grok của bạn",
-            "notInGooglePlan": "Không có trong gói Google AI của bạn"
+            "notInGooglePlan": "Không có trong gói Google AI của bạn",
+            "notInKimiPlan": "Không có trong gói Kimi Code của bạn"
         },
         "pricePerMillion": "{input} vào · {output} ra /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "Xong rồi!",
             "starting": "Đang lấy mã",
             "waiting": "Đang chờ xAI",
+            "expired": "Mã đó đã hết hạn.",
+            "retry": "Thử lại nhé.",
+            "grabCode": "Hãy lấy một mã trước."
+        }
+    },
+    "kimi": {
+        "codeStep": "Lấy mã từ Kimi",
+        "approveStep": "Phê duyệt trên Kimi",
+        "getCode": "Lấy mã",
+        "gettingCode": "Đang lấy mã…",
+        "newCode": "Lấy mã mới",
+        "copyCode": "Sao chép mã",
+        "enterCode": "Nhập mã trên <link>trang của Kimi</link> và phê duyệt.",
+        "opening": "Kimi đang mở trong một tab mới",
+        "plans": "Cần có gói Kimi Code.",
+        "remarks": {
+            "connected": "Xong rồi!",
+            "starting": "Đang lấy mã",
+            "waiting": "Đang chờ Kimi",
             "expired": "Mã đó đã hết hạn.",
             "retry": "Thử lại nhé.",
             "grabCode": "Hãy lấy một mã trước."

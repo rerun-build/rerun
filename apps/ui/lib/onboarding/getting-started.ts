@@ -39,9 +39,9 @@ export type GettingStartedState = { progress: GettingStartedProgress; rewards: G
 export const GETTING_STARTED_STEPS: readonly GettingStartedStep[] = [
     {
         id: 'ai_provider',
-        prompt: 'Help me connect my Claude, ChatGPT, SuperGrok or Google AI subscription, or an API key',
+        prompt: 'Help me connect my Claude, ChatGPT, SuperGrok, Google AI or Kimi Code subscription, or an API key',
         panel: 'ai_providers',
-        providers: ['anthropic', 'openai', 'grok', 'antigravity', 'google', 'openrouter'],
+        providers: ['anthropic', 'openai', 'grok', 'antigravity', 'kimi', 'google', 'openrouter'],
     },
     {
         id: 'work_tool',

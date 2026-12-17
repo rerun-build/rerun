@@ -79,26 +79,26 @@
                 "description": "Vă trimitem pe WhatsApp câteva sfaturi ca să folosiți la maximum proba, plus linkul către aplicația mobilă.",
                 "descriptionUnblock": "Coworkerul dumneavoastră vă scrie pe WhatsApp când îi lipsește ceva ca să înceapă, precum AI-ul dumneavoastră sau un instrument de conectat."
             },
+            "mobile_app": {
+                "title": "Instalați aplicația mobilă",
+                "description": "Coworkerii dumneavoastră în buzunar, iar cererile lor în notificări."
+            },
             "ai_provider": {
                 "title": "Conectați abonamentul AI",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI sau propria cheie API."
-            },
-            "invite": {
-                "title": "Invitați un coleg",
-                "description": "Partajați coworkerii cu persoanele cu care lucrați."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code sau propria cheie API."
             },
             "work_tool": {
                 "title": "Conectați un instrument de lucru la coworkerul dumneavoastră",
                 "description": "LinkedIn, WhatsApp, Gmail… ca să lucreze acolo unde lucrați dumneavoastră.",
                 "titleNamed": "Conectați {tool} la coworkerul dumneavoastră"
             },
-            "mobile_app": {
-                "title": "Instalați aplicația mobilă",
-                "description": "Coworkerii dumneavoastră în buzunar, iar cererile lor în notificări."
+            "invite": {
+                "title": "Invitați un coleg",
+                "description": "Partajați coworkerii cu persoanele cu care lucrați."
             }
         },
         "prompts": {
-            "ai_provider": "Ajutați-mă să conectez abonamentul Claude, ChatGPT, SuperGrok sau Google AI, ori o cheie API",
+            "ai_provider": "Ajutați-mă să conectez abonamentul Claude, ChatGPT, SuperGrok, Google AI sau Kimi Code, ori o cheie API",
             "invite": "Ajutați-mă să invit un coleg în spațiul meu de lucru",
             "work_tool": "Ajutați-mă să conectez un instrument de lucru la coworkerul meu, de exemplu LinkedIn, WhatsApp sau Gmail"
         },

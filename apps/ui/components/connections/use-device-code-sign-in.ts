@@ -3,7 +3,7 @@
 import { sleep } from '@rerun/contracts'
 
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
-import { openSignInPage } from '@/lib/desktop-shell/service-sign-in'
+import { openSignInPage, reserveSignInPage } from '@/lib/desktop-shell/service-sign-in'
 import { trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import { useCopy } from '@/lib/use-copy'
 import type { AiConnectionSurface } from '@rerun/analytics'
@@ -36,8 +36,11 @@ export type DeviceCodeSignIn<Code extends DeviceCode> = {
 }
 
 export type DeviceCodeSignInOptions<Code extends DeviceCode, Approval> = {
-    provider: 'codex' | 'grok'
+    provider: 'codex' | 'grok' | 'kimi'
     surface: AiConnectionSurface
+    // The code takes the machine a few seconds to make: past the click, Safari would block the tab.
+    // It is opened blank on the click instead, and sent to the provider's page once the code is there.
+    reservePage?: boolean
     start: () => Promise<DeviceCodeStart<Code>>
     poll: (code: Code) => Promise<DeviceCodePoll<Approval>>
     apply: (approval: Approval) => Promise<{ success: boolean } & Refusal>
@@ -82,7 +85,8 @@ export function useDeviceCodeSignIn<Code extends DeviceCode, Approval>(options: 
         openingRef.current = true
         setOpening(true)
         const lock = sleep(OPEN_LOCK_MS)
-        const { provider, surface } = optionsRef.current
+        const { provider, surface, reservePage } = optionsRef.current
+        const page = reservePage ? reserveSignInPage() : { open: openSignInPage, release: () => {} }
         setError(null)
         setExpired(false)
         setConnected(false)
@@ -90,6 +94,7 @@ export function useDeviceCodeSignIn<Code extends DeviceCode, Approval>(options: 
         try {
             const next = await optionsRef.current.start()
             if (!next.ok) {
+                page.release()
                 setError(errorText(next, t('startFailed')))
                 trackAiConnectionFailed(provider, 'oauth', surface, 'start_failed', next.error ?? undefined)
                 return
@@ -97,8 +102,9 @@ export function useDeviceCodeSignIn<Code extends DeviceCode, Approval>(options: 
             setPending(next.deviceCode)
             setStartedAt(Date.now())
             setNow(Date.now())
-            openSignInPage(next.deviceCode.verificationUrl)
+            page.open(next.deviceCode.verificationUrl)
         } catch {
+            page.release()
             setError(t('startFailed'))
             trackAiConnectionFailed(provider, 'oauth', surface, 'start_failed', 'Could not start the connection')
         } finally {

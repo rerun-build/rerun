@@ -86,7 +86,8 @@
             "codexOutdated": "גרסת Codex CLI ישנה ב-Box הזה",
             "notInChatgptPlan": "לא כלול במנוי ChatGPT שלך",
             "notInGrokPlan": "לא כלול במינוי ה-Grok שלכם",
-            "notInGooglePlan": "לא כלול במינוי Google AI שלכם"
+            "notInGooglePlan": "לא כלול במינוי Google AI שלכם",
+            "notInKimiPlan": "לא כלול במינוי ה-Kimi Code שלכם"
         },
         "pricePerMillion": "{input} קלט · {output} פלט /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "הכול מוכן!",
             "starting": "מקבלים קוד",
             "waiting": "ממתינים ל-xAI",
+            "expired": "תוקף הקוד הזה פג.",
+            "retry": "ננסה שוב.",
+            "grabCode": "קודם קבלו קוד."
+        }
+    },
+    "kimi": {
+        "codeStep": "קבלו קוד מ-Kimi",
+        "approveStep": "אשרו אותו ב-Kimi",
+        "getCode": "קבלת קוד",
+        "gettingCode": "מקבלים קוד…",
+        "newCode": "קבלת קוד חדש",
+        "copyCode": "העתקת הקוד",
+        "enterCode": "הזינו אותו ב<link>דף של Kimi</link> ואשרו.",
+        "opening": "Kimi נפתח בכרטיסייה חדשה",
+        "plans": "נדרש מינוי Kimi Code.",
+        "remarks": {
+            "connected": "הכול מוכן!",
+            "starting": "מקבלים קוד",
+            "waiting": "ממתינים ל-Kimi",
             "expired": "תוקף הקוד הזה פג.",
             "retry": "ננסה שוב.",
             "grabCode": "קודם קבלו קוד."

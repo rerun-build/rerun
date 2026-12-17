@@ -85,7 +85,7 @@
             },
             "ai_provider": {
                 "title": "Подключите ИИ-подписку",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI или собственный ключ API."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code или собственный ключ API."
             },
             "work_tool": {
                 "title": "Подключите рабочий инструмент к коллеге",
@@ -98,7 +98,7 @@
             }
         },
         "prompts": {
-            "ai_provider": "Помоги мне подключить подписку Claude, ChatGPT, SuperGrok или Google AI, либо ключ API",
+            "ai_provider": "Помоги мне подключить подписку Claude, ChatGPT, SuperGrok, Google AI или Kimi Code, либо ключ API",
             "invite": "Помоги мне пригласить коллегу по команде в моё рабочее пространство",
             "work_tool": "Помоги мне подключить рабочий инструмент к моему коллеге, например LinkedIn, WhatsApp или Gmail"
         },

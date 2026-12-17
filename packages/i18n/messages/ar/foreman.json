@@ -79,26 +79,26 @@
                 "description": "نرسل لك بعض النصائح عبر WhatsApp لتستفيد من تجربتك إلى أقصى حد، مع رابط تطبيق الجوال.",
                 "descriptionUnblock": "يراسلك زميلك على WhatsApp عندما ينقصه شيء ليبدأ، مثل ذكائك الاصطناعي أو أداة تربطها."
             },
+            "mobile_app": {
+                "title": "ثبّت تطبيق الجوال",
+                "description": "زملاؤك في جيبك، وطلباتهم في إشعاراتك."
+            },
             "ai_provider": {
                 "title": "اربط اشتراكك في الذكاء الاصطناعي",
-                "description": "Claude أو ChatGPT أو SuperGrok أو Google AI أو مفتاح API الخاص بك."
-            },
-            "invite": {
-                "title": "ادعُ عضوًا في الفريق",
-                "description": "شارك زملاءك مع الأشخاص الذين تعمل معهم."
+                "description": "Claude أو ChatGPT أو SuperGrok أو Google AI أو Kimi Code أو مفتاح API الخاص بك."
             },
             "work_tool": {
                 "title": "اربط أداة عمل بزميلك",
                 "description": "LinkedIn وWhatsApp وGmail… ليعمل حيث تعمل أنت.",
                 "titleNamed": "اربط {tool} بزميلك"
             },
-            "mobile_app": {
-                "title": "ثبّت تطبيق الجوال",
-                "description": "زملاؤك في جيبك، وطلباتهم في إشعاراتك."
+            "invite": {
+                "title": "ادعُ عضوًا في الفريق",
+                "description": "شارك زملاءك مع الأشخاص الذين تعمل معهم."
             }
         },
         "prompts": {
-            "ai_provider": "ساعدني في ربط اشتراكي في Claude أو ChatGPT أو SuperGrok أو Google AI، أو مفتاح API",
+            "ai_provider": "ساعدني في ربط اشتراكي في Claude أو ChatGPT أو SuperGrok أو Google AI أو Kimi Code، أو مفتاح API",
             "invite": "ساعدني في دعوة عضو في الفريق إلى مساحة عملي",
             "work_tool": "ساعدني في ربط أداة عمل بزميلي، مثل LinkedIn أو WhatsApp أو Gmail"
         },

@@ -79,26 +79,26 @@
                 "description": "Denemenizden en iyi şekilde yararlanmanız için WhatsApp'ta birkaç ipucu ve mobil uygulamanın bağlantısını gönderiyoruz.",
                 "descriptionUnblock": "Coworker'ınız başlamak için bir şey eksik olduğunda, örneğin yapay zekanız ya da bağlanacak bir araç, size WhatsApp'tan yazar."
             },
+            "mobile_app": {
+                "title": "Mobil uygulamayı yükleyin",
+                "description": "Coworker'larınız cebinizde, istekleri bildirimlerinizde."
+            },
             "ai_provider": {
                 "title": "Yapay zeka aboneliğinizi bağlayın",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI veya kendi API anahtarınız."
-            },
-            "invite": {
-                "title": "Bir ekip arkadaşı davet edin",
-                "description": "Coworker'larınızı birlikte çalıştığınız kişilerle paylaşın."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code veya kendi API anahtarınız."
             },
             "work_tool": {
                 "title": "Coworker'ınıza bir iş aracı bağlayın",
                 "description": "LinkedIn, WhatsApp, Gmail… böylece siz nerede çalışıyorsanız o da orada çalışır.",
                 "titleNamed": "{tool} aracını coworker'ınıza bağlayın"
             },
-            "mobile_app": {
-                "title": "Mobil uygulamayı yükleyin",
-                "description": "Coworker'larınız cebinizde, istekleri bildirimlerinizde."
+            "invite": {
+                "title": "Bir ekip arkadaşı davet edin",
+                "description": "Coworker'larınızı birlikte çalıştığınız kişilerle paylaşın."
             }
         },
         "prompts": {
-            "ai_provider": "Claude, ChatGPT, SuperGrok veya Google AI aboneliğimi ya da bir API anahtarını bağlamama yardım et",
+            "ai_provider": "Claude, ChatGPT, SuperGrok, Google AI veya Kimi Code aboneliğimi ya da bir API anahtarını bağlamama yardım et",
             "invite": "Çalışma alanıma bir ekip arkadaşı davet etmeme yardım et",
             "work_tool": "Coworker'ıma LinkedIn, WhatsApp veya Gmail gibi bir iş aracı bağlamam için yardım et"
         },

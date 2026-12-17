@@ -687,6 +687,11 @@
                 "plan": "Google AI Pro o Ultra",
                 "hint": "Accedi con il tuo account Google",
                 "nudge": "Hai Google AI Pro?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Accedi con il tuo account Kimi",
+                "nudge": "Hai Kimi Code?"
             }
         },
         "hints": {
@@ -697,7 +702,8 @@
             "google": "Modelli Gemini",
             "openrouter": "Tutti i modelli",
             "grok": "SuperGrok",
-            "antigravity": "Pro o Ultra"
+            "antigravity": "Pro o Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "Usa il piano che già paghi",
         "connect": "Collega",

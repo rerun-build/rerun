@@ -806,7 +806,8 @@
             "claude": "Claude Pro oder Max",
             "codex": "ChatGPT Plus oder Pro",
             "grok": "SuperGrok",
-            "antigravity": "Google AI"
+            "antigravity": "Google AI",
+            "kimi": "Kimi Code"
         },
         "arguments": {
             "ownPlan": {

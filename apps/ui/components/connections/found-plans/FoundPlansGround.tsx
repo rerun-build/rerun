@@ -10,6 +10,7 @@ const PLAN_COLORS: Record<OfferedPlan, string[]> = {
     codex: ['#06624B', '#19B38D', '#9BE6CF', '#0B8566'],
     grok: ['#0B0B0C', '#48484A', '#A1A1A6', '#1C1C1E'],
     antigravity: ['#0F3E8C', '#4285F4', '#A8C7FF', '#1A5DC8'],
+    kimi: ['#111113', '#3C3C42', '#A7A7AE', '#24242A'],
     opencode: ['#1F1C1B', '#4A4543', '#9A918C', '#2E2A28'],
 }
 const SEVERAL_COLORS = ['#4B5563', '#9CA3AF', '#E5E7EB', '#6B7280']

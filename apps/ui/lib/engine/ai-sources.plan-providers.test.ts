@@ -11,4 +11,9 @@ describe('planProviders', () => {
         expect(planProviders(false, { claude: false })).toEqual(['codex'])
         expect(planProviders(true, { claude: false })).toEqual(['codex', 'opencode'])
     })
+
+    it('offers a Kimi Code plan only on a machine that runs it', () => {
+        expect(planProviders(false, { kimi: true })).toEqual(['claude', 'codex', 'kimi'])
+        expect(planProviders(true, { grok: true, antigravity: true, kimi: true })).toEqual(['claude', 'codex', 'grok', 'antigravity', 'kimi', 'opencode'])
+    })
 })

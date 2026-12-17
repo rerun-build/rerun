@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI قديم على هذا الـ Box",
             "notInChatgptPlan": "غير متاح في اشتراك ChatGPT",
             "notInGrokPlan": "غير مشمول في اشتراك Grok الخاص بك",
-            "notInGooglePlan": "غير مشمول في خطة Google AI الخاصة بك"
+            "notInGooglePlan": "غير مشمول في خطة Google AI الخاصة بك",
+            "notInKimiPlan": "غير مشمول في اشتراك Kimi Code الخاص بك"
         },
         "pricePerMillion": "{input} إدخال · {output} إخراج /مليون",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "كل شيء جاهز!",
             "starting": "جارٍ الحصول على رمز",
             "waiting": "في انتظار xAI",
+            "expired": "انتهت صلاحية هذا الرمز.",
+            "retry": "لنحاول مرة أخرى.",
+            "grabCode": "احصل على رمز أولًا."
+        }
+    },
+    "kimi": {
+        "codeStep": "احصل على رمز من Kimi",
+        "approveStep": "وافق عليه في Kimi",
+        "getCode": "احصل على الرمز",
+        "gettingCode": "جارٍ الحصول على الرمز…",
+        "newCode": "احصل على رمز جديد",
+        "copyCode": "انسخ الرمز",
+        "enterCode": "أدخله في <link>صفحة Kimi</link> ووافق.",
+        "opening": "يتم فتح Kimi في علامة تبويب جديدة",
+        "plans": "يتطلب اشتراك Kimi Code.",
+        "remarks": {
+            "connected": "كل شيء جاهز!",
+            "starting": "جارٍ الحصول على رمز",
+            "waiting": "في انتظار Kimi",
             "expired": "انتهت صلاحية هذا الرمز.",
             "retry": "لنحاول مرة أخرى.",
             "grabCode": "احصل على رمز أولًا."

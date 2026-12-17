@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI învechit pe această mașină",
             "notInChatgptPlan": "Nu este inclus în planul ChatGPT",
             "notInGrokPlan": "Nu este inclus în planul Grok",
-            "notInGooglePlan": "Nu este inclus în planul Google AI"
+            "notInGooglePlan": "Nu este inclus în planul Google AI",
+            "notInKimiPlan": "Nu este inclus în planul Kimi Code"
         },
         "pricePerMillion": "{input} intrare · {output} ieșire /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "Gata!",
             "starting": "Obțin un cod",
             "waiting": "Aștept xAI",
+            "expired": "Codul a expirat.",
+            "retry": "Să încercăm din nou.",
+            "grabCode": "Mai întâi obțineți un cod."
+        }
+    },
+    "kimi": {
+        "codeStep": "Obțineți un cod de la Kimi",
+        "approveStep": "Aprobați-l pe Kimi",
+        "getCode": "Obțineți codul",
+        "gettingCode": "Se obține codul…",
+        "newCode": "Obțineți un cod nou",
+        "copyCode": "Copiați codul",
+        "enterCode": "Introduceți-l pe <link>pagina Kimi</link> și aprobați.",
+        "opening": "Kimi se deschide într-o filă nouă",
+        "plans": "Necesită un plan Kimi Code.",
+        "remarks": {
+            "connected": "Gata!",
+            "starting": "Obțin un cod",
+            "waiting": "Aștept Kimi",
             "expired": "Codul a expirat.",
             "retry": "Să încercăm din nou.",
             "grabCode": "Mai întâi obțineți un cod."

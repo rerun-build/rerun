@@ -88,7 +88,7 @@ export function AiProvidersPanel({
     const t = useTranslations('connections')
     const tDialog = useTranslations('dialogs.aiProviders')
     const errorText = useErrorText()
-    const { connections, boxDefault, backups, routes, routingOffered, opencodeOffered, customOffered, grokOffered, antigravityOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes } = useWorkspaceConnections({ revalidate: true })
+    const { connections, boxDefault, backups, routes, routingOffered, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes } = useWorkspaceConnections({ revalidate: true })
     const credit = useRerunCredit()
     const needsPlan = useNeedsPlanToConnect()
     const claudePlanOffered = useClaudePlanOffered()
@@ -205,7 +205,7 @@ export function AiProvidersPanel({
         ? { list: routes.routes, onSave: (list: ModelRoute[]) => saveRoutes({ ...routes, routes: list }), enabled: routes.enabled, onEnabledChange: (enabled: boolean) => saveRoutes({ ...routes, enabled }), onUseForAll: routeEveryCoworker }
         : undefined
 
-    const offeredPlans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered })
+    const offeredPlans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered, kimi: kimiOffered })
     // The list's step is the section, so moving through the menu slides the page and its header too.
     const pageKey = stepKey === 'list' ? section : stepKey
 

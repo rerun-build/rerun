@@ -79,26 +79,26 @@
                 "description": "Ti mandiamo qualche consiglio su WhatsApp per sfruttare al meglio la prova, e il link all'app mobile.",
                 "descriptionUnblock": "Il tuo coworker ti scrive su WhatsApp quando gli manca qualcosa per partire, come la tua AI o uno strumento da collegare."
             },
+            "mobile_app": {
+                "title": "Installa l'app mobile",
+                "description": "I tuoi coworker in tasca, le loro richieste nelle notifiche."
+            },
             "ai_provider": {
                 "title": "Collega il tuo abbonamento AI",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI o la tua chiave API."
-            },
-            "invite": {
-                "title": "Invita un collega",
-                "description": "Condividi i tuoi coworker con le persone con cui lavori."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code o la tua chiave API."
             },
             "work_tool": {
                 "title": "Collega uno strumento di lavoro al tuo coworker",
                 "description": "LinkedIn, WhatsApp, Gmail… così lavora dove lavori tu.",
                 "titleNamed": "Collega {tool} al tuo coworker"
             },
-            "mobile_app": {
-                "title": "Installa l'app mobile",
-                "description": "I tuoi coworker in tasca, le loro richieste nelle notifiche."
+            "invite": {
+                "title": "Invita un collega",
+                "description": "Condividi i tuoi coworker con le persone con cui lavori."
             }
         },
         "prompts": {
-            "ai_provider": "Aiutami a collegare il mio abbonamento Claude, ChatGPT, SuperGrok o Google AI, o una chiave API",
+            "ai_provider": "Aiutami a collegare il mio abbonamento Claude, ChatGPT, SuperGrok, Google AI o Kimi Code, o una chiave API",
             "invite": "Aiutami a invitare un collega nel mio workspace",
             "work_tool": "Aiutami a collegare uno strumento di lavoro al mio coworker, come LinkedIn, WhatsApp o Gmail"
         },

@@ -86,7 +86,8 @@
             "codexOutdated": "Codex CLI outdated on this box",
             "notInChatgptPlan": "Not in your ChatGPT plan",
             "notInGrokPlan": "Not in your Grok plan",
-            "notInGooglePlan": "Not in your Google AI plan"
+            "notInGooglePlan": "Not in your Google AI plan",
+            "notInKimiPlan": "Not in your Kimi Code plan"
         },
         "pricePerMillion": "{input} in · {output} out /M",
         "guide": {
@@ -204,7 +205,9 @@
         "sources.pitch.antigravity.title": "Google AI Pro and Google AI Ultra are the names of Google's paid AI plans: keep them as they are.",
         "sources.windows.groupFiveHour": "{label} names a group of models that share a limit, e.g. 'Claude and GPT'. The window lasts 5 hours.",
         "antigravity.freeTier": "Antigravity is Google's coding agent; its free quota is what an account without a paid plan gets. Google AI Pro and Ultra are Google's paid plans. A Google Workspace (work) account always gets the free quota.",
-        "antigravity.open": "Google's own wording on its sign-in buttons."
+        "antigravity.open": "Google's own wording on its sign-in buttons.",
+        "kimi.plans": "Kimi Code is the name of Moonshot AI's paid coding plan for its Kimi models: a product name, keep it as it is.",
+        "sources.unavailable.notInKimiPlan": "Why a model cannot be picked: the user's Kimi Code subscription does not include it. Kimi Code is a product name."
     },
     "noPlan": {
         "trialText": "Start your free trial to connect your own Claude plan, ChatGPT plan or API key.",
@@ -619,6 +622,25 @@
             "connected": "All set!",
             "starting": "Getting a code",
             "waiting": "Waiting for xAI",
+            "expired": "That code ran out.",
+            "retry": "Let's try again.",
+            "grabCode": "Grab a code first."
+        }
+    },
+    "kimi": {
+        "codeStep": "Get a code from Kimi",
+        "approveStep": "Approve it on Kimi",
+        "getCode": "Get code",
+        "gettingCode": "Getting code…",
+        "newCode": "Get a new code",
+        "copyCode": "Copy code",
+        "enterCode": "Enter it on <link>Kimi's page</link> and approve.",
+        "opening": "Kimi is opening in a new tab",
+        "plans": "Needs a Kimi Code plan.",
+        "remarks": {
+            "connected": "All set!",
+            "starting": "Getting a code",
+            "waiting": "Waiting for Kimi",
             "expired": "That code ran out.",
             "retry": "Let's try again.",
             "grabCode": "Grab a code first."

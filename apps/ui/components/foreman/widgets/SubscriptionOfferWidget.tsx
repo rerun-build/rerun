@@ -19,14 +19,14 @@ import { isOfferedPlan, SubscriptionOfferCard, useOfferedPlanName, type Subscrip
 // as it was left.
 export function SubscriptionOfferWidget({ moment }: { moment: SubscriptionOfferMoment }) {
     const { workspaceAnswers, refreshWorkspaceAnswers } = useSession()
-    const { connections, opencodeOffered, grokOffered, antigravityOffered } = useWorkspaceConnections()
+    const { connections, opencodeOffered, grokOffered, antigravityOffered, kimiOffered } = useWorkspaceConnections()
     const claudePlanOffered = useClaudePlanOffered()
     const credit = useRerunCredit()
     const planName = useOfferedPlanName()
     const [declinedNow, setDeclinedNow] = useState(false)
     const settings = useWorkspaceSettingsStore.getState
 
-    const plans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered }).filter(isOfferedPlan)
+    const plans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered, kimi: kimiOffered }).filter(isOfferedPlan)
     const own = connections.find(connection => connection.connected && connection.id !== RERUN_CONNECTION_ID)
     const declined = declinedNow || offerDeclined((workspaceAnswers as ForemanAnswers | null)?.foreman?.subscriptionOffer, moment)
     const state: SubscriptionOfferState = own ? { kind: 'connected', name: isOfferedPlan(own.provider) ? planName(own.provider) : own.name } : declined ? { kind: 'declined' } : { kind: 'open' }

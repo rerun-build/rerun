@@ -79,26 +79,26 @@
                 "description": "Chúng tôi gửi bạn vài mẹo qua WhatsApp để tận dụng tối đa bản dùng thử, kèm liên kết đến ứng dụng di động.",
                 "descriptionUnblock": "Coworker của bạn nhắn cho bạn qua WhatsApp khi thiếu thứ gì đó để bắt đầu, như AI của bạn hoặc một công cụ cần kết nối."
             },
+            "mobile_app": {
+                "title": "Cài đặt ứng dụng di động",
+                "description": "Coworker của bạn trong túi, yêu cầu của họ ngay trong thông báo."
+            },
             "ai_provider": {
                 "title": "Kết nối gói AI của bạn",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI hoặc API key của riêng bạn."
-            },
-            "invite": {
-                "title": "Mời một đồng đội",
-                "description": "Chia sẻ các coworker với những người bạn làm việc cùng."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code hoặc API key của riêng bạn."
             },
             "work_tool": {
                 "title": "Kết nối một công cụ làm việc với coworker của bạn",
                 "description": "LinkedIn, WhatsApp, Gmail… để coworker làm việc ngay nơi bạn làm việc.",
                 "titleNamed": "Kết nối {tool} với coworker của bạn"
             },
-            "mobile_app": {
-                "title": "Cài đặt ứng dụng di động",
-                "description": "Coworker của bạn trong túi, yêu cầu của họ ngay trong thông báo."
+            "invite": {
+                "title": "Mời một đồng đội",
+                "description": "Chia sẻ các coworker với những người bạn làm việc cùng."
             }
         },
         "prompts": {
-            "ai_provider": "Giúp tôi kết nối gói Claude, ChatGPT, SuperGrok hoặc Google AI, hoặc một API key",
+            "ai_provider": "Giúp tôi kết nối gói Claude, ChatGPT, SuperGrok, Google AI hoặc Kimi Code, hoặc một API key",
             "invite": "Giúp tôi mời một đồng đội vào workspace",
             "work_tool": "Giúp tôi kết nối một công cụ làm việc với coworker của tôi, như LinkedIn, WhatsApp hoặc Gmail"
         },

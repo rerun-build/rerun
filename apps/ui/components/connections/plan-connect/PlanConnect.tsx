@@ -7,10 +7,11 @@ import { useClaudeOAuth } from '@/components/connections/use-claude-oauth'
 import { useCodexDeviceAuth } from '@/components/connections/use-codex-device-auth'
 import { useGrokDeviceAuth, type GrokSignInTarget } from '@/components/connections/use-grok-device-auth'
 import { useAntigravitySignIn } from '@/components/connections/use-antigravity-sign-in'
+import { useKimiSignIn } from '@/components/connections/use-kimi-sign-in'
 
 import { ChatGptPlanSteps } from './ChatGptPlanSteps'
 import { ClaudePlanSteps } from './ClaudePlanSteps'
-import { GrokPlanSteps } from './GrokPlanSteps'
+import { DeviceCodePlanSteps } from './DeviceCodePlanSteps'
 import { AntigravityPlanSteps } from './AntigravityPlanSteps'
 import type { TrackStep } from './ForemanTrack'
 
@@ -20,7 +21,7 @@ type PlanConnectProps = {
     provider: SubscriptionProvider
     // Where the token lands: a new connection, or an existing one signed in again.
     onKeys: (keys: Record<string, string>) => Promise<MutationResult>
-    // Grok's sign-in is stored by the hub itself, a Google AI plan's by the machine: the caller only
+    // Grok's sign-in is stored by the hub itself, a Google AI or Kimi Code plan's by the machine: the caller only
     // learns which connection holds it, and says up front where it should land.
     onSignedIn: (connectionId: string) => Promise<MutationResult>
     target: GrokSignInTarget
@@ -31,6 +32,7 @@ type PlanConnectProps = {
 export function PlanConnect({ provider, ...props }: PlanConnectProps) {
     if (provider === 'grok') return <GrokPlanConnect {...props} />
     if (provider === 'antigravity') return <AntigravityPlanConnect {...props} />
+    if (provider === 'kimi') return <KimiPlanConnect {...props} />
     return provider === 'claude' ? <ClaudePlanConnect {...props} /> : <ChatGptPlanConnect {...props} />
 }
 
@@ -48,10 +50,15 @@ function ChatGptPlanConnect({ onKeys, surface, lastStep }: ProviderConnectProps)
 
 function GrokPlanConnect({ onSignedIn, target, surface, lastStep }: ProviderConnectProps) {
     const auth = useGrokDeviceAuth(onSignedIn, surface, target)
-    return <GrokPlanSteps auth={auth} lastStep={lastStep} />
+    return <DeviceCodePlanSteps provider="grok" auth={auth} lastStep={lastStep} />
 }
 
 function AntigravityPlanConnect({ onSignedIn, target, surface, lastStep }: ProviderConnectProps) {
     const auth = useAntigravitySignIn(onSignedIn, surface, target)
     return <AntigravityPlanSteps auth={auth} lastStep={lastStep} />
+}
+
+function KimiPlanConnect({ onSignedIn, target, surface, lastStep }: ProviderConnectProps) {
+    const auth = useKimiSignIn(onSignedIn, surface, target)
+    return <DeviceCodePlanSteps provider="kimi" auth={auth} lastStep={lastStep} />
 }

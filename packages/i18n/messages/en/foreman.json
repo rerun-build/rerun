@@ -112,7 +112,7 @@
             },
             "ai_provider": {
                 "title": "Plug in your AI subscription",
-                "description": "Claude, ChatGPT, SuperGrok, Google AI or your own API key."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI, Kimi Code or your own API key."
             },
             "work_tool": {
                 "title": "Connect a work tool to your coworker",
@@ -125,7 +125,7 @@
             }
         },
         "prompts": {
-            "ai_provider": "Help me connect my Claude, ChatGPT, SuperGrok or Google AI subscription, or an API key",
+            "ai_provider": "Help me connect my Claude, ChatGPT, SuperGrok, Google AI or Kimi Code subscription, or an API key",
             "invite": "Help me invite a teammate to my workspace",
             "work_tool": "Help me connect a work tool to my coworker, like LinkedIn, WhatsApp or Gmail"
         },

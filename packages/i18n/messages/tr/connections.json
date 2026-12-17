@@ -86,7 +86,8 @@
             "codexOutdated": "Bu Box'taki Codex CLI eski",
             "notInChatgptPlan": "ChatGPT planınızda yok",
             "notInGrokPlan": "Grok planınıza dahil değil",
-            "notInGooglePlan": "Google AI planınıza dahil değil"
+            "notInGooglePlan": "Google AI planınıza dahil değil",
+            "notInKimiPlan": "Kimi Code planınıza dahil değil"
         },
         "pricePerMillion": "{input} giriş · {output} çıkış /M",
         "guide": {
@@ -538,6 +539,25 @@
             "connected": "Her şey hazır!",
             "starting": "Kod alınıyor",
             "waiting": "xAI bekleniyor",
+            "expired": "Bu kodun süresi doldu.",
+            "retry": "Tekrar deneyelim.",
+            "grabCode": "Önce bir kod alın."
+        }
+    },
+    "kimi": {
+        "codeStep": "Kimi'den bir kod alın",
+        "approveStep": "Kimi'de onaylayın",
+        "getCode": "Kod al",
+        "gettingCode": "Kod alınıyor…",
+        "newCode": "Yeni kod al",
+        "copyCode": "Kodu kopyala",
+        "enterCode": "Kodu <link>Kimi sayfasına</link> girin ve onaylayın.",
+        "opening": "Kimi yeni bir sekmede açılıyor",
+        "plans": "Kimi Code planı gerekir.",
+        "remarks": {
+            "connected": "Her şey hazır!",
+            "starting": "Kod alınıyor",
+            "waiting": "Kimi bekleniyor",
             "expired": "Bu kodun süresi doldu.",
             "retry": "Tekrar deneyelim.",
             "grabCode": "Önce bir kod alın."

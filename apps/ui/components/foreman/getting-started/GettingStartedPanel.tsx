@@ -90,9 +90,9 @@ function StepRow({ step, done, highlighted, reward, onStep, onSkip }: { step: Ge
     // The work tool is the first one they ticked at sign-up, by name, when they ticked one.
     const firstTool = step.id === 'work_tool' ? firstWorkTool(workspaceAnswers) : null
     const title = firstTool ? t('work_tool.titleNamed', { tool: firstTool }) : t(`${step.id}.title`)
-    // Grok and Gemini show until the machine is known not to run them.
-    const { grokOffered, antigravityOffered, loading } = useWorkspaceConnections()
-    const providers = step.providers?.filter(provider => (provider !== 'grok' || grokOffered || loading) && (provider !== 'antigravity' || antigravityOffered || loading))
+    // Grok, Gemini and Kimi show until the machine is known not to run them.
+    const { grokOffered, antigravityOffered, kimiOffered, loading } = useWorkspaceConnections()
+    const providers = step.providers?.filter(provider => (provider !== 'grok' || grokOffered || loading) && (provider !== 'antigravity' || antigravityOffered || loading) && (provider !== 'kimi' || kimiOffered || loading))
     return (
         <li className={cn(skippable && ['flex items-start gap-1 rounded-lg transition-colors hover:bg-accent', highlighted && 'bg-muted/60'])}>
             <button

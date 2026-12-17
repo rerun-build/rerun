@@ -687,6 +687,11 @@
                 "plan": "Google AI Pro veya Ultra",
                 "hint": "Google hesabınızla giriş yapın",
                 "nudge": "Google AI Pro'nuz var mı?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Kimi hesabınızla giriş yapın",
+                "nudge": "Kimi Code'unuz var mı?"
             }
         },
         "hints": {
@@ -697,7 +702,8 @@
             "google": "Gemini modelleri",
             "openrouter": "Tüm modeller",
             "grok": "SuperGrok",
-            "antigravity": "Pro veya Ultra"
+            "antigravity": "Pro veya Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "Zaten ödediğiniz planla çalıştırın",
         "connect": "Bağla",

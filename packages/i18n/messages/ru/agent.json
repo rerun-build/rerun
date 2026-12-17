@@ -687,6 +687,11 @@
                 "plan": "Google AI Pro или Ultra",
                 "hint": "Войдите через аккаунт Google",
                 "nudge": "Есть Google AI Pro?"
+            },
+            "kimi": {
+                "plan": "Kimi Code",
+                "hint": "Войдите через аккаунт Kimi",
+                "nudge": "Есть Kimi Code?"
             }
         },
         "hints": {
@@ -697,7 +702,8 @@
             "google": "Модели Gemini",
             "openrouter": "Все модели",
             "grok": "SuperGrok",
-            "antigravity": "Pro или Ultra"
+            "antigravity": "Pro или Ultra",
+            "kimi": "Kimi Code"
         },
         "pitchHeading": "Работайте на подписке, за которую уже платите",
         "connect": "Подключить",
