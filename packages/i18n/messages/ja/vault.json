@@ -152,8 +152,25 @@
                 "queryShort": "URLに含める"
             },
             "param": "パラメーター名",
-            "useHeaders": "代わりにカスタムヘッダーを使う",
-            "useKey": "代わりに API キーを使う"
+            "tabs": {
+                "label": "接続方法",
+                "key": "APIキー",
+                "client": "OAuthアプリ",
+                "headers": "ヘッダー"
+            },
+            "client": {
+                "redirect": "リダイレクトURI",
+                "redirectHint": "プロバイダーで作成するOAuthアプリに追加してください。",
+                "copy": "リダイレクトURIをコピー",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "リクエスト本文で送信",
+                    "basic": "HTTP Basic ヘッダー",
+                    "postShort": "本文",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

@@ -506,6 +506,7 @@
     "vaultPaidAppEveryone": "Un'app a pagamento si collega coworker per coworker",
     "vaultMethodUnsupported": "Questa app non può essere tenuta nel Vault. Collegala dalla scheda App di un coworker.",
     "vaultRenameUnsupported": "La macchina del tuo workspace non può ancora rinominare un account. Potrà farlo con il prossimo aggiornamento.",
+    "vaultOAuthClientUnsupported": "La macchina del tuo workspace non può ancora conservare la tua app OAuth. Potrà farlo con il prossimo aggiornamento.",
     "vaultTestUnsupported": "La macchina del tuo workspace non può ancora testare una connessione. Potrà farlo con il prossimo aggiornamento.",
     "vaultTestNothingToDial": "{name} gira sulla macchina del tuo workspace, quindi da qui non c'è alcun server da testare.",
     "vaultConflictEveryone": "Tutti i coworker ricevono già {name} da un'altra voce del Vault condivisa con tutti",

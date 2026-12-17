@@ -152,8 +152,25 @@
                 "queryShort": "在 URL 中"
             },
             "param": "參數名稱",
-            "useHeaders": "改用自訂標頭",
-            "useKey": "改用 API 金鑰"
+            "tabs": {
+                "label": "連線方式",
+                "key": "API 金鑰",
+                "client": "OAuth 應用程式",
+                "headers": "標頭"
+            },
+            "client": {
+                "redirect": "重新導向 URI",
+                "redirectHint": "將它加入你在服務供應商建立的 OAuth 應用程式。",
+                "copy": "複製重新導向 URI",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "在請求內文中傳送",
+                    "basic": "HTTP Basic 標頭",
+                    "postShort": "內文",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

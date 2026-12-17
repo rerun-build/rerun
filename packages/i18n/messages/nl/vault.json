@@ -152,8 +152,25 @@
                 "queryShort": "In de URL"
             },
             "param": "Parameternaam",
-            "useHeaders": "Gebruik in plaats daarvan eigen headers",
-            "useKey": "Gebruik in plaats daarvan een API-sleutel"
+            "tabs": {
+                "label": "Verbindingswijze",
+                "key": "API-sleutel",
+                "client": "OAuth-app",
+                "headers": "Headers"
+            },
+            "client": {
+                "redirect": "Redirect-URI",
+                "redirectHint": "Voeg deze toe aan de OAuth-app die je bij de provider maakt.",
+                "copy": "Redirect-URI kopiëren",
+                "id": "Client-ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Verzonden in de body van het verzoek",
+                    "basic": "HTTP Basic-header",
+                    "postShort": "Body",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

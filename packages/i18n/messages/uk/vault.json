@@ -152,8 +152,25 @@
                 "queryShort": "В URL"
             },
             "param": "Назва параметра",
-            "useHeaders": "Використати власні заголовки",
-            "useKey": "Використати ключ API"
+            "tabs": {
+                "label": "Спосіб підключення",
+                "key": "Ключ API",
+                "client": "Застосунок OAuth",
+                "headers": "Заголовки"
+            },
+            "client": {
+                "redirect": "URI перенаправлення",
+                "redirectHint": "Додайте його до застосунку OAuth, який ви створюєте в постачальника.",
+                "copy": "Скопіювати URI перенаправлення",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Надсилається в тілі запиту",
+                    "basic": "Заголовок HTTP Basic",
+                    "postShort": "Тіло",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

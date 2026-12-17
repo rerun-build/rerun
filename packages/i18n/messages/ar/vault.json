@@ -152,8 +152,25 @@
                 "queryShort": "في URL"
             },
             "param": "اسم المعامل",
-            "useHeaders": "استخدام ترويسات مخصصة بدلًا من ذلك",
-            "useKey": "استخدام مفتاح API بدلاً من ذلك"
+            "tabs": {
+                "label": "طريقة الاتصال",
+                "key": "مفتاح API",
+                "client": "تطبيق OAuth",
+                "headers": "الترويسات"
+            },
+            "client": {
+                "redirect": "عنوان URI لإعادة التوجيه",
+                "redirectHint": "أضِفه إلى تطبيق OAuth الذي تنشئه لدى المزوّد.",
+                "copy": "نسخ عنوان URI لإعادة التوجيه",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "يُرسل في نص الطلب",
+                    "basic": "ترويسة HTTP Basic",
+                    "postShort": "النص",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

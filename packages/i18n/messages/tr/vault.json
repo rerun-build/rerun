@@ -152,8 +152,25 @@
                 "queryShort": "URL'de"
             },
             "param": "Parametre adı",
-            "useHeaders": "Bunun yerine özel başlıklar kullan",
-            "useKey": "Bunun yerine API anahtarı kullan"
+            "tabs": {
+                "label": "Bağlanma yolu",
+                "key": "API anahtarı",
+                "client": "OAuth uygulaması",
+                "headers": "Başlıklar"
+            },
+            "client": {
+                "redirect": "Yönlendirme URI'si",
+                "redirectHint": "Sağlayıcıda oluşturduğunuz OAuth uygulamasına ekleyin.",
+                "copy": "Yönlendirme URI'sini kopyala",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "İstek gövdesinde gönderilir",
+                    "basic": "HTTP Basic başlığı",
+                    "postShort": "Gövde",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

@@ -152,8 +152,25 @@
                 "queryShort": "In der URL"
             },
             "param": "Parametername",
-            "useHeaders": "Stattdessen eigene Header verwenden",
-            "useKey": "Stattdessen einen API-Schlüssel verwenden"
+            "tabs": {
+                "label": "Verbindungsart",
+                "key": "API-Schlüssel",
+                "client": "OAuth-App",
+                "headers": "Header"
+            },
+            "client": {
+                "redirect": "Weiterleitungs-URI",
+                "redirectHint": "Trage sie in der OAuth-App ein, die du beim Anbieter erstellst.",
+                "copy": "Weiterleitungs-URI kopieren",
+                "id": "Client-ID",
+                "secret": "Client-Secret",
+                "methods": {
+                    "post": "Im Anfragetext gesendet",
+                    "basic": "HTTP-Basic-Header",
+                    "postShort": "Body",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

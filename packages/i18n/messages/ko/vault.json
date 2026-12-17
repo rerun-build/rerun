@@ -152,8 +152,25 @@
                 "queryShort": "URL에 포함"
             },
             "param": "매개변수 이름",
-            "useHeaders": "대신 사용자 지정 헤더 사용",
-            "useKey": "대신 API 키 사용"
+            "tabs": {
+                "label": "연결 방법",
+                "key": "API 키",
+                "client": "OAuth 앱",
+                "headers": "헤더"
+            },
+            "client": {
+                "redirect": "리디렉션 URI",
+                "redirectHint": "제공업체에서 만드는 OAuth 앱에 추가하세요.",
+                "copy": "리디렉션 URI 복사",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "요청 본문으로 전송",
+                    "basic": "HTTP Basic 헤더",
+                    "postShort": "본문",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

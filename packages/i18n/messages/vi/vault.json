@@ -152,8 +152,25 @@
                 "queryShort": "Trong URL"
             },
             "param": "Tên tham số",
-            "useHeaders": "Dùng header tùy chỉnh thay thế",
-            "useKey": "Dùng khóa API thay thế"
+            "tabs": {
+                "label": "Cách kết nối",
+                "key": "Khóa API",
+                "client": "Ứng dụng OAuth",
+                "headers": "Tiêu đề"
+            },
+            "client": {
+                "redirect": "URI chuyển hướng",
+                "redirectHint": "Thêm nó vào ứng dụng OAuth bạn tạo ở nhà cung cấp.",
+                "copy": "Sao chép URI chuyển hướng",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Gửi trong nội dung yêu cầu",
+                    "basic": "Tiêu đề HTTP Basic",
+                    "postShort": "Nội dung",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

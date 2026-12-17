@@ -152,8 +152,25 @@
                 "queryShort": "În URL"
             },
             "param": "Numele parametrului",
-            "useHeaders": "Folosiți în schimb antete personalizate",
-            "useKey": "Folosește o cheie API"
+            "tabs": {
+                "label": "Mod de conectare",
+                "key": "Cheie API",
+                "client": "Aplicație OAuth",
+                "headers": "Anteturi"
+            },
+            "client": {
+                "redirect": "URI de redirecționare",
+                "redirectHint": "Adaug-o în aplicația OAuth pe care o creezi la furnizor.",
+                "copy": "Copiază URI-ul de redirecționare",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Trimis în corpul cererii",
+                    "basic": "Antet HTTP Basic",
+                    "postShort": "Corp",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

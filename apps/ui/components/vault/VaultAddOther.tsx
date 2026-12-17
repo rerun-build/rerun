@@ -16,7 +16,8 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { packageOf, type ParsedMcpServer } from '@/lib/engine/parse-mcp-config'
 import { VAULT_ENV_KEY_RE } from '@rerun/contracts'
 
-import { keyedTarget, NO_AUTH } from './McpServerAuth'
+import { keyedTarget, NO_AUTH, oauthClientOf } from './McpServerAuth'
+import { mcpOAuthRedirectUri } from './McpOAuthClientFields'
 import { EMPTY_HEADER, useVaultMcpTest, VaultMcpFields, whereOf, type VaultMcpForm } from './VaultMcpFields'
 
 // A variable name as people type it: "stripe key" becomes STRIPE_KEY.
@@ -113,13 +114,17 @@ function secretsOf(form: VaultMcpForm): { headers: Pair[]; env: Pair[] } {
     return { headers: [EMPTY_HEADER], env: [] }
 }
 
+// The OAuth app tab of a remote server is sent only with its Client ID.
+const lacksClientId = (form: VaultMcpForm) => 'url' in whereOf(form) && form.auth?.mode === 'client' && !form.auth.client.clientId.trim()
+
 function inputOf(form: VaultMcpForm) {
     const where = whereOf(form)
     const secrets = secretsOf(form)
     const { auth } = form
     if ('url' in where && auth && auth.mode !== 'headers') {
         const keyed = keyedTarget(auth)
-        return { name: form.name.trim(), ...where, headers: keyed?.headers ?? [], query: keyed?.query ?? [], env: secrets.env }
+        const oauthClient = oauthClientOf(auth)
+        return { name: form.name.trim(), ...where, headers: keyed?.headers ?? [], query: keyed?.query ?? [], env: secrets.env, ...(oauthClient ? { oauthClient } : {}) }
     }
     return { name: form.name.trim(), ...where, ...secrets, ...('command' in where && form.runsOn ? { runsOn: form.runsOn } : {}) }
 }
@@ -139,7 +144,7 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
     // The entry kept after an outage.
     const keptAfterOutage = useRef<string | null>(null)
 
-    const ready = forms.every(item => item.name.trim() && item.target.trim())
+    const ready = forms.every(item => item.name.trim() && item.target.trim() && !lacksClientId(item))
     const kept = keepsPasted(form)
     const { headers, env } = secretsOf(form)
     const tint = form.pasted && kept ? PASTED_FIELD_TINT : undefined
@@ -203,6 +208,7 @@ export function VaultAddMcp({ onAdded, onChanged }: { onAdded: (itemId: string) 
                 onRunsOn={runsOn => updateForm({ runsOn })}
                 onFieldPaste={paste.onFieldPaste}
                 auth={{
+                    redirectUri: mcpOAuthRedirectUri(),
                     value: auth,
                     onChange: patch => {
                         check.clearVerdict()

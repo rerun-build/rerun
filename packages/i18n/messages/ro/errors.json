@@ -506,6 +506,7 @@
     "vaultPaidAppEveryone": "O aplicație plătită se atașează coworker cu coworker",
     "vaultMethodUnsupported": "Această aplicație nu poate fi păstrată în Vault. Conectați-o din fila Aplicații a unui coworker.",
     "vaultRenameUnsupported": "Mașina spațiului de lucru nu poate redenumi încă un cont. Va putea după următoarea actualizare.",
+    "vaultOAuthClientUnsupported": "Mașina workspace-ului tău nu poate păstra încă propria ta aplicație OAuth. Va putea după următoarea actualizare.",
     "vaultTestUnsupported": "Mașina spațiului dumneavoastră de lucru nu poate testa încă o conexiune. Va putea după următoarea actualizare.",
     "vaultTestNothingToDial": "{name} rulează pe mașina spațiului dumneavoastră de lucru, așa că de aici nu există niciun server de testat.",
     "vaultConflictEveryone": "Fiecare coworker primește deja {name} dintr-o altă intrare din Vault partajată cu toată lumea",

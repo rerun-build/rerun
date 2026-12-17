@@ -152,8 +152,25 @@
                 "queryShort": "Na URL"
             },
             "param": "Nome do parâmetro",
-            "useHeaders": "Usar cabeçalhos personalizados",
-            "useKey": "Usar uma chave de API"
+            "tabs": {
+                "label": "Como conectar",
+                "key": "Chave de API",
+                "client": "App OAuth",
+                "headers": "Cabeçalhos"
+            },
+            "client": {
+                "redirect": "URI de redirecionamento",
+                "redirectHint": "Adicione-a ao app OAuth que você criar no provedor.",
+                "copy": "Copiar a URI de redirecionamento",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Enviado no corpo da requisição",
+                    "basic": "Cabeçalho HTTP Basic",
+                    "postShort": "Corpo",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

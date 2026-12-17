@@ -506,6 +506,7 @@
     "vaultPaidAppEveryone": "有料アプリはコワーカーごとに割り当てます",
     "vaultMethodUnsupported": "このアプリはVaultに保管できません。コワーカーの「アプリ」タブから接続してください。",
     "vaultRenameUnsupported": "ワークスペースのマシンはまだアカウント名を変更できません。次回のアップデートで可能になります。",
+    "vaultOAuthClientUnsupported": "ワークスペースのマシンはまだ独自のOAuthアプリを保存できません。次回のアップデート後に対応します。",
     "vaultTestUnsupported": "ワークスペースのマシンはまだ接続をテストできません。次回のアップデートで可能になります。",
     "vaultTestNothingToDial": "{name}はワークスペースのマシン上で動作するため、ここからテストするサーバーはありません。",
     "vaultConflictEveryone": "すべてのコワーカーが、全員と共有されている別のVaultの項目からすでに{name}を受け取っています",

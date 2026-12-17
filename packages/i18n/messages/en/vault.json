@@ -168,8 +168,25 @@
                 "queryShort": "In the URL"
             },
             "param": "Parameter name",
-            "useHeaders": "Use custom headers instead",
-            "useKey": "Use an API key instead"
+            "tabs": {
+                "label": "How to connect",
+                "key": "API key",
+                "client": "OAuth app",
+                "headers": "Headers"
+            },
+            "client": {
+                "redirect": "Redirect URI",
+                "redirectHint": "Add it to the OAuth app you create at the provider.",
+                "copy": "Copy the redirect URI",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Sent in the request body",
+                    "basic": "HTTP Basic header",
+                    "postShort": "Body",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

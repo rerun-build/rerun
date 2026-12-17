@@ -152,8 +152,25 @@
                 "queryShort": "Dans l'URL"
             },
             "param": "Nom du paramètre",
-            "useHeaders": "Utiliser des en-têtes personnalisés",
-            "useKey": "Utiliser une clé API"
+            "tabs": {
+                "label": "Mode de connexion",
+                "key": "Clé API",
+                "client": "App OAuth",
+                "headers": "En-têtes"
+            },
+            "client": {
+                "redirect": "URI de redirection",
+                "redirectHint": "Ajoutez-la à l'app OAuth que vous créez chez le fournisseur.",
+                "copy": "Copier l'URI de redirection",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "Envoyé dans le corps de la requête",
+                    "basic": "En-tête HTTP Basic",
+                    "postShort": "Corps",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

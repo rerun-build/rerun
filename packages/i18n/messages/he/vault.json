@@ -152,8 +152,25 @@
                 "queryShort": "ב-URL"
             },
             "param": "שם הפרמטר",
-            "useHeaders": "להשתמש בכותרות מותאמות אישית במקום",
-            "useKey": "שימוש במפתח API במקום"
+            "tabs": {
+                "label": "אופן החיבור",
+                "key": "מפתח API",
+                "client": "אפליקציית OAuth",
+                "headers": "כותרות"
+            },
+            "client": {
+                "redirect": "URI להפניה",
+                "redirectHint": "הוסיפו אותו לאפליקציית ה-OAuth שאתם יוצרים אצל הספק.",
+                "copy": "העתקת ה-URI להפניה",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "נשלח בגוף הבקשה",
+                    "basic": "כותרת HTTP Basic",
+                    "postShort": "גוף",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {

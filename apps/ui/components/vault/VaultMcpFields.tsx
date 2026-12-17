@@ -114,7 +114,7 @@ type FieldsProps = {
     // Lines that can be removed, and a link that adds a header.
     editableRows?: boolean
     // How a remote server is signed in to, on the Add page.
-    auth?: { value: McpAuth; onChange: (patch: Partial<McpAuth>) => void }
+    auth?: { value: McpAuth; onChange: (patch: Partial<McpAuth>) => void; redirectUri: string }
 }
 
 // The fields of a custom MCP server, the same whether it is added or edited, with its test under them.
@@ -149,7 +149,7 @@ export function VaultMcpFields({ form, headers, env, check, onName, onTarget, on
             </div>
             {form.target.trim() && 'command' in whereOf(form) && <ComputerSelect value={form.runsOn ?? null} onChange={onRunsOn} helperText={form.runsOn ? tEditor('runsOnHelper') : undefined} hiddenWithoutComputers />}
             {auth && !('command' in whereOf(form) && form.target.trim()) ? (
-                <McpServerAuth auth={auth.value} onAuth={auth.onChange} faulty={faulty === 'secret'} headersField={headersField} />
+                <McpServerAuth auth={auth.value} onAuth={auth.onChange} faulty={faulty === 'secret'} headersField={headersField} redirectUri={auth.redirectUri} />
             ) : (
                 headersField
             )}

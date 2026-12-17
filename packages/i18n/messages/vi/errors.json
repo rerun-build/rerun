@@ -506,6 +506,7 @@
     "vaultPaidAppEveryone": "Ứng dụng trả phí được gắn riêng cho từng coworker",
     "vaultMethodUnsupported": "Ứng dụng này không thể lưu trong Vault. Hãy kết nối từ tab Ứng dụng của coworker.",
     "vaultRenameUnsupported": "Máy của workspace chưa thể đổi tên tài khoản. Sẽ làm được ở lần cập nhật tiếp theo.",
+    "vaultOAuthClientUnsupported": "Máy của workspace chưa thể lưu ứng dụng OAuth riêng của bạn. Sẽ được sau lần cập nhật tới.",
     "vaultTestUnsupported": "Máy của workspace chưa thể kiểm tra kết nối. Sẽ làm được ở lần cập nhật tiếp theo.",
     "vaultTestNothingToDial": "{name} chạy trên máy của workspace, nên không có server nào để kiểm tra từ đây.",
     "vaultConflictEveryone": "Mọi coworker đã nhận {name} từ một mục Vault khác được chia sẻ với mọi người",

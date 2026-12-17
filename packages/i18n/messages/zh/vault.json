@@ -152,8 +152,25 @@
                 "queryShort": "在 URL 中"
             },
             "param": "参数名称",
-            "useHeaders": "改用自定义请求头",
-            "useKey": "改用 API 密钥"
+            "tabs": {
+                "label": "连接方式",
+                "key": "API 密钥",
+                "client": "OAuth 应用",
+                "headers": "请求头"
+            },
+            "client": {
+                "redirect": "重定向 URI",
+                "redirectHint": "将它添加到你在服务商处创建的 OAuth 应用中。",
+                "copy": "复制重定向 URI",
+                "id": "Client ID",
+                "secret": "Client secret",
+                "methods": {
+                    "post": "在请求正文中发送",
+                    "basic": "HTTP Basic 请求头",
+                    "postShort": "正文",
+                    "basicShort": "Basic"
+                }
+            }
         }
     },
     "editMcp": {
