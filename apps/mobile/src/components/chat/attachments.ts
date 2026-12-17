@@ -1,5 +1,6 @@
 import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
+import type { ImagePickerAsset } from 'expo-image-picker'
 
 import { ApiError, type Caller } from '@/api/client'
 import { uploadChatFile } from '@/api/uploads'
@@ -14,6 +15,12 @@ export const isImage = (attachment: { mimeType: string }) => attachment.mimeType
 
 export function imageAttachment(uri: string, index: number): ComposerAttachment {
     return { uri, name: uri.split('/').pop() || `photo-${index + 1}.jpg`, mimeType: 'image/jpeg' }
+}
+
+// What the gallery handed over: a photo comes back a JPEG, a video keeps its own name and type.
+export function libraryAttachment(asset: Pick<ImagePickerAsset, 'uri' | 'type' | 'mimeType' | 'fileName' | 'fileSize'>, index: number): ComposerAttachment {
+    if (asset.type !== 'video') return { ...imageAttachment(asset.uri, index), size: asset.fileSize }
+    return { uri: asset.uri, name: asset.fileName || asset.uri.split('/').pop() || `video-${index + 1}.mp4`, mimeType: asset.mimeType ?? 'video/mp4', size: asset.fileSize }
 }
 
 // What fits next to the attachments already there: the room left, and nothing over the upload limit.

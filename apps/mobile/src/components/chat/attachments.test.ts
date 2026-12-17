@@ -2,7 +2,7 @@ import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 
 import { ApiError } from '@/api/client'
 
-import { attachFailureMessage, fitAttachments, imageAttachment, isImage, MAX_ATTACHMENTS, type ComposerAttachment } from './attachments'
+import { attachFailureMessage, fitAttachments, imageAttachment, isImage, libraryAttachment, MAX_ATTACHMENTS, type ComposerAttachment } from './attachments'
 
 jest.mock('@/api/uploads', () => ({ uploadChatFile: jest.fn() }))
 
@@ -32,6 +32,20 @@ describe('imageAttachment', () => {
         expect(photo).toEqual({ uri: 'file:///tmp/IMG_1.jpg', name: 'IMG_1.jpg', mimeType: 'image/jpeg' })
         expect(isImage(photo)).toBe(true)
         expect(isImage(file('a.pdf'))).toBe(false)
+    })
+})
+
+describe('libraryAttachment', () => {
+    it('keeps a video of the gallery a video, under its own name and size', () => {
+        expect(libraryAttachment({ uri: 'file:///cache/3f2a.mp4', type: 'video', mimeType: 'video/quicktime', fileName: 'IMG_0042.MOV', fileSize: 9_000_000 }, 0)).toEqual({ uri: 'file:///cache/3f2a.mp4', name: 'IMG_0042.MOV', mimeType: 'video/quicktime', size: 9_000_000 })
+    })
+
+    it('names a video the gallery gave no name or type after its file, an MP4', () => {
+        expect(libraryAttachment({ uri: 'file:///cache/3f2a.mp4', type: 'video' }, 1)).toEqual({ uri: 'file:///cache/3f2a.mp4', name: '3f2a.mp4', mimeType: 'video/mp4', size: undefined })
+    })
+
+    it('keeps a photo a JPEG named after its file, with its size', () => {
+        expect(libraryAttachment({ uri: 'file:///tmp/IMG_1.jpg', type: 'image', fileName: 'IMG_1.HEIC', fileSize: 1200 }, 0)).toEqual({ uri: 'file:///tmp/IMG_1.jpg', name: 'IMG_1.jpg', mimeType: 'image/jpeg', size: 1200 })
     })
 })
 
