@@ -10,6 +10,7 @@ const { connectionConfigSchema } = await import('@rerun/contracts')
 const { kimiPlanLimits } = await import('./kimi-plan-limits.js')
 const { forgetPlanLimits, planLimitWindowsFromKimi, readPlanLimits } = await import('./plan-limits.js')
 const { kimiConfigPath, kimiCredentialsPath, readKimiBaseUrl } = await import('./kimi-auth.js')
+const { forgetKimiAccount, readKimiTier } = await import('./kimi-account.js')
 const { connectionDir, kimiHomeDir } = await import('../config/paths.js')
 
 const fixture = (name: string): unknown => JSON.parse(readFileSync(new URL(`./__fixtures__/kimi/${name}.json`, import.meta.url), 'utf8'))
@@ -29,6 +30,7 @@ beforeEach(async () => {
     await rm(connectionDir(ID), { recursive: true, force: true })
     forgetPlanLimits(ID)
     kimiPlanLimits.forget(ID)
+    forgetKimiAccount(ID)
 })
 
 afterEach(() => vi.restoreAllMocks())
@@ -107,6 +109,29 @@ describe('kimiPlanLimits', () => {
         answering(fixture('usages-no-plan'))
         await kimiPlanLimits.refresh(connection)
         expect(readPlanLimits(ID)?.windows.map(window => window.kind)).toEqual(['session', 'weekly'])
+    })
+
+    it('says an account without a Kimi Code plan has none, until a plan shows up', async () => {
+        await signedIn(600)
+        answering(fixture('usages-no-plan'))
+        await kimiPlanLimits.refresh(connection)
+        expect(readKimiTier(ID)).toEqual({ id: 'kimi-no-plan', name: 'No Kimi Code plan on this Kimi account' })
+        vi.restoreAllMocks()
+        kimiPlanLimits.forget(ID)
+        answering(fixture('usages-new-plan'))
+        await kimiPlanLimits.refresh(connection)
+        expect(readKimiTier(ID)).toBeNull()
+    })
+
+    it('keeps what it knew of the plan when Kimi refuses the read', async () => {
+        await signedIn(600)
+        answering(fixture('usages-no-plan'))
+        await kimiPlanLimits.refresh(connection)
+        vi.restoreAllMocks()
+        kimiPlanLimits.forget(ID)
+        answering({ error: 'unauthorized' }, 401)
+        await kimiPlanLimits.refresh(connection)
+        expect(readKimiTier(ID)?.id).toBe('kimi-no-plan')
     })
 
     it('reads nothing without a sign-in on disk', async () => {

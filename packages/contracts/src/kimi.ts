@@ -50,6 +50,9 @@ export const KIMI_REGION = 'global'
 
 export const KIMI_PRICING_URL = 'https://www.kimi.com/code/#pricing'
 
+// The tier a connection shows once `/usages` says the account has no Kimi Code plan, before a run is refused.
+export const KIMI_NO_PLAN_TIER = 'kimi-no-plan'
+
 // The windows `GET /coding/v1/usages` reports (the CLI's `parseManagedUsagePayload`, 2.10.1): the five
 // hours, the week (legacy plans only), the month for everything Kimi bills and the month for code.
 // `used_ratio` is 0 to 1, `reset_time` an ISO date. `{}` is an account without a Kimi Code plan.

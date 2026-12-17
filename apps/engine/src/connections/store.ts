@@ -28,6 +28,7 @@ import { forgetCustomCatalog } from './custom-catalog.js'
 import { forgetGrokTokenState, revokeGrokTokens } from './grok-token.js'
 import { forgetGrokModelsAttempt } from './grok-models.js'
 import { forgetAgyAccount } from './agy-account.js'
+import { forgetKimiAccount } from './kimi-account.js'
 import { runConnectionDeleting } from './connection-hooks.js'
 import { getConnection, reloadConnection, unloadConnection } from './registry.js'
 import type { LoadedConnection } from './types.js'
@@ -111,6 +112,7 @@ export async function updateConnectionKeys(id: string, { set, remove }: UpdateCo
         forgetGrokTokenState(id)
         forgetGrokModelsAttempt(id)
         forgetAgyAccount(id)
+        forgetKimiAccount(id)
         await reloadConnection(id)
         return Object.keys(next).sort()
     })
@@ -149,6 +151,7 @@ export async function deleteConnection(id: string): Promise<void> {
     forgetGrokTokenState(id)
     forgetGrokModelsAttempt(id)
     forgetAgyAccount(id)
+    forgetKimiAccount(id)
 }
 
 // The keyless connection every box carries. Provisioned on boot rather than special-cased at read

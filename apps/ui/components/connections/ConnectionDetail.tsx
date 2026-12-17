@@ -24,7 +24,7 @@ import type { BoxConnection, UpdateBoxConnectionInput } from '@/lib/engine/types
 import { AlertTriangle, CoinsIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
-import { ANTIGRAVITY_FREE_TIER, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID } from '@rerun/contracts'
+import { ANTIGRAVITY_FREE_TIER, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, KIMI_NO_PLAN_TIER, RERUN_CONNECTION_ID } from '@rerun/contracts'
 import { shortDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useState, type ReactNode } from 'react'
@@ -54,12 +54,14 @@ type ConnectionDetailProps = {
 // model is a PATCH, a pasted key is a PATCH, and a failed one says so under the header.
 export function ConnectionDetail({ connection, credit, defaultModel, reconnectRequested = false, onReconnected, onBack, onUpdate, onUpdateKeys, onSignedIn, onDelete, readOnlyReason }: ConnectionDetailProps) {
     const t = useTranslations('connections')
+    const tErrors = useTranslations('chatErrors')
     const errorText = useErrorText()
     const [error, setError] = useState<string | null>(null)
     const rejected = reconnectRequested || connection.credentialRejected
     const isOpenRouter = connection.provider === 'openrouter'
     const isCustom = connection.provider === 'custom'
     const catalog = catalogFor(connection.provider)
+    const noKimiPlan = connection.accountTier?.id === KIMI_NO_PLAN_TIER && connection.connected
 
     const saveProblem = useCallback(
         async (next: UpdateBoxConnectionInput) => {
@@ -129,7 +131,12 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                         <AlertDescription>{t('antigravity.freeTier')}</AlertDescription>
                     </Alert>
                 )}
-                {sourceKind(connection.provider) === 'plan' && connection.connected && <PlanLimitsBlock connection={connection} />}
+                {noKimiPlan && (
+                    <Alert variant="warning">
+                        <AlertDescription>{tErrors('limits.titles.kimiNoPlan')}</AlertDescription>
+                    </Alert>
+                )}
+                {sourceKind(connection.provider) === 'plan' && connection.connected && !noKimiPlan && <PlanLimitsBlock connection={connection} />}
                 {connection.provider === 'opencode' ? (
                     <OpencodeModels connection={connection} defaultModel={defaultModel} onModelsChange={models => void patch({ models })} />
                 ) : (

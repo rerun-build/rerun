@@ -1,4 +1,4 @@
-import { RERUN_BUDGET_ERROR_CODE, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type Provider, type RunErrorCode } from '@rerun/contracts'
+import { RERUN_BUDGET_ERROR_CODE, RERUN_CONNECTION_ID, RUN_ERROR_CODES, describeSubscriptionLimit, type Provider, type RunErrorCode } from '@rerun/contracts'
 import { repairBoxDefault } from '../../agents/availability.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import { recordRefusedModel } from '../../connections/cli-models.js'
@@ -7,7 +7,7 @@ import { armPlanLimitLatch } from '../../connections/plan-limits.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { logger } from '../../lib/logger.js'
 import { armBudgetLatch } from '../budget-latch.js'
-import { chatGptWorkspaceError, ClaudeSignInRenewedError, isFetchTimeout, openAiCreditsError, ProviderRefusedError, refusalReason, unreachableEndpointError } from '../provider-errors.js'
+import { chatGptWorkspaceError, ClaudeSignInRenewedError, errorMessageOf, isFetchTimeout, openAiCreditsError, ProviderRefusedError, refusalReason, unreachableEndpointError } from '../provider-errors.js'
 import { DISK_FULL_MESSAGE, isDiskFullError } from '../resources/disk.js'
 import { diskIsShortNow, MACHINE_BUSY_MESSAGE, machineIsBusy } from '../resources/monitor.js'
 
@@ -16,7 +16,8 @@ type RunFailure = { error: unknown; errorCode?: RunErrorCode | null }
 // What the attempt ran on when it failed.
 type FailedOn = { provider: Provider; connection: LoadedConnection | null; model: string }
 
-// `outOfCredits`: what ran out does not come back with the plan's window, so the run is not paused for it.
+// `outOfCredits`: what ran out does not come back with the plan's window (credits, a spend cap, an
+// account with no plan at all), so the run is not paused for it.
 type ExplainedRunError = { error: unknown; errorCode: RunErrorCode | null; outOfCredits: boolean }
 
 // The error a failed run is stored and shown under: the provider's own words, unless the engine knows
@@ -33,6 +34,7 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
     if (unreachable) error = unreachable
     const outOfCredits = errorCode === RUN_ERROR_CODES.usageLimit ? (openAiCreditsError(provider, error) ?? chatGptWorkspaceError(provider, error)) : null
     if (outOfCredits) error = outOfCredits
+    const noPlan = errorCode === RUN_ERROR_CODES.usageLimit && describeSubscriptionLimit(errorMessageOf(error)).scope === 'no_subscription'
     // A run whose writes failed for want of space says so instead of SQLITE_FULL.
     if (isDiskFullError(error) && diskIsShortNow()) error = new Error(DISK_FULL_MESSAGE)
     // A model that timed out on a loaded machine: the machine made the engine late, not the provider,
@@ -41,7 +43,7 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
         error = new Error(MACHINE_BUSY_MESSAGE)
         errorCode = null
     }
-    return { error, errorCode: errorCode ?? null, outOfCredits: outOfCredits !== null }
+    return { error, errorCode: errorCode ?? null, outOfCredits: outOfCredits !== null || noPlan }
 }
 
 // What a failure says about the connection the run billed, kept for the runs that follow.

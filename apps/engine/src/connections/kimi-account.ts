@@ -1,4 +1,4 @@
-import { KIMI_RETIRED_MODELS, MODEL_LABEL, bareKimiModel, kimiModelFromCli } from '@rerun/contracts'
+import { KIMI_NO_PLAN, KIMI_NO_PLAN_TIER, KIMI_RETIRED_MODELS, MODEL_LABEL, bareKimiModel, kimiModelFromCli, type AccountTier, type KimiUsages } from '@rerun/contracts'
 import type { AcpSession } from '../agents/acp/client.js'
 import { jwtClaims } from '../lib/jwt.js'
 import { logger } from '../lib/logger.js'
@@ -42,4 +42,22 @@ export function kimiModelsOf(session: AcpSession): string[] {
 // Every session opened on the account brings its models: kept for the connection.
 export function recordKimiSession(connectionId: string, session: AcpSession): void {
     recordCliModels(connectionId, kimiModelsOf(session), null, false)
+}
+
+const tiers = new Map<string, AccountTier>()
+
+// `/usages` answers `{}` for an account without a Kimi Code plan (measured 17/12/2026): the connection
+// says so from its sign-in, instead of looking ready until its first run is refused.
+export function recordKimiPlanTier(connectionId: string, usages: KimiUsages | null): void {
+    if (!usages) return
+    if (usages.usages) tiers.delete(connectionId)
+    else tiers.set(connectionId, { id: KIMI_NO_PLAN_TIER, name: KIMI_NO_PLAN })
+}
+
+export function readKimiTier(connectionId: string): AccountTier | null {
+    return tiers.get(connectionId) ?? null
+}
+
+export function forgetKimiAccount(connectionId: string): void {
+    tiers.delete(connectionId)
 }

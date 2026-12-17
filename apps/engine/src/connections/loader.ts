@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises'
 import { readAccountTier } from './agy-account.js'
+import { readKimiTier } from './kimi-account.js'
 import { existsSync } from 'node:fs'
 import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, connectionConfigSchema, customHeaderNames, type ConnectionConfig, type ConnectionSummary } from '@rerun/contracts'
 import { connectionConfigPath, connectionEnvPath, connectionsDir } from '../config/paths.js'
@@ -58,5 +59,6 @@ export function toSummary(connection: LoadedConnection): ConnectionSummary {
         discoveredModels: connection.config.provider === 'custom' ? customDiscoveredModels(connection.id) : null,
         customHeaders: connection.config.provider === 'custom' ? customHeaderNames(Object.keys(connection.env)) : [],
         ...(connection.config.provider === 'antigravity' ? { accountTier: readAccountTier(connection.id) } : {}),
+        ...(connection.config.provider === 'kimi' ? { accountTier: readKimiTier(connection.id) } : {}),
     }
 }

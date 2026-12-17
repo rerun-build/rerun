@@ -63,7 +63,7 @@ const MAX_LIST_PAGES = 50
 
 type ListedSession = { sessionId?: unknown; updatedAt?: unknown }
 
-export async function pruneKimiSessions(acp: AcpConnection, keep: ReadonlySet<string>, now = Date.now()): Promise<void> {
+async function pruneKimiSessions(acp: AcpConnection, keep: ReadonlySet<string>, now = Date.now()): Promise<void> {
     let cursor: string | undefined
     let pages = 0
     do {

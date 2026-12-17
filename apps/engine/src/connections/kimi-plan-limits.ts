@@ -1,6 +1,8 @@
+import { kimiUsagesSchema } from '@rerun/contracts'
 import { kimiHomeDir } from '../config/paths.js'
 import { logger } from '../lib/logger.js'
 import { buildCommit } from '../runtime/build-info.js'
+import { recordKimiPlanTier } from './kimi-account.js'
 import { readKimiBaseUrl, readKimiToken } from './kimi-auth.js'
 import { planLimitWindowsFromKimi, recordPlanLimits } from './plan-limits.js'
 import { createPlanLimitsReader, PLAN_LIMITS_READ_TIMEOUT_MS } from './plan-limits-reader.js'
@@ -27,6 +29,8 @@ export const kimiPlanLimits = createPlanLimitsReader({
             logger.warn({ connection: connection.id, status: response.status }, 'kimi plan limits read refused')
             return
         }
-        recordPlanLimits(connection.id, planLimitWindowsFromKimi(await response.json().catch(() => null)))
+        const body = await response.json().catch(() => null)
+        recordKimiPlanTier(connection.id, kimiUsagesSchema.safeParse(body).data ?? null)
+        recordPlanLimits(connection.id, planLimitWindowsFromKimi(body))
     },
 })

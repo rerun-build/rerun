@@ -14,7 +14,7 @@ vi.mock('../resources/monitor.js', async importOriginal => ({
 }))
 
 const { afterEach, describe, expect, it } = await import('vitest')
-const { OPENAI_API_CREDITS_USED_UP, RUN_ERROR_CODES } = await import('@rerun/contracts')
+const { GROK_NO_SUBSCRIPTION, KIMI_NO_PLAN, KIMI_LIMIT, OPENAI_API_CREDITS_USED_UP, RUN_ERROR_CODES } = await import('@rerun/contracts')
 const { DISK_FULL_MESSAGE } = await import('../resources/disk.js')
 const { MACHINE_BUSY_MESSAGE } = await import('../resources/monitor.js')
 const { explainRunError } = await import('./run-error.js')
@@ -54,6 +54,13 @@ describe('explainRunError', () => {
         const explained = explainRunError({ error: new Error('You have no credits remaining.'), errorCode: RUN_ERROR_CODES.usageLimit }, on('openai'), undefined)
         expect(String(explained.error)).toContain(OPENAI_API_CREDITS_USED_UP)
         expect(explained.outOfCredits).toBe(true)
+    })
+
+    it('waits for no window on an account with no plan at all, and for one on a plan that ran out', () => {
+        const usageLimit = (message: string, provider: Provider) => explainRunError({ error: new Error(message), errorCode: RUN_ERROR_CODES.usageLimit }, on(provider), undefined).outOfCredits
+        expect(usageLimit(KIMI_NO_PLAN, 'kimi')).toBe(true)
+        expect(usageLimit(GROK_NO_SUBSCRIPTION, 'grok')).toBe(true)
+        expect(usageLimit(`${KIMI_LIMIT}: 5-hour window`, 'kimi')).toBe(false)
     })
 
     it('says the disk is full only when it really is', () => {

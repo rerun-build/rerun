@@ -49,9 +49,8 @@ export function useKimiSignIn(onConnected: ConnectedHandler, surface: AiConnecti
         start: async () => {
             const next = await startKimiSignInAction(ticketRef.current ?? undefined)
             if (!next.ok) return next
-            const { ok: _ok, ...deviceCode } = next
-            ticketRef.current = deviceCode.ticket
-            return { ok: true, deviceCode }
+            ticketRef.current = next.ticket
+            return { ok: true, deviceCode: next }
         },
         poll: async ({ ticket }) => {
             const res = await pollKimiSignInAction({ ticket, ...target })
