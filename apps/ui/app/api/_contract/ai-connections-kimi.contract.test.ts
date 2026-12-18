@@ -1,7 +1,8 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { boxConnection, claude, engine, rerun, resetAiConnectionsContract, restoreAiConnectionsContract } from './ai-connections-contract.harness'
-import { mobileApi, type KimiSignInStart } from '@rerun/contracts'
+import { aiConnectionsViewSchema, mobileApi, type KimiSignInStart } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { z } from 'zod'
 
 import { EngineRequestError } from '@/lib/engine/client/errors'
 import { mintKimiSignIn } from '@/lib/engine/sign-in-ticket'
@@ -25,6 +26,16 @@ describe('the Kimi Code plan sign-in of the mobile app', () => {
         engine.supportsKimi.mockResolvedValue(true)
         engine.startKimiSignIn.mockResolvedValue({ ...SESSION, expiresAt: Date.now() + 1_800_000 })
         engine.pollKimiSignIn.mockResolvedValue({ status: 'pending' })
+    })
+
+    it('offers the plan on a machine that runs it, to a build that knows it', async () => {
+        vi.stubEnv('MOBILE_IOS_KIMI_BUILD', '95')
+        const { GET } = await import('@/app/api/v1/ai-connections/route')
+        const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.9.5 (95)' }))) as z.infer<typeof aiConnectionsViewSchema>
+        expect(view.addable.map(entry => entry.provider)).toContain('kimi')
+        expect(view.addable.find(entry => entry.provider === 'kimi')).toMatchObject({ kind: 'plan', suggestedName: 'Kimi', guide: null })
+        const older = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.9.0 (94)' }))) as z.infer<typeof aiConnectionsViewSchema>
+        expect(older.addable.map(entry => entry.provider)).not.toContain('kimi')
     })
 
     it("starts the sign-in on the machine and hands out Kimi's code and link, the session sealed in the ticket", async () => {
