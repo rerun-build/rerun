@@ -61,8 +61,8 @@ vi.mock('@/components/connections/NoPlanNotice', () => ({ useNeedsPlanToConnect:
 vi.mock('@/components/foreman/widgets/SubscriptionOfferCard', () => ({ isOfferedPlan: (plan: string) => ['claude', 'codex', 'grok', 'antigravity', 'opencode'].includes(plan) }))
 vi.mock('@/supabase/session/SessionProvider', () => ({
     useSession: () => ({ workspace: found.workspace }),
-    useIsWorkspaceAdmin: () => found.admin,
 }))
+vi.mock('@/hooks/useCan', () => ({ useCan: () => found.admin }))
 vi.mock('@/stores/workspace-settings.store', () => ({ useWorkspaceSettingsStore: { getState: () => found.settings } }))
 
 const { FoundPlans } = await import('./FoundPlansMount')

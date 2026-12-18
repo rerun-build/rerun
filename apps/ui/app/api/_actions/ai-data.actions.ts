@@ -2,15 +2,16 @@
 
 import { aiDataSchema, type AiDataSettings } from '@rerun/contracts'
 
-import { requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requirePermission } from '@/app/api/_auth/permissions'
 import { assertWorkspaceKeysReach, coworkersOffRegion, writeWorkspaceAiData, type CoworkersOffRegion } from '@/app/api/_services/ai-data.service'
 import { failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { workspaceAiDataOf } from '@/lib/workspace/ai-data.server'
 
 export type WorkspaceAiDataView = { settings: AiDataSettings; lockedBy: string | null }
 
-// The Privacy page: what the workspace runs with, and who decides it. Every member reads it; only an
-// admin changes it.
+// The Privacy page: what the workspace runs with, and who decides it. Every member reads it; a role
+// with the workspace settings changes it.
 export async function loadAiDataAction(): Promise<{ ok: true; view: WorkspaceAiDataView } | ActionFailure> {
     try {
         const { workspace } = await requireWorkspaceContext()
@@ -34,7 +35,7 @@ export async function loadOffRegionAction(): Promise<CoworkersOffRegion> {
 
 export async function saveAiDataAction(input: AiDataSettings): Promise<{ ok: true } | ActionFailure> {
     try {
-        const { workspace } = await requireAdminContext('adminOnlySettings')
+        const { workspace } = await requirePermission('workspace.settings', 'adminOnlySettings')
         const settings = aiDataSchema.parse(input)
         const current = await workspaceAiDataOf(workspace.id)
         if (current.lockedBy) return failure('aiDataSetByOrganization')

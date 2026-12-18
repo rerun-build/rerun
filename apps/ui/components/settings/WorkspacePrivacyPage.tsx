@@ -10,14 +10,14 @@ import type { CoworkersOffRegion } from '@/app/api/_services/ai-data.service'
 import { AiDataPage } from '@/components/settings/ai-data/AiDataPanel'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
-import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
+import { useCan } from '@/hooks/useCan'
 
 // The Privacy page of the Settings dialog. Each choice is saved as it is made, and put back if the
 // hub refuses it.
 export function WorkspacePrivacyPage() {
     const t = useTranslations('workspace.settings')
     const errorText = useErrorText()
-    const isAdmin = useIsWorkspaceAdmin()
+    const isAdmin = useCan('workspace.settings')
     const [view, setView] = useState<WorkspaceAiDataView | null>(null)
     const [offRegion, setOffRegion] = useState<CoworkersOffRegion>({})
     const saving = useRef(0)

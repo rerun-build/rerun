@@ -11,7 +11,7 @@ const members = vi.hoisted(() => ({ inviteToWorkspaceAction: vi.fn() }))
 const state = vi.hoisted(() => ({ ctx: null as WorkspaceContext | null }))
 
 vi.mock('@/app/api/_actions/members.actions', () => members)
-vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal, { admin: true }))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 
 beforeEach(() => {
     vi.clearAllMocks()

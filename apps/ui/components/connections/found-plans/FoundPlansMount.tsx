@@ -10,22 +10,23 @@ import { useClaudePlanOffered, useNeedsPlanToConnect } from '@/components/connec
 import { isOfferedPlan, type OfferedPlan } from '@/components/foreman/widgets/SubscriptionOfferCard'
 import { refreshWorkspaceConnections, useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { desktopShell, isDesktopShell } from '@/lib/desktop-shell/client'
-import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
+import { useCan } from '@/hooks/useCan'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 
 import { FoundPlansPairDialog } from './FoundPlansPairDialog'
 
-// The desktop app offers, once, to connect an AI plan it found signed in on this computer: an admin,
-// once the onboarding is over, with no plan plugged in yet. "Connect" opens that provider's own
-// sign-in; the detection never reads a token. Mounted beside PlanNudge (RER-1053), which it precedes
-// (it opens right after onboarding, the nudge waits for 25 min of use) and makes moot once a plan
-// is in.
+// The desktop app offers, once, to connect an AI plan it found signed in on this computer: to a role
+// that connects AI providers, once the onboarding is over, with no plan plugged in yet. "Connect"
+// opens that provider's own sign-in; the detection never reads a token. Mounted beside PlanNudge
+// (RER-1053), which it precedes (it opens right after onboarding, the nudge waits for 25 min of use)
+// and makes moot once a plan is in.
 export function FoundPlans() {
     const isDesktop = useClientValue(isDesktopShell, false)
     const { workspace } = useSession()
-    const admin = useIsWorkspaceAdmin()
+    const canConnect = useCan('ai.providers')
     const needsPlan = useNeedsPlanToConnect()
-    if (!RERUN_CLOUD || !isDesktop || !admin || needsPlan || !workspace?.onboarded_at) return null
+    if (!RERUN_CLOUD || !isDesktop || !canConnect || needsPlan || !workspace?.onboarded_at) return null
     return <FoundPlansLoader key={workspace.id} workspaceId={workspace.id} />
 }
 

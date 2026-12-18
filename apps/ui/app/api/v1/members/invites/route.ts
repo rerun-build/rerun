@@ -13,7 +13,7 @@ function statusOf(code: string | undefined): number {
     return 403
 }
 
-export const POST = apiRoute(mobileApi.inviteMember, { auth: 'admin' }, async ({ body }) => {
+export const POST = apiRoute(mobileApi.inviteMember, { auth: { permission: 'members.invite' } }, async ({ body }) => {
     const invited = await inviteToWorkspaceAction(body.email)
     if (!invited.ok) throw new ApiError(statusOf(invited.code), invited)
     return { inviteUrl: invited.inviteUrl ?? null }
