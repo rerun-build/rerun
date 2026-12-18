@@ -88,17 +88,19 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
     const viewBox = `${geometry.base.x - side / 2} ${blockCentreY - side / 2} ${side} ${side}`
     const frame: LayerFrame = { viewBox, unit: size / side, centre: { x: geometry.base.x, y: blockCentreY } }
 
-    const resting = mood === 'idle' || mood === 'asleep'
+    // A coworker waiting for its human keeps its own colours: only its face says it waits.
+    const paint = mood === 'waiting' ? 'idle' : mood
+    const resting = paint === 'idle' || paint === 'asleep'
     const identity = buddyColor(agentId, look)
-    const body = mood === 'idle' ? (classic ? theme.buddyBody : identity) : mood === 'asleep' ? theme.buddyAsleep : COWORKER_STATE_COLOR[mood]
-    const chromeTint: ChromeTint = mood === 'idle' ? { color: identity, share: CHROME_IDLE_SHARE } : { color: body, share: CHROME_STATE_SHARE }
+    const body = paint === 'idle' ? (classic ? theme.buddyBody : identity) : paint === 'asleep' ? theme.buddyAsleep : COWORKER_STATE_COLOR[paint]
+    const chromeTint: ChromeTint = paint === 'idle' ? { color: identity, share: CHROME_IDLE_SHARE } : { color: body, share: CHROME_STATE_SHARE }
     const box: Box = {
         uid,
         geometry,
         color: body,
-        top: resting ? shade(identity, mood === 'asleep' ? -0.6 : classic ? -0.12 : 0.06) : body,
-        topLight: mood === 'idle' ? 0.12 : 0.22,
-        rim: mood === 'idle' ? 0.22 : 0.32,
+        top: resting ? shade(identity, paint === 'asleep' ? -0.6 : classic ? -0.12 : 0.06) : body,
+        topLight: paint === 'idle' ? 0.12 : 0.22,
+        rim: paint === 'idle' ? 0.22 : 0.32,
         material,
         chromeTint,
         fibres: fibresOf(material, size / side),

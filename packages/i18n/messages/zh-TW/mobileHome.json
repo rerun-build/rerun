@@ -14,7 +14,8 @@
         "unpin": "取消釘選",
         "details": "同事詳細資料",
         "edit": "編輯釘選",
-        "unreadLabel": "{name}，未讀"
+        "unreadLabel": "{name}，未讀",
+        "waitingLabel": "{name} 正在等您"
     },
     "row": {
         "label": "{name}，{line}",
@@ -149,6 +150,23 @@
         "asks": "{name} 在問",
         "othersAtWork": "另有 {count} 位工作中"
     },
+    "boxes": {
+        "newBox": "新增 Box",
+        "newCoworkerIn": "在 {box} 中新增同事",
+        "empty": "尚無同事",
+        "count": "{count, plural, other {# 位同事}}",
+        "openToAll": "對工作區開放",
+        "restricted": "受限",
+        "create": {
+            "title": "新增 Box",
+            "stage": "為你的 Box 命名",
+            "nameLabel": "名稱",
+            "placeholder": "行銷",
+            "hint": "Box 用來在看板上將同事分組。他們共用同一台機器。",
+            "submit": "建立 Box",
+            "failed": "無法建立 Box"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "你的機器已飽和",
@@ -229,22 +247,5 @@
             "restoring": "正在醒來"
         },
         "composer": "機器恢復後，你就可以傳送訊息了。"
-    },
-    "boxes": {
-        "newBox": "新增 Box",
-        "newCoworkerIn": "在 {box} 中新增同事",
-        "empty": "尚無同事",
-        "count": "{count, plural, other {# 位同事}}",
-        "openToAll": "對工作區開放",
-        "restricted": "受限",
-        "create": {
-            "title": "新增 Box",
-            "stage": "為你的 Box 命名",
-            "nameLabel": "名稱",
-            "placeholder": "行銷",
-            "hint": "Box 用來在看板上將同事分組。他們共用同一台機器。",
-            "submit": "建立 Box",
-            "failed": "無法建立 Box"
-        }
     }
 }

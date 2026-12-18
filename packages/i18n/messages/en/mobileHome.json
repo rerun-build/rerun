@@ -14,7 +14,8 @@
         "unpin": "Unpin",
         "details": "Coworker details",
         "edit": "Edit pins",
-        "unreadLabel": "{name}, unread"
+        "unreadLabel": "{name}, unread",
+        "waitingLabel": "{name}, waiting for you"
     },
     "row": {
         "label": "{name}, {line}",

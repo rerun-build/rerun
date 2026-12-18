@@ -14,7 +14,8 @@
         "unpin": "Sblocca",
         "details": "Dettagli del coworker",
         "edit": "Modifica i fissati",
-        "unreadLabel": "{name}, da leggere"
+        "unreadLabel": "{name}, da leggere",
+        "waitingLabel": "{name} ti aspetta"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} chiede",
         "othersAtWork": "+{count} al lavoro"
     },
+    "boxes": {
+        "newBox": "Nuova Box",
+        "newCoworkerIn": "Nuovo coworker in {box}",
+        "empty": "Ancora nessun coworker",
+        "count": "{count, plural, one {# coworker} other {# coworker}}",
+        "openToAll": "Aperta al workspace",
+        "restricted": "Riservata",
+        "create": {
+            "title": "Nuova Box",
+            "stage": "Dai un nome alla tua Box",
+            "nameLabel": "Nome",
+            "placeholder": "Marketing",
+            "hint": "Una Box raggruppa i coworker sulla board. Condividono tutti la stessa macchina.",
+            "submit": "Crea Box",
+            "failed": "Impossibile creare la Box"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "La tua macchina è satura",
@@ -229,22 +247,5 @@
             "restoring": "Si sta svegliando"
         },
         "composer": "Potrai inviare il messaggio quando la macchina sarà tornata."
-    },
-    "boxes": {
-        "newBox": "Nuova Box",
-        "newCoworkerIn": "Nuovo coworker in {box}",
-        "empty": "Ancora nessun coworker",
-        "count": "{count, plural, one {# coworker} other {# coworker}}",
-        "openToAll": "Aperta al workspace",
-        "restricted": "Riservata",
-        "create": {
-            "title": "Nuova Box",
-            "stage": "Dai un nome alla tua Box",
-            "nameLabel": "Nome",
-            "placeholder": "Marketing",
-            "hint": "Una Box raggruppa i coworker sulla board. Condividono tutti la stessa macchina.",
-            "submit": "Crea Box",
-            "failed": "Impossibile creare la Box"
-        }
     }
 }

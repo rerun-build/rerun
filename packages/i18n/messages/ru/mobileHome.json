@@ -14,7 +14,8 @@
         "unpin": "Открепить",
         "details": "О коллеге",
         "edit": "Изменить закрепённых",
-        "unreadLabel": "{name}, не прочитано"
+        "unreadLabel": "{name}, не прочитано",
+        "waitingLabel": "{name} ждёт вас"
     },
     "row": {
         "label": "{name}, {line}",

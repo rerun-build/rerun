@@ -14,7 +14,8 @@
         "unpin": "Desfijar",
         "details": "Detalles del coworker",
         "edit": "Editar fijados",
-        "unreadLabel": "{name}, sin leer"
+        "unreadLabel": "{name}, sin leer",
+        "waitingLabel": "{name}, te espera"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} pregunta",
         "othersAtWork": "+{count} trabajando"
     },
+    "boxes": {
+        "newBox": "Nueva Box",
+        "newCoworkerIn": "Nuevo coworker en {box}",
+        "empty": "Aún no hay coworkers",
+        "count": "{count, plural, one {# coworker} other {# coworkers}}",
+        "openToAll": "Abierta al workspace",
+        "restricted": "Restringida",
+        "create": {
+            "title": "Nueva Box",
+            "stage": "Ponle nombre a tu Box",
+            "nameLabel": "Nombre",
+            "placeholder": "Marketing",
+            "hint": "Una Box agrupa coworkers en el tablero. Todos comparten la misma máquina.",
+            "submit": "Crear Box",
+            "failed": "No se pudo crear la Box"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "Tu máquina está saturada",
@@ -229,22 +247,5 @@
             "restoring": "Despertando"
         },
         "composer": "Podrás enviar tu mensaje cuando la máquina vuelva."
-    },
-    "boxes": {
-        "newBox": "Nueva Box",
-        "newCoworkerIn": "Nuevo coworker en {box}",
-        "empty": "Aún no hay coworkers",
-        "count": "{count, plural, one {# coworker} other {# coworkers}}",
-        "openToAll": "Abierta al workspace",
-        "restricted": "Restringida",
-        "create": {
-            "title": "Nueva Box",
-            "stage": "Ponle nombre a tu Box",
-            "nameLabel": "Nombre",
-            "placeholder": "Marketing",
-            "hint": "Una Box agrupa coworkers en el tablero. Todos comparten la misma máquina.",
-            "submit": "Crear Box",
-            "failed": "No se pudo crear la Box"
-        }
     }
 }

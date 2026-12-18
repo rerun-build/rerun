@@ -14,7 +14,8 @@
         "unpin": "Відкріпити",
         "details": "Про колегу",
         "edit": "Змінити закріплені",
-        "unreadLabel": "{name}, непрочитане"
+        "unreadLabel": "{name}, непрочитане",
+        "waitingLabel": "{name} чекає на вас"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} питає",
         "othersAtWork": "+{count} в роботі"
     },
+    "boxes": {
+        "newBox": "Нова Box",
+        "newCoworkerIn": "Новий колега в {box}",
+        "empty": "Ще немає колег",
+        "count": "{count, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}}",
+        "openToAll": "Відкрита для робочого простору",
+        "restricted": "Обмежена",
+        "create": {
+            "title": "Нова Box",
+            "stage": "Назвіть свою Box",
+            "nameLabel": "Назва",
+            "placeholder": "Маркетинг",
+            "hint": "Box групує колег на дошці. Усі вони користуються однією машиною.",
+            "submit": "Створити Box",
+            "failed": "Не вдалося створити Box"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "Ваша машина перевантажена",
@@ -229,22 +247,5 @@
             "restoring": "Прокидається"
         },
         "composer": "Надіслати повідомлення можна, коли машина повернеться."
-    },
-    "boxes": {
-        "newBox": "Нова Box",
-        "newCoworkerIn": "Новий колега в {box}",
-        "empty": "Ще немає колег",
-        "count": "{count, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}}",
-        "openToAll": "Відкрита для робочого простору",
-        "restricted": "Обмежена",
-        "create": {
-            "title": "Нова Box",
-            "stage": "Назвіть свою Box",
-            "nameLabel": "Назва",
-            "placeholder": "Маркетинг",
-            "hint": "Box групує колег на дошці. Усі вони користуються однією машиною.",
-            "submit": "Створити Box",
-            "failed": "Не вдалося створити Box"
-        }
     }
 }

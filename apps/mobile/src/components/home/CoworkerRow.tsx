@@ -78,6 +78,7 @@ export function CoworkerRow({ coworker, line, minutesAgo, unread, selected = fal
     const theme = useTheme()
     const timeAgo = useTimeAgo()
     const t = useTranslations('mobileHome')
+    const waiting = line.tone === 'waiting'
     const row = (
         <Pressable
             onPress={onPress}
@@ -107,10 +108,10 @@ export function CoworkerRow({ coworker, line, minutesAgo, unread, selected = fal
                             )}
                         </View>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                            <AppText variant="callout" tone={line.tone} numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_LINE, { flex: 1 }]}>
+                            <AppText variant="callout" tone={line.tone === 'waiting' ? 'default' : line.tone} medium={waiting} numberOfLines={1} maxFontSizeMultiplier={1.4} style={[ROW_LINE, { flex: 1 }]}>
                                 {line.text}
                             </AppText>
-                            {unread && <UnreadDot />}
+                            {(unread || waiting) && <UnreadDot label={waiting ? t('line.waiting') : undefined} />}
                         </View>
                     </View>
                 </View>

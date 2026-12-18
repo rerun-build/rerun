@@ -17,12 +17,12 @@ export type TextVariant = keyof typeof VARIANTS
 
 type AppTextProps = TextProps & {
     variant?: TextVariant
-    tone?: 'default' | 'muted' | 'waiting' | 'destructive'
+    tone?: 'default' | 'muted' | 'destructive'
     medium?: boolean
 }
 
 export function AppText({ variant = 'body', tone = 'default', medium, style, ...props }: AppTextProps) {
     const theme = useTheme()
-    const color = tone === 'muted' ? theme.mutedForeground : tone === 'waiting' ? theme.info : tone === 'destructive' ? theme.destructive : theme.foreground
+    const color = tone === 'muted' ? theme.mutedForeground : tone === 'destructive' ? theme.destructive : theme.foreground
     return <Text {...props} style={[VARIANTS[variant], { color }, medium && { fontFamily: fonts.medium }, style]} />
 }

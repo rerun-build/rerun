@@ -49,9 +49,9 @@ describe('finaleOf', () => {
         const finale = finaleOf(crew(), roster, t)
         expect(finale.headline).toBe('All done')
         expect(finale.members.map(entry => [entry.name, entry.state, entry.badge, entry.face, entry.since])).toEqual([
-            ['closer', 'done', 'Done', 'file:///group/widgets/buddy-closer-done-0-64.png', null],
-            ['scout', 'done', 'Done', 'file:///group/widgets/buddy-scout-done-0-64.png', null],
-            ['writer', 'done', 'Done', 'file:///group/widgets/buddy-writer-done-0-64.png', null],
+            ['closer', 'done', 'Done', 'file:///group/widgets/buddy-closer-done-0-v2-64.png', null],
+            ['scout', 'done', 'Done', 'file:///group/widgets/buddy-scout-done-0-v2-64.png', null],
+            ['writer', 'done', 'Done', 'file:///group/widgets/buddy-writer-done-0-v2-64.png', null],
         ])
         expect(finale.members.every(entry => entry.name && entry.url)).toBe(true)
     })
@@ -68,7 +68,7 @@ describe('finaleOf', () => {
 
     it('drops what a lone coworker was doing once it finished, and finds its resting face without the last one', () => {
         const [lone] = finaleOf(crew(), [{ ...member('scout', 'working'), face: '' }], t).members
-        expect([lone.state, lone.line, lone.face]).toEqual(['done', '', 'file:///group/widgets/buddy-scout-done-0-64.png'])
+        expect([lone.state, lone.line, lone.face]).toEqual(['done', '', 'file:///group/widgets/buddy-scout-done-0-v2-64.png'])
     })
 
     it('keeps the line of whoever stopped', () => {

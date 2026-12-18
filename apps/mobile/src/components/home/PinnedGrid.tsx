@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
-import { moodStatus, type HomeCoworker } from '@/components/home/board'
+import { moodStatus, waitsForYou, type HomeCoworker } from '@/components/home/board'
 import { usePaneSize } from '@/components/layout/PaneSize'
 import { columnsFor } from '@/components/layout/split'
 import { HOME_GUTTER } from '@/components/home/CoworkerRow'
@@ -34,13 +34,15 @@ export function usePinnedCell(): PinnedCell {
 // A pinned coworker as iMessage draws a pinned contact: a round disc, the name under it.
 export function PinnedAvatar({ coworker, cell, animated = true }: { coworker: HomeCoworker; cell: PinnedCell; animated?: boolean }) {
     const theme = useTheme()
-    const unread = coworker.pending > 0
+    const t = useTranslations('mobileHome')
+    const waiting = waitsForYou(coworker)
+    const unread = coworker.pending > 0 || waiting
     const dotInset = Math.round((cell.disc / 2) * (1 - Math.SQRT1_2) - UNREAD_DOT / 2)
     return (
         <View style={{ width: cell.width, alignItems: 'center', gap: spacing.xs + 2, paddingVertical: spacing.sm }}>
             <View style={{ width: cell.disc, height: cell.disc, borderRadius: cell.disc / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.muted }}>
                 {coworker.id === FOREMAN_AGENT_ID ? <CoworkerAvatar coworker={{ id: coworker.id, kind: 'foreman', status: coworker.status === 'working' ? 'working' : 'idle' }} size={Math.round(cell.disc * 0.7)} animated={animated} /> : <AgentBuddy agentId={coworker.id} size={Math.round(cell.disc * 0.7)} mood={moodOf(moodStatus(coworker))} animated={animated} />}
-                {unread && <UnreadDot style={{ position: 'absolute', top: dotInset, left: dotInset, width: UNREAD_DOT, height: UNREAD_DOT, borderRadius: UNREAD_DOT / 2, borderWidth: 2, borderColor: theme.background }} />}
+                {unread && <UnreadDot label={waiting ? t('line.waiting') : undefined} style={{ position: 'absolute', top: dotInset, left: dotInset, width: UNREAD_DOT, height: UNREAD_DOT, borderRadius: UNREAD_DOT / 2, borderWidth: 2, borderColor: theme.background }} />}
             </View>
             <AppText variant="footnote" tone={unread ? 'default' : 'muted'} medium={unread} numberOfLines={1} maxFontSizeMultiplier={1.3} style={{ maxWidth: cell.width - spacing.sm, textAlign: 'center' }}>
                 {coworker.name}
@@ -69,7 +71,7 @@ export function PinnedGrid({ coworkers, onOpen, onUnpin, onDetails, onEdit }: Pi
                 <LongPressMenu
                     key={coworker.id}
                     onPress={() => onOpen(coworker)}
-                    label={coworker.pending > 0 ? t('pinned.unreadLabel', { name: coworker.name }) : coworker.name}
+                    label={waitsForYou(coworker) ? t('pinned.waitingLabel', { name: coworker.name }) : coworker.pending > 0 ? t('pinned.unreadLabel', { name: coworker.name }) : coworker.name}
                     items={
                         <>
                             <MenuItem label={t('pinned.unpin')} icon="pin-off" onPress={() => onUnpin(coworker)} />

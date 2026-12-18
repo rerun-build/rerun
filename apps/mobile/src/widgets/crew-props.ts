@@ -61,9 +61,15 @@ const faceIdOf = (agentId: string) => agentId.replace(/[^\w-]/g, '')
 // What every face of a coworker in one state starts with, whatever look it was drawn in.
 export const faceFilePrefix = (agentId: string, state: CrewWidgetState) => `buddy-${faceIdOf(agentId)}-${state}-`
 
-// The look and the size are in the name, so that a face drawn in another look or at another size is drawn
-// again rather than kept.
-export const faceFileName = (agentId: string, state: CrewWidgetState, look?: FaceLook) => `${faceFilePrefix(agentId, state)}${faceMarkOf(look)}-${FACE_SIZE}.png`
+// Raised when the drawing of a face changes, so the faces already saved on the phone are drawn again
+// (v2: a coworker waiting for you keeps its own colours).
+const FACE_DRAWING = 'v2'
+
+const FACE_FILE_END = `-${FACE_DRAWING}-${FACE_SIZE}.png`
+
+// The look, the drawing and the size are in the name, so that a face drawn in another look, by an older
+// drawing or at another size is drawn again rather than kept.
+export const faceFileName = (agentId: string, state: CrewWidgetState, look?: FaceLook) => `${faceFilePrefix(agentId, state)}${faceMarkOf(look)}${FACE_FILE_END}`
 
 export const facePathOf = (facesDirectory: string | null, agentId: string, state: CrewWidgetState, look?: FaceLook) => (facesDirectory ? `${facesDirectory}/${faceFileName(agentId, state, look)}` : '')
 
@@ -72,8 +78,8 @@ export const LOGO_FILE_NAME = 'rerun-logo-48.png'
 
 export const logoPathOf = (facesDirectory: string | null) => (facesDirectory ? `${facesDirectory}/${LOGO_FILE_NAME}` : '')
 
-// A face saved by an older version of the app, at another size (or with no size in its name, all at 720 px).
-export const isStaleFace = (fileName: string) => /^buddy-.*\.png$/.test(fileName) && !fileName.endsWith(`-${FACE_SIZE}.png`)
+// A face saved by an older version of the app: an older drawing, another size (or no size in its name).
+export const isStaleFace = (fileName: string) => /^buddy-.*\.png$/.test(fileName) && !fileName.endsWith(FACE_FILE_END)
 
 function headlineOf(waiting: number, working: number, t: HomeTranslator): string {
     if (waiting && working) return t('widgets.headline.both', { waiting, working })

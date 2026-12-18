@@ -14,7 +14,8 @@
         "unpin": "Désépingler",
         "details": "Détails du coworker",
         "edit": "Modifier les épingles",
-        "unreadLabel": "{name}, non lu"
+        "unreadLabel": "{name}, non lu",
+        "waitingLabel": "{name}, vous attend"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} demande",
         "othersAtWork": "+{count} au travail"
     },
+    "boxes": {
+        "newBox": "Nouvelle Box",
+        "newCoworkerIn": "Nouveau coworker dans {box}",
+        "empty": "Aucun coworker pour l'instant",
+        "count": "{count, plural, one {# coworker} other {# coworkers}}",
+        "openToAll": "Ouverte au workspace",
+        "restricted": "Restreinte",
+        "create": {
+            "title": "Nouvelle Box",
+            "stage": "Nommez votre Box",
+            "nameLabel": "Nom",
+            "placeholder": "Marketing",
+            "hint": "Une Box regroupe des coworkers sur le board. Ils partagent tous la même machine.",
+            "submit": "Créer la Box",
+            "failed": "Impossible de créer la Box"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "Votre machine est saturée",
@@ -229,22 +247,5 @@
             "restoring": "Se réveille"
         },
         "composer": "Vous pourrez envoyer votre message quand la machine sera de retour."
-    },
-    "boxes": {
-        "newBox": "Nouvelle Box",
-        "newCoworkerIn": "Nouveau coworker dans {box}",
-        "empty": "Aucun coworker pour l'instant",
-        "count": "{count, plural, one {# coworker} other {# coworkers}}",
-        "openToAll": "Ouverte au workspace",
-        "restricted": "Restreinte",
-        "create": {
-            "title": "Nouvelle Box",
-            "stage": "Nommez votre Box",
-            "nameLabel": "Nom",
-            "placeholder": "Marketing",
-            "hint": "Une Box regroupe des coworkers sur le board. Ils partagent tous la même machine.",
-            "submit": "Créer la Box",
-            "failed": "Impossible de créer la Box"
-        }
     }
 }

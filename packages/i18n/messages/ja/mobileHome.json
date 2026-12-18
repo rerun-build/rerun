@@ -14,7 +14,8 @@
         "unpin": "ピンを外す",
         "details": "コワーカーの詳細",
         "edit": "ピンを編集",
-        "unreadLabel": "{name}、未読"
+        "unreadLabel": "{name}、未読",
+        "waitingLabel": "{name}があなたを待っています"
     },
     "row": {
         "label": "{name}、{line}",
@@ -149,6 +150,23 @@
         "asks": "{name}からの依頼",
         "othersAtWork": "ほか{count}件が作業中"
     },
+    "boxes": {
+        "newBox": "新しいBox",
+        "newCoworkerIn": "{box}に新しいコワーカー",
+        "empty": "まだコワーカーがいません",
+        "count": "{count, plural, other {#人のコワーカー}}",
+        "openToAll": "ワークスペースに公開",
+        "restricted": "制限付き",
+        "create": {
+            "title": "新しいBox",
+            "stage": "Boxに名前を付ける",
+            "nameLabel": "名前",
+            "placeholder": "マーケティング",
+            "hint": "Boxはボード上でコワーカーをまとめます。全員が同じマシンを共有します。",
+            "submit": "Boxを作成",
+            "failed": "Boxを作成できませんでした"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "マシンが飽和状態です",
@@ -229,22 +247,5 @@
             "restoring": "起動中"
         },
         "composer": "マシンが復帰したらメッセージを送れます。"
-    },
-    "boxes": {
-        "newBox": "新しいBox",
-        "newCoworkerIn": "{box}に新しいコワーカー",
-        "empty": "まだコワーカーがいません",
-        "count": "{count, plural, other {#人のコワーカー}}",
-        "openToAll": "ワークスペースに公開",
-        "restricted": "制限付き",
-        "create": {
-            "title": "新しいBox",
-            "stage": "Boxに名前を付ける",
-            "nameLabel": "名前",
-            "placeholder": "マーケティング",
-            "hint": "Boxはボード上でコワーカーをまとめます。全員が同じマシンを共有します。",
-            "submit": "Boxを作成",
-            "failed": "Boxを作成できませんでした"
-        }
     }
 }

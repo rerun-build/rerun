@@ -14,7 +14,8 @@
         "unpin": "לבטל הצמדה",
         "details": "פרטי העמית",
         "edit": "לערוך הצמדות",
-        "unreadLabel": "{name}, לא נקרא"
+        "unreadLabel": "{name}, לא נקרא",
+        "waitingLabel": "{name} מחכה לך"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} שואל",
         "othersAtWork": "+{count} בעבודה"
     },
+    "boxes": {
+        "newBox": "Box חדש",
+        "newCoworkerIn": "עמית חדש ב-{box}",
+        "empty": "אין עדיין עמיתים",
+        "count": "{count, plural, one {עמית אחד} two {# עמיתים} other {# עמיתים}}",
+        "openToAll": "פתוח לסביבת העבודה",
+        "restricted": "מוגבל",
+        "create": {
+            "title": "Box חדש",
+            "stage": "תנו שם ל-Box",
+            "nameLabel": "שם",
+            "placeholder": "שיווק",
+            "hint": "Box מקבץ עמיתים על הלוח. כולם חולקים את אותה מכונה.",
+            "submit": "יצירת Box",
+            "failed": "לא ניתן ליצור את ה-Box"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "המכונה שלכם עמוסה מדי",
@@ -229,22 +247,5 @@
             "restoring": "מתעורר"
         },
         "composer": "אפשר לשלוח את ההודעה כשהמכונה תחזור."
-    },
-    "boxes": {
-        "newBox": "Box חדש",
-        "newCoworkerIn": "עמית חדש ב-{box}",
-        "empty": "אין עדיין עמיתים",
-        "count": "{count, plural, one {עמית אחד} two {# עמיתים} other {# עמיתים}}",
-        "openToAll": "פתוח לסביבת העבודה",
-        "restricted": "מוגבל",
-        "create": {
-            "title": "Box חדש",
-            "stage": "תנו שם ל-Box",
-            "nameLabel": "שם",
-            "placeholder": "שיווק",
-            "hint": "Box מקבץ עמיתים על הלוח. כולם חולקים את אותה מכונה.",
-            "submit": "יצירת Box",
-            "failed": "לא ניתן ליצור את ה-Box"
-        }
     }
 }

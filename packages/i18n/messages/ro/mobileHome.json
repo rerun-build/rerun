@@ -14,7 +14,8 @@
         "unpin": "Anulați fixarea",
         "details": "Detaliile coworkerului",
         "edit": "Editați fixările",
-        "unreadLabel": "{name}, necitit"
+        "unreadLabel": "{name}, necitit",
+        "waitingLabel": "{name}, vă așteaptă"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} întreabă",
         "othersAtWork": "+{count} lucrează"
     },
+    "boxes": {
+        "newBox": "Box nou",
+        "newCoworkerIn": "Coworker nou în {box}",
+        "empty": "Niciun coworker deocamdată",
+        "count": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "openToAll": "Deschis spațiului de lucru",
+        "restricted": "Restricționat",
+        "create": {
+            "title": "Box nou",
+            "stage": "Denumește Box-ul",
+            "nameLabel": "Nume",
+            "placeholder": "Marketing",
+            "hint": "Un Box grupează coworkeri pe board. Toți folosesc aceeași mașină.",
+            "submit": "Creează Box-ul",
+            "failed": "Box-ul nu a putut fi creat"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "Mașina este saturată",
@@ -229,22 +247,5 @@
             "restoring": "Se trezește"
         },
         "composer": "Puteți trimite mesajul după ce mașina revine."
-    },
-    "boxes": {
-        "newBox": "Box nou",
-        "newCoworkerIn": "Coworker nou în {box}",
-        "empty": "Niciun coworker deocamdată",
-        "count": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
-        "openToAll": "Deschis spațiului de lucru",
-        "restricted": "Restricționat",
-        "create": {
-            "title": "Box nou",
-            "stage": "Denumește Box-ul",
-            "nameLabel": "Nume",
-            "placeholder": "Marketing",
-            "hint": "Un Box grupează coworkeri pe board. Toți folosesc aceeași mașină.",
-            "submit": "Creează Box-ul",
-            "failed": "Box-ul nu a putut fi creat"
-        }
     }
 }

@@ -14,7 +14,8 @@
         "unpin": "Lösen",
         "details": "Coworker-Details",
         "edit": "Pins bearbeiten",
-        "unreadLabel": "{name}, ungelesen"
+        "unreadLabel": "{name}, ungelesen",
+        "waitingLabel": "{name} wartet auf dich"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} fragt",
         "othersAtWork": "+{count} bei der Arbeit"
     },
+    "boxes": {
+        "newBox": "Neue Box",
+        "newCoworkerIn": "Neuer Coworker in {box}",
+        "empty": "Noch kein Coworker",
+        "count": "{count, plural, one {# Coworker} other {# Coworker}}",
+        "openToAll": "Offen für den Workspace",
+        "restricted": "Eingeschränkt",
+        "create": {
+            "title": "Neue Box",
+            "stage": "Benenne deine Box",
+            "nameLabel": "Name",
+            "placeholder": "Marketing",
+            "hint": "Eine Box gruppiert Coworker auf dem Board. Sie teilen sich alle dieselbe Maschine.",
+            "submit": "Box erstellen",
+            "failed": "Die Box konnte nicht erstellt werden"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "Deine Maschine ist überlastet",
@@ -229,22 +247,5 @@
             "restoring": "Wacht auf"
         },
         "composer": "Du kannst deine Nachricht senden, sobald die Maschine zurück ist."
-    },
-    "boxes": {
-        "newBox": "Neue Box",
-        "newCoworkerIn": "Neuer Coworker in {box}",
-        "empty": "Noch kein Coworker",
-        "count": "{count, plural, one {# Coworker} other {# Coworker}}",
-        "openToAll": "Offen für den Workspace",
-        "restricted": "Eingeschränkt",
-        "create": {
-            "title": "Neue Box",
-            "stage": "Benenne deine Box",
-            "nameLabel": "Name",
-            "placeholder": "Marketing",
-            "hint": "Eine Box gruppiert Coworker auf dem Board. Sie teilen sich alle dieselbe Maschine.",
-            "submit": "Box erstellen",
-            "failed": "Die Box konnte nicht erstellt werden"
-        }
     }
 }

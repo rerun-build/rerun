@@ -46,6 +46,8 @@ export function sectionOf(coworker: HomeCoworker): SectionKey {
 // The avatar's mood: a paused coworker sleeps like one whose machine is off.
 export const moodStatus = (coworker: HomeCoworker): AgentStatus => (coworker.paused ? 'offline' : coworker.status)
 
+export const waitsForYou = (coworker: Pick<HomeCoworker, 'status' | 'paused'>): boolean => coworker.status === 'waiting_human' && !coworker.paused
+
 // The one line under a coworker's name, with the rules the web's list shares.
 export function lineOf(coworker: HomeCoworker, t: HomeTranslator = translatorFor('mobileHome')): CoworkerLine {
     return coworkerLine(coworker, t)

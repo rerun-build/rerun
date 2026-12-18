@@ -14,7 +14,8 @@
         "unpin": "Sabitlemeyi kaldır",
         "details": "Coworker ayrıntıları",
         "edit": "Sabitlenenleri düzenle",
-        "unreadLabel": "{name}, okunmadı"
+        "unreadLabel": "{name}, okunmadı",
+        "waitingLabel": "{name}, sizi bekliyor"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} soruyor",
         "othersAtWork": "+{count} çalışıyor"
     },
+    "boxes": {
+        "newBox": "Yeni Box",
+        "newCoworkerIn": "{box} içinde yeni coworker",
+        "empty": "Henüz coworker yok",
+        "count": "{count, plural, one {# coworker} other {# coworker}}",
+        "openToAll": "Çalışma alanına açık",
+        "restricted": "Kısıtlı",
+        "create": {
+            "title": "Yeni Box",
+            "stage": "Box'ınıza bir ad verin",
+            "nameLabel": "Ad",
+            "placeholder": "Pazarlama",
+            "hint": "Bir Box, panodaki coworker'ları gruplar. Hepsi aynı makineyi paylaşır.",
+            "submit": "Box oluştur",
+            "failed": "Box oluşturulamadı"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "Makineniz aşırı yüklü",
@@ -229,22 +247,5 @@
             "restoring": "Uyanıyor"
         },
         "composer": "Makine geri döndüğünde mesajınızı gönderebilirsiniz."
-    },
-    "boxes": {
-        "newBox": "Yeni Box",
-        "newCoworkerIn": "{box} içinde yeni coworker",
-        "empty": "Henüz coworker yok",
-        "count": "{count, plural, one {# coworker} other {# coworker}}",
-        "openToAll": "Çalışma alanına açık",
-        "restricted": "Kısıtlı",
-        "create": {
-            "title": "Yeni Box",
-            "stage": "Box'ınıza bir ad verin",
-            "nameLabel": "Ad",
-            "placeholder": "Pazarlama",
-            "hint": "Bir Box, panodaki coworker'ları gruplar. Hepsi aynı makineyi paylaşır.",
-            "submit": "Box oluştur",
-            "failed": "Box oluşturulamadı"
-        }
     }
 }

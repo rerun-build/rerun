@@ -14,7 +14,8 @@
         "unpin": "고정 해제",
         "details": "동료 상세 정보",
         "edit": "고정 편집",
-        "unreadLabel": "{name}, 읽지 않음"
+        "unreadLabel": "{name}, 읽지 않음",
+        "waitingLabel": "대기 중: {name}"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name}의 요청",
         "othersAtWork": "+{count}명 작업 중"
     },
+    "boxes": {
+        "newBox": "새 Box",
+        "newCoworkerIn": "{box}에 새 동료",
+        "empty": "아직 동료가 없습니다",
+        "count": "{count, plural, other {동료 #명}}",
+        "openToAll": "워크스페이스에 공개",
+        "restricted": "제한됨",
+        "create": {
+            "title": "새 Box",
+            "stage": "Box 이름 정하기",
+            "nameLabel": "이름",
+            "placeholder": "마케팅",
+            "hint": "Box는 보드에서 동료를 묶습니다. 모두 같은 머신을 공유합니다.",
+            "submit": "Box 만들기",
+            "failed": "Box를 만들 수 없습니다"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "머신이 포화 상태예요",
@@ -229,22 +247,5 @@
             "restoring": "깨어나는 중"
         },
         "composer": "머신이 돌아오면 메시지를 보낼 수 있어요."
-    },
-    "boxes": {
-        "newBox": "새 Box",
-        "newCoworkerIn": "{box}에 새 동료",
-        "empty": "아직 동료가 없습니다",
-        "count": "{count, plural, other {동료 #명}}",
-        "openToAll": "워크스페이스에 공개",
-        "restricted": "제한됨",
-        "create": {
-            "title": "새 Box",
-            "stage": "Box 이름 정하기",
-            "nameLabel": "이름",
-            "placeholder": "마케팅",
-            "hint": "Box는 보드에서 동료를 묶습니다. 모두 같은 머신을 공유합니다.",
-            "submit": "Box 만들기",
-            "failed": "Box를 만들 수 없습니다"
-        }
     }
 }

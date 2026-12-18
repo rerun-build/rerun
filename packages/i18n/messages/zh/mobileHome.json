@@ -14,7 +14,8 @@
         "unpin": "取消置顶",
         "details": "同事详情",
         "edit": "编辑置顶",
-        "unreadLabel": "{name}，未读"
+        "unreadLabel": "{name}，未读",
+        "waitingLabel": "{name} 在等您"
     },
     "row": {
         "label": "{name}，{line}",
@@ -149,6 +150,23 @@
         "asks": "{name} 在询问",
         "othersAtWork": "+{count} 个工作中"
     },
+    "boxes": {
+        "newBox": "新建 Box",
+        "newCoworkerIn": "在 {box} 中新建同事",
+        "empty": "还没有同事",
+        "count": "{count, plural, other {# 位同事}}",
+        "openToAll": "对工作区开放",
+        "restricted": "受限",
+        "create": {
+            "title": "新建 Box",
+            "stage": "为你的 Box 命名",
+            "nameLabel": "名称",
+            "placeholder": "市场营销",
+            "hint": "Box 用于在看板上将同事分组。他们共用同一台机器。",
+            "submit": "创建 Box",
+            "failed": "无法创建 Box"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "你的机器已饱和",
@@ -229,22 +247,5 @@
             "restoring": "正在醒来"
         },
         "composer": "机器恢复后，你就可以发送消息了。"
-    },
-    "boxes": {
-        "newBox": "新建 Box",
-        "newCoworkerIn": "在 {box} 中新建同事",
-        "empty": "还没有同事",
-        "count": "{count, plural, other {# 位同事}}",
-        "openToAll": "对工作区开放",
-        "restricted": "受限",
-        "create": {
-            "title": "新建 Box",
-            "stage": "为你的 Box 命名",
-            "nameLabel": "名称",
-            "placeholder": "市场营销",
-            "hint": "Box 用于在看板上将同事分组。他们共用同一台机器。",
-            "submit": "创建 Box",
-            "failed": "无法创建 Box"
-        }
     }
 }

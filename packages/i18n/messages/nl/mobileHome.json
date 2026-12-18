@@ -14,7 +14,8 @@
         "unpin": "Losmaken",
         "details": "Coworker-details",
         "edit": "Vastgezette bewerken",
-        "unreadLabel": "{name}, ongelezen"
+        "unreadLabel": "{name}, ongelezen",
+        "waitingLabel": "{name} wacht op je"
     },
     "row": {
         "label": "{name}, {line}",
@@ -149,6 +150,23 @@
         "asks": "{name} vraagt",
         "othersAtWork": "+{count} aan het werk"
     },
+    "boxes": {
+        "newBox": "Nieuwe Box",
+        "newCoworkerIn": "Nieuwe coworker in {box}",
+        "empty": "Nog geen coworkers",
+        "count": "{count, plural, one {# coworker} other {# coworkers}}",
+        "openToAll": "Open voor de workspace",
+        "restricted": "Beperkt",
+        "create": {
+            "title": "Nieuwe Box",
+            "stage": "Geef je Box een naam",
+            "nameLabel": "Naam",
+            "placeholder": "Marketing",
+            "hint": "Een Box groepeert coworkers op het board. Ze delen allemaal dezelfde machine.",
+            "submit": "Box maken",
+            "failed": "Kan de Box niet maken"
+        }
+    },
     "machine": {
         "saturated": {
             "title": "Je machine is overbelast",
@@ -229,22 +247,5 @@
             "restoring": "Wordt wakker"
         },
         "composer": "Je kunt je bericht versturen zodra de machine terug is."
-    },
-    "boxes": {
-        "newBox": "Nieuwe Box",
-        "newCoworkerIn": "Nieuwe coworker in {box}",
-        "empty": "Nog geen coworkers",
-        "count": "{count, plural, one {# coworker} other {# coworkers}}",
-        "openToAll": "Open voor de workspace",
-        "restricted": "Beperkt",
-        "create": {
-            "title": "Nieuwe Box",
-            "stage": "Geef je Box een naam",
-            "nameLabel": "Naam",
-            "placeholder": "Marketing",
-            "hint": "Een Box groepeert coworkers op het board. Ze delen allemaal dezelfde machine.",
-            "submit": "Box maken",
-            "failed": "Kan de Box niet maken"
-        }
     }
 }
