@@ -24,6 +24,7 @@ type TurnContextInput = {
     // and the Chief of Staff alike, and the first message of a coworker just created.
     userText: string
     coworker: boolean
+    quickReplies?: boolean
 }
 
 // Read on every run of a routine in its conversation, not in the system prompt, which the chat's own
@@ -33,9 +34,9 @@ const ROUTINE_IN_CONVERSATION_CUE = `This run of the routine happens in the conv
 // The state goes before the user's words and the rest after them: what the model reads last
 // before it answers is what the person wrote, or it takes the state's language for theirs.
 // A shared conversation already signs each turn with its sender.
-export function turnContext({ recall, stateUpdate, shared, author, memberInstructions, trigger, timezone, userText, coworker }: TurnContextInput): TurnContext {
+export function turnContext({ recall, stateUpdate, shared, author, memberInstructions, trigger, timezone, userText, coworker, quickReplies = false }: TurnContextInput): TurnContext {
     const chat = trigger.source === 'chat' ? trigger : undefined
-    const cues = chat ? [skippedAnswersBlock(userText), coworkerIntroBlock(coworker && isCoworkerIntro(userText))] : routineInConversation(trigger) ? [ROUTINE_IN_CONVERSATION_CUE] : []
+    const cues = chat ? [skippedAnswersBlock(userText), coworkerIntroBlock(coworker && isCoworkerIntro(userText), quickReplies)] : routineInConversation(trigger) ? [ROUTINE_IN_CONVERSATION_CUE] : []
     const suffix = [...cues, recall, shared ? '' : userBlock(author?.name), shared ? '' : memberInstructions, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(chat?.userLanguage), privateSetupBlock(chat?.privateSetup), nowBlock(undefined, timezone)].filter(Boolean).join('\n\n')
     return { before: stateUpdate ? [contextTextPart(stateUpdate)] : [], after: suffix ? [contextTextPart(suffix)] : [] }
 }

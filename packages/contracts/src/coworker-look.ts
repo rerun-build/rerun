@@ -28,6 +28,9 @@ export const COWORKER_SWATCH_NAMES = {
     '#0e9f8e': 'teal',
     '#5d6778': 'graphite',
 } as const satisfies Record<(typeof COWORKER_PALETTE)[number], string>
+// The seven swatches a short picker shows before its free colour well, one of each family: the
+// new coworker page and the coworker's appearance, on mobile and on the web (RER-1297).
+export const COWORKER_QUICK_COLORS = ['#2b9bf4', '#0f52ff', '#7a2cf5', '#e935c1', '#ff6a13', '#00b862', '#5d6778'] as const satisfies readonly (keyof typeof COWORKER_SWATCH_NAMES)[]
 // From the softest to the hardest. `classic` is the block drawn before materials existed, and what a
 // look without one wears: no id ever hashes to another.
 export const COWORKER_MATERIALS = ['classic', 'fluffy', 'plush', 'felt', 'knit', 'clay', 'rubber', 'glass', 'chrome'] as const
@@ -80,6 +83,14 @@ export const coworkerLookSchema = z.object({
     upload: coworkerImageSchema.optional(),
 })
 export type CoworkerLook = z.infer<typeof coworkerLookSchema>
+
+const pickOne = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]
+
+// The die of New coworker and of the Appearance: another face, one of the short row's colours and a
+// material, the sticker kept.
+export function rolledCoworkerLook(worn: Pick<CoworkerLook, 'sticker'>): CoworkerLook {
+    return { eyes: pickOne(COWORKER_EYES), mouth: pickOne(COWORKER_MOUTHS), color: pickOne(COWORKER_QUICK_COLORS), material: pickOne(COWORKER_MATERIALS), ...(worn.sticker && { sticker: worn.sticker }) }
+}
 
 // A look read back from storage, null when it is missing or no longer one the buddy can wear.
 export function parseCoworkerLook(value: unknown): CoworkerLook | null {

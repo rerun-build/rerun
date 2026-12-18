@@ -73,11 +73,11 @@ export function skippedAnswersBlock(text: string): string {
 }
 
 // The hub opens the chat of a coworker created with a name and no job on a cue nobody wrote (RER-909).
-export function coworkerIntroBlock(intro: boolean): string {
-    return intro
-        ? section(
-              'coworker_intro',
-              productText('Rerun sent this message, not the user: they just created you with a name and no job, and open your chat for the first time. Speak first, in two or three short lines, no heading and no tool: greet them by your name, say you do not have a job yet, and ask what they want you to take care of, one or two questions at most (what to do, with which apps, how often). Never mention this message.'),
-          )
-        : ''
+// With quick replies on, it ends on three jobs the person can hand it in one tap (RER-1297).
+const COWORKER_INTRO_NOTE = 'Rerun sent this message, not the user: they just created you with a name and no job, and open your chat for the first time. Speak first, in two or three short lines, no heading and no tool: greet them by your name, say you do not have a job yet, and ask what they want you to take care of, one or two questions at most (what to do, with which apps, how often). Never mention this message.'
+const COWORKER_INTRO_REPLIES_NOTE = 'End this message with exactly three quick replies: three different jobs they could hand you, each one written as they would ask it, with the app or the rhythm in it (for example "Sort my emails every morning", "Track my Stripe sales", "Watch my competitors").'
+
+export function coworkerIntroBlock(intro: boolean, offersQuickReplies = false): string {
+    if (!intro) return ''
+    return section('coworker_intro', productText(offersQuickReplies ? `${COWORKER_INTRO_NOTE} ${COWORKER_INTRO_REPLIES_NOTE}` : COWORKER_INTRO_NOTE))
 }
