@@ -2,6 +2,7 @@
 
 import { keepVisible, requireLightSessionActor, visibleAgentIds } from '@/app/api/_auth/access'
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { withAutomationRoute, type SmartRoutingAsk } from '@/app/api/_services/automation-route.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
@@ -199,10 +200,10 @@ export async function updateScheduleAction(agentId: string, slug: string, input:
 }
 
 export async function parseScheduleAction(input: string, ctx: { nowIso: string; timezone: string }): Promise<{ success: true; data: ParsedSchedule } | ({ success: false } & ActionRefusal)> {
-    await requireWorkspaceId()
+    const workspaceId = await requireWorkspaceId()
     const trimmed = input.trim().slice(0, 500)
     if (!trimmed) return { success: false, ...refusal('describeSchedule') }
-    const data = await parseSchedule(trimmed, ctx)
+    const data = await parseSchedule(trimmed, ctx, await workspaceAiRegion(workspaceId))
     if (!data) return { success: false, ...refusal('scheduleNotUnderstood') }
     return { success: true, data }
 }

@@ -29,6 +29,8 @@ vi.mock('@/app/api/_services/chat.service', async importOriginal => ({
 }))
 vi.mock('@/app/api/_services/session-preview.service', () => ({ recordSentMessage: vi.fn().mockResolvedValue(undefined) }))
 vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: vi.fn().mockResolvedValue('Title') }))
+// The workspace of these tests runs on the Europe route: what reads its content goes there.
+vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async () => 'eu'), aiHelperOn: vi.fn(async () => true) }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ chat: vi.fn(), reconnectRun: vi.fn(), cancelRun: vi.fn().mockResolvedValue(undefined), supportsMessageEdit: vi.fn() }))
 
@@ -353,7 +355,7 @@ describe('POST /api/chat', () => {
 
             expect(response.status).toBe(200)
             expect(createSessionRow).toHaveBeenCalledWith('agent', 'engine-session', 'ship it', null, undefined, 'thread', 'ship it')
-            expect(generateSessionTitle).toHaveBeenCalledWith('ship it')
+            expect(generateSessionTitle).toHaveBeenCalledWith('ship it', 'eu')
         })
 
         it('writes the generated title only on a thread still named after its first message', async () => {
@@ -378,7 +380,7 @@ describe('POST /api/chat', () => {
             await settle(POST(request({ sessionId: undefined })))
             await vi.runAllTimersAsync()
 
-            expect(generateSessionTitle).toHaveBeenCalledWith('ship it')
+            expect(generateSessionTitle).toHaveBeenCalledWith('ship it', 'eu')
             expect(db.writes('sessions')).toEqual([])
         })
     })

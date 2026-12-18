@@ -1,4 +1,4 @@
-import { everyWeeksOf, isValidWeeksFrom } from '@rerun/contracts'
+import { everyWeeksOf, isValidWeeksFrom, type AiRegion } from '@rerun/contracts'
 import { generateText } from 'ai'
 import cronstrue from 'cronstrue'
 
@@ -39,7 +39,7 @@ function isValidCron(cron: string): boolean {
 // into a structured schedule. Auto-detects whether the user means a recurring job (cron)
 // or a single run (runAt), resolving relative dates against the provided ctx. Returns null
 // when the model output can't be parsed or the produced cron is invalid.
-export async function parseSchedule(input: string, ctx: { nowIso: string; timezone: string }): Promise<ParsedSchedule | null> {
+export async function parseSchedule(input: string, ctx: { nowIso: string; timezone: string }, region: AiRegion = 'global'): Promise<ParsedSchedule | null> {
     const prompt = `You convert a natural-language schedule description into a structured schedule for a cron-like task runner.
 
 Current time (ISO 8601): ${ctx.nowIso}
@@ -64,7 +64,7 @@ Respond with ONLY a JSON object, no prose, no code fences:
 
     let text: string
     try {
-        const result = await generateText({ model: openrouter('anthropic/claude-haiku-4.5'), prompt })
+        const result = await generateText({ model: openrouter('anthropic/claude-haiku-4.5', region), prompt })
         text = result.text
     } catch {
         return null

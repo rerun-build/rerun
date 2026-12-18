@@ -1,6 +1,7 @@
 'use server'
 
 import { requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { declaredAgentName } from '@rerun/ui/new-agent/declared-agent-name'
 import { fallbackAgentName } from '@rerun/ui/new-agent/fallback-agent-name'
 import { generateAgentName } from '@/lib/ai/generate-agent-name'
@@ -13,8 +14,8 @@ export async function nameAgentFromPromptAction(task: string): Promise<string> {
     const declared = declaredAgentName(trimmed)
     if (declared) return declared
     try {
-        await requireWorkspaceId()
-        return (await generateAgentName(trimmed)) || fallbackAgentName(trimmed)
+        const workspaceId = await requireWorkspaceId()
+        return (await generateAgentName(trimmed, await workspaceAiRegion(workspaceId))) || fallbackAgentName(trimmed)
     } catch {
         return fallbackAgentName(trimmed)
     }

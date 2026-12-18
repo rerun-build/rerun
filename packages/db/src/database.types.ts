@@ -2658,6 +2658,7 @@ export type Database = {
       }
       organizations: {
         Row: {
+          ai_data: Json | null
           apps_pack: string | null
           apps_pack_cancel_at: string | null
           apps_pack_period_end: string | null
@@ -2705,6 +2706,7 @@ export type Database = {
           workspace_defaults: Json | null
         }
         Insert: {
+          ai_data?: Json | null
           apps_pack?: string | null
           apps_pack_cancel_at?: string | null
           apps_pack_period_end?: string | null
@@ -2752,6 +2754,7 @@ export type Database = {
           workspace_defaults?: Json | null
         }
         Update: {
+          ai_data?: Json | null
           apps_pack?: string | null
           apps_pack_cancel_at?: string | null
           apps_pack_period_end?: string | null
@@ -5195,6 +5198,7 @@ export type Database = {
       workspaces: {
         Row: {
           addons_current_period_end: string | null
+          ai_data: Json | null
           attribution: Json | null
           boxes_archived_at: string | null
           boxes_deleted_at: string | null
@@ -5256,6 +5260,7 @@ export type Database = {
         }
         Insert: {
           addons_current_period_end?: string | null
+          ai_data?: Json | null
           attribution?: Json | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null
@@ -5317,6 +5322,7 @@ export type Database = {
         }
         Update: {
           addons_current_period_end?: string | null
+          ai_data?: Json | null
           attribution?: Json | null
           boxes_archived_at?: string | null
           boxes_deleted_at?: string | null

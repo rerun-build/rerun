@@ -50,6 +50,7 @@ import type { TeamStatus } from '@/lib/og/team-board'
 import { BOX_DELETION_GRACE_MS, paymentFailedPauseAt } from '@/ee/lib/billing/grace'
 import { warmTemplateEmailCards } from '@/lib/templates/email-card'
 import { loadRecommendCandidates, recommendTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import type { LifecycleCandidate, LifecycleSnapshot } from './decide'
 import { loadRecipient, type LifecycleRecipient } from './recipient'
 import { LIFECYCLE_SEQUENCES } from './sequences'
@@ -184,7 +185,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'agent_recommendations': {
             const answers = (workspace?.onboarding_answers ?? null) as Parameters<typeof recommendTemplates>[1]
             const candidates = await loadRecommendCandidates(supabase)
-            const result = await recommendTemplates(candidates, answers, { appUrl, now })
+            const result = await recommendTemplates(candidates, answers, { appUrl, now, region: await workspaceAiRegion(candidate.workspaceId) })
             if (!result.ok) return { skip: 'no solid recommendation' }
             const company = answers as { company_name?: string; company_url?: string } | null
 

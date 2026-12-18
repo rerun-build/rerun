@@ -9,6 +9,7 @@ import { relayToSlack } from '@/app/api/_services/slack-outbound.service'
 import { BANNER_WARM_INLINE_MS, alertBanner, buildUnsubscribeUrl, emailPortrait, pushNotification, sendNotificationEmail } from '@rerun/cloud/email'
 import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import type { NotificationPayload } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
@@ -125,7 +126,7 @@ export async function recordNotification(token: string, payload: NotificationPay
     // status so the UI unsticks from 'working' even when the SSE stream was cut. Best-effort.
     await applySessionStatus(supabase, agent ?? null, notification)
     // After the response: a model call must not hold the engine's webhook open.
-    after(() => retitleAutomatedRun(supabase, agent?.id ?? null, notification))
+    after(() => retitleAutomatedRun(supabase, engine.workspaceId, agent?.id ?? null, notification))
     const reply = agentReplyOf(notification)
     const agentId = agent?.id
     const engineSessionId = notification.sessionId
@@ -313,7 +314,7 @@ async function releaseEarlierErrors(supabase: ServiceRoleClient, agentId: string
 // read the same in the list. Once over, the session is titled after what the run did, the routine's
 // name kept in `automation_name`. A session someone renamed keeps the name they gave it.
 // Best-effort: on any failure the session keeps the routine's name.
-async function retitleAutomatedRun(supabase: ServiceRoleClient, agentId: string | null, notification: StoredNotification): Promise<void> {
+async function retitleAutomatedRun(supabase: ServiceRoleClient, workspaceId: number, agentId: string | null, notification: StoredNotification): Promise<void> {
     const run = automatedRunReport(notification)
     if (!run || !agentId || !notification.sessionId) return
     try {
@@ -321,7 +322,7 @@ async function retitleAutomatedRun(supabase: ServiceRoleClient, agentId: string 
         // A routine run in the chat it was created from (RER-1186) leaves that chat's title alone.
         if (!session || !isScheduledSource(session.source)) return
         const routineName = session.automation_name ?? session.title
-        const generated = run.report ? await generateRunTitle(routineName, run.report, run.failed) : null
+        const generated = run.report ? await generateRunTitle(routineName, run.report, run.failed, await workspaceAiRegion(workspaceId)) : null
         const renamed = session.title !== seedSessionTitle(routineName)
         const { error } = await supabase
             .from('sessions')

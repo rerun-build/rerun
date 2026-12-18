@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn(async () => ({ workspaceId: 1 })) }))
+vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async () => 'us') }))
 
 const { rerunChatCompletions } = await import('./llm')
 
@@ -23,6 +24,15 @@ describe('rerunChatCompletions', () => {
         expect(response.headers.get('content-length')).toBeNull()
         expect(response.headers.get('content-type')).toBe('application/json')
         await expect(response.text()).resolves.toBe(answer)
+    })
+
+    it('runs the Rerun models on the route of the box’s workspace', async () => {
+        const upstream = vi.fn(async () => Response.json({ choices: [] }))
+        vi.stubGlobal('fetch', upstream)
+
+        await rerunChatCompletions(request())
+
+        expect(String((upstream.mock.calls[0] as unknown[])[0])).toBe('https://us.openrouter.ai/api/v1/chat/completions')
     })
 
     it('answers without a key in the OpenAI error shape, with a status the engine neither retries nor reads as overloaded', async () => {

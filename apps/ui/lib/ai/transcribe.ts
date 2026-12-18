@@ -1,3 +1,5 @@
+import { openRouterApiBase, type AiRegion } from '@rerun/contracts'
+
 import { AppError } from '@/lib/i18n/action-error'
 
 // Speech-to-text for the composer's voice messages. Whisper large v3 turbo through OpenRouter,
@@ -9,20 +11,21 @@ import { AppError } from '@/lib/i18n/action-error'
 //
 // Base64 JSON rather than the multipart form: it is the shape that carries the provider block.
 
-const ENDPOINT = 'https://openrouter.ai/api/v1/audio/transcriptions'
 const MODEL = process.env.RERUN_TRANSCRIBE_MODEL ?? 'openai/whisper-large-v3-turbo'
+// No provider of the Europe route serves Whisper (17/12/2026): Mistral's transcription model does.
+const EU_MODEL = process.env.RERUN_TRANSCRIBE_EU_MODEL ?? 'mistralai/voxtral-mini-transcribe'
 
-export async function transcribeAudio(audio: Uint8Array, format: string, signal?: AbortSignal): Promise<string> {
+// `region`: the route of the workspace whose audio it is.
+export async function transcribeAudio(audio: Uint8Array, format: string, signal?: AbortSignal, region: AiRegion = 'global'): Promise<string> {
     const apiKey = process.env.OPENROUTER_API_KEY
     if (!apiKey) throw new AppError('transcriptionNotConfigured')
 
-    const res = await fetch(ENDPOINT, {
+    const res = await fetch(`${openRouterApiBase(region)}/audio/transcriptions`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            model: MODEL,
             input_audio: { data: Buffer.from(audio).toString('base64'), format },
-            provider: { order: ['groq'], allow_fallbacks: true },
+            ...(region === 'eu' ? { model: EU_MODEL } : { model: MODEL, provider: { order: ['groq'], allow_fallbacks: true } }),
         }),
         signal,
     })

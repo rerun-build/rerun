@@ -27,6 +27,7 @@ vi.mock('@/lib/engine/client', () => ({
 }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(), upsertRegistryEntry: vi.fn() }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
+vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async () => 'global'), aiHelperOn: vi.fn(async () => true) }))
 vi.mock('@/lib/apps/attachments', () => ({ summarizeAttachments: vi.fn(async () => []) }))
 vi.mock('@/lib/apps/connections', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/connections')>()), claimQuota: vi.fn(async () => true) }))
 vi.mock('@/lib/apps/linkup/client', async importOriginal => ({

@@ -10,6 +10,7 @@ import { fakeSupabase, tableResolver } from '@/test/supabase-fake'
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: vi.fn(async () => ({ host: 'box', apiKey: 'key' })) }))
 vi.mock('@/lib/engine/client', () => ({ fireTrigger: vi.fn(async () => ({ fired: true })) }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
+vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async () => 'global'), aiHelperOn: vi.fn(async () => true) }))
 vi.mock('@/lib/apps/attachments', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/attachments')>()), summarizeAttachments: vi.fn(async () => []) }))
 vi.mock('@/lib/apps/connections', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/connections')>()), claimQuota: vi.fn(async () => true) }))
 

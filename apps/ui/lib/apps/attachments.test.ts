@@ -140,7 +140,7 @@ describe('summarizeAttachments', () => {
         vi.mocked(transcribeAudio).mockResolvedValue('On se voit demain à 10h')
         const [summary] = await summarizeAttachments({ accountId: 'acc', connectionId: 'conn-1', attachments: [voice], base: {}, budgetMs: 1_000 })
         expect(downloadAttachment).toHaveBeenCalledWith('acc', { message_id: '3EB0' }, expect.any(AbortSignal))
-        expect(transcribeAudio).toHaveBeenCalledWith(Buffer.from('opus'), 'ogg', expect.any(AbortSignal))
+        expect(transcribeAudio).toHaveBeenCalledWith(Buffer.from('opus'), 'ogg', expect.any(AbortSignal), undefined)
         expect(summary).toMatchObject({
             type: 'audio',
             name: 'audio-3EB0.ogg',

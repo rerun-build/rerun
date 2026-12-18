@@ -19,12 +19,14 @@ vi.mock('@/app/api/_auth/access', () => ({
     requireLightSessionActor: async () => ({ kind: 'user', userId: 'user-1', workspaceId: 7 }),
 }))
 vi.mock('@/app/api/_services/chat.service', () => ({
-    resolveAgentTarget: async () => ({ conn: { host: 'engine' }, engineAgentId: 'engine-ada' }),
+    resolveAgentTarget: async () => ({ conn: { host: 'engine', workspaceId: 7 }, engineAgentId: 'engine-ada' }),
     createSessionRow: mocks.createSessionRow,
     updateSessionStatus: vi.fn(async () => {}),
 }))
 vi.mock('@/app/api/_services/notification-audience.service', () => ({ participantIdOf: () => 'user-1', recordSessionParticipant: vi.fn(async () => {}) }))
 vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: mocks.generateSessionTitle }))
+// The workspace of these tests runs on the Europe route: what reads its content goes there.
+vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async () => 'eu'), aiHelperOn: vi.fn(async () => true) }))
 vi.mock('@/lib/ai/reformulate-kickoff', () => ({ reformulateKickoff: async (text: string) => `Reformulated: ${text}` }))
 vi.mock('@/lib/brand/connection', () => ({ offersTeamRequests: async () => false }))
 vi.mock('@/lib/engine/client', () => ({ chat: mocks.chat, supportsCoworkerIntro: mocks.supportsCoworkerIntro }))
@@ -53,22 +55,22 @@ describe('startKickoff', () => {
 
     it('sends the brief as it is, and titles the conversation from it', async () => {
         expect(await startKickoff('ada', { kickoff: 'Sort my inbox' }, AUTHOR)).toEqual({ ok: true, sessionId: 'session-1', runId: 'run-1' })
-        expect(mocks.chat).toHaveBeenCalledWith({ host: 'engine' }, 'engine-ada', expect.objectContaining({ message: 'Sort my inbox' }))
+        expect(mocks.chat).toHaveBeenCalledWith({ host: 'engine', workspaceId: 7 }, 'engine-ada', expect.objectContaining({ message: 'Sort my inbox' }))
         expect(mocks.chat.mock.calls[0][2]).not.toHaveProperty('userLanguage')
         expect(mocks.createSessionRow).toHaveBeenCalledWith('ada', 'engine-session', 'Sort my inbox', null, undefined, 'thread', 'Sort my inbox')
-        expect(mocks.generateSessionTitle).toHaveBeenCalledWith('Sort my inbox')
+        expect(mocks.generateSessionTitle).toHaveBeenCalledWith('Sort my inbox', 'eu')
     })
 
     it('has a coworker with no job introduce itself, in the language of the app, under its own name', async () => {
         expect(await startKickoff('ada', { intro: { name: 'Ada', language: 'French' } }, AUTHOR)).toEqual({ ok: true, sessionId: 'session-1', runId: 'run-1' })
-        expect(mocks.chat).toHaveBeenCalledWith({ host: 'engine' }, 'engine-ada', expect.objectContaining({ message: COWORKER_INTRO_MARKER, userLanguage: 'French' }))
+        expect(mocks.chat).toHaveBeenCalledWith({ host: 'engine', workspaceId: 7 }, 'engine-ada', expect.objectContaining({ message: COWORKER_INTRO_MARKER, userLanguage: 'French' }))
         expect(mocks.createSessionRow).toHaveBeenCalledWith('ada', 'engine-session', 'Ada', null, undefined, 'thread', null)
         expect(mocks.generateSessionTitle).not.toHaveBeenCalled()
     })
 
     it('prefers the job to the introduction when it has one', async () => {
         await startKickoff('ada', { description: 'Find leads', intro: { name: 'Ada' } }, AUTHOR)
-        expect(mocks.chat).toHaveBeenCalledWith({ host: 'engine' }, 'engine-ada', expect.objectContaining({ message: 'Reformulated: Find leads' }))
+        expect(mocks.chat).toHaveBeenCalledWith({ host: 'engine', workspaceId: 7 }, 'engine-ada', expect.objectContaining({ message: 'Reformulated: Find leads' }))
     })
 
     it('leaves the chat of a coworker empty when its engine cannot read the introduction cue', async () => {

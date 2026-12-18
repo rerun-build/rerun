@@ -36,6 +36,6 @@ export async function forkConversationMessage(sessionId: string, messageId: stri
     const forkId = await createSessionRow(ctx.agentId, forked.sessionId, seed, null, 'dashboard', 'thread', seed, origin.owner_user_id)
     await recordTranscriptEnd(forkId, [{ id: `${ENGINE_MESSAGE_ID_PREFIX}${forked.sessionId}`, role: forked.role, parts: [{ type: 'text', text: forked.text }] }]).catch(err => console.error('[conversation] could not record the preview of a forked thread', err))
     await copyToShippedForemanRow(forkId)
-    if (seed) nameThreadAfter(forkId, seed)
+    if (seed) nameThreadAfter(forkId, seed, ctx.conn.workspaceId)
     return { sessionId: forkId, title: seedSessionTitle(seed) }
 }

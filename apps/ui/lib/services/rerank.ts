@@ -1,4 +1,5 @@
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
+import { openRouterApiBase, type AiRegion } from '@rerun/contracts'
 import { generateText } from 'ai'
 
 // LLM re-rank on top of the vector retrieval. pgvector gives good recall but query-to-
@@ -14,11 +15,13 @@ import { generateText } from 'ai'
 // fall back to the raw vector ranking rather than silently returning nothing.
 
 const RERANK_MODEL = process.env.RERUN_RERANK_MODEL ?? 'google/gemini-2.5-flash-lite'
+// No provider of the Europe or United States route serves the global one (17/12/2026).
+const RERANK_REGIONAL_MODEL = process.env.RERUN_RERANK_REGIONAL_MODEL ?? 'google/gemini-3.1-flash-lite'
 
-function rerankModel() {
+function rerankModel(region: AiRegion) {
     const apiKey = process.env.OPENROUTER_API_KEY
     if (!apiKey) return null
-    return createOpenAICompatible({ name: 'openrouter', apiKey, baseURL: 'https://openrouter.ai/api/v1' })(RERANK_MODEL)
+    return createOpenAICompatible({ name: 'openrouter', apiKey, baseURL: openRouterApiBase(region) })(region === 'global' ? RERANK_MODEL : RERANK_REGIONAL_MODEL)
 }
 
 // Pull the first JSON array out of the model's reply (tolerates code fences / stray prose).
@@ -35,9 +38,10 @@ function parseSlugs(text: string): string[] {
 
 export type RerankCandidate = { slug: string; name: string; summary: string }
 
-export async function rerankRelevant(query: string, candidates: RerankCandidate[]): Promise<string[]> {
+// `region`: the route of the workspace whose coworker searches.
+export async function rerankRelevant(query: string, candidates: RerankCandidate[], region: AiRegion = 'global'): Promise<string[]> {
     if (candidates.length === 0) return []
-    const model = rerankModel()
+    const model = rerankModel(region)
     if (!model) throw new Error('rerank: no OpenRouter key')
 
     const list = candidates.map(c => `- ${c.slug}: ${c.name} — ${c.summary}`).join('\n')

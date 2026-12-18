@@ -1,3 +1,4 @@
+import type { AiRegion } from '@rerun/contracts'
 import { generateText } from 'ai'
 
 import { openrouter } from '@/lib/ai/openrouter'
@@ -18,9 +19,9 @@ export function titleSeedOf(firstMessage: string): string {
     return `${firstMessage.slice(0, HEAD_CHARS)}\n[...]\n${firstMessage.slice(-TAIL_CHARS)}`
 }
 
-export async function generateSessionTitle(firstMessage: string): Promise<string> {
+export async function generateSessionTitle(firstMessage: string, region: AiRegion = 'global'): Promise<string> {
     const { text } = await generateText({
-        model: openrouter('anthropic/claude-haiku-4.5'),
+        model: openrouter('anthropic/claude-haiku-4.5', region),
         prompt: sessionTitlePrompt(titleSeedOf(firstMessage)),
         maxOutputTokens: 60,
         abortSignal: AbortSignal.timeout(15_000),

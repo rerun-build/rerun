@@ -9,6 +9,9 @@ vi.mock('@ai-sdk/openai-compatible', () => ({
 
 vi.mock('ai', () => ({ embed: vi.fn(async () => ({ embedding: [0.1, 0.2] })) }))
 
+// Workspace 8 runs on the Europe route, 9 on the US one.
+vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async (workspaceId: number) => (workspaceId === 8 ? 'eu' : workspaceId === 9 ? 'us' : 'global')) }))
+
 const originalEmbedKey = process.env.RERUN_EMBED_API_KEY
 const originalOpenRouterKey = process.env.OPENROUTER_API_KEY
 
@@ -85,12 +88,20 @@ describe('embedTextShared', () => {
 
         const fromTheHub = embedTextShared(7, 'what did we decide on pricing?')
         const fromTheEngine = embedTextShared(7, 'what did we decide on pricing?')
+        await vi.waitFor(() => expect(embed).toHaveBeenCalled())
         land({ embedding: [0.5] })
 
         await expect(fromTheHub).resolves.toEqual([0.5])
         await expect(fromTheEngine).resolves.toEqual([0.5])
         await expect(embedTextShared(7, 'what did we decide on pricing?')).resolves.toEqual([0.5])
         expect(embed).toHaveBeenCalledTimes(1)
+    })
+
+    it('embeds a workspace’s text on its route: the EU address in Europe, the global one elsewhere', async () => {
+        await embedTextShared(8, 'a text kept in Europe')
+        await embedTextShared(9, 'a text of a US workspace')
+
+        expect(vi.mocked(createOpenAICompatible).mock.calls.map(([options]) => options.baseURL)).toEqual(['https://eu.openrouter.ai/api/v1', 'https://openrouter.ai/api/v1'])
     })
 
     it('keeps the workspaces and the texts apart', async () => {

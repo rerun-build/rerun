@@ -1,3 +1,4 @@
+import type { AiRegion } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { evidenceForPrompt } from './evidence'
@@ -38,7 +39,7 @@ function prompt(dossier: CompanyDossier): string {
     return [`Company: ${dossier.companyName ?? 'unknown name'}`, dossier.existingAgents.length ? `Coworkers they already have:\n${dossier.existingAgents.map(agent => `- ${agent.name}: ${agent.description}`).join('\n')}` : 'They have no coworker yet.', `Facts:\n${evidenceForPrompt(dossier.evidence)}`].join('\n\n')
 }
 
-export async function diagnose(dossier: CompanyDossier) {
-    const { object, cost } = await generateIdeasObject({ schema: diagnosisSchema, system: SYSTEM, prompt: prompt(dossier) })
+export async function diagnose(dossier: CompanyDossier, region?: AiRegion) {
+    const { object, cost } = await generateIdeasObject({ schema: diagnosisSchema, system: SYSTEM, prompt: prompt(dossier), region })
     return { opportunities: object.opportunities satisfies Opportunity[], cost }
 }

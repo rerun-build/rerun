@@ -1,5 +1,7 @@
 import { after } from 'next/server'
-import { PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, RERUN_BUDGET_ERROR_CODE, rerunTierOf, withAnthropicCacheBreakpoints, type CatalogEntry, type PromptCacheTtl } from '@rerun/contracts'
+import { openRouterApiBase, PROMPT_CACHE_TTL_HEADER, promptCacheTtlOf, RERUN_BUDGET_ERROR_CODE, rerunTierOf, withAnthropicCacheBreakpoints, type AiRegion, type CatalogEntry, type PromptCacheTtl } from '@rerun/contracts'
+import { notInRegionAnswer } from '@/lib/ai/openrouter'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { RERUN_TIER_REASONING, RERUN_UPSTREAM_MODELS } from '@/lib/engine/constants'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { meteredFetch, type OpenRouterUsage } from '@/ee/lib/billing/openrouter-usage'
@@ -9,7 +11,8 @@ import { addWorkspaceKeySpend, markModelKey, openModelKey, workspaceKeySpentThis
 import { routeModel, upstreamModelOf, type WorkspaceModelPlan } from './workspace-model-route'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, RERUN_CREDIT_PAUSED_ERROR, recordOrganizationKeyUsage, recordRerunUsage } from '@/ee/services/rerunBudget.service'
 
-const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions'
+// The workspace's route: the same key reaches only that region's providers on eu. or us.openrouter.ai.
+const completionsUrl = (region: AiRegion) => `${openRouterApiBase(region)}/chat/completions`
 
 // An OpenAI model on OpenRouter caches its prompt on its own, an Anthropic one only when asked, and
 // the boxes cannot ask on the `rerun` provider: they do not know what model a tier runs. The
@@ -20,6 +23,22 @@ const ANTHROPIC_PROVIDER = { provider: { order: ['anthropic'] } }
 
 // A model the workspace's organization does not offer it: refused, never swapped for another.
 export const MODEL_NOT_ALLOWED_ERROR = 'rerun_model_not_allowed'
+
+// The OpenRouter model a coworker on the Rerun connection runs, as this proxy would send it: the
+// organization's catalogue first, Rerun's tiers otherwise. Null for a model the organization refuses.
+export async function rerunUpstreamModel(workspaceId: number, model: string): Promise<string | null> {
+    const plan = await workspaceModelPlanOf(workspaceId)
+    if (!plan) return RERUN_UPSTREAM_MODELS[rerunTierOf(model)]
+    const route = routeModel(plan, model)
+    return 'refused' in route ? null : upstreamModelOf(route.entry, RERUN_UPSTREAM_MODELS)
+}
+
+// The OpenRouter key that pays for a workspace's models: its own, else its organization's. Null while
+// the Rerun credit pays.
+export async function workspaceModelKey(workspaceId: number): Promise<string | null> {
+    const key = (await workspaceModelPlanOf(workspaceId))?.key
+    return key ? openModelKey(key) : null
+}
 
 export async function POST(req: Request) {
     const header = req.headers.get('authorization') ?? ''
@@ -45,11 +64,11 @@ export async function POST(req: Request) {
     const cacheTtl = promptCacheTtlOf(req.headers.get(PROMPT_CACHE_TTL_HEADER))
 
     // A workspace of an organization picks from its catalogue, allowed entries only.
-    const plan = await workspaceModelPlanOf(resolved.workspaceId)
+    const [plan, region] = await Promise.all([workspaceModelPlanOf(resolved.workspaceId), workspaceAiRegion(resolved.workspaceId)])
     if (plan) {
         const route = routeModel(plan, body.model)
         if ('refused' in route) return Response.json({ error: MODEL_NOT_ALLOWED_ERROR }, { status: 403 })
-        if (plan.key) return withModelKey(req, body, { workspaceId: resolved.workspaceId, plan, key: plan.key, entry: route.entry, cacheTtl })
+        if (plan.key) return withModelKey(req, body, { workspaceId: resolved.workspaceId, plan, key: plan.key, entry: route.entry, cacheTtl, region })
         if (route.entry.tier) tier = route.entry.tier
     }
     const model = RERUN_UPSTREAM_MODELS[tier]
@@ -91,17 +110,17 @@ export async function POST(req: Request) {
     // A box that hangs up stops a streaming generation, and its bill, upstream. A non-streaming one
     // runs to the end and is billed in full whatever we do, so its answer is left to arrive: aborting
     // it would only lose the usage frame `settle` needs.
-    const upstream = await meteredFetch(settle, rerunCreditPriceMultiplier() === 1 ? {} : { billedMicros: rerunCreditBilledMicros })(OPENROUTER_URL, {
+    const upstream = await meteredFetch(settle, rerunCreditPriceMultiplier() === 1 ? {} : { billedMicros: rerunCreditBilledMicros })(completionsUrl(region), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${demoKey}` },
         body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body, cacheTtl), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
         signal: body.stream === true ? req.signal : undefined,
     })
     if (!upstream.ok) after(() => logUpstreamRefusal(upstream.clone(), { workspaceId: budget.workspaceId, engineAgentId, model }))
-    return upstream
+    return (!upstream.ok && (await notInRegionAnswer(upstream, region))) || upstream
 }
 
-type KeyCall = { workspaceId: number; plan: WorkspaceModelPlan; key: NonNullable<WorkspaceModelPlan['key']>; entry: CatalogEntry; cacheTtl: PromptCacheTtl }
+type KeyCall = { workspaceId: number; plan: WorkspaceModelPlan; key: NonNullable<WorkspaceModelPlan['key']>; entry: CatalogEntry; cacheTtl: PromptCacheTtl; region: AiRegion }
 
 // The workspace of an organization whose models a key pays for, its own or the organization's: the
 // catalogue's model, the key, the cap, and no credit taken. The credit is not even read, so one never
@@ -121,7 +140,7 @@ async function withModelKey(req: Request, body: Record<string, unknown>, call: K
     }
     // Only Rerun's own tiers keep Rerun's reasoning: a model the organization picked takes what the box sent.
     const reasoning = entry.tier && model === RERUN_UPSTREAM_MODELS[entry.tier] ? RERUN_TIER_REASONING[entry.tier] : undefined
-    const upstream = await meteredFetch(settle)(OPENROUTER_URL, {
+    const upstream = await meteredFetch(settle)(completionsUrl(call.region), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${openModelKey(key)}` },
         body: JSON.stringify({ ...(model.startsWith('anthropic/') ? { ...withAnthropicCacheBreakpoints(body, call.cacheTtl), ...ANTHROPIC_PROVIDER } : body), model, ...(reasoning ? { reasoning } : {}) }),
@@ -132,7 +151,7 @@ async function withModelKey(req: Request, body: Record<string, unknown>, call: K
     const keyError = upstream.status === 402 ? 'out_of_funds' : upstream.status === 401 ? 'refused' : upstream.ok ? null : key.error
     if (keyError !== key.error) after(() => markModelKey(key.owner, keyError))
     if (!upstream.ok) after(() => logUpstreamRefusal(upstream.clone(), { workspaceId, engineAgentId, model }))
-    return upstream
+    return (!upstream.ok && (await notInRegionAnswer(upstream, call.region))) || upstream
 }
 
 // The answer has gone to the box by then: a debit or a record that did not land can only be said here.

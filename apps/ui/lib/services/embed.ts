@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto'
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
+import { openRouterApiBase, type AiRegion } from '@rerun/contracts'
 import { embed, embedMany } from 'ai'
+
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import type { ServiceManifest } from './manifest'
 
 // Embeddings for the service library's semantic search and engine memory recall, via
@@ -9,13 +12,15 @@ import type { ServiceManifest } from './manifest'
 // the `vector(1536)` columns stay consistent.
 // Returns null when no key is configured — callers fall back to keyword search.
 
-const EMBED_BASE_URL = process.env.RERUN_EMBED_BASE_URL ?? 'https://openrouter.ai/api/v1'
+// The Europe route serves this model from the EU. The US route does not serve it at all, and only OpenAI,
+// a US provider, runs it: a workspace there keeps the global address, so its vectors stay the same.
+const embedBaseUrl = (region: AiRegion) => process.env.RERUN_EMBED_BASE_URL ?? openRouterApiBase(region === 'eu' ? 'eu' : 'global')
 const EMBED_MODEL = process.env.RERUN_EMBED_MODEL ?? 'openai/text-embedding-3-small'
 
-function embedModel() {
+function embedModel(region: AiRegion = 'global') {
     const apiKey = process.env.RERUN_EMBED_API_KEY
     if (!apiKey) return null
-    return createOpenAICompatible({ name: 'openrouter', apiKey, baseURL: EMBED_BASE_URL }).textEmbeddingModel(EMBED_MODEL)
+    return createOpenAICompatible({ name: 'openrouter', apiKey, baseURL: embedBaseUrl(region) }).textEmbeddingModel(EMBED_MODEL)
 }
 
 // The model refuses anything past 8192 tokens, and a long memory or report is well past it. Four
@@ -27,8 +32,8 @@ const EMBED_MAX_CHARS = 16_000
 const EMBED_RETRY_CHARS = 6_000
 const TOO_LONG = /maximum (input|context) length|too many tokens/i
 
-export async function embedText(text: string): Promise<number[] | null> {
-    const model = embedModel()
+export async function embedText(text: string, region: AiRegion = 'global'): Promise<number[] | null> {
+    const model = embedModel(region)
     if (!model) return null
     try {
         const { embedding } = await embed({ model, value: text.slice(0, EMBED_MAX_CHARS) })
@@ -72,7 +77,7 @@ export function embedTextShared(workspaceId: number, text: string): Promise<numb
         for (const [other, entry] of shared) if (entry.until <= now) shared.delete(other)
         if (shared.size >= SHARED_MAX) shared.clear()
     }
-    const vector = embedText(text)
+    const vector = workspaceAiRegion(workspaceId).then(region => embedText(text, region))
     const entry = { vector, until: now + SHARED_MS }
     shared.set(key, entry)
     const forget = () => {

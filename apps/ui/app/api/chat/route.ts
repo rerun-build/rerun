@@ -232,7 +232,7 @@ async function send(request: Request) {
             // General keeps its name; a thread is named after what it opens with, unless someone
             // renamed it while the title was being written.
             if (!install && !general && !pickUp) {
-                nameThreadAfter(rowId, sessionTitleSeed)
+                nameThreadAfter(rowId, sessionTitleSeed, workspaceId)
             }
             return rowId
         },

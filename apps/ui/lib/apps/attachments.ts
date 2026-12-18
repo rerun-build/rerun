@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import type { AiRegion } from '@rerun/contracts'
 import { transcribeAudio } from '@/lib/ai/transcribe'
 import { appUrl } from '@/lib/app-url'
 import { ATTACHMENT_PATH, ATTACHMENT_REF_KEYS, downloadAttachment, type AttachmentRef } from './linkup/client'
@@ -202,12 +203,12 @@ export async function readCapped(stream: ReadableStream<Uint8Array>, maxBytes: n
 
 export type Transcription = { transcript: string } | { transcriptError: string }
 
-export async function transcribeStream(stream: ReadableStream<Uint8Array>, format: string, signal?: AbortSignal): Promise<Transcription> {
+export async function transcribeStream(stream: ReadableStream<Uint8Array>, format: string, signal?: AbortSignal, region?: AiRegion): Promise<Transcription> {
     try {
         const audio = await readCapped(stream, TRANSCRIBE_MAX_BYTES)
         if (!audio) return { transcriptError: `The audio is over ${TRANSCRIBE_MAX_BYTES / 1024 / 1024} MB, too long to transcribe.` }
         if (audio.byteLength === 0) return { transcriptError: 'The audio file is empty.' }
-        return { transcript: await transcribeAudio(audio, format, signal) }
+        return { transcript: await transcribeAudio(audio, format, signal, region) }
     } catch (err) {
         return { transcriptError: err instanceof Error && err.name !== 'TimeoutError' && err.name !== 'AbortError' ? err.message : 'The transcription took too long.' }
     }
@@ -253,7 +254,7 @@ function summaryOf(attachment: LinkupAttachment, ref: AttachmentRef | null, conn
 
 // Every voice note is transcribed before the coworker wakes, within `budgetMs`: past it the coworker
 // wakes without the words and fetches them itself with the download tool.
-export async function summarizeAttachments(input: { accountId: string; connectionId: string; attachments: LinkupAttachment[]; base: AttachmentRef; budgetMs: number }): Promise<AttachmentSummary[]> {
+export async function summarizeAttachments(input: { accountId: string; connectionId: string; attachments: LinkupAttachment[]; base: AttachmentRef; budgetMs: number; region?: AiRegion }): Promise<AttachmentSummary[]> {
     const signal = AbortSignal.timeout(input.budgetMs)
     return Promise.all(
         input.attachments.map(async (attachment, index) => {
@@ -267,7 +268,7 @@ export async function summarizeAttachments(input: { accountId: string; connectio
                     discardBody(file.body)
                     return { ...summary, transcript: null, transcriptError: 'This audio format cannot be transcribed.' }
                 }
-                const result = await transcribeStream(file.body, format, signal)
+                const result = await transcribeStream(file.body, format, signal, input.region)
                 return 'transcript' in result ? { ...summary, transcript: result.transcript } : { ...summary, transcript: null, ...result }
             } catch (err) {
                 const timedOut = signal.aborted || (err instanceof Error && (err.name === 'TimeoutError' || err.name === 'AbortError'))

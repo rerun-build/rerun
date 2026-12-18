@@ -1,4 +1,5 @@
 import { callableEngineAgentIds, requireLightSessionActor, type Actor } from '@/app/api/_auth/access'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { createSessionRow, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { participantIdOf, recordSessionParticipant } from '@/app/api/_services/notification-audience.service'
 import { reformulateKickoff } from '@/lib/ai/reformulate-kickoff'
@@ -33,7 +34,7 @@ export async function startKickoff(agentId: string, input: KickoffInput, author:
     try {
         const kickoff = input.kickoff?.trim()
         const description = input.description?.trim()
-        const brief = kickoff || (description ? await reformulateKickoff(description).catch(() => description) : '')
+        const brief = kickoff || (description ? await reformulateKickoff(description, target.conn.workspaceId ? await workspaceAiRegion(target.conn.workspaceId) : undefined).catch(() => description) : '')
         // An engine that cannot read the cue would answer it as a message: its chat is left empty instead.
         const intro = !brief && input.intro && (await supportsCoworkerIntro(target.conn)) ? input.intro : null
         const message = brief || (intro ? COWORKER_INTRO_MARKER : '')
@@ -57,7 +58,7 @@ export async function startKickoff(agentId: string, input: KickoffInput, author:
         if (caller.kind === 'user') await recordSessionParticipant(sessionId, participantIdOf(caller))
         if (intro) return { ok: true, sessionId, runId }
 
-        nameThreadAfter(sessionId, message)
+        nameThreadAfter(sessionId, message, target.conn.workspaceId)
 
         return { ok: true, sessionId, runId }
     } catch (err) {

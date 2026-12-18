@@ -4,6 +4,7 @@ import { attachmentExtension, attachmentUrl, audioFormatOf, baseMime, parseAttac
 import { downloadAttachment } from './linkup/client'
 import { AppToolRefusal, type AppTool, type AppToolContext } from './tools'
 import { discardBody } from '@/lib/net/discard-body'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 
 // The one tool both apps share: a file somebody sent, made usable. The bytes are streamed once from
 // Linkup, into the coworker's files and, for a voice note asked to be transcribed, to Whisper.
@@ -37,6 +38,12 @@ export async function copyToFiles(context: FileCopyTarget, body: ReadableStream<
     }
 }
 
+// The route of the workspace whose machine the coworker runs on.
+async function regionOf(context: AppToolContext) {
+    const { workspaceId } = await context.engine()
+    return workspaceId ? workspaceAiRegion(workspaceId) : undefined
+}
+
 async function runDownload(context: AppToolContext, params: Record<string, unknown>): Promise<unknown> {
     const ref = parseAttachmentRef(params)
     if (!ref) throw new AppToolRefusal('Pass the download_url of the attachment exactly as the conversation or your wake payload gave it. Its `url` field is not a download link.')
@@ -50,7 +57,7 @@ async function runDownload(context: AppToolContext, params: Record<string, unkno
     const [toFiles, toTranscript] = format ? file.body.tee() : [file.body, null]
     const [copy, transcription] = await Promise.all([
         copyToFiles(context, toFiles, name, file.size),
-        toTranscript && format ? transcribeStream(toTranscript, format, AbortSignal.timeout(TRANSCRIBE_TIMEOUT_MS)) : Promise.resolve<Transcription | null>(null),
+        toTranscript && format ? transcribeStream(toTranscript, format, AbortSignal.timeout(TRANSCRIBE_TIMEOUT_MS), await regionOf(context)) : Promise.resolve<Transcription | null>(null),
     ])
 
     const copied = 'fileError' in copy ? { fileError: `${copy.fileError} Use the url.` } : copy

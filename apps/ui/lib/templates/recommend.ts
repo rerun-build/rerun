@@ -4,7 +4,7 @@
 import { generateObject } from 'ai'
 import { z } from 'zod'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { TemplateCategory } from '@rerun/contracts'
+import type { AiRegion, TemplateCategory } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { hasOpenRouterKey, openrouter } from '@/lib/ai/openrouter'
@@ -256,7 +256,7 @@ export function resolvePicks(shortlist: TemplateCandidate[], picks: { slug: stri
     return resolved
 }
 
-async function pickWithModel(shortlist: TemplateCandidate[], answers: OnboardingAnswers | null, context: RecommendContext, appUrl: string): Promise<TemplateRecommendation[] | null> {
+async function pickWithModel(shortlist: TemplateCandidate[], answers: OnboardingAnswers | null, context: RecommendContext, appUrl: string, region?: AiRegion): Promise<TemplateRecommendation[] | null> {
     if (!hasOpenRouterKey()) return null
 
     // Built from the shortlist at call time: constrained decoding is what actually stops the model
@@ -280,7 +280,7 @@ async function pickWithModel(shortlist: TemplateCandidate[], answers: Onboarding
 
     try {
         const { object } = await generateObject({
-            model: openrouter(RECOMMEND_MODEL),
+            model: openrouter(RECOMMEND_MODEL, region),
             schema,
             system: `${VOICE}\n\n${ROLE}`,
             prompt: describeContext(answers, shortlist, context),
@@ -302,12 +302,12 @@ export type RecommendResult = { ok: true; picks: TemplateRecommendation[] } | { 
  * come off the row, so the worst a bad generation can produce is a clumsy sentence, never a dead
  * link or a template nobody can install.
  */
-export async function recommendTemplates(candidates: TemplateCandidate[], answers: OnboardingAnswers | null, options: { appUrl: string; now?: Date; useModel?: boolean }): Promise<RecommendResult> {
+export async function recommendTemplates(candidates: TemplateCandidate[], answers: OnboardingAnswers | null, options: { appUrl: string; now?: Date; useModel?: boolean; region?: AiRegion }): Promise<RecommendResult> {
     const context = recommendContext(answers, options.now ?? new Date())
     const shortlist = shortlistTemplates(candidates, context)
     // Checked before the model runs, so a skipped email costs nothing.
     if (shortlist.length < MIN_PICKS) return { ok: false, reason: 'too_few' }
 
-    const picked = options.useModel === false ? null : await pickWithModel(shortlist, answers, context, options.appUrl)
+    const picked = options.useModel === false ? null : await pickWithModel(shortlist, answers, context, options.appUrl, options.region)
     return { ok: true, picks: picked ?? fallback(shortlist, options.appUrl) }
 }

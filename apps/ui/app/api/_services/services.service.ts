@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, parseServiceRegistryKey, vaultAccountLabel, type VaultItemSummary, reportBestEffortFailure } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, parseServiceRegistryKey, vaultAccountLabel, type AiRegion, type VaultItemSummary, reportBestEffortFailure } from '@rerun/contracts'
 
 import { requireLightSessionActor, signerIdOf, type Actor, agentRowIdOf } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/ownership'
@@ -43,6 +43,7 @@ import {
     upsertRegistryEntry,
 } from '@/lib/services/registry'
 import { rerankRelevant } from '@/lib/services/rerank'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import { sanitizeIlike } from '@/lib/search/ilike'
@@ -186,7 +187,8 @@ function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus
 // there's no query or no embedding key configured — nothing breaks before the backfill.
 export async function searchServices(agentId: string, query?: string, category?: string, actor?: Actor): Promise<{ results: ServiceSearchResult[] }> {
     const [installed, { offered, workspaceId }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
-    const results = await searchCatalog(installed, await editionOf(workspaceId), query, category)
+    const [edition, region] = await Promise.all([editionOf(workspaceId), workspaceId ? workspaceAiRegion(workspaceId) : undefined])
+    const results = await searchCatalog(installed, edition, query, category, region)
     return { results: await onlyServedInWorkspace(onlyOfferedPaidApps(results, offered), workspaceId) }
 }
 
@@ -231,9 +233,10 @@ async function shortlistCandidates(
     category: string | undefined,
     vectorCount: number,
     keywordLimit = 50,
+    region: AiRegion = 'global',
 ): Promise<{ rows: Array<CatalogRow & { similarity?: number }>; viaVector: boolean }> {
     if (q) {
-        const embedding = await embedText(q).catch(() => null)
+        const embedding = await embedText(q, region).catch(() => null)
         if (embedding) {
             const { data } = await supabase.rpc('match_services', {
                 query_embedding: toVectorLiteral(embedding),
@@ -294,7 +297,8 @@ async function literalMatches(
 // first and bypass the re-rank gate (they are exactly what the user typed), then the semantic
 // results fill in, deduped by slug. The `installed` map is the only per-agent input — pass an
 // empty map for the agent-less catalog browse.
-async function searchCatalog(installed: Map<string, AgentServiceStatus>, edition: Edition, query?: string, category?: string): Promise<ServiceSearchResult[]> {
+// `region`: the route of the workspace whose coworker searches, which embeds and re-ranks its query.
+async function searchCatalog(installed: Map<string, AgentServiceStatus>, edition: Edition, query?: string, category?: string, region: AiRegion = 'global'): Promise<ServiceSearchResult[]> {
     const supabase = createServiceRoleClient()
     const q = (query ?? '').trim()
 
@@ -305,7 +309,7 @@ async function searchCatalog(installed: Map<string, AgentServiceStatus>, edition
 
     const [literal, semantic] = await Promise.all([
         literalMatches(supabase, q, category, LITERAL_MATCH_LIMIT),
-        semanticCatalog(supabase, installed, edition, q, category),
+        semanticCatalog(supabase, installed, edition, q, category, region),
     ])
 
     const seen = new Set<string>()
@@ -331,8 +335,9 @@ async function semanticCatalog(
     edition: Edition,
     q: string,
     category: string | undefined,
+    region: AiRegion,
 ): Promise<ServiceSearchResult[]> {
-    const { rows, viaVector } = await shortlistCandidates(supabase, q, category, CANDIDATE_COUNT)
+    const { rows, viaVector } = await shortlistCandidates(supabase, q, category, CANDIDATE_COUNT, undefined, region)
 
     if (viaVector) {
         const vrows = rows as Array<CatalogRow & { similarity: number }>
@@ -340,7 +345,7 @@ async function semanticCatalog(
         try {
             // Haiku keeps only the candidates that genuinely match — or none, in
             // which case the semantic half is empty and only literal matches remain.
-            const ranked = await rerankRelevant(q, vrows.map(r => ({ slug: r.slug, name: r.name, summary: r.summary })))
+            const ranked = await rerankRelevant(q, vrows.map(r => ({ slug: r.slug, name: r.name, summary: r.summary })), region)
             const ordered = ranked.map(slug => bySlug.get(slug)).filter((r): r is CatalogRow & { similarity: number } => Boolean(r))
             return ordered.map(s => toSearchResult(s, installed, edition, s.similarity))
         } catch {

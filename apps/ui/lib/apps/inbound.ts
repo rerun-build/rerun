@@ -11,6 +11,7 @@ import { routedSubscribers, type SenderRouting } from '@/lib/apps/routing'
 import { isAppSlug, type AppSlug } from '@/lib/apps/types'
 import { accessOfRow, CHAT_ACCESS_COLUMNS, wakesOnChatAndType, wakesOnKeywords } from '@/lib/apps/whatsapp/chat-access'
 import { fireTrigger } from '@/lib/engine/client'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
@@ -74,6 +75,7 @@ async function wakeSubscribers(supabase: Client, connection: InboundConnection, 
         attachments: envelope.event.attachments ?? [],
         base: definition.attachmentBase(envelope),
         budgetMs: TRANSCRIBE_BUDGET_MS,
+        region: await workspaceAiRegion(connection.workspace_id),
     })
     const words = message ? [message.text, ...attachments.map(attachment => attachment.transcript ?? '')].join('\n') : ''
     const subscribers = message ? reached.filter(binding => wakesOnKeywords(accessOfRow(binding), words)) : reached

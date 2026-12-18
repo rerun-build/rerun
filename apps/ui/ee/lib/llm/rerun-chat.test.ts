@@ -5,9 +5,11 @@ import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
 import { getWorkspaceBudgetByEngineKey, hasRemainingBudget, recordOrganizationKeyUsage, recordRerunUsage } from '@/ee/services/rerunBudget.service'
 import { markModelKey, workspaceKeySpentThisMonth, workspaceModelPlanOf } from '@/ee/services/organization-workspace-models.service'
 import type { WorkspaceModelPlan } from './workspace-model-route'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { POST } from './rerun-chat'
 
 vi.mock('next/server', () => ({ after: (fn: () => void) => fn() }))
+vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async () => 'global') }))
 vi.mock('@/ee/services/budgetNotification.service', () => ({ notifyBudgetExhausted: vi.fn() }))
 vi.mock('@/ee/services/rerunBudget.service', () => ({
     ensureCurrentPeriod: vi.fn(async (b: unknown) => b),
@@ -62,6 +64,26 @@ describe('POST /api/llm/chat/completions', () => {
         expect(await response.json()).toEqual({ error: 'rerun_credit_paused' })
         expect(fetchMock).not.toHaveBeenCalled()
         expect(notifyBudgetExhausted).not.toHaveBeenCalled()
+    })
+
+    it('calls the global address, and the EU one for a workspace on the Europe route', async () => {
+        const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ choices: [] }))
+
+        await POST(request())
+        vi.mocked(workspaceAiRegion).mockResolvedValueOnce('eu')
+        await POST(request())
+
+        expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual(['https://openrouter.ai/api/v1/chat/completions', 'https://eu.openrouter.ai/api/v1/chat/completions'])
+    })
+
+    it('says in a sentence the chat shows that Europe does not offer a model, instead of OpenRouter’s 404', async () => {
+        vi.mocked(workspaceAiRegion).mockResolvedValueOnce('eu')
+        vi.spyOn(globalThis, 'fetch').mockImplementation(async () => Response.json({ error: { message: 'No endpoints found supporting your data region.', code: 404 } }, { status: 404 }))
+
+        const response = await POST(request())
+
+        expect(response.status).toBe(403)
+        expect(((await response.json()) as { error: { code: string; message: string } }).error).toMatchObject({ code: 'rerun_model_not_in_region', message: expect.stringContaining('Europe') })
     })
 
     it('spends the dedicated Rerun key, not the hub key', async () => {
