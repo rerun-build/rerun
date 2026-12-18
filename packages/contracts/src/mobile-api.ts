@@ -468,8 +468,7 @@ export const mobilePages = {
     authBoard: { method: 'GET', path: '/render/app-auth', query: z.object({ theme: z.enum(['light', 'dark']) }) },
     // The viewer reads its socket and its mode from the fragment, which no request carries.
     desktopViewer: { method: 'GET', path: '/desktop-view' },
-    // `panel` opens one of its panels over the board, for what the app does not have.
-    webApp: { method: 'GET', path: '/', query: z.object({ agent: z.string().optional(), panel: z.enum(['vault']).optional() }) },
+    webApp: { method: 'GET', path: '/', query: z.object({ agent: z.string().optional() }) },
     // The Rewind story, drawn from the year the app hands it, with no session of its own.
     rewindStory: { method: 'GET', path: '/rewind-embed' },
 } satisfies Record<string, HubPage>

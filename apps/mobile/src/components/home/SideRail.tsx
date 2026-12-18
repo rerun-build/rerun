@@ -1,6 +1,5 @@
-import { hubPath, mobilePages, type WorkspaceSummary } from '@rerun/contracts'
+import type { WorkspaceSummary } from '@rerun/contracts'
 import { router } from 'expo-router'
-import * as WebBrowser from 'expo-web-browser'
 import { ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
@@ -19,20 +18,12 @@ import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { Section, SettingsRow } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
 import { MenuItem, MenuToggle, NativeMenu } from '@/components/ui/NativeMenu'
-import { environment } from '@/config/environment'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
 const RAIL_GUTTER = spacing.lg
 const LOGO = 44
 const ACCOUNT_HEIGHT = 56
-
-// A panel of the web app the rail opens until the app has its own.
-export type WebPanel = 'vault'
-
-function openWebPanel(panel: WebPanel) {
-    void WebBrowser.openBrowserAsync(`${environment.apiUrl}${hubPath(mobilePages.webApp, {}, { panel })}`)
-}
 
 // The plan of a workspace and how many coworkers it holds, as its row of the switcher says it.
 export function planLabel(workspace: Pick<WorkspaceSummary, 'plan' | 'subscribed' | 'coworkerCount'>, t: HomeTranslator): string {
@@ -65,7 +56,7 @@ export function SideRail() {
                 <Section title={t('rail.workspaceSection')}>
                     {!side?.docked && <SettingsRow label={t('rail.coworkers')} icon="users" accessory="chevron" onPress={() => leave()} />}
                     {features?.brain !== false && <SettingsRow label={t('rail.brain')} icon="brain" accessory="chevron" onPress={() => leave(() => router.push('/brain'))} />}
-                    {features?.vault !== false && <SettingsRow label={t('rail.vault')} icon="lock-keyhole" accessory="chevron" onPress={() => leave(() => openWebPanel('vault'))} />}
+                    {features?.vault !== false && <SettingsRow label={t('rail.vault')} icon="lock-keyhole" accessory="chevron" onPress={() => leave(() => router.push('/vault'))} />}
                 </Section>
                 <Section title={t('rail.moreSection')}>
                     <SettingsRow label={t('rail.settings')} icon="settings" accessory="chevron" onPress={() => leave(() => router.push('/settings'))} />

@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
-import * as WebBrowser from 'expo-web-browser'
 import type { ReactNode } from 'react'
 
 import { planLabel, SideRail } from '@/components/home/SideRail'
@@ -16,7 +15,6 @@ const mockWorkspaces = [
     { id: 2, name: 'Side project', iconUrl: null, plan: 'free', subscribed: false, coworkerCount: 1 },
 ]
 
-jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('@/components/ui/NativeMenu', () => {
     const { Pressable, Text } = jest.requireActual('react-native')
@@ -52,14 +50,14 @@ describe('the side rail', () => {
         expect(screen.getByText('Acme · Pro · 6 coworkers')).toBeTruthy()
     })
 
-    it('opens the settings, the Brain, and the Vault on the web', async () => {
+    it('opens the settings, the Brain, and the Vault', async () => {
         await render(<SideRail />)
         await fireEvent.press(screen.getByText('Settings'))
         expect(router.push).toHaveBeenCalledWith('/settings')
         await fireEvent.press(screen.getByText('Brain'))
         expect(router.push).toHaveBeenCalledWith('/brain')
         await fireEvent.press(screen.getByText('Vault and connectors'))
-        expect(new URL(jest.mocked(WebBrowser.openBrowserAsync).mock.calls.at(-1)![0]).searchParams.get('panel')).toBe('vault')
+        expect(router.push).toHaveBeenCalledWith('/vault')
     })
 
     it('leaves out what the organization switched off', async () => {
