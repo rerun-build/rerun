@@ -307,6 +307,10 @@
                 "label": "Genel",
                 "description": "Ad, logo, dil ve saat dilimi."
             },
+            "privacy": {
+                "label": "Gizlilik",
+                "description": "YZ nerede çalışır, neyi okur."
+            },
             "members": {
                 "label": "Üyeler",
                 "description": "Çalışma alanında kimlerin olduğu ve rolleri."

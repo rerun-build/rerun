@@ -39,5 +39,59 @@
         "paymentFailed": "ワークスペースを復元するには、先に支払い情報を更新してください",
         "adminsOnly": "管理者のみ",
         "pausedUntil": "{date}まで一時停止中"
+    },
+    "aiData": {
+        "managed": "{organization}が設定",
+        "region": {
+            "title": "リージョン",
+            "hint": "{brand}クレジットはここにあるプロバイダーのみ使用します。",
+            "options": {
+                "global": {
+                    "label": "どこでも",
+                    "summary": "すべてのモデル"
+                },
+                "eu": {
+                    "label": "ヨーロッパ",
+                    "summary": "EUのプロバイダーのみ"
+                },
+                "us": {
+                    "label": "アメリカ",
+                    "summary": "米国のプロバイダーのみ"
+                }
+            },
+            "missing": "{count, plural, other {#人のコワーカー}}が、{region, select, eu {ヨーロッパ} other {アメリカ}}で提供されていないモデルを使用しています"
+        },
+        "helpers": {
+            "offInEurope": "ヨーロッパでは利用できません",
+            "uses": {
+                "screen": {
+                    "label": "インジェクション対策",
+                    "hint": "Webページとアプリの返信をチェック"
+                },
+                "routing": {
+                    "label": "スマートルーティング",
+                    "hint": "新しいチャットごとにモデルを選択"
+                },
+                "checkins": {
+                    "label": "Chief of Staffのチェックイン",
+                    "hint": "チェックインのタイミングを判断"
+                },
+                "industry": {
+                    "label": "業種の検出",
+                    "hint": "セットアップ時に会社情報を読み取り"
+                },
+                "ideas": {
+                    "label": "コワーカーの提案",
+                    "hint": "提案するコワーカーを順位付け"
+                }
+            },
+            "screenOff": "コワーカーは外部コンテンツを未確認のまま読み取ります",
+            "title": "機能",
+            "hint": "データを読み取らせたくない機能はオフにしてください。"
+        },
+        "workspacesMayChange": {
+            "label": "ワークスペースでの変更を許可",
+            "hint": "オフの場合、設定できるのはあなただけです"
+        }
     }
 }

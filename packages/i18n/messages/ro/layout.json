@@ -307,6 +307,10 @@
                 "label": "General",
                 "description": "Nume, logo, limbă și fus orar."
             },
+            "privacy": {
+                "label": "Confidențialitate",
+                "description": "Unde rulează IA și ce citește."
+            },
             "members": {
                 "label": "Membri",
                 "description": "Cine este în spațiul de lucru și ce rol are."

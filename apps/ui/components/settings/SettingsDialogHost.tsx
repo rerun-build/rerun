@@ -10,6 +10,7 @@ import { SettingsDialog, firstOpenEntry, resolveEntry, type SettingsEntry } from
 import { SettingsSubPageProvider, type SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { useSettingsEntries } from '@/components/settings/useSettingsEntries'
 import { WorkspaceGeneralPage } from '@/components/settings/WorkspaceGeneralPage'
+import { WorkspacePrivacyPage } from '@/components/settings/WorkspacePrivacyPage'
 import { WorkspaceMembersPage } from '@/components/settings/WorkspaceMembersPage'
 import { UsagePage } from '@/components/usage/UsagePage'
 import { StoragePageHost } from '@/components/storage/StoragePageHost'
@@ -83,6 +84,8 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
     switch (page) {
         case 'general':
             return <WorkspaceGeneralPage fallbackIconUrl={fallbackIconUrl} onClose={onClose} />
+        case 'privacy':
+            return <WorkspacePrivacyPage />
         case 'members':
             return <WorkspaceMembersPage />
         case 'usage':

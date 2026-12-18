@@ -5,7 +5,7 @@ import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
 import type { SettingsEntry } from '@/components/settings/SettingsDialog'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
-import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, MailIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, SunMoonIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
+import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, SunMoonIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import type { SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
@@ -15,7 +15,7 @@ import { useTranslations } from 'next-intl'
 
 type Entry = SettingsEntry & { id: SettingsPage; children?: Entry[] }
 
-type EntryText = 'general' | 'members' | 'billing' | 'usage' | 'storage' | 'developers' | 'auditLog' | 'profile' | 'security' | 'notifications' | 'emails' | 'preferences'
+type EntryText = 'general' | 'privacy' | 'members' | 'billing' | 'usage' | 'storage' | 'developers' | 'auditLog' | 'profile' | 'security' | 'notifications' | 'emails' | 'preferences'
 
 type SubEntryText = 'apiKeys' | 'webhooks' | 'coworkerNotifications' | 'alerts'
 
@@ -50,6 +50,7 @@ export function useSettingsEntries(): Entry[] {
 
     const workspaceEntries: (Entry | false)[] = [
         !noWorkspace && entry('general', 'workspace', Settings2Icon, 'general', { disabledReason: adminOnly('settings') }),
+        !noWorkspace && entry('privacy', 'workspace', LockKeyholeIcon, 'privacy', { disabledReason: adminOnly('settings') }),
         !noWorkspace && entry('members', 'workspace', UsersIcon, 'members'),
         !!billingAction && entry('billing', 'workspace', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingAction }),
         features.usage && entry('usage', 'workspace', BarChart3Icon, 'usage', { disabledReason: needsPlan ? needsPlanReason : undefined }),

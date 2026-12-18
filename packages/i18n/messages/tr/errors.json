@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "Bu talebin başlığı yok ya da çok uzun.",
     "featureRequestsUnavailable": "{brand} ekibine talepler bu kurulumda kullanılamıyor.",
     "requestAlreadyAnswered": "Bu isteğe zaten yanıt verildi.",
+    "approverOnly": "Bu onaya yalnızca {name} yanıt verebilir.",
+    "approverNotReached": "Bu üye coworker'a erişemiyor.",
+    "approverNeedsUpdate": "Kimin onaylayacağını seçmek için makineyi güncelleyin.",
     "coworkerStillWorking": "Coworker hâlâ çalışıyor. Birazdan tekrar deneyin.",
     "coworkerSwitchedOff": "Bu coworker kapalı ve çalışamaz.",
     "coworkerSwitchedOffByHand": "Bu coworker kapalı. Panelinden yeniden açın.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "Bu Google hesabı bu çalışma alanına zaten bağlı.",
     "antigravitySignInBusy": "Çok fazla Google girişi sürüyor. Birkaç dakika sonra tekrar deneyin.",
     "antigravityRuntimeUnavailable": "Bu makine Google girişini başlatamadı. Biraz sonra tekrar deneyin.",
-    "approverOnly": "Bu onaya yalnızca {name} yanıt verebilir.",
-    "approverNotReached": "Bu üye coworker'a erişemiyor.",
-    "approverNeedsUpdate": "Kimin onaylayacağını seçmek için makineyi güncelleyin."
+    "aiDataSetByOrganization": "Çalışma alanı için bunu kuruluşunuz belirler.",
+    "openRouterKeyNotRegional": "Bu OpenRouter anahtarı {host} adresine ulaşamıyor. Bölgesel rotalar için OpenRouter Business hesabı gerekir."
 }

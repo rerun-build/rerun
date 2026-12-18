@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "לבקשה הזו חסרה כותרת או שהיא ארוכה מדי.",
     "featureRequestsUnavailable": "בקשות לצוות {brand} לא זמינות בהתקנה הזו.",
     "requestAlreadyAnswered": "כבר ניתנה תשובה לבקשה הזו.",
+    "approverOnly": "רק {name} יכול/ה להשיב לאישור הזה.",
+    "approverNotReached": "לחבר/ה הזה אין גישה לעמית.",
+    "approverNeedsUpdate": "יש לעדכן את המכונה כדי לבחור מי מאשר.",
     "coworkerStillWorking": "העמית עדיין עובד. יש לנסות שוב בעוד רגע.",
     "coworkerSwitchedOff": "העמית הזה כבוי ואינו יכול לעבוד.",
     "coworkerSwitchedOffByHand": "העמית הזה כבוי. אפשר להפעיל אותו מחדש מהחלונית שלו.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "חשבון Google הזה כבר מחובר לסביבת העבודה הזו.",
     "antigravitySignInBusy": "יותר מדי התחברויות ל-Google מתבצעות כרגע. נסו שוב בעוד כמה דקות.",
     "antigravityRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Google. נסו שוב בעוד רגע.",
-    "approverOnly": "רק {name} יכול/ה להשיב לאישור הזה.",
-    "approverNotReached": "לחבר/ה הזה אין גישה לעמית.",
-    "approverNeedsUpdate": "יש לעדכן את המכונה כדי לבחור מי מאשר."
+    "aiDataSetByOrganization": "הארגון שלך מגדיר זאת עבור סביבת העבודה.",
+    "openRouterKeyNotRegional": "מפתח OpenRouter זה לא מגיע אל {host}. נתיבים אזוריים דורשים חשבון OpenRouter Business."
 }

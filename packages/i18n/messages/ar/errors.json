@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "هذا الطلب بلا عنوان أو طويل جدًا.",
     "featureRequestsUnavailable": "الطلبات إلى فريق {brand} غير متاحة في هذا التثبيت.",
     "requestAlreadyAnswered": "تمت الإجابة عن هذا الطلب بالفعل.",
+    "approverOnly": "{name} فقط يمكنه الرد على هذه الموافقة.",
+    "approverNotReached": "هذا العضو لا يمكنه الوصول إلى الزميل.",
+    "approverNeedsUpdate": "حدّث الجهاز لاختيار من يوافق.",
     "coworkerStillWorking": "لا يزال الزميل يعمل. أعد المحاولة بعد قليل.",
     "coworkerSwitchedOff": "هذا الزميل متوقف ولا يمكنه العمل.",
     "coworkerSwitchedOffByHand": "هذا الزميل متوقف. أعِد تشغيله من لوحته.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "حساب Google هذا متصل بالفعل بمساحة العمل هذه.",
     "antigravitySignInBusy": "هناك عدد كبير من عمليات تسجيل الدخول إلى Google قيد التنفيذ. حاول مجددًا بعد بضع دقائق.",
     "antigravityRuntimeUnavailable": "تعذّر على هذا الجهاز بدء تسجيل الدخول إلى Google. حاول مجددًا بعد قليل.",
-    "approverOnly": "{name} فقط يمكنه الرد على هذه الموافقة.",
-    "approverNotReached": "هذا العضو لا يمكنه الوصول إلى الزميل.",
-    "approverNeedsUpdate": "حدّث الجهاز لاختيار من يوافق."
+    "aiDataSetByOrganization": "تحدد مؤسستك هذا لمساحة العمل.",
+    "openRouterKeyNotRegional": "مفتاح OpenRouter هذا لا يصل إلى {host}. المسارات الإقليمية تتطلب حساب OpenRouter Business."
 }

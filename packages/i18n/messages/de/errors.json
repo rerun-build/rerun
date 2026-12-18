@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "Dieser Anfrage fehlt ein Titel oder sie ist zu lang.",
     "featureRequestsUnavailable": "Anfragen an das {brand}-Team sind in dieser Installation nicht verfügbar.",
     "requestAlreadyAnswered": "Diese Anfrage wurde bereits beantwortet.",
+    "approverOnly": "Nur {name} kann diese Freigabe beantworten.",
+    "approverNotReached": "Dieses Mitglied hat keinen Zugriff auf den Coworker.",
+    "approverNeedsUpdate": "Aktualisiere die Maschine, um zu wählen, wer freigibt.",
     "coworkerStillWorking": "Der Coworker arbeitet noch. Versuche es gleich noch einmal.",
     "coworkerSwitchedOff": "Dieser Coworker ist aus und kann nicht arbeiten.",
     "coworkerSwitchedOffByHand": "Dieser Coworker ist aus. Schalte ihn in seinem Panel wieder ein.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "Dieses Google-Konto ist bereits mit diesem Workspace verbunden.",
     "antigravitySignInBusy": "Zu viele Google-Anmeldungen laufen gerade. Versuche es in ein paar Minuten erneut.",
     "antigravityRuntimeUnavailable": "Diese Maschine konnte die Google-Anmeldung nicht starten. Versuche es gleich noch einmal.",
-    "approverOnly": "Nur {name} kann diese Freigabe beantworten.",
-    "approverNotReached": "Dieses Mitglied hat keinen Zugriff auf den Coworker.",
-    "approverNeedsUpdate": "Aktualisiere die Maschine, um zu wählen, wer freigibt."
+    "aiDataSetByOrganization": "Deine Organisation legt das für den Workspace fest.",
+    "openRouterKeyNotRegional": "Dieser OpenRouter-Schlüssel erreicht {host} nicht. Regionale Routen erfordern ein OpenRouter-Business-Konto."
 }

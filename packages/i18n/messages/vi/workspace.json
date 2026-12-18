@@ -39,5 +39,59 @@
         "paymentFailed": "Hãy cập nhật thanh toán để khôi phục workspace trước",
         "adminsOnly": "Chỉ dành cho quản trị viên",
         "pausedUntil": "Tạm dừng đến {date}"
+    },
+    "aiData": {
+        "managed": "Do {organization} đặt",
+        "region": {
+            "title": "Khu vực",
+            "hint": "Credit {brand} chỉ dùng nhà cung cấp ở đây.",
+            "options": {
+                "global": {
+                    "label": "Mọi nơi",
+                    "summary": "Mọi model"
+                },
+                "eu": {
+                    "label": "Châu Âu",
+                    "summary": "Chỉ nhà cung cấp EU"
+                },
+                "us": {
+                    "label": "Hoa Kỳ",
+                    "summary": "Chỉ nhà cung cấp Hoa Kỳ"
+                }
+            },
+            "missing": "{count, plural, other {# coworker}} dùng model không có ở {region, select, eu {châu Âu} other {Hoa Kỳ}}"
+        },
+        "helpers": {
+            "offInEurope": "Không có ở châu Âu",
+            "uses": {
+                "screen": {
+                    "label": "Chống chèn lệnh",
+                    "hint": "Kiểm tra trang web và phản hồi của ứng dụng"
+                },
+                "routing": {
+                    "label": "Định tuyến thông minh",
+                    "hint": "Chọn model cho mỗi chat mới"
+                },
+                "checkins": {
+                    "label": "Check-in của Chief of Staff",
+                    "hint": "Quyết định khi nào check-in"
+                },
+                "industry": {
+                    "label": "Nhận diện ngành",
+                    "hint": "Đọc về công ty bạn khi thiết lập"
+                },
+                "ideas": {
+                    "label": "Gợi ý coworker",
+                    "hint": "Xếp hạng các coworker chúng tôi gợi ý"
+                }
+            },
+            "screenOff": "Coworker đọc nội dung bên ngoài mà không kiểm tra",
+            "title": "Tính năng",
+            "hint": "Tắt những gì không nên đọc dữ liệu của bạn."
+        },
+        "workspacesMayChange": {
+            "label": "Workspace có thể thay đổi mục này",
+            "hint": "Nếu không, chỉ bạn đặt"
+        }
     }
 }

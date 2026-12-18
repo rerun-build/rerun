@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "У цьому запиті немає назви або він задовгий.",
     "featureRequestsUnavailable": "Запити до команди {brand} недоступні в цьому встановленні.",
     "requestAlreadyAnswered": "На цей запит уже відповіли.",
+    "approverOnly": "Відповісти на це схвалення може лише {name}.",
+    "approverNotReached": "Цей учасник не має доступу до колеги.",
+    "approverNeedsUpdate": "Оновіть машину, щоб вибрати, хто схвалює.",
     "coworkerStillWorking": "Колега ще працює. Спробуйте за мить.",
     "coworkerSwitchedOff": "Цього колегу вимкнено, він не може працювати.",
     "coworkerSwitchedOffByHand": "Цього колегу вимкнено. Увімкніть його знову на його панелі.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "Цей акаунт Google уже підключено до цього робочого простору.",
     "antigravitySignInBusy": "Забагато входів у Google виконується одночасно. Спробуйте за кілька хвилин.",
     "antigravityRuntimeUnavailable": "Ця машина не змогла запустити вхід у Google. Спробуйте трохи згодом.",
-    "approverOnly": "Відповісти на це схвалення може лише {name}.",
-    "approverNotReached": "Цей учасник не має доступу до колеги.",
-    "approverNeedsUpdate": "Оновіть машину, щоб вибрати, хто схвалює."
+    "aiDataSetByOrganization": "Це для робочого простору задає ваша організація.",
+    "openRouterKeyNotRegional": "Цей ключ OpenRouter не має доступу до {host}. Регіональні маршрути потребують акаунта OpenRouter Business."
 }

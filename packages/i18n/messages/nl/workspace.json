@@ -39,5 +39,59 @@
         "paymentFailed": "Werk eerst je betaling bij om je workspace te herstellen",
         "adminsOnly": "Alleen admins",
         "pausedUntil": "Gepauzeerd tot {date}"
+    },
+    "aiData": {
+        "managed": "Ingesteld door {organization}",
+        "region": {
+            "title": "Regio",
+            "hint": "Het {brand}-tegoed gebruikt alleen providers in deze regio.",
+            "options": {
+                "global": {
+                    "label": "Overal",
+                    "summary": "Alle modellen"
+                },
+                "eu": {
+                    "label": "Europa",
+                    "summary": "Alleen EU-providers"
+                },
+                "us": {
+                    "label": "Verenigde Staten",
+                    "summary": "Alleen VS-providers"
+                }
+            },
+            "missing": "{count, plural, one {# coworker gebruikt} other {# coworkers gebruiken}} een model dat {region, select, eu {in Europa} other {in de Verenigde Staten}} niet beschikbaar is"
+        },
+        "helpers": {
+            "offInEurope": "Niet beschikbaar in Europa",
+            "uses": {
+                "screen": {
+                    "label": "Injectiebescherming",
+                    "hint": "Controleert webpagina’s en app-antwoorden"
+                },
+                "routing": {
+                    "label": "Slimme routering",
+                    "hint": "Kiest een model voor elke nieuwe chat"
+                },
+                "checkins": {
+                    "label": "Check-ins van Chief of Staff",
+                    "hint": "Bepaalt wanneer hij inchecken"
+                },
+                "industry": {
+                    "label": "Branchedetectie",
+                    "hint": "Leest je bedrijf bij de setup"
+                },
+                "ideas": {
+                    "label": "Coworker-suggesties",
+                    "hint": "Rangschikt de coworkers die we voorstellen"
+                }
+            },
+            "screenOff": "Coworkers lezen externe content ongecontroleerd",
+            "title": "Functies",
+            "hint": "Zet uit wat je data niet mag lezen."
+        },
+        "workspacesMayChange": {
+            "label": "Workspaces mogen dit wijzigen",
+            "hint": "Anders stel alleen jij dit in"
+        }
     }
 }

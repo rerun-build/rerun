@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "此請求缺少標題或內容過長。",
     "featureRequestsUnavailable": "此安裝版本無法向 {brand} 團隊提出請求。",
     "requestAlreadyAnswered": "此請求已經回覆過了。",
+    "approverOnly": "只有 {name} 可以回覆此核准。",
+    "approverNotReached": "該成員無法存取這位同事。",
+    "approverNeedsUpdate": "請更新機器以選擇核准人。",
     "coworkerStillWorking": "同事仍在工作中，請稍後再試。",
     "coworkerSwitchedOff": "這位同事已關閉，無法執行。",
     "coworkerSwitchedOffByHand": "這位同事已關閉。請在它的面板中重新開啟。",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "此 Google 帳號已連結到此工作區。",
     "antigravitySignInBusy": "進行中的 Google 登入過多。請幾分鐘後再試。",
     "antigravityRuntimeUnavailable": "此機器無法啟動 Google 登入。請稍後再試。",
-    "approverOnly": "只有 {name} 可以回覆此核准。",
-    "approverNotReached": "該成員無法存取這位同事。",
-    "approverNeedsUpdate": "請更新機器以選擇核准人。"
+    "aiDataSetByOrganization": "您的組織為工作區設定了此項。",
+    "openRouterKeyNotRegional": "此 OpenRouter 金鑰無法連線至 {host}。區域路由需要 OpenRouter Business 帳號。"
 }

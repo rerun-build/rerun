@@ -89,7 +89,8 @@
         "templatesHint": "工作区设置完成后安装。每个模板都是一份副本。",
         "region": "区域",
         "regionFull": "此处暂无空闲机器",
-        "regionsFull": "所有区域暂无空闲机器"
+        "regionsFull": "所有区域暂无空闲机器",
+        "aiRegion": "AI 提供商"
     },
     "detail": {
         "open": "打开",
@@ -1420,5 +1421,8 @@
                 "linux": "Linux 应用"
             }
         }
+    },
+    "aiData": {
+        "title": "隐私"
     }
 }

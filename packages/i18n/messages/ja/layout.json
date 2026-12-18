@@ -307,6 +307,10 @@
                 "label": "一般",
                 "description": "名前、ロゴ、言語、タイムゾーン。"
             },
+            "privacy": {
+                "label": "プライバシー",
+                "description": "AIの実行場所と読み取る内容。"
+            },
             "members": {
                 "label": "メンバー",
                 "description": "ワークスペースにいる人と、その役割。"

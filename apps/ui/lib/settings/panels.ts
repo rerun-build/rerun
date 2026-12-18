@@ -35,6 +35,7 @@ export type KnowledgeBaseTab = (typeof KNOWLEDGE_BASE_TABS)[number]
 // `notifications` are groups: each opens its first sub-entry.
 export type SettingsPage =
     | 'general'
+    | 'privacy'
     | 'members'
     | 'billing'
     | 'usage'

@@ -170,7 +170,8 @@
         "templatesHint": "Installed once the workspace is set up. Each one is a copy.",
         "region": "Region",
         "regionFull": "No machine free here right now",
-        "regionsFull": "No region has a machine free right now"
+        "regionsFull": "No region has a machine free right now",
+        "aiRegion": "AI providers"
     },
     "detail": {
         "open": "Open",
@@ -1501,5 +1502,8 @@
                 "linux": "Linux app"
             }
         }
+    },
+    "aiData": {
+        "title": "Privacy"
     }
 }

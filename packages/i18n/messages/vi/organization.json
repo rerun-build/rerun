@@ -89,7 +89,8 @@
         "templatesHint": "Được cài sau khi workspace thiết lập xong. Mỗi cái là một bản sao.",
         "region": "Khu vực",
         "regionFull": "Hiện không có máy trống ở đây",
-        "regionsFull": "Hiện không khu vực nào có máy trống"
+        "regionsFull": "Hiện không khu vực nào có máy trống",
+        "aiRegion": "Nhà cung cấp AI"
     },
     "detail": {
         "open": "Mở",
@@ -1420,5 +1421,8 @@
                 "linux": "Ứng dụng Linux"
             }
         }
+    },
+    "aiData": {
+        "title": "Quyền riêng tư"
     }
 }

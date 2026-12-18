@@ -39,5 +39,59 @@
         "paymentFailed": "Atualize seu pagamento para restaurar seu workspace primeiro",
         "adminsOnly": "Só admins",
         "pausedUntil": "Pausado até {date}"
+    },
+    "aiData": {
+        "managed": "Definido por {organization}",
+        "region": {
+            "title": "Região",
+            "hint": "O crédito {brand} só usa provedores desta região.",
+            "options": {
+                "global": {
+                    "label": "Qualquer lugar",
+                    "summary": "Todos os modelos"
+                },
+                "eu": {
+                    "label": "Europa",
+                    "summary": "Somente provedores da UE"
+                },
+                "us": {
+                    "label": "Estados Unidos",
+                    "summary": "Somente provedores dos EUA"
+                }
+            },
+            "missing": "{count, plural, one {# coworker usa} other {# coworkers usam}} um modelo que não é oferecido {region, select, eu {na Europa} other {nos Estados Unidos}}"
+        },
+        "helpers": {
+            "offInEurope": "Indisponível na Europa",
+            "uses": {
+                "screen": {
+                    "label": "Proteção contra injeção",
+                    "hint": "Verifica páginas web e respostas de apps"
+                },
+                "routing": {
+                    "label": "Roteamento inteligente",
+                    "hint": "Escolhe um modelo para cada novo chat"
+                },
+                "checkins": {
+                    "label": "Check-ins do Chief of Staff",
+                    "hint": "Decide quando fazer check-in"
+                },
+                "industry": {
+                    "label": "Detecção de setor",
+                    "hint": "Lê sua empresa na configuração"
+                },
+                "ideas": {
+                    "label": "Sugestões de coworkers",
+                    "hint": "Classifica os coworkers sugeridos"
+                }
+            },
+            "screenOff": "Coworkers leem conteúdo externo sem verificação",
+            "title": "Recursos",
+            "hint": "Desative o que não deve ler seus dados."
+        },
+        "workspacesMayChange": {
+            "label": "Workspaces podem alterar isto",
+            "hint": "Caso contrário, só você define"
+        }
     }
 }

@@ -307,6 +307,10 @@
                 "label": "Geral",
                 "description": "Nome, logo, idioma e fuso horário."
             },
+            "privacy": {
+                "label": "Privacidade",
+                "description": "Onde a IA roda e o que ela lê."
+            },
             "members": {
                 "label": "Membros",
                 "description": "Quem está no workspace e a função de cada um."

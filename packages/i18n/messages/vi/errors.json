@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "Yêu cầu này thiếu tiêu đề hoặc quá dài.",
     "featureRequestsUnavailable": "Chưa thể gửi yêu cầu đến đội ngũ {brand} trên bản cài đặt này.",
     "requestAlreadyAnswered": "Yêu cầu này đã được trả lời.",
+    "approverOnly": "Chỉ {name} mới có thể trả lời yêu cầu phê duyệt này.",
+    "approverNotReached": "Thành viên này không truy cập được coworker.",
+    "approverNeedsUpdate": "Hãy cập nhật máy để chọn người phê duyệt.",
     "coworkerStillWorking": "Coworker vẫn đang làm việc. Hãy thử lại sau giây lát.",
     "coworkerSwitchedOff": "Coworker này đã bị tắt và không thể chạy.",
     "coworkerSwitchedOffByHand": "Coworker này đã bị tắt. Hãy bật lại từ bảng của coworker.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "Tài khoản Google này đã được kết nối với workspace này.",
     "antigravitySignInBusy": "Có quá nhiều lượt đăng nhập Google đang diễn ra. Vui lòng thử lại sau vài phút.",
     "antigravityRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Google. Vui lòng thử lại sau ít phút.",
-    "approverOnly": "Chỉ {name} mới có thể trả lời yêu cầu phê duyệt này.",
-    "approverNotReached": "Thành viên này không truy cập được coworker.",
-    "approverNeedsUpdate": "Hãy cập nhật máy để chọn người phê duyệt."
+    "aiDataSetByOrganization": "Tổ chức của bạn đặt mục này cho workspace.",
+    "openRouterKeyNotRegional": "Khóa OpenRouter này không truy cập được {host}. Tuyến theo khu vực cần tài khoản OpenRouter Business."
 }

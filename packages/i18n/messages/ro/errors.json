@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "Această cerere nu are titlu sau este prea lungă.",
     "featureRequestsUnavailable": "Cererile către echipa {brand} nu sunt disponibile în această instalare.",
     "requestAlreadyAnswered": "Această cerere a primit deja un răspuns.",
+    "approverOnly": "Doar {name} poate răspunde la această aprobare.",
+    "approverNotReached": "Acest membru nu are acces la coworker.",
+    "approverNeedsUpdate": "Actualizați mașina pentru a alege cine aprobă.",
     "coworkerStillWorking": "Coworkerul încă lucrează. Încercați din nou în câteva momente.",
     "coworkerSwitchedOff": "Acest coworker este oprit și nu poate lucra.",
     "coworkerSwitchedOffByHand": "Acest coworker este oprit. Porniți-l din nou din panoul lui.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "Acest cont Google este deja conectat la acest spațiu de lucru.",
     "antigravitySignInBusy": "Prea multe conectări la Google sunt în curs. Încercați din nou în câteva minute.",
     "antigravityRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Google. Încercați din nou puțin mai târziu.",
-    "approverOnly": "Doar {name} poate răspunde la această aprobare.",
-    "approverNotReached": "Acest membru nu are acces la coworker.",
-    "approverNeedsUpdate": "Actualizați mașina pentru a alege cine aprobă."
+    "aiDataSetByOrganization": "Organizația dvs. decide pentru acest spațiu.",
+    "openRouterKeyNotRegional": "Această cheie OpenRouter nu ajunge la {host}. Rutele regionale necesită un cont OpenRouter Business."
 }

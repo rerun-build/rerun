@@ -7,7 +7,17 @@
         "access.paused": "Tooltip of a disabled control while the workspace is paused (its plan ended and its machine was archived).",
         "settings.illustrationOption": "Screen reader label of one tile in a grid of abstract illustrations to pick as the workspace icon. {number} is its position in the grid.",
         "settings.delete.buttonShort": "The same button as \"Delete workspace\", on a phone screen where the full label does not fit. Keep it one short word.",
-        "settings.delete.blocked.only": "Why the button is disabled: this is the last workspace of the account, so the user should delete the whole account instead."
+        "settings.delete.blocked.only": "Why the button is disabled: this is the last workspace of the account, so the user should delete the whole account instead.",
+        "aiData.region.hint": "Under the title Region of the Privacy settings: the AI models paid with the workspace's credit only run at AI providers located in the region chosen below.",
+        "aiData.region.options.global.label": "One of three regions where AI providers run: no restriction, any provider in the world.",
+        "aiData.region.missing": "Warning: some AI coworkers run on a model no provider of the chosen region serves. {region} is eu or us.",
+        "aiData.helpers.title": "Title of a list of switches: features of the product that send the workspace's content to an AI decision model.",
+        "aiData.helpers.uses.screen.label": "A feature that checks web pages and app results for hidden orders planted for the AI (prompt injection).",
+        "aiData.helpers.uses.routing.label": "A feature that picks the AI model of each new conversation from its first message. Keep the name Smart routing.",
+        "aiData.helpers.offInEurope": "Why the switches are off and disabled: these features are not available when the European region is chosen.",
+        "aiData.helpers.screenOff": "Warning shown when the injection protection is off: AI coworkers read content from outside without it being checked.",
+        "aiData.managed": "The settings are read-only: the agency (organization) running the workspace decides them. {organization} is its name.",
+        "aiData.workspacesMayChange.hint": "Under the switch Workspaces can change this: when it is off, only the agency sets these settings."
     },
     "settings": {
         "coworkersLanguage": "Coworkers' language",
@@ -49,5 +59,59 @@
         "paymentFailed": "Update your payment to restore your workspace first",
         "adminsOnly": "Admins only",
         "pausedUntil": "Paused until {date}"
+    },
+    "aiData": {
+        "managed": "Set by {organization}",
+        "region": {
+            "title": "Region",
+            "hint": "The {brand} credit only uses providers here.",
+            "options": {
+                "global": {
+                    "label": "Anywhere",
+                    "summary": "Every model"
+                },
+                "eu": {
+                    "label": "Europe",
+                    "summary": "EU providers only"
+                },
+                "us": {
+                    "label": "United States",
+                    "summary": "US providers only"
+                }
+            },
+            "missing": "{count, plural, one {# coworker uses} other {# coworkers use}} a model {region, select, eu {Europe} other {the United States}} doesn’t offer"
+        },
+        "helpers": {
+            "offInEurope": "Not available in Europe",
+            "uses": {
+                "screen": {
+                    "label": "Injection protection",
+                    "hint": "Checks web pages and app replies"
+                },
+                "routing": {
+                    "label": "Smart routing",
+                    "hint": "Picks a model for each new chat"
+                },
+                "checkins": {
+                    "label": "Chief of Staff check-ins",
+                    "hint": "Decides when it checks in"
+                },
+                "industry": {
+                    "label": "Industry detection",
+                    "hint": "Reads your company at setup"
+                },
+                "ideas": {
+                    "label": "Coworker suggestions",
+                    "hint": "Ranks the coworkers we suggest"
+                }
+            },
+            "screenOff": "Coworkers read outside content unchecked",
+            "title": "Features",
+            "hint": "Turn off what shouldn’t read your data."
+        },
+        "workspacesMayChange": {
+            "label": "Workspaces can change this",
+            "hint": "Otherwise only you set it"
+        }
     }
 }

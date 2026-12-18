@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "Dit verzoek heeft geen titel of is te lang.",
     "featureRequestsUnavailable": "Verzoeken aan het {brand}-team zijn niet beschikbaar op deze installatie.",
     "requestAlreadyAnswered": "Dit verzoek is al beantwoord.",
+    "approverOnly": "Alleen {name} kan deze goedkeuring beantwoorden.",
+    "approverNotReached": "Dit lid heeft geen toegang tot de coworker.",
+    "approverNeedsUpdate": "Werk de machine bij om te kiezen wie goedkeurt.",
     "coworkerStillWorking": "De coworker is nog bezig. Probeer het zo opnieuw.",
     "coworkerSwitchedOff": "Deze coworker staat uit en kan niet werken.",
     "coworkerSwitchedOffByHand": "Deze coworker staat uit. Zet hem weer aan vanuit zijn paneel.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "Dit Google-account is al gekoppeld aan deze workspace.",
     "antigravitySignInBusy": "Er lopen te veel Google-logins tegelijk. Probeer het over een paar minuten opnieuw.",
     "antigravityRuntimeUnavailable": "Deze machine kon het inloggen bij Google niet starten. Probeer het straks opnieuw.",
-    "approverOnly": "Alleen {name} kan deze goedkeuring beantwoorden.",
-    "approverNotReached": "Dit lid heeft geen toegang tot de coworker.",
-    "approverNeedsUpdate": "Werk de machine bij om te kiezen wie goedkeurt."
+    "aiDataSetByOrganization": "Je organisatie bepaalt dit voor de workspace.",
+    "openRouterKeyNotRegional": "Deze OpenRouter-sleutel heeft geen toegang tot {host}. Regionale routes vereisen een OpenRouter Business-account."
 }

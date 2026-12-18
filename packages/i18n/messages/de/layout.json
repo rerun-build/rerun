@@ -307,6 +307,10 @@
                 "label": "Allgemein",
                 "description": "Name, Logo, Sprache und Zeitzone."
             },
+            "privacy": {
+                "label": "Datenschutz",
+                "description": "Wo KI läuft und was sie liest."
+            },
             "members": {
                 "label": "Mitglieder",
                 "description": "Wer im Workspace ist und welche Rolle er hat."

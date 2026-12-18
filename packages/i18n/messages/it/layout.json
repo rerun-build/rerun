@@ -307,6 +307,10 @@
                 "label": "Generali",
                 "description": "Nome, logo, lingua e fuso orario."
             },
+            "privacy": {
+                "label": "Privacy",
+                "description": "Dove gira l'AI e cosa legge."
+            },
             "members": {
                 "label": "Membri",
                 "description": "Chi fa parte del workspace e con quale ruolo."

@@ -89,7 +89,8 @@
         "templatesHint": "Se instalează după ce spațiul de lucru este configurat. Fiecare este o copie.",
         "region": "Regiune",
         "regionFull": "Nicio mașină liberă aici momentan",
-        "regionsFull": "Nicio regiune nu are o mașină liberă momentan"
+        "regionsFull": "Nicio regiune nu are o mașină liberă momentan",
+        "aiRegion": "Furnizori de IA"
     },
     "detail": {
         "open": "Deschideți",
@@ -1420,5 +1421,8 @@
                 "linux": "Aplicație Linux"
             }
         }
+    },
+    "aiData": {
+        "title": "Confidențialitate"
     }
 }

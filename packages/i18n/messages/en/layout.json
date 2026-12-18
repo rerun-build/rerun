@@ -360,6 +360,10 @@
                 "label": "General",
                 "description": "Name, logo, language and time zone."
             },
+            "privacy": {
+                "label": "Privacy",
+                "description": "Where AI runs and what it reads."
+            },
             "members": {
                 "label": "Members",
                 "description": "Who is in the workspace, and their role."

@@ -89,7 +89,8 @@
         "templatesHint": "工作區設定完成後安裝。每個範本都是一份副本。",
         "region": "區域",
         "regionFull": "此處暫無空閒機器",
-        "regionsFull": "所有區域暫無空閒機器"
+        "regionsFull": "所有區域暫無空閒機器",
+        "aiRegion": "AI 供應商"
     },
     "detail": {
         "open": "開啟",
@@ -1420,5 +1421,8 @@
                 "linux": "Linux 應用程式"
             }
         }
+    },
+    "aiData": {
+        "title": "隱私"
     }
 }

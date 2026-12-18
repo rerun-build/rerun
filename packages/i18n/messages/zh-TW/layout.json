@@ -307,6 +307,10 @@
                 "label": "一般",
                 "description": "名稱、標誌、語言和時區。"
             },
+            "privacy": {
+                "label": "隱私",
+                "description": "AI 在哪裡執行、讀取什麼。"
+            },
             "members": {
                 "label": "成員",
                 "description": "工作區裡有誰，以及他們的角色。"

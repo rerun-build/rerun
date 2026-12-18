@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "Cette demande n'a pas de titre ou elle est trop longue.",
     "featureRequestsUnavailable": "Les demandes à l'équipe {brand} ne sont pas disponibles sur cette installation.",
     "requestAlreadyAnswered": "Cette demande a déjà reçu une réponse.",
+    "approverOnly": "Cette approbation est réservée à {name}.",
+    "approverNotReached": "Ce membre n’a pas accès au coworker.",
+    "approverNeedsUpdate": "Mettez à jour la machine pour choisir qui approuve.",
     "coworkerStillWorking": "Le coworker travaille encore. Réessayez dans un instant.",
     "coworkerSwitchedOff": "Ce coworker est éteint et ne peut pas travailler.",
     "coworkerSwitchedOffByHand": "Ce coworker est éteint. Rallumez-le depuis son panneau.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "Ce compte Google est déjà connecté à ce workspace.",
     "antigravitySignInBusy": "Trop de connexions Google sont en cours. Réessayez dans quelques minutes.",
     "antigravityRuntimeUnavailable": "Cette machine n’a pas pu démarrer la connexion Google. Réessayez dans un moment.",
-    "approverOnly": "Cette approbation est réservée à {name}.",
-    "approverNotReached": "Ce membre n’a pas accès au coworker.",
-    "approverNeedsUpdate": "Mettez à jour la machine pour choisir qui approuve."
+    "aiDataSetByOrganization": "Votre organisation définit ceci pour le workspace.",
+    "openRouterKeyNotRegional": "Cette clé OpenRouter n'atteint pas {host}. Les routes régionales demandent un compte OpenRouter Business."
 }

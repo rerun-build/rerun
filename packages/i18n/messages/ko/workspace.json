@@ -39,5 +39,59 @@
         "paymentFailed": "먼저 결제 정보를 업데이트해서 워크스페이스를 복원하세요",
         "adminsOnly": "관리자 전용",
         "pausedUntil": "{date}까지 일시 중지됨"
+    },
+    "aiData": {
+        "managed": "설정한 곳: {organization}",
+        "region": {
+            "title": "리전",
+            "hint": "{brand} 크레딧은 이 리전의 제공업체만 사용해요.",
+            "options": {
+                "global": {
+                    "label": "어디서나",
+                    "summary": "모든 모델"
+                },
+                "eu": {
+                    "label": "유럽",
+                    "summary": "EU 제공업체만"
+                },
+                "us": {
+                    "label": "미국",
+                    "summary": "미국 제공업체만"
+                }
+            },
+            "missing": "{region, select, eu {유럽} other {미국}}에서 제공하지 않는 모델을 쓰는 동료: {count, plural, other {#명}}"
+        },
+        "helpers": {
+            "offInEurope": "유럽에서는 사용할 수 없어요",
+            "uses": {
+                "screen": {
+                    "label": "인젝션 방어",
+                    "hint": "웹 페이지와 앱 응답 확인"
+                },
+                "routing": {
+                    "label": "스마트 라우팅",
+                    "hint": "새 채팅마다 모델 선택"
+                },
+                "checkins": {
+                    "label": "Chief of Staff 체크인",
+                    "hint": "체크인할 시점 결정"
+                },
+                "industry": {
+                    "label": "업종 감지",
+                    "hint": "설정 시 회사 정보 읽기"
+                },
+                "ideas": {
+                    "label": "동료 추천",
+                    "hint": "추천할 동료의 순위 지정"
+                }
+            },
+            "screenOff": "동료가 확인되지 않은 외부 콘텐츠를 읽어요",
+            "title": "기능",
+            "hint": "데이터를 읽으면 안 되는 기능은 끄세요."
+        },
+        "workspacesMayChange": {
+            "label": "워크스페이스에서 변경 허용",
+            "hint": "끄면 나만 설정할 수 있어요"
+        }
     }
 }

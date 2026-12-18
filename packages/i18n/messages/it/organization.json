@@ -89,7 +89,8 @@
         "templatesHint": "Installati dopo la configurazione del workspace. Ognuno è una copia.",
         "region": "Regione",
         "regionFull": "Nessuna macchina libera qui al momento",
-        "regionsFull": "Nessuna regione ha una macchina libera al momento"
+        "regionsFull": "Nessuna regione ha una macchina libera al momento",
+        "aiRegion": "Provider AI"
     },
     "detail": {
         "open": "Apri",
@@ -1420,5 +1421,8 @@
                 "linux": "App per Linux"
             }
         }
+    },
+    "aiData": {
+        "title": "Privacy"
     }
 }

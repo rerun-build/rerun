@@ -39,5 +39,59 @@
         "paymentFailed": "Actualizați mai întâi plata pentru a restabili spațiul de lucru",
         "adminsOnly": "Doar administratorii",
         "pausedUntil": "Pus pe pauză până pe {date}"
+    },
+    "aiData": {
+        "managed": "Setat de {organization}",
+        "region": {
+            "title": "Regiune",
+            "hint": "Creditul {brand} folosește doar furnizori de aici.",
+            "options": {
+                "global": {
+                    "label": "Oriunde",
+                    "summary": "Toate modelele"
+                },
+                "eu": {
+                    "label": "Europa",
+                    "summary": "Doar furnizori din UE"
+                },
+                "us": {
+                    "label": "Statele Unite",
+                    "summary": "Doar furnizori din SUA"
+                }
+            },
+            "missing": "{count, plural, one {# coworker folosește} few {# coworkeri folosesc} other {# de coworkeri folosesc}} un model indisponibil {region, select, eu {în Europa} other {în Statele Unite}}"
+        },
+        "helpers": {
+            "offInEurope": "Indisponibil în Europa",
+            "uses": {
+                "screen": {
+                    "label": "Protecție împotriva injecțiilor",
+                    "hint": "Verifică pagini web și aplicații"
+                },
+                "routing": {
+                    "label": "Rutare inteligentă",
+                    "hint": "Alege un model pentru fiecare chat nou"
+                },
+                "checkins": {
+                    "label": "Verificări Chief of Staff",
+                    "hint": "Decide când vă contactează"
+                },
+                "industry": {
+                    "label": "Detectarea domeniului",
+                    "hint": "Citește compania la configurare"
+                },
+                "ideas": {
+                    "label": "Sugestii de coworkeri",
+                    "hint": "Ordonează coworkerii sugerați"
+                }
+            },
+            "screenOff": "Coworkerii citesc conținut extern necontrolat",
+            "title": "Funcții",
+            "hint": "Dezactivați ce nu trebuie să vă citească datele."
+        },
+        "workspacesMayChange": {
+            "label": "Spațiile de lucru pot schimba",
+            "hint": "Altfel îl setați doar dumneavoastră"
+        }
     }
 }

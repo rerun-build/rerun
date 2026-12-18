@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "このリクエストはタイトルがないか、長すぎます。",
     "featureRequestsUnavailable": "この環境では{brand}チームへのリクエストは利用できません。",
     "requestAlreadyAnswered": "このリクエストにはすでに回答済みです。",
+    "approverOnly": "この承認に回答できるのは{name}だけです。",
+    "approverNotReached": "このメンバーはコワーカーにアクセスできません。",
+    "approverNeedsUpdate": "承認者を選ぶには、マシンをアップデートしてください。",
     "coworkerStillWorking": "コワーカーがまだ作業中です。少し待ってから再試行してください。",
     "coworkerSwitchedOff": "このコワーカーはオフになっているため実行できません。",
     "coworkerSwitchedOffByHand": "このコワーカーはオフになっています。パネルからオンに戻してください。",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "このGoogleアカウントはすでにこのワークスペースに接続されています。",
     "antigravitySignInBusy": "Googleのサインインが多数進行中です。数分後にもう一度お試しください。",
     "antigravityRuntimeUnavailable": "このマシンでGoogleのサインインを開始できませんでした。しばらくしてから再試行してください。",
-    "approverOnly": "この承認に回答できるのは{name}だけです。",
-    "approverNotReached": "このメンバーはコワーカーにアクセスできません。",
-    "approverNeedsUpdate": "承認者を選ぶには、マシンをアップデートしてください。"
+    "aiDataSetByOrganization": "この設定はご利用の組織がワークスペースに対して指定しています。",
+    "openRouterKeyNotRegional": "このOpenRouterキーでは{host}にアクセスできません。リージョンルートにはOpenRouter Businessアカウントが必要です。"
 }

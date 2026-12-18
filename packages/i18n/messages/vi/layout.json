@@ -307,6 +307,10 @@
                 "label": "Chung",
                 "description": "Tên, logo, ngôn ngữ và múi giờ."
             },
+            "privacy": {
+                "label": "Quyền riêng tư",
+                "description": "Nơi AI chạy và những gì AI đọc."
+            },
             "members": {
                 "label": "Thành viên",
                 "description": "Ai đang ở trong workspace và vai trò của họ."

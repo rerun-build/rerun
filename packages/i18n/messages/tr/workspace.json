@@ -39,5 +39,59 @@
         "paymentFailed": "Önce çalışma alanınızı geri yüklemek için ödeme bilginizi güncelleyin",
         "adminsOnly": "Yalnızca yöneticiler",
         "pausedUntil": "{date} tarihine kadar duraklatıldı"
+    },
+    "aiData": {
+        "managed": "{organization} ayarladı",
+        "region": {
+            "title": "Bölge",
+            "hint": "{brand} kredisi yalnızca buradaki sağlayıcıları kullanır.",
+            "options": {
+                "global": {
+                    "label": "Her yer",
+                    "summary": "Tüm modeller"
+                },
+                "eu": {
+                    "label": "Avrupa",
+                    "summary": "Yalnızca AB sağlayıcıları"
+                },
+                "us": {
+                    "label": "ABD",
+                    "summary": "Yalnızca ABD sağlayıcıları"
+                }
+            },
+            "missing": "{count, plural, one {# coworker} other {# coworker}} {region, select, eu {Avrupa'da} other {ABD'de}} sunulmayan bir model kullanıyor"
+        },
+        "helpers": {
+            "offInEurope": "Avrupa'da kullanılamaz",
+            "uses": {
+                "screen": {
+                    "label": "Enjeksiyon koruması",
+                    "hint": "Web ve uygulama yanıtlarını denetler"
+                },
+                "routing": {
+                    "label": "Akıllı yönlendirme",
+                    "hint": "Her yeni sohbet için model seçer"
+                },
+                "checkins": {
+                    "label": "Chief of Staff check-in'leri",
+                    "hint": "Ne zaman yoklayacağına karar verir"
+                },
+                "industry": {
+                    "label": "Sektör algılama",
+                    "hint": "Kurulumda şirketinizi okur"
+                },
+                "ideas": {
+                    "label": "Coworker önerileri",
+                    "hint": "Önereceğimiz coworker'ları sıralar"
+                }
+            },
+            "screenOff": "Coworker'lar dış içeriği denetlenmeden okuyor",
+            "title": "Özellikler",
+            "hint": "Verilerinizi okumaması gerekeni kapatın."
+        },
+        "workspacesMayChange": {
+            "label": "Çalışma alanları bunu değiştirebilir",
+            "hint": "Aksi halde yalnızca siz ayarlarsınız"
+        }
     }
 }

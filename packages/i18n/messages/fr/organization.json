@@ -89,7 +89,8 @@
         "templatesHint": "Installés une fois le workspace prêt. Chacun est une copie.",
         "region": "Région",
         "regionFull": "Aucune machine libre ici pour le moment",
-        "regionsFull": "Aucune région n’a de machine libre pour le moment"
+        "regionsFull": "Aucune région n’a de machine libre pour le moment",
+        "aiRegion": "Fournisseurs d'IA"
     },
     "detail": {
         "open": "Ouvrir",
@@ -1420,5 +1421,8 @@
                 "linux": "App Linux"
             }
         }
+    },
+    "aiData": {
+        "title": "Confidentialité"
     }
 }

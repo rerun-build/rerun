@@ -307,6 +307,10 @@
                 "label": "Algemeen",
                 "description": "Naam, logo, taal en tijdzone."
             },
+            "privacy": {
+                "label": "Privacy",
+                "description": "Waar AI draait en wat het leest."
+            },
             "members": {
                 "label": "Leden",
                 "description": "Wie er in de workspace zit, en welke rol."

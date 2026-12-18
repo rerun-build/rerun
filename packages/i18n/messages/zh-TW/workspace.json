@@ -39,5 +39,59 @@
         "paymentFailed": "請先更新付款方式以恢復您的工作區",
         "adminsOnly": "僅限管理員",
         "pausedUntil": "已暫停至 {date}"
+    },
+    "aiData": {
+        "managed": "由 {organization} 設定",
+        "region": {
+            "title": "區域",
+            "hint": "{brand} 點數僅使用此區域的供應商。",
+            "options": {
+                "global": {
+                    "label": "任意位置",
+                    "summary": "所有模型"
+                },
+                "eu": {
+                    "label": "歐洲",
+                    "summary": "僅限歐盟供應商"
+                },
+                "us": {
+                    "label": "美國",
+                    "summary": "僅限美國供應商"
+                }
+            },
+            "missing": "{count, plural, other {# 位同事}}使用了{region, select, eu {歐洲} other {美國}}不提供的模型"
+        },
+        "helpers": {
+            "offInEurope": "歐洲無法使用",
+            "uses": {
+                "screen": {
+                    "label": "注入防護",
+                    "hint": "檢查網頁和應用程式回覆"
+                },
+                "routing": {
+                    "label": "智慧路由",
+                    "hint": "為每個新對話選擇模型"
+                },
+                "checkins": {
+                    "label": "Chief of Staff 跟進",
+                    "hint": "決定何時跟進"
+                },
+                "industry": {
+                    "label": "產業辨識",
+                    "hint": "設定時讀取您的公司資訊"
+                },
+                "ideas": {
+                    "label": "同事建議",
+                    "hint": "為我們推薦的同事排序"
+                }
+            },
+            "screenOff": "同事讀取外部內容時不經檢查",
+            "title": "功能",
+            "hint": "關閉不該讀取您資料的功能。"
+        },
+        "workspacesMayChange": {
+            "label": "工作區可以變更此項",
+            "hint": "否則僅由您設定"
+        }
     }
 }

@@ -307,6 +307,10 @@
                 "label": "Général",
                 "description": "Nom, logo, langue et fuseau horaire."
             },
+            "privacy": {
+                "label": "Confidentialité",
+                "description": "Où l'IA s'exécute et ce qu'elle lit."
+            },
             "members": {
                 "label": "Membres",
                 "description": "Qui est dans le workspace, et son rôle."

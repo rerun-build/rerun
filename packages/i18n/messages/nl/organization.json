@@ -89,7 +89,8 @@
         "templatesHint": "Geïnstalleerd zodra de workspace klaarstaat. Elke template is een kopie.",
         "region": "Regio",
         "regionFull": "Hier is nu geen machine vrij",
-        "regionsFull": "In geen enkele regio is nu een machine vrij"
+        "regionsFull": "In geen enkele regio is nu een machine vrij",
+        "aiRegion": "AI-providers"
     },
     "detail": {
         "open": "Openen",
@@ -1420,5 +1421,8 @@
                 "linux": "Linux-app"
             }
         }
+    },
+    "aiData": {
+        "title": "Privacy"
     }
 }

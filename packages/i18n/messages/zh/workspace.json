@@ -39,5 +39,59 @@
         "paymentFailed": "请先更新付款信息以恢复您的工作区",
         "adminsOnly": "仅限管理员",
         "pausedUntil": "已暂停至 {date}"
+    },
+    "aiData": {
+        "managed": "由 {organization} 设定",
+        "region": {
+            "title": "区域",
+            "hint": "{brand} 积分仅使用此区域的提供商。",
+            "options": {
+                "global": {
+                    "label": "任意位置",
+                    "summary": "所有模型"
+                },
+                "eu": {
+                    "label": "欧洲",
+                    "summary": "仅限欧盟提供商"
+                },
+                "us": {
+                    "label": "美国",
+                    "summary": "仅限美国提供商"
+                }
+            },
+            "missing": "{count, plural, other {# 位同事}}使用了{region, select, eu {欧洲} other {美国}}不提供的模型"
+        },
+        "helpers": {
+            "offInEurope": "欧洲不可用",
+            "uses": {
+                "screen": {
+                    "label": "注入防护",
+                    "hint": "检查网页和应用回复"
+                },
+                "routing": {
+                    "label": "智能路由",
+                    "hint": "为每个新对话选择模型"
+                },
+                "checkins": {
+                    "label": "Chief of Staff 跟进",
+                    "hint": "决定何时跟进"
+                },
+                "industry": {
+                    "label": "行业识别",
+                    "hint": "设置时读取您的公司信息"
+                },
+                "ideas": {
+                    "label": "同事建议",
+                    "hint": "为我们推荐的同事排序"
+                }
+            },
+            "screenOff": "同事读取外部内容时不经检查",
+            "title": "功能",
+            "hint": "关闭不应读取您数据的功能。"
+        },
+        "workspacesMayChange": {
+            "label": "工作区可以更改此项",
+            "hint": "否则仅由您设置"
+        }
     }
 }

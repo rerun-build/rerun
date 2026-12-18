@@ -89,7 +89,8 @@
         "templatesHint": "Werden installiert, sobald der Workspace eingerichtet ist. Jede ist eine Kopie.",
         "region": "Region",
         "regionFull": "Hier ist gerade keine Maschine frei",
-        "regionsFull": "In keiner Region ist gerade eine Maschine frei"
+        "regionsFull": "In keiner Region ist gerade eine Maschine frei",
+        "aiRegion": "KI-Anbieter"
     },
     "detail": {
         "open": "Öffnen",
@@ -1420,5 +1421,8 @@
                 "linux": "Linux-App"
             }
         }
+    },
+    "aiData": {
+        "title": "Datenschutz"
     }
 }

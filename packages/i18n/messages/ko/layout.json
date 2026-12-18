@@ -307,6 +307,10 @@
                 "label": "일반",
                 "description": "이름, 로고, 언어, 시간대예요."
             },
+            "privacy": {
+                "label": "개인정보 보호",
+                "description": "AI가 실행되는 곳과 읽는 내용."
+            },
             "members": {
                 "label": "멤버",
                 "description": "워크스페이스에 누가 있고 어떤 역할인지예요."

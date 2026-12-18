@@ -39,5 +39,59 @@
         "paymentFailed": "Aktualisiere zuerst deine Zahlungsdaten, um deinen Workspace wiederherzustellen",
         "adminsOnly": "Nur für Admins",
         "pausedUntil": "Pausiert bis {date}"
+    },
+    "aiData": {
+        "managed": "Festgelegt von {organization}",
+        "region": {
+            "title": "Region",
+            "hint": "Das {brand}-Guthaben nutzt nur Anbieter hier.",
+            "options": {
+                "global": {
+                    "label": "Überall",
+                    "summary": "Alle Modelle"
+                },
+                "eu": {
+                    "label": "Europa",
+                    "summary": "Nur EU-Anbieter"
+                },
+                "us": {
+                    "label": "USA",
+                    "summary": "Nur US-Anbieter"
+                }
+            },
+            "missing": "{count, plural, one {# Coworker nutzt} other {# Coworker nutzen}} ein Modell, das {region, select, eu {Europa} other {die USA}} nicht anbietet"
+        },
+        "helpers": {
+            "offInEurope": "In Europa nicht verfügbar",
+            "uses": {
+                "screen": {
+                    "label": "Schutz vor Injection",
+                    "hint": "Prüft Webseiten und App-Antworten"
+                },
+                "routing": {
+                    "label": "Intelligentes Routing",
+                    "hint": "Wählt ein Modell für jeden neuen Chat"
+                },
+                "checkins": {
+                    "label": "Check-ins des Chief of Staff",
+                    "hint": "Entscheidet, wann er sich meldet"
+                },
+                "industry": {
+                    "label": "Branchenerkennung",
+                    "hint": "Liest deine Firma beim Start"
+                },
+                "ideas": {
+                    "label": "Coworker-Vorschläge",
+                    "hint": "Reiht die vorgeschlagenen Coworker"
+                }
+            },
+            "screenOff": "Coworker lesen externe Inhalte ungeprüft",
+            "title": "Funktionen",
+            "hint": "Deaktiviere, was deine Daten nicht lesen soll."
+        },
+        "workspacesMayChange": {
+            "label": "Workspaces können das ändern",
+            "hint": "Sonst legst nur du es fest"
+        }
     }
 }

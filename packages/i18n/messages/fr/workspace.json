@@ -39,5 +39,59 @@
         "paymentFailed": "Mettez d'abord à jour votre paiement pour restaurer votre workspace",
         "adminsOnly": "Réservé aux admins",
         "pausedUntil": "En pause jusqu'au {date}"
+    },
+    "aiData": {
+        "managed": "Défini par {organization}",
+        "region": {
+            "title": "Région",
+            "hint": "Le crédit {brand} n'utilise que ces fournisseurs.",
+            "options": {
+                "global": {
+                    "label": "Partout",
+                    "summary": "Tous les modèles"
+                },
+                "eu": {
+                    "label": "Europe",
+                    "summary": "Fournisseurs UE"
+                },
+                "us": {
+                    "label": "États-Unis",
+                    "summary": "Fournisseurs US"
+                }
+            },
+            "missing": "{count, plural, one {# coworker utilise} many {# de coworkers utilisent} other {# coworkers utilisent}} un modèle que {region, select, eu {l'Europe} other {les États-Unis}} ne propose pas"
+        },
+        "helpers": {
+            "offInEurope": "Indisponible en Europe",
+            "uses": {
+                "screen": {
+                    "label": "Protection contre l'injection",
+                    "hint": "Vérifie pages web et réponses d'apps"
+                },
+                "routing": {
+                    "label": "Routage intelligent",
+                    "hint": "Choisit le modèle de chaque discussion"
+                },
+                "checkins": {
+                    "label": "Suivis du Chief of Staff",
+                    "hint": "Décide quand il fait le point"
+                },
+                "industry": {
+                    "label": "Détection du secteur",
+                    "hint": "Lit votre entreprise à la configuration"
+                },
+                "ideas": {
+                    "label": "Suggestions de coworkers",
+                    "hint": "Classe les coworkers suggérés"
+                }
+            },
+            "screenOff": "Les coworkers lisent l'extérieur sans contrôle",
+            "title": "Fonctionnalités",
+            "hint": "Désactivez ce qui ne doit pas lire vos données."
+        },
+        "workspacesMayChange": {
+            "label": "Les workspaces peuvent modifier ceci",
+            "hint": "Sinon, vous seul le définissez"
+        }
     }
 }

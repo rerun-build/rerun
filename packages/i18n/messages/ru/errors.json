@@ -54,6 +54,9 @@
     "invalidFeatureRequest": "В запросе нет заголовка или он слишком длинный.",
     "featureRequestsUnavailable": "В этой установке запросы к команде {brand} недоступны.",
     "requestAlreadyAnswered": "На этот запрос уже ответили.",
+    "approverOnly": "Ответить на это подтверждение может только {name}.",
+    "approverNotReached": "У этого участника нет доступа к коллеге.",
+    "approverNeedsUpdate": "Обновите машину, чтобы выбрать, кто подтверждает.",
     "coworkerStillWorking": "Коллега ещё работает. Попробуйте через минуту.",
     "coworkerSwitchedOff": "Этот коллега выключен и не может работать.",
     "coworkerSwitchedOffByHand": "Этот коллега выключен. Включите его на его панели.",
@@ -716,7 +719,6 @@
     "antigravityAccountAlreadyConnected": "Этот аккаунт Google уже подключён к этому рабочему пространству.",
     "antigravitySignInBusy": "Сейчас выполняется слишком много входов в Google. Попробуйте через несколько минут.",
     "antigravityRuntimeUnavailable": "Этой машине не удалось начать вход в Google. Попробуйте чуть позже.",
-    "approverOnly": "Ответить на это подтверждение может только {name}.",
-    "approverNotReached": "У этого участника нет доступа к коллеге.",
-    "approverNeedsUpdate": "Обновите машину, чтобы выбрать, кто подтверждает."
+    "aiDataSetByOrganization": "Это задаёт ваша организация для рабочего пространства.",
+    "openRouterKeyNotRegional": "Этот ключ OpenRouter не подходит для {host}. Региональные маршруты работают только с аккаунтом OpenRouter Business."
 }
