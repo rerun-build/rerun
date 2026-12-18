@@ -32,6 +32,8 @@ export type MenuToggleProps = {
     label: string
     icon?: MenuIcon
     badge?: MenuBadge
+    // A second line under the label (a workspace's plan).
+    subtitle?: string
     isOn: boolean
     onChange: () => void
 }

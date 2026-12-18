@@ -247,5 +247,20 @@
             "restoring": "깨어나는 중"
         },
         "composer": "머신이 돌아오면 메시지를 보낼 수 있어요."
+    },
+    "rail": {
+        "menu": "메뉴",
+        "close": "메뉴 닫기",
+        "workspaceSection": "워크스페이스",
+        "moreSection": "더 보기",
+        "coworkers": "동료",
+        "brain": "Brain",
+        "vault": "Vault 및 커넥터",
+        "settings": "설정",
+        "support": "도움말 및 지원",
+        "switchWorkspace": "워크스페이스: {name}, 워크스페이스 전환",
+        "account": "계정, {name}",
+        "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
+        "noPlan": "플랜 없음"
     }
 }

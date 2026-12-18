@@ -247,5 +247,20 @@
             "restoring": "מתעורר"
         },
         "composer": "אפשר לשלוח את ההודעה כשהמכונה תחזור."
+    },
+    "rail": {
+        "menu": "תפריט",
+        "close": "לסגור את התפריט",
+        "workspaceSection": "סביבת העבודה",
+        "moreSection": "עוד",
+        "coworkers": "עמיתים",
+        "brain": "Brain",
+        "vault": "Vault ומחברים",
+        "settings": "הגדרות",
+        "support": "עזרה ותמיכה",
+        "switchWorkspace": "סביבת העבודה {name}, החלפת סביבת עבודה",
+        "account": "חשבון, {name}",
+        "plan": "{plan, select, free {חינם} lifetime {לכל החיים} lifetime_restricted {לכל החיים} organization {ארגון} other {Pro}}",
+        "noPlan": "ללא תוכנית"
     }
 }

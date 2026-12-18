@@ -197,10 +197,10 @@ export function MenuItem({ label, icon, subtitle, destructive = false, disabled 
 }
 
 // A checked row: the check sits at the end, where Android menus put it.
-export function MenuToggle({ label, icon, badge, isOn, onChange }: MenuToggleProps) {
+export function MenuToggle({ label, icon, badge, subtitle, isOn, onChange }: MenuToggleProps) {
     const theme = useTheme()
     const close = use(CloseMenu)
-    const modifiers = useRowModifiers({ singleLine: true })
+    const modifiers = useRowModifiers({ singleLine: !subtitle })
     return (
         <DropdownMenuItem
             modifiers={modifiers}
@@ -210,7 +210,7 @@ export function MenuToggle({ label, icon, badge, isOn, onChange }: MenuTogglePro
             }}
         >
             <DropdownMenuItem.Text>
-                <RowText label={label} color={theme.foreground} />
+                <RowText label={label} subtitle={subtitle} color={theme.foreground} />
             </DropdownMenuItem.Text>
             <LeadingSlot>{badge ? <Badge badge={badge} /> : icon ? <Glyph name={icon} color={theme.mutedForeground} /> : null}</LeadingSlot>
             {isOn ? (

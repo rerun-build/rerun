@@ -247,5 +247,20 @@
             "restoring": "Просыпается"
         },
         "composer": "Отправить сообщение можно, когда машина вернётся."
+    },
+    "rail": {
+        "menu": "Меню",
+        "close": "Закрыть меню",
+        "workspaceSection": "Рабочее пространство",
+        "moreSection": "Ещё",
+        "coworkers": "Коллеги",
+        "brain": "Brain",
+        "vault": "Vault и коннекторы",
+        "settings": "Настройки",
+        "support": "Помощь и поддержка",
+        "switchWorkspace": "{name}, сменить пространство",
+        "account": "Аккаунт, {name}",
+        "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
+        "noPlan": "Нет тарифа"
     }
 }

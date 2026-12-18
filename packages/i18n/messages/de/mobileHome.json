@@ -247,5 +247,20 @@
             "restoring": "Wacht auf"
         },
         "composer": "Du kannst deine Nachricht senden, sobald die Maschine zurück ist."
+    },
+    "rail": {
+        "menu": "Menü",
+        "close": "Menü schließen",
+        "workspaceSection": "Workspace",
+        "moreSection": "Mehr",
+        "coworkers": "Coworker",
+        "brain": "Brain",
+        "vault": "Vault und Konnektoren",
+        "settings": "Einstellungen",
+        "support": "Hilfe und Support",
+        "switchWorkspace": "Workspace {name}, Workspace wechseln",
+        "account": "Konto, {name}",
+        "plan": "{plan, select, free {Kostenlos} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organisation} other {Pro}}",
+        "noPlan": "Kein Tarif"
     }
 }

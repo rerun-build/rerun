@@ -247,5 +247,20 @@
             "restoring": "Wordt wakker"
         },
         "composer": "Je kunt je bericht versturen zodra de machine terug is."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Menu sluiten",
+        "workspaceSection": "Workspace",
+        "moreSection": "Meer",
+        "coworkers": "Coworkers",
+        "brain": "Brain",
+        "vault": "Vault en connectors",
+        "settings": "Instellingen",
+        "support": "Help en support",
+        "switchWorkspace": "Workspace {name}, van workspace wisselen",
+        "account": "Account, {name}",
+        "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
+        "noPlan": "Geen abonnement"
     }
 }

@@ -247,5 +247,20 @@
             "restoring": "يستيقظ"
         },
         "composer": "يمكنك إرسال رسالتك عند عودة الجهاز."
+    },
+    "rail": {
+        "menu": "القائمة",
+        "close": "أغلق القائمة",
+        "workspaceSection": "مساحة العمل",
+        "moreSection": "المزيد",
+        "coworkers": "الزملاء",
+        "brain": "Brain",
+        "vault": "Vault والموصّلات",
+        "settings": "الإعدادات",
+        "support": "المساعدة والدعم",
+        "switchWorkspace": "مساحة العمل {name}، تبديل مساحة العمل",
+        "account": "الحساب، {name}",
+        "plan": "{plan, select, free {مجاني} lifetime {مدى الحياة} lifetime_restricted {مدى الحياة} organization {مؤسسة} other {Pro}}",
+        "noPlan": "بلا خطة"
     }
 }

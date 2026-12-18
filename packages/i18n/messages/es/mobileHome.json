@@ -247,5 +247,20 @@
             "restoring": "Despertando"
         },
         "composer": "Podrás enviar tu mensaje cuando la máquina vuelva."
+    },
+    "rail": {
+        "menu": "Menú",
+        "close": "Cerrar el menú",
+        "workspaceSection": "Workspace",
+        "moreSection": "Más",
+        "coworkers": "Coworkers",
+        "brain": "Brain",
+        "vault": "Vault y conectores",
+        "settings": "Ajustes",
+        "support": "Ayuda y soporte",
+        "switchWorkspace": "Workspace {name}, cambiar de workspace",
+        "account": "Cuenta, {name}",
+        "plan": "{plan, select, free {Gratis} lifetime {De por vida} lifetime_restricted {De por vida} organization {Organización} other {Pro}}",
+        "noPlan": "Sin plan"
     }
 }

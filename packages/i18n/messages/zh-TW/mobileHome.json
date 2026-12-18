@@ -247,5 +247,20 @@
             "restoring": "正在醒來"
         },
         "composer": "機器恢復後，你就可以傳送訊息了。"
+    },
+    "rail": {
+        "menu": "選單",
+        "close": "關閉選單",
+        "workspaceSection": "工作區",
+        "moreSection": "更多",
+        "coworkers": "同事",
+        "brain": "Brain",
+        "vault": "Vault 和連接器",
+        "settings": "設定",
+        "support": "說明與支援",
+        "switchWorkspace": "工作區 {name}，切換工作區",
+        "account": "帳號，{name}",
+        "plan": "{plan, select, free {免費} lifetime {終身} lifetime_restricted {終身} organization {組織} other {Pro}}",
+        "noPlan": "無方案"
     }
 }

@@ -247,5 +247,20 @@
             "restoring": "起動中"
         },
         "composer": "マシンが復帰したらメッセージを送れます。"
+    },
+    "rail": {
+        "menu": "メニュー",
+        "close": "メニューを閉じる",
+        "workspaceSection": "ワークスペース",
+        "moreSection": "その他",
+        "coworkers": "コワーカー",
+        "brain": "Brain",
+        "vault": "Vaultとコネクター",
+        "settings": "設定",
+        "support": "ヘルプとサポート",
+        "switchWorkspace": "ワークスペース{name}、ワークスペースを切り替え",
+        "account": "アカウント、{name}",
+        "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
+        "noPlan": "プランなし"
     }
 }

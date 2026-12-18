@@ -247,5 +247,20 @@
             "restoring": "Uyanıyor"
         },
         "composer": "Makine geri döndüğünde mesajınızı gönderebilirsiniz."
+    },
+    "rail": {
+        "menu": "Menü",
+        "close": "Menüyü kapat",
+        "workspaceSection": "Çalışma alanı",
+        "moreSection": "Diğer",
+        "coworkers": "Coworker'lar",
+        "brain": "Brain",
+        "vault": "Vault ve bağlayıcılar",
+        "settings": "Ayarlar",
+        "support": "Yardım ve destek",
+        "switchWorkspace": "Çalışma alanı {name}, çalışma alanını değiştir",
+        "account": "Hesap, {name}",
+        "plan": "{plan, select, free {Ücretsiz} lifetime {Ömür boyu} lifetime_restricted {Ömür boyu} organization {Kuruluş} other {Pro}}",
+        "noPlan": "Plan yok"
     }
 }

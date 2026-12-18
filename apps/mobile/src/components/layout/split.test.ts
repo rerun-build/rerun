@@ -1,4 +1,4 @@
-import { columnsFor, DETAIL_MIN_WIDTH, isSplit, sidebarWidth } from '@/components/layout/split'
+import { columnsFor, DETAIL_MIN_WIDTH, isSplit, railMode, RAIL_COLUMN_WIDTH, sidebarWidth } from '@/components/layout/split'
 
 const IPHONE_17 = 402
 const IPHONE_PRO_MAX = 440
@@ -33,5 +33,14 @@ describe('split layout', () => {
         expect(columnsFor(354, 108, 3)).toBe(3)
         expect(columnsFor(1000, 108, 3)).toBe(9)
         expect(columnsFor(200, 108, 3)).toBe(3)
+    })
+})
+
+describe('the rail on a split window', () => {
+    it('stands as a column on an iPad on its side, over the list held upright, and leaves the conversation room', () => {
+        expect(railMode(1180)).toBe('column')
+        expect(railMode(1024)).toBe('column')
+        expect(railMode(768)).toBe('overlay')
+        expect(1024 - RAIL_COLUMN_WIDTH - sidebarWidth(1024)).toBeGreaterThanOrEqual(DETAIL_MIN_WIDTH)
     })
 })

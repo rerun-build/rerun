@@ -39,7 +39,17 @@ export function MenuItem({ label, icon, subtitle, destructive = false, disabled,
     return <Button label={label} systemImage={icon ? systemSymbolOf(icon) : undefined} role={destructive ? 'destructive' : undefined} onPress={onPress} modifiers={modifiers} />
 }
 
-export function MenuToggle({ label, icon, badge, isOn, onChange }: MenuToggleProps) {
+export function MenuToggle({ label, icon, badge, subtitle, isOn, onChange }: MenuToggleProps) {
+    if (subtitle) {
+        const image = badge ? 'imageUri' in badge ? <Image uiImage={badge.imageUri} /> : <Image systemName={initialSymbol(badge.initials)} /> : icon ? <Image systemName={systemSymbolOf(icon)} /> : <Text>{''}</Text>
+        return (
+            <Toggle isOn={isOn} onIsOnChange={onChange}>
+                {image}
+                <Text>{label}</Text>
+                <Text>{subtitle}</Text>
+            </Toggle>
+        )
+    }
     if (badge) {
         return (
             <Toggle isOn={isOn} onIsOnChange={onChange}>

@@ -247,5 +247,20 @@
             "restoring": "Acordando"
         },
         "composer": "Você poderá enviar sua mensagem quando a máquina voltar."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Fechar o menu",
+        "workspaceSection": "Workspace",
+        "moreSection": "Mais",
+        "coworkers": "Coworkers",
+        "brain": "Brain",
+        "vault": "Vault e conectores",
+        "settings": "Configurações",
+        "support": "Ajuda e suporte",
+        "switchWorkspace": "Workspace {name}, trocar de workspace",
+        "account": "Conta, {name}",
+        "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
+        "noPlan": "Sem plano"
     }
 }

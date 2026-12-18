@@ -247,5 +247,20 @@
             "restoring": "Se réveille"
         },
         "composer": "Vous pourrez envoyer votre message quand la machine sera de retour."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Fermer le menu",
+        "workspaceSection": "Workspace",
+        "moreSection": "Plus",
+        "coworkers": "Coworkers",
+        "brain": "Brain",
+        "vault": "Vault et connecteurs",
+        "settings": "Réglages",
+        "support": "Aide et support",
+        "switchWorkspace": "Workspace {name}, changer de workspace",
+        "account": "Compte, {name}",
+        "plan": "{plan, select, free {Gratuit} lifetime {À vie} lifetime_restricted {À vie} organization {Organisation} other {Pro}}",
+        "noPlan": "Aucun forfait"
     }
 }

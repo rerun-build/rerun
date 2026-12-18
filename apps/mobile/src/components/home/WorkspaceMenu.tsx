@@ -32,7 +32,7 @@ export function WorkspaceSubmenu() {
     )
 }
 
-function useWorkspaces() {
+export function useWorkspaces() {
     const { me, session } = useAuth()
     const accessToken = session?.access_token
     const userId = session?.user.id

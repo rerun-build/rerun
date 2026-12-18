@@ -4,6 +4,8 @@ import { useTranslations } from 'use-intl'
 import { AccountMenu } from '@/components/home/AccountMenu'
 import { HOME_GUTTER } from '@/components/home/CoworkerRow'
 import { InboxButton } from '@/components/home/InboxButton'
+import { useOptionalSide } from '@/components/layout/SideShell'
+import { GlassButton } from '@/components/ui/GlassButton'
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
 import { spacing } from '@/theme/tokens'
 
@@ -17,9 +19,10 @@ type HomeHeaderProps = {
 export function HomeHeader({ inboxCount, onInbox, onNewCoworker, onNewBox }: HomeHeaderProps) {
     const t = useTranslations('mobileHome')
     const tBoxes = useTranslations('mobileHome.boxes')
+    const side = useOptionalSide()
     return (
         <View pointerEvents="box-none" style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: HOME_GUTTER }}>
-            <AccountMenu />
+            {side ? <GlassButton symbol="menu" label={t('rail.menu')} onPress={side.open ? side.hide : side.show} /> : <AccountMenu />}
 
             <View style={{ flex: 1 }} />
 

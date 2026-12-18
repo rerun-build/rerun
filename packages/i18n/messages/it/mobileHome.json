@@ -247,5 +247,20 @@
             "restoring": "Si sta svegliando"
         },
         "composer": "Potrai inviare il messaggio quando la macchina sarà tornata."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Chiudi il menu",
+        "workspaceSection": "Workspace",
+        "moreSection": "Altro",
+        "coworkers": "Coworker",
+        "brain": "Brain",
+        "vault": "Vault e connettori",
+        "settings": "Impostazioni",
+        "support": "Aiuto e assistenza",
+        "switchWorkspace": "Workspace {name}, cambia workspace",
+        "account": "Account, {name}",
+        "plan": "{plan, select, free {Gratuito} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organizzazione} other {Pro}}",
+        "noPlan": "Nessun piano"
     }
 }

@@ -21,3 +21,13 @@ export const CHAT_COLUMN_MAX_WIDTH = 760
 
 // A form or a short notice (sign-in, consent) keeps the width of a phone on an iPad.
 export const FORM_COLUMN_MAX_WIDTH = 440
+
+// The Home's rail on a split window: a column of its own once the window is as wide as an iPad on its
+// side, over the list and the conversation below that.
+const RAIL_COLUMN_MIN_WINDOW = 1024
+export const RAIL_COLUMN_WIDTH = 280
+export const RAIL_OVERLAY_WIDTH = 300
+
+export function railMode(windowWidth: number): 'column' | 'overlay' {
+    return windowWidth >= RAIL_COLUMN_MIN_WINDOW ? 'column' : 'overlay'
+}

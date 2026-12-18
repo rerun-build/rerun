@@ -1,12 +1,14 @@
 import { Image } from 'expo-image'
 import { router } from 'expo-router'
 import { useState } from 'react'
+import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { useAuth } from '@/auth/AuthProvider'
 import { initialsOf, supportAction } from '@/components/home/account-actions'
 import { WorkspaceSubmenu } from '@/components/home/WorkspaceMenu'
 import { AppText } from '@/components/ui/AppText'
+import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { Icon } from '@/components/ui/Icon'
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
 import { useTheme } from '@/theme/theme'
@@ -14,12 +16,8 @@ import { useTheme } from '@/theme/theme'
 // Outside the app's Stack (onboarding, no plan), a push piles up a copy of the root layout whose
 // Preferences can never be closed (RER-524): the menu there leaves them out.
 export function AccountMenu({ preferences = true }: { preferences?: boolean }) {
-    const theme = useTheme()
     const { me, signOut } = useAuth()
-    const initials = initialsOf(me?.user)
     const contactSupport = supportAction(me)
-    const avatarUrl = me?.user?.avatarUrl
-    const [brokenAvatar, setBrokenAvatar] = useState<string | null>(null)
     const t = useTranslations('mobileHome')
     return (
         <NativeMenu
@@ -27,15 +25,7 @@ export function AccountMenu({ preferences = true }: { preferences?: boolean }) {
             label={t('header.account')}
             trigger={
                 <CircleTrigger>
-                        {avatarUrl && brokenAvatar !== avatarUrl ? (
-                            <Image source={{ uri: avatarUrl }} contentFit="cover" onError={() => setBrokenAvatar(avatarUrl)} style={{ width: '100%', height: '100%' }} />
-                        ) : initials ? (
-                            <AppText variant="footnote" medium maxFontSizeMultiplier={1}>
-                                {initials}
-                            </AppText>
-                        ) : (
-                            <Icon name="user" size={17} color={theme.foreground} />
-                        )}
+                    <AccountAvatar size={GLASS_BUTTON_SIZE} />
                 </CircleTrigger>
             }
         >
@@ -44,5 +34,27 @@ export function AccountMenu({ preferences = true }: { preferences?: boolean }) {
             {contactSupport && <MenuItem label={t('account.contactSupport')} icon="message-circle" onPress={contactSupport} />}
             <MenuItem label={t('account.signOut')} icon="log-out" destructive onPress={signOut} />
         </NativeMenu>
+    )
+}
+
+// The account's picture, its initials when it has none.
+export function AccountAvatar({ size, backdrop }: { size: number; backdrop?: string }) {
+    const theme = useTheme()
+    const { me } = useAuth()
+    const initials = initialsOf(me?.user)
+    const avatarUrl = me?.user?.avatarUrl
+    const [brokenAvatar, setBrokenAvatar] = useState<string | null>(null)
+    return (
+        <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: backdrop }}>
+            {avatarUrl && brokenAvatar !== avatarUrl ? (
+                <Image source={{ uri: avatarUrl }} contentFit="cover" onError={() => setBrokenAvatar(avatarUrl)} style={{ width: '100%', height: '100%' }} />
+            ) : initials ? (
+                <AppText variant="footnote" medium maxFontSizeMultiplier={1}>
+                    {initials}
+                </AppText>
+            ) : (
+                <Icon name="user" size={17} color={theme.foreground} />
+            )}
+        </View>
     )
 }

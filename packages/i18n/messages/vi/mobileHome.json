@@ -247,5 +247,20 @@
             "restoring": "Đang thức dậy"
         },
         "composer": "Bạn có thể gửi tin nhắn khi máy hoạt động lại."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Đóng menu",
+        "workspaceSection": "Workspace",
+        "moreSection": "Khác",
+        "coworkers": "Coworker",
+        "brain": "Brain",
+        "vault": "Vault và trình kết nối",
+        "settings": "Cài đặt",
+        "support": "Trợ giúp và hỗ trợ",
+        "switchWorkspace": "Workspace {name}, đổi workspace",
+        "account": "Tài khoản, {name}",
+        "plan": "{plan, select, free {Miễn phí} lifetime {Trọn đời} lifetime_restricted {Trọn đời} organization {Tổ chức} other {Pro}}",
+        "noPlan": "Chưa có gói"
     }
 }

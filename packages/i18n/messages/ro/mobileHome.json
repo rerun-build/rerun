@@ -247,5 +247,20 @@
             "restoring": "Se trezește"
         },
         "composer": "Puteți trimite mesajul după ce mașina revine."
+    },
+    "rail": {
+        "menu": "Meniu",
+        "close": "Închideți meniul",
+        "workspaceSection": "Spațiu de lucru",
+        "moreSection": "Mai multe",
+        "coworkers": "Coworkeri",
+        "brain": "Brain",
+        "vault": "Vault și conectori",
+        "settings": "Setări",
+        "support": "Ajutor și asistență",
+        "switchWorkspace": "{name}, schimbați spațiul",
+        "account": "Cont, {name}",
+        "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
+        "noPlan": "Fără abonament"
     }
 }

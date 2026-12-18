@@ -279,5 +279,20 @@
             "restoring": "Waking up"
         },
         "composer": "You can send your message once the machine is back."
+    },
+    "rail": {
+        "menu": "Menu",
+        "close": "Close the menu",
+        "workspaceSection": "Workspace",
+        "moreSection": "More",
+        "coworkers": "Coworkers",
+        "brain": "Brain",
+        "vault": "Vault and connectors",
+        "settings": "Settings",
+        "support": "Help and support",
+        "switchWorkspace": "Workspace {name}, switch workspace",
+        "account": "Account, {name}",
+        "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
+        "noPlan": "No plan"
     }
 }

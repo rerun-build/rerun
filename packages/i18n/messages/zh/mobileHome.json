@@ -247,5 +247,20 @@
             "restoring": "正在醒来"
         },
         "composer": "机器恢复后，你就可以发送消息了。"
+    },
+    "rail": {
+        "menu": "菜单",
+        "close": "关闭菜单",
+        "workspaceSection": "工作区",
+        "moreSection": "更多",
+        "coworkers": "同事",
+        "brain": "Brain",
+        "vault": "Vault 和连接器",
+        "settings": "设置",
+        "support": "帮助与支持",
+        "switchWorkspace": "工作区 {name}，切换工作区",
+        "account": "账户，{name}",
+        "plan": "{plan, select, free {免费} lifetime {终身} lifetime_restricted {终身} organization {组织} other {Pro}}",
+        "noPlan": "无套餐"
     }
 }
