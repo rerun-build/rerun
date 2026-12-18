@@ -169,6 +169,30 @@ describe('a turn on Antigravity', () => {
         expect(started()).toEqual([expect.arrayContaining(['--agent', 'rerun-readonly']), expect.arrayContaining(['--agent', 'rerun'])])
     })
 
+    // agy asks before reading outside its own folders, a file of the coworker's workspace included (RER-1385).
+    it('lets the run that keeps its file reader read a file of its workspace, and no other', async () => {
+        const readFile = { sessionUpdate: 'tool_call', toolCallId: 'call_read', name: 'read_file', title: 'Read image.png', kind: 'read', rawInput: { Path: '/home/rerun/rerun/agents/agent-1/workspace/chat-uploads/image.png' } }
+        fake.set({ acp: { turn: [{ permission: readFile }, { permission: { ...readFile, name: undefined } }, { permission: { sessionUpdate: 'tool_call', toolCallId: 'call_cmd', name: 'run_command', title: 'Run ls', kind: 'execute' } }] } })
+        const outcomes = () => fake.received().flatMap(message => ('permission' in message ? [[message.permission, (message.outcome as { outcome: { optionId?: string } }).outcome.optionId]] : []))
+
+        const reader = antigravityLanguageModel({ connection: { ...connection, id: 'agy-read-file' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1', fileReader: true })
+        await partsOf(reader.model, [userTurn('What is in the image?')])
+        expect(outcomes()).toEqual([
+            ['read_file', 'allow'],
+            ['Read image.png', 'allow'],
+            ['run_command', 'deny'],
+        ])
+
+        fake.clearLog()
+        const bare = antigravityLanguageModel({ connection: { ...connection, id: 'agy-read-file-bare' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
+        await partsOf(bare.model, [userTurn('What is in the image?')])
+        expect(outcomes()).toEqual([
+            ['read_file', 'deny'],
+            ['Read image.png', 'deny'],
+            ['run_command', 'deny'],
+        ])
+    })
+
     // The signal fired before the turn listened to it: without the check Antigravity ran the whole turn.
     it('sends no prompt for a run stopped while its session opened, and closes the session', async () => {
         const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-stopped' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })

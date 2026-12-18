@@ -14,7 +14,7 @@ import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { serveAgyBridge, type AgyBridge } from '../tools/agy-bridge.js'
 import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpSessionMeta, type AcpUpdate } from './acp/client.js'
 import { agyHost, agyRunHost, type AgyAgent, type AgyHost } from './acp/host.js'
-import { agyFailureOf, agyFinishReason, agyPromptBlocks, agyToolCall, agyToolResult, agyUsage, isClientMcpCall, opensLikeAFailure, promptSystem, type AgyFailure, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
+import { agyFailureOf, agyFinishReason, agyPromptBlocks, agyToolCall, agyToolResult, agyUsage, isAgyFileRead, isClientMcpCall, opensLikeAFailure, promptSystem, type AgyFailure, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
 import type { LanguageModelV3 } from './opencode.js'
 import { BRIDGE_SERVER_NAME } from './types.js'
@@ -306,7 +306,8 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
     }
 
     const permission = async (request: AcpPermissionRequest): Promise<AcpPermissionOutcome> => {
-        const allow = isClientMcpCall(request.toolCall) ? request.options.find(option => option.kind === 'allow_once') : undefined
+        const approved = isClientMcpCall(request.toolCall) || (agent === 'rerun' && isAgyFileRead(request.toolCall))
+        const allow = approved ? request.options.find(option => option.kind === 'allow_once') : undefined
         const refuse = request.options.find(option => option.kind === 'reject_once')
         const chosen = allow ?? refuse
         return chosen ? { outcome: { outcome: 'selected', optionId: chosen.optionId } } : { outcome: { outcome: 'cancelled' } }

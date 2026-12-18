@@ -42,6 +42,12 @@ export function isClientMcpCall(call: Pick<AcpToolCall, 'name' | 'title'>): bool
     return name.startsWith('mcp_') || name === 'call_mcp_tool' || !!call.title?.startsWith('Run mcp_') || !!call.title?.startsWith('MCP Tool ')
 }
 
+// Antigravity's own `read_file`, the one tool of the `rerun` agent. Every request measured on 1.5.32
+// names it; its kind is a precaution in case one comes without the name.
+export function isAgyFileRead(call: Pick<AcpToolCall, 'name' | 'kind'>): boolean {
+    return call.name === 'read_file' || call.kind === 'read'
+}
+
 function blockText(block: AcpContentBlock | undefined): string {
     if (!block) return ''
     if (block.type === 'text' && typeof block.text === 'string') return block.text

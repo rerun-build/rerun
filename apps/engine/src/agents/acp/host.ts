@@ -20,8 +20,9 @@ export type AgySessionListener = {
 // The agent `agy` runs every session of a process as. Rerun's prompt and tools replace Antigravity's
 // own (`excludeDefaultComponents`). `rerun` keeps `read_file`, the one way the model sees an image a
 // Rerun tool returned, which Antigravity saves to a file instead of passing it on (measured on 1.5.32).
-// It asks no permission and reads whatever the engine's user can: only a run that already has the
-// shell gets it (`keepsAgyFileReader`). `rerun-readonly` has none of Antigravity's tools: a read-only
+// It asks a permission to read outside its own folders, the coworker's workspace included, which the
+// engine grants: it reads whatever the engine's user can, so only a run that already has the shell
+// gets it (`keepsAgyFileReader`). `rerun-readonly` has none of Antigravity's tools: a read-only
 // run, a coworker without the shell and every one-shot call read nothing beyond what Rerun's tools give.
 export type AgyAgent = 'rerun' | 'rerun-readonly'
 
