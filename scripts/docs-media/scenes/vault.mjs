@@ -4,12 +4,20 @@ import { dialog, openWorkspaceMenu } from '../steps.mjs'
 const invoiceChaserSwitch = ({ page }) =>
     dialog({ page }).getByText('Invoice Chaser', { exact: true }).locator('xpath=ancestor::*[.//button[@role="switch"]][1]').getByRole('switch')
 
-// The side column lists each account on two lines, its name then its app and who holds it.
-const gmailInColumn = ({ page }) => dialog({ page }).getByRole('navigation').getByRole('button', { name: /Gmail/ }).first()
+// Installed, in the side column, lays out every account the Vault holds as a tile.
+const gmailTile = ({ page }) => dialog({ page }).getByRole('button', { name: /Gmail/ }).first()
 
 const openVault = async ({ page, base }) => {
     await openWorkspaceMenu(page, base)
     await page.getByRole('menuitem', { name: 'Vault', exact: true }).click()
+    await dialog({ page }).getByRole('navigation').getByRole('button', { name: /Installed/ }).first().click()
+}
+
+// An account's page sends who uses it to a page of its own.
+const openGmailCoworkers = async (ctx) => {
+    await openVault(ctx)
+    await gmailTile(ctx).click()
+    await dialog(ctx).getByRole('button', { name: /Coworkers that can use Gmail/ }).click()
 }
 
 export default {
@@ -19,7 +27,7 @@ export default {
         {
             name: 'vault-list',
             open: openVault,
-            ready: gmailInColumn,
+            ready: gmailTile,
             frame: dialog,
             fit: true,
         },
@@ -29,8 +37,7 @@ export default {
             name: 'vault-share-entry',
             // The light pass leaves Invoice Chaser switched on: the dark pass starts from off again.
             open: async (ctx) => {
-                await openVault(ctx)
-                await gmailInColumn(ctx).click()
+                await openGmailCoworkers(ctx)
                 const toggle = invoiceChaserSwitch(ctx)
                 await toggle.waitFor()
                 if ((await toggle.getAttribute('aria-checked')) === 'true') {

@@ -24,24 +24,30 @@ The Vault lives on your workspace's machine. On Rerun Cloud, the entry stays dis
 | **MCP server** | A server of your own, by address or by command |
 | **Secret** | A key or a token your coworkers read as a variable |
 
-The Vault lists its entries in a column on the left, with **Add** on top: first **Needs a hand**, the entries signed out or waiting on a setup, then **Apps**, then **Servers and keys**. Each entry reads on two lines: the account's name, then its app and who uses it, like `Gmail · Lea, Max`, `Notion · Every coworker` or `GitHub · No coworker yet`. The first entry opens beside the column; click another to open it.
+The Vault opens on a column on the left, like the settings:
 
-On a phone, the Vault is a single list: one card per app, its accounts under it when it has several, then **Servers and keys**. From 8 entries on, a search field appears on top. An entry opens on its own page, with a back arrow.
+- **Search apps** on top looks through the whole library, by name and by what an app does. The filter button next to it (a funnel icon) narrows every page: **Direct** hides the apps that [go through a third party](/agents/apps#apps-that-go-through-a-third-party), **Premium** keeps only the paid apps, when your plan offers them.
+- **Discover**, open first: the **Featured** apps, then each category with five of its apps and a tile that opens the rest.
+- **Installed**, once the Vault holds something: one tile per account, server or secret, with the coworkers that use it and its status when it needs a hand, like **Signed out**. Click a tile to open it.
+- **Categories**, each with how many apps it has. A category opens on its logos going by, then a tile per app.
+- **Custom**, at the bottom, adds an [MCP server](#add-an-mcp-server) or a [secret](#add-a-secret).
 
-<Shot src="/images/vault/vault-list" alt="The Vault with its column of accounts on the left, each with its app and the coworkers that use it, and the first account open beside it" />
+Each app tile reads **Connect** when the Vault holds no account of it, and **Manage**, with a green dot, when it does. On a narrow screen, the column lies across the top of the Vault and scrolls sideways.
+
+<Shot src="/images/vault/vault-list" alt="The Installed page of the Vault: the column on the left, and one tile per account with the coworkers that use it" />
 
 ### Statuses
 
-Each app and each MCP server shows its status in its entry. The column of the Vault only shows the statuses that need a hand, like **Signed out**. A secret shows none while it works. The status is the one the Vault last recorded: run a [connection test](#test-a-connection) to check it now.
+Each app and each MCP server shows its status in its entry. **Installed** only shows the statuses that need a hand, like **Signed out**. A secret shows none while it works. The status is the one the Vault last recorded: run a [connection test](#test-a-connection) to check it now.
 
 | Badge | What it means |
 | --- | --- |
-| **Connected** | It is signed in and has not been tested yet, or it passed its last test but no coworker uses it. A paid app's account shows it once it is ready. Before any test, and for a paid app's account, the phone list shows it as a green dot, the entry as the word |
+| **Connected** | It is signed in and has not been tested yet, or it passed its last test but no coworker uses it. A paid app's account shows it once it is ready |
 | **Operational** | It passed its last test: its server listed tools, and at least one coworker uses it |
 | **No tools** | Its server answered its last test but listed no tool: its coworkers have nothing to call |
 | **No answer** | Its server was down or too slow at its last test. The key is kept: test it again later |
 | **Failing** | Its server refused its last test. The entry says why, with the server's own answer |
-| **Signed out** | Its coworkers can't use the app until someone signs in again. Open the entry and click **Reconnect**: it is signed in again for all of them at once. For a paid app's account, **Reconnect** opens the app's window on that account |
+| **Signed out** | Its coworkers can't use the app until someone signs in again. Open the app and click **Sign in again** on the account's tile: it is signed in again for all of them at once. For a paid app's account, **Reconnect** opens the app's window on that account |
 | **Sign-in required** | An MCP server that asks for a sign-in nobody has made yet. Its coworkers can't use it: open the entry and click **Connect** |
 | **Not set up** | The app is waiting for a credential. Open the entry and fill in its form |
 
@@ -56,6 +62,10 @@ An app connected with an API key or a password, like Email (IMAP/SMTP), has no s
 ### A coworker needs more permissions
 
 Some MCP servers grant only part of their permissions at sign-in, often reading only, and ask for the rest when a tool needs it: they refuse the call with a `403 insufficient_scope` that names the permission. The coworker is told to have the server connected again from the Vault, and the entry stays connected, so its other tools keep working. The entry shows **A coworker needs a permission … didn't grant. Connect again to allow it.**, with the permission's name, and **Connect**. The new sign-in asks for that permission on top of the ones the server lists, and so does every sign-in after it, also when the app's settings are saved again. Once it is granted, the notice goes away. If the provider refuses that permission at sign-in, Rerun forgets it and says so: **Connect** then signs in with the permissions the server lists. A server that refuses a call without naming the permission, a server added with a key, or one a coworker connected on its own can't be asked for it this way: the coworker gets the server's refusal as it is. Check the account's rights at the provider, or add the server with a key that has them.
+
+### What a connection lets a coworker do
+
+An app or an MCP server opens on what its connection gives, on a band of its category's colours: how many tools, like **8 tools**, how many of them change things, like **3 of them change things**, then each tool going by, named the way you would say it, like **Search issues** or **Add comment**. An eye marks a tool that only reads, a pencil one that changes something. The list is the one the last [connection test](#test-a-connection) found: an entry never tested that way is tested once, quietly, when it opens. Under it, **Accounts** lists the accounts of the app, the open one first lit up, each with **Sign in again** when it is signed out, and **Add account** connects another one.
 
 ### Test a connection
 
@@ -86,14 +96,11 @@ Signing in again, or a test that passes, closes the alert: the next time the con
 ## Add to the Vault
 
 <Steps>
-  <Step title="Open the add page">
-    Click **Add** at the top of the Vault. In an empty Vault, click one of the popular apps, or **Other app**, **MCP server** or **Secret**.
-  </Step>
-  <Step title="Pick what to add">
-    Under **Add to the Vault**, choose **Apps**, **MCP server** or **Secret**.
+  <Step title="Find the app">
+    Pick it on **Discover** or in its category, or type its name in **Search apps**, then click **Connect**. For a server or a key of your own, click **Custom** at the bottom of the column, then **MCP server** or **Secret**.
   </Step>
   <Step title="Sign in or fill the form">
-    For an app, search it with **Search apps**, or narrow the list with the filter button (a funnel icon) next to it: **Direct** hides the apps that [go through a third party](/agents/apps#apps-that-go-through-a-third-party), **Premium** keeps only the paid apps, when your plan offers them. Then sign in or paste its key. A key is [tested](/agents/apps#the-connection-test) before the app shows **Connected**. Apps like Gmail, Google Drive and Outlook sign in here too, with no coworker needed. In the [desktop app](/desktop-app), the sign-in opens in your browser and the app picks it up once you approve. LinkedIn Pro and WhatsApp Pro come first in the list and open their own window, where you connect the account and its slot: the account then opens in the Vault. See the forms below for a server or a secret.
+    For an app, sign in or paste its key. A key is [tested](/agents/apps#the-connection-test) before the app shows **Connected**. Apps like Gmail, Google Drive and Outlook sign in here too, with no coworker needed. In the [desktop app](/desktop-app), the sign-in opens in your browser and the app picks it up once you approve. LinkedIn Pro and WhatsApp Pro carry a **Pro** badge and open their own window, where you connect the account and its slot: the account then opens in the Vault. See the forms below for a server or a secret.
   </Step>
   <Step title="Name the account">
     Once an app is signed in, **Name this account** asks for its **Account name**, filled with what the sign-in reported, like its email, or with the app and a number, like `Gmail 2`. Pick one that tells it apart, type your own or click **Work** or **Personal**, then **Save**. **Save** stays off while the name is empty or already taken by another account of the same app. Leave the page without saving and the account keeps the name its sign-in reported: you can [rename it](#rename-an-account) later.
@@ -143,7 +150,7 @@ The entry keeps its coworkers, and their tools keep their names. A remote server
 
 ## Share an entry
 
-Open an entry to see its **Coworkers**:
+Open an entry and click **Coworkers that can use** the app, under its accounts:
 
 <Loop src="/images/vault/vault-share-entry" alt="The Gmail entry of the Vault, where switching on Invoice Chaser gives it the app" />
 
