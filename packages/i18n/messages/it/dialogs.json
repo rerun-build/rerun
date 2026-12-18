@@ -288,22 +288,19 @@
     "newAgent": {
         "headingNamed": "Cosa deve fare {name}?",
         "heading": "Cosa deve fare il tuo nuovo coworker?",
-        "suggestionsForBox": "Oppure parti da uno scelto per {boxName}",
         "model": "Modello: {model}"
     },
     "newCoworker": {
         "title": "Nuovo coworker",
-        "description": "Dagli un nome, un aspetto e un Box. Poi ti chiede del lavoro nella sua chat.",
+        "description": "Scegli un aspetto, un nome e un Box. Poi si presenta nella sua chat.",
         "nameLabel": "Nome",
         "namePlaceholder": "Ada",
-        "next": "Avanti",
-        "back": "Indietro",
-        "create": "Chatta con {name}",
-        "stage": {
-            "name": "Come mi chiamo?",
-            "look": "Che aspetto ho?",
-            "box": "Dove lavoro?"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "Modello",
+        "roll": "Un altro aspetto a caso",
+        "faceAndSticker": "Volto e sticker",
+        "create": "Crea",
+        "createNamed": "Crea {name}"
     },
     "renameAgent": {
         "title": "Rinomina coworker",

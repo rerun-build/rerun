@@ -22,15 +22,16 @@ The card shows the coworker's name and Box, a thumbnail of its computer, and a d
 
 ## Create a coworker
 
-Click **New coworker**, in the board's toolbar or the sidebar, or right-click a Box on the board. The coworker asks you three questions, one after the other:
+Click **New coworker**, in the board's toolbar or the sidebar, or right-click a Box on the board. One page asks for everything:
 
-1. **What's my name?** Type its name, up to 60 characters, then press Enter or click **Next**. Under the field, pick a suggestion to start from a ready-made coworker: it takes that name, the look of its card and its apps, and its job becomes its first message. **Browse templates** opens the template library.
-2. **How do I look?** The same editor as on its card, see [Appearance](#appearance). Click **Next** to keep the look drawn for it.
-3. **Where do I work?** Pick its Box among the ones you manage. Opened from a Box, that Box is already picked, and so is the only one you manage.
+- **Its look**: the character stands at the top. The die beside it draws another look at random and keeps the sticker; seven colors and the rainbow swatch (any other color) sit under it, then the nine materials, and **Face and sticker** opens its eyes, mouth and sticker. See [Appearance](#appearance).
+- **Name**: up to 60 characters. Enter creates the coworker once it has a name.
+- **Box**: one pill per Box you manage. Opened from a Box, that Box is already picked, and so is the only one you manage; with one Box, the pills do not show.
+- **Model**: the model it runs, see [Model and provider](#model-and-provider).
 
-**Chat with** and its name creates the coworker on a free cell of that Box and opens its chat. Nothing is created before that. A coworker without a job speaks first: it says hello and asks what you want it to take care of, in the language you read the app in. Your answer becomes its job. A coworker started from a suggestion starts on that suggestion's job instead. **Back** returns to the question before, with your answers kept.
+**Create** and its name creates the coworker on a free cell of that Box and opens its chat. Nothing is created before that. The coworker speaks first: it says hello, says it has no job yet and asks what you want it to take care of, in the language you read the app in, with three jobs you can give it in one tap under its message. Your answer becomes its job. **Browse templates**, under the page, opens the template library.
 
-In a workspace with no Box yet, the third question is skipped and the first Box is made as it is for any coworker. In a white label workspace, the second question is skipped: the coworker gets its picture from its card once it exists, see [Coworker images](/organizations#coworker-images). The [iPhone and Android app](/iphone-app) asks the same three questions.
+In a workspace with no Box yet, no Box is asked and the first Box is made as it is for any coworker. In a white label workspace, no look is asked: the coworker gets its picture from its card once it exists, see [Coworker images](/organizations#coworker-images). The [iPhone and Android app](/iphone-app) asks the same on one page. When your plan has no free coworker slot, the coworker is created paused: its chat says so above the message box, and it starts once a slot is free.
 
 ## The soul
 
@@ -78,7 +79,7 @@ Click the model pill in the message box to change the model. The picker lists:
 - One group per AI connection of the workspace, under its name, with what is left of its credit or of its plan beside it. A brain at the end of each row rates the model's intelligence: the more of its four lines are lit, from the bottom up, the more capable the model. Hover it for the level (**Light**, **Balanced**, **Smart** or **Smartest**, out of 6).
 - **Add a provider**, to connect a **Subscription** (**Claude Pro or Max**, **ChatGPT Plus or Pro**, **SuperGrok**, **Google AI Pro or Ultra**) or an **API key** (Anthropic, OpenAI, Google, OpenRouter, or a **Custom endpoint** for your own model), and **Manage connections**.
 
-When you create a coworker, the model on the left of **Next**, under its name, is the one it runs by default, its first message included. Leave it on the workspace default and the coworker follows the workspace's default model. The list is the same as in the chat, and you can still change the model afterwards.
+When you create a coworker, the **Model** row under its Box is the one it runs by default, its first message included. Leave it on the workspace default and the coworker follows the workspace's default model. The list is the same as in the chat, and you can still change the model afterwards.
 
 Picking a model from the chat changes the model the coworker runs, in every conversation with it, on the web, the desktop app and the [iPhone and Android app](/iphone-app). Pick **Workspace default** to make it follow the workspace again. For a few seconds the pill says **Default for** and the coworker's name, then shows the model again. If the change cannot be saved, the pill goes back to the model the coworker had and a message says why. Only an admin or a manager of the coworker's Box can change its model: for anyone else the rows of the picker are greyed, with the reason when you point at one.
 

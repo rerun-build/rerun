@@ -288,22 +288,19 @@
     "newAgent": {
         "headingNamed": "Wat moet {name} doen?",
         "heading": "Wat moet je nieuwe coworker doen?",
-        "suggestionsForBox": "Of begin met een suggestie voor {boxName}",
         "model": "Model: {model}"
     },
     "newCoworker": {
         "title": "Nieuwe coworker",
-        "description": "Geef je coworker een naam, een uiterlijk en een Box. Daarna vraagt die je in de chat naar het werk.",
+        "description": "Geef hem een look, een naam en een Box. Daarna stelt hij zich voor in zijn chat.",
         "nameLabel": "Naam",
         "namePlaceholder": "Ada",
-        "next": "Volgende",
-        "back": "Terug",
-        "create": "Chat met {name}",
-        "stage": {
-            "name": "Hoe heet ik?",
-            "look": "Hoe zie ik eruit?",
-            "box": "Waar werk ik?"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "Model",
+        "roll": "Nog een willekeurige look",
+        "faceAndSticker": "Gezicht en sticker",
+        "create": "Maken",
+        "createNamed": "{name} maken"
     },
     "renameAgent": {
         "title": "Naam van coworker wijzigen",

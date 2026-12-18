@@ -288,22 +288,19 @@
     "newAgent": {
         "headingNamed": "מה {name} צריך לעשות?",
         "heading": "מה העמית החדש שלך צריך לעשות?",
-        "suggestionsForBox": "או להתחיל מאחד שנבחר עבור {boxName}",
         "model": "מודל: {model}"
     },
     "newCoworker": {
         "title": "עמית חדש",
-        "description": "אפשר לתת לו שם, מראה ו-Box. אחר כך הוא ישאל על העבודה בצ'אט שלו.",
+        "description": "תן לו מראה, שם ו-Box. אחר כך הוא מציג את עצמו בצ׳אט שלו.",
         "nameLabel": "שם",
         "namePlaceholder": "Ada",
-        "next": "הבא",
-        "back": "חזרה",
-        "create": "צ'אט עם {name}",
-        "stage": {
-            "name": "איך קוראים לי?",
-            "look": "איך אני נראה?",
-            "box": "איפה אני עובד?"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "מודל",
+        "roll": "מראה אחר באקראי",
+        "faceAndSticker": "פנים וסטיקר",
+        "create": "ליצור",
+        "createNamed": "ליצור את {name}"
     },
     "renameAgent": {
         "title": "לשנות את שם העמית",

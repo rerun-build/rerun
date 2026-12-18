@@ -288,22 +288,19 @@
     "newAgent": {
         "headingNamed": "Что должен делать {name}?",
         "heading": "Что должен делать ваш новый коллега?",
-        "suggestionsForBox": "Или начните с подходящего для {boxName}",
         "model": "Модель: {model}"
     },
     "newCoworker": {
         "title": "Новый коллега",
-        "description": "Дайте ему имя, внешность и Box. Потом он спросит вас о работе в своём чате.",
+        "description": "Выберите внешний вид, имя и Box. Потом коллега представится в своём чате.",
         "nameLabel": "Имя",
         "namePlaceholder": "Ada",
-        "next": "Далее",
-        "back": "Назад",
-        "create": "Написать: {name}",
-        "stage": {
-            "name": "Как меня зовут?",
-            "look": "Как я выгляжу?",
-            "box": "Где я работаю?"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "Модель",
+        "roll": "Другой случайный вид",
+        "faceAndSticker": "Лицо и стикер",
+        "create": "Создать",
+        "createNamed": "Создать: {name}"
     },
     "renameAgent": {
         "title": "Переименовать коллегу",

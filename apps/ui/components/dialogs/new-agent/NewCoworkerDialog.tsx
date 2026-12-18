@@ -1,78 +1,28 @@
 'use client'
 
-import type { CoworkerLook } from '@rerun/contracts'
-import { BorderBeam } from '@rerun/ui'
+import { rolledCoworkerLook, type CoworkerLook } from '@rerun/contracts'
 import { AgentBuddy, hashedBuddyLook } from '@rerun/ui/iso-grid'
-import { ScrollFade } from '@rerun/ui/primitives'
-import { AGENT_NAME_MAX, type AgentSuggestion, BrowseTemplates, type ConnectorCatalog, FieldCard, Floor, ForYouCards, OrbLight, PickCard, ROOM_FADE, roomFloorLight, useFollow } from '@rerun/ui/new-agent'
-import { AnimatedSize, StepTransition, useStepper } from '@rerun/ui/steps'
+import { MOTION } from '@rerun/ui/motion'
+import { AGENT_NAME_MAX, BrowseTemplates } from '@rerun/ui/new-agent'
+import { motion } from 'motion/react'
+import { useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
-import { AnimatePresence, motion } from 'motion/react'
-import { useRef, useState, type ReactNode } from 'react'
 
 import { CoworkerLookPicker } from '@/components/agent/CoworkerLookPicker'
-import { SplitDialogContent } from '@/components/dialogs/SplitDialogContent'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { ArrowLeft, ArrowRightIcon } from '@/lib/icons'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { ArrowRightIcon, CheckIcon, ChevronRightIcon, DicesIcon } from '@/lib/icons'
 import { randomUuid } from '@/lib/random-uuid'
 import { cn } from '@/lib/utils'
 
-export type NewCoworkerBox = { id: string; name: string | null; coworkerIds: string[] }
-// `job` is the first message, and `serviceSlugs` the apps it starts with, when the coworker was
-// picked from a suggestion; without a job, the coworker opens its chat by asking what it should do.
-// `spaceId` is null when there was no Box to offer: the board then makes the first one.
-export type NewCoworker = { name: string; look: CoworkerLook; spaceId: string | null; serviceSlugs: string[]; job?: string; suggestionId?: string }
+export type NewCoworkerBox = { id: string; name: string | null }
+// The coworker opens its chat by introducing itself and asking what it should do. `spaceId` is null
+// when there was no Box to offer: the board then makes the first one.
+export type NewCoworker = { name: string; look: CoworkerLook; spaceId: string | null }
 
-const STEPS = ['name', 'look', 'box'] as const
-type Step = (typeof STEPS)[number]
-// A white label coworker wears a picture, picked once it exists: its look is not asked. Without a Box
-// to offer, none is asked either.
-function stepsOf(withLook: boolean, withBox: boolean): readonly Step[] {
-    return STEPS.filter(step => (step !== 'look' || withLook) && (step !== 'box' || withBox))
-}
-
-const BUDDY_SIZE = 64
-const SHOWN_IN_BOX = 4
-
-type Draft = {
-    previewId: string
-    name: string
-    setName: (name: string) => void
-    look: CoworkerLook
-    chosenLook: CoworkerLook | null
-    setLook: (look: CoworkerLook | null) => void
-    boxId: string | null
-    setBoxId: (id: string) => void
-    picked: string | null
-    pick: (suggestion: AgentSuggestion) => void
-    trimmed: string
-    ready: boolean
-    submit: () => void
-}
-
-// The coworker does not exist yet: its look is read from an id drawn when the dialog opens, and sent
-// as it is shown, so the board shows the face that was picked. A suggestion brings its name, the
-// character its card shows and its job.
-function useDraft(boxes: NewCoworkerBox[], initialBoxId: string | null, onCreate: (coworker: NewCoworker) => void): Draft {
-    const [previewId] = useState(() => randomUuid())
-    const [name, setName] = useState('')
-    const [chosenLook, setLook] = useState<CoworkerLook | null>(null)
-    const [boxId, setBoxId] = useState<string | null>(initialBoxId ?? (boxes.length === 1 ? boxes[0].id : null))
-    const [suggestion, setSuggestion] = useState<AgentSuggestion | null>(null)
-    const look = chosenLook ?? hashedBuddyLook(previewId)
-    const trimmed = name.trim()
-    const pick = (picked: AgentSuggestion) => {
-        setSuggestion(picked)
-        setName(picked.name)
-        setLook(hashedBuddyLook(picked.id))
-    }
-    const placed = boxId !== null || boxes.length === 0
-    const submit = () => {
-        if (trimmed && placed) onCreate({ name: trimmed, look, spaceId: boxId, serviceSlugs: suggestion?.apps ?? [], ...(suggestion && { job: suggestion.kickoff, suggestionId: suggestion.id }) })
-    }
-    return { previewId, name, setName, look, chosenLook, setLook, boxId, setBoxId, picked: suggestion?.id ?? null, pick, trimmed, ready: trimmed.length > 0 && placed, submit }
-}
+const BUDDY_SIZE = 96
 
 type NewCoworkerDialogProps = {
     open: boolean
@@ -80,23 +30,17 @@ type NewCoworkerDialogProps = {
     boxes: NewCoworkerBox[]
     // Opened from a Box: it is picked already.
     boxId?: string | null
-    suggestions: AgentSuggestion[]
-    suggestionsHeading?: string
-    catalog: ConnectorCatalog | null
-    // Shown beside Next while the name is asked: the model the coworker runs on.
+    // The model the coworker runs on, on its own row under the Boxes.
     modelSlot?: ReactNode
+    // A white label coworker wears a picture, picked once it exists: its look is not asked.
     withLook?: boolean
     onCreate: (coworker: NewCoworker) => void
     onBrowseTemplates: () => void
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const
-const GROW = { duration: 0.42, ease: EASE }
-const SWAP = { duration: 0.26, ease: EASE }
-
-// A new coworker in three answers, its name, its look and its Box, asked by the coworker itself
-// standing in the room it is about to join; then its chat opens and it asks what it should do.
-// Nothing is created before the last button.
+// A new coworker on one page, in one narrow column: the buddy and its die, the colours, the materials,
+// the face and the sticker behind one link, the name, the Box, the model, Create. Its chat then opens
+// and it introduces itself. Nothing is created before Create (RER-1297, the page of the mobile app).
 export function NewCoworkerDialog({ open, onOpenChange, ...content }: NewCoworkerDialogProps) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -105,203 +49,124 @@ export function NewCoworkerDialog({ open, onOpenChange, ...content }: NewCoworke
     )
 }
 
-type Flow = { step: Step; direction: number; isFirst: boolean; isLast: boolean; canGoOn: boolean; next: () => void; back: () => void; pick: (suggestion: AgentSuggestion) => void }
-
-function NewCoworkerContent({ boxes, boxId = null, suggestions, suggestionsHeading, catalog, modelSlot, withLook = true, onCreate, onBrowseTemplates }: Omit<NewCoworkerDialogProps, 'open' | 'onOpenChange'>) {
+function NewCoworkerContent({ boxes, boxId = null, modelSlot, withLook = true, onCreate, onBrowseTemplates }: Omit<NewCoworkerDialogProps, 'open' | 'onOpenChange'>) {
     const t = useTranslations('dialogs.newCoworker')
-    const draft = useDraft(boxes, boxId, onCreate)
-    const steps = stepsOf(withLook, boxes.length > 0)
-    const stepper = useStepper(steps.length)
-    const step = steps[stepper.index]
-    const canGoOn = step === 'name' ? draft.trimmed.length > 0 : step === 'box' ? draft.ready : true
-    const flow: Flow = {
-        step,
-        direction: stepper.direction,
-        isFirst: stepper.isFirst,
-        isLast: stepper.isLast,
-        canGoOn,
-        next: () => (stepper.isLast ? draft.submit() : canGoOn && stepper.goForward()),
-        back: stepper.back,
-        pick: suggestion => {
-            draft.pick(suggestion)
-            stepper.goForward()
-        },
+    // The coworker does not exist yet: its look is read from an id drawn when the dialog opens, and
+    // sent as it is shown, so the board shows the face that was picked.
+    const [previewId] = useState(() => randomUuid())
+    const [name, setName] = useState('')
+    const [chosenLook, setLook] = useState<CoworkerLook | null>(null)
+    const [rolls, setRolls] = useState(0)
+    const [spaceId, setSpaceId] = useState<string | null>(boxId ?? (boxes.length === 1 ? boxes[0].id : null))
+    const look = chosenLook ?? hashedBuddyLook(previewId)
+    const trimmed = name.trim()
+    const ready = trimmed.length > 0 && (spaceId !== null || boxes.length === 0)
+
+    const roll = () => {
+        setRolls(count => count + 1)
+        setLook(rolledCoworkerLook(look))
     }
-    const rootRef = useRef<HTMLDivElement>(null)
-    const anchorRef = useRef<HTMLSpanElement>(null)
-    useFollow({ rootRef, anchorRef })
-    const awake = draft.trimmed.length > 0
-    const question: Record<Step, string> = { name: t('stage.name'), look: t('stage.look'), box: t('stage.box') }
-    const under = <Under suggestions={suggestions} heading={suggestionsHeading} catalog={catalog} picked={draft.picked} onPick={flow.pick} onBrowseTemplates={onBrowseTemplates} />
-    const stage = { draft, boxes, flow, under, modelSlot }
+    const create = () => {
+        if (ready) onCreate({ name: trimmed, look, spaceId })
+    }
 
     return (
-        <SplitDialogContent aside={null} gridClassName="sm:grid-cols-1">
+        <DialogContent className="gap-0 p-0 sm:max-w-[30rem]" onOpenAutoFocus={event => event.preventDefault()}>
             <DialogTitle className="sr-only">{t('title')}</DialogTitle>
             <DialogDescription className="sr-only">{t('description')}</DialogDescription>
-            <div ref={rootRef} className="relative isolate flex min-h-0 flex-1 flex-col items-center overflow-x-hidden overflow-y-auto bg-background px-4 sm:h-full sm:overflow-hidden sm:px-10">
-                <div className="relative flex w-full max-w-[700px] flex-col items-center pt-6 pb-8 sm:pt-[9vh] sm:pb-12">
-                    <div className="hidden sm:contents">
-                        <Floor fade={ROOM_FADE} lights={[roomFloorLight(awake)]} style={{ top: BUDDY_SIZE / 2 }} />
-                        <OrbLight focused={awake} top={BUDDY_SIZE / 2} className="z-10" />
-                    </div>
-                    <div className="relative z-20">
-                        <span ref={anchorRef} aria-hidden className="absolute top-1/2 start-1/2" />
-                        <div style={{ transform: 'translate(var(--orb-x, 0px), var(--orb-y, 0px))' }}>
-                            <AgentBuddy agentId={draft.previewId} look={draft.look} size={BUDDY_SIZE} mood={awake ? 'idle' : 'asleep'} alive />
-                        </div>
-                    </div>
-                    <StepTransition stepKey={step} direction={stepper.direction} variant="header" className="mt-5 w-full">
-                        <h2 className="text-center font-heading text-2xl font-medium tracking-tight">{question[step]}</h2>
-                    </StepTransition>
-                    <Stage {...stage} />
+            <div className="flex max-h-[min(90dvh,48rem)] flex-col overflow-y-auto px-5 pt-8 pb-6 sm:px-8">
+                <div className="relative mx-auto">
+                    <motion.span key={rolls} className="block" {...(rolls > 0 ? MOTION.pop : {})}>
+                        <AgentBuddy agentId={previewId} look={look} size={BUDDY_SIZE} mood={trimmed ? 'idle' : 'asleep'} alive />
+                    </motion.span>
+                    {withLook && (
+                        <Button type="button" variant="outline" size="icon-sm" aria-label={t('roll')} title={t('roll')} onClick={roll} className="absolute top-[58%] start-[calc(100%+6px)] rounded-full">
+                            <DicesIcon className="size-4" />
+                        </Button>
+                    )}
                 </div>
-            </div>
-        </SplitDialogContent>
-    )
-}
 
-type StageProps = { draft: Draft; boxes: NewCoworkerBox[]; flow: Flow; under: ReactNode; modelSlot?: ReactNode }
-
-// The old step fades out while the new one fades in, in the same place: a frame that keeps its size
-// shows no blank between them.
-function Crossfade({ stepKey, direction, className, children }: { stepKey: string; direction: number; className?: string; children: ReactNode }) {
-    return (
-        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
-            <motion.div key={stepKey} custom={direction} initial={{ opacity: 0, y: direction * 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: direction * -10 }} transition={SWAP} className={className}>
-                {children}
-            </motion.div>
-        </AnimatePresence>
-    )
-}
-
-function StepBody({ draft, boxes, flow }: Pick<StageProps, 'draft' | 'boxes' | 'flow'>) {
-    if (flow.step === 'name') return <NameField draft={draft} onEnter={flow.next} />
-    if (flow.step === 'look') return <CoworkerLookPicker agentId={draft.previewId} look={draft.chosenLook} onChange={draft.setLook} layout="tabs" />
-    return <BoxChoices draft={draft} boxes={boxes} />
-}
-
-// The model is picked with the name, and Back takes its place on the steps after.
-function Footer({ flow, name, modelSlot }: { flow: Flow; name: string; modelSlot?: ReactNode }) {
-    const t = useTranslations('dialogs.newCoworker')
-    return (
-        <div className="relative mt-3 flex h-8 shrink-0 items-center gap-1">
-            <AnimatePresence initial={false} mode="popLayout">
-                {flow.isFirst
-                    ? modelSlot && (
-                          <motion.span key="model" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={SWAP} className="min-w-0">
-                              {modelSlot}
-                          </motion.span>
-                      )
-                    : (
-                          <motion.span key="back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={SWAP}>
-                              <Button type="button" variant="ghost" size="sm" onClick={flow.back} className="text-muted-foreground">
-                                  <ArrowLeft />
-                                  {t('back')}
-                              </Button>
-                          </motion.span>
-                      )}
-            </AnimatePresence>
-            {/* A long name is cut in the button rather than pushing it out of the card on a phone. */}
-            <Button type="button" onClick={flow.next} disabled={!flow.canGoOn} className="ms-auto min-w-0 shrink">
-                <span className="truncate">{flow.isLast ? t('create', { name }) : t('next')}</span>
-                <ArrowRightIcon className="size-3.5" />
-            </Button>
-        </div>
-    )
-}
-
-function Under({ suggestions, heading, catalog, picked, onPick, onBrowseTemplates }: { suggestions: AgentSuggestion[]; heading?: string; catalog: ConnectorCatalog | null; picked: string | null; onPick: (suggestion: AgentSuggestion) => void; onBrowseTemplates: () => void }) {
-    return (
-        <div className="w-full">
-            {suggestions.length > 0 && <ForYouCards suggestions={suggestions} heading={heading} catalog={catalog} picked={picked} closest={null} onPick={onPick} className="pt-9" />}
-            <BrowseTemplates onBrowse={onBrowseTemplates} className="pt-7" />
-        </div>
-    )
-}
-
-// The coworker and its question never move: the column hangs from the top, the card alone
-// changes height, slowly, and the suggestions fade out under it.
-function Stage({ draft, boxes, flow, under, modelSlot }: StageProps) {
-    return (
-        <>
-            <FieldCard focused={draft.trimmed.length > 0} className="mt-6 w-full">
-                <AnimatedSize transition={GROW}>
-                    <Crossfade stepKey={flow.step} direction={flow.direction}>
-                        <ScrollFade className="max-h-[min(22rem,45dvh)] overflow-y-auto">
-                            <StepBody draft={draft} boxes={boxes} flow={flow} />
-                        </ScrollFade>
-                    </Crossfade>
-                </AnimatedSize>
-                <Footer flow={flow} name={draft.trimmed} modelSlot={modelSlot} />
-            </FieldCard>
-            <AnimatePresence initial={false}>
-                {flow.step === 'name' && (
-                    <motion.div key="under" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={SWAP} className="w-full">
-                        {under}
-                    </motion.div>
+                {withLook && (
+                    <div className="mt-6 flex flex-col items-center gap-3">
+                        <CoworkerLookPicker agentId={previewId} look={chosenLook} onChange={setLook} layout="row" sections={['color', 'material']} />
+                        <FaceAndSticker previewId={previewId} look={chosenLook} onChange={setLook} />
+                    </div>
                 )}
-            </AnimatePresence>
-        </>
+
+                <div className="mt-5 flex flex-col gap-4">
+                    <label className="flex flex-col gap-1.5">
+                        <span className="text-sm font-medium">{t('nameLabel')}</span>
+                        <Input
+                            value={name}
+                            onChange={event => setName(event.target.value)}
+                            onKeyDown={event => {
+                                if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+                                event.preventDefault()
+                                create()
+                            }}
+                            placeholder={t('namePlaceholder')}
+                            maxLength={AGENT_NAME_MAX}
+                            autoFocus
+                            autoComplete="off"
+                            spellCheck={false}
+                        />
+                    </label>
+                    {boxes.length > 1 && <BoxPills boxes={boxes} value={spaceId} onChange={setSpaceId} />}
+                    {modelSlot && (
+                        <div className="flex min-w-0 items-center justify-between gap-3">
+                            <span className="text-sm font-medium">{t('modelLabel')}</span>
+                            <span className="min-w-0">{modelSlot}</span>
+                        </div>
+                    )}
+                    {/* A long name is cut in the button rather than pushing it out of the dialog on a phone. */}
+                    <Button type="button" disabled={!ready} onClick={create} className="w-full min-w-0">
+                        <span className="truncate">{trimmed ? t('createNamed', { name: trimmed }) : t('create')}</span>
+                        <ArrowRightIcon className="size-3.5" />
+                    </Button>
+                </div>
+
+                <BrowseTemplates onBrowse={onBrowseTemplates} className="pt-6" />
+            </div>
+        </DialogContent>
     )
 }
 
-// Under 16px, iOS zooms the page in when the field takes the focus.
-function NameField({ draft, onEnter }: { draft: Draft; onEnter: () => void }) {
+// The face and the sticker wait in a popover: the picker of the Appearance, its other parts left out.
+function FaceAndSticker({ previewId, look, onChange }: { previewId: string; look: CoworkerLook | null; onChange: (look: CoworkerLook | null) => void }) {
     const t = useTranslations('dialogs.newCoworker')
     return (
-        <input
-            aria-label={t('nameLabel')}
-            value={draft.name}
-            onChange={event => draft.setName(event.target.value)}
-            onKeyDown={event => {
-                if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
-                event.preventDefault()
-                onEnter()
-            }}
-            placeholder={t('namePlaceholder')}
-            maxLength={AGENT_NAME_MAX}
-            autoFocus
-            autoComplete="off"
-            spellCheck={false}
-            className="relative block h-12 w-full bg-transparent px-1 text-xl font-medium outline-none placeholder:font-normal placeholder:text-muted-foreground/70"
-        />
+        <Popover>
+            <PopoverTrigger asChild>
+                <Button type="button" variant="ghost" size="sm" className="rounded-full">
+                    {t('faceAndSticker')}
+                    <ChevronRightIcon className="size-3.5 text-muted-foreground" />
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-[min(380px,calc(100vw-32px))] p-3" sideOffset={6}>
+                <CoworkerLookPicker agentId={previewId} look={look} onChange={onChange} layout="tabs" sections={['face', 'sticker']} />
+            </PopoverContent>
+        </Popover>
     )
 }
 
-// Each Box shows who already works there, rising out of its card the way a suggestion's coworker
-// does; the Box picked shows the new one among them.
-function BoxChoices({ draft, boxes }: { draft: Draft; boxes: NewCoworkerBox[] }) {
+// Every Box the caller manages, one pill each, the one picked filled: one tap, no menu.
+function BoxPills({ boxes, value, onChange }: { boxes: NewCoworkerBox[]; value: string | null; onChange: (id: string) => void }) {
+    const t = useTranslations('dialogs.newCoworker')
     const tAgent = useTranslations('agent')
-    const tBoxes = useTranslations('dialogs.boxPicker')
     return (
-        <div role="radiogroup" className="-mx-1 px-1 pt-7 pb-1">
-            <div className="grid grid-cols-1 gap-x-2.5 gap-y-8 sm:grid-cols-3">
+        <div className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium">{t('boxLabel')}</span>
+            <div role="radiogroup" aria-label={t('boxLabel')} className="flex flex-wrap gap-1.5">
                 {boxes.map(box => {
-                    const selected = draft.boxId === box.id
+                    const selected = box.id === value
                     return (
-                        <PickCard key={box.id} role="radio" aria-checked={selected} lit={selected} onClick={() => draft.setBoxId(box.id)} className="pt-5">
-                            {selected && <BorderBeam animated pattern="arcs" tone="white" glow width={1} duration={7} />}
-                            <BoxCrowd box={box} newcomer={selected ? draft : null} />
-                            <span className="w-full truncate text-[13px] leading-tight font-medium">{box.name?.trim() || tAgent('untitledBox')}</span>
-                            <span className="text-xs leading-snug text-muted-foreground">{tBoxes('coworkers', { count: box.coworkerIds.length })}</span>
-                        </PickCard>
+                        <button key={box.id} type="button" role="radio" aria-checked={selected} onClick={() => onChange(box.id)} className={cn('ease-standard flex h-8 max-w-full min-w-0 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors duration-(--motion-fast)', selected ? 'border-transparent bg-primary text-primary-foreground' : 'border-border bg-background text-foreground hover:bg-accent/40')}>
+                            {selected && <CheckIcon className="size-3.5 shrink-0" />}
+                            <span className="truncate font-medium">{box.name?.trim() || tAgent('untitledBox')}</span>
+                        </button>
                     )
                 })}
             </div>
         </div>
-    )
-}
-
-function BoxCrowd({ box, newcomer }: { box: NewCoworkerBox; newcomer: Draft | null }) {
-    const shown = box.coworkerIds.slice(0, newcomer ? SHOWN_IN_BOX - 1 : SHOWN_IN_BOX)
-    if (!newcomer && shown.length === 0) return null
-    return (
-        <span className="absolute -top-5 start-2 flex items-end">
-            {newcomer && <AgentBuddy agentId={newcomer.previewId} look={newcomer.look} size={40} alive className="relative z-10" />}
-            {shown.map((id, index) => (
-                <AgentBuddy key={id} agentId={id} size={34} className={cn('-ms-2', index === 0 && !newcomer && 'ms-0')} />
-            ))}
-        </span>
     )
 }

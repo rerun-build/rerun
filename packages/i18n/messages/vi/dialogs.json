@@ -288,22 +288,19 @@
     "newAgent": {
         "headingNamed": "{name} nên làm gì?",
         "heading": "Coworker mới của bạn nên làm gì?",
-        "suggestionsForBox": "Hoặc bắt đầu từ gợi ý dành cho {boxName}",
         "model": "Model: {model}"
     },
     "newCoworker": {
         "title": "Coworker mới",
-        "description": "Đặt tên, chọn diện mạo và Box cho coworker. Sau đó coworker sẽ hỏi bạn về công việc ngay trong khung chat.",
+        "description": "Chọn diện mạo, tên và Box cho coworker. Sau đó coworker sẽ tự giới thiệu trong chat của mình.",
         "nameLabel": "Tên",
         "namePlaceholder": "Ada",
-        "next": "Tiếp theo",
-        "back": "Quay lại",
-        "create": "Trò chuyện với {name}",
-        "stage": {
-            "name": "Tên tôi là gì?",
-            "look": "Tôi trông thế nào?",
-            "box": "Tôi làm việc ở đâu?"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "Model",
+        "roll": "Diện mạo ngẫu nhiên khác",
+        "faceAndSticker": "Khuôn mặt và sticker",
+        "create": "Tạo",
+        "createNamed": "Tạo {name}"
     },
     "renameAgent": {
         "title": "Đổi tên coworker",

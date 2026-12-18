@@ -288,22 +288,19 @@
     "newAgent": {
         "headingNamed": "Ce ar trebui să facă {name}?",
         "heading": "Ce ar trebui să facă noul coworker?",
-        "suggestionsForBox": "Sau porniți de la unul ales pentru {boxName}",
         "model": "Model: {model}"
     },
     "newCoworker": {
         "title": "Coworker nou",
-        "description": "Dați-i un nume, un aspect și un Box. Apoi vă întreabă despre job în chatul său.",
+        "description": "Alegeți un aspect, un nume și un Box. Apoi se prezintă în chatul său.",
         "nameLabel": "Nume",
         "namePlaceholder": "Ada",
-        "next": "Înainte",
-        "back": "Înapoi",
-        "create": "Discutați cu {name}",
-        "stage": {
-            "name": "Cum mă cheamă?",
-            "look": "Cum arăt?",
-            "box": "Unde lucrez?"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "Model",
+        "roll": "Alt aspect aleatoriu",
+        "faceAndSticker": "Chip și abțibild",
+        "create": "Creați",
+        "createNamed": "Creați {name}"
     },
     "renameAgent": {
         "title": "Redenumiți coworkerul",

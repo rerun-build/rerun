@@ -102,6 +102,7 @@ import {
     CreditCardIcon as LucideCreditCardIcon,
     CrownIcon as LucideCrownIcon,
     DatabaseIcon as LucideDatabaseIcon,
+    DicesIcon as LucideDicesIcon,
     Download as LucideDownload,
     DownloadIcon as LucideDownloadIcon,
     Dumbbell as LucideDumbbell,
@@ -448,6 +449,7 @@ export const CpuIcon: LucideIcon = LucideCpuIcon
 export const CreditCard: LucideIcon = LucideCreditCard
 export const CreditCardIcon: LucideIcon = LucideCreditCardIcon
 export const DatabaseIcon: LucideIcon = LucideDatabaseIcon
+export const DicesIcon: LucideIcon = LucideDicesIcon
 export const Download: LucideIcon = LucideDownload
 export const DownloadIcon: LucideIcon = LucideDownloadIcon
 export const Dumbbell: LucideIcon = LucideDumbbell

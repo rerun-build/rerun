@@ -288,22 +288,19 @@
     "newAgent": {
         "headingNamed": "ماذا يجب أن يفعل {name}؟",
         "heading": "ماذا يجب أن يفعل زميلك الجديد؟",
-        "suggestionsForBox": "أو ابدأ من زميل مختار لـ {boxName}",
         "model": "النموذج: {model}"
     },
     "newCoworker": {
         "title": "زميل جديد",
-        "description": "امنحه اسمًا ومظهرًا وBox. ثم سيسألك عن المهمة في محادثته.",
+        "description": "امنحه مظهرًا واسمًا وBox. ثم يعرّف بنفسه في محادثته.",
         "nameLabel": "الاسم",
         "namePlaceholder": "Ada",
-        "next": "التالي",
-        "back": "رجوع",
-        "create": "الدردشة مع {name}",
-        "stage": {
-            "name": "ما اسمي؟",
-            "look": "كيف أبدو؟",
-            "box": "أين أعمل؟"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "النموذج",
+        "roll": "مظهر آخر عشوائي",
+        "faceAndSticker": "الوجه والملصق",
+        "create": "إنشاء",
+        "createNamed": "إنشاء {name}"
     },
     "renameAgent": {
         "title": "إعادة تسمية الزميل",

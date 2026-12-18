@@ -7,8 +7,7 @@ import { track } from '@rerun/analytics/client'
 import type { PinnedModel } from '@rerun/contracts'
 
 // The coworker of the New coworker dialog, created at once in the Box it picked, on a cell the server
-// finds, with its look, its apps and the model picked beside Next; then its chat opens. Its job, when
-// it came from a suggestion, is sent verbatim as the opening message.
+// finds, with its look and the model picked; then its chat opens and it introduces itself.
 //
 // Without a Box to offer (a workspace that has none yet), it goes the way of any creation: the board
 // draws the first Box, a list makes one on the server.
@@ -18,10 +17,10 @@ export function useStartScratchAgent() {
     const viewer = useBoxViewer()
     const isFirstAgent = useBoardStore(s => s.spaces.length === 0)
 
-    return ({ name, look, spaceId, serviceSlugs, job, suggestionId }: NewCoworker, model?: PinnedModel) => {
-        const request = { kind: 'scratch' as const, draft: { name: name.trim(), look, serviceSlugs, kickoff: job, ...(model ? { model } : {}) } }
+    return ({ name, look, spaceId }: NewCoworker, model?: PinnedModel) => {
+        const request = { kind: 'scratch' as const, draft: { name: name.trim(), look, serviceSlugs: [], ...(model ? { model } : {}) } }
         if (spaceId) void placeInBox(request, spaceId, viewer)
         else requestCreation({ ...request, spaceId: null }, viewer)
-        if (isFirstAgent) track('first_agent_created', { template: suggestionId ? `suggestion:${suggestionId}` : 'scratch' })
+        if (isFirstAgent) track('first_agent_created', { template: 'scratch' })
     }
 }

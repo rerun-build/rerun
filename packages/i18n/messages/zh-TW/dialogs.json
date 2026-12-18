@@ -288,22 +288,19 @@
     "newAgent": {
         "headingNamed": "{name} 應該做什麼？",
         "heading": "您的新同事應該做什麼？",
-        "suggestionsForBox": "或從為 {boxName} 挑選的建議開始",
         "model": "模型：{model}"
     },
     "newCoworker": {
         "title": "新增同事",
-        "description": "為它取個名字、選個外觀，再選一個 Box。接著它會在聊天中詢問您這份工作的內容。",
+        "description": "為它選擇外觀、名字和 Box，之後它會在自己的聊天中自我介紹。",
         "nameLabel": "名稱",
         "namePlaceholder": "Ada",
-        "next": "下一步",
-        "back": "返回",
-        "create": "與 {name} 聊天",
-        "stage": {
-            "name": "我叫什麼名字？",
-            "look": "我長什麼樣子？",
-            "box": "我在哪裡工作？"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "模型",
+        "roll": "隨機換一個外觀",
+        "faceAndSticker": "臉和貼圖",
+        "create": "建立",
+        "createNamed": "建立 {name}"
     },
     "renameAgent": {
         "title": "重新命名同事",

@@ -1,6 +1,5 @@
 {
     "_context": {
-        "newAgent.suggestionsForBox": "Heading above the ready-made coworker suggestions chosen for one Box. {boxName} is the name the user gave the Box, like Marketing.",
         "account.connectFailed": "Toast. {provider} is a sign-in provider name, like Google.",
         "account.onlySignInMethod": "Error toast when the user tries to disconnect their last way to sign in. {provider} is a provider name, like Google.",
         "members.description": "\"Members\" here is the role name: people who are not admins.",
@@ -378,22 +377,19 @@
     "newAgent": {
         "headingNamed": "What should {name} do?",
         "heading": "What should your new coworker do?",
-        "suggestionsForBox": "Or start from one picked for {boxName}",
         "model": "Model: {model}"
     },
     "newCoworker": {
         "title": "New coworker",
-        "description": "Give it a name, a look and a Box. Then it asks you about the job in its chat.",
+        "description": "Give it a look, a name and a Box. Then it introduces itself in its chat.",
         "nameLabel": "Name",
         "namePlaceholder": "Ada",
-        "next": "Next",
-        "back": "Back",
-        "create": "Chat with {name}",
-        "stage": {
-            "name": "What's my name?",
-            "look": "How do I look?",
-            "box": "Where do I work?"
-        }
+        "boxLabel": "Box",
+        "modelLabel": "Model",
+        "roll": "Another look at random",
+        "faceAndSticker": "Face and sticker",
+        "create": "Create",
+        "createNamed": "Create {name}"
     },
     "renameAgent": {
         "title": "Rename coworker",
