@@ -44,6 +44,10 @@ const SYSTEM_SYMBOLS = {
     copy: 'doc.on.doc',
     check: 'checkmark',
     x: 'xmark',
+    'file-text': 'doc.text',
+    upload: 'square.and.arrow.up.on.square',
+    history: 'clock.arrow.circlepath',
+    'square-check-fill': 'checkmark.square.fill',
 } as const satisfies Partial<Record<IconName, SystemSymbol>>
 
 export type SystemSymbolIcon = keyof typeof SYSTEM_SYMBOLS
