@@ -29,10 +29,12 @@ export function BoardCornerActions() {
     return (
         // The Foreman's orb sits right of the row, on the same level: once the inbox opens into a card, the
         // card goes over it, or the orb hides the buttons at the end of its footer on a phone.
-        <div ref={rowRef} className="group/corner absolute bottom-[calc(1rem+var(--chrome-bottom-inset))] start-4 z-40 flex items-center gap-2 has-[[data-inbox-card]]:z-[41]">
+        // The row hides the perched cards itself: a group variant of `has` on the child compiles to a
+        // `:has()` inside `:is()`, which restyles the whole page on every insertion (RER-1372).
+        <div ref={rowRef} className="absolute bottom-[calc(1rem+var(--chrome-bottom-inset))] start-4 z-40 flex items-center gap-2 has-[[data-inbox-card]]:z-[41] has-[[data-inbox-card],[data-inbox-announcement]]:[&>[data-corner-cards]]:hidden">
             {/* Perched where the inbox announces an arrival: it gives way while the inbox speaks. No room
                 for it on a phone, where the menu keeps the updates. */}
-            <div className="absolute bottom-full start-0 flex flex-col gap-2 pb-2 empty:hidden max-sm:hidden group-has-[[data-inbox-card]]/corner:hidden group-has-[[data-inbox-announcement]]/corner:hidden">
+            <div data-corner-cards className="absolute bottom-full start-0 flex flex-col gap-2 pb-2 empty:hidden max-sm:hidden">
                 <RewindCornerCard />
                 <WhatsNewCornerCard />
                 <MobileAppCornerCard />
