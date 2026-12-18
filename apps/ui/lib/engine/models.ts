@@ -128,6 +128,16 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         models: [model('grok-4.6', 4), model('grok-4.7', 5), model('grok-4.7-build-fast', 5), model('grok-4.5', 3)],
     },
     {
+        provider: 'azure',
+        label: 'Microsoft Azure (Foundry)',
+        keyName: 'AZURE_API_KEY',
+        section: 'api',
+        apiKeyUrl: 'https://ai.azure.com',
+        // The resource's own deployments, which arrive with the connection: Azure has no catalogue a
+        // workspace could pick from before it has a resource.
+        models: [],
+    },
+    {
         provider: 'antigravity',
         label: 'Gemini (Subscription)',
         keyName: 'ANTIGRAVITY_OAUTH_REFRESH_TOKEN',

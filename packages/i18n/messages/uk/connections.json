@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro або Ultra",
                 "hint": "Увійдіть з акаунтом Google"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Бюджет Azure вашої компанії"
             }
         },
         "summary": "{kind} · {count, plural, one {# модель} few {# моделі} many {# моделей} other {# моделі}}",
@@ -496,14 +500,14 @@
             "unreachableCloud": "Не вдалося звʼязатися з {host}. Це має бути публічна адреса, яка відповідає.",
             "unreachableLocal": "Не вдалося звʼязатися з {host}. Перевірте, чи сервер працює й доступний для engine.",
             "unauthorized": "Сервер відхилив цей ключ. Перевірте, чи його скопійовано повністю.",
-            "unauthorizedHeaders": "Сервер відхилив запит ({status}). Перевірте, чи ключ і заголовки скопійовано повністю.",
-            "cloudflareAccess": "Cloudflare Access відхилив запит. Додайте його сервісний токен як заголовки: CF-Access-Client-Id і CF-Access-Client-Secret.",
             "forbiddenNoKey": "Сервер відхилив запит без ключа ({status}). За тунелем Ollama потребує --http-host-header localhost:11434 на тунелі. За Cloudflare Access додайте його сервісний токен як заголовки. Інакше вставте ключ, який очікує сервер.",
             "notListed": "Цей сервер не показує список моделей. Введіть ID потрібної.",
             "refused": "Сервер відхилив {model}: {detail}",
             "refusedPlain": "Сервер відхилив {model}.",
             "refusedUnnamedDetail": "Сервер відхилив цю модель: {detail}",
-            "refusedUnnamed": "Сервер відхилив цю модель."
+            "refusedUnnamed": "Сервер відхилив цю модель.",
+            "unauthorizedHeaders": "Сервер відхилив запит ({status}). Перевірте, чи ключ і заголовки скопійовано повністю.",
+            "cloudflareAccess": "Cloudflare Access відхилив запит. Додайте його сервісний токен як заголовки: CF-Access-Client-Id і CF-Access-Client-Secret."
         },
         "headers": {
             "add": "Додати заголовки",

@@ -2547,7 +2547,8 @@
                                                                 "opencode",
                                                                 "custom",
                                                                 "grok",
-                                                                "antigravity"
+                                                                "antigravity",
+                                                                "azure"
                                                             ],
                                                             "nullable": true,
                                                             "type": "string"
@@ -2852,7 +2853,8 @@
                                                         "opencode",
                                                         "custom",
                                                         "grok",
-                                                        "antigravity"
+                                                        "antigravity",
+                                                        "azure"
                                                     ],
                                                     "nullable": true,
                                                     "type": "string"
@@ -4477,7 +4479,8 @@
                                                             "opencode",
                                                             "custom",
                                                             "grok",
-                                                            "antigravity"
+                                                            "antigravity",
+                                                            "azure"
                                                         ],
                                                         "type": "string"
                                                     }
@@ -6854,7 +6857,8 @@
                                                             "opencode",
                                                             "custom",
                                                             "grok",
-                                                            "antigravity"
+                                                            "antigravity",
+                                                            "azure"
                                                         ],
                                                         "type": "string"
                                                     },
@@ -6982,7 +6986,8 @@
                                                             "opencode",
                                                             "custom",
                                                             "grok",
-                                                            "antigravity"
+                                                            "antigravity",
+                                                            "azure"
                                                         ],
                                                         "type": "string"
                                                     },
@@ -7126,7 +7131,8 @@
                                             "opencode",
                                             "custom",
                                             "grok",
-                                            "antigravity"
+                                            "antigravity",
+                                            "azure"
                                         ],
                                         "type": "string"
                                     }
@@ -8199,6 +8205,89 @@
                         "application/json": {
                             "schema": {
                                 "properties": {
+                                    "azure": {
+                                        "properties": {
+                                            "deployments": {
+                                                "additionalProperties": {
+                                                    "properties": {
+                                                        "format": {
+                                                            "enum": [
+                                                                "openai",
+                                                                "anthropic",
+                                                                "chat"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "model": {
+                                                            "type": "string"
+                                                        },
+                                                        "requestsPerMinute": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        },
+                                                        "tokensPerMinute": {
+                                                            "maximum": 9007199254740991,
+                                                            "minimum": 0,
+                                                            "type": "integer"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "format"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "default": {},
+                                                "type": "object"
+                                            },
+                                            "resource": {
+                                                "properties": {
+                                                    "account": {
+                                                        "type": "string"
+                                                    },
+                                                    "region": {
+                                                        "type": "string"
+                                                    },
+                                                    "resourceGroup": {
+                                                        "type": "string"
+                                                    },
+                                                    "subscriptionId": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "subscriptionId",
+                                                    "resourceGroup",
+                                                    "account",
+                                                    "region"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "unavailable": {
+                                                "default": [],
+                                                "items": {
+                                                    "properties": {
+                                                        "model": {
+                                                            "type": "string"
+                                                        },
+                                                        "reason": {
+                                                            "enum": [
+                                                                "quota"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "model",
+                                                        "reason"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "type": "object"
+                                    },
                                     "baseUrl": {
                                         "anyOf": [
                                             {

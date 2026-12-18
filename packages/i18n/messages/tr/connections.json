@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro veya Ultra",
                 "hint": "Google hesabınızla giriş yapın"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Şirketinizin Azure bütçesi"
             }
         },
         "summary": "{kind} · {count, plural, one {# model} other {# model}}",
@@ -496,14 +500,14 @@
             "unreachableCloud": "{host} adresine ulaşılamadı. Yanıt veren herkese açık bir adres olmalı.",
             "unreachableLocal": "{host} adresine ulaşılamadı. Sunucunun çalıştığını ve motordan erişilebilir olduğunu kontrol edin.",
             "unauthorized": "Sunucu bu anahtarı reddetti. Tamamen kopyalandığını kontrol edin.",
-            "unauthorizedHeaders": "Sunucu isteği reddetti ({status}). Anahtarın ve başlıkların tamamen kopyalandığını kontrol edin.",
-            "cloudflareAccess": "Cloudflare Access isteği reddetti. Hizmet belirtecini başlık olarak ekleyin: CF-Access-Client-Id ve CF-Access-Client-Secret.",
             "forbiddenNoKey": "Sunucu anahtarsız isteği reddetti ({status}). Bir tünelin arkasında Ollama, tünelde --http-host-header localhost:11434 ister. Cloudflare Access'in arkasında, hizmet belirtecini başlık olarak ekleyin. Aksi halde sunucunun beklediği anahtarı yapıştırın.",
             "notListed": "Bu sunucu modellerini listelemiyor. Çalıştırılacak modelin kimliğini yazın.",
             "refused": "Sunucu {model} modelini reddetti: {detail}",
             "refusedPlain": "Sunucu {model} modelini reddetti.",
             "refusedUnnamedDetail": "Sunucu bu modeli reddetti: {detail}",
-            "refusedUnnamed": "Sunucu bu modeli reddetti."
+            "refusedUnnamed": "Sunucu bu modeli reddetti.",
+            "unauthorizedHeaders": "Sunucu isteği reddetti ({status}). Anahtarın ve başlıkların tamamen kopyalandığını kontrol edin.",
+            "cloudflareAccess": "Cloudflare Access isteği reddetti. Hizmet belirtecini başlık olarak ekleyin: CF-Access-Client-Id ve CF-Access-Client-Secret."
         },
         "headers": {
             "add": "Başlık ekle",

@@ -3,6 +3,7 @@ import {
     ANTIGRAVITY_LIMIT,
     ANTIGRAVITY_MODEL_NOT_IN_PLAN,
     ANTIGRAVITY_VERIFY_ACCOUNT,
+    AZURE_DEPLOYMENT_MISSING,
     ANTHROPIC_KEY_NOT_SCOPED,
     CHATGPT_SPEND_CAP,
     CHATGPT_WORKSPACE_CREDITS,
@@ -103,6 +104,13 @@ function antigravityLimit(message: string, m: string): SubscriptionLimit | null 
     return withReset({ plan: 'antigravity', scope: m.includes('weekly window') ? 'weekly' : 'session' }, message)
 }
 
+// An Azure deployment that is gone is no plan of the person's: the notice names the model and offers another.
+function azureLimit(message: string, m: string): SubscriptionLimit | null {
+    if (!m.includes(AZURE_DEPLOYMENT_MISSING.toLowerCase())) return null
+    const id = /azure resource has no deployment `([^`]+)`/i.exec(message)?.[1]
+    return { plan: null, scope: 'not_in_plan', ...(id ? { modelName: modelLabel(id) } : {}) }
+}
+
 export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     const message = stripErrorPrefix(raw)
     const m = message.toLowerCase()
@@ -113,6 +121,8 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     if (grok) return grok
     const antigravity = antigravityLimit(message, m)
     if (antigravity) return antigravity
+    const azure = azureLimit(message, m)
+    if (azure) return azure
     if (OPENAI_API_CREDITS.test(message)) return { plan: 'openai', scope: 'credits' }
     if (ANTHROPIC_API_CREDITS.test(message)) return { plan: 'anthropic', scope: 'credits' }
     const google = googleQuotaOf(message)

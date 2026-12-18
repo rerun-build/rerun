@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro hoặc Ultra",
                 "hint": "Đăng nhập bằng tài khoản Google của bạn"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Ngân sách Azure của công ty bạn"
             }
         },
         "summary": "{kind} · {count, plural, other {# model}}",

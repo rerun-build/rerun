@@ -14,8 +14,9 @@ export type SourceKind = 'included' | 'plan' | 'key'
 export type AddableProvider = Exclude<Provider, 'rerun'>
 
 // The API key providers with a key to fetch from a console. A custom endpoint is listed beside them
-// but asks for its address first, and its key is optional.
-export type KeyProvider = Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'opencode' | 'custom'>
+// but asks for its address first, and its key is optional. An Azure resource has a page of its own:
+// its address, its key and its deployments, or a Microsoft sign-in that sets them up.
+export type KeyProvider = Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'opencode' | 'custom' | 'azure'>
 
 // The providers connected by pasting a key, whose page walks the user through getting one. OpenCode
 // is one of them while it sells a plan: it sits with the subscriptions, not with the API keys.

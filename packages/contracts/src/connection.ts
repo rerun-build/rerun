@@ -5,6 +5,7 @@ import { OPENCODE_DEFAULT_MODEL, isFreeOpencodeModel, providerModelSchema, type 
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
 import { AGY_DEFAULT_MODEL, agyModelId } from './antigravity.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
+import { azureConfigSchema } from './azure.js'
 
 // The API a `custom` endpoint is spoken to in. Azure's reasoning models refuse tools over chat
 // completions and take them over Responses.
@@ -32,6 +33,8 @@ export const connectionConfigSchema = z.object({
     vision: z.boolean().optional(),
     // Absent is `chat`, what every endpoint was spoken to in before the choice existed.
     wire: customWireSchema.optional(),
+    // An `azure` connection's deployments, how each is spoken to, and where its resource lives.
+    azure: azureConfigSchema.optional(),
     createdAt: z.string(),
 })
 export type ConnectionConfig = z.infer<typeof connectionConfigSchema>
@@ -197,6 +200,7 @@ export const createConnectionSchema = z.object({
     contextWindow: z.number().int().positive().nullable().optional(),
     vision: z.boolean().optional(),
     wire: customWireSchema.optional(),
+    azure: azureConfigSchema.optional(),
     keys: z.record(z.string(), z.string()).default({}),
 })
 export type CreateConnectionInput = z.infer<typeof createConnectionSchema>
@@ -211,6 +215,7 @@ export const updateConnectionSchema = z.object({
     contextWindow: z.number().int().positive().nullable().optional(),
     vision: z.boolean().optional(),
     wire: customWireSchema.optional(),
+    azure: azureConfigSchema.optional(),
 })
 export type UpdateConnectionInput = z.infer<typeof updateConnectionSchema>
 
@@ -257,6 +262,9 @@ export const CONNECTION_TOKEN_KEY: Record<z.infer<typeof providerSchema>, string
     // The Google refresh token `agy` signed in with. The CLI keeps it in its own file, which the
     // engine writes back from here when the folder is gone (a restored data-dir, a moved box).
     antigravity: 'ANTIGRAVITY_OAUTH_REFRESH_TOKEN',
+    // The key of the customer's Foundry resource (`listKeys`), sent as a bearer on `/openai/v1` and as
+    // `x-api-key` on `/anthropic/v1`.
+    azure: 'AZURE_API_KEY',
 }
 
 // What is wrong with a value about to be stored as a Claude subscription token, or null when it
@@ -288,6 +296,7 @@ export const CONNECTION_SATELLITE_KEYS: Record<z.infer<typeof providerSchema>, s
     grok: ['GROK_OAUTH_REFRESH_TOKEN', 'GROK_OAUTH_ID_TOKEN', 'GROK_OAUTH_ACCOUNT_ID', 'GROK_OAUTH_EXPIRES_AT'],
     // The Google account it signed in as: one account per connection, a second sign-in of it is refused.
     antigravity: ['ANTIGRAVITY_ACCOUNT_EMAIL'],
+    azure: [],
 }
 
 // Every env var name that used to live on an agent and now belongs to a connection. What the boot
@@ -382,6 +391,8 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
     // a connection runs (`cliServesModel`). The Orchestrator models drive Antigravity's own sub-agents,
     // which Rerun closes: they are never offered.
     antigravity: [AGY_DEFAULT_MODEL, agyModelId('gemini-4-neon'), agyModelId('gemini-4-carbon'), agyModelId('claude-sonnet-5-5'), agyModelId('claude-opus-5-5'), agyModelId('gemini-4-argon'), agyModelId('gpt-oss-120b')],
+    // The resource's own deployments, which arrive with the connection.
+    azure: [],
 }
 
 // How a connection names itself when nobody has yet: the boot migration builds "Claude (Theo)"
@@ -398,6 +409,7 @@ export const PROVIDER_LABELS: Record<z.infer<typeof providerSchema>, string> = {
     custom: 'Custom',
     grok: 'Grok',
     antigravity: 'Gemini',
+    azure: 'Microsoft Azure',
 }
 
 // The model the app's picker offers for one coworker, grouped and labelled by the hub with the web
@@ -534,7 +546,8 @@ export type AiConnectionsView = z.infer<typeof aiConnectionsViewSchema>
 
 // The app sends the one value it holds; the hub knows which env var each provider stores it under.
 // For `claude` it is a setup-token pasted by hand. A `custom` endpoint needs its address instead, and
-// the key is optional there: a local server takes requests without one.
+// the key is optional there: a local server takes requests without one. An `azure` resource needs its
+// address, its key and the names of its deployments: the key alone cannot list them.
 export const createAiConnectionInputSchema = z
     .object({
         provider: addableProviderSchema,
@@ -544,7 +557,8 @@ export const createAiConnectionInputSchema = z
         models: z.array(z.string().trim().min(1)).optional(),
     })
     .refine(input => input.provider === 'custom' || !!input.apiKey, { message: 'An API key is required', path: ['apiKey'] })
-    .refine(input => input.provider !== 'custom' || !!input.baseUrl, { message: 'A base URL is required', path: ['baseUrl'] })
+    .refine(input => (input.provider !== 'custom' && input.provider !== 'azure') || !!input.baseUrl, { message: 'A base URL is required', path: ['baseUrl'] })
+    .refine(input => input.provider !== 'azure' || !!input.models?.length, { message: 'A deployment name is required', path: ['models'] })
 export type CreateAiConnectionInput = z.infer<typeof createAiConnectionInputSchema>
 
 export const replaceAiConnectionKeyInputSchema = z.object({ apiKey: z.string().trim().min(1) })

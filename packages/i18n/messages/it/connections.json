@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI Pro o Ultra",
                 "hint": "Accedi con il tuo account Google"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Il budget Azure della tua azienda"
             }
         },
         "summary": "{kind} · {count, plural, one {# modello} other {# modelli}}",

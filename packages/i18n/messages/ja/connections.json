@@ -45,6 +45,10 @@
             "antigravity": {
                 "title": "Google AI ProまたはUltra",
                 "hint": "Googleアカウントでサインイン"
+            },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "会社の Azure 予算"
             }
         },
         "summary": "{kind} · {count, plural, other {#モデル}}",
