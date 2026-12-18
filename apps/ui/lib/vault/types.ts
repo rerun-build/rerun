@@ -12,7 +12,8 @@ export type VaultAddResult =
     | { status: 'needs_auth'; item: VaultItemSummary; oauth?: OAuthTarget; managed?: ManagedTarget; composio?: ComposioTarget }
 
 // `paidApp`: a paid app (LinkedIn Pro, WhatsApp Pro), connected in its own window rather than in the Vault's form.
-export type VaultCatalogApp = { slug: string; name: string; icon: string | null; category: string; summary: string; multiInstance: boolean; thirdParty: boolean; authMethods: AuthMethodSummary[]; paidApp?: AppSlug }
+// `featuredRank`: its place among the apps Rerun puts first, null for the others.
+export type VaultCatalogApp = { slug: string; name: string; icon: string | null; category: string; summary: string; multiInstance: boolean; thirdParty: boolean; authMethods: AuthMethodSummary[]; paidApp?: AppSlug; featuredRank?: number | null }
 
 export type AddVaultMcpInput = {
     name: string

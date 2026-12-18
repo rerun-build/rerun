@@ -1,10 +1,13 @@
 'use server'
 
+import { getLocale } from 'next-intl/server'
 import type { CoworkerVault, VaultCoworker, VaultItemHealth, VaultItemSummary, VaultListing } from '@rerun/contracts'
 
 import { addTestedVaultMcp, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, vaultCatalog, vaultPopularApps, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
 import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp, VaultPaidAccount } from '@/lib/vault/types'
 import { requireLightSessionActor } from '@/app/api/_auth/access'
+import { getCatalogCopy } from '@/app/api/_services/catalog-copy.service'
+import { withCatalogCopy } from '@/app/api/v1/_lib/service-view'
 import { attachVaultPaidAccount, detachVaultPaidAccount, vaultPaidAccounts } from '@/app/api/_services/vault-apps.service'
 import { isAppSlug } from '@/lib/apps/types'
 import {
@@ -95,11 +98,17 @@ export async function markVaultEntryAuthorizedAction(itemId: string): Promise<Re
     return attempt(() => markVaultEntryAuthorized(itemId))
 }
 
+// The catalog in the reader's language, with the apps Rerun features (`featuredRank`) marked.
 export async function vaultCatalogAction(query?: string): Promise<Result<VaultCatalogApp[]>> {
     await requireFeatureContext('vault')
     return attempt(async () => {
         const actor = await requireLightSessionActor()
-        return vaultCatalog(actor.workspaceId, query)
+        const apps = await vaultCatalog(actor.workspaceId, query)
+        const [copy, locale] = await Promise.all([getCatalogCopy(apps.map(app => app.slug)), getLocale()])
+        return apps.map(app => {
+            const view = withCatalogCopy(app, copy.get(app.slug), locale)
+            return { ...app, summary: view.summary, featuredRank: view.featuredRank ?? null }
+        })
     })
 }
 
