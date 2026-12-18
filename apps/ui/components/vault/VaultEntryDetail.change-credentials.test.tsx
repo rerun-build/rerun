@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import type { VaultEntryView, VaultListing } from '@rerun/contracts'
+import { MotionGlobalConfig } from 'motion/react'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest'
@@ -49,6 +50,9 @@ const ENTRY = {
 
 const REFUSED: ConnectionTestState = { phase: 'done', problem: 'rejected', host: 'mcp.app.test', toolCount: null, params: {} }
 
+// The page animates; happy-dom cancels each animation with an AbortError.
+MotionGlobalConfig.skipAnimations = true
+
 let container: HTMLDivElement
 let root: Root
 let onChanged: Mock<() => Promise<void>>
@@ -61,7 +65,7 @@ beforeEach(async () => {
     root = createRoot(container)
     onChanged = vi.fn(async () => {})
     onTestChange = vi.fn()
-    await act(async () => root.render(createElement(VaultEntryDetail, { entry: ENTRY, listing: LISTING, signIn: null, onSignIn: () => {}, onTestChange, onBack: () => {}, onChanged })))
+    await act(async () => root.render(createElement(VaultEntryDetail, { entry: ENTRY, listing: LISTING, app: null, iconOf: () => null, accounts: [ENTRY], onOpen: () => {}, onCoworkers: () => {}, signIn: null, onSignIn: () => {}, onTestChange, onBack: () => {}, onChanged })))
 })
 
 afterEach(async () => {

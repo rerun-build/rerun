@@ -196,12 +196,6 @@ export async function vaultCatalog(workspaceId: number, query?: string): Promise
     return toVaultCatalogApps(rows, new Set(paidApps), await workspaceEdition(workspaceId))
 }
 
-// What an empty Vault offers first: the apps Rerun features (`featured_rank`), the phone's "Featured" too.
-export async function vaultPopularApps(workspaceId: number): Promise<VaultCatalogApp[]> {
-    const { data } = await selectMany(createServiceRoleClient(), 'services', CATALOG_COLUMNS, { enabled: true, featured_rank: { notNull: true } }, { column: 'featured_rank' })
-    return toVaultCatalogApps(data ?? [], new Set(), await workspaceEdition(workspaceId))
-}
-
 export type AddVaultSecretInput = { name: string; key: string; value: string; agentIds?: string[] }
 
 // A free secret: one variable, read by the attached coworkers in their shell. Its value is never

@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "登录一次应用，然后选择使用它的同事。",
-    "search": "搜索 Vault",
-    "noMatch": "没有匹配项",
-    "groups": {
-        "apps": "应用"
-    },
-    "add": "添加",
-    "emptyTitle": "登录一次，与同事共享",
-    "otherApp": "其他应用",
     "row": {
         "everyone": "所有同事",
         "everyoneShort": "全部",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "已退出登录：在有人重新登录之前，同事无法使用 {name}。",
-        "signInRequired": "登录 {name}，同事才能使用它。",
         "moreScopes": "有同事需要 {name} 未授予的 {count, plural, other {# 项权限}}。重新连接即可授予。",
         "notSetUp": "{name} 尚未设置。",
         "reconnect": "重新连接",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "添加到 Vault",
-        "search": "搜索应用",
         "mcp": "MCP 服务器",
         "secret": "密钥"
     },
@@ -189,10 +179,7 @@
         "disconnected": "已断开 {name}"
     },
     "list": {
-        "accounts": "{count, plural, other {# 个账号}}",
-        "others": "服务器和密钥",
-        "unnamed": "未命名账号",
-        "attention": "需要处理"
+        "unnamed": "未命名账号"
     },
     "naming": {
         "title": "为此账号命名",
@@ -204,5 +191,67 @@
         "required": "请为此账号命名。",
         "taken": "另一个 {app} 账号已使用此名称。",
         "save": "保存"
+    },
+    "apps": {
+        "search": "搜索应用",
+        "searchTitle": "搜索",
+        "custom": "自定义",
+        "featured": "精选",
+        "seeAll": "查看全部",
+        "connect": "连接",
+        "manage": "管理",
+        "noMatch": "没有与“{query}”匹配的应用",
+        "signInFirst": "登录",
+        "signIn": "重新登录",
+        "accounts": "账号",
+        "addAccount": "添加账号",
+        "coworkers": "同事",
+        "whoUses": "可以使用 {app} 的同事",
+        "moreApps": "{count, plural, other {另有 # 个应用}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "工作发生的地方",
+                "line": "邮件、日历、文档和聊天。"
+            },
+            "payments": {
+                "title": "掌握资金动向",
+                "line": "付款、发票和银行账户。"
+            },
+            "ecommerce": {
+                "title": "经营店铺",
+                "line": "订单、商品和店面。"
+            },
+            "crm": {
+                "title": "了解每位客户",
+                "line": "联系人、交易和对话。"
+            },
+            "marketing": {
+                "title": "扩大声量",
+                "line": "帖子、营销活动和广告。"
+            },
+            "seo": {
+                "title": "提升排名",
+                "line": "关键词、审核和排名。"
+            },
+            "analytics": {
+                "title": "读懂数据",
+                "line": "流量、转化漏斗和使用情况。"
+            },
+            "dev": {
+                "title": "发布上线",
+                "line": "代码、问题、部署和错误。"
+            },
+            "other": {
+                "title": "其他",
+                "line": "为您的同事提供更多应用。"
+            }
+        },
+        "toolCount": "{count, plural, other {# 个工具}}",
+        "toolsChange": "{count, plural, =0 {全部只读} other {其中 # 个会修改数据}}",
+        "installed": "已安装",
+        "categories": "分类",
+        "appCount": "{count, plural, other {# 个应用}}",
+        "results": "{count, plural, =0 {没有应用} other {# 个应用}}",
+        "discover": "发现"
     }
 }

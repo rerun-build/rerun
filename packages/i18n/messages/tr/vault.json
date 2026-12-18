@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "Bir uygulamada bir kez oturum açın, ardından onu kullanacak coworker'ları seçin.",
-    "search": "Vault'ta ara",
-    "noMatch": "Eşleşen bir şey yok",
-    "groups": {
-        "apps": "Uygulamalar"
-    },
-    "add": "Ekle",
-    "emptyTitle": "Bir kez oturum açın, coworker'larınızla paylaşın",
-    "otherApp": "Başka bir uygulama",
     "row": {
         "everyone": "Tüm coworker'lar",
         "everyoneShort": "Tümü",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "Oturum kapalı: biri yeniden oturum açana kadar coworker'lar {name} uygulamasını kullanamaz.",
-        "signInRequired": "Coworker'ların {name} uygulamasını kullanabilmesi için oturum açın.",
         "moreScopes": "Bir coworker, {name} uygulamasının vermediği {count, plural, one {bir izne} other {# izne}} ihtiyaç duyuyor. {count, plural, one {İzin vermek} other {İzinleri vermek}} için yeniden bağlanın.",
         "notSetUp": "{name} henüz kurulmadı.",
         "reconnect": "Yeniden bağlan",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "Vault'a ekle",
-        "search": "Uygulama ara",
         "mcp": "MCP sunucusu",
         "secret": "Gizli anahtar"
     },
@@ -189,10 +179,7 @@
         "disconnected": "{name} bağlantısı kesildi"
     },
     "list": {
-        "accounts": "{count, plural, one {# hesap} other {# hesap}}",
-        "others": "Sunucular ve anahtarlar",
-        "unnamed": "Adsız hesap",
-        "attention": "Yardım gerekiyor"
+        "unnamed": "Adsız hesap"
     },
     "naming": {
         "title": "Bu hesaba ad verin",
@@ -204,5 +191,67 @@
         "required": "Bu hesaba bir ad verin.",
         "taken": "Başka bir {app} hesabı zaten bu ada sahip.",
         "save": "Kaydet"
+    },
+    "apps": {
+        "search": "Uygulama ara",
+        "searchTitle": "Ara",
+        "custom": "Özel",
+        "featured": "Öne çıkanlar",
+        "seeAll": "Tümünü gör",
+        "connect": "Bağla",
+        "manage": "Yönet",
+        "noMatch": "“{query}” ile eşleşen uygulama yok",
+        "signInFirst": "Giriş yapın",
+        "signIn": "Yeniden giriş yapın",
+        "accounts": "Hesaplar",
+        "addAccount": "Hesap ekle",
+        "coworkers": "Coworker'lar",
+        "whoUses": "{app} kullanabilen coworker'lar",
+        "moreApps": "{count, plural, one {# uygulama daha} other {# uygulama daha}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "İş nerede olur",
+                "line": "E-posta, takvim, belge ve sohbet."
+            },
+            "payments": {
+                "title": "Parayı takip edin",
+                "line": "Ödemeler, faturalar ve banka hesapları."
+            },
+            "ecommerce": {
+                "title": "Mağazayı yönetin",
+                "line": "Siparişler, ürünler ve vitrinler."
+            },
+            "crm": {
+                "title": "Her müşteriyi tanıyın",
+                "line": "Kişiler, fırsatlar ve konuşmalar."
+            },
+            "marketing": {
+                "title": "Duyurun",
+                "line": "Gönderiler, kampanyalar ve reklamlar."
+            },
+            "seo": {
+                "title": "Sıralamada yükselin",
+                "line": "Anahtar kelimeler, denetimler ve sıralar."
+            },
+            "analytics": {
+                "title": "Rakamları okuyun",
+                "line": "Trafik, huniler ve kullanım."
+            },
+            "dev": {
+                "title": "Yayına alın",
+                "line": "Kod, issue'lar, dağıtımlar ve hatalar."
+            },
+            "other": {
+                "title": "Geri kalan her şey",
+                "line": "Coworker'lar için diğer uygulamalar."
+            }
+        },
+        "toolCount": "{count, plural, one {# araç} other {# araç}}",
+        "toolsChange": "{count, plural, =0 {Hepsi yalnızca okur} one {# tanesi değişiklik yapar} other {# tanesi değişiklik yapar}}",
+        "installed": "Yüklü",
+        "categories": "Kategoriler",
+        "appCount": "{count, plural, one {# uygulama} other {# uygulama}}",
+        "results": "{count, plural, =0 {Uygulama yok} one {# uygulama} other {# uygulama}}",
+        "discover": "Keşfet"
     }
 }

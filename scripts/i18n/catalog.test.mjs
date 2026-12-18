@@ -120,4 +120,11 @@ describe('the length of the copy of rerun.build', () => {
         expect(lengthProblem({ key: 'landingHome.hero.title', source: sentence, translation, locale: 'ja', glossary })).toMatch(/too long/)
         expect(lengthProblem({ key: 'chat.composer.placeholder', source: sentence, translation, locale: 'ja', glossary })).toBeNull()
     })
+
+    it('leaves the length of a plural of the app alone, whose branches a language may need more of than English', () => {
+        const source = '{count, plural, one {# app} other {# apps}}'
+        const translation = '{count, plural, one {# приложение} few {# приложения} many {# приложений} other {# приложения}}'
+        expect(lengthProblem({ key: 'vault.apps.appCount', source, translation, locale: 'ru', glossary })).toBeNull()
+        expect(lengthProblem({ key: 'vault.apps.search', source: 'Search apps', translation: 'Rechercher parmi toutes les applications disponibles', locale: 'fr', glossary })).toMatch(/too long/)
+    })
 })

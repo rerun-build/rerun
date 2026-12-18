@@ -3,7 +3,7 @@
 import { getLocale } from 'next-intl/server'
 import type { CoworkerVault, VaultCoworker, VaultItemHealth, VaultItemSummary, VaultListing } from '@rerun/contracts'
 
-import { addTestedVaultMcp, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, vaultCatalog, vaultPopularApps, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
+import { addTestedVaultMcp, addVaultSecret, addVaultService, editVaultMcp, reconfigureVaultService, vaultCatalog, type AddVaultSecretInput, type AddVaultServiceInput } from '@/app/api/_services/vault-install.service'
 import type { AddVaultMcpInput, EditVaultMcpInput, VaultAddResult, VaultCatalogApp, VaultPaidAccount } from '@/lib/vault/types'
 import { requireLightSessionActor } from '@/app/api/_auth/access'
 import { getCatalogCopy } from '@/app/api/_services/catalog-copy.service'
@@ -109,14 +109,6 @@ export async function vaultCatalogAction(query?: string): Promise<Result<VaultCa
             const view = withCatalogCopy(app, copy.get(app.slug), locale)
             return { ...app, summary: view.summary, featuredRank: view.featuredRank ?? null }
         })
-    })
-}
-
-export async function vaultPopularAppsAction(): Promise<Result<VaultCatalogApp[]>> {
-    await requireFeatureContext('vault')
-    return attempt(async () => {
-        const actor = await requireLightSessionActor()
-        return vaultPopularApps(actor.workspaceId)
     })
 }
 

@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "앱에 한 번 로그인하고, 사용할 동료를 고르세요.",
-    "search": "Vault 검색",
-    "noMatch": "일치하는 항목이 없어요",
-    "groups": {
-        "apps": "앱"
-    },
-    "add": "추가",
-    "emptyTitle": "한 번 로그인하고 동료와 공유하세요",
-    "otherApp": "다른 앱",
     "row": {
         "everyone": "모든 동료",
         "everyoneShort": "전체",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "로그아웃됨: 누군가 다시 로그인할 때까지 동료가 {name} 앱을 사용할 수 없어요.",
-        "signInRequired": "동료가 사용할 수 있도록 {name}에 로그인하세요.",
         "moreScopes": "동료에게 {name}에서 허용하지 않은 {count, plural, other {권한 #개}}이(가) 필요합니다. 다시 연결해 허용하세요.",
         "notSetUp": "{name} 앱이 아직 설정되지 않았어요.",
         "reconnect": "다시 연결",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "Vault에 추가",
-        "search": "앱 검색",
         "mcp": "MCP 서버",
         "secret": "시크릿"
     },
@@ -189,10 +179,7 @@
         "disconnected": "{name} 연결 해제됨"
     },
     "list": {
-        "accounts": "{count, plural, other {계정 #개}}",
-        "others": "서버와 키",
-        "unnamed": "이름 없는 계정",
-        "attention": "확인이 필요해요"
+        "unnamed": "이름 없는 계정"
     },
     "naming": {
         "title": "계정 이름 정하기",
@@ -204,5 +191,67 @@
         "required": "계정 이름을 입력하세요.",
         "taken": "다른 {app} 계정이 이미 이 이름을 쓰고 있어요.",
         "save": "저장"
+    },
+    "apps": {
+        "search": "앱 검색",
+        "searchTitle": "검색",
+        "custom": "사용자 지정",
+        "featured": "추천",
+        "seeAll": "모두 보기",
+        "connect": "연결",
+        "manage": "관리",
+        "noMatch": "검색어 “{query}”에 맞는 앱이 없어요",
+        "signInFirst": "로그인",
+        "signIn": "다시 로그인",
+        "accounts": "계정",
+        "addAccount": "계정 추가",
+        "coworkers": "동료",
+        "whoUses": "사용할 수 있는 동료: {app}",
+        "moreApps": "{count, plural, other {앱 #개 더}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "일이 일어나는 곳",
+                "line": "메일, 캘린더, 문서, 채팅."
+            },
+            "payments": {
+                "title": "돈의 흐름 보기",
+                "line": "결제, 청구서, 은행 계좌."
+            },
+            "ecommerce": {
+                "title": "쇼핑몰 운영",
+                "line": "주문, 상품, 스토어."
+            },
+            "crm": {
+                "title": "모든 고객 파악",
+                "line": "연락처, 거래, 대화."
+            },
+            "marketing": {
+                "title": "알리기",
+                "line": "게시물, 캠페인, 광고."
+            },
+            "seo": {
+                "title": "순위 올리기",
+                "line": "키워드, 감사, 순위."
+            },
+            "analytics": {
+                "title": "숫자 읽기",
+                "line": "트래픽, 퍼널, 사용량."
+            },
+            "dev": {
+                "title": "출시하기",
+                "line": "코드, 이슈, 배포, 오류."
+            },
+            "other": {
+                "title": "그 외 전부",
+                "line": "동료를 위한 더 많은 앱."
+            }
+        },
+        "toolCount": "{count, plural, other {도구 #개}}",
+        "toolsChange": "{count, plural, =0 {모두 읽기만 해요} other {#개는 변경을 해요}}",
+        "installed": "설치됨",
+        "categories": "카테고리",
+        "appCount": "{count, plural, other {앱 #개}}",
+        "results": "{count, plural, =0 {앱 없음} other {앱 #개}}",
+        "discover": "둘러보기"
     }
 }

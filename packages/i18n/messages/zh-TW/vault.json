@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "登入應用程式一次，再選擇要使用它的同事。",
-    "search": "搜尋 Vault",
-    "noMatch": "沒有相符的結果",
-    "groups": {
-        "apps": "應用程式"
-    },
-    "add": "新增",
-    "emptyTitle": "登入一次，與您的同事共用",
-    "otherApp": "其他應用程式",
     "row": {
         "everyone": "所有同事",
         "everyoneShort": "全部",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "已登出：在有人重新登入之前，同事都無法使用 {name}。",
-        "signInRequired": "登入 {name}，同事才能使用它。",
         "moreScopes": "有同事需要 {name} 未授予的 {count, plural, other {# 項權限}}。重新連線即可授予。",
         "notSetUp": "{name} 尚未設定。",
         "reconnect": "重新連線",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "新增到 Vault",
-        "search": "搜尋應用程式",
         "mcp": "MCP 伺服器",
         "secret": "密鑰"
     },
@@ -189,10 +179,7 @@
         "disconnected": "已中斷 {name} 的連線"
     },
     "list": {
-        "accounts": "{count, plural, other {# 個帳號}}",
-        "others": "伺服器和金鑰",
-        "unnamed": "未命名帳號",
-        "attention": "需要處理"
+        "unnamed": "未命名帳號"
     },
     "naming": {
         "title": "為此帳號命名",
@@ -204,5 +191,67 @@
         "required": "請為此帳號命名。",
         "taken": "另一個 {app} 帳號已使用此名稱。",
         "save": "儲存"
+    },
+    "apps": {
+        "search": "搜尋應用程式",
+        "searchTitle": "搜尋",
+        "custom": "自訂",
+        "featured": "精選",
+        "seeAll": "查看全部",
+        "connect": "連結",
+        "manage": "管理",
+        "noMatch": "沒有符合「{query}」的應用程式",
+        "signInFirst": "登入",
+        "signIn": "重新登入",
+        "accounts": "帳號",
+        "addAccount": "新增帳號",
+        "coworkers": "同事",
+        "whoUses": "可以使用 {app} 的同事",
+        "moreApps": "{count, plural, other {另有 # 個應用程式}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "工作發生的地方",
+                "line": "郵件、行事曆、文件和聊天。"
+            },
+            "payments": {
+                "title": "掌握資金動向",
+                "line": "付款、發票和銀行帳戶。"
+            },
+            "ecommerce": {
+                "title": "經營店鋪",
+                "line": "訂單、商品和店面。"
+            },
+            "crm": {
+                "title": "了解每位客戶",
+                "line": "聯絡人、交易和對話。"
+            },
+            "marketing": {
+                "title": "擴大聲量",
+                "line": "貼文、行銷活動和廣告。"
+            },
+            "seo": {
+                "title": "提升排名",
+                "line": "關鍵字、稽核和排名。"
+            },
+            "analytics": {
+                "title": "讀懂數據",
+                "line": "流量、轉換漏斗和使用情況。"
+            },
+            "dev": {
+                "title": "發佈上線",
+                "line": "程式碼、問題、部署和錯誤。"
+            },
+            "other": {
+                "title": "其他",
+                "line": "為您的同事提供更多應用程式。"
+            }
+        },
+        "toolCount": "{count, plural, other {# 個工具}}",
+        "toolsChange": "{count, plural, =0 {全部唯讀} other {其中 # 個會修改資料}}",
+        "installed": "已安裝",
+        "categories": "分類",
+        "appCount": "{count, plural, other {# 個應用程式}}",
+        "results": "{count, plural, =0 {沒有應用程式} other {# 個應用程式}}",
+        "discover": "探索"
     }
 }

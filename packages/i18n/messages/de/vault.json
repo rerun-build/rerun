@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "Melde dich einmal bei einer App an und wähle die Coworker, die sie nutzen.",
-    "search": "Im Vault suchen",
-    "noMatch": "Keine Treffer",
-    "groups": {
-        "apps": "Apps"
-    },
-    "add": "Hinzufügen",
-    "emptyTitle": "Einmal anmelden, mit deinen Coworkern teilen",
-    "otherApp": "Andere App",
     "row": {
         "everyone": "Alle Coworker",
         "everyoneShort": "Alle",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "Abgemeldet: Ihre Coworker können {name} nicht nutzen, bis sich jemand wieder anmeldet.",
-        "signInRequired": "Melden Sie sich bei {name} an, damit Ihre Coworker es nutzen können.",
         "moreScopes": "Ein Coworker braucht {count, plural, one {eine Berechtigung} other {# Berechtigungen}}, die {name} nicht erteilt hat. Verbinden Sie es erneut, um sie zu erlauben.",
         "notSetUp": "{name} ist noch nicht eingerichtet.",
         "reconnect": "Neu verbinden",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "Zum Vault hinzufügen",
-        "search": "Apps suchen",
         "mcp": "MCP-Server",
         "secret": "Secret"
     },
@@ -189,10 +179,7 @@
         "disconnected": "{name} getrennt"
     },
     "list": {
-        "accounts": "{count, plural, one {# Konto} other {# Konten}}",
-        "others": "Server und Schlüssel",
-        "unnamed": "Konto ohne Namen",
-        "attention": "Braucht Hilfe"
+        "unnamed": "Konto ohne Namen"
     },
     "naming": {
         "title": "Gib diesem Konto einen Namen",
@@ -204,5 +191,67 @@
         "required": "Gib diesem Konto einen Namen.",
         "taken": "Ein anderes {app}-Konto hat diesen Namen schon.",
         "save": "Speichern"
+    },
+    "apps": {
+        "search": "Apps suchen",
+        "searchTitle": "Suche",
+        "custom": "Eigene",
+        "featured": "Empfohlen",
+        "seeAll": "Alle ansehen",
+        "connect": "Verbinden",
+        "manage": "Verwalten",
+        "noMatch": "Keine App passt zu „{query}“",
+        "signInFirst": "Anmelden",
+        "signIn": "Erneut anmelden",
+        "accounts": "Konten",
+        "addAccount": "Konto hinzufügen",
+        "coworkers": "Coworker",
+        "whoUses": "Coworker, die {app} nutzen können",
+        "moreApps": "{count, plural, one {# weitere App} other {# weitere Apps}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Wo die Arbeit passiert",
+                "line": "E-Mails, Kalender, Dokumente und Chats."
+            },
+            "payments": {
+                "title": "Dem Geld folgen",
+                "line": "Zahlungen, Rechnungen und Bankkonten."
+            },
+            "ecommerce": {
+                "title": "Den Shop führen",
+                "line": "Bestellungen, Produkte und Shops."
+            },
+            "crm": {
+                "title": "Jeden Kunden kennen",
+                "line": "Kontakte, Deals und Gespräche."
+            },
+            "marketing": {
+                "title": "Das Wort verbreiten",
+                "line": "Beiträge, Kampagnen und Anzeigen."
+            },
+            "seo": {
+                "title": "Im Ranking aufsteigen",
+                "line": "Keywords, Audits und Positionen."
+            },
+            "analytics": {
+                "title": "Die Zahlen lesen",
+                "line": "Traffic, Funnels und Nutzung."
+            },
+            "dev": {
+                "title": "Live bringen",
+                "line": "Code, Issues, Deploys und Fehler."
+            },
+            "other": {
+                "title": "Alles andere",
+                "line": "Weitere Apps für deine Coworker."
+            }
+        },
+        "toolCount": "{count, plural, one {# Tool} other {# Tools}}",
+        "toolsChange": "{count, plural, =0 {Alle lesen nur} one {# davon ändert etwas} other {# davon ändern etwas}}",
+        "installed": "Installiert",
+        "categories": "Kategorien",
+        "appCount": "{count, plural, one {# App} other {# Apps}}",
+        "results": "{count, plural, =0 {Keine App} one {# App} other {# Apps}}",
+        "discover": "Entdecken"
     }
 }

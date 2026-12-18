@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "Accedi a un'app una volta, poi scegli i coworker che la usano.",
-    "search": "Cerca nel Vault",
-    "noMatch": "Nessun risultato",
-    "groups": {
-        "apps": "App"
-    },
-    "add": "Aggiungi",
-    "emptyTitle": "Accedi una volta, condividi con i tuoi coworker",
-    "otherApp": "Altra app",
     "row": {
         "everyone": "Tutti i coworker",
         "everyoneShort": "Tutti",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "Disconnesso: i suoi coworker non possono usare {name} finché qualcuno non accede di nuovo.",
-        "signInRequired": "Accedi a {name} così i suoi coworker possono usarlo.",
         "moreScopes": "Un coworker ha bisogno di {count, plural, one {un permesso} other {# permessi}} che {name} non ha concesso. Collega di nuovo per {count, plural, one {consentirlo} other {consentirli}}.",
         "notSetUp": "{name} non è ancora configurato.",
         "reconnect": "Ricollega",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "Aggiungi al Vault",
-        "search": "Cerca app",
         "mcp": "Server MCP",
         "secret": "Segreto"
     },
@@ -189,10 +179,7 @@
         "disconnected": "{name} disconnesso"
     },
     "list": {
-        "accounts": "{count, plural, one {# account} other {# account}}",
-        "others": "Server e chiavi",
-        "unnamed": "Account senza nome",
-        "attention": "Serve una mano"
+        "unnamed": "Account senza nome"
     },
     "naming": {
         "title": "Dai un nome a questo account",
@@ -204,5 +191,67 @@
         "required": "Dai un nome a questo account.",
         "taken": "Un altro account {app} ha già questo nome.",
         "save": "Salva"
+    },
+    "apps": {
+        "search": "Cerca app",
+        "searchTitle": "Cerca",
+        "custom": "Personalizzata",
+        "featured": "In evidenza",
+        "seeAll": "Vedi tutto",
+        "connect": "Collega",
+        "manage": "Gestisci",
+        "noMatch": "Nessuna app corrisponde a “{query}”",
+        "signInFirst": "Accedi",
+        "signIn": "Accedi di nuovo",
+        "accounts": "Account",
+        "addAccount": "Aggiungi account",
+        "coworkers": "Coworker",
+        "whoUses": "Coworker che possono usare {app}",
+        "moreApps": "{count, plural, one {# app in più} many {# di app in più} other {# app in più}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Dove si lavora",
+                "line": "Email, calendari, documenti e chat."
+            },
+            "payments": {
+                "title": "Segui i soldi",
+                "line": "Pagamenti, fatture e conti bancari."
+            },
+            "ecommerce": {
+                "title": "Gestisci il negozio",
+                "line": "Ordini, prodotti e vetrine."
+            },
+            "crm": {
+                "title": "Conosci ogni cliente",
+                "line": "Contatti, trattative e conversazioni."
+            },
+            "marketing": {
+                "title": "Fai girare la voce",
+                "line": "Post, campagne e annunci."
+            },
+            "seo": {
+                "title": "Scala le classifiche",
+                "line": "Parole chiave, audit e posizioni."
+            },
+            "analytics": {
+                "title": "Leggi i numeri",
+                "line": "Traffico, funnel e utilizzo."
+            },
+            "dev": {
+                "title": "Rilascia",
+                "line": "Codice, issue, deploy ed errori."
+            },
+            "other": {
+                "title": "Tutto il resto",
+                "line": "Altre app per i tuoi coworker."
+            }
+        },
+        "toolCount": "{count, plural, one {# strumento} many {# di strumenti} other {# strumenti}}",
+        "toolsChange": "{count, plural, =0 {Sola lettura} one {# modifica dati} many {# modificano dati} other {# modificano dati}}",
+        "installed": "Installate",
+        "categories": "Categorie",
+        "appCount": "{count, plural, one {# app} many {# di app} other {# app}}",
+        "results": "{count, plural, =0 {Nessuna app} one {# app} many {# di app} other {# app}}",
+        "discover": "Scopri"
     }
 }

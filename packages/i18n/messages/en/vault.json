@@ -17,14 +17,6 @@
     },
     "title": "Vault",
     "description": "Sign in to an app once, then pick the coworkers that use it.",
-    "search": "Search the Vault",
-    "noMatch": "Nothing matches",
-    "groups": {
-        "apps": "Apps"
-    },
-    "add": "Add",
-    "emptyTitle": "Sign in once, share with your coworkers",
-    "otherApp": "Other app",
     "row": {
         "everyone": "Every coworker",
         "everyoneShort": "All",
@@ -90,7 +82,6 @@
     },
     "detail": {
         "signedOut": "Signed out: its coworkers can't use {name} until someone signs in again.",
-        "signInRequired": "Sign in to {name} so its coworkers can use it.",
         "moreScopes": "A coworker needs {count, plural, one {a permission} other {# permissions}} {name} didn't grant. Connect again to allow {count, plural, one {it} other {them}}.",
         "notSetUp": "{name} is not set up yet.",
         "reconnect": "Reconnect",
@@ -126,7 +117,6 @@
     },
     "addPage": {
         "title": "Add to the Vault",
-        "search": "Search apps",
         "mcp": "MCP server",
         "secret": "Secret"
     },
@@ -205,10 +195,7 @@
         "disconnected": "{name} disconnected"
     },
     "list": {
-        "accounts": "{count, plural, one {# account} other {# accounts}}",
-        "others": "Servers and keys",
-        "unnamed": "Unnamed account",
-        "attention": "Needs a hand"
+        "unnamed": "Unnamed account"
     },
     "naming": {
         "title": "Name this account",
@@ -220,5 +207,67 @@
         "required": "Give this account a name.",
         "taken": "Another {app} account already has this name.",
         "save": "Save"
+    },
+    "apps": {
+        "search": "Search apps",
+        "searchTitle": "Search",
+        "custom": "Custom",
+        "featured": "Featured",
+        "seeAll": "See all",
+        "connect": "Connect",
+        "manage": "Manage",
+        "noMatch": "No app matches “{query}”",
+        "signInFirst": "Sign in",
+        "signIn": "Sign in again",
+        "accounts": "Accounts",
+        "addAccount": "Add account",
+        "coworkers": "Coworkers",
+        "whoUses": "Coworkers that can use {app}",
+        "moreApps": "{count, plural, one {# more app} other {# more apps}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Where the work happens",
+                "line": "Mail, calendars, docs and chats."
+            },
+            "payments": {
+                "title": "Follow the money",
+                "line": "Payments, invoices and bank accounts."
+            },
+            "ecommerce": {
+                "title": "Run the shop",
+                "line": "Orders, products and storefronts."
+            },
+            "crm": {
+                "title": "Know every customer",
+                "line": "Contacts, deals and conversations."
+            },
+            "marketing": {
+                "title": "Get the word out",
+                "line": "Posts, campaigns and ads."
+            },
+            "seo": {
+                "title": "Climb the rankings",
+                "line": "Keywords, audits and positions."
+            },
+            "analytics": {
+                "title": "Read the numbers",
+                "line": "Traffic, funnels and usage."
+            },
+            "dev": {
+                "title": "Ship it",
+                "line": "Code, issues, deploys and errors."
+            },
+            "other": {
+                "title": "Everything else",
+                "line": "More apps for your coworkers."
+            }
+        },
+        "toolCount": "{count, plural, one {# tool} other {# tools}}",
+        "toolsChange": "{count, plural, =0 {All of them only read} one {# of them changes things} other {# of them change things}}",
+        "installed": "Installed",
+        "categories": "Categories",
+        "appCount": "{count, plural, one {# app} other {# apps}}",
+        "results": "{count, plural, =0 {No app} one {# app} other {# apps}}",
+        "discover": "Discover"
     }
 }

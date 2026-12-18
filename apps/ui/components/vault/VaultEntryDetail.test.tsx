@@ -38,8 +38,8 @@ function emailEntry(over: Partial<VaultEntryView> = {}): VaultEntryView {
     } as unknown as VaultEntryView
 }
 
-function detailMarkup(entry: VaultEntryView): string {
-    return renderToStaticMarkup(createElement(VaultEntryDetail, { entry, listing: LISTING, signIn: null, onSignIn: () => {}, onTestChange: () => {}, onBack: () => {}, onChanged: async () => {} }))
+function detailMarkup(entry: VaultEntryView, accounts: VaultEntryView[] = [entry]): string {
+    return renderToStaticMarkup(createElement(VaultEntryDetail, { entry, listing: LISTING, app: null, iconOf: () => null, accounts, onOpen: () => {}, onCoworkers: () => {}, signIn: null, onSignIn: () => {}, onTestChange: () => {}, onBack: () => {}, onChanged: async () => {} }))
 }
 
 const DISABLED = /\sdisabled=""/
@@ -60,6 +60,37 @@ describe('VaultEntryDetail', () => {
         const oauth = emailEntry({ slug: 'notion', name: 'Notion', oauth: { serverName: 'notion', url: 'https://mcp.notion.test/mcp' } } as Partial<VaultEntryView>)
         expect(changeButton(detailMarkup(oauth))).toBeNull()
         expect(changeButton(detailMarkup(emailEntry({ kind: 'secret', slug: null } as Partial<VaultEntryView>)))).toBeNull()
+    })
+
+    const linear = (over: Partial<VaultEntryView> = {}) =>
+        emailEntry({ id: 'item-linear', slug: 'linear', name: 'Linear', customLabel: 'Rerun', envKeys: [], mcpServers: [{ name: 'linear', transport: 'http', url: 'https://mcp.linear.test/mcp', headers: {} }], ...over } as Partial<VaultEntryView>)
+
+    it('opens on what the connection lets a coworker do, each tool read the way a person says it', () => {
+        const health = { toolCount: 3, tools: [{ name: 'linear_search_issues', reads: true }, { name: 'create_issue', reads: false }, { name: 'x', title: 'Add comment', reads: false }] }
+        const markup = detailMarkup(linear({ health } as Partial<VaultEntryView>))
+        expect(markup).toContain('3 tools')
+        expect(markup).toContain('2 of them change things')
+        expect(markup).toContain('Search issues')
+        expect(markup).toContain('Add comment')
+    })
+
+    it('says how many tools there are when no test listed them yet, and nothing before any test', () => {
+        expect(detailMarkup(linear({ health: { toolCount: 8 } } as Partial<VaultEntryView>))).toContain('8 tools')
+        expect(detailMarkup(linear())).not.toMatch(/\d+ tools?</)
+    })
+
+    it('carries the way back in on the tile of a signed-out account, not in a banner', () => {
+        const signedOut = linear({ id: 'item-linear-2', customLabel: 'Acme', status: 'needs_auth', oauth: { serverName: 'linear', url: 'https://mcp.linear.test/mcp' }, tokens: ['linear'] } as Partial<VaultEntryView>)
+        const markup = detailMarkup(linear(), [linear(), signedOut])
+        expect(markup.match(/Sign in again/g)).toHaveLength(1)
+        expect(markup).not.toContain('Signed out: its coworkers')
+    })
+
+    it('asks an account that was never signed in to sign in, not to sign in again', () => {
+        const waiting = linear({ id: 'item-linear-2', customLabel: 'Acme', status: 'needs_auth', oauth: { serverName: 'linear', url: 'https://mcp.linear.test/mcp' }, tokens: [] } as Partial<VaultEntryView>)
+        const markup = detailMarkup(linear(), [linear(), waiting])
+        expect(markup).not.toContain('Sign in again')
+        expect(markup).toMatch(/>Sign in<\/button>/)
     })
 })
 

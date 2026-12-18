@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { Badge, StatusDot } from '@rerun/ui/primitives'
+import { Badge } from '@rerun/ui/primitives'
 import type { VaultListing } from '@rerun/contracts'
 
 import { disconnectAppConnectionAction } from '@/app/api/_actions/apps.actions'
@@ -134,10 +134,9 @@ function DisconnectAccount({ account, adminOnly, onBack }: { account: VaultPaidA
     )
 }
 
-export function PaidAccountStatusBadge({ account, dot }: { account: Pick<VaultPaidAccount, 'status'>; dot?: boolean }) {
+export function PaidAccountStatusBadge({ account }: { account: Pick<VaultPaidAccount, 'status'> }) {
     const t = useTranslations('vault')
     if (account.status === 'connected') {
-        if (dot) return <StatusDot tone="success" label={t('status.connected')} title={t('status.connected')} className="m-1" />
         return (
             <Badge size="xs" tone="green" glow={false}>
                 {t('status.connected')}

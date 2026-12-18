@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "Log één keer in bij een app en kies welke coworkers hem gebruiken.",
-    "search": "Zoeken in de Vault",
-    "noMatch": "Geen resultaten",
-    "groups": {
-        "apps": "Apps"
-    },
-    "add": "Toevoegen",
-    "emptyTitle": "Eén keer inloggen, delen met je coworkers",
-    "otherApp": "Andere app",
     "row": {
         "everyone": "Elke coworker",
         "everyoneShort": "Alle",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "Uitgelogd: de coworkers kunnen {name} pas weer gebruiken als iemand opnieuw inlogt.",
-        "signInRequired": "Log in bij {name} zodat de coworkers het kunnen gebruiken.",
         "moreScopes": "Een coworker heeft {count, plural, one {een toestemming} other {# toestemmingen}} nodig die {name} niet heeft gegeven. Verbind opnieuw om {count, plural, one {die} other {ze}} toe te staan.",
         "notSetUp": "{name} is nog niet ingesteld.",
         "reconnect": "Opnieuw verbinden",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "Toevoegen aan de Vault",
-        "search": "Apps zoeken",
         "mcp": "MCP-server",
         "secret": "Secret"
     },
@@ -189,10 +179,7 @@
         "disconnected": "{name} losgekoppeld"
     },
     "list": {
-        "accounts": "{count, plural, one {# account} other {# accounts}}",
-        "others": "Servers en sleutels",
-        "unnamed": "Naamloos account",
-        "attention": "Heeft hulp nodig"
+        "unnamed": "Naamloos account"
     },
     "naming": {
         "title": "Geef dit account een naam",
@@ -204,5 +191,67 @@
         "required": "Geef dit account een naam.",
         "taken": "Een ander {app}-account heeft deze naam al.",
         "save": "Opslaan"
+    },
+    "apps": {
+        "search": "Apps zoeken",
+        "searchTitle": "Zoeken",
+        "custom": "Aangepast",
+        "featured": "Uitgelicht",
+        "seeAll": "Alles bekijken",
+        "connect": "Verbinden",
+        "manage": "Beheren",
+        "noMatch": "Geen app past bij “{query}”",
+        "signInFirst": "Inloggen",
+        "signIn": "Opnieuw inloggen",
+        "accounts": "Accounts",
+        "addAccount": "Account toevoegen",
+        "coworkers": "Coworkers",
+        "whoUses": "Coworkers die {app} kunnen gebruiken",
+        "moreApps": "{count, plural, one {nog # app} other {nog # apps}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Waar het werk gebeurt",
+                "line": "E-mail, agenda’s, documenten en chats."
+            },
+            "payments": {
+                "title": "Het geld volgen",
+                "line": "Betalingen, facturen en bankrekeningen."
+            },
+            "ecommerce": {
+                "title": "De winkel runnen",
+                "line": "Bestellingen, producten en webshops."
+            },
+            "crm": {
+                "title": "Ken elke klant",
+                "line": "Contacten, deals en gesprekken."
+            },
+            "marketing": {
+                "title": "Laat het weten",
+                "line": "Berichten, campagnes en advertenties."
+            },
+            "seo": {
+                "title": "Klim in de rankings",
+                "line": "Zoekwoorden, audits en posities."
+            },
+            "analytics": {
+                "title": "Lees de cijfers",
+                "line": "Verkeer, funnels en gebruik."
+            },
+            "dev": {
+                "title": "Breng het live",
+                "line": "Code, issues, deploys en fouten."
+            },
+            "other": {
+                "title": "Al het andere",
+                "line": "Meer apps voor je coworkers."
+            }
+        },
+        "toolCount": "{count, plural, one {# tool} other {# tools}}",
+        "toolsChange": "{count, plural, =0 {Alle tools lezen alleen} one {# ervan wijzigt iets} other {# ervan wijzigen iets}}",
+        "installed": "Geïnstalleerd",
+        "categories": "Categorieën",
+        "appCount": "{count, plural, one {# app} other {# apps}}",
+        "results": "{count, plural, =0 {Geen apps} one {# app} other {# apps}}",
+        "discover": "Ontdekken"
     }
 }

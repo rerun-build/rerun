@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "Conectați-vă o singură dată la o aplicație, apoi alegeți coworkerii care o folosesc.",
-    "search": "Căutați în Vault",
-    "noMatch": "Nicio potrivire",
-    "groups": {
-        "apps": "Aplicații"
-    },
-    "add": "Adăugați",
-    "emptyTitle": "Conectați-vă o dată, partajați cu coworkerii",
-    "otherApp": "Altă aplicație",
     "row": {
         "everyone": "Toți coworkerii",
         "everyoneShort": "Toți",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "Deconectat: coworkerii săi nu pot folosi {name} până când cineva nu se conectează din nou.",
-        "signInRequired": "Conectați-vă la {name} pentru ca coworkerii să aibă acces.",
         "moreScopes": "Un coworker are nevoie de {count, plural, one {o permisiune} few {# permisiuni} other {# de permisiuni}} pe care {name} nu le-a acordat. Conectați-vă din nou pentru a le permite.",
         "notSetUp": "{name} nu este încă configurat.",
         "reconnect": "Reconectați",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "Adăugați în Vault",
-        "search": "Căutați aplicații",
         "mcp": "Server MCP",
         "secret": "Secret"
     },
@@ -189,10 +179,7 @@
         "disconnected": "{name} a fost deconectat"
     },
     "list": {
-        "accounts": "{count, plural, one {# cont} few {# conturi} other {# de conturi}}",
-        "others": "Servere și chei",
-        "unnamed": "Cont fără nume",
-        "attention": "Are nevoie de ajutor"
+        "unnamed": "Cont fără nume"
     },
     "naming": {
         "title": "Dați un nume acestui cont",
@@ -204,5 +191,67 @@
         "required": "Dați un nume acestui cont.",
         "taken": "Un alt cont {app} are deja acest nume.",
         "save": "Salvați"
+    },
+    "apps": {
+        "search": "Căutați aplicații",
+        "searchTitle": "Căutare",
+        "custom": "Personalizat",
+        "featured": "Recomandate",
+        "seeAll": "Vedeți tot",
+        "connect": "Conectați",
+        "manage": "Gestionați",
+        "noMatch": "Nimic pentru „{query}”",
+        "signInFirst": "Conectați-vă",
+        "signIn": "Conectați-vă din nou",
+        "accounts": "Conturi",
+        "addAccount": "Adăugați cont",
+        "coworkers": "Coworkeri",
+        "whoUses": "Coworkeri cu acces la {app}",
+        "moreApps": "{count, plural, one {+# app} few {+# app-uri} other {+# de app-uri}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Unde se face treaba",
+                "line": "E-mailuri, calendare, documente și chaturi."
+            },
+            "payments": {
+                "title": "Urmăriți banii",
+                "line": "Plăți, facturi și conturi bancare."
+            },
+            "ecommerce": {
+                "title": "Conduceți magazinul",
+                "line": "Comenzi, produse și magazine online."
+            },
+            "crm": {
+                "title": "Cunoașteți fiecare client",
+                "line": "Contacte, tranzacții și conversații."
+            },
+            "marketing": {
+                "title": "Faceți-vă auziți",
+                "line": "Postări, campanii și reclame."
+            },
+            "seo": {
+                "title": "Urcați în clasament",
+                "line": "Cuvinte cheie, audituri și poziții."
+            },
+            "analytics": {
+                "title": "Citiți cifrele",
+                "line": "Trafic, pâlnii și utilizare."
+            },
+            "dev": {
+                "title": "Lansați",
+                "line": "Cod, issues, deploy-uri și erori."
+            },
+            "other": {
+                "title": "Tot restul",
+                "line": "Mai multe aplicații pentru coworkeri."
+            }
+        },
+        "toolCount": "{count, plural, one {# tool} few {# tool-uri} other {# de tool-uri}}",
+        "toolsChange": "{count, plural, =0 {Toate doar citesc} one {# modifică date} few {# modifică date} other {# modifică date}}",
+        "installed": "Instalate",
+        "categories": "Categorii",
+        "appCount": "{count, plural, one {# app} few {# app-uri} other {# de app-uri}}",
+        "results": "{count, plural, =0 {Nicio app} one {# app} few {# app-uri} other {# de app-uri}}",
+        "discover": "Descoperiți"
     }
 }

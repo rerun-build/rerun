@@ -264,7 +264,7 @@ export function maxLengthOf(source, locale, glossary) {
 
 export function lengthProblem({ key, source, translation, locale, glossary }) {
     if (typeof translation !== 'string') return null
-    if (!isMarketingKey(key)) return tooLong(source, translation) ? `${key}: too long (${translation.length} characters for ${source.length} in English), say it shorter` : null
+    if (!isMarketingKey(key)) return !PLURAL_OR_SELECT.test(source) && !PLURAL_OR_SELECT.test(translation) && tooLong(source, translation) ? `${key}: too long (${translation.length} characters for ${source.length} in English), say it shorter` : null
     const max = maxLengthOf(source, locale, glossary)
     if (max === null || PLURAL_OR_SELECT.test(translation) || displayWidth(translation) <= max) return null
     return `${key}: too long (${displayWidth(translation)} for a maxLength of ${max}), say it as short as the English`

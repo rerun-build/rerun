@@ -1,14 +1,6 @@
 {
     "title": "Vault",
     "description": "Đăng nhập vào một ứng dụng một lần, rồi chọn các coworker sẽ dùng nó.",
-    "search": "Tìm trong Vault",
-    "noMatch": "Không có kết quả phù hợp",
-    "groups": {
-        "apps": "Ứng dụng"
-    },
-    "add": "Thêm",
-    "emptyTitle": "Đăng nhập một lần, chia sẻ cho các coworker",
-    "otherApp": "Ứng dụng khác",
     "row": {
         "everyone": "Mọi coworker",
         "everyoneShort": "Tất cả",
@@ -74,7 +66,6 @@
     },
     "detail": {
         "signedOut": "Đã đăng xuất: các coworker không dùng được {name} cho đến khi có người đăng nhập lại.",
-        "signInRequired": "Hãy đăng nhập vào {name} để các coworker dùng được.",
         "moreScopes": "Một coworker cần {count, plural, other {# quyền}} mà {name} chưa cấp. Hãy kết nối lại để cho phép.",
         "notSetUp": "{name} chưa được thiết lập.",
         "reconnect": "Kết nối lại",
@@ -110,7 +101,6 @@
     },
     "addPage": {
         "title": "Thêm vào Vault",
-        "search": "Tìm ứng dụng",
         "mcp": "Máy chủ MCP",
         "secret": "Secret"
     },
@@ -189,10 +179,7 @@
         "disconnected": "Đã ngắt kết nối {name}"
     },
     "list": {
-        "accounts": "{count, plural, other {# tài khoản}}",
-        "others": "Máy chủ và khóa",
-        "unnamed": "Tài khoản chưa đặt tên",
-        "attention": "Cần hỗ trợ"
+        "unnamed": "Tài khoản chưa đặt tên"
     },
     "naming": {
         "title": "Đặt tên cho tài khoản này",
@@ -204,5 +191,67 @@
         "required": "Hãy đặt tên cho tài khoản này.",
         "taken": "Một tài khoản {app} khác đã dùng tên này.",
         "save": "Lưu"
+    },
+    "apps": {
+        "search": "Tìm ứng dụng",
+        "searchTitle": "Tìm kiếm",
+        "custom": "Tùy chỉnh",
+        "featured": "Nổi bật",
+        "seeAll": "Xem tất cả",
+        "connect": "Kết nối",
+        "manage": "Quản lý",
+        "noMatch": "Không có ứng dụng khớp “{query}”",
+        "signInFirst": "Đăng nhập",
+        "signIn": "Đăng nhập lại",
+        "accounts": "Tài khoản",
+        "addAccount": "Thêm tài khoản",
+        "coworkers": "Coworker",
+        "whoUses": "Coworker có thể dùng {app}",
+        "moreApps": "{count, plural, other {Thêm # ứng dụng}}",
+        "categoryHeads": {
+            "productivity": {
+                "title": "Nơi công việc diễn ra",
+                "line": "Email, lịch, tài liệu và chat."
+            },
+            "payments": {
+                "title": "Theo dõi dòng tiền",
+                "line": "Thanh toán, hóa đơn và tài khoản ngân hàng."
+            },
+            "ecommerce": {
+                "title": "Vận hành cửa hàng",
+                "line": "Đơn hàng, sản phẩm và gian hàng."
+            },
+            "crm": {
+                "title": "Hiểu từng khách hàng",
+                "line": "Liên hệ, giao dịch và hội thoại."
+            },
+            "marketing": {
+                "title": "Lan tỏa thương hiệu",
+                "line": "Bài đăng, chiến dịch và quảng cáo."
+            },
+            "seo": {
+                "title": "Leo hạng tìm kiếm",
+                "line": "Từ khóa, kiểm tra và thứ hạng."
+            },
+            "analytics": {
+                "title": "Đọc các con số",
+                "line": "Lưu lượng, phễu và mức sử dụng."
+            },
+            "dev": {
+                "title": "Phát hành",
+                "line": "Code, issue, triển khai và lỗi."
+            },
+            "other": {
+                "title": "Mọi thứ khác",
+                "line": "Thêm ứng dụng cho coworker của bạn."
+            }
+        },
+        "toolCount": "{count, plural, other {# công cụ}}",
+        "toolsChange": "{count, plural, =0 {Tất cả chỉ đọc} other {# công cụ có thay đổi dữ liệu}}",
+        "installed": "Đã cài đặt",
+        "categories": "Danh mục",
+        "appCount": "{count, plural, other {# ứng dụng}}",
+        "results": "{count, plural, =0 {Không có ứng dụng} other {# ứng dụng}}",
+        "discover": "Khám phá"
     }
 }

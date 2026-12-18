@@ -2,7 +2,7 @@
 
 import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
@@ -27,6 +27,7 @@ import { PencilIcon, Trash2Icon } from '@/lib/icons'
 import type { AuthMethodSummary } from '@/lib/services/types'
 import { cn } from '@/lib/utils'
 import { neverSignedIn } from '@/lib/vault/health'
+import type { VaultCatalogApp } from '@/lib/vault/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
@@ -34,13 +35,24 @@ import { showsConnectionHealth, VaultConnectionHealth, type VaultHealthRun } fro
 import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultMcpServerGroup } from './VaultMcpServerGroup'
 import { VaultStatusBadge } from './VaultPanel'
+import { VaultAppBand } from './VaultAppBand'
+import { VaultAppDetail } from './VaultAppDetail'
+import { categoryColors } from './VaultAppsPage'
 import { vaultSetupDriver } from './vault-setup-driver'
 import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 // `signIn` and `onTestChange` are held by the panel, whose header shows the status and Reconnect.
+// `accounts`: the entries of the same app, this one among them; `onOpen` opens one, starting its
+// sign-in when the click on its tile already opened the window for it.
 type Props = {
     entry: VaultEntryView
     listing: VaultListing
+    app: VaultCatalogApp | null
+    iconOf: (size: 'xs' | 'md') => ReactNode
+    accounts: VaultEntryView[]
+    onOpen: (id: string, attempt?: SignInAttempt) => void
+    onCoworkers: () => void
+    onAddAccount?: () => void
     signIn: SignInAttempt | null
     onSignIn: (attempt: SignInAttempt | null) => void
     onTestChange: (state: ConnectionTestState | null) => void
@@ -49,8 +61,51 @@ type Props = {
     health?: VaultHealthRun
 }
 
-// One entry of the Vault: where its sign-in stands, who uses it, and Delete in the footer.
-export function VaultEntryDetail({ entry, listing, signIn, onSignIn, onTestChange, onBack, onChanged, health }: Props) {
+// One entry of the Vault: what its connection lets a coworker do, the accounts of its app, who uses
+// it, its server, its test and its keys, and Delete in the footer.
+export function VaultEntryDetail({ entry, listing, app, iconOf, accounts, onOpen, onCoworkers, onAddAccount, signIn, onSignIn, onTestChange, onBack, onChanged, health }: Props) {
+    const t = useTranslations('vault')
+    const signInKind = signInKindOf(entry)
+    const deleted = async () => {
+        onBack()
+        await onChanged()
+    }
+    const tools = entry.health?.tools ?? null
+    const toolCount = entry.health?.toolCount ?? tools?.length ?? null
+    const hero = showsConnectionHealth(entry) && toolCount !== null && (
+        <VaultAppBand app={{ slug: entry.slug ?? '', name: entry.name, icon: app?.icon ?? null }} icon={iconOf('md')} colors={categoryColors(app?.category ?? 'other')} toolCount={toolCount} tools={tools} />
+    )
+
+    return (
+        <VaultAppDetail
+            name={entry.name}
+            icon={iconOf}
+            hero={hero}
+            notice={<SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={onSignIn} onChanged={onChanged} onTestChange={onTestChange} />}
+            accounts={accounts.map(account => ({
+                key: account.id,
+                label: vaultAccountLabel(account) ?? account.name,
+                status: <VaultStatusBadge entry={account} />,
+                attention: account.status !== 'active' || !!account.health?.lostAt,
+                onOpen: () => onOpen(account.id),
+                signIn: account.status === 'needs_auth' && signInKindOf(account) && <SignInAgainButton entry={account} canAdd={listing.canAdd} onSignIn={attempt => (account.id === entry.id ? onSignIn(attempt) : onOpen(account.id, attempt))} />,
+            }))}
+            activeKey={entry.id}
+            usage={entry}
+            onCoworkers={onCoworkers}
+            onAddAccount={onAddAccount}
+            addReason={listing.canAdd ? undefined : t('reasons.manageAny')}
+            footer={<DeleteEntry entry={entry} isAdmin={listing.isAdmin} onDeleted={deleted} />}
+        >
+            <VaultMcpServerGroup entry={entry} editReason={changeReason(entry, t)} onChanged={onChanged} />
+            {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
+            {entry.envKeys.length > 0 && <VariablesGroup entry={entry} onChanged={onChanged} onTestChange={onTestChange} />}
+        </VaultAppDetail>
+    )
+}
+
+// Who uses an entry, on a page of its own under the entry's.
+export function VaultEntryCoworkers({ entry, listing, onChanged }: { entry: VaultEntryView; listing: VaultListing; onChanged: () => Promise<void> }) {
     const t = useTranslations('vault')
     const errorText = useErrorText()
     const [busy, setBusy] = useState(false)
@@ -62,41 +117,22 @@ export function VaultEntryDetail({ entry, listing, signIn, onSignIn, onTestChang
         await onChanged()
         setBusy(false)
     }
-
-    const signInKind = signInKindOf(entry)
-    const deleted = async () => {
-        onBack()
-        await onChanged()
-    }
     const everyoneReason = !listing.isAdmin ? t('reasons.adminOnly') : entry.app ? t('reasons.paidAppEveryone') : undefined
 
     return (
-        <div className="flex h-full flex-col">
-            <PanelScroller className="space-y-6 p-4">
-                <SignInSection entry={entry} kind={signInKind} canAdd={listing.canAdd} signIn={signIn} onSignIn={onSignIn} onChanged={onChanged} onTestChange={onTestChange} />
-
-                <VaultMcpServerGroup entry={entry} editReason={changeReason(entry, t)} onChanged={onChanged} />
-
-                {health && showsConnectionHealth(entry) && <VaultConnectionHealth entry={entry} {...health} />}
-
-                <VaultCoworkersGroup
-                    coworkers={listing.coworkers}
-                    isOn={coworker => entry.sharedWithAll || entry.agentIds.includes(coworker.engineAgentId)}
-                    onToggle={(coworker, on) => void run(() => (on ? attachVaultEntryAction(entry.id, coworker.id) : detachVaultEntryAction(entry.id, coworker.id)))}
-                    onToggleMany={(coworkers, on) => void run(() => setVaultEntryCoworkersAction(entry.id, coworkers.map(coworker => coworker.id), on))}
-                    everyone={entry.sharedWithAll}
-                    everyoneReason={everyoneReason}
-                    onEveryone={on => void run(() => shareVaultEntryAction(entry.id, on))}
-                    hiddenCoworkers={entry.hiddenCoworkers}
-                    busy={busy}
-                />
-
-                {entry.envKeys.length > 0 && <VariablesGroup entry={entry} onChanged={onChanged} onTestChange={onTestChange} />}
-            </PanelScroller>
-            <div className="flex shrink-0 justify-end border-t px-4 py-3">
-                <DeleteEntry entry={entry} isAdmin={listing.isAdmin} onDeleted={deleted} />
-            </div>
-        </div>
+        <PanelScroller className="p-4">
+            <VaultCoworkersGroup
+                coworkers={listing.coworkers}
+                isOn={coworker => entry.sharedWithAll || entry.agentIds.includes(coworker.engineAgentId)}
+                onToggle={(coworker, on) => void run(() => (on ? attachVaultEntryAction(entry.id, coworker.id) : detachVaultEntryAction(entry.id, coworker.id)))}
+                onToggleMany={(coworkers, on) => void run(() => setVaultEntryCoworkersAction(entry.id, coworkers.map(coworker => coworker.id), on))}
+                everyone={entry.sharedWithAll}
+                everyoneReason={everyoneReason}
+                onEveryone={on => void run(() => shareVaultEntryAction(entry.id, on))}
+                hiddenCoworkers={entry.hiddenCoworkers}
+                busy={busy}
+            />
+        </PanelScroller>
     )
 }
 
@@ -238,6 +274,20 @@ function ReconnectButton({ entry, kind, canAdd, onSignIn }: { entry: VaultEntryV
     )
 }
 
+// The way back in for a signed-out account, on its tile: the click opens the window the sign-in goes on in.
+function SignInAgainButton({ entry, canAdd, onSignIn }: { entry: VaultEntryView; canAdd: boolean; onSignIn: (attempt: SignInAttempt) => void }) {
+    const t = useTranslations('vault')
+    const tServices = useTranslations('services')
+    const reason = signInKindOf(entry) === 'brokered' && !canAdd ? t('reasons.manageAny') : undefined
+    return (
+        <TooltipDisabledReason reason={reason} className="shrink-0">
+            <Button size="xs" variant="outline" disabled={!!reason} onClick={() => onSignIn({ popup: openPendingSignInPopup(entry.name, tServices('signInPopup.connecting', { name: entry.name })) })}>
+                {t(neverSignedIn(entry) ? 'apps.signInFirst' : 'apps.signIn')}
+            </Button>
+        </TooltipDisabledReason>
+    )
+}
+
 type SignInSectionProps = { entry: VaultEntryView; kind: SignInKind | null; canAdd: boolean; signIn: SignInAttempt | null; onSignIn: (attempt: SignInAttempt | null) => void; onChanged: () => Promise<void>; onTestChange: (state: ConnectionTestState | null) => void }
 
 function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTestChange }: SignInSectionProps) {
@@ -276,15 +326,30 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
         )
     }
 
-    const signedOut = entry.status === 'needs_auth'
     const moreScopes = asksMoreScopes(entry) ? (entry.oauth?.missingScopes ?? []) : []
-    if (!kind || (!signedOut && !signIn && moreScopes.length === 0)) return null
+    if (!kind) return null
     if (kind === 'brokered' && signIn) return <BrokeredSignIn entry={entry} popup={signIn.popup} onSignIn={onSignIn} onChanged={onChanged} />
-    return (
-        <Alert variant={signedOut || moreScopes.length > 0 ? 'warning' : 'default'}>
-            <AlertDescription className="space-y-3">
-                {signedOut && <p>{neverSignedIn(entry) ? t('detail.signInRequired', { name: entry.name }) : t('detail.signedOut', { name: entry.name })}</p>}
-                {moreScopes.length > 0 && (
+    const authorize = (autoStart: boolean) =>
+        entry.oauth && (
+            <McpOAuthAuthorize
+                url={entry.oauth.url}
+                agentId=""
+                vaultItemId={entry.id}
+                serverName={entry.oauth.serverName}
+                autoStart={autoStart}
+                pendingPopup={signIn?.popup ?? null}
+                askCoworker={helper || chiefOfStaff ? { app: entry.name, name: helper?.name ?? FOREMAN_DISPLAY_NAME, send: prompt => void askHelper(prompt) } : undefined}
+                onAuthorized={async () => {
+                    await markVaultEntryAuthorizedAction(entry.id)
+                    onSignIn(null)
+                    await onChanged()
+                }}
+            />
+        )
+    if (moreScopes.length > 0)
+        return (
+            <Alert variant="warning">
+                <AlertDescription className="space-y-3">
                     <div className="space-y-2">
                         <p>{t('detail.moreScopes', { name: entry.name, count: moreScopes.length })}</p>
                         <div className="flex flex-wrap gap-1.5">
@@ -295,26 +360,13 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
                             ))}
                         </div>
                     </div>
-                )}
-                {kind === 'oauth' && entry.oauth ? (
-                    <McpOAuthAuthorize
-                        url={entry.oauth.url}
-                        agentId=""
-                        vaultItemId={entry.id}
-                        serverName={entry.oauth.serverName}
-                        askCoworker={helper || chiefOfStaff ? { app: entry.name, name: helper?.name ?? FOREMAN_DISPLAY_NAME, send: prompt => void askHelper(prompt) } : undefined}
-                        onAuthorized={async () => {
-                            await markVaultEntryAuthorizedAction(entry.id)
-                            onSignIn(null)
-                            await onChanged()
-                        }}
-                    />
-                ) : (
-                    <ReconnectButton entry={entry} kind={kind} canAdd={canAdd} onSignIn={onSignIn} />
-                )}
-            </AlertDescription>
-        </Alert>
-    )
+                    {kind === 'oauth' ? authorize(!!signIn?.popup) : <ReconnectButton entry={entry} kind={kind} canAdd={canAdd} onSignIn={onSignIn} />}
+                </AlertDescription>
+            </Alert>
+        )
+    // A sign-in under way, started from the header or from the account's tile: the window is open when the click opened it.
+    if (kind === 'oauth' && signIn) return authorize(!!signIn.popup)
+    return null
 }
 
 // A managed or Composio account signed in again, once for every coworker using it. The click opened the
