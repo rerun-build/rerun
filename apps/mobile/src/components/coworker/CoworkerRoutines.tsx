@@ -4,7 +4,7 @@ import { Fragment } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { OPEN_LOCK, type ManageLock } from '@/auth/access'
+import { OPEN_LOCK, ROLE_REASON, type ManageLock } from '@/auth/access'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { Card, GROUPED_ROW_HEIGHT, Separator } from '@/components/ui/GroupedList'
@@ -92,11 +92,13 @@ type CoworkerRoutinesProps = {
 export function CoworkerRoutines({ name, routines, savingKeys, runningKeys, onToggle, onRunNow, failed, lock = OPEN_LOCK, onBack }: CoworkerRoutinesProps) {
     const t = useTranslations('mobileCoworker.routines')
     const tAccess = useTranslations('mobileCoworker.access')
+    // A role that does not reach the routines gets its reason alone, not a failure to try again.
+    const refused = failed && lock.reason === ROLE_REASON
     return (
         <CoworkerPage title={t('title')} onBack={onBack}>
             <View style={{ gap: spacing.sm }}>
                 {!routines ? (
-                    failed ? <LoadFailed /> : <RoutinesSkeleton />
+                    refused ? null : failed ? <LoadFailed /> : <RoutinesSkeleton />
                 ) : routines.length === 0 ? (
                     <Card>
                         <View style={{ padding: spacing.lg }}>
@@ -122,7 +124,7 @@ export function CoworkerRoutines({ name, routines, savingKeys, runningKeys, onTo
                         ))}
                     </Card>
                 )}
-                {routines && failed && <LoadFailed />}
+                {routines && failed && !refused && <LoadFailed />}
                 <AppText variant="footnote" tone="muted" style={{ paddingHorizontal: spacing.lg }}>
                     {lock.reason ? tAccess(lock.reason, { host: webHost }) : t('askInChat', { name })}
                 </AppText>
