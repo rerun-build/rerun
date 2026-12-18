@@ -2,6 +2,7 @@ import { DAY_MS, checkinTriageRequestSchema } from '@rerun/contracts'
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { triageCheckin } from '@/lib/foreman/checkin-triage'
+import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
 // A box asks whether today is worth a check-in of its Chief of Staff, with its engine key. Its
@@ -37,6 +38,8 @@ export async function POST(req: Request): Promise<Response> {
     const parsed = checkinTriageRequestSchema.safeParse(body)
     if (!parsed.success) return Response.json({ error: 'Invalid digest' }, { status: 400 })
 
+    // Turned off: answered like a triage that did not come back, so the engine's rules decide alone.
+    if (!(await aiHelperOn(engine.workspaceId, 'checkins'))) return Response.json({ error: 'Triage turned off' }, { status: 503 })
     if (!takeCall(engine.workspaceId)) return Response.json({ error: 'Too many triage calls today' }, { status: 429 })
     const answer = await triageCheckin(parsed.data.digest)
     if (!answer) return Response.json({ error: 'Triage unavailable' }, { status: 503 })

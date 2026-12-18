@@ -5,6 +5,7 @@ import { actorFromContext } from '@/app/api/_auth/access'
 import { reportRequestConversion } from '@/lib/ads/server-conversions'
 import { refuseManagedSession, refuseManagedWorkspace } from '@/app/api/_auth/managed-workspace'
 import { requireAdminContext, requireWorkspaceContext, requireWorkspaceId, type WorkspaceContext } from '@/app/api/_auth/ownership'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import {
     acceptPlanTerms,
     cancelPendingSwitch,
@@ -171,12 +172,18 @@ export async function getCancelFlowActivityAction(): Promise<{ ok: true; activit
     }
 }
 
+// The decision model is served from the global address only: a workspace on the Europe route sends it
+// nothing, and its answer is filed unchecked.
+async function readCancelReasonIn(ctx: WorkspaceContext, text: string) {
+    return (await workspaceAiRegion(ctx.workspace.id)) === 'eu' ? null : readCancelReason(text)
+}
+
 // Whether what the customer wrote reads as a reason, and which one. A model that does not answer
 // lets them through: the dialog counts the refusals and stops refusing, this never holds anyone.
 export async function checkCancelReasonAction(text: string): Promise<{ ok: true; genuine: boolean; reason: CancelReason } | ActionFailure> {
     try {
-        await requireBuyer()
-        const reading = await readCancelReason(cancelReasonTextSchema.parse(text))
+        const ctx = await requireBuyer()
+        const reading = await readCancelReasonIn(ctx, cancelReasonTextSchema.parse(text))
         return { ok: true, genuine: reading?.genuine ?? true, reason: reading?.reason ?? 'other' }
     } catch (err) {
         return failureOf(err, 'readAnswerFailed')
@@ -192,9 +199,9 @@ const cancelInputSchema = z.object({
 // the reading says the cancellation goes through: it only decides how the answer is filed.
 export async function cancelSubscriptionAction(input: z.input<typeof cancelInputSchema>): Promise<{ ok: true } | ActionFailure> {
     try {
-        await requireBuyer()
+        const ctx = await requireBuyer()
         const parsed = cancelInputSchema.parse(input)
-        const reading = await readCancelReason(parsed.comment)
+        const reading = await readCancelReasonIn(ctx, parsed.comment)
         await cancelSubscription({ ...parsed, reason: reading?.reason ?? 'other', check: reading ? (reading.genuine ? 'genuine' : 'rejected') : 'unchecked' })
         return { ok: true }
     } catch (err) {

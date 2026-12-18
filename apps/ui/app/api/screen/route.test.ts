@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { claimScreening, screenText } from '@/lib/security/screen'
+import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 
 import { POST } from './route'
 
@@ -14,6 +15,7 @@ vi.mock('next/server', () => ({ after: (task: () => Promise<unknown>) => void af
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn() }))
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/security/screen', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/security/screen')>()), claimScreening: vi.fn(), screenText: vi.fn() }))
+vi.mock('@/lib/workspace/ai-data.server', () => ({ aiHelperOn: vi.fn(async () => true) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => ({ from })) }))
 
 const WORKSPACE_ID = 7
@@ -32,6 +34,18 @@ describe('POST /api/screen', () => {
         vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(claimScreening).mockReturnValue(true)
         insert.mockResolvedValue({ error: null })
+    })
+
+    it('screens nothing and records nothing for a workspace that turned the protection off', async () => {
+        vi.mocked(aiHelperOn).mockResolvedValueOnce(false)
+
+        const response = await POST(screenRequest())
+
+        expect(await response.json()).toMatchObject({ verdict: 'unavailable' })
+        expect(aiHelperOn).toHaveBeenCalledWith(WORKSPACE_ID, 'screen')
+        expect(screenText).not.toHaveBeenCalled()
+        await Promise.all(afterTasks)
+        expect(insert).not.toHaveBeenCalled()
     })
 
     it('refuses a request without a valid engine key', async () => {

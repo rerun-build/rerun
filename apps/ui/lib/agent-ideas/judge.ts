@@ -91,6 +91,13 @@ async function judgeOne(candidate: GroundedCandidate, earlier: GroundedCandidate
     return { judged: { ...candidate, scores }, usd: response.usage?.cost ?? 0 }
 }
 
+// A workspace that turned the judge off: every idea at the top of each criterion, so the selection keeps
+// them in the order they were designed, bounded by its caps alone.
+export function unjudgedCandidates(candidates: GroundedCandidate[]): JudgedCandidate[] {
+    const top = Object.fromEntries(CRITERIA.map(criterion => [criterion, { score: 1, level: CRITERION_RUBRIC[criterion].levels.length - 1, confidence: 0 }])) as Record<Criterion, CriterionScore>
+    return candidates.map(candidate => ({ ...candidate, scores: top }))
+}
+
 export async function judgeCandidates(candidates: GroundedCandidate[], dossier: CompanyDossier): Promise<{ judged: JudgedCandidate[]; usd: number }> {
     const results: { judged: JudgedCandidate; usd: number }[] = []
     for (let start = 0; start < candidates.length; start += PARALLEL) {

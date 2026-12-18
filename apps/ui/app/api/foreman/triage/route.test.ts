@@ -7,9 +7,11 @@ import { RERUN_BRAND } from '@rerun/contracts'
 
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn() }))
 vi.mock('@/lib/foreman/checkin-triage', () => ({ triageCheckin: vi.fn() }))
+vi.mock('@/lib/workspace/ai-data.server', () => ({ aiHelperOn: vi.fn(async () => true) }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const { POST } = await import('./route')
+const { aiHelperOn } = await import('@/lib/workspace/ai-data.server')
 
 const digest = { workspaceAgeDays: 21, daysSinceLastCheckin: 3, daysSinceLastHumanMessage: 1, coworkers: 4, failedRuns24h: 0, failingCoworkers: [], pendingQuestions: 0, appsNeedingSignIn: 0, inactiveCoworkers: ['Invoice chaser'], openSkillProposals: 2, neverUsed: ['company_brain'] }
 
@@ -24,6 +26,13 @@ beforeEach(() => {
 })
 
 describe('POST /api/foreman/triage', () => {
+    it('asks nothing for a workspace that turned the check-ins off, and answers as a triage that did not come back', async () => {
+        vi.mocked(aiHelperOn).mockResolvedValueOnce(false)
+
+        expect((await POST(request({ digest }))).status).toBe(503)
+        expect(triageCheckin).not.toHaveBeenCalled()
+    })
+
     it('refuses a caller without the key of a box', async () => {
         expect((await POST(request({ digest }, null))).status).toBe(401)
         expect(triageCheckin).not.toHaveBeenCalled()

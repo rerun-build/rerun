@@ -2,11 +2,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { routeMessage } from '@/lib/ai/route'
+import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 
 import { POST } from './route'
 
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn() }))
 vi.mock('@/lib/ai/route', () => ({ routeMessage: vi.fn() }))
+vi.mock('@/lib/workspace/ai-data.server', () => ({ aiHelperOn: vi.fn(async () => true) }))
 
 const BODY = { message: 'Summarize this thread', routes: [{ name: 'Summaries', criterion: 'The first message asks to summarize a thread.' }] }
 
@@ -20,6 +22,14 @@ describe('POST /api/route', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: 7 } : null))
+    })
+
+    it('routes nothing for a workspace that turned Smart routing off: the coworker keeps its model', async () => {
+        vi.mocked(aiHelperOn).mockResolvedValueOnce(false)
+
+        expect(await (await POST(routeRequest())).json()).toEqual({ status: 'unavailable', route: null, confidence: null })
+        expect(aiHelperOn).toHaveBeenCalledWith(7, 'routing')
+        expect(routeMessage).not.toHaveBeenCalled()
     })
 
     it('refuses a request without a valid engine key', async () => {

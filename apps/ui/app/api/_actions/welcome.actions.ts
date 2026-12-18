@@ -17,6 +17,7 @@ import type { ForemanIntake } from '@/lib/onboarding/intake'
 import { isAgencySector, sectorById } from '@/lib/onboarding/sectors'
 import { parseWorkspaceView, type WorkspaceView } from '@/lib/workspace-view'
 import type { ActionResult } from './space.actions'
+import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 
 // The welcome page's answers, each written the moment it is given so a reload resumes on the next
 // question. The profile fields are the ones every other reader already knows (the Chief of Staff's
@@ -85,7 +86,7 @@ export async function saveWelcomeSectorAction(choice: { sector: string } | { lab
         const sector = 'sector' in choice ? sectorById(choice.sector) : null
         const label = 'label' in choice ? choice.label.trim().slice(0, 120) : ''
         if (!sector && !label) return failure('saveAnswerFailed')
-        const decided = label && takeIntakeCall(ctx.workspace.id, 'decide') ? ((await decideIndustry(label))?.industry ?? null) : null
+        const decided = label && (await aiHelperOn(ctx.workspace.id, 'industry')) && takeIntakeCall(ctx.workspace.id, 'decide') ? ((await decideIndustry(label))?.industry ?? null) : null
         const industry: TemplateCategory = sector?.category ?? decided ?? 'other'
 
         await saveAnswers(ctx, answers => {

@@ -4,6 +4,7 @@ import { platformHost, type TemplateCategory } from '@rerun/contracts'
 
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { decideIndustry } from '@/lib/company/decide-industry'
+import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 import { takeIntakeCall } from '@/lib/onboarding/anonymous-intake-quota'
 
 // The industry decision of the welcome page. Every workspace, with an account or not, decides within
@@ -17,6 +18,7 @@ import { takeIntakeCall } from '@/lib/onboarding/anonymous-intake-quota'
 export async function decideIndustryAction(input: string): Promise<TemplateCategory | null> {
     const ctx = await requireWorkspaceContext()
     if (platformHost(input)) return null
+    if (!(await aiHelperOn(ctx.workspace.id, 'industry'))) return null
     if (!takeIntakeCall(ctx.workspace.id, 'decide')) return null
     const decision = await decideIndustry(input)
     return decision?.industry ?? null

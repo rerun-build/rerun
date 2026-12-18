@@ -3,6 +3,7 @@ import 'server-only'
 import { ROUTE_MESSAGE_MAX_CHARS, routableRoutes, routeCriterion, type AutomationRoute, type ReasoningEffort } from '@rerun/contracts'
 
 import { routeMessage } from '@/lib/ai/route'
+import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 import { getAgent as engineGetAgent, listConnections as engineListConnections } from '@/lib/engine/client'
 import type { EngineConnection, EngineProvider } from '@/lib/engine/types'
 
@@ -15,7 +16,8 @@ export async function routeAutomation(conn: EngineConnection, engineAgentId: str
     const [list, agent] = await Promise.all([engineListConnections(conn), engineGetAgent(conn, engineAgentId)])
     const routes = list.routes.enabled ? routableRoutes(agent.config.routes ?? list.routes.routes) : []
     const message = instruction.trim().slice(0, ROUTE_MESSAGE_MAX_CHARS)
-    const answer = routes.length && message ? await routeMessage({ message, routes: routes.map(route => ({ name: route.name, criterion: routeCriterion(route) })) }) : null
+    const routingOn = conn.workspaceId === undefined || (await aiHelperOn(conn.workspaceId, 'routing'))
+    const answer = routingOn && routes.length && message ? await routeMessage({ message, routes: routes.map(route => ({ name: route.name, criterion: routeCriterion(route) })) }) : null
     const route = answer?.status === 'routed' ? routes.find(candidate => candidate.name === answer.route) : undefined
     if (!route) return { connectionId: null, provider: null, model: null, effort: null, smartRoute: { name: null } }
     const connection = route.pick ? list.connections.find(candidate => candidate.id === route.pick?.connectionId && candidate.connected) : undefined

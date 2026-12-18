@@ -1,15 +1,16 @@
-import { errorMessage } from '@rerun/contracts'
+import { aiHelperRuns, errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { workspaceAiDataOf } from '@/lib/workspace/ai-data.server'
 import type { CollectorCost } from '@/lib/company/explore/types'
 import { selectAll } from '@/supabase/supabase-helpers'
 import { design } from './design'
 import { diagnose } from './diagnose'
 import { loadCompanyDossier } from './dossier'
 import { groundCandidates } from './ground'
-import { judgeCandidates } from './judge'
+import { judgeCandidates, unjudgedCandidates } from './judge'
 import { selectIdeas } from './select'
 import type { CatalogApp, Selection, StepData, SuggestEvent, SuggestStep } from './types'
 
@@ -47,6 +48,8 @@ export async function suggestAgents(supabase: SupabaseClient<Database>, workspac
     }
 
     try {
+        const { settings } = await workspaceAiDataOf(workspaceId)
+        const region = settings.region
         const dossier = await step('dossier', async () => {
             const data = await loadCompanyDossier(supabase, workspaceId)
             const sources = new Set(data.evidence.map(item => item.source.split(':')[0]))
@@ -55,13 +58,13 @@ export async function suggestAgents(supabase: SupabaseClient<Database>, workspac
 
         const opportunities = await step('diagnose', async () => {
             if (dossier.evidence.length < MIN_EVIDENCE) throw new Error(`Pas assez de matière sur cette entreprise : ${dossier.evidence.length} preuves, il en faut ${MIN_EVIDENCE}.`)
-            const { opportunities: data, cost } = await diagnose(dossier)
+            const { opportunities: data, cost } = await diagnose(dossier, region)
             return { data, cost, highlights: data.map(opportunity => `[${opportunity.lens}] ${opportunity.job}`) }
         })
 
         const catalog = await loadCatalog(supabase)
         const candidates = await step('design', async () => {
-            const { candidates: data, cost } = await design(dossier, opportunities, catalog, await workspaceBrand(workspaceId))
+            const { candidates: data, cost } = await design(dossier, opportunities, catalog, await workspaceBrand(workspaceId), region)
             return { data, cost, highlights: data.map(candidate => `${candidate.name} : ${candidate.role}`) }
         })
 
@@ -72,6 +75,7 @@ export async function suggestAgents(supabase: SupabaseClient<Database>, workspac
         })
 
         const judged = await step('judge', async () => {
+            if (!aiHelperRuns(settings, 'ideas')) return { data: unjudgedCandidates(grounded), cost: { usd: 0 }, highlights: [`${grounded.length} candidats gardés sans notation (désactivée par le workspace)`] }
             const { judged: data, usd } = await judgeCandidates(grounded, dossier)
             return { data, cost: { usd }, highlights: [`${data.length} candidats notés sur 5 critères`] }
         })

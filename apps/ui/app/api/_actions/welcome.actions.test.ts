@@ -16,6 +16,7 @@ vi.mock('@/app/api/_auth/ownership', () => ({ requireAdminContext: async () => c
 vi.mock('@/app/api/_services/naming.service', () => ({ ensureWorkspaceNamed: (...args: unknown[]) => ensureWorkspaceNamed(...args) }))
 vi.mock('@/lib/brain/request-seed', () => ({ requestCompanyBrainSeed: vi.fn(), requestCompanyExplore: (...args: unknown[]) => requestCompanyExplore(...args) }))
 vi.mock('@/lib/company/decide-industry', () => ({ decideIndustry: (...args: unknown[]) => decideIndustry(...args) }))
+vi.mock('@/lib/workspace/ai-data.server', () => ({ workspaceAiRegion: vi.fn(async () => 'global'), aiHelperOn: vi.fn(async () => true) }))
 vi.mock('@/lib/company/firecrawl', () => ({ companySiteUrl: (input: string) => `https://${input.replace(/^https?:\/\//, '')}` }))
 vi.mock('@/lib/company/profile', () => ({ analyzeCompanyProfile: (...args: unknown[]) => analyzeCompanyProfile(...args) }))
 vi.mock('@/lib/foreman/profile', () => ({

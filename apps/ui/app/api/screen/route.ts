@@ -5,6 +5,7 @@ import type { Database } from '@/app/api/database.types'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { claimScreening, contentFingerprint, screenText } from '@/lib/security/screen'
+import { aiHelperOn } from '@/lib/workspace/ai-data.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 // Where an engine asks whether a text a coworker read outside its workspace carries an order planted
@@ -55,6 +56,8 @@ export async function POST(req: Request): Promise<Response> {
     const engine = await authenticateEngineToken(token)
     if (!engine) return Response.json({ error: 'Unauthorized' }, { status: 401 })
 
+    // A workspace that turned the protection off: its coworkers read outside content unchecked, and nothing is recorded.
+    if (!(await aiHelperOn(engine.workspaceId, 'screen'))) return Response.json(UNAVAILABLE)
     if (!claimScreening(engine.workspaceId, parsed.data.content)) return Response.json(UNAVAILABLE)
     const screened = await screenText(parsed.data.content)
     // After the answer: the engine waits two seconds for it, and lets the text through past that.
