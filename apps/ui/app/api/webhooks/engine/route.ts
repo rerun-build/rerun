@@ -42,7 +42,8 @@ export async function POST(req: Request) {
         // A run back from its plan's pause names no routine: it carries on an occurrence that already fired.
         const firedRoutine = typeof event.metadata?.scheduleSlug === 'string' && event.metadata.scheduleSlug !== ''
         if (event.event === 'agent.run.started' && event.sessionId && event.source === 'schedule' && firedRoutine) {
-            const inConversation = await markRunInConversation(engine.workspaceId, event.agentId, event.sessionId).catch(err => {
+            const carriesOn = event.metadata?.inConversation === true
+            const inConversation = await markRunInConversation(engine.workspaceId, event.agentId, event.sessionId, carriesOn).catch(err => {
                 console.error('[webhooks:engine] marking the conversation of a routine run failed', err)
                 return false
             })

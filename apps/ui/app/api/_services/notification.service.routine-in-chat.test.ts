@@ -133,3 +133,40 @@ describe('a routine check in the chat that found nothing new', () => {
         expect(db.writes('notifications')).toMatchObject([{ method: 'insert', payload: { kind: 'error', engine_session_id: 'engine-chat', engine_run_id: 'run-3' } }])
     })
 })
+
+// RER-1368: someone answered in the thread of a routine or a check-in, and asked for a follow-up there.
+describe('a routine run carrying on the thread of a routine', () => {
+    const completed = (metadata: Record<string, unknown>) =>
+        recordNotification('token', {
+            event: 'agent.schedule.completed',
+            kind: 'done',
+            agentId: 'rita',
+            sessionId: 'engine-routine',
+            runId: 'run-2',
+            source: 'schedule',
+            message: 'Schedule "Check again" completed',
+            timestamp: '2026-12-17T15:01:00.000Z',
+            metadata: { source: 'schedule', status: 'done', scheduleSlug: 'check-again', finalText: 'The post went out.', ...metadata },
+        } as never)
+
+    it('marks that thread working when the engine says the run carries it on', async () => {
+        const db = world()
+        sessionRow(db, 'session-routine')!.status = 'idle'
+        expect(await markRunInConversation(WORKSPACE, 'rita', 'engine-routine', true)).toBe(true)
+        expect(sessionRow(db, 'session-routine')?.status).toBe('working')
+    })
+
+    it('keeps the title of that thread once the run is over', async () => {
+        const db = world()
+        await completed({ inConversation: true })
+        expect(state.titled).toEqual([])
+        expect(sessionRow(db, 'session-routine')).toMatchObject({ title: 'Daily brief', automation_name: null, outcome: null })
+    })
+
+    it("still titles a routine's own thread after its run", async () => {
+        const db = world()
+        await completed({})
+        expect(state.titled).toHaveLength(1)
+        expect(sessionRow(db, 'session-routine')).toMatchObject({ title: 'Export retested', automation_name: 'Daily brief' })
+    })
+})

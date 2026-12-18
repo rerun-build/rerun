@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
     afterTasks: [] as Promise<unknown>[],
-    markRunInConversation: vi.fn<(workspaceId: number, agentId: string, sessionId: string) => Promise<boolean>>(async () => true),
+    markRunInConversation: vi.fn<(workspaceId: number, agentId: string, sessionId: string, carriesOn: boolean) => Promise<boolean>>(async () => true),
     liftLimitPause: vi.fn(async () => {}),
     emitScheduleFiredInConversation: vi.fn(async () => {}),
     emitEngineWebhook: vi.fn(async () => {}),
@@ -34,9 +34,17 @@ describe('the start of a routine run in the chat it was created from', () => {
         expect((await post(started)).status).toBe(202)
         await afterResponse()
 
-        expect(mocks.markRunInConversation).toHaveBeenCalledWith(7, 'engine-own', 'engine-chat')
+        expect(mocks.markRunInConversation).toHaveBeenCalledWith(7, 'engine-own', 'engine-chat', false)
         expect(mocks.emitScheduleFiredInConversation).toHaveBeenCalledWith(7, expect.objectContaining({ runId: 'run-3', sessionId: 'engine-chat' }))
         expect(mocks.emitEngineWebhook).toHaveBeenCalledOnce()
+    })
+
+    it('says so when the engine carries on a conversation, the thread of a routine included (RER-1368)', async () => {
+        await post({ ...started, metadata: { ...started.metadata, inConversation: true } })
+        await afterResponse()
+
+        expect(mocks.markRunInConversation).toHaveBeenCalledWith(7, 'engine-own', 'engine-chat', true)
+        expect(mocks.emitScheduleFiredInConversation).toHaveBeenCalledOnce()
     })
 
     it("tells nothing more for a run in the routine's own thread, announced when it opened", async () => {

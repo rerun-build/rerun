@@ -265,17 +265,14 @@ export async function liftLimitPause(workspaceId: number, engineAgentId: string,
 
 // A routine created from a chat runs in that chat (RER-1186): nothing creates a session, so the
 // conversation is marked working here for an open chat to attach to the run. True when it was one.
-export async function markRunInConversation(workspaceId: number, engineAgentId: string, engineSessionId: string): Promise<boolean> {
+// `carriesOn`: the engine says the run carries on a conversation, which may be the thread of a routine
+// or a check-in someone answered in (RER-1368). An engine that does not say it is read by the source.
+export async function markRunInConversation(workspaceId: number, engineAgentId: string, engineSessionId: string, carriesOn = false): Promise<boolean> {
     const supabase = createServiceRoleClient()
     const agent = await notifyingAgent(supabase, workspaceId, engineAgentId)
     if (!agent) return false
-    const { data: updated, error } = await supabase
-        .from('sessions')
-        .update<SessionUpdate>({ status: 'working' })
-        .eq('agent_id', agent.id)
-        .eq('engine_session_id', engineSessionId)
-        .not('source', 'in', '(schedule,trigger)')
-        .select('id')
+    const query = supabase.from('sessions').update<SessionUpdate>({ status: 'working' }).eq('agent_id', agent.id).eq('engine_session_id', engineSessionId)
+    const { data: updated, error } = await (carriesOn ? query : query.not('source', 'in', '(schedule,trigger)')).select('id')
     if (error) console.error('[notification] failed to mark the conversation of a routine run', error)
     if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
     return (updated ?? []).length > 0
@@ -321,6 +318,8 @@ async function releaseEarlierErrors(supabase: ServiceRoleClient, agentId: string
 async function retitleAutomatedRun(supabase: ServiceRoleClient, workspaceId: number, agentId: string | null, notification: StoredNotification): Promise<void> {
     const run = automatedRunReport(notification)
     if (!run || !agentId || !notification.sessionId) return
+    // A run that carried on a conversation leaves its title alone, even in the thread of a routine.
+    if (notification.metadata?.inConversation === true) return
     try {
         const { data: session } = await selectMaybeSingle(supabase, 'sessions', ['id', 'title', 'automation_name', 'source'] as const, { agent_id: agentId, engine_session_id: notification.sessionId })
         // A routine run in the chat it was created from (RER-1186) leaves that chat's title alone.
