@@ -24,6 +24,8 @@ vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.
 vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
 vi.mock('@/supabase/session/getServerSession', async importOriginal => (await import('@/test/mobile-contract')).workspaceSessionMock(state, importOriginal))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
+// A workspace no organization runs, read from the fake database: its Chief of Staff is open to every member.
+vi.unmock('@/lib/workspace/features.server')
 
 type AgentRow = Row<'agents'> & { space?: Pick<Tables['spaces']['Row'], 'visibility'> }
 type SessionRow = Row<'sessions'> & { agent: Pick<Tables['agents']['Row'], 'workspace_id' | 'space_id' | 'engine_agent_id'> & Partial<Pick<Tables['agents']['Row'], 'kind'>> }
