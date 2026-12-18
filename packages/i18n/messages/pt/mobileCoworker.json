@@ -66,7 +66,8 @@
         "turnOffFailed": "Não foi possível desativar {name}",
         "runNow": "Executar agora",
         "runFailed": "Não foi possível executar {name}",
-        "runStarted": "{name} foi iniciado"
+        "runStarted": "{name} foi iniciado",
+        "edit": "Editar"
     },
     "create": {
         "title": "Novo coworker",
@@ -209,6 +210,26 @@
         "computerWakes": "A tela dele acorda quando {name} trabalha."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "Editar rotina",
+        "save": "Salvar",
+        "saveFailed": "Não foi possível salvar a rotina",
+        "name": "Nome",
+        "rhythm": "Executa",
+        "day": "Dia",
+        "time": "Horário",
+        "runsOn": "Executa em",
+        "rhythms": {
+            "every10min": "A cada 10 minutos",
+            "hourly": "A cada hora",
+            "daily": "Todos os dias",
+            "weekdays": "De segunda a sexta",
+            "weekly": "Toda semana"
+        },
+        "body": "O que ela faz",
+        "scriptOnWeb": "Esta rotina executa um script: altere-a na web.",
+        "delete": "Excluir rotina",
+        "deleteTitle": "Excluir {name}?",
+        "deleteConfirm": "Excluir",
+        "deleteFailed": "Não foi possível excluir a rotina"
     }
 }

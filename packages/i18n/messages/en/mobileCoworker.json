@@ -66,7 +66,8 @@
         "turnOffFailed": "Could not turn off {name}",
         "runNow": "Run now",
         "runFailed": "Could not run {name}",
-        "runStarted": "{name} started"
+        "runStarted": "{name} started",
+        "edit": "Edit"
     },
     "create": {
         "title": "New coworker",
@@ -221,6 +222,26 @@
         "computerWakes": "Its screen wakes up when {name} works."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "Edit routine",
+        "save": "Save",
+        "saveFailed": "Could not save the routine",
+        "name": "Name",
+        "rhythm": "Runs",
+        "day": "Day",
+        "time": "Time",
+        "runsOn": "Runs on",
+        "rhythms": {
+            "every10min": "Every 10 minutes",
+            "hourly": "Every hour",
+            "daily": "Every day",
+            "weekdays": "Monday to Friday",
+            "weekly": "Every week"
+        },
+        "body": "What it does",
+        "scriptOnWeb": "This routine runs a script: change it on the web.",
+        "delete": "Delete routine",
+        "deleteTitle": "Delete {name}?",
+        "deleteConfirm": "Delete",
+        "deleteFailed": "Could not delete the routine"
     }
 }

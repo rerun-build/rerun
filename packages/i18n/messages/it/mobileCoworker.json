@@ -66,7 +66,8 @@
         "turnOffFailed": "Impossibile disattivare {name}",
         "runNow": "Esegui ora",
         "runFailed": "Impossibile eseguire {name}",
-        "runStarted": "{name} è stato avviato"
+        "runStarted": "{name} è stato avviato",
+        "edit": "Modifica"
     },
     "create": {
         "title": "Nuovo coworker",
@@ -209,6 +210,26 @@
         "computerWakes": "Lo schermo si attiva quando {name} lavora."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "Modifica routine",
+        "save": "Salva",
+        "saveFailed": "Impossibile salvare la routine",
+        "name": "Nome",
+        "rhythm": "Esecuzione",
+        "day": "Giorno",
+        "time": "Ora",
+        "runsOn": "Esegui su",
+        "rhythms": {
+            "every10min": "Ogni 10 minuti",
+            "hourly": "Ogni ora",
+            "daily": "Ogni giorno",
+            "weekdays": "Dal lunedì al venerdì",
+            "weekly": "Ogni settimana"
+        },
+        "body": "Cosa fa",
+        "scriptOnWeb": "Questa routine esegue uno script: modificala sul web.",
+        "delete": "Elimina routine",
+        "deleteTitle": "Eliminare {name}?",
+        "deleteConfirm": "Elimina",
+        "deleteFailed": "Impossibile eliminare la routine"
     }
 }

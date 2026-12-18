@@ -64,10 +64,6 @@ export async function deleteRoutine(caller: Caller, agentId: string, kind: Routi
     await hub(mobileApi.deleteAgentRoutine, { ...caller, params: { id: agentId, kind, slug } })
 }
 
-export async function setRoutineEnabled(caller: Caller, agentId: string, kind: RoutineKind, slug: string, enabled: boolean): Promise<void> {
-    await updateRoutine(caller, agentId, kind, slug, { enabled })
-}
-
 // Only a scheduled task runs on demand: a trigger fires on its webhook.
 export async function runRoutine(caller: Caller, agentId: string, slug: string): Promise<RoutineRun> {
     return hub(mobileApi.runAgentRoutine, { ...caller, params: { id: agentId, kind: 'schedule', slug } })

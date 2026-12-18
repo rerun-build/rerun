@@ -66,7 +66,8 @@
         "turnOffFailed": "{name} konnte nicht deaktiviert werden",
         "runNow": "Jetzt ausführen",
         "runFailed": "{name} konnte nicht ausgeführt werden",
-        "runStarted": "{name} wurde gestartet"
+        "runStarted": "{name} wurde gestartet",
+        "edit": "Bearbeiten"
     },
     "create": {
         "title": "Neuer Coworker",
@@ -209,6 +210,26 @@
         "computerWakes": "Sein Bildschirm wacht auf, wenn {name} arbeitet."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "Routine bearbeiten",
+        "save": "Speichern",
+        "saveFailed": "Speichern fehlgeschlagen",
+        "name": "Name",
+        "rhythm": "Läuft",
+        "day": "Tag",
+        "time": "Uhrzeit",
+        "runsOn": "Läuft auf",
+        "rhythms": {
+            "every10min": "Alle 10 Minuten",
+            "hourly": "Jede Stunde",
+            "daily": "Jeden Tag",
+            "weekdays": "Montag bis Freitag",
+            "weekly": "Jede Woche"
+        },
+        "body": "Was er macht",
+        "scriptOnWeb": "Diese Routine führt ein Skript aus: Ändere sie im Web.",
+        "delete": "Routine löschen",
+        "deleteTitle": "{name} löschen?",
+        "deleteConfirm": "Löschen",
+        "deleteFailed": "Routine konnte nicht gelöscht werden"
     }
 }

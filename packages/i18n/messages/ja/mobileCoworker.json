@@ -66,7 +66,8 @@
         "turnOffFailed": "{name}をオフにできませんでした",
         "runNow": "今すぐ実行",
         "runFailed": "{name} を実行できませんでした",
-        "runStarted": "{name} を開始しました"
+        "runStarted": "{name} を開始しました",
+        "edit": "編集"
     },
     "create": {
         "title": "新しいコワーカー",
@@ -209,6 +210,26 @@
         "computerWakes": "{name}が作業すると画面が起動します。"
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "ルーティンを編集",
+        "save": "保存",
+        "saveFailed": "ルーティンを保存できませんでした",
+        "name": "名前",
+        "rhythm": "実行",
+        "day": "曜日",
+        "time": "時刻",
+        "runsOn": "実行先",
+        "rhythms": {
+            "every10min": "10分ごと",
+            "hourly": "1時間ごと",
+            "daily": "毎日",
+            "weekdays": "月曜から金曜",
+            "weekly": "毎週"
+        },
+        "body": "やること",
+        "scriptOnWeb": "このルーティンはスクリプトを実行します。Webで変更してください。",
+        "delete": "ルーティンを削除",
+        "deleteTitle": "{name}を削除しますか？",
+        "deleteConfirm": "削除",
+        "deleteFailed": "ルーティンを削除できませんでした"
     }
 }

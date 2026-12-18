@@ -1,11 +1,11 @@
 import { FOREMAN_AGENT_ID, type RoutineView } from '@rerun/contracts'
-import { router } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { router, useFocusEffect } from 'expo-router'
+import { useCallback, useState } from 'react'
 import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { ApiError } from '@/api/client'
-import { fetchRoutines, runRoutine, setRoutineEnabled } from '@/api/coworker'
+import { fetchRoutines, runRoutine, updateRoutine } from '@/api/coworker'
 import { useAuth } from '@/auth/AuthProvider'
 import { CoworkerRoutines, routineKey } from '@/components/coworker/CoworkerRoutines'
 import { loadCoworkerDetail, readCoworkerDetails } from '@/data/local-cache'
@@ -29,16 +29,21 @@ export default function CoworkerRoutinesScreen() {
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
 
-    useEffect(() => {
-        if (!accessToken || !workspaceId) return
-        loadCoworkerDetail(workspaceId, agentId, 'routines', () => fetchRoutines({ accessToken, workspaceId }, agentId)).then(
-            list => {
-                setRoutines(list)
-                setFresh(true)
-            },
-            err => (err instanceof ApiError && err.status === 403 ? setRefusal(err.message) : setFailed(true))
-        )
-    }, [accessToken, workspaceId, agentId])
+    // Read again when the tab comes back on screen: a routine changed or deleted in its sheet shows at once.
+    useFocusEffect(
+        useCallback(() => {
+            if (!accessToken || !workspaceId) return
+            loadCoworkerDetail(workspaceId, agentId, 'routines', () => fetchRoutines({ accessToken, workspaceId }, agentId)).then(
+                list => {
+                    setRoutines(list)
+                    setFresh(true)
+                    setFailed(false)
+                    setRefusal(null)
+                },
+                err => (err instanceof ApiError && err.status === 403 ? setRefusal(err.message) : setFailed(true))
+            )
+        }, [accessToken, workspaceId, agentId])
+    )
 
     const withEnabled = (key: string, enabled: boolean) => (list: RoutineView[] | null) => list?.map(entry => (routineKey(entry) === key ? { ...entry, enabled } : entry)) ?? null
 
@@ -47,7 +52,7 @@ export default function CoworkerRoutinesScreen() {
         const key = routineKey(routine)
         setRoutines(withEnabled(key, enabled))
         setSavingKeys(keys => [...keys, key])
-        setRoutineEnabled({ accessToken, workspaceId }, agentId, routine.kind, routine.slug, enabled)
+        updateRoutine({ accessToken, workspaceId }, agentId, routine.kind, routine.slug, { enabled })
             .catch(err => {
                 setRoutines(withEnabled(key, !enabled))
                 Alert.alert(enabled ? t('turnOnFailed', { name: routine.name }) : t('turnOffFailed', { name: routine.name }), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly'))
@@ -81,6 +86,7 @@ export default function CoworkerRoutinesScreen() {
             runningKeys={runningKeys}
             onToggle={toggle}
             onRunNow={runNow}
+            onEdit={routine => router.push({ pathname: '/coworker/[id]/routine/[kind]/[slug]', params: { id: agentId, kind: routine.kind, slug: routine.slug } })}
             onBack={() => router.back()}
         />
     )

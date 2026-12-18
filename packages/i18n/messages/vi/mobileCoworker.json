@@ -66,7 +66,8 @@
         "turnOffFailed": "Không thể tắt {name}",
         "runNow": "Chạy ngay",
         "runFailed": "Không thể chạy {name}",
-        "runStarted": "Đã bắt đầu {name}"
+        "runStarted": "Đã bắt đầu {name}",
+        "edit": "Sửa"
     },
     "create": {
         "title": "Coworker mới",
@@ -209,6 +210,26 @@
         "computerWakes": "Màn hình sẽ bật khi {name} làm việc."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "Sửa tác vụ định kỳ",
+        "save": "Lưu",
+        "saveFailed": "Không thể lưu tác vụ định kỳ",
+        "name": "Tên",
+        "rhythm": "Lượt chạy",
+        "day": "Ngày",
+        "time": "Giờ",
+        "runsOn": "Chạy trên",
+        "rhythms": {
+            "every10min": "Mỗi 10 phút",
+            "hourly": "Mỗi giờ",
+            "daily": "Mỗi ngày",
+            "weekdays": "Thứ Hai đến thứ Sáu",
+            "weekly": "Mỗi tuần"
+        },
+        "body": "Việc cần làm",
+        "scriptOnWeb": "Tác vụ định kỳ này chạy một script: hãy sửa trên web.",
+        "delete": "Xóa tác vụ định kỳ",
+        "deleteTitle": "Xóa {name}?",
+        "deleteConfirm": "Xóa",
+        "deleteFailed": "Không thể xóa tác vụ định kỳ"
     }
 }

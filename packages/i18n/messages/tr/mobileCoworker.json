@@ -66,7 +66,8 @@
         "turnOffFailed": "Kapatılamadı: {name}",
         "runNow": "Şimdi çalıştır",
         "runFailed": "{name} çalıştırılamadı",
-        "runStarted": "{name} başlatıldı"
+        "runStarted": "{name} başlatıldı",
+        "edit": "Düzenle"
     },
     "create": {
         "title": "Yeni coworker",
@@ -209,6 +210,26 @@
         "computerWakes": "{name} çalışırken ekranı açılır."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "Rutini düzenle",
+        "save": "Kaydet",
+        "saveFailed": "Rutin kaydedilemedi",
+        "name": "Ad",
+        "rhythm": "Çalışma sıklığı",
+        "day": "Gün",
+        "time": "Saat",
+        "runsOn": "Çalışacağı yer",
+        "rhythms": {
+            "every10min": "Her 10 dakikada",
+            "hourly": "Her saat",
+            "daily": "Her gün",
+            "weekdays": "Pazartesiden cumaya",
+            "weekly": "Her hafta"
+        },
+        "body": "Ne yapar",
+        "scriptOnWeb": "Bu rutin bir betik çalıştırır: web'de değiştirin.",
+        "delete": "Rutini sil",
+        "deleteTitle": "{name} silinsin mi?",
+        "deleteConfirm": "Sil",
+        "deleteFailed": "Rutin silinemedi"
     }
 }

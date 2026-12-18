@@ -66,7 +66,8 @@
         "turnOffFailed": "Nu s-a putut dezactiva {name}",
         "runNow": "Rulează acum",
         "runFailed": "{name} nu a putut fi rulat",
-        "runStarted": "{name} a pornit"
+        "runStarted": "{name} a pornit",
+        "edit": "Editați"
     },
     "create": {
         "title": "Coworker nou",
@@ -209,6 +210,26 @@
         "computerWakes": "Ecranul său se trezește când {name} lucrează."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "Editați rutina",
+        "save": "Salvați",
+        "saveFailed": "Rutina nu a putut fi salvată",
+        "name": "Nume",
+        "rhythm": "Rulează",
+        "day": "Ziua",
+        "time": "Ora",
+        "runsOn": "Rulează pe",
+        "rhythms": {
+            "every10min": "La fiecare 10 minute",
+            "hourly": "În fiecare oră",
+            "daily": "În fiecare zi",
+            "weekdays": "De luni până vineri",
+            "weekly": "În fiecare săptămână"
+        },
+        "body": "Ce face",
+        "scriptOnWeb": "Această rutină rulează un script: modificați-o pe web.",
+        "delete": "Ștergeți rutina",
+        "deleteTitle": "Ștergeți {name}?",
+        "deleteConfirm": "Ștergeți",
+        "deleteFailed": "Rutina nu a putut fi ștearsă"
     }
 }

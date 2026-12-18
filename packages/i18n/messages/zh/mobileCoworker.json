@@ -66,7 +66,8 @@
         "turnOffFailed": "无法关闭 {name}",
         "runNow": "立即运行",
         "runFailed": "无法运行 {name}",
-        "runStarted": "{name} 已开始运行"
+        "runStarted": "{name} 已开始运行",
+        "edit": "编辑"
     },
     "create": {
         "title": "新同事",
@@ -209,6 +210,26 @@
         "computerWakes": "{name} 工作时，屏幕会自动唤醒。"
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "编辑例行任务",
+        "save": "保存",
+        "saveFailed": "无法保存例行任务",
+        "name": "名称",
+        "rhythm": "运行",
+        "day": "日期",
+        "time": "时间",
+        "runsOn": "运行于",
+        "rhythms": {
+            "every10min": "每 10 分钟",
+            "hourly": "每小时",
+            "daily": "每天",
+            "weekdays": "周一至周五",
+            "weekly": "每周"
+        },
+        "body": "执行内容",
+        "scriptOnWeb": "此例行任务运行脚本：请在网页端修改。",
+        "delete": "删除例行任务",
+        "deleteTitle": "删除 {name}？",
+        "deleteConfirm": "删除",
+        "deleteFailed": "无法删除例行任务"
     }
 }

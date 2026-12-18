@@ -157,6 +157,7 @@ function App() {
                                             <Stack.Screen name="brain/files" />
                                             <Stack.Screen name="brain/table/[name]" />
                                             <Stack.Screen name="brain/published" />
+                                            <Stack.Screen name="coworker/[id]/routine/[kind]/[slug]" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="coworker/[id]/notifications" />
                                             <Stack.Screen name="coworker/[id]/look" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="inbox" options={sheetOptions(scheme, [0.6, 1])} />

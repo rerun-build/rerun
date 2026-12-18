@@ -66,7 +66,8 @@
         "turnOffFailed": "Kon {name} niet uitzetten",
         "runNow": "Nu uitvoeren",
         "runFailed": "Kan {name} niet uitvoeren",
-        "runStarted": "{name} is gestart"
+        "runStarted": "{name} is gestart",
+        "edit": "Bewerken"
     },
     "create": {
         "title": "Nieuwe coworker",
@@ -209,6 +210,26 @@
         "computerWakes": "Het scherm gaat aan als {name} aan het werk is."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "Routine bewerken",
+        "save": "Opslaan",
+        "saveFailed": "Routine opslaan mislukt",
+        "name": "Naam",
+        "rhythm": "Draait",
+        "day": "Dag",
+        "time": "Tijd",
+        "runsOn": "Draait op",
+        "rhythms": {
+            "every10min": "Elke 10 minuten",
+            "hourly": "Elk uur",
+            "daily": "Elke dag",
+            "weekdays": "Maandag tot en met vrijdag",
+            "weekly": "Elke week"
+        },
+        "body": "Wat hij doet",
+        "scriptOnWeb": "Deze routine draait een script: wijzig het op het web.",
+        "delete": "Routine verwijderen",
+        "deleteTitle": "{name} verwijderen?",
+        "deleteConfirm": "Verwijderen",
+        "deleteFailed": "Routine verwijderen mislukt"
     }
 }

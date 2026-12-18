@@ -66,7 +66,8 @@
         "turnOffFailed": "تعذّر إيقاف {name}",
         "runNow": "تشغيل الآن",
         "runFailed": "تعذّر تشغيل {name}",
-        "runStarted": "بدأ تشغيل {name}"
+        "runStarted": "بدأ تشغيل {name}",
+        "edit": "تعديل"
     },
     "create": {
         "title": "زميل جديد",
@@ -209,6 +210,26 @@
         "computerWakes": "تستيقظ شاشته عندما يعمل {name}."
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "تعديل الروتين",
+        "save": "حفظ",
+        "saveFailed": "تعذّر حفظ الروتين",
+        "name": "الاسم",
+        "rhythm": "التشغيل",
+        "day": "اليوم",
+        "time": "الوقت",
+        "runsOn": "يعمل على",
+        "rhythms": {
+            "every10min": "كل 10 دقائق",
+            "hourly": "كل ساعة",
+            "daily": "كل يوم",
+            "weekdays": "من الاثنين إلى الجمعة",
+            "weekly": "كل أسبوع"
+        },
+        "body": "ما يفعله",
+        "scriptOnWeb": "يشغّل هذا الروتين نصًا برمجيًا: غيّره على الويب.",
+        "delete": "حذف الروتين",
+        "deleteTitle": "حذف {name}؟",
+        "deleteConfirm": "حذف",
+        "deleteFailed": "تعذّر حذف الروتين"
     }
 }

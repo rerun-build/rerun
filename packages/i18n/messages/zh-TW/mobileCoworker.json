@@ -66,7 +66,8 @@
         "turnOffFailed": "無法關閉 {name}",
         "runNow": "立即執行",
         "runFailed": "無法執行 {name}",
-        "runStarted": "{name} 已開始執行"
+        "runStarted": "{name} 已開始執行",
+        "edit": "編輯"
     },
     "create": {
         "title": "新增同事",
@@ -209,6 +210,26 @@
         "computerWakes": "{name} 工作時，螢幕會自動喚醒。"
     },
     "routineEdit": {
-        "rhythms": {}
+        "title": "編輯例行任務",
+        "save": "儲存",
+        "saveFailed": "無法儲存例行任務",
+        "name": "名稱",
+        "rhythm": "執行",
+        "day": "日期",
+        "time": "時間",
+        "runsOn": "執行於",
+        "rhythms": {
+            "every10min": "每 10 分鐘",
+            "hourly": "每小時",
+            "daily": "每天",
+            "weekdays": "週一至週五",
+            "weekly": "每週"
+        },
+        "body": "執行內容",
+        "scriptOnWeb": "此例行任務執行指令碼：請在網頁端修改。",
+        "delete": "刪除例行任務",
+        "deleteTitle": "刪除 {name}？",
+        "deleteConfirm": "刪除",
+        "deleteFailed": "無法刪除例行任務"
     }
 }
