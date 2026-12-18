@@ -16,6 +16,7 @@ import { RERUN_CLOUD } from "@rerun/cloud/edition";
 import { AppChrome } from "@/components/layout/AppChrome";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { DeployUpdateWatcher } from "@/components/deploy-update/DeployUpdateWatcher";
+import { StaticAssetRecovery } from "@/components/deploy-update/StaticAssetRecovery";
 import { DesktopShellBridge } from "@/components/desktop-shell/DesktopShellBridge";
 import { BrowserWindowsHost } from "@/components/browser/BrowserWindowsHost";
 import { DesktopBrowserHost } from "@/components/desktop-shell/browser/DesktopBrowserHost";
@@ -125,6 +126,7 @@ export default async function RootLayout({
       className={cn("h-full", "antialiased", geistMono.variable, "font-sans", inter.variable, notoArabic.variable, notoHebrew.variable)}
     >
       <head>
+        <StaticAssetRecovery />
         <BrandStyle brand={brand} />
         <ThemeSheet brand={brand} />
       </head>
