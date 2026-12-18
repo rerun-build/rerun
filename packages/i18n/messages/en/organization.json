@@ -424,8 +424,6 @@
         "paymentPage": "Payment page",
         "paymentPageHint": "Your Stripe customer portal, or any page where your clients pay.",
         "urlInvalid": "Use a full address, starting with https://",
-        "unsaved": "Unsaved changes",
-        "discard": "Discard",
         "leave": {
             "title": "Leave without saving?",
             "description": "Your changes to the brand are lost.",
@@ -1002,7 +1000,6 @@
     "access": {
         "title": "Access",
         "hint": "What your clients can do in their workspaces. Each workspace follows these defaults unless you change its own.",
-        "unsaved": "Unsaved changes",
         "discard": "Discard",
         "presets": {
             "label": "Start from",
@@ -1112,6 +1109,12 @@
     "models": {
         "title": "Models",
         "hint": "Where the coworkers of your workspaces get their models.",
+        "leave": {
+            "title": "Leave without saving?",
+            "description": "Your changes to the models are lost.",
+            "confirm": "Leave",
+            "stay": "Stay"
+        },
         "source": {
             "title": "Paid by",
             "rerunCredit": {

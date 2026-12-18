@@ -11,25 +11,23 @@ import { PublishPolicyField, usePublishPolicyDraft } from '@/components/publishe
 import { TimezoneCombobox } from '@/components/agent/TimezoneCombobox'
 import { DeleteWorkspaceField } from '@/components/settings/DeleteWorkspaceField'
 import { Button } from '@/components/ui/button'
-import { DialogFooter } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { BLOB_ILLUSTRATIONS, getBlobByFile } from '@/lib/blobs/catalog'
-import { CheckIcon, GlobeIcon, Loader2Icon, UploadIcon } from '@/lib/icons'
+import { CheckIcon, GlobeIcon, UploadIcon } from '@/lib/icons'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { cn } from '@/lib/utils'
 import { LOGO_ACCEPT, logoLinkImageUrl, NO_LOGO_FOUND, readLogoLink, type LogoLink } from '@/lib/workspace/logo-input'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { DEFAULT_LOCALE, isStableLocale, localeNativeName, stableLocales, type Locale } from '@rerun/i18n'
+import { UnsavedChangesBar } from '@rerun/ui/forms'
 import { useTranslations } from 'next-intl'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { toast } from 'sonner'
 
 type FormValues = { name: string }
 
@@ -56,10 +54,9 @@ export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIco
         if (canSetPolicy && policy.changed && policy.draft) {
             const saved = await updatePublishPolicyAction(policy.draft)
             if (!saved.ok) return saved
-            policy.reload()
+            await policy.reload()
         }
         await refreshWorkspace()
-        toast.success(t('saved'))
         return result
     }
 
@@ -71,28 +68,40 @@ export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIco
         </>
     )
 
-    return <WorkspaceSettingsForm workspace={workspace} fallbackIconUrl={fallbackIconUrl} onSave={save} onCancel={onClose} extra={extra} showLanguage disabledReason={canEdit ? undefined : t('adminOnly')} />
+    return (
+        <WorkspaceSettingsForm
+            workspace={workspace}
+            fallbackIconUrl={fallbackIconUrl}
+            onSave={save}
+            extra={extra}
+            extraDirty={policy.changed}
+            onDiscardExtra={() => policy.settings && policy.setDraft(policy.settings.policy)}
+            showLanguage
+            disabledReason={canEdit ? undefined : t('adminOnly')}
+        />
+    )
 }
 
 function WorkspaceSettingsForm({
     workspace,
     fallbackIconUrl,
     onSave,
-    onCancel,
     extra,
+    extraDirty = false,
+    onDiscardExtra,
     showLanguage = false,
     disabledReason,
 }: {
     workspace: { name: string | null; icon_url: string | null; locale?: string; timezone?: string | null }
     fallbackIconUrl?: string
     onSave: (formData: FormData) => Promise<ActionResult>
-    onCancel: () => void
     extra?: ReactNode
+    extraDirty?: boolean
+    onDiscardExtra?: () => void
     showLanguage?: boolean
     disabledReason?: string
 }) {
     const t = useTranslations('workspace.settings')
-    const tCommon = useTranslations('common')
     const errorText = useErrorText()
     const schema = useMemo(() => z.object({ name: z.string().trim().min(1, t('nameRequired')).max(WORKSPACE_NAME_MAX, t('nameTooLong', { max: WORKSPACE_NAME_MAX })) }), [t])
     const form = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: { name: workspace.name ?? '' } })
@@ -102,8 +111,10 @@ function WorkspaceSettingsForm({
     const name = form.watch('name')
 
     const [logo, setLogo] = useState<LogoDraft>({ kind: 'current' })
-    const [locale, setLocale] = useState<Locale>(isStableLocale(workspace.locale) ? workspace.locale : DEFAULT_LOCALE)
-    const [timezone, setTimezone] = useState(workspace.timezone ?? '')
+    const savedLocale: Locale = isStableLocale(workspace.locale) ? workspace.locale : DEFAULT_LOCALE
+    const savedTimezone = workspace.timezone ?? ''
+    const [locale, setLocale] = useState<Locale>(savedLocale)
+    const [timezone, setTimezone] = useState(savedTimezone)
     const [linkInput, setLinkInput] = useState('')
     const [brokenSrc, setBrokenSrc] = useState<string | null>(null)
     const [brokenPreviewSrc, setBrokenPreviewSrc] = useState<string | null>(null)
@@ -120,6 +131,18 @@ function WorkspaceSettingsForm({
     const previewSrc = linkBroken ? currentSrc : logoSrc
     const shownPreviewSrc = previewSrc && brokenPreviewSrc !== previewSrc ? previewSrc : fallbackIconUrl
     const selectedBlobUrl = logo.kind === 'blob' ? getBlobByFile(logo.file)?.url : logo.kind === 'current' ? currentSrc : undefined
+
+    const dirty = name.trim() !== (workspace.name ?? '') || logo.kind !== 'current' || (showLanguage && (locale !== savedLocale || timezone !== savedTimezone)) || extraDirty
+
+    const discard = () => {
+        form.reset({ name: workspace.name ?? '' })
+        setLogo({ kind: 'current' })
+        setLinkInput('')
+        setBrokenSrc(null)
+        setLocale(savedLocale)
+        setTimezone(savedTimezone)
+        onDiscardExtra?.()
+    }
 
     const changeLink = (value: string) => {
         setLinkInput(value)
@@ -211,23 +234,11 @@ function WorkspaceSettingsForm({
                         {showLanguage && <CoworkersTimeZoneField value={timezone} onChange={setTimezone} />}
 
                         {extra}
-
-                        {form.formState.errors.root && <p className="text-sm text-destructive">{form.formState.errors.root.message}</p>}
                     </div>
                 </div>
 
-                {/* The Settings dialog scrolls the whole page: the buttons stay at the bottom of it. */}
-                <DialogFooter className="sticky bottom-0 m-0 shrink-0 bg-background">
-                    <Button type="button" variant="outline" onClick={onCancel}>
-                        {tCommon('cancel')}
-                    </Button>
-                    <TooltipDisabledReason reason={disabledReason}>
-                        <Button type="submit" disabled={isSubmitting || !name.trim() || !!disabledReason}>
-                            {isSubmitting && <Loader2Icon className="animate-spin" />}
-                            {isSubmitting ? tCommon('saving') : tCommon('save')}
-                        </Button>
-                    </TooltipDisabledReason>
-                </DialogFooter>
+                {/* The Settings dialog scrolls the whole page: the bar floats at the bottom of it. */}
+                <UnsavedChangesBar dirty={dirty} saving={isSubmitting} error={form.formState.errors.root?.message} saveDisabled={!name.trim()} disabledReason={disabledReason} onDiscard={discard} />
             </form>
         </Form>
     )

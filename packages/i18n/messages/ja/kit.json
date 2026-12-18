@@ -316,6 +316,12 @@
             "search": "{label}を検索…",
             "empty": "一致なし",
             "clear": "クリア"
+        },
+        "unsavedChanges": {
+            "unsaved": "未保存の変更",
+            "discard": "破棄",
+            "save": "保存",
+            "saved": "保存しました"
         }
     },
     "primitives": {

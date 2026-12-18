@@ -8,7 +8,6 @@
         "adminOnly": "רק מנהל יכול לשנות את הגדרות סביבת העבודה",
         "nameRequired": "חובה להזין שם",
         "nameTooLong": "עד {max} תווים",
-        "saved": "הגדרות סביבת העבודה נשמרו.",
         "uploadLogo": "העלאת לוגו",
         "name": "שם",
         "namePlaceholder": "לדוגמה: Acme בע״מ",

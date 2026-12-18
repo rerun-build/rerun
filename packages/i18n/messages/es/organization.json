@@ -343,8 +343,6 @@
         "paymentPage": "Página de pago",
         "paymentPageHint": "Tu portal de clientes de Stripe, o cualquier página donde tus clientes te pagan.",
         "urlInvalid": "Usa una dirección completa, que empiece por https://",
-        "unsaved": "Cambios sin guardar",
-        "discard": "Descartar",
         "leave": {
             "title": "¿Salir sin guardar?",
             "description": "Se pierden tus cambios en la marca.",
@@ -921,7 +919,6 @@
     "access": {
         "title": "Acceso",
         "hint": "Lo que tus clientes pueden hacer en sus workspaces. Cada workspace sigue estos valores predeterminados, salvo que cambies los suyos.",
-        "unsaved": "Cambios sin guardar",
         "discard": "Descartar",
         "presets": {
             "label": "Empezar desde",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "Modelos",
         "hint": "De dónde sacan sus modelos los coworkers de tus workspaces.",
+        "leave": {
+            "title": "¿Salir sin guardar?",
+            "description": "Se perderán sus cambios en los modelos.",
+            "confirm": "Salir",
+            "stay": "Quedarse"
+        },
         "source": {
             "title": "Pagado con",
             "rerunCredit": {

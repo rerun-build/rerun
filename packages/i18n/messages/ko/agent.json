@@ -1110,8 +1110,7 @@
             "choose": "받을 알림 선택"
         },
         "delete": "동료 삭제",
-        "saved": "저장됨",
-        "save": "변경 사항 저장"
+        "deleteButton": "삭제"
     },
     "coworkerLook": {
         "color": "색상",

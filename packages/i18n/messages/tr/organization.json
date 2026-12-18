@@ -343,8 +343,6 @@
         "paymentPage": "Ödeme sayfası",
         "paymentPageHint": "Stripe müşteri portalınız veya müşterilerinizin ödeme yaptığı herhangi bir sayfa.",
         "urlInvalid": "https:// ile başlayan tam bir adres kullanın",
-        "unsaved": "Kaydedilmemiş değişiklikler",
-        "discard": "Vazgeç",
         "leave": {
             "title": "Kaydetmeden çıkılsın mı?",
             "description": "Markada yaptığınız değişiklikler kaybolur.",
@@ -921,7 +919,6 @@
     "access": {
         "title": "Erişim",
         "hint": "Müşterilerinizin çalışma alanlarında yapabilecekleri. Her çalışma alanı, kendi ayarlarını değiştirmediğiniz sürece bu varsayılanları izler.",
-        "unsaved": "Kaydedilmemiş değişiklikler",
         "discard": "Vazgeç",
         "presets": {
             "label": "Başlangıç",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "Modeller",
         "hint": "Çalışma alanlarınızdaki coworker'ların modelleri nereden aldığı.",
+        "leave": {
+            "title": "Kaydetmeden çıkılsın mı?",
+            "description": "Modellerde yaptığınız değişiklikler kaybolur.",
+            "confirm": "Çık",
+            "stay": "Kal"
+        },
         "source": {
             "title": "Ödeme kaynağı",
             "rerunCredit": {

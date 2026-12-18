@@ -1110,8 +1110,7 @@
             "choose": "Chọn thông báo bạn nhận"
         },
         "delete": "Xóa coworker",
-        "saved": "Đã lưu",
-        "save": "Lưu thay đổi"
+        "deleteButton": "Xóa"
     },
     "coworkerLook": {
         "color": "Màu sắc",

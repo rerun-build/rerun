@@ -27,9 +27,7 @@
         "removePhoto": "Eliminați",
         "name": "Nume",
         "namePlaceholder": "de ex. Ada Lovelace",
-        "save": "Salvați",
         "notAnImage": "Alegeți un fișier imagine.",
-        "nameUpdated": "Numele a fost actualizat",
         "failed": "Ceva nu a funcționat. Încercați din nou."
     },
     "signIn": {

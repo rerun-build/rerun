@@ -316,6 +316,12 @@
             "search": "Tìm {label}…",
             "empty": "Không có kết quả khớp",
             "clear": "Xóa"
+        },
+        "unsavedChanges": {
+            "unsaved": "Thay đổi chưa lưu",
+            "discard": "Hủy",
+            "save": "Lưu",
+            "saved": "Đã lưu"
         }
     },
     "primitives": {

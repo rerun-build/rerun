@@ -459,8 +459,7 @@
             "coworkersSection": "Коллеги",
             "eventsSection": "События",
             "delete": "Удалить",
-            "save": "Сохранить",
-            "saved": "Вебхук сохранён"
+            "deleteTitle": "Удалить этот вебхук"
         },
         "delete": {
             "title": "Удалить этот вебхук?",

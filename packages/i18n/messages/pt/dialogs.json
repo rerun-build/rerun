@@ -459,8 +459,7 @@
             "coworkersSection": "Coworkers",
             "eventsSection": "Eventos",
             "delete": "Excluir",
-            "save": "Salvar",
-            "saved": "Webhook salvo"
+            "deleteTitle": "Excluir este webhook"
         },
         "delete": {
             "title": "Excluir este webhook?",

@@ -8,7 +8,6 @@
         "adminOnly": "لا يمكن إلا للمسؤول تغيير إعدادات مساحة العمل",
         "nameRequired": "الاسم مطلوب",
         "nameTooLong": "يجب ألا يتجاوز {max} حرفًا",
-        "saved": "تم حفظ إعدادات مساحة العمل.",
         "uploadLogo": "ارفع شعارًا",
         "name": "الاسم",
         "namePlaceholder": "مثال: Acme Inc.",

@@ -24,6 +24,12 @@ export const MOTION = {
         exit: { opacity: 0, transition: TRANSITION.fast },
         transition: TRANSITION.base,
     },
+    lift: {
+        initial: { opacity: 0, y: DISTANCE.slide },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: DISTANCE.slide, transition: TRANSITION.fast },
+        transition: TRANSITION.slow,
+    },
     drop: {
         initial: { opacity: 0, y: -DISTANCE.rise },
         animate: { opacity: 1, y: 0 },

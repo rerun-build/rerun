@@ -343,8 +343,6 @@
         "paymentPage": "付款頁面",
         "paymentPageHint": "您的 Stripe 客戶入口網站，或客戶付款的任何頁面。",
         "urlInvalid": "請使用完整網址，以 https:// 開頭",
-        "unsaved": "有未儲存的變更",
-        "discard": "捨棄",
         "leave": {
             "title": "要離開而不儲存嗎？",
             "description": "您對品牌所做的變更將會遺失。",
@@ -921,7 +919,6 @@
     "access": {
         "title": "存取權",
         "hint": "您的客戶可以在其工作區中做哪些事。除非您另行變更，每個工作區都會沿用這些預設值。",
-        "unsaved": "有未儲存的變更",
         "discard": "捨棄",
         "presets": {
             "label": "起始方案",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "模型",
         "hint": "您各工作區的同事從哪裡取得模型。",
+        "leave": {
+            "title": "要離開而不儲存嗎？",
+            "description": "你對模型的變更將會遺失。",
+            "confirm": "離開",
+            "stay": "留下"
+        },
         "source": {
             "title": "付費方式",
             "rerunCredit": {

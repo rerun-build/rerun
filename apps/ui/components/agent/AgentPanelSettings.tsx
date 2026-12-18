@@ -6,7 +6,7 @@ import { AgentVariables } from '@/components/agent/AgentVariables'
 import { CoworkerRoutesSection } from '@/components/agent/routes/CoworkerRoutesSection'
 import { CoworkerBackupsSection } from '@/components/agent/backups/CoworkerBackupsSection'
 import type { AgentVariableItem } from '@/lib/services/agent-variables'
-import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorShell } from '@/components/ui/panel-editor'
+import { PanelEditorBody, PanelEditorShell } from '@/components/ui/panel-editor'
 import { AgentAccessRow } from '@/components/agent/AgentAccessRow'
 import { loadMemberInstructionsAction, saveMemberInstructionsAction } from '@/app/api/_actions/member-instructions.actions'
 import { SharedLinksSection } from '@/components/agent/share/SharedLinksSection'
@@ -16,7 +16,7 @@ import { Field } from '@/components/ui/field'
 import { Form, FormControl, FormField, FormItem } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Separator } from '@/components/ui/separator'
-import { PanelToggle } from '@/components/ui/panel-row'
+import { PanelRow, PanelToggle } from '@/components/ui/panel-row'
 import { Skeleton, SkeletonForm } from '@/components/ui/skeleton'
 import { Segmented } from '@/components/ui/segmented'
 import { MarkdownTextarea } from '@/components/ui/markdown-textarea'
@@ -31,8 +31,8 @@ import { canSwitchBackOnReason, type IsoAgent } from '@/lib/board/types'
 import type { EngineAgentDetail, EngineVerbosity } from '@/lib/engine/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
-import { GlassStatus } from '@rerun/ui/primitives'
-import { BellIcon } from '@/lib/icons'
+import { UnsavedChangesBar } from '@rerun/ui/forms'
+import { BellIcon, Trash2Icon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -44,7 +44,7 @@ type AgentPanelSettingsProps = {
 
 type ConfigValues = { soul: string; verbosity: EngineVerbosity; instructions: string }
 
-// The save button lives in the sticky footer, outside the <form>: it targets it by its id.
+// The save button lives in the floating bar, outside the <form>: it targets it by its id.
 const SETTINGS_FORM_ID = 'agent-settings-form'
 
 // `undefined` while the engine answers, `null` when it cannot: an empty state before the answer would
@@ -104,15 +104,15 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
     const switchedOff = Boolean(agent.disabledAt)
     const [name, setName] = useState(agent.name)
     const [loading, setLoading] = useState(true)
-    const [saved, setSaved] = useState(false)
     const [error, setError] = useState<string | null>(null)
+    const [saveError, setSaveError] = useState<string | null>(null)
     // The person's own instructions to the Chief of Staff, shown once its machine has read them.
     const [ownInstructions, setOwnInstructions] = useState(false)
     const [detail, setDetail] = useState<EngineAgentDetail | null>(null)
 
     const form = useForm<ConfigValues>({ defaultValues: { soul: '', verbosity: 'normal', instructions: '' } })
     const {
-        formState: { isSubmitting, dirtyFields },
+        formState: { isSubmitting, isDirty, dirtyFields },
     } = form
     const instructionsEdited = ownInstructions && Boolean(dirtyFields.instructions)
     // A member who cannot manage it saves their own instructions and nothing else.
@@ -176,12 +176,12 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
     }, [agent.id, agent.kind, switchedOff])
 
     const handleSave = form.handleSubmit(async ({ soul, verbosity, instructions }) => {
-        setError(null)
+        setSaveError(null)
         // Only when edited: what the chat saved since the panel opened is not written over.
         if (instructionsEdited) {
             const result = await saveMemberInstructionsAction(instructions)
             if (!result.ok) {
-                setError(errorText(result, t('saveFailed')))
+                setSaveError(errorText(result, t('saveFailed')))
                 return
             }
             form.resetField('instructions', { defaultValue: result.instructions ?? '' })
@@ -191,13 +191,17 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
             // in-chat ModelSelector. Including them would overwrite the user's selection.
             const result = await updateAgentConfigAction(agent.id, policy.soulEditable ? { soul, verbosity } : { verbosity })
             if (!result.success) {
-                setError(errorText(result, t('saveFailed')))
+                setSaveError(errorText(result, t('saveFailed')))
                 return
             }
         }
-        setSaved(true)
-        setTimeout(() => setSaved(false), 2000)
+        form.reset(form.getValues())
     })
+
+    const discard = () => {
+        form.reset()
+        setSaveError(null)
+    }
 
     if (loading) {
         return (
@@ -304,27 +308,26 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                         {t('notifications.choose')}
                     </Button>
                 </Field>
-            </PanelEditorBody>
-            <PanelEditorFooter>
+
                 {policy.deletable && (
-                    <TooltipDisabledReason reason={canDelete ? undefined : deleteReason}>
-                        <DeleteAgentDialog agentId={agent.id} agentName={agent.name}>
-                            <PanelDeleteButton label={t('delete')} confirm={false} disabled={!canDelete} />
-                        </DeleteAgentDialog>
-                    </TooltipDisabledReason>
+                    <PanelRow
+                        icon={Trash2Icon}
+                        title={t('delete')}
+                        actions={
+                            <TooltipDisabledReason reason={canDelete ? undefined : deleteReason}>
+                                <DeleteAgentDialog agentId={agent.id} agentName={agent.name}>
+                                    <Button type="button" variant="outline" size="sm" className="text-destructive hover:text-destructive" disabled={!canDelete}>
+                                        {t('deleteButton')}
+                                    </Button>
+                                </DeleteAgentDialog>
+                            </TooltipDisabledReason>
+                        }
+                    />
                 )}
-                <TooltipDisabledReason reason={canSave ? undefined : manageReason} className="flex-1">
-                    <Button type="submit" form={SETTINGS_FORM_ID} size="sm" className="flex-1" loading={isSubmitting} disabled={!canSave}>
-                        {saved ? (
-                            <>
-                                <GlassStatus animated className="me-1.5 [--brand-text:var(--primary-foreground)]" /> {t('saved')}
-                            </>
-                        ) : (
-                            t('save')
-                        )}
-                    </Button>
-                </TooltipDisabledReason>
-            </PanelEditorFooter>
+
+                {/* Out of the panel's padding: the bar floats 12 px from its edges, like in every other form. */}
+                <UnsavedChangesBar className="-mx-3" dirty={isDirty} saving={isSubmitting} error={saveError} form={SETTINGS_FORM_ID} disabledReason={canSave ? undefined : manageReason} onDiscard={discard} />
+            </PanelEditorBody>
         </PanelEditorShell>
     )
 }

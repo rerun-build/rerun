@@ -316,6 +316,12 @@
             "search": "Zoek {label}…",
             "empty": "Geen resultaat",
             "clear": "Wissen"
+        },
+        "unsavedChanges": {
+            "unsaved": "Niet-opgeslagen wijzigingen",
+            "discard": "Verwerpen",
+            "save": "Opslaan",
+            "saved": "Opgeslagen"
         }
     },
     "primitives": {

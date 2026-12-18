@@ -6,6 +6,7 @@ import { fetchRawFile, listFiles } from '@/lib/engine/client'
 import { siteContentType, withUtf8Charset } from '@/lib/files/content-type'
 import type { EngineConnection } from '@/lib/engine/types'
 import { opaqueToken } from '@/lib/opaque-token'
+import { sameEntries } from '@/lib/utils'
 import {
     coworkerAccessMessage,
     effectivePolicy,
@@ -233,10 +234,6 @@ type AccessRow = Pick<PublishedRow, (typeof ACCESS_COLUMNS)[number]>
 type AccessFields = Pick<PublishedUpdate, 'access' | 'requested_access' | 'invited' | 'password_hash' | 'access_version'>
 
 export type AccessInput = { invite?: readonly string[]; password?: string }
-
-function sameEntries(a: readonly string[], b: readonly string[]): boolean {
-    return a.length === b.length && a.every(entry => b.includes(entry))
-}
 
 function currentAccess(row: AccessRow | null | undefined): AccessResolution | undefined {
     if (!row || !isPublishedAccess(row.access)) return undefined

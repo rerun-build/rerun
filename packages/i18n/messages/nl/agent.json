@@ -1110,8 +1110,7 @@
             "choose": "Kies wat je bereikt"
         },
         "delete": "Coworker verwijderen",
-        "saved": "Opgeslagen",
-        "save": "Wijzigingen opslaan"
+        "deleteButton": "Verwijderen"
     },
     "coworkerLook": {
         "color": "Kleur",

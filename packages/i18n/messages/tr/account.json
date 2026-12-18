@@ -27,9 +27,7 @@
         "removePhoto": "Kaldır",
         "name": "Ad",
         "namePlaceholder": "ör. Ada Lovelace",
-        "save": "Kaydet",
         "notAnImage": "Lütfen bir görsel dosyası seçin.",
-        "nameUpdated": "Ad güncellendi",
         "failed": "Bir sorun oluştu. Lütfen tekrar deneyin."
     },
     "signIn": {

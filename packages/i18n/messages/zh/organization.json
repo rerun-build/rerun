@@ -343,8 +343,6 @@
         "paymentPage": "付款页面",
         "paymentPageHint": "您的 Stripe 客户门户，或客户付款的任意页面。",
         "urlInvalid": "请使用完整地址，以 https:// 开头",
-        "unsaved": "有未保存的更改",
-        "discard": "放弃",
         "leave": {
             "title": "不保存就离开？",
             "description": "您对品牌的更改将丢失。",
@@ -921,7 +919,6 @@
     "access": {
         "title": "访问权限",
         "hint": "您的客户可以在其工作区中做什么。除非您单独更改，每个工作区都沿用这些默认设置。",
-        "unsaved": "有未保存的更改",
         "discard": "放弃",
         "presets": {
             "label": "起始方案",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "模型",
         "hint": "您各工作区的同事从哪里获取模型。",
+        "leave": {
+            "title": "不保存就离开？",
+            "description": "你对模型的更改将丢失。",
+            "confirm": "离开",
+            "stay": "留下"
+        },
         "source": {
             "title": "付费方式",
             "rerunCredit": {

@@ -343,8 +343,6 @@
         "paymentPage": "Zahlungsseite",
         "paymentPageHint": "Dein Stripe-Kundenportal oder jede Seite, auf der deine Kunden bezahlen.",
         "urlInvalid": "Gib eine vollständige Adresse mit https:// ein",
-        "unsaved": "Nicht gespeicherte Änderungen",
-        "discard": "Verwerfen",
         "leave": {
             "title": "Ohne Speichern verlassen?",
             "description": "Deine Änderungen an der Marke gehen verloren.",
@@ -921,7 +919,6 @@
     "access": {
         "title": "Zugriff",
         "hint": "Was deine Kunden in ihren Workspaces tun können. Jeder Workspace folgt diesen Standards, außer du änderst seine eigenen.",
-        "unsaved": "Nicht gespeicherte Änderungen",
         "discard": "Verwerfen",
         "presets": {
             "label": "Ausgehend von",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "Modelle",
         "hint": "Woher die Coworker deiner Workspaces ihre Modelle beziehen.",
+        "leave": {
+            "title": "Ohne Speichern verlassen?",
+            "description": "Ihre Änderungen an den Modellen gehen verloren.",
+            "confirm": "Verlassen",
+            "stay": "Bleiben"
+        },
         "source": {
             "title": "Bezahlt mit",
             "rerunCredit": {

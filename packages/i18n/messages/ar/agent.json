@@ -1110,8 +1110,7 @@
             "choose": "اختر ما يصلك"
         },
         "delete": "حذف الزميل",
-        "saved": "تم الحفظ",
-        "save": "حفظ التغييرات"
+        "deleteButton": "حذف"
     },
     "coworkerLook": {
         "color": "اللون",

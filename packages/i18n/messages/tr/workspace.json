@@ -8,7 +8,6 @@
         "adminOnly": "Çalışma alanı ayarlarını yalnızca bir yönetici değiştirebilir",
         "nameRequired": "Ad zorunludur",
         "nameTooLong": "En fazla {max} karakter olmalı",
-        "saved": "Çalışma alanı ayarları kaydedildi.",
         "uploadLogo": "Logo yükle",
         "name": "Ad",
         "namePlaceholder": "ör. Acme A.Ş.",

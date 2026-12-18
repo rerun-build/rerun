@@ -27,9 +27,7 @@
         "removePhoto": "להסיר",
         "name": "שם",
         "namePlaceholder": "לדוגמה: עדה לאבלייס",
-        "save": "לשמור",
         "notAnImage": "יש לבחור קובץ תמונה.",
-        "nameUpdated": "השם עודכן",
         "failed": "משהו השתבש. כדאי לנסות שוב."
     },
     "signIn": {

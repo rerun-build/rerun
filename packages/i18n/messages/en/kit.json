@@ -90,7 +90,10 @@
         "chat.routineOffer.title": "{name} is the coworker. Shown after its first real job during a trial.",
         "chat.routineOffer.created": "The routine runs every morning at 8, in the person's time zone.",
         "mobileApp.installBanner.line": "Short line under the app's name in the banner that offers the mobile app to someone browsing on a phone.",
-        "mobileApp.installBanner.install": "Button of that banner: opens the app's page on the phone's store. Keep it to one short word."
+        "mobileApp.installBanner.install": "Button of that banner: opens the app's page on the phone's store. Keep it to one short word.",
+        "forms.unsavedChanges.discard": "Button of that bar: puts every field back to what is saved.",
+        "forms.unsavedChanges.saved": "Shown for a moment in that bar once the changes are saved, before it leaves.",
+        "forms.unsavedChanges.unsaved": "Floating bar across the bottom of a settings form, shown while fields hold changes not saved yet."
     },
     "close": "Close",
     "chat": {
@@ -409,6 +412,12 @@
             "search": "Search {label}…",
             "empty": "No match",
             "clear": "Clear"
+        },
+        "unsavedChanges": {
+            "unsaved": "Unsaved changes",
+            "discard": "Discard",
+            "save": "Save",
+            "saved": "Saved"
         }
     },
     "primitives": {

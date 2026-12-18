@@ -343,8 +343,6 @@
         "paymentPage": "支払いページ",
         "paymentPageHint": "Stripeのカスタマーポータル、またはクライアントが支払いを行う任意のページ。",
         "urlInvalid": "https://から始まる完全なアドレスを使用してください",
-        "unsaved": "未保存の変更",
-        "discard": "破棄",
         "leave": {
             "title": "保存せずに移動しますか？",
             "description": "ブランドへの変更は失われます。",
@@ -921,7 +919,6 @@
     "access": {
         "title": "アクセス",
         "hint": "クライアントがワークスペースでできること。各ワークスペースは、個別に変更しない限りこのデフォルトに従います。",
-        "unsaved": "未保存の変更",
         "discard": "破棄",
         "presets": {
             "label": "テンプレート",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "モデル",
         "hint": "ワークスペースのコワーカーがモデルを利用する方法。",
+        "leave": {
+            "title": "保存せずに移動しますか？",
+            "description": "モデルへの変更は失われます。",
+            "confirm": "移動",
+            "stay": "とどまる"
+        },
         "source": {
             "title": "支払い元",
             "rerunCredit": {

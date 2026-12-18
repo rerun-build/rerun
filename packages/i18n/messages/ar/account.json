@@ -27,9 +27,7 @@
         "removePhoto": "إزالة",
         "name": "الاسم",
         "namePlaceholder": "مثل Ada Lovelace",
-        "save": "حفظ",
         "notAnImage": "يرجى اختيار ملف صورة.",
-        "nameUpdated": "تم تحديث الاسم",
         "failed": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
     },
     "signIn": {

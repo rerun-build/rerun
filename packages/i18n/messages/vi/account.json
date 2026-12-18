@@ -27,9 +27,7 @@
         "removePhoto": "Xóa",
         "name": "Tên",
         "namePlaceholder": "Ví dụ: Nguyễn Văn An",
-        "save": "Lưu",
         "notAnImage": "Vui lòng chọn một tệp ảnh.",
-        "nameUpdated": "Đã cập nhật tên",
         "failed": "Đã xảy ra lỗi. Vui lòng thử lại."
     },
     "signIn": {

@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import { MICROS_PER_CREDIT } from '@rerun/contracts'
 import { act } from 'react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { MotionGlobalConfig } from 'motion'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { BRAND, button, buttons, clear, click, container, isOff, item, lastButton, menu, noop, ok, reasonOf, render, submit, type } from '@/ee/test/console-dom'
 
@@ -652,7 +653,17 @@ describe('TeamView', () => {
 
 describe('BrandView', () => {
     const FIELDS: BrandFields = { name: 'Nordlys', color: '#1668e3', supportEmail: '', docsUrl: '', termsUrl: '', privacyUrl: '', billingUrl: '' }
-    const bar = () => document.body.textContent?.includes('Unsaved changes')
+    // With motion cut, as the Reduce motion setting does, the bar leaves the page once its exit has run.
+    beforeAll(() => {
+        MotionGlobalConfig.skipAnimations = true
+    })
+    afterAll(() => {
+        MotionGlobalConfig.skipAnimations = false
+    })
+    const bar = async () => {
+        await act(() => new Promise(resolve => setTimeout(resolve, 50)))
+        return document.body.textContent?.includes('Unsaved changes')
+    }
     const view = (onSave = vi.fn(ok), block: 'ownerOnly' | null = null) => (
         <>
             <a href="#elsewhere">Elsewhere</a>
@@ -662,26 +673,26 @@ describe('BrandView', () => {
 
     it('shows the save bar only once something changed', async () => {
         await render(view())
-        expect(bar()).toBe(false)
+        expect(await bar()).toBe(false)
         await type('#brand-name', 'Nordlys 2')
-        expect(bar()).toBe(true)
+        expect(await bar()).toBe(true)
         await type('#brand-name', 'Nordlys')
-        expect(bar()).toBe(false)
+        expect(await bar()).toBe(false)
     })
 
     it('takes a space after the name, or the same color written another way, for no change', async () => {
         await render(view())
         await type('#brand-name', 'Nordlys ')
-        expect(bar()).toBe(false)
+        expect(await bar()).toBe(false)
         await type('#brand-color', '#1668E3')
-        expect(bar()).toBe(false)
+        expect(await bar()).toBe(false)
     })
 
     it('discards back to what is saved', async () => {
         await render(view())
         await type('#brand-name', 'Other')
         await click(button('Discard'))
-        expect(bar()).toBe(false)
+        expect(await bar()).toBe(false)
         expect(document.querySelector<HTMLInputElement>('#brand-name')!.value).toBe('Nordlys')
     })
 

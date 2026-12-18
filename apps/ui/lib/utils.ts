@@ -10,3 +10,8 @@ export function sanitizeIdentifier(value: string, opts: { allowHyphen?: boolean 
     .replace(/^(\d)/, '_$1')
     .replace(/__+/g, '_')
 }
+
+// The same entries, in any order.
+export function sameEntries(a: readonly string[], b: readonly string[]): boolean {
+    return a.length === b.length && a.every(entry => b.includes(entry))
+}

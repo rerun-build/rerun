@@ -27,9 +27,7 @@
         "removePhoto": "移除",
         "name": "姓名",
         "namePlaceholder": "例如 Ada Lovelace",
-        "save": "保存",
         "notAnImage": "请选择图片文件。",
-        "nameUpdated": "姓名已更新",
         "failed": "出了点问题，请重试。"
     },
     "signIn": {

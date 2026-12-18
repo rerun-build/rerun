@@ -459,8 +459,7 @@
             "coworkersSection": "עמיתים",
             "eventsSection": "אירועים",
             "delete": "למחוק",
-            "save": "לשמור",
-            "saved": "הוובהוק נשמר"
+            "deleteTitle": "למחוק את הוובהוק הזה"
         },
         "delete": {
             "title": "למחוק את הוובהוק הזה?",

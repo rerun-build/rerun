@@ -316,6 +316,12 @@
             "search": "חיפוש {label}…",
             "empty": "אין התאמה",
             "clear": "ניקוי"
+        },
+        "unsavedChanges": {
+            "unsaved": "שינויים שלא נשמרו",
+            "discard": "לבטל",
+            "save": "לשמור",
+            "saved": "נשמר"
         }
     },
     "primitives": {

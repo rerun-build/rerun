@@ -316,6 +316,12 @@
             "search": "搜尋{label}…",
             "empty": "沒有符合的項目",
             "clear": "清除"
+        },
+        "unsavedChanges": {
+            "unsaved": "未儲存的變更",
+            "discard": "捨棄",
+            "save": "儲存",
+            "saved": "已儲存"
         }
     },
     "primitives": {

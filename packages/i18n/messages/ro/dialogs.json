@@ -459,8 +459,7 @@
             "coworkersSection": "Coworkeri",
             "eventsSection": "Evenimente",
             "delete": "Ștergeți",
-            "save": "Salvați",
-            "saved": "Webhook salvat"
+            "deleteTitle": "Ștergeți acest webhook"
         },
         "delete": {
             "title": "Ștergeți acest webhook?",

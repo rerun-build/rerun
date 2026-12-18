@@ -1,6 +1,7 @@
 'use client'
 
 import { THEME_GROUPS, THEME_VARIABLES, type Brand, type OrganizationTheme, type ThemeGroup, type ThemeVariable } from '@rerun/contracts'
+import { UnsavedChangesBar } from '@rerun/ui/forms'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState, type FormEvent } from 'react'
@@ -9,12 +10,10 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { consolePreviewPath, type PreviewSurface, type PreviewTheme } from '@/ee/lib/organizations/console-routes'
 import type { ThemeFontFiles } from '@/ee/services/organization-theme.service'
 import { ArrowLeftIcon, ChevronDownIcon } from '@/lib/icons'
 
-import { SaveBar } from '../BrandView'
 import { Heading } from '../parts'
 import { useUnsavedGuard } from '../useUnsavedGuard'
 import { CssPanel, MODE_ICON, Swatch, useVariableLabel, ValueCell, WarningsSummary } from './theme-parts'
@@ -37,7 +36,6 @@ type ThemeEditorProps = {
     fontCatalog: readonly string[]
 }
 
-const FORM_ID = 'organization-theme'
 const COLOR_GROUPS = THEME_GROUPS.filter(group => group !== 'radius' && group !== 'shadows')
 const SHAPE_GROUPS: ThemeGroup[] = ['radius', 'shadows']
 // The screen where a group shows best, which the preview turns to when the group opens.
@@ -46,7 +44,6 @@ const variablesOf = (group: ThemeGroup) => THEME_VARIABLES.filter(variable => va
 
 export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, previewPath = consolePreviewPath, fontCatalog }: ThemeEditorProps) {
     const t = useTranslations('organization.theme')
-    const tCommon = useTranslations('common')
     const tBrand = useTranslations('organization.brand')
     const state = useThemeDraft(saved)
     const [saving, setSaving] = useState(false)
@@ -69,7 +66,7 @@ export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, preview
     }
 
     return (
-        <form id={FORM_ID} onSubmit={save} className="flex min-h-0 flex-1 flex-col">
+        <form onSubmit={save} className="flex min-h-0 flex-1 flex-col">
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[24rem_minmax(0,1fr)] lg:grid-rows-[auto_minmax(0,1fr)] lg:overflow-hidden">
                 <div className="shrink-0 border-b border-border px-4 py-3 lg:border-e">
                     <Heading
@@ -82,16 +79,7 @@ export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, preview
                             </span>
                         }
                         meta={blockReason}
-                        actions={
-                            <>
-                                <ThemeTransferMenu state={state} name={brand.name} blockReason={blockReason} />
-                                <TooltipDisabledReason reason={blockReason ?? undefined}>
-                                    <Button type="submit" form={FORM_ID} loading={saving} disabled={!!blockReason || !state.dirty || invalid}>
-                                        {tCommon('save')}
-                                    </Button>
-                                </TooltipDisabledReason>
-                            </>
-                        }
+                        actions={<ThemeTransferMenu state={state} name={brand.name} blockReason={blockReason} />}
                     />
                 </div>
                 <section aria-label={t('previewTitle')} className="flex shrink-0 flex-col gap-3 border-b border-border bg-muted/40 p-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:min-h-0 lg:border-b-0 lg:p-6">
@@ -108,7 +96,8 @@ export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, preview
                             </TabsTrigger>
                         ))}
                     </TabsList>
-                    <ScrollFade className="lg:min-h-0 lg:flex-1">
+                    {/* Below lg the whole editor scrolls: the bar floats over it rather than over this column. */}
+                    <ScrollFade className="max-lg:overflow-y-visible lg:min-h-0 lg:flex-1">
                         {/* A fieldset lays out badly as a grid or a flex item: it only holds the controls back. */}
                         <fieldset disabled={!!blockReason} className="contents">
                             <TabsContent value="colors" className="p-4">
@@ -124,10 +113,20 @@ export function ThemeEditor({ brand, saved, blockReason, onBack, onSave, preview
                                 <CssPanel state={state} />
                             </TabsContent>
                         </fieldset>
+                        <UnsavedChangesBar
+                            dirty={state.dirty}
+                            saving={saving}
+                            error={error}
+                            saveDisabled={invalid}
+                            disabledReason={blockReason ?? undefined}
+                            onDiscard={() => {
+                                setError(null)
+                                state.discard()
+                            }}
+                        />
                     </ScrollFade>
                 </Tabs>
             </div>
-            {state.dirty && <SaveBar form={FORM_ID} error={error} saving={saving} invalid={invalid} onDiscard={state.discard} />}
             <ConfirmDialog open={leaving} onOpenChange={setLeaving} title={tBrand('leave.title')} description={tBrand('leave.description')} confirmLabel={tBrand('leave.confirm')} cancelLabel={tBrand('leave.stay')} onConfirm={onBack} />
         </form>
     )

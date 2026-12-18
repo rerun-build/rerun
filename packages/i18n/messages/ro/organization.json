@@ -343,8 +343,6 @@
         "paymentPage": "Pagina de plată",
         "paymentPageHint": "Portalul de clienți Stripe sau orice pagină unde plătesc clienții dumneavoastră.",
         "urlInvalid": "Folosiți o adresă completă, care începe cu https://",
-        "unsaved": "Modificări nesalvate",
-        "discard": "Renunțați",
         "leave": {
             "title": "Ieșiți fără să salvați?",
             "description": "Modificările aduse brandului se pierd.",
@@ -921,7 +919,6 @@
     "access": {
         "title": "Acces",
         "hint": "Ce pot face clienții dumneavoastră în spațiile lor de lucru. Fiecare spațiu de lucru urmează aceste setări implicite, dacă nu le modificați pe ale lui.",
-        "unsaved": "Modificări nesalvate",
         "discard": "Renunțați",
         "presets": {
             "label": "Porniți de la",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "Modele",
         "hint": "De unde își iau modelele coworkerii din spațiile dumneavoastră de lucru.",
+        "leave": {
+            "title": "Ieșiți fără să salvați?",
+            "description": "Modificările aduse modelelor se pierd.",
+            "confirm": "Ieșiți",
+            "stay": "Rămâneți"
+        },
         "source": {
             "title": "Plătit din",
             "rerunCredit": {

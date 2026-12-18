@@ -459,8 +459,7 @@
             "coworkersSection": "الزملاء",
             "eventsSection": "الأحداث",
             "delete": "حذف",
-            "save": "حفظ",
-            "saved": "تم حفظ خطاف الويب"
+            "deleteTitle": "حذف خطاف الويب هذا"
         },
         "delete": {
             "title": "حذف خطاف الويب هذا؟",

@@ -343,8 +343,6 @@
         "paymentPage": "Trang thanh toán",
         "paymentPageHint": "Cổng khách hàng Stripe của bạn, hoặc bất kỳ trang nào để khách hàng thanh toán.",
         "urlInvalid": "Hãy dùng địa chỉ đầy đủ, bắt đầu bằng https://",
-        "unsaved": "Thay đổi chưa lưu",
-        "discard": "Bỏ thay đổi",
         "leave": {
             "title": "Rời đi mà không lưu?",
             "description": "Các thay đổi đối với thương hiệu của bạn sẽ bị mất.",
@@ -921,7 +919,6 @@
     "access": {
         "title": "Quyền truy cập",
         "hint": "Những gì khách hàng của bạn làm được trong workspace của họ. Mỗi workspace theo các mặc định này trừ khi bạn thay đổi riêng cho nó.",
-        "unsaved": "Thay đổi chưa lưu",
         "discard": "Bỏ thay đổi",
         "presets": {
             "label": "Bắt đầu từ",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "Model",
         "hint": "Nơi các coworker trong workspace của bạn lấy model.",
+        "leave": {
+            "title": "Rời đi mà không lưu?",
+            "description": "Các thay đổi của bạn đối với mô hình sẽ bị mất.",
+            "confirm": "Rời đi",
+            "stay": "Ở lại"
+        },
         "source": {
             "title": "Thanh toán bởi",
             "rerunCredit": {

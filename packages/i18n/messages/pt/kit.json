@@ -316,6 +316,12 @@
             "search": "Pesquisar {label}…",
             "empty": "Nenhum resultado",
             "clear": "Limpar"
+        },
+        "unsavedChanges": {
+            "unsaved": "Alterações não salvas",
+            "discard": "Descartar",
+            "save": "Salvar",
+            "saved": "Salvo"
         }
     },
     "primitives": {

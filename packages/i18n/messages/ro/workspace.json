@@ -8,7 +8,6 @@
         "adminOnly": "Doar un administrator poate modifica setările spațiului de lucru",
         "nameRequired": "Numele este obligatoriu",
         "nameTooLong": "Folosiți mai puțin de {max} caractere",
-        "saved": "Setările spațiului de lucru au fost salvate.",
         "uploadLogo": "Încărcați un logo",
         "name": "Nume",
         "namePlaceholder": "ex. Acme SRL",

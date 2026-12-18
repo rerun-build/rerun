@@ -316,6 +316,12 @@
             "search": "Поиск: {label}…",
             "empty": "Нет совпадений",
             "clear": "Сбросить"
+        },
+        "unsavedChanges": {
+            "unsaved": "Несохранённые изменения",
+            "discard": "Отменить",
+            "save": "Сохранить",
+            "saved": "Сохранено"
         }
     },
     "primitives": {

@@ -343,8 +343,6 @@
         "paymentPage": "Page de paiement",
         "paymentPageHint": "Votre portail client Stripe, ou toute page où vos clients vous paient.",
         "urlInvalid": "Utilisez une adresse complète, en https://",
-        "unsaved": "Modifications non enregistrées",
-        "discard": "Annuler",
         "leave": {
             "title": "Quitter sans enregistrer ?",
             "description": "Vos modifications de la marque sont perdues.",
@@ -921,7 +919,6 @@
     "access": {
         "title": "Accès",
         "hint": "Ce que vos clients peuvent faire dans leurs workspaces. Chaque workspace suit ces réglages par défaut, sauf si vous changez les siens.",
-        "unsaved": "Modifications non enregistrées",
         "discard": "Annuler",
         "presets": {
             "label": "Partir de",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "Modèles",
         "hint": "D’où les coworkers de vos workspaces tirent leurs modèles.",
+        "leave": {
+            "title": "Quitter sans enregistrer ?",
+            "description": "Vos modifications des modèles sont perdues.",
+            "confirm": "Quitter",
+            "stay": "Rester"
+        },
         "source": {
             "title": "Payé par",
             "rerunCredit": {

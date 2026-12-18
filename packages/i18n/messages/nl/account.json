@@ -27,9 +27,7 @@
         "removePhoto": "Verwijderen",
         "name": "Naam",
         "namePlaceholder": "bijv. Ada Lovelace",
-        "save": "Opslaan",
         "notAnImage": "Kies een afbeeldingsbestand.",
-        "nameUpdated": "Naam bijgewerkt",
         "failed": "Er ging iets mis. Probeer het opnieuw."
     },
     "signIn": {

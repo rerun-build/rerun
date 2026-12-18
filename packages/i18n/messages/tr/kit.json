@@ -316,6 +316,12 @@
             "search": "Ara: {label}…",
             "empty": "Eşleşme yok",
             "clear": "Temizle"
+        },
+        "unsavedChanges": {
+            "unsaved": "Kaydedilmemiş değişiklikler",
+            "discard": "Vazgeç",
+            "save": "Kaydet",
+            "saved": "Kaydedildi"
         }
     },
     "primitives": {

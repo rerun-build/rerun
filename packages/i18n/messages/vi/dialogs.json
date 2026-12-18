@@ -459,8 +459,7 @@
             "coworkersSection": "Coworker",
             "eventsSection": "Sự kiện",
             "delete": "Xóa",
-            "save": "Lưu",
-            "saved": "Đã lưu webhook"
+            "deleteTitle": "Xóa webhook này"
         },
         "delete": {
             "title": "Xóa webhook này?",

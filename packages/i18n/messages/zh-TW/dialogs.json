@@ -459,8 +459,7 @@
             "coworkersSection": "同事",
             "eventsSection": "事件",
             "delete": "刪除",
-            "save": "儲存",
-            "saved": "已儲存 Webhook"
+            "deleteTitle": "刪除此 Webhook"
         },
         "delete": {
             "title": "要刪除此 Webhook 嗎？",

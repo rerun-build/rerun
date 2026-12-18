@@ -1225,8 +1225,7 @@
             "choose": "Choose what reaches you"
         },
         "delete": "Delete coworker",
-        "saved": "Saved",
-        "save": "Save changes"
+        "deleteButton": "Delete"
     },
     "coworkerLook": {
         "color": "Color",

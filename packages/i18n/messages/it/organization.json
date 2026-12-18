@@ -343,8 +343,6 @@
         "paymentPage": "Pagina di pagamento",
         "paymentPageHint": "Il tuo portale clienti Stripe, o qualsiasi pagina dove i tuoi clienti pagano.",
         "urlInvalid": "Usa un indirizzo completo, che inizia con https://",
-        "unsaved": "Modifiche non salvate",
-        "discard": "Scarta",
         "leave": {
             "title": "Uscire senza salvare?",
             "description": "Le modifiche al brand andranno perse.",
@@ -921,7 +919,6 @@
     "access": {
         "title": "Accesso",
         "hint": "Cosa possono fare i tuoi clienti nei loro workspace. Ogni workspace segue questi valori predefiniti, a meno che tu non cambi i suoi.",
-        "unsaved": "Modifiche non salvate",
         "discard": "Scarta",
         "presets": {
             "label": "Parti da",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "Modelli",
         "hint": "Da dove i coworker dei tuoi workspace ottengono i modelli.",
+        "leave": {
+            "title": "Uscire senza salvare?",
+            "description": "Le modifiche ai modelli andranno perse.",
+            "confirm": "Esci",
+            "stay": "Resta"
+        },
         "source": {
             "title": "Pagato da",
             "rerunCredit": {

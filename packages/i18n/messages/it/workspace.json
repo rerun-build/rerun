@@ -8,7 +8,6 @@
         "adminOnly": "Solo un admin può modificare le impostazioni del workspace",
         "nameRequired": "Il nome è obbligatorio",
         "nameTooLong": "Massimo {max} caratteri",
-        "saved": "Impostazioni del workspace salvate.",
         "uploadLogo": "Carica un logo",
         "name": "Nome",
         "namePlaceholder": "es. Acme Inc.",

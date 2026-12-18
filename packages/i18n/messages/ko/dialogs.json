@@ -459,8 +459,7 @@
             "coworkersSection": "동료",
             "eventsSection": "이벤트",
             "delete": "삭제",
-            "save": "저장",
-            "saved": "웹훅을 저장했어요"
+            "deleteTitle": "이 웹훅 삭제"
         },
         "delete": {
             "title": "이 웹훅을 삭제할까요?",

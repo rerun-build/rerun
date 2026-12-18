@@ -343,8 +343,6 @@
         "paymentPage": "Betaalpagina",
         "paymentPageHint": "Je Stripe-klantportaal, of een andere pagina waar je klanten betalen.",
         "urlInvalid": "Gebruik een volledig adres dat begint met https://",
-        "unsaved": "Niet-opgeslagen wijzigingen",
-        "discard": "Verwerpen",
         "leave": {
             "title": "Verlaten zonder opslaan?",
             "description": "Je wijzigingen aan het merk gaan verloren.",
@@ -921,7 +919,6 @@
     "access": {
         "title": "Toegang",
         "hint": "Wat je klanten in hun workspaces kunnen doen. Elke workspace volgt deze standaarden, tenzij je die van de workspace zelf aanpast.",
-        "unsaved": "Niet-opgeslagen wijzigingen",
         "discard": "Verwerpen",
         "presets": {
             "label": "Begin met",
@@ -1031,6 +1028,12 @@
     "models": {
         "title": "Modellen",
         "hint": "Waar de coworkers van je workspaces hun modellen vandaan halen.",
+        "leave": {
+            "title": "Verlaten zonder opslaan?",
+            "description": "Uw wijzigingen aan de modellen gaan verloren.",
+            "confirm": "Verlaten",
+            "stay": "Blijven"
+        },
         "source": {
             "title": "Betaald met",
             "rerunCredit": {

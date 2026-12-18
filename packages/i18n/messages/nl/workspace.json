@@ -8,7 +8,6 @@
         "adminOnly": "Alleen een admin kan de workspace-instellingen wijzigen",
         "nameRequired": "Naam is verplicht",
         "nameTooLong": "Houd het onder {max} tekens",
-        "saved": "Workspace-instellingen opgeslagen.",
         "uploadLogo": "Logo uploaden",
         "name": "Naam",
         "namePlaceholder": "bijv. Acme B.V.",

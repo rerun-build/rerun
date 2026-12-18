@@ -459,8 +459,7 @@
             "coworkersSection": "Coworker'lar",
             "eventsSection": "Olaylar",
             "delete": "Sil",
-            "save": "Kaydet",
-            "saved": "Webhook kaydedildi"
+            "deleteTitle": "Bu webhook'u sil"
         },
         "delete": {
             "title": "Bu webhook silinsin mi?",

@@ -8,7 +8,6 @@
         "adminOnly": "ワークスペースの設定を変更できるのは管理者のみです",
         "nameRequired": "名前は必須です",
         "nameTooLong": "{max}文字以内で入力してください",
-        "saved": "ワークスペースの設定を保存しました。",
         "uploadLogo": "ロゴをアップロード",
         "name": "名前",
         "namePlaceholder": "例：Acme株式会社",

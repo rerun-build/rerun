@@ -27,9 +27,7 @@
         "removePhoto": "移除",
         "name": "名稱",
         "namePlaceholder": "例如：Ada Lovelace",
-        "save": "儲存",
         "notAnImage": "請選擇圖片檔案。",
-        "nameUpdated": "名稱已更新",
         "failed": "發生錯誤，請再試一次。"
     },
     "signIn": {

@@ -11,12 +11,12 @@ import { Field } from '@/components/ui/field'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { CONSOLE_BRAND_THEME } from '@/ee/lib/organizations/console-routes'
 import { ArrowRightIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { LOGO_MAX_BYTES } from '@/lib/workspace/logo-input'
+import { UnsavedChangesBar } from '@rerun/ui/forms'
 
 import { CoworkerImages } from './CoworkerImages'
 import { BRAND_ICON_ACCEPT, BRAND_NAME_REFUSED, brandProblems, coworkerImageProblem, readIcon, type IconProblem } from './input'
@@ -55,7 +55,6 @@ const PICKER_START = '#888888'
 
 export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chiefOfStaffImageUrl, block, onSave }: BrandViewProps) {
     const t = useTranslations('organization.brand')
-    const tCommon = useTranslations('common')
     const errorText = useErrorText()
     const blockReason = useBlockReason(block)
     const [draft, setDraft] = useState(saved)
@@ -170,19 +169,9 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
 
     return (
         <>
-            <Page footer={dirty && <SaveBar error={error} saving={saving} invalid={invalid} onDiscard={discard} />}>
+            <Page>
                 <div className="space-y-10">
-                    <Heading
-                        title={t('title')}
-                        meta={blockReason}
-                        actions={
-                            <TooltipDisabledReason reason={blockReason}>
-                                <Button type="submit" form={FORM_ID} loading={saving} disabled={blocked || !dirty || invalid}>
-                                    {tCommon('save')}
-                                </Button>
-                            </TooltipDisabledReason>
-                        }
-                    />
+                    <Heading title={t('title')} meta={blockReason} />
                     <PreviewCompare surface="app" brand={draftBrand} coworkerImageUrls={images.map(image => image.url)} />
                     <form id={FORM_ID} onSubmit={save} className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-2">
                         <Section title={t('identity')}>
@@ -261,6 +250,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chief
                         onChiefOfStaffImage={pickChiefOfStaff}
                     />
                 </div>
+                <UnsavedChangesBar dirty={dirty} saving={saving} error={error} form={FORM_ID} saveDisabled={invalid} disabledReason={blockReason} onDiscard={discard} />
             </Page>
             <ConfirmDialog open={guard.asking} onOpenChange={open => !open && guard.stay()} title={t('leave.title')} description={t('leave.description')} confirmLabel={t('leave.confirm')} cancelLabel={t('leave.stay')} onConfirm={guard.leave} />
         </>
@@ -275,26 +265,6 @@ function LinkField({ name, label, hint, value, error, onChange }: { name: keyof 
     )
 }
 
-export function SaveBar({ form = FORM_ID, error, saving, invalid, onDiscard }: { form?: string; error: string | null; saving: boolean; invalid: boolean; onDiscard: () => void }) {
-    const t = useTranslations('organization.brand')
-    const tCommon = useTranslations('common')
-    return (
-        <div className="shrink-0 border-t border-border bg-card pb-[env(safe-area-inset-bottom)]">
-            <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-8">
-                <p className={cn('min-w-0 flex-1 basis-40 text-sm', error ? 'text-destructive' : 'text-muted-foreground')}>{error ?? t('unsaved')}</p>
-                <div className="flex items-center gap-2">
-                    <Button type="button" variant="ghost" disabled={saving} onClick={onDiscard}>
-                        {t('discard')}
-                    </Button>
-                    <Button type="submit" form={form} loading={saving} disabled={invalid}>
-                        {tCommon('save')}
-                    </Button>
-                </div>
-            </div>
-        </div>
-    )
-}
-
 export function BrandSkeleton() {
     const t = useTranslations('organization.brand')
     const sections = [
@@ -306,7 +276,7 @@ export function BrandSkeleton() {
     return (
         <Page>
             <div className="space-y-10">
-                <Heading title={t('title')} actions={<Skeleton className="h-9 w-16 rounded-lg" />} />
+                <Heading title={t('title')} />
                 <Skeleton className="aspect-[1.9] w-full rounded-xl" />
                 <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-12 gap-y-10 md:grid-cols-2">
                     {sections.map(({ title, fields }) => (

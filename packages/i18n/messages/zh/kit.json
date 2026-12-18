@@ -316,6 +316,12 @@
             "search": "搜索{label}…",
             "empty": "没有匹配项",
             "clear": "清除"
+        },
+        "unsavedChanges": {
+            "unsaved": "未保存的更改",
+            "discard": "放弃",
+            "save": "保存",
+            "saved": "已保存"
         }
     },
     "primitives": {

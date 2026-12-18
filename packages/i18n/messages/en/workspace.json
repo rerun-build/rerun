@@ -28,7 +28,6 @@
         "adminOnly": "Only an admin can change the workspace settings",
         "nameRequired": "Name is required",
         "nameTooLong": "Keep it under {max} characters",
-        "saved": "Workspace settings saved.",
         "uploadLogo": "Upload a logo",
         "name": "Name",
         "namePlaceholder": "e.g. Acme Inc.",

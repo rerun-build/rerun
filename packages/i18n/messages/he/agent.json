@@ -1110,8 +1110,7 @@
             "choose": "לבחור מה יגיע אליך"
         },
         "delete": "למחוק את העמית",
-        "saved": "נשמר",
-        "save": "לשמור שינויים"
+        "deleteButton": "למחוק"
     },
     "coworkerLook": {
         "color": "צבע",

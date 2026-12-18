@@ -316,6 +316,12 @@
             "search": "Пошук: {label}…",
             "empty": "Немає збігів",
             "clear": "Очистити"
+        },
+        "unsavedChanges": {
+            "unsaved": "Незбережені зміни",
+            "discard": "Скасувати",
+            "save": "Зберегти",
+            "saved": "Збережено"
         }
     },
     "primitives": {

@@ -8,7 +8,6 @@
         "adminOnly": "Nur Admins können die Workspace-Einstellungen ändern",
         "nameRequired": "Name ist erforderlich",
         "nameTooLong": "Maximal {max} Zeichen",
-        "saved": "Workspace-Einstellungen gespeichert.",
         "uploadLogo": "Logo hochladen",
         "name": "Name",
         "namePlaceholder": "z. B. Acme GmbH",

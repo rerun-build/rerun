@@ -8,7 +8,6 @@
         "adminOnly": "Chỉ quản trị viên mới đổi được cài đặt workspace",
         "nameRequired": "Vui lòng nhập tên",
         "nameTooLong": "Tối đa {max} ký tự",
-        "saved": "Đã lưu cài đặt workspace.",
         "uploadLogo": "Tải logo lên",
         "name": "Tên",
         "namePlaceholder": "VD: Acme Inc.",

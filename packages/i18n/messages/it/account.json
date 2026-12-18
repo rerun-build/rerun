@@ -27,9 +27,7 @@
         "removePhoto": "Rimuovi",
         "name": "Nome",
         "namePlaceholder": "es. Ada Lovelace",
-        "save": "Salva",
         "notAnImage": "Scegli un file immagine.",
-        "nameUpdated": "Nome aggiornato",
         "failed": "Qualcosa è andato storto. Riprova."
     },
     "signIn": {

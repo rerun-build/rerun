@@ -1110,8 +1110,7 @@
             "choose": "Alegeți ce notificări primiți"
         },
         "delete": "Ștergeți coworkerul",
-        "saved": "Salvat",
-        "save": "Salvați modificările"
+        "deleteButton": "Ștergeți"
     },
     "coworkerLook": {
         "color": "Culoare",

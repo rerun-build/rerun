@@ -316,6 +316,12 @@
             "search": "Căutați: {label}…",
             "empty": "Nicio potrivire",
             "clear": "Ștergeți"
+        },
+        "unsavedChanges": {
+            "unsaved": "Modificări nesalvate",
+            "discard": "Renunțați",
+            "save": "Salvați",
+            "saved": "Salvat"
         }
     },
     "primitives": {

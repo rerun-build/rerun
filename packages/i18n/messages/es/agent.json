@@ -1110,8 +1110,7 @@
             "choose": "Elige qué te llega"
         },
         "delete": "Eliminar coworker",
-        "saved": "Guardado",
-        "save": "Guardar cambios"
+        "deleteButton": "Eliminar"
     },
     "coworkerLook": {
         "color": "Color",

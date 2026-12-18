@@ -459,8 +459,7 @@
             "coworkersSection": "コワーカー",
             "eventsSection": "イベント",
             "delete": "削除",
-            "save": "保存",
-            "saved": "Webhookを保存しました"
+            "deleteTitle": "このWebhookを削除"
         },
         "delete": {
             "title": "このWebhookを削除しますか？",

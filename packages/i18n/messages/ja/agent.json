@@ -1110,8 +1110,7 @@
             "choose": "受け取る通知を選択"
         },
         "delete": "コワーカーを削除",
-        "saved": "保存しました",
-        "save": "変更を保存"
+        "deleteButton": "削除"
     },
     "coworkerLook": {
         "color": "色",

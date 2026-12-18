@@ -25,10 +25,12 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DocsLink } from '@/components/ui/docs-link'
 import { PanelSection } from '@/components/ui/panel-list'
+import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
-import { PlusIcon, SendIcon, WebhookIcon } from '@/lib/icons'
+import { PlusIcon, SendIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
+import { sameEntries } from '@/lib/utils'
+import { UnsavedChangesBar } from '@rerun/ui/forms'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 
 import { CoworkerSelect } from './CoworkerSelect'
@@ -153,47 +155,51 @@ export function WebhooksPage() {
     return (
         <>
             <PanelSteps stepKey={page.key} depth={depth}>
-                <div className="space-y-4 p-4">
-                    {page.key === 'new' ? (
-                        <NewWebhookForm onCancel={backToList} onCreate={create} />
-                    ) : page.key === 'detail' ? (
-                        detail ? (
-                            <WebhookDetailPage
-                                key={detail.id}
-                                webhook={detail}
-                                busy={busy}
-                                onRotate={() => setConfirming('rotate')}
-                                onDelete={() => setConfirming('delete')}
-                                onSendTest={() => void run(() => sendTestWebhookAction(detail.id), t('detail.testSent')).then(ok => {
-                                        if (ok) void refreshDetail(detail.id)
-                                    })}
-                                onRedeliver={(delivery: WebhookDeliveryView) => void run(() => redeliverWebhookAction(delivery.id), t('detail.redelivered')).then(ok => {
-                                        if (ok) void refreshDetail(detail.id)
-                                    })}
-                                onSave={(input: Pick<WebhookInput, 'events' | 'agentIds'>) => void run(() => updateWebhookAction(detail.id, input), t('detail.saved')).then(ok => {
-                                        if (ok) void refreshDetail(detail.id)
-                                    })}
-                            />
-                        ) : (
+                {/* The detail lays out its own padding: its unsaved changes bar floats across the whole page. */}
+                {page.key === 'detail' && detail ? (
+                    <WebhookDetailPage
+                        key={detail.id}
+                        webhook={detail}
+                        busy={busy}
+                        onRotate={() => setConfirming('rotate')}
+                        onDelete={() => setConfirming('delete')}
+                        onSendTest={() => void run(() => sendTestWebhookAction(detail.id), t('detail.testSent')).then(ok => {
+                                if (ok) void refreshDetail(detail.id)
+                            })}
+                        onRedeliver={(delivery: WebhookDeliveryView) => void run(() => redeliverWebhookAction(delivery.id), t('detail.redelivered')).then(ok => {
+                                if (ok) void refreshDetail(detail.id)
+                            })}
+                        onSave={async (input: Pick<WebhookInput, 'events' | 'agentIds'>) => {
+                            const result = await updateWebhookAction(detail.id, input)
+                            if (!result.ok) return errorText(result)
+                            await refreshDetail(detail.id)
+                            return null
+                        }}
+                    />
+                ) : (
+                    <div className="space-y-4 p-4">
+                        {page.key === 'new' ? (
+                            <NewWebhookForm onCancel={backToList} onCreate={create} />
+                        ) : page.key === 'detail' ? (
                             <WebhookListSkeleton rows={4} />
-                        )
-                    ) : (
-                        <PanelSection
-                            label={t('endpointsSection')}
-                            aside={
-                                <Button size="sm" variant="outline" onClick={() => setPage({ key: 'new' })}>
-                                    <PlusIcon />
-                                    {t('new.open')}
-                                </Button>
-                            }
-                        >
-                            {loading ? <WebhookListSkeleton /> : <WebhookList webhooks={webhooks} onOpen={webhook => openDetail(webhook.id)} onToggle={(webhook, enabled) => void toggle(webhook, enabled)} />}
-                            <div className="flex justify-end px-1">
-                                <DocsLink path="/api/outgoing-webhooks">{t('docsLink')}</DocsLink>
-                            </div>
-                        </PanelSection>
-                    )}
-                </div>
+                        ) : (
+                            <PanelSection
+                                label={t('endpointsSection')}
+                                aside={
+                                    <Button size="sm" variant="outline" onClick={() => setPage({ key: 'new' })}>
+                                        <PlusIcon />
+                                        {t('new.open')}
+                                    </Button>
+                                }
+                            >
+                                {loading ? <WebhookListSkeleton /> : <WebhookList webhooks={webhooks} onOpen={webhook => openDetail(webhook.id)} onToggle={(webhook, enabled) => void toggle(webhook, enabled)} />}
+                                <div className="flex justify-end px-1">
+                                    <DocsLink path="/api/outgoing-webhooks">{t('docsLink')}</DocsLink>
+                                </div>
+                            </PanelSection>
+                        )}
+                    </div>
+                )}
             </PanelSteps>
 
             {detail && (
@@ -249,46 +255,66 @@ function WebhookDetailPage({
     onDelete: () => void
     onSendTest: () => void
     onRedeliver: (delivery: WebhookDeliveryView) => void
-    onSave: (input: Pick<WebhookInput, 'events' | 'agentIds'>) => void
+    // Resolves with the refusal to show, or null once saved.
+    onSave: (input: Pick<WebhookInput, 'events' | 'agentIds'>) => Promise<string | null>
 }) {
     const t = useTranslations('dialogs.webhooks.detail')
     const tEvents = useTranslations('dialogs.webhooks.events')
     const [events, setEvents] = useState(webhook.events)
     const [scope, setScope] = useState(webhook.agentIds)
+    const [saving, setSaving] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+    const dirty = !sameEntries(events, webhook.events) || (scope === null || webhook.agentIds === null ? scope !== webhook.agentIds : !sameEntries(scope, webhook.agentIds))
+
+    const save = async () => {
+        setSaving(true)
+        setError(null)
+        setError(await onSave({ events, agentIds: scope }))
+        setSaving(false)
+    }
+
+    const discard = () => {
+        setEvents(webhook.events)
+        setScope(webhook.agentIds)
+        setError(null)
+    }
+
     return (
         <>
-            <PanelSection label={t('secretSection')}>
-                <SigningSecret secret={webhook.secret} onRotate={onRotate} />
-                <p className="px-1 text-xs text-muted-foreground">{t('secretHelp', { header: WEBHOOK_SIGNATURE_HEADER })}</p>
-            </PanelSection>
-            <PanelSection
-                label={t('deliveriesSection')}
-                aside={
-                    <Button size="sm" variant="outline" disabled={busy} onClick={onSendTest}>
-                        <SendIcon />
-                        {t('sendTest')}
-                    </Button>
-                }
-            >
-                {/* Keyed by the newest delivery: one that just arrived opens, like the first one shown. */}
-                <DeliveryLog key={webhook.deliveries[0]?.id ?? 'none'} deliveries={webhook.deliveries} onRedeliver={onRedeliver} />
-            </PanelSection>
-            <PanelSection label={t('coworkersSection')}>
-                <CoworkerSelect value={scope} onChange={setScope} />
-            </PanelSection>
-            <PanelSection label={t('eventsSection')}>
-                <EventPicker selected={events} onChange={setEvents} />
-            </PanelSection>
-            <div className="flex flex-wrap justify-between gap-2 border-t pt-4">
-                <Button variant="ghost" className="text-destructive" disabled={busy} onClick={onDelete}>
-                    {t('delete')}
-                </Button>
-                <TooltipDisabledReason reason={events.length === 0 ? tEvents('needsOne') : undefined}>
-                    <Button disabled={busy || events.length === 0} onClick={() => onSave({ events, agentIds: scope })}>
-                        {t('save')}
-                    </Button>
-                </TooltipDisabledReason>
+            <div className="space-y-4 p-4">
+                <PanelSection label={t('secretSection')}>
+                    <SigningSecret secret={webhook.secret} onRotate={onRotate} />
+                    <p className="px-1 text-xs text-muted-foreground">{t('secretHelp', { header: WEBHOOK_SIGNATURE_HEADER })}</p>
+                </PanelSection>
+                <PanelSection
+                    label={t('deliveriesSection')}
+                    aside={
+                        <Button size="sm" variant="outline" disabled={busy} onClick={onSendTest}>
+                            <SendIcon />
+                            {t('sendTest')}
+                        </Button>
+                    }
+                >
+                    {/* Keyed by the newest delivery: one that just arrived opens, like the first one shown. */}
+                    <DeliveryLog key={webhook.deliveries[0]?.id ?? 'none'} deliveries={webhook.deliveries} onRedeliver={onRedeliver} />
+                </PanelSection>
+                <PanelSection label={t('coworkersSection')}>
+                    <CoworkerSelect value={scope} onChange={setScope} />
+                </PanelSection>
+                <PanelSection label={t('eventsSection')}>
+                    <EventPicker selected={events} onChange={setEvents} />
+                </PanelSection>
+                <PanelRow
+                    icon={Trash2Icon}
+                    title={t('deleteTitle')}
+                    actions={
+                        <Button variant="outline" size="sm" className="text-destructive hover:text-destructive" disabled={busy} onClick={onDelete}>
+                            {t('delete')}
+                        </Button>
+                    }
+                />
             </div>
+            <UnsavedChangesBar dirty={dirty} saving={saving} error={error} disabledReason={events.length === 0 ? tEvents('needsOne') : undefined} onSave={() => void save()} onDiscard={discard} />
         </>
     )
 }

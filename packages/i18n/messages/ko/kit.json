@@ -316,6 +316,12 @@
             "search": "검색: {label}…",
             "empty": "일치 항목 없음",
             "clear": "지우기"
+        },
+        "unsavedChanges": {
+            "unsaved": "저장되지 않은 변경 사항",
+            "discard": "취소",
+            "save": "저장",
+            "saved": "저장됨"
         }
     },
     "primitives": {

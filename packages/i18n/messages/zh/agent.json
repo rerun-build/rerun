@@ -1110,8 +1110,7 @@
             "choose": "选择您要接收的通知"
         },
         "delete": "删除同事",
-        "saved": "已保存",
-        "save": "保存更改"
+        "deleteButton": "删除"
     },
     "coworkerLook": {
         "color": "颜色",

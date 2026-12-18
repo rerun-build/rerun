@@ -1,6 +1,5 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Input } from '@/components/ui/input'
@@ -9,6 +8,7 @@ import { PROFILE_NAME_MAX } from '@/lib/auth/user-profile'
 import { ImageIcon, Loader2Icon, Trash2, Upload, UserRoundIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { CardAvatar } from '@rerun/ui/chat'
+import { UnsavedChangesBar } from '@rerun/ui/forms'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'next-intl'
@@ -30,6 +30,7 @@ export function ProfilePanel({ name, avatarUrl, fallbackLabel, uploadAvatar, rem
     const [draft, setDraft] = useState(name)
     const [savedName, setSavedName] = useState(name)
     const [saving, setSaving] = useState(false)
+    const [error, setError] = useState<string | null>(null)
     const [photoBusy, setPhotoBusy] = useState(false)
     const [photoMenuOpen, setPhotoMenuOpen] = useState(false)
 
@@ -66,19 +67,19 @@ export function ProfilePanel({ name, avatarUrl, fallbackLabel, uploadAvatar, rem
         event.preventDefault()
         if (!dirty || !trimmed) return
         setSaving(true)
+        setError(null)
         try {
             await saveName(trimmed)
-            toast.success(t('nameUpdated'))
         } catch (error) {
-            toast.error(errorMessage(error))
+            setError(errorMessage(error))
         } finally {
             setSaving(false)
         }
     }
 
     return (
-        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-            <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-4 py-5">
+        <form onSubmit={submit} className="flex flex-col">
+            <div className="flex flex-col gap-5 px-4 py-5">
                 <Field label={t('photo')} helperText={t('photoHelp')}>
                     <FileDropzone accept="image/*" onFiles={handleFiles} disabled={photoBusy} overlayLabel={t('dropPhoto')} className="w-fit rounded-full">
                         {({ inputId, dragOver }) => (
@@ -126,14 +127,29 @@ export function ProfilePanel({ name, avatarUrl, fallbackLabel, uploadAvatar, rem
                     </FileDropzone>
                 </Field>
 
-                <Input label={t('name')} placeholder={t('namePlaceholder')} autoComplete="name" maxLength={PROFILE_NAME_MAX} value={draft} onChange={event => setDraft(event.target.value)} />
+                <Input
+                    label={t('name')}
+                    placeholder={t('namePlaceholder')}
+                    autoComplete="name"
+                    maxLength={PROFILE_NAME_MAX}
+                    value={draft}
+                    onChange={event => {
+                        setError(null)
+                        setDraft(event.target.value)
+                    }}
+                />
             </div>
 
-            <div className="flex justify-end border-t px-4 py-3 max-sm:pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
-                <Button type="submit" disabled={!dirty || !trimmed} loading={saving}>
-                    {t('save')}
-                </Button>
-            </div>
+            <UnsavedChangesBar
+                dirty={dirty}
+                saving={saving}
+                error={error}
+                saveDisabled={!trimmed}
+                onDiscard={() => {
+                    setError(null)
+                    setDraft(name)
+                }}
+            />
         </form>
     )
 }
