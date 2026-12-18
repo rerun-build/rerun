@@ -194,7 +194,7 @@
             "deleteFolderBody": "폴더와 안의 모든 항목이 삭제되어 {size}만큼 확보돼요. 되돌릴 수 없어요.",
             "clearTitle": "'{name}' 항목을 비울까요?",
             "clearBody": "{size}만큼 확보돼요. 동료가 다음 설치 때 필요한 파일을 다시 받아요.",
-            "clearLogsBody": "{size}만큼 확보돼요. 최근 몇 시간의 로그는 남아요."
+            "clearLogsBody": "{size}만큼 확보돼요."
         },
         "freeAdminOnly": "워크스페이스 관리자만 공간을 확보할 수 있어요.",
         "freeFailed": "공간을 확보하지 못했어요. 잠시 후 다시 시도하세요.",

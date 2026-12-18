@@ -57,7 +57,7 @@
         "clearTitle": "Clear {name}?",
         "clearBody": "This frees {size}. Coworkers download what they need again on their next install.",
         "clearCta": "Clear",
-        "clearLogsBody": "This frees {size}. The logs of the last hours stay."
+        "clearLogsBody": "This frees {size}."
     },
     "overview": {
         "title": "What fills the disk"

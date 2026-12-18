@@ -194,7 +194,7 @@
             "deleteFolderBody": "文件夹及其中的所有内容都将删除，释放 {size}。此操作无法撤销。",
             "clearTitle": "清空 {name}？",
             "clearBody": "将释放 {size}。同事下次安装时会重新下载所需内容。",
-            "clearLogsBody": "将释放 {size}。最近几小时的日志会保留。"
+            "clearLogsBody": "将释放 {size}。"
         },
         "freeAdminOnly": "只有工作区管理员可以释放空间。",
         "freeFailed": "无法释放此空间。请稍后重试。",

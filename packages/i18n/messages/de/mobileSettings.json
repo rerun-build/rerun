@@ -194,7 +194,7 @@
             "deleteFolderBody": "Der Ordner und sein ganzer Inhalt werden gelöscht, {size} werden frei. Das lässt sich nicht rückgängig machen.",
             "clearTitle": "{name} leeren?",
             "clearBody": "Das gibt {size} frei. Die Coworker laden bei ihrer nächsten Installation neu herunter, was sie brauchen.",
-            "clearLogsBody": "Das gibt {size} frei. Die Logs der letzten Stunden bleiben."
+            "clearLogsBody": "Das gibt {size} frei."
         },
         "freeAdminOnly": "Nur ein Admin des Workspace kann Speicher freigeben.",
         "freeFailed": "Speicher konnte nicht freigegeben werden. Versuch es gleich noch einmal.",

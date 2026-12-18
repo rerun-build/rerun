@@ -51,7 +51,7 @@
         "clearTitle": "مسح {name}؟",
         "clearBody": "يحرر هذا {size}. يعيد الزملاء تنزيل ما يحتاجون إليه عند التثبيت التالي.",
         "clearCta": "مسح",
-        "clearLogsBody": "يحرر هذا {size}. تبقى سجلات الساعات الأخيرة."
+        "clearLogsBody": "يحرر هذا {size}."
     },
     "overview": {
         "title": "ما يملأ القرص"

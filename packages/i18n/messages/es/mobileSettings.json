@@ -194,7 +194,7 @@
             "deleteFolderBody": "La carpeta y todo su contenido se eliminan, lo que libera {size}. No se puede deshacer.",
             "clearTitle": "¿Vaciar {name}?",
             "clearBody": "Esto libera {size}. Los coworkers vuelven a descargar lo que necesiten en su próxima instalación.",
-            "clearLogsBody": "Esto libera {size}. Los logs de las últimas horas se conservan."
+            "clearLogsBody": "Esto libera {size}."
         },
         "freeAdminOnly": "Solo un admin del workspace puede liberar espacio.",
         "freeFailed": "No se pudo liberar este espacio. Vuelve a intentarlo en un momento.",

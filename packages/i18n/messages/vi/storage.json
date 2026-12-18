@@ -51,7 +51,7 @@
         "clearTitle": "Dọn {name}?",
         "clearBody": "Thao tác này giải phóng {size}. Coworker sẽ tải lại những gì cần trong lần cài đặt tiếp theo.",
         "clearCta": "Dọn",
-        "clearLogsBody": "Thao tác này giải phóng {size}. Nhật ký của vài giờ gần nhất vẫn được giữ."
+        "clearLogsBody": "Giải phóng {size}."
     },
     "overview": {
         "title": "Những gì đang chiếm ổ đĩa"

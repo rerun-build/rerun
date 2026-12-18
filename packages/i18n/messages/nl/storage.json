@@ -51,7 +51,7 @@
         "clearTitle": "{name} leegmaken?",
         "clearBody": "Dit maakt {size} vrij. Coworkers downloaden wat ze nodig hebben opnieuw bij hun volgende installatie.",
         "clearCta": "Leegmaken",
-        "clearLogsBody": "Dit maakt {size} vrij. De logs van de laatste uren blijven."
+        "clearLogsBody": "Dit maakt {size} vrij."
     },
     "overview": {
         "title": "Wat de schijf vult"

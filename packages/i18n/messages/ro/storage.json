@@ -51,7 +51,7 @@
         "clearTitle": "Goliți {name}?",
         "clearBody": "Se eliberează {size}. Coworkerii descarcă din nou ce le trebuie la următoarea instalare.",
         "clearCta": "Goliți",
-        "clearLogsBody": "Se eliberează {size}. Jurnalele din ultimele ore rămân."
+        "clearLogsBody": "Se eliberează {size}."
     },
     "overview": {
         "title": "Ce umple discul"

@@ -194,7 +194,7 @@
             "deleteFolderBody": "資料夾及其中所有內容都會刪除，釋放 {size}。此操作無法復原。",
             "clearTitle": "清除 {name}？",
             "clearBody": "這會釋放 {size}。同事下次安裝時會重新下載所需內容。",
-            "clearLogsBody": "這會釋放 {size}。最近幾小時的記錄會保留。"
+            "clearLogsBody": "這會釋放 {size}。"
         },
         "freeAdminOnly": "只有工作區管理員可以釋放空間。",
         "freeFailed": "無法釋放這些空間。請稍後再試。",

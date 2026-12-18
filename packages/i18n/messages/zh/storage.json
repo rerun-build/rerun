@@ -51,7 +51,7 @@
         "clearTitle": "清空 {name}？",
         "clearBody": "将释放 {size}。同事下次安装时会重新下载所需内容。",
         "clearCta": "清空",
-        "clearLogsBody": "将释放 {size}。最近几小时的日志会保留。"
+        "clearLogsBody": "将释放 {size}。"
     },
     "overview": {
         "title": "磁盘被什么占用"

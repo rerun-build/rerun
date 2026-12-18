@@ -51,7 +51,7 @@
         "clearTitle": "{name}をクリアしますか？",
         "clearBody": "{size}が解放されます。コワーカーは次回のインストール時に必要なものを再ダウンロードします。",
         "clearCta": "クリア",
-        "clearLogsBody": "{size}が解放されます。直近数時間のログは残ります。"
+        "clearLogsBody": "{size}が解放されます。"
     },
     "overview": {
         "title": "ディスクの使用内容"

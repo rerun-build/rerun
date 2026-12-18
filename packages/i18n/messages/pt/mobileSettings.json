@@ -194,7 +194,7 @@
             "deleteFolderBody": "A pasta e tudo o que há nela serão excluídos, liberando {size}. Não dá para desfazer.",
             "clearTitle": "Limpar {name}?",
             "clearBody": "Isso libera {size}. Os coworkers baixam de novo o que precisarem na próxima instalação.",
-            "clearLogsBody": "Isso libera {size}. Os logs das últimas horas são mantidos."
+            "clearLogsBody": "Isso libera {size}."
         },
         "freeAdminOnly": "Só um admin do workspace pode liberar espaço.",
         "freeFailed": "Não foi possível liberar este espaço. Tente de novo em instantes.",

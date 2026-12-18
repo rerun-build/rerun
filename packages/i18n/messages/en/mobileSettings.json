@@ -217,7 +217,7 @@
             "deleteFolderBody": "The folder and everything in it go, freeing {size}. It cannot be undone.",
             "clearTitle": "Clear {name}?",
             "clearBody": "This frees {size}. Coworkers download what they need again on their next install.",
-            "clearLogsBody": "This frees {size}. The logs of the last hours stay."
+            "clearLogsBody": "This frees {size}."
         },
         "freeAdminOnly": "Only an admin of the workspace can free space.",
         "freeFailed": "Could not free this space. Try again in a moment.",

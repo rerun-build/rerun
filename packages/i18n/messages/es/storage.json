@@ -51,7 +51,7 @@
         "clearTitle": "¿Vaciar {name}?",
         "clearBody": "Esto libera {size}. Los coworkers vuelven a descargar lo que necesiten en su próxima instalación.",
         "clearCta": "Vaciar",
-        "clearLogsBody": "Esto libera {size}. Los logs de las últimas horas se conservan."
+        "clearLogsBody": "Esto libera {size}."
     },
     "overview": {
         "title": "Lo que llena el disco"

@@ -194,7 +194,7 @@
             "deleteFolderBody": "Folderul și tot conținutul său dispar, eliberând {size}. Acțiunea nu poate fi anulată.",
             "clearTitle": "Goliți {name}?",
             "clearBody": "Se eliberează {size}. Coworkerii descarcă din nou ce le trebuie la următoarea instalare.",
-            "clearLogsBody": "Se eliberează {size}. Jurnalele din ultimele ore rămân."
+            "clearLogsBody": "Se eliberează {size}."
         },
         "freeAdminOnly": "Doar un administrator al spațiului de lucru poate elibera spațiu.",
         "freeFailed": "Spațiul nu a putut fi eliberat. Încercați din nou peste câteva momente.",

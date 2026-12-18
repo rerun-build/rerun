@@ -21,9 +21,13 @@ const LARGEST_PER_PLACE = 20
 const STORAGE_TTL_MS = 10 * 60_000
 // Entries of one folder read side by side; nested folders multiply it, so it stays small.
 const WALK_BATCH = 8
-// What the journal keeps once the logs are cleared: the last hours, enough to read an incident.
+// The size the vacuum aims at. Active files count in it and the fresh ones fill it after a rotation,
+// so a clearing keeps no archive: the journal starts over.
 const JOURNAL_KEPT_MIB = 16
 const JOURNAL_KEPT_BYTES = JOURNAL_KEPT_MIB * 1024 ** 2
+// A vacuum only deletes archived files, and journald archives a file only once it is full: rotating
+// first is what lets the journal really shrink.
+const JOURNAL_CLEAR = ['journalctl', '--rotate', `--vacuum-size=${JOURNAL_KEPT_MIB}M`]
 
 // A cache listed once: `.npm` already holds `.npm/_cacache`.
 export const STORAGE_CACHES = [...TIGHT_CACHES, ...FULL_CACHES].filter((cache, _, all) => !all.some(other => other !== cache && cache.startsWith(`${other}/`)))
@@ -152,7 +156,7 @@ async function readJournal(device: number): Promise<LogsReading> {
         .catch(() => execFileAsync('sudo', ['-n', 'journalctl', '--disk-usage'], { timeout: 10_000 }))
         .then(({ stdout }) => parseJournalDiskUsage(stdout) ?? 0)
         .catch(() => 0)
-    const canVacuum = await execFileAsync('sudo', ['-n', '-l', 'journalctl', `--vacuum-size=${JOURNAL_KEPT_MIB}M`], { timeout: 10_000 })
+    const canVacuum = await execFileAsync('sudo', ['-n', '-l', ...JOURNAL_CLEAR], { timeout: 10_000 })
         .then(() => true)
         .catch(() => false)
     return { bytes: usage, canVacuum }
@@ -288,7 +292,7 @@ export async function clearStorage(target: 'caches' | 'logs', cache: string | un
     } else if (target === 'caches') {
         await cleanRegenerableCaches('full', cleanRunner(freeBytes), sources.home)
     } else {
-        await execFileAsync('sudo', ['-n', 'journalctl', `--vacuum-size=${JOURNAL_KEPT_MIB}M`], { timeout: 60_000 }).catch(err => logger.warn({ err }, 'journal not vacuumed'))
+        await execFileAsync('sudo', ['-n', ...JOURNAL_CLEAR], { timeout: 60_000 }).catch(err => logger.warn({ err }, 'journal not vacuumed'))
         if (existsSync(updateLogPath())) truncateSync(updateLogPath(), 0)
     }
     const after = freeBytes()

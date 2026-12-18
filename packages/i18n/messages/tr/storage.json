@@ -51,7 +51,7 @@
         "clearTitle": "{name} temizlensin mi?",
         "clearBody": "Bu işlem {size} yer açar. Coworker'lar ihtiyaç duyduklarını bir sonraki kurulumda yeniden indirir.",
         "clearCta": "Temizle",
-        "clearLogsBody": "Bu işlem {size} yer açar. Son saatlerin kayıtları kalır."
+        "clearLogsBody": "Bu işlem {size} yer açar."
     },
     "overview": {
         "title": "Diski neler dolduruyor"

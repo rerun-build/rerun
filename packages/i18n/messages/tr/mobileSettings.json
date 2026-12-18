@@ -194,7 +194,7 @@
             "deleteFolderBody": "Klasör ve içindeki her şey silinir, {size} yer açılır. Geri alınamaz.",
             "clearTitle": "{name} temizlensin mi?",
             "clearBody": "Bu işlem {size} yer açar. Coworker'lar ihtiyaç duyduklarını bir sonraki kurulumda yeniden indirir.",
-            "clearLogsBody": "Bu işlem {size} yer açar. Son saatlerin kayıtları kalır."
+            "clearLogsBody": "Bu işlem {size} yer açar."
         },
         "freeAdminOnly": "Yalnızca çalışma alanının bir yöneticisi yer açabilir.",
         "freeFailed": "Bu alan boşaltılamadı. Birazdan tekrar deneyin.",

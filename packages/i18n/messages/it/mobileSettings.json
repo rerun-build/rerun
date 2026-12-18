@@ -194,7 +194,7 @@
             "deleteFolderBody": "La cartella e tutto il suo contenuto vengono eliminati, liberando {size}. Non si può annullare.",
             "clearTitle": "Svuotare {name}?",
             "clearBody": "Libera {size}. I coworker riscaricano ciò che serve alla prossima installazione.",
-            "clearLogsBody": "Libera {size}. I log delle ultime ore restano."
+            "clearLogsBody": "Libera {size}."
         },
         "freeAdminOnly": "Solo un admin del workspace può liberare spazio.",
         "freeFailed": "Impossibile liberare questo spazio. Riprova tra poco.",

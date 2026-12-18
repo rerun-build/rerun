@@ -2,6 +2,17 @@ import { randomBytes } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, resolve } from 'node:path'
+import { vi } from 'vitest'
+
+const commands = vi.hoisted(() => [] as { command: string; args: string[] }[])
+
+vi.mock('node:child_process', () => ({
+    execFile: (command: string, args: string[], ...rest: unknown[]) => {
+        commands.push({ command, args })
+        const done = rest.at(-1) as (err: Error | null, out: { stdout: string; stderr: string }) => void
+        done(null, { stdout: '', stderr: '' })
+    },
+}))
 
 const DATA = mkdtempSync(resolve(tmpdir(), 'rerun-storage-'))
 const HOME = mkdtempSync(resolve(tmpdir(), 'rerun-storage-home-'))
@@ -121,6 +132,13 @@ describe('clearing', () => {
         await clearStorage('caches', undefined, sources)
         expect(existsSync(resolve(HOME, '.npm'))).toBe(false)
         expect(existsSync(resolve(HOME, '.cache/huggingface/token'))).toBe(true)
+    })
+
+    it('rotates the journal before vacuuming it, so the logs really go', async () => {
+        commands.length = 0
+        await clearStorage('logs', undefined, sources)
+        const journal = commands.find(({ args }) => args.includes('journalctl'))
+        expect(journal).toEqual({ command: 'sudo', args: ['-n', 'journalctl', '--rotate', '--vacuum-size=16M'] })
     })
 })
 

@@ -194,7 +194,7 @@
             "deleteFolderBody": "Thư mục và mọi thứ bên trong sẽ bị xóa, giải phóng {size}. Không thể hoàn tác.",
             "clearTitle": "Dọn {name}?",
             "clearBody": "Thao tác này giải phóng {size}. Coworker sẽ tải lại những gì cần trong lần cài đặt tiếp theo.",
-            "clearLogsBody": "Thao tác này giải phóng {size}. Nhật ký của vài giờ gần nhất vẫn được giữ."
+            "clearLogsBody": "Giải phóng {size}."
         },
         "freeAdminOnly": "Chỉ quản trị viên của workspace mới có thể giải phóng dung lượng.",
         "freeFailed": "Không thể giải phóng dung lượng này. Hãy thử lại sau giây lát.",

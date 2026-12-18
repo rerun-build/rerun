@@ -51,7 +51,7 @@
         "clearTitle": "清除 {name}？",
         "clearBody": "這會釋放 {size}。同事下次安裝時會重新下載所需內容。",
         "clearCta": "清除",
-        "clearLogsBody": "這會釋放 {size}。最近幾小時的記錄會保留。"
+        "clearLogsBody": "這會釋放 {size}。"
     },
     "overview": {
         "title": "磁碟被什麼佔用"

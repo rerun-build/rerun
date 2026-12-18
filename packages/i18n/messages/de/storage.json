@@ -51,7 +51,7 @@
         "clearTitle": "{name} leeren?",
         "clearBody": "Das gibt {size} frei. Die Coworker laden bei ihrer nächsten Installation neu herunter, was sie brauchen.",
         "clearCta": "Leeren",
-        "clearLogsBody": "Das gibt {size} frei. Die Logs der letzten Stunden bleiben."
+        "clearLogsBody": "Das gibt {size} frei."
     },
     "overview": {
         "title": "Was die Festplatte füllt"

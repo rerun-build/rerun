@@ -194,7 +194,7 @@
             "deleteFolderBody": "Le dossier et tout son contenu partent, ce qui libère {size}. Action irréversible.",
             "clearTitle": "Vider {name} ?",
             "clearBody": "Cela libère {size}. Les coworkers retéléchargeront ce dont ils ont besoin à leur prochaine installation.",
-            "clearLogsBody": "Cela libère {size}. Les journaux des dernières heures restent."
+            "clearLogsBody": "Cela libère {size}."
         },
         "freeAdminOnly": "Seul un admin du workspace peut libérer de l’espace.",
         "freeFailed": "Impossible de libérer cet espace. Réessayez dans un instant.",

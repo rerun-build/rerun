@@ -53,7 +53,7 @@ The **Overview** tab starts with **Free now**: the caches and the logs, which go
 
 The **Largest files** tab lists the largest files and folders of the whole machine that can be deleted, filtered by **Coworkers**, **Shared**, **Uploads** or **Caches**. Tick several files to delete them at once; a cache is not ticked, it has its own **Clear** button. A database, a coworker's memory, its skills, its browser and the Brain are shown but cannot be deleted from here.
 
-Everything that leaves the disk is confirmed first, with the space it frees, and cannot be undone. Clearing the logs keeps the last 16 MB of the system journal; on a self-hosted server whose engine cannot run `journalctl` with `sudo`, only the engine's update log is cleared. Clearing the caches never removes the Hugging Face sign-in of a coworker.
+Everything that leaves the disk is confirmed first, with the space it frees, and cannot be undone. Clearing the logs empties the system journal, past entries included; on a self-hosted server whose engine cannot run `journalctl` with `sudo`, only the engine's update log is cleared. Clearing the caches never removes the Hugging Face sign-in of a coworker.
 
 Every member can open the page, but only an admin of the workspace can delete a file or clear a cache. A member kept out of some Boxes sees the coworkers of those Boxes on one **Other coworkers** line, without their names or files. **Add storage** opens the **Machine** tile of [Billing](/billing#machine-sizes) for an admin of a workspace that sells storage; it is absent on a self-hosted server and in the mobile app.
 

@@ -194,7 +194,7 @@
             "deleteFolderBody": "De map en alles erin verdwijnen, wat {size} vrijmaakt. Dit kan niet ongedaan worden gemaakt.",
             "clearTitle": "{name} leegmaken?",
             "clearBody": "Dit maakt {size} vrij. Coworkers downloaden wat ze nodig hebben opnieuw bij hun volgende installatie.",
-            "clearLogsBody": "Dit maakt {size} vrij. De logs van de laatste uren blijven."
+            "clearLogsBody": "Dit maakt {size} vrij."
         },
         "freeAdminOnly": "Alleen een admin van de workspace kan ruimte vrijmaken.",
         "freeFailed": "Kon deze ruimte niet vrijmaken. Probeer het zo opnieuw.",

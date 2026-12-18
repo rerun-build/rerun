@@ -51,7 +51,7 @@
         "clearTitle": "Svuotare {name}?",
         "clearBody": "Libera {size}. I coworker riscaricano ciò che serve alla prossima installazione.",
         "clearCta": "Svuota",
-        "clearLogsBody": "Libera {size}. I log delle ultime ore restano."
+        "clearLogsBody": "Libera {size}."
     },
     "overview": {
         "title": "Cosa riempie il disco"
