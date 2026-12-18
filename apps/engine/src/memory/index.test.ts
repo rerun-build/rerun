@@ -22,7 +22,8 @@ vi.mock('../db/repos/memories.js', () => ({
 }))
 
 const { beforeEach, describe, expect, it } = await import('vitest')
-const { buildMemoryIndex } = await import('./index.js')
+const { buildMemoryIndex, MEMORY_INDEX_MAX_CHARS } = await import('./index.js')
+const { wholeWorkspaceState, workspaceStateUpdate } = await import('../agents/workspace-state.js')
 
 const recent = new Date().toISOString()
 const longAgo = new Date(Date.now() - 400 * 24 * 3_600_000).toISOString()
@@ -100,5 +101,40 @@ describe('buildMemoryIndex', () => {
         const exact = 'y'.repeat(120)
         state.files = [file('long', `\n   \n  ${long}  \nsecond line`, '2026-01-01T00:00:00.000Z'), file('exact', exact, '2026-02-01T00:00:00.000Z'), file('blank', '   ', '2026-03-01T00:00:00.000Z')]
         expect(listed(await buildMemoryIndex('a'))).toEqual([`- (note) ${'x'.repeat(117)}...`, `- (note) ${exact}`, '- (note) '])
+    })
+
+    // RER-1390: 1,406 memories made an index of 189,000 characters, past the compaction threshold on its own.
+    describe('past its budget', () => {
+        const at = (i: number) => new Date(Date.UTC(2026, 0, 1) + i * 60_000).toISOString()
+        const many = (count: number) => Array.from({ length: count }, (_, i) => file(`m${String(i).padStart(5, '0')}`, `memory ${i} ${'w'.repeat(110)}`, at(i)))
+
+        it('lists the newest memories that fit, oldest first, and counts the older ones', async () => {
+            state.files = many(1406)
+            const index = await buildMemoryIndex('a')
+            const lines = listed(index)
+            expect(lines.join('\n').length).toBeLessThanOrEqual(MEMORY_INDEX_MAX_CHARS)
+            expect(lines.at(-1)).toContain('memory 1405 ')
+            expect(lines.map(line => Number(line.split(' ')[3]))).toEqual(lines.map((_, i) => 1406 - lines.length + i))
+            expect(index.startsWith('This is an index of your most recent memories.')).toBe(true)
+            expect(index).toContain(`\n\n${1406 - lines.length} older memories are not listed; memory_recall searches them.`)
+        })
+
+        it('keeps the dormant note after the count of older memories', async () => {
+            state.files = [...many(1406), file('stale', 'faded', longAgo)]
+            state.rows = [row('stale', longAgo)]
+            const index = await buildMemoryIndex('a')
+            expect(index).toMatch(/older memories are not listed; memory_recall searches them\.\n\n1 dormant memory is not listed;/)
+        })
+
+        it('changes a few lines of the state when a memory is written, never the whole index', async () => {
+            state.files = many(1406)
+            const before = wholeWorkspaceState(`<memory_index>\n${await buildMemoryIndex('a')}\n</memory_index>`)
+            state.files = many(1407)
+            const after = `<memory_index>\n${await buildMemoryIndex('a')}\n</memory_index>`
+            const update = workspaceStateUpdate(after, [{ role: 'user', content: [{ type: 'text', text: before, providerOptions: { rerun: { context: true } } }] }])
+            expect(update).toContain('<memory_index_changes>')
+            expect(update).toContain('memory 1406 ')
+            expect(update.length).toBeLessThan(2_000)
+        })
     })
 })
