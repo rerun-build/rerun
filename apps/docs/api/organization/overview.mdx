@@ -144,6 +144,10 @@ The API gives and takes back credit already in your reserve. To buy credit, use 
 
 `GET /access` and `PUT /access` read and replace what the clients of your workspaces may do by default: each feature on or off, and `coworkerConfig` (`edit`, `view` or `hidden`). `GET /workspaces/{workspaceId}/access` and `PUT /workspaces/{workspaceId}/access` do the same for one workspace; `settings: null` puts it back on your defaults. Your API key and your team are never held back. See [Access](/organizations#access) for what each feature covers.
 
+## Region and features of your clients
+
+`GET /ai-data` and `PUT /ai-data` (owners) read and replace the defaults of your workspaces: the OpenRouter `region` (`global`, `eu` or `us`), the `helpers` that read workspace content, and `workspacesMayChange`. `GET /workspaces/{workspaceId}/ai-data` and `PUT /workspaces/{workspaceId}/ai-data` do the same for one workspace; `settings: null` puts it back on your defaults. `createWorkspace` takes an `aiData` of its own, and a workspace's `aiData` is null while it follows your defaults. A regional route is refused when the OpenRouter key that pays for it cannot reach it. See [Privacy](/organizations#privacy).
+
 ## Templates
 
 A template copies coworkers of one of your workspaces, to install them in others. It stays in your organization: never reviewed by Rerun, never priced, never listed outside it. See [Templates](/organizations#templates).

@@ -44,6 +44,10 @@ Screening catches most planted orders, not all of them: an attacker can keep rew
 
 A coworker keeps full access to its machine. Everything it can do there, a planted order that got through can ask it to do. Keep the [Vault](/vault) and the apps you connect to what the coworker needs.
 
+## Turning it off
+
+A workspace admin can turn screening off on the [Privacy](/privacy#features) page, under **Injection protection**: outside text is still marked, and nothing is screened or withheld. It is also off for a workspace on the Europe region, which has no provider for the screening model.
+
 ## Self-hosted
 
 Screening runs when the server has an `OPENROUTER_API_KEY`. `RERUN_SCREEN_MODEL` and `RERUN_SCREEN_THRESHOLD` choose the model and how sure it has to be: see [configuration](/self-host/configuration). Without a key, outside text is still marked, and nothing is screened.

@@ -1,0 +1,55 @@
+---
+title: "Privacy"
+description: "Choose where the AI Rerun pays for runs, and turn off the features that read your workspace's content."
+---
+
+The **Privacy** page of the workspace settings decides two things: the region of the AI providers Rerun pays for, and which of Rerun's own features may read your workspace's content. Only a workspace admin changes it; every member sees it.
+
+## Region
+
+Rerun reaches its AI providers through OpenRouter. The region picks the OpenRouter route your workspace uses:
+
+| Region | Route | What it means |
+| --- | --- | --- |
+| **Anywhere** | `openrouter.ai` | Every model, from any provider. The default |
+| **Europe** | `eu.openrouter.ai` | Only providers that run in the European Union |
+| **United States** | `us.openrouter.ai` | Only providers that run in the United States |
+
+The region covers what Rerun pays for, on your workspace's behalf:
+
+- the [Rerun credit](/usage): every coworker and the Chief of Staff running on Rerun's models
+- the titles of your conversations and of the runs of your routines, the names Rerun suggests, the schedules you type in words
+- the embeddings of your messages, which let a coworker recall its memories
+- the transcription of your voice messages and of the voice notes a connected app brings
+- the search a coworker runs among the apps it can connect
+- the coworkers Rerun recommends to you by email
+
+It does not cover the AI providers you connect yourself (your own API key, your Claude or ChatGPT plan): those reach their provider directly. Reading your company's public website at setup goes through the global route. OpenRouter keeps its own account and billing data in the United States whatever the region.
+
+### Models a region does not offer
+
+A region only offers the models one of its providers serves. When you pick **Europe** or **United States**, the page lists the coworkers whose model the region does not offer. Such a coworker stops with an error that says so on its next run: give it another model, or pick another region.
+
+On **United States**, the embeddings run on OpenAI, a US provider, through the global route, which keeps the vectors of your memories the same.
+
+## Features
+
+Some of Rerun's features send part of your workspace's content to a decision model to work. Each one can be turned off:
+
+| Feature | What it reads | Turned off |
+| --- | --- | --- |
+| **Injection protection** | What a coworker reads from outside: web pages, what a connected app returns, a message that starts a trigger | Outside content reaches your coworkers unchecked, and nothing is withheld. See [Prompt injection](/prompt-injection) |
+| **Smart routing** | The first message of a conversation, a routine or a trigger | Every run keeps its coworker's model. See [Smart routing](/agents/configure#smart-routing) |
+| **Chief of Staff check-ins** | A summary of the workspace's day | The Chief of Staff decides by its own rules when it [checks in](/chief-of-staff#check-ins) |
+| **Industry detection** | Your company's website or description, at setup | The board starts from the universal Boxes |
+| **Coworker suggestions** | What Rerun knows of your company | Suggested coworkers keep the order they were written in, unranked |
+
+Every feature is on by default. On **Europe**, they are all off, because the decision model has no provider in the European Union: the switches turn back to your choices when you pick another region.
+
+## Organizations
+
+In a workspace an [organization](/organizations#privacy) runs, the organization sets the region and the features. Its admins can still change them unless the organization says otherwise, in which case the page reads **Set by** and the name of the organization.
+
+## Self-hosted
+
+The same page is there. **Europe** and **United States** need the key of an OpenRouter Business account: saving a region checks that `OPENROUTER_API_KEY` reaches its route, and refuses it otherwise. Embeddings follow the region unless you set `RERUN_EMBED_BASE_URL`. In Europe, voice messages are transcribed by `RERUN_TRANSCRIBE_EU_MODEL`: see [Configuration](/self-host/configuration#ai).
