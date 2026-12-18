@@ -496,7 +496,6 @@
     "app": {
         "download": "نزّل التطبيق",
         "appStore": "تنزيل من App Store",
-        "testFlight": "احصل عليه على TestFlight",
         "playStore": "احصل عليه من Google Play",
         "menu": "macOS وWindows وLinux",
         "desktop": "تطبيق سطح المكتب",

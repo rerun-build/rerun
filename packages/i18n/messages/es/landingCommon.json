@@ -496,7 +496,6 @@
     "app": {
         "download": "Descargar app",
         "appStore": "Descárgalo en el App Store",
-        "testFlight": "Pruébalo en TestFlight",
         "playStore": "Disponible en Google Play",
         "menu": "macOS, Windows y Linux",
         "desktop": "App de escritorio",

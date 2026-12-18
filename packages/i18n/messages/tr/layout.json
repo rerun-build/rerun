@@ -268,7 +268,6 @@
         "scan": "Telefonunuzun kamerasıyla tarayın",
         "qrLabel": "Mobil uygulamayı indirmek için QR kodu",
         "appStore": "App Store",
-        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

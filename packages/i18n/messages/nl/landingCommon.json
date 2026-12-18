@@ -496,7 +496,6 @@
     "app": {
         "download": "App downloaden",
         "appStore": "Download in de App Store",
-        "testFlight": "Download via TestFlight",
         "playStore": "Ontdek het op Google Play",
         "menu": "macOS, Windows en Linux",
         "desktop": "Desktop-app",

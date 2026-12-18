@@ -492,7 +492,7 @@
             },
             "phone": {
                 "question": "Posso usar o Rerun pelo celular?",
-                "answer": "Sim. O Rerun tem app próprio na App Store (TestFlight na UE) e no Google Play: quadro, conversas e aprovações, feitos para a tela pequena."
+                "answer": "Sim. O Rerun tem app próprio na App Store e no Google Play: quadro, conversas e aprovações, feitos para a tela pequena."
             },
             "billing": {
                 "question": "Como funciona a cobrança? Pago por pessoa?",

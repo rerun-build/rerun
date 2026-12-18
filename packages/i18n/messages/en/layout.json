@@ -321,7 +321,6 @@
         "scan": "Scan with your phone's camera",
         "qrLabel": "QR code to download the mobile app",
         "appStore": "App Store",
-        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

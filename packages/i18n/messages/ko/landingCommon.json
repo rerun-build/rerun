@@ -496,7 +496,6 @@
     "app": {
         "download": "앱 다운로드",
         "appStore": "App Store에서 다운로드하기",
-        "testFlight": "TestFlight에서 받기",
         "playStore": "Google Play에서 다운로드하기",
         "menu": "macOS, Windows, Linux",
         "desktop": "데스크톱 앱",

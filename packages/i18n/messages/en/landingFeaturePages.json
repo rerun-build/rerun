@@ -1030,7 +1030,7 @@
             "faq": {
                 "1": {
                     "question": "Is there an Android app?",
-                    "answer": "Yes. Rerun is on the App Store for iPhone and iPad (on TestFlight in the EU), and on Google Play for Android. Both open the same workspace as the web app, and a message sent from one shows up on the other."
+                    "answer": "Yes. Rerun is on the App Store for iPhone and iPad, and on Google Play for Android. Both open the same workspace as the web app, and a message sent from one shows up on the other."
                 },
                 "2": {
                     "question": "Can I approve something without opening the app?",

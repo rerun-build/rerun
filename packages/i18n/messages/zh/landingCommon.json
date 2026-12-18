@@ -496,7 +496,6 @@
     "app": {
         "download": "下载应用",
         "appStore": "在 App Store 下载",
-        "testFlight": "在 TestFlight 获取",
         "playStore": "在 Google Play 下载",
         "menu": "macOS、Windows 和 Linux",
         "desktop": "桌面应用",

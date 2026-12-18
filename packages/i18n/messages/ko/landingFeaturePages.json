@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "Android 앱이 있나요?",
-                    "answer": "네. Rerun은 iPhone과 iPad용으로 App Store(EU에서는 TestFlight)에, Android용으로 Google Play에 있어요. 둘 다 웹 앱과 같은 워크스페이스를 열고, 한쪽에서 보낸 메시지가 다른 쪽에도 표시돼요."
+                    "answer": "네. Rerun은 iPhone과 iPad용으로 App Store에, Android용으로 Google Play에 있어요. 둘 다 웹 앱과 같은 워크스페이스를 열고, 한쪽에서 보낸 메시지가 다른 쪽에도 표시돼요."
                 },
                 "2": {
                     "question": "앱을 열지 않고 승인할 수 있나요?",

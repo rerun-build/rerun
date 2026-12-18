@@ -492,7 +492,7 @@
             },
             "phone": {
                 "question": "能在手机上用 Rerun 吗？",
-                "answer": "能。Rerun 在 App Store（欧盟为 TestFlight）和 Google Play 都有自己的应用：看板、对话、审批，专为小屏幕打造。"
+                "answer": "能。Rerun 在 App Store 和 Google Play 都有自己的应用：看板、对话、审批，专为小屏幕打造。"
             },
             "billing": {
                 "question": "怎么计费？按人头吗？",

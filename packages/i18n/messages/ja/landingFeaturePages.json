@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "Androidアプリはありますか？",
-                    "answer": "はい。RerunはiPhoneとiPad向けにApp Store（EUではTestFlight）、Android向けにGoogle Playで提供中。どちらもWebアプリと同じワークスペースを開き、送ったメッセージは相互に反映されます。"
+                    "answer": "はい。RerunはiPhoneとiPad向けにApp Store、Android向けにGoogle Playで提供中。どちらもWebアプリと同じワークスペースを開き、送ったメッセージは相互に反映されます。"
                 },
                 "2": {
                     "question": "アプリを開かずに承認できますか？",

@@ -268,7 +268,6 @@
         "scan": "Mit der Kamera deines Handys scannen",
         "qrLabel": "QR-Code zum Herunterladen der mobilen App",
         "appStore": "App Store",
-        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

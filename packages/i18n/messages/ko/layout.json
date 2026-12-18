@@ -268,7 +268,6 @@
         "scan": "휴대폰 카메라로 스캔하세요",
         "qrLabel": "모바일 앱 다운로드 QR 코드",
         "appStore": "App Store",
-        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

@@ -268,7 +268,6 @@
         "scan": "Scannez avec l’appareil photo de votre téléphone",
         "qrLabel": "QR code pour télécharger l’app mobile",
         "appStore": "App Store",
-        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

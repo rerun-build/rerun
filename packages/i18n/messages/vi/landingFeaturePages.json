@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "Có ứng dụng Android không?",
-                    "answer": "Có. Rerun có trên App Store cho iPhone và iPad (TestFlight tại EU) và trên Google Play cho Android. Cả hai mở cùng workspace với ứng dụng web, tin gửi từ bên này hiện ngay ở bên kia."
+                    "answer": "Có. Rerun có trên App Store cho iPhone và iPad và trên Google Play cho Android. Cả hai mở cùng workspace với ứng dụng web, tin gửi từ bên này hiện ngay ở bên kia."
                 },
                 "2": {
                     "question": "Tôi duyệt được mà không cần mở ứng dụng không?",

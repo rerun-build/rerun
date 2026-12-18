@@ -268,7 +268,6 @@
         "scan": "Quét bằng camera điện thoại",
         "qrLabel": "Mã QR để tải ứng dụng di động",
         "appStore": "App Store",
-        "testFlight": "TestFlight",
         "playStore": "Google Play"
     },
     "mobileAppNudge": {

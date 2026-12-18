@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "יש אפליקציה ל-Android?",
-                    "answer": "כן. Rerun ב-App Store ל-iPhone ול-iPad (ב-TestFlight באיחוד האירופי), וב-Google Play ל-Android. שתיהן פותחות את אותה סביבת עבודה כמו אפליקציית הרשת, והודעה משם מופיעה כאן."
+                    "answer": "כן. Rerun ב-App Store ל-iPhone ול-iPad, וב-Google Play ל-Android. שתיהן פותחות את אותה סביבת עבודה כמו אפליקציית הרשת, והודעה משם מופיעה כאן."
                 },
                 "2": {
                     "question": "אפשר לאשר משהו בלי לפתוח את האפליקציה?",

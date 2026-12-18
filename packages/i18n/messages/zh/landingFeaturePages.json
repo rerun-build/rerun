@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "有 Android 应用吗？",
-                    "answer": "有。Rerun 的 iPhone 和 iPad 版已上架 App Store（欧盟为 TestFlight），Android 版在 Google Play。两者打开的都是与网页版相同的工作区，一端发的消息会出现在另一端。"
+                    "answer": "有。Rerun 的 iPhone 和 iPad 版已上架 App Store，Android 版在 Google Play。两者打开的都是与网页版相同的工作区，一端发的消息会出现在另一端。"
                 },
                 "2": {
                     "question": "不打开应用也能批准吗？",

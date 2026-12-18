@@ -1,10 +1,9 @@
 'use client'
 
-import { detectMobileOs, MOBILE_APP_SNOOZE_DAYS, mobileAppSnoozed, mobileAppSnoozeUntil, mobileStoreUrl, readCookie, writeSharedCookie, type MobileOs } from '@rerun/contracts'
+import { detectMobileOs, MOBILE_APP_SNOOZE_DAYS, mobileAppSnoozed, mobileAppSnoozeUntil, MOBILE_STORE_URLS, readCookie, writeSharedCookie, type MobileOs } from '@rerun/contracts'
 import { useState } from 'react'
 
 import { useClientValue } from '../primitives/use-client-value'
-import { useIosStore } from '../primitives/use-ios-store'
 
 // On the parent domain: closed on rerun.build, the banner stays away on the web app too, and back.
 const SNOOZE_COOKIE = 'rerun_app_install_banner_until'
@@ -37,7 +36,6 @@ export function snoozeAppInstallBanner(now: Date): void {
 export function useAppInstallBanner(offer: boolean): { os: MobileOs; href: string; dismiss: () => void } | null {
     const os = useClientValue(readPhone, null)
     const snoozed = useClientValue(() => readAppInstallBannerSnoozed(Date.now()), true)
-    const iosStore = useIosStore()
     const [dismissed, setDismissed] = useState(false)
 
     if (!offer || os === null || snoozed || dismissed) return null
@@ -46,5 +44,5 @@ export function useAppInstallBanner(offer: boolean): { os: MobileOs; href: strin
         snoozeAppInstallBanner(new Date())
         setDismissed(true)
     }
-    return { os, href: mobileStoreUrl(os, iosStore), dismiss }
+    return { os, href: MOBILE_STORE_URLS[os], dismiss }
 }

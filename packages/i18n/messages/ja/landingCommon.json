@@ -496,7 +496,6 @@
     "app": {
         "download": "アプリをダウンロード",
         "appStore": "App Storeからダウンロード",
-        "testFlight": "TestFlightで入手",
         "playStore": "Google Playで手に入れよう",
         "menu": "macOS、Windows、Linux",
         "desktop": "デスクトップアプリ",

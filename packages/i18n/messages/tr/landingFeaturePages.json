@@ -860,7 +860,7 @@
             "faq": {
                 "1": {
                     "question": "Android uygulaması var mı?",
-                    "answer": "Evet. Rerun, iPhone ve iPad için App Store'da (AB'de TestFlight'ta), Android için Google Play'de. İkisi de web uygulamasıyla aynı çalışma alanını açar; birinden gönderilen mesaj diğerinde görünür."
+                    "answer": "Evet. Rerun, iPhone ve iPad için App Store'da, Android için Google Play'de. İkisi de web uygulamasıyla aynı çalışma alanını açar; birinden gönderilen mesaj diğerinde görünür."
                 },
                 "2": {
                     "question": "Uygulamayı açmadan bir şeyi onaylayabilir miyim?",

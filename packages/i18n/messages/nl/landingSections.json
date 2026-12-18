@@ -492,7 +492,7 @@
             },
             "phone": {
                 "question": "Kan ik Rerun op mijn telefoon gebruiken?",
-                "answer": "Ja. Rerun heeft een eigen app in de App Store (in de EU via TestFlight) en Google Play: het bord, de gesprekken en de goedkeuringen, gemaakt voor een klein scherm."
+                "answer": "Ja. Rerun heeft een eigen app in de App Store en Google Play: het bord, de gesprekken en de goedkeuringen, gemaakt voor een klein scherm."
             },
             "billing": {
                 "question": "Hoe werkt de facturatie? Betaal ik per persoon?",
