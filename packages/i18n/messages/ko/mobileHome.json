@@ -261,6 +261,7 @@
         "switchWorkspace": "워크스페이스: {name}, 워크스페이스 전환",
         "account": "계정, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
-        "noPlan": "플랜 없음"
+        "noPlan": "플랜 없음",
+        "planAndCoworkers": "{plan} · {count, plural, other {동료 #명}}"
     }
 }

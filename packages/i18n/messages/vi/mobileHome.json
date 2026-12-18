@@ -261,6 +261,7 @@
         "switchWorkspace": "Workspace {name}, đổi workspace",
         "account": "Tài khoản, {name}",
         "plan": "{plan, select, free {Miễn phí} lifetime {Trọn đời} lifetime_restricted {Trọn đời} organization {Tổ chức} other {Pro}}",
-        "noPlan": "Chưa có gói"
+        "noPlan": "Chưa có gói",
+        "planAndCoworkers": "{plan} · {count, plural, other {# coworker}}"
     }
 }

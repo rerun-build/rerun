@@ -31,6 +31,9 @@ export const workspaceSummarySchema = z.object({
     // that takes the questions, and its own legal pages (null where it has none, never Rerun's). Absent
     // for Rerun's own, from the list of workspaces, and from a server older than this.
     brand: z.object({ name: z.string(), supportEmail: z.string().nullable(), privacyUrl: z.string().nullable(), termsUrl: z.string().nullable() }).optional(),
+    // How many coworkers the caller sees in it. Only in the list of workspaces, and absent from a server
+    // older than this.
+    coworkerCount: z.number().int().optional(),
 })
 export type WorkspaceSummary = z.infer<typeof workspaceSummarySchema>
 

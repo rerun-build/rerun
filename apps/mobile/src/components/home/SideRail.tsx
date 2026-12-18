@@ -34,9 +34,10 @@ function openWebPanel(panel: WebPanel) {
     void WebBrowser.openBrowserAsync(`${environment.apiUrl}${hubPath(mobilePages.webApp, {}, { panel })}`)
 }
 
-// The plan of a workspace, as its row of the switcher says it.
-export function planLabel(workspace: Pick<WorkspaceSummary, 'plan' | 'subscribed'>, t: HomeTranslator): string {
-    return workspace.subscribed ? t('rail.plan', { plan: workspace.plan }) : t('rail.noPlan')
+// The plan of a workspace and how many coworkers it holds, as its row of the switcher says it.
+export function planLabel(workspace: Pick<WorkspaceSummary, 'plan' | 'subscribed' | 'coworkerCount'>, t: HomeTranslator): string {
+    const plan = workspace.subscribed ? t('rail.plan', { plan: workspace.plan }) : t('rail.noPlan')
+    return workspace.coworkerCount === undefined ? plan : t('rail.planAndCoworkers', { plan, count: workspace.coworkerCount })
 }
 
 // The panel of the Home: the workspace on top (its name switches to another), the places of the

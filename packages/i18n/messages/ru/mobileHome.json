@@ -261,6 +261,7 @@
         "switchWorkspace": "{name}, сменить пространство",
         "account": "Аккаунт, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
-        "noPlan": "Нет тарифа"
+        "noPlan": "Нет тарифа",
+        "planAndCoworkers": "{plan} · {count, plural, one {#} few {#} many {#} other {#}} колл."
     }
 }

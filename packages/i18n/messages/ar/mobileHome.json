@@ -261,6 +261,7 @@
         "switchWorkspace": "مساحة العمل {name}، تبديل مساحة العمل",
         "account": "الحساب، {name}",
         "plan": "{plan, select, free {مجاني} lifetime {مدى الحياة} lifetime_restricted {مدى الحياة} organization {مؤسسة} other {Pro}}",
-        "noPlan": "بلا خطة"
+        "noPlan": "بلا خطة",
+        "planAndCoworkers": "{plan} · {count, plural, one {زميل} two {زميلان} few {# زملاء} other {# زميل}}"
     }
 }

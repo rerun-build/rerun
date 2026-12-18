@@ -123,8 +123,8 @@ describe('the Home of the mobile app', () => {
         expect(me.user.supportChatToken).toBe('0b6c1f3e-5a2d-4c8e-9f17-3d2a6b8e4c51')
     })
 
-    it('lists the workspaces the account can switch to', async () => {
+    it('lists the workspaces the account can switch to, with how many coworkers each holds', async () => {
         const { GET } = await import('@/app/api/v1/workspaces/route')
-        expect(await expectContract(mobileApi.listWorkspaces, await callRoute(GET, mobileApi.listWorkspaces))).toEqual([{ id: 7, name: 'Atelier Nord', iconUrl: null, plan: 'pro', subscribed: true, role: 'admin', boxScope: 'all' }])
+        expect(await expectContract(mobileApi.listWorkspaces, await callRoute(GET, mobileApi.listWorkspaces))).toEqual([{ id: 7, name: 'Atelier Nord', iconUrl: null, plan: 'pro', subscribed: true, role: 'admin', boxScope: 'all', coworkerCount: 2 }])
     })
 })

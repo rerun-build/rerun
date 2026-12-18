@@ -9752,6 +9752,11 @@
                                                 "chiefOfStaff": {
                                                     "type": "boolean"
                                                 },
+                                                "coworkerCount": {
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
                                                 "features": {
                                                     "properties": {
                                                         "aiProviders": {
@@ -14156,6 +14161,11 @@
                                                 "chiefOfStaff": {
                                                     "type": "boolean"
                                                 },
+                                                "coworkerCount": {
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": -9007199254740991,
+                                                    "type": "integer"
+                                                },
                                                 "features": {
                                                     "properties": {
                                                         "aiProviders": {
@@ -17635,6 +17645,11 @@
                                             },
                                             "chiefOfStaff": {
                                                 "type": "boolean"
+                                            },
+                                            "coworkerCount": {
+                                                "maximum": 9007199254740991,
+                                                "minimum": -9007199254740991,
+                                                "type": "integer"
                                             },
                                             "features": {
                                                 "properties": {

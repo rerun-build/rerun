@@ -261,6 +261,7 @@
         "switchWorkspace": "Workspace {name}, van workspace wisselen",
         "account": "Account, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
-        "noPlan": "Geen abonnement"
+        "noPlan": "Geen abonnement",
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}"
     }
 }

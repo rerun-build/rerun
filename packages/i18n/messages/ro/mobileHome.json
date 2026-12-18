@@ -261,6 +261,7 @@
         "switchWorkspace": "{name}, schimbați spațiul",
         "account": "Cont, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
-        "noPlan": "Fără abonament"
+        "noPlan": "Fără abonament",
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}"
     }
 }

@@ -261,6 +261,7 @@
         "switchWorkspace": "Çalışma alanı {name}, çalışma alanını değiştir",
         "account": "Hesap, {name}",
         "plan": "{plan, select, free {Ücretsiz} lifetime {Ömür boyu} lifetime_restricted {Ömür boyu} organization {Kuruluş} other {Pro}}",
-        "noPlan": "Plan yok"
+        "noPlan": "Plan yok",
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworker}}"
     }
 }

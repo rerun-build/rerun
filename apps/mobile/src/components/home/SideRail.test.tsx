@@ -12,8 +12,8 @@ const mockMe = {
     workspace: { id: 1, name: 'Acme', iconUrl: null, plan: 'pro', subscribed: true } as Record<string, unknown>,
 }
 const mockWorkspaces = [
-    { id: 1, name: 'Acme', iconUrl: null, plan: 'pro', subscribed: true },
-    { id: 2, name: 'Side project', iconUrl: null, plan: 'free', subscribed: false },
+    { id: 1, name: 'Acme', iconUrl: null, plan: 'pro', subscribed: true, coworkerCount: 6 },
+    { id: 2, name: 'Side project', iconUrl: null, plan: 'free', subscribed: false, coworkerCount: 1 },
 ]
 
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }))
@@ -47,9 +47,9 @@ describe('the side rail', () => {
 
     it('switches workspace from the system menu, each with its plan', async () => {
         await render(<SideRail />)
-        await fireEvent.press(screen.getByText('Side project · No plan'))
+        await fireEvent.press(screen.getByText('Side project · No plan · 1 coworker'))
         expect(mockSwitchWorkspace).toHaveBeenCalledWith(2)
-        expect(screen.getByText('Acme · Pro')).toBeTruthy()
+        expect(screen.getByText('Acme · Pro · 6 coworkers')).toBeTruthy()
     })
 
     it('opens the settings, and the Vault on the web', async () => {
@@ -86,9 +86,10 @@ describe('the side rail', () => {
 
 describe('planLabel', () => {
     const t = translatorFor('mobileHome')
-    it('names the plan of a subscribed workspace, and says when there is none', () => {
+    it('names the plan of a subscribed workspace, says when there is none, and counts its coworkers', () => {
         expect(planLabel({ plan: 'lifetime_restricted', subscribed: true }, t)).toBe('Lifetime')
         expect(planLabel({ plan: 'base', subscribed: true }, t)).toBe('Pro')
         expect(planLabel({ plan: 'pro', subscribed: false }, t)).toBe('No plan')
+        expect(planLabel({ plan: 'pro', subscribed: true, coworkerCount: 3 }, t)).toBe('Pro · 3 coworkers')
     })
 })

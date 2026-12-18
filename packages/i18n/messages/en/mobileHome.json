@@ -293,6 +293,7 @@
         "switchWorkspace": "Workspace {name}, switch workspace",
         "account": "Account, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
-        "noPlan": "No plan"
+        "noPlan": "No plan",
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}"
     }
 }

@@ -261,6 +261,7 @@
         "switchWorkspace": "ワークスペース{name}、ワークスペースを切り替え",
         "account": "アカウント、{name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
-        "noPlan": "プランなし"
+        "noPlan": "プランなし",
+        "planAndCoworkers": "{plan} · {count, plural, other {#コワーカー}}"
     }
 }

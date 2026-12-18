@@ -261,6 +261,7 @@
         "switchWorkspace": "工作区 {name}，切换工作区",
         "account": "账户，{name}",
         "plan": "{plan, select, free {免费} lifetime {终身} lifetime_restricted {终身} organization {组织} other {Pro}}",
-        "noPlan": "无套餐"
+        "noPlan": "无套餐",
+        "planAndCoworkers": "{plan} · {count, plural, other {# 位同事}}"
     }
 }

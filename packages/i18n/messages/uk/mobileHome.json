@@ -261,6 +261,7 @@
         "switchWorkspace": "Робочий простір {name}, змінити робочий простір",
         "account": "Акаунт, {name}",
         "plan": "{plan, select, free {Безкоштовний} lifetime {Довічний} lifetime_restricted {Довічний} organization {Організація} other {Pro}}",
-        "noPlan": "Без плану"
+        "noPlan": "Без плану",
+        "planAndCoworkers": "{plan} · {count, plural, one {#} few {#} many {#} other {#}} кол."
     }
 }
