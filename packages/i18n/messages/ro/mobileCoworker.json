@@ -87,16 +87,10 @@
         "title": "Coworker nou",
         "nameLabel": "Nume",
         "namePlaceholder": "Scout",
-        "stage": {
-            "name": "Cum mă cheamă?",
-            "look": "Cum arăt?",
-            "box": "Unde lucrez?"
-        },
-        "next": "Înainte",
-        "back": "Înapoi",
-        "chatWith": "Discutați cu {name}",
-        "pausedTitle": "{name} este suspendat",
-        "pausedMessage": "Abonamentul nu mai are locuri libere pentru coworkeri. Treceți la Pro pe rerun.build pentru coworkeri nelimitați.",
+        "boxLabel": "Box",
+        "create": "Creați",
+        "createNamed": "Creați {name}",
+        "creating": "Se creează…",
         "failed": "Coworkerul nu a putut fi creat"
     },
     "look": {
@@ -106,8 +100,9 @@
         "saveFailed": "Nu am putut salva aspectul",
         "readFailed": "Aspectul nu a putut fi citit",
         "close": "Închideți",
-        "shuffle": "Aleatoriu",
-        "reset": "Implicit",
+        "done": "Gata",
+        "roll": "Alt aspect aleatoriu",
+        "faceAndSticker": "Chip și abțibild",
         "color": "Culoare",
         "material": "Material",
         "face": "Față",
@@ -200,5 +195,11 @@
             "teal": "Verde-albăstrui",
             "graphite": "Grafit"
         }
+    },
+    "profile": {
+        "tabs": {}
+    },
+    "routineEdit": {
+        "rhythms": {}
     }
 }

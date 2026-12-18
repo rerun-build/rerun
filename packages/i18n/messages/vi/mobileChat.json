@@ -458,5 +458,6 @@
         "ack3": "Ừm, đợi chút.",
         "ack4": "Ok, để mình kiểm tra.",
         "hangingWords": "và, nhưng, nên, hoặc, vì, mà, là, của, với, thì, ờ, ừm, à"
-    }
+    },
+    "paused": {}
 }

@@ -458,5 +458,6 @@
         "ack3": "Hmm, momentje.",
         "ack4": "Oké, ik check het.",
         "hangingWords": "en, maar, dus, of, omdat, dat, de, het, een, te, van, met, eh, uh, ehm"
-    }
+    },
+    "paused": {}
 }

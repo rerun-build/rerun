@@ -54,6 +54,8 @@ async function renderEditor(look: CoworkerLook | null | undefined = WORN, listIc
     return { onSave, listIcons, shrinkPicture, save }
 }
 
+const openFace = () => fireEvent.press(screen.getByRole('button', { name: 'Face and sticker' }))
+
 describe('the appearance sheet of a coworker', () => {
     it('saves nothing until something changed, then the look tried on', async () => {
         const { onSave, save } = await renderEditor()
@@ -64,22 +66,23 @@ describe('the appearance sheet of a coworker', () => {
         expect(onSave).toHaveBeenCalledWith({ ...WORN, color: '#ff6a13' })
     })
 
-    it('gives back the look hashed from its id with Default', async () => {
-        const { onSave, save } = await renderEditor()
-        await fireEvent.press(screen.getByRole('button', { name: 'Default' }))
+    it('draws another look with the die, the sticker kept', async () => {
+        const { onSave, save } = await renderEditor({ ...WORN, sticker: { kind: 'emoji', emoji: '🦊' } })
+        await fireEvent.press(screen.getByLabelText('Another look at random'))
         await save()
-        expect(onSave).toHaveBeenCalledWith(null)
+        expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ sticker: { kind: 'emoji', emoji: '🦊' }, material: expect.any(String) }))
     })
 
-    it('titles the eyes and the mouth of the Face tab', async () => {
+    it('titles the eyes and the mouth behind Face and sticker', async () => {
         await renderEditor()
-        await fireEvent.press(screen.getByRole('tab', { name: 'Face' }))
+        await openFace()
         expect(screen.getByText('Eyes')).toBeTruthy()
         expect(screen.getByText('Mouth')).toBeTruthy()
     })
 
     it('puts an icon of the pack on its top, the rest of the look kept', async () => {
         const { onSave, listIcons, save } = await renderEditor()
+        await openFace()
         await fireEvent.press(screen.getByRole('tab', { name: 'Sticker' }))
         await waitFor(() => expect(screen.getByRole('button', { name: 'Rocket' })).toBeTruthy())
         expect(listIcons).toHaveBeenCalledWith('', 0)
@@ -91,6 +94,7 @@ describe('the appearance sheet of a coworker', () => {
 
     it('wears an emoji typed in the search field', async () => {
         const { onSave, save } = await renderEditor()
+        await openFace()
         await fireEvent.press(screen.getByRole('tab', { name: 'Sticker' }))
         await fireEvent.press(screen.getByRole('tab', { name: 'Emoji' }))
         await fireEvent.changeText(screen.getByTestId('sticker-search'), '🦊')
@@ -102,6 +106,7 @@ describe('the appearance sheet of a coworker', () => {
 
     it('prints a picture once the hub shrank it', async () => {
         const { onSave, shrinkPicture, save } = await renderEditor()
+        await openFace()
         await fireEvent.press(screen.getByRole('tab', { name: 'Sticker' }))
         await fireEvent.press(screen.getByRole('tab', { name: 'Picture' }))
         await fireEvent.press(screen.getByRole('button', { name: 'Choose a picture' }))
@@ -121,6 +126,7 @@ describe('the appearance sheet of a coworker', () => {
         let answerOld: (page: StickerIconPage) => void = () => {}
         const listIcons = jest.fn((q: string) => (q === 'r' ? new Promise<StickerIconPage>(resolve => (answerOld = resolve)) : Promise.resolve(q === 'ro' ? { total: 1, icons: [{ name: 'Robot2', svg: '<svg/>' }] } : PAGE)))
         await renderEditor(WORN, listIcons)
+        await openFace()
         await fireEvent.press(screen.getByRole('tab', { name: 'Sticker' }))
         await waitFor(() => expect(screen.getByRole('button', { name: 'Rocket' })).toBeTruthy())
         await fireEvent.changeText(screen.getByTestId('sticker-search'), 'r')
@@ -134,8 +140,8 @@ describe('the appearance sheet of a coworker', () => {
 
     it('keeps a sticker it wears when its colour changes', async () => {
         const { onSave, save } = await renderEditor({ ...WORN, sticker: { kind: 'image', src: PICTURE } })
-        await fireEvent.press(screen.getByRole('button', { name: 'Teal' }))
+        await fireEvent.press(screen.getByRole('button', { name: 'Orange' }))
         await save()
-        expect(onSave).toHaveBeenCalledWith({ ...WORN, color: '#0e9f8e', sticker: { kind: 'image', src: PICTURE } })
+        expect(onSave).toHaveBeenCalledWith({ ...WORN, color: '#ff6a13', sticker: { kind: 'image', src: PICTURE } })
     })
 })

@@ -458,5 +458,6 @@
         "ack3": "Hmm, bir saniye.",
         "ack4": "Tamam, kontrol edeyim.",
         "hangingWords": "ve, ama, yani, veya, çünkü, ki, bir, şu, bu, ile, işte, şey, ee, hani"
-    }
+    },
+    "paused": {}
 }

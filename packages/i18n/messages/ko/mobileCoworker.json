@@ -87,16 +87,10 @@
         "title": "새 동료",
         "nameLabel": "이름",
         "namePlaceholder": "Scout",
-        "stage": {
-            "name": "제 이름은 뭐예요?",
-            "look": "저는 어떻게 생겼나요?",
-            "box": "저는 어디서 일하나요?"
-        },
-        "next": "다음",
-        "back": "이전",
-        "chatWith": "{name} 채팅 시작",
-        "pausedTitle": "{name} 동료가 일시 중지됨",
-        "pausedMessage": "요금제에 남은 동료 자리가 없어요. rerun.build에서 Pro를 시작하면 동료를 무제한으로 쓸 수 있어요.",
+        "boxLabel": "Box",
+        "create": "만들기",
+        "createNamed": "{name} 만들기",
+        "creating": "만드는 중…",
         "failed": "동료를 만들지 못했어요"
     },
     "look": {
@@ -106,8 +100,9 @@
         "saveFailed": "외형을 저장하지 못했어요",
         "readFailed": "외형을 불러오지 못했어요",
         "close": "닫기",
-        "shuffle": "무작위",
-        "reset": "기본값",
+        "done": "완료",
+        "roll": "다른 외형 무작위로",
+        "faceAndSticker": "얼굴과 스티커",
         "color": "색상",
         "material": "재질",
         "face": "얼굴",
@@ -200,5 +195,11 @@
             "teal": "청록",
             "graphite": "그래파이트"
         }
+    },
+    "profile": {
+        "tabs": {}
+    },
+    "routineEdit": {
+        "rhythms": {}
     }
 }

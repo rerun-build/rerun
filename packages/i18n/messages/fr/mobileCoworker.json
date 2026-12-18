@@ -87,16 +87,10 @@
         "title": "Nouveau coworker",
         "nameLabel": "Nom",
         "namePlaceholder": "Scout",
-        "stage": {
-            "name": "Comment je m'appelle ?",
-            "look": "À quoi je ressemble ?",
-            "box": "Où est-ce que je travaille ?"
-        },
-        "next": "Suivant",
-        "back": "Retour",
-        "chatWith": "Discuter avec {name}",
-        "pausedTitle": "{name} est en pause",
-        "pausedMessage": "Votre forfait n'a plus de place libre pour un coworker. Passez à Pro sur rerun.build pour des coworkers illimités.",
+        "boxLabel": "Box",
+        "create": "Créer",
+        "createNamed": "Créer {name}",
+        "creating": "Création…",
         "failed": "Impossible de créer le coworker"
     },
     "look": {
@@ -106,8 +100,9 @@
         "saveFailed": "Impossible d’enregistrer l’apparence",
         "readFailed": "Impossible de lire l’apparence",
         "close": "Fermer",
-        "shuffle": "Au hasard",
-        "reset": "Par défaut",
+        "done": "Terminé",
+        "roll": "Un autre look au hasard",
+        "faceAndSticker": "Visage et sticker",
         "color": "Couleur",
         "material": "Matière",
         "face": "Visage",
@@ -200,5 +195,11 @@
             "teal": "Bleu canard",
             "graphite": "Graphite"
         }
+    },
+    "profile": {
+        "tabs": {}
+    },
+    "routineEdit": {
+        "rhythms": {}
     }
 }

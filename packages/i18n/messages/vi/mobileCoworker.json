@@ -87,16 +87,10 @@
         "title": "Coworker mới",
         "nameLabel": "Tên",
         "namePlaceholder": "Scout",
-        "stage": {
-            "name": "Tên tôi là gì?",
-            "look": "Tôi trông thế nào?",
-            "box": "Tôi làm việc ở đâu?"
-        },
-        "next": "Tiếp theo",
-        "back": "Quay lại",
-        "chatWith": "Trò chuyện với {name}",
-        "pausedTitle": "{name} đang tạm dừng",
-        "pausedMessage": "Gói của bạn không còn chỗ trống cho coworker. Hãy bắt đầu Pro tại rerun.build để dùng coworker không giới hạn.",
+        "boxLabel": "Box",
+        "create": "Tạo",
+        "createNamed": "Tạo {name}",
+        "creating": "Đang tạo…",
         "failed": "Không thể tạo coworker"
     },
     "look": {
@@ -106,8 +100,9 @@
         "saveFailed": "Không thể lưu diện mạo",
         "readFailed": "Không thể đọc giao diện",
         "close": "Đóng",
-        "shuffle": "Ngẫu nhiên",
-        "reset": "Mặc định",
+        "done": "Xong",
+        "roll": "Diện mạo ngẫu nhiên khác",
+        "faceAndSticker": "Khuôn mặt và sticker",
         "color": "Màu sắc",
         "material": "Chất liệu",
         "face": "Khuôn mặt",
@@ -200,5 +195,11 @@
             "teal": "Xanh mòng két",
             "graphite": "Xám than chì"
         }
+    },
+    "profile": {
+        "tabs": {}
+    },
+    "routineEdit": {
+        "rhythms": {}
     }
 }

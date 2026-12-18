@@ -458,5 +458,6 @@
         "ack3": "Mmm, un secondo.",
         "ack4": "Ok, verifico.",
         "hangingWords": "e, ma, quindi, o, perché, che, il, la, un, di, con, ehm, eh, cioè"
-    }
+    },
+    "paused": {}
 }

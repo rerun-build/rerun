@@ -87,16 +87,10 @@
         "title": "زميل جديد",
         "nameLabel": "الاسم",
         "namePlaceholder": "Scout",
-        "stage": {
-            "name": "ما اسمي؟",
-            "look": "كيف أبدو؟",
-            "box": "أين أعمل؟"
-        },
-        "next": "التالي",
-        "back": "رجوع",
-        "chatWith": "الدردشة مع {name}",
-        "pausedTitle": "{name} متوقف مؤقتًا",
-        "pausedMessage": "لا تتضمن خطتك مكانًا متاحًا لزميل جديد. اشترك في Pro على rerun.build لزملاء بلا حدود.",
+        "boxLabel": "Box",
+        "create": "إنشاء",
+        "createNamed": "إنشاء {name}",
+        "creating": "جارٍ الإنشاء…",
         "failed": "تعذّر إنشاء الزميل"
     },
     "look": {
@@ -106,8 +100,9 @@
         "saveFailed": "تعذّر حفظ المظهر",
         "readFailed": "تعذّرت قراءة المظهر",
         "close": "إغلاق",
-        "shuffle": "عشوائي",
-        "reset": "افتراضي",
+        "done": "تم",
+        "roll": "مظهر آخر عشوائي",
+        "faceAndSticker": "الوجه والملصق",
         "color": "اللون",
         "material": "الخامة",
         "face": "الوجه",
@@ -200,5 +195,11 @@
             "teal": "أزرق مخضر",
             "graphite": "غرافيتي"
         }
+    },
+    "profile": {
+        "tabs": {}
+    },
+    "routineEdit": {
+        "rhythms": {}
     }
 }

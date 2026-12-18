@@ -87,16 +87,10 @@
         "title": "עמית חדש",
         "nameLabel": "שם",
         "namePlaceholder": "סקאוט",
-        "stage": {
-            "name": "איך קוראים לי?",
-            "look": "איך אני נראה?",
-            "box": "איפה אני עובד?"
-        },
-        "next": "הבא",
-        "back": "חזרה",
-        "chatWith": "צ'אט עם {name}",
-        "pausedTitle": "{name} מושהה",
-        "pausedMessage": "בתוכנית שלך אין מקום פנוי לעמית. אפשר להתחיל Pro ב-rerun.build לעמיתים ללא הגבלה.",
+        "boxLabel": "Box",
+        "create": "ליצור",
+        "createNamed": "ליצור את {name}",
+        "creating": "יוצר…",
         "failed": "לא ניתן ליצור את העמית"
     },
     "look": {
@@ -106,8 +100,9 @@
         "saveFailed": "לא ניתן לשמור את המראה",
         "readFailed": "לא ניתן לקרוא את המראה",
         "close": "סגירה",
-        "shuffle": "ערבוב",
-        "reset": "ברירת מחדל",
+        "done": "סיום",
+        "roll": "מראה אחר באקראי",
+        "faceAndSticker": "פנים וסטיקר",
         "color": "צבע",
         "material": "חומר",
         "face": "פנים",
@@ -200,5 +195,11 @@
             "teal": "טורקיז",
             "graphite": "גרפיט"
         }
+    },
+    "profile": {
+        "tabs": {}
+    },
+    "routineEdit": {
+        "rhythms": {}
     }
 }

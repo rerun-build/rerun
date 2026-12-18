@@ -458,5 +458,6 @@
         "ack3": "Hmm, o secundă.",
         "ack4": "Bine, verific.",
         "hangingWords": "și, dar, deci, sau, pentru că, că, un, o, de, cu, ăă, mm, adică"
-    }
+    },
+    "paused": {}
 }

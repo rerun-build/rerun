@@ -458,5 +458,6 @@
         "ack3": "Hum, une seconde.",
         "ack4": "D’accord, je vérifie.",
         "hangingWords": "et, mais, donc, ou, car, parce, que, qui, le, la, les, un, une, de, du, des, pour, avec, alors, enfin, euh, heu, bah, ben"
-    }
+    },
+    "paused": {}
 }

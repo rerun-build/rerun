@@ -458,5 +458,6 @@
         "ack3": "Hm, einen Moment.",
         "ack4": "Okay, ich prüfe das.",
         "hangingWords": "und, aber, also, oder, weil, dass, der, die, das, ein, zu, mit, äh, ähm"
-    }
+    },
+    "paused": {}
 }

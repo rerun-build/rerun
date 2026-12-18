@@ -458,5 +458,6 @@
         "ack3": "Hmm, um segundo.",
         "ack4": "Certo, vou verificar.",
         "hangingWords": "e, mas, então, ou, porque, que, o, a, um, de, com, é, hã"
-    }
+    },
+    "paused": {}
 }

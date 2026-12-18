@@ -519,5 +519,6 @@
         "ack3": "Hmm, one sec.",
         "ack4": "Okay, let me check.",
         "hangingWords": "and, but, so, or, because, that, the, a, to, of, with, uh, um"
-    }
+    },
+    "paused": {}
 }

@@ -87,16 +87,10 @@
         "title": "Yeni coworker",
         "nameLabel": "Ad",
         "namePlaceholder": "Scout",
-        "stage": {
-            "name": "Adım ne?",
-            "look": "Nasıl görünüyorum?",
-            "box": "Nerede çalışıyorum?"
-        },
-        "next": "İleri",
-        "back": "Geri",
-        "chatWith": "{name} ile sohbet et",
-        "pausedTitle": "{name} duraklatıldı",
-        "pausedMessage": "Planınızda boş coworker yeri yok. Sınırsız coworker için rerun.build adresinde Pro'yu başlatın.",
+        "boxLabel": "Box",
+        "create": "Oluştur",
+        "createNamed": "{name} oluştur",
+        "creating": "Oluşturuluyor…",
         "failed": "Coworker oluşturulamadı"
     },
     "look": {
@@ -106,8 +100,9 @@
         "saveFailed": "Görünüm kaydedilemedi",
         "readFailed": "Görünüm okunamadı",
         "close": "Kapat",
-        "shuffle": "Rastgele",
-        "reset": "Varsayılan",
+        "done": "Bitti",
+        "roll": "Rastgele başka bir görünüm",
+        "faceAndSticker": "Yüz ve çıkartma",
         "color": "Renk",
         "material": "Malzeme",
         "face": "Yüz",
@@ -200,5 +195,11 @@
             "teal": "Petrol mavisi",
             "graphite": "Grafit"
         }
+    },
+    "profile": {
+        "tabs": {}
+    },
+    "routineEdit": {
+        "rhythms": {}
     }
 }

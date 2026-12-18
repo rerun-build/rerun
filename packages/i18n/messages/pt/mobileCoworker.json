@@ -87,16 +87,10 @@
         "title": "Novo coworker",
         "nameLabel": "Nome",
         "namePlaceholder": "Scout",
-        "stage": {
-            "name": "Qual é o meu nome?",
-            "look": "Como eu sou?",
-            "box": "Onde eu trabalho?"
-        },
-        "next": "Próximo",
-        "back": "Voltar",
-        "chatWith": "Conversar com {name}",
-        "pausedTitle": "{name} está pausado",
-        "pausedMessage": "Seu plano não tem vaga livre para coworker. Assine o Pro em rerun.build para ter coworkers ilimitados.",
+        "boxLabel": "Box",
+        "create": "Criar",
+        "createNamed": "Criar {name}",
+        "creating": "Criando…",
         "failed": "Não foi possível criar o coworker"
     },
     "look": {
@@ -106,8 +100,9 @@
         "saveFailed": "Não foi possível salvar a aparência",
         "readFailed": "Não foi possível ler a aparência",
         "close": "Fechar",
-        "shuffle": "Aleatório",
-        "reset": "Padrão",
+        "done": "Concluir",
+        "roll": "Outro visual aleatório",
+        "faceAndSticker": "Rosto e adesivo",
         "color": "Cor",
         "material": "Material",
         "face": "Rosto",
@@ -200,5 +195,11 @@
             "teal": "Verde-azulado",
             "graphite": "Grafite"
         }
+    },
+    "profile": {
+        "tabs": {}
+    },
+    "routineEdit": {
+        "rhythms": {}
     }
 }
