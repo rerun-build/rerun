@@ -16,6 +16,7 @@ import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { useFileSize } from '../cards/FileCardView'
 import { Markdown } from '../Markdown'
+import { RoutineRunLabel } from './RoutineRunLines'
 import { ThreadDivider } from './ThreadDivider'
 
 const METHOD_TONES: Record<string, string> = { GET: 'cyan', POST: 'green', PUT: 'orange', PATCH: 'orange', DELETE: 'red' }
@@ -208,6 +209,21 @@ export function ScheduledRunDivider({ run, owner }: { run: Pick<ScheduledRun, 'n
                     { kind: 'link', text: t('viewPrompt'), onPress: () => setOpen(true) },
                 ]}
             />
+            <OriginSheet open={open} onClose={() => setOpen(false)} symbol="calendar-clock" title={t('promptOf', { name: run.name })}>
+                <Markdown text={run.prompt} owner={owner} />
+            </OriginSheet>
+        </>
+    )
+}
+
+// A routine run in the conversation it was created in (RER-1295): a compact label over what it wrote,
+// its prompt a tap on the name away.
+export function ScheduledRunLabel({ run, owner, at, running }: { run: Pick<ScheduledRun, 'name' | 'prompt'>; owner: FileOwner | null; at: string | undefined; running: boolean }) {
+    const t = useTranslations('mobileChat.origins')
+    const [open, setOpen] = useState(false)
+    return (
+        <>
+            <RoutineRunLabel name={run.name} at={at} running={running} onOpen={() => setOpen(true)} />
             <OriginSheet open={open} onClose={() => setOpen(false)} symbol="calendar-clock" title={t('promptOf', { name: run.name })}>
                 <Markdown text={run.prompt} owner={owner} />
             </OriginSheet>

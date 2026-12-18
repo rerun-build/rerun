@@ -260,7 +260,15 @@
         "routeMatchedSure": "符合的路由（把握 {percent}%）：",
         "routeUnsure": "沒有明確相符的路由，因此這段對話改用備援模型 {model} 執行。",
         "routeUnavailable": "智慧路由沒有及時回應，因此這段對話改用備援模型 {model} 執行。",
-        "routeStays": "在下次停頓或摘要之前，這段對話會一直使用 {model}，讓快取持續有效。"
+        "routeStays": "在下次停頓或摘要之前，這段對話會一直使用 {model}，讓快取持續有效。",
+        "routineRuns": {
+            "quietSummary": "{count, plural, other {已檢查 # 次 · 沒有新內容 · {time}}}",
+            "nextRun": "下次 {time}",
+            "failedSummary": "{time} 的執行失敗 · {next} 重試",
+            "failedSummaryNoRetry": "{time} 的執行失敗",
+            "checking": "檢查中…",
+            "paused": "已暫停"
+        }
     },
     "paidSources": {
         "count": "{count, plural, other {# 個來源}}",

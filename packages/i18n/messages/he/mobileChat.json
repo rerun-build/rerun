@@ -260,7 +260,15 @@
         "routeMatchedSure": "ההודעה התאימה לנתיב, בוודאות של {percent}%:",
         "routeUnsure": "אף נתיב לא התאים בבירור, ולכן השיחה הזו רצה על {model}, מודל הגיבוי.",
         "routeUnavailable": "הניתוב החכם לא הגיב בזמן, ולכן השיחה הזו רצה על {model}, מודל הגיבוי.",
-        "routeStays": "השיחה הזו נשארת על {model} עד ההפסקה או הסיכום הבאים, כדי שהמטמון שלה ימשיך לעבוד."
+        "routeStays": "השיחה הזו נשארת על {model} עד ההפסקה או הסיכום הבאים, כדי שהמטמון שלה ימשיך לעבוד.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, one {נבדק בשעה {time} · אין חדש} two {נבדק פעמיים · אין חדש · {time}} other {נבדק # פעמים · אין חדש · {time}}}",
+            "nextRun": "הבא בשעה {time}",
+            "failedSummary": "ההרצה בשעה {time} נכשלה · ניסיון חוזר בשעה {next}",
+            "failedSummaryNoRetry": "ההרצה בשעה {time} נכשלה",
+            "checking": "בודק…",
+            "paused": "מושהה"
+        }
     },
     "paidSources": {
         "count": "{count, plural, one {מקור אחד} two {# מקורות} other {# מקורות}}",

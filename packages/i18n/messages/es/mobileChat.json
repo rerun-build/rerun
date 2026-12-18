@@ -260,7 +260,15 @@
         "routeMatchedSure": "Coincidió con la ruta, con un {percent} % de seguridad:",
         "routeUnsure": "Ninguna ruta coincidió claramente, así que esta conversación usa {model}, su modelo de respaldo.",
         "routeUnavailable": "El enrutamiento inteligente no respondió a tiempo, así que esta conversación usa {model}, su modelo de respaldo.",
-        "routeStays": "Esta conversación sigue en {model} hasta la próxima pausa o resumen, para que su caché siga funcionando."
+        "routeStays": "Esta conversación sigue en {model} hasta la próxima pausa o resumen, para que su caché siga funcionando.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, one {{time} · nada nuevo} many {# veces · nada nuevo · {time}} other {# veces · nada nuevo · {time}}}",
+            "nextRun": "Siguiente a las {time}",
+            "failedSummary": "Falló la ejecución a las {time} · reintento a las {next}",
+            "failedSummaryNoRetry": "Falló la ejecución a las {time}",
+            "checking": "Comprobando…",
+            "paused": "En pausa"
+        }
     },
     "paidSources": {
         "count": "{count, plural, one {# fuente} other {# fuentes}}",

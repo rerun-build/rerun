@@ -260,7 +260,15 @@
         "routeMatchedSure": "Eşleşen rota, %{percent} emin:",
         "routeUnsure": "Hiçbir rota net bir eşleşme değildi, bu yüzden bu sohbet yedek model olan {model} ile çalışıyor.",
         "routeUnavailable": "Akıllı yönlendirme zamanında yanıt vermedi, bu yüzden bu sohbet yedek model olan {model} ile çalışıyor.",
-        "routeStays": "Önbelleği çalışmaya devam etsin diye bu sohbet bir sonraki araya veya özete kadar {model} ile kalır."
+        "routeStays": "Önbelleği çalışmaya devam etsin diye bu sohbet bir sonraki araya veya özete kadar {model} ile kalır.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, one {Kontrol: {time} · yeni bir şey yok} other {# kez kontrol edildi · yeni bir şey yok · {time}}}",
+            "nextRun": "Sonraki: {time}",
+            "failedSummary": "Çalıştırma başarısız ({time}) · yeniden deneme: {next}",
+            "failedSummaryNoRetry": "Çalıştırma başarısız ({time})",
+            "checking": "Kontrol ediliyor…",
+            "paused": "Duraklatıldı"
+        }
     },
     "paidSources": {
         "count": "{count, plural, one {# kaynak} other {# kaynak}}",

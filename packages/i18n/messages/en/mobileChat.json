@@ -260,7 +260,15 @@
         "routeMatchedSure": "It matched the route, {percent}% sure:",
         "routeUnsure": "No route was a clear match, so this chat runs on {model}, the model it falls back to.",
         "routeUnavailable": "Smart routing did not answer in time, so this chat runs on {model}, the model it falls back to.",
-        "routeStays": "This chat stays on {model} until the next pause or summary, so its cache keeps working."
+        "routeStays": "This chat stays on {model} until the next pause or summary, so its cache keeps working.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, one {Checked at {time} · nothing new} other {Checked # times · nothing new · {time}}}",
+            "nextRun": "Next at {time}",
+            "failedSummary": "Run at {time} failed · retrying at {next}",
+            "failedSummaryNoRetry": "Run at {time} failed",
+            "checking": "Checking…",
+            "paused": "Paused"
+        }
     },
     "paidSources": {
         "count": "{count, plural, one {# source} other {# sources}}",

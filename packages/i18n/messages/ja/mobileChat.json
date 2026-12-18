@@ -260,7 +260,15 @@
         "routeMatchedSure": "一致したルート（確信度{percent}%）：",
         "routeUnsure": "明確に一致するルートがなかったため、このチャットは代替モデルの{model}で動作します。",
         "routeUnavailable": "スマートルーティングが時間内に応答しなかったため、このチャットは代替モデルの{model}で動作します。",
-        "routeStays": "キャッシュを有効に保つため、次の中断または要約まで、このチャットは{model}のままです。"
+        "routeStays": "キャッシュを有効に保つため、次の中断または要約まで、このチャットは{model}のままです。",
+        "routineRuns": {
+            "quietSummary": "{count, plural, other {#回確認 · 更新なし · {time}}}",
+            "nextRun": "次回は{time}",
+            "failedSummary": "{time}の実行に失敗 · 再試行は{next}",
+            "failedSummaryNoRetry": "{time}の実行に失敗",
+            "checking": "確認中…",
+            "paused": "一時停止中"
+        }
     },
     "paidSources": {
         "count": "{count, plural, other {#件のソース}}",

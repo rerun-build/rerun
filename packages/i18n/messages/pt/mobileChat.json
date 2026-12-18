@@ -260,7 +260,15 @@
         "routeMatchedSure": "A mensagem corresponde à rota, com {percent}% de certeza:",
         "routeUnsure": "Nenhuma rota correspondeu com clareza, então esta conversa usa o {model}, seu modelo de reserva.",
         "routeUnavailable": "O roteamento inteligente não respondeu a tempo, então esta conversa usa o {model}, seu modelo de reserva.",
-        "routeStays": "Esta conversa fica no {model} até a próxima pausa ou resumo, para que o cache continue funcionando."
+        "routeStays": "Esta conversa fica no {model} até a próxima pausa ou resumo, para que o cache continue funcionando.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, one {{time} · nada de novo} many {# vezes · nada de novo · {time}} other {# vezes · nada de novo · {time}}}",
+            "nextRun": "Próxima às {time}",
+            "failedSummary": "Falha na execução às {time} · nova tentativa às {next}",
+            "failedSummaryNoRetry": "Falha na execução às {time}",
+            "checking": "Verificando…",
+            "paused": "Pausado"
+        }
     },
     "paidSources": {
         "count": "{count, plural, one {# fonte} other {# fontes}}",

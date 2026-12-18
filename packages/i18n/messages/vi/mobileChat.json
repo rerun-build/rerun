@@ -260,7 +260,15 @@
         "routeMatchedSure": "Khớp với tuyến, chắc chắn {percent}%:",
         "routeUnsure": "Không có tuyến nào khớp rõ, nên cuộc trò chuyện này chạy trên {model}, model dự phòng.",
         "routeUnavailable": "Định tuyến thông minh không phản hồi kịp, nên cuộc trò chuyện này chạy trên {model}, model dự phòng.",
-        "routeStays": "Cuộc trò chuyện này giữ {model} đến lần nghỉ hoặc lần tóm tắt tiếp theo, để bộ đệm tiếp tục hoạt động."
+        "routeStays": "Cuộc trò chuyện này giữ {model} đến lần nghỉ hoặc lần tóm tắt tiếp theo, để bộ đệm tiếp tục hoạt động.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, other {Đã kiểm tra # lần · không có gì mới · {time}}}",
+            "nextRun": "Tiếp theo lúc {time}",
+            "failedSummary": "Lượt chạy lúc {time} thất bại · thử lại lúc {next}",
+            "failedSummaryNoRetry": "Lượt chạy lúc {time} thất bại",
+            "checking": "Đang kiểm tra…",
+            "paused": "Đã tạm dừng"
+        }
     },
     "paidSources": {
         "count": "{count, plural, other {# nguồn}}",

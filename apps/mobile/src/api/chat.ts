@@ -1,4 +1,4 @@
-import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type ActiveRun, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationMessage, type ForkedThread, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineOfferDecision, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
+import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type ActiveRun, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationRoutine, type ConversationMessage, type ForkedThread, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineOfferDecision, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
 
 import { hub, hubConditional, type Caller } from '@/api/client'
 
@@ -92,6 +92,10 @@ export async function decideSkillProposal(caller: Caller, sessionId: string, pro
 
 export async function fetchRoutineOffer(caller: Caller, sessionId: string): Promise<{ coworkerName: string } | null> {
     return (await hub(mobileApi.getRoutineOffer, { ...caller, params: { id: sessionId } })).offer
+}
+
+export async function fetchRoutineRuns(caller: Caller, sessionId: string): Promise<ConversationRoutine[]> {
+    return (await hub(mobileApi.listConversationRoutineRuns, { ...caller, params: { id: sessionId } })).routines
 }
 
 export async function decideRoutineOffer(caller: Caller, sessionId: string, decision: RoutineOfferDecision, timezone: string): Promise<string | null> {

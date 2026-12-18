@@ -31,6 +31,7 @@ import { useQueueFlush } from '@/chat/useQueueFlush'
 import { useQueuedMessage } from '@/chat/useQueuedMessage'
 import { useSideQuestion } from '@/chat/useSideQuestion'
 import { useRoutineOffer } from '@/chat/useRoutineOffer'
+import { useRoutineRuns } from '@/chat/useRoutineRuns'
 import { useSkillProposals } from '@/chat/useSkillProposals'
 import { cachedBoard } from '@/data/local-cache'
 import { useMentionComputers } from '@/data/useMentionComputers'
@@ -172,6 +173,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const side = useSideQuestion(caller, { kind: coworker.kind, agentId: coworker.id }, chat.sessionId)
     const proposals = useSkillProposals(coworker.kind === 'coworker' ? chat.sessionId : null, chat.busy)
     const routineOffer = useRoutineOffer(chat.sessionId, chat.busy)
+    const routineRuns = useRoutineRuns(chat.sessionId, chat.busy)
     // A decision lifts the wait the proposal raised on the session, as on the web.
     const statusChanged = useStableCallback(onStatusChange)
     const runFinished = useStableCallback(() => onRunFinished?.())
@@ -473,7 +475,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const connectionNamesKey = models?.groups.map(group => `${group.connectionId}\u0000${group.label}`).join('\u0001') ?? ''
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the names matter, and the key holds them all
     const connectionNames = useMemo(() => new Map(models?.groups.map(group => [group.connectionId, group.label])), [connectionNamesKey])
-    const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: messageActions.open, focusMessageId, focusRef: thread.focusRef }
+    const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: messageActions.open, focusMessageId, focusRef: thread.focusRef, routineRuns, olderLeft: chat.olderLeft }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
 
     const timeChatOpen = () => {

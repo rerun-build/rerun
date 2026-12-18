@@ -1,12 +1,14 @@
-import { publishCardsByMessage, type AuthorProfile, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { placeRoutineRuns, publishCardsByMessage, type AuthorProfile, type ConversationRoutine, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Fragment, memo, useMemo, type ReactNode, type RefObject } from 'react'
 import { View, type ViewInstance } from 'react-native'
 
 import type { FileOwner } from '@/api/files'
+import { useMessageTimes } from '@/chat/useMessageTimes'
 import type { SkillProposals } from '@/chat/useSkillProposals'
 
 import { MessageView } from './MessageView'
+import { PausedRoutineLine, RoutineRunLines } from './origins/RoutineRunLines'
 import { StartedByBanner, type StartedBy } from './origins/StartedByBanner'
 import type { ThreadItem } from './threads/general-threads'
 import { ThreadBranch } from './threads/ThreadBranch'
@@ -42,20 +44,28 @@ type TranscriptProps = {
     // The message a mention opened the conversation on, held by `focusRef` for the pane to scroll to.
     focusMessageId?: string
     focusRef?: RefObject<ViewInstance | null>
+    // The routines that carry on this conversation: their quiet and failed runs fold between the messages.
+    routineRuns?: ConversationRoutine[]
+    // Older turns of the conversation are left to read above the first message held.
+    olderLeft?: boolean
 }
 
 // The messages of a conversation, drawn apart from what changes around them: typing in the composer,
 // scrolling or a block coming up redraws none of them, and a streamed reply redraws its own message alone.
-export const Transcript = memo(function Transcript({ messages, from, to, busy, agentId, coworkerName, connectionNames, fileOwner, hiddenCallId, skillProposals, onStopTask, onRegenerate, ratingOf, onRate, paidSourcesByTurn, authorOf, startedBy, threadRows, onOpenThread, onMessageActions, focusMessageId, focusRef }: TranscriptProps) {
+export const Transcript = memo(function Transcript({ messages, from, to, busy, agentId, coworkerName, connectionNames, fileOwner, hiddenCallId, skillProposals, onStopTask, onRegenerate, ratingOf, onRate, paidSourcesByTurn, authorOf, startedBy, threadRows, onOpenThread, onMessageActions, focusMessageId, focusRef, routineRuns, olderLeft = false }: TranscriptProps) {
     const lastAssistant = messages.findLastIndex(message => message.role === 'assistant')
     // A run touches the turn it answers and the answer before it, whose buttons wait for it to end.
     const turnStart = messages.findLastIndex(message => message.role === 'user')
     const publishedCards = useMemo(() => publishCardsByMessage(messages), [messages])
+    const times = useMessageTimes(messages)
+    const runLines = useMemo(() => (routineRuns?.length ? placeRoutineRuns(times, routineRuns) : null), [times, routineRuns])
+    const reachesEnd = to >= messages.length
     const branches = (rows: ThreadItem[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} onOpen={onOpenThread} />)
     return (
         <>
             {from === 0 && startedBy && <StartedByBanner startedBy={startedBy} />}
             {from === 0 && branches(threadRows.leading)}
+            {from === 0 && !olderLeft && <RoutineRunLines lines={runLines?.get(-1)} />}
             <TimedTurns
                 messages={messages}
                 from={from}
@@ -64,12 +74,14 @@ export const Transcript = memo(function Transcript({ messages, from, to, busy, a
                 renderMessage={(message, index, stamp) => (
                     <Fragment key={message.id}>
                         <FocusTarget focused={message.id === focusMessageId} focusRef={focusRef}>
-                            <MessageView message={message} isLastAssistant={index === lastAssistant} running={busy && (index >= turnStart || index === lastAssistant)} settled={!busy || index < turnStart} agentId={agentId} fileOwner={fileOwner} coworkerName={coworkerName} connectionNames={connectionNames} hiddenCallId={hiddenCallId} skillProposals={skillProposals} onStopTask={onStopTask} onRegenerate={index === lastAssistant ? onRegenerate : undefined} rating={ratingOf(message.id)} onRate={onRate} stamp={stamp} paidSources={paidSourcesByTurn.get(message.id)} publishedCards={publishedCards.get(message.id)} onActions={onMessageActions} onOpenThread={onOpenThread} />
+                            <MessageView opensThread={index === 0 && !olderLeft} wroteNothing={messages[index + 1]?.role !== 'assistant'} message={message} isLastAssistant={index === lastAssistant} running={busy && (index >= turnStart || index === lastAssistant)} settled={!busy || index < turnStart} agentId={agentId} fileOwner={fileOwner} coworkerName={coworkerName} connectionNames={connectionNames} hiddenCallId={hiddenCallId} skillProposals={skillProposals} onStopTask={onStopTask} onRegenerate={index === lastAssistant ? onRegenerate : undefined} rating={ratingOf(message.id)} onRate={onRate} stamp={stamp} paidSources={paidSourcesByTurn.get(message.id)} publishedCards={publishedCards.get(message.id)} onActions={onMessageActions} onOpenThread={onOpenThread} />
                         </FocusTarget>
                         {branches(threadRows.after.get(index))}
+                        <RoutineRunLines lines={runLines?.get(index)} />
                     </Fragment>
                 )}
             />
+            {reachesEnd && routineRuns?.filter(routine => !routine.enabled).map(routine => <PausedRoutineLine key={routine.slug} name={routine.name} />)}
         </>
     )
 })

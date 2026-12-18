@@ -260,7 +260,15 @@
         "routeMatchedSure": "S-a potrivit cu ruta, cu o încredere de {percent}%:",
         "routeUnsure": "Nicio rută nu s-a potrivit clar, așa că acest chat rulează pe {model}, modelul de rezervă.",
         "routeUnavailable": "Rutarea inteligentă nu a răspuns la timp, așa că acest chat rulează pe {model}, modelul de rezervă.",
-        "routeStays": "Acest chat rămâne pe {model} până la următoarea pauză sau următorul rezumat, astfel încât cache-ul să funcționeze în continuare."
+        "routeStays": "Acest chat rămâne pe {model} până la următoarea pauză sau următorul rezumat, astfel încât cache-ul să funcționeze în continuare.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, one {{time} · nimic nou} few {# ori · nimic nou · {time}} other {# de ori · nimic nou · {time}}}",
+            "nextRun": "Următoarea la {time}",
+            "failedSummary": "Rularea de la {time} a eșuat · reîncercare la {next}",
+            "failedSummaryNoRetry": "Rularea de la {time} a eșuat",
+            "checking": "Se verifică…",
+            "paused": "În pauză"
+        }
     },
     "paidSources": {
         "count": "{count, plural, one {# sursă} few {# surse} other {# de surse}}",

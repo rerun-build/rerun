@@ -260,7 +260,15 @@
         "routeMatchedSure": "匹配的路由（把握 {percent}%）：",
         "routeUnsure": "没有明确匹配的路由，因此此对话使用回退模型 {model} 运行。",
         "routeUnavailable": "智能路由未及时响应，因此此对话使用回退模型 {model} 运行。",
-        "routeStays": "在下次停顿或摘要之前，此对话会一直使用 {model}，让缓存持续有效。"
+        "routeStays": "在下次停顿或摘要之前，此对话会一直使用 {model}，让缓存持续有效。",
+        "routineRuns": {
+            "quietSummary": "{count, plural, other {已检查 # 次 · 没有新内容 · {time}}}",
+            "nextRun": "下次 {time}",
+            "failedSummary": "{time} 的运行失败 · {next} 重试",
+            "failedSummaryNoRetry": "{time} 的运行失败",
+            "checking": "检查中…",
+            "paused": "已暂停"
+        }
     },
     "paidSources": {
         "count": "{count, plural, other {# 个来源}}",

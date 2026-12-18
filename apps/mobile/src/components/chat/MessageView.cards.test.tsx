@@ -8,6 +8,7 @@ jest.mock('@/config/environment', () => ({ environment: { apiUrl: 'https://hub.t
 jest.mock('@/auth/AuthProvider', () => ({ AuthProvider: ({ children }: { children: unknown }) => children, useAuth: () => ({ status: 'signedIn', workspaceId: 1, caller: {} }), useIsWorkspaceAdmin: () => false }))
 jest.mock('@/data/useWorkspaceAgents', () => ({ useWorkspaceAgents: () => ({ agents: [], loading: false }) }))
 jest.mock('react-native-svg', () => ({ __esModule: true, default: () => null, Path: () => null, Circle: () => null, Rect: () => null, G: () => null }))
+jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 const mockOpenViewer = jest.fn()
 jest.mock('@/components/viewer/viewer-store', () => ({ ...jest.requireActual('@/components/viewer/viewer-store'), openViewer: (...args: unknown[]) => mockOpenViewer(...args) }))
 // The address a picture loads from, written out so the test can read which files it points at.
@@ -98,5 +99,29 @@ describe("a coworker's audio files", () => {
         )
         fireEvent.press(screen.getByLabelText('Open script.pdf'))
         expect(mockOpenViewer).toHaveBeenCalledWith([expect.objectContaining({ name: 'script.pdf' })], 0)
+    })
+})
+
+// RER-1295: a routine run that failed keeps its message, with nothing written under it: its own line
+// already says it failed, so the message draws nothing.
+describe('a routine run further down a conversation', () => {
+    const marker: UIMessage = { id: 'm1', role: 'user', parts: [{ type: 'text', text: '<scheduled_run schedule="refunds" name="Refund requests">\nCheck the refund requests.\n</scheduled_run>' }] }
+    const showMarker = (wroteNothing: boolean, running = false) =>
+        render(
+            <GestureHandlerRootView>
+                <MessageView message={marker} isLastAssistant={false} running={running} settled={!running} agentId="agent-1" fileOwner={null} coworkerName="Rita" hiddenCallId={null} wroteNothing={wroteNothing} />
+            </GestureHandlerRootView>
+        )
+
+    it('labels the message it wrote', async () => {
+        await showMarker(false)
+        expect(screen.getByText('Refund requests')).toBeTruthy()
+    })
+
+    it('draws nothing for a run that wrote nothing, unless it still runs', async () => {
+        await showMarker(true)
+        expect(screen.queryByText('Refund requests')).toBeNull()
+        await showMarker(true, true)
+        expect(screen.getByText('Refund requests')).toBeTruthy()
     })
 })

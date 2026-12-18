@@ -260,7 +260,15 @@
         "routeMatchedSure": "Le message correspond à la route, avec {percent} % de certitude :",
         "routeUnsure": "Aucune route ne correspondait clairement : cette conversation utilise donc {model}, son modèle de secours.",
         "routeUnavailable": "Le routage intelligent n’a pas répondu à temps : cette conversation utilise donc {model}, son modèle de secours.",
-        "routeStays": "Cette conversation reste sur {model} jusqu’à la prochaine pause ou au prochain résumé, pour que son cache continue de servir."
+        "routeStays": "Cette conversation reste sur {model} jusqu’à la prochaine pause ou au prochain résumé, pour que son cache continue de servir.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, one {Vérifié à {time} · rien de nouveau} other {Vérifié # fois · rien de nouveau · {time}}}",
+            "nextRun": "Prochaine à {time}",
+            "failedSummary": "Échec de l’exécution à {time} · nouvel essai à {next}",
+            "failedSummaryNoRetry": "Échec de l’exécution à {time}",
+            "checking": "Vérification…",
+            "paused": "En pause"
+        }
     },
     "paidSources": {
         "count": "{count, plural, one {# source} other {# sources}}",

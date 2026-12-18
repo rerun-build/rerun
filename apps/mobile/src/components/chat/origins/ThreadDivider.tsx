@@ -61,42 +61,54 @@ function WaveLine({ side, flowing }: { side: 'left' | 'right'; flowing: boolean 
 
 // What the divider reads, in the web's order: what happened, then names and links one dot apart.
 // `shrink`: what gives way on a narrow screen, cut short rather than pushing the rest out. A name
-// does unless told otherwise, a text does not.
-export type DividerPiece = { kind: 'text'; text: string; shrink?: boolean } | { kind: 'name'; text: string; shrink?: boolean } | { kind: 'link'; text: string; onPress: () => void }
+// does unless told otherwise, a text or a link does not.
+export type DividerPiece = { kind: 'text'; text: string; shrink?: boolean } | { kind: 'name'; text: string; shrink?: boolean } | { kind: 'link'; text: string; onPress: () => void; shrink?: boolean }
 
-export function ThreadDivider({ symbol, symbolTint, flowing = false, pieces, accessory }: { symbol: IconName; symbolTint?: string; flowing?: boolean; pieces: DividerPiece[]; accessory?: ReactNode }) {
+// `onToggle`: the label folds what it sums up, under a chevron, like the web's folded routine checks.
+// `tint` colours the whole label, a failure in the destructive tone.
+export function ThreadDivider({ symbol, symbolTint, flowing = false, pieces, accessory, tint, expanded, onToggle }: { symbol: IconName; symbolTint?: string; flowing?: boolean; pieces: DividerPiece[]; accessory?: ReactNode; tint?: string; expanded?: boolean; onToggle?: () => void }) {
     const theme = useTheme()
+    const label = (
+        <>
+            {accessory ?? <Icon name={symbol} size={13} color={symbolTint ?? tint ?? theme.mutedForeground} />}
+            {pieces.map((piece, i) => {
+                const shrinks = piece.shrink ?? piece.kind === 'name'
+                return (
+                    <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: shrinks ? 1 : 0, minWidth: shrinks ? 64 : undefined }}>
+                        {i > 0 && (
+                            <AppText variant="caption" tone="muted" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={tint ? { color: tint } : undefined}>
+                                ·
+                            </AppText>
+                        )}
+                        {piece.kind === 'link' ? (
+                            <Pressable onPress={piece.onPress} accessibilityRole="button" hitSlop={10} style={{ flexShrink: shrinks ? 1 : 0 }}>
+                                {({ pressed }) => (
+                                    <AppText variant="caption" tone="muted" numberOfLines={1} style={{ textDecorationLine: 'underline', opacity: pressed ? 0.5 : 1 }}>
+                                        {piece.text}
+                                    </AppText>
+                                )}
+                            </Pressable>
+                        ) : (
+                            <AppText variant="caption" tone={piece.kind === 'name' ? 'default' : 'muted'} numberOfLines={1} style={{ fontFamily: piece.kind === 'name' ? fonts.medium : undefined, flexShrink: shrinks ? 1 : 0, ...(tint ? { color: tint } : {}) }}>
+                                {piece.text}
+                            </AppText>
+                        )}
+                    </View>
+                )
+            })}
+            {onToggle && <Icon name="chevron-down" size={10} bold color={tint ?? theme.mutedForeground} style={{ transform: [{ rotate: expanded ? '180deg' : '0deg' }] }} />}
+        </>
+    )
     return (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs }}>
             <WaveLine side={RIGHT_TO_LEFT ? 'right' : 'left'} flowing={flowing} />
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
-                {accessory ?? <Icon name={symbol} size={13} color={symbolTint ?? theme.mutedForeground} />}
-                {pieces.map((piece, i) => {
-                    const shrinks = piece.kind !== 'link' && (piece.shrink ?? piece.kind === 'name')
-                    return (
-                        <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: shrinks ? 1 : 0, minWidth: shrinks ? 64 : undefined }}>
-                            {i > 0 && (
-                                <AppText variant="caption" tone="muted" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                                    ·
-                                </AppText>
-                            )}
-                            {piece.kind === 'link' ? (
-                                <Pressable onPress={piece.onPress} accessibilityRole="button" hitSlop={10}>
-                                    {({ pressed }) => (
-                                        <AppText variant="caption" tone="muted" numberOfLines={1} style={{ textDecorationLine: 'underline', opacity: pressed ? 0.5 : 1 }}>
-                                            {piece.text}
-                                        </AppText>
-                                    )}
-                                </Pressable>
-                            ) : (
-                                <AppText variant="caption" tone={piece.kind === 'name' ? 'default' : 'muted'} numberOfLines={1} style={{ fontFamily: piece.kind === 'name' ? fonts.medium : undefined, flexShrink: shrinks ? 1 : 0 }}>
-                                    {piece.text}
-                                </AppText>
-                            )}
-                        </View>
-                    )
-                })}
-            </View>
+            {onToggle ? (
+                <Pressable onPress={onToggle} accessibilityRole="button" accessibilityState={{ expanded: expanded === true }} hitSlop={8} style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1, opacity: pressed ? 0.5 : 1 })}>
+                    {label}
+                </Pressable>
+            ) : (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>{label}</View>
+            )}
             <WaveLine side={RIGHT_TO_LEFT ? 'left' : 'right'} flowing={flowing} />
         </View>
     )

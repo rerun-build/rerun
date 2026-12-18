@@ -162,7 +162,7 @@ jest.mock('@/chat/composer-paste', () => ({
 jest.mock('expo-document-picker', () => ({
     getDocumentAsync: async () => ({ canceled: false, assets: [{ uri: 'file:///cache/brief.pdf', name: 'brief.pdf', mimeType: 'application/pdf', size: 2048 }] }),
 }))
-jest.mock('@/api/chat', () => ({ acknowledgeAlert: jest.fn(async () => {}), cancelSubRun: jest.fn(async () => {}), fetchRoutineOffer: jest.fn(async () => null), decideRoutineOffer: jest.fn(async () => null) }))
+jest.mock('@/api/chat', () => ({ acknowledgeAlert: jest.fn(async () => {}), cancelSubRun: jest.fn(async () => {}), fetchRoutineOffer: jest.fn(async () => null), decideRoutineOffer: jest.fn(async () => null), fetchRoutineRuns: jest.fn(async () => []) }))
 jest.mock('@/lib/analytics', () => ({ track: () => {} }))
 jest.mock('expo-router', () => {
     const { useEffect } = jest.requireActual<typeof import('react')>('react')

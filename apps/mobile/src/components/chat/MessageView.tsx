@@ -20,7 +20,7 @@ import { FileCardView } from './cards/FileCardView'
 import { TableCardView } from './cards/TableCardView'
 import { ApprovalReceipt, CancelledReceipt, McpReceipt, QuestionReceipt, SecretReceipt, ServiceReceipt, SpendReceipt, TakeoverReceipt, FeatureRequestReceipt, ComputerLinkedReceipt } from './hitl/Receipts'
 import { attachmentsOf, quoteOf, userTextOf, voiceOf } from './message-text'
-import { CallEndDivider, ForkedFromDivider, InstallDivider, JobEndDivider, RouteDivider, ScheduledRunDivider, WebhookRunDivider } from './origins/RunOrigins'
+import { CallEndDivider, ForkedFromDivider, InstallDivider, JobEndDivider, RouteDivider, ScheduledRunDivider, ScheduledRunLabel, WebhookRunDivider } from './origins/RunOrigins'
 import { ParagraphSelectable } from './Markdown'
 import { AssistantMessage, UserBubble } from './Messages'
 import { MessageTimeReveal, type MessageStamp } from './MessageTimeReveal'
@@ -102,6 +102,11 @@ type MessageViewProps = {
     onActions?: (message: UIMessage) => void
     // Opens another thread of this coworker: the one a forked thread came from.
     onOpenThread?: (sessionId: string) => void
+    // The first message of the thread: a routine's own thread opens on its divider, a routine run
+    // further down a conversation only gets its label.
+    opensThread?: boolean
+    // No answer follows this message: a routine run that failed or paused before writing shows only its own line.
+    wroteNothing?: boolean
 }
 
 type Block = { key: string; node: React.ReactNode }
@@ -127,7 +132,7 @@ function MessageViewBody(props: MessageViewProps) {
     return props.onActions ? <ParagraphSelectable value={false}>{body}</ParagraphSelectable> : body
 }
 
-function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions, onOpenThread }: MessageViewProps) {
+function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions, onOpenThread, opensThread = false, wroteNothing = false }: MessageViewProps) {
     noteRender('MessageView')
     const stamp = timeStamp && onActions ? { ...timeStamp, onLongPress: () => onActions(message) } : timeStamp
     const t = useTranslations('mobileChat.messages')
@@ -135,7 +140,10 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
     if (message.role === 'user') {
         const origin = originOf(message)
         if (origin?.kind === 'install') return <InstallDivider agentName={origin.agentName} guide={origin.guide} installing={running} owner={fileOwner} />
-        if (origin?.kind === 'scheduled') return <ScheduledRunDivider run={origin} owner={fileOwner} />
+        if (origin?.kind === 'scheduled') {
+            if (opensThread) return <ScheduledRunDivider run={origin} owner={fileOwner} />
+            return wroteNothing && !running ? null : <ScheduledRunLabel run={origin} owner={fileOwner} at={timeStamp?.createdAt} running={running} />
+        }
         if (origin?.kind === 'webhook') return <WebhookRunDivider payload={origin.payload} owner={fileOwner} />
         if (origin?.kind === 'jobEnd') return <JobEndDivider end={origin.end} owner={fileOwner} />
         if (origin?.kind === 'callEnd') return <CallEndDivider end={origin.end} owner={fileOwner} />

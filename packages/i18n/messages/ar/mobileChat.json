@@ -260,7 +260,15 @@
         "routeMatchedSure": "طابقت الرسالة المسار، بثقة {percent}%:",
         "routeUnsure": "لم يطابق أي مسار بوضوح، لذا تعمل هذه المحادثة على {model}، النموذج الاحتياطي.",
         "routeUnavailable": "لم يستجب التوجيه الذكي في الوقت المحدد، لذا تعمل هذه المحادثة على {model}، النموذج الاحتياطي.",
-        "routeStays": "تبقى هذه المحادثة على {model} حتى التوقف أو التلخيص التالي، لتبقى ذاكرتها المؤقتة فعّالة."
+        "routeStays": "تبقى هذه المحادثة على {model} حتى التوقف أو التلخيص التالي، لتبقى ذاكرتها المؤقتة فعّالة.",
+        "routineRuns": {
+            "quietSummary": "{count, plural, =1 {تحقّق في {time} · لا جديد} other {تحقّق # مرّات · لا جديد · {time}}}",
+            "nextRun": "التالي عند {time}",
+            "failedSummary": "فشل التشغيل عند {time} · إعادة المحاولة عند {next}",
+            "failedSummaryNoRetry": "فشل التشغيل عند {time}",
+            "checking": "جارٍ الفحص…",
+            "paused": "متوقف مؤقتًا"
+        }
     },
     "paidSources": {
         "count": "{count, plural, zero {لا مصادر} one {مصدر واحد} two {مصدران} few {# مصادر} many {# مصدرًا} other {# مصدر}}",
