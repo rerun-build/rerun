@@ -140,6 +140,40 @@ describe('a coworker in the mobile app', () => {
             expect(engine.updateTrigger).toHaveBeenCalledWith(expect.anything(), 'scout', 'new-lead', { enabled: true })
         })
 
+        it('reads one scheduled task as the phone edits it', async () => {
+            const { GET } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
+            const res = await callRoute(GET, mobileApi.getAgentRoutine, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' } })
+            expect(await expectContract(mobileApi.getAgentRoutine, res)).toMatchObject({ kind: 'schedule', slug: 'weekly-leads', name: 'Weekly leads', cron: '0 9 * * 1', body: 'List 20 new bakeries in Lyon.', script: false, canRename: true })
+        })
+
+        it('reads one trigger, with no cron', async () => {
+            const { GET } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
+            const res = await callRoute(GET, mobileApi.getAgentRoutine, { params: { id: SCOUT, kind: 'trigger', slug: 'new-lead' } })
+            expect(await expectContract(mobileApi.getAgentRoutine, res)).toMatchObject({ kind: 'trigger', cron: null, body: 'Qualify the lead in the payload.' })
+        })
+
+        it('answers a routine the engine does not have as missing', async () => {
+            engine.getSchedule.mockRejectedValue(new EngineRequestError('rerun-engine GET /schedules/gone failed: 404', 404))
+            const { GET } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
+            const res = await callRoute(GET, mobileApi.getAgentRoutine, { params: { id: SCOUT, kind: 'schedule', slug: 'gone' } })
+            expect(res.status).toBe(404)
+            await expectContract(mobileApi.getAgentRoutine, res, 404)
+        })
+
+        it('changes the name, the rhythm and the instructions of a scheduled task', async () => {
+            engine.updateSchedule.mockResolvedValue({ ...schedules[0], name: 'Daily leads', cron: '30 8 * * 1-5' })
+            const { PATCH } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
+            const body = { name: 'Daily leads', cron: '30 8 * * 1-5', body: 'List 5 new bakeries in Lyon.' }
+            expect(await expectContract(mobileApi.setAgentRoutineEnabled, await callRoute(PATCH, mobileApi.setAgentRoutineEnabled, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' }, body }))).toBeUndefined()
+            expect(engine.updateSchedule).toHaveBeenCalledWith(expect.anything(), 'scout', 'weekly-leads', body)
+        })
+
+        it('deletes a scheduled task', async () => {
+            const { DELETE } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
+            expect(await expectContract(mobileApi.deleteAgentRoutine, await callRoute(DELETE, mobileApi.deleteAgentRoutine, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' } }))).toBeUndefined()
+            expect(engine.deleteSchedule).toHaveBeenCalledWith(expect.anything(), 'scout', 'weekly-leads')
+        })
+
         it('answers a routine of an unknown kind as missing', async () => {
             const { PATCH } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/route')
             const res = await callRoute(PATCH, mobileApi.setAgentRoutineEnabled, { params: { id: SCOUT, kind: 'cron', slug: 'weekly-leads' }, body: { enabled: false } })

@@ -20,7 +20,28 @@ export type RoutineView = z.infer<typeof routineViewSchema>
 export const routinesViewSchema = z.object({ routines: z.array(routineViewSchema) })
 export type RoutinesView = z.infer<typeof routinesViewSchema>
 
-export const updateRoutineSchema = z.object({ enabled: z.boolean() })
+// What the phone edits of one routine: its name, when it runs, what it does. `script` is a routine that
+// runs a command rather than instructions: its body is not edited from the phone. `canRename` is false on
+// an engine older than renaming.
+export const routineDetailSchema = routineViewSchema.extend({
+    cron: z.string().nullable(),
+    everyWeeks: z.number().int().nullable(),
+    body: z.string(),
+    script: z.boolean(),
+    canRename: z.boolean(),
+})
+export type RoutineDetail = z.infer<typeof routineDetailSchema>
+
+// A build older than RER-1297 sends `enabled` alone. `cron` is refused on a trigger, which fires on its webhook.
+export const updateRoutineSchema = z
+    .object({
+        enabled: z.boolean().optional(),
+        name: z.string().trim().min(1).max(120).optional(),
+        cron: z.string().trim().min(9).max(100).optional(),
+        body: z.string().max(20_000).optional(),
+    })
+    .refine(input => Object.values(input).some(value => value !== undefined), { message: 'Send something to change' })
+export type UpdateRoutineInput = z.infer<typeof updateRoutineSchema>
 
 // `sessionId` is the hub's conversation the run writes in, opened like any other. Null when the caller
 // has none to open: a script, a check-in of the Chief of Staff that has not spoken yet, or a thread of

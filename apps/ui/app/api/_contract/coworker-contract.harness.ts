@@ -38,6 +38,10 @@ const engine = vi.hoisted(() => ({
     listTriggers: vi.fn<Engine['listTriggers']>(),
     updateSchedule: vi.fn<Engine['updateSchedule']>(),
     updateTrigger: vi.fn<Engine['updateTrigger']>(),
+    getTrigger: vi.fn<Engine['getTrigger']>(),
+    deleteSchedule: vi.fn<Engine['deleteSchedule']>(),
+    deleteTrigger: vi.fn<Engine['deleteTrigger']>(),
+    supportsScheduleRename: vi.fn<Engine['supportsScheduleRename']>(),
     listSkillSummaries: vi.fn<Engine['listSkillSummaries']>(),
     cancelSubRun: vi.fn<Engine['cancelSubRun']>(),
     supportsDesktop: vi.fn<Engine['supportsDesktop']>(),
@@ -214,6 +218,10 @@ export function resetCoworkerContract() {
     engine.getSchedule.mockResolvedValue(schedules[0])
     engine.runScheduleNow.mockResolvedValue({ runId: 'run_01JDWEEK', sessionId: routineRunSession.id })
     engine.listTriggers.mockResolvedValue(triggers)
+    engine.getTrigger.mockResolvedValue(triggers[0])
+    engine.deleteSchedule.mockResolvedValue()
+    engine.deleteTrigger.mockResolvedValue()
+    engine.supportsScheduleRename.mockResolvedValue(true)
     engine.supportsDesktop.mockResolvedValue(true)
     engine.supportsModelRoutes.mockResolvedValue(true)
     engine.startDesktop.mockResolvedValue({ available: true, screens: [{ agentId: 'scout', viewers: 0, takeover: false, dock: true, agentDriving: false }] })

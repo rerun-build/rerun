@@ -1,4 +1,4 @@
-import { mobileApi, type CoworkerFiles, type CoworkerTable, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineKind, type RoutineRun, type RoutineView, type SkillSummary } from '@rerun/contracts'
+import { mobileApi, type CoworkerFiles, type CoworkerTable, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineDetail, type RoutineKind, type RoutineRun, type RoutineView, type SkillSummary, type UpdateRoutineInput } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -52,8 +52,20 @@ export async function fetchMentionMembers(caller: Caller, agentId: string): Prom
     return hub(mobileApi.listMentionMembers, { ...caller, params: { id: agentId } })
 }
 
+export async function fetchRoutine(caller: Caller, agentId: string, kind: RoutineKind, slug: string): Promise<RoutineDetail> {
+    return hub(mobileApi.getAgentRoutine, { ...caller, params: { id: agentId, kind, slug } })
+}
+
+export async function updateRoutine(caller: Caller, agentId: string, kind: RoutineKind, slug: string, change: UpdateRoutineInput): Promise<void> {
+    await hub(mobileApi.setAgentRoutineEnabled, { ...caller, params: { id: agentId, kind, slug }, body: change })
+}
+
+export async function deleteRoutine(caller: Caller, agentId: string, kind: RoutineKind, slug: string): Promise<void> {
+    await hub(mobileApi.deleteAgentRoutine, { ...caller, params: { id: agentId, kind, slug } })
+}
+
 export async function setRoutineEnabled(caller: Caller, agentId: string, kind: RoutineKind, slug: string, enabled: boolean): Promise<void> {
-    await hub(mobileApi.setAgentRoutineEnabled, { ...caller, params: { id: agentId, kind, slug }, body: { enabled } })
+    await updateRoutine(caller, agentId, kind, slug, { enabled })
 }
 
 // Only a scheduled task runs on demand: a trigger fires on its webhook.

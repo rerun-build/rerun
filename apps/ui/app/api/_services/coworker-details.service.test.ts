@@ -15,6 +15,11 @@ const mocks = vi.hoisted(() => ({
     listTriggers: vi.fn(),
     updateSchedule: vi.fn(),
     updateTrigger: vi.fn(),
+    getSchedule: vi.fn(),
+    getTrigger: vi.fn(),
+    deleteSchedule: vi.fn(),
+    deleteTrigger: vi.fn(),
+    supportsScheduleRename: vi.fn(async () => true),
     listFiles: vi.fn(),
     recipientLocale: vi.fn(),
 }))
@@ -23,11 +28,11 @@ vi.mock('@/app/api/_services/agent.service', () => ({ renameAgent: mocks.renameA
 vi.mock('@/app/api/_services/notification-prefs.service', () => ({ patchNotificationPrefs: mocks.patchNotificationPrefs, readNotificationPrefs: mocks.readNotificationPrefs }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: mocks.recipientLocale }))
-vi.mock('@/lib/engine/client', () => ({ listFiles: mocks.listFiles, listSchedules: mocks.listSchedules, listTriggers: mocks.listTriggers, updateSchedule: mocks.updateSchedule, updateTrigger: mocks.updateTrigger }))
+vi.mock('@/lib/engine/client', () => ({ listFiles: mocks.listFiles, listSchedules: mocks.listSchedules, listTriggers: mocks.listTriggers, updateSchedule: mocks.updateSchedule, updateTrigger: mocks.updateTrigger, getSchedule: mocks.getSchedule, getTrigger: mocks.getTrigger, deleteSchedule: mocks.deleteSchedule, deleteTrigger: mocks.deleteTrigger, supportsScheduleRename: mocks.supportsScheduleRename }))
 
 const { AccessDeniedError } = await import('@/app/api/_auth/access')
 const { AuthorizationError } = await import('@/app/api/_auth/ownership')
-const { deleteCoworker, listCoworkerFiles, listCoworkerRoutines, readCoworkerNotifications, setCoworkerNotifications, setCoworkerRoutineEnabled, updateCoworker } = await import('./coworker-details.service')
+const { deleteCoworker, deleteCoworkerRoutine, getCoworkerRoutine, listCoworkerFiles, listCoworkerRoutines, readCoworkerNotifications, setCoworkerNotifications, updateCoworker, updateCoworkerRoutine } = await import('./coworker-details.service')
 
 const ctx = { userId: 'u1', role: 'member', boxScope: 'all', workspace: { id: 7 }, supabase: {} } as unknown as WorkspaceContext
 const actor = { kind: 'user', userId: 'u1', workspaceId: 7, role: 'member', boxScope: 'all' }
@@ -113,10 +118,44 @@ describe('coworker details', () => {
     })
 
     it('switches a schedule or a trigger with nothing but its enabled flag', async () => {
-        await setCoworkerRoutineEnabled(ctx, 'a1', 'schedule', 'digest', false)
-        await setCoworkerRoutineEnabled(ctx, 'a1', 'trigger', 'stripe', true)
+        mocks.updateSchedule.mockResolvedValue({ name: 'Digest' })
+        mocks.updateTrigger.mockResolvedValue({ name: 'Stripe' })
+        await updateCoworkerRoutine(ctx, 'a1', 'schedule', 'digest', { enabled: false })
+        await updateCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe', { enabled: true })
         expect(mocks.updateSchedule).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', 'digest', { enabled: false })
         expect(mocks.updateTrigger).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', 'stripe', { enabled: true })
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('a1', 'coworkers.edit', actor)
+    })
+
+    // RER-1297: the phone edits a routine's name, its rhythm and what it does, and deletes it.
+    it('reads one routine as the phone edits it, a script without its command', async () => {
+        mocks.getSchedule.mockResolvedValue({ slug: 'digest', name: 'Digest', enabled: true, cron: '0 9 * * *', runAt: null, timezone: 'Europe/Paris', everyWeeks: null, body: 'Sum up my inbox.', kind: 'instruction' })
+        mocks.recipientLocale.mockResolvedValueOnce('en')
+        expect(await getCoworkerRoutine(ctx, 'a1', 'schedule', 'digest')).toMatchObject({ kind: 'schedule', slug: 'digest', cron: '0 9 * * *', body: 'Sum up my inbox.', script: false, canRename: true })
+        mocks.getSchedule.mockResolvedValue({ slug: 'backup', name: 'Backup', enabled: true, cron: '0 3 * * *', runAt: null, timezone: null, body: 'rsync -a', kind: 'script' })
+        expect(await getCoworkerRoutine(ctx, 'a1', 'schedule', 'backup')).toMatchObject({ body: '', script: true })
+    })
+
+    it('writes the name, the cron and the instructions of a schedule', async () => {
+        mocks.getSchedule.mockResolvedValue({ kind: 'instruction' })
+        mocks.updateSchedule.mockResolvedValue({ name: 'Morning digest' })
+        await updateCoworkerRoutine(ctx, 'a1', 'schedule', 'digest', { name: 'Morning digest', cron: '30 8 * * 1-5', body: 'Sum up.' })
+        expect(mocks.updateSchedule).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', 'digest', { name: 'Morning digest', cron: '30 8 * * 1-5', body: 'Sum up.' })
+    })
+
+    it('refuses to rewrite a script, a cron on a trigger, and a rename an older box drops', async () => {
+        mocks.getSchedule.mockResolvedValue({ kind: 'script' })
+        await expect(updateCoworkerRoutine(ctx, 'a1', 'schedule', 'backup', { body: 'rm -rf /' })).rejects.toMatchObject({ status: 400 })
+        await expect(updateCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe', { cron: '0 9 * * *' })).rejects.toMatchObject({ status: 400 })
+        mocks.updateSchedule.mockResolvedValue({ name: 'Digest' })
+        await expect(updateCoworkerRoutine(ctx, 'a1', 'schedule', 'digest', { name: 'Morning digest' })).rejects.toMatchObject({ status: 409 })
+    })
+
+    it('deletes a schedule or a trigger with the edit permission', async () => {
+        await deleteCoworkerRoutine(ctx, 'a1', 'schedule', 'digest')
+        await deleteCoworkerRoutine(ctx, 'a1', 'trigger', 'stripe')
+        expect(mocks.deleteSchedule).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', 'digest')
+        expect(mocks.deleteTrigger).toHaveBeenCalledWith({ host: 'box' }, 'eng-1', 'stripe')
         expect(mocks.resolveAgentTarget).toHaveBeenCalledWith('a1', 'coworkers.edit', actor)
     })
 

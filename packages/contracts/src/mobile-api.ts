@@ -79,7 +79,7 @@ import { newBoxSchema } from './organization-api-schemas.js'
 import { paidDataAlwaysAllowSchema } from './paid-data.js'
 import { makePublishedPublicSchema, publishedLinkChangedSchema, publishedLinkReadSchema, publishedPageOpenSchema } from './published.js'
 import { remoteAccessModeSchema, remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteCoworkerApprovalSchema } from './remote-computer.js'
-import { routineRunSchema, routinesViewSchema, updateRoutineSchema } from './routine.js'
+import { routineDetailSchema, routineRunSchema, routinesViewSchema, updateRoutineSchema } from './routine.js'
 import { connectTargetSchema, installedServiceSchema, installResultSchema, installServiceInputSchema, mcpServerViewSchema, resolvedServiceSchema, resolveServicesInputSchema, serviceSearchQuerySchema, serviceSearchResultSchema, signInClaimSchema } from './service.js'
 import { sessionSourceSchema } from './session.js'
 import { routineOfferDecidedSchema, routineOfferDecideRequestSchema, routineOfferReadSchema } from './routine-offer.js'
@@ -280,7 +280,11 @@ export const mobileApi = {
     readAgentTable: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/tables/{table}', query: coworkerTableQuerySchema, response: coworkerTableSchema, errors: { 404: hubErrorSchema } }),
     listAgentServices: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/services', response: z.array(installedServiceSchema) }),
     listAgentRoutines: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/routines', response: routinesViewSchema }),
+    // One routine as the phone edits it: 404 for one the coworker does not have.
+    getAgentRoutine: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/routines/{kind}/{slug}', response: routineDetailSchema, errors: { 404: hubErrorSchema } }),
+    // Named before it could change more than the switch: a build older than RER-1297 sends `enabled` alone.
     setAgentRoutineEnabled: hubEndpoint({ method: 'PATCH', path: '/api/v1/agents/{id}/routines/{kind}/{slug}', body: updateRoutineSchema, response: 'none' }),
+    deleteAgentRoutine: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}/routines/{kind}/{slug}', response: 'none' }),
     runAgentRoutine: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/routines/{kind}/{slug}/run', response: routineRunSchema }),
     listAgentSkills: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/skills', response: skillSummariesViewSchema }),
     // The members a conversation of this coworker can mention, the ones its Box is closed to included.

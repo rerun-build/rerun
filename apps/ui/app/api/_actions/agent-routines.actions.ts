@@ -5,6 +5,7 @@ import { requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { withAutomationRoute, type SmartRoutingAsk } from '@/app/api/_services/automation-route.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { renameDropped } from '@/app/api/_services/coworker-details.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { followCoworker, participantIdOf } from '@/app/api/_services/notification-audience.service'
 import { getServerSession } from '@/supabase/session/getServerSession'
@@ -191,8 +192,7 @@ export async function updateScheduleAction(agentId: string, slug: string, input:
         if (namesEveryWeeks(input) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
         const patch = await withAutomationRoute(conn, engineAgentId, input)
         const schedule = await engineUpdateSchedule(conn, engineAgentId, slug, patch)
-        // A box that predates renaming drops the unknown field and still answers 200.
-        if (patch.name !== undefined && schedule.name !== patch.name.trim()) return { success: false, ...refusal('renameRoutineNeedsUpdate') }
+        if (renameDropped(patch.name, schedule)) return { success: false, ...refusal('renameRoutineNeedsUpdate') }
         return { success: true, schedule }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'updateScheduleFailed') }
