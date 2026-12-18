@@ -21,7 +21,9 @@ export const Conversation = ({ className, ...props }: ConversationProps) => (
   <StickToBottom
     className={cn("relative flex-1 overflow-y-hidden", className)}
     initial="smooth"
-    resize="smooth"
+    // A reply being written is followed by one scroll per update: a glide reads and writes the scroll
+    // position on every frame for as long as the reply lasts (RER-1389).
+    resize="instant"
     role="log"
     {...props}
   />

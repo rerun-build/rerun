@@ -445,10 +445,10 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         <FeatureRequestConversationProvider value={featureRequestConversation}>
             <div ref={chatRootRef} data-chat-scrolled={active && scrollEdges.top > 0 ? '' : undefined} data-quote-enabled={canQuote || undefined} className="relative flex flex-1 flex-col overflow-hidden">
                 {header}
-                {/* History lands after mount, as a resize: animating it would scroll the whole
-                    conversation in front of the user. Only a reply being written is followed smoothly. */}
+                {/* An opened conversation lands on its latest message without scrolling the history
+                    in front of the user. */}
                 <QuoteReplyContext value={canQuote ? quoteReply.context : null}>
-                    <Conversation className="flex-1" contextRef={conversationRef} initial="instant" resize={status === 'streaming' || status === 'submitted' ? 'smooth' : 'instant'}>
+                    <Conversation className="flex-1" contextRef={conversationRef} initial="instant">
                         <div className="h-full" style={{ maskImage: scrollMask, WebkitMaskImage: scrollMask }}>
                             <ConversationContent className="mx-auto w-full max-w-[var(--chat-column,none)]">
                                 {historyAwaited && <SkeletonChat className="py-2" />}

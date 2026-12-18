@@ -41,6 +41,8 @@ function ToolStack({ items }: { items: StepGroupItem[] }) {
                     <motion.span
                         key={hidden + i}
                         layout
+                        // Without it, every update of a reply being written measures the whole page again (RER-1389).
+                        layoutDependency={tools.length}
                         initial={{ opacity: 0, x: enterFrom }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0 }}
