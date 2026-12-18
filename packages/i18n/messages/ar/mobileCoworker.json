@@ -41,7 +41,9 @@
         "connectNew": "حساب جديد",
         "empty": "لا يوجد تطبيق بعد.",
         "connectFailed": "تعذّر ربط {name}",
-        "add": "إضافة تطبيق"
+        "add": "إضافة تطبيق",
+        "inYourVault": "في Vault الخاص بك",
+        "addFromVault": "إضافة"
     },
     "files": {
         "title": "الملفات",

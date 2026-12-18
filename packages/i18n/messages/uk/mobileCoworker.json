@@ -41,7 +41,9 @@
         "connectNew": "Новий акаунт",
         "empty": "Застосунків поки немає.",
         "connectFailed": "Не вдалося підключити {name}",
-        "add": "Додати застосунок"
+        "add": "Додати застосунок",
+        "inYourVault": "У вашому Vault",
+        "addFromVault": "Додати"
     },
     "files": {
         "title": "Файли",

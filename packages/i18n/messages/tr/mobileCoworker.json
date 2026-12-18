@@ -41,7 +41,9 @@
         "connectNew": "Yeni hesap",
         "empty": "Henüz uygulama yok.",
         "connectFailed": "Bağlanamadı: {name}",
-        "add": "Uygulama ekle"
+        "add": "Uygulama ekle",
+        "inYourVault": "Vault'unuzda",
+        "addFromVault": "Ekle"
     },
     "files": {
         "title": "Dosyalar",

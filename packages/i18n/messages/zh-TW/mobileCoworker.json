@@ -41,7 +41,9 @@
         "connectNew": "新帳號",
         "empty": "還沒有 App。",
         "connectFailed": "無法連結 {name}",
-        "add": "新增應用程式"
+        "add": "新增應用程式",
+        "inYourVault": "在您的 Vault 中",
+        "addFromVault": "新增"
     },
     "files": {
         "title": "檔案",

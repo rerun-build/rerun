@@ -41,7 +41,9 @@
         "connectNew": "חשבון חדש",
         "empty": "עדיין אין אפליקציות.",
         "connectFailed": "לא ניתן לחבר את {name}",
-        "add": "הוספת אפליקציה"
+        "add": "הוספת אפליקציה",
+        "inYourVault": "ב-Vault שלך",
+        "addFromVault": "להוסיף"
     },
     "files": {
         "title": "קבצים",

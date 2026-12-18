@@ -30,7 +30,7 @@ describe("a coworker's Vault accounts", () => {
 
         const accounts = await expectContract(mobileApi.listVaultAccounts, await callRoute(GET, mobileApi.listVaultAccounts, { params: { id: AGENT_ID } }))
 
-        expect(accounts).toEqual({ canAttach: true, accounts: [{ id: GMAIL, slug: 'gmail', label: 'sales@atelier-nord.fr' }] })
+        expect(accounts).toEqual({ canAttach: true, accounts: [{ id: GMAIL, slug: 'gmail', label: 'sales@atelier-nord.fr', name: 'Gmail' }] })
     })
 
     it('lends one to the coworker', async () => {

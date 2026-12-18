@@ -41,7 +41,9 @@
         "connectNew": "Новый аккаунт",
         "empty": "Приложений пока нет.",
         "connectFailed": "Не удалось подключить {name}",
-        "add": "Добавить приложение"
+        "add": "Добавить приложение",
+        "inYourVault": "В вашем Vault",
+        "addFromVault": "Добавить"
     },
     "files": {
         "title": "Файлы",

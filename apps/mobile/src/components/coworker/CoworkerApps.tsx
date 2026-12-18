@@ -1,4 +1,4 @@
-import type { InstalledServiceView } from '@rerun/contracts'
+import type { InstalledServiceView, VaultAccount } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import { Fragment } from 'react'
 import { StyleSheet, View } from 'react-native'
@@ -8,7 +8,7 @@ import { OPEN_LOCK, type ManageLock } from '@/auth/access'
 import { AppText } from '@/components/ui/AppText'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Card, GROUPED_ROW_HEIGHT, Separator, SettingsRow } from '@/components/ui/GroupedList'
+import { Card, GROUPED_ROW_HEIGHT, Section, Separator, SettingsRow } from '@/components/ui/GroupedList'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { FromVault } from '@/components/vault/FromVault'
 import type { VaultLending } from '@/data/useVaultAccounts'
@@ -78,6 +78,58 @@ function AppRow({ app, connecting, readOnly, onConnect, vault, onLent }: AppRowP
     )
 }
 
+// An account of the Vault the coworker has no app for yet: "Add" lends it in one tap, no sign-in.
+function VaultRow({ account, vault, onLent }: { account: VaultAccount; vault: VaultLending; onLent: () => void }) {
+    const t = useTranslations('mobileCoworker.apps')
+    const name = account.name ?? account.label
+    const add = async () => {
+        if (await vault.lend(account)) onLent()
+    }
+    return (
+        <View style={{ gap: spacing.xs, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: GROUPED_ROW_HEIGHT - 8 }}>
+                <AppIcon app={{ name, icon: null }} />
+                <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+                    <AppText variant="body" medium numberOfLines={1}>
+                        {name}
+                    </AppText>
+                    {account.name && account.label !== account.name ? (
+                        <AppText variant="footnote" tone="muted" numberOfLines={1}>
+                            {account.label}
+                        </AppText>
+                    ) : null}
+                </View>
+                <Button label={t('addFromVault')} symbol="plus" variant="secondary" size="sm" loading={vault.lending === account.id} disabled={vault.lending !== null && vault.lending !== account.id} onPress={() => void add()} />
+            </View>
+            {vault.errorFor(account.slug) ? (
+                <AppText variant="footnote" tone="destructive" style={{ paddingLeft: ICON_SIZE + spacing.md }}>
+                    {vault.errorFor(account.slug)}
+                </AppText>
+            ) : null}
+        </View>
+    )
+}
+
+// The Vault's accounts of apps the coworker has not got at all; one it has, waiting on a sign-in, offers
+// its accounts on its own row.
+function VaultSection({ apps, vault, onLent }: { apps: InstalledServiceView[]; vault: VaultLending; onLent: () => void }) {
+    const t = useTranslations('mobileCoworker.apps')
+    const lendable = vault.accounts.filter(account => !apps.some(app => app.slug === account.slug))
+    if (!vault.canAttach || lendable.length === 0) return null
+    return (
+        <View style={{ marginTop: spacing.lg }}>
+            <Section title={t('inYourVault')}>
+                {lendable.map((account, index) => (
+                    <Fragment key={account.id}>
+                        {index > 0 && <Separator inset={ROW_INSET} />}
+                        <VaultRow account={account} vault={vault} onLent={onLent} />
+                    </Fragment>
+                ))}
+            </Section>
+        </View>
+    )
+}
+
 function AppsSkeleton() {
     return (
         <Card>
@@ -142,6 +194,7 @@ export function CoworkerApps({ apps, connectingKey, onConnect, vault, onLent = (
                         })}
                     </Card>
                 )}
+                {apps && vault && !lock.locked && <VaultSection apps={apps} vault={vault} onLent={onLent} />}
                 {lock.reason ? (
                     <AppText variant="footnote" tone="muted" style={{ paddingHorizontal: spacing.lg }}>
                         {tAccess(lock.reason, { host: webHost })}

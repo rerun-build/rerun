@@ -41,7 +41,9 @@
         "connectNew": "Tài khoản mới",
         "empty": "Chưa có ứng dụng nào.",
         "connectFailed": "Không thể kết nối {name}",
-        "add": "Thêm ứng dụng"
+        "add": "Thêm ứng dụng",
+        "inYourVault": "Trong Vault của bạn",
+        "addFromVault": "Thêm"
     },
     "files": {
         "title": "Tệp",

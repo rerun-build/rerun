@@ -41,7 +41,9 @@
         "connectNew": "新しいアカウント",
         "empty": "アプリはまだありません。",
         "connectFailed": "{name}を接続できませんでした",
-        "add": "アプリを追加"
+        "add": "アプリを追加",
+        "inYourVault": "Vault内",
+        "addFromVault": "追加"
     },
     "files": {
         "title": "ファイル",

@@ -41,7 +41,9 @@
         "connectNew": "Nova conta",
         "empty": "Nenhum app ainda.",
         "connectFailed": "Não foi possível conectar {name}",
-        "add": "Adicionar um app"
+        "add": "Adicionar um app",
+        "inYourVault": "No seu Vault",
+        "addFromVault": "Adicionar"
     },
     "files": {
         "title": "Arquivos",

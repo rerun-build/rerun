@@ -41,7 +41,9 @@
         "connectNew": "Cont nou",
         "empty": "Încă nicio aplicație.",
         "connectFailed": "Nu s-a putut conecta {name}",
-        "add": "Adaugă o aplicație"
+        "add": "Adaugă o aplicație",
+        "inYourVault": "În Vault-ul dumneavoastră",
+        "addFromVault": "Adăugați"
     },
     "files": {
         "title": "Fișiere",

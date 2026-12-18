@@ -271,11 +271,12 @@ export function redactVaultValue(value: string): string {
 export const isVaultItemId = (value: string): boolean => VAULT_ITEM_ID_RE.test(value)
 
 // An account of an app the user can hand a coworker from the Vault instead of signing in to the app again.
-const vaultAccountSchema = z.object({ id: z.string(), slug: z.string(), label: z.string() })
+// `name` is the app's: a hub older than RER-1297 sends none.
+const vaultAccountSchema = z.object({ id: z.string(), slug: z.string(), label: z.string(), name: z.string().optional() })
 export type VaultAccount = z.infer<typeof vaultAccountSchema>
 
 export function vaultAccounts(items: Pick<VaultItemSummary, 'id' | 'kind' | 'slug' | 'status' | 'name' | 'label' | 'customLabel'>[]): VaultAccount[] {
-    return items.flatMap(item => (item.kind === 'service' && item.slug && item.status === 'active' ? [{ id: item.id, slug: item.slug, label: vaultAccountLabel(item) ?? item.name }] : []))
+    return items.flatMap(item => (item.kind === 'service' && item.slug && item.status === 'active' ? [{ id: item.id, slug: item.slug, label: vaultAccountLabel(item) ?? item.name, name: item.name }] : []))
 }
 
 // The accounts one coworker can be lent, and whether the caller may lend them (they manage its Box).

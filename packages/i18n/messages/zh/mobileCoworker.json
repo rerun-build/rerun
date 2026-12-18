@@ -41,7 +41,9 @@
         "connectNew": "新账号",
         "empty": "还没有应用。",
         "connectFailed": "无法连接 {name}",
-        "add": "添加应用"
+        "add": "添加应用",
+        "inYourVault": "在您的 Vault 中",
+        "addFromVault": "添加"
     },
     "files": {
         "title": "文件",

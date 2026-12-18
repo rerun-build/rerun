@@ -8,6 +8,8 @@ import { useAuth } from '@/auth/AuthProvider'
 const NONE: CoworkerVaultAccounts = { canAttach: false, accounts: [] }
 
 export type VaultLending = {
+    // Every account the coworker can be lent, then those of one app.
+    accounts: VaultAccount[]
     accountsFor: (slug: string) => VaultAccount[]
     canAttach: boolean
     // The account being lent, while the hub answers.
@@ -58,5 +60,5 @@ export function useVaultAccounts(agentId: string, wanted = true): VaultLending {
         }
     }
 
-    return { accountsFor, canAttach: vault.canAttach, lending, errorFor: slug => (error?.slug === slug ? error.message : null), lend }
+    return { accounts: vault.accounts, accountsFor, canAttach: vault.canAttach, lending, errorFor: slug => (error?.slug === slug ? error.message : null), lend }
 }

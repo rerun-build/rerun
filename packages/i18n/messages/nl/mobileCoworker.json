@@ -41,7 +41,9 @@
         "connectNew": "Nieuw account",
         "empty": "Nog geen app.",
         "connectFailed": "Kon {name} niet koppelen",
-        "add": "App toevoegen"
+        "add": "App toevoegen",
+        "inYourVault": "In je Vault",
+        "addFromVault": "Toevoegen"
     },
     "files": {
         "title": "Bestanden",

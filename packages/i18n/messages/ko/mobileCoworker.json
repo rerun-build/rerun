@@ -41,7 +41,9 @@
         "connectNew": "새 계정",
         "empty": "아직 앱이 없어요.",
         "connectFailed": "{name} 연결에 실패했어요",
-        "add": "앱 추가"
+        "add": "앱 추가",
+        "inYourVault": "내 Vault에 있음",
+        "addFromVault": "추가"
     },
     "files": {
         "title": "파일",
