@@ -2,7 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
-import type { CalledBy } from '../../runtime/context'
+import type { CalledBy } from '../../runtime/context.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-callagent-chain-'))
 process.env.RERUN_API_KEY = ''
