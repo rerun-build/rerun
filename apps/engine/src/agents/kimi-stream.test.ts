@@ -37,6 +37,11 @@ const REFUSALS: Array<[string, unknown, KimiFailure | null]> = [
     ['an account without Kimi Code', new AcpRequestError('session/prompt', { code: -32000, message: NO_PLAN }), { kind: 'no_plan' }],
     ['a membership Kimi cannot verify', new Error('403 We are unable to verify your membership benefits'), { kind: 'no_plan' }],
     ['a model the tier does not serve', new Error('403 Your current subscription does not have access to k3.1-pro-highspeed'), { kind: 'model' }],
+    [
+        'a model the tier does not serve, as the CLI passes it on (17/12/2026)',
+        new AcpRequestError('session/prompt', { code: -32000, message: 'Authentication required: Your current subscription does not have access to k3.1-pro-highspeed. Upgrade to higher-tier Kimi Code plans. Upgrade: https://www.kimi.com/code?from=server_k31-pro-highspeed_error#pricing' }),
+        { kind: 'model' },
+    ],
     ['a context the tier does not serve', new Error('403 Your current subscription supports only k3.1-pro up to 256K context'), { kind: 'model' }],
     ['a spent 5-hour window', new Error("429 You've reached your 5-hour usage limit"), { kind: 'limit', window: 'session' }],
     ['a spent week', new Error("429 You've reached your weekly (7-day) usage limit"), { kind: 'limit', window: 'weekly' }],
