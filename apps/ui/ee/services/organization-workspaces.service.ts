@@ -16,6 +16,7 @@ import { readOrganization, readOrganizationWorkspaces, requireOrganizationWorksp
 import { batchesOf } from '@/ee/lib/organizations/batches'
 import { allocateOrganizationCredit, allocatedMicrosByWorkspace, returnAllocatedCredit } from '@/ee/services/organization-credit.service'
 import { pendingInvitationUrl } from '@/ee/services/organization-members.service'
+import { assertOrganizationKeyReaches } from '@/ee/services/organization-ai-data.service'
 import { resyncOrganizationItems } from '@/ee/services/organization-items.service'
 import { remainingMicros } from '@/ee/services/rerunBudget.service'
 import { randomBlob } from '@/lib/blobs/catalog'
@@ -27,7 +28,7 @@ import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabas
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
 import { archiveOrganizationMachine, readOrganizationMachine, readOrganizationMachines, restartOrganizationMachine, restoreOrganizationMachine, type OrganizationMachine } from '@rerun/cloud/organizations.server'
 import { listWorkspaceRegions, readMachine, readWorkspaceRegion, type RegionPlace } from '@rerun/cloud/engines'
-import { isMachineResizing, machineDiskGib, parseCoworkerLook, parseMachineSize, type CoworkerLook, type MachineReading, type MachineSaturationRecap, type MachineSize } from '@rerun/contracts'
+import { aiDataSchema, type AiDataSettings, withSetBy, isMachineResizing, machineDiskGib, parseCoworkerLook, parseMachineSize, type CoworkerLook, type MachineReading, type MachineSaturationRecap, type MachineSize } from '@rerun/contracts'
 import { DEFAULT_LOCALE, isStableLocale } from '@rerun/i18n'
 
 type Client = SupabaseClient<Database>
@@ -211,6 +212,8 @@ export type NewOrganizationWorkspace = {
     // An id of listWorkspaceRegions: its machine is only ever taken there. Left out, from any region,
     // every time it needs one.
     region?: string | null
+    // Its route and features, when they are not the organization's default. Left out, it follows that default.
+    aiData?: AiDataSettings | null
     // The console's form, for the logo it carries (iconFile, logoFile or logoLink).
     logoForm?: FormData
 }
@@ -242,6 +245,7 @@ export async function createOrganizationWorkspace(ctx: OrganizationContext, form
             locale: formData.get('locale') === null ? undefined : String(formData.get('locale')),
             members: [{ email: adminEmail, role: 'admin', boxScope: 'all', notify: true }],
             region: formData.get('region') === null ? null : String(formData.get('region')),
+            aiData: formData.get('aiData') === null ? null : aiDataSchema.parse(JSON.parse(String(formData.get('aiData')))),
             logoForm: formData,
         },
         starting,
@@ -267,6 +271,8 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
     }
     if ((await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
     const region = await workspaceRegionOf(input.region)
+    const aiData = input.aiData ? aiDataSchema.parse(input.aiData) : null
+    if (aiData) await assertOrganizationKeyReaches(ctx, aiData.region)
 
     const { data: created, error } = await supabase
         .from('workspaces')
@@ -279,6 +285,7 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
             organization_id: organization.id,
             external_id: externalId,
             region,
+            ai_data: aiData && withSetBy(aiData, 'organization'),
             ...(locale ? { locale } : {}),
         })
         .select('id')

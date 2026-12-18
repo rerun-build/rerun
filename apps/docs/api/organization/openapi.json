@@ -473,6 +473,283 @@
                 }
             }
         },
+        "/ai-data": {
+            "get": {
+                "description": "Read where the AI of your workspaces runs and what it reads by default: `region` is the OpenRouter route (`global`, `eu` or `us`) of the Rerun credit and of the hub, `helpers` the features that read workspace content (off on `eu`, which has no provider for them), and `workspacesMayChange` whether the admins of a workspace may change it themselves. A workspace with no settings of its own follows these.",
+                "operationId": "getAiDataDefaults",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "aiData": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "helpers": {
+                                                    "additionalProperties": false,
+                                                    "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                    "properties": {
+                                                        "checkins": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "ideas": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "industry": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "screen": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "screen",
+                                                        "routing",
+                                                        "checkins",
+                                                        "industry",
+                                                        "ideas"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "region": {
+                                                    "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                    "enum": [
+                                                        "global",
+                                                        "eu",
+                                                        "us"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "workspacesMayChange": {
+                                                    "description": "Whether the admins of a workspace may change its settings themselves.",
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "region",
+                                                "helpers",
+                                                "workspacesMayChange"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "aiData"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "Read where the AI of your workspaces runs and what it reads by default: `region` is the OpenRouter route (`global`, `eu` or `us`) of the Rerun credit and of the hub, `helpers` the features that read workspace content (off on `eu`, which has no provider for them), and `workspacesMayChange` whether the admins of a workspace may change it themselves.",
+                "tags": [
+                    "ai-data"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `get_ai_data_defaults`.",
+                    "metadata": {
+                        "sidebarTitle": "Get ai data defaults",
+                        "title": "Get ai data defaults"
+                    }
+                }
+            },
+            "put": {
+                "description": "Replace these defaults: every workspace that follows them takes the change at once. A regional route is refused when the key that pays for it (your own OpenRouter key, when you use one) is not of an OpenRouter Business account.",
+                "operationId": "updateAiDataDefaults",
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "aiData": {
+                                        "properties": {
+                                            "helpers": {
+                                                "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                "properties": {
+                                                    "checkins": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "ideas": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "industry": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "routing": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "screen": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "screen",
+                                                    "routing",
+                                                    "checkins",
+                                                    "industry",
+                                                    "ideas"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "region": {
+                                                "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                "enum": [
+                                                    "global",
+                                                    "eu",
+                                                    "us"
+                                                ],
+                                                "type": "string"
+                                            },
+                                            "workspacesMayChange": {
+                                                "description": "Whether the admins of a workspace may change its settings themselves.",
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": [
+                                            "region",
+                                            "helpers",
+                                            "workspacesMayChange"
+                                        ],
+                                        "type": "object"
+                                    }
+                                },
+                                "required": [
+                                    "aiData"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "aiData": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "helpers": {
+                                                    "additionalProperties": false,
+                                                    "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                    "properties": {
+                                                        "checkins": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "ideas": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "industry": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "screen": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "screen",
+                                                        "routing",
+                                                        "checkins",
+                                                        "industry",
+                                                        "ideas"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "region": {
+                                                    "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                    "enum": [
+                                                        "global",
+                                                        "eu",
+                                                        "us"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "workspacesMayChange": {
+                                                    "description": "Whether the admins of a workspace may change its settings themselves.",
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "region",
+                                                "helpers",
+                                                "workspacesMayChange"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "aiData"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write",
+                            "owner"
+                        ]
+                    }
+                ],
+                "summary": "Replace these defaults: every workspace that follows them takes the change at once.",
+                "tags": [
+                    "ai-data"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write, owner only.\n\n**MCP tool**: `update_ai_data_defaults`.",
+                    "metadata": {
+                        "sidebarTitle": "Update ai data defaults",
+                        "title": "Update ai data defaults"
+                    }
+                }
+            }
+        },
         "/credit": {
             "get": {
                 "description": "The credit left in the reserve of the organization and its movements, newest first: purchases, adjustments, credit given to a workspace and taken back.",
@@ -8715,6 +8992,62 @@
                                             "items": {
                                                 "additionalProperties": false,
                                                 "properties": {
+                                                    "aiData": {
+                                                        "anyOf": [
+                                                            {
+                                                                "additionalProperties": false,
+                                                                "properties": {
+                                                                    "helpers": {
+                                                                        "additionalProperties": false,
+                                                                        "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                                        "properties": {
+                                                                            "checkins": {
+                                                                                "type": "boolean"
+                                                                            },
+                                                                            "ideas": {
+                                                                                "type": "boolean"
+                                                                            },
+                                                                            "industry": {
+                                                                                "type": "boolean"
+                                                                            },
+                                                                            "routing": {
+                                                                                "type": "boolean"
+                                                                            },
+                                                                            "screen": {
+                                                                                "type": "boolean"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "screen",
+                                                                            "routing",
+                                                                            "checkins",
+                                                                            "industry",
+                                                                            "ideas"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    },
+                                                                    "region": {
+                                                                        "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                                        "enum": [
+                                                                            "global",
+                                                                            "eu",
+                                                                            "us"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "region",
+                                                                    "helpers"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            {
+                                                                "type": "null"
+                                                            }
+                                                        ],
+                                                        "description": "Its own OpenRouter route and features. Null while it follows your defaults (getAiDataDefaults)."
+                                                    },
                                                     "coworkerCount": {
                                                         "maximum": 9007199254740991,
                                                         "minimum": -9007199254740991,
@@ -8881,7 +9214,8 @@
                                                     "coworkerCount",
                                                     "credit",
                                                     "setup",
-                                                    "region"
+                                                    "region",
+                                                    "aiData"
                                                 ],
                                                 "type": "object"
                                             },
@@ -8943,6 +9277,53 @@
                         "application/json": {
                             "schema": {
                                 "properties": {
+                                    "aiData": {
+                                        "description": "Its OpenRouter route and features. Left out, it follows your defaults (getAiDataDefaults). A regional route is refused when the key that would pay for it cannot reach it.",
+                                        "properties": {
+                                            "helpers": {
+                                                "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                "properties": {
+                                                    "checkins": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "ideas": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "industry": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "routing": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "screen": {
+                                                        "type": "boolean"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "screen",
+                                                    "routing",
+                                                    "checkins",
+                                                    "industry",
+                                                    "ideas"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "region": {
+                                                "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                "enum": [
+                                                    "global",
+                                                    "eu",
+                                                    "us"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "region",
+                                            "helpers"
+                                        ],
+                                        "type": "object"
+                                    },
                                     "boxes": {
                                         "default": [],
                                         "description": "Created once the machine of the workspace is up: follow `setup`.",
@@ -9189,6 +9570,62 @@
                                         "workspace": {
                                             "additionalProperties": false,
                                             "properties": {
+                                                "aiData": {
+                                                    "anyOf": [
+                                                        {
+                                                            "additionalProperties": false,
+                                                            "properties": {
+                                                                "helpers": {
+                                                                    "additionalProperties": false,
+                                                                    "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                                    "properties": {
+                                                                        "checkins": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "ideas": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "industry": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "routing": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "screen": {
+                                                                            "type": "boolean"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "screen",
+                                                                        "routing",
+                                                                        "checkins",
+                                                                        "industry",
+                                                                        "ideas"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                "region": {
+                                                                    "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                                    "enum": [
+                                                                        "global",
+                                                                        "eu",
+                                                                        "us"
+                                                                    ],
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "region",
+                                                                "helpers"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "type": "null"
+                                                        }
+                                                    ],
+                                                    "description": "Its own OpenRouter route and features. Null while it follows your defaults (getAiDataDefaults)."
+                                                },
                                                 "coworkerCount": {
                                                     "maximum": 9007199254740991,
                                                     "minimum": -9007199254740991,
@@ -9355,7 +9792,8 @@
                                                 "coworkerCount",
                                                 "credit",
                                                 "setup",
-                                                "region"
+                                                "region",
+                                                "aiData"
                                             ],
                                             "type": "object"
                                         }
@@ -9485,6 +9923,62 @@
                                 "schema": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "aiData": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "helpers": {
+                                                            "additionalProperties": false,
+                                                            "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                            "properties": {
+                                                                "checkins": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "ideas": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "industry": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "routing": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "screen": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "screen",
+                                                                "routing",
+                                                                "checkins",
+                                                                "industry",
+                                                                "ideas"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "region": {
+                                                            "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                            "enum": [
+                                                                "global",
+                                                                "eu",
+                                                                "us"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "region",
+                                                        "helpers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Its own OpenRouter route and features. Null while it follows your defaults (getAiDataDefaults)."
+                                        },
                                         "coworkerCount": {
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
@@ -9651,7 +10145,8 @@
                                         "coworkerCount",
                                         "credit",
                                         "setup",
-                                        "region"
+                                        "region",
+                                        "aiData"
                                     ],
                                     "type": "object"
                                 }
@@ -9745,6 +10240,62 @@
                                 "schema": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "aiData": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "helpers": {
+                                                            "additionalProperties": false,
+                                                            "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                            "properties": {
+                                                                "checkins": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "ideas": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "industry": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "routing": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "screen": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "screen",
+                                                                "routing",
+                                                                "checkins",
+                                                                "industry",
+                                                                "ideas"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "region": {
+                                                            "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                            "enum": [
+                                                                "global",
+                                                                "eu",
+                                                                "us"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "region",
+                                                        "helpers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Its own OpenRouter route and features. Null while it follows your defaults (getAiDataDefaults)."
+                                        },
                                         "coworkerCount": {
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
@@ -9911,7 +10462,8 @@
                                         "coworkerCount",
                                         "credit",
                                         "setup",
-                                        "region"
+                                        "region",
+                                        "aiData"
                                     ],
                                     "type": "object"
                                 }
@@ -10397,6 +10949,304 @@
                 }
             }
         },
+        "/workspaces/{workspaceId}/ai-data": {
+            "get": {
+                "description": "Read the OpenRouter route and the features of one workspace: `followsDefaults` is true while it has no settings of its own.",
+                "operationId": "getWorkspaceAiData",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "followsDefaults": {
+                                            "type": "boolean"
+                                        },
+                                        "settings": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "helpers": {
+                                                    "additionalProperties": false,
+                                                    "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                    "properties": {
+                                                        "checkins": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "ideas": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "industry": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "screen": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "screen",
+                                                        "routing",
+                                                        "checkins",
+                                                        "industry",
+                                                        "ideas"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "region": {
+                                                    "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                    "enum": [
+                                                        "global",
+                                                        "eu",
+                                                        "us"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "region",
+                                                "helpers"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "followsDefaults",
+                                        "settings"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "Read the OpenRouter route and the features of one workspace: `followsDefaults` is true while it has no settings of its own.",
+                "tags": [
+                    "ai-data"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `get_workspace_ai_data`.",
+                    "metadata": {
+                        "sidebarTitle": "Get workspace ai data",
+                        "title": "Get workspace ai data"
+                    }
+                }
+            },
+            "put": {
+                "description": "Give one workspace a route and features of its own, or `settings: null` to put it back on your defaults.",
+                "operationId": "updateWorkspaceAiData",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "workspaceId",
+                        "required": true,
+                        "schema": {
+                            "exclusiveMinimum": 0,
+                            "maximum": 9007199254740991,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "settings": {
+                                        "anyOf": [
+                                            {
+                                                "properties": {
+                                                    "helpers": {
+                                                        "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                        "properties": {
+                                                            "checkins": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "ideas": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "industry": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "routing": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "screen": {
+                                                                "type": "boolean"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "screen",
+                                                            "routing",
+                                                            "checkins",
+                                                            "industry",
+                                                            "ideas"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "region": {
+                                                        "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                        "enum": [
+                                                            "global",
+                                                            "eu",
+                                                            "us"
+                                                        ],
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "region",
+                                                    "helpers"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            {
+                                                "type": "null"
+                                            }
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "settings"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "followsDefaults": {
+                                            "type": "boolean"
+                                        },
+                                        "settings": {
+                                            "additionalProperties": false,
+                                            "properties": {
+                                                "helpers": {
+                                                    "additionalProperties": false,
+                                                    "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                    "properties": {
+                                                        "checkins": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "ideas": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "industry": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "routing": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "screen": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "screen",
+                                                        "routing",
+                                                        "checkins",
+                                                        "industry",
+                                                        "ideas"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "region": {
+                                                    "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                    "enum": [
+                                                        "global",
+                                                        "eu",
+                                                        "us"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "region",
+                                                "helpers"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "followsDefaults",
+                                        "settings"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "write"
+                        ]
+                    }
+                ],
+                "summary": "Give one workspace a route and features of its own, or `settings: null` to put it back on your defaults.",
+                "tags": [
+                    "ai-data"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read and write.\n\n**MCP tool**: `update_workspace_ai_data`.",
+                    "metadata": {
+                        "sidebarTitle": "Update workspace ai data",
+                        "title": "Update workspace ai data"
+                    }
+                }
+            }
+        },
         "/workspaces/{workspaceId}/archive": {
             "post": {
                 "description": "Put a workspace away: its people lose access and its machine is archived, nothing is deleted. It stops counting against the quantity paid for.",
@@ -10420,6 +11270,62 @@
                                 "schema": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "aiData": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "helpers": {
+                                                            "additionalProperties": false,
+                                                            "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                            "properties": {
+                                                                "checkins": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "ideas": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "industry": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "routing": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "screen": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "screen",
+                                                                "routing",
+                                                                "checkins",
+                                                                "industry",
+                                                                "ideas"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "region": {
+                                                            "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                            "enum": [
+                                                                "global",
+                                                                "eu",
+                                                                "us"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "region",
+                                                        "helpers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Its own OpenRouter route and features. Null while it follows your defaults (getAiDataDefaults)."
+                                        },
                                         "coworkerCount": {
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
@@ -10586,7 +11492,8 @@
                                         "coworkerCount",
                                         "credit",
                                         "setup",
-                                        "region"
+                                        "region",
+                                        "aiData"
                                     ],
                                     "type": "object"
                                 }
@@ -12719,6 +13626,62 @@
                                 "schema": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "aiData": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "helpers": {
+                                                            "additionalProperties": false,
+                                                            "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                            "properties": {
+                                                                "checkins": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "ideas": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "industry": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "routing": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "screen": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "screen",
+                                                                "routing",
+                                                                "checkins",
+                                                                "industry",
+                                                                "ideas"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "region": {
+                                                            "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                            "enum": [
+                                                                "global",
+                                                                "eu",
+                                                                "us"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "region",
+                                                        "helpers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Its own OpenRouter route and features. Null while it follows your defaults (getAiDataDefaults)."
+                                        },
                                         "coworkerCount": {
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
@@ -12885,7 +13848,8 @@
                                         "coworkerCount",
                                         "credit",
                                         "setup",
-                                        "region"
+                                        "region",
+                                        "aiData"
                                     ],
                                     "type": "object"
                                 }
@@ -12948,6 +13912,62 @@
                                 "schema": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "aiData": {
+                                            "anyOf": [
+                                                {
+                                                    "additionalProperties": false,
+                                                    "properties": {
+                                                        "helpers": {
+                                                            "additionalProperties": false,
+                                                            "description": "The features that read workspace content, each on or off: `screen` (injection protection), `routing` (smart routing), `checkins` (Chief of Staff check-ins), `industry` (industry detection), `ideas` (coworker suggestions). Off on the `eu` route whatever is stored.",
+                                                            "properties": {
+                                                                "checkins": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "ideas": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "industry": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "routing": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "screen": {
+                                                                    "type": "boolean"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "screen",
+                                                                "routing",
+                                                                "checkins",
+                                                                "industry",
+                                                                "ideas"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "region": {
+                                                            "description": "Which OpenRouter route the Rerun credit and the hub use: `global`, `eu` (EU providers only) or `us` (US providers only).",
+                                                            "enum": [
+                                                                "global",
+                                                                "eu",
+                                                                "us"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "region",
+                                                        "helpers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Its own OpenRouter route and features. Null while it follows your defaults (getAiDataDefaults)."
+                                        },
                                         "coworkerCount": {
                                             "maximum": 9007199254740991,
                                             "minimum": -9007199254740991,
@@ -13114,7 +14134,8 @@
                                         "coworkerCount",
                                         "credit",
                                         "setup",
-                                        "region"
+                                        "region",
+                                        "aiData"
                                     ],
                                     "type": "object"
                                 }
@@ -13689,6 +14710,11 @@
             "name": "models",
             "description": "Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, and the models, cap and key of each workspace.",
             "x-group": "Models"
+        },
+        {
+            "name": "ai-data",
+            "description": "Where the AI of your workspaces runs (the OpenRouter route of the Rerun credit and of the hub) and the features that read their content: the defaults of the organization and the settings of each workspace.",
+            "x-group": "AI data"
         },
         {
             "name": "members",

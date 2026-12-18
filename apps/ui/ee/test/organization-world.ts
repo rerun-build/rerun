@@ -84,6 +84,7 @@ export function workspaceRow(id: number, overrides: MemoryRow = {}): MemoryRow {
         storage_packs: 0,
         gifted_storage_gib: 0,
         region: null,
+        ai_data: null,
         ...overrides,
     }
 }

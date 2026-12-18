@@ -1,13 +1,14 @@
 import 'server-only'
 
-import { catalogEntryOfInput, normalizeCatalog, organizationModelTiersSchema, readCatalog, tiersOfCatalog, updateOrganizationModelsSchema, type CatalogEntry, type OpenRouterModel, type OrganizationModels, type OrganizationModelTiers, type RerunTier, type UpdateOrganizationModels } from '@rerun/contracts'
+import { catalogEntryOfInput, effectiveAiData, normalizeCatalog, readOrganizationAiData, organizationModelTiersSchema, readCatalog, tiersOfCatalog, updateOrganizationModelsSchema, type CatalogEntry, type OpenRouterModel, type OrganizationModels, type OrganizationModelTiers, type RerunTier, type UpdateOrganizationModels } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
+import { assertKeyReachesRegion } from '@/lib/ai/region-models'
 import { createSealer } from '@/lib/crypto/seal'
 import { AppError } from '@/lib/i18n/action-error'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { toJson } from '@rerun/db/json'
 
 import type { OrganizationContext } from './organization-context.service'
@@ -49,6 +50,18 @@ export async function loadOrganizationModels(ctx: OrganizationContext): Promise<
     const { data, error } = await selectMaybeSingle(ctx.supabase, 'organizations', MODEL_COLUMNS, { id: ctx.organization.id })
     if (error || !data) throw new Error(error?.message ?? 'organization not found')
     return modelsOf(data)
+}
+
+// A key pasted while the organization's workspaces run on a regional route must reach it: only the keys
+// of an OpenRouter Business account do. Every route a workspace it would pay for runs on, its default's included.
+async function assertKeyReachesRoute(ctx: OrganizationContext, key: string): Promise<void> {
+    const [{ data: organization }, { data: workspaces, error }] = await Promise.all([
+        selectMaybeSingle(ctx.supabase, 'organizations', ['ai_data'] as const, { id: ctx.organization.id }),
+        selectMany(ctx.supabase, 'workspaces', ['ai_data', 'model_key_sealed'] as const, { organization_id: ctx.organization.id }),
+    ])
+    if (error) throw new Error(error.message)
+    const paid = (workspaces ?? []).filter(workspace => !workspace.model_key_sealed).map(workspace => effectiveAiData(workspace.ai_data, organization?.ai_data).region)
+    for (const region of new Set([readOrganizationAiData(organization?.ai_data).region, ...paid])) await assertKeyReachesRegion(region, key)
 }
 
 // OpenRouter answers its own key endpoint only for a key that works.
@@ -125,6 +138,7 @@ export async function saveOrganizationModels(ctx: OrganizationContext, input: Up
     if (change.key === null) Object.assign(update, { model_key_sealed: null, model_key_hint: null, model_key_error: null, model_source: 'rerun_credit' })
     else if (change.key !== undefined) {
         await assertKeyWorks(change.key)
+        await assertKeyReachesRoute(ctx, change.key)
         Object.assign(update, { model_key_sealed: organizationModelKeySealer.seal(change.key), model_key_hint: change.key.slice(-4), model_key_error: null })
     }
     const hasKey = change.key === undefined ? current.keyHint !== null : change.key !== null

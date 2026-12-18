@@ -7,8 +7,10 @@ import { AuthorizationError } from '@/app/api/_auth/errors'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
 import { allowedEntries, defaultEntry, isModelAllowed, type ModelKeyHolder, type WorkspaceModelPlan } from '@/ee/lib/llm/workspace-model-route'
+import { assertKeyReachesRegion } from '@/lib/ai/region-models'
 import { listConnections, setBoxDefault } from '@/lib/engine/client'
 import { AppError } from '@/lib/i18n/action-error'
+import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -173,6 +175,7 @@ export async function saveWorkspaceModels(ctx: OrganizationContext, workspaceId:
     if (change.key === null) Object.assign(update, { model_key_sealed: null, model_key_hint: null, model_key_error: null })
     else if (change.key !== undefined) {
         await assertKeyWorks(change.key)
+        await assertKeyReachesRegion(await workspaceAiRegion(workspaceId), change.key)
         Object.assign(update, { model_key_sealed: organizationModelKeySealer.seal(change.key), model_key_hint: change.key.slice(-4), model_key_error: null })
     }
     if (change.settings !== undefined) {

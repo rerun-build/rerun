@@ -5,6 +5,7 @@ const state = vi.hoisted(() => ({ row: {} as Record<string, unknown>, updates: [
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({
     selectMaybeSingle: async () => ({ data: state.row, error: null }),
+    selectMany: async () => ({ data: [], error: null }),
     selectAll: async () => {
         state.monthReads += 1
         return { data: state.events, error: null }

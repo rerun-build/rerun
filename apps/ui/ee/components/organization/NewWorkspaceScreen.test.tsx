@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
+import { DEFAULT_AI_DATA } from '@rerun/contracts'
 import { describe, expect, it, vi } from 'vitest'
 
 import { button, click, container, submit, type } from '@/ee/test/console-dom'
@@ -10,6 +11,7 @@ import { NewWorkspaceScreen } from './NewWorkspaceScreen'
 
 vi.mock('@/ee/actions/organization.actions', async () => (await import('@/ee/test/console-mocks')).actions)
 vi.mock('@/ee/actions/organization-replays.actions', async () => (await import('@/ee/test/console-mocks')).replayActions)
+vi.mock('@/ee/actions/organization-ai-data.actions', async () => (await import('@/ee/test/console-mocks')).aiDataActions)
 vi.mock('next/navigation', async () => (await import('@/ee/test/console-mocks')).navigation)
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), BILLING_ENABLED: true }))
 vi.mock('sonner', async () => ({ toast: (await import('@/ee/test/console-mocks')).toast }))
@@ -19,7 +21,7 @@ vi.mock('@/lib/workspace/workspace-switch', async () => (await import('@/ee/test
 
 describe('NewWorkspaceScreen', () => {
     const create = async (options?: Console, credits?: string) => {
-        await inConsole(<NewWorkspaceScreen email="" templates={[]} regions={[]} />, options)
+        await inConsole(<NewWorkspaceScreen email="" templates={[]} regions={[]} aiData={DEFAULT_AI_DATA} />, options)
         await type('#new-workspace-name', 'Globex')
         await type('#new-workspace-email', 'Hank@Globex.test')
         if (credits) await click(button(credits))
@@ -30,7 +32,7 @@ describe('NewWorkspaceScreen', () => {
 
     it('creates the workspace in the region picked, the first free one picked first and a full one greyed out', async () => {
         actions.createOrganizationWorkspaceAction.mockResolvedValue({ ok: true, workspaceId: 9 })
-        await inConsole(<NewWorkspaceScreen email="" templates={[]} regions={[region('de', false), region('fi'), region('ca')]} />)
+        await inConsole(<NewWorkspaceScreen email="" templates={[]} regions={[region('de', false), region('fi'), region('ca')]} aiData={DEFAULT_AI_DATA} />)
         expect([radio('Germany').disabled, radio('Finland').getAttribute('aria-checked')]).toEqual([true, 'true'])
         await type('#new-workspace-name', 'Globex')
         await type('#new-workspace-email', 'Hank@Globex.test')

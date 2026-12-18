@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import type { HubMethod } from './hub-endpoint.js'
+import { aiDataSchema } from './ai-data.js'
 import { workspaceRoleSchema } from './board.js'
 import { CREDITS_PER_USD } from './credits.js'
 import { workspaceModelSettingsSchema } from './organization-models.js'
@@ -172,6 +173,7 @@ export const organizationWorkspaceSchema = z.object({
         .string()
         .nullable()
         .describe('The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.'),
+    aiData: aiDataSchema.nullable().describe('Its own OpenRouter route and features. Null while it follows your defaults (getAiDataDefaults).'),
 })
 export type OrganizationWorkspace = z.infer<typeof organizationWorkspaceSchema>
 
@@ -305,6 +307,7 @@ export const createOrganizationWorkspaceSchema = z.object({
         .max(32)
         .optional()
         .describe('Where its machine runs: the `id` of a region of listRegions. Refused when no machine is free there. Left out, the machine comes from any region.'),
+    aiData: aiDataSchema.optional().describe('Its OpenRouter route and features. Left out, it follows your defaults (getAiDataDefaults). A regional route is refused when the key that would pay for it cannot reach it.'),
     credits: creditsSchema.optional().describe('Credit moved from the organization to the new workspace.'),
     members: z.array(newWorkspaceMemberSchema).max(50).default([]),
     boxes: z.array(newBoxSchema).max(20).default([]).describe('Created once the machine of the workspace is up: follow `setup`.'),

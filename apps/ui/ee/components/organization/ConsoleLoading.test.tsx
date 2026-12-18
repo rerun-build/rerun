@@ -9,6 +9,7 @@ import { ConsoleLoading } from './ConsoleFrame'
 
 vi.mock('@/ee/actions/organization.actions', async () => (await import('@/ee/test/console-mocks')).actions)
 vi.mock('@/ee/actions/organization-replays.actions', async () => (await import('@/ee/test/console-mocks')).replayActions)
+vi.mock('@/ee/actions/organization-ai-data.actions', async () => (await import('@/ee/test/console-mocks')).aiDataActions)
 vi.mock('next/navigation', async () => (await import('@/ee/test/console-mocks')).navigation)
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), BILLING_ENABLED: true }))
 vi.mock('sonner', async () => ({ toast: (await import('@/ee/test/console-mocks')).toast }))

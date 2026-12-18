@@ -5,6 +5,7 @@ import type { OpenRouterModel, OrganizationModels, RerunTier } from '@rerun/cont
 import { loadOrganizationModelsAction, saveOrganizationModelsAction } from '@/ee/actions/organization.actions'
 
 import { useWriteBlock } from './ConsoleProvider'
+import { OrganizationAiDataSection } from './ConsoleAiData'
 import { ModelsCatalogView } from './ModelsCatalogView'
 import { useBlockReason } from './useBlockReason'
 import { useConsoleChange } from './useConsoleChange'
@@ -16,5 +17,5 @@ export function ModelsScreen({ initial, rerunModels, openRouterModels }: ModelsS
     const blockReason = useBlockReason(useWriteBlock('owner'))
     const { data, reload } = useConsoleData(initial, loadOrganizationModelsAction)
     const { submit } = useConsoleChange(reload)
-    return <ModelsCatalogView models={data.models} rerunModels={rerunModels} openRouterModels={openRouterModels} blockReason={blockReason} onSave={change => submit(() => saveOrganizationModelsAction(change))} />
+    return <ModelsCatalogView models={data.models} rerunModels={rerunModels} openRouterModels={openRouterModels} blockReason={blockReason} onSave={change => submit(() => saveOrganizationModelsAction(change))} after={<OrganizationAiDataSection blockReason={blockReason} />} />
 }

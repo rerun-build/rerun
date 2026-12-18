@@ -12,7 +12,7 @@ import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 
 export type OrganizationRole = 'owner' | 'admin'
 
-const ORGANIZATION_COLUMNS = ['id', 'name', 'slug', 'status', 'max_workspaces', 'icon_url', 'color', 'chief_of_staff_image_url', 'coworker_images', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'billing', 'subscription_status', 'cancel_at', 'ended_at', 'deletion_notice_at', 'suspended_by', 'theme', 'trial_ends_at', 'trial_converted_at', 'apps_pack'] as const
+const ORGANIZATION_COLUMNS = ['id', 'name', 'slug', 'status', 'max_workspaces', 'icon_url', 'color', 'chief_of_staff_image_url', 'coworker_images', 'support_email', 'docs_url', 'terms_url', 'privacy_url', 'billing_url', 'billing', 'subscription_status', 'cancel_at', 'ended_at', 'deletion_notice_at', 'suspended_by', 'theme', 'trial_ends_at', 'trial_converted_at', 'apps_pack', 'ai_data'] as const
 
 export type OrganizationRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof ORGANIZATION_COLUMNS)[number]>
 
@@ -92,7 +92,7 @@ export async function requireActiveOrganization(min: OrganizationRole = 'admin')
     return ctx
 }
 
-const WORKSPACE_COLUMNS = ['id', 'name', 'icon_url', 'locale', 'max_seats', 'created_at', 'last_active_at', 'plan', 'subscription_status', 'organization_id', 'organization_archived_at', 'boxes_archived_at', 'boxes_disabled_at', 'stripe_customer_id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'external_id', 'organization_setup', 'machine_size', 'storage_packs', 'gifted_storage_gib', 'region'] as const
+const WORKSPACE_COLUMNS = ['id', 'name', 'icon_url', 'locale', 'max_seats', 'created_at', 'last_active_at', 'plan', 'subscription_status', 'organization_id', 'organization_archived_at', 'boxes_archived_at', 'boxes_disabled_at', 'stripe_customer_id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'external_id', 'organization_setup', 'machine_size', 'storage_packs', 'gifted_storage_gib', 'region', 'ai_data'] as const
 
 export type OrganizationWorkspaceRow = Pick<Database['public']['Tables']['workspaces']['Row'], (typeof WORKSPACE_COLUMNS)[number]>
 

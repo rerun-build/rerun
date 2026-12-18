@@ -51,6 +51,8 @@ type WorkspaceDetailViewProps = {
     // The WhatsApp Pro, LinkedIn Pro and Slack Pro slots the organization gives it.
     proApps?: ReactNode
     replays?: ReactNode
+    // Where its AI runs and what it reads, beside where its machine runs.
+    aiData?: ReactNode
     // What is running right now, so its button waits and the others stay put.
     pending: DetailAction | null
     block: WriteBlock | null
@@ -75,7 +77,7 @@ type WorkspaceDetailViewProps = {
 }
 
 export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
-    const { workspace, members, invitations, reserveMicros, machine, resize, performance, region, usage, access, models, proApps, replays, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
+    const { workspace, members, invitations, reserveMicros, machine, resize, performance, region, usage, access, models, proApps, replays, aiData, pending, block, onInvite, onRoleChange, onRemove, onRevoke, onResend, onCopyLink, onAllocate, onTakeBack, onBuy } = props
     const t = useTranslations('organization')
     const blockReason = useBlockReason(block)
     const [inviting, setInviting] = useState(false)
@@ -147,6 +149,7 @@ export function WorkspaceDetailView(props: WorkspaceDetailViewProps) {
                     </Section>
                 </div>
                 {resize && performance && <MachineSection workspaceName={name} resize={resize} performance={performance} region={region} reason={resizeReason} />}
+                {aiData}
                 {models}
                 {proApps}
                 {access}

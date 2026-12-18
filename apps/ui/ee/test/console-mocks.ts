@@ -14,6 +14,7 @@ export const actions = Object.fromEntries(
     ].map(name => [name, vi.fn()]),
 )
 export const replayActions = { loadWorkspaceReplaysAction: vi.fn(), saveWorkspaceReplaysAction: vi.fn() }
+export const aiDataActions = { loadOrganizationAiDataAction: vi.fn(), saveOrganizationAiDataAction: vi.fn(), loadWorkspaceAiDataAction: vi.fn(), saveWorkspaceAiDataAction: vi.fn() }
 export const place = { pathname: '/organization', search: new URLSearchParams() }
 export const router = { push: vi.fn(), refresh: vi.fn() }
 export const navigation = { useRouter: () => router, usePathname: () => place.pathname, useSearchParams: () => place.search }

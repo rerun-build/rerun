@@ -1,7 +1,7 @@
 'use client'
 
 import type { WorkspaceRegion } from '@rerun/cloud/engines'
-import { formatAmount, PLAN_CURRENCY, whiteLabelMonthlyCents, type Brand } from '@rerun/contracts'
+import { DEFAULT_AI_DATA, formatAmount, PLAN_CURRENCY, whiteLabelMonthlyCents, type AiDataSettings, type AiRegion, type Brand } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useTimeZone } from '@rerun/ui/new-agent'
 import { ScrollFade } from '@rerun/ui/primitives'
@@ -32,12 +32,13 @@ import { Browser, ScaledFrame } from './Browser'
 import { SeatsDialog } from './SeatsDialog'
 import { isEmail, wholeCredits } from './input'
 import { closestRegion, RegionField } from './RegionField'
+import { AiRegionChoice } from '@/components/settings/ai-data/AiDataPanel'
 import { SquareLogo } from './SquareLogo'
 import { TemplateChecklist, type PickableTemplate } from './TemplatePicker'
 import type { ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 
-export type NewWorkspace = { name: string; adminEmail: string; logo: File | null; starting: StartingCredit | null; templateIds: string[]; region: string | null }
+export type NewWorkspace = { name: string; adminEmail: string; logo: File | null; starting: StartingCredit | null; templateIds: string[]; region: string | null; aiRegion: AiRegion }
 
 export type AddPlace = { seats: number; floor: number; onQuote: (seats: number) => Promise<ConsoleResult<{ quote: SeatsQuote }>>; onChange: (seats: number) => Promise<ConsoleResult> }
 
@@ -60,10 +61,12 @@ type NewWorkspaceViewProps = {
     templates?: PickableTemplate[]
     // Rerun Cloud's regions; none on a self-hosted install, which has one machine.
     regions?: WorkspaceRegion[]
+    // The organization's default route and features, which the new workspace starts from.
+    aiData?: AiDataSettings
     onCreate: (workspace: NewWorkspace) => Promise<ConsoleResult<CreatedWorkspace>>
 }
 
-export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, trialing = false, addPlace = null, block, templates = [], regions = [], onCreate }: NewWorkspaceViewProps) {
+export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, trialing = false, addPlace = null, block, templates = [], regions = [], aiData = DEFAULT_AI_DATA, onCreate }: NewWorkspaceViewProps) {
     const t = useTranslations('organization.create')
     const tWorkspaces = useTranslations('organization.workspaces')
     const errorText = useErrorText()
@@ -77,6 +80,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
     const [picked, setPicked] = useState<number | null>(null)
     const [templateIds, setTemplateIds] = useState<string[]>([])
     const [pickedRegion, setRegion] = useState<string | null>(null)
+    const [aiRegion, setAiRegion] = useState<AiRegion>(aiData.region)
     const timeZone = useTimeZone()
     const region = pickedRegion ?? closestRegion(regions, timeZone)
     const [requestId] = useState(() => randomUuid())
@@ -108,7 +112,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
         creatingNow.current = true
         setCreating(true)
         setError(null)
-        const result = await onCreate({ name: name.trim(), adminEmail, logo: logo?.file ?? null, starting: credits > 0 ? { credits, requestId } : null, templateIds, region })
+        const result = await onCreate({ name: name.trim(), adminEmail, logo: logo?.file ?? null, starting: credits > 0 ? { credits, requestId } : null, templateIds, region, aiRegion })
         creatingNow.current = false
         setCreating(false)
         if (result.ok) setCreated(result)
@@ -173,6 +177,9 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
                                     <Input id="new-workspace-email" type="email" required placeholder={t('emailPlaceholder')} value={email} onBlur={() => setEmailLeft(true)} onChange={event => setEmail(event.target.value)} />
                                 </Field>
                                 {regions.length > 0 && <RegionField regions={regions} value={region} onChange={setRegion} />}
+                                <Field label={t('aiRegion')}>
+                                    <AiRegionChoice value={{ ...aiData, region: aiRegion }} onChange={next => setAiRegion(next.region)} />
+                                </Field>
                                 {templates.length > 0 && (
                                     <Field label={t('templates')} optional helperText={t('templatesHint')}>
                                         <TemplateChecklist templates={templates} picked={templateIds} onChange={setTemplateIds} />

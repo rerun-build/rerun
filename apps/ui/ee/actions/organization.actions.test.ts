@@ -1,4 +1,4 @@
-import { DEFAULT_WORKSPACE_SETTINGS, RERUN_BRAND } from '@rerun/contracts'
+import { DEFAULT_ORGANIZATION_AI_DATA, DEFAULT_WORKSPACE_SETTINGS, RERUN_BRAND } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { ADMIN, CLIENT, EMAILS, HAVRE, NORDLYS, organizationWorld, OWNER, RIVAL, RIVAL_CLIENT, RIVAL_WORKSPACE, STRANGER, type OrganizationWorld } from '@/ee/test/organization-world'
@@ -34,7 +34,7 @@ vi.mock('next/headers', () => ({ headers: async () => new Headers({ host: 'conso
 vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
 
 // The replays of a workspace sit in a file of their own, under the same guards.
-const actions = { ...(await import('./organization.actions')), ...(await import('./organization-replays.actions')) }
+const actions = { ...(await import('./organization.actions')), ...(await import('./organization-replays.actions')), ...(await import('./organization-ai-data.actions')) }
 const { stripe } = await import('@/ee/lib/billing/stripe')
 
 type ActionName = keyof typeof actions
@@ -109,6 +109,10 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     saveOrganizationDefaultsAction: { args: () => [DEFAULT_WORKSPACE_SETTINGS], min: 'admin', workspace: false },
     loadWorkspaceAccessAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceAccessAction: { args: id => [id, null], min: 'admin', workspace: true },
+    loadOrganizationAiDataAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    saveOrganizationAiDataAction: { args: () => [DEFAULT_ORGANIZATION_AI_DATA], min: 'owner', workspace: false },
+    loadWorkspaceAiDataAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
+    saveWorkspaceAiDataAction: { args: id => [id, null], min: 'admin', workspace: true },
     loadOrganizationModelsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     saveOrganizationModelsAction: { args: () => [{ monthlyCapUsd: 50 }], min: 'owner', workspace: false },
     loadWorkspaceModelsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
@@ -123,7 +127,7 @@ const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationIn
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'uploadOrganizationCoworkerImageAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'addOrganizationPagesDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'uploadOrganizationCoworkerImageAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'addOrganizationPagesDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveOrganizationAiDataAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')

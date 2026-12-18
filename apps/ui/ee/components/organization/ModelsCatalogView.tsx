@@ -2,7 +2,7 @@
 
 import { effectiveCatalog, modelKeyErrorOf, type CatalogEntry, type OpenRouterModel, type OrganizationModels, type OrganizationModelSource, type RerunTier, type UpdateOrganizationModels } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -26,6 +26,8 @@ type ModelsCatalogViewProps = {
     openRouterModels: OpenRouterModel[]
     blockReason?: string
     onSave: (change: UpdateOrganizationModels) => Promise<ConsoleResult>
+    // A section of the page below the models, saved on its own.
+    after?: ReactNode
 }
 
 type Draft = { source: OrganizationModelSource; entries: CatalogEntry[]; cap: string }
@@ -33,7 +35,7 @@ type Draft = { source: OrganizationModelSource; entries: CatalogEntry[]; cap: st
 const draftOf = (models: OrganizationModels): Draft => ({ source: models.source, entries: models.catalog, cap: models.monthlyCapUsd === null ? '' : String(models.monthlyCapUsd) })
 
 // Where the coworkers of the organization's workspaces get their models, and which ones they pick from.
-export function ModelsCatalogView({ models, rerunModels, openRouterModels, blockReason, onSave }: ModelsCatalogViewProps) {
+export function ModelsCatalogView({ models, rerunModels, openRouterModels, blockReason, onSave, after }: ModelsCatalogViewProps) {
     const t = useTranslations('organization.models')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
@@ -144,6 +146,7 @@ export function ModelsCatalogView({ models, rerunModels, openRouterModels, block
                         </div>
                     </Section>
                 )}
+                {after}
             </div>
         </Page>
     )
