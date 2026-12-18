@@ -9,6 +9,7 @@ import { workspaceLocale } from '@/lib/i18n/recipient-locale'
 import type { PublishedEntry } from '@/lib/published/gate'
 import { loadWorkspaceBrand } from '@/lib/published/gate'
 import { claimAttempt } from '@/lib/rate-limit/attempts'
+import { reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { emailTranslator } from '@rerun/emails/i18n'
@@ -16,6 +17,7 @@ import { emailTranslator } from '@rerun/emails/i18n'
 const CODE_TTL_MINUTES = 10
 const MAX_CODE_ATTEMPTS = 5
 const CODE_DIGITS = 6
+const CODE_GRACE_MS = 60_000
 
 // The answer to "send me a code" is the same whether the address is invited or not, so the gate
 // never tells who is on the list. What stops a script from mailing an invitee all day, or from
@@ -133,6 +135,13 @@ export async function verifyAccessCode(entry: PublishedEntry, email: string, cod
         return 'wrong'
     }
 
-    await supabase.from('published_access_codes').delete().eq('id', row.id)
+    // Kept for a minute rather than deleted: a form posted twice cancels the first navigation in the
+    // browser, and its cookie with it, so the second post has to open the page too (RER-1416).
+    const graceEnd = Math.min(new Date(row.expires_at).getTime(), Date.now() + CODE_GRACE_MS)
+    const { error } = await supabase
+        .from('published_access_codes')
+        .update<Database['public']['Tables']['published_access_codes']['Update']>({ expires_at: new Date(graceEnd).toISOString() })
+        .eq('id', row.id)
+    if (error) reportBestEffortFailure(error, 'published access code not shortened to its grace', { file: entry.id })
     return 'ok'
 }
