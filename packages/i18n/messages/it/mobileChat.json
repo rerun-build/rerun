@@ -459,5 +459,8 @@
         "ack4": "Ok, verifico.",
         "hangingWords": "e, ma, quindi, o, perché, che, il, la, un, di, con, ehm, eh, cioè"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} è in pausa",
+        "body": "Il tuo piano non ha uno slot coworker libero. Cambialo su rerun.build."
+    }
 }

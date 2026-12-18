@@ -520,5 +520,8 @@
         "ack4": "Okay, let me check.",
         "hangingWords": "and, but, so, or, because, that, the, a, to, of, with, uh, um"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} is paused",
+        "body": "Your plan has no free coworker slot. Change it on rerun.build."
+    }
 }

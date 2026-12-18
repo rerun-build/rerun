@@ -459,5 +459,8 @@
         "ack4": "Vale, lo reviso.",
         "hangingWords": "y, pero, entonces, o, porque, que, el, la, un, de, con, eh, este"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} está en pausa",
+        "body": "Tu plan no tiene hueco libre para un coworker. Cámbialo en rerun.build."
+    }
 }

@@ -459,5 +459,8 @@
         "ack4": "Tamam, kontrol edeyim.",
         "hangingWords": "ve, ama, yani, veya, çünkü, ki, bir, şu, bu, ile, işte, şey, ee, hani"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} duraklatıldı",
+        "body": "Planınızda boş coworker yeri yok. rerun.build üzerinden değiştirin."
+    }
 }

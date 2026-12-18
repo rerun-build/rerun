@@ -459,5 +459,8 @@
         "ack4": "Certo, vou verificar.",
         "hangingWords": "e, mas, então, ou, porque, que, o, a, um, de, com, é, hã"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} está pausado",
+        "body": "Seu plano não tem vaga livre para coworker. Altere em rerun.build."
+    }
 }

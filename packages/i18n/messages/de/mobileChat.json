@@ -459,5 +459,8 @@
         "ack4": "Okay, ich prüfe das.",
         "hangingWords": "und, aber, also, oder, weil, dass, der, die, das, ein, zu, mit, äh, ähm"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} ist pausiert",
+        "body": "Dein Tarif hat keinen freien Coworker-Platz. Ändere ihn auf rerun.build."
+    }
 }

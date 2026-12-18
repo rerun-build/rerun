@@ -1,5 +1,5 @@
 import type { Database } from '@/app/api/database.types'
-import { type AgentKind, type CoworkerLook, parseCoworkerLook } from '@rerun/contracts'
+import { type AgentKind, type CoworkerLook, isPlanLimitedReason, parseCoworkerLook, PLAN_LIMIT_REASON } from '@rerun/contracts'
 
 type AgentRow = Database['public']['Tables']['agents']['Row']
 type SpaceRow = Database['public']['Tables']['spaces']['Row']
@@ -109,14 +109,10 @@ export function agentFromRow(row: AgentRowFields): IsoAgent {
     }
 }
 
-// `agents.disabled_reason`: the plan had no slot for it (null is an older row of that same cause),
-// or someone switched it off by hand. A template revocation writes its own reason.
-export const PLAN_LIMIT_REASON = 'plan_limit'
+// `agents.disabled_reason`: the plan had no slot for it (PLAN_LIMIT_REASON of @rerun/contracts), or
+// someone switched it off by hand. A template revocation writes its own reason.
+export { isPlanLimitedReason, PLAN_LIMIT_REASON }
 export const SWITCHED_OFF_BY_HAND = 'manual'
-
-export function isPlanLimitedReason(disabledReason: string | null): boolean {
-    return disabledReason === null || disabledReason === PLAN_LIMIT_REASON
-}
 
 // What the user may switch back on themselves, as opposed to one held by a template subscription
 // that has ended.

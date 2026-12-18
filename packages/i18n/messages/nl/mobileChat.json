@@ -459,5 +459,8 @@
         "ack4": "Oké, ik check het.",
         "hangingWords": "en, maar, dus, of, omdat, dat, de, het, een, te, van, met, eh, uh, ehm"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} is gepauzeerd",
+        "body": "Je abonnement heeft geen vrije coworker-plek. Wijzig het op rerun.build."
+    }
 }

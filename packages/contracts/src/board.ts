@@ -91,6 +91,13 @@ export type BoardAgent = z.infer<typeof boardAgentSchema>
 // has no engine behind it yet.
 export const agentHealthSchema = z.record(z.string(), z.union([agentStatusSchema, z.literal('unconfigured')]))
 
+// `agents.disabled_reason` when the plan had no slot for it (null is an older row of that same cause).
+export const PLAN_LIMIT_REASON = 'plan_limit'
+
+export function isPlanLimitedReason(disabledReason: string | null): boolean {
+    return disabledReason === null || disabledReason === PLAN_LIMIT_REASON
+}
+
 export const agentViewSchema = z.object({
     agent: boardAgentSchema,
     // Null for a switched-off agent: nothing on its Box answers for it.

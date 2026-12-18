@@ -459,5 +459,8 @@
         "ack4": "D’accord, je vérifie.",
         "hangingWords": "et, mais, donc, ou, car, parce, que, qui, le, la, les, un, une, de, du, des, pour, avec, alors, enfin, euh, heu, bah, ben"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} est en pause",
+        "body": "Votre offre n’a plus de place libre pour un coworker. Changez-la sur rerun.build."
+    }
 }

@@ -459,5 +459,8 @@
         "ack4": "Bine, verific.",
         "hangingWords": "și, dar, deci, sau, pentru că, că, un, o, de, cu, ăă, mm, adică"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} este în pauză",
+        "body": "Planul dumneavoastră nu are un loc liber pentru coworker. Schimbați-l pe rerun.build."
+    }
 }

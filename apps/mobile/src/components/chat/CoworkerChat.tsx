@@ -1,4 +1,4 @@
-import { hubPath, mobilePages, type AgentView } from '@rerun/contracts'
+import { hubPath, isPlanLimitedReason, mobilePages, type AgentView } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useMemo, useRef } from 'react'
 import { View } from 'react-native'
@@ -17,6 +17,7 @@ import { ChatHeader } from './ChatHeader'
 import { ConversationPagePlaceholder } from './ConversationSkeleton'
 import { ConversationPane, type ChatCoworker } from './ConversationPane'
 import type { StartedBy } from './origins/StartedByBanner'
+import { PausedCoworkerNotice } from './PausedCoworkerNotice'
 import { ResumeChatPill } from './ResumeChatPill'
 import { useConversationPages } from './useConversationPages'
 import { useCoworkerConversations } from './useCoworkerConversations'
@@ -61,6 +62,9 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
         }, [reloadView])
     )
 
+    const agentRow = viewRead.value?.agent
+    // Off for want of a slot in the plan (null is an older row of that cause), not switched off by hand.
+    const paused = Boolean(agentRow?.disabledAt) && isPlanLimitedReason(agentRow?.disabledReason ?? null)
     const startedBy: StartedBy | null = conversation?.originAgentName ? { agentId: conversation.originAgentId ?? null, name: conversation.originAgentName } : null
 
     return (
@@ -84,7 +88,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
                     startedBy={startedBy}
                     threadFeed={pages.threadFeed}
                     onOpenThread={pages.openThread}
-                    aboveComposer={pages.resumeOffer ? <ResumeChatPill {...pages.resumeOffer} /> : undefined}
+                    aboveComposer={paused ? <PausedCoworkerNotice name={coworker.name} /> : pages.resumeOffer ? <ResumeChatPill {...pages.resumeOffer} /> : undefined}
                     focusMessageId={focusMessageId}
                 />
             )}

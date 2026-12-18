@@ -459,5 +459,8 @@
         "ack4": "Ok, để mình kiểm tra.",
         "hangingWords": "và, nhưng, nên, hoặc, vì, mà, là, của, với, thì, ờ, ừm, à"
     },
-    "paused": {}
+    "paused": {
+        "title": "{name} đang tạm dừng",
+        "body": "Gói của bạn không còn chỗ trống cho coworker. Hãy đổi gói trên rerun.build."
+    }
 }
