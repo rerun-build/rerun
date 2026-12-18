@@ -24,6 +24,24 @@
             "creditUsage": "Guthabennutzung",
             "creditsLeft": "{credits} übrig"
         },
+        "referrals": {
+            "linkLabel": "Dein Empfehlungslink",
+            "copy": "Kopieren",
+            "copied": "Kopiert",
+            "capped": "Alle {cap} Monate verdient. Dein Link schenkt Freunden weiterhin einen Monat.",
+            "freeMonths": "Gratismonate",
+            "monthsOf": "{earned} von {cap}",
+            "progressLabel": "{earned} von {cap} Gratismonaten verdient",
+            "friends": "Freunde",
+            "empty": "Freunde, die sich über deinen Link anmelden, erscheinen hier.",
+            "more": "+{count} weitere",
+            "status": {
+                "subscribed": "+1 Monat",
+                "trial": "Testphase",
+                "signed_up": "Angemeldet",
+                "canceled": "Gekündigt"
+            }
+        },
         "change": {
             "changeScheduledTitle": "Änderung geplant",
             "changeToSlots": "Auf {count, plural, one {<n></n> {provider}-Slot} other {<n></n> {provider}-Slots}} ändern",
@@ -66,24 +84,6 @@
             "addedBody": "{count, plural, one {# Credit ist} other {# Credits sind}} in deinem Workspace. Sie verfallen nie, und deine Coworker machen dort weiter, wo sie aufgehört haben.",
             "title": "{brand}-Guthaben kaufen",
             "checkoutFootnote": "Du bezahlst auf einer sicheren Stripe-Seite und kommst dann hierher zurück."
-        },
-        "referrals": {
-            "linkLabel": "Dein Empfehlungslink",
-            "copy": "Kopieren",
-            "copied": "Kopiert",
-            "capped": "Alle {cap} Monate verdient. Dein Link schenkt Freunden weiterhin einen Monat.",
-            "freeMonths": "Gratismonate",
-            "monthsOf": "{earned} von {cap}",
-            "progressLabel": "{earned} von {cap} Gratismonaten verdient",
-            "friends": "Freunde",
-            "empty": "Freunde, die sich über deinen Link anmelden, erscheinen hier.",
-            "more": "+{count} weitere",
-            "status": {
-                "subscribed": "+1 Monat",
-                "trial": "Testphase",
-                "signed_up": "Angemeldet",
-                "canceled": "Gekündigt"
-            }
         }
     },
     "lifetime": {
@@ -380,6 +380,13 @@
             "change": "Ändern"
         },
         "cancelTrial": "Testphase kündigen",
+        "referral": {
+            "trial": "Testphase",
+            "trialValue": "{days, plural, one {# Tag gratis} other {# Tage gratis}}",
+            "invitedBy": "Eingeladen von {name}",
+            "invitedByFriend": "Von einem Freund eingeladen",
+            "secondMonthFree": "2. Monat gratis"
+        },
         "trial": {
             "title": "Deine kostenlose Testphase",
             "included": "Inklusive",
@@ -401,14 +408,7 @@
             "body": "Du hast deine Testphase gekündigt. Deine Coworker laufen bis dahin weiter, und nichts wird berechnet.",
             "resume": "Testphase fortsetzen"
         },
-        "paneError": "Das Zahlungsformular konnte nicht geöffnet werden",
-        "referral": {
-            "trial": "Testphase",
-            "trialValue": "{days, plural, one {# Tag gratis} other {# Tage gratis}}",
-            "invitedBy": "Eingeladen von {name}",
-            "invitedByFriend": "Von einem Freund eingeladen",
-            "secondMonthFree": "2. Monat gratis"
-        }
+        "paneError": "Das Zahlungsformular konnte nicht geöffnet werden"
     },
     "parts": {
         "interval": {
@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, one {<figure>#</figure> Ausführung diese Woche} other {<figure>#</figure> Ausführungen diese Woche}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, one {# Tag mehr Testphase} other {# Tage mehr Testphase}}",
-                "terms": "Deine Testphase endet jetzt am {date} statt am {endsOn}. Bis dahin wird nichts berechnet, und du kannst weiterhin mit einem Klick kündigen.",
-                "claim": "{count, plural, one {# Tag mehr nehmen} other {# Tage mehr nehmen}}",
-                "claimedTitle": "{count, plural, one {# Tag hinzugefügt} other {# Tage hinzugefügt}}",
-                "claimed": "Deine Testphase endet jetzt am {date}. Wir schreiben dir am Tag vorher."
-            },
             "pause": {
                 "headline": "Pausieren statt kündigen",
                 "terms": "Während der Pause wird nichts abgebucht. Dein Workspace läuft bis zum {startsOn}, ruht dann mit deinen Coworkern und ihren Dateien und kommt von selbst zurück, wenn die Pause endet.",
                 "claim": "{count, plural, one {# Monat pausieren, zurück am {date}} other {# Monate pausieren, zurück am {date}}}",
                 "claimedTitle": "Pausiert bis {date}",
                 "claimed": "Dein Workspace läuft bis zum {startsOn}, ruht dann bis zum {date}, wenn die Abrechnung wieder beginnt. Davor wird nichts abgebucht, und du kannst früher von deinem Board aus fortsetzen."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# Tag mehr Testphase} other {# Tage mehr Testphase}}",
+                "terms": "Deine Testphase endet jetzt am {date} statt am {endsOn}. Bis dahin wird nichts berechnet, und du kannst weiterhin mit einem Klick kündigen.",
+                "claim": "{count, plural, one {# Tag mehr nehmen} other {# Tage mehr nehmen}}",
+                "claimedTitle": "{count, plural, one {# Tag hinzugefügt} other {# Tage hinzugefügt}}",
+                "claimed": "Deine Testphase endet jetzt am {date}. Wir schreiben dir am Tag vorher."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "E-Mail am {date}",
             "emailTrialDescription": "Am Tag vor deiner ersten Abbuchung. Kündige über diese E-Mail, wenn du möchtest.",
             "emailPaidDescription": "Eine Woche bevor sich dein Tarif am {date} verlängert.",
-            "activeTitle": "Aktiv bis {date}",
-            "activeTrialDescription": "Deine Testphase läuft bis zum Ende. Nichts wird berechnet.",
-            "activePaidDescription": "Bis dahin funktioniert alles weiter.",
             "changedMindTitle": "Doch anders entschieden?",
             "changedMindDescription": "Setze vor dem {endsOn} fort, und nichts stoppt. Danach wird dein Workspace bis {keptUntil} gespeichert."
         },

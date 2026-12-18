@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, other {本週執行 <figure>#</figure> 次}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, other {多 # 天試用}}",
-                "terms": "您的試用現在於 {date} 結束，而不是 {endsOn}。在此之前不會扣款，您仍可一鍵取消。",
-                "claim": "{count, plural, other {再領取 # 天}}",
-                "claimedTitle": "{count, plural, other {已增加 # 天}}",
-                "claimed": "您的試用現在於 {date} 結束。我們會提前一天寄信給您。"
-            },
             "pause": {
                 "headline": "暫停，而不是離開",
                 "terms": "暫停期間不會扣款。您的工作區運行到 {startsOn}，然後進入休眠，同事和他們的檔案都會保留，暫停結束後自動恢復。",
                 "claim": "{count, plural, other {暫停 # 個月，{date} 恢復}}",
                 "claimedTitle": "已暫停至 {date}",
                 "claimed": "您的工作區運行到 {startsOn}，然後休眠到 {date}，屆時恢復計費。在此之前不會扣款，您也可以在看板上提前恢復。"
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {多 # 天試用}}",
+                "terms": "您的試用現在於 {date} 結束，而不是 {endsOn}。在此之前不會扣款，您仍可一鍵取消。",
+                "claim": "{count, plural, other {再領取 # 天}}",
+                "claimedTitle": "{count, plural, other {已增加 # 天}}",
+                "claimed": "您的試用現在於 {date} 結束。我們會提前一天寄信給您。"
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "{date} 寄送電子郵件",
             "emailTrialDescription": "在首次收費的前一天。如有需要，可從該電子郵件取消。",
             "emailPaidDescription": "在您的方案於 {date} 續訂的前一週。",
-            "activeTitle": "有效至 {date}",
-            "activeTrialDescription": "您的試用會持續到結束，不會收取任何費用。",
-            "activePaidDescription": "在此之前一切照常運作。",
             "changedMindTitle": "改變主意了嗎？",
             "changedMindDescription": "在 {endsOn} 前恢復，一切都不會中斷。之後，您的工作區會保留至 {keptUntil}。"
         },

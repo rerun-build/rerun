@@ -24,6 +24,24 @@
             "creditUsage": "Uso de créditos",
             "creditsLeft": "{credits} restantes"
         },
+        "referrals": {
+            "linkLabel": "Seu link de indicação",
+            "copy": "Copiar",
+            "copied": "Copiado",
+            "capped": "Você ganhou os {cap} meses. Seu link continua dando um mês aos seus amigos.",
+            "freeMonths": "Meses grátis",
+            "monthsOf": "{earned} de {cap}",
+            "progressLabel": "{earned} de {cap} meses grátis ganhos",
+            "friends": "Amigos",
+            "empty": "Os amigos que se cadastrarem com o seu link aparecem aqui.",
+            "more": "+{count} a mais",
+            "status": {
+                "subscribed": "+1 mês",
+                "trial": "Teste",
+                "signed_up": "Cadastrado",
+                "canceled": "Cancelado"
+            }
+        },
         "change": {
             "changeScheduledTitle": "Alteração agendada",
             "changeToSlots": "Mudar para {count, plural, one {<n></n> vaga de {provider}} other {<n></n> vagas de {provider}}}",
@@ -66,24 +84,6 @@
             "addedBody": "{count, plural, one {# crédito está} other {# créditos estão}} no seu workspace. Eles nunca expiram, e seus coworkers continuam de onde pararam.",
             "title": "Comprar créditos {brand}",
             "checkoutFootnote": "Você paga em uma página segura do Stripe e depois volta para cá."
-        },
-        "referrals": {
-            "linkLabel": "Seu link de indicação",
-            "copy": "Copiar",
-            "copied": "Copiado",
-            "capped": "Você ganhou os {cap} meses. Seu link continua dando um mês aos seus amigos.",
-            "freeMonths": "Meses grátis",
-            "monthsOf": "{earned} de {cap}",
-            "progressLabel": "{earned} de {cap} meses grátis ganhos",
-            "friends": "Amigos",
-            "empty": "Os amigos que se cadastrarem com o seu link aparecem aqui.",
-            "more": "+{count} a mais",
-            "status": {
-                "subscribed": "+1 mês",
-                "trial": "Teste",
-                "signed_up": "Cadastrado",
-                "canceled": "Cancelado"
-            }
         }
     },
     "lifetime": {
@@ -380,6 +380,13 @@
             "change": "Alterar"
         },
         "cancelTrial": "Cancelar teste",
+        "referral": {
+            "trial": "Teste",
+            "trialValue": "{days, plural, one {# dia grátis} other {# dias grátis}}",
+            "invitedBy": "Indicado por {name}",
+            "invitedByFriend": "Indicado por um amigo",
+            "secondMonthFree": "2º mês grátis"
+        },
         "trial": {
             "title": "Seu teste grátis",
             "included": "Incluído",
@@ -401,14 +408,7 @@
             "body": "Você cancelou seu teste. Seus coworkers continuam rodando até lá, e nada é cobrado.",
             "resume": "Retomar meu teste"
         },
-        "paneError": "O formulário de pagamento não abriu",
-        "referral": {
-            "trial": "Teste",
-            "trialValue": "{days, plural, one {# dia grátis} other {# dias grátis}}",
-            "invitedBy": "Indicado por {name}",
-            "invitedByFriend": "Indicado por um amigo",
-            "secondMonthFree": "2º mês grátis"
-        }
+        "paneError": "O formulário de pagamento não abriu"
     },
     "parts": {
         "interval": {
@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, one {<figure>#</figure> execução esta semana} other {<figure>#</figure> execuções esta semana}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, one {Mais # dia de teste} other {Mais # dias de teste}}",
-                "terms": "Seu teste agora termina em {date} em vez de {endsOn}. Nada é cobrado antes disso, e você ainda pode cancelar em um clique.",
-                "claim": "{count, plural, one {Levar mais # dia} other {Levar mais # dias}}",
-                "claimedTitle": "{count, plural, one {# dia adicionado} other {# dias adicionados}}",
-                "claimed": "Seu teste agora termina em {date}. Enviamos um e-mail no dia anterior."
-            },
             "pause": {
                 "headline": "Pausar em vez de sair",
                 "terms": "Nada é cobrado enquanto estiver pausado. Seu workspace funciona até {startsOn}, depois dorme com seus coworkers e os arquivos deles guardados, e volta sozinho quando a pausa termina.",
                 "claim": "{count, plural, one {Pausar # mês, volta em {date}} other {Pausar # meses, volta em {date}}}",
                 "claimedTitle": "Pausado até {date}",
                 "claimed": "Seu workspace funciona até {startsOn}, depois dorme até {date}, quando a cobrança recomeça. Nada é cobrado antes, e você pode retomar antes pelo seu board."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {Mais # dia de teste} other {Mais # dias de teste}}",
+                "terms": "Seu teste agora termina em {date} em vez de {endsOn}. Nada é cobrado antes disso, e você ainda pode cancelar em um clique.",
+                "claim": "{count, plural, one {Levar mais # dia} other {Levar mais # dias}}",
+                "claimedTitle": "{count, plural, one {# dia adicionado} other {# dias adicionados}}",
+                "claimed": "Seu teste agora termina em {date}. Enviamos um e-mail no dia anterior."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "E-mail em {date}",
             "emailTrialDescription": "Na véspera da sua primeira cobrança. Cancele por esse e-mail se quiser.",
             "emailPaidDescription": "Uma semana antes de o seu plano renovar em {date}.",
-            "activeTitle": "Ativo até {date}",
-            "activeTrialDescription": "Seu teste vai até o fim. Nada é cobrado.",
-            "activePaidDescription": "Tudo continua funcionando até lá.",
             "changedMindTitle": "Mudou de ideia?",
             "changedMindDescription": "Retome antes de {endsOn} e nada para. Depois disso, seu workspace fica guardado até {keptUntil}."
         },

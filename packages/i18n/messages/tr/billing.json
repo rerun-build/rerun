@@ -24,6 +24,24 @@
             "creditUsage": "Kredi kullanımı",
             "creditsLeft": "{credits} kaldı"
         },
+        "referrals": {
+            "linkLabel": "Davet bağlantınız",
+            "copy": "Kopyala",
+            "copied": "Kopyalandı",
+            "capped": "{cap} ayın tamamı kazanıldı. Bağlantınız arkadaşlarınıza hâlâ bir ay kazandırıyor.",
+            "freeMonths": "Ücretsiz aylar",
+            "monthsOf": "{earned} / {cap}",
+            "progressLabel": "Kazanılan ücretsiz ay: {earned} / {cap}",
+            "friends": "Arkadaşlar",
+            "empty": "Bağlantınızla kaydolan arkadaşlarınız burada görünür.",
+            "more": "+{count} kişi daha",
+            "status": {
+                "subscribed": "+1 ay",
+                "trial": "Deneme",
+                "signed_up": "Kaydoldu",
+                "canceled": "İptal edildi"
+            }
+        },
         "change": {
             "changeScheduledTitle": "Değişiklik planlandı",
             "changeToSlots": "{count, plural, one {<n></n> {provider} yerine geç} other {<n></n> {provider} yerine geç}}",
@@ -66,24 +84,6 @@
             "addedBody": "{count, plural, one {# kredi çalışma alanınızda.} other {# kredi çalışma alanınızda.}} Süreleri asla dolmaz ve coworker'larınız kaldıkları yerden devam eder.",
             "title": "{brand} kredisi satın alın",
             "checkoutFootnote": "Güvenli bir Stripe sayfasında ödeyip buraya geri dönersiniz."
-        },
-        "referrals": {
-            "linkLabel": "Davet bağlantınız",
-            "copy": "Kopyala",
-            "copied": "Kopyalandı",
-            "capped": "{cap} ayın tamamı kazanıldı. Bağlantınız arkadaşlarınıza hâlâ bir ay kazandırıyor.",
-            "freeMonths": "Ücretsiz aylar",
-            "monthsOf": "{earned} / {cap}",
-            "progressLabel": "Kazanılan ücretsiz ay: {earned} / {cap}",
-            "friends": "Arkadaşlar",
-            "empty": "Bağlantınızla kaydolan arkadaşlarınız burada görünür.",
-            "more": "+{count} kişi daha",
-            "status": {
-                "subscribed": "+1 ay",
-                "trial": "Deneme",
-                "signed_up": "Kaydoldu",
-                "canceled": "İptal edildi"
-            }
         }
     },
     "lifetime": {
@@ -380,6 +380,13 @@
             "change": "Değiştir"
         },
         "cancelTrial": "Denemeyi iptal et",
+        "referral": {
+            "trial": "Deneme",
+            "trialValue": "{days, plural, one {# gün ücretsiz} other {# gün ücretsiz}}",
+            "invitedBy": "Davet eden: {name}",
+            "invitedByFriend": "Bir arkadaşınız davet etti",
+            "secondMonthFree": "2. ay ücretsiz"
+        },
         "trial": {
             "title": "Ücretsiz denemeniz",
             "included": "Dahil",
@@ -401,14 +408,7 @@
             "body": "Denemenizi iptal ettiniz. Coworker'larınız o zamana kadar çalışmaya devam eder ve ücret alınmaz.",
             "resume": "Denememi sürdür"
         },
-        "paneError": "Ödeme formu açılamadı",
-        "referral": {
-            "trial": "Deneme",
-            "trialValue": "{days, plural, one {# gün ücretsiz} other {# gün ücretsiz}}",
-            "invitedBy": "Davet eden: {name}",
-            "invitedByFriend": "Bir arkadaşınız davet etti",
-            "secondMonthFree": "2. ay ücretsiz"
-        }
+        "paneError": "Ödeme formu açılamadı"
     },
     "parts": {
         "interval": {
@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, one {Bu hafta <figure>#</figure> çalıştırma} other {Bu hafta <figure>#</figure> çalıştırma}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, one {# gün daha deneme} other {# gün daha deneme}}",
-                "terms": "Denemeniz artık {endsOn} yerine {date} tarihinde bitiyor. O zamana kadar hiçbir ücret alınmaz ve yine tek tıkla iptal edebilirsiniz.",
-                "claim": "{count, plural, one {# gün daha al} other {# gün daha al}}",
-                "claimedTitle": "{count, plural, one {# gün eklendi} other {# gün eklendi}}",
-                "claimed": "Denemeniz artık {date} tarihinde bitiyor. Bir gün önce size e-posta göndeririz."
-            },
             "pause": {
                 "headline": "Ayrılmak yerine duraklat",
                 "terms": "Duraklatılmışken hiçbir ücret alınmaz. Çalışma alanınız {startsOn} tarihine kadar çalışır, sonra coworker'larınız ve dosyaları saklanarak uykuya geçer ve duraklatma bitince kendiliğinden geri döner.",
                 "claim": "{count, plural, one {# ay duraklat, {date} tarihinde geri dön} other {# ay duraklat, {date} tarihinde geri dön}}",
                 "claimedTitle": "{date} tarihine kadar duraklatıldı",
                 "claimed": "Çalışma alanınız {startsOn} tarihine kadar çalışır, sonra faturalandırmanın yeniden başladığı {date} tarihine kadar uykuya geçer. Ondan önce hiçbir ücret alınmaz ve board'unuzdan daha erken devam edebilirsiniz."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# gün daha deneme} other {# gün daha deneme}}",
+                "terms": "Denemeniz artık {endsOn} yerine {date} tarihinde bitiyor. O zamana kadar hiçbir ücret alınmaz ve yine tek tıkla iptal edebilirsiniz.",
+                "claim": "{count, plural, one {# gün daha al} other {# gün daha al}}",
+                "claimedTitle": "{count, plural, one {# gün eklendi} other {# gün eklendi}}",
+                "claimed": "Denemeniz artık {date} tarihinde bitiyor. Bir gün önce size e-posta göndeririz."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "{date} tarihinde e-posta",
             "emailTrialDescription": "İlk tahsilattan bir gün önce. İsterseniz o e-postadan iptal edin.",
             "emailPaidDescription": "Planınız {date} tarihinde yenilenmeden bir hafta önce.",
-            "activeTitle": "{date} tarihine kadar aktif",
-            "activeTrialDescription": "Denemeniz sonuna kadar sürer. Ücret alınmaz.",
-            "activePaidDescription": "O zamana kadar her şey çalışmaya devam eder.",
             "changedMindTitle": "Fikrinizi mi değiştirdiniz?",
             "changedMindDescription": "{endsOn} tarihinden önce sürdürürseniz hiçbir şey durmaz. Sonrasında çalışma alanınız {keptUntil} tarihine kadar saklanır."
         },

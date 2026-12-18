@@ -18,7 +18,7 @@ import { appSlotsOf, useAppSlots, type AppSlotsState } from '../AppsSection'
 import { useCreditUsage } from '../credit-usage/useCreditUsage'
 import { useInvoices } from '../InvoicesPane'
 import { SuccessPanel } from '../parts'
-import { usePageHeader } from './BillingTilesDialog'
+import { usePageHeader } from './BillingTiles'
 import { billingDate, TILE_FRAME } from './bits'
 import { CreditsPanel, UsagePanel } from './CreditsPanels'
 import { AppsTile, CreditsTile, MachineTile } from './Home'
@@ -43,7 +43,7 @@ type LifetimeData = Pick<TilesData, 'credit' | 'invoices' | 'apps' | 'appSlots'>
 // The billing of a workspace that paid once: the same tiles as a plan, the lifetime deal in place of
 // the plan, then the Rerun credit, the machine and the apps, which are billed apart from it.
 // `appSlots` stands in for the fetched accounts, for the lab only.
-export function LifetimeTilesDialog({
+export function LifetimeTiles({
     state,
     highlightAddon,
     onChanged,

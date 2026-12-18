@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, one {<figure>#</figure> הרצה השבוע} two {<figure>#</figure> הרצות השבוע} other {<figure>#</figure> הרצות השבוע}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, one {יום ניסיון נוסף} two {יומיים נוספים של ניסיון} other {# ימי ניסיון נוספים}}",
-                "terms": "הניסיון שלך מסתיים עכשיו ב-{date} במקום ב-{endsOn}. שום דבר לא מחויב עד אז, ועדיין אפשר לבטל בלחיצה אחת.",
-                "claim": "{count, plural, one {קח יום נוסף} two {קח יומיים נוספים} other {קח # ימים נוספים}}",
-                "claimedTitle": "{count, plural, one {נוסף יום} two {נוספו יומיים} other {נוספו # ימים}}",
-                "claimed": "הניסיון שלך מסתיים עכשיו ב-{date}. נשלח לך מייל יום לפני."
-            },
             "pause": {
                 "headline": "השהיה במקום עזיבה",
                 "terms": "שום סכום לא יחויב בזמן ההשהיה. סביבת העבודה שלך פועלת עד {startsOn}, ואז ישנה כשהעמיתים והקבצים שלהם נשמרים, וחוזרת מעצמה כשההשהיה מסתיימת.",
                 "claim": "{count, plural, one {השהיה לחודש, חוזרת ב-{date}} two {השהיה לחודשיים, חוזרת ב-{date}} other {השהיה ל-# חודשים, חוזרת ב-{date}}}",
                 "claimedTitle": "מושהה עד {date}",
                 "claimed": "סביבת העבודה שלך פועלת עד {startsOn}, ואז ישנה עד {date}, כשהחיוב מתחיל שוב. שום סכום לא יחויב לפני כן, ואפשר לחדש מוקדם יותר מהלוח שלך."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {יום ניסיון נוסף} two {יומיים נוספים של ניסיון} other {# ימי ניסיון נוספים}}",
+                "terms": "הניסיון שלך מסתיים עכשיו ב-{date} במקום ב-{endsOn}. שום דבר לא מחויב עד אז, ועדיין אפשר לבטל בלחיצה אחת.",
+                "claim": "{count, plural, one {קח יום נוסף} two {קח יומיים נוספים} other {קח # ימים נוספים}}",
+                "claimedTitle": "{count, plural, one {נוסף יום} two {נוספו יומיים} other {נוספו # ימים}}",
+                "claimed": "הניסיון שלך מסתיים עכשיו ב-{date}. נשלח לך מייל יום לפני."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "אימייל ב-{date}",
             "emailTrialDescription": "יום לפני החיוב הראשון. אפשר לבטל מהאימייל הזה אם תרצה.",
             "emailPaidDescription": "שבוע לפני שהתוכנית שלך מתחדשת ב-{date}.",
-            "activeTitle": "פעיל עד {date}",
-            "activeTrialDescription": "תקופת הניסיון שלך נמשכת עד סופה. אין שום חיוב.",
-            "activePaidDescription": "הכול ממשיך לעבוד עד אז.",
             "changedMindTitle": "שינית את דעתך?",
             "changedMindDescription": "חידוש לפני {endsOn} ושום דבר לא נעצר. אחרי זה, סביבת העבודה שלך נשמרת עד {keptUntil}."
         },

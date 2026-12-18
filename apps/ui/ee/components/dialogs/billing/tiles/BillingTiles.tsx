@@ -4,8 +4,6 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
-import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { Skeleton } from '@/components/ui/skeleton'
 import { isChargedInvoice } from '@/ee/lib/billing/invoice-items'
@@ -97,8 +95,8 @@ function useHomeHeader(state: SubscriptionState, trialDaysLeft: number | null): 
 }
 
 // The billing of a workspace with a plan to manage: a home of tiles, and a page for each thing it
-// changes, sliding in under the one header, which goes back.
-export function BillingTilesDialog({ state, initialView = 'home', onChanged }: { state: SubscriptionState; initialView?: View; onChanged: () => Promise<void> }) {
+// changes, sliding in under the header of the Settings dialog, which goes back.
+export function BillingTiles({ state, initialView = 'home', onChanged }: { state: SubscriptionState; initialView?: View; onChanged: () => Promise<void> }) {
     const t = useTranslations('billing')
     const { workspace, refreshWorkspace } = useSession()
     const [view, setView] = useState<View>(initialView)
@@ -217,22 +215,18 @@ export function BillingTilesDialog({ state, initialView = 'home', onChanged }: {
     )
 }
 
-// What the dialog shows while the subscription is read: the home's own frame, empty.
+// What the page shows while the subscription is read: the home's own layout, empty.
 export function BillingTilesSkeleton() {
-    const t = useTranslations('billing.tiles.pages.home')
     return (
-        <PanelDialogContent className="sm:h-[min(46rem,90dvh)] sm:max-w-2xl">
-            <DialogHeaderBar icon={CreditCardIcon} title={t('title')} description={'\u00a0'} />
-            <div className="@container flex min-h-0 flex-1 flex-col gap-4 overflow-hidden p-4">
-                <Skeleton className="h-20 w-full rounded-xl" />
-                <div className="grid gap-3 @lg:grid-cols-2">
-                    {Array.from({ length: 4 }, (_, index) => (
-                        <Skeleton key={index} className="h-44 w-full rounded-xl" />
-                    ))}
-                </div>
-                <Skeleton className="h-4 w-20" />
-                <Skeleton className="h-28 w-full rounded-xl" />
+        <div className="@container flex flex-col gap-4 p-4">
+            <Skeleton className="h-20 w-full rounded-xl" />
+            <div className="grid gap-3 @lg:grid-cols-2">
+                {Array.from({ length: 4 }, (_, index) => (
+                    <Skeleton key={index} className="h-44 w-full rounded-xl" />
+                ))}
             </div>
-        </PanelDialogContent>
+            <Skeleton className="h-4 w-20" />
+            <Skeleton className="h-28 w-full rounded-xl" />
+        </div>
     )
 }

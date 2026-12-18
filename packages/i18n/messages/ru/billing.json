@@ -604,9 +604,6 @@
             "emailTitle": "Письмо {date}",
             "emailTrialDescription": "За день до первого списания. Из этого письма можно отменить подписку.",
             "emailPaidDescription": "За неделю до продления тарифа {date}.",
-            "activeTitle": "Активно до {date}",
-            "activeTrialDescription": "Пробный период идёт до конца. Ничего не списывается.",
-            "activePaidDescription": "Всё продолжает работать до этого времени.",
             "changedMindTitle": "Передумали?",
             "changedMindDescription": "Возобновите до {endsOn}, и ничего не остановится. После этого пространство будет храниться до {keptUntil}."
         },

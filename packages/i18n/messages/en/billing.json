@@ -716,9 +716,6 @@
             "emailTitle": "Email on {date}",
             "emailTrialDescription": "The day before your first charge. Cancel from that email if you want to.",
             "emailPaidDescription": "A week before your plan renews on {date}.",
-            "activeTitle": "Active until {date}",
-            "activeTrialDescription": "Your trial runs to its end. Nothing is charged.",
-            "activePaidDescription": "Everything keeps working until then.",
             "changedMindTitle": "Changed your mind?",
             "changedMindDescription": "Resume before {endsOn} and nothing stops. After that, your workspace is saved until {keptUntil}."
         },

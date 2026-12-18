@@ -2,7 +2,7 @@
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { MobileAppSettingsCard } from '@/components/mobile-app/MobileAppNudge'
-import type { SettingsSubPage } from '@/components/settings/settings-sub-page'
+import { isSettingsStep, type SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
@@ -12,7 +12,7 @@ import { WorkspaceLogoImage } from '@rerun/ui/chrome'
 import { CardAvatar } from '@rerun/ui/chat'
 import { PanelList, PanelRow, PanelSection, ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import type { ComponentType, ReactNode, Ref } from 'react'
+import { useLayoutEffect, useRef, type ComponentType, type ReactNode, type Ref } from 'react'
 
 type SettingsScope = 'workspace' | 'account'
 
@@ -25,7 +25,8 @@ export type SettingsEntry = {
     title?: string
     description: string
     disabledReason?: string
-    // An entry without a page of its own (billing): choosing it closes the dialog and does this.
+    // An entry without a page of its own (the billing page of an organization, the plan that opens the
+    // API): choosing it does this instead.
     action?: () => void
     // A group (the notifications, the API): no page of its own, choosing it opens its first sub-entry.
     children?: SettingsEntry[]
@@ -109,7 +110,7 @@ export function resolveEntry(entries: SettingsEntry[], id: string | null): Setti
 }
 
 function EntryPageHeader({ entry, subPage, onBack, backLabel, depth }: { entry: SettingsEntry; subPage?: SettingsSubPage | null; onBack?: () => void; backLabel?: string; depth: number }) {
-    const step = subPage?.onBack ? subPage : null
+    const step = isSettingsStep(subPage) ? subPage : null
     return (
         <DialogHeaderBar
             icon={step?.icon ?? entry.icon}
@@ -118,15 +119,20 @@ function EntryPageHeader({ entry, subPage, onBack, backLabel, depth }: { entry: 
             actions={subPage?.actions}
             onBack={step?.onBack ?? onBack}
             backLabel={step ? (step.backLabel ?? entry.label) : backLabel}
-            page={{ key: step ? `${entry.id}:${step.key}` : entry.id, depth: depth + (step ? 1 : 0) }}
+            page={{ key: step ? `${entry.id}:${step.key}` : entry.id, depth: depth + (step ? (step.depth ?? 1) : 0) }}
         />
     )
 }
 
-// The panels of the account bring their own padding and scrolling, as they did as tabs.
-function EntryPage({ children }: { children: ReactNode }) {
+// The panels of the account bring their own padding and scrolling, as they did as tabs. A step of
+// the page (`scrollKey`) starts at its top.
+function EntryPage({ scrollKey, children }: { scrollKey?: string; children: ReactNode }) {
+    const scrollRef = useRef<HTMLDivElement>(null)
+    useLayoutEffect(() => {
+        scrollRef.current?.scrollTo({ top: 0 })
+    }, [scrollKey])
     return (
-        <ScrollFade className="min-h-0 flex-1">
+        <ScrollFade scrollRef={scrollRef} className="min-h-0 flex-1">
             <div className="flex flex-col max-sm:pb-[env(safe-area-inset-bottom)]">{children}</div>
         </ScrollFade>
     )
@@ -244,7 +250,7 @@ function SettingsSidebar({ entries, active, onSelect, workspace, account, onSign
             <div className="flex min-h-0 min-w-0 flex-col">
                 <EntryPageHeader entry={shown} subPage={subPage} depth={0} />
                 <PanelSteps stepKey={shown.id} depth={0}>
-                    <EntryPage>{children}</EntryPage>
+                    <EntryPage scrollKey={subPage?.key}>{children}</EntryPage>
                 </PanelSteps>
             </div>
         </div>
@@ -266,7 +272,7 @@ function SettingsPhoneList({ entries, active, onSelect, workspace, account, onSi
             <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col sm:h-[min(40rem,88dvh)]">
                 <EntryPageHeader entry={shown} subPage={subPage} depth={1} onBack={() => onSelect(null)} backLabel={t('title')} />
                 <PanelSteps stepKey={shown.id} depth={1}>
-                    <EntryPage>{children}</EntryPage>
+                    <EntryPage scrollKey={subPage?.key}>{children}</EntryPage>
                 </PanelSteps>
             </div>
         )

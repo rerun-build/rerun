@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, one {<figure>#</figure> rulare săptămâna aceasta} few {<figure>#</figure> rulări săptămâna aceasta} other {<figure>#</figure> de rulări săptămâna aceasta}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, one {# zi de probă în plus} few {# zile de probă în plus} other {# de zile de probă în plus}}",
-                "terms": "Proba se încheie acum pe {date}, nu pe {endsOn}. Nu se debitează nimic până atunci, iar puteți anula oricând dintr-un clic.",
-                "claim": "{count, plural, one {Luați încă # zi} few {Luați încă # zile} other {Luați încă # de zile}}",
-                "claimedTitle": "{count, plural, one {# zi adăugată} few {# zile adăugate} other {# de zile adăugate}}",
-                "claimed": "Proba se încheie acum pe {date}. Vă trimitem un e-mail cu o zi înainte."
-            },
             "pause": {
                 "headline": "Pauză în loc de plecare",
                 "terms": "Nu se percepe nimic cât timp este pus pe pauză. Spațiul dumneavoastră de lucru funcționează până pe {startsOn}, apoi doarme, cu coworkerii și fișierele lor păstrate, și revine singur când se termină pauza.",
                 "claim": "{count, plural, one {Pauză de # lună, revine pe {date}} few {Pauză de # luni, revine pe {date}} other {Pauză de # de luni, revine pe {date}}}",
                 "claimedTitle": "Pus pe pauză până pe {date}",
                 "claimed": "Spațiul dumneavoastră de lucru funcționează până pe {startsOn}, apoi doarme până pe {date}, când facturarea reîncepe. Nu se percepe nimic înainte, și puteți relua mai devreme din board."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# zi de probă în plus} few {# zile de probă în plus} other {# de zile de probă în plus}}",
+                "terms": "Proba se încheie acum pe {date}, nu pe {endsOn}. Nu se debitează nimic până atunci, iar puteți anula oricând dintr-un clic.",
+                "claim": "{count, plural, one {Luați încă # zi} few {Luați încă # zile} other {Luați încă # de zile}}",
+                "claimedTitle": "{count, plural, one {# zi adăugată} few {# zile adăugate} other {# de zile adăugate}}",
+                "claimed": "Proba se încheie acum pe {date}. Vă trimitem un e-mail cu o zi înainte."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "E-mail pe {date}",
             "emailTrialDescription": "Cu o zi înainte de prima plată. Puteți anula din acel e-mail, dacă doriți.",
             "emailPaidDescription": "Cu o săptămână înainte ca planul să se reînnoiască pe {date}.",
-            "activeTitle": "Activ până pe {date}",
-            "activeTrialDescription": "Perioada de probă continuă până la final. Nu se plătește nimic.",
-            "activePaidDescription": "Totul funcționează până atunci.",
             "changedMindTitle": "V-ați răzgândit?",
             "changedMindDescription": "Reluați înainte de {endsOn} și nimic nu se oprește. După aceea, spațiul de lucru este păstrat până pe {keptUntil}."
         },

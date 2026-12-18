@@ -1959,9 +1959,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -13660,6 +13657,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -17616,8 +17614,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "de": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -19579,9 +19576,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -31280,6 +31274,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -35236,8 +35231,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "es": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -37199,9 +37193,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -48900,6 +48891,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -52856,8 +52848,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "fr": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -54819,9 +54810,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -66520,6 +66508,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -70476,8 +70465,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "he": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -72439,9 +72427,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -84140,6 +84125,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -88096,8 +88082,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "it": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -90059,9 +90044,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -101760,6 +101742,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -105716,8 +105699,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "ja": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -107679,9 +107661,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -119380,6 +119359,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -123336,8 +123316,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "ko": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -125299,9 +125278,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -137000,6 +136976,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -140956,8 +140933,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "nl": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -142919,9 +142895,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -154620,6 +154593,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -158576,8 +158550,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "pt": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -160539,9 +160512,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -172240,6 +172210,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -176196,8 +176167,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "ro": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -178159,9 +178129,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -189860,6 +189827,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -193816,8 +193784,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "ru": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -195779,9 +195746,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -207480,6 +207444,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -211436,8 +211401,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "tr": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -213399,9 +213363,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -225100,6 +225061,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -229056,8 +229018,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "uk": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -231019,9 +230980,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -242720,6 +242678,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -246676,8 +246635,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "vi": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -248639,9 +248597,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -260340,6 +260295,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -264296,8 +264252,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "zh": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -266259,9 +266214,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -277960,6 +277912,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -281916,8 +281869,7 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     },
     "zh-TW": {
         "account.delete.blocker.current": "9c398562fda6",
@@ -283879,9 +283831,6 @@
         "billing.cancel.daysLeft.runsSoFar": "edaeb1f92957",
         "billing.cancel.daysLeft.runsThisWeek": "7aeb82ffb779",
         "billing.cancel.daysLeft.trial": "88c7f1825036",
-        "billing.cancel.done.activePaidDescription": "4a60a1610768",
-        "billing.cancel.done.activeTitle": "7816150cf8a5",
-        "billing.cancel.done.activeTrialDescription": "7179739cecbb",
         "billing.cancel.done.changedMindDescription": "25a45d76fab5",
         "billing.cancel.done.changedMindTitle": "8a3ab5d4315f",
         "billing.cancel.done.emailPaidDescription": "23e9032f320b",
@@ -295580,6 +295529,7 @@
         "mobileCoworker.access.boxManage": "89ebda9af141",
         "mobileCoworker.access.noBoxYet": "ae5751105665",
         "mobileCoworker.access.noManagedBox": "1ac0a49d0faa",
+        "mobileCoworker.access.role": "75005ff83650",
         "mobileCoworker.apps.add": "0338d3742c99",
         "mobileCoworker.apps.addFromVault": "9fd728c66c9a",
         "mobileCoworker.apps.connect": "1a2303ede074",
@@ -299536,7 +299486,6 @@
         "workspaceView.tile.more": "f608d3348f5f",
         "workspaceView.tile.newConversation": "396c946f0c79",
         "workspaceView.tile.pin": "e961fa7ba885",
-        "workspaceView.tile.unpin": "ee3c71613054",
-        "mobileCoworker.access.role": "75005ff83650"
+        "workspaceView.tile.unpin": "ee3c71613054"
     }
 }

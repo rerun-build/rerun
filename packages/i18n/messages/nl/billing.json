@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, one {<figure>#</figure> run deze week} other {<figure>#</figure> runs deze week}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, one {# extra dag proefperiode} other {# extra dagen proefperiode}}",
-                "terms": "Je proefperiode eindigt nu op {date} in plaats van {endsOn}. Tot dan wordt er niets afgeschreven en je kunt nog altijd met één klik opzeggen.",
-                "claim": "{count, plural, one {Neem # extra dag} other {Neem # extra dagen}}",
-                "claimedTitle": "{count, plural, one {# dag toegevoegd} other {# dagen toegevoegd}}",
-                "claimed": "Je proefperiode eindigt nu op {date}. We mailen je de dag ervoor."
-            },
             "pause": {
                 "headline": "Pauzeren in plaats van weggaan",
                 "terms": "Zolang hij gepauzeerd is, wordt er niets afgeschreven. Je workspace draait tot {startsOn}, slaapt dan met je coworkers en hun bestanden bewaard, en komt vanzelf terug als de pauze eindigt.",
                 "claim": "{count, plural, one {# maand pauzeren, terug op {date}} other {# maanden pauzeren, terug op {date}}}",
                 "claimedTitle": "Gepauzeerd tot {date}",
                 "claimed": "Je workspace draait tot {startsOn}, slaapt dan tot {date}, wanneer de facturatie weer begint. Daarvoor wordt er niets afgeschreven, en je kunt eerder hervatten vanaf je board."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# extra dag proefperiode} other {# extra dagen proefperiode}}",
+                "terms": "Je proefperiode eindigt nu op {date} in plaats van {endsOn}. Tot dan wordt er niets afgeschreven en je kunt nog altijd met één klik opzeggen.",
+                "claim": "{count, plural, one {Neem # extra dag} other {Neem # extra dagen}}",
+                "claimedTitle": "{count, plural, one {# dag toegevoegd} other {# dagen toegevoegd}}",
+                "claimed": "Je proefperiode eindigt nu op {date}. We mailen je de dag ervoor."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "E-mail op {date}",
             "emailTrialDescription": "De dag voor je eerste afschrijving. Zeg op via die e-mail als je wilt.",
             "emailPaidDescription": "Een week voordat je abonnement op {date} wordt verlengd.",
-            "activeTitle": "Actief tot {date}",
-            "activeTrialDescription": "Je proefperiode loopt tot het einde. Er wordt niets afgeschreven.",
-            "activePaidDescription": "Alles blijft tot dan werken.",
             "changedMindTitle": "Toch van gedachten veranderd?",
             "changedMindDescription": "Hervat vóór {endsOn} en er stopt niets. Daarna wordt je workspace bewaard tot {keptUntil}."
         },

@@ -31,8 +31,9 @@ export const KNOWLEDGE_BASE_TABS = ['company', 'proposals', 'published', 'files'
 export type KnowledgeBaseTab = (typeof KNOWLEDGE_BASE_TABS)[number]
 
 // The pages of the one Settings dialog: the workspace's on one side, the person's on the other.
-// Billing is an entry of its side without a page: it opens the billing dialog. `developers` and
-// `notifications` are groups: each opens its first sub-entry.
+// Billing is where every openBilling() of an admin lands, except in a workspace an organization
+// bills, where it opens the organization's page. `developers` and `notifications` are groups: each
+// opens its first sub-entry.
 export type SettingsPage =
     | 'general'
     | 'privacy'

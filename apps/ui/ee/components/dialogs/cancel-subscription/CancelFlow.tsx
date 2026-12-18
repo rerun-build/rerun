@@ -14,7 +14,7 @@ import { CANCEL_COMEBACKS, cancelReasonTextSchema, pauseOfferEvent, trialAnswerF
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { fireRerunConfetti } from '@/lib/confetti'
 import { ActivityIcon, BellIcon, CalendarClockIcon, CalendarIcon, CircleCheckIcon, CoinsIcon, HeartIcon, LockIcon, PauseIcon, ShieldCheckIcon } from '@/lib/icons'
-import { useBillingStore } from '@/stores/billing.store'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { cn } from '@/lib/utils'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -153,11 +153,11 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
         goTo('farewell')
     }
 
-    // The AI providers are a panel of the workspace, not of billing: the billing dialog gives way.
+    // The AI providers are a dialog of their own, not a page of Settings: Settings gives way.
     const openOwnAi = () => {
         if (reason) track('retention_offer_accepted', { phase: state.phase, reason, offer: 'own_ai' })
         onClose()
-        useBillingStore.getState().setOpen(false)
+        useSettingsStore.getState().setOpen(false)
         useWorkspaceSettingsStore.getState().openAiProviders()
     }
 
@@ -500,10 +500,6 @@ function DoneBody({
     // Left during the pause: the plan ended on the spot, there is no date to run to nor to resume before.
     if (paused) return <CancelNote icon={ShieldCheckIcon} title={t('cancel.saved.title', { date: keptUntil })} description={t('cancel.saved.description')} />
 
-    return (
-        <div className="flex flex-col gap-3">
-            <CancelNote icon={CalendarIcon} title={t('cancel.done.activeTitle', { date: endsOn })} description={trial ? t('cancel.done.activeTrialDescription') : t('cancel.done.activePaidDescription')} />
-            <CancelNote icon={ShieldCheckIcon} title={t('cancel.done.changedMindTitle')} description={t('cancel.done.changedMindDescription', { endsOn, keptUntil })} />
-        </div>
-    )
+    // The header already says until when the coworkers work: the note only says how to undo it.
+    return <CancelNote icon={ShieldCheckIcon} title={t('cancel.done.changedMindTitle')} description={t('cancel.done.changedMindDescription', { endsOn, keptUntil })} />
 }

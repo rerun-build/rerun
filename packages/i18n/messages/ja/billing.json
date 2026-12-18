@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, other {今週<figure>#</figure>回実行}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, other {トライアルをあと#日}}",
-                "terms": "トライアルの終了日が{endsOn}から{date}に変わりました。それまで請求は発生せず、ワンクリックでいつでも解約できます。",
-                "claim": "{count, plural, other {あと#日延長する}}",
-                "claimedTitle": "{count, plural, other {#日を追加しました}}",
-                "claimed": "トライアルは{date}に終了します。前日にメールでお知らせします。"
-            },
             "pause": {
                 "headline": "解約せずに一時停止",
                 "terms": "一時停止中は請求されません。ワークスペースは{startsOn}まで動き、その後はコワーカーとファイルを保持したまま休止し、一時停止が終わると自動で戻ります。",
                 "claim": "{count, plural, other {#か月一時停止、{date}に再開}}",
                 "claimedTitle": "{date}まで一時停止中",
                 "claimed": "ワークスペースは{startsOn}まで動き、その後{date}まで休止します。その日から請求が再開され、それまでは請求されません。ボードからいつでも早めに再開できます。"
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {トライアルをあと#日}}",
+                "terms": "トライアルの終了日が{endsOn}から{date}に変わりました。それまで請求は発生せず、ワンクリックでいつでも解約できます。",
+                "claim": "{count, plural, other {あと#日延長する}}",
+                "claimedTitle": "{count, plural, other {#日を追加しました}}",
+                "claimed": "トライアルは{date}に終了します。前日にメールでお知らせします。"
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "{date}にメール",
             "emailTrialDescription": "初回請求の前日にお送りします。必要であれば、そのメールから解約できます。",
             "emailPaidDescription": "プランが{date}に更新される1週間前にお送りします。",
-            "activeTitle": "{date}まで有効",
-            "activeTrialDescription": "トライアルは最後まで続きます。請求は発生しません。",
-            "activePaidDescription": "それまではすべて通常どおり動きます。",
             "changedMindTitle": "気が変わりましたか？",
             "changedMindDescription": "{endsOn}より前に再開すれば、何も止まりません。それ以降も、ワークスペースは{keptUntil}まで保存されます。"
         },

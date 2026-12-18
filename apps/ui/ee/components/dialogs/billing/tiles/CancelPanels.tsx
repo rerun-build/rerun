@@ -48,7 +48,7 @@ export function CancelPanel({ state, data, go, onBack }: PanelProps) {
     )
 }
 
-// The reason, the retention offer, the farewell and the outcome, each a page of the billing dialog.
+// The reason, the retention offer, the farewell and the outcome, each a page of Billing.
 export function CancelFlowPanel({ onHeader, onLeave, onChanged }: { onHeader: (header: CancelFlowHeader) => void; onLeave: (to: 'cancel' | 'home') => void; onChanged: () => void }) {
     const reached = useRef<{ phase: CancelFlowState['phase']; step: CancelStep } | null>(null)
 

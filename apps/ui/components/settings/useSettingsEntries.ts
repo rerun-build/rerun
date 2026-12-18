@@ -9,6 +9,7 @@ import { useCan } from '@/hooks/useCan'
 import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, UserCogIcon, SunMoonIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import type { SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { BILLING_ENABLED, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { isWhiteLabel } from '@rerun/contracts'
@@ -36,6 +37,7 @@ export function useSettingsEntries(): Entry[] {
     const manager = useWorkspaceManager()
     const needsPlan = useNeedsPlanToConnect()
     const openBilling = useBillingStore(s => s.openBilling)
+    const closeSettings = useSettingsStore(s => s.setOpen)
     const whiteLabel = isWhiteLabel(useBrand())
 
     const noWorkspace = !workspace
@@ -49,14 +51,20 @@ export function useSettingsEntries(): Entry[] {
 
     // A managed workspace pays its organization, on the page the organization names.
     const billingUrl = features.billing ? manager?.billingUrl : undefined
-    const billingAction = billingUrl ? () => window.open(billingUrl, '_blank', 'noopener,noreferrer') : BILLING_ENABLED && !managed && !noWorkspace ? () => openBilling() : null
+    const billingLink = billingUrl
+        ? () => {
+              closeSettings(false)
+              window.open(billingUrl, '_blank', 'noopener,noreferrer')
+          }
+        : undefined
+    const billingPage = BILLING_ENABLED && !managed && !noWorkspace
 
     const workspaceEntries: (Entry | false)[] = [
         !noWorkspace && entry('general', 'workspace', Settings2Icon, 'general', { disabledReason: adminOnly('settings') }),
         !noWorkspace && entry('privacy', 'workspace', LockKeyholeIcon, 'privacy', { disabledReason: adminOnly('settings') }),
         !noWorkspace && entry('members', 'workspace', UsersIcon, 'members'),
         !noWorkspace && entry('roles', 'workspace', UserCogIcon, 'roles'),
-        !!billingAction && entry('billing', 'workspace', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingAction }),
+        (!!billingLink || billingPage) && entry('billing', 'workspace', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingLink }),
         features.usage && entry('usage', 'workspace', BarChart3Icon, 'usage', { disabledReason: needsPlan ? needsPlanReason : readsUsage ? undefined : tErrors('missingPermission') }),
         !noWorkspace && entry('storage', 'workspace', ServerIcon, 'storage'),
         // A workspace without API access is offered the plan that has it, from the same entry.

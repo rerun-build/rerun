@@ -8,7 +8,7 @@ import { CoworkerNotificationsPage, RunAlertsPage } from '@/components/notificat
 import { AccountEmailsPage, AccountPreferencesPage, AccountProfilePage } from '@/components/settings/AccountSettingsPages'
 import { SettingsDialog, firstOpenEntry, resolveEntry, type SettingsEntry } from '@/components/settings/SettingsDialog'
 import { WorkspaceRolesPage } from '@/components/settings/roles/WorkspaceRolesPage'
-import { SettingsSubPageProvider, type SettingsSubPage } from '@/components/settings/settings-sub-page'
+import { isSettingsStep, SettingsSubPageProvider, type SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { useSettingsEntries } from '@/components/settings/useSettingsEntries'
 import { WorkspaceGeneralPage } from '@/components/settings/WorkspaceGeneralPage'
 import { WorkspacePrivacyPage } from '@/components/settings/WorkspacePrivacyPage'
@@ -18,7 +18,9 @@ import { StoragePageHost } from '@/components/storage/StoragePageHost'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { readProfile } from '@/lib/auth/user-profile'
 import type { SettingsPage } from '@/lib/settings/panels'
+import { useBillingStore } from '@/stores/billing.store'
 import { useSettingsStore } from '@/stores/settings.store'
+import { BillingPage } from '@rerun/cloud/billing.client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useIsMobile } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -38,17 +40,22 @@ export function SettingsDialogHost({ workspaceName, fallbackIconUrl }: { workspa
     const entries = useSettingsEntries()
     const compact = useIsMobile()
     const [subPage, setSubPage] = useState<SettingsSubPage | null>(null)
+    // Bumped when the entry shown is chosen again from a step of its page: the page starts over on its
+    // first screen.
+    const [restart, setRestart] = useState(0)
 
     const requested = resolveEntry(entries, page)
     const active = requested && !requested.disabledReason && !requested.action ? requested.id : compact ? null : firstOpenEntry(entries).id
 
     const select = (id: string | null) => {
         const entry = resolveEntry(entries, id)
-        setSubPage(null)
-        if (entry?.action) {
-            setOpen(false)
-            return entry.action()
+        if (entry && entry.id === active && isSettingsStep(subPage)) {
+            // Reached from the list now: what a button elsewhere asked Billing to open is over.
+            if (active === 'billing') useBillingStore.getState().setOpen(false)
+            setRestart(count => count + 1)
         }
+        setSubPage(null)
+        if (entry?.action) return entry.action()
         setPage((entry?.id as SettingsPage | undefined) ?? null)
     }
 
@@ -75,7 +82,7 @@ export function SettingsDialogHost({ workspaceName, fallbackIconUrl }: { workspa
             }}
             subPage={subPage}
         >
-            <SettingsSubPageProvider value={setSubPage}>{active && <SettingsPageContent key={request} page={active} workspaceName={workspaceName} fallbackIconUrl={fallbackIconUrl} onClose={() => setOpen(false)} />}</SettingsSubPageProvider>
+            <SettingsSubPageProvider value={setSubPage}>{active && <SettingsPageContent key={`${request}:${restart}`} page={active} workspaceName={workspaceName} fallbackIconUrl={fallbackIconUrl} onClose={() => setOpen(false)} />}</SettingsSubPageProvider>
         </SettingsDialog>
     )
 }
@@ -91,6 +98,8 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
             return <WorkspaceMembersPage />
         case 'roles':
             return <WorkspaceRolesPage />
+        case 'billing':
+            return <BillingPage />
         case 'usage':
             return <UsagePage />
         case 'storage':

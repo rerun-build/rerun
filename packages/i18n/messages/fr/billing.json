@@ -24,6 +24,24 @@
             "creditUsage": "Utilisation des crédits",
             "creditsLeft": "{credits} restants"
         },
+        "referrals": {
+            "linkLabel": "Votre lien de parrainage",
+            "copy": "Copier",
+            "copied": "Copié",
+            "capped": "Les {cap} mois sont gagnés. Votre lien offre toujours un mois à vos amis.",
+            "freeMonths": "Mois offerts",
+            "monthsOf": "{earned} sur {cap}",
+            "progressLabel": "{earned} mois offerts gagnés sur {cap}",
+            "friends": "Amis",
+            "empty": "Les amis qui s'inscrivent avec votre lien apparaissent ici.",
+            "more": "+{count} autres",
+            "status": {
+                "subscribed": "+1 mois",
+                "trial": "Essai",
+                "signed_up": "Inscrit",
+                "canceled": "Annulé"
+            }
+        },
         "change": {
             "changeScheduledTitle": "Modification programmée",
             "changeToSlots": "Passer à {count, plural, one {<n></n> place {provider}} other {<n></n> places {provider}}}",
@@ -66,24 +84,6 @@
             "addedBody": "{count, plural, one {# crédit est} other {# crédits sont}} dans votre workspace. Ils n'expirent jamais, et vos coworkers reprennent là où ils s'étaient arrêtés.",
             "title": "Acheter des crédits {brand}",
             "checkoutFootnote": "Vous payez sur une page Stripe sécurisée, puis revenez ici."
-        },
-        "referrals": {
-            "linkLabel": "Votre lien de parrainage",
-            "copy": "Copier",
-            "copied": "Copié",
-            "capped": "Les {cap} mois sont gagnés. Votre lien offre toujours un mois à vos amis.",
-            "freeMonths": "Mois offerts",
-            "monthsOf": "{earned} sur {cap}",
-            "progressLabel": "{earned} mois offerts gagnés sur {cap}",
-            "friends": "Amis",
-            "empty": "Les amis qui s'inscrivent avec votre lien apparaissent ici.",
-            "more": "+{count} autres",
-            "status": {
-                "subscribed": "+1 mois",
-                "trial": "Essai",
-                "signed_up": "Inscrit",
-                "canceled": "Annulé"
-            }
         }
     },
     "lifetime": {
@@ -380,6 +380,13 @@
             "change": "Changer"
         },
         "cancelTrial": "Résilier l'essai",
+        "referral": {
+            "trial": "Essai",
+            "trialValue": "{days, plural, one {# jour offert} other {# jours offerts}}",
+            "invitedBy": "Invité par {name}",
+            "invitedByFriend": "Invité par un ami",
+            "secondMonthFree": "2e mois offert"
+        },
         "trial": {
             "title": "Votre essai gratuit",
             "included": "Inclus",
@@ -401,14 +408,7 @@
             "body": "Vous avez résilié votre essai. Vos coworkers tournent jusque-là, et rien n'est débité.",
             "resume": "Reprendre mon essai"
         },
-        "paneError": "Le formulaire de paiement n'a pas pu s'ouvrir",
-        "referral": {
-            "trial": "Essai",
-            "trialValue": "{days, plural, one {# jour offert} other {# jours offerts}}",
-            "invitedBy": "Invité par {name}",
-            "invitedByFriend": "Invité par un ami",
-            "secondMonthFree": "2e mois offert"
-        }
+        "paneError": "Le formulaire de paiement n'a pas pu s'ouvrir"
     },
     "parts": {
         "interval": {
@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, one {<figure>#</figure> exécution cette semaine} other {<figure>#</figure> exécutions cette semaine}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, one {# jour d'essai de plus} other {# jours d'essai de plus}}",
-                "terms": "Votre essai se termine maintenant le {date} au lieu du {endsOn}. Rien n'est prélevé d'ici là, et vous pouvez toujours résilier en un clic.",
-                "claim": "{count, plural, one {Prendre # jour de plus} other {Prendre # jours de plus}}",
-                "claimedTitle": "{count, plural, one {# jour ajouté} other {# jours ajoutés}}",
-                "claimed": "Votre essai se termine maintenant le {date}. Nous vous écrivons la veille."
-            },
             "pause": {
                 "headline": "Mettre en pause plutôt que partir",
                 "terms": "Rien n'est facturé pendant la pause. Votre workspace fonctionne jusqu'au {startsOn}, puis se met en veille avec vos coworkers et leurs fichiers conservés, et revient de lui-même à la fin de la pause.",
                 "claim": "{count, plural, one {Pause de # mois, retour le {date}} other {Pause de # mois, retour le {date}}}",
                 "claimedTitle": "En pause jusqu'au {date}",
                 "claimed": "Votre workspace fonctionne jusqu'au {startsOn}, puis se met en veille jusqu'au {date}, date à laquelle la facturation reprend. Rien n'est facturé avant, et vous pouvez reprendre plus tôt depuis votre board."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# jour d'essai de plus} other {# jours d'essai de plus}}",
+                "terms": "Votre essai se termine maintenant le {date} au lieu du {endsOn}. Rien n'est prélevé d'ici là, et vous pouvez toujours résilier en un clic.",
+                "claim": "{count, plural, one {Prendre # jour de plus} other {Prendre # jours de plus}}",
+                "claimedTitle": "{count, plural, one {# jour ajouté} other {# jours ajoutés}}",
+                "claimed": "Votre essai se termine maintenant le {date}. Nous vous écrivons la veille."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "E-mail le {date}",
             "emailTrialDescription": "La veille de votre premier prélèvement. Résiliez depuis cet e-mail si vous le souhaitez.",
             "emailPaidDescription": "Une semaine avant le renouvellement de votre forfait, le {date}.",
-            "activeTitle": "Actif jusqu'au {date}",
-            "activeTrialDescription": "Votre essai va jusqu'au bout. Rien n'est prélevé.",
-            "activePaidDescription": "Tout continue de fonctionner jusque-là.",
             "changedMindTitle": "Vous avez changé d'avis ?",
             "changedMindDescription": "Réactivez avant le {endsOn} et rien ne s'arrête. Ensuite, votre workspace est conservé jusqu'au {keptUntil}."
         },

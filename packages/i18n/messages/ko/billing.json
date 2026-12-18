@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, other {이번 주 <figure>#</figure>회 실행}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, other {체험 #일 추가}}",
-                "terms": "체험이 이제 {endsOn} 대신 {date}에 끝나요. 그 전에는 아무것도 결제되지 않으며, 언제든 한 번의 클릭으로 취소할 수 있어요.",
-                "claim": "{count, plural, other {#일 더 받기}}",
-                "claimedTitle": "{count, plural, other {#일 추가됨}}",
-                "claimed": "체험이 이제 {date}에 끝나요. 하루 전에 이메일을 보내 드려요."
-            },
             "pause": {
                 "headline": "떠나는 대신 일시 중지",
                 "terms": "일시 중지 중에는 아무것도 청구되지 않아요. 워크스페이스는 {startsOn}까지 작동하고, 이후 동료와 파일을 보관한 채 쉬다가 일시 중지가 끝나면 저절로 돌아와요.",
                 "claim": "{count, plural, other {#개월 일시 중지, {date}에 재개}}",
                 "claimedTitle": "{date}까지 일시 중지됨",
                 "claimed": "워크스페이스는 {startsOn}까지 작동하고, 이후 {date}까지 쉬어요. 그날부터 결제가 다시 시작되고, 그전에는 아무것도 청구되지 않아요. 보드에서 더 일찍 재개할 수도 있어요."
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {체험 #일 추가}}",
+                "terms": "체험이 이제 {endsOn} 대신 {date}에 끝나요. 그 전에는 아무것도 결제되지 않으며, 언제든 한 번의 클릭으로 취소할 수 있어요.",
+                "claim": "{count, plural, other {#일 더 받기}}",
+                "claimedTitle": "{count, plural, other {#일 추가됨}}",
+                "claimed": "체험이 이제 {date}에 끝나요. 하루 전에 이메일을 보내 드려요."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "{date}에 이메일",
             "emailTrialDescription": "첫 결제 하루 전이에요. 원하면 그 이메일에서 취소하세요.",
             "emailPaidDescription": "{date} 요금제 갱신 일주일 전이에요.",
-            "activeTitle": "{date}까지 활성",
-            "activeTrialDescription": "체험은 끝까지 이용할 수 있어요. 결제되지 않아요.",
-            "activePaidDescription": "그때까지 모든 기능이 계속 작동해요.",
             "changedMindTitle": "마음이 바뀌었나요?",
             "changedMindDescription": "{endsOn} 전에 다시 시작하면 아무것도 멈추지 않아요. 그 후에는 {keptUntil}까지 워크스페이스가 보관돼요."
         },

@@ -568,19 +568,19 @@
             "runsThisWeek": "{count, plural, other {<figure>#</figure> lượt chạy tuần này}}"
         },
         "offer": {
-            "trialDays": {
-                "headline": "{count, plural, other {Thêm # ngày dùng thử}}",
-                "terms": "Bản dùng thử của bạn giờ kết thúc vào {date} thay vì {endsOn}. Sẽ không bị trừ tiền trước đó, và bạn vẫn có thể hủy chỉ với một cú nhấp.",
-                "claim": "{count, plural, other {Nhận thêm # ngày}}",
-                "claimedTitle": "{count, plural, other {Đã thêm # ngày}}",
-                "claimed": "Bản dùng thử của bạn giờ kết thúc vào {date}. Chúng tôi sẽ gửi email cho bạn trước đó một ngày."
-            },
             "pause": {
                 "headline": "Tạm dừng thay vì rời đi",
                 "terms": "Không bị tính phí khi đang tạm dừng. Workspace của bạn chạy đến {startsOn}, rồi nghỉ cùng các coworker và tệp của họ được giữ lại, và tự quay lại khi thời gian tạm dừng kết thúc.",
                 "claim": "{count, plural, other {Tạm dừng # tháng, quay lại vào {date}}}",
                 "claimedTitle": "Tạm dừng đến {date}",
                 "claimed": "Workspace của bạn chạy đến {startsOn}, rồi nghỉ đến {date}, khi việc tính phí bắt đầu lại. Không bị tính phí trước đó, và bạn có thể tiếp tục sớm hơn từ board của mình."
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {Thêm # ngày dùng thử}}",
+                "terms": "Bản dùng thử của bạn giờ kết thúc vào {date} thay vì {endsOn}. Sẽ không bị trừ tiền trước đó, và bạn vẫn có thể hủy chỉ với một cú nhấp.",
+                "claim": "{count, plural, other {Nhận thêm # ngày}}",
+                "claimedTitle": "{count, plural, other {Đã thêm # ngày}}",
+                "claimed": "Bản dùng thử của bạn giờ kết thúc vào {date}. Chúng tôi sẽ gửi email cho bạn trước đó một ngày."
             }
         },
         "sunk": {
@@ -604,9 +604,6 @@
             "emailTitle": "Email vào {date}",
             "emailTrialDescription": "Một ngày trước lần tính phí đầu tiên. Bạn có thể hủy ngay từ email đó nếu muốn.",
             "emailPaidDescription": "Một tuần trước khi gói của bạn gia hạn vào {date}.",
-            "activeTitle": "Còn hiệu lực đến {date}",
-            "activeTrialDescription": "Bản dùng thử của bạn chạy đến hết hạn. Không bị tính phí.",
-            "activePaidDescription": "Mọi thứ vẫn hoạt động bình thường đến lúc đó.",
             "changedMindTitle": "Bạn đổi ý?",
             "changedMindDescription": "Tiếp tục trước {endsOn} là không có gì bị gián đoạn. Sau đó, workspace của bạn được lưu đến {keptUntil}."
         },
