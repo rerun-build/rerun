@@ -97,7 +97,7 @@ export function telemetryMock(state: CompactState) {
 }
 
 export function runsMock(state: CompactState) {
-    return { latestFinishedRun: async () => state.lastRun }
+    return { latestFinishedRun: async () => state.lastRun, lastClaudeWindow: async () => undefined }
 }
 
 export function checkpointsMock(state: CompactState) {
@@ -137,6 +137,6 @@ export function longHistory(): Row[] {
 export function context(model = 'gpt-4o', extra: Record<string, unknown> = {}) {
     const writes: Array<{ type: string; id: string; data: Record<string, unknown> }> = []
     const logger = { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() }
-    const ctx = { agent: { id: 'compact-agent', resolved: { provider: 'openai', model, connection: null } }, sessionId: 'sess', provider: 'openai', model, logger, writer: { write: (chunk: never) => writes.push(chunk) }, ...extra } as never
+    const ctx = { agent: { id: 'compact-agent', config: {}, resolved: { provider: 'openai', model, connection: null } }, sessionId: 'sess', provider: 'openai', model, logger, writer: { write: (chunk: never) => writes.push(chunk) }, ...extra } as never
     return { ctx, writes, logger }
 }

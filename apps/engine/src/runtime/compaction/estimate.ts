@@ -27,7 +27,7 @@ export function messageChars(message: ModelMessage): number {
 // grow past the threshold, and past the price step of the model, before its first summary.
 // A Rerun tier counts like the model the hub resolves it to (`RERUN_UPSTREAM_MODELS` in apps/ui).
 const CHARS_PER_TOKEN_BY_FAMILY: Array<{ pattern: RegExp; charsPerToken: number }> = [
-    { pattern: /claude|haiku|sonnet|opus|^rerun-max$/i, charsPerToken: 2.6 },
+    { pattern: /claude|haiku|sonnet|opus|fable|^rerun-max$/i, charsPerToken: 2.6 },
     { pattern: /gpt|codex|^o\d|^rerun-(fast|smart)$/i, charsPerToken: 4.5 },
     { pattern: /gemini/i, charsPerToken: 4 },
 ]

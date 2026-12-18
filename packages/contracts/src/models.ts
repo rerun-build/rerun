@@ -122,16 +122,20 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
     ...Object.fromEntries(Object.entries(AGY_MODELS).map(([id, model]) => [agyModelId(id), model.window])),
 }
 
-// A CLI provider does not serve the model's own window: it serves whatever its client allows on
-// the signed-in plan, which is far smaller. Codex caps every model it serves at 272k and fills
+// Claude Code needs an explicit [1m] on Opus and Sonnet 4.6. Fable, Opus 4.7+, Sonnet 5+
+// and Haiku 5.5 have native 1M context. Keep unknown ids conservative.
+// https://code.claude.com/docs/en/model-config#extended-context
+const CLAUDE_CODE_NATIVE_1M = new Set([
+    'claude-fable-5-2', 'claude-fable-5-1', 'claude-fable-5', 'fable',
+    'claude-opus-5-5', 'claude-opus-5', 'claude-opus-4-8', 'claude-opus-4-7', 'opus',
+    'claude-sonnet-5-5', 'claude-sonnet-5', 'sonnet', 'claude-haiku-5-5',
+])
+
+// A CLI may serve a smaller window than the model's API. Codex caps every model it serves at 272k and fills
 // only 95% of it, whatever the model's API limit. Read from `context_window` in its own
 // models_cache.json (client 0.147.0, fetched 2026-08-24). Getting this wrong is not cosmetic: the
 // gap is what decides whether compaction runs, and a window declared 4x too large means it never
 // does, so a session grows until the CLI stops answering with no error to show for it.
-//
-// Claude serves 200k on a subscription whatever the model's API window, and 1M only on the ids
-// that ask for it. The engine switches the CLI's own compaction off (one compaction, Rerun's), so
-// this budget is the only thing that keeps a session inside the window.
 //
 // The Grok subscription serves 256k of the 500k its models take (`context_window` of its
 // `/v1/models`, read 2026-11-26), the larger one only to a client that asks for it.
@@ -140,7 +144,7 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
 // stays under it, so Rerun is the one that summarises, and its history stays whole.
 const CLI_CONTEXT_WINDOW: Partial<Record<Provider, (id: string) => number>> = {
     codex: () => 272_000,
-    claude: id => (id.endsWith('[1m]') ? 1_000_000 : 200_000),
+    claude: id => (id.endsWith('[1m]') || CLAUDE_CODE_NATIVE_1M.has(id) ? 1_000_000 : 200_000),
     grok: () => 256_000,
     antigravity: () => 500_000,
 }

@@ -2,7 +2,7 @@ import { streamText, wrapLanguageModel, type ModelMessage, type StreamTextResult
 import { bestEffort, RERUN_CONNECTION_ID, providerSwitchEntry, routeEntry, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RouteChoice, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { mergeProviderOptions, requestProviderOptions } from '../agents/reasoning.js'
-import { billedModel, compactionThreshold, runContextWindow } from './compaction/compact.js'
+import { billedModel } from './compaction/compact.js'
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
 import { createInRunCompactor } from './compaction/in-run.js'
 import { cancelIdleCompaction, idleCompactionSettled } from './idle-compaction.js'
@@ -423,9 +423,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                           state.spawnToken = claudeTokenOf(connection)
                       },
                       fit: work => {
-                          const contextWindow = runContextWindow(model, provider, connection)
+                          const threshold = ctx.compactionThreshold
                           const whole = [...cached.messages, ...work]
-                          if (!contextWindow || estimateTokens(whole, systemText, toolChars, modelCharsPerToken(billedModel(provider, model))) < compactionThreshold(contextWindow, provider, model)) return work
+                          if (!threshold || estimateTokens(whole, systemText, toolChars, modelCharsPerToken(billedModel(provider, model))) < threshold) return work
                           return pruneToolOutputs(work, work.length).messages
                       },
                   })

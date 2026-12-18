@@ -325,8 +325,8 @@ export function endCall(agentId: string, callId: string): boolean {
 }
 
 // A message sent outside the call (typed on the web during it) is one the CLI never saw.
-export function closeCallsOfSession(agentId: string, sessionId: string): void {
-    for (const [key, call] of [...calls]) if (key.startsWith(`${agentId}:`) && call.fit.sessionId === sessionId) closeCall(key, 'message outside the call')
+export function closeCallsOfSession(agentId: string, sessionId: string, reason = 'message outside the call'): void {
+    for (const [key, call] of [...calls]) if (key.startsWith(`${agentId}:`) && call.fit.sessionId === sessionId) closeCall(key, reason)
 }
 
 export function closeAllCalls(): void {

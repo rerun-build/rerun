@@ -6,7 +6,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-runs-'))
 process.env.RERUN_API_KEY = ''
 
 const { afterEach, describe, expect, it, vi } = await import('vitest')
-const { aggregateUsageByDay, bumpRunStep, cancelRun, failInterruptedRuns, failRun, finishRun, getRun, listRunsByAgent, setRunContext, startRun } = await import('./runs.js')
+const { aggregateUsageByDay, bumpRunStep, cancelRun, failInterruptedRuns, failRun, finishRun, getRun, lastClaudeWindow, listRunsByAgent, setRunContext, startRun } = await import('./runs.js')
 const { insertRunStep } = await import('./telemetry.js')
 const { COMPACTION_FINISH_REASON } = await import('@rerun/contracts')
 
@@ -98,6 +98,19 @@ describe('run lifecycle', () => {
         const run = await getRun('life', 'r-ctx')
         expect(JSON.parse(run!.usageJson!)).toEqual({ totalTokens: 7, context })
         expect(run).toMatchObject({ totalTokens: 7, inputTokens: null, costMicros: null })
+    })
+
+    it('keeps a smaller Claude Code window across a cancelled turn without borrowing another model’s window', async () => {
+        const model = 'claude-opus-5-5'
+        const route = { model, provider: 'claude', triggerSource: 'chat', triggerSlug: null }
+        await startRun('life', 'limited', 'measured')
+        await setRunContext('life', 'measured', route)
+        await finishRun('life', 'measured', null, 1, null, { usedTokens: 42_000, maxTokens: 200_000 })
+        await startRun('life', 'limited', 'cancelled')
+        await setRunContext('life', 'cancelled', route)
+        await cancelRun('life', 'cancelled')
+        expect(await lastClaudeWindow('life', 'limited', model)).toBe(200_000)
+        expect(await lastClaudeWindow('life', 'limited', 'claude-fable-5-2')).toBeUndefined()
     })
 
     it('stores a null usage as json null', async () => {

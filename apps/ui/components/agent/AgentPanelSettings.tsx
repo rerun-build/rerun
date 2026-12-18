@@ -5,6 +5,7 @@ import { activateAgentAction, deactivateAgentAction, getAgentDetailAction, listA
 import { AgentVariables } from '@/components/agent/AgentVariables'
 import { CoworkerRoutesSection } from '@/components/agent/routes/CoworkerRoutesSection'
 import { CoworkerBackupsSection } from '@/components/agent/backups/CoworkerBackupsSection'
+import { CoworkerCompactionSection } from '@/components/agent/CoworkerCompactionSection'
 import type { AgentVariableItem } from '@/lib/services/agent-variables'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorShell } from '@/components/ui/panel-editor'
 import { AgentAccessRow } from '@/components/agent/AgentAccessRow'
@@ -140,9 +141,11 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
 
     const showConfig = useEffectEvent((detail: Awaited<ReturnType<typeof getAgentDetailAction>>, instructions: Awaited<ReturnType<typeof loadMemberInstructionsAction>> | null) => {
         if (!detail) {
+            setDetail(null)
             setError(t('unreachable'))
             return
         }
+        setError(null)
         setOwnInstructions(instructions !== null)
         setDetail(detail)
         form.reset({
@@ -151,7 +154,10 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
             instructions: instructions?.instructions ?? '',
         })
     })
-    const showUnreachable = useEffectEvent(() => setError(t('unreachable')))
+    const showUnreachable = useEffectEvent(() => {
+        setDetail(null)
+        setError(t('unreachable'))
+    })
 
     // What a coworker read before the panel moved to another one never lands in this form: saved, it
     // would write the first one's soul onto the second.
@@ -289,6 +295,8 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                 {!agent.disabledAt && detail && <CoworkerRoutesSection key={`routes-${agent.id}`} agentId={agent.id} detail={detail} manageReason={manageReason} />}
 
                 {!agent.disabledAt && detail && <CoworkerBackupsSection key={agent.id} agentId={agent.id} detail={detail} manageReason={manageReason} />}
+
+                {!agent.disabledAt && detail && <CoworkerCompactionSection key={`compaction-${agent.id}`} agentId={agent.id} detail={detail} manageReason={manageReason} />}
 
                 {!agent.disabledAt && <AgentVariablesSection agentId={agent.id} disabledReason={manageReason} />}
 

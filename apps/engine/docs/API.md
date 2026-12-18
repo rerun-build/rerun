@@ -847,6 +847,11 @@ The `resolved*` fields are what the engine would actually run this agent on once
 
 Partially update `config.json` and hot-reload the agent. Body = any subset of `config` fields, plus `soul` and `install`. The nested `tools`, `selfImprovement` and `setup` objects are deep-merged, so you can toggle a single flag without resetting the others. `mcpServers` is refused here (`400`): use `PATCH /agents/:id/mcp-servers`. A `timezone` Intl cannot read is refused (`400`). A `pinnedDisplay` that is not `:N` (or null) is refused (`400`).
 
+`compactionTriggerTokens` sets the coworker's preferred point for summarising conversation history.
+Send an integer from 100000 to 750000 in steps of 10000, or `null` to restore automatic compaction.
+Omit it to keep the current setting. Invalid values return `400`. Each run applies the active model's
+[window and provider limits](GUIDE.md#compaction) to that preference.
+
 `backups` is the coworker's own chain of backup models, checked with the rules of
 [`PUT /connections/backups`](#put-connectionsbackups) (`400` for the `rerun` connection, a duplicate or a
 model the connection does not offer, `404` for an unknown connection, up to 5). `null`, the default,

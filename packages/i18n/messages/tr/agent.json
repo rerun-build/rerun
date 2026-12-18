@@ -1399,6 +1399,19 @@
             "remove": "{model} modelini kaldır"
         }
     },
+    "coworkerCompaction": {
+        "title": "Bağlam sıkıştırma",
+        "modeLabel": "Bağlam sıkıştırma modu",
+        "auto": "Otomatik",
+        "custom": "Özel",
+        "valueTokens": "{tokens} token",
+        "tokensUnit": "token",
+        "inputLabel": "Token cinsinden sıkıştırma eşiği",
+        "sliderLabel": "Token cinsinden sıkıştırma eşiği",
+        "reset": "Otomatiğe sıfırla",
+        "invalid": "{min} ile {max} token arasında {step} katı bir değer girin.",
+        "helper": "Otomatik mod, yerel 1M Claude Code'da {defaultTokens} token seviyesinde sıkıştırma yapar. Daha küçük bağlam pencereleri bu eşiği düşürebilir ve diğer sağlayıcılar kendi otomatik sınırlarını ve fiyat korumalarını sürdürür."
+    },
     "resetGeneral": {
         "menu": "Genel’i sıfırla…",
         "title": "Genel sıfırlansın mı?",

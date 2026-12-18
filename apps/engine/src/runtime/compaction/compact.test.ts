@@ -147,7 +147,7 @@ describe('prepareRunHistory', () => {
     it('keeps what the summary reads and writes inside a small window', async () => {
         state.rows = longHistory()
         const connection = { id: 'small', config: { contextWindow: 32_000 } }
-        const { ctx } = context('local-model', { provider: 'custom', agent: { id: 'compact-agent', resolved: { provider: 'custom', model: 'local-model', connection } } })
+        const { ctx } = context('local-model', { provider: 'custom', agent: { id: 'compact-agent', config: {}, resolved: { provider: 'custom', model: 'local-model', connection } } })
 
         await prepareRunHistory(ctx, 'system')
 

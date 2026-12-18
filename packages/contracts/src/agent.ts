@@ -184,6 +184,19 @@ export type BoxDefaultModel = z.infer<typeof boxDefaultModelSchema>
 
 export const MAX_BOX_BACKUPS = 5
 
+export const CLAUDE_DEFAULT_TRIGGER_TOKENS = 350_000
+export const COMPACTION_TRIGGER_MIN_TOKENS = 100_000
+export const COMPACTION_TRIGGER_MAX_TOKENS = 750_000
+export const COMPACTION_TRIGGER_STEP_TOKENS = 10_000
+
+export const compactionTriggerTokensSchema = z
+    .number()
+    .int()
+    .min(COMPACTION_TRIGGER_MIN_TOKENS)
+    .max(COMPACTION_TRIGGER_MAX_TOKENS)
+    .multipleOf(COMPACTION_TRIGGER_STEP_TOKENS)
+    .nullable()
+
 export const agentConfigSchema = z.object({
     name: z.string(),
     // `foreman` is the one built-in agent each engine writes for itself at boot. Never settable
@@ -256,6 +269,8 @@ export const agentConfigSchema = z.object({
     // screen, or a fixed ":N" the engine starts an Xvfb on). Null takes the engine's DISPLAY, or an
     // Xvfb on the first free number. It names this machine, so a copy never carries it.
     pinnedDisplay: z.string().regex(PINNED_DISPLAY_PATTERN).nullable().default(null),
+    // When the engine summarises this coworker's conversation. Absent or null lets the engine choose (Auto).
+    compactionTriggerTokens: compactionTriggerTokensSchema.optional(),
 })
 export type AgentConfig = z.infer<typeof agentConfigSchema>
 

@@ -54,6 +54,7 @@ You do not have to write it yourself. A coworker created from a description writ
 - **Name**: what you see on the board. See [Name and handle](#name-and-handle).
 - **Soul (system prompt)**: see [The soul](#the-soul).
 - **Verbosity**: how long its replies are, not how much work it does. Pick **Minimal**, **Concise**, **Normal** or **Detailed**. **Normal** is the default and adds no instruction to the prompt.
+- **Context compaction** lets you choose when this coworker summarizes older messages. See [Context compaction](#context-compaction).
 - **Backups**, titled after its model (**When Opus 5.5 runs out**): the path its runs take when the plan they run on hits its limit or their model fails, from its model through each backup to the Rerun credit. See [Its own backups](#its-own-backups).
 - **Variables**: the keys the coworker keeps on its machine, by name only, with the apps or servers that read each one. See [Its variables](/agents/apps#its-variables).
 - **Share links**: the links you created to [share the coworker](#share-a-coworker), with how many times each was used. Shown once there is one.
@@ -67,6 +68,16 @@ Click **Save changes** to save the name, the soul and the verbosity; the backups
 The **Switched on** switch, under its name, turns the coworker off and back on. A coworker switched off keeps its soul, its skills, its memory, its files and its place on the board, but runs nothing and costs nothing: its running conversations stop, its scheduled tasks and triggers pause, and nobody can talk to it. Switching it back on restarts exactly the scheduled tasks that were running, and needs a free coworker slot when your plan counts them. You need **Can manage** on its Box. While it is off, its other tabs show **Switch on** instead, and the Chief of Staff or [`update_agent`](/api/tools/agents#update_agent) with `active` do the same.
 
 A coworker your plan no longer covers stays on the board as inactive in the same way: it keeps everything, runs nothing, and its settings cannot be changed until the plan covers it again.
+
+### Context compaction
+
+In **Settings** > **General**, choose **Auto** or **Custom**. This setting saves as you change it. If it is missing, update the engine on your machine.
+
+On Claude Code, **Auto** aims to summarize at 350,000 tokens on models with a one-million-token window, including Fable and Opus 5.5. **Custom** lets you choose from 100,000 to 750,000 tokens in steps of 10,000. A higher point keeps more history in the next request and can use up your plan faster. **Reset to auto** restores the default.
+
+The engine applies the point between turns. It leaves at least a quarter of the active window for new work when choosing the threshold. For example, a 200,000-token window brings a 600,000-token setting down to 150,000 for that run. Other providers keep their own ceilings and price limits. Switching back restores your chosen point. Claude Code can still summarize during a long turn.
+
+The original messages stay in your conversation. A copy on the same machine keeps the setting. An exported or imported coworker starts on **Auto**.
 
 ## Model and provider
 

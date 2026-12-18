@@ -1399,6 +1399,19 @@
             "remove": "Retirer {model}"
         }
     },
+    "coworkerCompaction": {
+        "title": "Compactage du contexte",
+        "modeLabel": "Mode de compactage du contexte",
+        "auto": "Auto",
+        "custom": "Personnalisé",
+        "valueTokens": "{tokens} tokens",
+        "tokensUnit": "tokens",
+        "inputLabel": "Seuil de compactage en tokens",
+        "sliderLabel": "Seuil de compactage en tokens",
+        "reset": "Revenir en auto",
+        "invalid": "Saisissez un multiple de {step} entre {min} et {max} tokens.",
+        "helper": "Le mode Auto compacte à {defaultTokens} tokens sur Claude Code natif 1M. Les fenêtres de contexte plus petites peuvent abaisser ce seuil, et les autres fournisseurs gardent leurs limites automatiques et leurs garde-fous tarifaires."
+    },
     "resetGeneral": {
         "menu": "Réinitialiser Général…",
         "title": "Réinitialiser Général ?",

@@ -42,18 +42,26 @@ describe('estimateTokens', () => {
 })
 
 describe('compactionThreshold', () => {
-    it('caps an API model well under its window, and a CLI at the ratio of its plan window up to 200K', () => {
+    it('reserves room for the next step even on a small window', () => {
         expect(compactionThreshold(922_000, 'rerun')).toBe(COMPACTION_MAX_TRIGGER_TOKENS)
         expect(compactionThreshold(1_000_000, 'anthropic')).toBe(COMPACTION_MAX_TRIGGER_TOKENS)
         expect(compactionThreshold(128_000, 'openai')).toBe(96_000)
         expect(compactionThreshold(200_000, 'claude')).toBe(150_000)
     })
 
-    // A million-token Claude compacted at 750,000, and every turn up to there carried the whole of it.
-    it('compacts a million-token CLI model and Codex at 200K', () => {
-        expect(compactionThreshold(1_000_000, 'claude', 'claude-sonnet-5-5[1m]')).toBe(COMPACTION_CLI_MAX_TRIGGER_TOKENS)
+    it('gives Claude Code its own default and keeps the other CLI defaults', () => {
+        expect(compactionThreshold(1_000_000, 'claude', 'claude-fable-5-2')).toBe(350_000)
+        expect(compactionThreshold(1_000_000, 'claude', 'claude-opus-4-6[1m]')).toBe(350_000)
         expect(compactionThreshold(272_000, 'codex')).toBe(COMPACTION_CLI_MAX_TRIGGER_TOKENS)
         expect(COMPACTION_CLI_MAX_TRIGGER_TOKENS).toBe(200_000)
+    })
+
+    it('bounds the selected point by the model in use and its price step', () => {
+        expect(compactionThreshold(1_000_000, 'claude', 'claude-opus-5-5', 600_000)).toBe(600_000)
+        expect(compactionThreshold(200_000, 'claude', 'claude-opus-4-6', 600_000)).toBe(150_000)
+        expect(compactionThreshold(128_000, 'openai', 'gpt-4o', 600_000)).toBe(96_000)
+        expect(compactionThreshold(1_000_000, 'anthropic', 'claude-haiku-5-5', 600_000)).toBe(90_000)
+        expect(compactionThreshold(1_000_000, 'anthropic', 'claude-opus-5-5', 100_000)).toBe(100_000)
     })
 
     // Haiku 5.5 bills every token of a call five times over past 100K of prompt.
@@ -404,11 +412,14 @@ describe('modelContextWindow', () => {
         expect(modelContextWindow('gpt-5.6-sol', 'openai')).toBe(872_000)
     })
 
-    it('caps claude to what a subscription serves, since the engine owns its compaction', () => {
-        expect(modelContextWindow('claude-opus-5', 'claude')).toBe(200_000)
-        expect(modelContextWindow('claude-opus-5', 'anthropic')).toBe(1_000_000)
-        expect(modelContextWindow('claude-opus-5-5', 'claude')).toBe(200_000)
-        expect(modelContextWindow('claude-opus-5-5', 'anthropic')).toBe(1_000_000)
+    it('distinguishes native 1M Claude Code models from opt-in and unknown ones', () => {
+        for (const id of ['claude-opus-5', 'claude-opus-5-5', 'claude-opus-4-7', 'claude-fable-5', 'claude-fable-5-1', 'claude-fable-5-2', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'opus', 'fable']) {
+            expect(modelContextWindow(id, 'claude'), id).toBe(1_000_000)
+        }
+        for (const id of ['claude-opus-4-6', 'claude-sonnet-4-6', 'claude-haiku-4-5', 'unlisted']) {
+            expect(modelContextWindow(id, 'claude'), id).toBe(200_000)
+        }
+        expect(modelContextWindow('claude-sonnet-4-6', 'anthropic')).toBe(1_000_000)
     })
 
     it('keeps the 1M window on the claude ids that ask for it', () => {

@@ -1399,6 +1399,19 @@
             "remove": "{model}を削除"
         }
     },
+    "coworkerCompaction": {
+        "title": "コンテキスト圧縮",
+        "modeLabel": "コンテキスト圧縮モード",
+        "auto": "自動",
+        "custom": "カスタム",
+        "valueTokens": "{tokens}トークン",
+        "tokensUnit": "トークン",
+        "inputLabel": "圧縮を開始するトークン数",
+        "sliderLabel": "圧縮を開始するトークン数",
+        "reset": "自動に戻す",
+        "invalid": "{min}から{max}トークンの間で、{step}の倍数を入力してください。",
+        "helper": "自動では、ネイティブ1MのClaude Codeで{defaultTokens}トークンに達すると圧縮します。コンテキストウィンドウが小さい場合はこの上限が下がることがあり、他のプロバイダーでは各社の自動制限と料金保護がそのまま適用されます。"
+    },
     "resetGeneral": {
         "menu": "全般をリセット…",
         "title": "全般をリセットしますか？",

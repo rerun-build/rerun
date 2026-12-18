@@ -29,6 +29,7 @@ const config = agentConfigSchema.parse({
     displayName: 'Archived',
     description: 'An agent to capture',
     setup: { required: true, completedAt: '2026-01-01T00:00:00.000Z' },
+    compactionTriggerTokens: 450_000,
     mcpServers: [
         srv('stripe', { STRIPE_KEY: 'sk_live_AAAAAAAAAAAAAAAAAAAAAAAA' }, { Authorization: 'Bearer abcdefghijklmnopqrstuvwxyz0123' }),
         // The two shapes the UI compiler emits: a reference embedded in a larger string, and the
@@ -169,9 +170,10 @@ describe('scrubConfig', () => {
     })
 
     it('drops the display the agent was pinned to on this machine', () => {
-        const { config: scrubbed } = scrubConfig(agentConfigSchema.parse({ ...config, pinnedDisplay: ':0', backups: [{ connectionId: 'cnxmine', model: 'opus' }] }), AGENT_ID)
+        const { config: scrubbed } = scrubConfig(agentConfigSchema.parse({ ...config, pinnedDisplay: ':0', backups: [{ connectionId: 'cnxmine', model: 'opus' }], compactionTriggerTokens: 500_000 }), AGENT_ID)
         expect(scrubbed.pinnedDisplay).toBeNull()
         expect(scrubbed.backups).toBeNull()
+        expect(scrubbed.compactionTriggerTokens).toBeNull()
     })
 
     it('switches creating coworkers off, and only that', () => {
@@ -312,6 +314,7 @@ describe('buildArchive', () => {
         const scrubbed = JSON.parse(await readFile(resolve(staged, 'config.json'), 'utf8')) as typeof config
         expect(scrubbed.mcpServers[1].headers.Authorization).toBe('Bearer ${RERUN_SVC_FAL_FAL_KEY}')
         expect(scrubbed.mcpServers[0].env.STRIPE_KEY).toBe('${RERUN_SVC_STRIPE_STRIPE_KEY}')
+        expect(scrubbed.compactionTriggerTokens).toBeNull()
 
         const registry = JSON.parse(await readFile(resolve(staged, 'workspace/.rerun/services.json'), 'utf8')) as {
             services: Record<string, { status: string; label?: string; instanceId?: string; managed?: { accountEmail?: string }; composio?: Record<string, string> }>

@@ -2,7 +2,7 @@ import { customContextWindow } from '../../connections/custom-catalog.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { opencodeModel } from '../../connections/opencode-catalog.js'
 import { generateText, type LanguageModelUsage, type ModelMessage } from 'ai'
-import { COMPACTION_FINISH_REASON, RERUN_MODELS, isContextPart, modelContextWindow, modelPriceStep, rerunTierOf, type ContextOccupancy, type Provider } from '@rerun/contracts'
+import { CLAUDE_DEFAULT_TRIGGER_TOKENS, COMPACTION_FINISH_REASON, RERUN_MODELS, isContextPart, modelContextWindow, modelPriceStep, rerunTierOf, type ContextOccupancy, type Provider } from '@rerun/contracts'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { workspaceDir } from '../../config/paths.js'
@@ -17,11 +17,12 @@ import { CUSTOM_ENDPOINT_PATIENCE_MS } from '../../agents/custom-endpoint-fetch.
 import { ensureCliAuth } from '../../connections/cli-auth.js'
 import { listMessagesAfter } from '../../db/repos/messages.js'
 import { getLatestCheckpoint, saveCheckpoint } from '../../db/repos/checkpoints.js'
-import { latestFinishedRun, type ListedRun } from '../../db/repos/runs.js'
+import { lastClaudeWindow, latestFinishedRun, type ListedRun } from '../../db/repos/runs.js'
 import { insertRunStep, lastConversationStep } from '../../db/repos/telemetry.js'
 import { newId, nowIso } from '../../lib/ids.js'
 import { deadlineSignal, raceAbort } from '../../lib/abort.js'
 import type { RunContext } from '../context.js'
+import { closeCallsOfSession } from '../call/call-session.js'
 import { signHistoryMessage } from '../message-authors.js'
 import { voiceMessageForModel } from '../voice-turn.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
@@ -283,13 +284,15 @@ export function billedModel(provider: Provider, model: string): string {
     return provider === 'rerun' ? RERUN_MODELS[rerunTierOf(model)] : model
 }
 
-// A subscription bills no price step: only a model paid by the token is held under it, and the
-// summary it reads stays under it too (`summaryInputTokens`).
-export function compactionThreshold(contextWindow: number, provider: Provider, model?: string): number {
-    const ratio = contextWindow * COMPACTION_TRIGGER_RATIO
-    if (CLI_PROVIDERS.has(provider)) return Math.min(ratio, COMPACTION_CLI_MAX_TRIGGER_TOKENS)
+// A coworker can move to a smaller model or a paid backup between turns. Reapply that route's
+// headroom and price limits without changing the point the owner saved.
+export function compactionThreshold(contextWindow: number, provider: Provider, model?: string, preferred?: number | null): number {
+    const safe = contextWindow * COMPACTION_TRIGGER_RATIO
+    if (provider === 'claude') return Math.min(safe, preferred ?? CLAUDE_DEFAULT_TRIGGER_TOKENS)
+    const limit = Math.min(safe, preferred ?? Infinity)
+    if (CLI_PROVIDERS.has(provider)) return Math.min(limit, COMPACTION_CLI_MAX_TRIGGER_TOKENS)
     const step = modelPriceStep(model && billedModel(provider, model))
-    return Math.min(ratio, COMPACTION_MAX_TRIGGER_TOKENS, step ? step - COMPACTION_PRICE_STEP_MARGIN_TOKENS : Infinity)
+    return Math.min(limit, COMPACTION_MAX_TRIGGER_TOKENS, step ? step - COMPACTION_PRICE_STEP_MARGIN_TOKENS : Infinity)
 }
 
 // A turn cut off while the model was still thinking goes, even to a model that reads its thoughts
@@ -302,14 +305,14 @@ function holdsOnlyReasoning(message: ModelMessage): boolean {
 // CLI, the last step of an API run. It holds what the estimate can miss (images, a model it was
 // never calibrated on). A summary saved after that run leaves it stale, and a CLI step adds up
 // every call of its turn, so neither is taken.
-async function measuredContextTokens(ctx: RunContext, run: ListedRun | undefined, checkpointCreatedAt: string | undefined): Promise<number> {
-    if (!run?.finishedAt || run.model !== ctx.model) return 0
-    if (checkpointCreatedAt && checkpointCreatedAt > run.finishedAt) return 0
+async function measuredContext(ctx: RunContext, run: ListedRun | undefined, checkpointCreatedAt: string | undefined): Promise<{ usedTokens: number; maxTokens?: number } | undefined> {
+    if (!run?.finishedAt || run.model !== ctx.model || run.provider !== ctx.provider) return
+    if (checkpointCreatedAt && checkpointCreatedAt > run.finishedAt) return
     const gauge = run.usageJson ? (JSON.parse(run.usageJson) as { context?: ContextOccupancy }).context : undefined
-    if (gauge) return gauge.usedTokens
-    if (run.provider && CLI_PROVIDERS.has(run.provider as Provider)) return 0
+    if (gauge && Number.isFinite(gauge.usedTokens) && gauge.usedTokens >= 0) return gauge
+    if (CLI_PROVIDERS.has(ctx.provider)) return
     const step = await lastConversationStep(ctx.agent.id, run.id)
-    return (step?.inputTokens ?? 0) + (step?.outputTokens ?? 0)
+    return { usedTokens: (step?.inputTokens ?? 0) + (step?.outputTokens ?? 0) }
 }
 
 // How long a provider keeps a conversation in its cache: an hour (`agents/caching.ts`).
@@ -364,12 +367,20 @@ async function historyOf(ctx: RunContext, system: string, { override, signSender
 
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
     if (!contextWindow) return working
-    const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     // The previous run still sent its own results whole: what of them now goes as a pointer is not counted.
     // An idle conversation is measured on the run that just ended: the one a turn starting would leave aside.
     const previous = await latestFinishedRun(agentId, ctx.sessionId, idle ? undefined : ctx.runId).catch(() => undefined)
-    const measured = (await measuredContextTokens(ctx, previous, cp?.createdAt).catch(() => 0)) - Math.ceil(lastTurnChars / charsPerToken)
+    const gauge = await measuredContext(ctx, previous, cp?.createdAt).catch(() => undefined)
+    // Claude Code can run with a smaller window than the model supports, for example with 1M disabled.
+    let window = contextWindow
+    if (ctx.provider === 'claude' && previous) {
+        const reported = gauge?.maxTokens ?? await lastClaudeWindow(agentId, ctx.sessionId, ctx.model).catch(() => undefined)
+        if (typeof reported === 'number' && reported > 0) window = Math.min(contextWindow, reported)
+    }
+    const threshold = compactionThreshold(window, ctx.provider, ctx.model, ctx.agent.config.compactionTriggerTokens)
+    ctx.compactionThreshold = threshold
+    const measured = (gauge?.usedTokens ?? 0) - Math.ceil(lastTurnChars / charsPerToken)
     const estimated = estimateTokens(working, system, toolChars, charsPerToken)
     const trigger = idle ? Math.max(threshold * COMPACTION_IDLE_THRESHOLD_SHARE, COMPACTION_IDLE_MIN_TOKENS) : threshold
     if (Math.max(measured, estimated) < trigger) return working
@@ -398,6 +409,8 @@ async function historyOf(ctx: RunContext, system: string, { override, signSender
         const summaryMessage = summaryMessageOf(SUMMARY_PREAMBLE, checkedSummary(summary.text, middle.slice(offset), { threshold, earlier: priorSummary ?? undefined, personal: !ctx.unattended && !ctx.called }))
         const throughRow = live[newThroughIndex].row
         await saveCheckpoint(agentId, ctx.sessionId, { summaryMessage, throughMessageId: throughRow.id, throughCreatedAt: throughRow.createdAt })
+        // A warm Claude call receives only the new message. Reopen it on the saved history.
+        if (ctx.provider === 'claude') closeCallsOfSession(agentId, ctx.sessionId, 'history compacted')
         forgetPageReads(agentId, ctx.sessionId)
         // A resumed thread replays its whole history and never reads the summary (RER-954).
         if (providerRuntime(ctx.provider).keepsThread) forgetCliThread(agentId, ctx.sessionId)

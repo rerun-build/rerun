@@ -1399,6 +1399,19 @@
             "remove": "{model} 제거"
         }
     },
+    "coworkerCompaction": {
+        "title": "컨텍스트 압축",
+        "modeLabel": "컨텍스트 압축 모드",
+        "auto": "자동",
+        "custom": "직접 설정",
+        "valueTokens": "{tokens} 토큰",
+        "tokensUnit": "토큰",
+        "inputLabel": "압축 기준 토큰 수",
+        "sliderLabel": "압축 기준 토큰 수",
+        "reset": "자동으로 재설정",
+        "invalid": "토큰 수는 {min} 이상 {max} 이하의 {step} 배수로 입력하세요.",
+        "helper": "자동 모드에서는 기본 1M Claude Code 기준 {defaultTokens} 토큰에서 압축해요. 컨텍스트 창이 작으면 이 기준이 낮아질 수 있고, 다른 제공자는 자체 자동 한도와 요금 보호 기준을 유지해요."
+    },
     "resetGeneral": {
         "menu": "일반 재설정…",
         "title": "일반을 재설정할까요?",

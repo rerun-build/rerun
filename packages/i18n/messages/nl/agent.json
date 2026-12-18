@@ -1399,6 +1399,19 @@
             "remove": "{model} verwijderen"
         }
     },
+    "coworkerCompaction": {
+        "title": "Context comprimeren",
+        "modeLabel": "Modus voor context comprimeren",
+        "auto": "Automatisch",
+        "custom": "Aangepast",
+        "valueTokens": "{tokens} tokens",
+        "tokensUnit": "tokens",
+        "inputLabel": "Drempel voor comprimeren in tokens",
+        "sliderLabel": "Drempel voor comprimeren in tokens",
+        "reset": "Op automatisch zetten",
+        "invalid": "Voer een veelvoud van {step} in tussen {min} en {max} tokens.",
+        "helper": "Automatisch comprimeert bij {defaultTokens} tokens op native 1M Claude Code. Kleinere contextvensters kunnen dit punt verlagen, en andere providers behouden hun automatische limieten en prijsbescherming."
+    },
     "resetGeneral": {
         "menu": "General opnieuw instellen…",
         "title": "General opnieuw instellen?",

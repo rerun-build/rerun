@@ -58,6 +58,17 @@ export async function latestFinishedRun(agentId: string, sessionId: string, exce
     return rows[0]
 }
 
+// The last turn may have been cancelled or missed its Stop hook. Only the window carries over,
+// never the number of tokens used before a newer turn or checkpoint.
+export async function lastClaudeWindow(agentId: string, sessionId: string, model: string): Promise<number | undefined> {
+    const { db } = await getSystemDb(agentId)
+    const maxTokens = sql<number>`json_extract(${runs.usageJson}, '$.context.maxTokens')`
+    const [row] = await db.select({ maxTokens }).from(runs)
+        .where(and(eq(runs.sessionId, sessionId), eq(runs.provider, 'claude'), eq(runs.model, model), sql`${maxTokens} > 0`))
+        .orderBy(desc(runs.startedAt)).limit(1)
+    return row?.maxTokens
+}
+
 // A list never carries what a script printed: that is read one run at a time, with `getRun`.
 export type ListedRun = Omit<RunRow, 'scriptOutput'>
 

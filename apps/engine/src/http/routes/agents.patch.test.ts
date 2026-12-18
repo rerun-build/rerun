@@ -119,6 +119,22 @@ describe('PATCH /agents/:id', () => {
         expect(detail.install).toBe('')
         expect(detail.config.setup).toEqual({ required: false, completedAt: '2026-08-13T00:00:00.000Z', sessionId: null })
     })
+
+    it('saves compactionTriggerTokens, preserves it across unrelated patches, and clears it with null', async () => {
+        expect((await patchConfig({ compactionTriggerTokens: 100_000 })).config.compactionTriggerTokens).toBe(100_000)
+        expect((await patchConfig({ compactionTriggerTokens: 750_000 })).config.compactionTriggerTokens).toBe(750_000)
+        expect((await patchConfig({ verbosity: 'concise' })).config.compactionTriggerTokens).toBe(750_000)
+        expect((await patchConfig({ compactionTriggerTokens: null })).config.compactionTriggerTokens).toBeNull()
+    })
+
+    it.each([90_000, 760_000, 105_000, 200_000.5])('rejects invalid compactionTriggerTokens %s with 400 and keeps the saved value', async invalid => {
+        await patchConfig({ compactionTriggerTokens: 350_000 })
+        const app = createServer()
+        const res = await app.request(`/agents/${id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ compactionTriggerTokens: invalid }) })
+        expect(res.status).toBe(400)
+        const current = (await (await agentRoutes.request(`/${id}`)).json()) as Detail
+        expect(current.config.compactionTriggerTokens).toBe(350_000)
+    })
 })
 
 describe('POST /agents', () => {
@@ -137,5 +153,6 @@ describe('POST /agents', () => {
         const detail = (await res.json()) as Detail
         expect(detail.install.trim()).toBe('Ask for the API key.')
         expect(detail.config.setup).toEqual({ required: true, completedAt: null, sessionId: null })
+        expect(detail.config.compactionTriggerTokens).toBeUndefined()
     })
 })

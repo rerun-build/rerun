@@ -70,6 +70,7 @@ vi.mock('@/lib/engine/client', () => ({
     supportsBrowserKeepConsentBanners: vi.fn(async () => true),
     supportsBrowserFreshSession: vi.fn(async () => true),
     supportsAgentBackups: vi.fn(async () => true),
+    supportsAgentCompaction: vi.fn(async () => true),
     createSchedule: vi.fn(async () => ({ slug: 'sync', kind: 'script' })),
     updateSchedule: vi.fn(async () => ({ slug: 'sync', name: 'Sync', kind: 'script' })),
 }))
@@ -80,6 +81,7 @@ const routineActions = await import('./agent-routines.actions')
 const skillActions = await import('./agent-skills.actions')
 const browserSites = await import('./browser-sites.actions')
 const agentBackups = await import('./agent-backups.actions')
+const compaction = await import('./agent-compaction.actions')
 
 const conn = { baseUrl: 'https://engine.test', apiKey: 'key' }
 const MEMBER: Actor = { kind: 'user', userId: 'user-2', workspaceId: 7, role: 'member', boxScope: 'all' }
@@ -254,6 +256,24 @@ describe('the backup models of a coworker (RER-747)', () => {
         expect(engine.patchAgent).not.toHaveBeenCalled()
         await expect(agentBackups.getAgentBackupsSupportAction(AGENT)).resolves.toBe(false)
         vi.mocked(engine.supportsAgentBackups).mockResolvedValue(true)
+    })
+})
+
+describe('coworker compaction', () => {
+    it('uses manage access and sends only the point, including null for Auto', async () => {
+        await expect(compaction.agentSupportsCompactionAction(AGENT)).resolves.toBe(true)
+        await expect(compaction.saveAgentCompactionAction(AGENT, 350_000)).resolves.toEqual({ success: true })
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith(AGENT, 'manage')
+        expect(engine.patchAgent).toHaveBeenCalledWith(conn, 'engine-1', { compactionTriggerTokens: 350_000 })
+        await expect(compaction.saveAgentCompactionAction(AGENT, null)).resolves.toEqual({ success: true })
+        expect(engine.patchAgent).toHaveBeenLastCalledWith(conn, 'engine-1', { compactionTriggerTokens: null })
+    })
+
+    it('refuses an invalid point or an engine that would silently discard the field', async () => {
+        await expect(compaction.saveAgentCompactionAction(AGENT, 105_000)).resolves.toMatchObject({ success: false })
+        vi.mocked(engine.supportsAgentCompaction).mockResolvedValueOnce(false)
+        await expect(compaction.saveAgentCompactionAction(AGENT, 250_000)).resolves.toMatchObject({ success: false, code: 'dataNeedsEngineUpdate' })
+        expect(engine.patchAgent).not.toHaveBeenCalled()
     })
 })
 

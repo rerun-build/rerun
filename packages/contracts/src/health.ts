@@ -187,6 +187,10 @@ export const ENGINE_CAPABILITY_APPROVER = 'agent.approver'
 // once their subscription is out. An older engine drops the field from a PATCH without a word.
 export const ENGINE_CAPABILITY_AGENT_BACKUPS = 'agent.backups'
 
+// An agent's config keeps `compactionTriggerTokens`, and its runs compact against that threshold.
+// An older engine drops the field from a PATCH without a word.
+export const ENGINE_CAPABILITY_AGENT_COMPACTION = 'agent.compaction'
+
 // The engine keeps the workspace's routes (`/connections/routes`) and an agent's `smartRouting` and
 // `routes`, and picks a route per conversation. An older engine drops those fields without a word.
 export const ENGINE_CAPABILITY_MODEL_ROUTES = 'agent.modelRoutes'

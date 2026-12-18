@@ -75,7 +75,7 @@ export const CLAUDE_HARNESS_ENV = {
 // Rerun compacts the conversation before the turn, but a whole turn is a single step to the loop:
 // only the CLI can compact a long one as it goes. It does so in its own process, which
 // `persistSession: false` throws away with the turn, so the history Rerun stores stays whole. The
-// CLI reads the override as a percentage of the window, and still keeps 13k tokens below it. Capping
+// CLI reads the override as a percentage of its own window and reserves space for output. Capping
 // that window as well (`CLAUDE_CODE_AUTO_COMPACT_WINDOW`) made a million-token model summarise in
 // nearly every turn, each summary some 65,000 tokens of output (token bench, 15/12/2026).
 export const CLAUDE_COMPACTION_ENV = {

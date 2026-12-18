@@ -80,7 +80,7 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
     if (CLI_PROVIDERS.has(ctx.provider)) return undefined
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
     if (!contextWindow) return undefined
-    const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
+    const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model, ctx.agent.config.compactionTriggerTokens)
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     const estimate = (messages: ModelMessage[], withPrompt = false) => estimateTokens(messages, withPrompt ? system : undefined, withPrompt ? toolChars : 0, charsPerToken)
     const turnIndex = turnIndexOf(initialMessages)

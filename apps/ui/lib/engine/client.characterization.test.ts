@@ -354,6 +354,7 @@ describe('engine capabilities', () => {
     // Written out on purpose rather than read from the client's table: a row of it pointing at the
     // wrong capability would send a write to a box that lacks the route, or hide what the box has.
     const CHECK_OF_CAPABILITY: Array<[string, string]> = [
+        ['supportsAgentCompaction', contracts.ENGINE_CAPABILITY_AGENT_COMPACTION],
         ['supportsStreamedUploads', contracts.ENGINE_CAPABILITY_FILES_STREAM],
         ['supportsFolderZip', contracts.ENGINE_CAPABILITY_FILES_ZIP],
         ['supportsMessageEdit', contracts.ENGINE_CAPABILITY_MESSAGE_EDIT],
@@ -406,6 +407,7 @@ describe('engine capabilities', () => {
         expect(checks.sort()).toEqual(
             [
                 'supportsAgentBackups',
+                'supportsAgentCompaction',
                 'supportsAntigravity',
                 'supportsApprover',
                 'supportsAutomationEffort',

@@ -1399,6 +1399,19 @@
             "remove": "移除 {model}"
         }
     },
+    "coworkerCompaction": {
+        "title": "上下文壓縮",
+        "modeLabel": "上下文壓縮模式",
+        "auto": "自動",
+        "custom": "自訂",
+        "valueTokens": "{tokens} 個 token",
+        "tokensUnit": "token",
+        "inputLabel": "壓縮觸發門檻（token）",
+        "sliderLabel": "壓縮觸發門檻（token）",
+        "reset": "重設為自動",
+        "invalid": "請輸入 {min} 到 {max} token 之間且為 {step} 的倍數。",
+        "helper": "自動模式會在原生 1M Claude Code 達到 {defaultTokens} 個 token 時進行壓縮。較小的上下文視窗可能會調降這個門檻，其他提供者則維持各自的自動上限與費用保護機制。"
+    },
     "resetGeneral": {
         "menu": "重設一般…",
         "title": "重設一般？",

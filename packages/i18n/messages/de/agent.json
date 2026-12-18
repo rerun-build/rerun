@@ -1399,6 +1399,19 @@
             "remove": "{model} entfernen"
         }
     },
+    "coworkerCompaction": {
+        "title": "Kontextkomprimierung",
+        "modeLabel": "Modus für Kontextkomprimierung",
+        "auto": "Auto",
+        "custom": "Benutzerdefiniert",
+        "valueTokens": "{tokens} Tokens",
+        "tokensUnit": "Tokens",
+        "inputLabel": "Komprimierungsschwelle in Tokens",
+        "sliderLabel": "Komprimierungsschwelle in Tokens",
+        "reset": "Auf Auto zurücksetzen",
+        "invalid": "Gib ein Vielfaches von {step} zwischen {min} und {max} Tokens ein.",
+        "helper": "Im Modus Auto wird bei nativem 1M Claude Code ab {defaultTokens} Tokens komprimiert. Kleinere Kontextfenster können diese Grenze senken, und andere Anbieter behalten ihre automatischen Limits und Preisschutzgrenzen."
+    },
     "resetGeneral": {
         "menu": "Allgemein zurücksetzen…",
         "title": "Allgemein zurücksetzen?",

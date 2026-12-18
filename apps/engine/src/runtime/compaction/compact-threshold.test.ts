@@ -20,8 +20,10 @@ const { afterEach, describe, expect, it } = await import('vitest')
 const { prepareRunHistory } = await import('./compact.js')
 const { CHUNK, context, longHistory, resetCompactState, row, SUMMARY } = await import('./__fixtures__/compact-setup.js')
 const { cliThreadToResume, forgetCliThread, rememberCliThread } = await import('../../agents/cli-threads.js')
+const { callSessionFor, closeAllCalls } = await import('../call/call-session.js')
 
 afterEach(() => resetCompactState(state))
+afterEach(closeAllCalls)
 
 // When a conversation is summarised: the model's window, the estimate and the measure of the last run.
 describe('prepareRunHistory', () => {
@@ -96,7 +98,7 @@ describe('prepareRunHistory', () => {
         state.rows = shortHistory()
         state.lastRun = { id: 'run-1', model: 'gpt-4o', provider: 'codex', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: JSON.stringify({ inputTokens: 900_000, context: { usedTokens: 50_000, maxTokens: 272_000 } }) }
         state.lastStep = { inputTokens: 900_000, outputTokens: 2_000 }
-        const { ctx } = context()
+        const { ctx } = context('gpt-4o', { provider: 'codex' })
 
         await prepareRunHistory(ctx, 'system')
 
@@ -107,6 +109,39 @@ describe('prepareRunHistory', () => {
     // on a brand-new session, its own prompt and servers, which no summary can shrink.
     const CLI_GAUGE = JSON.stringify({ context: { usedTokens: 402_225, maxTokens: 1_000_000 } })
     const claudeContext = () => context('claude-opus-5-5', { provider: 'claude' })
+
+    it('uses the coworker point and respects a smaller Claude window on the same route', async () => {
+        const model = 'claude-fable-5-2'
+        const provider = 'claude'
+        const agent = { id: 'compact-agent', config: { compactionTriggerTokens: 500_000 }, resolved: { provider, model, connection: null } }
+        const run = () => prepareRunHistory(context(model, { provider, agent }).ctx, '')
+        // 400K tokens, past Auto but below this coworker's chosen point.
+        state.rows = Array.from({ length: 40 }, (_, i) => row(i, i % 2 ? 'assistant' : 'user', 'x'.repeat(CHUNK)))
+        const usageJson = JSON.stringify({ context: { usedTokens: 160_000, maxTokens: 200_000 } })
+        state.lastRun = { id: 'previous', provider: 'anthropic', model, finishedAt: '2026-01-01T00:01:00.000Z', usageJson }
+        await run()
+        expect(state.saved).toHaveLength(0)
+
+        state.lastRun.provider = provider
+        await run()
+        expect(state.saved).toHaveLength(1)
+    })
+
+    it('keeps a warm call until the configured boundary, then retires it to load the checkpoint', async () => {
+        const model = 'claude-opus-5-5'
+        const provider = 'claude'
+        const agent = { id: 'compact-agent', config: { compactionTriggerTokens: 250_000 }, resolved: { provider, model, connection: null } }
+        const call = callSessionFor(agent.id, 'voice', { sessionId: 'sess', provider, model, connection: null, toolsKey: '' })
+        const run = () => prepareRunHistory(context(model, { provider, agent }).ctx, '')
+        state.rows = Array.from({ length: 24 }, (_, i) => row(i, i % 2 ? 'assistant' : 'user', 'x'.repeat(CHUNK)))
+        await run()
+        expect(state.saved).toHaveLength(0)
+        expect(call?.dead).toBe(false)
+        state.rows.push(row(24, 'user', 'y'.repeat(CHUNK)))
+        await run()
+        expect(state.saved).toHaveLength(1)
+        expect(call?.dead).toBe(true)
+    })
 
     it('leaves a short conversation whole when the CLI measures its own prompt past the threshold', async () => {
         state.rows = [

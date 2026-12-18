@@ -1399,6 +1399,19 @@
             "remove": "移除 {model}"
         }
     },
+    "coworkerCompaction": {
+        "title": "上下文压缩",
+        "modeLabel": "上下文压缩模式",
+        "auto": "自动",
+        "custom": "自定义",
+        "valueTokens": "{tokens} 个 token",
+        "tokensUnit": "token",
+        "inputLabel": "压缩触发阈值（token）",
+        "sliderLabel": "压缩触发阈值（token）",
+        "reset": "恢复自动",
+        "invalid": "请输入 {min} 到 {max} token 之间、{step} 的倍数。",
+        "helper": "自动模式在原生 1M Claude Code 上于 {defaultTokens} 个 token 时触发压缩。较小的上下文窗口可能会降低此阈值，其他提供商则保持各自的自动上限和价格保护机制。"
+    },
     "resetGeneral": {
         "menu": "重置常规…",
         "title": "重置常规？",

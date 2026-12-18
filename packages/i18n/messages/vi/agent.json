@@ -1399,6 +1399,19 @@
             "remove": "Xóa {model}"
         }
     },
+    "coworkerCompaction": {
+        "title": "Nén ngữ cảnh",
+        "modeLabel": "Chế độ nén ngữ cảnh",
+        "auto": "Tự động",
+        "custom": "Tùy chỉnh",
+        "valueTokens": "{tokens} token",
+        "tokensUnit": "token",
+        "inputLabel": "Ngưỡng nén theo token",
+        "sliderLabel": "Ngưỡng nén theo token",
+        "reset": "Đặt lại về tự động",
+        "invalid": "Nhập bội số của {step} trong khoảng từ {min} đến {max} token.",
+        "helper": "Chế độ tự động nén ở mức {defaultTokens} token trên Claude Code 1M gốc. Cửa sổ ngữ cảnh nhỏ hơn có thể hạ mức này xuống, còn các nhà cung cấp khác giữ nguyên giới hạn tự động và mức bảo vệ chi phí của họ."
+    },
     "resetGeneral": {
         "menu": "Đặt lại Chung…",
         "title": "Đặt lại Chung?",

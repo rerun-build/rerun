@@ -8,7 +8,12 @@ import type { IsoAgent } from '@/lib/board/types'
 // The panel reads a coworker's soul from its engine, which can answer late. Moved to another coworker
 // in the meantime, it used to fill its form with the first one's soul, and Save wrote it onto the second.
 
-const mocks = vi.hoisted(() => ({ getAgentDetailAction: vi.fn() }))
+const mocks = vi.hoisted(() => ({
+    getAgentDetailAction: vi.fn(),
+    canManageAgent: vi.fn(() => true),
+    boxManageReason: vi.fn<() => string | undefined>(() => undefined),
+    compactionProps: vi.fn<(props: { agentId: string; detail: unknown; manageReason?: string }) => void>(),
+}))
 
 vi.mock('@/app/api/_actions/agent.actions', () => ({
     getAgentDetailAction: mocks.getAgentDetailAction,
@@ -22,8 +27,8 @@ vi.mock('@/app/api/_actions/member-instructions.actions', () => ({ loadMemberIns
 vi.mock('@/app/api/_actions/foreman-name.actions', () => ({ renameForemanAction: vi.fn() }))
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }))
 vi.mock('@/hooks/useErrorText', () => ({ useErrorText: () => () => 'error' }))
-vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => true }))
-vi.mock('@/hooks/useBoxManageReason', () => ({ useBoxManageReason: () => undefined }))
+vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => mocks.canManageAgent() }))
+vi.mock('@/hooks/useBoxManageReason', () => ({ useBoxManageReason: () => mocks.boxManageReason() }))
 vi.mock('@/hooks/useEntitlements', () => ({ useEntitlements: () => ({ noFreeAgentSlot: false }) }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: Record<string, unknown>) => unknown) => select({ renameAgent: vi.fn(), _localActivateAgent: vi.fn(), _localDeactivateAgent: vi.fn() }) }))
 vi.mock('@/stores/notifications.store', () => ({ useNotificationsStore: (select: (state: Record<string, unknown>) => unknown) => select({ openNotifications: vi.fn() }) }))
@@ -33,6 +38,12 @@ vi.mock('@/components/agent/share/SharedLinksSection', () => ({ SharedLinksSecti
 vi.mock('@/components/agent/AgentAccessRow', () => ({ AgentAccessRow: () => null }))
 vi.mock('@/components/agent/routes/CoworkerRoutesSection', () => ({ CoworkerRoutesSection: () => null }))
 vi.mock('@/components/agent/backups/CoworkerBackupsSection', () => ({ CoworkerBackupsSection: () => null }))
+vi.mock('@/components/agent/CoworkerCompactionSection', () => ({
+    CoworkerCompactionSection: (props: { agentId: string; detail: unknown; manageReason?: string }) => {
+        mocks.compactionProps(props)
+        return createElement('div', { 'data-testid': 'compaction-section', 'data-agent': props.agentId })
+    },
+}))
 vi.mock('@/components/dialogs/DeleteAgentDialog', () => ({ DeleteAgentDialog: ({ children }: { children: ReactNode }) => children }))
 vi.mock('@/components/ui/tooltip', () => ({ TooltipDisabledReason: ({ children }: { children: ReactNode }) => children }))
 vi.mock('@/components/ui/input', () => ({ Input: ({ label: _label, hideRequired: _hide, ...props }: Record<string, unknown>) => createElement('input', props) }))
@@ -55,6 +66,10 @@ let container: HTMLDivElement
 let root: Root
 
 beforeEach(() => {
+    mocks.getAgentDetailAction.mockReset()
+    mocks.canManageAgent.mockReset().mockReturnValue(true)
+    mocks.boxManageReason.mockReset().mockReturnValue(undefined)
+    mocks.compactionProps.mockReset()
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)
@@ -75,5 +90,31 @@ describe('AgentPanelSettings', () => {
         await act(async () => late.resolve(detail('soul of first')))
 
         expect(container.querySelector<HTMLTextAreaElement>('[data-field="soul"]')?.value).toBe('soul of second')
+    })
+
+    it('renders the compaction section with loaded detail and forwards manageReason when read-only', async () => {
+        mocks.canManageAgent.mockReturnValue(false)
+        mocks.boxManageReason.mockReturnValue('Box managers only')
+        const loaded = { soul: 'helper', config: { verbosity: 'normal', compactionTriggerTokens: 250_000 } }
+        mocks.getAgentDetailAction.mockResolvedValue(loaded)
+
+        await act(async () => root.render(createElement(AgentPanelSettings, { agent: coworker('alpha') })))
+
+        expect(container.querySelector('[data-testid="compaction-section"]')?.getAttribute('data-agent')).toBe('alpha')
+        expect(mocks.compactionProps).toHaveBeenLastCalledWith({ agentId: 'alpha', detail: loaded, manageReason: 'Box managers only' })
+    })
+
+    it('hides the compaction section when a coworker is switched off or unreachable after switching', async () => {
+        const loaded = { soul: 'helper', config: { verbosity: 'normal', compactionTriggerTokens: 300_000 } }
+        mocks.getAgentDetailAction.mockImplementation(async (id: string) => (id === 'first' ? loaded : null))
+
+        await act(async () => root.render(createElement(AgentPanelSettings, { agent: { ...coworker('first'), disabledAt: '2026-12-16T00:00:00Z' } })))
+        expect(container.querySelector('[data-testid="compaction-section"]')).toBeNull()
+
+        await act(async () => root.render(createElement(AgentPanelSettings, { agent: coworker('first') })))
+        expect(container.querySelector('[data-testid="compaction-section"]')?.getAttribute('data-agent')).toBe('first')
+
+        await act(async () => root.render(createElement(AgentPanelSettings, { agent: coworker('second') })))
+        expect(container.querySelector('[data-testid="compaction-section"]')).toBeNull()
     })
 })

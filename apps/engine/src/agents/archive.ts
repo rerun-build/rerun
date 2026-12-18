@@ -160,7 +160,8 @@ export function scrubConfig(config: AgentConfig, agentId?: string): { config: Ag
     // Letting a coworker spend credit without asking, or create coworkers, are choices its owner made
     // for their own workspace, never ones a copy carries to someone else's. A pinned display names a
     // screen of this machine. Its own backups name connections of this box. Its approver is a member of this workspace.
-    return { config: { ...config, mcpServers, connectionId: null, paidDataAlwaysAllow: false, approver: null, pinnedDisplay: null, backups: null, tools: { ...config.tools, createAgent: false } }, strippedKeys }
+    // The receiving workspace chooses its own compaction point.
+    return { config: { ...config, mcpServers, connectionId: null, compactionTriggerTokens: null, paidDataAlwaysAllow: false, approver: null, pinnedDisplay: null, backups: null, tools: { ...config.tools, createAgent: false } }, strippedKeys }
 }
 
 // The copy holds each connector's shape but neither its secrets nor its tokens, so leaving an

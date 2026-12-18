@@ -44,6 +44,7 @@ const config = agentConfigSchema.parse({
     connectionId: SOURCE_CONNECTION_ID,
     provider: 'anthropic',
     model: SOURCE_MODEL,
+    compactionTriggerTokens: 450_000,
     setup: { required: true, completedAt: '2026-01-01T00:00:00.000Z', sessionId: 'author-install' },
     mcpServers: [srv('fal', { FAL_KEY: '${RERUN_SVC_FAL_FAL_KEY}' }, { 'x-rerun-agent': SOURCE_ID })],
 })
@@ -159,7 +160,7 @@ describe('importAgent', () => {
         const result = await importAgent({ body: bodyOf(await archiveOfSource()), name: 'source_pair' })
         const config = JSON.parse(await readFile(resolve(agentDir(result.id), 'config.json'), 'utf8'))
 
-        expect(config).toMatchObject({ connectionId: null, provider: null, model: null })
+        expect(config).toMatchObject({ connectionId: null, provider: null, model: null, compactionTriggerTokens: null })
         // The point of the three nulls: what the copy actually runs comes off the box's own ladder.
         // This box has no connection at all, which is its last rung.
         expect((await loadAgentFromDisk(result.id)).resolved).toMatchObject({ provider: 'rerun', model: RERUN_MODEL })
@@ -168,13 +169,13 @@ describe('importAgent', () => {
     // A hand-made tarball is the case the capture's own scrub cannot cover, exactly as it is for a
     // planted webhook token: an archive nobody of ours built must not pin the installer's agent.
     it('drops a pair the archive planted rather than trusting it', async () => {
-        const pinned = agentConfigSchema.parse({ name: 'pinned', connectionId: 'cnxplanted', provider: 'openai', model: 'gpt-5.4', pinnedDisplay: ':0', backups: [{ connectionId: 'cnxplanted', model: 'gpt-5.4' }], setup: { required: false, completedAt: null } })
+        const pinned = agentConfigSchema.parse({ name: 'pinned', connectionId: 'cnxplanted', provider: 'openai', model: 'gpt-5.4', compactionTriggerTokens: 600_000, pinnedDisplay: ':0', backups: [{ connectionId: 'cnxplanted', model: 'gpt-5.4' }], setup: { required: false, completedAt: null } })
         const tarball = await tarballOf({ 'config.json': JSON.stringify(pinned), 'SOUL.md': 'Ready to run.' })
 
         const result = await importAgent({ body: bodyOf(tarball), name: 'source_planted_pair' })
         const config = JSON.parse(await readFile(resolve(agentDir(result.id), 'config.json'), 'utf8'))
 
-        expect(config).toMatchObject({ connectionId: null, provider: null, model: null, pinnedDisplay: null, backups: null })
+        expect(config).toMatchObject({ connectionId: null, provider: null, model: null, compactionTriggerTokens: null, pinnedDisplay: null, backups: null })
     })
 
     it('leaves creating coworkers off, whatever the archive says, and keeps its other switches', async () => {

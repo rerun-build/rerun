@@ -80,6 +80,8 @@ export type RunContext = {
     screenBudget?: ScreenBudget
     // What the run's compaction summaries cost, added to the cost of its steps when it settles.
     compactionCostMicros?: number
+    // Screen stretches reuse the same window and coworker setting as the history sent on this attempt.
+    compactionThreshold?: number
     // The user's turn goes to the database without holding the run up: a tool that reads the
     // session history back waits on it first.
     userTurnStored?: Promise<unknown>

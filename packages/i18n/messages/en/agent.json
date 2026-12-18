@@ -36,6 +36,11 @@
         "agentPanelServices.uninstallLabeledConfirm": "{label} is the name the user gave to this account of the app (e.g. Work).",
         "agentPanelSettings.soul.label": "The soul is the coworker's system prompt, its core instructions.",
         "agentPanelSettings.appearance": "Section title: how the coworker's character looks (its colour, eyes and mouth).",
+        "coworkerCompaction.title": "Section title in a coworker's settings: when long conversations are summarized to free room in its context window.",
+        "coworkerCompaction.valueTokens": "{tokens} is an already formatted number of AI tokens, such as 350,000.",
+        "coworkerCompaction.tokensUnit": "Unit suffix inside the numeric input for AI tokens.",
+        "coworkerCompaction.invalid": "Shown below the numeric input when the entered token count is out of range or not on the allowed step. {step}, {min} and {max} are already formatted numbers.",
+        "coworkerCompaction.helper": "Explains the coworker compaction setting. {defaultTokens} is an already formatted token count (350,000). Keep Claude Code as written.",
         "coworkerLook.shuffle": "Button that dresses the coworker's character in a random look.",
         "coworkerLook.reset": "Button that gives the coworker's character back the look it was born with.",
         "coworkerLook.eyesOptions": "Accessible names of the eye shapes a coworker's character can wear, read by a screen reader and shown on hover.",
@@ -1513,6 +1518,19 @@
             "moveDown": "Move {model} down",
             "remove": "Remove {model}"
         }
+    },
+    "coworkerCompaction": {
+        "title": "Context compaction",
+        "modeLabel": "Context compaction mode",
+        "auto": "Auto",
+        "custom": "Custom",
+        "valueTokens": "{tokens} tokens",
+        "tokensUnit": "tokens",
+        "inputLabel": "Compaction trigger in tokens",
+        "sliderLabel": "Adjust compaction trigger in tokens",
+        "reset": "Reset to auto",
+        "invalid": "Enter a multiple of {step} between {min} and {max} tokens.",
+        "helper": "Auto compacts at {defaultTokens} tokens on native 1M Claude Code. Smaller context windows can reduce this point, and other providers keep their automatic limits and price safeguards."
     },
     "resetGeneral": {
         "menu": "Reset General…",

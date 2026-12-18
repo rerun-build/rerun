@@ -1399,6 +1399,19 @@
             "remove": "Rimuovi {model}"
         }
     },
+    "coworkerCompaction": {
+        "title": "Compattazione del contesto",
+        "modeLabel": "Modalità compattazione contesto",
+        "auto": "Automatico",
+        "custom": "Personalizzato",
+        "valueTokens": "{tokens} token",
+        "tokensUnit": "token",
+        "inputLabel": "Soglia di compattazione in token",
+        "sliderLabel": "Soglia di compattazione in token",
+        "reset": "Ripristina automatico",
+        "invalid": "Inserisci un multiplo di {step} tra {min} e {max} token.",
+        "helper": "La modalità automatica compatta a {defaultTokens} token su Claude Code nativo da 1M. Finestre di contesto più piccole possono abbassare questa soglia, mentre gli altri provider mantengono i propri limiti automatici e le tutele sui costi."
+    },
     "resetGeneral": {
         "menu": "Reimposta Generale…",
         "title": "Reimpostare Generale?",

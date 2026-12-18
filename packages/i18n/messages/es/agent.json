@@ -1399,6 +1399,19 @@
             "remove": "Quitar {model}"
         }
     },
+    "coworkerCompaction": {
+        "title": "Compactación de contexto",
+        "modeLabel": "Modo de compactación de contexto",
+        "auto": "Automático",
+        "custom": "Personalizado",
+        "valueTokens": "{tokens} tokens",
+        "tokensUnit": "tokens",
+        "inputLabel": "Umbral de compactación en tokens",
+        "sliderLabel": "Umbral de compactación en tokens",
+        "reset": "Volver a automático",
+        "invalid": "Introduce un múltiplo de {step} entre {min} y {max} tokens.",
+        "helper": "Automático compacta al llegar a {defaultTokens} tokens en Claude Code nativo de 1M. Las ventanas de contexto más pequeñas pueden bajar este umbral, y otros proveedores mantienen sus límites automáticos y protecciones de precio."
+    },
     "resetGeneral": {
         "menu": "Restablecer General…",
         "title": "¿Restablecer General?",

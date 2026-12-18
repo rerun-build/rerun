@@ -1399,6 +1399,19 @@
             "remove": "Eliminați {model}"
         }
     },
+    "coworkerCompaction": {
+        "title": "Compactarea contextului",
+        "modeLabel": "Mod de compactare a contextului",
+        "auto": "Automat",
+        "custom": "Personalizat",
+        "valueTokens": "{tokens} de tokeni",
+        "tokensUnit": "tokeni",
+        "inputLabel": "Prag de compactare în tokeni",
+        "sliderLabel": "Prag de compactare în tokeni",
+        "reset": "Reveniți la automat",
+        "invalid": "Introduceți un multiplu de {step} între {min} și {max} de tokeni.",
+        "helper": "Modul automat compactează la {defaultTokens} de tokeni pe Claude Code nativ de 1M. Ferestrele de context mai mici pot reduce acest prag, iar ceilalți furnizori își păstrează limitele automate și măsurile de protecție a costurilor."
+    },
     "resetGeneral": {
         "menu": "Resetați General…",
         "title": "Resetați General?",

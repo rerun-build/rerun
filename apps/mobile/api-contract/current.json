@@ -2395,6 +2395,13 @@
                                                             "default": false,
                                                             "type": "boolean"
                                                         },
+                                                        "compactionTriggerTokens": {
+                                                            "maximum": 750000,
+                                                            "minimum": 100000,
+                                                            "multipleOf": 10000,
+                                                            "nullable": true,
+                                                            "type": "integer"
+                                                        },
                                                         "connectionId": {
                                                             "default": null,
                                                             "nullable": true,

@@ -68,7 +68,7 @@ function runOf(count: number, size = OUTPUT): ModelMessage[] {
 function context(provider = 'openai', model = 'gpt-4o') {
     const writes: Array<{ type: string; id: string; data: Record<string, unknown> }> = []
     const logger = { info: vi.fn(), error: vi.fn(), warn: vi.fn(), debug: vi.fn() }
-    const ctx = { agent: { id: 'in-run-agent', resolved: { provider, model, connection: null } }, sessionId: 'sess', runId: 'run-1', provider, model, logger, writer: { write: (chunk: never) => writes.push(chunk) } } as never
+    const ctx = { agent: { id: 'in-run-agent', config: {}, resolved: { provider, model, connection: null } }, sessionId: 'sess', runId: 'run-1', provider, model, logger, writer: { write: (chunk: never) => writes.push(chunk) } } as never
     return { ctx, writes, logger }
 }
 
