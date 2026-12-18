@@ -366,6 +366,23 @@ describe('mcp_status', () => {
         expect(await call('mcp_status', {}, { ...ctxWith(), provider: 'rerun' })).toBe('connected dataforseo (stdio): 1 tools — dataforseo_api_request')
     })
 
+    it('names a server under the short name agy knows it by when its full name would not fit', async () => {
+        await seedServers([{ name: 'google-search-console', url: 'https://hub.example/api/mcp/composio/google-search-console' }])
+        mocks.probes.set('google-search-console', { ok: true, transport: 'http', toolNames: ['GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY'] })
+        expect(await call('mcp_status', {}, { ...ctxWith(), provider: 'antigravity' })).toBe('connected google-search-console (http), named gsc in your tools: 1 tools — mcp__gsc__GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY')
+        expect(await call('mcp_status', {}, { ...ctxWith(), provider: 'claude' })).toBe('connected google-search-console (http): 1 tools — mcp__google-search-console__GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY')
+    })
+
+    it('gives two accounts of one app the two short names agy was given', async () => {
+        const accounts = ['google-business-profile-z9otgd', 'google-business-profile-zk4m2p']
+        await seedServers(accounts.map(name => ({ name, url: `https://hub.example/api/mcp/composio/${name}` })))
+        for (const name of accounts) mocks.probes.set(name, { ok: true, transport: 'http', toolNames: ['GOOGLE_BUSINESS_PROFILE_GET_MEDIA'] })
+        expect((await call('mcp_status', {}, { ...ctxWith(), provider: 'antigravity' })).split('\n')).toEqual([
+            'connected google-business-profile-z9otgd (http), named gbpz in your tools: 1 tools — mcp__gbpz__GOOGLE_BUSINESS_PROFILE_GET_MEDIA',
+            'connected google-business-profile-zk4m2p (http), named gbp2 in your tools: 1 tools — mcp__gbp2__GOOGLE_BUSINESS_PROFILE_GET_MEDIA',
+        ])
+    })
+
     it('reports an app the user has not connected yet without probing it', async () => {
         const registryDir = resolve(workspaceDir(id), '.rerun')
         await mkdir(registryDir, { recursive: true })

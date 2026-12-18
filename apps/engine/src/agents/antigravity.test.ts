@@ -370,4 +370,30 @@ describe('agyMcpServers', () => {
             { type: 'http', name: 'remote', url: 'https://example.com/mcp', headers: [{ name: 'x-key', value: 'k' }] },
         ])
     })
+
+    // agy drops a tool whose `mcp_<server>_<tool>` is past 64 characters, then refuses every call to it
+    // as "not enabled for server" (RER-1366, two production boxes on 17/12/2026).
+    const SEARCH_CONSOLE = ['GOOGLE_SEARCH_CONSOLE_LIST_SITES', 'GOOGLE_SEARCH_CONSOLE_INSPECT_URL', 'GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY']
+    const BUSINESS_PROFILE = ['GOOGLE_BUSINESS_PROFILE_GET_MEDIA', 'GOOGLE_BUSINESS_PROFILE_CREATE_LOCAL_POST', 'GOOGLE_BUSINESS_PROFILE_LIST_SEARCH_KEYWORD_IMPRESSIONS']
+    const relayed = (name: string, tools: string[]) => ({
+        name,
+        url: `https://hub.example/api/mcp/composio/${name}`,
+        relay: { agentId: 'a1', name, tools: tools.map(tool => ({ name: tool, inputSchema: { type: 'object' } })), call: async () => ({ content: [] }) },
+        relayHttp: { url: `http://127.0.0.1:9/${name}`, bearerToken: 't' },
+    })
+    const AGY_TOOL_NAME = /^[a-zA-Z0-9_-]{1,64}$/
+
+    it('names a relayed server so that every tool of it fits the 64 characters agy takes', () => {
+        const servers = [relayed('google-search-console', SEARCH_CONSOLE), relayed('google-business-profile-z9otgd', BUSINESS_PROFILE), relayed('notion', ['search_pages'])]
+        const named = agyMcpServers(servers as never)
+        for (const [index, server] of servers.entries()) {
+            for (const tool of server.relay.tools) expect(`mcp_${named[index]!.name}_${tool.name}`).toMatch(AGY_TOOL_NAME)
+        }
+        expect(named.map(server => server.name)).toEqual(['gsc', 'gbpz', 'notion'])
+    })
+
+    it('tells two short names apart, and from the plain name of another server', () => {
+        const servers = [relayed('google-search-console', SEARCH_CONSOLE), relayed('gsc', ['list']), relayed('global-search-catalog', SEARCH_CONSOLE)]
+        expect(agyMcpServers(servers as never).map(server => server.name)).toEqual(['gs2', 'gsc', 'gs3'])
+    })
 })

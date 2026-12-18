@@ -7,9 +7,10 @@ import { remoteComputersEnabled } from '../../config/env.js'
 import { configPath, soulPath, workspaceDir } from '../../config/paths.js'
 import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE } from '../../agents/types.js'
 import { reloadAgent } from '../../agents/registry.js'
+import { agyServerNames } from '../../agents/antigravity-stream.js'
 import { withAgentLock } from '../../agents/lock.js'
 import { writeAgentConfig, mergeMcpServers, ReservedMcpServerNameError, InvalidMcpServerNameError } from '../../agents/config-write.js'
-import { mcpToolNameFor, probeMcp, resolveTransport } from '../mcp.js'
+import { mcpToolNameFor, probeMcp, resolveTransport, type McpProbe } from '../mcp.js'
 import { agentMcpSpawn } from '../mcp-pool.js'
 import { agentConnectorStates, catalogAppSignInNote, catalogConnectStep, describeConnectorState } from '../mcp-index.js'
 import { agentMcpServers, vaultServerNote, vaultServerSignedOut } from '../../vault/runtime.js'
@@ -189,15 +190,15 @@ export function selfTools(ctx: RunContext): ToolSet {
                 const servers = agentMcpServers({ ...ctx.agent, config })
                 if (servers.length === 0) return 'No MCP servers registered.'
                 const states = await agentConnectorStates(ctx.agent)
-                const lines = await Promise.all(
-                    servers.map(async server => {
+                const outcomes = await Promise.all(
+                    servers.map(async (server): Promise<string | McpProbe> => {
                         const state = states.get(server.name)
                         if (state && state.status !== 'active') {
                             return `not connected yet ${server.name}: ${describeConnectorState(state, states)} is waiting for the user to connect it (suggest_service), every call to its tools fails until then`
                         }
                         if (vaultServerSignedOut(server.name, ctx.agent)) return `needs sign-in ${server.name} (${resolveTransport(server)}): ${vaultServerNote(server.name, ctx.agent)}`
                         const probe = await probeMcp(id, server, ctx.agent.env, { spawn: agentMcpSpawn(ctx.agent) })
-                        if (probe.ok) return `connected ${server.name} (${probe.transport}): ${probe.toolNames.length} tools — ${modelToolNames(server.name, probe.toolNames)}`
+                        if (probe.ok) return probe
                         if (server.url && isAuthError(probe.error) && !serverCarriesCredential(server)) {
                             const step = vaultServerNote(server.name, ctx.agent) ?? (state ? catalogConnectStep(ctx.agent, state.slug) : `call request_mcp_sign_in with name "${server.name}" and end your turn`)
                             return `needs sign-in ${server.name} (${probe.transport}): ${step}`
@@ -205,6 +206,13 @@ export function selfTools(ctx: RunContext): ToolSet {
                         return `failed ${server.name} (${probe.transport}): ${probe.error}`
                     }),
                 )
+                const agyNames = ctx.provider === 'antigravity' ? agyServerNames(servers.map((server, index) => ({ name: server.name, tools: typeof outcomes[index] === 'string' ? undefined : outcomes[index]!.toolNames }))) : new Map<string, string>()
+                const lines = outcomes.map((outcome, index) => {
+                    if (typeof outcome === 'string') return outcome
+                    const name = servers[index]!.name
+                    const alias = agyNames.get(name)
+                    return `connected ${name} (${outcome.transport})${alias ? `, named ${alias} in your tools` : ''}: ${outcome.toolNames.length} tools — ${modelToolNames(alias ?? name, outcome.toolNames)}`
+                })
                 return lines.join('\n')
             },
         }),

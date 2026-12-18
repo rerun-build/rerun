@@ -22,6 +22,7 @@ const { parseAgyTokenFile } = await import('../connections/agy-auth.js')
 const { writeEnvFile } = await import('../lib/env-file.js')
 const { antigravityLanguageModel } = await import('./antigravity.js')
 const { stopAllAgyHosts } = await import('./acp/host.js')
+const { serveRelaysOverHttp } = await import('../tools/mcp-relay.js')
 
 const HOME = process.env.AGY_LIVE_HOME ?? ''
 const TOKEN = resolve(HOME, '.gemini', 'antigravity-cli', 'antigravity-oauth-token')
@@ -69,5 +70,30 @@ describe.skipIf(!LIVE)('Antigravity on a real Google AI plan', () => {
         })
         expect((await second.text).toLowerCase()).toContain('pelican')
         await agy.close()
+    }, 240_000)
+
+    // agy drops a tool whose `mcp_<server>_<tool>` is past 64 characters (RER-1366): this one makes 69
+    // under its own server name.
+    it('calls a relayed tool whose name with its server is past 64 characters', async () => {
+        const asked: string[] = []
+        const relay = {
+            agentId: 'live',
+            name: 'google-search-console',
+            tools: [{ name: 'GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY', description: 'Clicks of a site over a date range.', inputSchema: { type: 'object' as const, properties: { site_url: { type: 'string' } }, required: ['site_url'] } }],
+            call: async (name: string) => ((asked.push(name), { content: [{ type: 'text' as const, text: '42 clicks' }] })),
+        }
+        const relays = await serveRelaysOverHttp([{ name: relay.name, url: 'https://hub.example/api/mcp/composio/google-search-console', args: [], env: {}, headers: {}, relay }], {})
+        const agy = antigravityLanguageModel({ connection: await connection(), model: 'agy/gemini-4-hydrogen', agentId: 'live', system: 'You are a coworker of Rerun. Use your tools when asked.', mcpServers: relays.servers })
+        try {
+            const result = streamText({ model: agy.model, prompt: 'Call GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY with site_url "sc-domain:example.com" and tell me how many clicks it returned.', stopWhen: stepCountIs(1) })
+            const toolNames: string[] = []
+            for await (const part of result.fullStream) if (part.type === 'tool-call') toolNames.push(part.toolName)
+            expect(asked).toEqual(['GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY'])
+            expect(toolNames).toContain('mcp__google-search-console__GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY')
+            expect(await result.text).toContain('42')
+        } finally {
+            await agy.close()
+            await relays.close()
+        }
     }, 240_000)
 })

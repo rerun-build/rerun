@@ -22,6 +22,16 @@ describe('agyToolCall', () => {
         expect(agyToolCall({ name: 'mcp_rerun_deadbeef_report' }, ['rerun'], bridge).toolName).toBe('mcp__rerun__deadbeef_report')
     })
 
+    it('writes a server agy knows by a short name back under its own name, eager or lazy', () => {
+        const realNames = new Map([['gsc', 'google-search-console']])
+        expect(agyToolCall({ name: 'mcp_gsc_GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY', rawInput: { site_url: 's' } }, ['rerun', 'gsc'], new Set(), realNames)).toEqual({
+            toolName: 'mcp__google-search-console__GOOGLE_SEARCH_CONSOLE_SEARCH_ANALYTICS_QUERY',
+            input: { site_url: 's' },
+        })
+        expect(agyToolCall({ name: 'call_mcp_tool', rawInput: { ServerName: 'gsc', ToolName: 'GOOGLE_SEARCH_CONSOLE_LIST_SITES', Arguments: {} } }, ['rerun', 'gsc'], new Set(), realNames).toolName).toBe('mcp__google-search-console__GOOGLE_SEARCH_CONSOLE_LIST_SITES')
+        expect(agyToolCall({ name: 'call_mcp_tool', rawInput: { ServerName: 'notion', ToolName: 'search' } }, ['rerun', 'gsc'], new Set(), realNames).toolName).toBe('mcp__notion__search')
+    })
+
     it('leaves a tool of Antigravity itself as it is', () => {
         expect(agyToolCall({ title: 'Run read_file', rawInput: { Path: '/x.png' } }, ['rerun'])).toEqual({ toolName: 'read_file', input: { Path: '/x.png' } })
     })
