@@ -1,9 +1,8 @@
-import type { BrainPage } from '@rerun/contracts'
+import { type BrainPage, sectorById } from '@rerun/contracts'
 
 import type { CompanyFinding, CompanyFindingsRow } from '@/lib/company/explore/findings'
 import { describeNeed } from '@/lib/foreman/needs'
 import { foremanUseCases, type ForemanAnswers } from '@/lib/foreman/phase'
-import { sectorById } from '@/lib/onboarding/sectors'
 import type { Evidence, EvidenceDraft } from './types'
 
 const TEXT_MAX = 420

@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "Şirketinizin web sitesi nedir?",
-                "description": "Ne sattığınızı ve kime sattığınızı öğrenmek için okuyoruz."
-            },
-            "industry": {
-                "title": "Hangi sektörde çalışıyorsunuz?",
-                "description": "Panonuzda hangi ekipleri çizeceğimizi buna göre belirliyoruz."
-            },
-            "role": {
-                "title": "Peki orada ne iş yapıyorsunuz?",
-                "description": "Önce kimin oluşturulacağını buna göre belirliyoruz."
-            },
-            "name": {
-                "title": "Son soru: adınız?",
-                "description": "Bir çalışma alanıyla konuşmayalım diye."
-            }
-        },
-        "progress": "Soru {current} / {total}",
-        "website": {
-            "label": "Şirket web sitesi",
-            "placeholder": "acme.com",
-            "none": "Web sitem yok"
-        },
-        "industry": {
-            "placeholder": "Sektörünüz"
-        },
-        "industries": {
-            "agencies": "Ajanslar",
-            "ecommerce": "E-ticaret",
-            "saas": "SaaS",
-            "sales": "Satış",
-            "recruiting": "İşe alım",
-            "real-estate": "Gayrimenkul",
-            "legal": "Hukuk ve uyum",
-            "creators": "İçerik üreticileri",
-            "productivity": "Verimlilik",
-            "other": "Diğer"
-        },
-        "role": {
-            "placeholder": "Büyüme Müdürü"
-        },
-        "name": {
-            "placeholder": "Ahmet"
-        },
-        "back": "Geri",
-        "next": "İleri",
-        "continue": "Devam et",
-        "saveFailed": "Bunu kaydedemedik. Tekrar deneyin."
-    },
     "setup": {
-        "starting": {
-            "title": "Çalışma alanınız kuruluyor",
-            "body": "Chief of Staff'ınız uyandırılıyor…"
-        },
-        "failed": {
-            "title": "Bu gerçekleşmedi",
-            "body": "Hiçbir şey kaybolmadı. Birazdan tekrar deneyin."
-        },
         "blocked": {
             "title": "Bu çalışma alanı burada başlatılamıyor",
             "body": "Kurulumu şu adreste tamamlayın: {host}."
-        },
-        "tryAgain": "Tekrar dene"
+        }
     },
     "waitlist": {
         "title": "Şu anda kapasitemiz dolu",
@@ -76,5 +16,138 @@
     "update": {
         "title": "Güncelleme gerekli",
         "body": "Bu sürüm artık desteklenmiyor."
+    },
+    "questions": {
+        "back": "Geri",
+        "progress": "Soru {current} / {total}",
+        "continue": "Devam",
+        "later": "Sonra",
+        "saveFailed": "Kaydedilemedi. Tekrar deneyin.",
+        "name": {
+            "title": "Adınız",
+            "placeholder": "Ad"
+        },
+        "sector": {
+            "title": "Çalışma alanınız",
+            "description": "En yakınını seçin veya kendinizinkini arayın.",
+            "placeholder": "Çalışma alanınızı arayın",
+            "more": "{count} alanın tümünü gör",
+            "use": "“{words}” kullan",
+            "siteHint": "Ne yaptığınızı anlamak için {site} sitesini okuyacağız."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Serbest çalışan",
+                "keywords": "bağımsız serbest freelancer tek kişi müteahhit"
+            },
+            "agency": {
+                "label": "Ajans",
+                "keywords": "stüdyo pazarlama tasarım marka web yazılım halkla ilişkiler iletişim reklam"
+            },
+            "consulting": {
+                "label": "Danışmanlık ve koçluk",
+                "keywords": "danışman koç eğitmen mentor"
+            },
+            "creators": {
+                "label": "İçerik üreticisi ve medya",
+                "keywords": "youtube podcast bülten influencer içerik yazar sanatçı müzisyen fotoğrafçı"
+            },
+            "ecommerce": {
+                "label": "Online mağaza",
+                "keywords": "mağaza dükkan shopify amazon etsy perakende d2c marka dropshipping"
+            },
+            "saas": {
+                "label": "Yazılım ve teknoloji",
+                "keywords": "girişim yazılım uygulama saas geliştirici bt platform"
+            },
+            "sales": {
+                "label": "Satış ve B2B",
+                "keywords": "satış ekip iş geliştirme müşteri adayı outbound"
+            },
+            "real-estate": {
+                "label": "Emlak",
+                "keywords": "emlakçı komisyoncu mülk kiralama ev sahibi airbnb"
+            },
+            "legal": {
+                "label": "Hukuk ve uyum",
+                "keywords": "avukat hukuk bürosu noter"
+            },
+            "finance": {
+                "label": "Muhasebe ve finans",
+                "keywords": "muhasebeci vergi mali müşavir cfo yatırım banka sigorta"
+            },
+            "recruiting": {
+                "label": "İşe alım ve İK",
+                "keywords": "işe alım ik personel yetenek insan kaynakları"
+            },
+            "health": {
+                "label": "Sağlık ve zindelik",
+                "keywords": "doktor diş hekimi klinik terapist fizyoterapi spor salonu yoga fitness güzellik salon spa"
+            },
+            "education": {
+                "label": "Eğitim",
+                "keywords": "okul öğretmen özel ders kurs akademi"
+            },
+            "hospitality": {
+                "label": "Restoran ve konaklama",
+                "keywords": "kafe bar fırın otel catering etkinlik düğün"
+            },
+            "trades": {
+                "label": "Esnaf ve ev hizmetleri",
+                "keywords": "tesisatçı elektrikçi inşaat temizlik tamir bahçıvan boyacı"
+            },
+            "nonprofit": {
+                "label": "Kâr amacı gütmeyen",
+                "keywords": "dernek sivil toplum hayır vakıf kilise kulüp"
+            },
+            "personal": {
+                "label": "Kişisel kullanım",
+                "keywords": "kendim hayat hobi yan proje aile ev"
+            },
+            "student": {
+                "label": "Öğrenci",
+                "keywords": "ders okul üniversite doktora tez araştırma öğrenme"
+            }
+        },
+        "notifications": {
+            "title": "Bildirimler",
+            "description": "Coworker size ihtiyaç duyunca ya da bitirince haberiniz olsun.",
+            "allow": "Bildirimleri aç",
+            "exampleQuote": "Acme teklifi hazır. Göndereyim mi?",
+            "exampleReport": "Haftalık rapor hazır: 14 sipariş, 2 iade.",
+            "now": "şimdi"
+        },
+        "team": {
+            "title": "Ekibinizi davet edin",
+            "description": "Coworker'larınız hepinize çalışır. Davet ücretsiz.",
+            "placeholder": "ad@sirket.com",
+            "invite": "Davet et",
+            "invited": "Davet edildi",
+            "skip": "Şimdilik geç",
+            "alreadyIn": "{email} zaten çalışma alanında.",
+            "noSeat": "{email} için boş yer yok.",
+            "failed": "{email} davet edilemedi."
+        },
+        "apps": {
+            "title": "Uygulamalarınız",
+            "description": "Zaten kullandıklarınızı seçin. Sonra bağlanmak üzere Vault'unuza eklenir.",
+            "search": "Uygulama ara",
+            "forYou": "Çalışma alanınıza göre",
+            "none": "Bu adda uygulama yok.",
+            "cta": "{count, plural, one {# uygulama ekle} other {# uygulama ekle}}"
+        },
+        "setup": {
+            "title": "Çalışma alanınız hazırlanıyor",
+            "machine": "Makineniz ayrılıyor…",
+            "waking": "Chief of Staff'iniz uyanıyor…",
+            "greeting": "Merhaba {name}, ben Chief of Staff'inizim",
+            "greetingNoName": "Merhaba, ben Chief of Staff'inizim",
+            "ready": "Ekibinizi birlikte kuralım.",
+            "enter": "Başlayalım",
+            "wait": "Bir saniye",
+            "slow": "Makineniz her zamankinden uzun sürüyor.",
+            "retry": "Tekrar dene",
+            "enterAnyway": "Yine de gir"
+        }
     }
 }

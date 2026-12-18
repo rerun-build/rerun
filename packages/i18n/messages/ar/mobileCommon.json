@@ -13,7 +13,8 @@
         "cancel": "إلغاء",
         "done": "تم",
         "share": "مشاركة",
-        "update": "تحديث"
+        "update": "تحديث",
+        "clear": "مسح"
     },
     "errors": {
         "tryAgainShortly": "حاول مرة أخرى بعد قليل.",

@@ -1,4 +1,4 @@
-import { reachableChannels, type PhoneChannel } from '@rerun/contracts'
+import { looksLikeEmail, reachableChannels, type PhoneChannel } from '@rerun/contracts'
 import { formatDuration } from '@rerun/i18n/format'
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'use-intl'
@@ -38,8 +38,6 @@ export function useSignInErrorText(): (failure: unknown) => string {
         return t.has(key) ? t(key) : failure.message
     }
 }
-
-const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
 
 // The phone number leads: it signs into the account that holds it, or creates one.
 export function usePhoneCode() {

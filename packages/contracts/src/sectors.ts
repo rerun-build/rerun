@@ -1,6 +1,7 @@
-import { foldText, type TemplateCategory } from '@rerun/contracts'
+import { foldText } from './slug.js'
+import type { TemplateCategory } from './template-display.js'
 
-// The lines of work the sign-up offers, wider than the template categories so that more people find
+// The lines of work the sign-up offers (the web's and the phone's), wider than the template categories so that more people find
 // themselves in one: each still lands on the closest category, whose starter pack it gets. `about` is
 // what the models read. The labels and the words people search by are in the language packs
 // (`onboarding.sectors`).
@@ -26,6 +27,7 @@ export const SECTORS = [
 ] as const satisfies readonly { id: string; category: TemplateCategory; about: string }[]
 
 export type Sector = (typeof SECTORS)[number]
+export const SECTOR_IDS = SECTORS.map(sector => sector.id) as [Sector['id'], ...Sector['id'][]]
 export type SectorId = Sector['id']
 
 // What shows before anyone searches or asks for more: the answers most people give.
@@ -52,4 +54,23 @@ export function searchSectors(query: string, wordsOf: (id: SectorId) => string):
     const needle = foldText(query.trim())
     if (!needle) return []
     return SECTORS.filter(sector => foldText(wordsOf(sector.id)).includes(needle))
+}
+
+// The apps the phone's last question offers first, by the industry a line of work files into: slugs of
+// the services catalog, the ones people of that trade connect most.
+export const ONBOARDING_APPS: Record<TemplateCategory, readonly string[]> = {
+    ecommerce: ['shopify', 'stripe', 'gmail', 'instagram', 'meta-ads', 'notion', 'google-analytics', 'mailchimp', 'slack'],
+    saas: ['github', 'linear', 'stripe', 'slack', 'notion', 'gmail', 'posthog', 'hubspot', 'vercel'],
+    agencies: ['gmail', 'google-calendar', 'notion', 'slack', 'hubspot', 'google-drive', 'linkedin', 'meta-ads', 'calendly'],
+    sales: ['hubspot', 'gmail', 'linkedin', 'google-calendar', 'pipedrive', 'calendly', 'slack', 'notion', 'attio'],
+    recruiting: ['gmail', 'linkedin', 'google-calendar', 'notion', 'calendly', 'google-sheets', 'slack', 'airtable', 'google-drive'],
+    'real-estate': ['gmail', 'google-calendar', 'google-sheets', 'hubspot', 'calendly', 'instagram', 'notion', 'google-drive', 'meta-ads'],
+    legal: ['gmail', 'outlook', 'google-drive', 'google-calendar', 'notion', 'calendly', 'google-docs', 'xero', 'slack'],
+    creators: ['instagram', 'x', 'linkedin', 'gmail', 'notion', 'stripe', 'google-drive', 'mailchimp', 'calendly'],
+    productivity: ['gmail', 'google-calendar', 'notion', 'google-drive', 'slack', 'stripe', 'xero', 'google-sheets', 'calendly'],
+    other: ['gmail', 'google-calendar', 'notion', 'google-drive', 'slack', 'stripe', 'google-sheets', 'instagram', 'calendly'],
+}
+
+export function onboardingAppsFor(sector: string | null | undefined): readonly string[] {
+    return ONBOARDING_APPS[sectorById(sector)?.category ?? 'other']
 }

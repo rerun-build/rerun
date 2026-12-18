@@ -70,6 +70,8 @@ export const resolvedServiceSchema = z.object({
     pendingAuth: pendingAuthSchema.nullable(),
     notFound: z.boolean(),
     multiInstance: z.boolean().default(false),
+    featuredRank: z.number().int().nullable().optional(),
+    can: z.string().optional(),
 })
 export type ResolvedService = z.infer<typeof resolvedServiceSchema>
 
@@ -125,6 +127,10 @@ export const serviceSearchResultSchema = z.object({
     installStatus: agentServiceStatusSchema.nullable(),
     verified: z.boolean(),
     multiInstance: z.boolean().default(false),
+    // "Featured" first, in this order; null for every other app.
+    featuredRank: z.number().int().nullable().optional(),
+    // What the coworkers will do with the app once connected, in the caller's language.
+    can: z.string().optional(),
 })
 export type ServiceSearchResultView = z.infer<typeof serviceSearchResultSchema>
 

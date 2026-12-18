@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { CLIENT_PLATFORMS, type ClientPlatform } from './client.js'
 import { conversationMessageMetadataSchema, conversationMessageSchema } from './conversation.js'
 import { proactiveSchema } from './agent.js'
+import { SECTOR_IDS } from './sectors.js'
 import { TEMPLATE_CATEGORIES } from './template-display.js'
 
 // The foreman lives on every engine under this fixed id, outside the agent index: the board, the
@@ -166,6 +167,8 @@ export const foremanIntakeSchema = z.object({
     industryLabel: z.string().trim().max(200).nullable(),
     position: z.string().trim().max(200).nullable(),
     firstName: z.string().trim().max(100).nullable(),
+    // The line of work picked from the list (the phone's questions), finer than the industry.
+    sector: z.enum(SECTOR_IDS).nullable().optional(),
 })
 export type ForemanIntakeRequest = z.infer<typeof foremanIntakeSchema>
 export const foremanIndustryRequestSchema = z.object({ input: z.string().trim().min(1).max(500) })

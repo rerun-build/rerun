@@ -29,7 +29,7 @@ const ATTENTION: Partial<Record<InstalledServiceView['status'], { label: 'needsS
     error: { label: 'error', tone: 'red' },
 }
 
-export function AppIcon({ app, size = ICON_SIZE }: { app: { name: string; icon: string | null }; size?: number }) {
+function AppIcon({ app, size = ICON_SIZE }: { app: { name: string; icon: string | null }; size?: number }) {
     const theme = useTheme()
     const uri = hubAssetUrl(app.icon)
     return (

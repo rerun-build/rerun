@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "Website công ty của bạn là gì?",
-                "description": "Chúng tôi đọc nó để hiểu bạn bán gì và bán cho ai."
-            },
-            "industry": {
-                "title": "Bạn làm trong lĩnh vực nào?",
-                "description": "Câu trả lời quyết định những đội nào chúng tôi vẽ trên board của bạn."
-            },
-            "role": {
-                "title": "Và bạn làm gì ở đó?",
-                "description": "Câu trả lời quyết định ai được xây cho bạn trước."
-            },
-            "name": {
-                "title": "Câu cuối: tên của bạn là gì?",
-                "description": "Để chúng tôi không phải nói chuyện với một workspace."
-            }
-        },
-        "progress": "Câu hỏi {current} trên {total}",
-        "website": {
-            "label": "Website công ty",
-            "placeholder": "acme.com",
-            "none": "Tôi không có website"
-        },
-        "industry": {
-            "placeholder": "Lĩnh vực của bạn"
-        },
-        "industries": {
-            "agencies": "Agency",
-            "ecommerce": "Thương mại điện tử",
-            "saas": "SaaS",
-            "sales": "Bán hàng",
-            "recruiting": "Tuyển dụng",
-            "real-estate": "Bất động sản",
-            "legal": "Pháp lý và tuân thủ",
-            "creators": "Nhà sáng tạo",
-            "productivity": "Năng suất",
-            "other": "Khác"
-        },
-        "role": {
-            "placeholder": "Trưởng phòng tăng trưởng"
-        },
-        "name": {
-            "placeholder": "Minh"
-        },
-        "back": "Quay lại",
-        "next": "Tiếp",
-        "continue": "Tiếp tục",
-        "saveFailed": "Chúng tôi không thể lưu thông tin đó. Hãy thử lại."
-    },
     "setup": {
-        "starting": {
-            "title": "Đang thiết lập workspace của bạn",
-            "body": "Đang đánh thức Chief of Staff của bạn…"
-        },
-        "failed": {
-            "title": "Chưa thực hiện được",
-            "body": "Không mất gì cả. Hãy thử lại sau giây lát."
-        },
         "blocked": {
             "title": "Workspace này không thể khởi động ở đây",
             "body": "Hãy hoàn tất thiết lập tại {host}."
-        },
-        "tryAgain": "Thử lại"
+        }
     },
     "waitlist": {
         "title": "Hiện chúng tôi đã hết chỗ",
@@ -76,5 +16,138 @@
     "update": {
         "title": "Cần cập nhật",
         "body": "Phiên bản này không còn được hỗ trợ."
+    },
+    "questions": {
+        "back": "Quay lại",
+        "progress": "Câu hỏi {current}/{total}",
+        "continue": "Tiếp tục",
+        "later": "Để sau",
+        "saveFailed": "Không lưu được. Thử lại.",
+        "name": {
+            "title": "Tên của bạn",
+            "placeholder": "Tên"
+        },
+        "sector": {
+            "title": "Lĩnh vực của bạn",
+            "description": "Chọn lĩnh vực gần nhất hoặc tìm lĩnh vực của bạn.",
+            "placeholder": "Tìm lĩnh vực của bạn",
+            "more": "Xem cả {count} lĩnh vực",
+            "use": "Dùng “{words}”",
+            "siteHint": "Chúng tôi sẽ đọc {site} để hiểu bạn làm gì."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Freelance",
+                "keywords": "tự do độc lập freelancer một người"
+            },
+            "agency": {
+                "label": "Agency",
+                "keywords": "studio marketing thiết kế thương hiệu web lập trình pr truyền thông quảng cáo"
+            },
+            "consulting": {
+                "label": "Tư vấn và coaching",
+                "keywords": "tư vấn coach cố vấn huấn luyện mentor"
+            },
+            "creators": {
+                "label": "Creator và media",
+                "keywords": "youtube podcast newsletter influencer nội dung tác giả nghệ sĩ nhạc sĩ nhiếp ảnh"
+            },
+            "ecommerce": {
+                "label": "Cửa hàng online",
+                "keywords": "cửa hàng shop shopify amazon etsy bán lẻ d2c thương hiệu dropshipping"
+            },
+            "saas": {
+                "label": "Phần mềm và công nghệ",
+                "keywords": "startup phần mềm ứng dụng saas lập trình viên it nền tảng"
+            },
+            "sales": {
+                "label": "Bán hàng và B2B",
+                "keywords": "bán hàng đội nhóm phát triển kinh doanh khách tiềm năng outbound"
+            },
+            "real-estate": {
+                "label": "Bất động sản",
+                "keywords": "môi giới nhà đất cho thuê chủ nhà airbnb"
+            },
+            "legal": {
+                "label": "Pháp lý và tuân thủ",
+                "keywords": "luật sư công ty luật công chứng"
+            },
+            "finance": {
+                "label": "Kế toán và tài chính",
+                "keywords": "kế toán thuế cfo đầu tư ngân hàng bảo hiểm"
+            },
+            "recruiting": {
+                "label": "Tuyển dụng và nhân sự",
+                "keywords": "tuyển dụng nhân sự nhân tài"
+            },
+            "health": {
+                "label": "Sức khỏe và thể chất",
+                "keywords": "bác sĩ nha sĩ phòng khám trị liệu vật lý trị liệu phòng gym yoga thể hình làm đẹp salon spa"
+            },
+            "education": {
+                "label": "Giáo dục và đào tạo",
+                "keywords": "trường giáo viên gia sư khóa học học viện"
+            },
+            "hospitality": {
+                "label": "Nhà hàng và lưu trú",
+                "keywords": "quán cà phê bar tiệm bánh khách sạn tiệc sự kiện đám cưới"
+            },
+            "trades": {
+                "label": "Thợ và dịch vụ gia đình",
+                "keywords": "thợ ống nước thợ điện xây dựng dọn dẹp sửa chữa làm vườn thợ sơn"
+            },
+            "nonprofit": {
+                "label": "Phi lợi nhuận",
+                "keywords": "hiệp hội ngo từ thiện quỹ nhà thờ câu lạc bộ"
+            },
+            "personal": {
+                "label": "Dùng cá nhân",
+                "keywords": "bản thân cuộc sống sở thích dự án phụ gia đình nhà"
+            },
+            "student": {
+                "label": "Sinh viên",
+                "keywords": "học trường đại học cao đẳng tiến sĩ luận văn nghiên cứu"
+            }
+        },
+        "notifications": {
+            "title": "Thông báo",
+            "description": "Biết khi coworker cần bạn hoặc đã xong việc. Không gì khác.",
+            "allow": "Bật thông báo",
+            "exampleQuote": "Báo giá cho Acme đã sẵn sàng. Tôi gửi nhé?",
+            "exampleReport": "Báo cáo tuần đã xong: 14 đơn hàng, 2 đơn hoàn.",
+            "now": "vừa xong"
+        },
+        "team": {
+            "title": "Mời nhóm của bạn",
+            "description": "Coworker làm việc cho cả nhóm. Mời miễn phí.",
+            "placeholder": "ten@congty.com",
+            "invite": "Mời",
+            "invited": "Đã mời",
+            "skip": "Bỏ qua",
+            "alreadyIn": "{email} đã ở trong workspace.",
+            "noSeat": "Hết chỗ cho {email}.",
+            "failed": "Không mời được {email}."
+        },
+        "apps": {
+            "title": "Ứng dụng của bạn",
+            "description": "Chọn những ứng dụng bạn đã dùng. Chúng vào Vault để kết nối sau.",
+            "search": "Tìm ứng dụng",
+            "forYou": "Cho lĩnh vực của bạn",
+            "none": "Không có ứng dụng tên này.",
+            "cta": "{count, plural, other {Thêm # ứng dụng}}"
+        },
+        "setup": {
+            "title": "Đang thiết lập workspace",
+            "machine": "Đang đặt máy của bạn…",
+            "waking": "Đang đánh thức Chief of Staff…",
+            "greeting": "Chào {name}, tôi là Chief of Staff của bạn",
+            "greetingNoName": "Chào bạn, tôi là Chief of Staff của bạn",
+            "ready": "Cùng xây đội ngũ của bạn nhé.",
+            "enter": "Bắt đầu",
+            "wait": "Chờ một chút",
+            "slow": "Máy của bạn đang chậm hơn thường lệ.",
+            "retry": "Thử lại",
+            "enterAnyway": "Vẫn vào"
+        }
     }
 }

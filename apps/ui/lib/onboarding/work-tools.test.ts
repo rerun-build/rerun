@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SECTORS } from './sectors'
+import { SECTORS } from '@rerun/contracts'
 import { cleanWorkTools, firstWorkTool, SECTOR_TOOLS, WORK_TOOLS, workToolName } from './work-tools'
 
 describe('work tools', () => {

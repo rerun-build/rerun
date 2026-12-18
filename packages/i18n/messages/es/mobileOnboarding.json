@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "¿Cuál es el sitio web de tu empresa?",
-                "description": "Lo leemos para saber qué vendes y a quién."
-            },
-            "industry": {
-                "title": "¿A qué te dedicas?",
-                "description": "Decide qué equipos dibujamos en tu board."
-            },
-            "role": {
-                "title": "¿Y cuál es tu rol ahí?",
-                "description": "Decide a quién creamos primero para ti."
-            },
-            "name": {
-                "title": "Última: ¿tu nombre?",
-                "description": "Para no hablarle a un workspace."
-            }
-        },
-        "progress": "Pregunta {current} de {total}",
-        "website": {
-            "label": "Sitio web de la empresa",
-            "placeholder": "acme.com",
-            "none": "No tengo sitio web"
-        },
-        "industry": {
-            "placeholder": "Tu sector"
-        },
-        "industries": {
-            "agencies": "Agencias",
-            "ecommerce": "E-commerce",
-            "saas": "SaaS",
-            "sales": "Ventas",
-            "recruiting": "Reclutamiento",
-            "real-estate": "Inmobiliaria",
-            "legal": "Legal y cumplimiento",
-            "creators": "Creadores",
-            "productivity": "Productividad",
-            "other": "Otro"
-        },
-        "role": {
-            "placeholder": "Responsable de crecimiento"
-        },
-        "name": {
-            "placeholder": "Juan"
-        },
-        "back": "Atrás",
-        "next": "Siguiente",
-        "continue": "Continuar",
-        "saveFailed": "No pudimos guardarlo. Inténtalo de nuevo."
-    },
     "setup": {
-        "starting": {
-            "title": "Preparando tu workspace",
-            "body": "Despertando a tu Chief of Staff…"
-        },
-        "failed": {
-            "title": "No se pudo completar",
-            "body": "No se perdió nada. Inténtalo de nuevo en un momento."
-        },
         "blocked": {
             "title": "Este workspace no puede empezar aquí",
             "body": "Termina de configurarlo en {host}."
-        },
-        "tryAgain": "Intentar de nuevo"
+        }
     },
     "waitlist": {
         "title": "Ahora mismo estamos al máximo de capacidad",
@@ -76,5 +16,138 @@
     "update": {
         "title": "Actualización necesaria",
         "body": "Esta versión ya no es compatible."
+    },
+    "questions": {
+        "back": "Atrás",
+        "progress": "Pregunta {current} de {total}",
+        "continue": "Continuar",
+        "later": "Más tarde",
+        "saveFailed": "No se guardó. Reintenta.",
+        "name": {
+            "title": "Tu nombre",
+            "placeholder": "Nombre"
+        },
+        "sector": {
+            "title": "Tu sector",
+            "description": "Elige el más cercano o busca el tuyo.",
+            "placeholder": "Busca tu sector",
+            "more": "Ver los {count} sectores",
+            "use": "Usar «{words}»",
+            "siteHint": "Leeremos {site} para entender a qué te dedicas."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Freelance",
+                "keywords": "solo independiente autónomo contratista freelancer una persona"
+            },
+            "agency": {
+                "label": "Agencia",
+                "keywords": "estudio marketing diseño branding web desarrollo relaciones públicas comunicación publicidad"
+            },
+            "consulting": {
+                "label": "Consultoría y coaching",
+                "keywords": "consultor coach asesor formador mentor"
+            },
+            "creators": {
+                "label": "Creadores y medios",
+                "keywords": "youtube podcast newsletter influencer contenido redactor autor artista músico fotógrafo"
+            },
+            "ecommerce": {
+                "label": "Tienda online",
+                "keywords": "tienda shopify amazon etsy retail d2c marca dropshipping"
+            },
+            "saas": {
+                "label": "Software y tecnología",
+                "keywords": "startup software app saas desarrollador it plataforma"
+            },
+            "sales": {
+                "label": "Ventas y B2B",
+                "keywords": "ventas equipo comercial desarrollo de negocio captación de leads outbound"
+            },
+            "real-estate": {
+                "label": "Inmobiliaria",
+                "keywords": "agente corredor propiedad alquiler airbnb"
+            },
+            "legal": {
+                "label": "Legal y cumplimiento",
+                "keywords": "abogado bufete derecho notario"
+            },
+            "finance": {
+                "label": "Contabilidad y finanzas",
+                "keywords": "contable asesor fiscal impuestos cfo inversión banco seguros"
+            },
+            "recruiting": {
+                "label": "Reclutamiento y RR. HH.",
+                "keywords": "reclutador contratación selección talento personas"
+            },
+            "health": {
+                "label": "Salud y bienestar",
+                "keywords": "médico dentista clínica terapeuta fisio gimnasio yoga fitness belleza salón spa"
+            },
+            "education": {
+                "label": "Educación y formación",
+                "keywords": "escuela profesor tutor curso academia"
+            },
+            "hospitality": {
+                "label": "Restauración y hostelería",
+                "keywords": "café bar panadería hotel catering eventos boda"
+            },
+            "trades": {
+                "label": "Oficios y servicios a domicilio",
+                "keywords": "fontanero electricista constructor obra limpieza reparación jardinero pintor"
+            },
+            "nonprofit": {
+                "label": "Sin ánimo de lucro",
+                "keywords": "asociación ong ayuda fundación iglesia club"
+            },
+            "personal": {
+                "label": "Uso personal",
+                "keywords": "yo vida hobby proyecto personal familia casa"
+            },
+            "student": {
+                "label": "Estudiante",
+                "keywords": "estudio estudios escuela universidad máster doctorado tesis investigación aprendizaje"
+            }
+        },
+        "notifications": {
+            "title": "Notificaciones",
+            "description": "Entérate cuando un coworker te necesite o termine. Nada más.",
+            "allow": "Activar notificaciones",
+            "exampleQuote": "El presupuesto de Acme está listo. ¿Lo envío?",
+            "exampleReport": "Informe semanal listo: 14 pedidos, 2 devoluciones.",
+            "now": "ahora"
+        },
+        "team": {
+            "title": "Invita a tu equipo",
+            "description": "Tus coworkers trabajan para todos. Invitar es gratis.",
+            "placeholder": "nombre@empresa.com",
+            "invite": "Invitar",
+            "invited": "Invitado",
+            "skip": "Omitir por ahora",
+            "alreadyIn": "{email} ya está en el workspace.",
+            "noSeat": "No quedan plazas para {email}.",
+            "failed": "No se pudo invitar a {email}."
+        },
+        "apps": {
+            "title": "Tus apps",
+            "description": "Elige las que ya usas. Van a tu Vault, para conectarlas más tarde.",
+            "search": "Buscar apps",
+            "forYou": "Para tu sector",
+            "none": "Ninguna app con ese nombre.",
+            "cta": "{count, plural, one {Añadir # app} other {Añadir # apps}}"
+        },
+        "setup": {
+            "title": "Preparando tu workspace",
+            "machine": "Reservando tu máquina…",
+            "waking": "Despertando a tu Chief of Staff…",
+            "greeting": "Hola {name}, soy tu Chief of Staff",
+            "greetingNoName": "Hola, soy tu Chief of Staff",
+            "ready": "Construyamos tu equipo juntos.",
+            "enter": "Vamos",
+            "wait": "Un momento",
+            "slow": "Tu máquina tarda más de lo normal.",
+            "retry": "Reintentar",
+            "enterAnyway": "Entrar de todos modos"
+        }
     }
 }

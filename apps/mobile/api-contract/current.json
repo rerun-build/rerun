@@ -5471,8 +5471,17 @@
                                                 },
                                                 "type": "array"
                                             },
+                                            "can": {
+                                                "type": "string"
+                                            },
                                             "category": {
                                                 "type": "string"
+                                            },
+                                            "featuredRank": {
+                                                "maximum": 9007199254740991,
+                                                "minimum": -9007199254740991,
+                                                "nullable": true,
+                                                "type": "integer"
                                             },
                                             "icon": {
                                                 "nullable": true,
@@ -5703,8 +5712,17 @@
                                             },
                                             "type": "array"
                                         },
+                                        "can": {
+                                            "type": "string"
+                                        },
                                         "category": {
                                             "type": "string"
+                                        },
+                                        "featuredRank": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "nullable": true,
+                                            "type": "integer"
                                         },
                                         "icon": {
                                             "nullable": true,
@@ -14905,6 +14923,82 @@
                 "x-mobile-api": "listMembers"
             }
         },
+        "/api/v1/members/invites": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "email": {
+                                        "maxLength": 320,
+                                        "minLength": 3,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "email"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "inviteUrl": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "inviteUrl"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "inviteMember"
+            }
+        },
         "/api/v1/onboarding": {
             "get": {
                 "parameters": [],
@@ -14955,6 +15049,51 @@
                     }
                 },
                 "x-mobile-api": "getOnboarding"
+            }
+        },
+        "/api/v1/onboarding/apps": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "apps": {
+                                        "items": {
+                                            "maxLength": 80,
+                                            "minLength": 1,
+                                            "type": "string"
+                                        },
+                                        "maxItems": 40,
+                                        "type": "array"
+                                    }
+                                },
+                                "required": [
+                                    "apps"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "saveOnboardingApps"
             }
         },
         "/api/v1/onboarding/engine": {
@@ -15159,6 +15298,30 @@
                                     },
                                     "position": {
                                         "maxLength": 200,
+                                        "nullable": true,
+                                        "type": "string"
+                                    },
+                                    "sector": {
+                                        "enum": [
+                                            "freelance",
+                                            "agency",
+                                            "consulting",
+                                            "creators",
+                                            "ecommerce",
+                                            "saas",
+                                            "sales",
+                                            "real-estate",
+                                            "legal",
+                                            "finance",
+                                            "recruiting",
+                                            "health",
+                                            "education",
+                                            "hospitality",
+                                            "trades",
+                                            "nonprofit",
+                                            "personal",
+                                            "student"
+                                        ],
                                         "nullable": true,
                                         "type": "string"
                                     }
@@ -16236,8 +16399,17 @@
                                 "schema": {
                                     "items": {
                                         "properties": {
+                                            "can": {
+                                                "type": "string"
+                                            },
                                             "category": {
                                                 "type": "string"
+                                            },
+                                            "featuredRank": {
+                                                "maximum": 9007199254740991,
+                                                "minimum": -9007199254740991,
+                                                "nullable": true,
+                                                "type": "integer"
                                             },
                                             "icon": {
                                                 "nullable": true,
@@ -16577,6 +16749,743 @@
                     }
                 },
                 "x-mobile-api": "shrinkStickerPicture"
+            }
+        },
+        "/api/v1/vault": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "boxes": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "canAdd": {
+                                            "type": "boolean"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "properties": {
+                                                    "boxId": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "canManage": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "kind": {
+                                                        "enum": [
+                                                            "foreman",
+                                                            "coworker"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "kind",
+                                                    "boxId",
+                                                    "canManage"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "entries": {
+                                            "items": {
+                                                "properties": {
+                                                    "account": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "canChange": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "coworkerIds": {
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "detail": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "hiddenCoworkers": {
+                                                        "maximum": 9007199254740991,
+                                                        "minimum": 0,
+                                                        "type": "integer"
+                                                    },
+                                                    "icon": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "kind": {
+                                                        "enum": [
+                                                            "service",
+                                                            "mcp",
+                                                            "secret"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "sharedWithAll": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "signsIn": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "slug": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "state": {
+                                                        "enum": [
+                                                            "connected",
+                                                            "toConnect",
+                                                            "signedOut"
+                                                        ],
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "kind",
+                                                    "slug",
+                                                    "name",
+                                                    "account",
+                                                    "icon",
+                                                    "state",
+                                                    "signsIn",
+                                                    "sharedWithAll",
+                                                    "coworkerIds",
+                                                    "hiddenCoworkers",
+                                                    "canChange",
+                                                    "detail"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "isAdmin": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "entries",
+                                        "coworkers",
+                                        "boxes",
+                                        "canAdd",
+                                        "isAdmin"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listVault"
+            }
+        },
+        "/api/v1/vault/catalog": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "properties": {
+                                            "authMethods": {
+                                                "items": {
+                                                    "properties": {
+                                                        "id": {
+                                                            "type": "string"
+                                                        },
+                                                        "inputs": {
+                                                            "items": {
+                                                                "properties": {
+                                                                    "guide": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "help": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "key": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "label": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "multiline": {
+                                                                        "type": "boolean"
+                                                                    },
+                                                                    "options": {
+                                                                        "items": {
+                                                                            "anyOf": [
+                                                                                {
+                                                                                    "type": "string"
+                                                                                },
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "label": {
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "value": {
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "label",
+                                                                                        "value"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        "type": "array"
+                                                                    },
+                                                                    "placeholder": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "required": {
+                                                                        "default": true,
+                                                                        "type": "boolean"
+                                                                    },
+                                                                    "secret": {
+                                                                        "default": false,
+                                                                        "type": "boolean"
+                                                                    },
+                                                                    "type": {
+                                                                        "default": "text",
+                                                                        "enum": [
+                                                                            "text",
+                                                                            "password",
+                                                                            "select",
+                                                                            "url"
+                                                                        ],
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "key",
+                                                                    "label"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "type": "array"
+                                                        },
+                                                        "kind": {
+                                                            "enum": [
+                                                                "oauth",
+                                                                "key",
+                                                                "stdio",
+                                                                "none",
+                                                                "managed",
+                                                                "composio",
+                                                                "app"
+                                                            ],
+                                                            "type": "string"
+                                                        },
+                                                        "label": {
+                                                            "type": "string"
+                                                        },
+                                                        "recommended": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "requiresSecrets": {
+                                                            "type": "boolean"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "label",
+                                                        "kind",
+                                                        "recommended",
+                                                        "inputs",
+                                                        "requiresSecrets"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "type": "array"
+                                            },
+                                            "can": {
+                                                "type": "string"
+                                            },
+                                            "category": {
+                                                "type": "string"
+                                            },
+                                            "featuredRank": {
+                                                "maximum": 9007199254740991,
+                                                "minimum": -9007199254740991,
+                                                "nullable": true,
+                                                "type": "integer"
+                                            },
+                                            "icon": {
+                                                "nullable": true,
+                                                "type": "string"
+                                            },
+                                            "multiInstance": {
+                                                "type": "boolean"
+                                            },
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "slug": {
+                                                "type": "string"
+                                            },
+                                            "summary": {
+                                                "type": "string"
+                                            },
+                                            "thirdParty": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": [
+                                            "slug",
+                                            "name",
+                                            "category",
+                                            "summary",
+                                            "can",
+                                            "icon",
+                                            "featuredRank",
+                                            "multiInstance",
+                                            "thirdParty",
+                                            "authMethods"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "browseVaultCatalog"
+            }
+        },
+        "/api/v1/vault/services/{slug}": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentIds": {
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "type": "array"
+                                    },
+                                    "authMethodId": {
+                                        "type": "string"
+                                    },
+                                    "values": {
+                                        "additionalProperties": {
+                                            "type": "string"
+                                        },
+                                        "type": "object"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "account": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "itemId": {
+                                            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "enum": [
+                                                "installed",
+                                                "needs_config",
+                                                "needs_auth"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "itemId",
+                                        "account"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "addVaultService"
+            }
+        },
+        "/api/v1/vault/{id}": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "deleteVaultEntry"
+            }
+        },
+        "/api/v1/vault/{id}/authorized": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "claim": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "claim"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "claimVaultSignIn"
+            }
+        },
+        "/api/v1/vault/{id}/configure": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "authMethodId": {
+                                        "type": "string"
+                                    },
+                                    "values": {
+                                        "additionalProperties": {
+                                            "type": "string"
+                                        },
+                                        "type": "object"
+                                    }
+                                },
+                                "required": [
+                                    "values"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "account": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "itemId": {
+                                            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                                            "type": "string"
+                                        },
+                                        "status": {
+                                            "enum": [
+                                                "installed",
+                                                "needs_config",
+                                                "needs_auth"
+                                            ],
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "itemId",
+                                        "account"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "configureVaultEntry"
+            }
+        },
+        "/api/v1/vault/{id}/connect": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "returnUrl": {
+                                            "type": "string"
+                                        },
+                                        "url": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "url",
+                                        "returnUrl"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "connectVaultEntry"
+            }
+        },
+        "/api/v1/vault/{id}/coworkers": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "anyOf": [
+                                    {
+                                        "properties": {
+                                            "everyone": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": [
+                                            "everyone"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    {
+                                        "properties": {
+                                            "agentIds": {
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "minItems": 1,
+                                                "type": "array"
+                                            },
+                                            "on": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": [
+                                            "agentIds",
+                                            "on"
+                                        ],
+                                        "type": "object"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setVaultEntryAccess"
             }
         },
         "/api/v1/workspaces": {

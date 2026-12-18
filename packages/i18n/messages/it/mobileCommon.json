@@ -13,7 +13,8 @@
         "cancel": "Annulla",
         "done": "Fine",
         "share": "Condividi",
-        "update": "Aggiorna"
+        "update": "Aggiorna",
+        "clear": "Cancella"
     },
     "errors": {
         "tryAgainShortly": "Riprova tra un attimo.",

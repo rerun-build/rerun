@@ -13,7 +13,8 @@
         "cancel": "İptal",
         "done": "Bitti",
         "share": "Paylaş",
-        "update": "Güncelle"
+        "update": "Güncelle",
+        "clear": "Temizle"
     },
     "errors": {
         "tryAgainShortly": "Birazdan tekrar deneyin.",

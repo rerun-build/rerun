@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "What is your company website?",
-                "description": "We read it to learn what you sell and who you sell to."
-            },
-            "industry": {
-                "title": "What line of work are you in?",
-                "description": "It decides which teams we draw on your board."
-            },
-            "role": {
-                "title": "And what do you do there?",
-                "description": "It decides who gets built for you first."
-            },
-            "name": {
-                "title": "Last one: your first name?",
-                "description": "So we are not talking to a workspace."
-            }
-        },
-        "progress": "Question {current} of {total}",
-        "website": {
-            "label": "Company website",
-            "placeholder": "acme.com",
-            "none": "I don't have a website"
-        },
-        "industry": {
-            "placeholder": "Your line of work"
-        },
-        "industries": {
-            "agencies": "Agencies",
-            "ecommerce": "E-commerce",
-            "saas": "SaaS",
-            "sales": "Sales",
-            "recruiting": "Recruiting",
-            "real-estate": "Real estate",
-            "legal": "Legal & compliance",
-            "creators": "Creators",
-            "productivity": "Productivity",
-            "other": "Other"
-        },
-        "role": {
-            "placeholder": "Head of Growth"
-        },
-        "name": {
-            "placeholder": "John"
-        },
-        "back": "Back",
-        "next": "Next",
-        "continue": "Continue",
-        "saveFailed": "We could not save that. Try again."
-    },
     "setup": {
-        "starting": {
-            "title": "Setting up your workspace",
-            "body": "Waking up your Chief of Staff…"
-        },
-        "failed": {
-            "title": "That did not go through",
-            "body": "Nothing was lost. Try again in a moment."
-        },
         "blocked": {
             "title": "This workspace cannot start here",
             "body": "Finish setting it up at {host}."
-        },
-        "tryAgain": "Try again"
+        }
     },
     "waitlist": {
         "title": "We're at full capacity right now",
@@ -77,12 +17,140 @@
         "title": "Update required",
         "body": "This version is no longer supported."
     },
+    "questions": {
+        "back": "Back",
+        "progress": "Question {current} of {total}",
+        "continue": "Continue",
+        "later": "Later",
+        "saveFailed": "Could not save. Try again.",
+        "name": {
+            "title": "Your first name",
+            "placeholder": "First name"
+        },
+        "sector": {
+            "title": "Your line of work",
+            "description": "Pick the closest one, or search for yours.",
+            "placeholder": "Search your line of work",
+            "more": "See all {count} lines of work",
+            "use": "Use “{words}”",
+            "siteHint": "We will read {site} to understand what you do."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Freelance",
+                "keywords": "solo independent self-employed contractor freelancer one person"
+            },
+            "agency": {
+                "label": "Agency",
+                "keywords": "studio marketing design branding web dev pr communication advertising"
+            },
+            "consulting": {
+                "label": "Consulting & coaching",
+                "keywords": "consultant coach advisor trainer mentor"
+            },
+            "creators": {
+                "label": "Creator & media",
+                "keywords": "youtube podcast newsletter influencer content writer author artist musician photographer"
+            },
+            "ecommerce": {
+                "label": "Online shop",
+                "keywords": "store shop shopify amazon etsy retail d2c brand dropshipping"
+            },
+            "saas": {
+                "label": "Software & tech",
+                "keywords": "startup software app saas developer it platform"
+            },
+            "sales": {
+                "label": "Sales & B2B",
+                "keywords": "sales team business development lead generation outbound"
+            },
+            "real-estate": {
+                "label": "Real estate",
+                "keywords": "realtor broker property rental landlord airbnb"
+            },
+            "legal": {
+                "label": "Legal & compliance",
+                "keywords": "lawyer attorney law firm notary"
+            },
+            "finance": {
+                "label": "Accounting & finance",
+                "keywords": "accountant bookkeeper tax cfo investment bank insurance"
+            },
+            "recruiting": {
+                "label": "Recruiting & HR",
+                "keywords": "recruiter hiring staffing talent people"
+            },
+            "health": {
+                "label": "Health & wellness",
+                "keywords": "doctor dentist clinic therapist physio gym yoga fitness beauty salon spa"
+            },
+            "education": {
+                "label": "Education & training",
+                "keywords": "school teacher tutor course academy"
+            },
+            "hospitality": {
+                "label": "Restaurant & hospitality",
+                "keywords": "cafe bar bakery hotel catering events wedding"
+            },
+            "trades": {
+                "label": "Trades & home services",
+                "keywords": "plumber electrician builder construction cleaning repair gardener painter"
+            },
+            "nonprofit": {
+                "label": "Nonprofit",
+                "keywords": "association ngo charity foundation church club"
+            },
+            "personal": {
+                "label": "Personal use",
+                "keywords": "myself me life hobby side project family home"
+            },
+            "student": {
+                "label": "Student",
+                "keywords": "study studies school university college phd thesis research learning"
+            }
+        },
+        "notifications": {
+            "title": "Notifications",
+            "description": "Know when a coworker needs you or is done. Nothing else.",
+            "allow": "Turn on notifications",
+            "exampleQuote": "The quote for Acme is ready. Shall I send it?",
+            "exampleReport": "Weekly report ready: 14 orders, 2 returns.",
+            "now": "now"
+        },
+        "team": {
+            "title": "Invite your team",
+            "description": "Your coworkers work for all of you. Inviting is free.",
+            "placeholder": "name@company.com",
+            "invite": "Invite",
+            "invited": "Invited",
+            "skip": "Skip for now",
+            "alreadyIn": "{email} is already in the workspace.",
+            "noSeat": "No seat left for {email}.",
+            "failed": "Could not invite {email}."
+        },
+        "apps": {
+            "title": "Your apps",
+            "description": "Pick the ones you already use. They go to your Vault, to connect later.",
+            "search": "Search apps",
+            "forYou": "For your line of work",
+            "none": "No app by that name.",
+            "cta": "{count, plural, one {Add # app} other {Add # apps}}"
+        },
+        "setup": {
+            "title": "Setting up your workspace",
+            "machine": "Booking your machine…",
+            "waking": "Waking up your Chief of Staff…",
+            "greeting": "Hi {name}, I’m your Chief of Staff",
+            "greetingNoName": "Hi, I’m your Chief of Staff",
+            "ready": "Let’s build your team together.",
+            "enter": "Let’s go",
+            "wait": "One moment",
+            "slow": "Your machine is taking longer than usual.",
+            "retry": "Try again",
+            "enterAnyway": "Go in anyway"
+        }
+    },
     "_context": {
-        "setup.blocked.body": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one).",
-        "intake.progress": "VoiceOver label of the step dots of the welcome questions.",
-        "intake.role.placeholder": "Example job title in an empty field.",
-        "intake.name.placeholder": "Example first name in an empty field.",
-        "setup.starting.title": "Title of the screen shown while the workspace is being prepared, right after the welcome questions.",
-        "setup.starting.body": "Line under that title. Never mentions a price, a card or a trial: the mobile app sells nothing."
+        "setup.blocked.body": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one)."
     }
 }

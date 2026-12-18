@@ -47,6 +47,7 @@ import mobileAuth from './mobileAuth.json'
 import mobileCards from './mobileCards.json'
 import mobileChat from './mobileChat.json'
 import mobileCommon from './mobileCommon.json'
+import mobileConnectors from './mobileConnectors.json'
 import mobileCoworker from './mobileCoworker.json'
 import mobileHitl from './mobileHitl.json'
 import mobileHome from './mobileHome.json'
@@ -72,4 +73,4 @@ import vault from './vault.json'
 import workspace from './workspace.json'
 import workspaceView from './workspaceView.json'
 
-export default { account, agent, agentSuggestions, apps, auth, billing, brain, builder, changelog, chat, chatErrors, common, computers, connections, data, desktop, desktopApp, desktopShell, dialogs, emails, errors, files, foreman, kit, landingAbout, landingBlog, landingCommon, landingCommunity, landingCompare, landingDownload, landingFeaturePages, landingFeatures, landingHome, landingIndustries, landingIndustryPages, landingPlans, landingPricing, landingResources, landingSections, landingTemplates, landingUseCases, landingWhiteLabel, layout, managed, mobileAuth, mobileCards, mobileChat, mobileCommon, mobileCoworker, mobileHitl, mobileHome, mobileOnboarding, mobileProviders, mobileSettings, mobileSteps, notifications, onboarding, organization, publicPages, published, push, rewind, services, storage, subRuns, templates, tools, ui, usage, vault, workspace, workspaceView }
+export default { account, agent, agentSuggestions, apps, auth, billing, brain, builder, changelog, chat, chatErrors, common, computers, connections, data, desktop, desktopApp, desktopShell, dialogs, emails, errors, files, foreman, kit, landingAbout, landingBlog, landingCommon, landingCommunity, landingCompare, landingDownload, landingFeaturePages, landingFeatures, landingHome, landingIndustries, landingIndustryPages, landingPlans, landingPricing, landingResources, landingSections, landingTemplates, landingUseCases, landingWhiteLabel, layout, managed, mobileAuth, mobileCards, mobileChat, mobileCommon, mobileConnectors, mobileCoworker, mobileHitl, mobileHome, mobileOnboarding, mobileProviders, mobileSettings, mobileSteps, notifications, onboarding, organization, publicPages, published, push, rewind, services, storage, subRuns, templates, tools, ui, usage, vault, workspace, workspaceView }

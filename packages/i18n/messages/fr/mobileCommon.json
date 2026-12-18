@@ -13,7 +13,8 @@
         "cancel": "Annuler",
         "done": "OK",
         "share": "Partager",
-        "update": "Mettre à jour"
+        "update": "Mettre à jour",
+        "clear": "Effacer"
     },
     "errors": {
         "tryAgainShortly": "Réessayez dans un instant.",

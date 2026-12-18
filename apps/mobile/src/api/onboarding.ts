@@ -30,3 +30,12 @@ export async function engineAnswers(caller: Caller): Promise<boolean> {
 export async function finishOnboarding(caller: Caller): Promise<void> {
     await hub(mobileApi.finishOnboarding, caller)
 }
+
+export async function saveOnboardingApps(caller: Caller, apps: string[]): Promise<void> {
+    await hub(mobileApi.saveOnboardingApps, { ...caller, body: { apps } })
+}
+
+// The link comes back only where the hub sends no email, for the person to pass on.
+export async function inviteMember(caller: Caller, email: string): Promise<{ inviteUrl: string | null }> {
+    return hub(mobileApi.inviteMember, { ...caller, body: { email } })
+}

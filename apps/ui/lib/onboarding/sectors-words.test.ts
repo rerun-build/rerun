@@ -1,9 +1,8 @@
 import messages from '@rerun/i18n/messages/en/onboarding.json'
 import fr from '@rerun/i18n/messages/fr/onboarding.json'
-import { isTemplateCategory } from '@rerun/contracts'
+import { FIRST_SECTORS, isAgencySector, isOwnUse, isTemplateCategory, searchSectors, sectorById, type SectorId, SECTORS } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { FIRST_SECTORS, isAgencySector, isOwnUse, searchSectors, sectorById, SECTORS, type SectorId } from './sectors'
 
 const wordsIn = (pack: { sectors: Record<SectorId, { label: string; keywords: string }> }) => (id: SectorId) => `${pack.sectors[id].label} ${pack.sectors[id].keywords}`
 const found = (query: string, pack: Parameters<typeof wordsIn>[0] = messages) => searchSectors(query, wordsIn(pack)).map(sector => sector.id)

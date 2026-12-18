@@ -13,7 +13,8 @@
         "cancel": "Cancel",
         "done": "Done",
         "share": "Share",
-        "update": "Update"
+        "update": "Update",
+        "clear": "Clear"
     },
     "errors": {
         "tryAgainShortly": "Try again in a moment.",

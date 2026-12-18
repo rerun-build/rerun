@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "Wie heißt die Website deiner Firma?",
-                "description": "Wir lesen sie, um zu verstehen, was du verkaufst und an wen."
-            },
-            "industry": {
-                "title": "In welcher Branche arbeitest du?",
-                "description": "Davon hängt ab, welche Teams wir auf dein Board setzen."
-            },
-            "role": {
-                "title": "Und was machst du dort?",
-                "description": "Davon hängt ab, wen wir zuerst für dich bauen."
-            },
-            "name": {
-                "title": "Zum Schluss: dein Vorname?",
-                "description": "Damit wir nicht mit einem Workspace reden."
-            }
-        },
-        "progress": "Frage {current} von {total}",
-        "website": {
-            "label": "Website des Unternehmens",
-            "placeholder": "acme.com",
-            "none": "Ich habe keine Website"
-        },
-        "industry": {
-            "placeholder": "Deine Branche"
-        },
-        "industries": {
-            "agencies": "Agenturen",
-            "ecommerce": "E-Commerce",
-            "saas": "SaaS",
-            "sales": "Vertrieb",
-            "recruiting": "Recruiting",
-            "real-estate": "Immobilien",
-            "legal": "Recht & Compliance",
-            "creators": "Creator",
-            "productivity": "Produktivität",
-            "other": "Sonstiges"
-        },
-        "role": {
-            "placeholder": "Head of Growth"
-        },
-        "name": {
-            "placeholder": "Max"
-        },
-        "back": "Zurück",
-        "next": "Weiter",
-        "continue": "Weiter",
-        "saveFailed": "Speichern fehlgeschlagen. Versuch es noch mal."
-    },
     "setup": {
-        "starting": {
-            "title": "Dein Workspace wird eingerichtet",
-            "body": "Dein Chief of Staff wird geweckt…"
-        },
-        "failed": {
-            "title": "Das hat nicht geklappt",
-            "body": "Nichts ist verloren. Versuch es gleich noch mal."
-        },
         "blocked": {
             "title": "Dieser Workspace kann hier nicht starten",
             "body": "Schließe die Einrichtung auf {host} ab."
-        },
-        "tryAgain": "Erneut versuchen"
+        }
     },
     "waitlist": {
         "title": "Wir sind gerade voll ausgelastet",
@@ -76,5 +16,138 @@
     "update": {
         "title": "Update erforderlich",
         "body": "Diese Version wird nicht mehr unterstützt."
+    },
+    "questions": {
+        "back": "Zurück",
+        "progress": "Frage {current} von {total}",
+        "continue": "Weiter",
+        "later": "Später",
+        "saveFailed": "Speichern fehlgeschlagen",
+        "name": {
+            "title": "Dein Vorname",
+            "placeholder": "Vorname"
+        },
+        "sector": {
+            "title": "Deine Branche",
+            "description": "Wähle die passendste oder suche deine.",
+            "placeholder": "Branche suchen",
+            "more": "Alle {count} Branchen anzeigen",
+            "use": "„{words}“ verwenden",
+            "siteHint": "Wir lesen {site}, um zu verstehen, was du machst."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Freelance",
+                "keywords": "solo unabhängig selbstständig freiberuflich freelancer einzelperson"
+            },
+            "agency": {
+                "label": "Agentur",
+                "keywords": "studio marketing design branding web entwicklung pr kommunikation werbung"
+            },
+            "consulting": {
+                "label": "Beratung & Coaching",
+                "keywords": "berater coach trainer mentor"
+            },
+            "creators": {
+                "label": "Creator & Medien",
+                "keywords": "youtube podcast newsletter influencer content autor künstler musiker fotograf"
+            },
+            "ecommerce": {
+                "label": "Onlineshop",
+                "keywords": "shop laden shopify amazon etsy handel d2c marke dropshipping"
+            },
+            "saas": {
+                "label": "Software & Tech",
+                "keywords": "startup software app saas entwickler it plattform"
+            },
+            "sales": {
+                "label": "Vertrieb & B2B",
+                "keywords": "vertrieb team geschäftsentwicklung leadgenerierung outbound"
+            },
+            "real-estate": {
+                "label": "Immobilien",
+                "keywords": "makler immobilie vermietung vermieter airbnb"
+            },
+            "legal": {
+                "label": "Recht & Compliance",
+                "keywords": "anwalt rechtsanwalt kanzlei notar"
+            },
+            "finance": {
+                "label": "Buchhaltung & Finanzen",
+                "keywords": "buchhalter steuer cfo investment bank versicherung"
+            },
+            "recruiting": {
+                "label": "Recruiting & HR",
+                "keywords": "recruiter einstellung personal talent mitarbeiter"
+            },
+            "health": {
+                "label": "Gesundheit & Wellness",
+                "keywords": "arzt zahnarzt praxis therapeut physio fitnessstudio yoga fitness kosmetik salon spa"
+            },
+            "education": {
+                "label": "Bildung & Weiterbildung",
+                "keywords": "schule lehrer nachhilfe kurs akademie"
+            },
+            "hospitality": {
+                "label": "Gastronomie & Hotellerie",
+                "keywords": "café bar bäckerei hotel catering events hochzeit"
+            },
+            "trades": {
+                "label": "Handwerk & Haushaltsdienste",
+                "keywords": "klempner elektriker bau reinigung reparatur gärtner maler"
+            },
+            "nonprofit": {
+                "label": "Non-Profit",
+                "keywords": "verein ngo wohltätigkeit stiftung kirche club"
+            },
+            "personal": {
+                "label": "Privat",
+                "keywords": "ich selbst leben hobby nebenprojekt familie zuhause"
+            },
+            "student": {
+                "label": "Studium",
+                "keywords": "studium schule universität hochschule doktorarbeit abschlussarbeit forschung lernen"
+            }
+        },
+        "notifications": {
+            "title": "Benachrichtigungen",
+            "description": "Erfahre, wann ein Coworker dich braucht oder fertig ist. Sonst nichts.",
+            "allow": "Benachrichtigungen aktivieren",
+            "exampleQuote": "Das Angebot für Acme ist fertig. Soll ich es senden?",
+            "exampleReport": "Wochenbericht fertig: 14 Bestellungen, 2 Rücksendungen.",
+            "now": "jetzt"
+        },
+        "team": {
+            "title": "Lade dein Team ein",
+            "description": "Deine Coworker arbeiten für euch alle. Einladen ist kostenlos.",
+            "placeholder": "name@firma.de",
+            "invite": "Einladen",
+            "invited": "Eingeladen",
+            "skip": "Vorerst überspringen",
+            "alreadyIn": "{email} ist schon im Workspace.",
+            "noSeat": "Kein Platz mehr für {email}.",
+            "failed": "{email} nicht eingeladen."
+        },
+        "apps": {
+            "title": "Deine Apps",
+            "description": "Wähle die, die du schon nutzt. Sie landen in deinem Vault und werden später verbunden.",
+            "search": "Apps suchen",
+            "forYou": "Für deine Branche",
+            "none": "Keine App mit diesem Namen.",
+            "cta": "{count, plural, one {# App hinzufügen} other {# Apps hinzufügen}}"
+        },
+        "setup": {
+            "title": "Dein Workspace wird eingerichtet",
+            "machine": "Deine Maschine wird gebucht…",
+            "waking": "Dein Chief of Staff wacht auf…",
+            "greeting": "Hallo {name}, ich bin dein Chief of Staff",
+            "greetingNoName": "Hallo, ich bin dein Chief of Staff",
+            "ready": "Lass uns gemeinsam dein Team aufbauen.",
+            "enter": "Los geht’s",
+            "wait": "Einen Moment",
+            "slow": "Deine Maschine braucht länger als üblich.",
+            "retry": "Erneut versuchen",
+            "enterAnyway": "Trotzdem weiter"
+        }
     }
 }

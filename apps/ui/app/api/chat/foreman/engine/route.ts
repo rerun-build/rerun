@@ -1,7 +1,8 @@
 import { FOREMAN_AGENT_ID, isCallPickUp, parseHitlReply, reasoningEffortSchema, SESSION_ARCHIVED, type SessionKind, voiceCallSchema } from '@rerun/contracts'
 
-import { actorFromContext, assertRunInReach, runSessionsInReach } from '@/app/api/_auth/access'
+import { actorFromContext, assertRunInReach, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
 import { resolveAgentTarget, type AgentChatTarget } from '@/app/api/_services/chat.service'
+import { addPickedAppsToVault } from '@/app/api/_services/vault-install.service'
 import { sendTurn } from '@/lib/chat/send-turn'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
@@ -130,7 +131,8 @@ export async function POST(req: Request): Promise<Response> {
         started: async () => {
             if (!greeting && !relaunch) return
             const answers = await readAnswers(ctx)
-            const onboarding = greeting ? { ...answers.onboarding, greetPending: false } : answers.onboarding
+            const appsFiled = greeting && answers.onboarding?.appsPending ? await filePendingApps(answers.tools ?? [], actorFromContext(ctx)) : false
+            const onboarding = greeting ? { ...answers.onboarding, greetPending: false, ...(appsFiled ? { appsPending: false } : {}) } : answers.onboarding
             const foreman = relaunch ? { ...answers.foreman, subscriptionOffer: { ...answers.foreman?.subscriptionOffer, relaunchedAt: new Date().toISOString() } } : answers.foreman
             await writeAnswers(ctx, { ...answers, onboarding, foreman }, false)
         },
@@ -198,4 +200,16 @@ export async function DELETE(req: Request): Promise<Response> {
         return Response.json({ error: err instanceof Error ? err.message : 'Failed to stop the run' }, { status: 502 })
     }
     return Response.json({ ok: true })
+}
+
+// The machine took the greeting turn, so its Vault answers: the apps picked on the phone that the close
+// of the onboarding could not file go there now. True once filed; a failure keeps them in `tools`, which the Chief of Staff reads.
+async function filePendingApps(slugs: string[], actor: Actor): Promise<boolean> {
+    try {
+        await addPickedAppsToVault(slugs, actor)
+        return true
+    } catch (err) {
+        console.error('[foreman] the apps picked at the onboarding were not filed in the Vault', err instanceof Error ? err.message : err)
+        return false
+    }
 }

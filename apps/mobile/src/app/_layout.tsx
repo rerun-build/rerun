@@ -140,8 +140,11 @@ function App() {
                                             <Stack.Screen name="coworker/[id]/table" options={sheetOptions(scheme, [0.6, 1])} />
                                             <Stack.Screen name="coworker/[id]/apps" />
                                             <Stack.Screen name="coworker/[id]/catalog" />
+                                            <Stack.Screen name="vault/index" />
+                                            <Stack.Screen name="connectors/[category]" />
+                                            <Stack.Screen name="connectors/connect" options={sheetOptions(scheme, 'fitToContents')} />
+                                            <Stack.Screen name="connectors/entry" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="box/[id]" />
-                                            <Stack.Screen name="coworker/[id]/add-app" />
                                             <Stack.Screen name="coworker/[id]/routines" />
                                             <Stack.Screen name="coworker/[id]/notifications" />
                                             <Stack.Screen name="coworker/[id]/look" options={sheetOptions(scheme, [1])} />

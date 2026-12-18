@@ -100,28 +100,6 @@
         "pausedMessage": "요금제에 남은 동료 자리가 없어요. rerun.build에서 Pro를 시작하면 동료를 무제한으로 쓸 수 있어요.",
         "failed": "동료를 만들지 못했어요"
     },
-    "catalog": {
-        "title": "{name}에 앱 추가",
-        "back": "뒤로",
-        "search": "앱 검색",
-        "add": "추가",
-        "added": "추가됨",
-        "empty": "추가할 앱이 없습니다.",
-        "noMatch": "“{query}”와 일치하는 앱이 없습니다.",
-        "webOnly": "이 앱은 웹에서 계정을 선택합니다. {host}에서 추가하세요.",
-        "addFailed": "{name}을(를) 추가할 수 없습니다",
-        "categories": {
-            "payments": "결제",
-            "ecommerce": "이커머스",
-            "crm": "CRM",
-            "marketing": "마케팅",
-            "seo": "SEO",
-            "analytics": "분석",
-            "dev": "개발",
-            "productivity": "생산성",
-            "other": "기타"
-        }
-    },
     "look": {
         "title": "외형",
         "cancel": "취소",

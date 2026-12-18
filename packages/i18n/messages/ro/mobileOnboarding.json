@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "Care este site-ul companiei?",
-                "description": "Îl citim ca să aflăm ce vindeți și cui vindeți."
-            },
-            "industry": {
-                "title": "În ce domeniu activați?",
-                "description": "Așa alegem echipele de pe panoul dumneavoastră."
-            },
-            "role": {
-                "title": "Și ce rol aveți acolo?",
-                "description": "De aici alegem pentru cine construim primul coworker."
-            },
-            "name": {
-                "title": "Ultima întrebare: prenumele dumneavoastră?",
-                "description": "Ca să nu vorbim cu un spațiu de lucru."
-            }
-        },
-        "progress": "Întrebarea {current} din {total}",
-        "website": {
-            "label": "Site-ul companiei",
-            "placeholder": "acme.com",
-            "none": "Nu am un site"
-        },
-        "industry": {
-            "placeholder": "Domeniul dumneavoastră"
-        },
-        "industries": {
-            "agencies": "Agenții",
-            "ecommerce": "E-commerce",
-            "saas": "SaaS",
-            "sales": "Vânzări",
-            "recruiting": "Recrutare",
-            "real-estate": "Imobiliare",
-            "legal": "Juridic și conformitate",
-            "creators": "Creatori de conținut",
-            "productivity": "Productivitate",
-            "other": "Altul"
-        },
-        "role": {
-            "placeholder": "Director de creștere"
-        },
-        "name": {
-            "placeholder": "Andrei"
-        },
-        "back": "Înapoi",
-        "next": "Înainte",
-        "continue": "Continuați",
-        "saveFailed": "Nu am putut salva. Încercați din nou."
-    },
     "setup": {
-        "starting": {
-            "title": "Pregătim spațiul de lucru",
-            "body": "Îl trezim pe Chief of Staff…"
-        },
-        "failed": {
-            "title": "Operațiunea nu a reușit",
-            "body": "Nu s-a pierdut nimic. Încercați din nou peste câteva momente."
-        },
         "blocked": {
             "title": "Acest spațiu de lucru nu poate porni aici",
             "body": "Finalizați configurarea pe {host}."
-        },
-        "tryAgain": "Încercați din nou"
+        }
     },
     "waitlist": {
         "title": "Momentan suntem la capacitate maximă",
@@ -76,5 +16,138 @@
     "update": {
         "title": "Actualizare necesară",
         "body": "Această versiune nu mai este acceptată."
+    },
+    "questions": {
+        "back": "Înapoi",
+        "progress": "Întrebarea {current} din {total}",
+        "continue": "Continuați",
+        "later": "Mai târziu",
+        "saveFailed": "Nu s-a putut salva. Reîncercați.",
+        "name": {
+            "title": "Prenumele dumneavoastră",
+            "placeholder": "Prenume"
+        },
+        "sector": {
+            "title": "Domeniul dumneavoastră",
+            "description": "Alegeți unul sau căutați.",
+            "placeholder": "Căutați domeniul",
+            "more": "Vedeți toate cele {count} domenii",
+            "use": "Folosiți „{words}”",
+            "siteHint": "Vom citi {site} pentru a înțelege ce faceți."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Liber profesionist",
+                "keywords": "solo independent pfa freelancer colaborator o persoană"
+            },
+            "agency": {
+                "label": "Agenție",
+                "keywords": "studio marketing design branding web dezvoltare pr comunicare publicitate"
+            },
+            "consulting": {
+                "label": "Consultanță și coaching",
+                "keywords": "consultant coach consilier trainer mentor"
+            },
+            "creators": {
+                "label": "Creatori și media",
+                "keywords": "youtube podcast newsletter influencer conținut redactor autor artist muzician fotograf"
+            },
+            "ecommerce": {
+                "label": "Magazin online",
+                "keywords": "magazin shop shopify amazon etsy retail d2c brand dropshipping"
+            },
+            "saas": {
+                "label": "Software și tehnologie",
+                "keywords": "startup software aplicație saas dezvoltator it platformă"
+            },
+            "sales": {
+                "label": "Vânzări și B2B",
+                "keywords": "vânzări echipă comercială dezvoltare afaceri generare de lead-uri outbound"
+            },
+            "real-estate": {
+                "label": "Imobiliare",
+                "keywords": "agent imobiliar broker proprietate chirie proprietar airbnb"
+            },
+            "legal": {
+                "label": "Juridic și conformitate",
+                "keywords": "avocat cabinet de avocatură drept notar"
+            },
+            "finance": {
+                "label": "Contabilitate și finanțe",
+                "keywords": "contabil contabilitate taxe cfo investiții bancă asigurări"
+            },
+            "recruiting": {
+                "label": "Recrutare și resurse umane",
+                "keywords": "recrutor angajare personal talente oameni"
+            },
+            "health": {
+                "label": "Sănătate și bunăstare",
+                "keywords": "medic stomatolog clinică terapeut kinetoterapeut sală yoga fitness înfrumusețare salon spa"
+            },
+            "education": {
+                "label": "Educație și instruire",
+                "keywords": "școală profesor meditator curs academie"
+            },
+            "hospitality": {
+                "label": "Restaurante și ospitalitate",
+                "keywords": "cafenea bar brutărie hotel catering evenimente nuntă"
+            },
+            "trades": {
+                "label": "Meserii și servicii",
+                "keywords": "instalator electrician constructor construcții curățenie reparații grădinar zugrav"
+            },
+            "nonprofit": {
+                "label": "ONG",
+                "keywords": "asociație ong caritate fundație biserică club"
+            },
+            "personal": {
+                "label": "Uz personal",
+                "keywords": "eu viață hobby proiect personal familie casă"
+            },
+            "student": {
+                "label": "Student",
+                "keywords": "studii școală universitate facultate doctorat teză cercetare învățare"
+            }
+        },
+        "notifications": {
+            "title": "Notificări",
+            "description": "Aflați când un coworker vă cere ceva sau a terminat.",
+            "allow": "Activați notificările",
+            "exampleQuote": "Oferta pentru Acme este gata. O trimit?",
+            "exampleReport": "Raport săptămânal gata: 14 comenzi, 2 retururi.",
+            "now": "acum"
+        },
+        "team": {
+            "title": "Invitați echipa",
+            "description": "Coworkerii lucrează pentru toți. Invitarea este gratuită.",
+            "placeholder": "nume@companie.com",
+            "invite": "Invitați",
+            "invited": "Invitat",
+            "skip": "Omiteți deocamdată",
+            "alreadyIn": "{email} este deja în spațiul de lucru.",
+            "noSeat": "Nu mai există loc pentru {email}.",
+            "failed": "Nu s-a putut invita {email}."
+        },
+        "apps": {
+            "title": "Aplicații",
+            "description": "Alegeți-le pe cele pe care le folosiți deja. Intră în Vault, de conectat mai târziu.",
+            "search": "Căutați aplicații",
+            "forYou": "Pentru domeniul dumneavoastră",
+            "none": "Nicio aplicație cu acest nume.",
+            "cta": "{count, plural, one {Adăugați # app} other {Adăugați # app-uri}}"
+        },
+        "setup": {
+            "title": "Se pregătește spațiul de lucru",
+            "machine": "Se rezervă mașina…",
+            "waking": "Se trezește Chief of Staff…",
+            "greeting": "Bună, {name}, sunt Chief of Staff",
+            "greetingNoName": "Bună, sunt Chief of Staff",
+            "ready": "Să construim echipa împreună.",
+            "enter": "Începem",
+            "wait": "Un moment",
+            "slow": "Mașina durează mai mult decât de obicei.",
+            "retry": "Reîncercați",
+            "enterAnyway": "Intrați oricum"
+        }
     }
 }

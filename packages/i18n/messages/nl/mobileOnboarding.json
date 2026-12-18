@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "Wat is de website van je bedrijf?",
-                "description": "We lezen die om te leren wat je verkoopt en aan wie."
-            },
-            "industry": {
-                "title": "In welke branche werk je?",
-                "description": "Dat bepaalt welke teams we op je board zetten."
-            },
-            "role": {
-                "title": "En wat doe je daar?",
-                "description": "Dat bepaalt wie we als eerste voor je bouwen."
-            },
-            "name": {
-                "title": "Laatste vraag: je voornaam?",
-                "description": "Dan praten we niet met een workspace."
-            }
-        },
-        "progress": "Vraag {current} van {total}",
-        "website": {
-            "label": "Bedrijfswebsite",
-            "placeholder": "acme.com",
-            "none": "Ik heb geen website"
-        },
-        "industry": {
-            "placeholder": "Je branche"
-        },
-        "industries": {
-            "agencies": "Bureaus",
-            "ecommerce": "E-commerce",
-            "saas": "SaaS",
-            "sales": "Sales",
-            "recruiting": "Recruitment",
-            "real-estate": "Vastgoed",
-            "legal": "Juridisch & compliance",
-            "creators": "Creators",
-            "productivity": "Productiviteit",
-            "other": "Anders"
-        },
-        "role": {
-            "placeholder": "Head of Growth"
-        },
-        "name": {
-            "placeholder": "Jan"
-        },
-        "back": "Terug",
-        "next": "Volgende",
-        "continue": "Doorgaan",
-        "saveFailed": "Dat konden we niet opslaan. Probeer het opnieuw."
-    },
     "setup": {
-        "starting": {
-            "title": "Je workspace wordt ingericht",
-            "body": "Je Chief of Staff wordt wakker…"
-        },
-        "failed": {
-            "title": "Dat is niet gelukt",
-            "body": "Er is niets verloren. Probeer het zo opnieuw."
-        },
         "blocked": {
             "title": "Deze workspace kan hier niet starten",
             "body": "Rond de inrichting af op {host}."
-        },
-        "tryAgain": "Opnieuw proberen"
+        }
     },
     "waitlist": {
         "title": "We zitten op dit moment vol",
@@ -76,5 +16,138 @@
     "update": {
         "title": "Update vereist",
         "body": "Deze versie wordt niet meer ondersteund."
+    },
+    "questions": {
+        "back": "Terug",
+        "progress": "Vraag {current} van {total}",
+        "continue": "Doorgaan",
+        "later": "Later",
+        "saveFailed": "Opslaan mislukt. Probeer het opnieuw.",
+        "name": {
+            "title": "Je voornaam",
+            "placeholder": "Voornaam"
+        },
+        "sector": {
+            "title": "Jouw branche",
+            "description": "Kies de dichtstbijzijnde of zoek de jouwe.",
+            "placeholder": "Zoek je branche",
+            "more": "Alle {count} branches bekijken",
+            "use": "“{words}” gebruiken",
+            "siteHint": "We lezen {site} om te begrijpen wat je doet."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Freelance",
+                "keywords": "solo zelfstandige zzp freelancer één persoon"
+            },
+            "agency": {
+                "label": "Bureau",
+                "keywords": "studio marketing design branding web ontwikkeling pr communicatie reclame"
+            },
+            "consulting": {
+                "label": "Advies en coaching",
+                "keywords": "consultant coach adviseur trainer mentor"
+            },
+            "creators": {
+                "label": "Creators en media",
+                "keywords": "youtube podcast nieuwsbrief influencer content schrijver auteur kunstenaar muzikant fotograaf"
+            },
+            "ecommerce": {
+                "label": "Webwinkel",
+                "keywords": "winkel shop shopify amazon etsy retail d2c merk dropshipping"
+            },
+            "saas": {
+                "label": "Software en tech",
+                "keywords": "startup software app saas ontwikkelaar it platform"
+            },
+            "sales": {
+                "label": "Sales en B2B",
+                "keywords": "verkoop salesteam business development leadgeneratie outbound"
+            },
+            "real-estate": {
+                "label": "Vastgoed",
+                "keywords": "makelaar bemiddelaar woning verhuur verhuurder airbnb"
+            },
+            "legal": {
+                "label": "Juridisch en compliance",
+                "keywords": "advocaat advocatenkantoor recht notaris"
+            },
+            "finance": {
+                "label": "Boekhouding en financiën",
+                "keywords": "accountant boekhouder belasting cfo beleggen bank verzekering"
+            },
+            "recruiting": {
+                "label": "Werving en HR",
+                "keywords": "recruiter werving uitzendbureau talent mensen"
+            },
+            "health": {
+                "label": "Gezondheid en welzijn",
+                "keywords": "arts tandarts kliniek therapeut fysio sportschool yoga fitness schoonheid salon spa"
+            },
+            "education": {
+                "label": "Onderwijs en training",
+                "keywords": "school leraar docent bijles cursus academie"
+            },
+            "hospitality": {
+                "label": "Horeca",
+                "keywords": "café bar bakkerij hotel catering evenementen bruiloft"
+            },
+            "trades": {
+                "label": "Vakmensen en diensten aan huis",
+                "keywords": "loodgieter elektricien bouwer bouw schoonmaak reparatie hovenier schilder"
+            },
+            "nonprofit": {
+                "label": "Non-profit",
+                "keywords": "vereniging ngo goed doel stichting kerk club"
+            },
+            "personal": {
+                "label": "Persoonlijk gebruik",
+                "keywords": "ik leven hobby bijproject gezin huis"
+            },
+            "student": {
+                "label": "Student",
+                "keywords": "studie studies school universiteit hogeschool promotie scriptie onderzoek leren"
+            }
+        },
+        "notifications": {
+            "title": "Meldingen",
+            "description": "Weet wanneer een coworker je nodig heeft of klaar is. Verder niets.",
+            "allow": "Meldingen aanzetten",
+            "exampleQuote": "De offerte voor Acme is klaar. Zal ik hem versturen?",
+            "exampleReport": "Weekrapport klaar: 14 bestellingen, 2 retouren.",
+            "now": "nu"
+        },
+        "team": {
+            "title": "Nodig je team uit",
+            "description": "Je coworkers werken voor jullie allemaal. Uitnodigen is gratis.",
+            "placeholder": "naam@bedrijf.nl",
+            "invite": "Uitnodigen",
+            "invited": "Uitgenodigd",
+            "skip": "Nu overslaan",
+            "alreadyIn": "{email} zit al in de workspace.",
+            "noSeat": "Geen plek meer voor {email}.",
+            "failed": "{email} kon niet worden uitgenodigd."
+        },
+        "apps": {
+            "title": "Je apps",
+            "description": "Kies de apps die je al gebruikt. Ze gaan in je Vault, om later te verbinden.",
+            "search": "Apps zoeken",
+            "forYou": "Voor jouw branche",
+            "none": "Geen app met die naam.",
+            "cta": "{count, plural, one {# app toevoegen} other {# apps toevoegen}}"
+        },
+        "setup": {
+            "title": "Je workspace wordt klaargezet",
+            "machine": "Je machine reserveren…",
+            "waking": "Je Chief of Staff wakker maken…",
+            "greeting": "Hoi {name}, ik ben je Chief of Staff",
+            "greetingNoName": "Hoi, ik ben je Chief of Staff",
+            "ready": "Laten we samen je team bouwen.",
+            "enter": "Aan de slag",
+            "wait": "Een moment",
+            "slow": "Je machine doet er langer over dan normaal.",
+            "retry": "Opnieuw proberen",
+            "enterAnyway": "Toch doorgaan"
+        }
     }
 }

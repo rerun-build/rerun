@@ -30,6 +30,7 @@ const provider = vi.hoisted(() => ({
     startCardlessTrial: vi.fn<typeof import('@/ee/services/billing').startCardlessTrial>(),
     updateUserById: vi.fn(async (_id: string, _attributes: { user_metadata: Record<string, string> }) => ({ data: { user: null }, error: null })),
     fetch: vi.fn<typeof fetch>(),
+    addPickedAppsToVault: vi.fn<typeof import('@/app/api/_services/vault-install.service').addPickedAppsToVault>(),
 }))
 
 vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal, { admin: true }))
@@ -61,6 +62,8 @@ vi.mock('@/lib/engine/client', async importOriginal => ({
 }))
 vi.mock('@/lib/company/firecrawl', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/company/firecrawl')>()), scrapeCompanySite: provider.scrapeCompanySite }))
 vi.mock('@/lib/company/analyze', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/company/analyze')>()), analyzeCompany: provider.analyzeCompany }))
+// The Vault lives on the machine: what the onboarding files there has its own tests.
+vi.mock('@/app/api/_services/vault-install.service', async importOriginal => ({ ...(await importOriginal<typeof import('@/app/api/_services/vault-install.service')>()), addPickedAppsToVault: provider.addPickedAppsToVault }))
 // The real one creates the Stripe customer and subscription, then applies it to the workspace through
 // the whole billing webhook path: it has its own tests. Its refusals are thrown below as it throws them.
 vi.mock('@/ee/services/billing', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/services/billing')>()), startCardlessTrial: provider.startCardlessTrial }))
@@ -85,6 +88,7 @@ let tables: {
     space_members: Rows<'space_members'>
     sessions: Rows<'sessions'>
     foreman_conversations: Rows<'foreman_conversations'>
+    services: Rows<'services'>
     'rpc:unseen_runs': Database['public']['Functions']['unseen_runs']['Returns']
 }
 
@@ -124,6 +128,7 @@ describe('the onboarding of the mobile app', () => {
             space_members: [],
             sessions: [],
             foreman_conversations: [],
+            services: [{ slug: 'shopify', enabled: true }, { slug: 'gmail', enabled: true }, { slug: 'retired', enabled: false }],
             'rpc:unseen_runs': [],
         }
         state.failingWrite = null
@@ -167,6 +172,19 @@ describe('the onboarding of the mobile app', () => {
             expect(onboardingWrites()).toEqual([expect.objectContaining({ company_url: 'https://atelier-nord.fr', company_name: 'Atelier Nord', industry: 'agencies', position: 'Founder' })])
             expect(provider.updateUserById).toHaveBeenCalledWith('user-ada', { user_metadata: { first_name: 'Ada', full_name: 'Ada Lovelace' } })
             expect(provider.triggerTask).toHaveBeenCalledWith('explore-company', { workspaceId: 7, url: 'https://atelier-nord.fr' }, expect.anything())
+        })
+
+        it('files a line of work picked from the phone\'s list under its industry', async () => {
+            const { POST } = await import('@/app/api/v1/onboarding/intake/route')
+            await expectContract(mobileApi.saveOnboardingIntake, await callRoute(POST, mobileApi.saveOnboardingIntake, { body: intake({ sector: 'ecommerce', firstName: 'Ada' }) }))
+            expect(onboardingWrites()).toEqual([expect.objectContaining({ industry: 'ecommerce', onboarding: expect.objectContaining({ sector: 'ecommerce' }) })])
+        })
+
+        it('keeps the apps picked at the last question, the catalog\'s only, in their order', async () => {
+            const { POST } = await import('@/app/api/v1/onboarding/apps/route')
+            const res = await callRoute(POST, mobileApi.saveOnboardingApps, { body: { apps: ['gmail', 'doctolib', 'shopify', 'retired', 'gmail'] } })
+            await expectContract(mobileApi.saveOnboardingApps, res)
+            expect(onboardingWrites()).toEqual([expect.objectContaining({ tools: ['gmail', 'shopify'] })])
         })
 
         it('guesses the industry of a site while the questions are answered', async () => {
@@ -231,6 +249,22 @@ describe('the onboarding of the mobile app', () => {
             await expectContract(mobileApi.finishOnboarding, res)
             expect(onboardingWrites()).toEqual([{ onboarding: { greetPending: true } }])
             expect(state.db?.writes('workspaces').map(write => Object.keys(write.payload as object))).toEqual([['onboarded_at']])
+        })
+
+        it('files the apps picked in the Vault, to connect, once the machine is up', async () => {
+            tables.workspace_onboarding = [{ workspace_id: 7, answers: { tools: ['gmail', 'shopify'] } }]
+            provider.addPickedAppsToVault.mockResolvedValue(['gmail', 'shopify'])
+            const { POST } = await import('@/app/api/v1/onboarding/finish/route')
+            await expectContract(mobileApi.finishOnboarding, await callRoute(POST, mobileApi.finishOnboarding))
+            expect(provider.addPickedAppsToVault).toHaveBeenCalledWith(['gmail', 'shopify'], expect.objectContaining({ workspaceId: 7 }))
+        })
+
+        it('closes the onboarding even when the Vault could not take the apps, and keeps them for the first turn', async () => {
+            tables.workspace_onboarding = [{ workspace_id: 7, answers: { tools: ['gmail'] } }]
+            provider.addPickedAppsToVault.mockRejectedValue(new Error('the machine is still booting'))
+            const { POST } = await import('@/app/api/v1/onboarding/finish/route')
+            expect((await callRoute(POST, mobileApi.finishOnboarding)).status).toBe(204)
+            expect(onboardingWrites().at(-1)).toEqual(expect.objectContaining({ tools: ['gmail'], onboarding: expect.objectContaining({ appsPending: true }) }))
         })
 
         it('answers the failure when the onboarding could not be closed', async () => {

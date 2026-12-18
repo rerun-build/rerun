@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "Quel est le site de votre entreprise ?",
-                "description": "Nous le lisons pour savoir ce que vous vendez et à qui."
-            },
-            "industry": {
-                "title": "Dans quel secteur travaillez-vous ?",
-                "description": "Il décide des équipes que nous dessinons sur votre board."
-            },
-            "role": {
-                "title": "Et quel est votre rôle ?",
-                "description": "Il décide de qui est créé en premier pour vous."
-            },
-            "name": {
-                "title": "Dernière question : votre prénom ?",
-                "description": "Pour ne pas parler à un workspace."
-            }
-        },
-        "progress": "Question {current} sur {total}",
-        "website": {
-            "label": "Site de l'entreprise",
-            "placeholder": "acme.com",
-            "none": "Je n'ai pas de site web"
-        },
-        "industry": {
-            "placeholder": "Votre secteur d'activité"
-        },
-        "industries": {
-            "agencies": "Agences",
-            "ecommerce": "E-commerce",
-            "saas": "SaaS",
-            "sales": "Ventes",
-            "recruiting": "Recrutement",
-            "real-estate": "Immobilier",
-            "legal": "Juridique et conformité",
-            "creators": "Créateurs",
-            "productivity": "Productivité",
-            "other": "Autre"
-        },
-        "role": {
-            "placeholder": "Responsable croissance"
-        },
-        "name": {
-            "placeholder": "Jean"
-        },
-        "back": "Retour",
-        "next": "Suivant",
-        "continue": "Continuer",
-        "saveFailed": "Impossible d'enregistrer. Réessayez."
-    },
     "setup": {
-        "starting": {
-            "title": "Préparation de votre workspace",
-            "body": "Réveil de votre Chief of Staff…"
-        },
-        "failed": {
-            "title": "Cela n'a pas abouti",
-            "body": "Rien n'a été perdu. Réessayez dans un instant."
-        },
         "blocked": {
             "title": "Ce workspace ne peut pas démarrer ici",
             "body": "Terminez sa configuration sur {host}."
-        },
-        "tryAgain": "Réessayer"
+        }
     },
     "waitlist": {
         "title": "Nous sommes à pleine capacité pour le moment",
@@ -76,5 +16,138 @@
     "update": {
         "title": "Mise à jour requise",
         "body": "Cette version n'est plus prise en charge."
+    },
+    "questions": {
+        "back": "Retour",
+        "progress": "Question {current} sur {total}",
+        "continue": "Continuer",
+        "later": "Plus tard",
+        "saveFailed": "Enregistrement impossible. Réessayez.",
+        "name": {
+            "title": "Votre prénom",
+            "placeholder": "Prénom"
+        },
+        "sector": {
+            "title": "Votre métier",
+            "description": "Choisissez le plus proche, ou cherchez le vôtre.",
+            "placeholder": "Cherchez votre métier",
+            "more": "Voir les {count} métiers",
+            "use": "Utiliser « {words} »",
+            "siteHint": "Nous lirons {site} pour comprendre ce que vous faites."
+        },
+        "sectors": {
+            "freelance": {
+                "label": "Freelance",
+                "keywords": "solo indépendant auto-entrepreneur freelance consultant une personne"
+            },
+            "agency": {
+                "label": "Agence",
+                "keywords": "studio marketing design branding web développement rp communication publicité"
+            },
+            "consulting": {
+                "label": "Conseil et coaching",
+                "keywords": "consultant coach conseiller formateur mentor"
+            },
+            "creators": {
+                "label": "Créateur et médias",
+                "keywords": "youtube podcast newsletter influenceur contenu rédacteur auteur artiste musicien photographe"
+            },
+            "ecommerce": {
+                "label": "Boutique en ligne",
+                "keywords": "boutique magasin shopify amazon etsy commerce d2c marque dropshipping"
+            },
+            "saas": {
+                "label": "Logiciel et tech",
+                "keywords": "startup logiciel app saas développeur it plateforme"
+            },
+            "sales": {
+                "label": "Ventes et B2B",
+                "keywords": "ventes équipe commerciale développement commercial prospection outbound"
+            },
+            "real-estate": {
+                "label": "Immobilier",
+                "keywords": "agent immobilier courtier bien location propriétaire airbnb"
+            },
+            "legal": {
+                "label": "Juridique et conformité",
+                "keywords": "avocat cabinet d’avocats droit notaire"
+            },
+            "finance": {
+                "label": "Comptabilité et finance",
+                "keywords": "comptable expert-comptable fiscalité daf investissement banque assurance"
+            },
+            "recruiting": {
+                "label": "Recrutement et RH",
+                "keywords": "recruteur recrutement intérim talents personnel"
+            },
+            "health": {
+                "label": "Santé et bien-être",
+                "keywords": "médecin dentiste clinique thérapeute kiné salle de sport yoga fitness beauté salon spa"
+            },
+            "education": {
+                "label": "Éducation et formation",
+                "keywords": "école enseignant professeur cours académie"
+            },
+            "hospitality": {
+                "label": "Restauration et hôtellerie",
+                "keywords": "café bar boulangerie hôtel traiteur événements mariage"
+            },
+            "trades": {
+                "label": "Artisans et services à domicile",
+                "keywords": "plombier électricien constructeur bâtiment nettoyage réparation jardinier peintre"
+            },
+            "nonprofit": {
+                "label": "Association",
+                "keywords": "association ong charité fondation église club"
+            },
+            "personal": {
+                "label": "Usage personnel",
+                "keywords": "moi vie loisir projet perso famille maison"
+            },
+            "student": {
+                "label": "Étudiant",
+                "keywords": "études école université fac doctorat thèse recherche apprentissage"
+            }
+        },
+        "notifications": {
+            "title": "Notifications",
+            "description": "Sachez quand un coworker a besoin de vous ou a terminé. Rien d’autre.",
+            "allow": "Activer les notifications",
+            "exampleQuote": "Le devis pour Acme est prêt. Je l’envoie ?",
+            "exampleReport": "Rapport hebdo prêt : 14 commandes, 2 retours.",
+            "now": "maintenant"
+        },
+        "team": {
+            "title": "Invitez votre équipe",
+            "description": "Vos coworkers travaillent pour vous tous. Inviter est gratuit.",
+            "placeholder": "nom@entreprise.com",
+            "invite": "Inviter",
+            "invited": "Invité",
+            "skip": "Passer pour l’instant",
+            "alreadyIn": "{email} est déjà dans le workspace.",
+            "noSeat": "Plus de place pour {email}.",
+            "failed": "Impossible d’inviter {email}."
+        },
+        "apps": {
+            "title": "Vos apps",
+            "description": "Choisissez celles que vous utilisez déjà. Elles vont dans votre Vault, à connecter plus tard.",
+            "search": "Rechercher des apps",
+            "forYou": "Pour votre métier",
+            "none": "Aucune app de ce nom.",
+            "cta": "{count, plural, one {Ajouter # app} other {Ajouter # apps}}"
+        },
+        "setup": {
+            "title": "Préparation de votre workspace",
+            "machine": "Réservation de votre machine…",
+            "waking": "Réveil de votre Chief of Staff…",
+            "greeting": "Bonjour {name}, je suis votre Chief of Staff",
+            "greetingNoName": "Bonjour, je suis votre Chief of Staff",
+            "ready": "Construisons votre équipe ensemble.",
+            "enter": "C’est parti",
+            "wait": "Un instant",
+            "slow": "Votre machine met plus de temps que d’habitude.",
+            "retry": "Réessayer",
+            "enterAnyway": "Entrer quand même"
+        }
     }
 }

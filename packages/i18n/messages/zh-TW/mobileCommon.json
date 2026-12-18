@@ -13,7 +13,8 @@
         "cancel": "取消",
         "done": "完成",
         "share": "分享",
-        "update": "更新"
+        "update": "更新",
+        "clear": "清除"
     },
     "errors": {
         "tryAgainShortly": "請稍後再試。",

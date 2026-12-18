@@ -1,7 +1,6 @@
-import type { SectorId } from '@/lib/onboarding/sectors'
+import type { SectorId, TemplateCategory } from '@rerun/contracts'
 import type { WorkType } from '@/lib/onboarding/work-types'
 import type { WorkspaceView } from '@/lib/workspace-view'
-import type { TemplateCategory } from '@rerun/contracts'
 
 // The shape of `workspace_onboarding.answers`, written by the foreman's save_profile and read by the
 // naming service, the lifecycle emails and the template recommender.
@@ -49,6 +48,9 @@ export type WelcomeProgress = {
     view?: WorkspaceView
     // Set when the onboarding hands over, cleared by the one turn in which the Chief of Staff speaks first.
     greetPending?: boolean
+    // The apps picked on the phone (`tools`) that the Vault could not take when the onboarding closed, its
+    // machine not answering yet: filed by that same first turn, once the machine has taken it.
+    appsPending?: boolean
     // When the card screen of the trial first showed: the emails to someone who stopped there count from it.
     trialShownAt?: string
 }

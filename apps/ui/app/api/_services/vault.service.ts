@@ -14,6 +14,7 @@ import { ComposioApiError } from '@/lib/composio/client'
 import { findConnectedAccount } from '@/lib/composio/project'
 import { judgeConnection, type ConnectionVerdict } from '@/lib/services/connection-test'
 import { instanceRenames, nextServiceInstance } from '@/lib/services/instances'
+import { neverSignedIn as waitsForFirstSignIn } from '@/lib/vault/health'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
 import { dropMigrationCopy } from '@/lib/vault/copies'
 import { isRegistryItem, vaultRegistryKey } from '@/lib/vault/registry-view'
@@ -482,7 +483,8 @@ export async function vaultSignedOutCount(actor?: Actor): Promise<number> {
         const resolved = actor ?? (await requireLightSessionActor())
         const engine = await findWorkspaceEngine(resolved.workspaceId)
         if (!engine || !(await supportsVault(engine.conn))) return 0
-        return (await listVaultItems(engine.conn)).filter(item => item.status === 'needs_auth').length
+        // An app waiting for its first sign-in (picked at the phone's onboarding) is not signed out.
+        return (await listVaultItems(engine.conn)).filter(item => item.status === 'needs_auth' && !waitsForFirstSignIn(item)).length
     } catch {
         return 0
     }

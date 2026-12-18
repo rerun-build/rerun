@@ -1,0 +1,92 @@
+import { z } from 'zod'
+
+import { authMethodSummarySchema } from './service.js'
+import { VAULT_ITEM_ID_RE, vaultItemKindSchema } from './vault.js'
+
+// The workspace's Vault as the phone's "Vault and connectors" reads it: every entry, who may use it,
+// and the catalog to add an app from. Never a secret, never a token: names, labels and states only.
+
+// `toConnect`: added but never signed in or keyed (an app picked at the onboarding, a form left
+// half-way). `signedOut`: it worked, and its sign-in was lost: the only state "To fix" lists.
+export const vaultEntryStateSchema = z.enum(['connected', 'toConnect', 'signedOut'])
+export type VaultEntryState = z.infer<typeof vaultEntryStateSchema>
+
+export const workspaceVaultEntrySchema = z.object({
+    id: z.string(),
+    kind: vaultItemKindSchema,
+    slug: z.string().nullable(),
+    name: z.string(),
+    // The account signed in (`theo@rerun.build`), as the person renamed it if they did.
+    account: z.string().nullable(),
+    icon: z.string().nullable(),
+    state: vaultEntryStateSchema,
+    // Signed in through the browser (the phone can sign it in again), rather than with a key.
+    signsIn: z.boolean(),
+    sharedWithAll: z.boolean(),
+    // The hub's ids of the coworkers it is attached to, the ones this member sees.
+    coworkerIds: z.array(z.string()),
+    hiddenCoworkers: z.number().int().nonnegative(),
+    canChange: z.boolean(),
+    // A server's host or a secret's variable, for the entries that are not catalog apps.
+    detail: z.string().nullable(),
+})
+export type WorkspaceVaultEntry = z.infer<typeof workspaceVaultEntrySchema>
+
+export const workspaceVaultCoworkerSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    kind: z.enum(['foreman', 'coworker']),
+    boxId: z.string().nullable(),
+    canManage: z.boolean(),
+})
+export type WorkspaceVaultCoworker = z.infer<typeof workspaceVaultCoworkerSchema>
+
+export const workspaceVaultSchema = z.object({
+    entries: z.array(workspaceVaultEntrySchema),
+    coworkers: z.array(workspaceVaultCoworkerSchema),
+    boxes: z.array(z.object({ id: z.string(), name: z.string() })),
+    canAdd: z.boolean(),
+    isAdmin: z.boolean(),
+})
+export type WorkspaceVault = z.infer<typeof workspaceVaultSchema>
+
+// An app of the catalog as the Vault offers it, with its sign-in methods (a key app's form is drawn
+// from them) and the sentences of its "Connect" sheet in the caller's language.
+export const vaultCatalogAppSchema = z.object({
+    slug: z.string(),
+    name: z.string(),
+    category: z.string(),
+    summary: z.string(),
+    can: z.string(),
+    icon: z.string().nullable(),
+    featuredRank: z.number().int().nullable(),
+    multiInstance: z.boolean(),
+    thirdParty: z.boolean(),
+    authMethods: z.array(authMethodSummarySchema),
+})
+export type VaultCatalogAppView = z.infer<typeof vaultCatalogAppSchema>
+
+const vaultItemIdSchema = z.string().regex(VAULT_ITEM_ID_RE)
+
+export const addVaultServiceInputSchema = z.object({
+    values: z.record(z.string(), z.string()).optional(),
+    authMethodId: z.string().optional(),
+    agentIds: z.array(z.string()).optional(),
+})
+
+export const configureVaultEntryInputSchema = z.object({
+    values: z.record(z.string(), z.string()),
+    authMethodId: z.string().optional(),
+})
+
+// What adding (or keying) an app left: ready, a form still to fill, or a sign-in to run.
+export const vaultAddResultSchema = z.object({
+    status: z.enum(['installed', 'needs_config', 'needs_auth']),
+    itemId: vaultItemIdSchema,
+    account: z.string().nullable(),
+})
+export type VaultAddResultView = z.infer<typeof vaultAddResultSchema>
+
+// Every coworker (the ones added later too), or some of them switched on or off.
+export const setVaultEntryAccessInputSchema = z.union([z.object({ everyone: z.boolean() }), z.object({ agentIds: z.array(z.string()).min(1), on: z.boolean() })])
+export type SetVaultEntryAccessInput = z.infer<typeof setVaultEntryAccessInputSchema>

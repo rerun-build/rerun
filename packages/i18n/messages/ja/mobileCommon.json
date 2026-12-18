@@ -13,7 +13,8 @@
         "cancel": "キャンセル",
         "done": "完了",
         "share": "共有",
-        "update": "アップデート"
+        "update": "アップデート",
+        "clear": "クリア"
     },
     "errors": {
         "tryAgainShortly": "しばらくしてからもう一度お試しください。",

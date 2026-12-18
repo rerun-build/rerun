@@ -13,7 +13,8 @@
         "cancel": "ביטול",
         "done": "סיום",
         "share": "לשתף",
-        "update": "לעדכן"
+        "update": "לעדכן",
+        "clear": "ניקוי"
     },
     "errors": {
         "tryAgainShortly": "כדאי לנסות שוב בעוד רגע.",

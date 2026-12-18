@@ -119,6 +119,26 @@ export async function addVaultService(input: AddVaultServiceInput, actor?: Actor
     return resultOf(item, toAuthMethodSummaries(manifest), test)
 }
 
+// The apps picked at the phone's onboarding, filed in the Vault "to connect": added without a key nor a
+// sign-in, held by no coworker, waiting for one to need them. An app the Vault already holds is left as
+// it is; one that cannot be added (gone from the catalog, a sign-in this install lacks) is skipped.
+export async function addPickedAppsToVault(slugs: readonly string[], actor?: Actor): Promise<string[]> {
+    if (slugs.length === 0) return []
+    const ctx = await vaultContext(actor)
+    const held = new Set((await listVaultItems(ctx.conn)).flatMap(item => (item.slug ? [item.slug] : [])))
+    const added: string[] = []
+    for (const slug of new Set(slugs)) {
+        if (held.has(slug)) continue
+        try {
+            await addVaultService({ slug }, ctx.actor)
+            added.push(slug)
+        } catch (err) {
+            console.error(`[vault] ${slug} picked at the onboarding was not filed in the Vault`, err instanceof Error ? err.message : err)
+        }
+    }
+    return added
+}
+
 // The install form of an entry submitted again: new values, another sign-in method. It changes the
 // entry for every coworker using it.
 export async function reconfigureVaultService(itemId: string, values: Record<string, string>, authMethodId: string | undefined, actor?: Actor): Promise<VaultAddResult> {
@@ -176,14 +196,10 @@ export async function vaultCatalog(workspaceId: number, query?: string): Promise
     return toVaultCatalogApps(rows, new Set(paidApps), await workspaceEdition(workspaceId))
 }
 
-// What an empty Vault offers first. The catalog is sorted by name, so its own first apps would be
-// whatever starts with an A.
-const VAULT_POPULAR_SLUGS = ['notion', 'slack', 'hubspot', 'linear', 'github', 'airtable']
-
+// What an empty Vault offers first: the apps Rerun features (`featured_rank`), the phone's "Featured" too.
 export async function vaultPopularApps(workspaceId: number): Promise<VaultCatalogApp[]> {
-    const { data } = await selectMany(createServiceRoleClient(), 'services', CATALOG_COLUMNS, { enabled: true, slug: VAULT_POPULAR_SLUGS })
-    const apps = toVaultCatalogApps(data ?? [], new Set(), await workspaceEdition(workspaceId))
-    return VAULT_POPULAR_SLUGS.flatMap(slug => apps.filter(app => app.slug === slug))
+    const { data } = await selectMany(createServiceRoleClient(), 'services', CATALOG_COLUMNS, { enabled: true, featured_rank: { notNull: true } }, { column: 'featured_rank' })
+    return toVaultCatalogApps(data ?? [], new Set(), await workspaceEdition(workspaceId))
 }
 
 export type AddVaultSecretInput = { name: string; key: string; value: string; agentIds?: string[] }

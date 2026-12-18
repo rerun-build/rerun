@@ -3445,41 +3445,53 @@ export type Database = {
       }
       services: {
         Row: {
+          can: string
+          can_i18n: Json
           category: string
           created_at: string
           embedding: string | null
           enabled: boolean
+          featured_rank: number | null
           icon: string | null
           manifest: Json
           name: string
           slug: string
           summary: string
+          summary_i18n: Json
           updated_at: string
           verified: boolean
         }
         Insert: {
+          can?: string
+          can_i18n?: Json
           category?: string
           created_at?: string
           embedding?: string | null
           enabled?: boolean
+          featured_rank?: number | null
           icon?: string | null
           manifest: Json
           name: string
           slug: string
           summary?: string
+          summary_i18n?: Json
           updated_at?: string
           verified?: boolean
         }
         Update: {
+          can?: string
+          can_i18n?: Json
           category?: string
           created_at?: string
           embedding?: string | null
           enabled?: boolean
+          featured_rank?: number | null
           icon?: string | null
           manifest?: Json
           name?: string
           slug?: string
           summary?: string
+          summary_i18n?: Json
           updated_at?: string
           verified?: boolean
         }

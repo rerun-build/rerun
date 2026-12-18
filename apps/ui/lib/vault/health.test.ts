@@ -14,6 +14,15 @@ describe('neverSignedIn', () => {
         expect(neverSignedIn({ status: 'active', oauth, tokens: [] })).toBe(false)
         expect(neverSignedIn({ status: 'needs_auth', tokens: [] })).toBe(false)
     })
+
+    it('tells a Composio or managed app never signed in from one that lost its sign-in', () => {
+        const composio = { toolkit: 'gmail', serverName: 'gmail' }
+        expect(neverSignedIn({ status: 'needs_auth', tokens: [], composio })).toBe(true)
+        expect(neverSignedIn({ status: 'needs_auth', tokens: [], composio: { ...composio, connectedAccountId: 'ca_1' } })).toBe(false)
+        const managed = { provider: 'typeform', serverName: 'typeform' }
+        expect(neverSignedIn({ status: 'needs_auth', tokens: [], managed })).toBe(true)
+        expect(neverSignedIn({ status: 'needs_auth', tokens: [], managed: { ...managed, accountEmail: 'ada@atelier.fr' } })).toBe(false)
+    })
 })
 
 describe('vaultHealthOf', () => {

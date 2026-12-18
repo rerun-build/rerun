@@ -144,6 +144,19 @@ export const cachedRoute = (workspaceId: number): CacheEntry<SettledRoute> =>
         return value
     })
 
+// Where the onboarding's questions stand on this phone, so an app killed on a question opens on it again:
+// the question, the line of work picked, the addresses invited, the apps picked. The hub keeps the answers that matter beyond.
+export type OnboardingProgress = { step: string; sector: string | null; invites: string[]; apps: string[] }
+
+const strings = (value: unknown): string[] => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [])
+
+export const cachedOnboardingProgress = (workspaceId: number): CacheEntry<OnboardingProgress> =>
+    entry(`onboarding-${workspaceId}`, value => {
+        const fields = fieldsOf(value)
+        if (typeof fields.step !== 'string') throw new Error('no step')
+        return { step: fields.step, sector: typeof fields.sector === 'string' ? fields.sector : null, invites: strings(fields.invites), apps: strings(fields.apps) }
+    })
+
 export const cachedInbox = (workspaceId: number): CacheEntry<Inbox> => entry(`inbox-${workspaceId}`, value => inboxSchema.parse(value))
 
 export type MembersRead = { members: MemberProfile[]; readAt: number }

@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "您公司的網站是什麼？",
-                "description": "我們會讀取網站，了解您賣什麼、賣給誰。"
-            },
-            "industry": {
-                "title": "您從事哪個行業？",
-                "description": "這決定我們在您的看板上畫出哪些團隊。"
-            },
-            "role": {
-                "title": "您在那裡負責什麼？",
-                "description": "這決定我們先為您打造誰。"
-            },
-            "name": {
-                "title": "最後一題：您的名字是？",
-                "description": "這樣我們才不是在跟一個工作區說話。"
-            }
-        },
-        "progress": "第 {current} 題，共 {total} 題",
-        "website": {
-            "label": "公司網站",
-            "placeholder": "acme.com",
-            "none": "我沒有網站"
-        },
-        "industry": {
-            "placeholder": "您的行業"
-        },
-        "industries": {
-            "agencies": "代理商",
-            "ecommerce": "電子商務",
-            "saas": "SaaS",
-            "sales": "業務銷售",
-            "recruiting": "招募",
-            "real-estate": "房地產",
-            "legal": "法律與法遵",
-            "creators": "創作者",
-            "productivity": "生產力",
-            "other": "其他"
-        },
-        "role": {
-            "placeholder": "成長部門主管"
-        },
-        "name": {
-            "placeholder": "志明"
-        },
-        "back": "返回",
-        "next": "下一步",
-        "continue": "繼續",
-        "saveFailed": "無法儲存，請再試一次。"
-    },
     "setup": {
-        "starting": {
-            "title": "正在設定您的工作區",
-            "body": "正在喚醒您的 Chief of Staff…"
-        },
-        "failed": {
-            "title": "沒有成功",
-            "body": "沒有任何東西遺失。請稍後再試。"
-        },
         "blocked": {
             "title": "這個工作區無法在這裡啟動",
             "body": "請到 {host} 完成設定。"
-        },
-        "tryAgain": "再試一次"
+        }
     },
     "waitlist": {
         "title": "我們目前已滿載",
@@ -76,5 +16,138 @@
     "update": {
         "title": "需要更新",
         "body": "這個版本已不再支援。"
+    },
+    "questions": {
+        "back": "返回",
+        "progress": "第 {current} 題，共 {total} 題",
+        "continue": "繼續",
+        "later": "稍後",
+        "saveFailed": "無法儲存。請重試。",
+        "name": {
+            "title": "您的名字",
+            "placeholder": "名字"
+        },
+        "sector": {
+            "title": "您的行業",
+            "description": "選擇最接近的，或搜尋您的行業。",
+            "placeholder": "搜尋您的行業",
+            "more": "查看全部 {count} 個行業",
+            "use": "使用「{words}」",
+            "siteHint": "我們會閱讀 {site}，了解您的業務。"
+        },
+        "sectors": {
+            "freelance": {
+                "label": "自由工作者",
+                "keywords": "獨立 個人 自僱 承包 自由工作者 一人"
+            },
+            "agency": {
+                "label": "代理商",
+                "keywords": "工作室 行銷 設計 品牌 網站 開發 公關 傳播 廣告"
+            },
+            "consulting": {
+                "label": "顧問與教練",
+                "keywords": "顧問 教練 導師 講師 諮詢師"
+            },
+            "creators": {
+                "label": "創作者與媒體",
+                "keywords": "youtube podcast 電子報 網紅 內容 作家 作者 藝術家 音樂人 攝影師"
+            },
+            "ecommerce": {
+                "label": "網路商店",
+                "keywords": "商店 店鋪 shopify amazon etsy 零售 d2c 品牌 代發貨"
+            },
+            "saas": {
+                "label": "軟體與科技",
+                "keywords": "新創 軟體 應用程式 saas 開發者 it 平台"
+            },
+            "sales": {
+                "label": "銷售與 B2B",
+                "keywords": "銷售 團隊 業務開發 開發客戶 外撥"
+            },
+            "real-estate": {
+                "label": "不動產",
+                "keywords": "房仲 經紀人 房產 租賃 房東 airbnb"
+            },
+            "legal": {
+                "label": "法律與法遵",
+                "keywords": "律師 律師事務所 法律 公證人"
+            },
+            "finance": {
+                "label": "會計與財務",
+                "keywords": "會計 記帳 稅務 財務長 投資 銀行 保險"
+            },
+            "recruiting": {
+                "label": "招募與人資",
+                "keywords": "招募 獵頭 用人 人才 人事"
+            },
+            "health": {
+                "label": "健康與保健",
+                "keywords": "醫師 牙醫 診所 治療師 物理治療 健身房 瑜伽 健身 美容 沙龍 水療"
+            },
+            "education": {
+                "label": "教育與培訓",
+                "keywords": "學校 教師 家教 課程 學院"
+            },
+            "hospitality": {
+                "label": "餐飲與旅宿",
+                "keywords": "咖啡館 酒吧 烘焙 飯店 外燴 活動 婚禮"
+            },
+            "trades": {
+                "label": "工匠與居家服務",
+                "keywords": "水電工 電工 建築工 施工 清潔 維修 園丁 油漆工"
+            },
+            "nonprofit": {
+                "label": "非營利",
+                "keywords": "協會 非政府組織 慈善 基金會 教會 俱樂部"
+            },
+            "personal": {
+                "label": "個人使用",
+                "keywords": "我自己 生活 興趣 副業 家庭 家"
+            },
+            "student": {
+                "label": "學生",
+                "keywords": "學習 學業 學校 大學 學院 博士 論文 研究"
+            }
+        },
+        "notifications": {
+            "title": "通知",
+            "description": "同事需要您或完成工作時第一時間知道。僅此而已。",
+            "allow": "開啟通知",
+            "exampleQuote": "Acme 的報價已準備好。要傳送嗎？",
+            "exampleReport": "每週報告已就緒：14 筆訂單，2 筆退貨。",
+            "now": "現在"
+        },
+        "team": {
+            "title": "邀請您的團隊",
+            "description": "同事為你們所有人工作。邀請免費。",
+            "placeholder": "name@company.com",
+            "invite": "邀請",
+            "invited": "已邀請",
+            "skip": "暫時略過",
+            "alreadyIn": "{email} 已在工作區中。",
+            "noSeat": "沒有給 {email} 的空餘席位。",
+            "failed": "無法邀請 {email}。"
+        },
+        "apps": {
+            "title": "您的應用程式",
+            "description": "選擇您已在使用的應用程式。它們會進入您的 Vault，稍後再連線。",
+            "search": "搜尋應用程式",
+            "forYou": "適合您的行業",
+            "none": "沒有該名稱的應用程式。",
+            "cta": "{count, plural, other {新增 # 個應用程式}}"
+        },
+        "setup": {
+            "title": "正在設定您的工作區",
+            "machine": "正在預訂您的機器…",
+            "waking": "正在喚醒您的 Chief of Staff…",
+            "greeting": "您好 {name}，我是您的 Chief of Staff",
+            "greetingNoName": "您好，我是您的 Chief of Staff",
+            "ready": "讓我們一起組建您的團隊。",
+            "enter": "開始吧",
+            "wait": "請稍候",
+            "slow": "您的機器比平常慢。",
+            "retry": "重試",
+            "enterAnyway": "仍然進入"
+        }
     }
 }

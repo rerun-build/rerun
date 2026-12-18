@@ -13,7 +13,8 @@
         "cancel": "Anulați",
         "done": "Gata",
         "share": "Partajați",
-        "update": "Actualizați"
+        "update": "Actualizați",
+        "clear": "Ștergeți"
     },
     "errors": {
         "tryAgainShortly": "Reîncercați în curând.",

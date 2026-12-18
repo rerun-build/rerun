@@ -13,7 +13,8 @@
         "cancel": "취소",
         "done": "완료",
         "share": "공유",
-        "update": "업데이트"
+        "update": "업데이트",
+        "clear": "지우기"
     },
     "errors": {
         "tryAgainShortly": "잠시 후 다시 시도하세요.",

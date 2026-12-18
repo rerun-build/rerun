@@ -13,7 +13,8 @@
         "cancel": "Hủy",
         "done": "Xong",
         "share": "Chia sẻ",
-        "update": "Cập nhật"
+        "update": "Cập nhật",
+        "clear": "Xóa"
     },
     "errors": {
         "tryAgainShortly": "Hãy thử lại sau giây lát.",

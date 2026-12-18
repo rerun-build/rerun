@@ -1,5 +1,4 @@
-import type { TemplateCategory } from '@rerun/contracts'
-import type { SectorId } from './sectors'
+import type { SectorId, TemplateCategory } from '@rerun/contracts'
 
 // What a new account is offered right after the welcome card, instead of an interview and a
 // coworker designed on the spot: the starter pack of the industry the card already settled.

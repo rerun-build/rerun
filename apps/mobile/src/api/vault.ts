@@ -1,4 +1,4 @@
-import { mobileApi, type CoworkerVaultAccounts } from '@rerun/contracts'
+import { mobileApi, type ConnectTarget, type CoworkerVaultAccounts, type SetVaultEntryAccessInput, type VaultAddResultView, type VaultCatalogAppView, type WorkspaceVault } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -8,4 +8,37 @@ export async function readVaultAccounts(caller: Caller, agentId: string): Promis
 
 export async function lendVaultAccount(caller: Caller, agentId: string, itemId: string): Promise<void> {
     await hub(mobileApi.lendVaultAccount, { ...caller, params: { id: agentId }, body: { itemId } })
+}
+
+// The workspace's Vault ("Vault and connectors").
+export async function readWorkspaceVault(caller: Caller): Promise<WorkspaceVault> {
+    return hub(mobileApi.listVault, caller)
+}
+
+export async function readVaultCatalog(caller: Caller): Promise<VaultCatalogAppView[]> {
+    return hub(mobileApi.browseVaultCatalog, caller)
+}
+
+export async function addToVault(caller: Caller, slug: string, input: { values?: Record<string, string>; authMethodId?: string; agentIds?: string[] } = {}): Promise<VaultAddResultView> {
+    return hub(mobileApi.addVaultService, { ...caller, params: { slug }, body: input })
+}
+
+export async function keyVaultEntry(caller: Caller, itemId: string, values: Record<string, string>, authMethodId?: string): Promise<VaultAddResultView> {
+    return hub(mobileApi.configureVaultEntry, { ...caller, params: { id: itemId }, body: { values, authMethodId } })
+}
+
+export async function connectVaultEntry(caller: Caller, itemId: string): Promise<ConnectTarget> {
+    return hub(mobileApi.connectVaultEntry, { ...caller, params: { id: itemId } })
+}
+
+export async function claimVaultSignIn(caller: Caller, itemId: string, claim: string): Promise<void> {
+    await hub(mobileApi.claimVaultSignIn, { ...caller, params: { id: itemId }, body: { claim } })
+}
+
+export async function setVaultEntryAccess(caller: Caller, itemId: string, access: SetVaultEntryAccessInput): Promise<void> {
+    await hub(mobileApi.setVaultEntryAccess, { ...caller, params: { id: itemId }, body: access })
+}
+
+export async function removeVaultEntry(caller: Caller, itemId: string): Promise<void> {
+    await hub(mobileApi.deleteVaultEntry, { ...caller, params: { id: itemId } })
 }

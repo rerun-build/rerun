@@ -100,28 +100,6 @@
         "pausedMessage": "Il tuo piano non ha uno slot coworker gratuito. Attiva Pro su rerun.build per avere coworker illimitati.",
         "failed": "Impossibile creare il coworker"
     },
-    "catalog": {
-        "title": "Aggiungi un'app a {name}",
-        "back": "Indietro",
-        "search": "Cerca app",
-        "add": "Aggiungi",
-        "added": "Aggiunta",
-        "empty": "Nessuna app da aggiungere.",
-        "noMatch": "Nessuna app corrisponde a “{query}”.",
-        "webOnly": "Questa app sceglie l'account sul web. Aggiungila da {host}.",
-        "addFailed": "Impossibile aggiungere {name}",
-        "categories": {
-            "payments": "Pagamenti",
-            "ecommerce": "E-commerce",
-            "crm": "CRM",
-            "marketing": "Marketing",
-            "seo": "SEO",
-            "analytics": "Analytics",
-            "dev": "Sviluppo",
-            "productivity": "Produttività",
-            "other": "Altro"
-        }
-    },
     "look": {
         "title": "Aspetto",
         "cancel": "Annulla",

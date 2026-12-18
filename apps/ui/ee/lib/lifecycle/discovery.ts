@@ -12,7 +12,7 @@ import { isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isTrialL
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import type { ForemanAnswers } from '@/lib/foreman/phase'
-import { isAgencySector } from '@/lib/onboarding/sectors'
+import { DAY_MS, isAgencySector } from '@rerun/contracts'
 import { onboardingStep } from '@/lib/onboarding/step'
 import { lastActiveAt, MARKETING_INACTIVE_AFTER_MS } from '@/lib/notifications/marketing-audience'
 import { TRIAL_MAX_DAYS } from '@/lib/onboarding/trial-extension'
@@ -26,7 +26,6 @@ import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './deci
 import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
 import { CANDIDATE_LIMIT, foundersOf, loadSentIndex, rowsOrThrow, sendsFor } from './store'
 import { findCustomerCandidates, loadAgencyFacts, loadRedeemedAt, planIntervalOf } from './discovery-customers'
-import { DAY_MS } from '@rerun/contracts'
 
 const RUN_SCAN_LIMIT = 5000
 const RUN_SCAN_PAGE = 1000

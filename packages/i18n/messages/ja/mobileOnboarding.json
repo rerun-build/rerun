@@ -1,69 +1,9 @@
 {
-    "intake": {
-        "steps": {
-            "company": {
-                "title": "会社のウェブサイトを教えてください",
-                "description": "販売しているものと顧客を把握するために読み込みます。"
-            },
-            "industry": {
-                "title": "どの業界でお仕事をされていますか？",
-                "description": "ボードに配置するチームが決まります。"
-            },
-            "role": {
-                "title": "そこでのご担当は？",
-                "description": "最初に用意するコワーカーが決まります。"
-            },
-            "name": {
-                "title": "最後に、お名前（名）を教えてください",
-                "description": "ワークスペースではなく、あなたに話しかけるためです。"
-            }
-        },
-        "progress": "質問 {current}/{total}",
-        "website": {
-            "label": "会社のウェブサイト",
-            "placeholder": "acme.com",
-            "none": "ウェブサイトはありません"
-        },
-        "industry": {
-            "placeholder": "業界"
-        },
-        "industries": {
-            "agencies": "エージェンシー",
-            "ecommerce": "EC",
-            "saas": "SaaS",
-            "sales": "営業",
-            "recruiting": "採用",
-            "real-estate": "不動産",
-            "legal": "法務・コンプライアンス",
-            "creators": "クリエイター",
-            "productivity": "生産性",
-            "other": "その他"
-        },
-        "role": {
-            "placeholder": "グロース責任者"
-        },
-        "name": {
-            "placeholder": "太郎"
-        },
-        "back": "戻る",
-        "next": "次へ",
-        "continue": "続ける",
-        "saveFailed": "保存できませんでした。もう一度お試しください。"
-    },
     "setup": {
-        "starting": {
-            "title": "ワークスペースを準備しています",
-            "body": "Chief of Staffを起動しています…"
-        },
-        "failed": {
-            "title": "うまくいきませんでした",
-            "body": "データは失われていません。しばらくしてからもう一度お試しください。"
-        },
         "blocked": {
             "title": "このワークスペースはここでは開始できません",
             "body": "{host}で設定を完了してください。"
-        },
-        "tryAgain": "再試行"
+        }
     },
     "waitlist": {
         "title": "現在、利用枠が満員です",
@@ -76,5 +16,138 @@
     "update": {
         "title": "アップデートが必要です",
         "body": "このバージョンはサポートが終了しました。"
+    },
+    "questions": {
+        "back": "戻る",
+        "progress": "質問 {current} / {total}",
+        "continue": "続ける",
+        "later": "あとで",
+        "saveFailed": "保存できませんでした。もう一度お試しください。",
+        "name": {
+            "title": "お名前",
+            "placeholder": "名"
+        },
+        "sector": {
+            "title": "業種",
+            "description": "近いものを選ぶか、検索してください。",
+            "placeholder": "業種を検索",
+            "more": "{count} 件の業種をすべて表示",
+            "use": "「{words}」を使用",
+            "siteHint": "{site}を読み取って、事業内容を把握します。"
+        },
+        "sectors": {
+            "freelance": {
+                "label": "フリーランス",
+                "keywords": "個人 独立 自営業 業務委託 フリーランサー 一人"
+            },
+            "agency": {
+                "label": "エージェンシー",
+                "keywords": "スタジオ マーケティング デザイン ブランディング ウェブ 開発 広報 コミュニケーション 広告"
+            },
+            "consulting": {
+                "label": "コンサル・コーチング",
+                "keywords": "コンサルタント コーチ アドバイザー トレーナー メンター"
+            },
+            "creators": {
+                "label": "クリエイター・メディア",
+                "keywords": "youtube ポッドキャスト ニュースレター インフルエンサー コンテンツ ライター 著者 アーティスト ミュージシャン カメラマン"
+            },
+            "ecommerce": {
+                "label": "オンラインショップ",
+                "keywords": "ストア ショップ shopify amazon etsy 小売 d2c ブランド ドロップシッピング"
+            },
+            "saas": {
+                "label": "ソフトウェア・テック",
+                "keywords": "スタートアップ ソフトウェア アプリ saas 開発者 it プラットフォーム"
+            },
+            "sales": {
+                "label": "営業・B2B",
+                "keywords": "営業 チーム 事業開発 リード獲得 アウトバウンド"
+            },
+            "real-estate": {
+                "label": "不動産",
+                "keywords": "不動産業者 仲介 物件 賃貸 大家 airbnb"
+            },
+            "legal": {
+                "label": "法務・コンプライアンス",
+                "keywords": "弁護士 法律事務所 法律 公証人"
+            },
+            "finance": {
+                "label": "会計・財務",
+                "keywords": "会計士 経理 税務 cfo 投資 銀行 保険"
+            },
+            "recruiting": {
+                "label": "採用・人事",
+                "keywords": "採用担当 リクルーター 人材派遣 人材 人事"
+            },
+            "health": {
+                "label": "健康・ウェルネス",
+                "keywords": "医師 歯科医 クリニック セラピスト 理学療法 ジム ヨガ フィットネス 美容 サロン スパ"
+            },
+            "education": {
+                "label": "教育・研修",
+                "keywords": "学校 教師 家庭教師 講座 アカデミー"
+            },
+            "hospitality": {
+                "label": "飲食・ホスピタリティ",
+                "keywords": "カフェ バー ベーカリー ホテル ケータリング イベント 結婚式"
+            },
+            "trades": {
+                "label": "職人・住宅サービス",
+                "keywords": "配管工 電気工 建築業者 建設 清掃 修理 庭師 塗装"
+            },
+            "nonprofit": {
+                "label": "非営利",
+                "keywords": "協会 ngo 慈善 財団 教会 クラブ"
+            },
+            "personal": {
+                "label": "個人利用",
+                "keywords": "自分 生活 趣味 副業 家族 家"
+            },
+            "student": {
+                "label": "学生",
+                "keywords": "勉強 学業 学校 大学 カレッジ 博士 論文 研究 学習"
+            }
+        },
+        "notifications": {
+            "title": "通知",
+            "description": "コワーカーがあなたを必要とするとき、または完了したときにお知らせします。それだけです。",
+            "allow": "通知をオンにする",
+            "exampleQuote": "Acme向けの見積もりができました。送信しますか？",
+            "exampleReport": "週次レポートの準備ができました。注文14件、返品2件。",
+            "now": "今"
+        },
+        "team": {
+            "title": "チームを招待",
+            "description": "コワーカーはメンバー全員のために働きます。招待は無料です。",
+            "placeholder": "name@company.com",
+            "invite": "招待",
+            "invited": "招待済み",
+            "skip": "今はスキップ",
+            "alreadyIn": "{email} はすでにワークスペースにいます。",
+            "noSeat": "{email} に空きシートがありません。",
+            "failed": "{email} を招待できませんでした。"
+        },
+        "apps": {
+            "title": "使っているアプリ",
+            "description": "すでに使っているアプリを選んでください。Vaultに入り、あとで接続できます。",
+            "search": "アプリを検索",
+            "forYou": "業種におすすめ",
+            "none": "その名前のアプリはありません。",
+            "cta": "{count, plural, other {# 件のアプリを追加}}"
+        },
+        "setup": {
+            "title": "ワークスペースを設定中",
+            "machine": "マシンを確保中…",
+            "waking": "Chief of Staffを起こしています…",
+            "greeting": "{name}さん、こんにちは。Chief of Staffです",
+            "greetingNoName": "こんにちは、Chief of Staffです",
+            "ready": "一緒にチームを作りましょう。",
+            "enter": "始める",
+            "wait": "少々お待ちください",
+            "slow": "マシンの準備にいつもより時間がかかっています。",
+            "retry": "再試行",
+            "enterAnyway": "このまま進む"
+        }
     }
 }

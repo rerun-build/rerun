@@ -16,12 +16,18 @@ export type VaultHealthBlock =
     | { stage: 'connected'; reason: 'neverTested' | 'problem'; problem?: ConnectionProblem }
     | { stage: 'operational'; reason: 'noTools' | 'noCoworker' }
 
-// A token that can no longer be refreshed stays listed, so only an entry never signed in has none.
-export function neverSignedIn(entry: Pick<VaultItemSummary, 'status' | 'oauth' | 'tokens'>): boolean {
-    return entry.status === 'needs_auth' && !!entry.oauth && !entry.tokens.includes(entry.oauth.serverName)
+// A token that can no longer be refreshed stays listed, so only an entry never signed in has none. A
+// Composio or managed sign-in leaves its account on the entry once made: one without it never was (an
+// app picked at the phone's onboarding, added to wait for its first sign-in).
+export function neverSignedIn(entry: Pick<VaultItemSummary, 'status' | 'oauth' | 'tokens'> & Partial<Pick<VaultItemSummary, 'managed' | 'composio' | 'health'>>): boolean {
+    if (entry.status !== 'needs_auth') return false
+    if (entry.oauth) return !entry.tokens.includes(entry.oauth.serverName)
+    if (entry.composio) return !entry.composio.connectedAccountId
+    if (entry.managed) return !entry.managed.accountEmail && !entry.health?.signedInAt
+    return false
 }
 
-type Entry = Pick<VaultItemSummary, 'status' | 'oauth' | 'tokens' | 'sharedWithAll' | 'agentIds'> & { health?: VaultEntryHealth }
+type Entry = Pick<VaultItemSummary, 'status' | 'oauth' | 'tokens' | 'sharedWithAll' | 'agentIds'> & Partial<Pick<VaultItemSummary, 'managed' | 'composio'>> & { health?: VaultEntryHealth }
 
 export type VaultHealthVerdict = { reached: VaultHealthStage; block: VaultHealthBlock | null }
 

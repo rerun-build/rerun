@@ -6,6 +6,7 @@ import enMobileAuth from '@rerun/i18n/messages/en/mobileAuth.json'
 import enMobileCards from '@rerun/i18n/messages/en/mobileCards.json'
 import enMobileChat from '@rerun/i18n/messages/en/mobileChat.json'
 import enMobileCommon from '@rerun/i18n/messages/en/mobileCommon.json'
+import enMobileConnectors from '@rerun/i18n/messages/en/mobileConnectors.json'
 import enMobileCoworker from '@rerun/i18n/messages/en/mobileCoworker.json'
 import enMobileHitl from '@rerun/i18n/messages/en/mobileHitl.json'
 import enMobileHome from '@rerun/i18n/messages/en/mobileHome.json'
@@ -21,6 +22,7 @@ import frMobileAuth from '@rerun/i18n/messages/fr/mobileAuth.json'
 import frMobileCards from '@rerun/i18n/messages/fr/mobileCards.json'
 import frMobileChat from '@rerun/i18n/messages/fr/mobileChat.json'
 import frMobileCommon from '@rerun/i18n/messages/fr/mobileCommon.json'
+import frMobileConnectors from '@rerun/i18n/messages/fr/mobileConnectors.json'
 import frMobileCoworker from '@rerun/i18n/messages/fr/mobileCoworker.json'
 import frMobileHitl from '@rerun/i18n/messages/fr/mobileHitl.json'
 import frMobileHome from '@rerun/i18n/messages/fr/mobileHome.json'
@@ -36,6 +38,7 @@ import esMobileAuth from '@rerun/i18n/messages/es/mobileAuth.json'
 import esMobileCards from '@rerun/i18n/messages/es/mobileCards.json'
 import esMobileChat from '@rerun/i18n/messages/es/mobileChat.json'
 import esMobileCommon from '@rerun/i18n/messages/es/mobileCommon.json'
+import esMobileConnectors from '@rerun/i18n/messages/es/mobileConnectors.json'
 import esMobileCoworker from '@rerun/i18n/messages/es/mobileCoworker.json'
 import esMobileHitl from '@rerun/i18n/messages/es/mobileHitl.json'
 import esMobileHome from '@rerun/i18n/messages/es/mobileHome.json'
@@ -51,6 +54,7 @@ import ptMobileAuth from '@rerun/i18n/messages/pt/mobileAuth.json'
 import ptMobileCards from '@rerun/i18n/messages/pt/mobileCards.json'
 import ptMobileChat from '@rerun/i18n/messages/pt/mobileChat.json'
 import ptMobileCommon from '@rerun/i18n/messages/pt/mobileCommon.json'
+import ptMobileConnectors from '@rerun/i18n/messages/pt/mobileConnectors.json'
 import ptMobileCoworker from '@rerun/i18n/messages/pt/mobileCoworker.json'
 import ptMobileHitl from '@rerun/i18n/messages/pt/mobileHitl.json'
 import ptMobileHome from '@rerun/i18n/messages/pt/mobileHome.json'
@@ -66,6 +70,7 @@ import deMobileAuth from '@rerun/i18n/messages/de/mobileAuth.json'
 import deMobileCards from '@rerun/i18n/messages/de/mobileCards.json'
 import deMobileChat from '@rerun/i18n/messages/de/mobileChat.json'
 import deMobileCommon from '@rerun/i18n/messages/de/mobileCommon.json'
+import deMobileConnectors from '@rerun/i18n/messages/de/mobileConnectors.json'
 import deMobileCoworker from '@rerun/i18n/messages/de/mobileCoworker.json'
 import deMobileHitl from '@rerun/i18n/messages/de/mobileHitl.json'
 import deMobileHome from '@rerun/i18n/messages/de/mobileHome.json'
@@ -81,6 +86,7 @@ import trMobileAuth from '@rerun/i18n/messages/tr/mobileAuth.json'
 import trMobileCards from '@rerun/i18n/messages/tr/mobileCards.json'
 import trMobileChat from '@rerun/i18n/messages/tr/mobileChat.json'
 import trMobileCommon from '@rerun/i18n/messages/tr/mobileCommon.json'
+import trMobileConnectors from '@rerun/i18n/messages/tr/mobileConnectors.json'
 import trMobileCoworker from '@rerun/i18n/messages/tr/mobileCoworker.json'
 import trMobileHitl from '@rerun/i18n/messages/tr/mobileHitl.json'
 import trMobileHome from '@rerun/i18n/messages/tr/mobileHome.json'
@@ -96,6 +102,7 @@ import arMobileAuth from '@rerun/i18n/messages/ar/mobileAuth.json'
 import arMobileCards from '@rerun/i18n/messages/ar/mobileCards.json'
 import arMobileChat from '@rerun/i18n/messages/ar/mobileChat.json'
 import arMobileCommon from '@rerun/i18n/messages/ar/mobileCommon.json'
+import arMobileConnectors from '@rerun/i18n/messages/ar/mobileConnectors.json'
 import arMobileCoworker from '@rerun/i18n/messages/ar/mobileCoworker.json'
 import arMobileHitl from '@rerun/i18n/messages/ar/mobileHitl.json'
 import arMobileHome from '@rerun/i18n/messages/ar/mobileHome.json'
@@ -111,6 +118,7 @@ import zhMobileAuth from '@rerun/i18n/messages/zh/mobileAuth.json'
 import zhMobileCards from '@rerun/i18n/messages/zh/mobileCards.json'
 import zhMobileChat from '@rerun/i18n/messages/zh/mobileChat.json'
 import zhMobileCommon from '@rerun/i18n/messages/zh/mobileCommon.json'
+import zhMobileConnectors from '@rerun/i18n/messages/zh/mobileConnectors.json'
 import zhMobileCoworker from '@rerun/i18n/messages/zh/mobileCoworker.json'
 import zhMobileHitl from '@rerun/i18n/messages/zh/mobileHitl.json'
 import zhMobileHome from '@rerun/i18n/messages/zh/mobileHome.json'
@@ -126,6 +134,7 @@ import zhTwMobileAuth from '@rerun/i18n/messages/zh-TW/mobileAuth.json'
 import zhTwMobileCards from '@rerun/i18n/messages/zh-TW/mobileCards.json'
 import zhTwMobileChat from '@rerun/i18n/messages/zh-TW/mobileChat.json'
 import zhTwMobileCommon from '@rerun/i18n/messages/zh-TW/mobileCommon.json'
+import zhTwMobileConnectors from '@rerun/i18n/messages/zh-TW/mobileConnectors.json'
 import zhTwMobileCoworker from '@rerun/i18n/messages/zh-TW/mobileCoworker.json'
 import zhTwMobileHitl from '@rerun/i18n/messages/zh-TW/mobileHitl.json'
 import zhTwMobileHome from '@rerun/i18n/messages/zh-TW/mobileHome.json'
@@ -141,6 +150,7 @@ import heMobileAuth from '@rerun/i18n/messages/he/mobileAuth.json'
 import heMobileCards from '@rerun/i18n/messages/he/mobileCards.json'
 import heMobileChat from '@rerun/i18n/messages/he/mobileChat.json'
 import heMobileCommon from '@rerun/i18n/messages/he/mobileCommon.json'
+import heMobileConnectors from '@rerun/i18n/messages/he/mobileConnectors.json'
 import heMobileCoworker from '@rerun/i18n/messages/he/mobileCoworker.json'
 import heMobileHitl from '@rerun/i18n/messages/he/mobileHitl.json'
 import heMobileHome from '@rerun/i18n/messages/he/mobileHome.json'
@@ -156,6 +166,7 @@ import koMobileAuth from '@rerun/i18n/messages/ko/mobileAuth.json'
 import koMobileCards from '@rerun/i18n/messages/ko/mobileCards.json'
 import koMobileChat from '@rerun/i18n/messages/ko/mobileChat.json'
 import koMobileCommon from '@rerun/i18n/messages/ko/mobileCommon.json'
+import koMobileConnectors from '@rerun/i18n/messages/ko/mobileConnectors.json'
 import koMobileCoworker from '@rerun/i18n/messages/ko/mobileCoworker.json'
 import koMobileHitl from '@rerun/i18n/messages/ko/mobileHitl.json'
 import koMobileHome from '@rerun/i18n/messages/ko/mobileHome.json'
@@ -171,6 +182,7 @@ import roMobileAuth from '@rerun/i18n/messages/ro/mobileAuth.json'
 import roMobileCards from '@rerun/i18n/messages/ro/mobileCards.json'
 import roMobileChat from '@rerun/i18n/messages/ro/mobileChat.json'
 import roMobileCommon from '@rerun/i18n/messages/ro/mobileCommon.json'
+import roMobileConnectors from '@rerun/i18n/messages/ro/mobileConnectors.json'
 import roMobileCoworker from '@rerun/i18n/messages/ro/mobileCoworker.json'
 import roMobileHitl from '@rerun/i18n/messages/ro/mobileHitl.json'
 import roMobileHome from '@rerun/i18n/messages/ro/mobileHome.json'
@@ -186,6 +198,7 @@ import nlMobileAuth from '@rerun/i18n/messages/nl/mobileAuth.json'
 import nlMobileCards from '@rerun/i18n/messages/nl/mobileCards.json'
 import nlMobileChat from '@rerun/i18n/messages/nl/mobileChat.json'
 import nlMobileCommon from '@rerun/i18n/messages/nl/mobileCommon.json'
+import nlMobileConnectors from '@rerun/i18n/messages/nl/mobileConnectors.json'
 import nlMobileCoworker from '@rerun/i18n/messages/nl/mobileCoworker.json'
 import nlMobileHitl from '@rerun/i18n/messages/nl/mobileHitl.json'
 import nlMobileHome from '@rerun/i18n/messages/nl/mobileHome.json'
@@ -201,6 +214,7 @@ import jaMobileAuth from '@rerun/i18n/messages/ja/mobileAuth.json'
 import jaMobileCards from '@rerun/i18n/messages/ja/mobileCards.json'
 import jaMobileChat from '@rerun/i18n/messages/ja/mobileChat.json'
 import jaMobileCommon from '@rerun/i18n/messages/ja/mobileCommon.json'
+import jaMobileConnectors from '@rerun/i18n/messages/ja/mobileConnectors.json'
 import jaMobileCoworker from '@rerun/i18n/messages/ja/mobileCoworker.json'
 import jaMobileHitl from '@rerun/i18n/messages/ja/mobileHitl.json'
 import jaMobileHome from '@rerun/i18n/messages/ja/mobileHome.json'
@@ -216,6 +230,7 @@ import itMobileAuth from '@rerun/i18n/messages/it/mobileAuth.json'
 import itMobileCards from '@rerun/i18n/messages/it/mobileCards.json'
 import itMobileChat from '@rerun/i18n/messages/it/mobileChat.json'
 import itMobileCommon from '@rerun/i18n/messages/it/mobileCommon.json'
+import itMobileConnectors from '@rerun/i18n/messages/it/mobileConnectors.json'
 import itMobileCoworker from '@rerun/i18n/messages/it/mobileCoworker.json'
 import itMobileHitl from '@rerun/i18n/messages/it/mobileHitl.json'
 import itMobileHome from '@rerun/i18n/messages/it/mobileHome.json'
@@ -231,6 +246,7 @@ import ruMobileAuth from '@rerun/i18n/messages/ru/mobileAuth.json'
 import ruMobileCards from '@rerun/i18n/messages/ru/mobileCards.json'
 import ruMobileChat from '@rerun/i18n/messages/ru/mobileChat.json'
 import ruMobileCommon from '@rerun/i18n/messages/ru/mobileCommon.json'
+import ruMobileConnectors from '@rerun/i18n/messages/ru/mobileConnectors.json'
 import ruMobileCoworker from '@rerun/i18n/messages/ru/mobileCoworker.json'
 import ruMobileHitl from '@rerun/i18n/messages/ru/mobileHitl.json'
 import ruMobileHome from '@rerun/i18n/messages/ru/mobileHome.json'
@@ -246,6 +262,7 @@ import ukMobileAuth from '@rerun/i18n/messages/uk/mobileAuth.json'
 import ukMobileCards from '@rerun/i18n/messages/uk/mobileCards.json'
 import ukMobileChat from '@rerun/i18n/messages/uk/mobileChat.json'
 import ukMobileCommon from '@rerun/i18n/messages/uk/mobileCommon.json'
+import ukMobileConnectors from '@rerun/i18n/messages/uk/mobileConnectors.json'
 import ukMobileCoworker from '@rerun/i18n/messages/uk/mobileCoworker.json'
 import ukMobileHitl from '@rerun/i18n/messages/uk/mobileHitl.json'
 import ukMobileHome from '@rerun/i18n/messages/uk/mobileHome.json'
@@ -261,6 +278,7 @@ import viMobileAuth from '@rerun/i18n/messages/vi/mobileAuth.json'
 import viMobileCards from '@rerun/i18n/messages/vi/mobileCards.json'
 import viMobileChat from '@rerun/i18n/messages/vi/mobileChat.json'
 import viMobileCommon from '@rerun/i18n/messages/vi/mobileCommon.json'
+import viMobileConnectors from '@rerun/i18n/messages/vi/mobileConnectors.json'
 import viMobileCoworker from '@rerun/i18n/messages/vi/mobileCoworker.json'
 import viMobileHitl from '@rerun/i18n/messages/vi/mobileHitl.json'
 import viMobileHome from '@rerun/i18n/messages/vi/mobileHome.json'
@@ -272,24 +290,24 @@ import viSubRuns from '@rerun/i18n/messages/vi/subRuns.json'
 import viTools from '@rerun/i18n/messages/vi/tools.json'
 
 // Only the app's own namespaces ship in the bundle: the web's strings would weigh on every launch.
-const english = { chatErrors: enChatErrors, errors: enErrors, mobileAuth: enMobileAuth, mobileCards: enMobileCards, mobileChat: enMobileChat, mobileCommon: enMobileCommon, mobileCoworker: enMobileCoworker, mobileHitl: enMobileHitl, mobileHome: enMobileHome, mobileOnboarding: enMobileOnboarding, mobileProviders: enMobileProviders, mobileSettings: enMobileSettings, mobileSteps: enMobileSteps, subRuns: enSubRuns, tools: enTools }
-const french = { chatErrors: frChatErrors, errors: frErrors, mobileAuth: frMobileAuth, mobileCards: frMobileCards, mobileChat: frMobileChat, mobileCommon: frMobileCommon, mobileCoworker: frMobileCoworker, mobileHitl: frMobileHitl, mobileHome: frMobileHome, mobileOnboarding: frMobileOnboarding, mobileProviders: frMobileProviders, mobileSettings: frMobileSettings, mobileSteps: frMobileSteps, subRuns: frSubRuns, tools: frTools }
-const spanish = { chatErrors: esChatErrors, errors: esErrors, mobileAuth: esMobileAuth, mobileCards: esMobileCards, mobileChat: esMobileChat, mobileCommon: esMobileCommon, mobileCoworker: esMobileCoworker, mobileHitl: esMobileHitl, mobileHome: esMobileHome, mobileOnboarding: esMobileOnboarding, mobileProviders: esMobileProviders, mobileSettings: esMobileSettings, mobileSteps: esMobileSteps, subRuns: esSubRuns, tools: esTools }
-const portuguese = { chatErrors: ptChatErrors, errors: ptErrors, mobileAuth: ptMobileAuth, mobileCards: ptMobileCards, mobileChat: ptMobileChat, mobileCommon: ptMobileCommon, mobileCoworker: ptMobileCoworker, mobileHitl: ptMobileHitl, mobileHome: ptMobileHome, mobileOnboarding: ptMobileOnboarding, mobileProviders: ptMobileProviders, mobileSettings: ptMobileSettings, mobileSteps: ptMobileSteps, subRuns: ptSubRuns, tools: ptTools }
-const german = { chatErrors: deChatErrors, errors: deErrors, mobileAuth: deMobileAuth, mobileCards: deMobileCards, mobileChat: deMobileChat, mobileCommon: deMobileCommon, mobileCoworker: deMobileCoworker, mobileHitl: deMobileHitl, mobileHome: deMobileHome, mobileOnboarding: deMobileOnboarding, mobileProviders: deMobileProviders, mobileSettings: deMobileSettings, mobileSteps: deMobileSteps, subRuns: deSubRuns, tools: deTools }
-const turkish = { chatErrors: trChatErrors, errors: trErrors, mobileAuth: trMobileAuth, mobileCards: trMobileCards, mobileChat: trMobileChat, mobileCommon: trMobileCommon, mobileCoworker: trMobileCoworker, mobileHitl: trMobileHitl, mobileHome: trMobileHome, mobileOnboarding: trMobileOnboarding, mobileProviders: trMobileProviders, mobileSettings: trMobileSettings, mobileSteps: trMobileSteps, subRuns: trSubRuns, tools: trTools }
-const arabic = { chatErrors: arChatErrors, errors: arErrors, mobileAuth: arMobileAuth, mobileCards: arMobileCards, mobileChat: arMobileChat, mobileCommon: arMobileCommon, mobileCoworker: arMobileCoworker, mobileHitl: arMobileHitl, mobileHome: arMobileHome, mobileOnboarding: arMobileOnboarding, mobileProviders: arMobileProviders, mobileSettings: arMobileSettings, mobileSteps: arMobileSteps, subRuns: arSubRuns, tools: arTools }
-const chinese = { chatErrors: zhChatErrors, errors: zhErrors, mobileAuth: zhMobileAuth, mobileCards: zhMobileCards, mobileChat: zhMobileChat, mobileCommon: zhMobileCommon, mobileCoworker: zhMobileCoworker, mobileHitl: zhMobileHitl, mobileHome: zhMobileHome, mobileOnboarding: zhMobileOnboarding, mobileProviders: zhMobileProviders, mobileSettings: zhMobileSettings, mobileSteps: zhMobileSteps, subRuns: zhSubRuns, tools: zhTools }
-const taiwanese = { chatErrors: zhTwChatErrors, errors: zhTwErrors, mobileAuth: zhTwMobileAuth, mobileCards: zhTwMobileCards, mobileChat: zhTwMobileChat, mobileCommon: zhTwMobileCommon, mobileCoworker: zhTwMobileCoworker, mobileHitl: zhTwMobileHitl, mobileHome: zhTwMobileHome, mobileOnboarding: zhTwMobileOnboarding, mobileProviders: zhTwMobileProviders, mobileSettings: zhTwMobileSettings, mobileSteps: zhTwMobileSteps, subRuns: zhTwSubRuns, tools: zhTwTools }
-const hebrew = { chatErrors: heChatErrors, errors: heErrors, mobileAuth: heMobileAuth, mobileCards: heMobileCards, mobileChat: heMobileChat, mobileCommon: heMobileCommon, mobileCoworker: heMobileCoworker, mobileHitl: heMobileHitl, mobileHome: heMobileHome, mobileOnboarding: heMobileOnboarding, mobileProviders: heMobileProviders, mobileSettings: heMobileSettings, mobileSteps: heMobileSteps, subRuns: heSubRuns, tools: heTools }
-const korean = { chatErrors: koChatErrors, errors: koErrors, mobileAuth: koMobileAuth, mobileCards: koMobileCards, mobileChat: koMobileChat, mobileCommon: koMobileCommon, mobileCoworker: koMobileCoworker, mobileHitl: koMobileHitl, mobileHome: koMobileHome, mobileOnboarding: koMobileOnboarding, mobileProviders: koMobileProviders, mobileSettings: koMobileSettings, mobileSteps: koMobileSteps, subRuns: koSubRuns, tools: koTools }
-const romanian = { chatErrors: roChatErrors, errors: roErrors, mobileAuth: roMobileAuth, mobileCards: roMobileCards, mobileChat: roMobileChat, mobileCommon: roMobileCommon, mobileCoworker: roMobileCoworker, mobileHitl: roMobileHitl, mobileHome: roMobileHome, mobileOnboarding: roMobileOnboarding, mobileProviders: roMobileProviders, mobileSettings: roMobileSettings, mobileSteps: roMobileSteps, subRuns: roSubRuns, tools: roTools }
-const ukrainian = { chatErrors: ukChatErrors, errors: ukErrors, mobileAuth: ukMobileAuth, mobileCards: ukMobileCards, mobileChat: ukMobileChat, mobileCommon: ukMobileCommon, mobileCoworker: ukMobileCoworker, mobileHitl: ukMobileHitl, mobileHome: ukMobileHome, mobileOnboarding: ukMobileOnboarding, mobileProviders: ukMobileProviders, mobileSettings: ukMobileSettings, mobileSteps: ukMobileSteps, subRuns: ukSubRuns, tools: ukTools }
-const dutch = { chatErrors: nlChatErrors, errors: nlErrors, mobileAuth: nlMobileAuth, mobileCards: nlMobileCards, mobileChat: nlMobileChat, mobileCommon: nlMobileCommon, mobileCoworker: nlMobileCoworker, mobileHitl: nlMobileHitl, mobileHome: nlMobileHome, mobileOnboarding: nlMobileOnboarding, mobileProviders: nlMobileProviders, mobileSettings: nlMobileSettings, mobileSteps: nlMobileSteps, subRuns: nlSubRuns, tools: nlTools }
-const vietnamese = { chatErrors: viChatErrors, errors: viErrors, mobileAuth: viMobileAuth, mobileCards: viMobileCards, mobileChat: viMobileChat, mobileCommon: viMobileCommon, mobileCoworker: viMobileCoworker, mobileHitl: viMobileHitl, mobileHome: viMobileHome, mobileOnboarding: viMobileOnboarding, mobileProviders: viMobileProviders, mobileSettings: viMobileSettings, mobileSteps: viMobileSteps, subRuns: viSubRuns, tools: viTools }
-const japanese = { chatErrors: jaChatErrors, errors: jaErrors, mobileAuth: jaMobileAuth, mobileCards: jaMobileCards, mobileChat: jaMobileChat, mobileCommon: jaMobileCommon, mobileCoworker: jaMobileCoworker, mobileHitl: jaMobileHitl, mobileHome: jaMobileHome, mobileOnboarding: jaMobileOnboarding, mobileProviders: jaMobileProviders, mobileSettings: jaMobileSettings, mobileSteps: jaMobileSteps, subRuns: jaSubRuns, tools: jaTools }
-const italian = { chatErrors: itChatErrors, errors: itErrors, mobileAuth: itMobileAuth, mobileCards: itMobileCards, mobileChat: itMobileChat, mobileCommon: itMobileCommon, mobileCoworker: itMobileCoworker, mobileHitl: itMobileHitl, mobileHome: itMobileHome, mobileOnboarding: itMobileOnboarding, mobileProviders: itMobileProviders, mobileSettings: itMobileSettings, mobileSteps: itMobileSteps, subRuns: itSubRuns, tools: itTools }
-const russian = { chatErrors: ruChatErrors, errors: ruErrors, mobileAuth: ruMobileAuth, mobileCards: ruMobileCards, mobileChat: ruMobileChat, mobileCommon: ruMobileCommon, mobileCoworker: ruMobileCoworker, mobileHitl: ruMobileHitl, mobileHome: ruMobileHome, mobileOnboarding: ruMobileOnboarding, mobileProviders: ruMobileProviders, mobileSettings: ruMobileSettings, mobileSteps: ruMobileSteps, subRuns: ruSubRuns, tools: ruTools }
+const english = { chatErrors: enChatErrors, errors: enErrors, mobileAuth: enMobileAuth, mobileCards: enMobileCards, mobileChat: enMobileChat, mobileCommon: enMobileCommon, mobileConnectors: enMobileConnectors, mobileCoworker: enMobileCoworker, mobileHitl: enMobileHitl, mobileHome: enMobileHome, mobileOnboarding: enMobileOnboarding, mobileProviders: enMobileProviders, mobileSettings: enMobileSettings, mobileSteps: enMobileSteps, subRuns: enSubRuns, tools: enTools }
+const french = { chatErrors: frChatErrors, errors: frErrors, mobileAuth: frMobileAuth, mobileCards: frMobileCards, mobileChat: frMobileChat, mobileCommon: frMobileCommon, mobileConnectors: frMobileConnectors, mobileCoworker: frMobileCoworker, mobileHitl: frMobileHitl, mobileHome: frMobileHome, mobileOnboarding: frMobileOnboarding, mobileProviders: frMobileProviders, mobileSettings: frMobileSettings, mobileSteps: frMobileSteps, subRuns: frSubRuns, tools: frTools }
+const spanish = { chatErrors: esChatErrors, errors: esErrors, mobileAuth: esMobileAuth, mobileCards: esMobileCards, mobileChat: esMobileChat, mobileCommon: esMobileCommon, mobileConnectors: esMobileConnectors, mobileCoworker: esMobileCoworker, mobileHitl: esMobileHitl, mobileHome: esMobileHome, mobileOnboarding: esMobileOnboarding, mobileProviders: esMobileProviders, mobileSettings: esMobileSettings, mobileSteps: esMobileSteps, subRuns: esSubRuns, tools: esTools }
+const portuguese = { chatErrors: ptChatErrors, errors: ptErrors, mobileAuth: ptMobileAuth, mobileCards: ptMobileCards, mobileChat: ptMobileChat, mobileCommon: ptMobileCommon, mobileConnectors: ptMobileConnectors, mobileCoworker: ptMobileCoworker, mobileHitl: ptMobileHitl, mobileHome: ptMobileHome, mobileOnboarding: ptMobileOnboarding, mobileProviders: ptMobileProviders, mobileSettings: ptMobileSettings, mobileSteps: ptMobileSteps, subRuns: ptSubRuns, tools: ptTools }
+const german = { chatErrors: deChatErrors, errors: deErrors, mobileAuth: deMobileAuth, mobileCards: deMobileCards, mobileChat: deMobileChat, mobileCommon: deMobileCommon, mobileConnectors: deMobileConnectors, mobileCoworker: deMobileCoworker, mobileHitl: deMobileHitl, mobileHome: deMobileHome, mobileOnboarding: deMobileOnboarding, mobileProviders: deMobileProviders, mobileSettings: deMobileSettings, mobileSteps: deMobileSteps, subRuns: deSubRuns, tools: deTools }
+const turkish = { chatErrors: trChatErrors, errors: trErrors, mobileAuth: trMobileAuth, mobileCards: trMobileCards, mobileChat: trMobileChat, mobileCommon: trMobileCommon, mobileConnectors: trMobileConnectors, mobileCoworker: trMobileCoworker, mobileHitl: trMobileHitl, mobileHome: trMobileHome, mobileOnboarding: trMobileOnboarding, mobileProviders: trMobileProviders, mobileSettings: trMobileSettings, mobileSteps: trMobileSteps, subRuns: trSubRuns, tools: trTools }
+const arabic = { chatErrors: arChatErrors, errors: arErrors, mobileAuth: arMobileAuth, mobileCards: arMobileCards, mobileChat: arMobileChat, mobileCommon: arMobileCommon, mobileConnectors: arMobileConnectors, mobileCoworker: arMobileCoworker, mobileHitl: arMobileHitl, mobileHome: arMobileHome, mobileOnboarding: arMobileOnboarding, mobileProviders: arMobileProviders, mobileSettings: arMobileSettings, mobileSteps: arMobileSteps, subRuns: arSubRuns, tools: arTools }
+const chinese = { chatErrors: zhChatErrors, errors: zhErrors, mobileAuth: zhMobileAuth, mobileCards: zhMobileCards, mobileChat: zhMobileChat, mobileCommon: zhMobileCommon, mobileConnectors: zhMobileConnectors, mobileCoworker: zhMobileCoworker, mobileHitl: zhMobileHitl, mobileHome: zhMobileHome, mobileOnboarding: zhMobileOnboarding, mobileProviders: zhMobileProviders, mobileSettings: zhMobileSettings, mobileSteps: zhMobileSteps, subRuns: zhSubRuns, tools: zhTools }
+const taiwanese = { chatErrors: zhTwChatErrors, errors: zhTwErrors, mobileAuth: zhTwMobileAuth, mobileCards: zhTwMobileCards, mobileChat: zhTwMobileChat, mobileCommon: zhTwMobileCommon, mobileConnectors: zhTwMobileConnectors, mobileCoworker: zhTwMobileCoworker, mobileHitl: zhTwMobileHitl, mobileHome: zhTwMobileHome, mobileOnboarding: zhTwMobileOnboarding, mobileProviders: zhTwMobileProviders, mobileSettings: zhTwMobileSettings, mobileSteps: zhTwMobileSteps, subRuns: zhTwSubRuns, tools: zhTwTools }
+const hebrew = { chatErrors: heChatErrors, errors: heErrors, mobileAuth: heMobileAuth, mobileCards: heMobileCards, mobileChat: heMobileChat, mobileCommon: heMobileCommon, mobileConnectors: heMobileConnectors, mobileCoworker: heMobileCoworker, mobileHitl: heMobileHitl, mobileHome: heMobileHome, mobileOnboarding: heMobileOnboarding, mobileProviders: heMobileProviders, mobileSettings: heMobileSettings, mobileSteps: heMobileSteps, subRuns: heSubRuns, tools: heTools }
+const korean = { chatErrors: koChatErrors, errors: koErrors, mobileAuth: koMobileAuth, mobileCards: koMobileCards, mobileChat: koMobileChat, mobileCommon: koMobileCommon, mobileConnectors: koMobileConnectors, mobileCoworker: koMobileCoworker, mobileHitl: koMobileHitl, mobileHome: koMobileHome, mobileOnboarding: koMobileOnboarding, mobileProviders: koMobileProviders, mobileSettings: koMobileSettings, mobileSteps: koMobileSteps, subRuns: koSubRuns, tools: koTools }
+const romanian = { chatErrors: roChatErrors, errors: roErrors, mobileAuth: roMobileAuth, mobileCards: roMobileCards, mobileChat: roMobileChat, mobileCommon: roMobileCommon, mobileConnectors: roMobileConnectors, mobileCoworker: roMobileCoworker, mobileHitl: roMobileHitl, mobileHome: roMobileHome, mobileOnboarding: roMobileOnboarding, mobileProviders: roMobileProviders, mobileSettings: roMobileSettings, mobileSteps: roMobileSteps, subRuns: roSubRuns, tools: roTools }
+const ukrainian = { chatErrors: ukChatErrors, errors: ukErrors, mobileAuth: ukMobileAuth, mobileCards: ukMobileCards, mobileChat: ukMobileChat, mobileCommon: ukMobileCommon, mobileConnectors: ukMobileConnectors, mobileCoworker: ukMobileCoworker, mobileHitl: ukMobileHitl, mobileHome: ukMobileHome, mobileOnboarding: ukMobileOnboarding, mobileProviders: ukMobileProviders, mobileSettings: ukMobileSettings, mobileSteps: ukMobileSteps, subRuns: ukSubRuns, tools: ukTools }
+const dutch = { chatErrors: nlChatErrors, errors: nlErrors, mobileAuth: nlMobileAuth, mobileCards: nlMobileCards, mobileChat: nlMobileChat, mobileCommon: nlMobileCommon, mobileConnectors: nlMobileConnectors, mobileCoworker: nlMobileCoworker, mobileHitl: nlMobileHitl, mobileHome: nlMobileHome, mobileOnboarding: nlMobileOnboarding, mobileProviders: nlMobileProviders, mobileSettings: nlMobileSettings, mobileSteps: nlMobileSteps, subRuns: nlSubRuns, tools: nlTools }
+const vietnamese = { chatErrors: viChatErrors, errors: viErrors, mobileAuth: viMobileAuth, mobileCards: viMobileCards, mobileChat: viMobileChat, mobileCommon: viMobileCommon, mobileConnectors: viMobileConnectors, mobileCoworker: viMobileCoworker, mobileHitl: viMobileHitl, mobileHome: viMobileHome, mobileOnboarding: viMobileOnboarding, mobileProviders: viMobileProviders, mobileSettings: viMobileSettings, mobileSteps: viMobileSteps, subRuns: viSubRuns, tools: viTools }
+const japanese = { chatErrors: jaChatErrors, errors: jaErrors, mobileAuth: jaMobileAuth, mobileCards: jaMobileCards, mobileChat: jaMobileChat, mobileCommon: jaMobileCommon, mobileConnectors: jaMobileConnectors, mobileCoworker: jaMobileCoworker, mobileHitl: jaMobileHitl, mobileHome: jaMobileHome, mobileOnboarding: jaMobileOnboarding, mobileProviders: jaMobileProviders, mobileSettings: jaMobileSettings, mobileSteps: jaMobileSteps, subRuns: jaSubRuns, tools: jaTools }
+const italian = { chatErrors: itChatErrors, errors: itErrors, mobileAuth: itMobileAuth, mobileCards: itMobileCards, mobileChat: itMobileChat, mobileCommon: itMobileCommon, mobileConnectors: itMobileConnectors, mobileCoworker: itMobileCoworker, mobileHitl: itMobileHitl, mobileHome: itMobileHome, mobileOnboarding: itMobileOnboarding, mobileProviders: itMobileProviders, mobileSettings: itMobileSettings, mobileSteps: itMobileSteps, subRuns: itSubRuns, tools: itTools }
+const russian = { chatErrors: ruChatErrors, errors: ruErrors, mobileAuth: ruMobileAuth, mobileCards: ruMobileCards, mobileChat: ruMobileChat, mobileCommon: ruMobileCommon, mobileConnectors: ruMobileConnectors, mobileCoworker: ruMobileCoworker, mobileHitl: ruMobileHitl, mobileHome: ruMobileHome, mobileOnboarding: ruMobileOnboarding, mobileProviders: ruMobileProviders, mobileSettings: ruMobileSettings, mobileSteps: ruMobileSteps, subRuns: ruSubRuns, tools: ruTools }
 
 export type MobileMessages = typeof english
 

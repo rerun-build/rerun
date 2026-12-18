@@ -3,6 +3,7 @@ import * as WebBrowser from 'expo-web-browser'
 import type { Caller } from '@/api/client'
 import { claimMcpSignIn, connectMcpServer } from '@/api/mcp'
 import { claimServiceSignIn, connectService, readService } from '@/api/services'
+import { claimVaultSignIn, connectVaultEntry } from '@/api/vault'
 import { translatorFor } from '@/i18n/translator'
 
 export type ConnectOutcome = { status: 'connected' } | { status: 'cancelled' } | { status: 'error'; message: string }
@@ -46,6 +47,20 @@ export function runMcpConnect(caller: Caller, agentId: string, name: string): Pr
             const ended = await signInClaim(await connectMcpServer(caller, agentId, name))
             if (ended.status !== 'claim') return ended
             await claimMcpSignIn(caller, agentId, name, ended.claim)
+            return { status: 'connected' }
+        } catch (err) {
+            return { status: 'error', message: err instanceof Error ? err.message : oauthText('startFailed') }
+        }
+    })
+}
+
+// An entry of the workspace's Vault: the claim lands on the entry, which the hub turns active.
+export function runVaultConnect(caller: Caller, itemId: string): Promise<ConnectOutcome> {
+    return exclusive(async () => {
+        try {
+            const ended = await signInClaim(await connectVaultEntry(caller, itemId))
+            if (ended.status !== 'claim') return ended
+            await claimVaultSignIn(caller, itemId, ended.claim)
             return { status: 'connected' }
         } catch (err) {
             return { status: 'error', message: err instanceof Error ? err.message : oauthText('startFailed') }

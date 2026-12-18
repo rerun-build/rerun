@@ -29,7 +29,7 @@ const isAnswered = (answer: Answer | undefined) => Boolean(answer && (answer.pic
 
 const ROW = { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.md, borderCurve: 'continuous', borderWidth: 1 } as const
 
-export function OptionRow({ index, label, description, selected, multiple, onPress }: { index: number; label: string; description?: string; selected: boolean; multiple: boolean; onPress: () => void }) {
+function OptionRow({ index, label, description, selected, multiple, onPress }: { index: number; label: string; description?: string; selected: boolean; multiple: boolean; onPress: () => void }) {
     const theme = useTheme()
     return (
         <Pressable onPress={onPress} accessibilityRole={multiple ? 'checkbox' : 'button'} accessibilityLabel={label} accessibilityState={{ checked: multiple ? selected : undefined, selected }} style={({ pressed }) => ({ ...ROW, borderColor: selected ? theme.foreground : theme.border, backgroundColor: pressed ? theme.muted : 'transparent' })}>
@@ -58,7 +58,7 @@ export function OptionRow({ index, label, description, selected, multiple, onPre
     )
 }
 
-export function AnswerInput({ value, onChangeText, onSubmit, placeholder, last, autoFocus }: { value: string; onChangeText: (text: string) => void; onSubmit: () => void; placeholder: string; last: boolean; autoFocus?: boolean }) {
+function AnswerInput({ value, onChangeText, onSubmit, placeholder, last, autoFocus }: { value: string; onChangeText: (text: string) => void; onSubmit: () => void; placeholder: string; last: boolean; autoFocus?: boolean }) {
     const t = useTranslations('mobileHitl.question')
     const theme = useTheme()
     const [focused, setFocused] = useState(false)
@@ -66,7 +66,7 @@ export function AnswerInput({ value, onChangeText, onSubmit, placeholder, last, 
 }
 
 // The web's "Something else" row: a pencil and a label until it is tapped, then the field itself.
-export function CustomOptionRow({ open, onOpen, children }: { open: boolean; onOpen: () => void; children: ReactNode }) {
+function CustomOptionRow({ open, onOpen, children }: { open: boolean; onOpen: () => void; children: ReactNode }) {
     const t = useTranslations('mobileHitl.question')
     const theme = useTheme()
     if (open) return <View style={{ flexDirection: 'row' }}>{children}</View>

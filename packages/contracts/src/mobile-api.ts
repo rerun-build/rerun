@@ -55,7 +55,7 @@ import { devicePushRequestSchema, devicePushSchema, deviceTokenSchema, meSchema,
 import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
 import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messageFeedbackRateRequestSchema, messageFeedbackScopeSchema } from './message-feedback.js'
 import { notificationPrefsPatchSchema, notificationPrefsSchema } from './notifications.js'
-import { onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
+import { memberInviteInputSchema, memberInviteSchema, onboardingAppsInputSchema, onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
 import { changeOpenChatsSchema, openChatsSchema } from './open-chats.js'
 import { newBoxSchema } from './organization-api-schemas.js'
 import { paidDataAlwaysAllowSchema } from './paid-data.js'
@@ -69,6 +69,7 @@ import { skillProposalDecideRequestSchema, skillProposalSchema, skillProposalsLi
 import { skillSummariesViewSchema } from './skill.js'
 import { attachVaultAccountInputSchema, coworkerVaultAccountsSchema } from './vault.js'
 import { voiceCallSchema } from './voice-call.js'
+import { addVaultServiceInputSchema, configureVaultEntryInputSchema, setVaultEntryAccessInputSchema, vaultAddResultSchema, vaultCatalogAppSchema, workspaceVaultSchema } from './workspace-vault.js'
 
 // The bodies and queries of the calls that had no schema of their own: the hub read them by hand, or
 // declared them in its route file, and the app sent an object literal.
@@ -218,6 +219,8 @@ export const mobileApi = {
     // The builds that turn push on one workspace at a time: the older ones keep `registerDevice`, every workspace.
     syncDevicePush: hubEndpoint({ method: 'POST', path: '/api/v1/me/devices/push', body: devicePushRequestSchema, response: devicePushSchema }),
     listMembers: hubEndpoint({ method: 'GET', path: '/api/v1/members', response: z.array(memberProfileSchema) }),
+    // 409: the address is already a member, or the workspace has no seat left for it.
+    inviteMember: hubEndpoint({ method: 'POST', path: '/api/v1/members/invites', body: memberInviteInputSchema, response: memberInviteSchema, errors: { 409: hubErrorSchema } }),
     // The banner of the Home when the machine of the workspace is saturated, out of memory or its disk fills up.
     getMachineHealth: hubEndpoint({ method: 'GET', path: '/api/v1/machine', response: machineHealthViewSchema }),
     // The yearly Rewind of the workspace, its card as a picture, and its public page.
@@ -294,6 +297,16 @@ export const mobileApi = {
     claimServiceSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/services/{slug}/authorized', body: signInClaimSchema, response: 'none' }),
     listVaultAccounts: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/vault', response: coworkerVaultAccountsSchema }),
     lendVaultAccount: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/vault', body: attachVaultAccountInputSchema, response: 'none' }),
+    // The workspace's Vault ("Vault and connectors"): its entries, the catalog to add from, an entry
+    // signed in, keyed, shared or removed.
+    listVault: hubEndpoint({ method: 'GET', path: '/api/v1/vault', response: workspaceVaultSchema }),
+    browseVaultCatalog: hubEndpoint({ method: 'GET', path: '/api/v1/vault/catalog', response: z.array(vaultCatalogAppSchema) }),
+    addVaultService: hubEndpoint({ method: 'POST', path: '/api/v1/vault/services/{slug}', body: addVaultServiceInputSchema, response: vaultAddResultSchema }),
+    configureVaultEntry: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/configure', body: configureVaultEntryInputSchema, response: vaultAddResultSchema }),
+    connectVaultEntry: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/connect', response: connectTargetSchema }),
+    claimVaultSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/authorized', body: signInClaimSchema, response: 'none' }),
+    setVaultEntryAccess: hubEndpoint({ method: 'POST', path: '/api/v1/vault/{id}/coworkers', body: setVaultEntryAccessInputSchema, response: 'none' }),
+    deleteVaultEntry: hubEndpoint({ method: 'DELETE', path: '/api/v1/vault/{id}', response: 'none' }),
 
     // 304: the transcript the app holds, named by the ETag it sent back, has not changed.
     getConversationMessages: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/{id}/messages', response: z.array(conversationMessageSchema), emptyStatus: 304, headers: ['ETag'] }),
@@ -374,6 +387,7 @@ export const mobileApi = {
 
     getOnboarding: hubEndpoint({ method: 'GET', path: '/api/v1/onboarding', response: onboardingStateSchema }),
     saveOnboardingIntake: hubEndpoint({ method: 'POST', path: '/api/v1/onboarding/intake', body: foremanIntakeSchema, response: 'none', status: 200 }),
+    saveOnboardingApps: hubEndpoint({ method: 'POST', path: '/api/v1/onboarding/apps', body: onboardingAppsInputSchema, response: 'none' }),
     decideOnboardingIndustry: hubEndpoint({ method: 'POST', path: '/api/v1/onboarding/industry', body: foremanIndustryRequestSchema, response: foremanIndustryResultSchema }),
     startOnboardingTrial: hubEndpoint({ method: 'POST', path: '/api/v1/onboarding/trial', response: foremanTrialResultSchema, errors: { 409: hubErrorSchema } }),
     claimOnboardingEngine: hubEndpoint({ method: 'POST', path: '/api/v1/onboarding/engine', response: 'none' }),

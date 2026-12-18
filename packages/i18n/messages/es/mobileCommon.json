@@ -13,7 +13,8 @@
         "cancel": "Cancelar",
         "done": "Listo",
         "share": "Compartir",
-        "update": "Actualizar"
+        "update": "Actualizar",
+        "clear": "Borrar"
     },
     "errors": {
         "tryAgainShortly": "Inténtalo de nuevo en un momento.",

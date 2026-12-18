@@ -13,7 +13,8 @@
         "cancel": "Annuleren",
         "done": "Klaar",
         "share": "Delen",
-        "update": "Bijwerken"
+        "update": "Bijwerken",
+        "clear": "Wissen"
     },
     "errors": {
         "tryAgainShortly": "Probeer het zo opnieuw.",

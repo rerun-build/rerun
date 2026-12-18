@@ -32,9 +32,9 @@ describe('setUpWorkspace', () => {
         expect(await setUpWorkspace(run, live, FAST)).toBe('refused')
     })
 
-    it('fails without closing the onboarding when the machine never answers', async () => {
+    it('reads a machine that never answers as slow, without closing the onboarding', async () => {
         const run = steps({ engineAnswers: jest.fn().mockResolvedValue(false) })
-        expect(await setUpWorkspace(run, live, FAST)).toBe('failed')
+        expect(await setUpWorkspace(run, live, FAST)).toBe('slow')
         expect(run.finish).not.toHaveBeenCalled()
     })
 

@@ -1,6 +1,8 @@
 import type { Actor } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { getCatalogCopy, type CatalogCopy } from '@/app/api/_services/catalog-copy.service'
 import { getCatalogServicesBySlugs, getServiceDetails } from '@/app/api/_services/services.service'
+import { localizedServiceCopy } from '@/lib/services/localized-copy'
 import { appOrigin } from '@/lib/managed/oauth'
 import { mintConnectTicket } from '@/lib/oauth/mobile-ticket'
 import type { InstallResult, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
@@ -16,7 +18,14 @@ function pendingAuthOf(target: { oauth?: unknown; managed?: unknown; composio?: 
     return null
 }
 
-export function toResolvedService(details: ServiceDetails, catalog: ServiceSearchResult | undefined, reason?: string): ResolvedService {
+// The sentences of an app in the caller's language, and its place among the featured apps. The
+// builds installed before them read the summary they always did, translated now.
+export function withCatalogCopy<T extends { summary: string }>(view: T, copy: CatalogCopy | undefined, locale: string | null): T & { featuredRank?: number | null; can?: string } {
+    if (!copy) return view
+    return { ...view, summary: localizedServiceCopy(view.summary, copy.summaryI18n, locale), featuredRank: copy.featuredRank, can: localizedServiceCopy(copy.can, copy.canI18n, locale) }
+}
+
+function toResolvedService(details: ServiceDetails, catalog: ServiceSearchResult | undefined, reason?: string): ResolvedService {
     return {
         key: details.key,
         slug: details.slug,
@@ -43,16 +52,14 @@ function notFound(slug: string, reason?: string): ResolvedService {
 // One card per suggested slug, in the agent's order. A slug the catalog does not know (or with no
 // auth method at all) becomes a `notFound` card rather than failing the whole block. A registry key
 // (`gmail@k3x9ab`) resolves to that one account of the app.
-export async function resolveServices(agentId: string, suggested: { slug: string; reason?: string }[], actor: Actor): Promise<ResolvedService[]> {
+export async function resolveServices(agentId: string, suggested: { slug: string; reason?: string }[], actor: Actor, locale: string | null = null): Promise<ResolvedService[]> {
     const keys = suggested.map(s => s.slug)
-    const [details, catalog] = await Promise.all([
-        Promise.all(keys.map(key => getServiceDetails(agentId, key, actor).catch(() => null))),
-        getCatalogServicesBySlugs(keys.map(key => parseServiceRegistryKey(key).slug)),
-    ])
+    const slugs = keys.map(key => parseServiceRegistryKey(key).slug)
+    const [details, catalog, copy] = await Promise.all([Promise.all(keys.map(key => getServiceDetails(agentId, key, actor).catch(() => null))), getCatalogServicesBySlugs(slugs), getCatalogCopy(slugs)])
     const bySlug = new Map(catalog.map(c => [c.slug, c]))
     return suggested.map((s, i) => {
         const d = details[i]
-        return d && d.authMethods.length > 0 ? toResolvedService(d, bySlug.get(d.slug), s.reason) : notFound(s.slug, s.reason)
+        return d && d.authMethods.length > 0 ? withCatalogCopy(toResolvedService(d, bySlug.get(d.slug), s.reason), copy.get(d.slug), locale) : notFound(s.slug, s.reason)
     })
 }
 

@@ -1,4 +1,4 @@
-import type { SectorId } from './sectors'
+import type { SectorId } from '@rerun/contracts'
 
 // The tools the sign-up asks about ("Which tools do you use?"), drawn from the icons the app serves
 // itself: nobody is signed in yet, so nothing is fetched. `tone` whitens a mark too dark for a dark
