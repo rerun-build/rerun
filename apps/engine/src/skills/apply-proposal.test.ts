@@ -473,6 +473,63 @@ describe('the model the skill is written with', () => {
         expect(isPlanLimitLatched(spent.id)).toBe(true)
         expect((await getSkillProposal(id, row.id))?.status).toBe('applied')
     })
+
+    const ORGANIZATION_REFUSED = 'Your organization has disabled Claude subscription access for Claude Code · Use an Anthropic API key instead, or ask your admin to enable access'
+
+    it('writes on the model picked in the conversation when the proposal subscription refuses access since', async () => {
+        const agent = await rerunAgent()
+        const claude = await subscription('claude')
+        const sol = await subscription('codex')
+        draft.failOnceWith = ORGANIZATION_REFUSED
+        const row = await accepted({ mode: 'create', slug: null, title: 'Refused since' }, { connectionId: claude.id, provider: 'claude', model: 'claude-sonnet-5-5' })
+
+        await applySkillProposal(agent, row, { connectionId: sol.id, model: 'gpt-6.2-sol' })
+
+        expect(calls.writtenBy.map(run => `${run.connection.id}:${run.model}`)).toEqual([`${claude.id}:claude-sonnet-5-5`, `${sol.id}:gpt-6.2-sol`])
+        expect(isPlanLimitLatched(claude.id)).toBe(false)
+        expect((await getSkillProposal(id, row.id))?.status).toBe('applied')
+    })
+
+    it("writes on the coworker's own model when a click that carries no model meets the refusal", async () => {
+        await ensureRerunConnection()
+        const claude = await subscription('claude')
+        const sol = await subscription('codex')
+        draft.failOnceWith = ORGANIZATION_REFUSED
+        const agent = await agentOn(sol.id, 'codex', 'gpt-6.2-sol')
+        const row = await accepted({ mode: 'create', slug: null, title: 'Refused, no pick' }, { connectionId: claude.id, provider: 'claude', model: 'claude-sonnet-5-5' })
+
+        await applySkillProposal(agent, row)
+
+        expect(calls.writtenBy.map(run => run.connection.id)).toEqual([claude.id, sol.id])
+        expect((await getSkillProposal(id, row.id))?.status).toBe('applied')
+    })
+
+    it('writes on another model of the same connection when only the proposal model is refused', async () => {
+        const agent = await rerunAgent()
+        const codex = await subscription('codex')
+        draft.failOnceWith = 'The model gpt-6-sol has been retired'
+        const row = await accepted({ mode: 'create', slug: null, title: 'Same connection, other model' }, { connectionId: codex.id, provider: 'codex', model: 'gpt-6-sol' })
+
+        await applySkillProposal(agent, row, { connectionId: codex.id, model: 'gpt-6.2-sol' })
+
+        expect(calls.writtenBy.map(run => `${run.connection.id}:${run.model}`)).toEqual([`${codex.id}:gpt-6-sol`, `${codex.id}:gpt-6.2-sol`])
+        expect(isPlanLimitLatched(codex.id)).toBe(false)
+        expect((await getSkillProposal(id, row.id))?.status).toBe('applied')
+    })
+
+    it('keeps the refusal on the row when no other model may write the skill', async () => {
+        const agent = await rerunAgent()
+        const claude = await subscription('claude')
+        draft.failOnceWith = ORGANIZATION_REFUSED
+        const row = await accepted({ mode: 'create', slug: null, title: 'Refused, nowhere else' }, { connectionId: claude.id, provider: 'claude', model: 'claude-sonnet-5-5' })
+
+        await applySkillProposal(agent, row)
+
+        expect(calls.writtenBy.map(run => run.connection.id)).toEqual([claude.id])
+        const after = await getSkillProposal(id, row.id)
+        expect(after?.status).toBe('failed')
+        expect(after?.error).toBe(ORGANIZATION_REFUSED)
+    })
 })
 
 describe('applyProposalPrompt', () => {

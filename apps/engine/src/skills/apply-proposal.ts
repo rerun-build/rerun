@@ -89,6 +89,8 @@ function takesOver(run: RunModel, spentId: string, rerunAsked: boolean): boolean
     return id === RERUN_CONNECTION_ID ? rerunAsked && !isBudgetLatched() : !isPlanLimitLatched(id, Date.now(), run.model)
 }
 
+const otherPair = (run: RunModel, failed: RunModel): boolean => run.connection?.id !== failed.connection?.id || run.model !== failed.model
+
 // A subscription out of its window fails the job within seconds, the same way it fails a chat run:
 // the model picked in the conversation since, then the coworker's own pair, then the backups a run
 // moves to.
@@ -127,7 +129,17 @@ async function draftOrMoveOn(agent: LoadedAgent, writer: LoadedAgent, picked: Lo
         return await draftOn(writer, row, abortSignal)
     } catch (err) {
         const { provider, connection } = writer.resolved
-        if (!connection || connection.id === RERUN_CONNECTION_ID || abortSignal.aborted || classifyProviderError(provider, err) !== RUN_ERROR_CODES.usageLimit) throw err
+        if (abortSignal.aborted) throw err
+        if (!connection || connection.id === RERUN_CONNECTION_ID || classifyProviderError(provider, err) !== RUN_ERROR_CODES.usageLimit) {
+            // The proposal may date from a model the account has refused since, while the click comes
+            // from a conversation the user carries on with another one: that one writes it. A refusal
+            // may aim at one model only, so another model of the same connection may take over.
+            const failed = writer.resolved
+            const current = picked && otherPair(picked.resolved, failed) && takesOver(picked.resolved, '', true) ? picked : otherPair(agent.resolved, failed) && takesOver(agent.resolved, '', false) ? agent : null
+            if (!current) throw err
+            logger.warn({ agent: agent.id, proposal: row.id, from: `${connection?.id}:${failed.model}`, to: `${current.resolved.connection?.id}:${current.resolved.model}` }, 'writing the skill on the model the conversation is on now')
+            return draftOn(current, row, abortSignal)
+        }
         armPlanLimitLatch(connection.id, Date.now(), writer.resolved.model)
         const next = await freeWriter(agent, writer, picked)
         if (next === writer) throw err
