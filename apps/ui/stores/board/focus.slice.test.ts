@@ -11,6 +11,35 @@ function focusSlice(): () => AgentFocusSlice {
     return () => state
 }
 
+describe('workspace pages', () => {
+    it('preserves the current conversation across workspace pages and restores it on close', () => {
+        const state = focusSlice()
+        state().selectAgent('agent-1')
+        state().setWorkspacePage('planner')
+        expect(state()).toMatchObject({ workspacePage: 'planner', selectedAgentId: 'agent-1' })
+        state().setWorkspacePage('notes')
+        expect(state()).toMatchObject({ workspacePage: 'notes', selectedAgentId: 'agent-1' })
+        state().setWorkspacePage('map')
+        expect(state()).toMatchObject({ workspacePage: 'map', selectedAgentId: 'agent-1' })
+        state().setWorkspacePage(null)
+        expect(state()).toMatchObject({ workspacePage: null, selectedAgentId: 'agent-1' })
+    })
+
+    it('returns to the same tile, the Chief of Staff, or a linked conversation', () => {
+        const state = focusSlice()
+        state().selectAgent('agent-1')
+        state().setWorkspacePage('notes')
+        state().selectAgent('agent-1')
+        expect(state().workspacePage).toBeNull()
+        state().setWorkspacePage('planner')
+        state().selectAgent(null)
+        expect(state()).toMatchObject({ workspacePage: null, selectedAgentId: null })
+        state().setWorkspacePage('notes')
+        state().openAgentChat('agent-2')
+        expect(state()).toMatchObject({ workspacePage: null, selectedAgentId: 'agent-2', agentFocusRequest: { tab: 'chat' } })
+    })
+})
+
 describe('opening a webhook of a coworker', () => {
     it('selects the coworker, asks for its Triggers tab and carries the webhook', () => {
         const state = focusSlice()

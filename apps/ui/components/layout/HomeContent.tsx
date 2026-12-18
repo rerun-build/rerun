@@ -7,6 +7,7 @@ import { EngineWaitlistDialog } from '@/components/dialogs/EngineWaitlistDialog'
 import { BuilderView } from '@/components/builder/BuilderView'
 import { WorkspaceGlanceProvider } from '@/components/coworker-glance/WorkspaceGlanceProvider'
 import { AgentPanel } from '@/components/agent/AgentPanel'
+import { useWorkspacePage } from '@/components/planner/useWorkspacePage'
 import { SimplePhoneHome } from '@/components/workspace-view/SimplePhoneHome'
 import { SimpleWorkspace } from '@/components/workspace-view/SimpleWorkspace'
 import { useWorkspaceView } from '@/components/workspace-view/WorkspaceViewProvider'
@@ -165,6 +166,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         useAppBootStore.getState().setBoardReady(!boardLoading)
     }, [boardLoading])
 
+    const page = useWorkspacePage(workspace?.id, simple)
     if (boardLoading) return null
 
     return (
@@ -172,7 +174,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
             <main className="@container/board flex-1 relative overflow-hidden">
                 {simple ? (
                     <WorkspaceGlanceProvider>
-                        <SimpleWorkspace />
+                        <SimpleWorkspace page={page} />
                     </WorkspaceGlanceProvider>
                 ) : phoneHome ? (
                     <>
@@ -188,6 +190,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
                         <MachineTransitionOverlay besidePanel={agentPanelOpen} />
                     </>
                 )}
+                {!simple && page}
             </main>
             {/* Outside `<main>` as it is outside the frame: the orb is `fixed`, its place does not
                 depend on where it is mounted. Here it stays behind the loading screen. No machine

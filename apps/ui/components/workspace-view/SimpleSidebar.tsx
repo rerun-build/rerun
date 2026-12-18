@@ -36,12 +36,13 @@ import type { IsoAgent } from '@/lib/board/types'
 import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { loadCollapsedBoxes, saveCollapsedBoxes, sidebarSections } from '@/lib/workspace-view'
-import { BoxIcon, CirclePlusIcon, GridIcon, PlusIcon, SearchIcon, SettingsIcon, UsersIcon } from '@/lib/icons'
+import { BoxIcon, CirclePlusIcon, FileTextIcon, GridIcon, ListTodoIcon, PlusIcon, SearchIcon, SettingsIcon, Share2Icon, UsersIcon } from '@/lib/icons'
 import { useAccountStore } from '@/stores/account.store'
 import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
+import { cn } from '@/lib/utils'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
@@ -61,6 +62,8 @@ type SimpleSidebarProps = {
 export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actionsFor }: SimpleSidebarProps) {
     const t = useTranslations('workspaceView.list')
     const tBuilder = useTranslations('builder.toolbar')
+    const tPlanner = useTranslations('workspace.planner')
+    const tMap = useTranslations('workspace.map')
     const agents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
     const selectedAgentId = useBoardStore(s => s.selectedAgentId)
@@ -68,6 +71,8 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     const previewsLoaded = useCoworkerPreviewsStore(s => s.loaded)
     const unseenRuns = useCountedUnseenRuns()
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
+    const page = useBoardStore(s => s.workspacePage)
+    const setPage = useBoardStore(s => s.setWorkspacePage)
     const openNewAgent = useBuilderDialogsStore(s => s.openNewAgent)
     const openLibrary = useBuilderDialogsStore(s => s.openLibrary)
     const setNewBoxOpen = useBuilderDialogsStore(s => s.setNewBoxOpen)
@@ -92,7 +97,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
         const newest = openFromNumber(agentId, unseenRuns, () => useBoardStore.getState().showAgentGeneral(agentId))
         onOpenCoworker(agentId, newest ? { sessionId: newest.session_id, title: newest.title } : undefined)
     }
-    const renderTile = (agent: IsoAgent) => <CoworkerTile agent={agent} preview={previews[agent.id]} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => openTile(agent.id)} actions={actionsFor(agent.id)} machine={machine} />
+    const renderTile = (agent: IsoAgent) => <CoworkerTile agent={agent} preview={previews[agent.id]} viewerId={user?.id ?? null} selected={!page && agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => openTile(agent.id)} actions={actionsFor(agent.id)} machine={machine} />
     const [listElement, setListElement] = useState<HTMLElement | null>(null)
     const listFade = useScrollFade(listElement)
 
@@ -109,6 +114,22 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                     <span className="truncate">{t('search')}</span>
                 </button>
                 <WorkspaceInbox trigger="row" />
+                {workspaceId &&
+                    (
+                        [
+                            ['planner', ListTodoIcon, tPlanner('title')],
+                            ['notes', FileTextIcon, tPlanner('notes')],
+                            ['map', Share2Icon, tMap('title')],
+                        ] as const
+                    ).map(([destination, Icon, label]) => {
+                        const current = page === destination
+                        return (
+                            <button key={destination} type="button" aria-current={current ? 'page' : undefined} onClick={() => setPage(destination)} className={cn(SIDEBAR_ROW, current && 'bg-accent text-foreground')}>
+                                <Icon className="size-4 shrink-0" />
+                                <span className="truncate">{label}</span>
+                            </button>
+                        )
+                    })}
                 {createCoworkers && (
                     <TooltipDisabledReason reason={needsMachineReason ?? undefined} className="flex w-full rounded-md">
                         <button type="button" disabled={!!needsMachineReason} onClick={() => openLibrary()} className={SIDEBAR_ROW}>
