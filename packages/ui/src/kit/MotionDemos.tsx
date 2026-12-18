@@ -5,7 +5,7 @@ import { useState, type ReactNode } from 'react'
 
 import { cn } from '../cn'
 import { RefreshCw } from '../icons'
-import { AnimatedList, AnimatedListItem, Appear, cssBezier, type MotionPresetName } from '../motion'
+import { AnimatedList, AnimatedListItem, Appear, cssBezier, Marquee, type MotionPresetName } from '../motion'
 import { Button } from '../primitives/button'
 import { AnimatedSize, StepTransition, useStepDirection } from '../steps'
 
@@ -147,6 +147,21 @@ export function SizeDemo() {
                     )}
                 </div>
             </AnimatedSize>
+        </DemoFrame>
+    )
+}
+
+// Two rows of the shelf, in two directions at two speeds: they never move together.
+export function MarqueeDemo() {
+    const chip = (index: number) => <span key={index} className="h-8 w-16 shrink-0 rounded-full bg-foreground/15" />
+    return (
+        <DemoFrame toolbar={<span className="font-mono text-[11px] text-foreground/40">Marquee</span>}>
+            <div className="flex w-full flex-col gap-3">
+                <Marquee>{Array.from({ length: 8 }, (_, index) => chip(index))}</Marquee>
+                <Marquee reverse speed="slow">
+                    {Array.from({ length: 8 }, (_, index) => chip(index))}
+                </Marquee>
+            </div>
         </DemoFrame>
     )
 }

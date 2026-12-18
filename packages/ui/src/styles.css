@@ -100,6 +100,55 @@ html[data-unattended] *::after {
     }
 }
 
+/* A row of `Marquee` (@rerun/ui/motion): two copies of its content side by side, each sliding by its
+   own width, so the second takes the place of the first without a jump. */
+@keyframes marquee-loop {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+.marquee-loop {
+    --marquee-gap: 0.75rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-loop-track {
+    gap: var(--marquee-gap);
+    padding-inline-end: var(--marquee-gap);
+    animation: marquee-loop var(--marquee-loop-duration) linear infinite;
+}
+
+/* Right to left, the copy sits on the left of the first track: both slide the other way. */
+@keyframes marquee-loop-rtl {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+[dir='rtl'] .marquee-loop-track {
+    animation-name: marquee-loop-rtl;
+}
+
+.marquee-loop[data-reverse] .marquee-loop-track {
+    animation-direction: reverse;
+}
+
+.marquee-loop:hover .marquee-loop-track,
+.marquee-loop:focus-within .marquee-loop-track {
+    animation-play-state: paused;
+}
+
+html[data-reduce-motion] .marquee-loop-track {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-loop-track,
+    [dir] .marquee-loop-track {
+        animation: none;
+    }
+}
+
 @keyframes marquee-text {
     0%, 15% { transform: translateX(0); }
     85%, 100% { transform: translateX(var(--marquee-shift)); }

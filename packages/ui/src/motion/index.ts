@@ -5,3 +5,4 @@ export { cssBezier, DISTANCE, DURATION, EASE, SPRING, staggerDelay, TRANSITION }
 export { MOTION, MOTION_PRESET_NAMES, type MotionPreset, type MotionPresetName } from './presets'
 export { Appear } from './Appear'
 export { AnimatedList, AnimatedListItem } from './AnimatedList'
+export { Marquee, MARQUEE_SPEED } from './Marquee'
