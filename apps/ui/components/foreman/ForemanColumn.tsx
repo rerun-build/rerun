@@ -7,6 +7,7 @@ import type { ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMessageActions } from '@/components/chat/message-actions/useMessageActions'
 import { MessageFeedbackDialog } from '@/components/chat/MessageFeedbackDialog'
 import { RoutineOfferDock } from '@/components/chat/RoutineOfferDock'
+import { useRoutineRuns } from '@/components/chat/routine-runs/useRoutineRuns'
 import { SkillProposalDock } from '@/components/chat/SkillProposalDock'
 import { ForemanChatLayer, type ForemanChatLayerHandle } from '@/components/foreman/ForemanChatLayer'
 import { ForemanHeader } from '@/components/foreman/ForemanHeader'
@@ -77,7 +78,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // A send the engine refused because the thread still holds a run is given back: a queued message
     // goes back to waiting, it left on its own and will leave on its own again; a typed one goes back to
     // the composer the user is still looking at.
-    const { messages, setMessages, readHistory, applyHistory, clearError, messageFeed, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing } = useForemanChat({
+    const { messages, setMessages, readHistory, applyHistory, sendingRef, clearError, messageFeed, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing } = useForemanChat({
         simpleView: pinned,
         onRefused: ({ text, queued: wasQueued }) => {
             if (wasQueued) enqueueMessage(text, null, { front: true })
@@ -364,6 +365,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const stopFollowing = useCallback(() => layerRef.current?.stopFollowing(), [])
     const composerFieldRef = useRef<HTMLTextAreaElement | null>(null)
     const readHistoryOrNothing = useCallback(() => readHistory().catch(() => []), [readHistory])
+    // A routine's check that found nothing new streamed its turn here, then the engine dropped it.
+    const routineRuns = useRoutineRuns(hasCard ? sessionId : null, busy || activeRunId !== null, { readHistory: readHistoryOrNothing, applyHistory, sendingRef })
     const selection = useMessageActions({
         active: chatOnScreen && hasThreads,
         agentId: FOREMAN_AGENT_ID,
@@ -504,6 +507,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                                 messages={messages}
                                 older={generalWindow.edge}
                                 windowStart={generalWindow.windowStart}
+                                messagesOlderLeft={messageFeed.olderLeft}
                                 streaming={busy}
                                 runHeld={activeRunId !== null}
                                 restored={restoreDone}
@@ -526,6 +530,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                                 readFile={readFile}
                                 sharedFiles={sharedFiles}
                                 threads={generalWindow.threads}
+                                routineRuns={routineRuns}
                                 onOpenThread={openThread}
                                 underCrumb={inThread}
                                 framed={pinned}

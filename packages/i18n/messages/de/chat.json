@@ -265,6 +265,14 @@
         "viewPrompt": "Prompt ansehen",
         "promptTitle": "Prompt von {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, one {Um {time} geprüft · nichts Neues} other {# Mal geprüft · nichts Neues · {time}}}",
+        "nextRun": "Nächste um {time}",
+        "failedSummary": "Ausführung {time} fehlgeschlagen · nochmal {next}",
+        "checking": "Wird geprüft…",
+        "paused": "Pausiert",
+        "failedSummaryNoRetry": "Ausführung {time} fehlgeschlagen"
+    },
     "steps": {
         "count": "{count, plural, one {# Schritt} other {# Schritte}}",
         "countWithFailures": "{count, plural, one {# Schritt} other {# Schritte}}, {failed} fehlgeschlagen",

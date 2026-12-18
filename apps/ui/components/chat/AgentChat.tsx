@@ -3,10 +3,10 @@
 import { ModelSelector } from '@/components/agent/ModelSelector'
 import { ResetGeneralAction, type GeneralReset } from '@/components/agent/sheet/ResetGeneralDialog'
 import { Context } from '@/components/ai-elements/context'
-import { Conversation, ConversationContent, ConversationEmptyState, type ConversationHandle, ConversationScrollButton } from '@/components/ai-elements/conversation'
+import { Conversation, ConversationContent, type ConversationHandle, ConversationScrollButton } from '@/components/ai-elements/conversation'
 import { Message, MessageContent } from '@/components/ai-elements/message'
-import { Suggestion, Suggestions } from '@/components/ai-elements/suggestion'
 import { AgentChatFooter } from '@/components/chat/agent-chat/AgentChatFooter'
+import { CoworkerEmptyState } from '@/components/chat/agent-chat/CoworkerEmptyState'
 import { RoutineOfferDock } from '@/components/chat/RoutineOfferDock'
 import { AgentChatPendingHitl } from '@/components/chat/agent-chat/AgentChatPendingHitl'
 import { useAlertAcknowledge } from '@/components/chat/agent-chat/useAlertAcknowledge'
@@ -42,7 +42,6 @@ import { updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
 import { restoreConversationAction } from '@/app/api/_actions/session.actions'
 import type { ThreadFeed } from '@/hooks/useAgentThreads'
 import { draftConversationId, readAgentModel, useAgentModel } from '@/hooks/useAgentModel'
-import { useAgentBuddyMood } from '@/hooks/useAgentBuddyMood'
 import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { useArriveByTop } from '@/hooks/useArriveByTop'
 import { useConnectorServices } from '@/hooks/useConnectorServices'
@@ -66,7 +65,7 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { useApproverComposerGate } from '@/hooks/useApprovalApprover'
 import { track } from '@rerun/analytics/client'
 import { isClaudePlanOffered } from '@rerun/cloud/billing'
-import { COWORKER_STARTER_SUGGESTIONS, ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, runUsesScreen, screenSite } from '@rerun/contracts'
+import { ORGANIZATION_AUTHOR_ID, QUOTE_FROM_USER, runUsesScreen, screenSite } from '@rerun/contracts'
 import { scrollFadeMask, useScrollEdges } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from 'react'
@@ -174,7 +173,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // An attachment in flight holds the queued message back until its last byte.
     const [uploading, setUploading] = useState(false)
 
-    const buddyMood = useAgentBuddyMood(agentId)
     const uploadTarget = useMemo(() => ({ kind: 'agent', agentId }) as const, [agentId])
 
     // Per-conversation model override (see useAgentModel).
@@ -284,7 +282,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
 
     const { budgetNotice, creditHasRoom, replayedRunErrorRef, showReplayedRunError } = useReplayedRunError({ status, setRunError })
 
-    const { historyAwaited, attachRunId, snapshotRun } = useCoworkerHistory({ active, agentId, sessionId, sessionPending, sessionWorking, initialRunId, sessionIdRef, activeRunIdRef, conversation, proposals: skillProposals, showReplayedRunError })
+    const { historyAwaited, attachRunId, snapshotRun, routineRuns } = useCoworkerHistory({ active, agentId, sessionId, sessionPending, sessionWorking, initialRunId, sessionIdRef, activeRunIdRef, conversation, proposals: skillProposals, showReplayedRunError })
 
     // Whether the conversation is busy at all, this tab's own stream included. It decides the
     // loader, whether a message goes out or waits in the queue, and what the send button offers.
@@ -464,6 +462,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                     showLoader={showLoader}
                                     historyAwaited={historyAwaited}
                                     windowStart={generalWindow.windowStart}
+                                    olderLeft={conversation.conversationWindow.olderLeft}
                                     hitlPending={!!pendingHitl}
                                     pendingHitlToolCallId={pendingHitl?.toolCallId}
                                     pendingMcpSignIn={pendingHitl?.kind === 'mcp' ? pendingMcpSignIn(pendingHitl.input).name : undefined}
@@ -486,20 +485,10 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                     threads={threadFeed?.threads}
                                     onOpenThread={openThread}
                                     profileOf={profileOf}
+                                    routineRuns={routineRuns}
                                 />
                                 {messages.length === 0 && !threadFeed?.threads.length && !suppressEmptyState && !historyAwaited && !showInstallGate && (
-                                    <ConversationEmptyState>
-                                        <AgentBuddy agentId={agentId} mood={buddyMood} size={96} closesEyesAtRest />
-                                        <div className="space-y-1">
-                                            <h3 className="font-medium text-sm">{t('emptyTitle')}</h3>
-                                            <p className="text-muted-foreground text-sm">{t('emptyDescription')}</p>
-                                        </div>
-                                        <Suggestions className="mt-2 justify-center">
-                                            {COWORKER_STARTER_SUGGESTIONS.map(s => (
-                                                <Suggestion key={s} suggestion={s} onClick={text => sendMessage({ text })} />
-                                            ))}
-                                        </Suggestions>
-                                    </ConversationEmptyState>
+                                    <CoworkerEmptyState agentId={agentId} onSuggestion={text => sendMessage({ text })} />
                                 )}
                                 {pendingHitl && pendingHitl.kind !== 'takeover' && <AgentChatPendingHitl key={pendingHitl.toolCallId} pending={pendingHitl} agentId={agentId} agentName={agentName} sessionId={sessionId} blockRef={pendingHitlRef} questionFormRef={questionFormRef} textareaRef={inputRef} textareaProps={mentionTextareaProps} send={sendMessage} submitSpend={submitSpend} dismiss={dismissHitl} />}
                                 {screenShown && (

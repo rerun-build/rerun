@@ -10,6 +10,8 @@ import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { AuthoredGroup } from '@/components/chat/AuthoredGroup'
 import { ChatTimeSeparator } from '@/components/chat/ChatTimeSeparator'
 import { MessageView } from '@/components/chat/MessageView'
+import { RoutineRunLines } from '@/components/chat/routine-runs/RoutineRunLines'
+import { RoutineStatusLine } from '@/components/chat/routine-runs/RoutineStatusLine'
 import { useTablesByTurn } from '@/hooks/useTablesByTurn'
 import type { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useMessageTimes } from '@/hooks/useMessageTimes'
@@ -18,7 +20,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { generalWindowOf, isUnwrittenCueMessage, paidDataSourcesByTurn, type ThreadRow } from '@rerun/contracts'
+import { generalWindowOf, isUnwrittenCueMessage, paidDataSourcesByTurn, placeRoutineRuns, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
 type SkillProposals = ReturnType<typeof useSkillProposals>
@@ -35,6 +37,8 @@ type TranscriptProps = {
     // General shows nothing older than this time: what is held above it waits for the feed that has
     // read the least far back (`generalWindowStart`). Null shows everything held.
     windowStart?: number | null
+    // Older turns of the conversation are left to read above the first message held.
+    olderLeft?: boolean
     // A setup block waits for an answer: the last message has nothing to regenerate.
     hitlPending: boolean
     pendingHitlToolCallId?: string
@@ -57,6 +61,8 @@ type TranscriptProps = {
     pinnedProposalIds: SkillProposals['pinnedIds']
     mentions: ComposerMention[]
     threads?: ThreadRow[]
+    // The routines that carry on this conversation: their quiet and failed runs fold between the messages.
+    routineRuns?: ConversationRoutine[]
     onOpenThread: (sessionId: string, title: string) => void
     profileOf: (authorId: string) => AuthorProfile | null
 }
@@ -137,7 +143,7 @@ const TranscriptRow = memo(function TranscriptRow({ wrap, message, ...view }: Ro
     return wrap(message, <MessageView message={message} {...view} />)
 })
 
-const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, historyAwaited, windowStart = null, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf }: TranscriptProps) {
+const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentName, sessionId, streaming, showLoader, historyAwaited, windowStart = null, olderLeft = false, hitlPending, pendingHitlToolCallId, pendingMcpSignIn, pendingAlertToolCallId, quickRepliesOpen, activeRunId, installing, wrap, selectedId, onSendMessage, onDraftReply, onRegenerate, onRateMessage, votes, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, mentions, threads, onOpenThread, profileOf, routineRuns }: TranscriptProps) {
     const messageTimes = useMessageTimes(messages)
     const lastAssistant = messages.findLastIndex(message => message.role === 'assistant')
     const timeBreaks = useMemo(() => timeBreaksOf(messageTimes), [messageTimes])
@@ -147,6 +153,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
         if (firstMessage === 0) return turns
         return turns.map(turn => ({ ...turn, items: turn.items.filter(item => item.index >= firstMessage) })).filter(turn => turn.items.length > 0)
     }, [messages, timeBreaks, firstMessage])
+    const runLines = useMemo(() => (routineRuns?.length ? placeRoutineRuns(messageTimes, routineRuns) : null), [messageTimes, routineRuns])
     const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(messages), [messages])
     const tablesByTurn = useTablesByTurn(messages)
     const threadOwner = useMemo(() => ({ agentId, agentName }), [agentId, agentName])
@@ -157,6 +164,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
     return (
         <ScreenCaptureReader.Provider value={readCapture}>
             {threadRows.leading.length > 0 && !historyAwaited && <div className="flex flex-col gap-3">{threadBranches(threadRows.leading)}</div>}
+            {firstMessage === 0 && !olderLeft && <RoutineRunLines lines={runLines?.get(-1)} />}
             {authorTurns.map(turn => {
                 const views = turn.items.map(({ message, index: mi }) => {
                     const isLast = mi === messages.length - 1
@@ -165,6 +173,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                     const spendReply = hitlCallKind(hitlCall) === 'spend'
                     const screenSession = hitlCallKind(hitlCall) === 'computer' ? (screenSessionAfter(messages, mi, hitlCall, streaming) ?? undefined) : undefined
                     const branches = threadBranches(threadRows.after.get(mi))
+                    const lines = runLines?.get(mi)
                     const view = (
                         <TranscriptRow
                             key={message.id}
@@ -200,13 +209,17 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                             createdAt={messageTimes[mi]}
                             paidSources={paidSourcesByTurn.get(message.id)}
                             turnTables={tablesByTurn.get(message.id)}
+                            opensThread={mi === 0 && !olderLeft}
+                            turnRunning={showLoader && isLatestUserMessage(messages, mi)}
+                            wroteNothing={messages[mi + 1]?.role !== 'assistant'}
                         />
                     )
-                    if (!branches?.length) return view
+                    if (!branches?.length && !lines?.length) return view
                     return (
                         <Fragment key={message.id}>
                             {view}
                             {branches}
+                            <RoutineRunLines lines={lines} />
                         </Fragment>
                     )
                 })
@@ -218,6 +231,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                     </Fragment>
                 )
             })}
+            {!historyAwaited && routineRuns?.filter(routine => !routine.enabled).map(routine => <RoutineStatusLine key={routine.slug} name={routine.name} status="paused" />)}
         </ScreenCaptureReader.Provider>
     )
 })

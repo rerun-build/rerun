@@ -265,6 +265,14 @@
         "viewPrompt": "Показать промпт",
         "promptTitle": "Промпт: {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, =1 {Проверено в {time} · ничего нового} other {Проверок: # · ничего нового · {time}}}",
+        "nextRun": "Далее в {time}",
+        "failedSummary": "Запуск в {time} не удался · повтор в {next}",
+        "checking": "Проверка…",
+        "paused": "Приостановлено",
+        "failedSummaryNoRetry": "Запуск в {time} не удался"
+    },
     "steps": {
         "count": "{count, plural, one {# шаг} few {# шага} many {# шагов} other {# шага}}",
         "countWithFailures": "{count, plural, one {# шаг} few {# шага} many {# шагов} other {# шага}}, с ошибкой: {failed}",

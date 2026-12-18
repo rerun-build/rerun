@@ -29,13 +29,17 @@ type FloatingMessageProps = {
     onDraftReply?: MessageViewProps['onDraftReply']
     onOpenTable?: MessageViewProps['onOpenTable']
     turnTables?: MessageViewProps['turnTables']
+    createdAt?: MessageViewProps['createdAt']
+    opensThread?: MessageViewProps['opensThread']
+    turnRunning?: MessageViewProps['turnRunning']
+    wroteNothing?: MessageViewProps['wroteNothing']
     /** Takes the message inside its entrance: the row it wraps it in never replays the animation. */
     wrap?: (message: UIMessage, view: ReactElement) => ReactNode
 }
 
-export const FloatingMessage = memo(function FloatingMessage({ message, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onOpenThread, onDraftReply, onOpenTable, turnTables, wrap }: FloatingMessageProps) {
+export const FloatingMessage = memo(function FloatingMessage({ message, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onOpenThread, onDraftReply, onOpenTable, turnTables, createdAt, opensThread, turnRunning, wroteNothing, wrap }: FloatingMessageProps) {
     const reducedMotion = usePrefersReducedMotion()
-    const view = <MessageView message={message} isActive={isActive} settled={settled} rawUrlFor={rawUrlFor} readFile={readFile} sharedFiles={sharedFiles} renderToolPart={renderToolPart} mentions={mentions} onStopTask={onStopTask} onRegenerate={onRegenerate} onRateMessage={onRateMessage} feedbackRating={feedbackRating} hitlCall={hitlCall} showQuickReplies={showQuickReplies} onSendMessage={onSendMessage} onOpenThread={onOpenThread} onDraftReply={onDraftReply} onOpenTable={onOpenTable} turnTables={turnTables} />
+    const view = <MessageView message={message} isActive={isActive} settled={settled} rawUrlFor={rawUrlFor} readFile={readFile} sharedFiles={sharedFiles} renderToolPart={renderToolPart} mentions={mentions} onStopTask={onStopTask} onRegenerate={onRegenerate} onRateMessage={onRateMessage} feedbackRating={feedbackRating} hitlCall={hitlCall} showQuickReplies={showQuickReplies} onSendMessage={onSendMessage} onOpenThread={onOpenThread} onDraftReply={onDraftReply} onOpenTable={onOpenTable} turnTables={turnTables} createdAt={createdAt} opensThread={opensThread} turnRunning={turnRunning} wroteNothing={wroteNothing} />
 
     return (
         <motion.div

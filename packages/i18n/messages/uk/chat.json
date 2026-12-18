@@ -265,6 +265,14 @@
         "viewPrompt": "Переглянути промпт",
         "promptTitle": "Промпт: {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, =1 {Перевірено о {time} · нічого нового} other {Перевірок: # · нічого нового · {time}}}",
+        "nextRun": "Далі о {time}",
+        "failedSummary": "Запуск о {time} не вдався · повтор о {next}",
+        "checking": "Перевірка…",
+        "paused": "Призупинено",
+        "failedSummaryNoRetry": "Запуск о {time} не вдався"
+    },
     "steps": {
         "count": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}",
         "countWithFailures": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}, з помилкою: {failed}",

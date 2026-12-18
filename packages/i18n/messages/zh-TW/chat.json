@@ -265,6 +265,14 @@
         "viewPrompt": "檢視提示詞",
         "promptTitle": "{name} 提示詞"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, other {已檢查 # 次 · 沒有新內容 · {time}}}",
+        "nextRun": "下次 {time}",
+        "failedSummary": "{time} 的執行失敗 · {next} 重試",
+        "checking": "檢查中…",
+        "paused": "已暫停",
+        "failedSummaryNoRetry": "{time} 的執行失敗"
+    },
     "steps": {
         "count": "{count, plural, other {# 個步驟}}",
         "countWithFailures": "{count, plural, other {# 個步驟}}，{failed} 個失敗",

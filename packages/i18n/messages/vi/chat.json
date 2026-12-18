@@ -265,6 +265,14 @@
         "viewPrompt": "Xem prompt",
         "promptTitle": "Prompt của {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, other {Đã kiểm tra # lần · không có gì mới · {time}}}",
+        "nextRun": "Tiếp theo lúc {time}",
+        "failedSummary": "Lượt chạy lúc {time} thất bại · thử lại lúc {next}",
+        "checking": "Đang kiểm tra…",
+        "paused": "Đã tạm dừng",
+        "failedSummaryNoRetry": "Lượt chạy lúc {time} thất bại"
+    },
     "steps": {
         "count": "{count, plural, other {# bước}}",
         "countWithFailures": "{count, plural, other {# bước}}, {failed} thất bại",

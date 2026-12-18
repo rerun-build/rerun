@@ -32,6 +32,8 @@ import { ProviderSwitchDivider } from '@/components/chat/ProviderSwitchDivider'
 import { RouteDivider } from '@/components/chat/RouteDivider'
 import { ReasoningStep } from '@/components/chat/ReasoningBlock'
 import { ScheduledRunBlock } from '@/components/chat/ScheduledRunBlock'
+import { RoutineRunLabel } from '@/components/chat/routine-runs/RoutineRunLabel'
+import { RoutineStatusLine } from '@/components/chat/routine-runs/RoutineStatusLine'
 import { BrainChangeBlock } from '@/components/chat/BrainChangeBlock'
 import { BrainProposalBlock } from '@/components/chat/BrainProposalBlock'
 import { SkillProposalBlock } from '@/components/chat/SkillProposalBlock'
@@ -184,6 +186,13 @@ export type MessageViewProps = {
     assistantLayout?: (steps: AssistantStep[]) => ReactNode
     // When the message was written, shown on hover of its bubble.
     createdAt?: string
+    // The first message of the thread: a routine's own thread opens on its divider, a routine run
+    // further down a conversation only gets its label (RER-1295).
+    opensThread?: boolean
+    // This message started the turn still running.
+    turnRunning?: boolean
+    // No answer follows this message: a routine run that failed or paused before writing shows only its own line.
+    wroteNothing?: boolean
     // Where the paid data of the turn came from, on the turn's last assistant message only.
     paidSources?: PaidTurnSources
 }
@@ -196,7 +205,7 @@ export function UnderText({ children }: { children: ReactNode }) {
     return children
 }
 
-function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onOpenThread, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, turnTables, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources }: MessageViewProps) {
+function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onOpenThread, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, turnTables, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources, opensThread = false, turnRunning = false, wroteNothing = false }: MessageViewProps) {
     const t = useTranslations('chat')
     const tTools = useTranslations('tools')
     const toolDisplay = useToolDisplay(agentId)
@@ -393,7 +402,12 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     // Not the user speaking, so no bubble: a divider across the thread marks where the install, the
     // routine or the webhook began.
     if (install) return <AgentInstallBlock agentId={agentId} agentName={install.agentName} guide={install.guide} installing={installing} />
-    if (scheduledRun) return <ScheduledRunBlock agentId={agentId} run={scheduledRun} name={<RunOriginLink agentId={agentId} kind="routine" slug={scheduledRun.slug} name={scheduledRun.name} />} />
+    if (scheduledRun) {
+        const name = <RunOriginLink agentId={agentId} kind="routine" slug={scheduledRun.slug} name={scheduledRun.name} />
+        if (opensThread) return <ScheduledRunBlock agentId={agentId} run={scheduledRun} name={name} />
+        if (turnRunning) return <RoutineStatusLine name={name} status="running" />
+        return wroteNothing ? null : <RoutineRunLabel name={name} at={createdAt} />
+    }
     if (triggerPayload) return <WebhookRunBlock agentId={agentId} payload={triggerPayload} name={<RunOriginLink agentId={agentId} kind="webhook" slug={triggerPayload.slug} name={triggerPayload.slug} />} />
     if (jobEnd) return <JobEndBlock agentId={agentId} end={jobEnd} />
     if (callEnd) return <CallEndBlock agentId={agentId} end={callEnd} />

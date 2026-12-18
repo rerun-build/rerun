@@ -265,6 +265,14 @@
         "viewPrompt": "Ver prompt",
         "promptTitle": "Prompt de {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, one {{time} · nada de novo} many {# vezes · nada de novo · {time}} other {# vezes · nada de novo · {time}}}",
+        "nextRun": "Próxima às {time}",
+        "failedSummary": "Falha na execução às {time} · nova tentativa às {next}",
+        "checking": "Verificando…",
+        "paused": "Pausado",
+        "failedSummaryNoRetry": "Falha na execução às {time}"
+    },
     "steps": {
         "count": "{count, plural, one {# etapa} other {# etapas}}",
         "countWithFailures": "{count, plural, one {# etapa} other {# etapas}}, {failed} com falha",

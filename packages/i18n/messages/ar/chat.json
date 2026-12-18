@@ -265,6 +265,14 @@
         "viewPrompt": "عرض التعليمات",
         "promptTitle": "تعليمات {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, =1 {تحقّق في {time} · لا جديد} other {تحقّق # مرّات · لا جديد · {time}}}",
+        "nextRun": "التالي عند {time}",
+        "failedSummary": "فشل التشغيل عند {time} · إعادة المحاولة عند {next}",
+        "checking": "جارٍ الفحص…",
+        "paused": "متوقف مؤقتًا",
+        "failedSummaryNoRetry": "فشل التشغيل عند {time}"
+    },
     "steps": {
         "count": "{count, plural, zero {لا خطوات} one {خطوة واحدة} two {خطوتان} few {# خطوات} many {# خطوة} other {# خطوة}}",
         "countWithFailures": "{count, plural, zero {لا خطوات} one {خطوة واحدة} two {خطوتان} few {# خطوات} many {# خطوة} other {# خطوة}}، فشل منها {failed}",

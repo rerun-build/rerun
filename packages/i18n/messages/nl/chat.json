@@ -265,6 +265,14 @@
         "viewPrompt": "Prompt bekijken",
         "promptTitle": "Prompt van {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, one {Gecheckt om {time} · niets nieuws} other {# keer gecheckt · niets nieuws · {time}}}",
+        "nextRun": "Volgende om {time}",
+        "failedSummary": "Run van {time} mislukt · nieuwe poging om {next}",
+        "checking": "Checken…",
+        "paused": "Gepauzeerd",
+        "failedSummaryNoRetry": "Run van {time} mislukt"
+    },
     "steps": {
         "count": "{count, plural, one {# stap} other {# stappen}}",
         "countWithFailures": "{count, plural, one {# stap} other {# stappen}}, {failed} mislukt",

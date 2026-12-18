@@ -265,6 +265,14 @@
         "viewPrompt": "Vedeți promptul",
         "promptTitle": "Promptul {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, one {{time} · nimic nou} few {# ori · nimic nou · {time}} other {# de ori · nimic nou · {time}}}",
+        "nextRun": "Următoarea la {time}",
+        "failedSummary": "Rularea de la {time} a eșuat · reîncercare la {next}",
+        "checking": "Se verifică…",
+        "paused": "În pauză",
+        "failedSummaryNoRetry": "Rularea de la {time} a eșuat"
+    },
     "steps": {
         "count": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
         "countWithFailures": "{count, plural, one {# pas} few {# pași} other {# de pași}}, {failed, plural, one {# eșuat} few {# eșuați} other {# de eșuați}}",

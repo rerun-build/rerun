@@ -356,5 +356,5 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     const { olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder } = conversationWindow
     const messageFeed = useMemo(() => ({ olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder }), [olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder])
 
-    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
+    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, sendingRef: chat.sendingRef, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
 }

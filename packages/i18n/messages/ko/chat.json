@@ -265,6 +265,14 @@
         "viewPrompt": "프롬프트 보기",
         "promptTitle": "{name} 프롬프트"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, other {#회 확인 · 새 내용 없음 · {time}}}",
+        "nextRun": "다음 실행: {time}",
+        "failedSummary": "{time} 실행 실패 · 재시도: {next}",
+        "checking": "확인 중…",
+        "paused": "일시 중지됨",
+        "failedSummaryNoRetry": "{time} 실행 실패"
+    },
     "steps": {
         "count": "{count, plural, other {#단계}}",
         "countWithFailures": "{count, plural, other {#단계}}, {failed}개 실패",

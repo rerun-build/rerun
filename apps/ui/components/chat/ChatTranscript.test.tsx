@@ -15,11 +15,11 @@ let drawCost = 0
 const drawsOf = new Map<string, number>()
 
 vi.mock('@/components/chat/MessageView', () => ({
-    MessageView: ({ message }: { message: UIMessage }) => {
+    MessageView: ({ message, wroteNothing }: { message: UIMessage; wroteNothing?: boolean }) => {
         clock.now += drawCost
         drawsOf.set(message.id, (drawsOf.get(message.id) ?? 0) + 1)
         const text = message.parts.map(part => (part.type === 'text' ? part.text : '')).join('')
-        return createElement('p', { 'data-id': message.id }, text)
+        return createElement('p', { 'data-id': message.id, 'data-wrote-nothing': String(wroteNothing) }, text)
     },
 }))
 vi.mock('@/components/agent/sheet/ThreadBranch', () => ({ ThreadBranch: () => null }))
@@ -176,5 +176,16 @@ describe('ChatTranscript', () => {
         act(() => root.render(createElement(Chat, { store, streaming: false })))
 
         expect([...container.querySelectorAll('[data-id]')].map(node => node.getAttribute('data-id'))).toEqual(['hello'])
+    })
+
+    // RER-1295: a routine run that failed keeps its message but wrote nothing under it, and its own
+    // line already says so.
+    it('tells a message that no answer follows', () => {
+        const marker = (id: string) => textMessage(id, 'user', '<scheduled_run schedule="refunds" name="Refunds">\nCheck the refund requests.\n</scheduled_run>')
+        const store = conversationStore([marker('wrote'), textMessage('answer', 'assistant', 'One refund request came in.'), marker('failed'), marker('last')])
+        act(() => root.render(createElement(Chat, { store, streaming: false })))
+
+        const wroteNothing = Object.fromEntries([...container.querySelectorAll('[data-id]')].map(node => [node.getAttribute('data-id'), node.getAttribute('data-wrote-nothing')]))
+        expect(wroteNothing).toMatchObject({ wrote: 'false', failed: 'true', last: 'true' })
     })
 })

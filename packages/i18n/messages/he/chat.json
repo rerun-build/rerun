@@ -265,6 +265,14 @@
         "viewPrompt": "להציג את ההנחיה",
         "promptTitle": "ההנחיה של {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, one {נבדק בשעה {time} · אין חדש} two {נבדק פעמיים · אין חדש · {time}} other {נבדק # פעמים · אין חדש · {time}}}",
+        "nextRun": "הבא בשעה {time}",
+        "failedSummary": "ההרצה בשעה {time} נכשלה · ניסיון חוזר בשעה {next}",
+        "checking": "בודק…",
+        "paused": "מושהה",
+        "failedSummaryNoRetry": "ההרצה בשעה {time} נכשלה"
+    },
     "steps": {
         "count": "{count, plural, one {שלב #} two {# שלבים} other {# שלבים}}",
         "countWithFailures": "{count, plural, one {שלב #} two {# שלבים} other {# שלבים}}, {failed} נכשלו",

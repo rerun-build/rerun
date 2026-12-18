@@ -265,6 +265,14 @@
         "viewPrompt": "查看提示词",
         "promptTitle": "{name} 提示词"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, other {已检查 # 次 · 没有新内容 · {time}}}",
+        "nextRun": "下次 {time}",
+        "failedSummary": "{time} 的运行失败 · {next} 重试",
+        "checking": "检查中…",
+        "paused": "已暂停",
+        "failedSummaryNoRetry": "{time} 的运行失败"
+    },
     "steps": {
         "count": "{count, plural, other {# 个步骤}}",
         "countWithFailures": "{count, plural, other {# 个步骤}}，{failed} 个失败",

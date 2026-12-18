@@ -265,6 +265,14 @@
         "viewPrompt": "Prompt'u görüntüle",
         "promptTitle": "Prompt: {name}"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, one {Kontrol: {time} · yeni bir şey yok} other {# kez kontrol edildi · yeni bir şey yok · {time}}}",
+        "nextRun": "Sonraki: {time}",
+        "failedSummary": "Çalıştırma başarısız ({time}) · yeniden deneme: {next}",
+        "checking": "Kontrol ediliyor…",
+        "paused": "Duraklatıldı",
+        "failedSummaryNoRetry": "Çalıştırma başarısız ({time})"
+    },
     "steps": {
         "count": "{count, plural, one {# adım} other {# adım}}",
         "countWithFailures": "{count, plural, one {# adım} other {# adım}}, {failed} başarısız",

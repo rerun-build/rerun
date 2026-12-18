@@ -10,6 +10,8 @@ import { useScrollFade } from '@rerun/ui/primitives'
 
 
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
+import { RoutineRunLines } from '@/components/chat/routine-runs/RoutineRunLines'
+import { RoutineStatusLine } from '@/components/chat/routine-runs/RoutineStatusLine'
 import { Conversation, ConversationContent, ConversationScrollButton, type ConversationHandle } from '@/components/ai-elements/conversation'
 import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
@@ -24,8 +26,8 @@ import { useMessageTimes } from '@/hooks/useMessageTimes'
 import type { ChatErrorKind } from '@/lib/chat-error'
 import { HITL_CANCELLED, hitlKindOf, pendingTakeover } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
-import { hitlCallBefore } from '@/lib/chat/hitl-receipts'
-import { FOREMAN_AGENT_ID, generalWindowOf, runUsesScreen, screenSite, type MessageFeedbackRating, type TableTarget, type ThreadRow } from '@rerun/contracts'
+import { hitlCallBefore, isLatestUserMessage } from '@/lib/chat/hitl-receipts'
+import { FOREMAN_AGENT_ID, generalWindowOf, placeRoutineRuns, runUsesScreen, screenSite, type ConversationRoutine, type MessageFeedbackRating, type TableTarget, type ThreadRow } from '@rerun/contracts'
 import type { RawUrlFor } from '@/lib/files/raw-url'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import { isEngineHitl, type PendingWidget } from '@/lib/foreman/pending-widget'
@@ -110,6 +112,10 @@ type ForemanChatLayerProps = {
     older?: { olderLeft: boolean; loading: boolean; failed: boolean; loaded: number; onLoad: () => void; onRetry: () => void }
     /** General's threads, each under the message it was opened after. Only General has them. */
     threads?: ThreadRow[]
+    /** The routines that carry on this conversation: their quiet and failed runs fold between the messages. */
+    routineRuns?: ConversationRoutine[]
+    /** Older turns of the conversation are left to read above the first message held. */
+    messagesOlderLeft?: boolean
     /** Where General starts while its turns and its threads are read back a page at a time: nothing older shows. */
     windowStart?: number | null
     onOpenThread?: (sessionId: string) => void
@@ -136,7 +142,7 @@ type ForemanChatLayerProps = {
  * Scrolling is that of an agent's chat: `Conversation` sticks to the bottom and renders the same
  * back-to-bottom button.
  */
-export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onContinue, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onContinue, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, routineRuns, messagesOlderLeft = false, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = useMemo(() => (onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined), [onSuggestion])
@@ -207,6 +213,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const messageTimes = useMessageTimes(visible)
     const tablesByTurn = useTablesByTurn(visible)
     const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])
+    const runLines = useMemo(() => (routineRuns?.length ? placeRoutineRuns(messageTimes, routineRuns) : null), [messageTimes, routineRuns])
     const threadOwner = useMemo(() => ({ agentId: FOREMAN_AGENT_ID, agentName: tName('name', foremanName) }), [tName, foremanName])
     const threadBranches = (rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />)
 
@@ -249,6 +256,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                             {restoring && <ForemanChatSkeleton still={orbPaused} />}
                             {older && <OlderMessagesEdge rootRef={scrollRef} {...older} />}
                             {!older?.olderLeft && threadBranches(threadRows.leading)}
+                            {!older?.olderLeft && firstMessage === 0 && <RoutineRunLines lines={runLines?.get(-1)} />}
                             {empty && !restoring ? (
                                 <ForemanTeamEmptyStateSlot onSend={onSuggestion} onPrefill={onPrefill} orbPaused={orbPaused} />
                             ) : (
@@ -274,11 +282,17 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                                         onDraftReply={onPrefill}
                                         onOpenTable={onOpenTable}
                                         turnTables={tablesByTurn.get(message.id)}
+                                        createdAt={messageTimes[index]}
+                                        opensThread={index === 0 && !messagesOlderLeft}
+                                        turnRunning={(streaming || runHeld) && isLatestUserMessage(visible, index)}
+                                        wroteNothing={visible[index + 1]?.role !== 'assistant'}
                                         wrap={wrap}
                                     />,
                                     ...(threadBranches(threadRows.after.get(index)) ?? []),
+                                    ...(runLines?.has(index) ? [<RoutineRunLines key={`${message.id}-routine-runs`} lines={runLines.get(index)} />] : []),
                                 ])
                             )}
+                            {!empty && routineRuns?.filter(routine => !routine.enabled).map(routine => <RoutineStatusLine key={routine.slug} name={routine.name} status="paused" />)}
                             {engineHitl && onWidgetAnswer && !takeoverAsk && (
                                 <motion.div key={engineHitl.toolCallId} ref={pendingRef} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}>
                                     <EngineRequestBlock request={engineHitl} answerAttachments={answerAttachments} onAnswer={text => onWidgetAnswer(engineHitl.toolName, engineHitl.toolCallId, text)} onDismiss={onWidgetDismiss && (() => onWidgetDismiss(engineHitl.toolCallId))} />

@@ -5,6 +5,7 @@ import type { UIMessage } from 'ai'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 
 import { fetchSessionActiveRun } from '@/app/api/_actions/session.actions'
+import { useRoutineRuns } from '@/components/chat/routine-runs/useRoutineRuns'
 import type { useEngineConversation } from '@/hooks/useEngineConversation'
 import type { useSkillProposals } from '@/hooks/useSkillProposals'
 import { fetchSessionSnapshot } from '@/lib/chat/session-snapshot'
@@ -23,7 +24,7 @@ type CoworkerHistoryOptions = {
     initialRunId?: string | null
     sessionIdRef: RefObject<string | null>
     activeRunIdRef: RefObject<string | null>
-    conversation: Pick<EngineConversation, 'messages' | 'setMessages' | 'status' | 'mountedRef' | 'readHistoryOrNothing' | 'applyHistory' | 'attachToRun' | 'setSeededUsage' | 'conversationWindow'>
+    conversation: Pick<EngineConversation, 'messages' | 'setMessages' | 'status' | 'mountedRef' | 'readHistoryOrNothing' | 'applyHistory' | 'attachToRun' | 'setSeededUsage' | 'conversationWindow' | 'sendingRef'>
     proposals: Pick<ReturnType<typeof useSkillProposals>, 'seed' | 'refresh'>
     // A failure the engine read back, shown unless it is over by now.
     showReplayedRunError: (error: string) => void
@@ -160,5 +161,8 @@ export function useCoworkerHistory({ active, agentId, sessionId, sessionPending,
         })()
     }, [attachRunId, initialRunId, active, sessionId, agentId, attachToRun, readHistoryOrNothing, applyHistory, showReplayedRunError, mountedRef, sessionIdRef, activeRunIdRef])
 
-    return { historyAwaited, attachRunId, snapshotRun }
+    // A routine's check that found nothing new streamed its turn here, then the engine dropped it (RER-1295).
+    const routineRuns = useRoutineRuns(sessionId, status === 'submitted' || status === 'streaming' || sessionWorking, { readHistory: readHistoryOrNothing, applyHistory, sendingRef: conversation.sendingRef })
+
+    return { historyAwaited, attachRunId, snapshotRun, routineRuns }
 }

@@ -400,6 +400,14 @@
         "viewPrompt": "View prompt",
         "promptTitle": "{name} prompt"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, one {Checked at {time} · nothing new} other {Checked # times · nothing new · {time}}}",
+        "nextRun": "Next at {time}",
+        "failedSummary": "Run at {time} failed · retrying at {next}",
+        "checking": "Checking…",
+        "paused": "Paused",
+        "failedSummaryNoRetry": "Run at {time} failed"
+    },
     "steps": {
         "count": "{count, plural, one {# step} other {# steps}}",
         "countWithFailures": "{count, plural, one {# step} other {# steps}}, {failed} failed",

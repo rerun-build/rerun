@@ -265,6 +265,14 @@
         "viewPrompt": "プロンプトを表示",
         "promptTitle": "{name}のプロンプト"
     },
+    "routineRuns": {
+        "quietSummary": "{count, plural, other {#回確認 · 更新なし · {time}}}",
+        "nextRun": "次回は{time}",
+        "failedSummary": "{time}の実行に失敗 · 再試行は{next}",
+        "checking": "確認中…",
+        "paused": "一時停止中",
+        "failedSummaryNoRetry": "{time}の実行に失敗"
+    },
     "steps": {
         "count": "{count, plural, other {#ステップ}}",
         "countWithFailures": "{count, plural, other {#ステップ}}、{failed}件失敗",
