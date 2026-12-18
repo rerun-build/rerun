@@ -68,6 +68,11 @@ describe('emitRunTerminal', () => {
         expect(n.source).toBe('schedule')
         expect(n.metadata.scheduleSlug).toBe('daily')
         expect(n.metadata.triggerSlug).toBeUndefined()
+        expect(n.metadata.inConversation).toBeUndefined()
+    })
+
+    it('tells the hub a schedule run carried on a conversation, so it keeps its title', async () => {
+        expect((await emit({ trigger: { ...schedule, inConversation: true as const } })).metadata.inConversation).toBe(true)
     })
 
     it('hands the hub the final answer of an automated run, never of a chat', async () => {

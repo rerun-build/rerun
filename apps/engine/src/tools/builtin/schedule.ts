@@ -81,13 +81,17 @@ function savedScript(action: string, slug: string, warning: string | null): stri
     return warning ? `${action} schedule ${slug}, but it will fail as things stand: ${warning} Tell the user what to change.` : `${action} schedule ${slug}`
 }
 
-// A chat with a person only: a routine's own thread, a webhook's or another coworker's call is no
-// conversation to carry on.
+// A chat with a person only, never another coworker's call. Someone writing, or a routine carrying on
+// the conversation it was asked in, is in a chat whatever the thread, that of a routine or a check-in
+// included (RER-1368). Any other run with nobody there (a routine in its own thread, a check-in, a
+// webhook, the end of a job or a call) is told by where its thread came from.
 async function chatWithPerson(ctx: RunContext): Promise<string | null> {
     if (ctx.called) return null
     const session = await getSession(ctx.agent.id, ctx.sessionId)
-    const source = sessionSourceSchema.safeParse(session?.source)
-    return session && source.success && threadOriginOf(source.data) === 'chat' ? session.id : null
+    if (!session) return null
+    if (!ctx.unattended || ctx.inConversation) return session.id
+    const source = sessionSourceSchema.safeParse(session.source)
+    return source.success && threadOriginOf(source.data) === 'chat' ? session.id : null
 }
 
 async function computerLabel(runsOn: string): Promise<string> {

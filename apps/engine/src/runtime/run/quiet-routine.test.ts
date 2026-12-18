@@ -19,6 +19,7 @@ describe('a quiet routine run in its conversation (RER-1295)', () => {
         expect(ranQuiet(inChat, false, [])).toBe(false)
         expect(ranQuiet(inChat, true, [])).toBe(true)
         expect(ranQuiet({ source: 'schedule', slug: 'refunds', name: 'Refunds' }, true, [])).toBe(false)
+        expect(ranQuiet({ ...inChat, oneOff: true }, true, [])).toBe(false)
         expect(ranQuiet({ source: 'chat' }, true, [])).toBe(false)
         const card: ModelMessage[] = [{ role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'q1', toolName: 'ask_user', input: { question: 'Refund this one?' } }] }]
         expect(ranQuiet(inChat, true, card)).toBe(false)

@@ -190,13 +190,50 @@ describe('a routine created from a chat (RER-1186)', () => {
         expect((await readSchedule(id, 'digest')).conversationId).toBeNull()
     })
 
-    it("never carries on a routine's own thread nor a call from another coworker", async () => {
+    it("never carries on the run of a routine in its thread nor a call from another coworker", async () => {
         const thread = await createSession(id, 'schedule: daily', undefined, 'schedule')
-        const fromThread = scheduleTools({ ...ctx, sessionId: thread.id })
-        expect(await run('schedule_create', { name: 'From a thread', description: 'x', body: 'y', runAt: IN_TEN, inThisConversation: true }, fromThread)).toBe('Created schedule from-a-thread: it runs in a thread of its own, as this is no chat with a person')
-        expect((await readSchedule(id, 'from-a-thread')).conversationId).toBeNull()
+        const fromRun = scheduleTools({ ...ctx, sessionId: thread.id, unattended: true })
+        expect(await run('schedule_create', { name: 'From a run', description: 'x', body: 'y', runAt: IN_TEN, inThisConversation: true }, fromRun)).toBe('Created schedule from-a-run: it runs in a thread of its own, as this is no chat with a person')
+        expect((await readSchedule(id, 'from-a-run')).conversationId).toBeNull()
         await create({ name: 'Called', runAt: IN_TEN }, { called: true })
         expect((await readSchedule(id, 'called')).conversationId).toBeNull()
+    })
+
+    // RER-1368: the thread keeps the source of the routine that opened it, the person writing there is in a chat.
+    it('carries on the thread of a routine someone answered in', async () => {
+        const thread = await createSession(id, 'schedule: daily', undefined, 'schedule')
+        const answered = scheduleTools({ ...ctx, sessionId: thread.id })
+        expect(await run('schedule_create', { name: 'Here again', description: 'x', body: 'y', runAt: IN_TEN, inThisConversation: true }, answered)).toBe('Created schedule here-again: it runs in this conversation')
+        expect((await readSchedule(id, 'here-again')).conversationId).toBe(thread.id)
+    })
+
+    it('carries on the thread of a check-in of the Chief of Staff someone answered in', async () => {
+        const thread = await createSession('foreman', 'checkin: report', undefined, 'schedule')
+        const answered = scheduleTools({ ...ctx, agent: { ...ctx.agent, id: 'foreman', config: { kind: 'foreman' } }, sessionId: thread.id })
+        const res = await run('schedule_create', { name: 'Check after the post', description: 'x', body: 'y', runAt: IN_TEN, checkIn: true, inThisConversation: true }, answered)
+        expect(res).toBe('Created schedule check-after-the-post: it runs in this conversation')
+        expect(await readSchedule('foreman', 'check-after-the-post')).toMatchObject({ conversationId: thread.id, checkIn: true })
+    })
+
+    it('lets a routine run that carries on a conversation schedule its follow-up there', async () => {
+        const { res, chat } = await create({ name: 'Retest again', runAt: IN_TEN, inThisConversation: true }, { unattended: true, inConversation: true })
+        expect(res).toBe('Created schedule retest-again: it runs in this conversation')
+        expect((await readSchedule(id, 'retest-again')).conversationId).toBe(chat.id)
+
+        const thread = await createSession('foreman', 'checkin: report', undefined, 'schedule')
+        const carriedOn = scheduleTools({ ...ctx, agent: { ...ctx.agent, id: 'foreman', config: { kind: 'foreman' } }, sessionId: thread.id, unattended: true, inConversation: true })
+        expect(await run('schedule_create', { name: 'Check once more', description: 'x', body: 'y', runAt: IN_TEN, checkIn: true, inThisConversation: true }, carriedOn)).toBe('Created schedule check-once-more: it runs in this conversation')
+        expect(await readSchedule('foreman', 'check-once-more')).toMatchObject({ conversationId: thread.id, checkIn: true })
+    })
+
+    it('lets the end of a job schedule its follow-up in a chat, never in the thread of a routine', async () => {
+        const { res, chat } = await create({ name: 'After the job', runAt: IN_TEN, inThisConversation: true }, { unattended: true })
+        expect(res).toBe('Created schedule after-the-job: it runs in this conversation')
+        expect((await readSchedule(id, 'after-the-job')).conversationId).toBe(chat.id)
+
+        const thread = await createSession(id, 'schedule: daily', undefined, 'schedule')
+        const fromJob = scheduleTools({ ...ctx, sessionId: thread.id, unattended: true })
+        expect(await run('schedule_create', { name: 'After the job there', description: 'x', body: 'y', runAt: IN_TEN, inThisConversation: true }, fromJob)).toBe('Created schedule after-the-job-there: it runs in a thread of its own, as this is no chat with a person')
     })
 
     it('carries on the chat of the Chief of Staff too, which then answers there instead of checking in', async () => {

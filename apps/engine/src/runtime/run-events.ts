@@ -82,6 +82,8 @@ export async function emitRunTerminal(terminal: RunTerminal): Promise<void> {
         costMicros: terminal.costMicros ?? null,
     }
     if (trigger.source === 'schedule') metadata.scheduleSlug = trigger.slug
+    // So the hub leaves the title of the conversation the run carried on alone, a routine's thread included.
+    if (trigger.source === 'schedule' && trigger.inConversation) metadata.inConversation = true
     if (trigger.source === 'trigger') metadata.triggerSlug = trigger.slug
     // The routine's display name on its own, so the hub writes the notification in the reader's
     // language instead of parsing the English `message`, which stays for the hubs that still do.

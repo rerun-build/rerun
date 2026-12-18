@@ -104,7 +104,7 @@ describe('fireSchedule on a routine created from a chat (RER-1186)', () => {
         const started = await fireSchedule('on', followUp())
 
         expect(started.sessionId).toBe('chat-1')
-        expect(state.runs).toEqual([expect.objectContaining({ sessionId: 'chat-1', runId: started.runId, trigger: { source: 'schedule', slug: 'retest', name: 'Retest' } })])
+        expect(state.runs).toEqual([expect.objectContaining({ sessionId: 'chat-1', runId: started.runId, trigger: { source: 'schedule', slug: 'retest', name: 'Retest', inConversation: true, oneOff: true } })])
         expect(state.runs[0].message).toContain('<scheduled_run schedule="retest"')
         expect(state.sessions).toBe(0)
         expect(state.sent).toEqual([])
@@ -140,6 +140,19 @@ describe('fireSchedule on a routine created from a chat (RER-1186)', () => {
         delete state.chats['chat-1']
         expect((await fireSchedule('on', followUp({ slug: 'other' }))).sessionId).toBe('sess-2')
         expect(state.sent.map(sent => sent.event)).toEqual(['agent.session.created', 'agent.session.created'])
+        expect(state.runs.map(run => run.trigger)).toEqual([
+            { source: 'schedule', slug: 'retest', name: 'Retest' },
+            { source: 'schedule', slug: 'other', name: 'Retest' },
+        ])
+    })
+
+    // RER-1368: the thread of a check-in someone answered in is a conversation like any chat.
+    it('answers in the thread of a check-in of the Chief of Staff someone wrote in', async () => {
+        state.chats['checkin-thread'] = { id: 'checkin-thread', status: 'open' }
+        const started = await fireSchedule('foreman', followUp({ checkIn: true, conversationId: 'checkin-thread' }))
+        expect(started.sessionId).toBe('checkin-thread')
+        expect(state.checkins).toEqual([])
+        expect(state.runs[0].trigger).toMatchObject({ inConversation: true })
     })
 
     it('stops waiting for a chat busy for more than 12 hours', async () => {

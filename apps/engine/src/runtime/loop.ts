@@ -130,7 +130,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const starter = starterOf(trigger)
         await setRunStarter(baseAgent.id, run.id, starter).catch(err => logger.warn({ err }, 'run starter not recorded'))
         // A check-in announces nothing of its own: it speaks through settleCheckin, or not at all.
-        const started = trigger.source === 'checkin' ? Promise.resolve() : sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter, ...(trigger.source === 'schedule' && !resume ? { scheduleSlug: trigger.slug, scheduleName: trigger.name } : {}) }, source: trigger.source }).then(() => {}, () => {})
+        const started = trigger.source === 'checkin' ? Promise.resolve() : sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter, ...(trigger.source === 'schedule' && !resume ? { scheduleSlug: trigger.slug, scheduleName: trigger.name, ...(trigger.inConversation ? { inConversation: true } : {}) } : {}) }, source: trigger.source }).then(() => {}, () => {})
         // The hub lifts the pause on this start: it has to land before this run, if it pauses again, says so.
         if (resume || liftedPause) await started
     }

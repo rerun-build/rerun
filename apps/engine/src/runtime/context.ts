@@ -21,9 +21,10 @@ export type CalledBy = { id: string; name: string; waiting: boolean; chain: stri
 // `name` are those of the routine that asked for it, or the check-in's own.
 export type RunTrigger =
     | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number }
-    // `inConversation`: a recurring routine's run that carries on the chat it was created in (RER-1186); a
-    // one-off reminder is no check and writes whatever it finds.
-    | { source: 'schedule'; slug: string; name: string; inConversation?: boolean }
+    // `inConversation`: the run carries on the conversation the routine was created from (RER-1186), the
+    // thread of a routine or a check-in someone answered in included (RER-1368). `oneOff`: a one-off
+    // reminder, no check, which writes whatever it finds.
+    | { source: 'schedule'; slug: string; name: string; inConversation?: boolean; oneOff?: true }
     | { source: 'trigger'; slug: string; name: string }
     | { source: 'job'; computer: string; jobId: string }
     // A task the coworker sent another one with call_agent failed, or ended after the person answered it
@@ -53,8 +54,8 @@ export const runsReadOnly = (trigger: RunTrigger): boolean => trigger.source ===
 // The routine a run carries out, by its name: the author its files are filed under.
 export const routineOf = (trigger: RunTrigger): string | undefined => (trigger.source === 'schedule' ? trigger.name : undefined)
 
-// A routine's run in the conversation it was created in: with nothing new, it leaves no trace there.
-export const routineInConversation = (trigger: RunTrigger): boolean => trigger.source === 'schedule' && trigger.inConversation === true
+// A recurring routine's run in the conversation it was created in: with nothing new, it leaves no trace there.
+export const routineInConversation = (trigger: RunTrigger): boolean => trigger.source === 'schedule' && trigger.inConversation === true && !trigger.oneOff
 
 export type PartialResult = { label: string; text: string }
 
@@ -90,6 +91,8 @@ export type RunContext = {
     userTurnStored?: Promise<unknown>
     // See `runsUnattended`.
     unattended?: boolean
+    // The run carries on a conversation with a person: see `inConversation` of the schedule trigger.
+    inConversation?: boolean
     // Called by another coworker through call_agent, nobody of the workspace behind it.
     called?: boolean
     calledBy?: CalledBy
