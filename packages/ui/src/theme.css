@@ -155,6 +155,25 @@
     0 1px 1px 0 rgb(0 0 0 / 0.06),
     0 3px 8px -4px rgb(0 0 0 / 0.16);
 
+  /* A fill in a service's own colour (a paid app's tile): `solid`'s white veil from above, kept the
+     same in dark mode, where `solid` turns to dress a white fill. */
+  --relief-colour:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.28),
+    inset 1px 0 0 0 rgb(255 255 255 / 0.1),
+    inset -1px 0 0 0 rgb(255 255 255 / 0.1),
+    inset 0 8px 10px -8px rgb(255 255 255 / 0.2),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.2),
+    0 1px 2px 0 rgb(0 0 0 / 0.25),
+    0 3px 8px -5px rgb(0 0 0 / 0.35);
+  --relief-colour-hover:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.36),
+    inset 1px 0 0 0 rgb(255 255 255 / 0.14),
+    inset -1px 0 0 0 rgb(255 255 255 / 0.14),
+    inset 0 8px 10px -8px rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 0 rgb(0 0 0 / 0.2),
+    0 1px 2px 0 rgb(0 0 0 / 0.3),
+    0 5px 12px -6px rgb(0 0 0 / 0.4);
+
   /* Tinted destructive (fill `destructive/10`, so a very light pink): NO light edge here. On an
      already near-white background, light from above has nowhere to go and ends up as a pale pink
      band on pale pink. The relief comes only from below, through a red edge and inner shadow, plus
