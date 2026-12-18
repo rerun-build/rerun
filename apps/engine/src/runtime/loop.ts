@@ -182,6 +182,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         cliThreadId: undefined,
         compactWhenIdle: undefined,
         lastContextTokens: 0,
+        nothingNew: false,
         steps: handover?.steps ?? 0,
         writeUnfinishedStep: async () => {},
         afterSignInRenewal: handover?.afterSignInRenewal ?? false,

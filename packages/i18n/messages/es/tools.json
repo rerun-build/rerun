@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "Publicar archivo",
         "rerun_hub_unpublish_file": "Despublicar archivo",
         "rerun_hub_list_published": "Listar archivos publicados",
+        "rerun_hub_show_published": "Mostrar página publicada",
         "task_complete": "Tarea completada",
         "list_spaces": "Listar Boxes",
         "list_agents": "Listar coworkers",
@@ -195,7 +196,7 @@
         "remote_transfer": "Copió un archivo con #{computer}",
         "remote_screen": "{action, select, look {Miró #{computer}} click {Hizo clic en #{computer}} double_click {Hizo clic en #{computer}} right_click {Hizo clic en #{computer}} type {Escribió en #{computer}} key {Pulsó teclas en #{computer}} scroll {Se desplazó en #{computer}} done {Devolvió la pantalla de #{computer}} other {Usó la pantalla de #{computer}}}",
         "request_feature": "Redactó una solicitud para el equipo de {brand}",
-        "rerun_hub_show_published": "Mostrar página publicada"
+        "routine_nothing_new": "Nada nuevo"
     },
     "activities": {
         "shell_exec": "Ejecutando un comando",

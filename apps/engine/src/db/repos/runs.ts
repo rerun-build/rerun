@@ -104,6 +104,7 @@ export async function startRun(agentId: string, sessionId: string, id: string = 
         exitCode: null,
         scriptOutput: null,
         routeJson: null,
+        outcome: null,
     }
     const { db } = await getSystemDb(agentId)
     await db.insert(runs).values(row)
@@ -136,6 +137,12 @@ export type RunContextPatch = { provider: string; model: string; triggerSource: 
 export async function setRunContext(agentId: string, id: string, patch: RunContextPatch): Promise<void> {
     const { db } = await getSystemDb(agentId)
     await db.update(runs).set(patch).where(eq(runs.id, id))
+}
+
+// What a routine's run in its conversation found: `nothing_new` leaves no message there (RER-1295).
+export async function setRunOutcome(agentId: string, id: string, outcome: 'nothing_new'): Promise<void> {
+    const { db } = await getSystemDb(agentId)
+    await db.update(runs).set({ outcome }).where(eq(runs.id, id))
 }
 
 export async function setRunStarter(agentId: string, id: string, starter: RunStarter): Promise<void> {

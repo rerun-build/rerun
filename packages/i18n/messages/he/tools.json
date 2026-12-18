@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "פרסום קובץ",
         "rerun_hub_unpublish_file": "ביטול פרסום קובץ",
         "rerun_hub_list_published": "רשימת קבצים שפורסמו",
+        "rerun_hub_show_published": "הצגת דף שפורסם",
         "task_complete": "המשימה הושלמה",
         "list_spaces": "רשימת Boxes",
         "list_agents": "רשימת עמיתים",
@@ -195,7 +196,7 @@
         "remote_transfer": "העתיק קובץ עם #{computer}",
         "remote_screen": "{action, select, look {הציץ ב-#{computer}} click {לחץ ב-#{computer}} double_click {לחץ ב-#{computer}} right_click {לחץ ב-#{computer}} type {הקליד ב-#{computer}} key {הקיש מקשים ב-#{computer}} scroll {גלל ב-#{computer}} done {החזיר את המסך של #{computer}} other {השתמש במסך של #{computer}}}",
         "request_feature": "ניסח בקשה לצוות של {brand}",
-        "rerun_hub_show_published": "הצגת דף שפורסם"
+        "routine_nothing_new": "אין חדש"
     },
     "activities": {
         "shell_exec": "מריץ פקודה",

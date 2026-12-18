@@ -195,7 +195,8 @@
         "remote_file_write": "Записал файл на #{computer}",
         "remote_transfer": "Скопировал файл с #{computer}",
         "remote_screen": "{action, select, look {Посмотрел на #{computer}} click {Нажал на #{computer}} double_click {Нажал на #{computer}} right_click {Нажал на #{computer}} type {Ввёл текст на #{computer}} key {Нажал клавиши на #{computer}} scroll {Прокрутил на #{computer}} done {Вернул экран #{computer}} other {Работал с экраном #{computer}}}",
-        "request_feature": "Подготовил запрос для команды {brand}"
+        "request_feature": "Подготовил запрос для команды {brand}",
+        "routine_nothing_new": "Ничего нового"
     },
     "activities": {
         "shell_exec": "Выполняет команду",

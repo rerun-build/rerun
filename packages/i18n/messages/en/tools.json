@@ -203,7 +203,8 @@
         "remote_file_write": "Wrote a file on #{computer}",
         "remote_transfer": "Copied a file with #{computer}",
         "remote_screen": "{action, select, look {Looked at #{computer}} click {Clicked on #{computer}} double_click {Clicked on #{computer}} right_click {Clicked on #{computer}} type {Typed on #{computer}} key {Pressed keys on #{computer}} scroll {Scrolled on #{computer}} done {Gave back the screen of #{computer}} other {Used the screen of #{computer}}}",
-        "request_feature": "Drafted a request for the {brand} team"
+        "request_feature": "Drafted a request for the {brand} team",
+        "routine_nothing_new": "Nothing new"
     },
     "activities": {
         "shell_exec": "Running a command",

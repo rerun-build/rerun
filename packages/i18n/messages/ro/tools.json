@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "Publicare fișier",
         "rerun_hub_unpublish_file": "Retragere fișier publicat",
         "rerun_hub_list_published": "Listare fișiere publicate",
+        "rerun_hub_show_published": "Afișează pagina publicată",
         "task_complete": "Sarcină finalizată",
         "list_spaces": "Listare Boxes",
         "list_agents": "Listare coworkeri",
@@ -195,7 +196,7 @@
         "remote_transfer": "A copiat un fișier cu #{computer}",
         "remote_screen": "{action, select, look {S-a uitat la #{computer}} click {A făcut clic pe #{computer}} double_click {A făcut clic pe #{computer}} right_click {A făcut clic pe #{computer}} type {A scris pe #{computer}} key {A apăsat taste pe #{computer}} scroll {A derulat pe #{computer}} done {A returnat ecranul de pe #{computer}} other {A folosit ecranul de pe #{computer}}}",
         "request_feature": "A redactat o cerere pentru echipa {brand}",
-        "rerun_hub_show_published": "Afișează pagina publicată"
+        "routine_nothing_new": "Nimic nou"
     },
     "activities": {
         "shell_exec": "Rulează o comandă",

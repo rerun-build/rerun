@@ -53,6 +53,9 @@ export const scheduleSchema = z.object({
     kind: scheduleKindSchema.default('instruction'),
     script: scheduleScriptSchema.nullable().default(null),
     body: z.string().default(''),
+    // The engine session of the conversation the routine was created in and runs in (RER-1186); absent on
+    // a routine with a thread of its own, and on an engine older than the field.
+    conversationId: z.string().nullish(),
     createdAt: z.string(),
 })
 export type Schedule = z.infer<typeof scheduleSchema>

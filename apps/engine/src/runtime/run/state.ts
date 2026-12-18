@@ -28,6 +28,8 @@ export type AttemptState = {
     // The user's turn, written while the model already answers.
     appendP: Promise<MessageRow | void>
     inRunSummary: InRunSummary | undefined
+    // The routine_nothing_new tool was called in this attempt: a backup taking over starts without it.
+    nothingNew: boolean
     contextUsage: (() => ContextOccupancy | undefined) | undefined
     quickReplies: (() => QuickRepliesCapture | undefined) | undefined
     // The sign-in lease of a CLI provider, given back once its process is gone.

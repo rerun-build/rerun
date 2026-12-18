@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "نشر ملف",
         "rerun_hub_unpublish_file": "إلغاء نشر ملف",
         "rerun_hub_list_published": "عرض الملفات المنشورة",
+        "rerun_hub_show_published": "عرض صفحة منشورة",
         "task_complete": "اكتملت المهمة",
         "list_spaces": "عرض Boxes",
         "list_agents": "عرض الزملاء",
@@ -195,7 +196,7 @@
         "remote_transfer": "نسخ ملفًا مع #{computer}",
         "remote_screen": "{action, select, look {نظر إلى #{computer}} click {نقر على #{computer}} double_click {نقر على #{computer}} right_click {نقر على #{computer}} type {كتب على #{computer}} key {ضغط على مفاتيح في #{computer}} scroll {مرّر على #{computer}} done {أعاد شاشة #{computer}} other {استخدم شاشة #{computer}}}",
         "request_feature": "صاغ طلبًا لفريق {brand}",
-        "rerun_hub_show_published": "عرض صفحة منشورة"
+        "routine_nothing_new": "لا جديد"
     },
     "activities": {
         "shell_exec": "ينفّذ أمرًا",

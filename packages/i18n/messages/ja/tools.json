@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "ファイルを公開",
         "rerun_hub_unpublish_file": "ファイルを非公開に",
         "rerun_hub_list_published": "公開ファイル一覧",
+        "rerun_hub_show_published": "公開ページを表示",
         "task_complete": "タスク完了",
         "list_spaces": "Boxes一覧",
         "list_agents": "コワーカー一覧",
@@ -195,7 +196,7 @@
         "remote_transfer": "#{computer}とファイルをコピーしました",
         "remote_screen": "{action, select, look {#{computer}を確認しました} click {#{computer}でクリックしました} double_click {#{computer}でクリックしました} right_click {#{computer}でクリックしました} type {#{computer}で入力しました} key {#{computer}でキーを押しました} scroll {#{computer}でスクロールしました} done {#{computer}の画面を返しました} other {#{computer}の画面を使用しました}}",
         "request_feature": "{brand}チームへのリクエストを作成しました",
-        "rerun_hub_show_published": "公開ページを表示"
+        "routine_nothing_new": "更新なし"
     },
     "activities": {
         "shell_exec": "コマンドを実行中",

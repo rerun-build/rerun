@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "Bestand publiceren",
         "rerun_hub_unpublish_file": "Publicatie intrekken",
         "rerun_hub_list_published": "Gepubliceerde bestanden tonen",
+        "rerun_hub_show_published": "Gepubliceerde pagina tonen",
         "task_complete": "Taak voltooid",
         "list_spaces": "Boxes tonen",
         "list_agents": "Coworkers tonen",
@@ -195,7 +196,7 @@
         "remote_transfer": "Kopieerde een bestand met #{computer}",
         "remote_screen": "{action, select, look {Keek naar #{computer}} click {Klikte op #{computer}} double_click {Klikte op #{computer}} right_click {Klikte op #{computer}} type {Typte op #{computer}} key {Drukte toetsen in op #{computer}} scroll {Scrolde op #{computer}} done {Gaf het scherm van #{computer} terug} other {Gebruikte het scherm van #{computer}}}",
         "request_feature": "Schreef een verzoek voor het {brand}-team",
-        "rerun_hub_show_published": "Gepubliceerde pagina tonen"
+        "routine_nothing_new": "Niets nieuws"
     },
     "activities": {
         "shell_exec": "Voert een opdracht uit",

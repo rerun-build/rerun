@@ -195,7 +195,8 @@
         "remote_file_write": "Ha scritto un file su #{computer}",
         "remote_transfer": "Ha copiato un file con #{computer}",
         "remote_screen": "{action, select, look {Ha guardato #{computer}} click {Ha cliccato su #{computer}} double_click {Ha cliccato su #{computer}} right_click {Ha cliccato su #{computer}} type {Ha scritto su #{computer}} key {Ha premuto dei tasti su #{computer}} scroll {Ha scorso #{computer}} done {Ha restituito lo schermo di #{computer}} other {Ha usato lo schermo di #{computer}}}",
-        "request_feature": "Ha preparato una richiesta per il team di {brand}"
+        "request_feature": "Ha preparato una richiesta per il team di {brand}",
+        "routine_nothing_new": "Niente di nuovo"
     },
     "activities": {
         "shell_exec": "Esegue un comando",

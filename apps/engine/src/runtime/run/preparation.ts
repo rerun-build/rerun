@@ -43,7 +43,7 @@ import { agentMcpServers } from '../../vault/runtime.js'
 import { compactIdleConversation, prepareRunHistory, summarizesFromCache } from '../compaction/compact.js'
 import { repairToolPairs, withToolResultsInToolMessages } from '../compaction/repair.js'
 import type { LastCall } from '../compaction/summary-from-cache.js'
-import { cachesBriefly, offersTeamRequests, routineOf, runsUnattended, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from '../context.js'
+import { cachesBriefly, offersTeamRequests, routineInConversation, routineOf, runsUnattended, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from '../context.js'
 import { isSharedConversation } from '../message-authors.js'
 import { createScreenBudget } from '../screen-budget.js'
 import type { AttemptState } from './state.js'
@@ -150,7 +150,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const callableAgentIds = trigger.source === 'chat' || trigger.source === 'call_end' ? trigger.callableAgentIds : undefined
     // A call answers fast on the coworker's own model: at the lowest effort it takes, whatever its own.
     const effort = (trigger.source === 'chat' && trigger.call ? effortFor(provider, model, CALL_EFFORT) : null) ?? runEffort(baseAgent, state.runOverride, provider, model)
-    const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, privateSetup: trigger.source === 'chat' ? trigger.privateSetup : undefined, hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), readOnly, routine: routineOf(trigger), called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, callEndedFrom: trigger.source === 'call_end' && trigger.failed ? trigger.coworker : undefined, callChain: trigger.source === 'call_end' ? trigger.chain : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
+    const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, privateSetup: trigger.source === 'chat' ? trigger.privateSetup : undefined, hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), readOnly, routine: routineOf(trigger), noteNothingNew: routineInConversation(trigger) ? () => void (state.nothingNew = true) : undefined, called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, callEndedFrom: trigger.source === 'call_end' && trigger.failed ? trigger.coworker : undefined, callChain: trigger.source === 'call_end' ? trigger.chain : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
 
     ctx.runId = runId
     const triggerSlug = 'slug' in trigger ? trigger.slug : null

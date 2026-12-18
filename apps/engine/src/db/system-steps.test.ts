@@ -378,3 +378,16 @@ describe('system.db v20 to v21', () => {
         expect({ ...(await client.execute('SELECT id, curated_through_id, curated_through_at FROM sessions')).rows[0] }).toEqual({ id: 's1', curated_through_id: null, curated_through_at: null })
     })
 })
+
+describe('system.db v21 to v22', () => {
+    it('adds what a routine run found, keeps the runs already there, and replays without harm', async () => {
+        const client = freshFile('v21-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 21), 'v21-system.db')
+        await client.execute("INSERT INTO runs (id, agent_id, session_id, status, started_at) VALUES ('r1', 'a1', 's1', 'done', '2026-12-17T00:00:00.000Z')")
+        await migrateSystemDb(client, 'v21-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[21].up(client)
+        expect(await columns(client, 'runs')).toContain('outcome')
+        expect({ ...(await client.execute('SELECT id, status, outcome FROM runs')).rows[0] }).toEqual({ id: 'r1', status: 'done', outcome: null })
+    })
+})

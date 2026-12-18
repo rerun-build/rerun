@@ -120,7 +120,7 @@ async function startScheduledRun(agent: LoadedAgent, schedule: Schedule, overrid
     try {
         if (firedAt) await markFired(agent.id, schedule.slug, firedAt)
         const sessionId = conversation?.sessionId ?? (await openAutomationSession(agent.id, 'schedule', schedule.slug, { message: `Scheduled run: ${schedule.name}`, title: schedule.name })).id
-        const run = await startHeadlessRun(agent, sessionId, buildScheduledRunMessage(schedule), override, { source: 'schedule', slug: schedule.slug, name: schedule.name }, conversation ? { runId: conversation.runId } : {})
+        const run = await startHeadlessRun(agent, sessionId, buildScheduledRunMessage(schedule), override, { source: 'schedule', slug: schedule.slug, name: schedule.name, ...(conversation && !schedule.runAt ? { inConversation: true } : {}) }, conversation ? { runId: conversation.runId } : {})
         return { ...run, sessionId }
     } catch (err) {
         if (conversation) releaseSession(conversation.runId)

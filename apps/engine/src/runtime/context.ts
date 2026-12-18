@@ -21,7 +21,9 @@ export type CalledBy = { id: string; name: string; waiting: boolean; chain: stri
 // `name` are those of the routine that asked for it, or the check-in's own.
 export type RunTrigger =
     | { source: 'chat'; author?: MessageAuthor; userLanguage?: string; callableAgentIds?: string[]; calledBy?: CalledBy; teamRequests?: boolean; privateSetup?: boolean; call?: VoiceCall; receivedAt?: number }
-    | { source: 'schedule'; slug: string; name: string }
+    // `inConversation`: a recurring routine's run that carries on the chat it was created in (RER-1186); a
+    // one-off reminder is no check and writes whatever it finds.
+    | { source: 'schedule'; slug: string; name: string; inConversation?: boolean }
     | { source: 'trigger'; slug: string; name: string }
     | { source: 'job'; computer: string; jobId: string }
     // A task the coworker sent another one with call_agent failed, or ended after the person answered it
@@ -50,6 +52,9 @@ export const runsReadOnly = (trigger: RunTrigger): boolean => trigger.source ===
 
 // The routine a run carries out, by its name: the author its files are filed under.
 export const routineOf = (trigger: RunTrigger): string | undefined => (trigger.source === 'schedule' ? trigger.name : undefined)
+
+// A routine's run in the conversation it was created in: with nothing new, it leaves no trace there.
+export const routineInConversation = (trigger: RunTrigger): boolean => trigger.source === 'schedule' && trigger.inConversation === true
 
 export type PartialResult = { label: string; text: string }
 
@@ -96,6 +101,8 @@ export type RunContext = {
     readOnly?: boolean
     // The routine that started the run: what it writes in the shared folder is filed under it.
     routine?: string
+    // A routine's run in its conversation (`routineInConversation`): the run says it found nothing new.
+    noteNothingNew?: () => void
     // See `offersTeamRequests`.
     teamRequests?: boolean
     // What the run has read, by tool and arguments (`withReadLedger`): a summary of the run clears it.

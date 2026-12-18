@@ -69,6 +69,8 @@ export const runs = sqliteTable('runs', {
     scriptOutput: text('script_output'),
     // The route it ran on (`RouteChoice`), when its coworker was on Smart routing.
     routeJson: text('route_json'),
+    // What a routine's run in a conversation found (`RunOutcome`); null on any other run.
+    outcome: text('outcome'),
 })
 
 export const runSteps = sqliteTable('run_steps', {

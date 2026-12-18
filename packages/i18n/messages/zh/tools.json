@@ -97,6 +97,7 @@
         "rerun_hub_publish_file": "发布文件",
         "rerun_hub_unpublish_file": "取消发布文件",
         "rerun_hub_list_published": "列出已发布文件",
+        "rerun_hub_show_published": "显示已发布页面",
         "task_complete": "任务完成",
         "list_spaces": "列出 Boxes",
         "list_agents": "列出同事",
@@ -195,7 +196,7 @@
         "remote_transfer": "与 #{computer} 复制了文件",
         "remote_screen": "{action, select, look {查看了 #{computer}} click {点击了 #{computer}} double_click {点击了 #{computer}} right_click {点击了 #{computer}} type {在 #{computer} 上输入了} key {在 #{computer} 上按了按键} scroll {在 #{computer} 上滚动了} done {交还了 #{computer} 的屏幕} other {使用了 #{computer} 的屏幕}}",
         "request_feature": "为 {brand} 团队起草了一份请求",
-        "rerun_hub_show_published": "显示已发布页面"
+        "routine_nothing_new": "没有新内容"
     },
     "activities": {
         "shell_exec": "正在运行命令",

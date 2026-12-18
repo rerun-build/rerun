@@ -112,6 +112,12 @@ describe('fireSchedule on a routine created from a chat (RER-1186)', () => {
         expect(sessionClaim('chat-1')?.runId).toBe(started.runId)
     })
 
+    // RER-1295: a recurring check may stay quiet when it finds nothing new; a one-off reminder always writes.
+    it('lets only a recurring routine stay quiet in that chat', async () => {
+        await fireSchedule('on', followUp({ runAt: null, cron: '*/10 * * * *' }))
+        expect(state.runs[0].trigger).toEqual({ source: 'schedule', slug: 'retest', name: 'Retest', inConversation: true })
+    })
+
     it('stays due while the chat is busy, then runs there once it is free', async () => {
         state.busyChats.add('chat-1')
         await expect(fireSchedule('on', followUp())).rejects.toMatchObject({ code: 'conversation_busy' })

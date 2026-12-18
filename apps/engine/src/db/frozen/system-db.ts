@@ -426,3 +426,9 @@ export async function routeChoices(client: Client): Promise<void> {
     await ensureColumns(client, 'sessions', ['route_json TEXT'])
     await ensureColumns(client, 'runs', ['route_json TEXT'])
 }
+
+// What a routine's run in a conversation found: `nothing_new` when it checked and had nothing to say,
+// so the conversation keeps none of its turn.
+export async function runOutcome(client: Client): Promise<void> {
+    await ensureColumns(client, 'runs', ['outcome TEXT'])
+}

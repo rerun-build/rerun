@@ -12,7 +12,7 @@ import { forgetCredentialRejected } from '../../connections/credential-rejection
 import { clearPlanLimitLatch } from '../../connections/plan-limits.js'
 import { setAgentStatus } from '../../db/repos/agents.js'
 import { appendMessage } from '../../db/repos/messages.js'
-import { cancelRun, earlierAttemptsUsage, failRun, finishRun, type StepsUsage } from '../../db/repos/runs.js'
+import { cancelRun, earlierAttemptsUsage, failRun, finishRun, setRunOutcome, type StepsUsage } from '../../db/repos/runs.js'
 import { touchSession } from '../../db/repos/sessions.js'
 import type { MessageRow } from '../../db/schema.js'
 import { nowIso } from '../../lib/ids.js'
@@ -36,6 +36,7 @@ import { emitRunTerminal } from '../run-events.js'
 import { stoppedTurn } from '../stopped-turn.js'
 import type { streamedTurn } from '../streamed-turn.js'
 import { emitHitlEvent, emitSkillProposalEvent } from './hitl-notifications.js'
+import { dropQuietTurn, ranQuiet } from './quiet-routine.js'
 import { applyRunErrorEffects, explainRunError } from './run-error.js'
 import type { AttemptState } from './state.js'
 
@@ -125,7 +126,28 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     let costMicros: number | null = null
     let pausedSince: string | null = null
 
-    if (settlement.kind === 'done') {
+    // What any run that went through records, whether its turn is kept or not: what it spent, the
+    // attempts before a backup included, and the latches its success lifts.
+    const settleSuccess = async (done: Extract<Settlement, { kind: 'done' }>) => {
+        if (providerRuntime(state.provider).billsRerunCredit) clearBudgetLatch()
+        const earlier = stepsBefore > 0 ? await earlierAttemptsUsage(state.agent.id, run.id, stepsBefore).catch(failed('reading the attempts before the backup')) : undefined
+        usage = earlier && done.usage ? withEarlierAttempts(done.usage, earlier) : done.usage
+        costMicros = earlier ? (sum(counted(done.costMicros), counted(earlier.costMicros)) ?? null) : done.costMicros
+        await finishRun(state.agent.id, run.id, usage, state.steps, costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
+        if (state.connection) {
+            forgetCredentialRejected(state.connection.id)
+            clearPlanLimitLatch(state.connection.id, state.model)
+        }
+    }
+
+    const quiet = settlement.kind === 'done' && ranQuiet(trigger, state.nothingNew, settlement.messages)
+
+    if (settlement.kind === 'done' && quiet && trigger.source === 'schedule') {
+        await dropQuietTurn(state.agent.id, sessionId, trigger.slug, await state.appendP.catch(() => undefined)).catch(failed('dropping the turn of a quiet routine run'))
+        await setRunOutcome(state.agent.id, run.id, 'nothing_new').catch(failed('recording what a routine run found'))
+        await settleSuccess(settlement)
+        outcome = { kind: 'done' }
+    } else if (settlement.kind === 'done') {
         const messages = canonicalizeHitlNames(settlement.messages)
         const rows = await storeMessages(messages)
         const answerRow = rows.findLast(row => row.role === 'assistant')
@@ -141,22 +163,14 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         const replies = state.quickReplies?.()
         if (replies && answerRow && !pending) sidecar.set(answerRow.id, [...(sidecar.get(answerRow.id) ?? []), quickRepliesCall(replies)])
         await writeSidecar(sidecar)
-        if (providerRuntime(state.provider).billsRerunCredit) clearBudgetLatch()
         // A check-in's thread holds its read-only prompt: a reply in the thread it opened starts
         // a new one, on the chat's brief.
         if (providerRuntime(state.provider).keepsThread) await (readOnly ? Promise.resolve(forgetCliThread(state.agent.id, sessionId)) : keepCliThread()).catch(() => forgetCliThread(state.agent.id, sessionId))
-        const earlier = stepsBefore > 0 ? await earlierAttemptsUsage(state.agent.id, run.id, stepsBefore).catch(failed('reading the attempts before the backup')) : undefined
-        usage = earlier && settlement.usage ? withEarlierAttempts(settlement.usage, earlier) : settlement.usage
-        costMicros = earlier ? (sum(counted(settlement.costMicros), counted(earlier.costMicros)) ?? null) : settlement.costMicros
-        await finishRun(state.agent.id, run.id, usage, state.steps, costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
+        await settleSuccess(settlement)
         await touchSession(state.agent.id, sessionId).catch(failed('touching the session'))
         // A conversation someone may come back to, and that the run did not just summarise itself.
         if (state.compactWhenIdle && !pending && !readOnly && trigger.source === 'chat' && !cachesBriefly(trigger) && !state.inRunSummary && !state.agent.config.ephemeral && state.lastContextTokens >= COMPACTION_IDLE_MIN_TOKENS) armIdleCompaction(state.agent.id, sessionId, state.compactWhenIdle)
         text = settlement.text
-        if (state.connection) {
-            forgetCredentialRejected(state.connection.id)
-            clearPlanLimitLatch(state.connection.id, state.model)
-        }
         outcome = pending ? { kind: 'done', awaitingHuman: true } : { kind: 'done' }
     } else if (settlement.kind === 'cancelled') {
         await state.writeUnfinishedStep('cancelled')
@@ -193,7 +207,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         outcome = { kind: 'error', error: errorMessage, errorCode }
     }
     const memoryNote = memoryNoteForTurn(state.provider, oomKillsAtStart)
-    if (memoryNote) await appendMessage(state.agent.id, sessionId, { role: 'assistant', content: memoryNote }).catch(failed('storing the memory note'))
+    if (memoryNote && !quiet) await appendMessage(state.agent.id, sessionId, { role: 'assistant', content: memoryNote }).catch(failed('storing the memory note'))
     resolveStored()
 
     await setAgentStatus(state.agent.id, 'idle').catch(failed('setting the agent idle'))
@@ -234,6 +248,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
             model: state.model,
             costMicros,
             paused: pausedUntil ? { resumesAt: pausedUntil } : undefined,
+            outcome: quiet ? 'nothing_new' : undefined,
         })
         const proposed = skillProposals.at(-1)
         if (outcome.kind === 'done' && proposed) await emitSkillProposalEvent(state.agent, sessionId, run.id, proposed, author)
@@ -244,7 +259,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         }
     }
 
-    if (outcome.kind === 'done' && !pending && state.agent.config.selfImprovement.enabled && userText && !readOnly) {
+    if (outcome.kind === 'done' && !pending && !quiet && state.agent.config.selfImprovement.enabled && userText && !readOnly) {
         void curateWhenDue(state.agent, sessionId, state.runOverride).catch(e => logger.warn({ err: e }, 'curator failed'))
     }
 

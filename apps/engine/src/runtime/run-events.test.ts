@@ -188,3 +188,11 @@ describe('the end of a check-in', () => {
         expect(await readCheckinLog('r-orphan')).toEqual({ reason: 'promise', note: 'Failed: interrupted: engine restarted' })
     })
 })
+
+describe('a quiet routine run in its conversation (RER-1295)', () => {
+    it('tells the hub it found nothing new, with nothing to show', async () => {
+        const sent = await emit({ trigger: { ...schedule, inConversation: true }, outcome: 'nothing_new' })
+        expect(sent.metadata).toMatchObject({ source: 'schedule', status: 'done', scheduleSlug: 'daily', outcome: 'nothing_new' })
+        expect(sent.metadata.finalText).toBeUndefined()
+    })
+})

@@ -1,8 +1,9 @@
 import type { ModelMessage } from 'ai'
 import { contextTextPart, isCoworkerIntro, type MessageAuthor } from '@rerun/contracts'
 import { calledByBlock, coworkerIntroBlock, nowBlock, privateSetupBlock, relayedBlock, skippedAnswersBlock, userBlock, userLanguageBlock } from '../../agents/systemPrompt.js'
-import type { RunTrigger } from '../context.js'
+import { routineInConversation, type RunTrigger } from '../context.js'
 import { signText } from '../message-authors.js'
+import { ROUTINE_NOTHING_NEW_TOOL } from '../../tools/builtin/routine-outcome.js'
 import { voiceTextForModel } from '../voice-turn.js'
 
 type ContextPart = ReturnType<typeof contextTextPart>
@@ -25,12 +26,16 @@ type TurnContextInput = {
     coworker: boolean
 }
 
+// Read on every run of a routine in its conversation, not in the system prompt, which the chat's own
+// turns share and keep cached.
+const ROUTINE_IN_CONVERSATION_CUE = `This run of the routine happens in the conversation it was created in. If you find nothing new since your last message here, call ${ROUTINE_NOTHING_NEW_TOOL} and end your turn without writing anything. Write only when there is something new to tell, a question to ask or an error to report.`
+
 // The state goes before the user's words and the rest after them: what the model reads last
 // before it answers is what the person wrote, or it takes the state's language for theirs.
 // A shared conversation already signs each turn with its sender.
 export function turnContext({ recall, stateUpdate, shared, author, memberInstructions, trigger, timezone, userText, coworker }: TurnContextInput): TurnContext {
     const chat = trigger.source === 'chat' ? trigger : undefined
-    const cues = chat ? [skippedAnswersBlock(userText), coworkerIntroBlock(coworker && isCoworkerIntro(userText))] : []
+    const cues = chat ? [skippedAnswersBlock(userText), coworkerIntroBlock(coworker && isCoworkerIntro(userText))] : routineInConversation(trigger) ? [ROUTINE_IN_CONVERSATION_CUE] : []
     const suffix = [...cues, recall, shared ? '' : userBlock(author?.name), shared ? '' : memberInstructions, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(chat?.userLanguage), privateSetupBlock(chat?.privateSetup), nowBlock(undefined, timezone)].filter(Boolean).join('\n\n')
     return { before: stateUpdate ? [contextTextPart(stateUpdate)] : [], after: suffix ? [contextTextPart(suffix)] : [] }
 }

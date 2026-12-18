@@ -33,6 +33,9 @@ export const runSchema = z.object({
     // later never fails the read of a run.
     starterKind: z.string().nullable().optional(),
     starterId: z.string().nullable().optional(),
+    // What a routine's run in its conversation found (RER-1295): `nothing_new` when it left no message
+    // there. Null on any other run, absent on an engine without it; a plain string, like `starterKind`.
+    outcome: z.string().nullable().optional(),
 })
 export type Run = z.infer<typeof runSchema>
 
