@@ -68,6 +68,19 @@ describe('judgeConnection', () => {
         ).toEqual({ outcome: 'passed', host: 'mcp.acme.test', toolCount: 12 })
     })
 
+    it('lists the tools of every server, a list an older engine leaves out', () => {
+        const passed = judgeConnection(
+            [
+                { name: 'acme', status: 'connected', toolCount: 1, tools: [{ name: 'list_deals', reads: true }] },
+                { name: 'other', status: 'connected', toolCount: 1, tools: [{ name: 'send_email', reads: false }] },
+            ],
+            urls,
+            false,
+        )
+        expect(passed).toMatchObject({ tools: [{ name: 'list_deals', reads: true }, { name: 'send_email', reads: false }] })
+        expect(judgeConnection([{ name: 'acme', status: 'connected', toolCount: 4 }], urls, false)).not.toHaveProperty('tools')
+    })
+
     it('puts a refusal ahead of an outage', () => {
         expect(judgeConnection([failing('no answer within 15s'), { ...failing('Unauthorized (HTTP 401)'), name: 'other' }], urls, false)).toMatchObject({ outcome: 'refused', problem: 'rejected', host: 'other.test' })
     })

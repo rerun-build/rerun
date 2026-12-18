@@ -1,4 +1,4 @@
-import { urlHost, type ConnectionProblem } from '@rerun/contracts'
+import { MCP_TOOLS_KEPT, urlHost, type ConnectionProblem, type McpToolSummary } from '@rerun/contracts'
 
 // What happens right after something is connected: the key is read, the server dialed and its tools
 // listed. Only a test that passes shows "Connected". Shared by the hub, which runs it, and the forms,
@@ -9,7 +9,8 @@ export type ConnectionStep = (typeof CONNECTION_STEPS)[number]
 
 export type { ConnectionProblem }
 
-export type ConnectionTest = { outcome: 'passed'; host: string | null; toolCount: number } | { outcome: 'outage'; host: string | null }
+// `tools`: what the servers listed, absent when an engine older than the list answered.
+export type ConnectionTest = { outcome: 'passed'; host: string | null; toolCount: number; tools?: McpToolSummary[] } | { outcome: 'outage'; host: string | null }
 
 export const PROBLEM_STEP: Record<ConnectionProblem, ConnectionStep> = {
     masked: 'key',
@@ -28,7 +29,7 @@ export function looksMasked(value: string): boolean {
 }
 
 
-type ProbedServer = { name: string; status: 'connected' | 'needs_auth' | 'error'; toolCount: number; error?: string }
+type ProbedServer = { name: string; status: 'connected' | 'needs_auth' | 'error'; toolCount: number; tools?: McpToolSummary[]; error?: string }
 
 const UNREACHABLE = /fetch failed|ENOTFOUND|ECONNREFUSED|EHOSTUNREACH|ENETUNREACH|ECONNRESET|CERT_|certificate|\b404\b|\b405\b/i
 // Busy (408, 429) or down (any 5xx, Cloudflare's 520 to 530 included): nothing there is about the key.
@@ -62,7 +63,9 @@ export function judgeConnection(probed: ProbedServer[], urls: Record<string, str
     if (refused) return { outcome: 'refused', problem: refused.problem as Exclude<ConnectionProblem, 'outage'>, host: urlHost(urls[refused.server.name]), ...(refused.server.error ? { error: refused.server.error } : {}) }
     const firstHost = urlHost(urls[probed[0]?.name ?? ''])
     if (failures.length > 0) return { outcome: 'outage', host: urlHost(urls[failures[0]!.server.name]) }
-    return { outcome: 'passed', host: firstHost, toolCount: probed.reduce((sum, server) => sum + server.toolCount, 0) }
+    const listed = probed.some(server => server.tools)
+    const tools = probed.flatMap(server => server.tools ?? []).slice(0, MCP_TOOLS_KEPT)
+    return { outcome: 'passed', host: firstHost, toolCount: probed.reduce((sum, server) => sum + server.toolCount, 0), ...(listed ? { tools } : {}) }
 }
 
 // The codes of the `errors` namespace a refused test comes back with, and the step each one stops at.

@@ -85,6 +85,14 @@ describe('testing a connection', () => {
         expect(alertLostVaultEntry).not.toHaveBeenCalled()
     })
 
+    it('keeps the tools the server listed, for the page of the app to name them', async () => {
+        const tools = [{ name: 'list_issues', reads: true }, { name: 'create_issue', title: 'Create issue', reads: false }]
+        vi.mocked(getVaultItem).mockResolvedValue(mcp() as never)
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValue([{ name: 'linear', status: 'connected', transport: 'http', toolCount: 2, tools }] as never)
+        await expect(testVaultEntry('item-1', admin)).resolves.toMatchObject({ toolCount: 2, tools })
+        expect(putVaultItemHealth).toHaveBeenCalledWith(conn, 'item-1', expect.objectContaining({ tools }))
+    })
+
     it('keeps the server\'s answer of a refusal and marks a connection that passed before as lost', async () => {
         vi.mocked(getVaultItem).mockResolvedValue(mcp({ health: { ...NO_HEALTH, testedAt: '2026-12-01T10:00:00.000Z', passedAt: '2026-12-01T10:00:00.000Z', toolCount: 9 } }) as never)
         vi.mocked(getVaultItemMcpStatuses).mockResolvedValue([{ name: 'linear', status: 'error', transport: 'http', toolCount: 0, error: 'HTTP 403 Forbidden' }] as never)

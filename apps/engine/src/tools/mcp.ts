@@ -29,7 +29,9 @@ export type McpTool = Awaited<ReturnType<Client['listTools']>>['tools'][number]
 export type McpCallResult = Awaited<ReturnType<Client['callTool']>>
 export type McpCall = (name: string, args: Record<string, unknown>) => Promise<McpCallResult>
 export type McpTransport = 'stdio' | 'sse' | 'http'
-export type McpProbe = { ok: boolean; transport: McpTransport; toolNames: string[]; error?: string }
+// `tools`: what a test shows of each tool, its name, its title and whether it reads.
+export type McpProbe = { ok: boolean; transport: McpTransport; toolNames: string[]; tools: McpProbedTool[]; error?: string }
+export type McpProbedTool = Pick<McpTool, 'name' | 'title' | 'annotations'>
 
 // The name the model of a run sees for a server's tool: the CLIs namespace it themselves, Rerun's own
 // loop registers it through `mcpToolSet`.
@@ -262,13 +264,12 @@ export async function probeMcp(agentId: string, server: AgentMcpServer, env: Rec
             refused: dialedBare(prepared) && !serverCarriesCredential(server) && refusedWithoutCredential.has(prepared.url),
         }))
         const { client, tools, refused } = await withDeadline(opening, opts.timeoutMs)
-        const toolNames = tools.map(t => t.name)
         await client.close().catch(() => {})
         if (refused) {
-            return { ok: false, transport, toolNames: [], error: 'HTTP 401: the server refused a tool call made without credentials' }
+            return { ok: false, transport, toolNames: [], tools: [], error: 'HTTP 401: the server refused a tool call made without credentials' }
         }
-        return { ok: true, transport, toolNames }
+        return { ok: true, transport, toolNames: tools.map(t => t.name), tools: tools.map(({ name, title, annotations }) => ({ name, title, annotations })) }
     } catch (e) {
-        return { ok: false, transport, toolNames: [], error: probeErrorMessage(e) }
+        return { ok: false, transport, toolNames: [], tools: [], error: probeErrorMessage(e) }
     }
 }

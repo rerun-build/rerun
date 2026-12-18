@@ -437,8 +437,8 @@ export async function editVaultMcp(itemId: string, input: EditVaultMcpInput, act
         await patchVaultItem(ctx.conn, itemId, { name: current.name, mcpServers: current.mcpServers, oauth: current.oauth ?? null, status: dropsToken ? 'needs_auth' : current.status })
         if (Object.keys(written).length > 0) await updateVaultItemEnv(ctx.conn, itemId, { remove: Object.keys(written) })
         if (current.health) {
-            const { testedAt, passedAt, toolCount, problem, error, host, lostAt } = current.health
-            await putVaultItemHealth(ctx.conn, itemId, { testedAt, passedAt, toolCount, problem, error: error ?? null, host, ...(dropsToken ? {} : { lostAt }) })
+            const { testedAt, passedAt, toolCount, tools, problem, error, host, lostAt } = current.health
+            await putVaultItemHealth(ctx.conn, itemId, { testedAt, passedAt, toolCount, tools: tools ?? null, problem, error: error ?? null, host, ...(dropsToken ? {} : { lostAt }) })
         }
     }
     const item = await rethrowConflict(ctx, () => patchVaultItem(ctx.conn, itemId, { name, mcpServers: [next], oauth, status })).catch(err => {

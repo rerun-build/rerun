@@ -5,7 +5,7 @@ import { vi } from 'vitest'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-mcp-status-'))
 
-type Probe = { ok: boolean; transport: 'stdio' | 'sse' | 'http'; toolNames: string[]; error?: string }
+type Probe = { ok: boolean; transport: 'stdio' | 'sse' | 'http'; toolNames: string[]; tools?: { name: string; title?: string; annotations?: { readOnlyHint?: boolean } }[]; error?: string }
 
 const mocks = vi.hoisted(() => ({ probes: new Map<string, Probe>(), probed: [] as string[] }))
 
@@ -13,7 +13,7 @@ vi.mock('../../tools/mcp.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../../tools/mcp.js')>()),
     probeMcp: async (_agentId: string, server: { name: string }) => {
         mocks.probed.push(server.name)
-        return mocks.probes.get(server.name) ?? { ok: true, transport: 'http', toolNames: [] }
+        return mocks.probes.get(server.name) ?? { ok: true, transport: 'http', toolNames: [], tools: [] }
     },
 }))
 
@@ -37,7 +37,7 @@ beforeEach(async () => {
 
 describe('GET /agents/:id/mcp-servers/status', () => {
     it('reports each server as connected, waiting on a sign-in, or in error, and never probes the bridge', async () => {
-        mocks.probes.set('linear', { ok: true, transport: 'http', toolNames: ['linear_a', 'linear_b'] })
+        mocks.probes.set('linear', { ok: true, transport: 'http', toolNames: ['list_issues', 'create_issue'], tools: [{ name: 'list_issues' }, { name: 'create_issue', title: 'Create an issue' }] })
         mocks.probes.set('notion', { ok: false, transport: 'http', toolNames: [], error: 'HTTP 401 Unauthorized' })
         mocks.probes.set('down', { ok: false, transport: 'sse', toolNames: [], error: 'ECONNREFUSED' })
 
@@ -46,7 +46,16 @@ describe('GET /agents/:id/mcp-servers/status', () => {
         expect(res.status).toBe(200)
         expect(await res.json()).toEqual({
             servers: [
-                { name: 'linear', status: 'connected', transport: 'http', toolCount: 2 },
+                {
+                    name: 'linear',
+                    status: 'connected',
+                    transport: 'http',
+                    toolCount: 2,
+                    tools: [
+                        { name: 'list_issues', reads: true },
+                        { name: 'create_issue', title: 'Create an issue', reads: false },
+                    ],
+                },
                 { name: 'notion', status: 'needs_auth', transport: 'http', toolCount: 0, error: 'HTTP 401 Unauthorized' },
                 { name: 'down', status: 'error', transport: 'sse', toolCount: 0, error: 'ECONNREFUSED' },
             ],

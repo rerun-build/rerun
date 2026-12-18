@@ -5,7 +5,7 @@ import { vi } from 'vitest'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-vault-mcp-status-'))
 
-type Probe = { ok: boolean; transport: 'stdio' | 'sse' | 'http'; toolNames: string[]; error?: string }
+type Probe = { ok: boolean; transport: 'stdio' | 'sse' | 'http'; toolNames: string[]; tools?: { name: string; title?: string; annotations?: { readOnlyHint?: boolean } }[]; error?: string }
 type Dialed = { name: string; vaultItemId?: string; env: Record<string, string> }
 
 const mocks = vi.hoisted(() => ({ probes: new Map<string, Probe>(), dialed: [] as Dialed[] }))
@@ -14,7 +14,7 @@ vi.mock('../../tools/mcp.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../../tools/mcp.js')>()),
     probeMcp: async (_agentId: string, server: { name: string; vaultItemId?: string }, env: Record<string, string>) => {
         mocks.dialed.push({ name: server.name, vaultItemId: server.vaultItemId, env })
-        return mocks.probes.get(server.name) ?? { ok: true, transport: 'http', toolNames: [] }
+        return mocks.probes.get(server.name) ?? { ok: true, transport: 'http', toolNames: [], tools: [] }
     },
 }))
 

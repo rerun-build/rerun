@@ -431,7 +431,7 @@ export async function testVaultEntry(itemId: string, actor?: Actor): Promise<Vau
     const lost = verdict.outcome === 'refused' && !previous?.lostAt && (worked || (!!item.composio && item.status === 'active'))
     const findings: UpdateVaultItemHealthInput =
         verdict.outcome === 'passed'
-            ? { testedAt: now, passedAt: now, toolCount: verdict.toolCount, problem: null, error: null, host: verdict.host, lostAt: null }
+            ? { testedAt: now, passedAt: now, toolCount: verdict.toolCount, ...(verdict.tools ? { tools: verdict.tools } : {}), problem: null, error: null, host: verdict.host, lostAt: null }
             : {
                   testedAt: now,
                   problem: verdict.outcome === 'outage' ? 'outage' : verdict.problem,

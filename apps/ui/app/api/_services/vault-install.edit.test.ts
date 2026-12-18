@@ -97,13 +97,13 @@ describe('editVaultMcp', () => {
     })
 
     it('gives the entry back as it was when the new address does not answer', async () => {
-        const health = { signedInAt: '2026-12-01T10:00:00.000Z', testedAt: '2026-12-02T10:00:00.000Z', passedAt: null, toolCount: null, problem: 'rejected', host: 'docs.acme.test', lostAt: null }
+        const health = { signedInAt: '2026-12-01T10:00:00.000Z', testedAt: '2026-12-02T10:00:00.000Z', passedAt: null, toolCount: 1, tools: [{ name: 'search_docs', reads: true }], problem: 'rejected', host: 'docs.acme.test', lostAt: null }
         vi.mocked(getVaultItem).mockResolvedValueOnce({ ...WITH_KEY, health } as never)
         vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce([{ name: 'company-docs', status: 'error', transport: 'http', toolCount: 0, error: 'fetch failed (ENOTFOUND)' }])
         await expect(editVaultMcp('docs', { name: 'Docs', url: 'https://nowhere.acme.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer new' }] })).rejects.toMatchObject({ code: 'serviceUnreachable', params: { host: 'nowhere.acme.test' } })
         expect(vi.mocked(patchVaultItem).mock.calls[1][2]).toEqual({ name: 'Company docs', mcpServers: WITH_KEY.mcpServers, oauth: null, status: 'active' })
         expect(updateVaultItemEnv).toHaveBeenLastCalledWith({}, 'docs', { remove: ['VAULT_COMPANY_DOCS_AUTHORIZATION_2'] })
-        expect(putVaultItemHealth).toHaveBeenCalledWith({}, 'docs', { testedAt: health.testedAt, passedAt: null, toolCount: null, problem: 'rejected', error: null, host: 'docs.acme.test', lostAt: null })
+        expect(putVaultItemHealth).toHaveBeenCalledWith({}, 'docs', { testedAt: health.testedAt, passedAt: null, toolCount: 1, tools: health.tools, problem: 'rejected', error: null, host: 'docs.acme.test', lostAt: null })
         expect(deleteVaultItem).not.toHaveBeenCalled()
     })
 

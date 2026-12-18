@@ -9,7 +9,7 @@ process.env.RERUN_LOG_LEVEL = 'fatal'
 process.env.RERUN_HUB_BASE_URL = 'https://hub.example'
 
 type FakeTransport = { kind: 'stdio' | 'sse' | 'http'; target: string; options: unknown }
-type FakeTool = { name: string; description?: string; inputSchema?: unknown }
+type FakeTool = { name: string; title?: string; description?: string; inputSchema?: unknown; annotations?: { readOnlyHint?: boolean } }
 // `pages` maps a cursor ('' for the first call) to the page a paginating server answers.
 type Behaviour = { connectError?: string; connectCode?: number; connectCause?: string; closeError?: string; hang?: boolean; tools?: FakeTool[]; pages?: Record<string, { tools: FakeTool[]; nextCursor?: string }> }
 
@@ -248,9 +248,14 @@ describe('probeMcp', () => {
         expect(options.cwd).toBe('/agents/mcp-agent/workspace')
     })
 
-    it('lists the tool names and closes the client even when close fails', async () => {
-        mcp.behaviours.set('https://ok.example/mcp', { tools: [{ name: 'a' }, { name: 'b' }], closeError: 'boom' })
-        expect(await probeMcp('mcp-agent', server({ name: 'ok', url: 'https://ok.example/mcp' }), {}, { spawn })).toEqual({ ok: true, transport: 'http', toolNames: ['a', 'b'] })
+    it('lists the tools and closes the client even when close fails', async () => {
+        mcp.behaviours.set('https://ok.example/mcp', { tools: [{ name: 'a' }, { name: 'b', title: 'Bee', annotations: { readOnlyHint: true } }], closeError: 'boom' })
+        expect(await probeMcp('mcp-agent', server({ name: 'ok', url: 'https://ok.example/mcp' }), {}, { spawn })).toEqual({
+            ok: true,
+            transport: 'http',
+            toolNames: ['a', 'b'],
+            tools: [{ name: 'a' }, { name: 'b', title: 'Bee', annotations: { readOnlyHint: true } }],
+        })
         expect(mcp.closed).toEqual(['https://ok.example/mcp'])
     })
 
@@ -277,7 +282,7 @@ describe('probeMcp', () => {
 
     it('reports the connection error with the transport it tried', async () => {
         mcp.behaviours.set('https://no.example/sse', { connectError: 'HTTP 401 Unauthorized' })
-        expect(await probeMcp('mcp-agent', server({ name: 'no', url: 'https://no.example/sse' }), {}, { spawn })).toEqual({ ok: false, transport: 'sse', toolNames: [], error: 'HTTP 401 Unauthorized' })
+        expect(await probeMcp('mcp-agent', server({ name: 'no', url: 'https://no.example/sse' }), {}, { spawn })).toEqual({ ok: false, transport: 'sse', toolNames: [], tools: [], error: 'HTTP 401 Unauthorized' })
     })
 
     it('closes the client of a server that fails during the handshake', async () => {
@@ -292,6 +297,7 @@ describe('probeMcp', () => {
             ok: false,
             transport: 'http',
             toolNames: [],
+            tools: [],
             error: 'no answer within 0s',
         })
         await vi.waitFor(() => expect(mcp.closed).toEqual(['https://slow.example/mcp']))
@@ -312,6 +318,7 @@ describe('probeMcp', () => {
             ok: false,
             transport: 'stdio',
             toolNames: [],
+            tools: [],
             error: 'server "bare" needs a command (stdio) or a url (sse/http)',
         })
     })

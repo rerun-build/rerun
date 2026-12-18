@@ -264,7 +264,7 @@ describe('vault items', () => {
     })
 })
 
-type Health = { signedInAt: string | null; testedAt: string | null; passedAt: string | null; toolCount: number | null; problem: string | null; error?: string; host: string | null; lostAt: string | null }
+type Health = { signedInAt: string | null; testedAt: string | null; passedAt: string | null; toolCount: number | null; tools?: { name: string; title?: string; reads: boolean }[]; problem: string | null; error?: string; host: string | null; lostAt: string | null }
 type WithHealth = Summary & { health?: Health; updatedAt: string }
 
 describe('the health of a connection', () => {
@@ -288,6 +288,18 @@ describe('the health of a connection', () => {
         expect(passed.health).toEqual({ signedInAt: null, testedAt: '2026-12-01T11:00:00.000Z', passedAt: '2026-12-01T11:00:00.000Z', toolCount: 12, problem: null, host: 'mcp.linear.app', lostAt: null })
         forgetVaultCache()
         expect((await json<WithHealth>(await send('GET', `/vault/${item.id}`))).health?.toolCount).toBe(12)
+    })
+
+    it('keeps the tools a test listed, and forgets them when told to', async () => {
+        const item = await createItem(service)
+        const tools = [{ name: 'list_issues', reads: true }, { name: 'create_issue', title: 'Create an issue', reads: false }]
+        await send('PUT', `/vault/${item.id}/health`, { testedAt: '2026-12-01T11:00:00.000Z', toolCount: 2, tools })
+        forgetVaultCache()
+        expect((await json<WithHealth>(await send('GET', `/vault/${item.id}`))).health?.tools).toEqual(tools)
+
+        const cleared = await json<WithHealth>(await send('PUT', `/vault/${item.id}/health`, { tools: null }))
+        expect(cleared.health).not.toHaveProperty('tools')
+        expect(cleared.health?.toolCount).toBe(2)
     })
 
     it('refuses a problem it does not know and a date it cannot set', async () => {

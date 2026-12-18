@@ -364,12 +364,22 @@ export const mcpTokenSchema = z.object({
     obtainedAt: z.number().optional(),
 })
 
+// A tool a connection gives, as its test listed it: `reads` when it only reads, by the server's own
+// annotation or else by its name.
+export const mcpToolSummarySchema = z.object({ name: z.string().max(200), title: z.string().max(200).optional(), reads: z.boolean() })
+export type McpToolSummary = z.infer<typeof mcpToolSummarySchema>
+
+// The tools a test keeps of a connection: past this, the count still says how many there are.
+export const MCP_TOOLS_KEPT = 200
+
 // The live answer of one server: connected, asking for a sign-in (a 401), or down for any other reason.
+// `tools` is absent from an engine older than the list.
 export const mcpServerStatusSchema = z.object({
     name: z.string(),
     status: z.enum(['connected', 'needs_auth', 'error']),
     transport: z.enum(['stdio', 'sse', 'http']),
     toolCount: z.number().int().nonnegative(),
+    tools: z.array(mcpToolSummarySchema).max(MCP_TOOLS_KEPT).optional(),
     error: z.string().optional(),
 })
 export type McpServerStatus = z.infer<typeof mcpServerStatusSchema>

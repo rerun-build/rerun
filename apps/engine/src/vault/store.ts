@@ -251,7 +251,7 @@ export async function updateVaultItemHealth(id: string, patch: UpdateVaultItemHe
         const merged: Record<string, unknown> = { ...vaultItemHealthSchema.parse(current.config.health ?? {}) }
         for (const [field, value] of Object.entries(parsed)) {
             if (value === undefined) continue
-            if (field === 'error' && value === null) delete merged.error
+            if ((field === 'error' || field === 'tools') && value === null) delete merged[field]
             else merged[field] = value
         }
         await writeItemConfig(id, { ...current.config, health: vaultItemHealthSchema.parse(merged) })

@@ -35,7 +35,7 @@ export function withoutWritingTools(tools: ToolSet): void {
 }
 
 // A server's own annotation decides when it gives one; the name otherwise.
-function mcpToolReads(tool: Pick<McpTool, 'name' | 'annotations'>): boolean {
+export function mcpToolReads(tool: Pick<McpTool, 'name' | 'annotations'>): boolean {
     const hints = tool.annotations
     if (hints?.destructiveHint === true || hints?.readOnlyHint === false) return false
     if (hints?.readOnlyHint === true) return true
