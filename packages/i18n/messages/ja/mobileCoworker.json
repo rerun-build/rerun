@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "戻る",
-        "more": "その他",
         "delete": "コワーカーを削除",
         "model": "モデル",
         "backups": "バックアップ",
         "backupsWorkspace": "ワークスペース：{chain}",
-        "files": "ファイル",
-        "apps": "アプリ",
-        "routines": "ルーティン",
-        "computer": "コンピューター",
         "notifications": "通知",
-        "working": "作業中",
-        "idle": "待機中",
-        "off": "オフ",
         "none": "なし",
-        "appsToConnect": "{count}件が未接続",
-        "appsConnected": "{count}件を接続済み",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count}件がオン",
         "renameTitle": "名前を変更",
         "save": "保存",
         "renameFailed": "名前を変更できませんでした",
@@ -39,8 +26,6 @@
         "deleteFailed": "削除できませんでした",
         "clearErrorFailed": "エラーを消去できませんでした",
         "openConversation": "会話を開く",
-        "chatWith": "{name}とチャット",
-        "addApp": "アプリを追加",
         "appearance": "外観を変更",
         "copyEmail": "アドレス{address}をコピー",
         "emailCopied": "アドレスをコピーしました"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "アプリ",
+            "routines": "ルーティン",
+            "files": "ファイル",
+            "computer": "コンピューター",
+            "settings": "設定"
+        },
+        "chat": "チャット",
+        "chatWith": "{name}とチャット",
+        "call": "通話",
+        "callName": "{name}に通話",
+        "waiting": "あなたを待っています",
+        "working": "作業中",
+        "error": "問題が発生しました",
+        "off": "オフ",
+        "paused": "一時停止中",
+        "name": "名前",
+        "appearance": "外観",
+        "box": "Box",
+        "openScreen": "画面を開く",
+        "computerLive": "ライブ",
+        "computerIdle": "待機中",
+        "computerOff": "オフ",
+        "computerWorking": "{name}は自分の画面で作業中です。",
+        "computerWakes": "{name}が作業すると画面が起動します。"
     },
     "routineEdit": {
         "rhythms": {}

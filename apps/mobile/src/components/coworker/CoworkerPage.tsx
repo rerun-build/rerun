@@ -6,11 +6,19 @@ import { useTranslations } from 'use-intl'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { AppText } from '@/components/ui/AppText'
+import { useCoworkerProfile } from '@/components/coworker/profile/profile-context'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-// A page pushed from the coworker's details, full screen under the status bar.
+// A page of a coworker, full screen under the status bar. In a tab of the coworker's card, the card's
+// top comes above it and its title is the tab's.
 export function CoworkerPage({ title, onBack, children }: { title: string; onBack: () => void; children: ReactNode }) {
+    const profile = useCoworkerProfile()
+    if (profile) return profile.page(title, <View style={{ gap: spacing.xl }}>{children}</View>)
+    return <PushedPage title={title} onBack={onBack}>{children}</PushedPage>
+}
+
+function PushedPage({ title, onBack, children }: { title: string; onBack: () => void; children: ReactNode }) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const topBar = usePaneInsets({ clearWindowControls: true })

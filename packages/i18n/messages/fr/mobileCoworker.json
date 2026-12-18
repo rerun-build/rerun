@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Retour",
-        "more": "Plus",
         "delete": "Supprimer le coworker",
         "model": "Modèle",
         "backups": "Secours",
         "backupsWorkspace": "Workspace : {chain}",
-        "files": "Fichiers",
-        "apps": "Apps",
-        "routines": "Routines",
-        "computer": "Ordinateur",
         "notifications": "Notifications",
-        "working": "Au travail",
-        "idle": "Inactif",
-        "off": "Éteint",
         "none": "Aucune",
-        "appsToConnect": "{count} à connecter",
-        "appsConnected": "{count, plural, one {# connectée} other {# connectées}}",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count, plural, one {# active} other {# actives}}",
         "renameTitle": "Renommer",
         "save": "Enregistrer",
         "renameFailed": "Impossible de renommer",
@@ -39,8 +26,6 @@
         "deleteFailed": "Impossible de supprimer",
         "clearErrorFailed": "Impossible d'effacer l'erreur",
         "openConversation": "Ouvrir la conversation",
-        "chatWith": "Discuter avec {name}",
-        "addApp": "Ajouter une app",
         "appearance": "Modifier l’apparence",
         "copyEmail": "Copier l’adresse {address}",
         "emailCopied": "Adresse copiée"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Apps",
+            "routines": "Routines",
+            "files": "Fichiers",
+            "computer": "Ordinateur",
+            "settings": "Réglages"
+        },
+        "chat": "Chat",
+        "chatWith": "Discuter avec {name}",
+        "call": "Appeler",
+        "callName": "Appeler {name}",
+        "waiting": "Vous attend",
+        "working": "Au travail",
+        "error": "Un problème est survenu",
+        "off": "Désactivé",
+        "paused": "En pause",
+        "name": "Nom",
+        "appearance": "Apparence",
+        "box": "Box",
+        "openScreen": "Ouvrir l’écran",
+        "computerLive": "En direct",
+        "computerIdle": "Inactif",
+        "computerOff": "Éteint",
+        "computerWorking": "{name} travaille sur son écran.",
+        "computerWakes": "Son écran se réveille quand {name} travaille."
     },
     "routineEdit": {
         "rhythms": {}

@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "חזרה",
-        "more": "עוד",
         "delete": "למחוק את העמית",
         "model": "מודל",
         "backups": "גיבויים",
         "backupsWorkspace": "סביבת העבודה: {chain}",
-        "files": "קבצים",
-        "apps": "אפליקציות",
-        "routines": "שגרות",
-        "computer": "מחשב",
         "notifications": "התראות",
-        "working": "עובד",
-        "idle": "פנוי",
-        "off": "כבוי",
         "none": "אין",
-        "appsToConnect": "{count} לחיבור",
-        "appsConnected": "{count} מחוברות",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} פעילות",
         "renameTitle": "שינוי שם",
         "save": "לשמור",
         "renameFailed": "לא ניתן לשנות את השם",
@@ -39,8 +26,6 @@
         "deleteFailed": "לא ניתן למחוק",
         "clearErrorFailed": "לא ניתן לנקות את השגיאה",
         "openConversation": "לפתוח שיחה",
-        "chatWith": "צ׳אט עם {name}",
-        "addApp": "הוספת אפליקציה",
         "appearance": "שינוי מראה",
         "copyEmail": "העתקת הכתובת {address}",
         "emailCopied": "הכתובת הועתקה"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "אפליקציות",
+            "routines": "שגרות",
+            "files": "קבצים",
+            "computer": "מחשב",
+            "settings": "הגדרות"
+        },
+        "chat": "צ׳אט",
+        "chatWith": "צ׳אט עם {name}",
+        "call": "להתקשר",
+        "callName": "להתקשר אל {name}",
+        "waiting": "מחכה לך",
+        "working": "עובד",
+        "error": "משהו השתבש",
+        "off": "כבוי",
+        "paused": "מושהה",
+        "name": "שם",
+        "appearance": "מראה",
+        "box": "Box",
+        "openScreen": "לפתוח את המסך",
+        "computerLive": "חי",
+        "computerIdle": "לא פעיל",
+        "computerOff": "כבוי",
+        "computerWorking": "{name} עובד על המסך שלו.",
+        "computerWakes": "המסך שלו מתעורר כש-{name} עובד."
     },
     "routineEdit": {
         "rhythms": {}

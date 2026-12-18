@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Geri",
-        "more": "Daha fazla",
         "delete": "Coworker'ı sil",
         "model": "Model",
         "backups": "Yedekler",
         "backupsWorkspace": "Çalışma alanı: {chain}",
-        "files": "Dosyalar",
-        "apps": "Uygulamalar",
-        "routines": "Rutinler",
-        "computer": "Bilgisayar",
         "notifications": "Bildirimler",
-        "working": "Çalışıyor",
-        "idle": "Boşta",
-        "off": "Kapalı",
         "none": "Yok",
-        "appsToConnect": "{count} bağlanacak",
-        "appsConnected": "{count} bağlı",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} açık",
         "renameTitle": "Yeniden adlandır",
         "save": "Kaydet",
         "renameFailed": "Yeniden adlandırılamadı",
@@ -39,8 +26,6 @@
         "deleteFailed": "Silinemedi",
         "clearErrorFailed": "Hata temizlenemedi",
         "openConversation": "Sohbeti aç",
-        "chatWith": "{name} ile sohbet et",
-        "addApp": "Uygulama ekle",
         "appearance": "Görünümü değiştir",
         "copyEmail": "{address} adresini kopyala",
         "emailCopied": "Adres kopyalandı"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Uygulamalar",
+            "routines": "Rutinler",
+            "files": "Dosyalar",
+            "computer": "Bilgisayar",
+            "settings": "Ayarlar"
+        },
+        "chat": "Sohbet",
+        "chatWith": "{name} ile sohbet et",
+        "call": "Ara",
+        "callName": "{name} adlı kişiyi ara",
+        "waiting": "Sizi bekliyor",
+        "working": "Çalışıyor",
+        "error": "Bir şeyler ters gitti",
+        "off": "Kapalı",
+        "paused": "Duraklatıldı",
+        "name": "Ad",
+        "appearance": "Görünüm",
+        "box": "Box",
+        "openScreen": "Ekranı aç",
+        "computerLive": "Canlı",
+        "computerIdle": "Boşta",
+        "computerOff": "Kapalı",
+        "computerWorking": "{name} ekranında çalışıyor.",
+        "computerWakes": "{name} çalışırken ekranı açılır."
     },
     "routineEdit": {
         "rhythms": {}

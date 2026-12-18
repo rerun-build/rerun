@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Terug",
-        "more": "Meer",
         "delete": "Coworker verwijderen",
         "model": "Model",
         "backups": "Reservemodellen",
         "backupsWorkspace": "Workspace: {chain}",
-        "files": "Bestanden",
-        "apps": "Apps",
-        "routines": "Routines",
-        "computer": "Computer",
         "notifications": "Meldingen",
-        "working": "Aan het werk",
-        "idle": "Inactief",
-        "off": "Uit",
         "none": "Geen",
-        "appsToConnect": "{count} te koppelen",
-        "appsConnected": "{count} gekoppeld",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} aan",
         "renameTitle": "Naam wijzigen",
         "save": "Opslaan",
         "renameFailed": "Kon de naam niet wijzigen",
@@ -39,8 +26,6 @@
         "deleteFailed": "Kon niet verwijderen",
         "clearErrorFailed": "Kon de fout niet wissen",
         "openConversation": "Gesprek openen",
-        "chatWith": "Chatten met {name}",
-        "addApp": "App toevoegen",
         "appearance": "Uiterlijk wijzigen",
         "copyEmail": "Adres {address} kopiëren",
         "emailCopied": "Adres gekopieerd"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Apps",
+            "routines": "Routines",
+            "files": "Bestanden",
+            "computer": "Computer",
+            "settings": "Instellingen"
+        },
+        "chat": "Chat",
+        "chatWith": "Chat met {name}",
+        "call": "Bellen",
+        "callName": "Bel {name}",
+        "waiting": "Wacht op je",
+        "working": "Aan het werk",
+        "error": "Er ging iets mis",
+        "off": "Uit",
+        "paused": "Gepauzeerd",
+        "name": "Naam",
+        "appearance": "Uiterlijk",
+        "box": "Box",
+        "openScreen": "Scherm openen",
+        "computerLive": "Live",
+        "computerIdle": "Inactief",
+        "computerOff": "Uit",
+        "computerWorking": "{name} werkt op zijn scherm.",
+        "computerWakes": "Het scherm gaat aan als {name} aan het werk is."
     },
     "routineEdit": {
         "rhythms": {}

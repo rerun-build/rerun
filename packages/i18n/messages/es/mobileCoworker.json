@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Atrás",
-        "more": "Más",
         "delete": "Eliminar coworker",
         "model": "Modelo",
         "backups": "Respaldos",
         "backupsWorkspace": "Workspace: {chain}",
-        "files": "Archivos",
-        "apps": "Apps",
-        "routines": "Rutinas",
-        "computer": "Ordenador",
         "notifications": "Notificaciones",
-        "working": "Trabajando",
-        "idle": "Inactivo",
-        "off": "Apagado",
         "none": "Ninguna",
-        "appsToConnect": "{count} por conectar",
-        "appsConnected": "{count, plural, one {# conectada} other {# conectadas}}",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count, plural, one {# activa} other {# activas}}",
         "renameTitle": "Renombrar",
         "save": "Guardar",
         "renameFailed": "No se pudo renombrar",
@@ -39,8 +26,6 @@
         "deleteFailed": "No se pudo eliminar",
         "clearErrorFailed": "No se pudo borrar el error",
         "openConversation": "Abrir conversación",
-        "chatWith": "Chatear con {name}",
-        "addApp": "Añadir app",
         "appearance": "Cambiar apariencia",
         "copyEmail": "Copiar la dirección {address}",
         "emailCopied": "Dirección copiada"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Apps",
+            "routines": "Rutinas",
+            "files": "Archivos",
+            "computer": "Ordenador",
+            "settings": "Ajustes"
+        },
+        "chat": "Chat",
+        "chatWith": "Chatear con {name}",
+        "call": "Llamar",
+        "callName": "Llamar a {name}",
+        "waiting": "Te espera",
+        "working": "Trabajando",
+        "error": "Algo salió mal",
+        "off": "Apagado",
+        "paused": "En pausa",
+        "name": "Nombre",
+        "appearance": "Apariencia",
+        "box": "Box",
+        "openScreen": "Abrir pantalla",
+        "computerLive": "En vivo",
+        "computerIdle": "Inactivo",
+        "computerOff": "Apagado",
+        "computerWorking": "{name} está trabajando en su pantalla.",
+        "computerWakes": "Su pantalla se activa cuando {name} trabaja."
     },
     "routineEdit": {
         "rhythms": {}

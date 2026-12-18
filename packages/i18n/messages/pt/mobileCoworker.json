@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Voltar",
-        "more": "Mais",
         "delete": "Excluir coworker",
         "model": "Modelo",
         "backups": "Reservas",
         "backupsWorkspace": "Workspace: {chain}",
-        "files": "Arquivos",
-        "apps": "Apps",
-        "routines": "Rotinas",
-        "computer": "Computador",
         "notifications": "Notificações",
-        "working": "Trabalhando",
-        "idle": "Ocioso",
-        "off": "Desligado",
         "none": "Nenhum",
-        "appsToConnect": "{count} para conectar",
-        "appsConnected": "{count} conectados",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} ativas",
         "renameTitle": "Renomear",
         "save": "Salvar",
         "renameFailed": "Não foi possível renomear",
@@ -39,8 +26,6 @@
         "deleteFailed": "Não foi possível excluir",
         "clearErrorFailed": "Não foi possível limpar o erro",
         "openConversation": "Abrir conversa",
-        "chatWith": "Conversar com {name}",
-        "addApp": "Adicionar app",
         "appearance": "Alterar aparência",
         "copyEmail": "Copiar o endereço {address}",
         "emailCopied": "Endereço copiado"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Apps",
+            "routines": "Rotinas",
+            "files": "Arquivos",
+            "computer": "Computador",
+            "settings": "Configurações"
+        },
+        "chat": "Chat",
+        "chatWith": "Conversar com {name}",
+        "call": "Ligar",
+        "callName": "Ligar para {name}",
+        "waiting": "Esperando você",
+        "working": "Trabalhando",
+        "error": "Algo deu errado",
+        "off": "Desligado",
+        "paused": "Pausado",
+        "name": "Nome",
+        "appearance": "Aparência",
+        "box": "Box",
+        "openScreen": "Abrir tela",
+        "computerLive": "Ao vivo",
+        "computerIdle": "Inativo",
+        "computerOff": "Desligado",
+        "computerWorking": "{name} está trabalhando na tela dele.",
+        "computerWakes": "A tela dele acorda quando {name} trabalha."
     },
     "routineEdit": {
         "rhythms": {}

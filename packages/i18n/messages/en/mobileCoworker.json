@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Back",
-        "more": "More",
         "delete": "Delete coworker",
         "model": "Model",
         "backups": "Backups",
         "backupsWorkspace": "Workspace: {chain}",
-        "files": "Files",
-        "apps": "Apps",
-        "routines": "Routines",
-        "computer": "Computer",
         "notifications": "Notifications",
-        "working": "Working",
-        "idle": "Idle",
-        "off": "Off",
         "none": "None",
-        "appsToConnect": "{count} to connect",
-        "appsConnected": "{count} connected",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} on",
         "renameTitle": "Rename",
         "save": "Save",
         "renameFailed": "Could not rename",
@@ -39,8 +26,6 @@
         "deleteFailed": "Could not delete",
         "clearErrorFailed": "Could not clear the error",
         "openConversation": "Open conversation",
-        "chatWith": "Chat with {name}",
-        "addApp": "Add app",
         "appearance": "Change appearance",
         "copyEmail": "Copy the address {address}",
         "emailCopied": "Address copied"
@@ -209,7 +194,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Apps",
+            "routines": "Routines",
+            "files": "Files",
+            "computer": "Computer",
+            "settings": "Settings"
+        },
+        "chat": "Chat",
+        "chatWith": "Chat with {name}",
+        "call": "Call",
+        "callName": "Call {name}",
+        "waiting": "Waiting for you",
+        "working": "Working",
+        "error": "Something went wrong",
+        "off": "Off",
+        "paused": "Paused",
+        "name": "Name",
+        "appearance": "Appearance",
+        "box": "Box",
+        "openScreen": "Open screen",
+        "computerLive": "Live",
+        "computerIdle": "Idle",
+        "computerOff": "Off",
+        "computerWorking": "{name} is working on its screen.",
+        "computerWakes": "Its screen wakes up when {name} works."
     },
     "routineEdit": {
         "rhythms": {}

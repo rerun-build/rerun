@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Indietro",
-        "more": "Altro",
         "delete": "Elimina coworker",
         "model": "Modello",
         "backups": "Backup",
         "backupsWorkspace": "Workspace: {chain}",
-        "files": "File",
-        "apps": "App",
-        "routines": "Routine",
-        "computer": "Computer",
         "notifications": "Notifiche",
-        "working": "Al lavoro",
-        "idle": "Inattivo",
-        "off": "Spento",
         "none": "Nessuno",
-        "appsToConnect": "{count} da collegare",
-        "appsConnected": "{count} collegate",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} attive",
         "renameTitle": "Rinomina",
         "save": "Salva",
         "renameFailed": "Impossibile rinominare",
@@ -39,8 +26,6 @@
         "deleteFailed": "Impossibile eliminare",
         "clearErrorFailed": "Impossibile cancellare l'errore",
         "openConversation": "Apri conversazione",
-        "chatWith": "Chatta con {name}",
-        "addApp": "Aggiungi app",
         "appearance": "Cambia aspetto",
         "copyEmail": "Copia l'indirizzo {address}",
         "emailCopied": "Indirizzo copiato"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "App",
+            "routines": "Routine",
+            "files": "File",
+            "computer": "Computer",
+            "settings": "Impostazioni"
+        },
+        "chat": "Chat",
+        "chatWith": "Chatta con {name}",
+        "call": "Chiama",
+        "callName": "Chiama {name}",
+        "waiting": "Ti aspetta",
+        "working": "Al lavoro",
+        "error": "Qualcosa è andato storto",
+        "off": "Spento",
+        "paused": "In pausa",
+        "name": "Nome",
+        "appearance": "Aspetto",
+        "box": "Box",
+        "openScreen": "Apri schermo",
+        "computerLive": "In diretta",
+        "computerIdle": "Inattivo",
+        "computerOff": "Spento",
+        "computerWorking": "{name} sta lavorando sul suo schermo.",
+        "computerWakes": "Lo schermo si attiva quando {name} lavora."
     },
     "routineEdit": {
         "rhythms": {}

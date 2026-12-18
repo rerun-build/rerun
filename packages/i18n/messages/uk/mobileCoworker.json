@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Назад",
-        "more": "Більше",
         "delete": "Видалити колегу",
         "model": "Модель",
         "backups": "Резервні",
         "backupsWorkspace": "Робочий простір: {chain}",
-        "files": "Файли",
-        "apps": "Застосунки",
-        "routines": "Рутини",
-        "computer": "Компʼютер",
         "notifications": "Сповіщення",
-        "working": "Працює",
-        "idle": "Вільний",
-        "off": "Вимкнено",
         "none": "Немає",
-        "appsToConnect": "Підключити: {count}",
-        "appsConnected": "Підключено: {count}",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "Увімкнено: {count}",
         "renameTitle": "Перейменувати",
         "save": "Зберегти",
         "renameFailed": "Не вдалося перейменувати",
@@ -39,8 +26,6 @@
         "deleteFailed": "Не вдалося видалити",
         "clearErrorFailed": "Не вдалося прибрати помилку",
         "openConversation": "Відкрити розмову",
-        "chatWith": "Чат з {name}",
-        "addApp": "Додати застосунок",
         "appearance": "Змінити вигляд",
         "copyEmail": "Скопіювати адресу {address}",
         "emailCopied": "Адресу скопійовано"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Застосунки",
+            "routines": "Рутини",
+            "files": "Файли",
+            "computer": "Комп’ютер",
+            "settings": "Налаштування"
+        },
+        "chat": "Чат",
+        "chatWith": "Чат: {name}",
+        "call": "Дзвінок",
+        "callName": "Подзвонити: {name}",
+        "waiting": "Чекає на вас",
+        "working": "Працює",
+        "error": "Щось пішло не так",
+        "off": "Вимкнено",
+        "paused": "На паузі",
+        "name": "Імʼя",
+        "appearance": "Вигляд",
+        "box": "Box",
+        "openScreen": "Відкрити екран",
+        "computerLive": "Наживо",
+        "computerIdle": "Простій",
+        "computerOff": "Вимкнено",
+        "computerWorking": "{name} працює на своєму екрані.",
+        "computerWakes": "Екран пробуджується, коли {name} працює."
     },
     "routineEdit": {
         "rhythms": {}

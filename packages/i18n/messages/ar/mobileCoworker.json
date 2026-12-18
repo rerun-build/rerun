@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "رجوع",
-        "more": "المزيد",
         "delete": "حذف الزميل",
         "model": "النموذج",
         "backups": "الاحتياطية",
         "backupsWorkspace": "مساحة العمل: {chain}",
-        "files": "الملفات",
-        "apps": "التطبيقات",
-        "routines": "المهام الدورية",
-        "computer": "الحاسوب",
         "notifications": "الإشعارات",
-        "working": "يعمل",
-        "idle": "خامل",
-        "off": "متوقف",
         "none": "لا شيء",
-        "appsToConnect": "{count} للربط",
-        "appsConnected": "{count} مربوط",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} مفعّل",
         "renameTitle": "إعادة التسمية",
         "save": "حفظ",
         "renameFailed": "تعذّرت إعادة التسمية",
@@ -39,8 +26,6 @@
         "deleteFailed": "تعذّر الحذف",
         "clearErrorFailed": "تعذّر مسح الخطأ",
         "openConversation": "فتح المحادثة",
-        "chatWith": "الدردشة مع {name}",
-        "addApp": "إضافة تطبيق",
         "appearance": "تغيير المظهر",
         "copyEmail": "نسخ العنوان {address}",
         "emailCopied": "تم نسخ العنوان"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "التطبيقات",
+            "routines": "الروتينات",
+            "files": "الملفات",
+            "computer": "الكمبيوتر",
+            "settings": "الإعدادات"
+        },
+        "chat": "محادثة",
+        "chatWith": "محادثة مع {name}",
+        "call": "اتصال",
+        "callName": "اتصل بـ {name}",
+        "waiting": "ينتظرك",
+        "working": "يعمل",
+        "error": "حدث خطأ ما",
+        "off": "متوقف",
+        "paused": "متوقف مؤقتًا",
+        "name": "الاسم",
+        "appearance": "المظهر",
+        "box": "Box",
+        "openScreen": "فتح الشاشة",
+        "computerLive": "مباشر",
+        "computerIdle": "خامل",
+        "computerOff": "متوقف",
+        "computerWorking": "{name} يعمل على شاشته.",
+        "computerWakes": "تستيقظ شاشته عندما يعمل {name}."
     },
     "routineEdit": {
         "rhythms": {}

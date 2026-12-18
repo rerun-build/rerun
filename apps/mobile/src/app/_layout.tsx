@@ -135,10 +135,9 @@ function App() {
                                             <Stack.Screen name="index" options={{ freezeOnBlur: true }} />
                                             <Stack.Screen name="chat/[id]" options={({ route }) => ({ animationTypeForReplace: (route.params as { [RETURNING]?: string } | undefined)?.[RETURNING] ? 'pop' : 'push' })} />
                                             <Stack.Screen name="search" options={{ animation: 'fade' }} />
-                                            <Stack.Screen name="coworker/[id]/index" />
-                                            <Stack.Screen name="coworker/[id]/files" />
+                                            <Stack.Screen name="coworker/[id]/(tabs)" />
                                             <Stack.Screen name="coworker/[id]/table" options={sheetOptions(scheme, [0.6, 1])} />
-                                            <Stack.Screen name="coworker/[id]/apps" />
+                                            <Stack.Screen name="coworker/[id]/apps" options={{ animation: 'none' }} />
                                             <Stack.Screen name="coworker/[id]/catalog" />
                                             <Stack.Screen name="vault/index" />
                                             <Stack.Screen name="connectors/[category]" />
@@ -158,7 +157,6 @@ function App() {
                                             <Stack.Screen name="brain/files" />
                                             <Stack.Screen name="brain/table/[name]" />
                                             <Stack.Screen name="brain/published" />
-                                            <Stack.Screen name="coworker/[id]/routines" />
                                             <Stack.Screen name="coworker/[id]/notifications" />
                                             <Stack.Screen name="coworker/[id]/look" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="inbox" options={sheetOptions(scheme, [0.6, 1])} />

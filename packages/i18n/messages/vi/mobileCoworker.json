@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Quay lại",
-        "more": "Thêm",
         "delete": "Xóa coworker",
         "model": "Model",
         "backups": "Dự phòng",
         "backupsWorkspace": "Workspace: {chain}",
-        "files": "Tệp",
-        "apps": "Ứng dụng",
-        "routines": "Tác vụ định kỳ",
-        "computer": "Máy tính",
         "notifications": "Thông báo",
-        "working": "Đang làm việc",
-        "idle": "Đang rảnh",
-        "off": "Tắt",
         "none": "Không có",
-        "appsToConnect": "{count} cần kết nối",
-        "appsConnected": "{count} đã kết nối",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} đang bật",
         "renameTitle": "Đổi tên",
         "save": "Lưu",
         "renameFailed": "Không thể đổi tên",
@@ -39,8 +26,6 @@
         "deleteFailed": "Không thể xóa",
         "clearErrorFailed": "Không thể xóa lỗi",
         "openConversation": "Mở cuộc trò chuyện",
-        "chatWith": "Trò chuyện với {name}",
-        "addApp": "Thêm ứng dụng",
         "appearance": "Đổi diện mạo",
         "copyEmail": "Sao chép địa chỉ {address}",
         "emailCopied": "Đã sao chép địa chỉ"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Ứng dụng",
+            "routines": "Tác vụ định kỳ",
+            "files": "Tệp",
+            "computer": "Máy tính",
+            "settings": "Cài đặt"
+        },
+        "chat": "Chat",
+        "chatWith": "Chat với {name}",
+        "call": "Gọi",
+        "callName": "Gọi {name}",
+        "waiting": "Đang chờ bạn",
+        "working": "Đang làm việc",
+        "error": "Đã xảy ra lỗi",
+        "off": "Tắt",
+        "paused": "Tạm dừng",
+        "name": "Tên",
+        "appearance": "Giao diện",
+        "box": "Box",
+        "openScreen": "Mở màn hình",
+        "computerLive": "Trực tiếp",
+        "computerIdle": "Nhàn rỗi",
+        "computerOff": "Tắt",
+        "computerWorking": "{name} đang làm việc trên màn hình của mình.",
+        "computerWakes": "Màn hình sẽ bật khi {name} làm việc."
     },
     "routineEdit": {
         "rhythms": {}

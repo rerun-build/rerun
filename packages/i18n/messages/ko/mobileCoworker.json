@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "뒤로",
-        "more": "더 보기",
         "delete": "동료 삭제",
         "model": "모델",
         "backups": "백업",
         "backupsWorkspace": "워크스페이스: {chain}",
-        "files": "파일",
-        "apps": "앱",
-        "routines": "루틴",
-        "computer": "컴퓨터",
         "notifications": "알림",
-        "working": "작업 중",
-        "idle": "대기 중",
-        "off": "꺼짐",
         "none": "없음",
-        "appsToConnect": "{count}개 연결 필요",
-        "appsConnected": "{count}개 연결됨",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count}개 켜짐",
         "renameTitle": "이름 바꾸기",
         "save": "저장",
         "renameFailed": "이름을 바꾸지 못했어요",
@@ -39,8 +26,6 @@
         "deleteFailed": "삭제하지 못했어요",
         "clearErrorFailed": "오류를 지우지 못했어요",
         "openConversation": "대화 열기",
-        "chatWith": "{name}와(과) 채팅",
-        "addApp": "앱 추가",
         "appearance": "외형 변경",
         "copyEmail": "{address} 주소 복사",
         "emailCopied": "주소를 복사했어요"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "앱",
+            "routines": "루틴",
+            "files": "파일",
+            "computer": "컴퓨터",
+            "settings": "설정"
+        },
+        "chat": "채팅",
+        "chatWith": "채팅 상대: {name}",
+        "call": "전화",
+        "callName": "전화: {name}",
+        "waiting": "응답 대기 중",
+        "working": "작업 중",
+        "error": "문제가 발생했어요",
+        "off": "꺼짐",
+        "paused": "일시 중지됨",
+        "name": "이름",
+        "appearance": "외형",
+        "box": "Box",
+        "openScreen": "화면 열기",
+        "computerLive": "라이브",
+        "computerIdle": "대기 중",
+        "computerOff": "꺼짐",
+        "computerWorking": "{name} 화면에서 작업 중이에요.",
+        "computerWakes": "{name} 작업을 시작하면 화면이 켜져요."
     },
     "routineEdit": {
         "rhythms": {}

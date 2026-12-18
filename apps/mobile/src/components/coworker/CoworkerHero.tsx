@@ -1,11 +1,9 @@
-import { Pressable, View } from 'react-native'
+import { Pressable } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
-import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
-import { spacing } from '@/theme/tokens'
 
 // The name, renamed by a touch: the pencil says it can be.
 export function RenamableName({ name, canRename, onRename }: { name: string; canRename: boolean; onRename: () => void }) {
@@ -22,15 +20,5 @@ export function RenamableName({ name, canRename, onRename }: { name: string; can
             {title}
             <Icon name="pencil" size={14} color={theme.mutedForeground} />
         </Pressable>
-    )
-}
-
-// Under the name, the way into the coworker's conversation.
-export function ChatButton({ name, onChat }: { name: string; onChat: () => void }) {
-    const t = useTranslations('mobileCoworker.details')
-    return (
-        <View style={{ flexDirection: 'row', alignSelf: 'stretch', marginTop: spacing.sm }}>
-            <Button label={t('chatWith', { name })} symbol="message-circle" size="lg" stretch onPress={onChat} />
-        </View>
     )
 }

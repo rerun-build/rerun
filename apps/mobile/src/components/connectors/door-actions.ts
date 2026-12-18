@@ -49,7 +49,7 @@ export function useReloadOnReturn(reload: () => void) {
 // entry; from a coworker, an app it has opens its apps. The rest opens the app's "Connect" sheet.
 export function openConnector(door: Pick<ConnectorsDoor, 'entriesOf'>, agentId: string | null, connector: Connector, coworkerName = '') {
     if (agentId) {
-        if (connector.installStatus === 'active') return router.push({ pathname: '/coworker/[id]/apps', params: { id: agentId } })
+        if (connector.installStatus === 'active') return router.dismissTo({ pathname: '/coworker/[id]', params: { id: agentId } })
         return router.push({ pathname: '/connectors/connect', params: { slug: connector.slug, agent: agentId, name: coworkerName } })
     }
     const held = door.entriesOf(connector.slug).find(entry => entry.state !== 'toConnect')

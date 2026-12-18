@@ -20,7 +20,7 @@ export default function CoworkerConnectorsScreen() {
     const ask = useAskForApp()
     useReloadOnReturn(door.reload)
 
-    const openApps = () => router.push({ pathname: '/coworker/[id]/apps', params: { id: agentId, name: coworker?.name ?? name } })
+    const openApps = () => router.dismissTo({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker?.name ?? name } })
     const open = (connector: Connector) => openConnector(door, agentId, connector, coworker?.name ?? name)
     const held = (door.connectors ?? []).filter(connector => connector.installStatus === 'active' || connector.installStatus === 'needs_auth')
 

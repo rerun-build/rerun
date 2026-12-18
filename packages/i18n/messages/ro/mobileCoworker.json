@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Înapoi",
-        "more": "Mai mult",
         "delete": "Ștergeți coworkerul",
         "model": "Model",
         "backups": "Rezerve",
         "backupsWorkspace": "Spațiu de lucru: {chain}",
-        "files": "Fișiere",
-        "apps": "Aplicații",
-        "routines": "Rutine",
-        "computer": "Calculator",
         "notifications": "Notificări",
-        "working": "Lucrează",
-        "idle": "Inactiv",
-        "off": "Oprit",
         "none": "Niciuna",
-        "appsToConnect": "{count} de conectat",
-        "appsConnected": "{count} conectate",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} active",
         "renameTitle": "Redenumiți",
         "save": "Salvați",
         "renameFailed": "Redenumirea a eșuat",
@@ -39,8 +26,6 @@
         "deleteFailed": "Ștergerea a eșuat",
         "clearErrorFailed": "Eroarea nu a putut fi ștearsă",
         "openConversation": "Deschideți conversația",
-        "chatWith": "Discută cu {name}",
-        "addApp": "Adaugă o aplicație",
         "appearance": "Schimbați aspectul",
         "copyEmail": "Copiază adresa {address}",
         "emailCopied": "Adresă copiată"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Aplicații",
+            "routines": "Rutine",
+            "files": "Fișiere",
+            "computer": "Computer",
+            "settings": "Setări"
+        },
+        "chat": "Chat",
+        "chatWith": "Discutați cu {name}",
+        "call": "Apelați",
+        "callName": "Apelați {name}",
+        "waiting": "Vă așteaptă",
+        "working": "Lucrează",
+        "error": "Ceva nu a funcționat",
+        "off": "Oprit",
+        "paused": "În pauză",
+        "name": "Nume",
+        "appearance": "Aspect",
+        "box": "Box",
+        "openScreen": "Deschideți ecranul",
+        "computerLive": "Activ",
+        "computerIdle": "Inactiv",
+        "computerOff": "Oprit",
+        "computerWorking": "{name} lucrează pe ecranul său.",
+        "computerWakes": "Ecranul său se trezește când {name} lucrează."
     },
     "routineEdit": {
         "rhythms": {}

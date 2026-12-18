@@ -1,5 +1,5 @@
 import { FOREMAN_AGENT_ID, type RoutineView } from '@rerun/contracts'
-import { router, useLocalSearchParams } from 'expo-router'
+import { router } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
@@ -9,10 +9,11 @@ import { fetchRoutines, runRoutine, setRoutineEnabled } from '@/api/coworker'
 import { useAuth } from '@/auth/AuthProvider'
 import { CoworkerRoutines, routineKey } from '@/components/coworker/CoworkerRoutines'
 import { loadCoworkerDetail, readCoworkerDetails } from '@/data/local-cache'
+import { useProfileOfTab } from '@/components/coworker/profile/profile-context'
 import { useCoworkerManageLock } from '@/data/useCoworkerAccess'
 
 export default function CoworkerRoutinesScreen() {
-    const { id: agentId, name = '' } = useLocalSearchParams<{ id: string; name?: string }>()
+    const { agentId, name } = useProfileOfTab()
     const { session, me } = useAuth()
     const t = useTranslations('mobileCoworker.routines')
     const tCommon = useTranslations('mobileCommon')

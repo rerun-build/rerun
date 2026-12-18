@@ -1,5 +1,5 @@
 import type { CoworkerFile, CoworkerFiles as CoworkerFilesView } from '@rerun/contracts'
-import { router, useLocalSearchParams } from 'expo-router'
+import { router } from 'expo-router'
 import { useEffect, useState } from 'react'
 
 import { fetchCoworkerFiles } from '@/api/coworker'
@@ -7,10 +7,11 @@ import { rawFileUrl } from '@/api/files'
 import { useAuth } from '@/auth/AuthProvider'
 import { CoworkerFiles } from '@/components/coworker/CoworkerFiles'
 import { openViewer } from '@/components/viewer/viewer-store'
+import { useProfileOfTab } from '@/components/coworker/profile/profile-context'
 import { loadCoworkerDetail, readCoworkerDetails } from '@/data/local-cache'
 
 export default function CoworkerFilesScreen() {
-    const { id: agentId, name = '' } = useLocalSearchParams<{ id: string; name?: string }>()
+    const { agentId, name } = useProfileOfTab()
     const { session, me } = useAuth()
     const [view, setView] = useState<CoworkerFilesView | null>(() => (me ? (readCoworkerDetails(me.workspace.id, agentId).files ?? null) : null))
     const [failed, setFailed] = useState(false)

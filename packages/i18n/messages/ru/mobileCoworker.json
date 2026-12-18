@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "Назад",
-        "more": "Ещё",
         "delete": "Удалить коллегу",
         "model": "Модель",
         "backups": "Резервные копии",
         "backupsWorkspace": "Рабочее пространство: {chain}",
-        "files": "Файлы",
-        "apps": "Приложения",
-        "routines": "Рутины",
-        "computer": "Компьютер",
         "notifications": "Уведомления",
-        "working": "Работает",
-        "idle": "Свободен",
-        "off": "Выключен",
         "none": "Нет",
-        "appsToConnect": "Подключить: {count}",
-        "appsConnected": "Подключено: {count}",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "Включено: {count}",
         "renameTitle": "Переименовать",
         "save": "Сохранить",
         "renameFailed": "Не удалось переименовать",
@@ -39,8 +26,6 @@
         "deleteFailed": "Не удалось удалить",
         "clearErrorFailed": "Не удалось сбросить ошибку",
         "openConversation": "Открыть разговор",
-        "chatWith": "Чат с {name}",
-        "addApp": "Добавить приложение",
         "appearance": "Изменить внешний вид",
         "copyEmail": "Скопировать адрес {address}",
         "emailCopied": "Адрес скопирован"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "Приложения",
+            "routines": "Рутины",
+            "files": "Файлы",
+            "computer": "Компьютер",
+            "settings": "Настройки"
+        },
+        "chat": "Чат",
+        "chatWith": "Чат с {name}",
+        "call": "Позвонить",
+        "callName": "Позвонить: {name}",
+        "waiting": "Ждёт вас",
+        "working": "Работает",
+        "error": "Что-то пошло не так",
+        "off": "Выключен",
+        "paused": "На паузе",
+        "name": "Имя",
+        "appearance": "Внешний вид",
+        "box": "Box",
+        "openScreen": "Открыть экран",
+        "computerLive": "В эфире",
+        "computerIdle": "Простаивает",
+        "computerOff": "Выключен",
+        "computerWorking": "{name} работает на своём экране.",
+        "computerWakes": "Экран включится, когда {name} начнёт работать."
     },
     "routineEdit": {
         "rhythms": {}

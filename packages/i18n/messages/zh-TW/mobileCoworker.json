@@ -11,25 +11,12 @@
     },
     "details": {
         "back": "返回",
-        "more": "更多",
         "delete": "刪除同事",
         "model": "模型",
         "backups": "備用",
         "backupsWorkspace": "工作區：{chain}",
-        "files": "檔案",
-        "apps": "App",
-        "routines": "例行工作",
-        "computer": "電腦",
         "notifications": "通知",
-        "working": "工作中",
-        "idle": "閒置",
-        "off": "已關閉",
         "none": "無",
-        "appsToConnect": "{count} 個待連結",
-        "appsConnected": "已連結 {count} 個",
-        "filesCount": "{count}",
-        "filesTruncated": "{count}+",
-        "routinesOn": "{count} 個已開啟",
         "renameTitle": "重新命名",
         "save": "儲存",
         "renameFailed": "無法重新命名",
@@ -39,8 +26,6 @@
         "deleteFailed": "無法刪除",
         "clearErrorFailed": "無法清除錯誤",
         "openConversation": "開啟對話",
-        "chatWith": "與 {name} 聊天",
-        "addApp": "新增應用程式",
         "appearance": "變更外觀",
         "copyEmail": "複製地址 {address}",
         "emailCopied": "已複製地址"
@@ -197,7 +182,31 @@
         }
     },
     "profile": {
-        "tabs": {}
+        "tabs": {
+            "apps": "應用程式",
+            "routines": "例行任務",
+            "files": "檔案",
+            "computer": "電腦",
+            "settings": "設定"
+        },
+        "chat": "聊天",
+        "chatWith": "與 {name} 聊天",
+        "call": "通話",
+        "callName": "撥打給 {name}",
+        "waiting": "等待您處理",
+        "working": "工作中",
+        "error": "發生錯誤",
+        "off": "關閉",
+        "paused": "已暫停",
+        "name": "名稱",
+        "appearance": "外觀",
+        "box": "Box",
+        "openScreen": "開啟螢幕",
+        "computerLive": "即時",
+        "computerIdle": "閒置",
+        "computerOff": "關閉",
+        "computerWorking": "{name} 正在自己的螢幕上工作。",
+        "computerWakes": "{name} 工作時，螢幕會自動喚醒。"
     },
     "routineEdit": {
         "rhythms": {}
