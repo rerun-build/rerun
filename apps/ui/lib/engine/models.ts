@@ -188,10 +188,10 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         section: 'api',
         apiKeyUrl: 'https://openrouter.ai/keys',
         models: [
+            model('anthropic/claude-sonnet-5.5', 4),
             model('anthropic/claude-fable-5.2', 6),
             model('anthropic/claude-fable-5.1', 6),
             model('anthropic/claude-opus-5.5', 5),
-            model('anthropic/claude-sonnet-5.5', 4),
             model('openai/gpt-6.2-astra', 6),
             model('openai/gpt-6.2-sol', 5),
             model('openai/gpt-6.3-astra', 6),

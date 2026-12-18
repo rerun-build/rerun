@@ -344,11 +344,13 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
     codex: ['gpt-6-sol', 'gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.3-astra', 'gpt-6-astra', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna'],
     openai: ['gpt-6-astra', 'gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.1-sol', 'gpt-6-sol', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-5.6-sol', 'gpt-5.5', 'gpt-5.4', 'gpt-5.4-mini'],
     google: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'],
+    // Sonnet 5.5 leads: on Fable every OpenRouter step billed several times a Sonnet one, for the
+    // Chief of Staff and every coworker of the box that adopted it (RER-1394).
     openrouter: [
+        'anthropic/claude-sonnet-5.5',
         'anthropic/claude-fable-5.2',
         'anthropic/claude-fable-5.1',
         'anthropic/claude-opus-5.5',
-        'anthropic/claude-sonnet-5.5',
         'openai/gpt-6.2-astra',
         'openai/gpt-6.2-sol',
         'openai/gpt-6.3-astra',

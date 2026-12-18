@@ -291,6 +291,13 @@ describe('box default model', () => {
         expect(await readBoxDefault()).toEqual({ connectionId: created.id, model: 'claude-sonnet-5-5' })
     })
 
+    // On Fable, one OpenRouter step billed several times a Sonnet one, for every coworker of the box (RER-1394).
+    it('adopts Sonnet 5.5 on a new OpenRouter key', async () => {
+        const res = await post('/', { name: 'openrouter', provider: 'openrouter', models: DEFAULT_CONNECTION_MODELS.openrouter, keys: { OPENROUTER_API_KEY: 'sk-or-secret' } })
+        const created = (await res.json()) as Summary
+        expect(await readBoxDefault()).toEqual({ connectionId: created.id, model: 'anthropic/claude-sonnet-5.5' })
+    })
+
     // The reading is taken against the credential that just arrived, before the default is written:
     // a box must never adopt a model the account's Codex refuses.
     it("adopts the first model the account's Codex serves", async () => {

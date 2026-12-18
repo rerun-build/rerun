@@ -37,6 +37,8 @@ Open the workspace menu, the pill in the top left corner, click **AI providers**
 | **OpenRouter** | Every model OpenRouter carries. Also accepts a custom base URL and custom model ids, to point coworkers at your own router |
 | **Custom endpoint** | Any server that speaks the OpenAI chat format or the Responses API: your own model, or a provider not listed here. See below |
 
+A new OpenRouter connection runs Claude Sonnet 5.5 until you pick another model. Fable and Opus are one pick away, but they cost more per step on your OpenRouter credits, Fable several times more. When the OpenRouter key is your only provider, every coworker and the Chief of Staff run on the model you pick.
+
 <Shot src="/images/self-host/models/your-api-keys" alt="The API keys section of AI providers, with a tile for Anthropic, OpenAI, Google, OpenRouter and Custom endpoint" />
 
 Provider credentials belong to the workspace. They are stored on the workspace's server, in its data-dir, and never in Supabase. Every coworker of the workspace can use them.
