@@ -1,6 +1,7 @@
 'use client'
 
 import { BorderBeam } from '../BorderBeam'
+import { cn } from '../cn'
 import { BellIcon } from '../icons'
 import { useKitTranslations, useUiLocale } from '../locale'
 import { shortRelativeTime } from '../time'
@@ -10,7 +11,8 @@ import { MemberAvatar } from './MemberAvatar'
 import { statusSentence } from './status-sentence'
 import type { InboxAnnouncement } from './types'
 
-export function AnnouncementLine({ announcement, animated }: { announcement: InboxAnnouncement; animated: boolean }) {
+// `wrap`: the message takes two lines, for a column too narrow for one.
+export function AnnouncementLine({ announcement, animated, wrap = false }: { announcement: InboxAnnouncement; animated: boolean; wrap?: boolean }) {
     const locale = useUiLocale()
     const t = useKitTranslations()
     const { item, bundled, loud } = announcement
@@ -39,7 +41,7 @@ export function AnnouncementLine({ announcement, animated }: { announcement: Inb
                         <span className="truncate text-xs text-muted-foreground">{item.actor ? item.title : item.title ? `${item.agentName} · ${item.title}` : item.agentName}</span>
                         {item.updatedAt && <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">{shortRelativeTime(item.updatedAt, locale)}</span>}
                     </span>
-                    <span className="truncate text-sm font-medium text-foreground">{item.message ?? statusSentence(item, t)}</span>
+                    <span className={cn('text-sm font-medium text-foreground', wrap ? 'line-clamp-2' : 'truncate')}>{item.message ?? statusSentence(item, t)}</span>
                 </span>
             </span>
         </>

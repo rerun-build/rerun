@@ -106,7 +106,6 @@ export function InboxSurface<T extends InboxEntry>({
     const reducedMotion = usePrefersReducedMotion()
     const cardId = useId()
     const rootRef = useRef<HTMLDivElement>(null)
-    const dropLayerRef = useRef<HTMLDivElement>(null)
     const pillRef = useRef<HTMLButtonElement>(null)
     const [pillWidth, setPillWidth] = useState(0)
     const [listEl, setListEl] = useState<HTMLDivElement | null>(null)
@@ -160,7 +159,7 @@ export function InboxSurface<T extends InboxEntry>({
         if (trigger === 'row' || !cardOpen || keepOpen) return
         const onPointerDown = (event: globalThis.PointerEvent) => {
             const target = event.target as Node
-            if (rootRef.current?.contains(target) || dropLayerRef.current?.contains(target)) return
+            if (rootRef.current?.contains(target)) return
             onOpenChange(false)
         }
         const onKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -292,7 +291,7 @@ export function InboxSurface<T extends InboxEntry>({
         onAnnouncementHoldChange,
     }
 
-    if (trigger === 'row') return <InboxPopover {...shared} dropLayerRef={dropLayerRef} keepOpen={keepOpen} onOpenChange={onOpenChange} />
+    if (trigger === 'row') return <InboxPopover {...shared} keepOpen={keepOpen} onOpenChange={onOpenChange} />
 
     return <InboxCornerCard {...shared} cardMounted={cardMounted} onClose={closeToPill} onFolded={() => setCardMounted(false)} pillWidth={pillWidth} contentFade={contentFade} />
 }
