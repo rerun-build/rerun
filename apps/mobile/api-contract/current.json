@@ -10091,6 +10091,1344 @@
                 "x-mobile-api": "createBox"
             }
         },
+        "/api/v1/brain": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "properties": {
+                                                "audienceAvailable": {
+                                                    "type": "boolean"
+                                                },
+                                                "available": {
+                                                    "enum": [
+                                                        true
+                                                    ],
+                                                    "type": "boolean"
+                                                },
+                                                "boxes": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "coworkers": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "handle": {
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            },
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "spaceId": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "name",
+                                                            "handle",
+                                                            "spaceId"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "editorsAvailable": {
+                                                    "type": "boolean"
+                                                },
+                                                "files": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "createdAt": {
+                                                                "type": "string"
+                                                            },
+                                                            "createdBy": {
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            },
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "file",
+                                                                    "dir"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "path": {
+                                                                "type": "string"
+                                                            },
+                                                            "spaceId": {
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            },
+                                                            "tags": {
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "type": "array"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "path",
+                                                            "kind",
+                                                            "tags",
+                                                            "createdBy",
+                                                            "spaceId",
+                                                            "createdAt"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "openProposals": {
+                                                    "maximum": 9007199254740991,
+                                                    "minimum": 0,
+                                                    "type": "integer"
+                                                },
+                                                "pages": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "createdBy": {
+                                                                "default": null,
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            },
+                                                            "hash": {
+                                                                "type": "string"
+                                                            },
+                                                            "slug": {
+                                                                "type": "string"
+                                                            },
+                                                            "spaceId": {
+                                                                "default": null,
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            },
+                                                            "tags": {
+                                                                "default": [],
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "type": "array"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            },
+                                                            "type": {
+                                                                "enum": [
+                                                                    "company",
+                                                                    "offering",
+                                                                    "market",
+                                                                    "team",
+                                                                    "voice",
+                                                                    "stack",
+                                                                    "priorities",
+                                                                    "customer",
+                                                                    "competitor",
+                                                                    "person",
+                                                                    "product",
+                                                                    "decision",
+                                                                    "note"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "updatedAt": {
+                                                                "type": "string"
+                                                            },
+                                                            "updatedBy": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slug",
+                                                            "title",
+                                                            "type",
+                                                            "hash",
+                                                            "updatedAt",
+                                                            "updatedBy"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "skills": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "addedAt": {
+                                                                "type": "string"
+                                                            },
+                                                            "audience": {
+                                                                "default": null,
+                                                                "nullable": true,
+                                                                "properties": {
+                                                                    "boxes": {
+                                                                        "items": {
+                                                                            "maxLength": 64,
+                                                                            "minLength": 1,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "maxItems": 200,
+                                                                        "type": "array"
+                                                                    },
+                                                                    "coworkers": {
+                                                                        "items": {
+                                                                            "maxLength": 120,
+                                                                            "minLength": 1,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "maxItems": 500,
+                                                                        "type": "array"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "boxes",
+                                                                    "coworkers"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "author": {
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            },
+                                                            "body": {
+                                                                "default": "",
+                                                                "type": "string"
+                                                            },
+                                                            "description": {
+                                                                "default": "",
+                                                                "type": "string"
+                                                            },
+                                                            "editors": {
+                                                                "default": [],
+                                                                "items": {
+                                                                    "maxLength": 120,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "maxItems": 500,
+                                                                "type": "array"
+                                                            },
+                                                            "files": {
+                                                                "default": [],
+                                                                "items": {
+                                                                    "type": "string"
+                                                                },
+                                                                "type": "array"
+                                                            },
+                                                            "name": {
+                                                                "type": "string"
+                                                            },
+                                                            "slug": {
+                                                                "type": "string"
+                                                            },
+                                                            "updatedAt": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slug",
+                                                            "name",
+                                                            "author",
+                                                            "addedAt",
+                                                            "updatedAt"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "skillsAvailable": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "available",
+                                                "pages",
+                                                "openProposals",
+                                                "boxes",
+                                                "coworkers",
+                                                "files",
+                                                "skills",
+                                                "skillsAvailable",
+                                                "audienceAvailable",
+                                                "editorsAvailable"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        {
+                                            "properties": {
+                                                "available": {
+                                                    "enum": [
+                                                        false
+                                                    ],
+                                                    "type": "boolean"
+                                                },
+                                                "reason": {
+                                                    "enum": [
+                                                        "no_machine",
+                                                        "outdated"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "available",
+                                                "reason"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getBrain"
+            }
+        },
+        "/api/v1/brain/files": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "path",
+                        "required": false,
+                        "schema": {
+                            "default": "",
+                            "maxLength": 1024,
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "entries": {
+                                            "items": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "size": {
+                                                        "type": "number"
+                                                    },
+                                                    "type": {
+                                                        "enum": [
+                                                            "file",
+                                                            "dir",
+                                                            "symlink"
+                                                        ],
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "type",
+                                                    "size"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "path": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "path",
+                                        "entries"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listSharedFiles"
+            }
+        },
+        "/api/v1/brain/pages/{slug}": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "deleteBrainPage"
+            },
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "page": {
+                                            "properties": {
+                                                "backlinks": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "slug": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slug",
+                                                            "title"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "content": {
+                                                    "type": "string"
+                                                },
+                                                "createdBy": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "hash": {
+                                                    "type": "string"
+                                                },
+                                                "links": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "sources": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "spaceId": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "tags": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "title": {
+                                                    "type": "string"
+                                                },
+                                                "type": {
+                                                    "enum": [
+                                                        "company",
+                                                        "offering",
+                                                        "market",
+                                                        "team",
+                                                        "voice",
+                                                        "stack",
+                                                        "priorities",
+                                                        "customer",
+                                                        "competitor",
+                                                        "person",
+                                                        "product",
+                                                        "decision",
+                                                        "note"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "unconfirmed": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                },
+                                                "updatedBy": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "title",
+                                                "type",
+                                                "hash",
+                                                "updatedAt",
+                                                "updatedBy",
+                                                "content",
+                                                "sources",
+                                                "links",
+                                                "backlinks"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "revisions": {
+                                            "items": {
+                                                "properties": {
+                                                    "author": {
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "hash": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "proposalId": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "slug",
+                                                    "title",
+                                                    "hash",
+                                                    "author",
+                                                    "proposalId",
+                                                    "createdAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "page",
+                                        "revisions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getBrainPage"
+            },
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "baseHash": {
+                                        "nullable": true,
+                                        "type": "string"
+                                    },
+                                    "content": {
+                                        "maxLength": 60000,
+                                        "type": "string"
+                                    },
+                                    "sources": {
+                                        "default": [],
+                                        "items": {
+                                            "maxLength": 500,
+                                            "type": "string"
+                                        },
+                                        "maxItems": 50,
+                                        "type": "array"
+                                    },
+                                    "spaceId": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "maxLength": 120,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "enum": [
+                                            "company",
+                                            "offering",
+                                            "market",
+                                            "team",
+                                            "voice",
+                                            "stack",
+                                            "priorities",
+                                            "customer",
+                                            "competitor",
+                                            "person",
+                                            "product",
+                                            "decision",
+                                            "note"
+                                        ],
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "title",
+                                    "type",
+                                    "content",
+                                    "baseHash"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "page": {
+                                            "properties": {
+                                                "backlinks": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "slug": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slug",
+                                                            "title"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "content": {
+                                                    "type": "string"
+                                                },
+                                                "createdBy": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "hash": {
+                                                    "type": "string"
+                                                },
+                                                "links": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "sources": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "spaceId": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "tags": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "title": {
+                                                    "type": "string"
+                                                },
+                                                "type": {
+                                                    "enum": [
+                                                        "company",
+                                                        "offering",
+                                                        "market",
+                                                        "team",
+                                                        "voice",
+                                                        "stack",
+                                                        "priorities",
+                                                        "customer",
+                                                        "competitor",
+                                                        "person",
+                                                        "product",
+                                                        "decision",
+                                                        "note"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "unconfirmed": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                },
+                                                "updatedBy": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "title",
+                                                "type",
+                                                "hash",
+                                                "updatedAt",
+                                                "updatedBy",
+                                                "content",
+                                                "sources",
+                                                "links",
+                                                "backlinks"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "revisions": {
+                                            "items": {
+                                                "properties": {
+                                                    "author": {
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "hash": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "proposalId": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "slug",
+                                                    "title",
+                                                    "hash",
+                                                    "author",
+                                                    "proposalId",
+                                                    "createdAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "page",
+                                        "revisions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "saveBrainPage"
+            }
+        },
+        "/api/v1/brain/pages/{slug}/confirm": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "headings": {
+                                        "items": {
+                                            "maxLength": 200,
+                                            "minLength": 1,
+                                            "type": "string"
+                                        },
+                                        "maxItems": 100,
+                                        "nullable": true,
+                                        "type": "array"
+                                    }
+                                },
+                                "required": [
+                                    "headings"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "page": {
+                                            "properties": {
+                                                "backlinks": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "slug": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slug",
+                                                            "title"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "content": {
+                                                    "type": "string"
+                                                },
+                                                "createdBy": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "hash": {
+                                                    "type": "string"
+                                                },
+                                                "links": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "sources": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "spaceId": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "tags": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "title": {
+                                                    "type": "string"
+                                                },
+                                                "type": {
+                                                    "enum": [
+                                                        "company",
+                                                        "offering",
+                                                        "market",
+                                                        "team",
+                                                        "voice",
+                                                        "stack",
+                                                        "priorities",
+                                                        "customer",
+                                                        "competitor",
+                                                        "person",
+                                                        "product",
+                                                        "decision",
+                                                        "note"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "unconfirmed": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                },
+                                                "updatedBy": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "title",
+                                                "type",
+                                                "hash",
+                                                "updatedAt",
+                                                "updatedBy",
+                                                "content",
+                                                "sources",
+                                                "links",
+                                                "backlinks"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "revisions": {
+                                            "items": {
+                                                "properties": {
+                                                    "author": {
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "hash": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "proposalId": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "slug",
+                                                    "title",
+                                                    "hash",
+                                                    "author",
+                                                    "proposalId",
+                                                    "createdAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "page",
+                                        "revisions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "confirmBrainSections"
+            }
+        },
+        "/api/v1/brain/pages/{slug}/meta": {
+            "patch": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "spaceId": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "nullable": true,
+                                        "type": "string"
+                                    },
+                                    "tags": {
+                                        "items": {
+                                            "maxLength": 64,
+                                            "minLength": 1,
+                                            "type": "string"
+                                        },
+                                        "maxItems": 20,
+                                        "type": "array"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "page": {
+                                            "properties": {
+                                                "backlinks": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "slug": {
+                                                                "type": "string"
+                                                            },
+                                                            "title": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "slug",
+                                                            "title"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "content": {
+                                                    "type": "string"
+                                                },
+                                                "createdBy": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "hash": {
+                                                    "type": "string"
+                                                },
+                                                "links": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "sources": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "spaceId": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "tags": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "title": {
+                                                    "type": "string"
+                                                },
+                                                "type": {
+                                                    "enum": [
+                                                        "company",
+                                                        "offering",
+                                                        "market",
+                                                        "team",
+                                                        "voice",
+                                                        "stack",
+                                                        "priorities",
+                                                        "customer",
+                                                        "competitor",
+                                                        "person",
+                                                        "product",
+                                                        "decision",
+                                                        "note"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "unconfirmed": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                },
+                                                "updatedBy": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "title",
+                                                "type",
+                                                "hash",
+                                                "updatedAt",
+                                                "updatedBy",
+                                                "content",
+                                                "sources",
+                                                "links",
+                                                "backlinks"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "revisions": {
+                                            "items": {
+                                                "properties": {
+                                                    "author": {
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "hash": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "proposalId": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "slug",
+                                                    "title",
+                                                    "hash",
+                                                    "author",
+                                                    "proposalId",
+                                                    "createdAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "page",
+                                        "revisions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setBrainPageMeta"
+            }
+        },
         "/api/v1/brain/pages/{slug}/revert": {
             "post": {
                 "parameters": [
@@ -10160,6 +11498,1786 @@
                     }
                 },
                 "x-mobile-api": "revertBrainPage"
+            }
+        },
+        "/api/v1/brain/pages/{slug}/revisions/{revisionId}": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "revisionId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "content": {
+                                            "type": "string"
+                                        },
+                                        "revision": {
+                                            "properties": {
+                                                "author": {
+                                                    "type": "string"
+                                                },
+                                                "createdAt": {
+                                                    "type": "string"
+                                                },
+                                                "hash": {
+                                                    "type": "string"
+                                                },
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "proposalId": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "title": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "slug",
+                                                "title",
+                                                "hash",
+                                                "author",
+                                                "proposalId",
+                                                "createdAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "revision",
+                                        "content"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getBrainRevision"
+            }
+        },
+        "/api/v1/brain/proposals": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "proposals": {
+                                            "items": {
+                                                "properties": {
+                                                    "agentId": {
+                                                        "type": "string"
+                                                    },
+                                                    "agentName": {
+                                                        "type": "string"
+                                                    },
+                                                    "baseHash": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "content": {
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "currentContent": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "decidedAt": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "decidedBy": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "headline": {
+                                                        "default": null,
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "highlights": {
+                                                        "default": [],
+                                                        "items": {
+                                                            "properties": {
+                                                                "after": {
+                                                                    "maxLength": 80,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "before": {
+                                                                    "maxLength": 80,
+                                                                    "nullable": true,
+                                                                    "type": "string"
+                                                                },
+                                                                "label": {
+                                                                    "maxLength": 40,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "label",
+                                                                "before",
+                                                                "after"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "mode": {
+                                                        "enum": [
+                                                            "create",
+                                                            "edit"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "outdated": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "reason": {
+                                                        "type": "string"
+                                                    },
+                                                    "sessionId": {
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "sources": {
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "status": {
+                                                        "enum": [
+                                                            "proposed",
+                                                            "accepted",
+                                                            "dismissed"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "tags": {
+                                                        "default": [],
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": {
+                                                        "enum": [
+                                                            "company",
+                                                            "offering",
+                                                            "market",
+                                                            "team",
+                                                            "voice",
+                                                            "stack",
+                                                            "priorities",
+                                                            "customer",
+                                                            "competitor",
+                                                            "person",
+                                                            "product",
+                                                            "decision",
+                                                            "note"
+                                                        ],
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "agentId",
+                                                    "agentName",
+                                                    "sessionId",
+                                                    "slug",
+                                                    "mode",
+                                                    "title",
+                                                    "type",
+                                                    "content",
+                                                    "reason",
+                                                    "sources",
+                                                    "baseHash",
+                                                    "status",
+                                                    "outdated",
+                                                    "currentContent",
+                                                    "createdAt",
+                                                    "decidedAt",
+                                                    "decidedBy"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "proposals"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listBrainProposals"
+            }
+        },
+        "/api/v1/brain/proposals/{id}": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "content": {
+                                        "maxLength": 60000,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "decision": {
+                                        "enum": [
+                                            "accept",
+                                            "dismiss"
+                                        ],
+                                        "type": "string"
+                                    },
+                                    "title": {
+                                        "maxLength": 120,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "enum": [
+                                            "company",
+                                            "offering",
+                                            "market",
+                                            "team",
+                                            "voice",
+                                            "stack",
+                                            "priorities",
+                                            "customer",
+                                            "competitor",
+                                            "person",
+                                            "product",
+                                            "decision",
+                                            "note"
+                                        ],
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "decision"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "proposal": {
+                                            "properties": {
+                                                "agentId": {
+                                                    "type": "string"
+                                                },
+                                                "agentName": {
+                                                    "type": "string"
+                                                },
+                                                "baseHash": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "content": {
+                                                    "type": "string"
+                                                },
+                                                "createdAt": {
+                                                    "type": "string"
+                                                },
+                                                "currentContent": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "decidedAt": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "decidedBy": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "headline": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "highlights": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "properties": {
+                                                            "after": {
+                                                                "maxLength": 80,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "before": {
+                                                                "maxLength": 80,
+                                                                "nullable": true,
+                                                                "type": "string"
+                                                            },
+                                                            "label": {
+                                                                "maxLength": 40,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "label",
+                                                            "before",
+                                                            "after"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "mode": {
+                                                    "enum": [
+                                                        "create",
+                                                        "edit"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "outdated": {
+                                                    "type": "boolean"
+                                                },
+                                                "reason": {
+                                                    "type": "string"
+                                                },
+                                                "sessionId": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "sources": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "status": {
+                                                    "enum": [
+                                                        "proposed",
+                                                        "accepted",
+                                                        "dismissed"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "tags": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "title": {
+                                                    "type": "string"
+                                                },
+                                                "type": {
+                                                    "enum": [
+                                                        "company",
+                                                        "offering",
+                                                        "market",
+                                                        "team",
+                                                        "voice",
+                                                        "stack",
+                                                        "priorities",
+                                                        "customer",
+                                                        "competitor",
+                                                        "person",
+                                                        "product",
+                                                        "decision",
+                                                        "note"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "agentId",
+                                                "agentName",
+                                                "sessionId",
+                                                "slug",
+                                                "mode",
+                                                "title",
+                                                "type",
+                                                "content",
+                                                "reason",
+                                                "sources",
+                                                "baseHash",
+                                                "status",
+                                                "outdated",
+                                                "currentContent",
+                                                "createdAt",
+                                                "decidedAt",
+                                                "decidedBy"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "proposal"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "decideBrainProposal"
+            }
+        },
+        "/api/v1/brain/published": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "links": {
+                                            "items": {
+                                                "properties": {
+                                                    "access": {
+                                                        "enum": [
+                                                            "public",
+                                                            "workspace",
+                                                            "password",
+                                                            "invited"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "contentType": {
+                                                        "type": "string"
+                                                    },
+                                                    "kind": {
+                                                        "enum": [
+                                                            "file",
+                                                            "site"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "path": {
+                                                        "type": "string"
+                                                    },
+                                                    "requestedAccess": {
+                                                        "enum": [
+                                                            "public"
+                                                        ],
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "thumbnailUrl": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "title": {
+                                                        "type": "string"
+                                                    },
+                                                    "updatedAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "url": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "slug",
+                                                    "url",
+                                                    "path",
+                                                    "kind",
+                                                    "contentType",
+                                                    "title",
+                                                    "access",
+                                                    "requestedAccess",
+                                                    "thumbnailUrl",
+                                                    "updatedAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "links"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listBrainPublished"
+            }
+        },
+        "/api/v1/brain/seed": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "website": {
+                                        "maxLength": 500,
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "seedBrain"
+            }
+        },
+        "/api/v1/brain/shareable-skills": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "properties": {
+                                            "canShare": {
+                                                "type": "boolean"
+                                            },
+                                            "coworker": {
+                                                "properties": {
+                                                    "handle": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "spaceId": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "handle",
+                                                    "spaceId"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "skills": {
+                                                "items": {
+                                                    "properties": {
+                                                        "description": {
+                                                            "default": "",
+                                                            "type": "string"
+                                                        },
+                                                        "name": {
+                                                            "type": "string"
+                                                        },
+                                                        "slug": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "slug",
+                                                        "name"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "type": "array"
+                                            }
+                                        },
+                                        "required": [
+                                            "coworker",
+                                            "canShare",
+                                            "skills"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listShareableSkills"
+            }
+        },
+        "/api/v1/brain/skill-shares": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentId": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "audience": {
+                                        "nullable": true,
+                                        "properties": {
+                                            "boxes": {
+                                                "items": {
+                                                    "maxLength": 64,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 200,
+                                                "type": "array"
+                                            },
+                                            "coworkers": {
+                                                "items": {
+                                                    "maxLength": 120,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 500,
+                                                "type": "array"
+                                            }
+                                        },
+                                        "required": [
+                                            "boxes",
+                                            "coworkers"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    "slug": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "agentId",
+                                    "slug"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "skill": {
+                                            "properties": {
+                                                "addedAt": {
+                                                    "type": "string"
+                                                },
+                                                "audience": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "author": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "body": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "description": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "editors": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "maxLength": 120,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "maxItems": 500,
+                                                    "type": "array"
+                                                },
+                                                "files": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "name",
+                                                "author",
+                                                "addedAt",
+                                                "updatedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "skill"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "shareSkillToBrain"
+            }
+        },
+        "/api/v1/brain/skills": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "audienceAvailable": {
+                                            "type": "boolean"
+                                        },
+                                        "available": {
+                                            "type": "boolean"
+                                        },
+                                        "boxes": {
+                                            "items": {
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "coworkers": {
+                                            "items": {
+                                                "properties": {
+                                                    "handle": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "spaceId": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "handle",
+                                                    "spaceId"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "skills": {
+                                            "items": {
+                                                "properties": {
+                                                    "addedAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "audience": {
+                                                        "default": null,
+                                                        "nullable": true,
+                                                        "properties": {
+                                                            "boxes": {
+                                                                "items": {
+                                                                    "maxLength": 64,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "maxItems": 200,
+                                                                "type": "array"
+                                                            },
+                                                            "coworkers": {
+                                                                "items": {
+                                                                    "maxLength": 120,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "maxItems": 500,
+                                                                "type": "array"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "boxes",
+                                                            "coworkers"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "author": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "body": {
+                                                        "default": "",
+                                                        "type": "string"
+                                                    },
+                                                    "description": {
+                                                        "default": "",
+                                                        "type": "string"
+                                                    },
+                                                    "editors": {
+                                                        "default": [],
+                                                        "items": {
+                                                            "maxLength": 120,
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        "maxItems": 500,
+                                                        "type": "array"
+                                                    },
+                                                    "files": {
+                                                        "default": [],
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    },
+                                                    "updatedAt": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "slug",
+                                                    "name",
+                                                    "author",
+                                                    "addedAt",
+                                                    "updatedAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "available",
+                                        "audienceAvailable",
+                                        "skills",
+                                        "boxes",
+                                        "coworkers"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listBrainSkills"
+            },
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "body": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "default": "",
+                                        "maxLength": 1000,
+                                        "type": "string"
+                                    },
+                                    "name": {
+                                        "maxLength": 120,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "body"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "skill": {
+                                            "properties": {
+                                                "addedAt": {
+                                                    "type": "string"
+                                                },
+                                                "audience": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "author": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "body": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "description": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "editors": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "maxLength": 120,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "maxItems": 500,
+                                                    "type": "array"
+                                                },
+                                                "files": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "name",
+                                                "author",
+                                                "addedAt",
+                                                "updatedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "skill"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "createBrainSkill"
+            }
+        },
+        "/api/v1/brain/skills/{slug}": {
+            "delete": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "deleteBrainSkill"
+            },
+            "patch": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "body": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "description": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "skill": {
+                                            "properties": {
+                                                "addedAt": {
+                                                    "type": "string"
+                                                },
+                                                "audience": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "author": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "body": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "description": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "editors": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "maxLength": 120,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "maxItems": 500,
+                                                    "type": "array"
+                                                },
+                                                "files": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "name",
+                                                "author",
+                                                "addedAt",
+                                                "updatedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "skill"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "updateBrainSkill"
+            }
+        },
+        "/api/v1/brain/skills/{slug}/audience": {
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "audience": {
+                                        "nullable": true,
+                                        "properties": {
+                                            "boxes": {
+                                                "items": {
+                                                    "maxLength": 64,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 200,
+                                                "type": "array"
+                                            },
+                                            "coworkers": {
+                                                "items": {
+                                                    "maxLength": 120,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 500,
+                                                "type": "array"
+                                            }
+                                        },
+                                        "required": [
+                                            "boxes",
+                                            "coworkers"
+                                        ],
+                                        "type": "object"
+                                    }
+                                },
+                                "required": [
+                                    "audience"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "skill": {
+                                            "properties": {
+                                                "addedAt": {
+                                                    "type": "string"
+                                                },
+                                                "audience": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "author": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "body": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "description": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "editors": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "maxLength": 120,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "maxItems": 500,
+                                                    "type": "array"
+                                                },
+                                                "files": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "name",
+                                                "author",
+                                                "addedAt",
+                                                "updatedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "skill"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setBrainSkillAudience"
+            }
+        },
+        "/api/v1/brain/tables": {
+            "get": {
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "tables": {
+                                            "items": {
+                                                "properties": {
+                                                    "columns": {
+                                                        "items": {
+                                                            "properties": {
+                                                                "name": {
+                                                                    "type": "string"
+                                                                },
+                                                                "notnull": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "pk": {
+                                                                    "type": "boolean"
+                                                                },
+                                                                "type": {
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "name",
+                                                                "type",
+                                                                "pk",
+                                                                "notnull"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "rows": {
+                                                        "type": "number"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "columns"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "tables"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listSharedTables"
+            }
+        },
+        "/api/v1/brain/tables/{table}": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "table",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "required": false,
+                        "schema": {
+                            "default": 0,
+                            "maximum": 9007199254740991,
+                            "minimum": 0,
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "default": 50,
+                            "maximum": 200,
+                            "minimum": 1,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "columns": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "rows": {
+                                            "items": {
+                                                "additionalProperties": {},
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "total": {
+                                            "type": "number"
+                                        }
+                                    },
+                                    "required": [
+                                        "columns",
+                                        "rows",
+                                        "total"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "readSharedTable"
             }
         },
         "/api/v1/client": {

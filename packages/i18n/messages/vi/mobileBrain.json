@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "Tìm kiếm",
+    "compose": "Mới",
+    "newPage": "Trang mới",
+    "createSkill": "Skill mới",
+    "newSkill": {
+        "title": "Skill mới",
+        "name": "Tên",
+        "description": "Khi nào dùng",
+        "body": "Hướng dẫn",
+        "add": "Thêm vào Brain"
+    },
+    "importFiles": "Nhập tệp",
+    "proposals": "Đề xuất",
+    "proposalsEmpty": "Mọi thứ đã cập nhật",
+    "everyone": "Mọi người",
+    "products": "Sản phẩm",
+    "boxes": "Boxes",
+    "untitledBox": "Box chưa đặt tên",
+    "sharedOutside": "Chia sẻ ra ngoài",
+    "published": "Đã xuất bản",
+    "publishedEmpty": "Chưa có gì được xuất bản",
+    "shareSkill": "Chia sẻ skill của coworker",
+    "noResults": "Không có kết quả",
+    "noFiles": "Chưa có tệp",
+    "noTables": "Chưa có bảng",
+    "loadFailed": "Không tải được",
+    "noMachine": "Brain của bạn sẽ có cùng coworker đầu tiên",
+    "outdated": "Cập nhật máy của bạn để mở Brain tại đây",
+    "seeding": "{brand} đang đọc trang web của bạn",
+    "fold": "Thu gọn",
+    "unfold": "Mở rộng",
+    "tabs": {
+        "pages": "Trang",
+        "skills": "Skill",
+        "files": "Tệp",
+        "data": "Dữ liệu"
+    },
+    "empty": {
+        "title": "Brain của bạn đang trống",
+        "body": "{brand} điền nó từ trang web của bạn.",
+        "website": "Website",
+        "fill": "Điền từ website của tôi",
+        "write": "Viết một trang"
+    },
+    "types": {
+        "company": "Công ty",
+        "offering": "Dịch vụ",
+        "market": "Thị trường",
+        "team": "Nhóm",
+        "voice": "Giọng điệu",
+        "stack": "Công cụ",
+        "priorities": "Ưu tiên",
+        "customer": "Khách hàng",
+        "competitor": "Đối thủ",
+        "person": "Người",
+        "product": "Sản phẩm",
+        "decision": "Quyết định",
+        "note": "Ghi chú"
+    },
+    "authors": {
+        "website": "Website của bạn"
+    },
+    "page": {
+        "untitled": "Chưa đặt tên",
+        "box": "Box",
+        "tags": "Thẻ",
+        "addTag": "Thêm thẻ",
+        "addedBy": "Thêm bởi",
+        "type": "Loại",
+        "sources": "Nguồn",
+        "toVerify": "Cần xác minh",
+        "confirm": "Xác nhận",
+        "modified": "Đã sửa",
+        "emptyBody": "Chạm để viết",
+        "saving": "Đang lưu…",
+        "done": "Xong",
+        "history": "Lịch sử phiên bản",
+        "more": "Thêm",
+        "delete": "Xóa",
+        "cancel": "Hủy",
+        "deleteTitle": "Xóa “{title}”?",
+        "deleteBody": "Các coworker sẽ không đọc trang này nữa.",
+        "conflict": "Trang này đã đổi ở nơi khác. Chạm để tải lại.",
+        "proposalBanner": "{name} đề xuất một thay đổi",
+        "backlinks": "{count, plural, other {# trang liên kết đến đây}}"
+    },
+    "editor": {
+        "placeholder": "Viết hoặc chạm + để thêm khối",
+        "insert": "Chèn khối",
+        "linkPage": "Liên kết trang",
+        "hideKeyboard": "Ẩn bàn phím",
+        "divider": "Đường phân cách, chạm và giữ để xóa",
+        "kinds": {
+            "text": "Văn bản",
+            "heading": "Tiêu đề",
+            "subheading": "Tiêu đề phụ",
+            "bullet": "Danh sách dấu đầu dòng",
+            "number": "Danh sách đánh số",
+            "todo": "Danh sách việc cần làm",
+            "quote": "Trích dẫn",
+            "divider": "Đường phân cách",
+            "code": "Mã"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Trang mới: {title}",
+        "headlineEdit": "Cập nhật {title}",
+        "details": "Chi tiết",
+        "before": "Trước",
+        "after": "Sau",
+        "nothingYet": "Chưa có gì",
+        "removed": "Đã xóa",
+        "accept": "Chấp nhận",
+        "dismiss": "Bỏ qua"
+    },
+    "history": {
+        "title": "Lịch sử phiên bản",
+        "current": "Phiên bản hiện tại",
+        "empty": "Chưa có phiên bản cũ hơn",
+        "restore": "Khôi phục",
+        "restoreTitle": "Khôi phục phiên bản này?",
+        "cancel": "Hủy"
+    },
+    "box": {
+        "readBy": "Được đọc bởi",
+        "empty": "Box này trống"
+    },
+    "skill": {
+        "usedBy": "Dùng bởi",
+        "everyone": "Mọi người",
+        "nobody": "Không ai",
+        "edit": "Sửa",
+        "deleteTitle": "Xóa “{name}”?"
+    },
+    "share": {
+        "empty": "Không có skill để chia sẻ",
+        "inBrain": "Trong Brain"
+    },
+    "table": {
+        "empty": "Không có hàng",
+        "range": "{from} đến {to} trong {total}",
+        "previous": "Trước",
+        "next": "Sau"
+    }
+}

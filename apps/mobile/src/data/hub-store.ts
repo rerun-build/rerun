@@ -76,6 +76,14 @@ export function loadHub<T>(key: string, fetch: () => Promise<T>, persisted?: Per
     return loading
 }
 
+// What a write answered, held as the hub's latest word on `key`: every screen showing it moves on at once.
+export function putHub<T>(key: string, value: T) {
+    const slot = slotOf<T>(key)
+    slot.readAt = Date.now()
+    slot.persisted?.save(value)
+    publish(slot, { value, fresh: true, failed: false })
+}
+
 let foreground: { remove: () => void } | null = null
 
 function wakeOnForeground(key: string, wake: () => void): () => void {

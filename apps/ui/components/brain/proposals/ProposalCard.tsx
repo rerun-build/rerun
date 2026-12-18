@@ -1,10 +1,9 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { proposalHeadline } from '@/lib/brain/proposal-sections'
 import { CheckIcon, ChevronDownIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { beamAngle, type BrainProposal } from '@rerun/contracts'
+import { beamAngle, proposalHeadline, type BrainProposal } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'

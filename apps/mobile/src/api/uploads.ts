@@ -50,6 +50,13 @@ export async function uploadChatFile(caller: Caller, agentId: string, uri: strin
     return path
 }
 
+// A file imported into the Brain lands in the workspace's shared folder, in the folder it was added from.
+export async function uploadSharedFile(caller: Caller, uri: string, fileName: string, dir: string): Promise<string> {
+    const file = new File(uri)
+    const { path } = await postFile(caller, mobileApi.uploadAgentFile, { scope: 'shared', name: fileName, size: String(file.size), ...(dir ? { dir } : {}) }, file)
+    return path
+}
+
 // A voice message's audio lands next to the conversation's other uploads, where the bubble plays it
 // back from, on the phone as on the web.
 export async function uploadVoiceRecording(caller: Caller, owner: FileOwner, uri: string): Promise<string> {

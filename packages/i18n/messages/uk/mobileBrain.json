@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "Пошук",
+    "compose": "Створити",
+    "newPage": "Нова сторінка",
+    "createSkill": "Нова навичка",
+    "newSkill": {
+        "title": "Нова навичка",
+        "name": "Назва",
+        "description": "Коли використовувати",
+        "body": "Інструкції",
+        "add": "Додати до Brain"
+    },
+    "importFiles": "Імпортувати файли",
+    "proposals": "Пропозиції",
+    "proposalsEmpty": "Усе актуально",
+    "everyone": "Усі",
+    "products": "Продукти",
+    "boxes": "Boxes",
+    "untitledBox": "Box без назви",
+    "sharedOutside": "Доступно ззовні",
+    "published": "Опубліковано",
+    "publishedEmpty": "Ще нічого не опубліковано",
+    "shareSkill": "Поділитися навичкою колеги",
+    "noResults": "Нічого не знайдено",
+    "noFiles": "Файлів ще немає",
+    "noTables": "Таблиць ще немає",
+    "loadFailed": "Не вдалося завантажити",
+    "noMachine": "Brain зʼявиться разом із першим колегою",
+    "outdated": "Оновіть свою машину, щоб відкрити Brain тут",
+    "seeding": "{brand} читає ваш сайт",
+    "fold": "Згорнути",
+    "unfold": "Розгорнути",
+    "tabs": {
+        "pages": "Сторінки",
+        "skills": "Навички",
+        "files": "Файли",
+        "data": "Дані"
+    },
+    "empty": {
+        "title": "Ваш Brain порожній",
+        "body": "{brand} заповнить його з вашого сайту.",
+        "website": "Сайт",
+        "fill": "Заповнити з мого сайту",
+        "write": "Написати сторінку"
+    },
+    "types": {
+        "company": "Компанія",
+        "offering": "Пропозиція",
+        "market": "Ринок",
+        "team": "Команда",
+        "voice": "Голос",
+        "stack": "Інструменти",
+        "priorities": "Пріоритети",
+        "customer": "Клієнт",
+        "competitor": "Конкурент",
+        "person": "Особа",
+        "product": "Продукт",
+        "decision": "Рішення",
+        "note": "Нотатка"
+    },
+    "authors": {
+        "website": "Ваш сайт"
+    },
+    "page": {
+        "untitled": "Без назви",
+        "box": "Box",
+        "tags": "Теги",
+        "addTag": "Додати тег",
+        "addedBy": "Автор",
+        "type": "Тип",
+        "sources": "Джерела",
+        "toVerify": "Для перевірки",
+        "confirm": "Підтвердити",
+        "modified": "Змінено",
+        "emptyBody": "Торкніться, щоб писати",
+        "saving": "Збереження…",
+        "done": "Готово",
+        "history": "Історія версій",
+        "more": "Більше",
+        "delete": "Видалити",
+        "cancel": "Скасувати",
+        "deleteTitle": "Видалити «{title}»?",
+        "deleteBody": "Колеги більше не читатимуть це.",
+        "conflict": "Цю сторінку змінено в іншому місці. Торкніться, щоб завантажити знову.",
+        "proposalBanner": "{name} пропонує зміну",
+        "backlinks": "{count, plural, one {# сторінка} few {# сторінки} many {# сторінок} other {# сторінки}} тут"
+    },
+    "editor": {
+        "placeholder": "Пишіть або додайте блок через +",
+        "insert": "Додати блок",
+        "linkPage": "Посилання на сторінку",
+        "hideKeyboard": "Сховати клавіатуру",
+        "divider": "Роздільник, утримуйте, щоб видалити",
+        "kinds": {
+            "text": "Текст",
+            "heading": "Заголовок",
+            "subheading": "Підзаголовок",
+            "bullet": "Маркований список",
+            "number": "Нумерований список",
+            "todo": "Список завдань",
+            "quote": "Цитата",
+            "divider": "Роздільник",
+            "code": "Код"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Нова сторінка: {title}",
+        "headlineEdit": "Оновлення: {title}",
+        "details": "Подробиці",
+        "before": "До",
+        "after": "Після",
+        "nothingYet": "Поки нічого",
+        "removed": "Видалено",
+        "accept": "Прийняти",
+        "dismiss": "Відхилити"
+    },
+    "history": {
+        "title": "Історія версій",
+        "current": "Поточна версія",
+        "empty": "Попередніх версій немає",
+        "restore": "Відновити",
+        "restoreTitle": "Відновити цю версію?",
+        "cancel": "Скасувати"
+    },
+    "box": {
+        "readBy": "Читають",
+        "empty": "У цьому Box нічого немає"
+    },
+    "skill": {
+        "usedBy": "Використовують",
+        "everyone": "Усі",
+        "nobody": "Ніхто",
+        "edit": "Редагувати",
+        "deleteTitle": "Видалити «{name}»?"
+    },
+    "share": {
+        "empty": "Немає що ділити",
+        "inBrain": "У Brain"
+    },
+    "table": {
+        "empty": "Рядків немає",
+        "range": "{from} до {to} із {total}",
+        "previous": "Назад",
+        "next": "Далі"
+    }
+}

@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "Cerca",
+    "compose": "Nuovo",
+    "newPage": "Nuova pagina",
+    "createSkill": "Nuova skill",
+    "newSkill": {
+        "title": "Nuova skill",
+        "name": "Nome",
+        "description": "Quando usarla",
+        "body": "Istruzioni",
+        "add": "Aggiungi al Brain"
+    },
+    "importFiles": "Importa file",
+    "proposals": "Proposte",
+    "proposalsEmpty": "Tutto aggiornato",
+    "everyone": "Tutti",
+    "products": "Prodotti",
+    "boxes": "Boxes",
+    "untitledBox": "Box senza titolo",
+    "sharedOutside": "Condiviso all’esterno",
+    "published": "Pubblicato",
+    "publishedEmpty": "Ancora niente di pubblicato",
+    "shareSkill": "Condividi la skill di un coworker",
+    "noResults": "Nessun risultato",
+    "noFiles": "Ancora nessun file",
+    "noTables": "Ancora nessuna tabella",
+    "loadFailed": "Impossibile caricare",
+    "noMachine": "Il tuo Brain arriva con il tuo primo coworker",
+    "outdated": "Aggiorna la tua macchina per aprire qui il Brain",
+    "seeding": "{brand} sta leggendo il tuo sito",
+    "fold": "Comprimi",
+    "unfold": "Espandi",
+    "tabs": {
+        "pages": "Pagine",
+        "skills": "Skill",
+        "files": "File",
+        "data": "Dati"
+    },
+    "empty": {
+        "title": "Il tuo Brain è vuoto",
+        "body": "{brand} lo riempie dal tuo sito.",
+        "website": "Sito web",
+        "fill": "Riempi dal mio sito",
+        "write": "Scrivi una pagina"
+    },
+    "types": {
+        "company": "Azienda",
+        "offering": "Offerta",
+        "market": "Mercato",
+        "team": "Team",
+        "voice": "Voce",
+        "stack": "Strumenti",
+        "priorities": "Priorità",
+        "customer": "Cliente",
+        "competitor": "Concorrente",
+        "person": "Persona",
+        "product": "Prodotto",
+        "decision": "Decisione",
+        "note": "Nota"
+    },
+    "authors": {
+        "website": "Il tuo sito web"
+    },
+    "page": {
+        "untitled": "Senza titolo",
+        "box": "Box",
+        "tags": "Tag",
+        "addTag": "Aggiungi un tag",
+        "addedBy": "Aggiunto da",
+        "type": "Tipo",
+        "sources": "Fonti",
+        "toVerify": "Da verificare",
+        "confirm": "Conferma",
+        "modified": "Modificato",
+        "emptyBody": "Tocca per scrivere",
+        "saving": "Salvataggio…",
+        "done": "Fatto",
+        "history": "Cronologia delle versioni",
+        "more": "Altro",
+        "delete": "Elimina",
+        "cancel": "Annulla",
+        "deleteTitle": "Eliminare «{title}»?",
+        "deleteBody": "I coworker non la leggeranno più.",
+        "conflict": "Questa pagina è cambiata altrove. Tocca per ricaricarla.",
+        "proposalBanner": "{name} propone una modifica",
+        "backlinks": "{count, plural, one {# pagina rimanda qui} other {# pagine rimandano qui}}"
+    },
+    "editor": {
+        "placeholder": "Scrivi, oppure tocca + per un blocco",
+        "insert": "Inserisci un blocco",
+        "linkPage": "Collega una pagina",
+        "hideKeyboard": "Nascondi la tastiera",
+        "divider": "Divisore, tieni premuto per rimuoverlo",
+        "kinds": {
+            "text": "Testo",
+            "heading": "Titolo",
+            "subheading": "Sottotitolo",
+            "bullet": "Elenco puntato",
+            "number": "Elenco numerato",
+            "todo": "Elenco di attività",
+            "quote": "Citazione",
+            "divider": "Divisore",
+            "code": "Codice"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Nuova pagina: {title}",
+        "headlineEdit": "Aggiornamento di {title}",
+        "details": "Dettagli",
+        "before": "Prima",
+        "after": "Dopo",
+        "nothingYet": "Ancora niente",
+        "removed": "Rimosso",
+        "accept": "Accetta",
+        "dismiss": "Ignora"
+    },
+    "history": {
+        "title": "Cronologia delle versioni",
+        "current": "Versione attuale",
+        "empty": "Nessuna versione precedente",
+        "restore": "Ripristina",
+        "restoreTitle": "Ripristinare questa versione?",
+        "cancel": "Annulla"
+    },
+    "box": {
+        "readBy": "Letto da",
+        "empty": "Niente in questo Box"
+    },
+    "skill": {
+        "usedBy": "Usata da",
+        "everyone": "Tutti",
+        "nobody": "Nessuno",
+        "edit": "Modifica",
+        "deleteTitle": "Eliminare «{name}»?"
+    },
+    "share": {
+        "empty": "Nessuna skill da condividere",
+        "inBrain": "Nel Brain"
+    },
+    "table": {
+        "empty": "Nessuna riga",
+        "range": "Da {from} a {to} di {total}",
+        "previous": "Precedente",
+        "next": "Successivo"
+    }
+}

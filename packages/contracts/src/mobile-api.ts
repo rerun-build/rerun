@@ -6,7 +6,25 @@ import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
 import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
-import { brainRevertRequestSchema } from './brain.js'
+import { brainConfirmSectionsSchema, brainItemMetaPatchSchema, brainPageResponseSchema, brainProposalResponseSchema, brainProposalsListSchema, brainRevertRequestSchema, brainRevisionContentSchema } from './brain.js'
+import {
+    brainOverviewSchema,
+    brainPageSaveSchema,
+    brainProposalDecisionSchema,
+    brainPublishedListSchema,
+    brainSeedRequestSchema,
+    brainSkillAudienceRequestSchema,
+    brainSkillShareRequestSchema,
+    brainSkillsViewSchema,
+    brainSkillViewSchema,
+    brainSkillWriteSchema,
+    shareableSkillsSchema,
+    sharedFilesQuerySchema,
+    sharedFilesSchema,
+    sharedTableQuerySchema,
+    sharedTablesSchema,
+} from './brain-app.js'
+import { brainSkillUpdateSchema } from './skill.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
@@ -39,7 +57,7 @@ import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema,
 import { coworkerStickerSchema, stickerIconSchema } from './coworker-look.js'
 import { savedCoworkerLookSchema, stickerIconPageQuerySchema, stickerIconPageSchema, stickerPictureSchema } from './sticker-catalog.js'
 import { coworkerFilesSchema } from './file.js'
-import { coworkerTableQuerySchema, coworkerTableSchema } from './engine-data.js'
+import { coworkerTableQuerySchema, coworkerTableSchema, engineDbRowsSchema } from './engine-data.js'
 import {
     foremanEngineConversationSchema,
     foremanEngineFilesSchema,
@@ -355,6 +373,29 @@ export const mobileApi = {
     clearMessageFeedback: hubEndpoint({ method: 'DELETE', path: '/api/v1/feedback/{id}', response: 'none' }),
     searchConversations: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/search', query: conversationSearchQuerySchema, response: z.array(conversationHitSchema) }),
     revertBrainPage: hubEndpoint({ method: 'POST', path: '/api/v1/brain/pages/{slug}/revert', body: brainRevertRequestSchema, response: 'none', errors: { 409: hubErrorSchema } }),
+
+    // The Brain screen: the web's Brain, read and written through the same actions.
+    getBrain: hubEndpoint({ method: 'GET', path: '/api/v1/brain', response: brainOverviewSchema }),
+    seedBrain: hubEndpoint({ method: 'POST', path: '/api/v1/brain/seed', body: brainSeedRequestSchema, response: 'none', errors: { 400: hubErrorSchema } }),
+    getBrainPage: hubEndpoint({ method: 'GET', path: '/api/v1/brain/pages/{slug}', response: brainPageResponseSchema, errors: { 404: hubErrorSchema } }),
+    saveBrainPage: hubEndpoint({ method: 'PUT', path: '/api/v1/brain/pages/{slug}', body: brainPageSaveSchema, response: brainPageResponseSchema, errors: { 409: hubErrorSchema } }),
+    deleteBrainPage: hubEndpoint({ method: 'DELETE', path: '/api/v1/brain/pages/{slug}', response: 'none' }),
+    setBrainPageMeta: hubEndpoint({ method: 'PATCH', path: '/api/v1/brain/pages/{slug}/meta', body: brainItemMetaPatchSchema, response: brainPageResponseSchema }),
+    confirmBrainSections: hubEndpoint({ method: 'POST', path: '/api/v1/brain/pages/{slug}/confirm', body: brainConfirmSectionsSchema, response: brainPageResponseSchema }),
+    getBrainRevision: hubEndpoint({ method: 'GET', path: '/api/v1/brain/pages/{slug}/revisions/{revisionId}', response: brainRevisionContentSchema, errors: { 404: hubErrorSchema } }),
+    listBrainProposals: hubEndpoint({ method: 'GET', path: '/api/v1/brain/proposals', response: brainProposalsListSchema }),
+    decideBrainProposal: hubEndpoint({ method: 'POST', path: '/api/v1/brain/proposals/{id}', body: brainProposalDecisionSchema, response: brainProposalResponseSchema }),
+    listBrainPublished: hubEndpoint({ method: 'GET', path: '/api/v1/brain/published', response: brainPublishedListSchema }),
+    listBrainSkills: hubEndpoint({ method: 'GET', path: '/api/v1/brain/skills', response: brainSkillsViewSchema }),
+    createBrainSkill: hubEndpoint({ method: 'POST', path: '/api/v1/brain/skills', body: brainSkillWriteSchema, response: brainSkillViewSchema }),
+    updateBrainSkill: hubEndpoint({ method: 'PATCH', path: '/api/v1/brain/skills/{slug}', body: brainSkillUpdateSchema, response: brainSkillViewSchema }),
+    deleteBrainSkill: hubEndpoint({ method: 'DELETE', path: '/api/v1/brain/skills/{slug}', response: 'none' }),
+    setBrainSkillAudience: hubEndpoint({ method: 'PUT', path: '/api/v1/brain/skills/{slug}/audience', body: brainSkillAudienceRequestSchema, response: brainSkillViewSchema }),
+    listShareableSkills: hubEndpoint({ method: 'GET', path: '/api/v1/brain/shareable-skills', response: shareableSkillsSchema }),
+    shareSkillToBrain: hubEndpoint({ method: 'POST', path: '/api/v1/brain/skill-shares', body: brainSkillShareRequestSchema, response: brainSkillViewSchema }),
+    listSharedFiles: hubEndpoint({ method: 'GET', path: '/api/v1/brain/files', query: sharedFilesQuerySchema, response: sharedFilesSchema }),
+    listSharedTables: hubEndpoint({ method: 'GET', path: '/api/v1/brain/tables', response: sharedTablesSchema }),
+    readSharedTable: hubEndpoint({ method: 'GET', path: '/api/v1/brain/tables/{table}', query: sharedTableQuerySchema, response: engineDbRowsSchema, errors: { 404: hubErrorSchema } }),
 
     getInbox: hubEndpoint({ method: 'GET', path: '/api/v1/inbox', response: inboxSchema }),
     // The teammates' mentions waiting for the caller, which the inbox lists among what needs them.

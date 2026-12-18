@@ -64,6 +64,7 @@ export function SideRail() {
                 <WorkspaceSwitcher width={inner} />
                 <Section title={t('rail.workspaceSection')}>
                     {!side?.docked && <SettingsRow label={t('rail.coworkers')} icon="users" accessory="chevron" onPress={() => leave()} />}
+                    {features?.brain !== false && <SettingsRow label={t('rail.brain')} icon="brain" accessory="chevron" onPress={() => leave(() => router.push('/brain'))} />}
                     {features?.vault !== false && <SettingsRow label={t('rail.vault')} icon="lock-keyhole" accessory="chevron" onPress={() => leave(() => openWebPanel('vault'))} />}
                 </Section>
                 <Section title={t('rail.moreSection')}>

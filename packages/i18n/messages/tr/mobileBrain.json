@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "Ara",
+    "compose": "Yeni",
+    "newPage": "Yeni sayfa",
+    "createSkill": "Yeni skill",
+    "newSkill": {
+        "title": "Yeni skill",
+        "name": "Ad",
+        "description": "Ne zaman kullanılır",
+        "body": "Talimatlar",
+        "add": "Brain'e ekle"
+    },
+    "importFiles": "Dosyaları içe aktar",
+    "proposals": "Öneriler",
+    "proposalsEmpty": "Her şey güncel",
+    "everyone": "Herkes",
+    "products": "Ürünler",
+    "boxes": "Boxes",
+    "untitledBox": "Adsız Box",
+    "sharedOutside": "Dışarıyla paylaşılanlar",
+    "published": "Yayınlananlar",
+    "publishedEmpty": "Henüz yayınlanan yok",
+    "shareSkill": "Bir coworker'ın skill'ini paylaş",
+    "noResults": "Sonuç yok",
+    "noFiles": "Henüz dosya yok",
+    "noTables": "Henüz tablo yok",
+    "loadFailed": "Yüklenemedi",
+    "noMachine": "Brain'iniz ilk coworker'ınızla gelir",
+    "outdated": "Brain'i burada açmak için makinenizi güncelleyin",
+    "seeding": "{brand} web sitenizi okuyor",
+    "fold": "Daralt",
+    "unfold": "Genişlet",
+    "tabs": {
+        "pages": "Sayfalar",
+        "skills": "Skill'ler",
+        "files": "Dosyalar",
+        "data": "Veriler"
+    },
+    "empty": {
+        "title": "Brain'iniz boş",
+        "body": "{brand} onu web sitenizden doldurur.",
+        "website": "Web sitesi",
+        "fill": "Web sitemden doldur",
+        "write": "Sayfa yaz"
+    },
+    "types": {
+        "company": "Şirket",
+        "offering": "Teklif",
+        "market": "Pazar",
+        "team": "Ekip",
+        "voice": "Ses",
+        "stack": "Araçlar",
+        "priorities": "Öncelikler",
+        "customer": "Müşteri",
+        "competitor": "Rakip",
+        "person": "Kişi",
+        "product": "Ürün",
+        "decision": "Karar",
+        "note": "Not"
+    },
+    "authors": {
+        "website": "Web siteniz"
+    },
+    "page": {
+        "untitled": "Adsız",
+        "box": "Box",
+        "tags": "Etiketler",
+        "addTag": "Etiket ekle",
+        "addedBy": "Ekleyen",
+        "type": "Tür",
+        "sources": "Kaynaklar",
+        "toVerify": "Doğrulanacak",
+        "confirm": "Onayla",
+        "modified": "Değiştirilme",
+        "emptyBody": "Yazmak için dokunun",
+        "saving": "Kaydediliyor…",
+        "done": "Bitti",
+        "history": "Sürüm geçmişi",
+        "more": "Daha fazla",
+        "delete": "Sil",
+        "cancel": "İptal",
+        "deleteTitle": "“{title}” silinsin mi?",
+        "deleteBody": "Coworker'lar bunu artık okumayacak.",
+        "conflict": "Bu sayfa başka yerde değişti. Yeniden yüklemek için dokunun.",
+        "proposalBanner": "{name} bir değişiklik öneriyor",
+        "backlinks": "{count, plural, one {# sayfa buraya bağlanıyor} other {# sayfa buraya bağlanıyor}}"
+    },
+    "editor": {
+        "placeholder": "Yazın veya + ile blok ekleyin",
+        "insert": "Blok ekle",
+        "linkPage": "Sayfaya bağlantı ver",
+        "hideKeyboard": "Klavyeyi gizle",
+        "divider": "Ayırıcı, kaldırmak için basılı tutun",
+        "kinds": {
+            "text": "Metin",
+            "heading": "Başlık",
+            "subheading": "Alt başlık",
+            "bullet": "Madde işaretli liste",
+            "number": "Numaralı liste",
+            "todo": "Yapılacaklar listesi",
+            "quote": "Alıntı",
+            "divider": "Ayırıcı",
+            "code": "Kod"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Yeni sayfa: {title}",
+        "headlineEdit": "Güncelleme: {title}",
+        "details": "Ayrıntılar",
+        "before": "Önce",
+        "after": "Sonra",
+        "nothingYet": "Henüz yok",
+        "removed": "Kaldırıldı",
+        "accept": "Kabul et",
+        "dismiss": "Reddet"
+    },
+    "history": {
+        "title": "Sürüm geçmişi",
+        "current": "Geçerli sürüm",
+        "empty": "Önceki sürüm yok",
+        "restore": "Geri yükle",
+        "restoreTitle": "Bu sürüm geri yüklensin mi?",
+        "cancel": "İptal"
+    },
+    "box": {
+        "readBy": "Okuyanlar",
+        "empty": "Bu Box boş"
+    },
+    "skill": {
+        "usedBy": "Kullananlar",
+        "everyone": "Herkes",
+        "nobody": "Kimse",
+        "edit": "Düzenle",
+        "deleteTitle": "“{name}” silinsin mi?"
+    },
+    "share": {
+        "empty": "Paylaşılacak skill yok",
+        "inBrain": "Brain'de"
+    },
+    "table": {
+        "empty": "Satır yok",
+        "range": "{from} ile {to} arası, toplam {total}",
+        "previous": "Önceki",
+        "next": "Sonraki"
+    }
+}

@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "Zoeken",
+    "compose": "Nieuw",
+    "newPage": "Nieuwe pagina",
+    "createSkill": "Nieuwe skill",
+    "newSkill": {
+        "title": "Nieuwe skill",
+        "name": "Naam",
+        "description": "Wanneer gebruiken",
+        "body": "Instructies",
+        "add": "Toevoegen aan de Brain"
+    },
+    "importFiles": "Bestanden importeren",
+    "proposals": "Voorstellen",
+    "proposalsEmpty": "Alles is bijgewerkt",
+    "everyone": "Iedereen",
+    "products": "Producten",
+    "boxes": "Boxes",
+    "untitledBox": "Naamloze Box",
+    "sharedOutside": "Extern gedeeld",
+    "published": "Gepubliceerd",
+    "publishedEmpty": "Nog niets gepubliceerd",
+    "shareSkill": "Deel de skill van een coworker",
+    "noResults": "Geen resultaten",
+    "noFiles": "Nog geen bestanden",
+    "noTables": "Nog geen tabellen",
+    "loadFailed": "Laden mislukt",
+    "noMachine": "Je Brain komt met je eerste coworker",
+    "outdated": "Werk je machine bij om de Brain hier te openen",
+    "seeding": "{brand} leest uw website",
+    "fold": "Inklappen",
+    "unfold": "Uitklappen",
+    "tabs": {
+        "pages": "Pagina's",
+        "skills": "Skills",
+        "files": "Bestanden",
+        "data": "Data"
+    },
+    "empty": {
+        "title": "Je Brain is leeg",
+        "body": "{brand} vult het vanuit uw website.",
+        "website": "Website",
+        "fill": "Vullen vanuit mijn website",
+        "write": "Pagina schrijven"
+    },
+    "types": {
+        "company": "Bedrijf",
+        "offering": "Aanbod",
+        "market": "Markt",
+        "team": "Team",
+        "voice": "Tone of voice",
+        "stack": "Tools",
+        "priorities": "Prioriteiten",
+        "customer": "Klant",
+        "competitor": "Concurrent",
+        "person": "Persoon",
+        "product": "Product",
+        "decision": "Besluit",
+        "note": "Notitie"
+    },
+    "authors": {
+        "website": "Je website"
+    },
+    "page": {
+        "untitled": "Naamloos",
+        "box": "Box",
+        "tags": "Tags",
+        "addTag": "Tag toevoegen",
+        "addedBy": "Toegevoegd door",
+        "type": "Type",
+        "sources": "Bronnen",
+        "toVerify": "Te controleren",
+        "confirm": "Bevestigen",
+        "modified": "Gewijzigd",
+        "emptyBody": "Tik om te schrijven",
+        "saving": "Opslaan…",
+        "done": "Klaar",
+        "history": "Versiegeschiedenis",
+        "more": "Meer",
+        "delete": "Verwijderen",
+        "cancel": "Annuleren",
+        "deleteTitle": "“{title}” verwijderen?",
+        "deleteBody": "Coworkers kunnen hem niet meer lezen.",
+        "conflict": "Deze pagina is elders gewijzigd. Tik om opnieuw te laden.",
+        "proposalBanner": "{name} stelt een wijziging voor",
+        "backlinks": "{count, plural, one {# pagina verwijst hiernaar} other {# pagina's verwijzen hiernaar}}"
+    },
+    "editor": {
+        "placeholder": "Schrijf, of tik op + voor een blok",
+        "insert": "Blok invoegen",
+        "linkPage": "Pagina koppelen",
+        "hideKeyboard": "Toetsenbord verbergen",
+        "divider": "Lijn, lang indrukken om te wissen",
+        "kinds": {
+            "text": "Tekst",
+            "heading": "Kop",
+            "subheading": "Subkop",
+            "bullet": "Opsommingslijst",
+            "number": "Genummerde lijst",
+            "todo": "Takenlijst",
+            "quote": "Citaat",
+            "divider": "Scheidingslijn",
+            "code": "Code"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Nieuwe pagina: {title}",
+        "headlineEdit": "Wijziging van {title}",
+        "details": "Details",
+        "before": "Voor",
+        "after": "Na",
+        "nothingYet": "Nog niets",
+        "removed": "Verwijderd",
+        "accept": "Accepteren",
+        "dismiss": "Negeren"
+    },
+    "history": {
+        "title": "Versiegeschiedenis",
+        "current": "Huidige versie",
+        "empty": "Geen eerdere versie",
+        "restore": "Herstellen",
+        "restoreTitle": "Deze versie herstellen?",
+        "cancel": "Annuleren"
+    },
+    "box": {
+        "readBy": "Gelezen door",
+        "empty": "Niets in deze Box"
+    },
+    "skill": {
+        "usedBy": "Gebruikt door",
+        "everyone": "Iedereen",
+        "nobody": "Niemand",
+        "edit": "Bewerken",
+        "deleteTitle": "“{name}” verwijderen?"
+    },
+    "share": {
+        "empty": "Geen skill om te delen",
+        "inBrain": "In de Brain"
+    },
+    "table": {
+        "empty": "Geen rijen",
+        "range": "{from} tot {to} van {total}",
+        "previous": "Vorige",
+        "next": "Volgende"
+    }
+}

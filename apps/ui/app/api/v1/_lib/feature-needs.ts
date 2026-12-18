@@ -6,6 +6,7 @@ type MobileCall = keyof typeof mobileApi
 
 const connectApps: FeatureNeed = { feature: 'connectApps' }
 const aiProviders: FeatureNeed = { feature: 'aiProviders' }
+const brain: FeatureNeed = { feature: 'brain' }
 
 // What a call of the mobile app needs of the features the organization running the workspace leaves
 // its client. The app shows what the hub answers: a closed feature is a 403 it already handles.
@@ -47,7 +48,28 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     getPublishedLink: { feature: 'publish' },
     makePublishedLinkPublic: { feature: 'publish' },
     dismissPublishedAccessRequest: { feature: 'publish' },
-    revertBrainPage: { feature: 'brain' },
+    revertBrainPage: brain,
+    getBrain: brain,
+    seedBrain: brain,
+    getBrainPage: brain,
+    saveBrainPage: brain,
+    deleteBrainPage: brain,
+    setBrainPageMeta: brain,
+    confirmBrainSections: brain,
+    getBrainRevision: brain,
+    listBrainProposals: brain,
+    decideBrainProposal: brain,
+    listBrainPublished: brain,
+    listBrainSkills: brain,
+    createBrainSkill: brain,
+    updateBrainSkill: brain,
+    deleteBrainSkill: brain,
+    setBrainSkillAudience: brain,
+    listShareableSkills: brain,
+    shareSkillToBrain: brain,
+    listSharedFiles: brain,
+    listSharedTables: brain,
+    readSharedTable: brain,
     createAiConnection: aiProviders,
     updateAiConnection: aiProviders,
     deleteAiConnection: aiProviders,

@@ -145,6 +145,19 @@ function App() {
                                             <Stack.Screen name="connectors/connect" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="connectors/entry" options={sheetOptions(scheme, 'fitToContents')} />
                                             <Stack.Screen name="box/[id]" />
+                                            <Stack.Screen name="brain/index" />
+                                            <Stack.Screen name="brain/page/[slug]" />
+                                            <Stack.Screen name="brain/new-page" />
+                                            <Stack.Screen name="brain/history/[slug]/index" />
+                                            <Stack.Screen name="brain/history/[slug]/[revisionId]" />
+                                            <Stack.Screen name="brain/proposals" />
+                                            <Stack.Screen name="brain/box/[id]" />
+                                            <Stack.Screen name="brain/skill/[slug]" />
+                                            <Stack.Screen name="brain/new-skill" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="brain/share-skill" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="brain/files" />
+                                            <Stack.Screen name="brain/table/[name]" />
+                                            <Stack.Screen name="brain/published" />
                                             <Stack.Screen name="coworker/[id]/routines" />
                                             <Stack.Screen name="coworker/[id]/notifications" />
                                             <Stack.Screen name="coworker/[id]/look" options={sheetOptions(scheme, [1])} />

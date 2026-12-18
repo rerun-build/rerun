@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "Search",
+    "compose": "New",
+    "newPage": "New page",
+    "createSkill": "New skill",
+    "newSkill": {
+        "title": "New skill",
+        "name": "Name",
+        "description": "When to use it",
+        "body": "Instructions",
+        "add": "Add to the Brain"
+    },
+    "importFiles": "Import files",
+    "proposals": "Proposals",
+    "proposalsEmpty": "All up to date",
+    "everyone": "Everyone",
+    "products": "Products",
+    "boxes": "Boxes",
+    "untitledBox": "Untitled Box",
+    "sharedOutside": "Shared outside",
+    "published": "Published",
+    "publishedEmpty": "Nothing published yet",
+    "shareSkill": "Share a coworker's skill",
+    "noResults": "No results",
+    "noFiles": "No files yet",
+    "noTables": "No tables yet",
+    "loadFailed": "Couldn't load",
+    "noMachine": "Your Brain arrives with your first coworker",
+    "outdated": "Update your machine to open the Brain here",
+    "seeding": "{brand} is reading your website",
+    "fold": "Fold",
+    "unfold": "Unfold",
+    "tabs": {
+        "pages": "Pages",
+        "skills": "Skills",
+        "files": "Files",
+        "data": "Data"
+    },
+    "empty": {
+        "title": "Your Brain is empty",
+        "body": "{brand} fills it from your website.",
+        "website": "Website",
+        "fill": "Fill from my website",
+        "write": "Write a page"
+    },
+    "types": {
+        "company": "Company",
+        "offering": "Offering",
+        "market": "Market",
+        "team": "Team",
+        "voice": "Voice",
+        "stack": "Tools",
+        "priorities": "Priorities",
+        "customer": "Customer",
+        "competitor": "Competitor",
+        "person": "Person",
+        "product": "Product",
+        "decision": "Decision",
+        "note": "Note"
+    },
+    "authors": {
+        "website": "Your website"
+    },
+    "page": {
+        "untitled": "Untitled",
+        "box": "Box",
+        "tags": "Tags",
+        "addTag": "Add a tag",
+        "addedBy": "Added by",
+        "type": "Type",
+        "sources": "Sources",
+        "toVerify": "To verify",
+        "confirm": "Confirm",
+        "modified": "Modified",
+        "emptyBody": "Tap to write",
+        "saving": "Saving…",
+        "done": "Done",
+        "history": "Version history",
+        "more": "More",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "deleteTitle": "Delete “{title}”?",
+        "deleteBody": "Coworkers will no longer read it.",
+        "conflict": "This page changed elsewhere. Tap to load it again.",
+        "proposalBanner": "{name} proposes a change",
+        "backlinks": "{count, plural, one {# page links here} other {# pages link here}}"
+    },
+    "editor": {
+        "placeholder": "Write, or tap + for a block",
+        "insert": "Insert a block",
+        "linkPage": "Link a page",
+        "hideKeyboard": "Hide the keyboard",
+        "divider": "Divider, touch and hold to remove",
+        "kinds": {
+            "text": "Text",
+            "heading": "Heading",
+            "subheading": "Subheading",
+            "bullet": "Bulleted list",
+            "number": "Numbered list",
+            "todo": "To-do list",
+            "quote": "Quote",
+            "divider": "Divider",
+            "code": "Code"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "New page: {title}",
+        "headlineEdit": "Update to {title}",
+        "details": "Details",
+        "before": "Before",
+        "after": "After",
+        "nothingYet": "Nothing yet",
+        "removed": "Removed",
+        "accept": "Accept",
+        "dismiss": "Dismiss"
+    },
+    "history": {
+        "title": "Version history",
+        "current": "Current version",
+        "empty": "No earlier version",
+        "restore": "Restore",
+        "restoreTitle": "Restore this version?",
+        "cancel": "Cancel"
+    },
+    "box": {
+        "readBy": "Read by",
+        "empty": "Nothing in this Box"
+    },
+    "skill": {
+        "usedBy": "Used by",
+        "everyone": "Everyone",
+        "nobody": "Nobody",
+        "edit": "Edit",
+        "deleteTitle": "Delete “{name}”?"
+    },
+    "share": {
+        "empty": "No skill to share",
+        "inBrain": "In the Brain"
+    },
+    "table": {
+        "empty": "No rows",
+        "range": "{from} to {to} of {total}",
+        "previous": "Previous",
+        "next": "Next"
+    }
+}

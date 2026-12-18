@@ -1,8 +1,9 @@
-import type { BrainProposal } from '@rerun/contracts'
+import type { BrainProposal } from './brain.js'
 
-export type Section = { heading: string | null; body: string }
+// A page's sections and what a proposal changes in them, read by the web's review cards and the app's.
+export type BrainSection = { heading: string | null; body: string }
 
-export type SectionChange = {
+export type BrainSectionChange = {
     key: string
     heading: string | null
     kind: 'added' | 'removed' | 'changed' | 'same'
@@ -25,8 +26,8 @@ const normalizeBody = (body: string) =>
 
 // The page title already sits above the page, so a `# Title` line the agent adds is formatting,
 // not content. Only `##` and deeper split the page.
-export function sectionsOf(markdown: string): Section[] {
-    const sections: Section[] = [{ heading: null, body: '' }]
+export function sectionsOf(markdown: string): BrainSection[] {
+    const sections: BrainSection[] = [{ heading: null, body: '' }]
     for (const line of markdown.split('\n')) {
         const heading = HEADING.exec(line)
         if (heading && heading[1].length === 1) continue
@@ -38,9 +39,9 @@ export function sectionsOf(markdown: string): Section[] {
 
 const keyOf = (heading: string | null) => (heading ?? '').trim().toLowerCase()
 
-export function sectionChanges(before: string | null, after: string): SectionChange[] {
+export function sectionChanges(before: string | null, after: string): BrainSectionChange[] {
     const beforeSections = new Map(sectionsOf(before ?? '').map(section => [keyOf(section.heading), section]))
-    const changes: SectionChange[] = []
+    const changes: BrainSectionChange[] = []
     for (const section of sectionsOf(after)) {
         const key = keyOf(section.heading)
         const previous = beforeSections.get(key)
@@ -52,7 +53,7 @@ export function sectionChanges(before: string | null, after: string): SectionCha
     return changes
 }
 
-export const changedOnly = (changes: SectionChange[]) => changes.filter(change => change.kind !== 'same')
+export const changedOnly = (changes: BrainSectionChange[]) => changes.filter(change => change.kind !== 'same')
 
 export const proposalChanges = (proposal: BrainProposal) => changedOnly(sectionChanges(proposal.currentContent, proposal.content))
 

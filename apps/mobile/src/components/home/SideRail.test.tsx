@@ -52,17 +52,20 @@ describe('the side rail', () => {
         expect(screen.getByText('Acme · Pro · 6 coworkers')).toBeTruthy()
     })
 
-    it('opens the settings, and the Vault on the web', async () => {
+    it('opens the settings, the Brain, and the Vault on the web', async () => {
         await render(<SideRail />)
         await fireEvent.press(screen.getByText('Settings'))
         expect(router.push).toHaveBeenCalledWith('/settings')
+        await fireEvent.press(screen.getByText('Brain'))
+        expect(router.push).toHaveBeenCalledWith('/brain')
         await fireEvent.press(screen.getByText('Vault and connectors'))
         expect(new URL(jest.mocked(WebBrowser.openBrowserAsync).mock.calls.at(-1)![0]).searchParams.get('panel')).toBe('vault')
     })
 
     it('leaves out what the organization switched off', async () => {
-        mockMe.workspace = { ...mockMe.workspace, features: { vault: false } }
+        mockMe.workspace = { ...mockMe.workspace, features: { brain: false, vault: false } }
         await render(<SideRail />)
+        expect(screen.queryByText('Brain')).toBeNull()
         expect(screen.queryByText('Vault and connectors')).toBeNull()
         expect(screen.getByText('Coworkers')).toBeTruthy()
     })
@@ -74,7 +77,7 @@ describe('the side rail', () => {
             </ProvideSide>
         )
         expect(screen.queryByText('Coworkers')).toBeNull()
-        expect(screen.getByText('Settings')).toBeTruthy()
+        expect(screen.getByText('Brain')).toBeTruthy()
     })
 
     it('signs out from the account menu', async () => {

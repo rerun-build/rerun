@@ -1,6 +1,6 @@
 'use client'
 
-import { createBrainSkillAction, deleteBrainSkillAction, listShareableSkillsAction, setBrainSkillAudienceAction, setBrainSkillEditorsAction, updateBrainSkillAction, type ShareableSkills } from '@/app/api/_actions/brain.actions'
+import { createBrainSkillAction, deleteBrainSkillAction, listShareableSkillsAction, setBrainSkillAudienceAction, setBrainSkillEditorsAction, updateBrainSkillAction } from '@/app/api/_actions/brain.actions'
 import { BrainAddedBy } from '@/components/brain/BrainItemProperties'
 import { PageColumn, PageProperty } from '@/components/brain/BrainPageParts'
 import { BrainTopBar, type BrainCrumb } from '@/components/brain/BrainTopBar'
@@ -23,7 +23,7 @@ import { FileTextIcon, LayersIcon, PencilIcon, PlusIcon, Share2Icon, Trash2Icon 
 import { cn } from '@/lib/utils'
 import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { shortRelativeTime } from '@rerun/i18n/format'
-import type { BrainSkill } from '@rerun/contracts'
+import type { BrainSkill, ShareableSkills } from '@rerun/contracts'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge } from '@rerun/ui/primitives'
 import { Markdown } from '@rerun/ui/markdown'

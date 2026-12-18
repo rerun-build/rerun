@@ -11,10 +11,9 @@ import { reasonOf, toggleCoworker, type SkillAudience } from '@/lib/brain/skill-
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
-import type { BrainBox, BrainCoworker } from '@/lib/brain/items'
 import { connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
 import { selectMany } from '@/supabase/supabase-helpers'
-import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageSummary, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type SkillSummary } from '@rerun/contracts'
+import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type BrainBox, type BrainCoworker, type BrainOverview, type BrainSkillsView, type ShareableSkills } from '@rerun/contracts'
 import { failure, failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal } from '@/lib/i18n/action-error'
 import { sitsInABox } from '@/lib/agents/in-box'
 import { brainProposalPayload, emitCoworkerEvent } from '@/lib/webhooks/hub-events'
@@ -29,12 +28,6 @@ async function authorContext() {
     const [conn, author] = await Promise.all([getWorkspaceConnection(ctx.workspace.id), brainAuthorOf({ ...ctx, email: ctx.userEmail })])
     return { conn, author, workspaceId: ctx.workspace.id }
 }
-
-// A workspace gets its machine when its first coworker is built: until then, an onboarding user who
-// opens the Brain reaches a workspace with nowhere to keep it.
-export type BrainOverview =
-    | { available: true; pages: BrainPageSummary[]; openProposals: number; boxes: BrainBox[]; coworkers: BrainCoworker[]; files: BrainFileMeta[]; skills: BrainSkill[]; skillsAvailable: boolean; audienceAvailable: boolean; editorsAvailable: boolean }
-    | { available: false; reason: 'no_machine' | 'outdated' }
 
 // The Boxes the person can open, in the order of the sidebar, and the coworkers sitting in them: a
 // Box they cannot open stays out of the Brain's list, and its items read as filed for everyone.
@@ -267,9 +260,7 @@ const isConflict = (err: unknown) => err instanceof engine.EngineRequestError &&
 // For a coworker's Skills tab: the Brain's skills, who uses them, and the Boxes and coworkers they
 // name. `available` is false on an engine from before them, `audienceAvailable` on one from before
 // their audience.
-export type BrainSkillsForTab = { available: boolean; audienceAvailable: boolean; skills: BrainSkill[]; coworkers: BrainCoworker[]; boxes: BrainBox[] }
-
-export async function listBrainSkillsAction(): Promise<BrainSkillsForTab | null> {
+export async function listBrainSkillsAction(): Promise<BrainSkillsView | null> {
     try {
         const conn = await requireWorkspaceConnection()
         const { boxes, coworkers, workspaceId } = await readBoxes()
@@ -354,8 +345,6 @@ export async function deleteBrainSkillAction(slug: string): Promise<{ ok: boolea
 }
 
 // What each coworker the person can see holds of its own, apps' skills left out: they stay the app's.
-export type ShareableSkills = { coworker: BrainCoworker; canShare: boolean; skills: SkillSummary[] }
-
 export async function listShareableSkillsAction(): Promise<ShareableSkills[]> {
     try {
         const ctx = await requireWorkspaceContext()

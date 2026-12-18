@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "Căutare",
+    "compose": "Nou",
+    "newPage": "Pagină nouă",
+    "createSkill": "Skill nou",
+    "newSkill": {
+        "title": "Skill nou",
+        "name": "Nume",
+        "description": "Când se folosește",
+        "body": "Instrucțiuni",
+        "add": "Adăugați în Brain"
+    },
+    "importFiles": "Importați fișiere",
+    "proposals": "Propuneri",
+    "proposalsEmpty": "Totul este la zi",
+    "everyone": "Toți",
+    "products": "Produse",
+    "boxes": "Boxes",
+    "untitledBox": "Box fără titlu",
+    "sharedOutside": "Partajat în exterior",
+    "published": "Publicate",
+    "publishedEmpty": "Nimic publicat încă",
+    "shareSkill": "Partajați skill-ul unui coworker",
+    "noResults": "Niciun rezultat",
+    "noFiles": "Niciun fișier încă",
+    "noTables": "Niciun tabel încă",
+    "loadFailed": "Nu s-a putut încărca",
+    "noMachine": "Brain-ul vine odată cu primul coworker",
+    "outdated": "Actualizați mașina pentru a deschide Brain-ul aici",
+    "seeding": "{brand} citește site-ul dvs.",
+    "fold": "Restrângeți",
+    "unfold": "Extindeți",
+    "tabs": {
+        "pages": "Pagini",
+        "skills": "Skill-uri",
+        "files": "Fișiere",
+        "data": "Date"
+    },
+    "empty": {
+        "title": "Brain-ul este gol",
+        "body": "{brand} îl completează din site-ul dvs.",
+        "website": "Site web",
+        "fill": "Completați din site-ul meu",
+        "write": "Scrieți o pagină"
+    },
+    "types": {
+        "company": "Companie",
+        "offering": "Ofertă",
+        "market": "Piață",
+        "team": "Echipă",
+        "voice": "Ton",
+        "stack": "Instrumente",
+        "priorities": "Priorități",
+        "customer": "Client",
+        "competitor": "Concurent",
+        "person": "Persoană",
+        "product": "Produs",
+        "decision": "Decizie",
+        "note": "Notă"
+    },
+    "authors": {
+        "website": "Site-ul dumneavoastră"
+    },
+    "page": {
+        "untitled": "Fără titlu",
+        "box": "Box",
+        "tags": "Etichete",
+        "addTag": "Adăugați o etichetă",
+        "addedBy": "Adăugat de",
+        "type": "Tip",
+        "sources": "Surse",
+        "toVerify": "De verificat",
+        "confirm": "Confirmați",
+        "modified": "Modificat",
+        "emptyBody": "Atingeți pentru a scrie",
+        "saving": "Se salvează…",
+        "done": "Gata",
+        "history": "Istoricul versiunilor",
+        "more": "Mai multe",
+        "delete": "Ștergeți",
+        "cancel": "Anulați",
+        "deleteTitle": "Ștergeți „{title}”?",
+        "deleteBody": "Coworkerii nu o vor mai citi.",
+        "conflict": "Pagina a fost modificată în altă parte. Atingeți pentru a o reîncărca.",
+        "proposalBanner": "{name} propune o modificare",
+        "backlinks": "{count, plural, one {# pagină legată} few {# pagini legate} other {# de pagini legate}}"
+    },
+    "editor": {
+        "placeholder": "Scrieți sau atingeți + pentru un bloc",
+        "insert": "Inserați un bloc",
+        "linkPage": "Legați o pagină",
+        "hideKeyboard": "Ascundeți tastatura",
+        "divider": "Separator, țineți apăsat pentru a-l elimina",
+        "kinds": {
+            "text": "Text",
+            "heading": "Titlu",
+            "subheading": "Subtitlu",
+            "bullet": "Listă cu marcatori",
+            "number": "Listă numerotată",
+            "todo": "Listă de sarcini",
+            "quote": "Citat",
+            "divider": "Separator",
+            "code": "Cod"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Pagină nouă: {title}",
+        "headlineEdit": "Modificare: {title}",
+        "details": "Detalii",
+        "before": "Înainte",
+        "after": "După",
+        "nothingYet": "Nimic încă",
+        "removed": "Eliminat",
+        "accept": "Acceptați",
+        "dismiss": "Respingeți"
+    },
+    "history": {
+        "title": "Istoricul versiunilor",
+        "current": "Versiunea curentă",
+        "empty": "Nicio versiune anterioară",
+        "restore": "Restaurați",
+        "restoreTitle": "Restaurați această versiune?",
+        "cancel": "Anulați"
+    },
+    "box": {
+        "readBy": "Citit de",
+        "empty": "Nimic în acest Box"
+    },
+    "skill": {
+        "usedBy": "Folosit de",
+        "everyone": "Toți",
+        "nobody": "Nimeni",
+        "edit": "Editați",
+        "deleteTitle": "Ștergeți „{name}”?"
+    },
+    "share": {
+        "empty": "Niciun skill de partajat",
+        "inBrain": "În Brain"
+    },
+    "table": {
+        "empty": "Niciun rând",
+        "range": "{from} până la {to} din {total}",
+        "previous": "Anterior",
+        "next": "Următor"
+    }
+}

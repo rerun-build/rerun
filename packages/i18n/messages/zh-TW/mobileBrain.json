@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "搜尋",
+    "compose": "新增",
+    "newPage": "新增頁面",
+    "createSkill": "新增技能",
+    "newSkill": {
+        "title": "新增技能",
+        "name": "名稱",
+        "description": "使用時機",
+        "body": "指示",
+        "add": "新增至 Brain"
+    },
+    "importFiles": "匯入檔案",
+    "proposals": "提案",
+    "proposalsEmpty": "全部都是最新",
+    "everyone": "所有人",
+    "products": "產品",
+    "boxes": "Boxes",
+    "untitledBox": "未命名 Box",
+    "sharedOutside": "對外分享",
+    "published": "已發布",
+    "publishedEmpty": "尚無已發布內容",
+    "shareSkill": "分享同事的技能",
+    "noResults": "沒有結果",
+    "noFiles": "尚無檔案",
+    "noTables": "尚無表格",
+    "loadFailed": "無法載入",
+    "noMachine": "您的 Brain 會隨第一位同事一起到來",
+    "outdated": "請更新您的機器，以在此開啟 Brain",
+    "seeding": "{brand} 正在讀取您的網站",
+    "fold": "收合",
+    "unfold": "展開",
+    "tabs": {
+        "pages": "頁面",
+        "skills": "技能",
+        "files": "檔案",
+        "data": "資料"
+    },
+    "empty": {
+        "title": "您的 Brain 是空的",
+        "body": "{brand} 會根據您的網站填入。",
+        "website": "網站",
+        "fill": "從我的網站填入",
+        "write": "撰寫頁面"
+    },
+    "types": {
+        "company": "公司",
+        "offering": "產品服務",
+        "market": "市場",
+        "team": "團隊",
+        "voice": "語氣",
+        "stack": "工具",
+        "priorities": "優先事項",
+        "customer": "客戶",
+        "competitor": "競爭對手",
+        "person": "人員",
+        "product": "產品",
+        "decision": "決策",
+        "note": "筆記"
+    },
+    "authors": {
+        "website": "您的網站"
+    },
+    "page": {
+        "untitled": "未命名",
+        "box": "Box",
+        "tags": "標籤",
+        "addTag": "新增標籤",
+        "addedBy": "新增者",
+        "type": "類型",
+        "sources": "來源",
+        "toVerify": "待查證",
+        "confirm": "確認",
+        "modified": "修改於",
+        "emptyBody": "點一下即可撰寫",
+        "saving": "正在儲存…",
+        "done": "完成",
+        "history": "版本記錄",
+        "more": "更多",
+        "delete": "刪除",
+        "cancel": "取消",
+        "deleteTitle": "刪除「{title}」？",
+        "deleteBody": "同事將不再讀取它。",
+        "conflict": "此頁面已在別處變更。點一下以重新載入。",
+        "proposalBanner": "{name} 提議了一項變更",
+        "backlinks": "{count, plural, other {# 個頁面連結到此處}}"
+    },
+    "editor": {
+        "placeholder": "輸入內容，或點一下 + 新增區塊",
+        "insert": "插入區塊",
+        "linkPage": "連結頁面",
+        "hideKeyboard": "隱藏鍵盤",
+        "divider": "分隔線，長按可移除",
+        "kinds": {
+            "text": "文字",
+            "heading": "標題",
+            "subheading": "副標題",
+            "bullet": "項目符號清單",
+            "number": "編號清單",
+            "todo": "待辦清單",
+            "quote": "引用",
+            "divider": "分隔線",
+            "code": "程式碼"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "新頁面：{title}",
+        "headlineEdit": "更新 {title}",
+        "details": "詳細資料",
+        "before": "之前",
+        "after": "之後",
+        "nothingYet": "尚無",
+        "removed": "已移除",
+        "accept": "接受",
+        "dismiss": "略過"
+    },
+    "history": {
+        "title": "版本記錄",
+        "current": "目前版本",
+        "empty": "沒有更早的版本",
+        "restore": "還原",
+        "restoreTitle": "還原此版本？",
+        "cancel": "取消"
+    },
+    "box": {
+        "readBy": "讀取者",
+        "empty": "此 Box 中沒有內容"
+    },
+    "skill": {
+        "usedBy": "使用者",
+        "everyone": "所有人",
+        "nobody": "無人",
+        "edit": "編輯",
+        "deleteTitle": "刪除「{name}」？"
+    },
+    "share": {
+        "empty": "沒有可分享的技能",
+        "inBrain": "在 Brain 中"
+    },
+    "table": {
+        "empty": "沒有資料列",
+        "range": "第 {from} 至 {to} 筆，共 {total} 筆",
+        "previous": "上一頁",
+        "next": "下一頁"
+    }
+}

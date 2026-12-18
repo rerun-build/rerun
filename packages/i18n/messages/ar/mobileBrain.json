@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "بحث",
+    "compose": "جديد",
+    "newPage": "صفحة جديدة",
+    "createSkill": "مهارة جديدة",
+    "newSkill": {
+        "title": "مهارة جديدة",
+        "name": "الاسم",
+        "description": "متى تُستخدم",
+        "body": "التعليمات",
+        "add": "أضف إلى Brain"
+    },
+    "importFiles": "استيراد الملفات",
+    "proposals": "الاقتراحات",
+    "proposalsEmpty": "كل شيء محدّث",
+    "everyone": "الجميع",
+    "products": "المنتجات",
+    "boxes": "Boxes",
+    "untitledBox": "Box بلا عنوان",
+    "sharedOutside": "مشترك خارجيًا",
+    "published": "منشور",
+    "publishedEmpty": "لا شيء منشور بعد",
+    "shareSkill": "شارك مهارة زميل",
+    "noResults": "لا نتائج",
+    "noFiles": "لا ملفات بعد",
+    "noTables": "لا جداول بعد",
+    "loadFailed": "تعذّر التحميل",
+    "noMachine": "يصلك Brain مع أول زميل لك",
+    "outdated": "حدّث جهازك لفتح Brain هنا",
+    "seeding": "{brand} يقرأ موقعك",
+    "fold": "طيّ",
+    "unfold": "توسيع",
+    "tabs": {
+        "pages": "الصفحات",
+        "skills": "المهارات",
+        "files": "الملفات",
+        "data": "البيانات"
+    },
+    "empty": {
+        "title": "Brain فارغ",
+        "body": "يملؤه {brand} من موقعك.",
+        "website": "الموقع الإلكتروني",
+        "fill": "املأ من موقعي",
+        "write": "اكتب صفحة"
+    },
+    "types": {
+        "company": "الشركة",
+        "offering": "العرض",
+        "market": "السوق",
+        "team": "الفريق",
+        "voice": "الأسلوب",
+        "stack": "الأدوات",
+        "priorities": "الأولويات",
+        "customer": "العميل",
+        "competitor": "المنافس",
+        "person": "شخص",
+        "product": "المنتج",
+        "decision": "القرار",
+        "note": "ملاحظة"
+    },
+    "authors": {
+        "website": "موقعك الإلكتروني"
+    },
+    "page": {
+        "untitled": "بلا عنوان",
+        "box": "Box",
+        "tags": "الوسوم",
+        "addTag": "أضف وسمًا",
+        "addedBy": "أضافه",
+        "type": "النوع",
+        "sources": "المصادر",
+        "toVerify": "للتحقق",
+        "confirm": "تأكيد",
+        "modified": "تاريخ التعديل",
+        "emptyBody": "المس للكتابة",
+        "saving": "جارٍ الحفظ…",
+        "done": "تم",
+        "history": "سجل الإصدارات",
+        "more": "المزيد",
+        "delete": "حذف",
+        "cancel": "إلغاء",
+        "deleteTitle": "هل تريد حذف «{title}»؟",
+        "deleteBody": "لن يقرأها الزملاء بعد الآن.",
+        "conflict": "تغيّرت هذه الصفحة في مكان آخر. المس لإعادة تحميلها.",
+        "proposalBanner": "{name} يقترح تعديلًا",
+        "backlinks": "{count, plural, one {صفحة} two {صفحتان} few {# صفحات} other {# صفحة}}"
+    },
+    "editor": {
+        "placeholder": "اكتب، أو المس + لإضافة كتلة",
+        "insert": "أدرج كتلة",
+        "linkPage": "اربط صفحة",
+        "hideKeyboard": "أخفِ لوحة المفاتيح",
+        "divider": "فاصل، المس مطولًا لإزالته",
+        "kinds": {
+            "text": "نص",
+            "heading": "عنوان",
+            "subheading": "عنوان فرعي",
+            "bullet": "قائمة نقطية",
+            "number": "قائمة مرقّمة",
+            "todo": "قائمة مهام",
+            "quote": "اقتباس",
+            "divider": "فاصل",
+            "code": "شيفرة"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "صفحة جديدة: {title}",
+        "headlineEdit": "تحديث لـ {title}",
+        "details": "التفاصيل",
+        "before": "قبل",
+        "after": "بعد",
+        "nothingYet": "لا شيء بعد",
+        "removed": "محذوف",
+        "accept": "قبول",
+        "dismiss": "تجاهل"
+    },
+    "history": {
+        "title": "سجل الإصدارات",
+        "current": "الإصدار الحالي",
+        "empty": "لا إصدار سابق",
+        "restore": "استعادة",
+        "restoreTitle": "هل تريد استعادة هذا الإصدار؟",
+        "cancel": "إلغاء"
+    },
+    "box": {
+        "readBy": "قرأه",
+        "empty": "لا شيء في هذا Box"
+    },
+    "skill": {
+        "usedBy": "يستخدمها",
+        "everyone": "الجميع",
+        "nobody": "لا أحد",
+        "edit": "تعديل",
+        "deleteTitle": "هل تريد حذف «{name}»؟"
+    },
+    "share": {
+        "empty": "لا مهارة للمشاركة",
+        "inBrain": "في Brain"
+    },
+    "table": {
+        "empty": "لا صفوف",
+        "range": "{from} إلى {to} من {total}",
+        "previous": "السابق",
+        "next": "التالي"
+    }
+}

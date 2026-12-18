@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "Поиск",
+    "compose": "Создать",
+    "newPage": "Новая страница",
+    "createSkill": "Новый навык",
+    "newSkill": {
+        "title": "Новый навык",
+        "name": "Название",
+        "description": "Когда использовать",
+        "body": "Инструкции",
+        "add": "Добавить в Brain"
+    },
+    "importFiles": "Импортировать файлы",
+    "proposals": "Предложения",
+    "proposalsEmpty": "Всё актуально",
+    "everyone": "Все",
+    "products": "Продукты",
+    "boxes": "Boxes",
+    "untitledBox": "Box без названия",
+    "sharedOutside": "Доступно снаружи",
+    "published": "Опубликовано",
+    "publishedEmpty": "Пока ничего не опубликовано",
+    "shareSkill": "Поделиться навыком коллеги",
+    "noResults": "Ничего не найдено",
+    "noFiles": "Файлов пока нет",
+    "noTables": "Таблиц пока нет",
+    "loadFailed": "Не удалось загрузить",
+    "noMachine": "Brain появится вместе с первым коллегой",
+    "outdated": "Обновите машину, чтобы открыть Brain здесь",
+    "seeding": "{brand} читает ваш сайт",
+    "fold": "Свернуть",
+    "unfold": "Развернуть",
+    "tabs": {
+        "pages": "Страницы",
+        "skills": "Навыки",
+        "files": "Файлы",
+        "data": "Данные"
+    },
+    "empty": {
+        "title": "Brain пуст",
+        "body": "{brand} заполнит его по вашему сайту.",
+        "website": "Сайт",
+        "fill": "Заполнить по моему сайту",
+        "write": "Написать страницу"
+    },
+    "types": {
+        "company": "Компания",
+        "offering": "Предложение",
+        "market": "Рынок",
+        "team": "Команда",
+        "voice": "Стиль речи",
+        "stack": "Инструменты",
+        "priorities": "Приоритеты",
+        "customer": "Клиент",
+        "competitor": "Конкурент",
+        "person": "Человек",
+        "product": "Продукт",
+        "decision": "Решение",
+        "note": "Заметка"
+    },
+    "authors": {
+        "website": "Ваш сайт"
+    },
+    "page": {
+        "untitled": "Без названия",
+        "box": "Box",
+        "tags": "Теги",
+        "addTag": "Добавить тег",
+        "addedBy": "Добавил",
+        "type": "Тип",
+        "sources": "Источники",
+        "toVerify": "Нужно проверить",
+        "confirm": "Подтвердить",
+        "modified": "Изменено",
+        "emptyBody": "Нажмите, чтобы написать",
+        "saving": "Сохранение…",
+        "done": "Готово",
+        "history": "История версий",
+        "more": "Ещё",
+        "delete": "Удалить",
+        "cancel": "Отмена",
+        "deleteTitle": "Удалить «{title}»?",
+        "deleteBody": "Коллеги больше не смогут её читать.",
+        "conflict": "Страница изменена в другом месте. Нажмите, чтобы загрузить заново.",
+        "proposalBanner": "{name} предлагает изменение",
+        "backlinks": "{count, plural, one {# ссылка} few {# ссылки} many {# ссылок} other {# ссылки}}"
+    },
+    "editor": {
+        "placeholder": "Пишите или + для блока",
+        "insert": "Вставить блок",
+        "linkPage": "Ссылка на страницу",
+        "hideKeyboard": "Скрыть клавиатуру",
+        "divider": "Разделитель, удерживайте, чтобы удалить",
+        "kinds": {
+            "text": "Текст",
+            "heading": "Заголовок",
+            "subheading": "Подзаголовок",
+            "bullet": "Маркированный список",
+            "number": "Нумерованный список",
+            "todo": "Список задач",
+            "quote": "Цитата",
+            "divider": "Разделитель",
+            "code": "Код"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "Новая страница: {title}",
+        "headlineEdit": "Изменение: {title}",
+        "details": "Подробности",
+        "before": "До",
+        "after": "После",
+        "nothingYet": "Пока ничего",
+        "removed": "Удалено",
+        "accept": "Принять",
+        "dismiss": "Отклонить"
+    },
+    "history": {
+        "title": "История версий",
+        "current": "Текущая версия",
+        "empty": "Предыдущих версий нет",
+        "restore": "Восстановить",
+        "restoreTitle": "Восстановить эту версию?",
+        "cancel": "Отмена"
+    },
+    "box": {
+        "readBy": "Читают",
+        "empty": "В этом Box пусто"
+    },
+    "skill": {
+        "usedBy": "Используют",
+        "everyone": "Все",
+        "nobody": "Никто",
+        "edit": "Изменить",
+        "deleteTitle": "Удалить «{name}»?"
+    },
+    "share": {
+        "empty": "Нет навыков для публикации",
+        "inBrain": "В Brain"
+    },
+    "table": {
+        "empty": "Нет строк",
+        "range": "{from} до {to} из {total}",
+        "previous": "Назад",
+        "next": "Далее"
+    }
+}

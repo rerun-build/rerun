@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "חיפוש",
+    "compose": "חדש",
+    "newPage": "דף חדש",
+    "createSkill": "מיומנות חדשה",
+    "newSkill": {
+        "title": "מיומנות חדשה",
+        "name": "שם",
+        "description": "מתי להשתמש",
+        "body": "הוראות",
+        "add": "להוסיף ל-Brain"
+    },
+    "importFiles": "ייבוא קבצים",
+    "proposals": "הצעות",
+    "proposalsEmpty": "הכול מעודכן",
+    "everyone": "כולם",
+    "products": "מוצרים",
+    "boxes": "Boxes",
+    "untitledBox": "Box ללא שם",
+    "sharedOutside": "משותף החוצה",
+    "published": "פורסם",
+    "publishedEmpty": "עדיין לא פורסם דבר",
+    "shareSkill": "שיתוף מיומנות של עמית",
+    "noResults": "אין תוצאות",
+    "noFiles": "עדיין אין קבצים",
+    "noTables": "עדיין אין טבלאות",
+    "loadFailed": "הטעינה נכשלה",
+    "noMachine": "ה-Brain שלך מגיע עם העמית הראשון שלך",
+    "outdated": "עדכן את המכונה שלך כדי לפתוח כאן את ה-Brain",
+    "seeding": "{brand} קורא את האתר שלך",
+    "fold": "לכווץ",
+    "unfold": "להרחיב",
+    "tabs": {
+        "pages": "דפים",
+        "skills": "מיומנויות",
+        "files": "קבצים",
+        "data": "נתונים"
+    },
+    "empty": {
+        "title": "ה-Brain שלך ריק",
+        "body": "{brand} ממלא אותו מהאתר שלך.",
+        "website": "אתר",
+        "fill": "למלא מהאתר שלי",
+        "write": "לכתוב דף"
+    },
+    "types": {
+        "company": "חברה",
+        "offering": "הצעה",
+        "market": "שוק",
+        "team": "צוות",
+        "voice": "קול",
+        "stack": "כלים",
+        "priorities": "עדיפויות",
+        "customer": "לקוח",
+        "competitor": "מתחרה",
+        "person": "אדם",
+        "product": "מוצר",
+        "decision": "החלטה",
+        "note": "הערה"
+    },
+    "authors": {
+        "website": "האתר שלך"
+    },
+    "page": {
+        "untitled": "ללא כותרת",
+        "box": "Box",
+        "tags": "תגיות",
+        "addTag": "להוסיף תגית",
+        "addedBy": "נוסף על ידי",
+        "type": "סוג",
+        "sources": "מקורות",
+        "toVerify": "לאימות",
+        "confirm": "לאשר",
+        "modified": "שונה",
+        "emptyBody": "הקש כדי לכתוב",
+        "saving": "שומר…",
+        "done": "סיום",
+        "history": "היסטוריית גרסאות",
+        "more": "עוד",
+        "delete": "למחוק",
+        "cancel": "לבטל",
+        "deleteTitle": "למחוק את “{title}”?",
+        "deleteBody": "העמיתים כבר לא יקראו אותו.",
+        "conflict": "הדף השתנה במקום אחר. הקש כדי לטעון אותו מחדש.",
+        "proposalBanner": "{name} מציע שינוי",
+        "backlinks": "{count, plural, one {דף # מקשר לכאן} two {# דפים מקשרים לכאן} other {# דפים מקשרים לכאן}}"
+    },
+    "editor": {
+        "placeholder": "כתוב, או הקש על + להוספת בלוק",
+        "insert": "להוסיף בלוק",
+        "linkPage": "לקשר דף",
+        "hideKeyboard": "להסתיר את המקלדת",
+        "divider": "מפריד, לחיצה ארוכה להסרה",
+        "kinds": {
+            "text": "טקסט",
+            "heading": "כותרת",
+            "subheading": "כותרת משנה",
+            "bullet": "רשימת תבליטים",
+            "number": "רשימה ממוספרת",
+            "todo": "רשימת משימות",
+            "quote": "ציטוט",
+            "divider": "מפריד",
+            "code": "קוד"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "דף חדש: {title}",
+        "headlineEdit": "עדכון של {title}",
+        "details": "פרטים",
+        "before": "לפני",
+        "after": "אחרי",
+        "nothingYet": "עדיין כלום",
+        "removed": "הוסר",
+        "accept": "לאשר",
+        "dismiss": "לדחות"
+    },
+    "history": {
+        "title": "היסטוריית גרסאות",
+        "current": "גרסה נוכחית",
+        "empty": "אין גרסה קודמת",
+        "restore": "לשחזר",
+        "restoreTitle": "לשחזר את הגרסה הזו?",
+        "cancel": "לבטל"
+    },
+    "box": {
+        "readBy": "נקרא על ידי",
+        "empty": "אין כלום ב-Box הזה"
+    },
+    "skill": {
+        "usedBy": "בשימוש של",
+        "everyone": "כולם",
+        "nobody": "אף אחד",
+        "edit": "לערוך",
+        "deleteTitle": "למחוק את “{name}”?"
+    },
+    "share": {
+        "empty": "אין מיומנות לשיתוף",
+        "inBrain": "ב-Brain"
+    },
+    "table": {
+        "empty": "אין שורות",
+        "range": "{from} עד {to} מתוך {total}",
+        "previous": "הקודם",
+        "next": "הבא"
+    }
+}

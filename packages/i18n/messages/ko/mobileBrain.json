@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "검색",
+    "compose": "새로 만들기",
+    "newPage": "새 페이지",
+    "createSkill": "새 스킬",
+    "newSkill": {
+        "title": "새 스킬",
+        "name": "이름",
+        "description": "사용 시점",
+        "body": "지침",
+        "add": "Brain에 추가"
+    },
+    "importFiles": "파일 가져오기",
+    "proposals": "제안",
+    "proposalsEmpty": "모두 최신 상태예요",
+    "everyone": "모두",
+    "products": "제품",
+    "boxes": "Boxes",
+    "untitledBox": "제목 없는 Box",
+    "sharedOutside": "외부 공유",
+    "published": "게시됨",
+    "publishedEmpty": "아직 게시된 항목이 없어요",
+    "shareSkill": "동료의 스킬 공유",
+    "noResults": "결과 없음",
+    "noFiles": "아직 파일이 없어요",
+    "noTables": "아직 테이블이 없어요",
+    "loadFailed": "불러오지 못했어요",
+    "noMachine": "첫 동료와 함께 Brain이 생겨요",
+    "outdated": "여기서 Brain을 열려면 머신을 업데이트하세요",
+    "seeding": "{brand}이(가) 웹사이트를 읽고 있습니다",
+    "fold": "접기",
+    "unfold": "펼치기",
+    "tabs": {
+        "pages": "페이지",
+        "skills": "스킬",
+        "files": "파일",
+        "data": "데이터"
+    },
+    "empty": {
+        "title": "Brain이 비어 있어요",
+        "body": "{brand}이(가) 웹사이트에서 채웁니다.",
+        "website": "웹사이트",
+        "fill": "내 웹사이트로 채우기",
+        "write": "페이지 작성"
+    },
+    "types": {
+        "company": "회사",
+        "offering": "제공 서비스",
+        "market": "시장",
+        "team": "팀",
+        "voice": "말투",
+        "stack": "도구",
+        "priorities": "우선순위",
+        "customer": "고객",
+        "competitor": "경쟁사",
+        "person": "인물",
+        "product": "제품",
+        "decision": "결정",
+        "note": "메모"
+    },
+    "authors": {
+        "website": "내 웹사이트"
+    },
+    "page": {
+        "untitled": "제목 없음",
+        "box": "Box",
+        "tags": "태그",
+        "addTag": "태그 추가",
+        "addedBy": "추가한 사람",
+        "type": "유형",
+        "sources": "출처",
+        "toVerify": "확인 필요",
+        "confirm": "확인",
+        "modified": "수정됨",
+        "emptyBody": "탭해서 작성",
+        "saving": "저장 중…",
+        "done": "완료",
+        "history": "버전 기록",
+        "more": "더 보기",
+        "delete": "삭제",
+        "cancel": "취소",
+        "deleteTitle": "삭제할까요? “{title}”",
+        "deleteBody": "동료가 더 이상 읽지 못해요.",
+        "conflict": "다른 곳에서 이 페이지가 변경됐어요. 탭해서 다시 불러오세요.",
+        "proposalBanner": "변경 제안: {name}",
+        "backlinks": "{count, plural, other {#개 페이지가 여기에 링크해요}}"
+    },
+    "editor": {
+        "placeholder": "입력하거나 +를 탭해 블록 추가",
+        "insert": "블록 삽입",
+        "linkPage": "페이지 링크",
+        "hideKeyboard": "키보드 숨기기",
+        "divider": "구분선, 길게 눌러 삭제",
+        "kinds": {
+            "text": "텍스트",
+            "heading": "제목",
+            "subheading": "소제목",
+            "bullet": "글머리 기호 목록",
+            "number": "번호 목록",
+            "todo": "할 일 목록",
+            "quote": "인용",
+            "divider": "구분선",
+            "code": "코드"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "새 페이지: {title}",
+        "headlineEdit": "업데이트: {title}",
+        "details": "세부 정보",
+        "before": "변경 전",
+        "after": "변경 후",
+        "nothingYet": "아직 없음",
+        "removed": "삭제됨",
+        "accept": "수락",
+        "dismiss": "무시"
+    },
+    "history": {
+        "title": "버전 기록",
+        "current": "현재 버전",
+        "empty": "이전 버전 없음",
+        "restore": "복원",
+        "restoreTitle": "이 버전을 복원할까요?",
+        "cancel": "취소"
+    },
+    "box": {
+        "readBy": "읽는 동료",
+        "empty": "이 Box는 비어 있어요"
+    },
+    "skill": {
+        "usedBy": "사용하는 동료",
+        "everyone": "모두",
+        "nobody": "없음",
+        "edit": "편집",
+        "deleteTitle": "삭제할까요? “{name}”"
+    },
+    "share": {
+        "empty": "공유할 스킬이 없어요",
+        "inBrain": "Brain에 있음"
+    },
+    "table": {
+        "empty": "행 없음",
+        "range": "{from}~{to} / 총 {total}",
+        "previous": "이전",
+        "next": "다음"
+    }
+}

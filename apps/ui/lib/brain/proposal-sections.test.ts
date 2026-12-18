@@ -1,7 +1,7 @@
 import type { BrainProposal } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { englishTranslator } from '@/lib/i18n/english-translator'
-import { changedOnly, humanAgentName, proposalHeadline, sectionChanges, sectionsOf } from './proposal-sections'
+import { changedOnly, humanAgentName, proposalHeadline, sectionChanges, sectionsOf } from '@rerun/contracts'
 
 const proposal = (fields: Partial<BrainProposal>) => ({ title: 'Pricing', mode: 'edit', headline: null, ...fields }) as BrainProposal
 

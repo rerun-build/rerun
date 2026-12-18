@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "搜索",
+    "compose": "新建",
+    "newPage": "新建页面",
+    "createSkill": "新建技能",
+    "newSkill": {
+        "title": "新建技能",
+        "name": "名称",
+        "description": "使用时机",
+        "body": "说明",
+        "add": "添加到 Brain"
+    },
+    "importFiles": "导入文件",
+    "proposals": "提议",
+    "proposalsEmpty": "全部已是最新",
+    "everyone": "所有人",
+    "products": "产品",
+    "boxes": "Boxes",
+    "untitledBox": "未命名 Box",
+    "sharedOutside": "对外共享",
+    "published": "已发布",
+    "publishedEmpty": "暂无已发布内容",
+    "shareSkill": "分享同事的技能",
+    "noResults": "无结果",
+    "noFiles": "暂无文件",
+    "noTables": "暂无表格",
+    "loadFailed": "无法加载",
+    "noMachine": "您的 Brain 将随第一位同事一起到来",
+    "outdated": "请更新您的机器，以在此打开 Brain",
+    "seeding": "{brand} 正在读取您的网站",
+    "fold": "折叠",
+    "unfold": "展开",
+    "tabs": {
+        "pages": "页面",
+        "skills": "技能",
+        "files": "文件",
+        "data": "数据"
+    },
+    "empty": {
+        "title": "您的 Brain 是空的",
+        "body": "{brand} 会根据您的网站填充。",
+        "website": "网站",
+        "fill": "从我的网站填充",
+        "write": "写一个页面"
+    },
+    "types": {
+        "company": "公司",
+        "offering": "产品服务",
+        "market": "市场",
+        "team": "团队",
+        "voice": "语气",
+        "stack": "工具",
+        "priorities": "优先事项",
+        "customer": "客户",
+        "competitor": "竞争对手",
+        "person": "人员",
+        "product": "产品",
+        "decision": "决定",
+        "note": "笔记"
+    },
+    "authors": {
+        "website": "您的网站"
+    },
+    "page": {
+        "untitled": "未命名",
+        "box": "Box",
+        "tags": "标签",
+        "addTag": "添加标签",
+        "addedBy": "添加者",
+        "type": "类型",
+        "sources": "来源",
+        "toVerify": "待核实",
+        "confirm": "确认",
+        "modified": "修改于",
+        "emptyBody": "点按即可书写",
+        "saving": "正在保存…",
+        "done": "完成",
+        "history": "版本历史",
+        "more": "更多",
+        "delete": "删除",
+        "cancel": "取消",
+        "deleteTitle": "删除“{title}”？",
+        "deleteBody": "同事将不再读取它。",
+        "conflict": "此页面已在别处更改。点按以重新加载。",
+        "proposalBanner": "{name} 提议了一项更改",
+        "backlinks": "{count, plural, other {# 个页面链接到此处}}"
+    },
+    "editor": {
+        "placeholder": "输入内容，或点按 + 添加块",
+        "insert": "插入块",
+        "linkPage": "链接页面",
+        "hideKeyboard": "隐藏键盘",
+        "divider": "分隔线，长按可移除",
+        "kinds": {
+            "text": "文本",
+            "heading": "标题",
+            "subheading": "副标题",
+            "bullet": "项目符号列表",
+            "number": "编号列表",
+            "todo": "待办列表",
+            "quote": "引用",
+            "divider": "分隔线",
+            "code": "代码"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "新页面：{title}",
+        "headlineEdit": "更新 {title}",
+        "details": "详情",
+        "before": "之前",
+        "after": "之后",
+        "nothingYet": "暂无",
+        "removed": "已移除",
+        "accept": "接受",
+        "dismiss": "忽略"
+    },
+    "history": {
+        "title": "版本历史",
+        "current": "当前版本",
+        "empty": "没有更早的版本",
+        "restore": "恢复",
+        "restoreTitle": "恢复此版本？",
+        "cancel": "取消"
+    },
+    "box": {
+        "readBy": "读取者",
+        "empty": "此 Box 中没有内容"
+    },
+    "skill": {
+        "usedBy": "使用者",
+        "everyone": "所有人",
+        "nobody": "无人",
+        "edit": "编辑",
+        "deleteTitle": "删除“{name}”？"
+    },
+    "share": {
+        "empty": "没有可分享的技能",
+        "inBrain": "在 Brain 中"
+    },
+    "table": {
+        "empty": "无行",
+        "range": "第 {from} 至 {to} 项，共 {total} 项",
+        "previous": "上一页",
+        "next": "下一页"
+    }
+}

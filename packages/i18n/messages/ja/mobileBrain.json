@@ -1,0 +1,147 @@
+{
+    "title": "Brain",
+    "search": "検索",
+    "compose": "新規",
+    "newPage": "新規ページ",
+    "createSkill": "新しいスキル",
+    "newSkill": {
+        "title": "新しいスキル",
+        "name": "名前",
+        "description": "使うタイミング",
+        "body": "指示",
+        "add": "Brainに追加"
+    },
+    "importFiles": "ファイルを読み込む",
+    "proposals": "提案",
+    "proposalsEmpty": "すべて最新です",
+    "everyone": "全員",
+    "products": "製品",
+    "boxes": "Boxes",
+    "untitledBox": "無題のBox",
+    "sharedOutside": "外部に共有",
+    "published": "公開済み",
+    "publishedEmpty": "公開済みのものはありません",
+    "shareSkill": "コワーカーのスキルを共有",
+    "noResults": "結果なし",
+    "noFiles": "ファイルはまだありません",
+    "noTables": "テーブルはまだありません",
+    "loadFailed": "読み込めませんでした",
+    "noMachine": "最初のコワーカーと一緒にBrainが届きます",
+    "outdated": "ここでBrainを開くにはマシンを更新してください",
+    "seeding": "{brand} がウェブサイトを読み込んでいます",
+    "fold": "折りたたむ",
+    "unfold": "展開",
+    "tabs": {
+        "pages": "ページ",
+        "skills": "スキル",
+        "files": "ファイル",
+        "data": "データ"
+    },
+    "empty": {
+        "title": "Brainは空です",
+        "body": "{brand} がウェブサイトから作成します。",
+        "website": "ウェブサイト",
+        "fill": "ウェブサイトから作成",
+        "write": "ページを書く"
+    },
+    "types": {
+        "company": "会社",
+        "offering": "提供内容",
+        "market": "市場",
+        "team": "チーム",
+        "voice": "トーン",
+        "stack": "ツール",
+        "priorities": "優先事項",
+        "customer": "顧客",
+        "competitor": "競合",
+        "person": "人物",
+        "product": "製品",
+        "decision": "決定事項",
+        "note": "メモ"
+    },
+    "authors": {
+        "website": "あなたのウェブサイト"
+    },
+    "page": {
+        "untitled": "無題",
+        "box": "Box",
+        "tags": "タグ",
+        "addTag": "タグを追加",
+        "addedBy": "追加者",
+        "type": "種類",
+        "sources": "ソース",
+        "toVerify": "要確認",
+        "confirm": "確認",
+        "modified": "更新日",
+        "emptyBody": "タップして入力",
+        "saving": "保存中…",
+        "done": "完了",
+        "history": "バージョン履歴",
+        "more": "その他",
+        "delete": "削除",
+        "cancel": "キャンセル",
+        "deleteTitle": "「{title}」を削除しますか？",
+        "deleteBody": "コワーカーは読めなくなります。",
+        "conflict": "このページは別の場所で変更されました。タップして再読み込みします。",
+        "proposalBanner": "{name}が変更を提案しています",
+        "backlinks": "{count, plural, other {#ページからリンクされています}}"
+    },
+    "editor": {
+        "placeholder": "入力するか、+でブロックを追加",
+        "insert": "ブロックを挿入",
+        "linkPage": "ページをリンク",
+        "hideKeyboard": "キーボードを隠す",
+        "divider": "区切り線、長押しで削除",
+        "kinds": {
+            "text": "テキスト",
+            "heading": "見出し",
+            "subheading": "小見出し",
+            "bullet": "箇条書き",
+            "number": "番号付きリスト",
+            "todo": "ToDoリスト",
+            "quote": "引用",
+            "divider": "区切り線",
+            "code": "コード"
+        }
+    },
+    "proposal": {
+        "headlineCreate": "新規ページ：{title}",
+        "headlineEdit": "{title}の更新",
+        "details": "詳細",
+        "before": "変更前",
+        "after": "変更後",
+        "nothingYet": "まだありません",
+        "removed": "削除済み",
+        "accept": "承認",
+        "dismiss": "却下"
+    },
+    "history": {
+        "title": "バージョン履歴",
+        "current": "現在のバージョン",
+        "empty": "以前のバージョンはありません",
+        "restore": "復元",
+        "restoreTitle": "このバージョンを復元しますか？",
+        "cancel": "キャンセル"
+    },
+    "box": {
+        "readBy": "閲覧できるメンバー",
+        "empty": "このBoxは空です"
+    },
+    "skill": {
+        "usedBy": "使用中のコワーカー",
+        "everyone": "全員",
+        "nobody": "なし",
+        "edit": "編集",
+        "deleteTitle": "「{name}」を削除しますか？"
+    },
+    "share": {
+        "empty": "共有できるスキルはありません",
+        "inBrain": "Brainに追加済み"
+    },
+    "table": {
+        "empty": "行はありません",
+        "range": "{from}～{to}件目 / 全{total}件",
+        "previous": "前へ",
+        "next": "次へ"
+    }
+}
