@@ -1,4 +1,4 @@
-import { mkdir, stat } from 'node:fs/promises'
+import { stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
 import { asksForSudo, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
@@ -6,7 +6,7 @@ import type { ActivityEntry, WorkerLink, WorkerLinkState, WorkerLocalSettings, W
 import { ActivityLog } from './activity'
 import { RemoteFailure } from './failure'
 import { osOf, readFacts } from './facts'
-import { ComputerFiles, type FileScope } from './files'
+import { ComputerFiles, ensureFolder, type FileScope } from './files'
 import { Jobs } from './jobs'
 import { randomBytes } from 'node:crypto'
 import { LinkConnection } from './link-connection'
@@ -193,7 +193,7 @@ export class ComputerWorker {
 
     // A folder the command starts in: the working folder, a path under it, or an absolute one. It must exist.
     private async resolveCwd(cwd: string | undefined): Promise<string> {
-        await mkdir(this.settings.workDir, { recursive: true })
+        await ensureFolder(this.settings.workDir)
         if (!cwd) return this.settings.workDir
         const expanded = cwd === '~' || cwd.startsWith('~/') || cwd.startsWith('~\\') ? join(homedir(), cwd.slice(1)) : cwd
         const target = isAbsolute(expanded) ? expanded : resolve(this.settings.workDir, expanded)

@@ -17,6 +17,12 @@ const PART_SUFFIX = '.rerun-part'
 
 const isMissing = (err: unknown) => (err as NodeJS.ErrnoException).code === 'ENOENT'
 
+// A recursive mkdir of a drive root (`E:\`) fails with EPERM on Windows even though it exists.
+export async function ensureFolder(path: string): Promise<void> {
+    if ((await stat(path).catch(() => null))?.isDirectory()) return
+    await mkdir(path, { recursive: true })
+}
+
 export class ComputerFiles {
     constructor(
         private readonly os: RemoteOs,
@@ -112,7 +118,7 @@ export class ComputerFiles {
     async write(path: string, content: string, encoding: 'utf8' | 'base64', scope: FileScope) {
         const target = await this.check(path, scope)
         const data = Buffer.from(content, encoding)
-        await mkdir(dirname(target), { recursive: true })
+        await ensureFolder(dirname(target))
         const temporary = `${target}${PART_SUFFIX}`
         await writeFile(temporary, data)
         await rename(temporary, target)
@@ -143,7 +149,7 @@ export class ComputerFiles {
         const part = `${target}${PART_SUFFIX}`
         if (params.offset === 0) {
             if (!params.overwrite && (await stat(target).catch(() => null))) throw new RemoteFailure('busy', `${target} already exists: say if it may be replaced.`)
-            await mkdir(dirname(target), { recursive: true })
+            await ensureFolder(dirname(target))
             await rm(part, { force: true })
             await writeFile(part, '')
         }
