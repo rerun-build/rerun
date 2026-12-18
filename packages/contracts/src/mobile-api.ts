@@ -65,6 +65,7 @@ import { routineRunSchema, routinesViewSchema, updateRoutineSchema } from './rou
 import { connectTargetSchema, installedServiceSchema, installResultSchema, installServiceInputSchema, mcpServerViewSchema, resolvedServiceSchema, resolveServicesInputSchema, serviceSearchQuerySchema, serviceSearchResultSchema, signInClaimSchema } from './service.js'
 import { sessionSourceSchema } from './session.js'
 import { routineOfferDecidedSchema, routineOfferDecideRequestSchema, routineOfferReadSchema } from './routine-offer.js'
+import { conversationRoutineRunsSchema } from './routine-runs.js'
 import { skillProposalDecideRequestSchema, skillProposalSchema, skillProposalsListSchema } from './skill-proposal.js'
 import { skillSummariesViewSchema } from './skill.js'
 import { attachVaultAccountInputSchema, coworkerVaultAccountsSchema } from './vault.js'
@@ -340,6 +341,8 @@ export const mobileApi = {
     // 409 once it was answered, from this phone or elsewhere.
     getRoutineOffer: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/{id}/routine-offer', response: routineOfferReadSchema }),
     decideRoutineOffer: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/routine-offer', body: routineOfferDecideRequestSchema, response: routineOfferDecidedSchema, errors: { 409: hubErrorSchema } }),
+    // The runs of the routines that carry on this conversation, to fold those that wrote nothing.
+    listConversationRoutineRuns: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/{id}/routine-runs', response: conversationRoutineRunsSchema }),
     // The request a coworker or the Chief of Staff drafted for the Rerun team, as the card sends it.
     sendFeatureRequest: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/feature-requests', body: featureRequestSendSchema, response: 'none' }),
     getPublishedLink: hubEndpoint({ method: 'GET', path: '/api/v1/published/{slug}', response: publishedLinkReadSchema }),

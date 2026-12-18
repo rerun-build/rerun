@@ -101,6 +101,12 @@ describe('what an engine message stands for', () => {
         expect(events[0]).toMatchObject({ agentId: 'agent-row', dedupKey: 'run:run-1:run.completed', data: { run: { id: 'run-1', status: 'completed', answer: 'Here is the report.', url: `${ORIGIN}/?agent=agent-row&session=session-1` } } })
     })
 
+    // RER-1295
+    it('ends a routine check in its conversation that found nothing new, with no answer', () => {
+        const events = webhookEventsOfNotification(payload({ event: 'agent.schedule.completed', source: 'schedule', message: 'Schedule "Refunds" completed', metadata: { status: 'done', scheduleSlug: 'refunds', outcome: 'nothing_new' } }), AGENT, ORIGIN)
+        expect(events).toEqual([expect.objectContaining({ type: 'run.completed', data: { run: expect.objectContaining({ status: 'completed', source: 'schedule', answer: null, outcome: 'nothing_new' }) } })])
+    })
+
     it('tells a failure and a stop apart, with nothing said', () => {
         expect(webhookEventsOfNotification(payload({ kind: 'error', message: 'Stripe API returned 401', metadata: { errorCode: 'provider_error' } }), AGENT, ORIGIN)).toEqual([expect.objectContaining({ type: 'run.failed', data: { run: expect.objectContaining({ status: 'failed', error: 'Stripe API returned 401', error_code: 'provider_error' }) } })])
         expect(webhookEventsOfNotification(payload({ metadata: { status: 'cancelled' } }), AGENT, ORIGIN).map(event => event.type)).toEqual(['run.cancelled'])

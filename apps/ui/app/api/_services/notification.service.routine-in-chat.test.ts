@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, keeps, writeMethodOf } from '@/test/supabase-fake'
 
 type Row = Record<string, unknown>
-const state = vi.hoisted(() => ({ client: null as unknown, titled: [] as unknown[] }))
+const state = vi.hoisted(() => ({ client: null as unknown, titled: [] as unknown[], runEnds: [] as unknown[] }))
 
 vi.mock('next/server', () => ({ after: (task: () => unknown) => void task() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.client }))
@@ -20,6 +20,7 @@ vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: async
 vi.mock('./session-preview.service', () => ({ recordAgentReply: async () => {} }))
 vi.mock('./ai-account-alert.service', () => ({ alertSignedOutAccounts: async () => {}, closeReconnectedAccounts: async () => {} }))
 vi.mock('./chat.service', () => ({ ensureSessionRow: async () => 'session-1' }))
+vi.mock('./run-alert.service', () => ({ alertOnRunEnd: async (_workspaceId: number, end: unknown) => void state.runEnds.push(end) }))
 vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: async () => {}, workspaceHasWebhooks: async () => false }))
 
 const WORKSPACE = 24
@@ -46,7 +47,7 @@ function world() {
         return { data: rows }
     })
     state.client = db.client
-    return { sessions: tables.sessions }
+    return { sessions: tables.sessions, writes: db.writes }
 }
 
 const { markRunInConversation, recordNotification } = await import('./notification.service')
@@ -54,6 +55,7 @@ const sessionRow = (db: ReturnType<typeof world>, id: string) => db.sessions.fin
 
 beforeEach(() => {
     state.titled = []
+    state.runEnds = []
     vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
@@ -87,5 +89,47 @@ describe('a routine run in the chat it was created from', () => {
         } as never)
         expect(state.titled).toEqual([])
         expect(sessionRow(db, 'session-chat')).toMatchObject({ title: 'Test the export', automation_name: null, outcome: null })
+    })
+})
+
+// RER-1295: a check that found nothing new leaves no message in the chat, and tells nobody.
+describe('a routine check in the chat that found nothing new', () => {
+    it('puts the chat back to rest without filing a notification', async () => {
+        const db = world()
+        sessionRow(db, 'session-chat')!.status = 'working'
+        await recordNotification('token', {
+            event: 'agent.schedule.completed',
+            kind: 'done',
+            agentId: 'rita',
+            sessionId: 'engine-chat',
+            runId: 'run-2',
+            source: 'schedule',
+            message: 'Schedule "Refund requests" completed',
+            timestamp: '2026-12-17T10:31:00.000Z',
+            metadata: { source: 'schedule', status: 'done', scheduleSlug: 'refunds', outcome: 'nothing_new' },
+        } as never)
+        expect(sessionRow(db, 'session-chat')).toMatchObject({ status: 'idle', title: 'Test the export' })
+        expect(db.writes('notifications')).toEqual([])
+        expect(state.titled).toEqual([])
+        // It went through: the failure streak of its routine is closed.
+        expect(state.runEnds).toMatchObject([{ failed: false, event: 'agent.schedule.completed', metadata: { scheduleSlug: 'refunds' } }])
+    })
+
+    it('still files a failed check, and leaves the chat on its error', async () => {
+        const db = world()
+        sessionRow(db, 'session-chat')!.status = 'working'
+        await recordNotification('token', {
+            event: 'agent.schedule.completed',
+            kind: 'error',
+            agentId: 'rita',
+            sessionId: 'engine-chat',
+            runId: 'run-3',
+            source: 'schedule',
+            message: 'Schedule "Refund requests" failed: Gmail stopped answering',
+            timestamp: '2026-12-17T11:10:00.000Z',
+            metadata: { source: 'schedule', status: 'error', scheduleSlug: 'refunds', sourceName: 'Refund requests', error: 'Gmail stopped answering' },
+        } as never)
+        expect(sessionRow(db, 'session-chat')?.status).toBe('error')
+        expect(db.writes('notifications')).toMatchObject([{ method: 'insert', payload: { kind: 'error', engine_session_id: 'engine-chat', engine_run_id: 'run-3' } }])
     })
 })

@@ -12291,6 +12291,108 @@
                 "x-mobile-api": "decideRoutineOffer"
             }
         },
+        "/api/v1/conversations/{id}/routine-runs": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "routines": {
+                                            "items": {
+                                                "properties": {
+                                                    "enabled": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "nextRunAt": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "runs": {
+                                                        "items": {
+                                                            "properties": {
+                                                                "at": {
+                                                                    "type": "string"
+                                                                },
+                                                                "error": {
+                                                                    "nullable": true,
+                                                                    "type": "string"
+                                                                },
+                                                                "id": {
+                                                                    "type": "string"
+                                                                },
+                                                                "outcome": {
+                                                                    "enum": [
+                                                                        "wrote",
+                                                                        "nothing_new",
+                                                                        "failed"
+                                                                    ],
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "at",
+                                                                "outcome",
+                                                                "error"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "type": "array"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "slug",
+                                                    "name",
+                                                    "enabled",
+                                                    "nextRunAt",
+                                                    "runs"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "routines"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listConversationRoutineRuns"
+            }
+        },
         "/api/v1/conversations/{id}/skill-proposals": {
             "get": {
                 "parameters": [

@@ -59,12 +59,13 @@ export function webhookEventsOfNotification(payload: NotificationPayload, agent:
     const type = cancelled ? 'run.cancelled' : kind === 'done' ? 'run.completed' : kind === 'error' ? 'run.failed' : null
     if (!type) return []
     const runKey = payload.runId ?? `${payload.sessionId ?? agent.id}:${at}`
+    const nothingNew = metadata?.outcome === 'nothing_new'
     const run = {
         id: payload.runId ?? null,
         status: cancelled ? 'cancelled' : kind === 'done' ? 'completed' : 'failed',
         source: payload.source ?? (payload.event === 'agent.schedule.completed' ? 'schedule' : payload.event === 'agent.trigger.completed' ? 'trigger' : null),
         conversation_id: payload.sessionId ?? null,
-        answer: kind === 'done' && !cancelled ? clipText(metadata?.finalText ?? payload.message) : null,
+        answer: kind === 'done' && !cancelled && !nothingNew ? clipText(metadata?.finalText ?? payload.message) : null,
         error: kind === 'error' ? clipText(metadata?.error ?? payload.message) : null,
         error_code: metadataString(metadata, 'errorCode'),
         steps: typeof metadata?.stepCount === 'number' ? metadata.stepCount : null,
@@ -72,6 +73,8 @@ export function webhookEventsOfNotification(payload: NotificationPayload, agent:
         url,
         // A run paused on its spent subscription: the conversation carries on in a new run at this hour.
         ...(metadata?.status === 'paused' && { resumes_at: metadataString(metadata, 'resumesAt') }),
+        // A routine's check in its conversation that found nothing new, and wrote nothing there.
+        ...(nothingNew && { outcome: 'nothing_new' }),
     }
     const events: WebhookEmit[] = [{ type, agentId: agent.id, dedupKey: `run:${runKey}:${type}`, data: { run } }]
 

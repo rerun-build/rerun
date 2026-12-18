@@ -16,7 +16,7 @@ import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { offerRoutineAfterRun } from '@/app/api/_services/routine-offer.service'
 import { ALERT_STATE_OF_KIND, awaitedApp, holdsARun, incidentMessage, opensConversation } from '@/lib/notifications/incident-email'
 import { incidentKeyFor, resolvedIncidentKeysFor } from '@/lib/notifications/incidents'
-import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isCancelled, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, limitResumesAt, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
+import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isCancelled, isNothingNew, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, limitResumesAt, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { isPresent } from '@/lib/notifications/presence'
 import { emailReasonSentence } from '@/lib/notifications/reason-copy'
@@ -91,9 +91,13 @@ export async function recordNotification(token: string, payload: NotificationPay
         if (agent) await refreshCrewOnPhones(supabase, engine.workspaceId, { ...agent, address: agentAddress(agent) }, notification)
         return { ok: true }
     }
-    if (isQuietCompletion(notification)) {
+    // A routine's check that found nothing new also puts its conversation back to rest.
+    const nothingNew = isNothingNew(notification)
+    if (nothingNew || isQuietCompletion(notification)) {
+        if (nothingNew) await applySessionStatus(supabase, agent ?? null, notification)
         await resolveIncidents(supabase, resolvedIncidentKeysFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId }))
         if (agent) after(() => alertOnRunEnd(engine.workspaceId, { agent, event: notification.event, failed: false, engineSessionId: notification.sessionId ?? null, metadata: notification.metadata ?? null }))
+        if (agent && nothingNew) await refreshCrewOnPhones(supabase, engine.workspaceId, { ...agent, address: agentAddress(agent) }, notification)
         return { ok: true }
     }
     // What the apps and the notification rules call this coworker.

@@ -34,6 +34,12 @@ export function isQuietCompletion(notification: Pick<StoredNotification, 'event'
     return notification.kind === 'done' && isRunCompletion(notification.event) && (notification.metadata as { quiet?: unknown } | null)?.quiet === true
 }
 
+// A routine's run in its conversation that found nothing new (RER-1295): it left no message there, so
+// nobody is told, and its conversation only goes back to rest.
+export function isNothingNew(notification: Pick<StoredNotification, 'event' | 'kind' | 'metadata'>): boolean {
+    return notification.kind === 'done' && isRunCompletion(notification.event) && (notification.metadata as { outcome?: unknown } | null)?.outcome === 'nothing_new'
+}
+
 // The routine a script's run belongs to, read from its notification: that run has no conversation.
 export function scriptRoutineSlugOf(metadata: unknown): string | null {
     const { script, scheduleSlug } = (metadata ?? {}) as { script?: unknown; scheduleSlug?: unknown }
