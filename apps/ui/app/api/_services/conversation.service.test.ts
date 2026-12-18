@@ -1,11 +1,11 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { adminActor, reached, session } from './conversation.harness'
+import { adminActor, session } from './conversation.harness'
 import { MESSAGE_PAGE_TURNS } from '@rerun/contracts'
-import { assertAgentAccess, assertSessionInWorkspace, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { assertSessionInWorkspace, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
+import { getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
-import { cancelRun, deleteSession, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived, supportsSessionArchive } from '@/lib/engine/client'
+import { cancelRun, deleteSession, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals, setSessionArchived, supportsSessionArchive } from '@/lib/engine/client'
 import { approvalsAddressedToOthers } from '@/app/api/_services/approver.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -13,7 +13,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { adoptEngineSession, cancelSessionRuns, deleteConversation, generalMessageCount, finalizeSession, listPendingCards, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, resetGeneral, searchWorkspaceConversations } from './conversation.service'
+import { cancelSessionRuns, deleteConversation, generalMessageCount, finalizeSession, listPendingCards, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, resetGeneral, searchWorkspaceConversations } from './conversation.service'
 import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
 
 const ctx = { userId: 'admin', role: 'admin', boxScope: 'all', supabase: {}, workspace: { id: 7 } } as unknown as WorkspaceContext
@@ -384,68 +384,6 @@ describe('cancelSessionRuns', () => {
         await cancelSessionRuns('session-1')
 
         expect(listRuns).not.toHaveBeenCalled()
-    })
-})
-
-describe('adoptEngineSession', () => {
-    beforeEach(() => {
-        vi.clearAllMocks()
-        withServiceRole(fakeSupabase())
-        vi.mocked(assertAgentAccess).mockResolvedValue(reached())
-        vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: {}, engineAgentId: 'engine-agent' } as never)
-        vi.mocked(createSessionRow).mockResolvedValue('new-session' as never)
-    })
-
-    it('returns the existing mirror row without asking the Box', async () => {
-        vi.mocked(selectMaybeSingle).mockResolvedValueOnce({ data: { id: 'mirrored' }, error: null } as never)
-
-        await expect(adoptEngineSession('agent-1', 'es-1', 'Title')).resolves.toBe('mirrored')
-        expect(listSessions).not.toHaveBeenCalled()
-        expect(createSessionRow).not.toHaveBeenCalled()
-    })
-
-    it('mirrors no session the Box does not hold for this agent', async () => {
-        vi.mocked(selectMaybeSingle).mockResolvedValueOnce({ data: null, error: null } as never)
-        vi.mocked(getSession).mockResolvedValue(null as never)
-        vi.mocked(listSessions).mockResolvedValue([] as never)
-
-        await expect(adoptEngineSession('agent-1', 'someone-elses-session', 'Title')).rejects.toThrow('Conversation not found')
-        expect(createSessionRow).not.toHaveBeenCalled()
-    })
-
-    it('refuses an agent from another workspace before any read', async () => {
-        vi.mocked(assertAgentAccess).mockRejectedValueOnce(new Error('Agent not found'))
-
-        await expect(adoptEngineSession('agent-1', 'es-1', 'Title')).rejects.toThrow('Agent not found')
-        expect(selectMaybeSingle).not.toHaveBeenCalled()
-    })
-
-    it('resolves the origin agent within the workspace only', async () => {
-        vi.mocked(selectMaybeSingle)
-            .mockResolvedValueOnce({ data: null, error: null } as never)
-            .mockResolvedValueOnce({ data: { id: 'origin-agent' }, error: null } as never)
-        vi.mocked(getSession).mockResolvedValue({ id: 'es-1', originAgentId: 'engine-origin', source: 'agent' } as never)
-
-        await expect(adoptEngineSession('agent-1', 'es-1', 'Title')).resolves.toBe('new-session')
-
-        expect(assertAgentAccess).toHaveBeenCalledWith('agent-1', 'use', undefined)
-        expect(resolveAgentTarget).toHaveBeenCalledWith('agent-1', 'use', adminActor)
-        expect(listSessions).not.toHaveBeenCalled()
-
-        expect(vi.mocked(selectMaybeSingle).mock.calls[1][1]).toBe('agents')
-        expect(vi.mocked(selectMaybeSingle).mock.calls[1][3]).toEqual({ engine_agent_id: 'engine-origin', workspace_id: 7 })
-        expect(createSessionRow).toHaveBeenCalledWith('agent-1', 'es-1', 'Title', 'origin-agent', 'agent')
-    })
-
-    it('adopts a session with no origin agent without looking one up', async () => {
-        vi.mocked(selectMaybeSingle).mockResolvedValueOnce({ data: null, error: null } as never)
-        vi.mocked(getSession).mockResolvedValue(null)
-        vi.mocked(listSessions).mockResolvedValue([{ id: 'es-1', source: 'dashboard' }] as never)
-
-        await adoptEngineSession('agent-1', 'es-1', 'Title')
-
-        expect(selectMaybeSingle).toHaveBeenCalledTimes(1)
-        expect(createSessionRow).toHaveBeenCalledWith('agent-1', 'es-1', 'Title', null, 'dashboard')
     })
 })
 

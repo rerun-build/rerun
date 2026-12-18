@@ -6,13 +6,13 @@ import { useTranslations } from 'next-intl'
 import { type ReactNode, useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 
-import { findForemanThreadAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { renameForemanAction } from '@/app/api/_actions/foreman-name.actions'
 import { CoworkerEmail } from '@/components/agent/email/CoworkerEmail'
 import { AgentCard } from '@/components/agent/sheet/AgentCard'
 import { AgentView } from '@/components/agent/sheet/AgentView'
 import { WELCOME_ORB_SIZE } from '@/components/foreman/constants'
 import { ForemanCheckinsRow, ForemanCheckinsScreen } from '@/components/foreman/ForemanCheckins'
+import { openForemanRun } from '@/components/foreman/ForemanRoutines'
 import { EditableName } from '@/components/ui/editable-name'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useConnectorServices } from '@/hooks/useConnectorServices'
@@ -85,16 +85,13 @@ export function ForemanCard({ onClose, active = true, children }: { onClose: () 
 
     // A run of one of its routines is a thread of the member who reads it: theirs opens in its chat,
     // another member's stays with them.
+    const tRoutines = useTranslations('foreman.routines')
     const openRun = useCallback(
-        async (engineSessionId: string) => {
-            const threadId = await findForemanThreadAction(engineSessionId)
-            if (!threadId) return
-            const store = useForemanStore.getState()
-            store.setTab('assistant')
-            store.openThread(threadId)
-            onClose()
+        async (engineSessionId: string, title: string) => {
+            if (await openForemanRun(engineSessionId)) onClose()
+            else toast.success(tRoutines('started', { name: title }))
         },
-        [onClose],
+        [onClose, tRoutines],
     )
 
     return (
@@ -108,7 +105,7 @@ export function ForemanCard({ onClose, active = true, children }: { onClose: () 
                     onTabChange={setScreen}
                     onBack={() => setScreen(null)}
                     onClose={onClose}
-                    onOpenSession={sessionId => void openRun(sessionId)}
+                    onOpenSession={(sessionId, title) => void openRun(sessionId, title)}
                     avatar={<Orb size={BREADCRUMB_ORB_SIZE} paused />}
                     withoutTabs={WITHOUT_TABS}
                 />

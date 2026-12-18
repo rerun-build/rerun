@@ -10,6 +10,7 @@ import { type UsageFormat, useUsageFormat } from '@/components/usage/usage-direc
 import type { TokenCounts } from '@/components/usage/usage-model'
 import type { EngineRun } from '@/lib/engine/types'
 import { ArrowLeftIcon, Loader2Icon } from '@/lib/icons'
+import { agentKindOfEngineId, agentKindPolicy } from '@rerun/contracts'
 import { formatDate, formatNumber } from '@rerun/i18n/format'
 import { RunStatusBadge } from '@rerun/ui/monitoring'
 import { useLocale, useTranslations } from 'next-intl'
@@ -18,7 +19,10 @@ import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 
 // The Supabase mirror row is normally created by the engine's session webhook; adopting is
 // idempotent, and the single retry absorbs the insert race right after a run fires.
+// A run of a coworker whose conversations are each member's own is a thread the webhook writes for
+// the member who reads it: nothing is adopted, its opener finds that thread by the engine session.
 export async function adoptRunSession(agentId: string, engineSessionId: string, title: string): Promise<string> {
+    if (agentKindPolicy(agentKindOfEngineId(agentId)).conversations === 'per-member') return engineSessionId
     return adoptEngineSessionAction(agentId, engineSessionId, title).catch(() => adoptEngineSessionAction(agentId, engineSessionId, title))
 }
 

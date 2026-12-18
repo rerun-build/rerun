@@ -21,7 +21,7 @@ import type { EngineConnection, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
 import { historyEntryById, listAgentSessions, NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { formatDate } from '@rerun/i18n/format'
-import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, reportBestEffortFailure } from '@rerun/contracts'
+import { agentKindPolicy, ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -435,15 +435,19 @@ async function archiveOnEngine(sessionId: string, archived: boolean, actor?: Act
     if (archived) await cancelSessionRuns(sessionId, actor)
 }
 
-// Creates the Supabase mirror row for an engine-only session so it can be
-// opened and continued like a regular session. Idempotent per engine session.
+// Creates the Supabase mirror row for an engine-only session so it can be opened and continued like a
+// regular session. Idempotent per engine session. A coworker whose conversations are each member's own
+// has the thread the webhook wrote for one member: only the caller's comes back, none is written here.
 export async function adoptEngineSession(agentId: string, engineSessionId: string, title: string, actor?: Actor): Promise<string> {
     const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
-    const workspaceId = agent.workspace_id
     const supabase = createServiceRoleClient()
+    const perMember = agentKindPolicy(agent.kind).conversations === 'per-member'
+    if (perMember && caller.kind !== 'user') throw new AuthorizationError('conversationNotFound')
 
-    const { data: existing } = await selectMaybeSingle(supabase, 'sessions', ['id'] as const, { agent_id: agentId, engine_session_id: engineSessionId })
+    const owner = perMember && caller.kind === 'user' ? { owner_user_id: caller.userId } : {}
+    const { data: existing } = await selectMaybeSingle(supabase, 'sessions', ['id'] as const, { agent_id: agent.id, engine_session_id: engineSessionId, ...owner })
     if (existing) return existing.id
+    if (perMember) throw new AuthorizationError('conversationNotFound')
 
     const target = await resolveAgentTarget(agentId, 'use', caller)
     const session = (await getSession(target.conn, target.engineAgentId, engineSessionId)) ?? (await listSessions(target.conn, target.engineAgentId)).find(s => s.id === engineSessionId)
@@ -451,13 +455,8 @@ export async function adoptEngineSession(agentId: string, engineSessionId: strin
     // workspaces, so a made-up id would otherwise squat another workspace's session.
     if (!session) throw new AuthorizationError('conversationNotFound')
 
-    let originAgentId: string | null = null
-    if (session?.originAgentId) {
-        const { data: origin } = await selectMaybeSingle(supabase, 'agents', ['id'] as const, { engine_agent_id: session.originAgentId, workspace_id: workspaceId })
-        originAgentId = origin?.id ?? null
-    }
-
-    return createSessionRow(agentId, engineSessionId, title, originAgentId, session?.source)
+    const { data: origin } = session.originAgentId ? await selectMaybeSingle(supabase, 'agents', ['id'] as const, { engine_agent_id: session.originAgentId, workspace_id: agent.workspace_id }) : { data: null }
+    return createSessionRow(agent.id, engineSessionId, title, origin?.id ?? null, session.source)
 }
 
 export async function readSessionMessages(sessionId: string): Promise<HistoryMessage[]> {

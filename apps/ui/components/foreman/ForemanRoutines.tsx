@@ -2,6 +2,7 @@
 
 import { FOREMAN_AGENT_ID, sleep } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 
 import { listWorkspaceRoutinesAction, type WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
 import { findForemanThreadAction } from '@/app/api/_actions/foreman-conversation.actions'
@@ -39,22 +40,22 @@ function openEditor(routine: WorkspaceRoutine) {
 // The hub writes the thread of a run once the engine announces its session, a moment after it started.
 const THREAD_WAITS_MS = [0, 500, 1_000, 1_500, 2_500]
 
-// A run of one of its routines is a thread of the member who reads it: theirs opens in its chat, as it
-// does from its card; another member's stays with them.
-async function openForemanRun(engineSessionId: string) {
-    useForemanStore.getState().setTab('assistant')
+// A run of one of its routines is a thread of the member who reads it: theirs opens in its chat, from
+// this list as from its card. False when it is another member's, which stays with them.
+export async function openForemanRun(engineSessionId: string): Promise<boolean> {
     for (const wait of THREAD_WAITS_MS) {
         if (wait) await sleep(wait)
         const threadId = await findForemanThreadAction(engineSessionId).catch(() => null)
-        if (threadId) return useForemanStore.getState().openThread(threadId)
+        if (!threadId) continue
+        const store = useForemanStore.getState()
+        store.setTab('assistant')
+        store.openThread(threadId)
+        return true
     }
+    return false
 }
 
-function openRun(routine: WorkspaceRoutine, sessionId: string, runId: string) {
-    if (routine.agentId === FOREMAN_AGENT_ID) {
-        void openForemanRun(sessionId)
-        return
-    }
+function openCoworkerRun(routine: WorkspaceRoutine, sessionId: string, runId: string) {
     const board = useBoardStore.getState()
     board.focusAgentOnBoard(routine.agentId, 'chat')
     board.setPendingOpenSession({ agentId: routine.agentId, sessionId, runId, title: routine.name })
@@ -66,6 +67,10 @@ export function ForemanRoutines({ docked, active = true, className }: { docked: 
     const t = useTranslations('foreman.routines')
     const foremanName = useTranslations('workspaceView.foreman')('name', useForemanName())
     const agents = useBoardStore(state => state.agents)
+    const openRun = (routine: WorkspaceRoutine, sessionId: string, runId: string) => {
+        if (routine.agentId !== FOREMAN_AGENT_ID) return openCoworkerRun(routine, sessionId, runId)
+        void openForemanRun(sessionId).then(opened => opened || toast.success(t('started', { name: routine.name })))
+    }
     const list = useRoutines({ load: listWorkspaceRoutinesAction, enabled: active, onRunStarted: openRun })
 
     if (!list.routines) {
