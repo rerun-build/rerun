@@ -230,7 +230,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     for (const name of Object.keys(accountTools)) if (tools[name] !== accountTools[name]) ctx.logger.warn({ tool: name }, 'an engine tool replaced a foreman account tool of the same name')
     // A person behind the run: what their role does not hold is not offered, to this run nor, through
     // `call_agent`, to the coworkers it calls. The hub checks its own tools again.
-    if (ctx.permissions) for (const name of engineToolsDenied(ctx.permissions)) delete tools[name]
+    if (ctx.permissions) for (const name of engineToolsDenied(ctx.permissions, { foreman: ctx.agent.config.kind === 'foreman' })) delete tools[name]
 
     const heldBackTools = [...onDemand].map(([family, { description, names }]) => heldGroup(family, description, Object.fromEntries(names.filter(name => tools[name]).map(name => [name, tools[name]!])))).filter(group => group.tools.length > 0)
     const heldOwn = heldToolsOf(heldBackTools).length

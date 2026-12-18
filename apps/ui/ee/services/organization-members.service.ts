@@ -37,7 +37,8 @@ const isLegacyRole = (role: RoleRef): role is WorkspaceRole => role === 'admin' 
 export async function inviteWithRole(ctx: OrganizationContext, workspace: InviteScope['workspace'], email: string, role: RoleRef, boxScope: BoxScope, { notify = true }: { notify?: boolean } = {}): Promise<InviteResult> {
     const scope: InviteScope = { supabase: ctx.supabase, workspace, invitedBy: { userId: ctx.userId, email: null }, auditBy: BY_ORGANIZATION }
     const chosen = await resolveWorkspaceRole(ctx.supabase, workspace.id, role)
-    if (chosen) return inviteMember(scope, email, boxScope, legacyRoleOf(chosen.kind), { notify, roleId: chosen.id, roleLabel: roleLabelOf(chosen) })
+    // The legacy value an API client sends back as it read it leaves a pending invitation's role alone.
+    if (chosen) return inviteMember(scope, email, boxScope, legacyRoleOf(chosen.kind), { notify, roleId: chosen.id, roleLabel: roleLabelOf(chosen), asDefault: isLegacyRole(role) })
     // A workspace with no roles to read (a fixture: the database seeds every workspace) takes the legacy
     // value, which the database turns into its role.
     return isLegacyRole(role) ? inviteMember(scope, email, boxScope, role, { notify }) : failure('roleNotFound')

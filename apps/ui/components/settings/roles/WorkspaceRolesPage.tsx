@@ -152,6 +152,7 @@ function DeleteRoleDialog({ role, roles, heldBy, onCancel, onConfirm }: { role: 
                 ) : undefined
             }
             confirmLabel={t('confirm')}
+            confirmDisabled={heldBy > 0 && !replacementId}
             onConfirm={() => onConfirm(role, heldBy > 0 ? replacementId : null)}
         />
     )

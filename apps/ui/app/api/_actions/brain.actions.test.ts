@@ -13,7 +13,7 @@ import { listWorkspaceTablesAction } from './workspace-db.actions'
 import { listWorkspaceFilesAction } from './workspace-file.actions'
 
 vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
-vi.mock('@/app/api/_auth/permissions', () => ({ requirePermission: vi.fn(), spaceIdsWhereCan: vi.fn() }))
+vi.mock('@/app/api/_auth/permissions', () => ({ contextCan: () => true, requirePermission: vi.fn(), spaceIdsWhereCan: vi.fn() }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => ({ name: 'Nordlys' }) }))
 vi.mock('@/app/api/_auth/access', () => ({ actorFromContext: (ctx: unknown) => ctx, can: () => true, visibleSpaceIds: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))

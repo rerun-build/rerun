@@ -67,6 +67,7 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
     const copy = useBoxAccessCopy()
     const { opened, busy, profileOf, onCloseMember, onScopeChange, onBoxLevelChange, onRestrictBox } = props
     const canSetAccess = useCan('boxes.access')
+    const canSetScope = useCan('members.manage')
     const openedProfile = opened ? profileOf(opened.member.userId) : null
     const openedName = opened ? personLabel(openedProfile, opened.member.email, copy.teammate).title : ''
     useSettingsSubPage(
@@ -91,6 +92,7 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
                         profile={profileOf(opened.member.userId)}
                         access={opened.access}
                         viewerIsAdmin={canSetAccess}
+                        canSetScope={canSetScope}
                         busy={busy}
                         onScopeChange={scope => onScopeChange(opened.member, scope)}
                         onLevelChange={(box, level) => onBoxLevelChange(opened.member, box, level)}

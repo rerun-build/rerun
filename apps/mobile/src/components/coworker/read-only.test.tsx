@@ -71,15 +71,15 @@ describe('a coworker whose level is not known yet', () => {
     })
 })
 
-describe('a role that does not reach the routines', () => {
-    it('says why, without a failure to try again', async () => {
-        await render(<CoworkerRoutines name="Scout" routines={null} failed savingKeys={[]} runningKeys={[]} lock={ROLE} onToggle={() => {}} onRunNow={() => {}} onBack={() => {}} />)
+describe('a list of routines the hub refuses', () => {
+    it("says the hub's reason, without a failure to try again", async () => {
+        await render(<CoworkerRoutines name="Scout" routines={null} refusal="Your role doesn't allow this" savingKeys={[]} runningKeys={[]} lock={ROLE} onToggle={() => {}} onRunNow={() => {}} onBack={() => {}} />)
         expect(screen.getByText("Your role doesn't allow this")).toBeTruthy()
         expect(screen.queryByText(/Could not load/)).toBeNull()
     })
 
-    it('still shows a real failure to a role that reaches them', async () => {
-        await render(<CoworkerRoutines name="Scout" routines={null} failed savingKeys={[]} runningKeys={[]} lock={USE_ONLY} onToggle={() => {}} onRunNow={() => {}} onBack={() => {}} />)
+    it('still shows a failure that is not a refusal, whatever the role', async () => {
+        await render(<CoworkerRoutines name="Scout" routines={null} failed savingKeys={[]} runningKeys={[]} lock={ROLE} onToggle={() => {}} onRunNow={() => {}} onBack={() => {}} />)
         expect(screen.getByText(/Could not load/)).toBeTruthy()
     })
 })

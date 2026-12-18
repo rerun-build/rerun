@@ -5,7 +5,7 @@ import { DEFAULT_ROLE_PERMISSIONS } from '@rerun/contracts'
 import { saveForemanName } from '@/lib/foreman/profile'
 
 // Who the Chief of Staff invites arrives as a Member.
-const AS_MEMBER = { roleId: 'role-member', roleLabel: 'Member' }
+const AS_MEMBER = { roleId: 'role-member', roleLabel: 'Member', asDefault: true }
 
 const mocks = vi.hoisted(() => ({ inviteMember: vi.fn(), addVaultEntry: vi.fn(), readCompanySite: vi.fn(), saveCompanySite: vi.fn(), skipCompanySite: vi.fn() }))
 

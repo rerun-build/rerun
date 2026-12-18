@@ -1,7 +1,7 @@
 'use client'
 
 import { GROUP_ICONS, PERMISSION_GROUPS, type Role } from '@/components/settings/roles/permission-catalog'
-import { LevelCell, MatrixSkeleton, PermissionCheck, PermissionLabel, RolesMatrix, type RolesMatrixProps } from '@/components/settings/roles/RolesMatrix'
+import { LevelCell, MatrixSkeleton, checkReadOnlyReason, PermissionCheck, PermissionLabel, RolesMatrix, type RolesMatrixProps } from '@/components/settings/roles/RolesMatrix'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { RoleKindBadge } from '@/components/settings/roles/RoleKindBadge'
 import { useRoleCopy } from '@/components/settings/roles/role-copy'
@@ -93,7 +93,7 @@ function RoleDetail({ role, readOnlyReason, closedReason, onPermissionsChange }:
                                         <span className={cn(closed && 'opacity-50')}>
                                             <PermissionLabel permissionKey={permission.key} />
                                         </span>
-                                        <PermissionCheck permissionKey={permission.key} role={role} readOnlyReason={closed ?? readOnlyReason} onPermissionsChange={onPermissionsChange} />
+                                        <PermissionCheck permissionKey={permission.key} role={role} readOnlyReason={checkReadOnlyReason(role, permission.key, closed, readOnlyReason)} onPermissionsChange={onPermissionsChange} />
                                     </li>
                                 )
                             })}

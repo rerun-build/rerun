@@ -74,7 +74,7 @@ async function browserLanguage(): Promise<string | undefined> {
 
 async function start(actor: Actor, { agentId, message }: Handoff, fresh: boolean, agentName: string | undefined): Promise<HandoffResult> {
     try {
-        const [{ conn, engineAgentId, access }, person, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'use', actor), personRunParams(actor), turnRulesFor(actor)])
+        const [{ conn, engineAgentId, access }, person, { privateSetup }] = await Promise.all([resolveAgentTarget(agentId, 'coworkers.use', actor), personRunParams(actor), turnRulesFor(actor)])
         const written = fresh ? { message, title: message, ranItsOwnInstall: false } : await messageFor(conn, engineAgentId, message, agentName)
 
         const userLanguage = written.ranItsOwnInstall ? await browserLanguage() : undefined

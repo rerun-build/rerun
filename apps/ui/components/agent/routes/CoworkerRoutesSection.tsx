@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useCan'
+import { useRoleCan } from '@/hooks/useCan'
 import { getAgentRoutesSupportAction, updateAgentRoutesAction } from '@/app/api/_actions/agent-routes.actions'
 import { RoutesTree } from '@/components/connections/routes/RoutesTree'
 import { Button } from '@/components/ui/button'
@@ -36,7 +36,7 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
     const tSettings = useTranslations('agent.agentPanelSettings')
     const errorText = useErrorText()
     const features = useWorkspaceFeatures()
-    const canManageProviders = useCan('ai.providers')
+    const canEditWorkspaceChain = useRoleCan('ai.routing')
     const credit = useRerunCredit()
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
     const { connections, boxDefault, routes: workspace, loading } = useWorkspaceConnections()
@@ -123,7 +123,7 @@ export function CoworkerRoutesSection({ agentId, detail, manageReason }: Coworke
                                 {t('customize')}
                             </Button>
                         </TooltipDisabledReason>
-                        {canManageProviders && features.aiProviders && (
+                        {canEditWorkspaceChain && features.aiProviders && (
                             <Button variant="link" size="xs" className="px-0" onClick={() => openAiProviders()}>
                                 {t('editWorkspace')}
                                 <ChevronRightIcon className="size-3" />

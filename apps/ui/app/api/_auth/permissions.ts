@@ -66,19 +66,20 @@ export async function assertPermissionOnAgent(agentId: string, key: PermissionKe
 }
 
 // The Boxes where a permission of a Box passes: none when the role lacks it or the organization switched
-// it off, every one when the role manages every Box.
-export async function spaceIdsWhereCan(actor: Actor, key: PermissionKey): Promise<'all' | Set<string>> {
-    if (!can(actor, key) || !permissionOpen(await featuresForActor(actor), key)) return new Set()
+// it off, every one when the role manages every Box. `roleOnly`: the switches are not read (a move).
+export async function spaceIdsWhereCan(actor: Actor, key: PermissionKey, { roleOnly = false }: { roleOnly?: boolean } = {}): Promise<'all' | Set<string>> {
+    if (!can(actor, key) || (!roleOnly && !permissionOpen(await featuresForActor(actor), key))) return new Set()
     if (managesEveryBox(actor)) return 'all'
     const permissions = actorPermissions(actor)
     const map = await spaceAccessMap(actor)
     return new Set([...map].filter(([, access]) => canInBox(permissions, key, access)).map(([id]) => id))
 }
 
-// Connecting an app as the workspace ends a sign-in a person started: the organization's switches and the
-// role were read when it started, so only the Box is checked now, as before roles.
-export function appConnectNeed(actor: Actor): 'manage' | 'apps.connect' {
-    return actor.kind === 'workspace' ? 'manage' : 'apps.connect'
+// Connecting an app as the workspace (a sign-in a person started and that ends now, an API key, a hub
+// tool) asks the Box alone, as before roles: the switches were read where the call came in. A person,
+// or the session when no actor is named, asks the permission.
+export function appConnectNeed(actor: Actor | undefined): 'manage' | 'apps.connect' {
+    return actor?.kind === 'workspace' ? 'manage' : 'apps.connect'
 }
 
 export type PersonRun = { callableAgentIds?: string[]; permissions?: string[]; hubToken?: string }

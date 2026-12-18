@@ -271,9 +271,14 @@ export const ENGINE_TOOL_PERMISSIONS = {
     create_agent: 'coworkers.create',
 } as const satisfies Record<string, PermissionKey>
 
-// The engine tools a person holding these permissions may not be offered.
-export function engineToolsDenied(permissions: ReadonlySet<string>): string[] {
-    return Object.entries(ENGINE_TOOL_PERMISSIONS).flatMap(([tool, key]) => (permissions.has(key) ? [] : [tool]))
+const OWN_AUTOMATION_TOOL = /^(schedule|trigger)_/
+
+// The engine tools a person holding these permissions may not be offered. On the Chief of Staff, its own
+// routines and triggers also ask what managing it asks (`chiefOfStaff.configure`), as the hub does;
+// the other coworkers' files stay with `coworkers.edit`.
+export function engineToolsDenied(permissions: ReadonlySet<string>, { foreman = false }: { foreman?: boolean } = {}): string[] {
+    const denied = (tool: string, key: PermissionKey) => !permissions.has(key) || (foreman && OWN_AUTOMATION_TOOL.test(tool) && !permissions.has('chiefOfStaff.configure'))
+    return Object.entries(ENGINE_TOOL_PERMISSIONS).flatMap(([tool, key]) => (denied(tool, key) ? [tool] : []))
 }
 
 // The public APIs and the mobile builds already installed read a member's role as `admin` or `member`:

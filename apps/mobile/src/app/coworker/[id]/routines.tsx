@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
+import { ApiError } from '@/api/client'
 import { fetchRoutines, runRoutine, setRoutineEnabled } from '@/api/coworker'
 import { useAuth } from '@/auth/AuthProvider'
 import { CoworkerRoutines, routineKey } from '@/components/coworker/CoworkerRoutines'
@@ -19,6 +20,8 @@ export default function CoworkerRoutinesScreen() {
     // A switch flips what the hub holds: it waits for the hub's copy, never the one kept from the last visit.
     const [fresh, setFresh] = useState(false)
     const [failed, setFailed] = useState(false)
+    // The hub's own sentence when it refuses the list, rather than a failure to try again.
+    const [refusal, setRefusal] = useState<string | null>(null)
     const [savingKeys, setSavingKeys] = useState<string[]>([])
     const [runningKeys, setRunningKeys] = useState<string[]>([])
     const lock = useCoworkerManageLock(agentId)
@@ -32,7 +35,7 @@ export default function CoworkerRoutinesScreen() {
                 setRoutines(list)
                 setFresh(true)
             },
-            () => setFailed(true)
+            err => (err instanceof ApiError && err.status === 403 ? setRefusal(err.message) : setFailed(true))
         )
     }, [accessToken, workspaceId, agentId])
 
@@ -71,6 +74,7 @@ export default function CoworkerRoutinesScreen() {
             name={name}
             routines={routines}
             failed={failed}
+            refusal={refusal}
             lock={lock}
             savingKeys={fresh ? savingKeys : (routines?.map(routineKey) ?? [])}
             runningKeys={runningKeys}

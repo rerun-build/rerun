@@ -300,14 +300,14 @@ export async function updateAgentKeysAction(agentId: string, body: { set?: Recor
     }
 }
 
-// A coworker asking for a credential in the chat is answered by whoever can talk to it, so this path
-// takes `use` only. What makes that safe is that it writes nothing but the keys the pending request
+// A coworker asking for a credential in the chat is answered by whoever may answer its cards, so this
+// path takes `conversations.answer` only. What makes that safe is that it writes nothing but the keys the pending request
 // of that conversation names, read back from the engine rather than from the caller. Any other key
 // goes through updateAgentKeysAction, which takes `manage`.
 export async function answerSecretRequestAction(sessionId: string, values: Record<string, string>): Promise<SuccessResult> {
     try {
         const session = await assertSessionInWorkspace(sessionId)
-        await writeRequestedSecrets(await resolveAgentTarget(session.agent_id), session.engine_session_id, values)
+        await writeRequestedSecrets(await resolveAgentTarget(session.agent_id, 'conversations.answer'), session.engine_session_id, values)
         return { success: true }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'saveCredentialsFailed') }

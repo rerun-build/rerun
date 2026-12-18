@@ -27,7 +27,7 @@ export type KickoffInput = { kickoff?: string; description?: string; intro?: { n
 export async function startKickoff(agentId: string, input: KickoffInput, author: MessageAuthor, actor?: Actor): Promise<KickoffResult> {
     let target: Awaited<ReturnType<typeof resolveAgentTarget>>
     try {
-        target = await resolveAgentTarget(agentId, 'use', actor)
+        target = await resolveAgentTarget(agentId, 'coworkers.use', actor)
     } catch (err) {
         return { ok: false, error: err instanceof Error ? err.message : 'Coworker not found', agentGone: true }
     }

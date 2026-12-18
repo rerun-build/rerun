@@ -6,7 +6,8 @@ import { AuthorizationError } from '@/app/api/_auth/errors'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { recordAudit } from '@/app/api/_services/audit.service'
-import { listWorkspaceRoles, type WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
+import { announceRoleChanges, listWorkspaceRoles, type WorkspaceRoleEntry } from '@/app/api/_services/roles.service'
+import { roleLabelOf } from '@/lib/auth/role-permissions'
 import { batchesOf } from '@/ee/lib/organizations/batches'
 import { AppError } from '@/lib/i18n/action-error'
 import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -115,22 +116,23 @@ async function cleanInput(ctx: OrganizationContext, input: OrganizationRoleTempl
     return { name, permissions: readPermissionKeys(input.permissions), reach: input.reach }
 }
 
-// The role a workspace's people fall back on when an organization's role leaves it.
-async function memberRoleId(ctx: OrganizationContext, workspaceId: number): Promise<string> {
-    const roles = await listWorkspaceRoles(ctx.supabase, workspaceId)
+// The role a workspace's people fall back on when an organization's role leaves it, and the role leaving.
+async function fallbackOf(ctx: OrganizationContext, row: PushedRow): Promise<{ member: WorkspaceRoleEntry; leaving: WorkspaceRoleEntry | undefined }> {
+    const roles = await listWorkspaceRoles(ctx.supabase, row.workspace_id)
     const member = roles.find(role => role.defaultKey === 'member')
-    if (!member) throw new Error(`Workspace ${workspaceId} has no Member role`)
-    return member.id
+    if (!member) throw new Error(`Workspace ${row.workspace_id} has no Member role`)
+    return { member, leaving: roles.find(role => role.id === row.id) }
 }
 
 // `nameOf`: the name the workspace knew the role by.
 async function withdraw(ctx: OrganizationContext, rows: PushedRow[], nameOf: (row: PushedRow) => string): Promise<void> {
     for (const row of rows) {
-        const fallback = await memberRoleId(ctx, row.workspace_id)
+        const { member, leaving } = await fallbackOf(ctx, row)
         // Each workspace in one step: its people never hold a role that is gone.
-        const { error } = await ctx.supabase.rpc('delete_workspace_role', { p_workspace_id: row.workspace_id, p_role_id: row.id, p_replacement_id: fallback })
+        const { data: moved, error } = await ctx.supabase.rpc('delete_workspace_role', { p_workspace_id: row.workspace_id, p_role_id: row.id, p_replacement_id: member.id })
         if (error) throw new Error(error.message)
-        void recordAudit(row.workspace_id, { kind: 'organization' }, { action: 'roleDeleted', target: nameOf(row), after: 'Member' })
+        void recordAudit(row.workspace_id, { kind: 'organization' }, { action: 'roleDeleted', target: nameOf(row), after: roleLabelOf(member) })
+        if (leaving && moved?.length) void announceRoleChanges(ctx.supabase, row.workspace_id, { kind: 'organization' }, moved, leaving, member)
     }
 }
 

@@ -18,7 +18,11 @@ describe('access', () => {
     it('reads the permissions the hub sends, a key this build does not know skipped', () => {
         const permissions = workspacePermissions({ role: 'member', permissions: ['coworkers.use', 'brain.read', 'rockets.launch'] })
         expect([...permissions]).toEqual(['coworkers.use', 'brain.read'])
-        expect(workspacePermissions({ role: 'admin', permissions: [] }).size).toBe(0)
+        expect(workspacePermissions({ role: 'member', permissions: [] }).size).toBe(0)
+    })
+
+    it('reads an Admin as every permission, whatever list an older hub sends', () => {
+        expect(workspacePermissions({ role: 'admin', permissions: ['coworkers.use'] })).toEqual(ADMIN)
     })
 
     it('falls back on the legacy role for a hub older than roles made of permissions, and on admin for a copy with no role', () => {

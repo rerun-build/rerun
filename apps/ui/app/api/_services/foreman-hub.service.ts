@@ -106,7 +106,7 @@ async function inviteMembers(actor: Actor, args: Record<string, unknown>): Promi
     // They arrive as Members, a role nobody gives beyond their own.
     const member = await resolveWorkspaceRole(supabase, actor.workspaceId, 'member')
     if (member && !grantsWithin(actorPermissions(actor), rolePermissions(member))) throw new Error('Their role is narrower than Member, so they cannot invite someone as one. Tell the user to invite from Settings > Members, where they pick a role they may give.')
-    const invited = member ? { roleId: member.id, roleLabel: roleLabelOf(member) } : {}
+    const invited = member ? { roleId: member.id, roleLabel: roleLabelOf(member), asDefault: true } : {}
     const invitations = []
     for (const email of emails) {
         const result = await inviteMember({ supabase, workspace, invitedBy: { userId, email: inviters.get(userId)?.email ?? null } }, email, scope, undefined, invited)

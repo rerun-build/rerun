@@ -206,7 +206,7 @@ export async function deleteRole(ctx: WorkspaceContext, roleId: string, replacem
 }
 
 // Each member a deleted role moved reads in the audit log and the webhooks as a change of role.
-async function announceRoleChanges(supabase: Client, workspaceId: number, by: AuditBy, userIds: string[], from: WorkspaceRoleEntry, to: WorkspaceRoleEntry): Promise<void> {
+export async function announceRoleChanges(supabase: Client, workspaceId: number, by: AuditBy, userIds: string[], from: WorkspaceRoleEntry, to: WorkspaceRoleEntry): Promise<void> {
     const identities = await resolveMemberIdentities(supabase, userIds).catch(() => null)
     for (const userId of userIds) {
         const identity = identities?.get(userId)

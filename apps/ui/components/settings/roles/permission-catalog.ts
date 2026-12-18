@@ -1,4 +1,4 @@
-import { PERMISSION_GROUPS, type DefaultRoleKey, type PermissionGroup, type PermissionGroupId, type PermissionKey, type PermissionTier, type WorkspaceRoleKind } from '@rerun/contracts'
+import { PERMISSION_GROUPS, type DefaultRoleKey, type PermissionDefinition, type PermissionGroup, type PermissionGroupId, type PermissionKey, type PermissionTier, type WorkspaceRoleKind } from '@rerun/contracts'
 import { BoxIcon, BrainIcon, BriefcaseIcon, CpuIcon, KeyIcon, MessageSquareIcon, MonitorIcon, Settings2Icon, Share2Icon, UserRoundIcon, UsersIcon } from '@/lib/icons'
 import type { ComponentType } from 'react'
 
@@ -38,9 +38,12 @@ export function isLockedRole(role: Role): boolean {
     return role.kind === 'admin' || role.kind === 'organization'
 }
 
+// The permissions a group's rungs are read on: the whole group, or the part the organization leaves open.
+export type RungGroup = { permissions: readonly PermissionDefinition[] }
+
 // The level a role holds on a group: the highest rung whose permissions it holds exactly, `none` when
 // it holds none of them, `custom` when its set matches no rung.
-export function groupLevel(group: PermissionGroup, granted: ReadonlySet<PermissionKey>): Tier | 'none' | 'custom' {
+export function groupLevel(group: RungGroup, granted: ReadonlySet<PermissionKey>): Tier | 'none' | 'custom' {
     const held = group.permissions.filter(permission => granted.has(permission.key))
     if (held.length === 0) return 'none'
     for (const tier of levelTiers(group)) {
@@ -51,13 +54,13 @@ export function groupLevel(group: PermissionGroup, granted: ReadonlySet<Permissi
 }
 
 // The rungs a group has: a group with nothing to read starts at write.
-function levelTiers(group: PermissionGroup): Tier[] {
+function levelTiers(group: RungGroup): Tier[] {
     return [...new Set<Tier>(group.permissions.map(permission => permission.tier))].sort((a, b) => a - b)
 }
 
 // One click climbs a rung, and past the top goes back to none. A hand-made set climbs to the first
 // rung that holds all of it.
-export function nextGroupLevel(group: PermissionGroup, granted: ReadonlySet<PermissionKey>): Tier | 'none' {
+export function nextGroupLevel(group: RungGroup, granted: ReadonlySet<PermissionKey>): Tier | 'none' {
     const tiers = levelTiers(group)
     const level = groupLevel(group, granted)
     if (level === 'none') return tiers[0]
@@ -66,12 +69,12 @@ export function nextGroupLevel(group: PermissionGroup, granted: ReadonlySet<Perm
 }
 
 // The highest rung a role reaches into, whole or not.
-export function heldTier(group: PermissionGroup, granted: ReadonlySet<PermissionKey>): Tier {
+export function heldTier(group: RungGroup, granted: ReadonlySet<PermissionKey>): Tier {
     return Math.max(...group.permissions.filter(permission => granted.has(permission.key)).map(permission => permission.tier)) as Tier
 }
 
 // The permissions of a role once a group is set to a rung: the others of the role stay as they are.
-export function withGroupLevel(permissions: PermissionKey[], group: PermissionGroup, level: Tier | 'none'): PermissionKey[] {
+export function withGroupLevel(permissions: PermissionKey[], group: RungGroup, level: Tier | 'none'): PermissionKey[] {
     const inGroup = new Set<PermissionKey>(group.permissions.map(permission => permission.key))
     const kept = permissions.filter(key => !inGroup.has(key))
     if (level === 'none') return kept

@@ -14,6 +14,7 @@ import {
     type PermissionKey,
     type Role,
     type RoleMember,
+    type RungGroup,
     type Tier,
 } from '@/components/settings/roles/permission-catalog'
 import { useRoleCopy } from '@/components/settings/roles/role-copy'
@@ -24,7 +25,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { BoxIcon, ChevronDown } from '@/lib/icons'
-import { permissionBoxLevel } from '@rerun/contracts'
+import { permissionBoxLevel, type PermissionDefinition } from '@rerun/contracts'
 import { cn } from '@/lib/utils'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
@@ -251,10 +252,17 @@ function GroupRow({ group, index, roles, freshRoleId, readOnlyReason, closedReas
     )
 }
 
-// A rung set on a group leaves what the organization closed as it was: nobody ticks it while it is off.
-function keepingClosed(next: PermissionKey[], before: readonly PermissionKey[], closedReason?: (key: PermissionKey) => string | undefined): PermissionKey[] {
-    if (!closedReason) return next
-    return [...next.filter(key => !closedReason(key)), ...before.filter(key => !!closedReason(key))]
+// A permission the organization closed is not ticked while it is off, but one the role still holds can
+// be taken out: it stays held wherever the feature is open.
+export function checkReadOnlyReason(role: Role, key: PermissionKey, closed: string | undefined, readOnlyReason?: string): string | undefined {
+    return (closed && !role.permissions.includes(key) ? closed : undefined) ?? readOnlyReason
+}
+
+// The rungs of a group are read and set on what the organization leaves open: a closed permission is
+// neither ticked by a rung nor counted against one, so the level never sticks on Custom.
+function openPart(group: PermissionGroup, closedReason?: (key: PermissionKey) => string | undefined): RungGroup {
+    const permissions: readonly PermissionDefinition[] = group.permissions
+    return closedReason ? { permissions: permissions.filter(permission => !closedReason(permission.key)) } : { permissions }
 }
 
 // Wide enough for the longest name, so the bars always slide by the same distance.
@@ -274,10 +282,11 @@ export function LevelCell({ group, role, readOnlyReason, closedReason, onChange 
     const groups = useTranslations('dialogs.roles.groups')
     const copy = useRoleCopy()
     const granted = new Set(role.permissions)
-    const level = groupLevel(group, granted)
+    const open = openPart(group, closedReason)
+    const level = open.permissions.length > 0 ? groupLevel(open, granted) : 'none'
     const name = level === 'none' ? t('levels.none') : level === 'custom' ? t('custom') : t(`levels.${TIER_NAMES[level]}`)
-    const lit: Tier | 0 = level === 'none' ? 0 : level === 'custom' ? heldTier(group, granted) : level
-    const lockedReason = copy.lockedReason(role) ?? readOnlyReason
+    const lit: Tier | 0 = level === 'none' ? 0 : level === 'custom' ? heldTier(open, granted) : level
+    const lockedReason = copy.lockedReason(role) ?? readOnlyReason ?? (open.permissions.length === 0 ? closedReason?.(group.permissions[0].key) : undefined)
     const locked = !!lockedReason
     const [hovered, setHovered] = useState(false)
     const [last, setLast] = useState({ lit, direction: 1 })
@@ -292,7 +301,7 @@ export function LevelCell({ group, role, readOnlyReason, closedReason, onChange 
                     aria-label={`${groups(group.id)}, ${copy.name(role)}: ${name}`}
                     onFocus={event => event.currentTarget.matches(':focus-visible') && setHovered(true)}
                     onBlur={() => setHovered(false)}
-                    onClick={() => onChange(keepingClosed(withGroupLevel(role.permissions, group, nextGroupLevel(group, granted)), role.permissions, closedReason))}
+                    onClick={() => onChange(withGroupLevel(role.permissions, open, nextGroupLevel(open, granted)))}
                     className="relative mx-auto flex h-8 w-full items-center justify-center rounded-md transition-[background-color,transform] duration-150 ease-out hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.94] disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:active:scale-100"
                 >
                     <LevelBars lit={lit} partial={level === 'custom'} dimmed={locked} />
@@ -383,7 +392,7 @@ function PermissionRow({ permissionKey, index, roles, readOnlyReason, closedReas
             {roles.map(role => (
                 <td key={role.id} className={cn(ROLE_COLUMN, 'border-b text-center')}>
                     <span className="inline-flex h-7 items-center justify-center">
-                        <PermissionCheck permissionKey={permissionKey} role={role} readOnlyReason={closed ?? readOnlyReason} onPermissionsChange={onPermissionsChange} />
+                        <PermissionCheck permissionKey={permissionKey} role={role} readOnlyReason={checkReadOnlyReason(role, permissionKey, closed, readOnlyReason)} onPermissionsChange={onPermissionsChange} />
                     </span>
                 </td>
             ))}

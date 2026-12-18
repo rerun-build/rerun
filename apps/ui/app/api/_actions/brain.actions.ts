@@ -2,7 +2,7 @@
 
 import { actorFromContext, can, visibleSpaceIds } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { requirePermission, spaceIdsWhereCan } from '@/app/api/_auth/permissions'
+import { contextCan, requirePermission, spaceIdsWhereCan } from '@/app/api/_auth/permissions'
 import { brainAuthorOf } from '@/app/api/_auth/signature'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
@@ -262,9 +262,11 @@ const isConflict = (err: unknown) => err instanceof engine.EngineRequestError &&
 // For a coworker's Skills tab: the Brain's skills, who uses them, and the Boxes and coworkers they
 // name. `available` is false on an engine from before them, `audienceAvailable` on one from before
 // their audience.
+// The role alone: a coworker keeps the Brain's skills it runs with where the organization hides the
+// Brain, and its tab shows them, as before roles.
 export async function listBrainSkillsAction(): Promise<BrainSkillsView | null> {
     try {
-        await requirePermission('brain.read')
+        if (!contextCan(await requireWorkspaceContext(), 'brain.read')) return null
         const conn = await requireWorkspaceConnection()
         const { boxes, coworkers, workspaceId } = await readBoxes()
         const [skills, audienceAvailable] = await Promise.all([readBrainSkills(conn, workspaceId), readAudienceAvailable(conn)])

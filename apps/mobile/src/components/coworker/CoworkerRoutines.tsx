@@ -4,7 +4,7 @@ import { Fragment } from 'react'
 import { View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { OPEN_LOCK, ROLE_REASON, type ManageLock } from '@/auth/access'
+import { OPEN_LOCK, type ManageLock } from '@/auth/access'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { Card, GROUPED_ROW_HEIGHT, Separator } from '@/components/ui/GroupedList'
@@ -82,6 +82,8 @@ type CoworkerRoutinesProps = {
     onToggle: (routine: RoutineView, enabled: boolean) => void
     onRunNow: (routine: RoutineView) => void
     failed?: boolean
+    // The hub refused the list: its sentence stands in for the routines.
+    refusal?: string | null
     // Whether the caller can switch the coworker's routines, and why not when they cannot.
     lock?: ManageLock
     onBack: () => void
@@ -89,16 +91,14 @@ type CoworkerRoutinesProps = {
 
 // What the coworker runs on its own, each with its switch, a scheduled task with "Run now" too.
 // Creating or changing one goes through the chat.
-export function CoworkerRoutines({ name, routines, savingKeys, runningKeys, onToggle, onRunNow, failed, lock = OPEN_LOCK, onBack }: CoworkerRoutinesProps) {
+export function CoworkerRoutines({ name, routines, savingKeys, runningKeys, onToggle, onRunNow, failed, refusal, lock = OPEN_LOCK, onBack }: CoworkerRoutinesProps) {
     const t = useTranslations('mobileCoworker.routines')
     const tAccess = useTranslations('mobileCoworker.access')
-    // A role that does not reach the routines gets its reason alone, not a failure to try again.
-    const refused = failed && lock.reason === ROLE_REASON
     return (
         <CoworkerPage title={t('title')} onBack={onBack}>
             <View style={{ gap: spacing.sm }}>
                 {!routines ? (
-                    refused ? null : failed ? <LoadFailed /> : <RoutinesSkeleton />
+                    refusal ? null : failed ? <LoadFailed /> : <RoutinesSkeleton />
                 ) : routines.length === 0 ? (
                     <Card>
                         <View style={{ padding: spacing.lg }}>
@@ -124,9 +124,9 @@ export function CoworkerRoutines({ name, routines, savingKeys, runningKeys, onTo
                         ))}
                     </Card>
                 )}
-                {routines && failed && !refused && <LoadFailed />}
+                {routines && failed && <LoadFailed />}
                 <AppText variant="footnote" tone="muted" style={{ paddingHorizontal: spacing.lg }}>
-                    {lock.reason ? tAccess(lock.reason, { host: webHost }) : t('askInChat', { name })}
+                    {refusal ?? (lock.reason ? tAccess(lock.reason, { host: webHost }) : t('askInChat', { name }))}
                 </AppText>
             </View>
         </CoworkerPage>

@@ -15,7 +15,7 @@ export type FileEntry = {
 
 export async function listFilesAction(agentId: string, relativePath = '', showHidden = false): Promise<{ entries: FileEntry[]; path: string }> {
     await requireFeatureContext('computer')
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'computers.use')
     const entries = await engine.listFiles(conn, `/agents/${engineAgentId}/files`, relativePath || '.')
     const mapped: FileEntry[] = entries
         .filter(e => showHidden || !e.name.startsWith('.'))
@@ -32,7 +32,7 @@ export async function readFileAction(agentId: string, filePath: string): Promise
 
 export async function writeFileAction(agentId: string, filePath: string, content: string, baseHash: string | null): Promise<SaveFileResult> {
     await requireFeatureContext('computer')
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'computers.use')
     return saveTextFile(conn, `/agents/${engineAgentId}/files`, filePath, content, baseHash)
 }
 
@@ -40,19 +40,19 @@ export async function writeFileAction(agentId: string, filePath: string, content
 // though the engine hands us a 100k page.
 export async function readFileHeadAction(agentId: string, filePath: string): Promise<string> {
     await requireFeatureContext('computer')
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'computers.use')
     const { content } = await engine.readFileText(conn, `/agents/${engineAgentId}/files`, filePath)
     return content.slice(0, 600)
 }
 
 export async function deleteFileAction(agentId: string, filePath: string): Promise<void> {
     await requireFeatureContext('computer')
-    const { conn, engineAgentId } = await resolveRunTarget(agentId)
+    const { conn, engineAgentId } = await resolveRunTarget(agentId, 'computers.use')
     await engine.deleteFile(conn, `/agents/${engineAgentId}/files`, filePath)
 }
 
 export async function renameFileAction(agentId: string, oldPath: string, newPath: string): Promise<void> {
     await requireFeatureContext('computer')
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'computers.use')
     await engine.moveFile(conn, `/agents/${engineAgentId}/files`, oldPath, newPath)
 }

@@ -24,7 +24,9 @@ export function workspacePermissions(workspace: RoleCopy | null | undefined): Re
     return effectivePermissions(roleOf(workspace), workspace?.features)
 }
 
+// Admin first: it holds every permission, present and future, not the list of the hub it talks to.
 function roleOf(workspace: RoleCopy | null | undefined): RolePermissionSource {
+    if (workspace?.role === 'admin') return { kind: 'admin', permissions: null }
     if (workspace?.permissions) return { kind: 'custom', permissions: workspace.permissions }
     return isAdminRole(workspace?.role) ? { kind: 'admin', permissions: null } : { kind: 'default', permissions: DEFAULT_ROLE_PERMISSIONS.member }
 }

@@ -1,12 +1,12 @@
 'use server'
 
 import type { Database } from '@/app/api/database.types'
-import { actorFromContext } from '@/app/api/_auth/access'
+import { MissingPermissionError, actorFromContext } from '@/app/api/_auth/access'
 import { reportRequestConversion } from '@/lib/ads/server-conversions'
 import { refuseManagedSession, refuseManagedWorkspace } from '@/app/api/_auth/managed-workspace'
-import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
-import { requirePermission } from '@/app/api/_auth/permissions'
+import { contextCan, requirePermission } from '@/app/api/_auth/permissions'
 import {
     acceptPlanTerms,
     cancelPendingSwitch,
@@ -438,10 +438,13 @@ export async function getCreditUsageAction(): Promise<{ ok: true; usage: CreditU
 }
 
 // Whoever pays can pause the Rerun credit, and resume it: while it is paused the hub refuses every Rerun
-// model and paid data call, so nothing is spent without someone turning it back on.
+// model and paid data call, so nothing is spent without someone turning it back on. The role alone: a
+// credit paused before the organization hid billing is still resumed from the chat.
 export async function setRerunCreditPausedAction(paused: boolean): Promise<{ ok: true } | ActionFailure> {
     try {
-        const { workspace, supabase } = await requireBilling()
+        const ctx = await requireWorkspaceContext()
+        if (!contextCan(ctx, 'workspace.billing')) throw new MissingPermissionError('workspace.billing', 'adminOnlyBilling')
+        const { workspace, supabase } = ctx
         const { error } = await supabase
             .from('workspaces')
             .update<Database['public']['Tables']['workspaces']['Update']>({ rerun_credit_paused_at: paused ? new Date().toISOString() : null })

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCan } from '@/hooks/useCan'
+import { useRoleCan } from '@/hooks/useCan'
 import { getAgentBackupsSupportAction, updateAgentBackupsAction } from '@/app/api/_actions/agent-backups.actions'
 import { CoworkerBackups } from '@/components/agent/backups/CoworkerBackups'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -27,7 +27,7 @@ export function CoworkerBackupsSection({ agentId, detail, manageReason }: Cowork
     const t = useTranslations('agent.agentPanelSettings')
     const errorText = useErrorText()
     const features = useWorkspaceFeatures()
-    const canManageProviders = useCan('ai.providers')
+    const canEditWorkspaceChain = useRoleCan('ai.routing')
     const credit = useRerunCredit()
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
     const { connections, boxDefault, backups: workspace, loading, refresh } = useWorkspaceConnections()
@@ -87,7 +87,7 @@ export function CoworkerBackupsSection({ agentId, detail, manageReason }: Cowork
             main={main}
             credit={credit}
             onChange={change}
-            onOpenWorkspaceChain={canManageProviders && features.aiProviders ? () => openAiProviders() : undefined}
+            onOpenWorkspaceChain={canEditWorkspaceChain && features.aiProviders ? () => openAiProviders() : undefined}
             readOnlyReason={manageReason}
         />
     )

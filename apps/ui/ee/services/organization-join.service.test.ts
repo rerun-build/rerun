@@ -74,6 +74,12 @@ describe('an account born on an organization’s address', () => {
         expect(memberships()[0]).toMatchObject({ role: 'admin' })
     })
 
+    it('holds the role it was invited with, not the Member its legacy value reads as', async () => {
+        build({ workspace_invitations: [invitation({ role: 'member', role_id: 'viewer-role' })] })
+        await join()
+        expect(memberships()[0]).toMatchObject({ role_id: 'viewer-role' })
+    })
+
     it('joins every workspace of the organization it was invited to, and none of another', async () => {
         build({ workspace_invitations: [invitation(), invitation({ id: 'invite-2', workspace_id: SECOND, created_at: '2026-11-02' }), invitation({ id: 'invite-3', workspace_id: RIVAL_WORKSPACE })] })
         world.rows('workspaces').push(workspaceRow(SECOND))

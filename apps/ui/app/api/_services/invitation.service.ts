@@ -15,7 +15,7 @@ type MemberUpdate = Database['public']['Tables']['workspace_members']['Update']
 
 export const INVITATION_COLUMNS = ['id', 'workspace_id', 'email', 'status', 'expires_at', 'box_scope', 'role', 'role_id'] as const
 
-export type PendingInvitation = Pick<Database['public']['Tables']['workspace_invitations']['Row'], 'id' | 'workspace_id' | 'box_scope' | 'role'> & { role_id?: string | null }
+export type PendingInvitation = Pick<Database['public']['Tables']['workspace_invitations']['Row'], 'id' | 'workspace_id' | 'box_scope' | 'role' | 'role_id'>
 
 export type InvitationOutcome = { ok: true } | { ok: false; reason: 'claimed' | 'noSeat' } | { ok: false; reason: 'failed'; message: string }
 
@@ -44,7 +44,7 @@ export async function takeInvitation(supabase: Client, userId: string, invitatio
         return { ok: false, reason: 'noSeat' }
     }
 
-    const membership = { role: invitation.role, ...(invitation.role_id ? { role_id: invitation.role_id } : {}), box_scope: toBoxScope(invitation.box_scope) }
+    const membership = { role: invitation.role, role_id: invitation.role_id, box_scope: toBoxScope(invitation.box_scope) }
     const refused = (await beforeMember?.()) ?? (await writeMember(supabase, userId, invitation.workspace_id, membership, !!existing))
     if (refused === null) {
         void announceMemberJoined(supabase, invitation.workspace_id, userId, invitation.role, invitation.role_id)

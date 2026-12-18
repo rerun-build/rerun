@@ -1,4 +1,5 @@
 import type { Actor } from '@/app/api/_auth/access'
+import { appConnectNeed, assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { compileService } from '@/lib/services/compiler'
 import { type ServiceManifest, autoInstallableMethod, isPaidApp } from '@/lib/services/manifest'
@@ -16,7 +17,8 @@ import { installService, loadWorkspaceManifest, markServiceNeedsConfig, toAuthMe
 // to finish; the rest are compiled immediately. Unknown/disabled slugs are skipped.
 export async function installServiceSlugs(agentId: string, slugs: string[], actor?: Actor): Promise<ServiceChecklistItem[]> {
     const checklist: ServiceChecklistItem[] = []
-    const { workspaceId } = (await resolveAgentTarget(agentId, 'apps.connect', actor)).conn
+    if (slugs.length === 0) return checklist
+    const { workspaceId } = (await resolveAgentTarget(agentId, appConnectNeed(actor), actor)).conn
     for (const slug of slugs) {
         // An app the workspace's edition cannot connect is skipped like a disabled one.
         const manifest = await loadWorkspaceManifest(slug, workspaceId)
@@ -33,7 +35,7 @@ export async function installServiceSlugs(agentId: string, slugs: string[], acto
 // account of the app instead of its base one.
 export async function declareService(agentId: string, manifest: ServiceManifest, actor?: Actor, instance?: ServiceInstanceSeed): Promise<'compiled' | 'needs_config'> {
     const key = instance?.key ?? manifest.slug
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'apps.connect', actor)
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, appConnectNeed(actor), actor)
     const held = (await readRegistry(conn, engineAgentId)).services[key]
     // An account the Vault already lends the coworker (shared with every coworker) is declared as it
     // is: installing it again would rewrite it for all of them, or be refused and stop the creation.
@@ -62,6 +64,8 @@ export async function declareService(agentId: string, manifest: ServiceManifest,
 // the user to finish configuring.
 // A model picked at creation is pinned on it, so its first message already runs on that model.
 export async function createAgentWithSetup(params: { name: string; description?: string; look?: CoworkerLook; serviceSlugs?: string[]; workspaceId: number; spaceId: string; actor: Actor; col?: number; row?: number; model?: PinnedModel }): Promise<{ agentId: string; active: boolean; checklist: ServiceChecklistItem[] }> {
+    // Refused before the coworker exists: a refusal once it is made would leave it behind, and a retry would make a second one.
+    if (params.serviceSlugs?.length && appConnectNeed(params.actor) === 'apps.connect') await assertPermissionInSpace(params.spaceId, 'apps.connect', params.actor)
     const config = params.model ? await modelPinOnMachine(await getSpaceConnection(params.spaceId), params.model) : undefined
     const agent = await createAgent({
         config,

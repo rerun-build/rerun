@@ -26,10 +26,10 @@ import { agentIdArgs, connectorView, listWorkspaceAgents, type AccountToolHandle
 import { checkedModelPin, coworkerBackupsView, coworkerEffortTarget, namesModelPin, newAgentEffort, newAgentModelPin, projectRunsOn, readConfigPatch, readCoworkerBackups } from './model-pin'
 
 // Only the Boxes where the caller may create a coworker (`coworkers.create`) are candidates: a coworker
-// is created, or moved, where it can be set up.
-async function resolveSpaceId(actor: Actor, requested?: string): Promise<string> {
+// is created, or moved, where it can be set up. A move reads the role alone, as moveAgentToBox does.
+async function resolveSpaceId(actor: Actor, requested?: string, { moving = false }: { moving?: boolean } = {}): Promise<string> {
     const supabase = createServiceRoleClient()
-    const [{ data: all }, manageable] = await Promise.all([selectMany(supabase, 'spaces', ['id', 'name'] as const, { workspace_id: actor.workspaceId }), spaceIdsWhereCan(actor, 'coworkers.create')])
+    const [{ data: all }, manageable] = await Promise.all([selectMany(supabase, 'spaces', ['id', 'name'] as const, { workspace_id: actor.workspaceId }), spaceIdsWhereCan(actor, 'coworkers.create', { roleOnly: moving })])
     const spaces = keepVisible(all ?? [], manageable, space => space.id)
 
     if (spaces.length === 0) throw new Error(all?.length ? 'You may create a coworker in no Box of this workspace. Create a Box first, or ask an admin to make you a manager of one.' : 'This account has no Box yet — create one in the Rerun app first.')
@@ -269,7 +269,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
 
         // Resolved only when asked for: resolveSpaceId falls back to the single Box of an
         // account that has one, so calling it blind would move the agent on every update.
-        const moved = requestedSpaceId ? await moveAgentToBox(agentId, await resolveSpaceId(actor, requestedSpaceId), actor) : null
+        const moved = requestedSpaceId ? await moveAgentToBox(agentId, await resolveSpaceId(actor, requestedSpaceId, { moving: true }), actor) : null
         if (moved && !moved.ok) throw new Error(moved.error)
 
         let patched: EngineAgentDetail | null = null

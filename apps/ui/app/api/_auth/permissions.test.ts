@@ -102,6 +102,13 @@ describe('spaceIdsWhereCan', () => {
         await expect(spaceIdsWhereCan(person('member'), 'coworkers.create')).resolves.toEqual(new Set())
     })
 
+    it('still lists where a coworker may be moved once creating is switched off: a move reads the role alone', async () => {
+        namedOnTheBox('manage')
+        mocks.features.mockResolvedValue({ ...FULL_ACCESS, createCoworkers: false })
+        await expect(spaceIdsWhereCan(person('member'), 'coworkers.create', { roleOnly: true })).resolves.toEqual(new Set(['box-1']))
+        await expect(spaceIdsWhereCan(person('viewer'), 'coworkers.create', { roleOnly: true })).resolves.toEqual(new Set())
+    })
+
     it("lists only the coworker's Box for a role that manages every Box, acting through that coworker", async () => {
         namedOnTheBox('use')
         const throughCoworker = { ...person('manager'), throughCoworker: { spaceId: 'box-2' } } as Actor

@@ -315,9 +315,9 @@ describe('answerSecretRequestAction', () => {
         vi.mocked(engine.getSessionMessages).mockResolvedValue(pendingRequest as never)
     })
 
-    it('stores the key the coworker asked for with use alone', async () => {
+    it('stores the key the coworker asked for with conversations.answer alone', async () => {
         await expect(actions.answerSecretRequestAction('session-1', { API_KEY: 'secret' })).resolves.toEqual({ success: true })
-        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith(AGENT)
+        expect(mocks.resolveAgentTarget).toHaveBeenCalledWith(AGENT, 'conversations.answer')
         expect(engine.updateAgentKeys).toHaveBeenCalledWith(conn, 'engine-1', { set: { API_KEY: 'secret' } })
     })
 

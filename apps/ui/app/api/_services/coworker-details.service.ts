@@ -126,7 +126,7 @@ const kindOf = (name: string): CoworkerFile['kind'] => (MEDIA_EXTENSIONS.has(nam
 const isHidden = (name: string) => name.startsWith('.')
 
 export async function listCoworkerFiles(ctx: WorkspaceContext, agentId: string): Promise<CoworkerFiles> {
-    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actorFromContext(ctx))
+    const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'computers.use', actorFromContext(ctx))
     const base = `/agents/${engineAgentId}/files`
     const files: CoworkerFile[] = []
     let level = ['']

@@ -65,7 +65,7 @@ async function pendingInvitations(supabase: Client, organizationId: string, emai
     const { data, error } = await selectMany(
         supabase,
         'workspace_invitations',
-        ['id', 'workspace_id', 'box_scope', 'role'] as const,
+        ['id', 'workspace_id', 'box_scope', 'role', 'role_id'] as const,
         { email: emails, status: 'pending', expires_at: { gt: new Date().toISOString() } },
         { column: 'created_at', ascending: true },
     )

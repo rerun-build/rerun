@@ -190,8 +190,10 @@ export type InviteResult = { ok: true; inviteUrl?: string } | { ok: false; code:
 // is a member's and a pending one keeps its own. `notify: false` sends no email and answers the link
 // instead, for an organization that tells its client itself.
 // `roleId` names the role of the workspace the invitation carries, checked by the caller; `role` is the
-// legacy reading, kept for the callers that name only admin or member.
-export async function inviteMember({ supabase, workspace, invitedBy, auditBy }: InviteScope, rawEmail: string, rawBoxScope: BoxScope = 'all', role?: WorkspaceRole, { notify = true, roleId, roleLabel: chosenLabel }: { notify?: boolean; roleId?: string; roleLabel?: string } = {}): Promise<InviteResult> {
+// legacy reading, kept for the callers that name only admin or member. `asDefault`: the role is what a
+// new invitation gets because none was chosen, so a pending one keeps its own unless the legacy value
+// names another.
+export async function inviteMember({ supabase, workspace, invitedBy, auditBy }: InviteScope, rawEmail: string, rawBoxScope: BoxScope = 'all', role?: WorkspaceRole, { notify = true, roleId, roleLabel: chosenLabel, asDefault = false }: { notify?: boolean; roleId?: string; roleLabel?: string; asDefault?: boolean } = {}): Promise<InviteResult> {
     const boxScope = toBoxScope(rawBoxScope)
     const email = rawEmail.trim().toLowerCase()
     if (!isEmailAddress(email)) return { ok: false, code: 'invalidEmailShort' }
@@ -204,6 +206,7 @@ export async function inviteMember({ supabase, workspace, invitedBy, auditBy }: 
     const { data: existingInvite } = await selectMaybeSingle(supabase, 'workspace_invitations', ['id', 'token', 'box_scope', 'role', 'role_id'] as const, { workspace_id: workspace.id, email, status: 'pending' })
 
     let token = existingInvite?.token
+    const keepsOwnRole = !!existingInvite && asDefault && (!role || existingInvite.role === role)
     if (!existingInvite) {
         const { data: pendingCount } = await selectCount(supabase, 'workspace_invitations', { workspace_id: workspace.id, status: 'pending' })
         const total = memberIds.length + (pendingCount ?? 0)
@@ -226,8 +229,8 @@ export async function inviteMember({ supabase, workspace, invitedBy, auditBy }: 
     } else {
         const changed: Database['public']['Tables']['workspace_invitations']['Update'] = {
             ...(toBoxScope(existingInvite.box_scope) !== boxScope ? { box_scope: boxScope } : {}),
-            ...(role && existingInvite.role !== role ? { role } : {}),
-            ...(roleId && existingInvite.role_id !== roleId ? { role_id: roleId } : {}),
+            ...(!keepsOwnRole && role && existingInvite.role !== role ? { role } : {}),
+            ...(!keepsOwnRole && roleId && existingInvite.role_id !== roleId ? { role_id: roleId } : {}),
         }
         if (Object.keys(changed).length > 0) {
             const { error } = await supabase.from('workspace_invitations').update<Database['public']['Tables']['workspace_invitations']['Update']>(changed).eq('id', existingInvite.id)
@@ -238,7 +241,7 @@ export async function inviteMember({ supabase, workspace, invitedBy, auditBy }: 
     // After the response: the invitation is saved, and the board the email opens on can take a cold
     // capture without holding the caller.
     // A new invitation named no role is a Member's; a pending one keeps its own.
-    const invitedAs = chosenLabel ?? (existingInvite ? await auditLabelOfRole(supabase, workspace.id, existingInvite.role_id) : 'Member')
+    const invitedAs = existingInvite && (keepsOwnRole || !chosenLabel) ? await auditLabelOfRole(supabase, workspace.id, existingInvite.role_id) : (chosenLabel ?? 'Member')
     void recordAudit(workspace.id, auditBy ?? { kind: 'member', userId: invitedBy.userId }, { action: 'memberInvited', target: email, after: invitedAs })
     const brand = await workspaceBrand(workspace.id)
     const inviteUrl = `${brandAppUrl(brand)}/invite/${token}`

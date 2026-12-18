@@ -6,7 +6,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 set search_path to public, extensions;
 
-select plan(35);
+select plan(37);
 
 insert into auth.users (id, email) values
     ('00000000-0000-0000-0000-00000000e001', 'roles-admin@rerun.test'),
@@ -91,6 +91,11 @@ select results_eq($$ with moved as (update public.spaces set name = 'Moved' wher
 
 select pg_temp.act_as('00000000-0000-0000-0000-00000000e003');
 select throws_ok($$ insert into public.workspace_roles (workspace_id, kind, name) values (991001, 'custom', 'Mine') $$, '42501', null, 'nobody writes a role from the browser');
+
+-- The columns the browser may write (20260812121424_column_level_grants).
+select throws_ok($$ insert into public.spaces (id, workspace_id, name, col_start, row_start, col_end, row_end) values ('00000000-0000-0000-0000-0000000f0009', 991001, 'Viewer Box', 20, 20, 24, 24) $$, '42501', null, 'a Viewer creates no Box from the browser');
+select pg_temp.act_as('00000000-0000-0000-0000-00000000e002');
+select lives_ok($$ insert into public.spaces (id, workspace_id, name, col_start, row_start, col_end, row_end) values ('00000000-0000-0000-0000-0000000f0008', 991001, 'Member Box', 30, 30, 34, 34) $$, 'Member creates a Box');
 
 select set_config('request.jwt.claims', json_build_object('sub', '00000000-0000-0000-0000-00000000e001', 'role', 'authenticated', 'aal', 'aal1', 'app_metadata', json_build_object('two_step', 'true'))::text, true);
 select ok(not public.has_workspace_permission(991001, 'members.roles'), 'a session that owes its second step holds nothing');

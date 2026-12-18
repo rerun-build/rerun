@@ -307,6 +307,14 @@ describe('roles', () => {
         expect(world.rows('workspace_invitations').find(row => row.email === 'new@acme.test')).toMatchObject({ role: 'member', role_id: pushedRow?.id })
     })
 
+    it('leaves a pending invitation its role when the legacy value sent back is the one it reads as', async () => {
+        const created = await run('createRole', { body: { name: 'Agency support', permissions: ['brain.read'], reach: { kind: 'all' } } })
+        await run('addWorkspaceMember', { params: { workspaceId: String(CLIENT) }, body: { email: 'new@acme.test', roleId: created.id } })
+        await run('addWorkspaceMember', { params: { workspaceId: String(CLIENT) }, body: { email: 'new@acme.test', role: 'member', notify: false } })
+        const pushedRow = world.rows('workspace_roles').find(row => row.workspace_id === CLIENT && row.template_id === created.id)
+        expect(world.rows('workspace_invitations').find(row => row.email === 'new@acme.test')).toMatchObject({ role_id: pushedRow?.id })
+    })
+
     it('refuses a role the workspace does not hold', async () => {
         await expect(run('addWorkspaceMember', { params: { workspaceId: String(CLIENT) }, body: { email: 'new@acme.test', roleId: '00000000-0000-4000-8000-00000000ffff' } })).rejects.toMatchObject({ code: 'roleNotFound' })
     })

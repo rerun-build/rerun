@@ -243,6 +243,14 @@ describe('buildTools', () => {
         const foreman = await namesOf(ctxWith({ kind: 'foreman' }, { permissions: new Set(['brain.read', 'brain.edit']) }))
         expect(foreman).toContain('brain_write')
         for (const name of ['brain_delete', 'brain_decide', 'agent_files_read', 'agent_files_write']) expect(foreman, name).not.toContain(name)
+
+        const memberOnForeman = await namesOf(ctxWith({ kind: 'foreman' }, { permissions: new Set(['coworkers.edit', 'coworkers.create']) }))
+        const configurer = await namesOf(ctxWith({ kind: 'foreman' }, { permissions: new Set(['coworkers.edit', 'coworkers.create', 'chiefOfStaff.configure']) }))
+        expect(memberOnForeman).toEqual(expect.arrayContaining(['agent_files_read', 'agent_files_write']))
+        for (const name of ['schedule_create', 'schedule_delete', 'trigger_create']) {
+            expect(configurer, name).toContain(name)
+            expect(memberOnForeman, name).not.toContain(name)
+        }
     })
 
     it('gives a foreman the agent file tools on top of its switches', async () => {

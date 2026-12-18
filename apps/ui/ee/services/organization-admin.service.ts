@@ -323,10 +323,12 @@ export async function attachWorkspace(ctx: OrganizationContext, workspaceId: num
         throw err
     }
     await clearGivenSlots(supabase, workspaceId)
-    await pushOrganizationRolesInto(ctx, workspaceId)
     // A larger machine it brings along joins the bill, from the next invoice.
     await resyncOrganizationItems(supabase, organization.id)
     await startRunning(before)
+    // Last, once the workspace is in for good: a failure here leaves it attached and running, and the next
+    // change of a role pushes it again.
+    await pushOrganizationRolesInto(ctx, workspaceId).catch(err => console.error('[organizations] the roles were not pushed into an attached workspace', { workspaceId, err }))
 }
 
 // Out of the organization, the workspace is its own people's again, with no access: their coworkers
@@ -345,6 +347,8 @@ export async function detachWorkspace(ctx: OrganizationContext, workspaceId: num
     // While it can still be detached again should this fail, then once more for anyone who opened it in
     // between.
     await removeStaffFromWorkspace(supabase, workspaceId)
+    // Before the cut, so a failure can be detached again; re-runnable.
+    await keepPushedRoles(ctx, workspaceId)
 
     const { error } = await supabase
         .from('workspaces')
@@ -352,7 +356,6 @@ export async function detachWorkspace(ctx: OrganizationContext, workspaceId: num
         .eq('id', workspaceId)
         .eq('organization_id', organization.id)
     if (error) throw new Error(error.message)
-    await keepPushedRoles(ctx, workspaceId)
 
     await removeStaffFromWorkspace(supabase, workspaceId)
     // The accounts it gave this workspace leave its bill.

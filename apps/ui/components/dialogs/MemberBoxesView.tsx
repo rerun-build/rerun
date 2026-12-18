@@ -27,6 +27,8 @@ export type MemberBoxesViewProps = {
     // Null while it loads.
     access: MemberAccessView | null
     viewerIsAdmin: boolean
+    // The scope switch is a member's setting (`members.manage`), the levels are the Boxes' (`boxes.access`).
+    canSetScope: boolean
     busy: boolean
     onScopeChange: (scope: BoxScope) => void
     onLevelChange: (box: MemberBoxAccess, level: BoxAccess) => void
@@ -34,11 +36,12 @@ export type MemberBoxesViewProps = {
 }
 
 // Every Box seen from one person: the same rows as the Box access dialog, from the other side.
-export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, onScopeChange, onLevelChange, onRestrict }: MemberBoxesViewProps) {
+export function MemberBoxesView({ member, profile, access, viewerIsAdmin, canSetScope, busy, onScopeChange, onLevelChange, onRestrict }: MemberBoxesViewProps) {
     const t = useTranslations('dialogs.members.boxes')
     const copy = useBoxAccessCopy()
     const { title } = personLabel(profile, member.email, copy.teammate)
     const readOnlyReason = viewerIsAdmin ? undefined : copy.adminOnly
+    const scopeReadOnlyReason = canSetScope ? undefined : copy.adminOnly
     // Opening every Box is free; closing them asks first.
     const [confirmingAssigned, setConfirmingAssigned] = useState(false)
 
@@ -60,7 +63,7 @@ export function MemberBoxesView({ member, profile, access, viewerIsAdmin, busy, 
                         description={access.boxScope === 'all' ? t('sharedAll') : t('sharedAssigned')}
                         checked={access.boxScope === 'all'}
                         disabled={busy}
-                        disabledReason={readOnlyReason}
+                        disabledReason={scopeReadOnlyReason}
                         onCheckedChange={checked => (checked ? onScopeChange('all') : setConfirmingAssigned(true))}
                     />
                     <ConfirmDialog

@@ -160,4 +160,12 @@ describe('the engine tools of a person behind a run', () => {
         expect(viewerDenied).not.toContain('brain_read')
         expect(engineToolsDenied(new Set(DEFAULT_ROLE_PERMISSIONS.member))).toEqual([])
     })
+
+    it("keeps the Chief of Staff's own routines and triggers to whoever may configure it, and the coworkers' files to a Member", () => {
+        const member = engineToolsDenied(new Set(DEFAULT_ROLE_PERMISSIONS.member), { foreman: true })
+        expect(member).toEqual(expect.arrayContaining(['schedule_create', 'schedule_delete', 'trigger_create', 'trigger_rotate_token']))
+        expect(member).not.toContain('agent_files_write')
+        expect(member).not.toContain('create_agent')
+        expect(engineToolsDenied(new Set([...DEFAULT_ROLE_PERMISSIONS.member, 'chiefOfStaff.configure']), { foreman: true })).toEqual([])
+    })
 })

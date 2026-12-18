@@ -3,12 +3,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { compileService } from '@/lib/services/compiler'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { readRegistry } from '@/lib/services/registry'
+import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { createAgent } from './agent.service'
 import { modelPinOnMachine } from './agent-model.service'
 import { createAgentWithSetup, declareService } from './agent-setup.service'
 import { installService, markServiceNeedsConfig } from './services.service'
 
+const assertPermissionInSpace = vi.hoisted(() => vi.fn(async () => ({})))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
+vi.mock('@/app/api/_auth/permissions', () => ({ appConnectNeed: (actor?: { kind: string }) => (actor?.kind === 'workspace' ? 'manage' : 'apps.connect'), assertPermissionInSpace }))
 vi.mock('@/lib/services/compiler', () => ({ compileService: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn(async () => ({ conn: { baseUrl: 'https://engine.test' }, engineAgentId: 'engine-agent' })) }))
 vi.mock('@/lib/services/registry', () => ({ readRegistry: vi.fn(async () => ({ services: {} })) }))
@@ -84,6 +87,20 @@ describe('createAgentWithSetup', () => {
         await createAgentWithSetup(params)
         expect(modelPinOnMachine).not.toHaveBeenCalled()
         expect(createAgent).toHaveBeenCalledWith(expect.objectContaining({ config: undefined }))
+    })
+
+    it('asks nothing of the apps when none is picked', async () => {
+        vi.mocked(resolveAgentTarget).mockClear()
+        await expect(createAgentWithSetup({ ...params, serviceSlugs: [] })).resolves.toMatchObject({ agentId: 'a1', checklist: [] })
+        expect(assertPermissionInSpace).not.toHaveBeenCalled()
+        expect(resolveAgentTarget).not.toHaveBeenCalled()
+    })
+
+    it('refuses apps the role may not connect before the coworker exists', async () => {
+        assertPermissionInSpace.mockRejectedValueOnce(new Error('missingPermission'))
+        await expect(createAgentWithSetup({ ...params, serviceSlugs: ['linear'] })).rejects.toThrow('missingPermission')
+        expect(assertPermissionInSpace).toHaveBeenCalledWith('s1', 'apps.connect', actor)
+        expect(createAgent).not.toHaveBeenCalled()
     })
 
     it('creates nothing when the picked connection is no longer on the machine', async () => {

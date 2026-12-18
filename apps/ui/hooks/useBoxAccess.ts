@@ -3,7 +3,7 @@
 import { FOREMAN_AGENT_ID, permissionOpen, type PermissionKey } from '@rerun/contracts'
 
 import { useWorkspaceFeature, useWorkspaceFeatures } from '@/components/workspace/workspace-features'
-import { useCan } from '@/hooks/useCan'
+import { useCan, useRoleCan } from '@/hooks/useCan'
 import { boxAccessFor, permissionRefusal, viewerPermissions, type BoxAccess, type BoxViewer, type PermissionRefusal } from '@/lib/board/box-access'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -73,10 +73,13 @@ export function useCanPickAgentModel(agentId: string): boolean {
 }
 
 // The Boxes where the caller's role holds a permission of a Box, at the level it asks: where a coworker
-// may be created in or moved to with `coworkers.create`.
-export function useSpaceIdsWhereCan(key: PermissionKey): Set<string> {
+// may be created in or moved to with `coworkers.create`. `roleOnly`: a move, which the organization's
+// switches do not cap (they cap creating, not where a coworker sits).
+export function useSpaceIdsWhereCan(key: PermissionKey, { roleOnly = false }: { roleOnly?: boolean } = {}): Set<string> {
     const viewer = useBoxViewer()
-    const open = useCan(key)
+    const capped = useCan(key)
+    const byRole = useRoleCan(key)
+    const open = roleOnly ? byRole : capped
     const spaces = useBoardStore(state => state.spaces)
     const grants = useBoardStore(state => state.spaceGrants)
     return useMemo(() => {

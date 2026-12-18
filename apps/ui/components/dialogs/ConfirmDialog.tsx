@@ -23,6 +23,8 @@ type ConfirmDialogBaseProps = {
     cancelLabel?: string
     confirmVariant?: ComponentProps<typeof Button>['variant']
     pending?: boolean
+    // A choice the confirmation needs is still missing.
+    confirmDisabled?: boolean
     onConfirm: (event: MouseEvent<HTMLButtonElement>) => void
 }
 
@@ -41,6 +43,7 @@ export function ConfirmDialog({
     cancelLabel,
     confirmVariant = 'destructive',
     pending = false,
+    confirmDisabled = false,
     onConfirm,
     children,
     open,
@@ -61,7 +64,7 @@ export function ConfirmDialog({
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                     <AlertDialogCancel disabled={pending}>{cancelLabel ?? tCommon('cancel')}</AlertDialogCancel>
-                    <AlertDialogAction variant={confirmVariant} disabled={pending} onClick={onConfirm}>
+                    <AlertDialogAction variant={confirmVariant} disabled={pending || confirmDisabled} onClick={onConfirm}>
                         {confirmLabel ?? t('confirm')}
                     </AlertDialogAction>
                 </AlertDialogFooter>

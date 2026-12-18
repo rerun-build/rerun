@@ -12,8 +12,10 @@ import { toast } from 'sonner'
 // A Box opened to the caller, or a change of role or scope, brings Boxes and coworkers the board has
 // never loaded: the board is read again. A grant taken away drops the Box on the spot, the same way
 // the health poll does when RLS stops delivering a row the caller just lost sight of.
+const BOARD_REACH_KEYS = ['boxes.seeAll', 'boxes.manageAll', 'boxes.access'] as const
+
 export function useSpaceAccessSync(workspaceId: number | undefined) {
-    const { role, boxScope } = useSession()
+    const { roleId, permissions, boxScope } = useSession()
     const viewer = useBoxViewer()
     const userId = viewer.userId ?? undefined
     // Then reframes: the Boxes that just opened can sit anywhere on the board. Not during a
@@ -59,10 +61,13 @@ export function useSpaceAccessSync(workspaceId: number | undefined) {
 
     const lastReach = useRef<string | null>(null)
     useEffect(() => {
-        if (!workspaceId || !role) return
-        const reach = `${workspaceId}:${role}:${boxScope}`
+        if (!workspaceId || !roleId) return
+        // The role and what it sees, not the legacy reading: Member to Manager, or `boxes.seeAll` ticked
+        // on the role, widens the board.
+        const sees = BOARD_REACH_KEYS.filter(key => permissions?.has(key)).join(',')
+        const reach = `${workspaceId}:${roleId}:${sees}:${boxScope}`
         const previous = lastReach.current
         lastReach.current = reach
         if (previous && previous !== reach && previous.startsWith(`${workspaceId}:`)) rehydrate()
-    }, [workspaceId, role, boxScope, rehydrate])
+    }, [workspaceId, roleId, permissions, boxScope, rehydrate])
 }

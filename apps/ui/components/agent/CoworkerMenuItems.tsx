@@ -61,7 +61,7 @@ export function CoworkerMenuItems({ agent, actions, kit: { Item, Separator, Sub,
     const canDelete = useCanOnAgent('coworkers.delete', agent.id)
     const deleteReason = useAgentPermissionReason('coworkers.delete', agent.id)
     const spaces = useBoardStore(s => s.spaces)
-    const creatable = useSpaceIdsWhereCan('coworkers.create')
+    const creatable = useSpaceIdsWhereCan('coworkers.create', { roleOnly: true })
     const features = useWorkspaceFeatures()
     const otherBoxes = spaces.filter(space => space.id !== agent.spaceId && creatable.has(space.id))
     const policy = agentKindPolicy(agent.kind ?? 'coworker')

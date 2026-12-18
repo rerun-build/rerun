@@ -75,6 +75,9 @@ function pendingInvite(overrides: Row = {}): Row {
     return { id: 'invite-1', workspace_id: WORKSPACE_ID, email: 'new@acme.test', token: 'tok', status: 'pending', box_scope: 'all', role: 'member', expires_at: new Date(Date.now() + DAY_MS).toISOString(), ...overrides }
 }
 
+const roleRow = (id: string, kind: 'admin' | 'default', defaultKey: string | null): Row => ({ id, workspace_id: WORKSPACE_ID, kind, default_key: defaultKey, name: null, permissions: [], template_id: null, created_at: '2026-12-01T00:00:00Z' })
+const ROLES = [roleRow('role-admin', 'admin', null), roleRow('role-member', 'default', 'member')]
+
 beforeEach(() => {
     vi.clearAllMocks()
     mocks.scope = null
@@ -138,6 +141,22 @@ describe('inviteToWorkspaceAction', () => {
         await expect(inviteToWorkspaceAction('new@acme.test', 'assigned')).resolves.toEqual({ ok: true })
 
         expect(db.writes('workspace_invitations')).toEqual([{ method: 'update', payload: { box_scope: 'assigned' }, filters: [{ table: 'workspace_invitations', method: 'eq', args: ['id', 'invite-1'] }] }])
+    })
+
+    it('leaves a re-sent pending invitation the role it was given when none is named', async () => {
+        const db = database({ workspace_members: [member(ME)], workspace_invitations: [pendingInvite({ role: 'admin', role_id: 'role-admin' })], workspace_roles: ROLES }, { [ME]: 'me@acme.test' })
+
+        await expect(inviteToWorkspaceAction('new@acme.test')).resolves.toEqual({ ok: true })
+
+        expect(db.writes('workspace_invitations')).toHaveLength(0)
+    })
+
+    it('reads an empty role as none named: a new invitation is a Member’s, checked like any role', async () => {
+        const db = database({ workspace_members: [member(ME)], workspace_roles: ROLES }, { [ME]: 'me@acme.test' })
+
+        await expect(inviteToWorkspaceAction('new@acme.test', 'all', '')).resolves.toEqual({ ok: true })
+
+        expect(db.writes('workspace_invitations')[0]).toMatchObject({ method: 'insert', payload: { role_id: 'role-member' } })
     })
 
     it('refuses someone who is already a member', async () => {

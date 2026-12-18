@@ -115,7 +115,7 @@ export function ControlCenter() {
     const agents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
     const boxViewer = useBoxViewer()
-    const creatableSpaceIds = useSpaceIdsWhereCan('coworkers.create')
+    const movableToSpaceIds = useSpaceIdsWhereCan('coworkers.create', { roleOnly: true })
     const hydrated = useBoardStore(s => s.hydrated)
     const selectedAgentId = useBoardStore(s => s.selectedAgentId)
     const sessions = useBoardStore(s => s.sessions)
@@ -479,7 +479,7 @@ export function ControlCenter() {
         }
         if (!pageAgent) return []
         if (page.kind === 'agent') return agentSections(pageAgent)
-        const destinations = spaces.filter(space => space.id !== pageAgent.spaceId && creatableSpaceIds.has(space.id)).map(space => ({ space, label: space.name || unnamedBox }))
+        const destinations = spaces.filter(space => space.id !== pageAgent.spaceId && movableToSpaceIds.has(space.id)).map(space => ({ space, label: space.name || unnamedBox }))
         return [
             {
                 id: 'move',

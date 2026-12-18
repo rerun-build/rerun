@@ -50,15 +50,16 @@ export async function listWorkspaceMembersAction(): Promise<ActionResult<{ membe
 }
 
 // `roleId`: the role the person gets once in, Member when none is named. One the inviter could not
-// give is refused, Member included.
+// give is refused, Member included. With none named, an invitation already pending keeps its own.
 export async function inviteToWorkspaceAction(rawEmail: string, rawBoxScope: BoxScope = 'all', roleId?: string): Promise<ActionResult<{ inviteUrl?: string }>> {
     try {
         const ctx = await requirePermission('members.invite', MEMBERS_ADMIN_ONLY)
         const { userId, userEmail, organizationStaff, workspace, supabase } = ctx
-        const chosenId = roleId ?? (await resolveWorkspaceRole(supabase, workspace.id, 'member'))?.id
+        const named = roleId || undefined
+        const chosenId = named ?? (await resolveWorkspaceRole(supabase, workspace.id, 'member'))?.id
         const role = chosenId ? await givableRole(ctx, chosenId) : null
         if (chosenId && !role) return failure('missingPermission')
-        const result = await inviteMember({ supabase, workspace, invitedBy: { userId, email: organizationStaff ? null : userEmail } }, rawEmail, rawBoxScope, role ? legacyRoleOf(role.kind) : undefined, role ? { roleId: role.id, roleLabel: roleLabelOf(role) } : {})
+        const result = await inviteMember({ supabase, workspace, invitedBy: { userId, email: organizationStaff ? null : userEmail } }, rawEmail, rawBoxScope, role && named ? legacyRoleOf(role.kind) : undefined, role ? { roleId: role.id, roleLabel: roleLabelOf(role), asDefault: !named } : {})
         if (result.ok) return result
         return 'code' in result ? failure(result.code) : result
     } catch (err) {
