@@ -13,7 +13,7 @@ vi.mock('../paid-data/price.js', () => ({ paidDataOfferedSoFar: () => state.paid
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { TOOL_KEYS } = await import('@rerun/contracts')
-const { agentToolCatalog, onDemandFamilyNote, toolCatalog } = await import('./catalog.js')
+const { agentToolCatalog, onDemandFamilyNote, switchedOffFamilies, toolCatalog } = await import('./catalog.js')
 const { agentConfigSchema } = await import('../agents/types.js')
 beforeEach(() => {
     state.desktop = true
@@ -113,5 +113,22 @@ describe('agentToolCatalog', () => {
             const catalog = agentToolCatalog(agentConfigSchema.parse({ name: 'x', tools: { ...allOn, [key]: false } }))
             expect(catalog.filter(f => !f.enabled).map(f => f.family), key).toEqual([key])
         }
+    })
+})
+
+describe('switchedOffFamilies', () => {
+    const config = agentConfigSchema.parse({ name: 'x', tools: { shell: false }, selfImprovement: { enabled: false } })
+
+    it('names self-improvement a person switched off', () => {
+        expect(switchedOffFamilies(config).map(f => f.name)).toEqual(['shell', 'self-improvement'])
+    })
+
+    // call_agent takes it away itself (RER-1449): nobody switched it off.
+    it('leaves out the self-improvement a call held back, and keeps the rest', () => {
+        expect(switchedOffFamilies(config, { heldSelfImprovement: true }).map(f => f.name)).toEqual(['shell'])
+    })
+
+    it('names self-improvement a person switched off before the call', () => {
+        expect(switchedOffFamilies(config, { heldSelfImprovement: false }).map(f => f.name)).toEqual(['shell', 'self-improvement'])
     })
 })

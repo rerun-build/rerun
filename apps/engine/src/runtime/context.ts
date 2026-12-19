@@ -13,8 +13,9 @@ import type { ScreenshotStore } from './screenshots.js'
 // coworker the calls went through, from the first caller to this one included, so a chain can neither
 // loop nor grow without end. `reply`: the run answers a call of the coworker that started it.
 // `memberId`: the member the first run of the chain worked for, so a coworker called further down still
-// reaches them where it stops.
-export type CalledBy = { id: string; name: string; waiting: boolean; chain: string[]; reply: boolean; memberId?: string }
+// reaches them where it stops. `heldSelfImprovement`: the coworker called improves itself in its own
+// conversations, and the call takes that away for this run (its config arrives with it off either way).
+export type CalledBy = { id: string; name: string; waiting: boolean; chain: string[]; reply: boolean; memberId?: string; heldSelfImprovement?: boolean }
 
 // `checkin`: the Chief of Staff woke on its own (checkins/run.ts). Its session keeps the `schedule`
 // source, which the published apps know; only the run's `trigger_source` says `checkin`. `slug` and

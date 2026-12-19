@@ -117,12 +117,14 @@ export type SwitchedOffFamily = { family: CapabilityKey; name: string; tools: st
 
 // The families a person switched off: on by default, and on under read only when the coworker reads
 // only, but off in this config. One off by default (createAgent) was never switched by anyone, read
-// only says what it holds back itself, and the engine itself takes a delegate's away.
-export function switchedOffFamilies(config: AgentConfig): SwitchedOffFamily[] {
+// only says what it holds back itself, and the engine itself takes a delegate's away, and the
+// self-improvement a call_agent run holds back (`heldSelfImprovement`, see `CalledBy`).
+export function switchedOffFamilies(config: AgentConfig, { heldSelfImprovement = false }: { heldSelfImprovement?: boolean } = {}): SwitchedOffFamily[] {
     if (config.ephemeral) return []
     const base = runToolsConfig({ ...introspectionCtx.agent.config, readOnly: config.readOnly })
     const held = runToolsConfig(config)
     return shownFamilies()
+        .filter(def => !(heldSelfImprovement && def.family === 'self'))
         .filter(def => def.enabled(base) && !def.enabled(held))
         .map(def => ({ family: def.family, name: def.family === 'self' ? 'self-improvement' : def.family, tools: toolsOf(def).map(info => info.name) }))
 }

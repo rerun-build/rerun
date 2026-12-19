@@ -36,7 +36,15 @@ vi.doMock('../../brand/brand.js', async () => {
 })
 
 vi.doMock('../../agents/registry.js', () => ({
-    getAgent: async (id: string) => ({ id, config: id === 'foreman' ? { name: 'foreman', kind: 'foreman', enabled: true, tools: { callAgent: true }, selfImprovement: { enabled: false } } : { name: 'Bob', enabled: true, tools: { callAgent: true }, selfImprovement: { enabled: true } } }),
+    getAgent: async (id: string) => ({
+        id,
+        config:
+            id === 'foreman'
+                ? { name: 'foreman', kind: 'foreman', enabled: true, tools: { callAgent: true }, selfImprovement: { enabled: false } }
+                : id === 'agent-reader'
+                  ? { name: 'Reader', enabled: true, readOnly: true, tools: { callAgent: true }, selfImprovement: { enabled: true } }
+                  : { name: 'Bob', enabled: true, tools: { callAgent: true }, selfImprovement: { enabled: true } },
+    }),
 }))
 
 const { resolveTargetAgent, callAgentTools, callTargetsOf, withForeman } = await import('./call-agent.js')
@@ -152,7 +160,7 @@ describe('call_agent for someone kept out of a Box', () => {
         traced.length = 0
         const tools = callAgentTools(await restricted())
         await (tools.call_agent as any).execute({ agent: 'agent-c', message: 'hi', wait: false }, {} as any)
-        expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', callableAgentIds: ['agent-c'], calledBy: { id: 'agent-a', name: 'Alice', waiting: false, chain: ['agent-a'], reply: false } })
+        expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', callableAgentIds: ['agent-c'], calledBy: { id: 'agent-a', name: 'Alice', waiting: false, chain: ['agent-a'], reply: false, heldSelfImprovement: true } })
     })
 
     it("hands down the person's permissions and token, from a coworker's run or from the Chief of Staff's brief", async () => {
@@ -221,7 +229,7 @@ describe('call_agent tells the coworker it calls who is calling', () => {
         traced.length = 0
         const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-1', callTargets: await agents() } as unknown as RunContext
         await (callAgentTools(ctx).call_agent as any).execute({ agent: 'agent-c', message: 'delete row 1', wait }, {} as any)
-        expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', calledBy: { id: 'agent-a', name: 'Alice', waiting: wait, chain: ['agent-a'], reply: false } })
+        expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', calledBy: { id: 'agent-a', name: 'Alice', waiting: wait, chain: ['agent-a'], reply: false, heldSelfImprovement: true } })
     })
 })
 
@@ -233,6 +241,29 @@ describe('call_agent to the Chief of Staff', () => {
         const answer = (await (callAgentTools(ctx).call_agent as any).execute({ agent: 'foreman', message: 'who handles billing?', wait: false }, { toolCallId: 'call-1' } as any)) as string
         expect(answer).toContain('dispatched to Chief of Staff')
         expect(written.map(part => part.data.agentName)).toEqual(expect.not.arrayContaining(['foreman']))
+    })
+})
+
+// Its config arrives with self-improvement off either way: the flag tells the run whether the call
+// took it, or a person and read only had already (RER-1449).
+describe('call_agent says whether it held back the self-improvement of the coworker it calls', () => {
+    const heldFor = async (target: { id: string; name: string }) => {
+        traced.length = 0
+        const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-1', callTargets: [{ ...target, status: 'idle', createdAt: '' }] } as unknown as RunContext
+        await (callAgentTools(ctx).call_agent as any).execute({ agent: target.id, message: 'rewrite your soul', wait: false }, {} as any)
+        return (traced.find(e => e.event === 'run.started')?.trigger as { calledBy: { heldSelfImprovement: boolean } }).calledBy.heldSelfImprovement
+    }
+
+    it('held when the coworker improves itself in its own conversations', async () => {
+        expect(await heldFor({ id: 'agent-c', name: 'Bob' })).toBe(true)
+    })
+
+    it('not held when a person switched it off', async () => {
+        expect(await heldFor({ id: 'foreman', name: 'Chief of Staff' })).toBe(false)
+    })
+
+    it('not held from a coworker that only reads', async () => {
+        expect(await heldFor({ id: 'agent-reader', name: 'Reader' })).toBe(false)
     })
 })
 

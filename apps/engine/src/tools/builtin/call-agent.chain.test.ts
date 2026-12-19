@@ -72,7 +72,7 @@ beforeEach(() => {
 describe('call_agent chain of calls (RER-409)', () => {
     it('hands the callee the chain it came through', async () => {
         expect(await call('a', 'b')).toContain('dispatched')
-        expect(lastCalledBy()).toEqual({ id: 'a', name: 'A', waiting: false, chain: ['a'], reply: false })
+        expect(lastCalledBy()).toEqual({ id: 'a', name: 'A', waiting: false, chain: ['a'], reply: false, heldSelfImprovement: true })
 
         await call('b', 'c', lastCalledBy())
         expect(lastCalledBy()).toMatchObject({ id: 'b', chain: ['a', 'b'], reply: false })

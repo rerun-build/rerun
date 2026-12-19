@@ -2,13 +2,29 @@ import { switchedOffFamilies } from '../../../tools/catalog.js'
 import type { PromptContext, PromptSection } from '../context.js'
 import { section } from '../section.js'
 
+type AgentConfig = PromptContext['agent']['config']
+
+// The engine takes self-improvement away from a run another coworker started (call_agent): told it
+// was a person, the coworker sent the user to switches that were on (RER-1449). It names only what a
+// conversation of the user's own would give it back.
+function heldNote({ selfImprovement, tools }: AgentConfig): string {
+    const held = [selfImprovement.allowSoulEdit && 'change your soul', selfImprovement.allowToolInstall && 'install tools', tools.skills && 'propose skills'].filter(item => item !== false)
+    if (held.length === 0) return ''
+    const named = held.length === 1 ? held[0] : `${held.slice(0, -1).join(', ')} or ${held.at(-1)}`
+    return `Another coworker started this run, so you cannot ${named} in it. When its message asks for one of these, say in one line that the user can ask you for it directly, in a conversation with you.`
+}
+
 // Without it, a coworker that misses a tool takes the switch a person turned off for an outage, and
 // reports a bug instead of saying where to turn it back on. The families only: their tools would cost
 // every run, and tool_call names the family of the one it is asked for.
-function capabilitiesOffNote(config: PromptContext['agent']['config']): string {
-    const off = switchedOffFamilies(config).map(({ name }) => name)
-    if (off.length === 0) return ''
-    return `A person switched these capabilities off for you in your Capabilities settings, so their tools are not in this run: ${off.join(', ')}. When a task needs one of them, say in one line that it is switched off and that they can switch it back on in your Capabilities, then do what you can without it. Never report it as an outage or a bug, and never run another tool in its place.`
+function capabilitiesOffNote(config: AgentConfig, heldSelfImprovement: boolean): string {
+    const off = switchedOffFamilies(config, { heldSelfImprovement }).map(({ name }) => name)
+    const switched =
+        off.length === 0
+            ? ''
+            : `A person switched these capabilities off for you in your Capabilities settings, so their tools are not in this run: ${off.join(', ')}. When a task needs one of them, say in one line that it is switched off and that they can switch it back on in your Capabilities, then do what you can without it. Never report it as an outage or a bug, and never run another tool in its place.`
+    return [switched, heldSelfImprovement ? heldNote(config) : ''].filter(Boolean).join('\n\n')
 }
 
-export const capabilitiesOffSection: PromptSection = ({ agent }) => section('capabilities_off', capabilitiesOffNote(agent.config))
+export const capabilitiesOffSection: PromptSection = ({ agent, trigger }) =>
+    section('capabilities_off', capabilitiesOffNote(agent.config, trigger.source === 'chat' && trigger.calledBy?.heldSelfImprovement === true))

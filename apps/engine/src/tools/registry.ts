@@ -269,7 +269,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const heldNames = new Set(heldToolsOf(heldBackTools).map(held => held.name))
     const heldMcpNames = new Set(heldBackMcp?.map(entry => entry.name) ?? [])
     const inList = (name: string): boolean => Object.hasOwn(tools, name) && !heldNames.has(name) && !heldMcpNames.has(name)
-    const offFamilyOf = new Map(switchedOffFamilies(config).flatMap(({ name: family, tools: names }) => names.map(name => [name, family] as const)))
+    const offFamilyOf = new Map(switchedOffFamilies(config, { heldSelfImprovement: ctx.calledBy?.heldSelfImprovement === true }).flatMap(({ name: family, tools: names }) => names.map(name => [name, family] as const)))
     const switchedOff = (name: string): string | null => offFamilyOf.get(name) ?? null
     if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools, heldLog, mcpReach), bridged ? {} : toolCallTool(inList, mcpReach, switchedOff, heldLog))
 
