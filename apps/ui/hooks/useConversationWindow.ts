@@ -1,6 +1,6 @@
 'use client'
 
-import { engineMessageIdOf, MESSAGE_SEEK_PAGES, turnsToCover } from '@rerun/contracts'
+import { engineMessageIdOf, MESSAGE_SEEK_PAGES, turnsToCover, type UsageSeed } from '@rerun/contracts'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 
 import type { TranscriptPage, TranscriptTail } from '@/lib/chat/session-snapshot'
@@ -22,6 +22,9 @@ type ConversationWindowOptions<M extends Identified> = {
     fetchOlder: (before: string) => Promise<TranscriptPage>
     // A message a link opened the conversation on: older turns are read until it is there.
     seekId?: string
+    // The usage a tail was read with, handed over when that read is put on screen and never before:
+    // the turns it replaces no longer count on their own.
+    onUsage?: (usage: UsageSeed | null) => void
 }
 
 /**
@@ -31,7 +34,7 @@ type ConversationWindowOptions<M extends Identified> = {
  * just streamed); `applyHistory` puts such a read on screen without losing the older turns that
  * arrived meanwhile.
  */
-export function useConversationWindow<M extends Identified>({ conversationId, messages, messagesRef, setMessages, fetchTail, fetchOlder, seekId }: ConversationWindowOptions<M>) {
+export function useConversationWindow<M extends Identified>({ conversationId, messages, messagesRef, setMessages, fetchTail, fetchOlder, seekId, onUsage }: ConversationWindowOptions<M>) {
     const [olderLeft, setOlderLeft] = useState(false)
     const [loadingOlder, setLoadingOlder] = useState(false)
     const [olderFailed, setOlderFailed] = useState(false)
@@ -53,6 +56,12 @@ export function useConversationWindow<M extends Identified>({ conversationId, me
     // What a first read of the conversation said: whether older turns are left above it.
     const openOn = useCallback((page: Pick<TranscriptPage, 'olderCursor'>) => setOlderLeft(page.olderCursor !== null), [])
 
+    const usageOfRead = useRef(new WeakMap<M[], UsageSeed | null>())
+    const onUsageRef = useRef(onUsage)
+    useLayoutEffect(() => {
+        onUsageRef.current = onUsage
+    })
+
     const readHistory = useCallback(async (): Promise<M[]> => {
         const asked = conversationIdRef.current
         const held = messagesRef.current
@@ -61,10 +70,19 @@ export function useConversationWindow<M extends Identified>({ conversationId, me
         if (!tail) throw new Error('The conversation could not be read')
         if (asked !== conversationIdRef.current) throw new Error('Another conversation is on screen')
         if (!tail.from) setOlderLeft(tail.olderCursor !== null)
-        return withTail(messagesRef.current, tail)
+        const read = withTail(messagesRef.current, tail)
+        if (tail.usage !== undefined) usageOfRead.current.set(read, tail.usage)
+        return read
     }, [fetchTail, messagesRef])
 
-    const applyHistory = useCallback((next: M[]) => setMessages(live => keepOlderTurns(live, next)), [setMessages])
+    const applyHistory = useCallback(
+        (next: M[]) => {
+            const usage = usageOfRead.current.get(next)
+            if (usage !== undefined) onUsageRef.current?.(usage)
+            setMessages(live => keepOlderTurns(live, next))
+        },
+        [setMessages]
+    )
 
     const loadOlder = useCallback(async () => {
         const first = messagesRef.current[0]?.id

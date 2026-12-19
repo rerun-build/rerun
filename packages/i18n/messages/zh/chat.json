@@ -448,7 +448,8 @@
         "cached": "缓存",
         "reasoning": "推理",
         "output": "输出",
-        "total": "总计"
+        "total": "总计",
+        "conversation": "本次对话"
     },
     "feedback": {
         "negativeTitle": "提交负面反馈",

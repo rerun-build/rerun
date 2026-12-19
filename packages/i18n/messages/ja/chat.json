@@ -448,7 +448,8 @@
         "cached": "キャッシュ",
         "reasoning": "推論",
         "output": "出力",
-        "total": "合計"
+        "total": "合計",
+        "conversation": "この会話"
     },
     "feedback": {
         "negativeTitle": "低評価のフィードバック",

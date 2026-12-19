@@ -1,4 +1,4 @@
-import type { ConnectionSummary } from '@rerun/contracts'
+import type { ConnectionSummary } from './connection.js'
 
 // The windows of the models the daily discovery added (RER-1465), as the connections this tab loaded
 // carry them: the chat's gauge reads one for a model this build has no figure for. Kept apart from the

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
 const mocks = vi.hoisted(() => ({
+    getRunSteps: vi.fn(),
     requireLightSessionActor: vi.fn(),
     requireWorkspaceContext: vi.fn(),
     visibleSpaceIds: vi.fn(),
@@ -37,14 +38,14 @@ vi.mock('@/supabase/serviceRole', () => ({
     }),
 }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingleWithJoins: mocks.selectMaybeSingleWithJoins, selectManyWithJoins: mocks.selectManyWithJoins, selectMaybeSingle: mocks.selectMaybeSingle, selectSingle: vi.fn(), selectCount: vi.fn(), selectMany: mocks.selectMany, selectAll: vi.fn() }))
-vi.mock('@/lib/engine/client', () => ({ listRuns: mocks.listRuns, getRunSteps: vi.fn() }))
+vi.mock('@/lib/engine/client', () => ({ listRuns: mocks.listRuns, getRunSteps: mocks.getRunSteps }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => 'cos-1' }))
 vi.mock('./workspace-engine.service', async () => ({ findWorkspaceEngine: mocks.findWorkspaceEngine, ...(await import('@/app/api/_services/no-engine-error')) }))
 
 const { AuthorizationError } = await import('@/app/api/_auth/ownership')
 const { AccessDeniedError, workspaceActor } = await import('@/app/api/_auth/access')
 type Actor = import('@/app/api/_auth/access').Actor
-const { clearSkillProposalAttention, findIdleSessions, lastRunError, resolveAgentTarget, resolveAgentTargetForTrigger, resolveRunTarget, summarizeSessionRuns } = await import('./chat.service')
+const { clearSkillProposalAttention, findIdleSessions, lastRunError, readUsageSeed, resolveAgentTarget, resolveAgentTargetForTrigger, resolveRunTarget, summarizeSessionRuns } = await import('./chat.service')
 
 const conn = { baseUrl: 'https://engine', apiKey: 'k' }
 
@@ -247,8 +248,10 @@ describe('resolveAgentTargetForTrigger', () => {
     })
 })
 
-function run(id: string, sessionId: string, status: string, startedAt: string, error: string | null = null) {
-    return { id, sessionId, status, startedAt, error } as Parameters<typeof summarizeSessionRuns>[0][number]
+type Tokens = { totalTokens?: number; inputTokens?: number; outputTokens?: number }
+
+function run(id: string, sessionId: string, status: string, startedAt: string, error: string | null = null, tokens: Tokens = {}, usageJson: string | null = null) {
+    return { id, sessionId, status, startedAt, error, usageJson, totalTokens: tokens.totalTokens ?? null, inputTokens: tokens.inputTokens ?? null, outputTokens: tokens.outputTokens ?? null } as Parameters<typeof summarizeSessionRuns>[0][number]
 }
 
 describe('summarizeSessionRuns', () => {
@@ -261,7 +264,31 @@ describe('summarizeSessionRuns', () => {
     })
 
     it('answers nothing for a session without runs', () => {
-        expect(summarizeSessionRuns([run('other', 's2', 'done', '2026-09-01')], 's1')).toEqual({ latest: undefined, lastDone: undefined, running: undefined })
+        expect(summarizeSessionRuns([run('other', 's2', 'done', '2026-09-01')], 's1')).toEqual({ latest: undefined, lastDone: undefined, running: undefined, spentTokens: 0 })
+    })
+
+    it('adds up what every run of the session spent, a failed and a stopped one too', () => {
+        const runs = [run('a', 's1', 'done', '2026-09-01', null, { totalTokens: 1_000 }, JSON.stringify({ totalTokens: 1_000 })), run('b', 's1', 'error', '2026-09-02', 'boom', { inputTokens: 300, outputTokens: 20 }), run('e', 's1', 'cancelled', '2026-09-02T12:00', null, { totalTokens: 50 }), run('c', 's1', 'running', '2026-09-03'), run('d', 's2', 'done', '2026-09-03', null, { totalTokens: 9_999 })]
+        expect(summarizeSessionRuns(runs, 's1').spentTokens).toBe(1_370)
+    })
+
+    it('leaves the total out when the listing was cut at its limit', () => {
+        const runs = Array.from({ length: 200 }, (_, i) => run(`r${i}`, 's1', 'done', `2026-09-01T00:00:${String(i % 60).padStart(2, '0')}`, null, { totalTokens: 10 }))
+        expect(summarizeSessionRuns(runs, 's1').spentTokens).toBeUndefined()
+    })
+})
+
+describe('readUsageSeed', () => {
+    const lastDone = { ...run('a', 's1', 'done', '2026-09-01', null, { totalTokens: 5_000 }, JSON.stringify({ totalTokens: 5_000, context: { usedTokens: 40, maxTokens: 200 } })), provider: 'claude', model: 'claude-opus-5-5' }
+
+    it('reads the last step of the last finished run with what the conversation spent', async () => {
+        mocks.getRunSteps.mockResolvedValue([{ stepNumber: 1, inputTokens: 1 }, { stepNumber: 2, inputTokens: 30, outputTokens: 5, totalTokens: 35 }])
+        const seed = await readUsageSeed({} as never, 'agent', { lastDone, spentTokens: 7_000 })
+        expect(seed).toEqual({ usage: expect.objectContaining({ inputTokens: 30, totalTokens: 35, context: { usedTokens: 40, maxTokens: 200 } }), provider: 'claude', model: 'claude-opus-5-5', conversationTokens: 7_000 })
+    })
+
+    it('answers nothing for a conversation that never finished a run', async () => {
+        await expect(readUsageSeed({} as never, 'agent', { spentTokens: 300 })).resolves.toBeNull()
     })
 })
 

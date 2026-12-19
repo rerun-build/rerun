@@ -3,6 +3,7 @@
 import { Gauge } from '@/components/ui/gauge'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { cn } from '@/lib/utils'
+import { CONTEXT_SHORT_FROM, contextTone, type ContextTone } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
@@ -19,13 +20,13 @@ export type ContextProps = {
     maxTokens?: number
     usage?: ContextUsage
     modelId?: string
-    /** Under the totals: what can be done about a context getting full (reset the conversation). */
+    /** What the whole conversation spent, every turn of it. Null when it is not known. */
+    conversationTokens?: number | null
+    /** Under the totals once the context is getting short: what can be done about it (reset the conversation). */
     action?: ReactNode
 }
 
-function toneFor(ratio: number): string {
-    return ratio >= 0.85 ? 'text-destructive' : 'text-warning'
-}
+const TONE_CLASS: Record<ContextTone, string> = { muted: 'text-muted-foreground', warning: 'text-warning', destructive: 'text-destructive' }
 
 function UsageRow({ label, value }: { label: string; value: number }) {
     const locale = useLocale()
@@ -38,17 +39,13 @@ function UsageRow({ label, value }: { label: string; value: number }) {
     )
 }
 
-// The gauge only shows once the context is getting short: below this there is nothing to act on.
-const CONTEXT_GAUGE_FROM = 0.75
-
-export function Context({ usedTokens, maxTokens, usage, action }: ContextProps) {
+export function Context({ usedTokens, maxTokens, usage, conversationTokens, action }: ContextProps) {
     const t = useTranslations('chat.context')
     const locale = useLocale()
     if (!maxTokens || usedTokens <= 0) return null
     const ratio = usedTokens / maxTokens
-    if (ratio < CONTEXT_GAUGE_FROM) return null
     const percent = Math.round(ratio * 100)
-    const tone = toneFor(ratio)
+    const tone = TONE_CLASS[contextTone(ratio)]
 
     return (
         <HoverCard openDelay={120} closeDelay={80}>
@@ -74,7 +71,13 @@ export function Context({ usedTokens, maxTokens, usage, action }: ContextProps) 
                         </span>
                     </div>
                 </div>
-                {action && <div className="mt-2 border-t border-border pt-2">{action}</div>}
+                {conversationTokens != null && (
+                    <div className="mt-2 flex items-center justify-between gap-4 border-t border-border pt-2 text-xs">
+                        <span className="text-muted-foreground">{t('conversation')}</span>
+                        <span className="tabular-nums">{formatNumber(conversationTokens, locale)}</span>
+                    </div>
+                )}
+                {action && ratio >= CONTEXT_SHORT_FROM && <div className="mt-2 border-t border-border pt-2">{action}</div>}
             </HoverCardContent>
         </HoverCard>
     )

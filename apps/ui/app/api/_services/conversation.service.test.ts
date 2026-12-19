@@ -3,7 +3,7 @@ import { adminActor, session } from './conversation.harness'
 import { MESSAGE_PAGE_TURNS } from '@rerun/contracts'
 import { assertSessionInWorkspace, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, updateSessionStatus } from '@/app/api/_services/chat.service'
+import { getSessionEngineContext, lastRunError, listSessionRuns, readSessionUsage, readUsageSeed, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
 import { cancelRun, deleteSession, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals, setSessionArchived, supportsSessionArchive } from '@/lib/engine/client'
 import { approvalsAddressedToOthers } from '@/app/api/_services/approver.service'
@@ -400,7 +400,8 @@ describe('readSessionSnapshot', () => {
     })
 
     it('answers the last turns of the conversation from one resolution of the session', async () => {
-        vi.mocked(listSessionRuns).mockResolvedValue({ latest: lastDone, lastDone, running: { id: 'r2' } } as never)
+        const runs = { latest: lastDone, lastDone, running: { id: 'r2' } }
+        vi.mocked(listSessionRuns).mockResolvedValue(runs as never)
         vi.mocked(readUsageSeed).mockResolvedValue({ usage: { inputTokens: 3 }, provider: 'claude' } as never)
         vi.mocked(lastRunError).mockReturnValue(null)
 
@@ -408,7 +409,7 @@ describe('readSessionSnapshot', () => {
         expect(getSessionMessagePage).toHaveBeenCalledWith(conn, 'engine-agent', 'es-1', { turns: MESSAGE_PAGE_TURNS })
         expect(getSessionMessages).not.toHaveBeenCalled()
         expect(getSessionEngineContext).toHaveBeenCalledTimes(1)
-        expect(readUsageSeed).toHaveBeenCalledWith(conn, 'engine-agent', lastDone)
+        expect(readUsageSeed).toHaveBeenCalledWith(conn, 'engine-agent', runs)
     })
 
     it('keeps the transcript when the runs cannot be read', async () => {
@@ -456,14 +457,23 @@ describe('readSessionPage and readSessionTail', () => {
     it('reads what follows the last message of the user on screen', async () => {
         vi.mocked(getSessionMessagePage).mockResolvedValue({ messages: [{ id: 'u9' }, { id: 'a9' }], olderCursor: 'u9' } as never)
 
-        await expect(readSessionTail('session-1', 'engine-u9')).resolves.toEqual({ messages: [{ id: 'engine-u9' }, { id: 'engine-a9' }], olderCursor: 'engine-u9', from: 'engine-u9' })
+        await expect(readSessionTail('session-1', 'engine-u9')).resolves.toEqual({ messages: [{ id: 'engine-u9' }, { id: 'engine-a9' }], olderCursor: 'engine-u9', from: 'engine-u9', usage: null })
         expect(getSessionMessagePage).toHaveBeenCalledWith(conn, 'engine-agent', 'es-1', { from: 'u9' })
+    })
+
+    it('carries the usage of the conversation as it stands', async () => {
+        const usage = { usage: { totalTokens: 40 }, provider: 'openrouter', conversationTokens: 900 }
+        vi.mocked(readSessionUsage).mockResolvedValueOnce(usage)
+        vi.mocked(getSessionMessagePage).mockResolvedValue({ messages: [{ id: 'u9' }], olderCursor: null } as never)
+
+        await expect(readSessionTail('session-1', 'engine-u9')).resolves.toMatchObject({ from: 'engine-u9', usage })
+        expect(readSessionUsage).toHaveBeenCalledWith(conn, 'engine-agent', 'es-1')
     })
 
     it('starts over on the last turns when that message is gone', async () => {
         vi.mocked(getSessionMessagePage).mockResolvedValueOnce(null).mockResolvedValueOnce({ messages: [{ id: 'u1' }], olderCursor: null } as never)
 
-        await expect(readSessionTail('session-1', 'engine-deleted')).resolves.toEqual({ messages: [{ id: 'engine-u1' }], olderCursor: null, from: null })
+        await expect(readSessionTail('session-1', 'engine-deleted')).resolves.toEqual({ messages: [{ id: 'engine-u1' }], olderCursor: null, from: null, usage: null })
         expect(getSessionMessagePage).toHaveBeenLastCalledWith(conn, 'engine-agent', 'es-1', { turns: MESSAGE_PAGE_TURNS })
     })
 

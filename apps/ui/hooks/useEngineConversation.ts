@@ -1,18 +1,16 @@
 'use client'
 
 import { useChat } from '@ai-sdk/react'
-import { sleep, turnOpenerId } from '@rerun/contracts'
+import { contextStatsOf, conversationTokensOf, sleep, turnOpenerId, type UsageSeed } from '@rerun/contracts'
 import type { ChatOnDataCallback, ChatOnErrorCallback, ChatOnFinishCallback, UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { getRunAction } from '@/app/api/_actions/agent.actions'
-import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import { useConversationWindow } from '@/hooks/useConversationWindow'
 import { useRunReconnect, type RunReconnectTarget } from '@/hooks/useRunReconnect'
 import { useTranscriptCatchUp } from '@/hooks/useTranscriptCatchUp'
 import { classifyChatError, teammateRunOf, unwrapChatError } from '@/lib/chat-error'
 import { lastUserText } from '@/lib/chat-payload'
-import { contextStatsOf } from '@/lib/chat/context-stats'
 import { ReplayChatTransport, withoutStreamedReply } from '@/lib/chat/replay-transport'
 import type { TranscriptPage, TranscriptTail } from '@/lib/chat/session-snapshot'
 import { historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
@@ -134,8 +132,12 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
         }
     }, [])
 
+    // Usage of the conversation as the hub read it with the transcript on screen, so the context gauge
+    // shows as soon as it reopens: the transcript read back carries no usage of its own. A tail put on
+    // screen brings its own.
+    const [seededUsage, setSeededUsage] = useState<UsageSeed | null>(null)
     // A long conversation holds its last turns, the older ones read as the person scrolls up.
-    const conversationWindow = useConversationWindow({ conversationId, messages, messagesRef, setMessages, fetchTail: history?.fetchTail ?? NO_TAIL, fetchOlder: history?.fetchOlder ?? NO_OLDER, seekId: history?.seekId })
+    const conversationWindow = useConversationWindow({ conversationId, messages, messagesRef, setMessages, fetchTail: history?.fetchTail ?? NO_TAIL, fetchOlder: history?.fetchOlder ?? NO_OLDER, seekId: history?.seekId, onUsage: setSeededUsage })
     const { readHistory, applyHistory } = conversationWindow
     const readHistoryOrNothing = useCallback(() => readHistory().catch(() => []), [readHistory])
 
@@ -143,14 +145,12 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
     // the reconnect flow clears the chat's own `error`, and because a genuine run failure must stay
     // visible rather than be swallowed as a drop. It belongs to the conversation it was read for.
     const [runError, setRunError] = useState<string | null>(null)
-    // Usage of the conversation's last finished run, so the context gauge shows as soon as it reopens:
-    // the transcript read back carries no usage of its own.
-    const [seededUsage, setSeededUsage] = useState<SessionUsageSeed | null>(null)
     useEffect(() => {
         setRunError(null)
         setSeededUsage(null)
     }, [conversationId])
     const contextStats = useMemo(() => contextStatsOf(messages, seededUsage, model), [messages, model, seededUsage])
+    const conversationTokens = useMemo(() => conversationTokensOf(messages, seededUsage), [messages, seededUsage])
 
     const reconnecting = useRunReconnect({
         error,
@@ -290,6 +290,7 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
         setRunError,
         setSeededUsage,
         contextStats,
+        conversationTokens,
         send,
         regenerate,
         retryLastTurn,

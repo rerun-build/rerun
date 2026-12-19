@@ -448,7 +448,8 @@
         "cached": "З кешу",
         "reasoning": "Міркування",
         "output": "Вихід",
-        "total": "Разом"
+        "total": "Разом",
+        "conversation": "Ця розмова"
     },
     "feedback": {
         "negativeTitle": "Залишити негативний відгук",

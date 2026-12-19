@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { discoveredContextWindow, rememberCatalogUpdates } from './discovered-windows'
+import { discoveredContextWindow, rememberCatalogUpdates } from '@rerun/contracts'
 import { buildCatalogUpdates, withCatalogUpdate } from './model-catalog'
 import type { AiModelRow } from './model-discovery'
 import { catalogFor } from './models'

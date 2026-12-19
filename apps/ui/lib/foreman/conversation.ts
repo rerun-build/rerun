@@ -1,12 +1,12 @@
 import 'server-only'
 
-import { ATTENTION_STATUSES, bestEffort, CONVERSATION_LIST_MAX, engineMessageIdOf, FOREMAN_AGENT_ID, isUuid, MESSAGE_PAGE_TURNS, type Conversation, type ConversationListPage, type SessionKind, type SessionSource, type SessionStatus, reportBestEffortFailure, CALL_SESSION_TITLE, isCallPickUp } from '@rerun/contracts'
+import { ATTENTION_STATUSES, bestEffort, CONVERSATION_LIST_MAX, engineMessageIdOf, FOREMAN_AGENT_ID, isUuid, MESSAGE_PAGE_TURNS, type Conversation, type ConversationListPage, type SessionKind, type SessionSource, type SessionStatus, type UsageSeed, reportBestEffortFailure, CALL_SESSION_TITLE, isCallPickUp } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
 import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { actorFromContext } from '@/app/api/_auth/access'
-import { FIRST_MESSAGE_MAX_CHARS, GENERAL_SESSION_TITLE, GeneralAlreadyOpenError, findIdleSessions, lastRunError, listSessionRuns, readUsageSeed, type GeneralSession, type SessionUsageSeed } from '@/app/api/_services/chat.service'
+import { FIRST_MESSAGE_MAX_CHARS, GENERAL_SESSION_TITLE, GeneralAlreadyOpenError, findIdleSessions, lastRunError, listSessionRuns, readSessionUsage, readUsageSeed, type GeneralSession } from '@/app/api/_services/chat.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
 import { generateSessionTitle } from '@/lib/ai/generate-title'
@@ -35,7 +35,7 @@ import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 
 // What only an engine conversation has: its runs live on the engine, so the gauge, the failure of a
 // run that died without answering and the run still in flight are read back with the transcript.
-export type ForemanRunState = { usage: SessionUsageSeed | null; lastError: string | null; activeRunId: string | null }
+type ForemanRunState = { usage: UsageSeed | null; lastError: string | null; activeRunId: string | null }
 
 // `proposals`: the skill proposals still waiting in it, handed over with the transcript so the
 // column does not ask for them in a call of its own.
@@ -227,12 +227,14 @@ export async function readForemanTail(ctx: WorkspaceContext, sessionId: string, 
     if (!session?.engineSessionId) return { messages: [], olderCursor: null, from: null }
     const engineSessionId = session.engineSessionId
     const conn = await getWorkspaceConnection(ctx.workspace.id)
-    return readTranscriptTail(query => getSessionMessagePage(conn, FOREMAN_AGENT_ID, engineSessionId, query), from, turns)
+    const usage = readSessionUsage(conn, FOREMAN_AGENT_ID, engineSessionId)
+    const tail = await readTranscriptTail(query => getSessionMessagePage(conn, FOREMAN_AGENT_ID, engineSessionId, query), from, turns)
+    return { ...tail, usage: await usage }
 }
 
 async function readRunState(conn: EngineConnection, engineSessionId: string): Promise<ForemanRunState> {
     const runs = await listSessionRuns(conn, FOREMAN_AGENT_ID, engineSessionId)
-    const usage = runs.lastDone ? await readUsageSeed(conn, FOREMAN_AGENT_ID, runs.lastDone).catch(() => null) : null
+    const usage = await readUsageSeed(conn, FOREMAN_AGENT_ID, runs).catch(() => null)
     return { usage, lastError: lastRunError(runs.latest), activeRunId: runs.running?.id ?? null }
 }
 

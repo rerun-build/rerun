@@ -9,7 +9,7 @@ import { decideSkillProposal, EngineRequestError, getRunSteps, listRuns, runHeld
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
-import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, permissionBoxLevel, type AgentKind, type PermissionKey, type SessionKind, type Usage, reportBestEffortFailure } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, permissionBoxLevel, type AgentKind, type PermissionKey, type SessionKind, type Usage, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { isPlanLimited } from './capacity.service'
@@ -335,17 +335,32 @@ export async function getSessionEngineContext(sessionId: string, caller?: Actor)
     return { agentId: session.agent_id, conn: engine.conn, engineAgentId: session.engine_agent_id, engineSessionId: session.engine_session_id || null, updatedAt: session.updated_at }
 }
 
-export type SessionRuns = { latest?: EngineRun; lastDone?: EngineRun; running?: EngineRun }
+// `spentTokens`: what every run of the conversation spent, left out when the engine's listing was
+// cut at its limit, since a floor is not a total.
+export type SessionRuns = { latest?: EngineRun; lastDone?: EngineRun; running?: EngineRun; spentTokens?: number }
+
+const SESSION_RUNS_LIMIT = 200
+
+function runUsage(run: EngineRun): Usage | null {
+    return run.usageJson ? (JSON.parse(run.usageJson) as Usage | null) : null
+}
+
+// Read off the run's columns: the engine writes them for a run that failed or was stopped too, while
+// `usageJson` is only written for a run that finished.
+function runTokens(run: EngineRun): number {
+    return run.totalTokens ?? (run.inputTokens ?? 0) + (run.outputTokens ?? 0)
+}
 
 // The runs that speak for a conversation, newest first. The filter stays even though the engine
 // narrows to the session: one that predates `session` returns the agent's latest runs instead.
 export function summarizeSessionRuns(runs: EngineRun[], engineSessionId: string): SessionRuns {
     const own = runs.filter(r => r.sessionId === engineSessionId).sort((a, b) => b.startedAt.localeCompare(a.startedAt))
-    return { latest: own[0], lastDone: own.find(r => r.status === 'done'), running: own.find(r => r.status === 'running') }
+    const spentTokens = runs.length < SESSION_RUNS_LIMIT ? own.reduce((sum, run) => sum + runTokens(run), 0) : undefined
+    return { latest: own[0], lastDone: own.find(r => r.status === 'done'), running: own.find(r => r.status === 'running'), spentTokens }
 }
 
 export async function listSessionRuns(conn: EngineConnection, engineAgentId: string, engineSessionId: string): Promise<SessionRuns> {
-    const runs = await listRuns(conn, engineAgentId, { sessionId: engineSessionId, limit: 200 })
+    const runs = await listRuns(conn, engineAgentId, { sessionId: engineSessionId, limit: SESSION_RUNS_LIMIT })
     return summarizeSessionRuns(runs, engineSessionId)
 }
 
@@ -358,8 +373,6 @@ export function lastRunError(latest: EngineRun | undefined): string | null {
     return latest.error?.trim() || null
 }
 
-export type SessionUsageSeed = { usage: Usage; provider: string | null }
-
 // Resident context of a session's latest finished run, used to seed the in-chat
 // context gauge when a conversation is reopened (history messages carry no usage).
 // The last step's input tokens already include the whole conversation sent to the
@@ -367,8 +380,8 @@ export type SessionUsageSeed = { usage: Usage; provider: string | null }
 // cumulative sum across steps and would over-count a multi-step run. For claude and
 // codex runs the whole CLI turn is one step whose numbers are that same cumulative sum,
 // so the real occupancy lives in usageJson's `context` block, grafted on here.
-export async function readUsageSeed(conn: EngineConnection, engineAgentId: string, lastDone: EngineRun): Promise<SessionUsageSeed | null> {
-    const fromJson = lastDone.usageJson ? (JSON.parse(lastDone.usageJson) as Usage | null) : null
+async function readLastRunUsage(conn: EngineConnection, engineAgentId: string, lastDone: EngineRun): Promise<Omit<UsageSeed, 'conversationTokens'> | null> {
+    const fromJson = runUsage(lastDone)
     const steps = await getRunSteps(conn, engineAgentId, lastDone.id)
     const lastStep = steps.sort((a, b) => b.stepNumber - a.stepNumber)[0]
     if (lastStep) {
@@ -382,9 +395,24 @@ export async function readUsageSeed(conn: EngineConnection, engineAgentId: strin
                 context: fromJson?.context,
             },
             provider: lastDone.provider,
+            model: lastDone.model,
         }
     }
-    return fromJson ? { usage: fromJson, provider: lastDone.provider } : null
+    return fromJson ? { usage: fromJson, provider: lastDone.provider, model: lastDone.model } : null
+}
+
+// What a reopened conversation shows of its usage, from the runs already listed for it.
+export async function readUsageSeed(conn: EngineConnection, engineAgentId: string, runs: SessionRuns): Promise<UsageSeed | null> {
+    if (!runs.lastDone) return null
+    const last = await readLastRunUsage(conn, engineAgentId, runs.lastDone)
+    return last && { ...last, conversationTokens: runs.spentTokens }
+}
+
+// The usage of a conversation as it stands, read with its transcript. Null when its runs could not be read.
+export function readSessionUsage(conn: EngineConnection, engineAgentId: string, engineSessionId: string): Promise<UsageSeed | null> {
+    return listSessionRuns(conn, engineAgentId, engineSessionId)
+        .then(runs => readUsageSeed(conn, engineAgentId, runs))
+        .catch(() => null)
 }
 
 export async function findSessionActiveRun(sessionId: string): Promise<string | null> {

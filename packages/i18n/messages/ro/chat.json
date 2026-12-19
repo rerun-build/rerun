@@ -448,7 +448,8 @@
         "cached": "Din cache",
         "reasoning": "Raționament",
         "output": "Ieșire",
-        "total": "Total"
+        "total": "Total",
+        "conversation": "Această conversație"
     },
     "feedback": {
         "negativeTitle": "Trimiteți feedback negativ",

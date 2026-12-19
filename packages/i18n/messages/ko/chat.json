@@ -448,7 +448,8 @@
         "cached": "캐시됨",
         "reasoning": "추론",
         "output": "출력",
-        "total": "합계"
+        "total": "합계",
+        "conversation": "이 대화"
     },
     "feedback": {
         "negativeTitle": "부정적인 피드백 보내기",

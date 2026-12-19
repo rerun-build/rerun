@@ -448,7 +448,8 @@
         "cached": "Gecacht",
         "reasoning": "Reasoning",
         "output": "Ausgabe",
-        "total": "Gesamt"
+        "total": "Gesamt",
+        "conversation": "Diese Unterhaltung"
     },
     "feedback": {
         "negativeTitle": "Negatives Feedback geben",

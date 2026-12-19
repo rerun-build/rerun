@@ -20,7 +20,7 @@ vi.mock('@/app/api/_auth/access', async importOriginal => {
     const actual = await importOriginal<typeof import('@/app/api/_auth/access')>()
     return { ...actual, assertAgentAccess: vi.fn(), assertSessionInWorkspace: vi.fn(), visibleSpaceIds: vi.fn(actual.visibleSpaceIds) }
 })
-vi.mock('@/app/api/_services/chat.service', () => ({ createSessionRow: vi.fn(), resolveAgentTarget: vi.fn(), getSessionEngineContext: vi.fn(), updateSessionStatus: vi.fn(), lastRunError: vi.fn(), listSessionRuns: vi.fn(), readUsageSeed: vi.fn() }))
+vi.mock('@/app/api/_services/chat.service', () => ({ createSessionRow: vi.fn(), resolveAgentTarget: vi.fn(), getSessionEngineContext: vi.fn(), updateSessionStatus: vi.fn(), lastRunError: vi.fn(), listSessionRuns: vi.fn(), readUsageSeed: vi.fn(), readSessionUsage: vi.fn(async () => null) }))
 vi.mock('@/lib/engine/client', async importOriginal => {
     const { EngineRequestError } = await importOriginal<typeof import('@/lib/engine/client')>()
     return { EngineRequestError, cancelRun: vi.fn(), deleteSession: vi.fn(), getSession: vi.fn(), getSessionMessagePage: vi.fn(), getSessionMessages: vi.fn(), listRuns: vi.fn(), listSessions: vi.fn(), listSkillProposals: vi.fn(), setSessionArchived: vi.fn(), supportsSessionArchive: vi.fn() }

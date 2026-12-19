@@ -1,7 +1,7 @@
 'use client'
 
 import { type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, type TableTarget } from '@rerun/contracts'
+import { contextPercentOf, FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, type TableTarget } from '@rerun/contracts'
 import { cancelSubRunAction } from '@/app/api/_actions/agent.actions'
 import type { ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMessageActions } from '@/components/chat/message-actions/useMessageActions'
@@ -46,7 +46,6 @@ import { useQueuedFlush } from '@/hooks/useQueuedFlush'
 import { classifyChatError, unwrapChatError } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
 import type { MessageAction } from '@/lib/chat/message-actions'
-import { contextPercentOf } from '@/lib/chat/context-stats'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
 import { KICKOFF_MARKER } from '@/lib/foreman/kickoff-marker'
 import { keepsComposer } from '@/lib/foreman/pending-widget'
@@ -79,7 +78,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // A send the engine refused because the thread still holds a run is given back: a queued message
     // goes back to waiting, it left on its own and will leave on its own again; a typed one goes back to
     // the composer the user is still looking at.
-    const { messages, setMessages, readHistory, applyHistory, sendingRef, clearError, messageFeed, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing } = useForemanChat({
+    const { messages, setMessages, readHistory, applyHistory, sendingRef, clearError, messageFeed, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, conversationTokens, runError, reconnecting, activeRunId, sentRunId, runLeftGoing } = useForemanChat({
         simpleView: pinned,
         onRefused: ({ text, queued: wasQueued }) => {
             if (wasQueued) enqueueMessage(text, null, { front: true })
@@ -561,6 +560,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             onUploadingChange={setUploading}
                             filesOnEngine={filesOnEngine}
                             contextStats={contextStats}
+                            conversationTokens={conversationTokens}
                             onResetGeneral={!inThread && generalResettable ? generalReset.request : undefined}
                             onComposerKeyDown={hasThreads ? selection.onComposerKeyDown : undefined}
                             fieldRef={composerFieldRef}

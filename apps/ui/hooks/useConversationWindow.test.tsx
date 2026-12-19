@@ -18,6 +18,7 @@ let host: HTMLDivElement
 const probe: { current: Window | null } = { current: null }
 const fetchTail = vi.fn<(from: string | null) => Promise<TranscriptTail | null>>()
 const fetchOlder = vi.fn<(before: string) => Promise<TranscriptPage>>()
+const onUsage = vi.fn()
 
 function Probe({ start, seekId, conversationId = 'c1' }: { start: Message[]; seekId?: string; conversationId?: string }) {
     const [messages, setMessages] = useState(start)
@@ -25,7 +26,7 @@ function Probe({ start, seekId, conversationId = 'c1' }: { start: Message[]; see
     useLayoutEffect(() => {
         messagesRef.current = messages
     })
-    const window = useConversationWindow({ conversationId, messages, messagesRef, setMessages, fetchTail, fetchOlder, seekId })
+    const window = useConversationWindow({ conversationId, messages, messagesRef, setMessages, fetchTail, fetchOlder, seekId, onUsage })
     useLayoutEffect(() => {
         probe.current = { ...window, messages, setMessages }
     })
@@ -48,6 +49,7 @@ beforeEach(() => {
     root = createRoot(host)
     fetchTail.mockReset()
     fetchOlder.mockReset()
+    onUsage.mockReset()
 })
 
 afterEach(() => act(() => root.unmount()))
@@ -85,6 +87,29 @@ describe('useConversationWindow', () => {
         expect(fetchTail).toHaveBeenCalledWith('engine-u2')
         expect(history.map(message => message.id)).toEqual(['engine-u1', 'engine-a1', 'engine-u2', 'engine-a2'])
         expect(probe.current!.olderLeft).toBe(true)
+    })
+
+    it('hands over the usage a tail was read with only once that read is put on screen', async () => {
+        await mount([user('engine-u1'), reply('sdk-streamed')], null)
+        const usage = { usage: { totalTokens: 40 }, provider: null, conversationTokens: 900 }
+        fetchTail.mockResolvedValue({ messages: [user('engine-u1'), reply('engine-a1')] as never, olderCursor: null, from: 'engine-u1', usage })
+
+        const history = await probe.current!.readHistory()
+        expect(onUsage).not.toHaveBeenCalled()
+
+        act(() => probe.current!.applyHistory(history))
+        expect(onUsage).toHaveBeenCalledWith(usage)
+        expect(ids()).toEqual(['engine-u1', 'engine-a1'])
+    })
+
+    it('leaves the usage alone for a read that carries none', async () => {
+        await mount([user('engine-u1'), reply('sdk-streamed')], null)
+        fetchTail.mockResolvedValue({ messages: [user('engine-u1'), reply('engine-a1')] as never, olderCursor: null, from: 'engine-u1' })
+
+        const history = await probe.current!.readHistory()
+        act(() => probe.current!.applyHistory(history))
+
+        expect(onUsage).not.toHaveBeenCalled()
     })
 
     it('keeps older turns read while the history was on its way', async () => {

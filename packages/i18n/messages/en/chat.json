@@ -49,6 +49,7 @@
         "context.cached": "AI input tokens read from the cache.",
         "context.reasoning": "AI tokens spent thinking.",
         "context.title": "Header of a hover card: how much of the AI model's context window (memory) the conversation uses.",
+        "context.conversation": "Row label in the context hover card: the number of tokens every turn of this conversation has used so far, in total.",
         "draft.label": "Header of a block holding a text the user will copy and send elsewhere (an email, a post).",
         "feedback.submit": "Verb, button.",
         "hitlCue.question": "Pill at the bottom of the chat when the coworker waits for an answer further up the conversation.",
@@ -583,7 +584,8 @@
         "cached": "Cached",
         "reasoning": "Reasoning",
         "output": "Output",
-        "total": "Total"
+        "total": "Total",
+        "conversation": "This conversation"
     },
     "feedback": {
         "negativeTitle": "Give negative feedback",

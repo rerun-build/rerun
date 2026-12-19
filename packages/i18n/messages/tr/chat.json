@@ -448,7 +448,8 @@
         "cached": "Önbellekte",
         "reasoning": "Akıl yürütme",
         "output": "Çıktı",
-        "total": "Toplam"
+        "total": "Toplam",
+        "conversation": "Bu sohbet"
     },
     "feedback": {
         "negativeTitle": "Olumsuz geri bildirim verin",

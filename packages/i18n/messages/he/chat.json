@@ -448,7 +448,8 @@
         "cached": "במטמון",
         "reasoning": "חשיבה",
         "output": "פלט",
-        "total": "סה״כ"
+        "total": "סה״כ",
+        "conversation": "השיחה הזו"
     },
     "feedback": {
         "negativeTitle": "לתת משוב שלילי",

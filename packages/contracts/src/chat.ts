@@ -4,6 +4,7 @@ import { reasoningEffortSchema } from './reasoning-effort.js'
 import { sessionSourceSchema } from './session.js'
 import { foremanBriefSchema } from './foreman.js'
 import { voiceCallSchema } from './voice-call.js'
+import { usageSchema } from './token-usage.js'
 
 // The engine has no notion of users: the hub names who typed a message and the engine keeps it as is.
 // `timezone` is the IANA zone of the device they wrote from, what the Chief of Staff reads the hour
@@ -79,28 +80,6 @@ export const chatRequestSchema = z.object({
     replaceFrom: z.string().min(1).max(64).optional(),
 })
 
-export const contextOccupancySchema = z.object({
-    usedTokens: z.number(),
-    maxTokens: z.number(),
-})
-export type ContextOccupancy = z.infer<typeof contextOccupancySchema>
-
-export const usageSchema = z.object({
-    inputTokens: z.number().optional(),
-    outputTokens: z.number().optional(),
-    totalTokens: z.number().optional(),
-    reasoningTokens: z.number().optional(),
-    cachedInputTokens: z.number().optional(),
-    context: contextOccupancySchema.optional(),
-})
-export type Usage = z.infer<typeof usageSchema>
-
-export const messageUsageMetadataSchema = z.object({
-    provider: z.string().optional(),
-    model: z.string().optional(),
-    usage: usageSchema.optional(),
-})
-export type MessageUsageMetadata = z.infer<typeof messageUsageMetadataSchema>
 
 export const runResultSchema = z.object({
     sessionId: z.string(),

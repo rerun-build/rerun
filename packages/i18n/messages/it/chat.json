@@ -448,7 +448,8 @@
         "cached": "In cache",
         "reasoning": "Ragionamento",
         "output": "Output",
-        "total": "Totale"
+        "total": "Totale",
+        "conversation": "Questa conversazione"
     },
     "feedback": {
         "negativeTitle": "Invia un feedback negativo",

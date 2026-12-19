@@ -448,7 +448,8 @@
         "cached": "Đã lưu đệm",
         "reasoning": "Suy luận",
         "output": "Đầu ra",
-        "total": "Tổng"
+        "total": "Tổng",
+        "conversation": "Cuộc trò chuyện này"
     },
     "feedback": {
         "negativeTitle": "Gửi phản hồi tiêu cực",

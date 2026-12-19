@@ -1,10 +1,9 @@
-import type { MessageUsageMetadata, Usage } from '@rerun/contracts'
-import { modelContextWindow } from '@/lib/engine/models'
-import { discoveredContextWindow } from '@/lib/engine/discovered-windows'
+import type { MessageUsageMetadata, Usage, UsageSeed } from './token-usage.js'
+import { discoveredContextWindow } from './discovered-windows.js'
+import { modelContextWindow } from './models.js'
 
 export type ContextStats = { used: number; max: number | undefined; usage: Usage; model: string | undefined; provider: string | undefined }
 
-type UsageSeed = { usage: Usage; provider: string | null }
 type MessageLike = { role: string; metadata?: unknown }
 
 // A CLI provider runs its whole turn as one step, so its tokens add up every model call of the turn.
@@ -22,7 +21,7 @@ function statsFrom(usage: Usage, provider: string | undefined, model: string | u
 }
 
 // Latest assistant usage drives the context gauge. A reopened conversation has none on its
-// messages, so the usage of its last finished run stands in until a turn streams.
+// messages, so the usage of its last finished run, on the model it ran on, stands in until a turn streams.
 export function contextStatsOf(messages: readonly MessageLike[], seed: UsageSeed | null, fallbackModel: string | undefined): ContextStats | null {
     for (let i = messages.length - 1; i >= 0; i--) {
         const message = messages[i]
@@ -31,7 +30,41 @@ export function contextStatsOf(messages: readonly MessageLike[], seed: UsageSeed
         if (!meta?.usage) continue
         return statsFrom(meta.usage, meta.provider, meta.model ?? fallbackModel)
     }
-    return seed ? statsFrom(seed.usage, seed.provider ?? undefined, fallbackModel) : null
+    return seed ? statsFrom(seed.usage, seed.provider ?? undefined, seed.model ?? fallbackModel) : null
+}
+
+// What the whole conversation spent: its runs as the hub read them with the transcript, plus the
+// turns streamed since, which are the only messages carrying metadata. A turn still streaming
+// counts once it ends. Null when the hub could not read every run. Without a seed, only a
+// conversation streamed whole on this screen is known: a reply read back carries no metadata, and
+// leaving it out would show a floor as the total.
+export function conversationTokensOf(messages: readonly MessageLike[], seed: UsageSeed | null): number | null {
+    if (seed && seed.conversationTokens === undefined) return null
+    let total = seed?.conversationTokens ?? 0
+    let known = !!seed
+    for (let index = 0; index < messages.length; index++) {
+        const message = messages[index]
+        if (message.role !== 'assistant') continue
+        const turnTokens = (message.metadata as MessageUsageMetadata | undefined)?.turnTokens
+        if (turnTokens === undefined) {
+            if (!seed && index < messages.length - 1) return null
+            continue
+        }
+        total += turnTokens
+        known = true
+    }
+    return known ? total : null
+}
+
+// From here the context is getting short: the gauge takes a colour, and the web offers to start
+// General over under it.
+export const CONTEXT_SHORT_FROM = 0.75
+
+export type ContextTone = 'muted' | 'warning' | 'destructive'
+
+export function contextTone(ratio: number): ContextTone {
+    if (ratio >= 0.85) return 'destructive'
+    return ratio >= CONTEXT_SHORT_FROM ? 'warning' : 'muted'
 }
 
 // The size of the window: the engine's word, else the model's, else what the discovery read for it.

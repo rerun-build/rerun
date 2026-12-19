@@ -1,6 +1,6 @@
-import type { MessageReaction } from '@rerun/contracts'
+import type { MessageReaction, UsageSeed } from '@rerun/contracts'
 
-import type { GeneralSession, SessionUsageSeed } from '@/app/api/_services/chat.service'
+import type { GeneralSession } from '@/app/api/_services/chat.service'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
 import type { EngineSkillProposal } from '@/lib/engine/types'
 
@@ -12,12 +12,13 @@ export type TranscriptPage = { messages: HistoryMessage[]; olderCursor: string |
 
 // What a conversation on screen reads again once a run moved it: `from` the message asked for, or the
 // last turns when that message is gone (`from: null`), which then replace the whole conversation.
-export type TranscriptTail = TranscriptPage & { from: string | null }
+// `usage`: the conversation's as it stands when the tail was read, null when its runs could not be read.
+export type TranscriptTail = TranscriptPage & { from: string | null; usage?: UsageSeed | null }
 
 // What a reopened conversation needs in one read: its last turns, context gauge, why the last run
 // failed, the run to attach to, and the skill proposals still waiting.
 export type SessionSnapshot = TranscriptPage & {
-    usage: SessionUsageSeed | null
+    usage: UsageSeed | null
     lastError: string | null
     activeRunId: string | null
     proposals: EngineSkillProposal[]

@@ -448,7 +448,8 @@
         "cached": "Из кэша",
         "reasoning": "Размышления",
         "output": "Вывод",
-        "total": "Всего"
+        "total": "Всего",
+        "conversation": "Этот разговор"
     },
     "feedback": {
         "negativeTitle": "Оставить отрицательный отзыв",

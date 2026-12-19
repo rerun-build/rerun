@@ -233,9 +233,13 @@ The toast at the bottom of the list offers **Undo** for 6 seconds. Archived conv
 
 **Delete** in the **…** menu removes a conversation for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never deleted: reset it instead.
 
+### How full a conversation is
+
+The context gauge of the message box shows how much of the model's context window the conversation fills, in every chat, the Chief of Staff's included. It stays grey, turns orange from 75% and red from 85%. Hover it (tap it in the [mobile app](/iphone-app)) to read what the last call of the model read and wrote, **Total** (the tokens the context holds out of how many it can hold) and **This conversation**: the tokens every turn of the conversation has used so far. When the context gets full, the coworker summarizes its oldest messages to make room, and the gauge goes down again; **This conversation** keeps counting. A conversation with 200 runs or more (each message, routine run or retry starts one) does not show **This conversation**. The gauge and **This conversation** do not show when Rerun does not know the size of the model's context window, for a model typed by hand or a custom endpoint, nor on a run of Claude Code or Codex that a machine finished before it could tell how full the context was.
+
 ### Reset General
 
-When a coworker's **General** grows too long, start it over: right-click the **General** tab and pick **Reset General…**, or, once the conversation fills 75% of its context, hover the context gauge of the message box and pick **Reset General…** under it. The dialog says what leaves, the messages of General and its context, and what stays: the coworker's memory, its skills, its files, its routines and its other conversations. After **Reset**:
+When a coworker's **General** grows too long, start it over: right-click the **General** tab and pick **Reset General…**, or, once the conversation fills 75% of its context, hover the [context gauge](#how-full-a-conversation-is) of the message box and pick **Reset General…** under it. The dialog says what leaves, the messages of General and its context, and what stays: the coworker's memory, its skills, its files, its routines and its other conversations. After **Reset**:
 
 - **General** is empty, for every member of the workspace, on every device; the next message starts a new one;
 - the former General is archived, never deleted, under the day it was reset (**General, Dec 15**): it folds into **Archived** at the bottom of **Conversations**, where **Restore** brings it back as a conversation of its own;

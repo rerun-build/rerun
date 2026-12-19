@@ -448,7 +448,8 @@
         "cached": "من الذاكرة المؤقتة",
         "reasoning": "التفكير",
         "output": "المخرجات",
-        "total": "الإجمالي"
+        "total": "الإجمالي",
+        "conversation": "هذه المحادثة"
     },
     "feedback": {
         "negativeTitle": "تقديم ملاحظات سلبية",

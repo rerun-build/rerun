@@ -1,6 +1,6 @@
 import { actorFromContext, assertAgentAccess, assertSessionInWorkspace, keepVisible, requireLightSessionActor, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
+import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readSessionUsage, readUsageSeed, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { type HistoryMessage, transformEngineMessages } from '@/lib/chat/engine-history'
 import { readTranscriptTail, transcriptPageOf } from '@/lib/chat/transcript-page'
 import { EMPTY_SESSION_SNAPSHOT, type SessionSnapshot, type TranscriptPage, type TranscriptTail } from '@/lib/chat/session-snapshot'
@@ -21,7 +21,7 @@ import type { EngineConnection, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
 import { historyEntryById, listAgentSessions, NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { formatDate } from '@rerun/i18n/format'
-import { agentKindPolicy, ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, reportBestEffortFailure } from '@rerun/contracts'
+import { agentKindPolicy, ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, type UsageSeed, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -482,29 +482,30 @@ export async function readSessionPage(sessionId: string, before: string): Promis
     return page && transcriptPageOf(page)
 }
 
-// What a conversation on screen reads once a run moved it: from its last message of the user on. When
-// that message went (deleted, edited), the last `turns` turns, for the chat to start over from.
+// What a conversation on screen reads once a run moved it: from its last message of the user on, or its
+// last `turns` turns once that message went (deleted, edited), with the usage of the conversation now.
 export async function readSessionTail(sessionId: string, from: string | null, turns = MESSAGE_PAGE_TURNS): Promise<TranscriptTail> {
     const ctx = await getSessionEngineContext(sessionId)
     if (!ctx || !ctx.engineSessionId) return { messages: [], olderCursor: null, from: null }
     const { conn, engineAgentId, engineSessionId } = ctx
-    return readTranscriptTail(query => getSessionMessagePage(conn, engineAgentId, engineSessionId, query), from, turns)
+    const [tail, usage] = await Promise.all([readTranscriptTail(query => getSessionMessagePage(conn, engineAgentId, engineSessionId, query), from, turns), readSessionUsage(conn, engineAgentId, engineSessionId)])
+    return { ...tail, usage }
 }
 
-// What the app reads of a conversation a page at a time: the turns before `before`, or what follows
-// `from` (its last `turns` turns when `from` is empty or gone), with the version of the conversation it
-// was read at. Null when the message `before` names is gone.
-export async function readConversationPage(sessionId: string, query: { before?: string; from?: string; turns: number }): Promise<{ page: TranscriptTail; updatedAt: string | null } | null> {
+// What the app reads of a conversation a page at a time: the turns before `before`, or what follows `from` (its last
+// `turns` turns when `from` is empty or gone), its version, and on the latest page its usage. Null when `before` is gone.
+export async function readConversationPage(sessionId: string, query: { before?: string; from?: string; turns: number }): Promise<{ page: TranscriptTail; updatedAt: string | null; usage: UsageSeed | null } | null> {
     const ctx = await getSessionEngineContext(sessionId)
-    if (!ctx || !ctx.engineSessionId) return { page: { messages: [], olderCursor: null, from: null }, updatedAt: ctx?.updatedAt ?? null }
+    if (!ctx || !ctx.engineSessionId) return { page: { messages: [], olderCursor: null, from: null }, updatedAt: ctx?.updatedAt ?? null, usage: null }
     const { conn, engineAgentId, engineSessionId, updatedAt } = ctx
     const readPage = (page: MessagePageQuery) => getSessionMessagePage(conn, engineAgentId, engineSessionId, page)
     if (query.before) {
         const engineBefore = engineMessageIdOf(query.before)
         const page = engineBefore ? await readPage({ turns: query.turns, before: engineBefore }) : null
-        return page && { page: { ...transcriptPageOf(page), from: null }, updatedAt: updatedAt ?? null }
+        return page && { page: { ...transcriptPageOf(page), from: null }, updatedAt: updatedAt ?? null, usage: null }
     }
-    return { page: await readTranscriptTail(readPage, query.from || null, query.turns), updatedAt: updatedAt ?? null }
+    const [page, usage] = await Promise.all([readTranscriptTail(readPage, query.from || null, query.turns), readSessionUsage(conn, engineAgentId, engineSessionId)])
+    return { page, updatedAt: updatedAt ?? null, usage }
 }
 
 // What the conversation waits on, read the way the chat would read it when opened: its last turn is
@@ -532,7 +533,7 @@ export async function readSessionSnapshot(sessionId: string): Promise<SessionSna
         listSessionRuns(conn, engineAgentId, engineSessionId).catch(() => null),
         listSkillProposals(conn, engineAgentId, engineSessionId).catch(() => []),
     ])
-    const usage = runs?.lastDone ? await readUsageSeed(conn, engineAgentId, runs.lastDone).catch(() => null) : null
+    const usage = runs ? await readUsageSeed(conn, engineAgentId, runs).catch(() => null) : null
 
     return { ...page, usage, lastError: lastRunError(runs?.latest), activeRunId: runs?.running?.id ?? null, proposals }
 }

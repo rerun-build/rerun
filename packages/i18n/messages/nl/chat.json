@@ -448,7 +448,8 @@
         "cached": "Gecachet",
         "reasoning": "Reasoning",
         "output": "Output",
-        "total": "Totaal"
+        "total": "Totaal",
+        "conversation": "Dit gesprek"
     },
     "feedback": {
         "negativeTitle": "Negatieve feedback geven",

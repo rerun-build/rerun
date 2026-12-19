@@ -1,6 +1,6 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, FOREMAN_INTENT_PART, isToolPart, toolNameOf, turnOpenerId, type ForemanIntent } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_INTENT_PART, isToolPart, toolNameOf, turnOpenerId, type ForemanIntent, type UsageSeed } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -9,7 +9,6 @@ import { isForemanClientTool, runForemanClientTool, type ForemanClientGates } fr
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { refreshForemanSurface } from '@/components/foreman/useForemanSurface'
 import { getRunAction } from '@/app/api/_actions/agent.actions'
-import type { SessionUsageSeed } from '@/app/api/_services/chat.service'
 import { reReadAgentsChangedBy } from '@/hooks/useAgentContext'
 import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { useCan } from '@/hooks/useCan'
@@ -31,7 +30,7 @@ import type { EngineSkillProposal } from '@/lib/engine/types'
 // The conversation on screen is General or one of its threads, and the chat is keyed on it: switching
 // reads the one that takes the screen from the server, as a reload would.
 
-type RestoredConversation = { sessionId: string; messages: UIMessage[]; olderCursor?: string | null; usage?: SessionUsageSeed | null; lastError?: string | null; activeRunId?: string | null; proposals?: EngineSkillProposal[] }
+type RestoredConversation = { sessionId: string; messages: UIMessage[]; olderCursor?: string | null; usage?: UsageSeed | null; lastError?: string | null; activeRunId?: string | null; proposals?: EngineSkillProposal[] }
 
 const ENGINE_ROUTE = '/api/chat/foreman/engine'
 
@@ -165,7 +164,7 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
             holdRun(null)
         },
     })
-    const { messages, setMessages, status, clearError, stopStream, messagesRef, conversationWindow, readHistory, applyHistory, reconnecting, runError, setRunError, setSeededUsage, contextStats, send: sendToEngine, regenerate: regenerateTurn, retryLastTurn: retryTurn, stopping, stopRun, attachToRun: attach } = chat
+    const { messages, setMessages, status, clearError, stopStream, messagesRef, conversationWindow, readHistory, applyHistory, reconnecting, runError, setRunError, setSeededUsage, contextStats, conversationTokens, send: sendToEngine, regenerate: regenerateTurn, retryLastTurn: retryTurn, stopping, stopRun, attachToRun: attach } = chat
     const { openOn } = conversationWindow
 
     const liveStatus = useRef(status)
@@ -358,5 +357,5 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     const { olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder } = conversationWindow
     const messageFeed = useMemo(() => ({ olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder }), [olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder])
 
-    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, sendingRef: chat.sendingRef, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
+    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, sendingRef: chat.sendingRef, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, conversationTokens, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
 }
