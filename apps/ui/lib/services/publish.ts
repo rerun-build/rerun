@@ -2,9 +2,10 @@ import { assertAgentInWorkspace, can, keepVisible, visibleAgentIds, type Actor }
 import { recordAudit, type AuditAuthor } from '@/app/api/_services/audit.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
-import { fetchRawFile, listFiles } from '@/lib/engine/client'
+import { agentFilesBase, fetchRawFile, listFiles, SHARED_FILES_BASE } from '@/lib/engine/client'
 import { siteContentType, withUtf8Charset } from '@/lib/files/content-type'
 import type { EngineConnection } from '@/lib/engine/types'
+import { discardBody } from '@/lib/net/discard-body'
 import { opaqueToken } from '@/lib/opaque-token'
 import { sameEntries } from '@/lib/utils'
 import {
@@ -26,9 +27,10 @@ import { normalizeInvites } from '@/lib/published/invites'
 import { hashPassword } from '@/lib/published/password'
 import { AppError } from '@/lib/i18n/action-error'
 import { siteObjectKey } from '@/lib/published/site-path'
+import { viewerKindOf } from '@/lib/published/viewer-kind'
 import { htmlTitle } from '@/lib/published/title'
 import { hubBaseUrl } from '@/lib/services/hub'
-import type { PublishResult, PublishedFile } from '@/lib/services/types'
+import type { PublishResult, PublishScope, PublishedFile } from '@/lib/services/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
@@ -40,7 +42,14 @@ import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 // byte leaves the private bucket; /p/<slug> is the older link and redirects there.
 
 export const PUBLISHED_BUCKET = 'published'
-const MAX_PUBLISH_BYTES = 25 * 1024 * 1024 // 25 MB — keep well under Storage's per-object limit.
+// A page is read whole (its title, the badge written into it), and so is each file of a site. So are a
+// Markdown or CSV file (its viewer) and an image (its thumbnail), on every open for the first two.
+const MAX_PUBLISH_BYTES = 25 * 1024 * 1024
+const READ_WHOLE_KINDS = new Set(['markdown', 'csv', 'image'])
+// Any other single file (a video a social network fetches by URL) is streamed engine → Storage. Storage's
+// own global limit has to be at least this (supabase/config.toml, the project's settings in production).
+const MAX_FILE_PUBLISH_BYTES = 200 * 1024 * 1024
+const toMB = (bytes: number) => bytes / 1024 / 1024
 const MAX_SITE_FILES = 300
 const MAX_SITE_DEPTH = 8
 const MAX_SITE_BYTES = 50 * 1024 * 1024
@@ -49,6 +58,8 @@ const SITE_ENTRY = 'index.html'
 // Past the limits, the person who wanted the file still gets it: the Files tab streams it whole.
 const DOWNLOAD_INSTEAD = 'To get it anyway, download it from the Files tab: right-click > Download, or Download as ZIP for a folder. Downloads have none of these limits.'
 const THUMBNAIL_URL_TTL_SECONDS = 60 * 60
+// Just under the 180 s the coworker's tool waits: past it, nobody is left to read the answer.
+const ENGINE_READ_TIMEOUT_MS = 175_000
 
 type ServiceClient = ReturnType<typeof createServiceRoleClient>
 type PublishedRow = Database['public']['Tables']['published_files']['Row']
@@ -157,11 +168,11 @@ async function listSiteFiles(conn: EngineConnection, base: string, root: string)
                 await walk(entryRel, depth + 1)
                 continue
             }
-            if (entry.size > MAX_PUBLISH_BYTES) throw new Error(`File too large to publish: ${entryRel} (max ${MAX_PUBLISH_BYTES / 1024 / 1024} MB per file). ${DOWNLOAD_INSTEAD}`)
+            if (entry.size > MAX_PUBLISH_BYTES) throw new Error(`File too large to publish: ${entryRel} (max ${toMB(MAX_PUBLISH_BYTES)} MB per file). ${DOWNLOAD_INSTEAD}`)
             totalBytes += entry.size
             files.push(entryRel)
             if (files.length > MAX_SITE_FILES) throw new Error(`Folder has too many files to publish (max ${MAX_SITE_FILES}). ${DOWNLOAD_INSTEAD}`)
-            if (totalBytes > MAX_SITE_BYTES) throw new Error(`Folder too large to publish (max ${MAX_SITE_BYTES / 1024 / 1024} MB in total). ${DOWNLOAD_INSTEAD}`)
+            if (totalBytes > MAX_SITE_BYTES) throw new Error(`Folder too large to publish (max ${toMB(MAX_SITE_BYTES)} MB in total). ${DOWNLOAD_INSTEAD}`)
         }
     }
     await walk('', 0)
@@ -170,15 +181,18 @@ async function listSiteFiles(conn: EngineConnection, base: string, root: string)
 }
 
 async function readWorkspaceFile(conn: EngineConnection, base: string, path: string): Promise<Response> {
-    const res = await fetchRawFile(conn, base, path)
+    const res = await fetchRawFile(conn, base, path, null, AbortSignal.timeout(ENGINE_READ_TIMEOUT_MS))
     if (res.status === 404) throw new Error(`File not found in workspace: ${path}`)
     if (!res.ok) throw new Error(`Failed to read file from engine: ${res.status}`)
     return res
 }
 
-async function uploadObject(supabase: ServiceClient, key: string, bytes: Uint8Array, contentType: string): Promise<void> {
-    const { error } = await supabase.storage.from(PUBLISHED_BUCKET).upload(key, bytes, { contentType, upsert: true })
-    if (error) throw new Error(`Storage upload failed: ${error.message}`)
+// Storage answers 413 past the global limit of its project, which an install may have left under ours.
+async function uploadObject(supabase: ServiceClient, key: string, body: Uint8Array | ReadableStream<Uint8Array>, contentType: string, size: number): Promise<void> {
+    const { error } = await supabase.storage.from(PUBLISHED_BUCKET).upload(key, body, { contentType, upsert: true })
+    if (!error) return
+    if (error.status === 413 || error.statusCode === '413') throw new Error(`File too large to publish (${toMB(size).toFixed(1)} MB): the storage of this install takes smaller files. ${DOWNLOAD_INSTEAD}`)
+    throw new Error(`Storage upload failed: ${error.message}`)
 }
 
 type UploadedObjects = { kind: PublishedKind; storageKey: string; files: string[] | null; contentType: string; size: number; title: string }
@@ -188,15 +202,30 @@ function decodedTitle(bytes: Uint8Array, contentType: string, fallback: string):
     return htmlTitle(new TextDecoder().decode(bytes.subarray(0, 64 * 1024))) ?? fallback
 }
 
+function tooLarge(bytes: number, max: number): Error {
+    return new Error(`File too large to publish (${toMB(bytes).toFixed(1)} MB; max ${toMB(max)} MB). ${DOWNLOAD_INSTEAD}`)
+}
+
 async function uploadFile(supabase: ServiceClient, conn: EngineConnection, base: string, path: string, storageKey: string): Promise<UploadedObjects> {
     const res = await readWorkspaceFile(conn, base, path)
     const contentType = withUtf8Charset(res.headers.get('Content-Type') ?? 'application/octet-stream')
+    const announced = Number(res.headers.get('Content-Length'))
+    const readWhole = contentType.startsWith('text/html') || READ_WHOLE_KINDS.has(viewerKindOf(contentType, path))
+    const max = readWhole ? MAX_PUBLISH_BYTES : MAX_FILE_PUBLISH_BYTES
+    if (announced > max) {
+        discardBody(res)
+        throw tooLarge(announced, max)
+    }
+
+    if (!readWhole && announced > 0 && res.body) {
+        await uploadObject(supabase, storageKey, res.body, contentType, announced)
+        return { kind: 'file', storageKey, files: null, contentType, size: announced, title: fileNameOf(path) }
+    }
+
     const bytes = new Uint8Array(await res.arrayBuffer())
     if (bytes.byteLength === 0) throw new Error(`File is empty: ${path}`)
-    if (bytes.byteLength > MAX_PUBLISH_BYTES) {
-        throw new Error(`File too large to publish (${(bytes.byteLength / 1024 / 1024).toFixed(1)} MB; max ${MAX_PUBLISH_BYTES / 1024 / 1024} MB). ${DOWNLOAD_INSTEAD}`)
-    }
-    await uploadObject(supabase, storageKey, bytes, contentType)
+    if (bytes.byteLength > max) throw tooLarge(bytes.byteLength, max)
+    await uploadObject(supabase, storageKey, bytes, contentType, bytes.byteLength)
     const title = decodedTitle(bytes, contentType, fileNameOf(path))
     return { kind: 'file', storageKey, files: null, contentType, size: bytes.byteLength, title }
 }
@@ -217,7 +246,7 @@ async function uploadSite(supabase: ServiceClient, conn: EngineConnection, base:
             const bytes = new Uint8Array(await res.arrayBuffer())
             size += bytes.byteLength
             if (index === entryIndex) title = decodedTitle(bytes, siteContentType(SITE_ENTRY), title)
-            await uploadObject(supabase, siteObjectKey(prefix, index), bytes, siteContentType(files[index]))
+            await uploadObject(supabase, siteObjectKey(prefix, index), bytes, siteContentType(files[index]), bytes.byteLength)
         }
     }
     try {
@@ -233,7 +262,7 @@ const ACCESS_COLUMNS = ['access', 'requested_access', 'invited', 'password_hash'
 type AccessRow = Pick<PublishedRow, (typeof ACCESS_COLUMNS)[number]>
 type AccessFields = Pick<PublishedUpdate, 'access' | 'requested_access' | 'invited' | 'password_hash' | 'access_version'>
 
-export type AccessInput = { invite?: readonly string[]; password?: string }
+type AccessInput = { invite?: readonly string[]; password?: string }
 
 function currentAccess(row: AccessRow | null | undefined): AccessResolution | undefined {
     if (!row || !isPublishedAccess(row.access)) return undefined
@@ -255,25 +284,37 @@ async function accessFields(next: AccessResolution, input: AccessInput, existing
 
 const KEPT_ADDRESS = 'The link kept its address: a slug only names a first publish, so leave slug out when you publish this path again.'
 
-export type PublishOptions = AccessInput & { access?: PublishedAccess; tables?: readonly PageTableRequest[]; audit?: AuditAuthor }
+export type PublishOptions = AccessInput & { access?: PublishedAccess; tables?: readonly PageTableRequest[]; audit?: AuditAuthor; scope?: PublishScope }
+
+export const publishScopeOf = (value: unknown): PublishScope => (value === 'shared' ? 'shared' : 'agent')
+
+// An engine before RER-1393 sends the path as the coworker wrote it, absolute or `./…`, where a newer
+// one sends it relative to its folder: one form, so a republish finds its link whichever engine asks.
+// The same rule rewrote the rows already published (20261219163927_published_files_relative_source_path).
+const ENGINE_WORKSPACE_PREFIX = /^\/.*?\/agents\/[^/]+\/workspace(?:\/|$)/
+function workspaceRelativePath(path: string): string {
+    return path.replace(ENGINE_WORKSPACE_PREFIX, '').replace(/^(?:\.\/)+/, '') || '.'
+}
 
 // Publish a workspace file, or a folder with an index.html served as a site. Re-publishing the same
 // path upserts in place and keeps the existing slug/URL, whatever slug is given, and the access
 // it had, password and invites included, whatever access the coworker passes.
 export async function publishFile(agentId: string, path: string, customSlug?: string, options: PublishOptions = {}): Promise<PublishResult> {
-    const cleanPath = path.trim().replace(/(.)\/+$/, '$1')
-    if (!cleanPath) throw new Error('Missing required argument: path')
+    const trimmed = path.trim().replace(/(.)\/+$/, '$1')
+    if (!trimmed) throw new Error('Missing required argument: path')
+    const cleanPath = workspaceRelativePath(trimmed)
 
     const { engineAgentId, spaceId, workspaceId, conn } = await resolveAgent(agentId)
     const supabase = createServiceRoleClient()
-    const base = `/agents/${engineAgentId}/files`
+    const scope = options.scope ?? 'agent'
+    const base = scope === 'shared' ? SHARED_FILES_BASE : agentFilesBase(engineAgentId)
 
     // Already published by this agent under this path? → republish in place (stable URL).
     const { data: existing } = await selectMaybeSingle(
         supabase,
         'published_files',
         ['slug', 'kind', 'storage_key', 'files', 'thumbnail_key', 'data_tables', ...ACCESS_COLUMNS] as const,
-        { agent_id: agentId, source_path: cleanPath },
+        { agent_id: agentId, source_scope: scope, source_path: cleanPath },
     )
     // Checked before the upload, so a machine that cannot list its tables fails the publish early.
     const requestedTables = options.tables ? await grantsForPage(conn, agentId, engineAgentId, options.tables) : null
@@ -301,6 +342,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
         space_id: spaceId,
         agent_id: agentId,
         source_path: cleanPath,
+        source_scope: scope,
         storage_key: uploaded.storageKey,
         kind: uploaded.kind,
         files: uploaded.files,
@@ -316,7 +358,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
     }
     const { error: rowErr } = await supabase
         .from('published_files')
-        .upsert<Database['public']['Tables']['published_files']['Insert']>(row, { onConflict: 'agent_id,source_path' })
+        .upsert<Database['public']['Tables']['published_files']['Insert']>(row, { onConflict: 'agent_id,source_scope,source_path' })
     if (rowErr) throw new Error(`Failed to record published file: ${rowErr.message}`)
 
     if (options.audit) void recordAudit(workspaceId, options.audit, { action: 'pagePublished', target: uploaded.title || cleanPath, after: url, about: { agentId } })
@@ -343,6 +385,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
         fileUrl: fileUrlFor(slug, uploaded.kind, uploaded.contentType, hosts),
         slug,
         path: cleanPath,
+        scope,
         kind: uploaded.kind,
         contentType: uploaded.contentType,
         size: uploaded.size,
@@ -368,13 +411,13 @@ const REMOVAL_COLUMNS = ['id', 'workspace_id', 'agent_id', 'slug', 'source_path'
 // Remove a published file: delete the Storage objects first (tolerate already-gone), then the
 // row — so the link stops working immediately afterwards. Scoped to the agent: an agent can
 // only unpublish its own files.
-export async function unpublishFile(agentId: string, ident: { path?: string; slug?: string }, by: AuditAuthor): Promise<{ status: 'unpublished'; slug: string; path: string }> {
-    const path = ident.path?.trim()
+export async function unpublishFile(agentId: string, ident: { path?: string; slug?: string; scope?: PublishScope }, by: AuditAuthor): Promise<{ status: 'unpublished'; slug: string; path: string }> {
+    const path = ident.path?.trim() ? workspaceRelativePath(ident.path.trim()) : undefined
     const slug = ident.slug?.trim()
     if (!path && !slug) throw new Error('Provide either path or slug to unpublish')
 
     const supabase = createServiceRoleClient()
-    const filters = slug ? { agent_id: agentId, slug } : { agent_id: agentId, source_path: path as string }
+    const filters = slug ? { agent_id: agentId, slug } : { agent_id: agentId, source_scope: ident.scope ?? 'agent', source_path: path as string }
     const { data: rowData } = await selectMaybeSingle(supabase, 'published_files', REMOVAL_COLUMNS, filters)
     if (!rowData) throw slug ? new AppError('publishedSlugNotFound', { slug }) : new AppError('publishedPathNotFound', { path: path as string })
 
@@ -454,6 +497,7 @@ const LISTED_COLUMNS = [
     'workspace_id',
     'agent_id',
     'source_path',
+    'source_scope',
     'kind',
     'content_type',
     'size',
@@ -491,6 +535,7 @@ async function toPublishedFiles(supabase: ServiceClient, rows: readonly ListedRo
         slug: r.slug,
         agentId: r.agent_id,
         path: r.source_path,
+        scope: publishScopeOf(r.source_scope),
         url: shareUrlFor(r.slug, hosts.get(r.workspace_id) ?? NO_HOSTS),
         fileUrl: fileUrlFor(r.slug, r.kind, r.content_type, hosts.get(r.workspace_id) ?? NO_HOSTS),
         kind: r.kind === 'site' ? 'site' : 'file',

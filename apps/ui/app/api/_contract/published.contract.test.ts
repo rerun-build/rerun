@@ -35,6 +35,7 @@ const file = (over: Partial<PublishedFile> = {}): PublishedFile => ({
     slug: SLUG,
     agentId: '5b0f8f7e-3c1d-4b8a-9f62-0d7c1e4a2b91',
     path: 'pages/pricing.html',
+    scope: 'agent',
     url: 'https://pricing-launch.rerun.site/',
     fileUrl: null,
     kind: 'file',

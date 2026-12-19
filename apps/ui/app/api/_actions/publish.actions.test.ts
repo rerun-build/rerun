@@ -48,6 +48,7 @@ describe('publishFileAction', () => {
             fileUrl: 'https://file.rerun.test/__rerun/raw',
             slug: 'file',
             path: 'report.pdf',
+            scope: 'agent',
             kind: 'file',
             contentType: 'application/pdf',
             size: 42,

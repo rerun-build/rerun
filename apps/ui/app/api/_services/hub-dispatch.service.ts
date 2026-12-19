@@ -9,7 +9,7 @@ import { asCsvList, asStringOrEmpty, requireString } from '@/lib/mcp/args'
 import { isPublishedAccess } from '@/lib/published/access'
 import { isDataGrantLevel } from '@/lib/published/data-grants'
 import type { PageTableRequest } from '@/lib/published/page-tables'
-import { showPublished } from '@/lib/services/publish'
+import { publishScopeOf, showPublished } from '@/lib/services/publish'
 import { listPublished, publishWithThumbnail, unpublishFile } from '@/lib/services/publish-thumbnail'
 import { triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { assertToolAllowed } from '@/lib/workspace/features.server'
@@ -64,9 +64,10 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
                 password: asStringOrEmpty(args.password),
                 tables: pageTableRequests(args.tables),
                 audit: auditByOf(actor, { agentId }),
+                scope: publishScopeOf(args.scope),
             })
         case 'unpublish_file':
-            return unpublishFile(await agentRowIdOf(agentId, workspaceId), { path: asStringOrEmpty(args.path), slug: asStringOrEmpty(args.slug) }, auditByOf(actor, { agentId }))
+            return unpublishFile(await agentRowIdOf(agentId, workspaceId), { path: asStringOrEmpty(args.path), slug: asStringOrEmpty(args.slug), scope: publishScopeOf(args.scope) }, auditByOf(actor, { agentId }))
         case 'list_published':
             return listPublished(await agentRowIdOf(agentId, workspaceId))
         case 'show_published':

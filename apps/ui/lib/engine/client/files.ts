@@ -88,10 +88,10 @@ export async function uploadFileStream(conn: EngineConnection, base: string, inp
 
 // Returns the raw fetch Response so a proxy route can stream the bytes straight
 // through to the browser with the engine's Content-Type intact.
-export async function fetchRawFile(conn: EngineConnection, base: string, path: string, range?: string | null): Promise<Response> {
+export async function fetchRawFile(conn: EngineConnection, base: string, path: string, range?: string | null, signal?: AbortSignal): Promise<Response> {
     const headers = authHeaders(conn)
     if (range) headers['Range'] = range
-    return fetchEngine(`${conn.baseUrl}${base}/raw?path=${encodeURIComponent(path)}`, { method: 'GET', headers })
+    return fetchEngine(`${conn.baseUrl}${base}/raw?path=${encodeURIComponent(path)}`, { method: 'GET', headers, signal })
 }
 
 // A folder as one ZIP, streamed like a raw file: the archive is built while it is sent. The browser's

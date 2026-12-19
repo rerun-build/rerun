@@ -108,16 +108,21 @@ Data that some members must never reach, such as pay or HR records, belongs in a
 
 ## Publishing a file
 
-A coworker can publish a file from its folder, or a whole folder as a small site, to a link. You can publish one yourself from the **Files** tab with **Publish**. Ask the coworker to publish and it gives you the link: that is usually better than telling you a file is somewhere in its folder.
+A coworker can publish a file from its folder or from the shared folder, or a whole folder as a small site, to a link. You can publish one yourself from the **Files** tab with **Publish**. Ask the coworker to publish and it gives you the link: that is usually better than telling you a file is somewhere in its folder.
+
+A published file also has a direct link to the file itself, for a service that downloads it by URL: a video that Facebook publishes from a `file_url`, an image Instagram fetches. The coworker publishes the file with public access and hands that link to the service, rather than uploading the file to a third-party host. A public link can wait for a person's approval, depending on the workspace's publishing settings.
 
 Re-publishing the same file keeps the same link and who can open it: a coworker that publishes it again, from a scheduled task too, never narrows its access nor changes its password or invites. **Unpublish** stops the link right away, for everyone who has it.
 
 Limits worth knowing:
 
-- 25 MB per file.
+- 200 MB for a single file, such as a video or a PDF.
+- 25 MB for a page (an HTML file), an image, a Markdown or a CSV file.
 - A folder publishes as a site with its `index.html` as the entry page: up to 300 files and 50 MB in total.
 
 Past these limits, download the file or the folder from the **Files** tab instead: a coworker that cannot publish it tells you so.
+
+On a self-hosted install, a file also has to fit the file size limit of your Supabase Storage, 50 MB unless you raised it: set it to 200 MB in your project's Storage settings to publish the largest files.
 
 On Rerun Cloud, a published page is served from its own address under `rerun.site`, never from the app's, or on a domain of your own (see [A domain of your own](#a-domain-of-your-own)).
 

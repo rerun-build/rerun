@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { assertAgentInWorkspace, visibleAgentIds, workspaceActor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/errors'
+import { fetchRawFile, listFiles } from '@/lib/engine/client'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 
@@ -110,9 +111,14 @@ describe('publishFile', () => {
             if (table === 'published_files') return calls.some(call => call.method === 'eq' && call.args[0] === 'source_path') ? { data: existing } : { data: null }
             return undefined
         })
-        const bucket = { upload: vi.fn(async () => ({ error: null })), remove: vi.fn(async () => ({ error: null })) }
+        const bucket = { upload: vi.fn<(key: string, body: unknown) => Promise<{ error: null }>>(async () => ({ error: null })), remove: vi.fn(async () => ({ error: null })) }
         Object.assign(db.client, { storage: { createBucket: vi.fn(async () => ({ error: null })), from: () => bucket } })
-        return withServiceRole(db)
+        return Object.assign(withServiceRole(db), { bucket })
+    }
+
+    const MB = 1024 * 1024
+    function engineServes(contentType: string, announcedBytes: number) {
+        vi.mocked(fetchRawFile).mockResolvedValueOnce(new Response(new Uint8Array(16), { headers: { 'Content-Type': contentType, 'Content-Length': String(announcedBytes) } }))
     }
 
     beforeEach(() => vi.stubEnv('PUBLISH_HOST', 'rerun.site'))
@@ -138,5 +144,72 @@ describe('publishFile', () => {
 
         expect(slug).toMatch(/^daily-brief-[a-z2-9]{10}$/)
         expect(message).not.toContain('kept its address')
+    })
+
+    // RER-1393: the videos of a coworker sit in the shared folder, and a social network fetches them by URL.
+    it('reads a file of the shared folder, and keeps its link apart from the same path in the coworker’s own folder', async () => {
+        const db = withPublished(null)
+        engineServes('video/mp4', 4 * MB)
+
+        const result = await publishFile('agent-ops', 'videos/launch.mp4', undefined, { scope: 'shared' })
+
+        expect(result).toMatchObject({ scope: 'shared', path: 'videos/launch.mp4', fileUrl: `https://${result.slug}.rerun.site/__rerun/raw` })
+        expect(vi.mocked(listFiles).mock.calls.at(-1)?.[1]).toBe('/shared/files')
+        expect(vi.mocked(fetchRawFile).mock.calls.at(-1)?.[1]).toBe('/shared/files')
+        expect(db.writes('published_files')[0].payload).toMatchObject({ source_scope: 'shared', source_path: 'videos/launch.mp4' })
+    })
+
+    it('reads the coworker’s own folder when no scope is given', async () => {
+        const db = withPublished(null)
+        await publishFile('agent-ops', PATH)
+
+        expect(vi.mocked(fetchRawFile).mock.calls.at(-1)?.[1]).toBe('/agents/engine-agent/files')
+        // Stops reading once the coworker's tool has given up.
+        expect(vi.mocked(fetchRawFile).mock.calls.at(-1)?.[4]).toBeInstanceOf(AbortSignal)
+        expect(db.writes('published_files')[0].payload).toMatchObject({ source_scope: 'agent' })
+    })
+
+    // An engine not updated yet still sends the path as the coworker wrote it.
+    it.each(['/data/agents/engine-agent/workspace/reports/q3.pdf', './reports/q3.pdf'])('finds the link of %s under its path in the folder', async path => {
+        const db = withPublished(null)
+        engineServes('application/pdf', 1 * MB)
+
+        await publishFile('agent-ops', path)
+
+        expect(vi.mocked(fetchRawFile).mock.calls.at(-1)?.[2]).toBe('reports/q3.pdf')
+        expect(db.chainsOn('published_files').flat().find(call => call.method === 'eq' && call.args[0] === 'source_path')?.args[1]).toBe('reports/q3.pdf')
+        expect(db.writes('published_files')[0].payload).toMatchObject({ source_path: 'reports/q3.pdf' })
+    })
+
+    it('streams a video past 25 MB to Storage instead of holding it in memory', async () => {
+        const { bucket } = withPublished(null)
+        engineServes('video/mp4', 120 * MB)
+
+        const result = await publishFile('agent-ops', 'videos/launch.mp4', undefined, { scope: 'shared' })
+
+        expect(result.size).toBe(120 * MB)
+        expect(bucket.upload.mock.calls[0][1]).toBeInstanceOf(ReadableStream)
+    })
+
+    it('refuses a file past 200 MB, and a page past 25 MB, before reading it', async () => {
+        const { bucket } = withPublished(null)
+        engineServes('video/mp4', 240 * MB)
+        await expect(publishFile('agent-ops', 'videos/long.mp4', undefined, { scope: 'shared' })).rejects.toThrow('max 200 MB')
+
+        engineServes('text/html', 30 * MB)
+        await expect(publishFile('agent-ops', 'pages/huge.html')).rejects.toThrow('max 25 MB')
+        expect(bucket.upload).not.toHaveBeenCalled()
+    })
+
+    // The Markdown and CSV viewers read the whole file on every open, the thumbnail the whole image.
+    it.each([
+        ['image/png', 'shots/huge.png'],
+        ['application/octet-stream', 'exports/huge.csv'],
+        ['text/plain', 'notes/huge.md'],
+    ])('keeps a %s file the hub reads whole (%s) to 25 MB', async (contentType, path) => {
+        const { bucket } = withPublished(null)
+        engineServes(contentType, 30 * MB)
+        await expect(publishFile('agent-ops', path)).rejects.toThrow('max 25 MB')
+        expect(bucket.upload).not.toHaveBeenCalled()
     })
 })

@@ -3084,6 +3084,7 @@ export type Database = {
           size: number
           slug: string
           source_path: string
+          source_scope: string
           space_id: string | null
           storage_key: string
           thumbnail_key: string | null
@@ -3108,6 +3109,7 @@ export type Database = {
           size?: number
           slug: string
           source_path: string
+          source_scope?: string
           space_id?: string | null
           storage_key: string
           thumbnail_key?: string | null
@@ -3132,6 +3134,7 @@ export type Database = {
           size?: number
           slug?: string
           source_path?: string
+          source_scope?: string
           space_id?: string | null
           storage_key?: string
           thumbnail_key?: string | null

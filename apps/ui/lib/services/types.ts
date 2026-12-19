@@ -1,4 +1,4 @@
-import type { PublishedAccessMode } from '@rerun/contracts'
+import type { PublishedAccessMode, WorkspaceFileRef } from '@rerun/contracts'
 
 import type { ConnectionTest } from './connection-test'
 import type { InputDef, InstallOutcome } from './manifest'
@@ -130,12 +130,16 @@ export type InstallResult =
 
 export type { PublishedAccessMode }
 
+// The folder a published file was read from: the coworker's own, or the one the workspace shares.
+export type PublishScope = WorkspaceFileRef['scope']
+
 export type PublishResult = {
     status: 'published'
     url: string // <slug>.rerun.site, or /p/<slug> where no publish host is configured
     fileUrl: string | null // the bytes of a single file, for a service that downloads it; null for a page or a site
     slug: string
     path: string
+    scope: PublishScope
     kind: 'file' | 'site'
     contentType: string
     size: number
@@ -152,6 +156,7 @@ export type PublishedFile = {
     slug: string
     agentId: string
     path: string
+    scope: PublishScope
     url: string
     fileUrl: string | null
     kind: 'file' | 'site'

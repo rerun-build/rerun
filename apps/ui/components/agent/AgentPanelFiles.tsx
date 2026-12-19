@@ -78,18 +78,22 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
         }
     }, [agentId])
 
+    // This panel shows the coworker's own folder: a link it published from the shared folder names
+    // a path there, which can match a file here by chance.
+    const ownFolderLinks = useMemo(() => published.filter(file => file.scope === 'agent'), [published])
+
     // Files in the CURRENT directory that are published → name → their link. Published files
     // are tracked by their full workspace path, so match the part before the last slash.
     const publishedFileByName = useMemo(() => {
         const map: Record<string, PublishedFile> = {}
-        for (const f of published) {
+        for (const f of ownFolderLinks) {
             const slash = f.path.lastIndexOf('/')
             const dir = slash === -1 ? '' : f.path.slice(0, slash)
             const name = slash === -1 ? f.path : f.path.slice(slash + 1)
             if (dir === currentPath) map[name] = f
         }
         return map
-    }, [published, currentPath])
+    }, [ownFolderLinks, currentPath])
     const publishedByName = useMemo(() => Object.fromEntries(Object.entries(publishedFileByName).map(([name, file]) => [name, file.url])), [publishedFileByName])
 
     const handlePublish = useCallback(async (name: string) => {
@@ -106,11 +110,11 @@ export function AgentPanelFiles({ agentId, focusPath, onFocusConsumed }: AgentPa
 
     const handleUnpublish = useCallback(async (name: string) => {
         const filePath = currentPath ? `${currentPath}/${name}` : name
-        const target = published.find(p => p.path === filePath)
+        const target = ownFolderLinks.find(p => p.path === filePath)
         if (!target) return
         await unpublishFileAction(agentId, target.slug)
         await loadPublished()
-    }, [agentId, currentPath, published, loadPublished])
+    }, [agentId, currentPath, ownFolderLinks, loadPublished])
 
     const handleSelectFile = useCallback((name: string) => {
         openFileAtPath(currentPath ? `${currentPath}/${name}` : name, name)

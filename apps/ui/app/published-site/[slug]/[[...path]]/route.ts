@@ -134,7 +134,7 @@ async function previewMetaFor(entry: PublishedEntry, request: Request) {
 }
 
 // Passed on as Storage sends it: a file loaded whole for each request is memory the app's server
-// shares with everything else it runs, 25 MB at a time for the largest ones.
+// shares with everything else it runs, 200 MB at a time for the largest ones.
 async function streamObject(key: string, headers: Record<string, string>): Promise<Response> {
     const { data: stream } = await createServiceRoleClient().storage.from(PUBLISHED_BUCKET).download(key).asStream()
     if (!stream) return notFound()
