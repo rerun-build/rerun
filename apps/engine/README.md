@@ -212,6 +212,12 @@ that folder too at its next start, for a command run under its own user.
 
 `rerun run` also installs a missing Chromium, desktop packages, pip or Codex CLI in the background.
 
+The CLIs of the subscriptions run at one version each, written once in `src/runtime/cli-pins.json`
+(Codex, Kimi Code and Antigravity with the checksums of their downloads, and the Agent SDK that carries
+Claude Code). Their own updaters stay off: a pin moves with an engine release.
+`pnpm cli:pins check` lists the versions published since, and `pnpm cli:pins bump <cli> [version]`
+moves one.
+
 ## HTTP API
 
 All routes except `/health` require `Authorization: Bearer $RERUN_API_KEY` when `RERUN_API_KEY` is
