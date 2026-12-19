@@ -1,4 +1,4 @@
-import { MOBILE_APP_SNOOZE_DAYS, MOBILE_STORE_URLS, mobileAppSnoozed, RERUN_BRAND } from '@rerun/contracts'
+import { MOBILE_STORE_URLS, mobileAppSnoozed, RERUN_BRAND } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 import { MOBILE_APP_QR_URL, mobileAppsOf, nudgeSnooze, nudgeSnoozedUntil } from './mobile-app'
@@ -6,16 +6,14 @@ import { MOBILE_APP_QR_URL, mobileAppsOf, nudgeSnooze, nudgeSnoozedUntil } from 
 const NOW = new Date('2026-12-15T10:00:00.000Z')
 
 describe('the snooze of the mobile app offer', () => {
-    it('puts the offer away for a week', () => {
-        const until = nudgeSnoozedUntil(nudgeSnooze(NOW))
-        expect(until).toBe('2026-12-22T10:00:00.000Z')
-        expect(MOBILE_APP_SNOOZE_DAYS).toBe(7)
+    it('puts the offer away for two weeks', () => {
+        expect(nudgeSnoozedUntil(nudgeSnooze(NOW))).toBe('2026-12-29T10:00:00.000Z')
     })
 
     it('holds until its end, then lets the offer back', () => {
         const until = nudgeSnoozedUntil(nudgeSnooze(NOW))
-        expect(mobileAppSnoozed(until, NOW.getTime() + 6 * 86_400_000)).toBe(true)
-        expect(mobileAppSnoozed(until, NOW.getTime() + 7 * 86_400_000)).toBe(false)
+        expect(mobileAppSnoozed(until, NOW.getTime() + 13 * 86_400_000)).toBe(true)
+        expect(mobileAppSnoozed(until, NOW.getTime() + 14 * 86_400_000)).toBe(false)
         expect(mobileAppSnoozed(null, NOW.getTime())).toBe(false)
     })
 

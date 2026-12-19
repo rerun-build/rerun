@@ -9,14 +9,12 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { CornerCard } from '@/components/layout/CornerCard'
 import { useMobileAppNudgeShown } from '@/components/mobile-app/MobileAppNudge'
 import { openSignInPage } from '@/lib/desktop-shell/service-sign-in'
-import { readLocalFlag, setLocalFlag } from '@/lib/local-flag'
+import { closeDiscordCard, discordCardAway, joinDiscordCard } from '@/lib/discord-card'
 import { cn } from '@/lib/utils'
 import { cornerEntries, useChangelogStore } from '@/stores/changelog.store'
 import { useRewindStore } from '@/stores/rewind.store'
 
 export const DISCORD_INVITE_URL = 'https://discord.gg/cJUUgdTg5p'
-
-const CLOSED_KEY = 'rerun_discord_card_closed'
 
 type DiscordCornerCardProps = {
     onJoin: () => void
@@ -71,19 +69,20 @@ function useCornerFree(): boolean {
     return fed && rewindSettled && mobileApp === false && !whatsNew && !rewind
 }
 
-// Closed or joined, it never comes back.
+// Joined, it never comes back; closed with the cross, it comes back two weeks later, until joined.
 export function DiscordInviteCornerCard({ className }: { className?: string }) {
     const brand = useBrand()
-    const closedBefore = useClientValue(() => readLocalFlag(CLOSED_KEY), true)
+    const awayBefore = useClientValue(() => discordCardAway(new Date()), true)
     const [closed, setClosed] = useState(false)
     const cornerFree = useCornerFree()
-    if (isWhiteLabel(brand) || closedBefore || closed || !cornerFree) return null
+    if (isWhiteLabel(brand) || awayBefore || closed || !cornerFree) return null
     const close = () => {
-        setLocalFlag(CLOSED_KEY)
+        closeDiscordCard(new Date())
         setClosed(true)
     }
     const join = () => {
-        close()
+        joinDiscordCard()
+        setClosed(true)
         openSignInPage(DISCORD_INVITE_URL)
     }
     return <DiscordCornerCard onJoin={join} onDismiss={close} className={className} />

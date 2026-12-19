@@ -8,8 +8,8 @@ export const MOBILE_STORE_URLS: Record<MobileOs, string> = {
     android: `https://play.google.com/store/apps/details?id=${MOBILE_APP_PACKAGE_ID}`,
 }
 
-// Closing an offer of the mobile app (the board's card, the install banner of a phone's browser), or
-// opening the app from it, puts that offer away for this long.
+// Closing the install banner of a phone's browser, or opening the store from it, puts it away for this
+// long. The board's card has its own rhythm (`CORNER_CARD_SNOOZE_DAYS` of apps/ui).
 export const MOBILE_APP_SNOOZE_DAYS = 7
 
 export function mobileAppSnoozeUntil(now: Date): string {

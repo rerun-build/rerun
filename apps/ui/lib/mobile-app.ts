@@ -1,5 +1,6 @@
-import { isWhiteLabel, mobileAppSnoozeUntil, MOBILE_STORE_URLS, type Brand, type MobileOs } from '@rerun/contracts'
+import { isWhiteLabel, MOBILE_STORE_URLS, type Brand, type MobileOs } from '@rerun/contracts'
 
+import { cornerCardSnoozeUntil } from '@/lib/corner-card-snooze'
 import { landingUrl } from '@/lib/site'
 
 // The redirect a phone opens from the QR code, on the landing or an organization's address: it goes
@@ -37,5 +38,5 @@ export function nudgeSnoozedUntil(appMetadata: Record<string, unknown> | undefin
 }
 
 export function nudgeSnooze(now: Date): Record<typeof MOBILE_APP_NUDGE_SNOOZE_KEY, string> {
-    return { [MOBILE_APP_NUDGE_SNOOZE_KEY]: mobileAppSnoozeUntil(now) }
+    return { [MOBILE_APP_NUDGE_SNOOZE_KEY]: cornerCardSnoozeUntil(now) }
 }
