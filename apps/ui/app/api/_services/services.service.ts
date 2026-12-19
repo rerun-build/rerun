@@ -162,7 +162,7 @@ function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus
     const status = installed.get(s.slug) ?? null
     // A prediction of what an install would ask for, read next to a working connection, made a
     // coworker doubt it (RER-575).
-    const prediction = status === 'active' ? CONNECTED_SETUP : predictInstall(manifest)
+    const prediction = status === 'active' ? CONNECTED_SETUP : predictInstall(manifest, status !== null)
     return {
         slug: s.slug,
         name: s.name,

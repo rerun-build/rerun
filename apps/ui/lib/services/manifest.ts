@@ -186,22 +186,25 @@ export function autoInstallableMethod(manifest: ServiceManifest): AuthMethod | n
     return onlyMethod && requiredSecretInputs(onlyMethod).length === 0 ? onlyMethod : null
 }
 
-export function predictInstall(manifest: ServiceManifest): { outcome: InstallOutcome; reason: string } {
+// `held`: whether the coworker already declares the app. For one it does not, « Installed, but waiting… »
+// read as its state: a coworker took LinkedIn Pro for installed and never offered it (RER-1446).
+export function predictInstall(manifest: ServiceManifest, held = true): { outcome: InstallOutcome; reason: string } {
     const method = autoInstallableMethod(manifest)
+    const waitsFor = (step: string, heldReason: string) => (held ? heldReason : `Not set up yet: the account owner ${step}.`)
     if (!method) {
         return {
             outcome: 'needs_config',
             reason:
                 manifest.authMethods.length > 1
-                    ? 'Several ways to connect this one, so the account owner picks in the Rerun app.'
-                    : 'Waiting for a credential the account owner pastes in the Rerun app.',
+                    ? waitsFor('picks how to connect it', 'Several ways to connect this one, so the account owner picks in the Rerun app.')
+                    : waitsFor('pastes the credential it needs', 'Waiting for a credential the account owner pastes in the Rerun app.'),
         }
     }
     if (appTarget(method)) {
-        return { outcome: 'needs_auth', reason: 'Installed, but waiting for the account owner to pick which connected account the coworker acts with.' }
+        return { outcome: 'needs_auth', reason: waitsFor('connects the account it acts with, or picks one the workspace already has', 'Installed, but waiting for the account owner to pick which connected account the coworker acts with.') }
     }
     if (oauthServer(method) || managedTarget(method) || composioTarget(method)) {
-        return { outcome: 'needs_auth', reason: 'Installed, but waiting for the account owner to sign in from the Rerun app.' }
+        return { outcome: 'needs_auth', reason: waitsFor('signs in to it', 'Installed, but waiting for the account owner to sign in from the Rerun app.') }
     }
     return { outcome: 'active', reason: 'Installs on its own, no credential and no sign-in.' }
 }

@@ -100,6 +100,27 @@ describe('computer section', () => {
         expect(section).toContain('the shortest way to do that step themselves')
     })
 
+    // RER-1446: three failed uploads of an image to a LinkedIn post, then more tricks on the screen, never LinkedIn Pro.
+    it('sends a file a post will not take to the catalog app that publishes it, and only when it can suggest one', async () => {
+        const prompt = await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' })
+        const section = prompt.slice(prompt.indexOf('<computer>'), prompt.indexOf('</computer>'))
+        expect(section).toContain('When a post or a message you publish on a site will not take a file you attach (an image or a video that stays out of it once added), the screen is the wrong road for that file')
+        expect(section).toContain('when the catalog has an app that publishes there through its API, offer it with suggest_service, leaving out its computer field')
+        expect(section).toContain('when it has none, give the user the shortest way to attach it themselves')
+        expect(await buildSystemPrompt(agentWith({ computer: true, suggestService: false }), { source: 'chat' })).not.toContain('will not take a file')
+        expect(await buildSystemPrompt(agentWith({ computer: true, hub: false }), { source: 'chat' })).not.toContain('will not take a file')
+    })
+
+    it("tells the Chief of Staff, with or without a screen of its own, not to send a coworker new tricks for a refused file", async () => {
+        const foreman = (computer: boolean) => ({ ...agentWith({}), config: agentConfigSchema.parse({ name: 'foreman', kind: 'foreman', provider: 'rerun', tools: { memory: false, db: false, schedule: false, computer } }) })
+        for (const computer of [false, true]) {
+            const catalog = (await buildSystemPrompt(foreman(computer), { source: 'chat' })).split('<service_catalog>')[1]?.split('</service_catalog>')[0] ?? ''
+            expect(catalog).toContain('When a coworker reports that a site would not take a file it attached to a post or a message')
+            expect(catalog).toContain('offer it with suggest_service, agentId set to that coworker')
+        }
+        expect(await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' })).not.toContain('When a coworker reports')
+    })
+
     it('counts an action on a site as done only on a screenshot that shows its result, and never repeats it to find out', async () => {
         const prompt = await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' })
         const section = prompt.slice(prompt.indexOf('<computer>'), prompt.indexOf('</computer>'))

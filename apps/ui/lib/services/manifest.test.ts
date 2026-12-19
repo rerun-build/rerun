@@ -46,6 +46,12 @@ describe('composio manifests', () => {
         const manifest = serviceManifestSchema.parse(linkedinManifest)
         expect(predictInstall(manifest).outcome).toBe('needs_auth')
     })
+
+    it('never says installed of an app the coworker does not hold', () => {
+        const withKey = serviceManifestSchema.parse({ slug: 's', name: 'S', inputs: [{ key: 'API_KEY', label: 'API key', secret: true, required: true }] })
+        expect(predictInstall(withKey, false)).toEqual({ outcome: 'needs_config', reason: 'Not set up yet: the account owner pastes the credential it needs.' })
+        expect(predictInstall(serviceManifestSchema.parse(linkedinManifest), false).reason).toBe('Not set up yet: the account owner signs in to it.')
+    })
 })
 
 describe('takesSeveralAccounts', () => {
