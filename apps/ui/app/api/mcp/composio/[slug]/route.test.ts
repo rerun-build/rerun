@@ -267,6 +267,30 @@ describe('POST /api/mcp/composio/[slug]', () => {
         })
     })
 
+    // A coworker that installed Zoho Books before RER-1414 keeps a skill saying estimates cannot be created.
+    it('tells every coworker, with the tool, how to create a Zoho Books estimate', async () => {
+        vi.mocked(loadManifest).mockResolvedValue(
+            serviceManifestSchema.parse({
+                slug: 'zoho-books',
+                name: 'Zoho Books',
+                authMethods: [{ id: 'composio', kind: 'composio', composio: { toolkit: 'zoho_books', authConfigId: 'ac_1', allowedTools: ['ZOHO_BOOKS_GET_ESTIMATE', 'ZOHO_BOOKS_CREATE_ESTIMATE'] } }],
+            }),
+        )
+        vi.mocked(listToolkitTools).mockResolvedValue([
+            { slug: 'ZOHO_BOOKS_GET_ESTIMATE', name: 'Get', description: 'Get an estimate.', inputParameters: {} },
+            { slug: 'ZOHO_BOOKS_CREATE_ESTIMATE', name: 'Create', description: 'Create a draft estimate or quote for a Zoho Books customer.', inputParameters: {} },
+        ])
+
+        const body = await (await POST(request({ jsonrpc: '2.0', id: 2, method: 'tools/list' }), context('zoho-books'))).json()
+
+        const [get, create] = body.result.tools
+        expect(get.description).toBe('Get an estimate.')
+        expect(create.description).toMatch(/^Create a draft estimate or quote for a Zoho Books customer\. /)
+        expect(create.description).toContain('nothing is sent')
+        expect(create.description).toContain('This replaces any line of your Zoho Books skill saying estimates cannot be created.')
+        expect(create.description).toContain('filtered by `account_id`')
+    })
+
     describe('a Composio account that is not connected', () => {
         const NO_ACCOUNT = 'No connected account found for user local_agent_agent-own and toolkit gmail'
         const conn: EngineConnection = { baseUrl: 'https://box.test', apiKey: 'k' }

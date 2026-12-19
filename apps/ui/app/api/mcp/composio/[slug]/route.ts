@@ -133,13 +133,20 @@ function googleAdsManagerRefusalMessage(customerId: unknown): string {
     )
 }
 
-// A coworker keeps the skill copied when it installed Google Ads, so the rule on conversion actions
-// reaches the coworkers installed before it only through the tool itself (RER-1359).
 const GOOGLE_ADS_CONVERSION_ACTIONS = 'GOOGLEADS_MUTATE_CONVERSION_ACTIONS'
 
-function toolDescription(toolkit: string, tool: string, description: string): string {
-    if (toolkit !== 'googleads' || tool !== GOOGLE_ADS_CONVERSION_ACTIONS) return description
-    return `${description} Change existing conversion actions only: never create one. Before any change, call request_approval with one approval per action (its name, the current value and the new one), then apply only what the user approved. A remove cannot be undone: confirm it a second time.`
+// A coworker keeps the skill copied when it installed the app, so the rule of a tool added later
+// reaches the coworkers installed before it only through the tool itself (RER-1359, RER-1414).
+const TOOL_RULES: Record<string, string> = {
+    [GOOGLE_ADS_CONVERSION_ACTIONS]:
+        'Change existing conversion actions only: never create one. Before any change, call request_approval with one approval per action (its name, the current value and the new one), then apply only what the user approved. A remove cannot be undone: confirm it a second time.',
+    ZOHO_BOOKS_CREATE_ESTIMATE:
+        "Creates a draft estimate; nothing is sent. This replaces any line of your Zoho Books skill saying estimates cannot be created. From an invoice: read it with ZOHO_BOOKS_GET_INVOICE and reuse its `customer_id` and lines (`item_id` or `name`, `description`, `rate`, `quantity`, `tax_id`). A line is booked to its item's income account: find the item with ZOHO_BOOKS_LIST_ITEMS filtered by `account_id`, or create one with ZOHO_BOOKS_CREATE_ITEM and `sales_account_id`. Set a discount or tax-inclusive prices next with ZOHO_BOOKS_UPDATE_ESTIMATE. Read it back with ZOHO_BOOKS_GET_ESTIMATE and give its number, tax and total.",
+}
+
+function toolDescription(tool: string, description: string): string {
+    const rule = TOOL_RULES[tool]
+    return rule ? `${description} ${rule}` : description
 }
 
 function createsConversionAction(toolkit: string, tool: string, args: Record<string, unknown>): boolean {
@@ -305,7 +312,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             const tools = await listToolkitTools(await composioProjectOf(engine.workspaceId), toolkit)
             const allowed = allowedTools?.length ? tools.filter(t => allowedTools.includes(t.slug)) : tools
             if (allowedTools?.length && allowed.length === 0) console.warn(`[composio:${slug}] allowedTools filtered out every ${toolkit} tool`)
-            return rpcResult(id, { tools: allowed.map(t => ({ name: t.slug, description: toolDescription(toolkit, t.slug, t.description), inputSchema: withFilePaths(t.inputParameters) })) })
+            return rpcResult(id, { tools: allowed.map(t => ({ name: t.slug, description: toolDescription(t.slug, t.description), inputSchema: withFilePaths(t.inputParameters) })) })
         } catch (err) {
             const message = err instanceof Error ? err.message : 'Composio is unavailable'
             console.error(`[composio:${slug}] tools/list failed:`, message)

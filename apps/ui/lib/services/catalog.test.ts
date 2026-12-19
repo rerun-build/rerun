@@ -135,6 +135,21 @@ describe('the whole catalog', () => {
         expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
     })
 
+    // A customer had to open an empty quote in Zoho Books by hand for its coworker to fill it in (RER-1414).
+    it('lets a coworker create a Zoho Books estimate as a draft, never delete one', () => {
+        const zohoBooks = catalog.find(manifest => manifest.slug === 'zoho-books')
+        const allowedTools = zohoBooks?.authMethods[0].composio?.allowedTools ?? []
+        expect(allowedTools).toContain('ZOHO_BOOKS_CREATE_ESTIMATE')
+        expect(allowedTools.filter(tool => tool.startsWith('ZOHO_BOOKS_DELETE_'))).toEqual([])
+        const body = zohoBooks?.skills[0]?.body ?? ''
+        expect(body).toContain('ZOHO_BOOKS_CREATE_ESTIMATE: it starts as a draft and nothing is sent.')
+        expect(body).toContain('filtered by `account_id`, or create one with ZOHO_BOOKS_CREATE_ITEM and `sales_account_id`')
+        expect(body).toContain('next with ZOHO_BOOKS_UPDATE_ESTIMATE')
+        expect(body).not.toContain('Estimates, sales orders and purchase orders can be read and updated but not created')
+        const namedTools = zohoBooks?.skills.flatMap(skill => skill.body.match(/ZOHO_BOOKS_[A-Z0-9_]+/g) ?? []) ?? []
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     // cob-shopify-mcp ships a whole fulfillment order at a time; Rerun's fork takes the lines to ship (RER-981).
     it('lets a coworker ship a Shopify order, whole or line by line, with the scopes it needs asked at connection', () => {
         const shopify = catalog.find(manifest => manifest.slug === 'shopify')
