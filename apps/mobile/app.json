@@ -71,6 +71,14 @@
         }
       ],
       [
+        "expo-media-library",
+        {
+          "photosPermission": "Rerun uses your photo library to attach photos to a message.",
+          "savePhotosPermission": "Rerun saves the cards you share to your photo library.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      [
         "expo-audio",
         {
           "microphonePermission": "Rerun uses the microphone for voice messages and calls."

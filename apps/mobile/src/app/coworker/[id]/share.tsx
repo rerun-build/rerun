@@ -10,6 +10,7 @@ import { useTranslations } from 'use-intl'
 import { coworkerCardUrl, downloadCoworkerCard, fetchCoworkerShare, shareCoworker, unshareCoworker } from '@/api/coworker-share'
 import { fileHeaders } from '@/api/files'
 import { useAuth } from '@/auth/AuthProvider'
+import { canSaveImage, saveImage } from '@/components/share/save-image'
 import { copyLink, shareByMessages, shareByWhatsApp, shareWithSystem, type SharePayload } from '@/components/share/share-actions'
 import { ShareBar, type ShareTarget } from '@/components/share/ShareBar'
 import { ShareToast, toastOf, type ToastSignal } from '@/components/share/ShareToast'
@@ -121,6 +122,19 @@ export default function CoworkerShareSheet() {
         { id: 'more', label: ts('more'), icon: 'share', onPress: () => withLink(shareWithSystem, true) },
         { id: 'messages', label: ts('messages'), icon: 'message-circle', onPress: () => withLink(shareByMessages) },
         { id: 'whatsapp', label: ts('whatsapp'), logo: { uri: hubAssetUrl('/services/whatsapp.svg') ?? undefined }, onPress: () => withLink(shareByWhatsApp) },
+        ...(canSaveImage
+            ? [
+                  {
+                      id: 'save' as const,
+                      label: ts('save'),
+                      icon: 'download' as const,
+                      onPress: () =>
+                          run(async () => {
+                              if (await saveImage(await picture())) setToast(toastOf(ts('saved')))
+                          }),
+                  },
+              ]
+            : []),
         {
             id: 'copy',
             label: ts('copyLink'),
