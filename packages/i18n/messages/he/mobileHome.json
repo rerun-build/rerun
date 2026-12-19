@@ -263,5 +263,9 @@
         "plan": "{plan, select, free {חינם} lifetime {לכל החיים} lifetime_restricted {לכל החיים} organization {ארגון} other {Pro}}",
         "noPlan": "ללא תוכנית",
         "planAndCoworkers": "{plan} · {count, plural, one {עמית #} two {# עמיתים} other {# עמיתים}}"
+    },
+    "whatsNew": {
+        "skip": "דילוג",
+        "done": "סיום"
     }
 }

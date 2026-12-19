@@ -263,5 +263,9 @@
         "plan": "{plan, select, free {Gratuito} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organizzazione} other {Pro}}",
         "noPlan": "Nessun piano",
         "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworker}}"
+    },
+    "whatsNew": {
+        "skip": "Salta",
+        "done": "Fine"
     }
 }

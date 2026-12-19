@@ -33,7 +33,7 @@ const SHAPES: Record<IconShapeTag, typeof Path> = {
 const BOLD = 1.25
 
 // They point along the reading direction: drawn mirrored when the app reads right to left.
-const MIRRORED_IN_RTL: ReadonlySet<IconName> = new Set(['chevron-left', 'chevron-right'])
+const MIRRORED_IN_RTL: ReadonlySet<IconName> = new Set(['arrow-right', 'chevron-left', 'chevron-right'])
 
 function paintOf(shape: IconShape, color: string, secondaryColor: string, strokeWidth: number) {
     const paint = shape[2]

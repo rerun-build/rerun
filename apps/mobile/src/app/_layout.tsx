@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 import { AuthProvider, useAuth } from '@/auth/AuthProvider'
 import { BuddyClock } from '@/components/buddy/motion'
+import { WhatsNewWatch } from '@/components/changelog/WhatsNewWatch'
 import { LAST_CONVERSATION } from '@/components/chat/conversation-pages'
 import { RETURNING } from '@/components/chat/threads/thread-navigation'
 import { SecondFactor } from '@/components/auth/SecondFactor'
@@ -172,6 +173,7 @@ function App() {
                                             <Stack.Screen name="new-box" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="providers" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="plan-nudge" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="whats-new" options={sheetOptions(scheme, 'fitToContents')} />
                                         </Stack.Protected>
                                         <Stack.Protected guard={!signedIn} redirectTo="/">
                                             <Stack.Screen name="sign-in" />
@@ -181,6 +183,7 @@ function App() {
                                 <MediaViewerHost />
                                 <SystemDialogHost />
                                 {signedIn && <PlanNudgeWatch />}
+                                {signedIn && <WhatsNewWatch />}
                                 {PERF_LOG && <FrameMonitor top={4} />}
                                 <OpenStartRoute />
                             </InboxProvider>

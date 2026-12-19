@@ -10,6 +10,7 @@ import { fetchPlanNudge, recordPlanNudgeShown } from '@/api/plan-nudge'
 import { useAuth, useCan } from '@/auth/AuthProvider'
 import { cachedAiConnections } from '@/data/local-cache'
 import { track } from '@/lib/analytics'
+import { quietScreen } from '@/lib/quiet-screen'
 
 const MINUTE_MS = 60_000
 
@@ -22,11 +23,6 @@ function storedMinutes(workspaceId: number): number {
     } catch {
         return 0
     }
-}
-
-// Over the Home or a chat only: never on top of a sheet the person opened.
-function quietScreen(pathname: string): boolean {
-    return pathname === '/' || pathname.startsWith('/chat/')
 }
 
 // The web's PlanNudge: after a while of use, the sheet that offers whoever may connect AI providers, in

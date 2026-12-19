@@ -263,5 +263,9 @@
         "plan": "{plan, select, free {مجاني} lifetime {مدى الحياة} lifetime_restricted {مدى الحياة} organization {مؤسسة} other {Pro}}",
         "noPlan": "بلا خطة",
         "planAndCoworkers": "{plan} · {count, plural, one {زميل} two {زميلان} few {# زملاء} other {# زميل}}"
+    },
+    "whatsNew": {
+        "skip": "تخطي",
+        "done": "تم"
     }
 }

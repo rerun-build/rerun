@@ -263,5 +263,9 @@
         "plan": "{plan, select, free {Gratis} lifetime {De por vida} lifetime_restricted {De por vida} organization {Organización} other {Pro}}",
         "noPlan": "Sin plan",
         "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}"
+    },
+    "whatsNew": {
+        "skip": "Omitir",
+        "done": "Listo"
     }
 }

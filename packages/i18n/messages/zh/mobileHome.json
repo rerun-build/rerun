@@ -263,5 +263,9 @@
         "plan": "{plan, select, free {免费} lifetime {终身} lifetime_restricted {终身} organization {组织} other {Pro}}",
         "noPlan": "无套餐",
         "planAndCoworkers": "{plan} · {count, plural, other {# 位同事}}"
+    },
+    "whatsNew": {
+        "skip": "跳过",
+        "done": "完成"
     }
 }

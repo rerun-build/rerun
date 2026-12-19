@@ -263,5 +263,9 @@
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
         "noPlan": "플랜 없음",
         "planAndCoworkers": "{plan} · {count, plural, other {동료 #명}}"
+    },
+    "whatsNew": {
+        "skip": "건너뛰기",
+        "done": "완료"
     }
 }

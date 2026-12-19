@@ -5,6 +5,7 @@ export const ICON_NAMES = [
     'archive',
     'arrow-down',
     'arrow-left-right',
+    'arrow-right',
     'arrow-up',
     'arrow-up-down',
     'arrow-up-right',

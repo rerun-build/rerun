@@ -263,5 +263,9 @@
         "plan": "{plan, select, free {Ücretsiz} lifetime {Ömür boyu} lifetime_restricted {Ömür boyu} organization {Kuruluş} other {Pro}}",
         "noPlan": "Plan yok",
         "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworker}}"
+    },
+    "whatsNew": {
+        "skip": "Geç",
+        "done": "Bitti"
     }
 }

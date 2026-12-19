@@ -8,6 +8,7 @@ export const ICONS: IconSet = {
     archive: {box:24,stroke:2,shapes:[['rect',{x:2,y:3,width:20,height:5,rx:1},'s'],['path',{d:'M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'},'s2'],['path',{d:'M10 12h4'},'s2']]},
     'arrow-down': {box:24,stroke:2,shapes:[['path',{d:'M12 5v14'},'s'],['path',{d:'m19 12-7 7-7-7'},'s2']]},
     'arrow-left-right': {box:24,stroke:2,shapes:[['path',{d:'M8 3 4 7l4 4'},'s'],['path',{d:'M4 7h16'},'s2'],['path',{d:'m16 21 4-4-4-4'},'s2'],['path',{d:'M20 17H4'},'s2']]},
+    'arrow-right': {box:24,stroke:2,shapes:[['path',{d:'M5 12h14'},'s'],['path',{d:'m12 5 7 7-7 7'},'s2']]},
     'arrow-up': {box:24,stroke:2,shapes:[['path',{d:'m5 12 7-7 7 7'},'s'],['path',{d:'M12 19V5'},'s2']]},
     'arrow-up-down': {box:24,stroke:2,shapes:[['path',{d:'m21 16-4 4-4-4'},'s'],['path',{d:'M17 20V4'},'s2'],['path',{d:'m3 8 4-4 4 4'},'s2'],['path',{d:'M7 4v16'},'s2']]},
     'arrow-up-right': {box:24,stroke:2,shapes:[['path',{d:'M7 7h10v10'},'s'],['path',{d:'M7 17 17 7'},'s2']]},

@@ -263,5 +263,9 @@
         "plan": "{plan, select, free {Безкоштовний} lifetime {Довічний} lifetime_restricted {Довічний} organization {Організація} other {Pro}}",
         "noPlan": "Без плану",
         "planAndCoworkers": "{plan} · {count, plural, one {#} few {#} many {#} other {#}} кол."
+    },
+    "whatsNew": {
+        "skip": "Пропустити",
+        "done": "Готово"
     }
 }
