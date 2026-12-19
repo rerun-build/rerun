@@ -262,7 +262,42 @@
         "account": "Hesap, {name}",
         "plan": "{plan, select, free {Ücretsiz} lifetime {Ömür boyu} lifetime_restricted {Ömür boyu} organization {Kuruluş} other {Pro}}",
         "noPlan": "Plan yok",
-        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworker}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworker}}",
+        "inviteFriends": "Arkadaşlarınızı davet edin"
+    },
+    "referral": {
+        "title": "Arkadaşlarınızı davet edin",
+        "offer": "Bir arkadaşınıza bir ay {brand} Pro hediye edin. Pro'ya geçtiğinde siz de bir ay kazanın. En fazla {cap} ay.",
+        "scratch": "Bağlantınızı görmek için kazıyın",
+        "reveal": "Bağlantımı göster",
+        "copyLink": "{link} kopyala",
+        "shareMessage": "Bir ay {brand} Pro, benden: {link}",
+        "follow": "Davetleriniz",
+        "monthsEarned": "Kazanılan aylar",
+        "monthsOf": "{earned} / {cap}",
+        "monthsLabel": "{cap} ücretsiz aydan {earned} tanesi kazanıldı",
+        "capped": "{cap} ayın hepsi kazanıldı. Bağlantınız arkadaşlarınıza yine de bir ay veriyor.",
+        "empty": "Bağlantınızla kayıt olan arkadaşlar burada görünür.",
+        "more": "{count, plural, one {+# kişi daha} other {+# kişi daha}}",
+        "status": {
+            "subscribed": "+1 ay",
+            "trial": "Deneme",
+            "signed_up": "Kayıt oldu",
+            "canceled": "İptal edildi"
+        },
+        "loadFailed": "Davetleriniz yüklenemedi",
+        "retry": "Tekrar deneyin"
+    },
+    "share": {
+        "more": "Paylaş",
+        "messages": "Mesajlar",
+        "whatsapp": "WhatsApp",
+        "mail": "E-posta",
+        "save": "Kaydet",
+        "copy": "Kopyala",
+        "copyLink": "Bağlantıyı kopyala",
+        "saved": "Görsel kaydedildi",
+        "copied": "Bağlantı kopyalandı"
     },
     "whatsNew": {
         "skip": "Geç",

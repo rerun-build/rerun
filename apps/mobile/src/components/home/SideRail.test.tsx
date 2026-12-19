@@ -15,6 +15,8 @@ const mockWorkspaces = [
     { id: 2, name: 'Side project', iconUrl: null, plan: 'free', subscribed: false, coworkerCount: 1 },
 ]
 
+let mockReferral: { link: string } | null = null
+jest.mock('@/data/useReferral', () => ({ useReferral: () => ({ value: mockReferral }) }))
 jest.mock('react-native-safe-area-context', () => jest.requireActual('react-native-safe-area-context/jest/mock').default)
 jest.mock('@/components/ui/NativeMenu', () => {
     const { Pressable, Text } = jest.requireActual('react-native')
@@ -41,6 +43,7 @@ describe('the side rail', () => {
     beforeEach(() => {
         jest.mocked(router.push).mockClear()
         mockMe.workspace = { id: 1, name: 'Acme', iconUrl: null, plan: 'pro', subscribed: true }
+        mockReferral = null
     })
 
     it('switches workspace from the system menu, each with its plan', async () => {
@@ -58,6 +61,15 @@ describe('the side rail', () => {
         expect(router.push).toHaveBeenCalledWith('/brain')
         await fireEvent.press(screen.getByText('Vault and connectors'))
         expect(router.push).toHaveBeenCalledWith('/vault')
+    })
+
+    it('invites friends only where the workspace can refer', async () => {
+        await render(<SideRail />)
+        expect(screen.queryByText('Invite friends')).toBeNull()
+        mockReferral = { link: 'https://app.rerun.build/i/ada' }
+        await render(<SideRail />)
+        await fireEvent.press(screen.getByText('Invite friends'))
+        expect(router.push).toHaveBeenCalledWith('/referral')
     })
 
     it('leaves out what the organization switched off', async () => {

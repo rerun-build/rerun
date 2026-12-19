@@ -262,7 +262,42 @@
         "account": "Tài khoản, {name}",
         "plan": "{plan, select, free {Miễn phí} lifetime {Trọn đời} lifetime_restricted {Trọn đời} organization {Tổ chức} other {Pro}}",
         "noPlan": "Chưa có gói",
-        "planAndCoworkers": "{plan} · {count, plural, other {# coworker}}"
+        "planAndCoworkers": "{plan} · {count, plural, other {# coworker}}",
+        "inviteFriends": "Mời bạn bè"
+    },
+    "referral": {
+        "title": "Mời bạn bè",
+        "offer": "Tặng bạn bè một tháng {brand} Pro. Khi họ lên Pro, bạn cũng nhận một tháng. Tối đa {cap} tháng.",
+        "scratch": "Cào để xem liên kết của bạn",
+        "reveal": "Hiện liên kết của tôi",
+        "copyLink": "Sao chép {link}",
+        "shareMessage": "Một tháng {brand} Pro, mình tặng bạn: {link}",
+        "follow": "Lượt giới thiệu của bạn",
+        "monthsEarned": "Tháng đã nhận",
+        "monthsOf": "{earned}/{cap}",
+        "monthsLabel": "Đã nhận {earned}/{cap} tháng miễn phí",
+        "capped": "Bạn đã nhận đủ {cap} tháng. Liên kết của bạn vẫn tặng bạn bè một tháng.",
+        "empty": "Bạn bè đăng ký bằng liên kết của bạn sẽ hiện ở đây.",
+        "more": "{count, plural, other {+# người khác}}",
+        "status": {
+            "subscribed": "+1 tháng",
+            "trial": "Dùng thử",
+            "signed_up": "Đã đăng ký",
+            "canceled": "Đã hủy"
+        },
+        "loadFailed": "Không thể tải lượt giới thiệu",
+        "retry": "Thử lại"
+    },
+    "share": {
+        "more": "Chia sẻ",
+        "messages": "Tin nhắn",
+        "whatsapp": "WhatsApp",
+        "mail": "Mail",
+        "save": "Lưu",
+        "copy": "Sao chép",
+        "copyLink": "Sao chép liên kết",
+        "saved": "Đã lưu hình ảnh",
+        "copied": "Đã sao chép liên kết"
     },
     "whatsNew": {
         "skip": "Bỏ qua",

@@ -294,7 +294,42 @@
         "account": "Account, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
         "noPlan": "No plan",
-        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}",
+        "inviteFriends": "Invite friends"
+    },
+    "referral": {
+        "title": "Invite friends",
+        "offer": "Give a friend one month of {brand} Pro. When they go Pro, you get a month too. Up to {cap} months.",
+        "scratch": "Scratch to see your link",
+        "reveal": "Show my link",
+        "copyLink": "Copy {link}",
+        "shareMessage": "One month of {brand} Pro, on me: {link}",
+        "follow": "Your referrals",
+        "monthsEarned": "Months earned",
+        "monthsOf": "{earned} of {cap}",
+        "monthsLabel": "{earned} of {cap} free months earned",
+        "capped": "All {cap} months earned. Your link still gives your friends a month.",
+        "empty": "Friends who sign up with your link show up here.",
+        "more": "{count, plural, one {+# other} other {+# others}}",
+        "status": {
+            "subscribed": "+1 month",
+            "trial": "Trial",
+            "signed_up": "Signed up",
+            "canceled": "Canceled"
+        },
+        "loadFailed": "Could not load your referrals",
+        "retry": "Try again"
+    },
+    "share": {
+        "more": "Share",
+        "messages": "Messages",
+        "whatsapp": "WhatsApp",
+        "mail": "Mail",
+        "save": "Save",
+        "copy": "Copy",
+        "copyLink": "Copy link",
+        "saved": "Image saved",
+        "copied": "Link copied"
     },
     "whatsNew": {
         "skip": "Skip",

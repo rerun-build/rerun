@@ -262,7 +262,42 @@
         "account": "חשבון, {name}",
         "plan": "{plan, select, free {חינם} lifetime {לכל החיים} lifetime_restricted {לכל החיים} organization {ארגון} other {Pro}}",
         "noPlan": "ללא תוכנית",
-        "planAndCoworkers": "{plan} · {count, plural, one {עמית #} two {# עמיתים} other {# עמיתים}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {עמית #} two {# עמיתים} other {# עמיתים}}",
+        "inviteFriends": "להזמין חברים"
+    },
+    "referral": {
+        "title": "להזמין חברים",
+        "offer": "תן לחבר חודש של {brand} Pro. כשהוא עובר ל-Pro, גם אתה מקבל חודש. עד {cap} חודשים.",
+        "scratch": "גרד כדי לראות את הקישור שלך",
+        "reveal": "להציג את הקישור שלי",
+        "copyLink": "להעתיק את {link}",
+        "shareMessage": "חודש של {brand} Pro, ממני: {link}",
+        "follow": "ההפניות שלך",
+        "monthsEarned": "חודשים שהרווחת",
+        "monthsOf": "{earned} מתוך {cap}",
+        "monthsLabel": "הרווחת {earned} מתוך {cap} חודשים חינם",
+        "capped": "הרווחת את כל {cap} החודשים. הקישור שלך עדיין נותן לחברים חודש.",
+        "empty": "חברים שנרשמים דרך הקישור שלך יופיעו כאן.",
+        "more": "{count, plural, one {+# נוסף} two {+# נוספים} other {+# נוספים}}",
+        "status": {
+            "subscribed": "+1 חודש",
+            "trial": "ניסיון",
+            "signed_up": "נרשם",
+            "canceled": "בוטל"
+        },
+        "loadFailed": "לא הצלחנו לטעון את ההפניות",
+        "retry": "לנסות שוב"
+    },
+    "share": {
+        "more": "שיתוף",
+        "messages": "הודעות",
+        "whatsapp": "WhatsApp",
+        "mail": "מייל",
+        "save": "שמירה",
+        "copy": "העתקה",
+        "copyLink": "העתקת קישור",
+        "saved": "התמונה נשמרה",
+        "copied": "הקישור הועתק"
     },
     "whatsNew": {
         "skip": "דילוג",

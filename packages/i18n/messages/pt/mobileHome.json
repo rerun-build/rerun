@@ -262,7 +262,42 @@
         "account": "Conta, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
         "noPlan": "Sem plano",
-        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} many {# de coworkers} other {# coworkers}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} many {# de coworkers} other {# coworkers}}",
+        "inviteFriends": "Convidar amigos"
+    },
+    "referral": {
+        "title": "Convidar amigos",
+        "offer": "Dê a um amigo um mês de {brand} Pro. Quando ele assinar o Pro, você também ganha um mês. Até {cap} meses.",
+        "scratch": "Raspe para ver seu link",
+        "reveal": "Mostrar meu link",
+        "copyLink": "Copiar {link}",
+        "shareMessage": "Um mês de {brand} Pro, por minha conta: {link}",
+        "follow": "Suas indicações",
+        "monthsEarned": "Meses ganhos",
+        "monthsOf": "{earned} de {cap}",
+        "monthsLabel": "{earned} de {cap} meses grátis ganhos",
+        "capped": "Você ganhou os {cap} meses. Seu link ainda dá um mês aos seus amigos.",
+        "empty": "Os amigos que se cadastrarem com seu link aparecem aqui.",
+        "more": "{count, plural, one {+# outro} many {+# outros} other {+# outros}}",
+        "status": {
+            "subscribed": "+1 mês",
+            "trial": "Teste",
+            "signed_up": "Cadastrado",
+            "canceled": "Cancelado"
+        },
+        "loadFailed": "Não foi possível carregar suas indicações",
+        "retry": "Tentar de novo"
+    },
+    "share": {
+        "more": "Compartilhar",
+        "messages": "Mensagens",
+        "whatsapp": "WhatsApp",
+        "mail": "E-mail",
+        "save": "Salvar",
+        "copy": "Copiar",
+        "copyLink": "Copiar link",
+        "saved": "Imagem salva",
+        "copied": "Link copiado"
     },
     "whatsNew": {
         "skip": "Pular",

@@ -262,7 +262,42 @@
         "account": "계정, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
         "noPlan": "플랜 없음",
-        "planAndCoworkers": "{plan} · {count, plural, other {동료 #명}}"
+        "planAndCoworkers": "{plan} · {count, plural, other {동료 #명}}",
+        "inviteFriends": "친구 초대"
+    },
+    "referral": {
+        "title": "친구 초대",
+        "offer": "친구에게 {brand} Pro 1개월을 선물하세요. 친구가 Pro가 되면 내게도 1개월이 와요. 최대 {cap}개월.",
+        "scratch": "긁어서 링크 보기",
+        "reveal": "내 링크 보기",
+        "copyLink": "{link} 복사",
+        "shareMessage": "{brand} Pro 1개월, 제가 쏠게요: {link}",
+        "follow": "내 초대 현황",
+        "monthsEarned": "받은 개월 수",
+        "monthsOf": "{earned}/{cap}",
+        "monthsLabel": "무료 {cap}개월 중 {earned}개월 받음",
+        "capped": "{cap}개월을 모두 받았어요. 내 링크는 계속 친구에게 1개월을 드려요.",
+        "empty": "내 링크로 가입한 친구가 여기에 표시돼요.",
+        "more": "{count, plural, other {+#명}}",
+        "status": {
+            "subscribed": "+1개월",
+            "trial": "체험 중",
+            "signed_up": "가입함",
+            "canceled": "취소됨"
+        },
+        "loadFailed": "초대 현황을 불러오지 못했어요",
+        "retry": "다시 시도"
+    },
+    "share": {
+        "more": "공유",
+        "messages": "메시지",
+        "whatsapp": "WhatsApp",
+        "mail": "메일",
+        "save": "저장",
+        "copy": "복사",
+        "copyLink": "링크 복사",
+        "saved": "이미지를 저장했어요",
+        "copied": "링크를 복사했어요"
     },
     "whatsNew": {
         "skip": "건너뛰기",

@@ -262,7 +262,42 @@
         "account": "Акаунт, {name}",
         "plan": "{plan, select, free {Безкоштовний} lifetime {Довічний} lifetime_restricted {Довічний} organization {Організація} other {Pro}}",
         "noPlan": "Без плану",
-        "planAndCoworkers": "{plan} · {count, plural, one {#} few {#} many {#} other {#}} кол."
+        "planAndCoworkers": "{plan} · {count, plural, one {#} few {#} many {#} other {#}} кол.",
+        "inviteFriends": "Запросити друзів"
+    },
+    "referral": {
+        "title": "Запросити друзів",
+        "offer": "Подаруйте другу місяць {brand} Pro. Коли він перейде на Pro, ви теж отримаєте місяць. Не більше {cap} міс.",
+        "scratch": "Зітріть, щоб побачити посилання",
+        "reveal": "Показати моє посилання",
+        "copyLink": "Копіювати {link}",
+        "shareMessage": "Місяць {brand} Pro від мене: {link}",
+        "follow": "Ваші запрошення",
+        "monthsEarned": "Зароблені місяці",
+        "monthsOf": "{earned} з {cap}",
+        "monthsLabel": "Зароблено {earned} з {cap} безкоштовних місяців",
+        "capped": "Усі {cap} міс. зароблено. Ваше посилання й далі дарує друзям місяць.",
+        "empty": "Друзі, які зареєструються за вашим посиланням, зʼявляться тут.",
+        "more": "{count, plural, one {+#} few {+#} many {+#} other {+#}}",
+        "status": {
+            "subscribed": "+1 місяць",
+            "trial": "Пробний період",
+            "signed_up": "Зареєстровано",
+            "canceled": "Скасовано"
+        },
+        "loadFailed": "Не вдалося завантажити запрошення",
+        "retry": "Спробувати ще раз"
+    },
+    "share": {
+        "more": "Поділитися",
+        "messages": "Повідомлення",
+        "whatsapp": "WhatsApp",
+        "mail": "Пошта",
+        "save": "Зберегти",
+        "copy": "Копіювати",
+        "copyLink": "Копіювати посилання",
+        "saved": "Зображення збережено",
+        "copied": "Посилання скопійовано"
     },
     "whatsNew": {
         "skip": "Пропустити",

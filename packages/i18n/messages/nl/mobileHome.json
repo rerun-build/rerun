@@ -262,7 +262,42 @@
         "account": "Account, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
         "noPlan": "Geen abonnement",
-        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}",
+        "inviteFriends": "Vrienden uitnodigen"
+    },
+    "referral": {
+        "title": "Vrienden uitnodigen",
+        "offer": "Geef een vriend een maand {brand} Pro. Als die Pro neemt, krijg jij ook een maand. Tot {cap} maanden.",
+        "scratch": "Kras om je link te zien",
+        "reveal": "Mijn link tonen",
+        "copyLink": "{link} kopiëren",
+        "shareMessage": "Een maand {brand} Pro, van mij: {link}",
+        "follow": "Je uitnodigingen",
+        "monthsEarned": "Verdiende maanden",
+        "monthsOf": "{earned} van {cap}",
+        "monthsLabel": "{earned} van {cap} gratis maanden verdiend",
+        "capped": "Alle {cap} maanden verdiend. Je link geeft je vrienden nog steeds een maand.",
+        "empty": "Vrienden die zich met je link aanmelden, verschijnen hier.",
+        "more": "{count, plural, one {+# andere} other {+# anderen}}",
+        "status": {
+            "subscribed": "+1 maand",
+            "trial": "Proef",
+            "signed_up": "Aangemeld",
+            "canceled": "Geannuleerd"
+        },
+        "loadFailed": "Laden mislukt",
+        "retry": "Opnieuw proberen"
+    },
+    "share": {
+        "more": "Delen",
+        "messages": "Berichten",
+        "whatsapp": "WhatsApp",
+        "mail": "Mail",
+        "save": "Opslaan",
+        "copy": "Kopiëren",
+        "copyLink": "Link kopiëren",
+        "saved": "Afbeelding opgeslagen",
+        "copied": "Link gekopieerd"
     },
     "whatsNew": {
         "skip": "Overslaan",

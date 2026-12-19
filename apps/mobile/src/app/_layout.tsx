@@ -173,6 +173,7 @@ function App() {
                                             <Stack.Screen name="providers" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="plan-nudge" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="whats-new" options={sheetOptions(scheme, 'fitToContents')} />
+                                            <Stack.Screen name="referral" options={sheetOptions(scheme, [1])} />
                                         </Stack.Protected>
                                         <Stack.Protected guard={!signedIn} redirectTo="/">
                                             <Stack.Screen name="sign-in" />

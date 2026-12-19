@@ -262,7 +262,42 @@
         "account": "アカウント、{name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
         "noPlan": "プランなし",
-        "planAndCoworkers": "{plan} · {count, plural, other {#コワーカー}}"
+        "planAndCoworkers": "{plan} · {count, plural, other {#コワーカー}}",
+        "inviteFriends": "友だちを招待"
+    },
+    "referral": {
+        "title": "友だちを招待",
+        "offer": "友だちに{brand} Proを1か月プレゼント。友だちがProになると、あなたにも1か月。最大{cap}か月です。",
+        "scratch": "こすってリンクを表示",
+        "reveal": "リンクを表示",
+        "copyLink": "{link}をコピー",
+        "shareMessage": "{brand} Proを1か月、私から：{link}",
+        "follow": "招待の状況",
+        "monthsEarned": "獲得した月数",
+        "monthsOf": "{earned}/{cap}",
+        "monthsLabel": "無料{cap}か月のうち{earned}か月を獲得",
+        "capped": "{cap}か月すべて獲得しました。リンクは引き続き友だちに1か月をプレゼントします。",
+        "empty": "リンクから登録した友だちがここに表示されます。",
+        "more": "{count, plural, other {ほか+#人}}",
+        "status": {
+            "subscribed": "+1か月",
+            "trial": "試用中",
+            "signed_up": "登録済み",
+            "canceled": "キャンセル済み"
+        },
+        "loadFailed": "招待状況を読み込めませんでした",
+        "retry": "再試行"
+    },
+    "share": {
+        "more": "共有",
+        "messages": "メッセージ",
+        "whatsapp": "WhatsApp",
+        "mail": "メール",
+        "save": "保存",
+        "copy": "コピー",
+        "copyLink": "リンクをコピー",
+        "saved": "画像を保存しました",
+        "copied": "リンクをコピーしました"
     },
     "whatsNew": {
         "skip": "スキップ",

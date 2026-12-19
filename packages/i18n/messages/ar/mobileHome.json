@@ -262,7 +262,42 @@
         "account": "الحساب، {name}",
         "plan": "{plan, select, free {مجاني} lifetime {مدى الحياة} lifetime_restricted {مدى الحياة} organization {مؤسسة} other {Pro}}",
         "noPlan": "بلا خطة",
-        "planAndCoworkers": "{plan} · {count, plural, one {زميل} two {زميلان} few {# زملاء} other {# زميل}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {زميل} two {زميلان} few {# زملاء} other {# زميل}}",
+        "inviteFriends": "ادعُ أصدقاءك"
+    },
+    "referral": {
+        "title": "ادعُ أصدقاءك",
+        "offer": "امنح صديقًا شهرًا من {brand} Pro. حين يشترك في Pro تحصل أنت على شهر أيضًا. حتى {cap} أشهر.",
+        "scratch": "اكشط لترى رابطك",
+        "reveal": "أظهر رابطي",
+        "copyLink": "انسخ {link}",
+        "shareMessage": "شهر من {brand} Pro، على حسابي: {link}",
+        "follow": "دعواتك",
+        "monthsEarned": "الأشهر المكتسبة",
+        "monthsOf": "{earned} من {cap}",
+        "monthsLabel": "{earned} من {cap} أشهر مجانية مكتسبة",
+        "capped": "اكتسبت كل الأشهر الـ{cap}. رابطك ما زال يمنح أصدقاءك شهرًا.",
+        "empty": "يظهر هنا الأصدقاء الذين يسجّلون عبر رابطك.",
+        "more": "{count,plural,zero{+#}one{+#}two{+#}few{+#}many{+#}other{+#}}",
+        "status": {
+            "subscribed": "+شهر واحد",
+            "trial": "تجربة",
+            "signed_up": "سجّل",
+            "canceled": "ملغى"
+        },
+        "loadFailed": "تعذّر تحميل دعواتك",
+        "retry": "أعد المحاولة"
+    },
+    "share": {
+        "more": "مشاركة",
+        "messages": "الرسائل",
+        "whatsapp": "WhatsApp",
+        "mail": "البريد",
+        "save": "حفظ",
+        "copy": "نسخ",
+        "copyLink": "نسخ الرابط",
+        "saved": "تم حفظ الصورة",
+        "copied": "تم نسخ الرابط"
     },
     "whatsNew": {
         "skip": "تخطي",

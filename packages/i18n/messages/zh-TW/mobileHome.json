@@ -262,7 +262,42 @@
         "account": "帳號，{name}",
         "plan": "{plan, select, free {免費} lifetime {終身} lifetime_restricted {終身} organization {組織} other {Pro}}",
         "noPlan": "無方案",
-        "planAndCoworkers": "{plan} · {count, plural, other {# 位同事}}"
+        "planAndCoworkers": "{plan} · {count, plural, other {# 位同事}}",
+        "inviteFriends": "邀請朋友"
+    },
+    "referral": {
+        "title": "邀請朋友",
+        "offer": "送朋友 1 個月 {brand} Pro。朋友升級 Pro 後，您也獲得 1 個月，最多 {cap} 個月。",
+        "scratch": "刮開查看連結",
+        "reveal": "顯示我的連結",
+        "copyLink": "複製 {link}",
+        "shareMessage": "送你 1 個月 {brand} Pro：{link}",
+        "follow": "您的邀請",
+        "monthsEarned": "已獲得月數",
+        "monthsOf": "{earned}/{cap}",
+        "monthsLabel": "已獲得 {earned}/{cap} 個免費月",
+        "capped": "已獲得全部 {cap} 個月。您的連結仍會送朋友 1 個月。",
+        "empty": "透過您的連結註冊的朋友會顯示在這裡。",
+        "more": "{count, plural, other {+# 人}}",
+        "status": {
+            "subscribed": "+1 個月",
+            "trial": "試用中",
+            "signed_up": "已註冊",
+            "canceled": "已取消"
+        },
+        "loadFailed": "無法載入您的邀請",
+        "retry": "重試"
+    },
+    "share": {
+        "more": "分享",
+        "messages": "訊息",
+        "whatsapp": "WhatsApp",
+        "mail": "郵件",
+        "save": "儲存",
+        "copy": "複製",
+        "copyLink": "複製連結",
+        "saved": "圖片已儲存",
+        "copied": "連結已複製"
     },
     "whatsNew": {
         "skip": "略過",

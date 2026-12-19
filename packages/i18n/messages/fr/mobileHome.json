@@ -262,7 +262,42 @@
         "account": "Compte, {name}",
         "plan": "{plan, select, free {Gratuit} lifetime {À vie} lifetime_restricted {À vie} organization {Organisation} other {Pro}}",
         "noPlan": "Aucun forfait",
-        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworkers}}",
+        "inviteFriends": "Inviter des amis"
+    },
+    "referral": {
+        "title": "Inviter des amis",
+        "offer": "Offrez à un ami un mois de {brand} Pro. Quand il passe Pro, vous gagnez un mois aussi. Jusqu'à {cap} mois.",
+        "scratch": "Grattez pour voir votre lien",
+        "reveal": "Afficher mon lien",
+        "copyLink": "Copier {link}",
+        "shareMessage": "Un mois de {brand} Pro, offert par moi : {link}",
+        "follow": "Vos parrainages",
+        "monthsEarned": "Mois gagnés",
+        "monthsOf": "{earned} sur {cap}",
+        "monthsLabel": "{earned} mois gratuits gagnés sur {cap}",
+        "capped": "Les {cap} mois sont gagnés. Votre lien offre toujours un mois à vos amis.",
+        "empty": "Les amis qui s'inscrivent avec votre lien apparaissent ici.",
+        "more": "{count, plural, one {+# autre} many {+# autres} other {+# autres}}",
+        "status": {
+            "subscribed": "+1 mois",
+            "trial": "Essai",
+            "signed_up": "Inscrit",
+            "canceled": "Annulé"
+        },
+        "loadFailed": "Impossible de charger vos parrainages",
+        "retry": "Réessayer"
+    },
+    "share": {
+        "more": "Partager",
+        "messages": "Messages",
+        "whatsapp": "WhatsApp",
+        "mail": "Mail",
+        "save": "Enregistrer",
+        "copy": "Copier",
+        "copyLink": "Copier le lien",
+        "saved": "Image enregistrée",
+        "copied": "Lien copié"
     },
     "whatsNew": {
         "skip": "Passer",

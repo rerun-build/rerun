@@ -18,6 +18,7 @@ import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { Section, SettingsRow } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
 import { MenuItem, MenuToggle, NativeMenu } from '@/components/ui/NativeMenu'
+import { useReferral } from '@/data/useReferral'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
@@ -41,6 +42,7 @@ export function SideRail() {
     const t = useTranslations('mobileHome')
     const features = me?.workspace.features
     const contactSupport = supportAction(me)
+    const { value: referral } = useReferral()
     // The rail's own width: the phone's panel, the iPad's column or its overlay.
     const inner = usePaneSize().width - 2 * RAIL_GUTTER
 
@@ -59,6 +61,7 @@ export function SideRail() {
                     {features?.vault !== false && <SettingsRow label={t('rail.vault')} icon="lock-keyhole" accessory="chevron" onPress={() => leave(() => router.push('/vault'))} />}
                 </Section>
                 <Section title={t('rail.moreSection')}>
+                    {referral && <SettingsRow label={t('rail.inviteFriends')} icon="gift" accessory="chevron" onPress={() => leave(() => router.push('/referral'))} />}
                     <SettingsRow label={t('rail.settings')} icon="settings" accessory="chevron" onPress={() => leave(() => router.push('/settings'))} />
                     {contactSupport && <SettingsRow label={t('rail.support')} icon="life-buoy" accessory="chevron" onPress={() => leave(contactSupport)} />}
                 </Section>

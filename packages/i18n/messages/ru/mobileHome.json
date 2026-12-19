@@ -262,7 +262,42 @@
         "account": "Аккаунт, {name}",
         "plan": "{plan, select, free {Free} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organization} other {Pro}}",
         "noPlan": "Нет тарифа",
-        "planAndCoworkers": "{plan} · {count, plural, one {#} few {#} many {#} other {#}} колл."
+        "planAndCoworkers": "{plan} · {count, plural, one {#} few {#} many {#} other {#}} колл.",
+        "inviteFriends": "Пригласить друзей"
+    },
+    "referral": {
+        "title": "Пригласить друзей",
+        "offer": "Подарите другу месяц {brand} Pro. Когда он перейдёт на Pro, вы тоже получите месяц. Не больше {cap} мес.",
+        "scratch": "Сотрите, чтобы увидеть ссылку",
+        "reveal": "Показать мою ссылку",
+        "copyLink": "Копировать {link}",
+        "shareMessage": "Месяц {brand} Pro от меня: {link}",
+        "follow": "Ваши приглашения",
+        "monthsEarned": "Заработанные месяцы",
+        "monthsOf": "{earned} из {cap}",
+        "monthsLabel": "Заработано {earned} из {cap} бесплатных месяцев",
+        "capped": "Все {cap} мес. заработаны. Ваша ссылка по-прежнему дарит друзьям месяц.",
+        "empty": "Друзья, зарегистрировавшиеся по вашей ссылке, появятся здесь.",
+        "more": "{count, plural, one {+#} few {+#} many {+#} other {+#}}",
+        "status": {
+            "subscribed": "+1 месяц",
+            "trial": "Пробный период",
+            "signed_up": "Зарегистрирован",
+            "canceled": "Отменено"
+        },
+        "loadFailed": "Не удалось загрузить приглашения",
+        "retry": "Повторить"
+    },
+    "share": {
+        "more": "Поделиться",
+        "messages": "Сообщения",
+        "whatsapp": "WhatsApp",
+        "mail": "Почта",
+        "save": "Сохранить",
+        "copy": "Копировать",
+        "copyLink": "Копировать ссылку",
+        "saved": "Изображение сохранено",
+        "copied": "Ссылка скопирована"
     },
     "whatsNew": {
         "skip": "Пропустить",

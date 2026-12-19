@@ -262,7 +262,42 @@
         "account": "Konto, {name}",
         "plan": "{plan, select, free {Kostenlos} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organisation} other {Pro}}",
         "noPlan": "Kein Tarif",
-        "planAndCoworkers": "{plan} · {count, plural, one {# Coworker} other {# Coworker}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {# Coworker} other {# Coworker}}",
+        "inviteFriends": "Freunde einladen"
+    },
+    "referral": {
+        "title": "Freunde einladen",
+        "offer": "Schenke einem Freund einen Monat {brand} Pro. Wenn er auf Pro wechselt, bekommst du auch einen Monat. Bis zu {cap} Monate.",
+        "scratch": "Freirubbeln, um deinen Link zu sehen",
+        "reveal": "Meinen Link zeigen",
+        "copyLink": "{link} kopieren",
+        "shareMessage": "Ein Monat {brand} Pro, auf mich: {link}",
+        "follow": "Deine Einladungen",
+        "monthsEarned": "Verdiente Monate",
+        "monthsOf": "{earned} von {cap}",
+        "monthsLabel": "{earned} von {cap} Gratismonaten verdient",
+        "capped": "Alle {cap} Monate verdient. Mit deinem Link bekommen deine Freunde weiterhin einen Monat.",
+        "empty": "Freunde, die sich über deinen Link anmelden, erscheinen hier.",
+        "more": "{count, plural, one {+# weiterer} other {+# weitere}}",
+        "status": {
+            "subscribed": "+1 Monat",
+            "trial": "Test",
+            "signed_up": "Angemeldet",
+            "canceled": "Gekündigt"
+        },
+        "loadFailed": "Einladungen konnten nicht geladen werden",
+        "retry": "Erneut versuchen"
+    },
+    "share": {
+        "more": "Teilen",
+        "messages": "Nachrichten",
+        "whatsapp": "WhatsApp",
+        "mail": "Mail",
+        "save": "Speichern",
+        "copy": "Kopieren",
+        "copyLink": "Link kopieren",
+        "saved": "Bild gespeichert",
+        "copied": "Link kopiert"
     },
     "whatsNew": {
         "skip": "Überspringen",

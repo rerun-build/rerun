@@ -262,7 +262,42 @@
         "account": "Account, {name}",
         "plan": "{plan, select, free {Gratuito} lifetime {Lifetime} lifetime_restricted {Lifetime} organization {Organizzazione} other {Pro}}",
         "noPlan": "Nessun piano",
-        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworker}}"
+        "planAndCoworkers": "{plan} · {count, plural, one {# coworker} other {# coworker}}",
+        "inviteFriends": "Invita amici"
+    },
+    "referral": {
+        "title": "Invita amici",
+        "offer": "Regala a un amico un mese di {brand} Pro. Quando passa a Pro, anche tu ottieni un mese. Fino a {cap} mesi.",
+        "scratch": "Gratta per vedere il tuo link",
+        "reveal": "Mostra il mio link",
+        "copyLink": "Copia {link}",
+        "shareMessage": "Un mese di {brand} Pro, offerto da me: {link}",
+        "follow": "I tuoi inviti",
+        "monthsEarned": "Mesi ottenuti",
+        "monthsOf": "{earned} di {cap}",
+        "monthsLabel": "{earned} di {cap} mesi gratis ottenuti",
+        "capped": "Hai ottenuto tutti i {cap} mesi. Il tuo link regala ancora un mese ai tuoi amici.",
+        "empty": "Gli amici che si iscrivono con il tuo link compaiono qui.",
+        "more": "{count, plural, one {+# altro} other {+# altri}}",
+        "status": {
+            "subscribed": "+1 mese",
+            "trial": "Prova",
+            "signed_up": "Iscritto",
+            "canceled": "Annullato"
+        },
+        "loadFailed": "Impossibile caricare i tuoi inviti",
+        "retry": "Riprova"
+    },
+    "share": {
+        "more": "Condividi",
+        "messages": "Messaggi",
+        "whatsapp": "WhatsApp",
+        "mail": "Mail",
+        "save": "Salva",
+        "copy": "Copia",
+        "copyLink": "Copia link",
+        "saved": "Immagine salvata",
+        "copied": "Link copiato"
     },
     "whatsNew": {
         "skip": "Salta",
