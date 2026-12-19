@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { ColorPicker } from '@/components/ui/color-picker'
+import { ColorWheel } from '@/components/ui/color-picker'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -62,7 +62,7 @@ export function ValueCell({ state, mode, variable, compact = false }: { state: T
                     {warnings.length > 0 && <AlertTriangleIcon aria-label={warnings.map(warningText).join('. ')} className="size-3.5 shrink-0 text-warning" />}
                 </button>
             </PopoverTrigger>
-            <PopoverContent align="start" className="w-72 space-y-3">
+            <PopoverContent align="start" collisionPadding={12} className="w-72 space-y-3">
                 <ValueEditor state={state} mode={mode} variable={variable} />
             </PopoverContent>
         </Popover>
@@ -88,7 +88,7 @@ export function ValueEditor({ state, mode, variable, showTitle = true }: { state
                     <span className="font-mono text-xs font-normal text-muted-foreground">--{variable.name}</span>
                 </div>
             )}
-            {hex && <ColorPicker value={hex} onChange={next => state.setValue(mode, variable.name, next)} />}
+            {hex && <ColorWheel value={hex} onChange={next => state.setValue(mode, variable.name, next)} />}
             <Field label={t('value')} htmlFor={`theme-${mode}-${variable.name}`} helperText={variable.kind === 'color' ? t('valueHint') : undefined} error={invalid ? t('valueInvalid') : undefined}>
                 {variable.kind === 'shadow' ? (
                     <Textarea id={`theme-${mode}-${variable.name}`} value={value} rows={4} spellCheck={false} aria-invalid={invalid || undefined} onChange={event => state.setValue(mode, variable.name, event.target.value)} className="font-mono text-xs" />

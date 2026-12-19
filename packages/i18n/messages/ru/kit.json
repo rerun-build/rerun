@@ -298,10 +298,11 @@
         "dropFile": "Перетащите файл сюда",
         "remove": "Убрать: {item}",
         "colorPicker": {
-            "saturationBrightness": "Насыщенность и яркость",
-            "saturationBrightnessValue": "Насыщенность {saturation}%, яркость {brightness}%",
-            "hue": "Оттенок",
-            "hex": "Цвет в формате hex"
+            "hex": "Цвет в формате hex",
+            "wheel": "Оттенок и насыщенность",
+            "wheelValue": "Оттенок {hue}°, насыщенность {saturation}%",
+            "lightness": "Яркость",
+            "open": "Выбрать цвет"
         },
         "combobox": {
             "placeholder": "Выберите вариант",

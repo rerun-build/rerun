@@ -298,10 +298,11 @@
         "dropFile": "將檔案拖放到這裡",
         "remove": "移除 {item}",
         "colorPicker": {
-            "saturationBrightness": "飽和度與亮度",
-            "saturationBrightnessValue": "飽和度 {saturation}%，亮度 {brightness}%",
-            "hue": "色相",
-            "hex": "十六進位色碼"
+            "hex": "十六進位色碼",
+            "wheel": "色相和飽和度",
+            "wheelValue": "色相 {hue}°，飽和度 {saturation}%",
+            "lightness": "亮度",
+            "open": "選擇顏色"
         },
         "combobox": {
             "placeholder": "選擇一個選項",

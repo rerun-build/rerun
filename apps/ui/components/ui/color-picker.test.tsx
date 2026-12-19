@@ -27,7 +27,8 @@ function Host() {
     })
 }
 
-const field = () => container.querySelector<HTMLInputElement>('input[aria-label="Hex color"]')!
+// The hex lives in the popover the field opens.
+const field = () => document.querySelector<HTMLInputElement>('input[aria-label="Hex color"]')!
 
 function type(text: string) {
     const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
@@ -51,6 +52,7 @@ beforeEach(() => {
     document.body.appendChild(container)
     root = createRoot(container)
     act(() => root.render(createElement(Host)))
+    act(() => container.querySelector<HTMLButtonElement>('button[aria-label="Pick a color"]')!.click())
 })
 
 afterEach(() => {

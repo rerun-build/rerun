@@ -298,10 +298,11 @@
         "dropFile": "Zet je bestand hier neer",
         "remove": "{item} verwijderen",
         "colorPicker": {
-            "saturationBrightness": "Verzadiging en helderheid",
-            "saturationBrightnessValue": "{saturation}% verzadiging, {brightness}% helderheid",
-            "hue": "Tint",
-            "hex": "Hexkleur"
+            "hex": "Hexkleur",
+            "wheel": "Tint en verzadiging",
+            "wheelValue": "Tint {hue}°, verzadiging {saturation}%",
+            "lightness": "Helderheid",
+            "open": "Kies een kleur"
         },
         "combobox": {
             "placeholder": "Kies een optie",

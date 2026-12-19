@@ -298,10 +298,11 @@
         "dropFile": "Thả tệp của bạn vào đây",
         "remove": "Gỡ {item}",
         "colorPicker": {
-            "saturationBrightness": "Độ bão hòa và độ sáng",
-            "saturationBrightnessValue": "Độ bão hòa {saturation}%, độ sáng {brightness}%",
-            "hue": "Sắc độ",
-            "hex": "Màu hex"
+            "hex": "Màu hex",
+            "wheel": "Sắc độ và độ bão hòa",
+            "wheelValue": "Sắc độ {hue}°, độ bão hòa {saturation}%",
+            "lightness": "Độ sáng",
+            "open": "Chọn màu"
         },
         "combobox": {
             "placeholder": "Chọn một tùy chọn",

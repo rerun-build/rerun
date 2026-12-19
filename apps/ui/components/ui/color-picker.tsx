@@ -1,1 +1,1 @@
-export { ColorPicker } from '@rerun/ui/forms'
+export { ColorPicker, ColorWheel } from '@rerun/ui/forms'

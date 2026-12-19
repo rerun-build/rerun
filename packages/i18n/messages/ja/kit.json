@@ -298,10 +298,11 @@
         "dropFile": "ここにファイルをドロップ",
         "remove": "{item}を削除",
         "colorPicker": {
-            "saturationBrightness": "彩度と明度",
-            "saturationBrightnessValue": "彩度{saturation}%、明度{brightness}%",
-            "hue": "色相",
-            "hex": "16進カラー"
+            "hex": "16進カラー",
+            "wheel": "色相と彩度",
+            "wheelValue": "色相 {hue}°、彩度 {saturation}%",
+            "lightness": "明度",
+            "open": "色を選択"
         },
         "combobox": {
             "placeholder": "選択してください",

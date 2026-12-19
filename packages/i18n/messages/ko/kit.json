@@ -298,10 +298,11 @@
         "dropFile": "파일을 여기에 놓으세요",
         "remove": "{item} 삭제",
         "colorPicker": {
-            "saturationBrightness": "채도 및 밝기",
-            "saturationBrightnessValue": "채도 {saturation}%, 밝기 {brightness}%",
-            "hue": "색조",
-            "hex": "Hex 색상"
+            "hex": "Hex 색상",
+            "wheel": "색조 및 채도",
+            "wheelValue": "색조 {hue}°, 채도 {saturation}%",
+            "lightness": "명도",
+            "open": "색상 선택"
         },
         "combobox": {
             "placeholder": "옵션 선택",

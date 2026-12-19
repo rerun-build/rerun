@@ -298,10 +298,11 @@
         "dropFile": "Plasați fișierul aici",
         "remove": "Eliminați {item}",
         "colorPicker": {
-            "saturationBrightness": "Saturație și luminozitate",
-            "saturationBrightnessValue": "Saturație {saturation}%, luminozitate {brightness}%",
-            "hue": "Nuanță",
-            "hex": "Culoare hex"
+            "hex": "Culoare hex",
+            "wheel": "Nuanță și saturație",
+            "wheelValue": "Nuanță {hue}°, saturație {saturation}%",
+            "lightness": "Luminozitate",
+            "open": "Alege o culoare"
         },
         "combobox": {
             "placeholder": "Selectați o opțiune",

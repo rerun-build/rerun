@@ -1,16 +1,18 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { ColorPicker } from '@/components/ui/color-picker'
+import { ColorWheel } from '@/components/ui/color-picker'
 import { Field } from '@/components/ui/field'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { StickerPicker } from '@/components/agent/StickerPicker'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { HistoryIcon, PlusIcon, RefreshCwIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_QUICK_COLORS, COWORKER_STATE_COLOR, COWORKER_SWATCH_NAMES, coworkerStateTooClose, type CoworkerLook, type CoworkerSticker } from '@rerun/contracts'
+import { useFieldList } from '@rerun/ui/forms'
 import { AgentBuddy, BUDDY_FACE_CENTER, BUDDY_GEOMETRY, BuddyFace, hashedBuddyLook } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
-import { useId, useState, type CSSProperties, type ReactNode } from 'react'
+import { useId, type CSSProperties, type ReactNode } from 'react'
 
 // Two rows of seven with the free colour, or the seven of the short row.
 const SWATCHES = Object.entries(COWORKER_SWATCH_NAMES).map(([color, name]) => ({ color, name }))
@@ -61,8 +63,7 @@ function ColorChoices({ look, choose, disabled, quick = false }: SectionProps & 
     const t = useTranslations('agent.coworkerLook')
     const { color } = look
     const custom = quick ? !QUICK.has(color) : !PALETTE.has(color)
-    // The short row opens the free colour on a tap only: a look drawn outside it does not unfold it.
-    const [pickerOpen, setPickerOpen] = useState(custom && !quick)
+    const list = useFieldList()
     const tooClose = coworkerStateTooClose(color)
     const swatchClass = (selected: boolean) =>
         cn('relative size-8 justify-self-center rounded-full ring-offset-2 ring-offset-(--look-surface) transition-shadow disabled:pointer-events-none disabled:opacity-60', selected ? 'ring-2 ring-foreground' : 'hover:ring-2 hover:ring-foreground/30')
@@ -86,23 +87,27 @@ function ColorChoices({ look, choose, disabled, quick = false }: SectionProps & 
                         />
                     )
                 })}
-                <button
-                    type="button"
-                    aria-label={t('customColor')}
-                    title={t('customColor')}
-                    aria-expanded={pickerOpen}
-                    aria-pressed={custom}
-                    disabled={disabled}
-                    onClick={() => setPickerOpen(open => !open)}
-                    className={cn(swatchClass(custom), 'flex items-center justify-center p-[3px]')}
-                    style={{ background: RAINBOW }}
-                >
-                    <span className="flex size-full items-center justify-center rounded-full" style={{ background: custom ? color : 'var(--look-surface)' }}>
-                        {!custom && <PlusIcon className="size-3.5 text-foreground" />}
-                    </span>
-                </button>
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <button
+                            type="button"
+                            aria-label={t('customColor')}
+                            title={t('customColor')}
+                            aria-pressed={custom}
+                            disabled={disabled}
+                            className={cn(swatchClass(custom), 'flex items-center justify-center p-[3px]')}
+                            style={{ background: RAINBOW }}
+                        >
+                            <span className="flex size-full items-center justify-center rounded-full" style={{ background: custom ? color : 'var(--look-surface)' }}>
+                                {!custom && <PlusIcon className="size-3.5 text-foreground" />}
+                            </span>
+                        </button>
+                    </PopoverTrigger>
+                    <PopoverContent align="end" sideOffset={list.sideOffset} className={cn(list.content, 'w-64 p-3')}>
+                        <ColorWheel hex value={color} onChange={next => choose({ color: next })} disabled={disabled} />
+                    </PopoverContent>
+                </Popover>
             </div>
-            {pickerOpen && <ColorPicker value={color} onChange={next => choose({ color: next })} disabled={disabled} />}
             {tooClose && (
                 <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
                     <span className="mt-0.5 size-2.5 shrink-0 rounded-full" style={{ background: COWORKER_STATE_COLOR[tooClose] }} />

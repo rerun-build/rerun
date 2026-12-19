@@ -298,10 +298,11 @@
         "dropFile": "Перетягніть файл сюди",
         "remove": "Прибрати {item}",
         "colorPicker": {
-            "saturationBrightness": "Насиченість і яскравість",
-            "saturationBrightnessValue": "Насиченість {saturation}%, яскравість {brightness}%",
-            "hue": "Відтінок",
-            "hex": "Колір HEX"
+            "hex": "Колір HEX",
+            "wheel": "Відтінок і насиченість",
+            "wheelValue": "Відтінок {hue}°, насиченість {saturation}%",
+            "lightness": "Яскравість",
+            "open": "Вибрати колір"
         },
         "combobox": {
             "placeholder": "Виберіть варіант",

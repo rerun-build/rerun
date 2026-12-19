@@ -298,10 +298,11 @@
         "dropFile": "Datei hier ablegen",
         "remove": "{item} entfernen",
         "colorPicker": {
-            "saturationBrightness": "Sättigung und Helligkeit",
-            "saturationBrightnessValue": "{saturation} % Sättigung, {brightness} % Helligkeit",
-            "hue": "Farbton",
-            "hex": "Hex-Farbe"
+            "hex": "Hex-Farbe",
+            "wheel": "Farbton und Sättigung",
+            "wheelValue": "Farbton {hue}°, Sättigung {saturation} %",
+            "lightness": "Helligkeit",
+            "open": "Farbe wählen"
         },
         "combobox": {
             "placeholder": "Option auswählen",

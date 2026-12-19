@@ -298,10 +298,11 @@
         "dropFile": "לשחרר את הקובץ כאן",
         "remove": "להסיר את {item}",
         "colorPicker": {
-            "saturationBrightness": "רוויה ובהירות",
-            "saturationBrightnessValue": "רוויה {saturation}%, בהירות {brightness}%",
-            "hue": "גוון",
-            "hex": "צבע הקסדצימלי"
+            "hex": "צבע הקסדצימלי",
+            "wheel": "גוון ורוויה",
+            "wheelValue": "גוון {hue}°, רוויה {saturation}%",
+            "lightness": "בהירות",
+            "open": "בחירת צבע"
         },
         "combobox": {
             "placeholder": "לבחור אפשרות",

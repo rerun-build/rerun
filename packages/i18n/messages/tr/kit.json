@@ -298,10 +298,11 @@
         "dropFile": "Dosyanızı buraya bırakın",
         "remove": "Kaldır: {item}",
         "colorPicker": {
-            "saturationBrightness": "Doygunluk ve parlaklık",
-            "saturationBrightnessValue": "%{saturation} doygunluk, %{brightness} parlaklık",
-            "hue": "Ton",
-            "hex": "Hex renk kodu"
+            "hex": "Hex renk kodu",
+            "wheel": "Ton ve doygunluk",
+            "wheelValue": "Ton {hue}°, doygunluk %{saturation}",
+            "lightness": "Açıklık",
+            "open": "Renk seç"
         },
         "combobox": {
             "placeholder": "Bir seçenek seçin",

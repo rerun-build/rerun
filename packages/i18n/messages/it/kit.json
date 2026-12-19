@@ -298,10 +298,11 @@
         "dropFile": "Rilascia qui il tuo file",
         "remove": "Rimuovi {item}",
         "colorPicker": {
-            "saturationBrightness": "Saturazione e luminosità",
-            "saturationBrightnessValue": "{saturation}% di saturazione, {brightness}% di luminosità",
-            "hue": "Tonalità",
-            "hex": "Colore esadecimale"
+            "hex": "Colore esadecimale",
+            "wheel": "Tonalità e saturazione",
+            "wheelValue": "Tonalità {hue}°, saturazione {saturation}%",
+            "lightness": "Luminosità",
+            "open": "Scegli un colore"
         },
         "combobox": {
             "placeholder": "Seleziona un'opzione",

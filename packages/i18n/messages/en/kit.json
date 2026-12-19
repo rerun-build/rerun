@@ -394,10 +394,11 @@
         "dropFile": "Drop your file here",
         "remove": "Remove {item}",
         "colorPicker": {
-            "saturationBrightness": "Saturation and brightness",
-            "saturationBrightnessValue": "{saturation}% saturation, {brightness}% brightness",
-            "hue": "Hue",
-            "hex": "Hex color"
+            "hex": "Hex color",
+            "wheel": "Hue and saturation",
+            "wheelValue": "{hue}° hue, {saturation}% saturation",
+            "lightness": "Lightness",
+            "open": "Pick a color"
         },
         "combobox": {
             "placeholder": "Select an option",

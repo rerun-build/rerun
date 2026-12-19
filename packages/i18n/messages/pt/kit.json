@@ -298,10 +298,11 @@
         "dropFile": "Solte seu arquivo aqui",
         "remove": "Remover {item}",
         "colorPicker": {
-            "saturationBrightness": "Saturação e brilho",
-            "saturationBrightnessValue": "{saturation}% de saturação, {brightness}% de brilho",
-            "hue": "Matiz",
-            "hex": "Cor hexadecimal"
+            "hex": "Cor hexadecimal",
+            "wheel": "Matiz e saturação",
+            "wheelValue": "Matiz {hue}°, saturação {saturation}%",
+            "lightness": "Luminosidade",
+            "open": "Escolher uma cor"
         },
         "combobox": {
             "placeholder": "Selecione uma opção",
