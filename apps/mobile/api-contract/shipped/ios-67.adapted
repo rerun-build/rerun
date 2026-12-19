@@ -17,3 +17,8 @@ GET /api/v1/agents/{id} added the new `antigravity` enum value to the `detail/re
 GET /api/v1/agents/{id}/models added the new `antigravity` enum value to the `groups/items/provider` response property for the response status `200`
 GET /api/v1/ai-connections added the new `antigravity` enum value to the `addable/items/provider` response property for the response status `200`
 GET /api/v1/ai-connections added the new `antigravity` enum value to the `connections/items/provider` response property for the response status `200`
+
+# The two variants of this answer gained an optional `metadata.reactions` on their messages (RER-1294), and
+# oasdiff reads a changed variant of an `anyOf` as a new one. This build's parser drops the field (a zod
+# object, not strict) and reads both variants as before.
+GET /api/chat/foreman/engine added `subschema #1, subschema #2` to the response body `anyOf` list for the response status `200`

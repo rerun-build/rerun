@@ -353,6 +353,13 @@ describe('a conversation in the mobile app', () => {
             expect(page.messages.map(message => message.id)).toEqual(['engine-msg-u1', 'engine-msg-a1', 'engine-msg-a2'])
         })
 
+        it('hands every reaction of the conversation by message, for the messages the app holds above the page', async () => {
+            engine.getSessionMessagePage.mockImplementationOnce(async (_conn, _agent, _session, query) => ({ ...pageOfMessages(transcript, query)!, reactions: { 'msg-older': [{ emoji: '🇫🇷', memberIds: ['user-ada'] }] } }))
+            const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')
+            const page = await expectContract(mobileApi.getConversationPage, await callRoute(GET, mobileApi.getConversationPage, { params: { id: BAKERIES }, query: { from: 'engine-msg-u1' } }))
+            expect(page).toMatchObject({ reactions: { 'engine-msg-older': [{ emoji: '🇫🇷', memberIds: ['user-ada'] }] } })
+        })
+
         it('reads the turns before the first message the app holds, and answers 404 once it is gone', async () => {
             const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')
             const page = (await expectContract(mobileApi.getConversationPage, await callRoute(GET, mobileApi.getConversationPage, { params: { id: BAKERIES }, query: { before: 'engine-msg-a1' } }))) as { messages: { id: string }[]; olderCursor: string | null }

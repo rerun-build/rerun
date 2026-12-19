@@ -163,6 +163,7 @@
     "messageNotFound": "未找到消息",
     "messageEditEngineOutdated": "请更新此工作区的机器以编辑或删除消息。",
     "messageForkEngineOutdated": "请更新此工作区的机器以分叉消息。",
+    "messageReactionsEngineOutdated": "请更新此工作区的机器以回应消息。",
     "messageEditRunInFlight": "请等待回复完成或将其停止，然后再更改消息。",
     "saveFeedbackFailed": "无法保存您的反馈",
     "feedbackNotFound": "未找到反馈",

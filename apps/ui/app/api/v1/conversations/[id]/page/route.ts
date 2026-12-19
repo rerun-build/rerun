@@ -21,6 +21,6 @@ export const GET = apiRoute(mobileApi.getConversationPage, { auth: 'member' }, a
     })
     if (!read) throw new ApiError(404, refusal('messageNotFound'))
     const { page, updatedAt } = read
-    const body = { messages: messagesForClient(req, toApiMessages(page.messages)), olderCursor: page.olderCursor, from: page.from }
+    const body = { messages: messagesForClient(req, toApiMessages(page.messages)), olderCursor: page.olderCursor, from: page.from, ...(page.reactions && { reactions: page.reactions }) }
     return Response.json(body, { headers: { 'Cache-Control': 'no-store', ...(updatedAt && { [TRANSCRIPT_UPDATED_AT_HEADER]: updatedAt }) } })
 })

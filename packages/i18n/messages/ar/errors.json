@@ -163,6 +163,7 @@
     "messageNotFound": "الرسالة غير موجودة",
     "messageEditEngineOutdated": "حدّث جهاز مساحة العمل هذه لتعديل الرسائل أو حذفها.",
     "messageForkEngineOutdated": "حدّث جهاز مساحة العمل هذه لتفريع الرسائل.",
+    "messageReactionsEngineOutdated": "حدّث جهاز مساحة العمل هذه للتفاعل مع الرسائل.",
     "messageEditRunInFlight": "انتظر حتى ينتهي الرد، أو أوقفه، قبل تغيير رسالة.",
     "saveFeedbackFailed": "تعذّر حفظ ملاحظاتك",
     "feedbackNotFound": "الملاحظات غير موجودة",

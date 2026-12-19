@@ -7,7 +7,8 @@ import { EMPTY_MESSAGE_PAGE, type EngineMessagePage, type MessagePageQuery } fro
 // A page of the engine as the chat holds it: message ids, the cursor included, are the chat's
 // (`engine-<row id>`).
 export function transcriptPageOf(page: EngineMessagePage): TranscriptPage {
-    return { messages: transformEngineMessages(page.messages), olderCursor: page.olderCursor ? `${ENGINE_MESSAGE_ID_PREFIX}${page.olderCursor}` : null }
+    const reactions = page.reactions && Object.fromEntries(Object.entries(page.reactions).map(([id, held]) => [`${ENGINE_MESSAGE_ID_PREFIX}${id}`, held]))
+    return { messages: transformEngineMessages(page.messages), olderCursor: page.olderCursor ? `${ENGINE_MESSAGE_ID_PREFIX}${page.olderCursor}` : null, ...(reactions && { reactions }) }
 }
 
 // The `turns` of a tail read, which a chat with no message of the engine sends to be covered whole:

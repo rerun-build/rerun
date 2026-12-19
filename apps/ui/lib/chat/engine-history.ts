@@ -5,7 +5,7 @@ import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { encodePeaks } from '@/lib/voice/peaks'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { hitlKindOf } from '@/lib/chat-hitl'
-import { ENGINE_MESSAGE_ID_PREFIX, PROVIDER_SWITCH_PART, ROUTE_PART, readProviderSwitchEntry, readRouteEntry, isContextPart, isUnwrittenCueMessage, visibleText, billedMicrosOf, capabilityOfCall, isPaidDataTool, paidCallReceipt, parseQuote, prependQuote, stripBridgePrefix, withHitlVersion, type ConversationAttachment, type ConversationMessage, type ConversationMessageMetadata, type ProviderSwitch, type RouteChoice } from '@rerun/contracts'
+import { ENGINE_MESSAGE_ID_PREFIX, PROVIDER_SWITCH_PART, ROUTE_PART, readProviderSwitchEntry, readRouteEntry, isContextPart, isUnwrittenCueMessage, visibleText, billedMicrosOf, capabilityOfCall, isPaidDataTool, paidCallReceipt, parseQuote, prependQuote, stripBridgePrefix, withHitlVersion, type ConversationAttachment, type ConversationMessage, type ConversationMessageMetadata, type MessageReaction, type ProviderSwitch, type RouteChoice } from '@rerun/contracts'
 import { randomUuid } from '@/lib/random-uuid'
 
 type TextPart = { type: 'text'; text: string }
@@ -20,7 +20,7 @@ type ToolInvocationPart = {
 }
 type ProviderSwitchPart = { type: typeof PROVIDER_SWITCH_PART; data: ProviderSwitch } | { type: typeof ROUTE_PART; data: RouteChoice }
 type UIMessagePart = TextPart | ToolInvocationPart | ProviderSwitchPart
-export type HistoryMessage = { id: string; role: 'user' | 'assistant'; parts: UIMessagePart[]; metadata?: { authorId?: string; createdAt?: string; relayedBy?: 'foreman' } }
+export type HistoryMessage = { id: string; role: 'user' | 'assistant'; parts: UIMessagePart[]; metadata?: { authorId?: string; createdAt?: string; relayedBy?: 'foreman'; reactions?: MessageReaction[] } }
 
 function safeParse(json: string | null | undefined): unknown {
     if (!json) return null
@@ -69,7 +69,7 @@ export function transformEngineMessages(messages: EngineMessage[]): HistoryMessa
         const content = safeParse(m.contentJson)
 
         if (m.role === 'user') {
-            result.push({ id: `${ENGINE_MESSAGE_ID_PREFIX}${m.id}`, role: 'user', parts: [{ type: 'text', text: extractText(content) }], metadata: { createdAt: m.createdAt, ...(m.authorId && { authorId: m.authorId }), ...(m.authorVia === 'foreman' && { relayedBy: 'foreman' as const }) } })
+            result.push({ id: `${ENGINE_MESSAGE_ID_PREFIX}${m.id}`, role: 'user', parts: [{ type: 'text', text: extractText(content) }], metadata: { createdAt: m.createdAt, ...(m.authorId && { authorId: m.authorId }), ...(m.authorVia === 'foreman' && { relayedBy: 'foreman' as const }), ...(m.reactions && { reactions: m.reactions }) } })
             continue
         }
 
@@ -120,7 +120,7 @@ export function transformEngineMessages(messages: EngineMessage[]): HistoryMessa
             previous.parts.push(...parts)
             continue
         }
-        result.push({ id: `${ENGINE_MESSAGE_ID_PREFIX}${m.id}`, role: 'assistant', parts, metadata: { createdAt: m.createdAt } })
+        result.push({ id: `${ENGINE_MESSAGE_ID_PREFIX}${m.id}`, role: 'assistant', parts, metadata: { createdAt: m.createdAt, ...(m.reactions && { reactions: m.reactions }) } })
     }
 
     return result
@@ -230,13 +230,19 @@ function userMessageForApi(message: HistoryMessage): ConversationMessage {
 
 // The cue that has a new coworker speak first is left out: no build of the app is meant to show it.
 export function toApiMessages(messages: HistoryMessage[]): ConversationMessage[] {
-    return messages.filter(message => !isUnwrittenCueMessage(message)).map(message => {
-        if (message.role === 'user') return userMessageForApi(message)
-        return {
-            id: message.id,
-            role: 'assistant',
-            parts: message.parts.map(part => ('output' in part && part.output !== undefined ? { ...part, output: trimOutput(part.toolName, part.input, part.output) } : part)),
-            ...(message.metadata?.createdAt && { metadata: { createdAt: message.metadata.createdAt } }),
-        }
-    })
+    return messages.filter(message => !isUnwrittenCueMessage(message)).map(message => withReactionsOf(message, message.role === 'user' ? userMessageForApi(message) : assistantMessageForApi(message)))
+}
+
+function assistantMessageForApi(message: HistoryMessage): ConversationMessage {
+    return {
+        id: message.id,
+        role: 'assistant',
+        parts: message.parts.map(part => ('output' in part && part.output !== undefined ? { ...part, output: trimOutput(part.toolName, part.input, part.output) } : part)),
+        ...(message.metadata?.createdAt && { metadata: { createdAt: message.metadata.createdAt } }),
+    }
+}
+
+function withReactionsOf(message: HistoryMessage, sent: ConversationMessage): ConversationMessage {
+    const reactions = message.metadata?.reactions
+    return reactions?.length ? { ...sent, metadata: { ...sent.metadata, reactions } } : sent
 }

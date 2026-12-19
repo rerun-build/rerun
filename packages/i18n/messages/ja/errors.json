@@ -163,6 +163,7 @@
     "messageNotFound": "メッセージが見つかりません",
     "messageEditEngineOutdated": "メッセージを編集または削除するには、このワークスペースのマシンをアップデートしてください。",
     "messageForkEngineOutdated": "メッセージをフォークするには、このワークスペースのマシンをアップデートしてください。",
+    "messageReactionsEngineOutdated": "メッセージにリアクションするには、このワークスペースのマシンを更新してください。",
     "messageEditRunInFlight": "メッセージを変更する前に、返信が終わるのを待つか、停止してください。",
     "saveFeedbackFailed": "フィードバックを保存できませんでした",
     "feedbackNotFound": "フィードバックが見つかりません",

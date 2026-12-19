@@ -303,6 +303,29 @@
                                                                         ],
                                                                         "type": "object"
                                                                     },
+                                                                    "reactions": {
+                                                                        "items": {
+                                                                            "properties": {
+                                                                                "emoji": {
+                                                                                    "maxLength": 32,
+                                                                                    "minLength": 1,
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "memberIds": {
+                                                                                    "items": {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "type": "array"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "emoji",
+                                                                                "memberIds"
+                                                                            ],
+                                                                            "type": "object"
+                                                                        },
+                                                                        "type": "array"
+                                                                    },
                                                                     "scheduledRun": {
                                                                         "properties": {
                                                                             "name": {
@@ -437,6 +460,29 @@
                                                                             "agentName"
                                                                         ],
                                                                         "type": "object"
+                                                                    },
+                                                                    "reactions": {
+                                                                        "items": {
+                                                                            "properties": {
+                                                                                "emoji": {
+                                                                                    "maxLength": 32,
+                                                                                    "minLength": 1,
+                                                                                    "type": "string"
+                                                                                },
+                                                                                "memberIds": {
+                                                                                    "items": {
+                                                                                        "type": "string"
+                                                                                    },
+                                                                                    "type": "array"
+                                                                                }
+                                                                            },
+                                                                            "required": [
+                                                                                "emoji",
+                                                                                "memberIds"
+                                                                            ],
+                                                                            "type": "object"
+                                                                        },
+                                                                        "type": "array"
                                                                     },
                                                                     "scheduledRun": {
                                                                         "properties": {
@@ -14923,6 +14969,29 @@
                                                         ],
                                                         "type": "object"
                                                     },
+                                                    "reactions": {
+                                                        "items": {
+                                                            "properties": {
+                                                                "emoji": {
+                                                                    "maxLength": 32,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "memberIds": {
+                                                                    "items": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "type": "array"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "emoji",
+                                                                "memberIds"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "type": "array"
+                                                    },
                                                     "relayedBy": {
                                                         "enum": [
                                                             "foreman"
@@ -15201,6 +15270,160 @@
                 "x-mobile-api": "forkConversationMessage"
             }
         },
+        "/api/v1/conversations/{id}/messages/{messageId}/reactions": {
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "messageId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "emoji": {
+                                        "maxLength": 32,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "reacted": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "emoji",
+                                    "reacted"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "reactions": {
+                                            "items": {
+                                                "properties": {
+                                                    "emoji": {
+                                                        "maxLength": 32,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "memberIds": {
+                                                        "items": {
+                                                            "type": "string"
+                                                        },
+                                                        "type": "array"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "emoji",
+                                                    "memberIds"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "reactions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setMessageReaction"
+            }
+        },
         "/api/v1/conversations/{id}/page": {
             "get": {
                 "parameters": [
@@ -15294,6 +15517,29 @@
                                                                 ],
                                                                 "type": "object"
                                                             },
+                                                            "reactions": {
+                                                                "items": {
+                                                                    "properties": {
+                                                                        "emoji": {
+                                                                            "maxLength": 32,
+                                                                            "minLength": 1,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "memberIds": {
+                                                                            "items": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "type": "array"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "emoji",
+                                                                        "memberIds"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                "type": "array"
+                                                            },
                                                             "relayedBy": {
                                                                 "enum": [
                                                                     "foreman"
@@ -15375,6 +15621,32 @@
                                         "olderCursor": {
                                             "nullable": true,
                                             "type": "string"
+                                        },
+                                        "reactions": {
+                                            "additionalProperties": {
+                                                "items": {
+                                                    "properties": {
+                                                        "emoji": {
+                                                            "maxLength": 32,
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        "memberIds": {
+                                                            "items": {
+                                                                "type": "string"
+                                                            },
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "emoji",
+                                                        "memberIds"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "type": "array"
+                                            },
+                                            "type": "object"
                                         }
                                     },
                                     "required": [

@@ -163,6 +163,7 @@
     "messageNotFound": "Không tìm thấy tin nhắn",
     "messageEditEngineOutdated": "Hãy cập nhật máy của workspace này để sửa hoặc xóa tin nhắn.",
     "messageForkEngineOutdated": "Hãy cập nhật máy của workspace này để tách nhánh tin nhắn.",
+    "messageReactionsEngineOutdated": "Hãy cập nhật máy của workspace này để bày tỏ cảm xúc với tin nhắn.",
     "messageEditRunInFlight": "Hãy chờ phản hồi kết thúc, hoặc dừng nó, trước khi thay đổi tin nhắn.",
     "saveFeedbackFailed": "Không thể lưu phản hồi của bạn",
     "feedbackNotFound": "Không tìm thấy phản hồi",

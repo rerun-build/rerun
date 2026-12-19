@@ -1,11 +1,14 @@
+import type { MessageReaction } from '@rerun/contracts'
+
 import type { GeneralSession, SessionUsageSeed } from '@/app/api/_services/chat.service'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
 import type { EngineSkillProposal } from '@/lib/engine/types'
 
 // A stretch of a conversation, from a message of the user on. `olderCursor` is the id of its first
 // message while older ones are left to read (`/api/sessions/:id/messages?before=`), null once the
-// conversation starts on it.
-export type TranscriptPage = { messages: HistoryMessage[]; olderCursor: string | null }
+// conversation starts on it. `reactions`: every reaction of the conversation by message id, when the
+// machine keeps them.
+export type TranscriptPage = { messages: HistoryMessage[]; olderCursor: string | null; reactions?: Record<string, MessageReaction[]> }
 
 // What a conversation on screen reads again once a run moved it: `from` the message asked for, or the
 // last turns when that message is gone (`from: null`), which then replace the whole conversation.

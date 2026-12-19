@@ -163,6 +163,7 @@
     "messageNotFound": "Nachricht nicht gefunden",
     "messageEditEngineOutdated": "Aktualisiere die Maschine dieses Workspace, um Nachrichten zu bearbeiten oder zu löschen.",
     "messageForkEngineOutdated": "Aktualisiere die Maschine dieses Workspace, um Nachrichten abzuzweigen.",
+    "messageReactionsEngineOutdated": "Aktualisiere die Maschine dieses Workspace, um auf Nachrichten zu reagieren.",
     "messageEditRunInFlight": "Warte, bis die Antwort fertig ist, oder stoppe sie, bevor du eine Nachricht änderst.",
     "saveFeedbackFailed": "Dein Feedback konnte nicht gespeichert werden",
     "feedbackNotFound": "Feedback nicht gefunden",

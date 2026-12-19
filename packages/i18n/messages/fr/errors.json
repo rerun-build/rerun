@@ -163,6 +163,7 @@
     "messageNotFound": "Message introuvable",
     "messageEditEngineOutdated": "Mettez à jour la machine de ce workspace pour modifier ou supprimer des messages.",
     "messageForkEngineOutdated": "Mettez à jour la machine de ce workspace pour bifurquer des messages.",
+    "messageReactionsEngineOutdated": "Mettez à jour la machine de ce workspace pour réagir aux messages.",
     "messageEditRunInFlight": "Attendez la fin de la réponse, ou arrêtez-la, avant de modifier un message.",
     "saveFeedbackFailed": "Impossible d'enregistrer votre avis",
     "feedbackNotFound": "Avis introuvable",

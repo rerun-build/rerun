@@ -1,11 +1,14 @@
+import type { MessageReaction } from '@rerun/contracts'
+
 import type { EngineMessage } from './types'
 
 // `turns` turns back from the end, or from `before`; or `from` a message on, that message included.
 export type MessagePageQuery = { turns: number; before?: string } | { from: string }
 
 // `olderCursor` is the id of the first message when older ones exist, null once the page reaches the
-// start of the conversation.
-export type EngineMessagePage = { messages: EngineMessage[]; olderCursor: string | null }
+// start of the conversation. `reactions`: every reaction of the conversation by row id, from an engine
+// that keeps them.
+export type EngineMessagePage = { messages: EngineMessage[]; olderCursor: string | null; reactions?: Record<string, MessageReaction[]> }
 
 export const EMPTY_MESSAGE_PAGE: EngineMessagePage = { messages: [], olderCursor: null }
 

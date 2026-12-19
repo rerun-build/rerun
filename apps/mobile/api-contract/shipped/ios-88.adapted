@@ -1,0 +1,4 @@
+# The two variants of this answer gained an optional `metadata.reactions` on their messages (RER-1294), and
+# oasdiff reads a changed variant of an `anyOf` as a new one. This build's parser drops the field (a zod
+# object, not strict) and reads both variants as before.
+GET /api/chat/foreman/engine added `subschema #1, subschema #2` to the response body `anyOf` list for the response status `200`

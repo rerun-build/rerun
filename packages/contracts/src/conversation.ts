@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { messageReactionSchema } from './message-reactions.js'
 import { sessionSourceSchema, type SessionSource } from './session.js'
 
 export const sessionStatusSchema = z.enum(['idle', 'working', 'error', 'waiting_human', 'awaiting_question', 'awaiting_approval', 'awaiting_connector', 'awaiting_ack'])
@@ -118,6 +119,8 @@ export const conversationMessageMetadataSchema = z.object({
     install: z.object({ agentName: z.string() }).optional(),
     // The Chief of Staff answered in the name of `authorId`. An app older than it shows the author's own bubble.
     relayedBy: z.literal('foreman').optional(),
+    // Who reacted with what. An app older than reactions shows none.
+    reactions: z.array(messageReactionSchema).optional(),
 })
 export type ConversationMessageMetadata = z.infer<typeof conversationMessageMetadataSchema>
 
@@ -139,7 +142,9 @@ export const conversationPageQuerySchema = z.object({ before: z.string().optiona
 // `olderCursor`: the id of the first message while older ones are left to read, null once the page
 // reaches the start. `from`: the message a `from` read went on from; null when it was gone (deleted,
 // edited) or not asked, and the page then replaces the whole conversation.
-export const conversationPageSchema = z.object({ messages: z.array(conversationMessageSchema), olderCursor: z.string().nullable(), from: z.string().nullable() })
+// `reactions`: every reaction of the conversation by message id, for the messages a chat already holds
+// above the page. Absent from a hub or a machine older than reactions: the chat keeps what it holds.
+export const conversationPageSchema = z.object({ messages: z.array(conversationMessageSchema), olderCursor: z.string().nullable(), from: z.string().nullable(), reactions: z.record(z.string(), z.array(messageReactionSchema)).optional() })
 export type ConversationPage = z.infer<typeof conversationPageSchema>
 
 // A thread General hangs between its messages, by the time it was opened.

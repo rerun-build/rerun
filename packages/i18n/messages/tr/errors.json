@@ -163,6 +163,7 @@
     "messageNotFound": "Mesaj bulunamadı",
     "messageEditEngineOutdated": "Mesajları düzenlemek veya silmek için bu çalışma alanının makinesini güncelleyin.",
     "messageForkEngineOutdated": "Mesajları dallandırmak için bu çalışma alanının makinesini güncelleyin.",
+    "messageReactionsEngineOutdated": "Mesajlara tepki vermek için bu çalışma alanının makinesini güncelleyin.",
     "messageEditRunInFlight": "Bir mesajı değiştirmeden önce yanıtın bitmesini bekleyin veya yanıtı durdurun.",
     "saveFeedbackFailed": "Geri bildiriminiz kaydedilemedi",
     "feedbackNotFound": "Geri bildirim bulunamadı",

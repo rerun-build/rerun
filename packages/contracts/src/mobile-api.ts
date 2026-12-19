@@ -73,6 +73,7 @@ import { hubEndpoint, hubErrorSchema, type HubEndpoint, type HubPage } from './h
 import { devicePushRequestSchema, devicePushSchema, deviceTokenSchema, meSchema, memberProfileSchema } from './me.js'
 import { inboxMentionSchema, mentionMemberSchema } from './member-mentions.js'
 import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messageFeedbackRateRequestSchema, messageFeedbackScopeSchema } from './message-feedback.js'
+import { messageReactionsSchema, setMessageReactionSchema } from './message-reactions.js'
 import { notificationPrefsPatchSchema, notificationPrefsSchema } from './notifications.js'
 import { memberInviteInputSchema, memberInviteSchema, onboardingAppsInputSchema, onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
 import { changeOpenChatsSchema, openChatsSchema } from './open-chats.js'
@@ -344,6 +345,9 @@ export const mobileApi = {
     // A new thread of the same coworker that opens on a copy of the message; the conversation stays as
     // it is. 404 when the message has nothing to copy, 409 when the machine of the workspace predates it.
     forkConversationMessage: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/messages/{messageId}/fork', response: forkedConversationSchema, errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
+    // The person's emoji on a message, set or taken back; the answer is every reaction the message holds.
+    // 404 when the message is not one of the conversation, 409 when the machine of the workspace predates it.
+    setMessageReaction: hubEndpoint({ method: 'PUT', path: '/api/v1/conversations/{id}/messages/{messageId}/reactions', body: setMessageReactionSchema, response: messageReactionsSchema, errors: { 400: hubErrorSchema, 404: hubErrorSchema, 409: hubErrorSchema } }),
     // 409 on General, which keeps its name.
     renameConversation: hubEndpoint({ method: 'PATCH', path: '/api/v1/conversations/{id}', body: renameConversationSchema, response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     stopConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/stop', response: 'none' }),

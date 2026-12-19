@@ -39,6 +39,7 @@ export {
     supportsMessageEdit,
     supportsMessageFork,
     supportsMessagePaging,
+    supportsMessageReactions,
     supportsOpencode,
     supportsOpenaiBaseUrl,
     supportsRemoteComputers,
@@ -110,7 +111,7 @@ export type { ExportDbTableParams, ReadDbTableGroupsParams, ReadDbTableRowsParam
 export { agentFilesBase, deleteFile, fetchEngineBytes, fetchFolderZip, fetchRawFile, listFiles, makeDir, moveFile, readFileText, searchWorkspace, SHARED_FILES_BASE, uploadFile, uploadFileStream, writeFileText } from './client/files'
 export type { StreamUploadInput } from './client/files'
 
-export { askSideQuestion, chat, deleteSession, deleteSessionMessage, forkSessionMessage, getSession, getSessionMessagePage, getSessionMessages, listSessions, reconnectRun, setSessionArchived } from './client/sessions'
+export { askSideQuestion, chat, deleteSession, deleteSessionMessage, forkSessionMessage, getSession, getSessionMessagePage, getSessionMessages, listSessions, reconnectRun, setSessionArchived, setSessionMessageReaction } from './client/sessions'
 export type { SideQuestionResult } from './client/sessions'
 
 export { clearMemories, createMemory, deleteMemory, listMemories, recallMemories, updateMemory } from './client/memories'

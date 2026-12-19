@@ -163,6 +163,7 @@
     "messageNotFound": "Mesajul nu a fost găsit",
     "messageEditEngineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a edita sau șterge mesaje.",
     "messageForkEngineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a ramifica mesaje.",
+    "messageReactionsEngineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a reacționa la mesaje.",
     "messageEditRunInFlight": "Așteptați finalizarea răspunsului sau opriți-l înainte de a modifica un mesaj.",
     "saveFeedbackFailed": "Feedbackul nu a putut fi salvat",
     "feedbackNotFound": "Feedbackul nu a fost găsit",
