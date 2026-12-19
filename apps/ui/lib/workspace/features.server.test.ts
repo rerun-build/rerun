@@ -40,7 +40,7 @@ describe('the guards', () => {
     it('refuses a closed tool to the client, never to the organization team', async () => {
         await expect(assertToolAllowed(MEMBER, 'create_agent')).rejects.toBeInstanceOf(FeatureUnavailableError)
         await expect(assertToolAllowed(STAFF, 'create_agent')).resolves.toBeUndefined()
-        expect(await featuresForActor(STAFF)).toEqual(FULL_ACCESS)
+        expect(await featuresForActor(STAFF)).toEqual({ ...FULL_ACCESS, chiefOfStaff: false })
     })
 
     it('lets through what needs nothing', async () => {

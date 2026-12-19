@@ -42,7 +42,7 @@ describe('listAgentSessions', () => {
 
         vi.mocked(selectMany).mockClear()
         await listAgentSessions('a', adminActor, 'chats')
-        expect(historyCall(f => f.kind === 'thread')?.[3]).toMatchObject({ source: ['dashboard', 'builder', 'delegate', 'api'] })
+        expect(historyCall(f => f.kind === 'thread')?.[3]).toMatchObject({ source: ['dashboard', 'builder', 'api'] })
         expect(historyCall(f => f.kind === 'general')).toBeUndefined()
     })
 

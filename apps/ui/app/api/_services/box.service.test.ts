@@ -6,6 +6,7 @@ const state = vi.hoisted(() => ({
     agentCounts: [] as number[],
     boundaries: [] as string[],
     detachError: null as { message: string } | null,
+    spacesError: null as { message: string } | null,
     calls: [] as string[],
     assertPermissionInSpace: vi.fn(async () => ({})),
     can: vi.fn<(actor: unknown, key: string) => boolean>(() => true),
@@ -17,7 +18,8 @@ vi.mock('@/app/api/_services/naming.service', () => ({ ensureWorkspaceNamed: vi.
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ ensureWorkspaceEngine: vi.fn() }))
 vi.mock('@/supabase/supabase-helpers', () => ({
     selectCount: async () => ({ data: state.agentCounts.shift() ?? 0, error: null }),
-    selectMany: async () => {
+    selectMany: async (_client: unknown, table: string) => {
+        if (table === 'spaces' && state.spacesError) return { data: null, error: state.spacesError }
         const boundary = state.boundaries.shift()
         return { data: boundary ? [{ created_at: boundary }] : [], error: null }
     },
@@ -31,6 +33,10 @@ function detached(call: string) {
 vi.mock('@/supabase/serviceRole', () => ({
     createServiceRoleClient: () => ({
         from: (table: string) => ({
+            insert: () => {
+                state.calls.push(`insert ${table}`)
+                return { select: () => ({ single: async () => ({ data: { id: 'new-box' }, error: null }) }) }
+            },
             update: () => ({
                 eq: () => ({
                     lte: async (_column: string, until: string) => detached(`detach until ${until}`),
@@ -59,6 +65,18 @@ describe('creating a Box', () => {
         expect(await createBox({ workspaceId: 1, userId: 'viewer', actor: viewer })).toMatchObject({ ok: false, code: 'missingPermission' })
         expect(state.can).toHaveBeenCalledWith(viewer, 'boxes.create')
         expect(ensureWorkspaceEngine).not.toHaveBeenCalled()
+    })
+
+    it('creates nothing when the Boxes it would sit among cannot be read (RER-1462)', async () => {
+        vi.mocked(ensureWorkspaceEngine).mockResolvedValueOnce({ ok: true } as never)
+        state.calls = []
+        state.spacesError = { message: 'connection reset' }
+        try {
+            expect(await createBox({ workspaceId: 1, userId: 'owner', actor })).toMatchObject({ ok: false, code: 'boxCreateFailed' })
+            expect(state.calls).toEqual([])
+        } finally {
+            state.spacesError = null
+        }
     })
 })
 

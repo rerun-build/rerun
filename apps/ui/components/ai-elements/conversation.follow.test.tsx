@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, createElement, createRef } from 'react'
+import { act, createRef } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -51,7 +51,13 @@ async function mount() {
     const host = document.createElement('div')
     document.body.append(host)
     root = createRoot(host)
-    await act(async () => root!.render(createElement(Conversation, { contextRef: handle, children: createElement(ConversationContent, { children: 'messages' }) })))
+    await act(async () =>
+        root!.render(
+            <Conversation contextRef={handle}>
+                <ConversationContent>messages</ConversationContent>
+            </Conversation>,
+        ),
+    )
     const scroller = handle.current!.scrollRef.current as HTMLElement
     const content = { height: 2000 }
     const box = fakeScroller(scroller, content)

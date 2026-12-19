@@ -61,7 +61,9 @@ export async function createBox(params: { workspaceId: number; userId: string; a
 
     const supabase = createServiceRoleClient()
 
-    const { data: spaces } = await selectMany(supabase, 'spaces', SPACE_RECT_COLUMNS, { workspace_id: workspaceId }, OLDEST_FIRST)
+    const { data: spaces, error: spacesError } = await selectMany(supabase, 'spaces', SPACE_RECT_COLUMNS, { workspace_id: workspaceId }, OLDEST_FIRST)
+    // Placed and named blind, the new Box would overlap one already there and could repeat its name.
+    if (spacesError) return failure('boxCreateFailed')
     const from = params.from
     const source = from ? spaces?.find(s => s.id === from.spaceId) : undefined
     const rect = source && from ? rectOnSide(source, from.side, spaces ?? []) : findRadialRect(spaces ?? [])
