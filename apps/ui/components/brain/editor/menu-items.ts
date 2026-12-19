@@ -1,9 +1,10 @@
 import type { SharedFileRef } from '@/components/brain/useSharedFilesTree'
 import { BRAIN_PAGE_ICONS } from '@/lib/brain/page-icons'
-import { CodeIcon, FileIcon, Heading2, Heading3, LinkIcon, ListIcon, ListOrdered, ListTodo, MinusIcon, Quote, TypeIcon } from '@/lib/icons'
+import { CodeIcon, FileIcon, Heading2, Heading3, LinkIcon, ListIcon, ListOrdered, ListTodo, MinusIcon, Quote, TypeIcon, WorkflowIcon } from '@/lib/icons'
 import type { BrainPageSummary } from '@rerun/contracts'
 import type { useTranslations } from 'next-intl'
 
+import { DIAGRAM_STARTER } from './diagram/extension'
 import type { FileLinkAttrs } from './file-link'
 import type { MenuItem } from './suggestion-menu'
 import type { WikilinkAttrs } from './wikilink'
@@ -25,6 +26,19 @@ export function slashItems(query: string, openPicker: (mode: PickerMode) => void
         { id: 'todo', label: t('slash.todo'), icon: ListTodo, run: (editor, range) => editor.chain().focus().deleteRange(range).toggleTaskList().run() },
         { id: 'quote', label: t('slash.quote'), icon: Quote, run: (editor, range) => editor.chain().focus().deleteRange(range).toggleBlockquote().run() },
         { id: 'divider', label: t('slash.divider'), icon: MinusIcon, run: (editor, range) => editor.chain().focus().deleteRange(range).setHorizontalRule().run() },
+        {
+            id: 'diagram',
+            label: t('slash.diagram'),
+            hint: t('slash.diagramHint'),
+            icon: WorkflowIcon,
+            run: (editor, range) =>
+                editor
+                    .chain()
+                    .focus()
+                    .deleteRange(range)
+                    .insertContent({ type: 'brainDiagram', content: [{ type: 'text', text: DIAGRAM_STARTER }] })
+                    .run(),
+        },
         { id: 'code', label: t('slash.code'), icon: CodeIcon, run: (editor, range) => editor.chain().focus().deleteRange(range).toggleCodeBlock().run() },
         {
             id: 'page-link',

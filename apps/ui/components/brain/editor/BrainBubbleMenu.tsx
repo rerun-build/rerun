@@ -2,7 +2,7 @@
 
 import { Bold, CheckIcon, CodeIcon, Heading2, Heading3, Italic, Link2OffIcon, LinkIcon, Strikethrough, type LucideIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { TextSelection } from '@tiptap/pm/state'
+import { TextSelection, type EditorState } from '@tiptap/pm/state'
 import { useEditorState, type Editor } from '@tiptap/react'
 import { BubbleMenu } from '@tiptap/react/menus'
 import { useTranslations } from 'next-intl'
@@ -21,6 +21,13 @@ function MenuButton({ icon: Glyph, label, active, onClick }: { icon: LucideIcon;
             <Glyph className="size-3.5" />
         </button>
     )
+}
+
+// Code (a code block, a diagram's source) takes no marks: the bubble would offer buttons that do nothing.
+export function formatsSelection(editor: Editor, state: EditorState): boolean {
+    const { selection } = state
+    if (!editor.isEditable || selection.empty || !(selection instanceof TextSelection)) return false
+    return !selection.$from.parent.type.spec.code && !selection.$to.parent.type.spec.code
 }
 
 const normalizeUrl = (value: string) => (/^[a-z][a-z0-9+.-]*:/i.test(value) ? value : `https://${value}`)
@@ -54,7 +61,7 @@ export function BrainBubbleMenu({ editor }: { editor: Editor }) {
         <BubbleMenu
             editor={editor}
             options={{ placement: 'top', offset: 8, onHide: () => setLinkDraft(null) }}
-            shouldShow={({ editor: current, state }) => current.isEditable && !state.selection.empty && state.selection instanceof TextSelection && !current.isActive('codeBlock')}
+            shouldShow={({ editor: current, state }) => formatsSelection(current, state)}
             className="z-50 flex items-center gap-0.5 rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10"
         >
             {linkDraft !== null ? (

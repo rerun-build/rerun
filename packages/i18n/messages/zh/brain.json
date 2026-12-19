@@ -142,7 +142,9 @@
             "pageLink": "链接到页面",
             "pageLinkHint": "或输入 [[",
             "file": "文件",
-            "fileHint": "引用共享文件夹中的文件"
+            "fileHint": "引用共享文件夹中的文件",
+            "diagram": "图表",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "粘贴链接",
@@ -156,6 +158,14 @@
             "strikethrough": "删除线",
             "inlineCode": "行内代码",
             "link": "链接"
+        },
+        "diagram": {
+            "view": "视图",
+            "diagram": "图表",
+            "source": "源代码",
+            "copy": "复制源代码",
+            "cannotDraw": "无法绘制此图表",
+            "syntaxError": "语法错误"
         }
     },
     "sidebar": {

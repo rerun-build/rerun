@@ -57,7 +57,7 @@ A section read from the public web is marked **Unconfirmed**: nobody at your com
 
 A page is a document you edit in place, and it saves as you type (**Saving…**, then **Saved**).
 
-- Type <kbd>/</kbd> for blocks: headings, lists, to-do lists, quotes, code, a divider.
+- Type <kbd>/</kbd> for blocks: headings, lists, to-do lists, quotes, a diagram, code, a divider.
 - Type `[[` to link another page. Coworkers link to a page as `[[slug]]`, shown under the title of a new page.
 - Pick **File** in the <kbd>/</kbd> menu, or drag a file from the sidebar, to cite a file of the shared folder.
 - Change the **Type** of the page from its properties, which also show its **Sources** and when it was **Last edited**, and by whom.
@@ -66,6 +66,12 @@ A page is a document you edit in place, and it saves as you type (**Saving…**,
 From the **More** menu of a page: **Copy link**, **Version history** or **Delete**. Deleting a page means coworkers stop reading it, and the pages linking to it lose the link.
 
 If someone else changes a page while you edit it, the page says so: **Load their version** or **Keep mine**.
+
+### Diagrams
+
+A diagram is a [Mermaid](https://mermaid.js.org/intro/) block of the page: a flowchart, a sequence, a timeline, written as text and drawn on the page. Pick **Diagram** in the <kbd>/</kbd> menu, or type ```` ```mermaid ```` and a space. A new diagram opens on its code; hover it to switch between **Diagram** and **Source**, or to copy the code. If the code has a mistake, **Diagram** keeps the last drawing, dimmed, with **Syntax error** under it.
+
+Ask a coworker or the Chief of Staff to draw one ("make a diagram of our onboarding in the Brain"): it writes the same block, and reads the code of the diagrams already in a page.
 
 ### Version history
 
@@ -146,6 +152,8 @@ How a page changes depends on where the fact comes from:
 | **You, in a coworker's chat** | The coworker writes the page at once and shows **Brain updated** with **Undo**. Every coworker reads it from its next run |
 | **The coworker itself** | It sends a proposal for you to review |
 | **You, with the Chief of Staff** | The Chief of Staff writes the page, and asks you before deleting one |
+
+A diagram is read as its Mermaid code, so a coworker can follow it, change it or draw a new one. See [Diagrams](#diagrams).
 
 A fact about the company goes to the Brain, never to a coworker's own memory: memory is for its own work. See [Memory](/concepts#memory).
 

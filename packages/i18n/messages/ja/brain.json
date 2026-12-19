@@ -142,7 +142,9 @@
             "pageLink": "ページへのリンク",
             "pageLinkHint": "または[[と入力",
             "file": "ファイル",
-            "fileHint": "共有フォルダのファイルを引用"
+            "fileHint": "共有フォルダのファイルを引用",
+            "diagram": "図",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "リンクを貼り付け",
@@ -156,6 +158,14 @@
             "strikethrough": "取り消し線",
             "inlineCode": "インラインコード",
             "link": "リンク"
+        },
+        "diagram": {
+            "view": "表示",
+            "diagram": "図",
+            "source": "ソース",
+            "copy": "ソースをコピー",
+            "cannotDraw": "この図は描画できません",
+            "syntaxError": "構文エラー"
         }
     },
     "sidebar": {

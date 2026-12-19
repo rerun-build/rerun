@@ -142,7 +142,9 @@
             "pageLink": "رابط إلى صفحة",
             "pageLinkHint": "أو اكتب [[",
             "file": "ملف",
-            "fileHint": "أشِر إلى ملف من المجلد المشترك"
+            "fileHint": "أشِر إلى ملف من المجلد المشترك",
+            "diagram": "مخطط",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "الصق رابطًا",
@@ -156,6 +158,14 @@
             "strikethrough": "يتوسطه خط",
             "inlineCode": "شيفرة ضمن السطر",
             "link": "رابط"
+        },
+        "diagram": {
+            "view": "العرض",
+            "diagram": "مخطط",
+            "source": "المصدر",
+            "copy": "نسخ المصدر",
+            "cannotDraw": "لا يمكن رسم هذا المخطط",
+            "syntaxError": "خطأ في الصياغة"
         }
     },
     "sidebar": {

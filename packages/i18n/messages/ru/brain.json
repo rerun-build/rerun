@@ -142,7 +142,9 @@
             "pageLink": "Ссылка на страницу",
             "pageLinkHint": "Или введите [[",
             "file": "Файл",
-            "fileHint": "Сослаться на файл из общей папки"
+            "fileHint": "Сослаться на файл из общей папки",
+            "diagram": "Схема",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "Вставьте ссылку",
@@ -156,6 +158,14 @@
             "strikethrough": "Зачёркнутый",
             "inlineCode": "Код в строке",
             "link": "Ссылка"
+        },
+        "diagram": {
+            "view": "Вид",
+            "diagram": "Схема",
+            "source": "Код",
+            "copy": "Копировать код",
+            "cannotDraw": "Не удаётся нарисовать эту схему",
+            "syntaxError": "Синтаксическая ошибка"
         }
     },
     "sidebar": {

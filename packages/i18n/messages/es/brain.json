@@ -142,7 +142,9 @@
             "pageLink": "Enlace a página",
             "pageLinkHint": "O escribe [[",
             "file": "Archivo",
-            "fileHint": "Cita un archivo de la carpeta compartida"
+            "fileHint": "Cita un archivo de la carpeta compartida",
+            "diagram": "Diagrama",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "Pega un enlace",
@@ -156,6 +158,14 @@
             "strikethrough": "Tachado",
             "inlineCode": "Código en línea",
             "link": "Enlace"
+        },
+        "diagram": {
+            "view": "Vista",
+            "diagram": "Diagrama",
+            "source": "Código",
+            "copy": "Copiar el código",
+            "cannotDraw": "Este diagrama no se puede dibujar",
+            "syntaxError": "Error de sintaxis"
         }
     },
     "sidebar": {

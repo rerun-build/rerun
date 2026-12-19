@@ -196,7 +196,9 @@
             "pageLink": "Link to page",
             "pageLinkHint": "Or type [[",
             "file": "File",
-            "fileHint": "Cite a file of the shared folder"
+            "fileHint": "Cite a file of the shared folder",
+            "diagram": "Diagram",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "Paste a link",
@@ -210,6 +212,14 @@
             "strikethrough": "Strikethrough",
             "inlineCode": "Inline code",
             "link": "Link"
+        },
+        "diagram": {
+            "view": "View",
+            "diagram": "Diagram",
+            "source": "Source",
+            "copy": "Copy source",
+            "cannotDraw": "This diagram can't be drawn",
+            "syntaxError": "Syntax error"
         }
     },
     "sidebar": {

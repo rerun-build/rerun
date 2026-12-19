@@ -142,7 +142,9 @@
             "pageLink": "Link zu Seite",
             "pageLinkHint": "Oder tippe [[",
             "file": "Datei",
-            "fileHint": "Eine Datei aus dem geteilten Ordner zitieren"
+            "fileHint": "Eine Datei aus dem geteilten Ordner zitieren",
+            "diagram": "Diagramm",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "Link einfügen",
@@ -156,6 +158,14 @@
             "strikethrough": "Durchgestrichen",
             "inlineCode": "Inline-Code",
             "link": "Link"
+        },
+        "diagram": {
+            "view": "Ansicht",
+            "diagram": "Diagramm",
+            "source": "Quelltext",
+            "copy": "Quelltext kopieren",
+            "cannotDraw": "Diagramm nicht darstellbar",
+            "syntaxError": "Syntaxfehler"
         }
     },
     "sidebar": {

@@ -142,7 +142,9 @@
             "pageLink": "Liên kết đến trang",
             "pageLinkHint": "Hoặc gõ [[",
             "file": "Tệp",
-            "fileHint": "Trích dẫn một tệp trong thư mục chung"
+            "fileHint": "Trích dẫn một tệp trong thư mục chung",
+            "diagram": "Sơ đồ",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "Dán liên kết",
@@ -156,6 +158,14 @@
             "strikethrough": "Gạch ngang",
             "inlineCode": "Mã nội dòng",
             "link": "Liên kết"
+        },
+        "diagram": {
+            "view": "Chế độ xem",
+            "diagram": "Sơ đồ",
+            "source": "Mã nguồn",
+            "copy": "Sao chép mã nguồn",
+            "cannotDraw": "Không thể vẽ sơ đồ này",
+            "syntaxError": "Lỗi cú pháp"
         }
     },
     "sidebar": {

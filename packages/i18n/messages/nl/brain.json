@@ -142,7 +142,9 @@
             "pageLink": "Link naar pagina",
             "pageLinkHint": "Of typ [[",
             "file": "Bestand",
-            "fileHint": "Verwijs naar een bestand uit de gedeelde map"
+            "fileHint": "Verwijs naar een bestand uit de gedeelde map",
+            "diagram": "Diagram",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "Plak een link",
@@ -156,6 +158,14 @@
             "strikethrough": "Doorhalen",
             "inlineCode": "Inline code",
             "link": "Link"
+        },
+        "diagram": {
+            "view": "Weergave",
+            "diagram": "Diagram",
+            "source": "Bron",
+            "copy": "Bron kopiëren",
+            "cannotDraw": "Dit diagram kan niet worden getekend",
+            "syntaxError": "Syntaxisfout"
         }
     },
     "sidebar": {

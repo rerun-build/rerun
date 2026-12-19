@@ -4,6 +4,7 @@ import { Placeholder } from '@tiptap/extensions'
 import StarterKit from '@tiptap/starter-kit'
 import { Markdown } from 'tiptap-markdown'
 
+import { BrainDiagram } from './diagram/extension'
 import { FileLink } from './file-link'
 import { Wikilink } from './wikilink'
 
@@ -47,6 +48,7 @@ export function brainExtensions({ titleOf, onOpenPage, onOpenFile, placeholder }
             HTMLAttributes: { class: 'flex items-start gap-2 [&>label]:mt-[0.4rem] [&>label]:shrink-0 [&>div]:min-w-0 [&>div]:flex-1 data-[checked=true]:[&>div]:text-muted-foreground data-[checked=true]:[&>div]:line-through' },
         }),
         TightTaskLists,
+        BrainDiagram,
         Wikilink.configure({ titleOf: titleOf ?? (() => undefined), onOpen: onOpenPage ?? (() => {}) }),
         FileLink.configure({ onOpen: onOpenFile ?? (() => {}) }),
         ...(placeholder ? [Placeholder.configure({ placeholder, showOnlyWhenEditable: true })] : []),

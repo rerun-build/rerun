@@ -142,7 +142,9 @@
             "pageLink": "Sayfaya bağlantı",
             "pageLinkHint": "Ya da [[ yazın",
             "file": "Dosya",
-            "fileHint": "Paylaşılan klasörden bir dosyaya atıf yapın"
+            "fileHint": "Paylaşılan klasörden bir dosyaya atıf yapın",
+            "diagram": "Diyagram",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "Bir bağlantı yapıştırın",
@@ -156,6 +158,14 @@
             "strikethrough": "Üstü çizili",
             "inlineCode": "Satır içi kod",
             "link": "Bağlantı"
+        },
+        "diagram": {
+            "view": "Görünüm",
+            "diagram": "Diyagram",
+            "source": "Kaynak",
+            "copy": "Kaynağı kopyala",
+            "cannotDraw": "Bu diyagram çizilemiyor",
+            "syntaxError": "Söz dizimi hatası"
         }
     },
     "sidebar": {

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import type { BusinessCard } from '@/lib/company/explore/synthesize'
 import { buildSeedPages } from '@/lib/brain/seed-pages'
+import { DIAGRAM_STARTER } from './diagram/extension'
 import { brainExtensions, editorMarkdown } from './extensions'
 
 function roundTrip(markdown: string): string {
@@ -86,5 +87,29 @@ describe('brain page markdown', () => {
             expect(wikilinks(once)).toEqual(wikilinks(page.content))
             expect(roundTrip(once)).toBe(once)
         }
+    })
+
+    it('keeps a mermaid diagram as the fence an agent wrote, and settles after one pass', () => {
+        const page = ['Before.', '', '```mermaid', 'flowchart LR', '    A[[step]] --> B{Done?}', '', '    B -- Yes --> C', '```', '', 'After.'].join('\n')
+        const once = roundTrip(page)
+        expect(once).toBe(page)
+        expect(roundTrip(once)).toBe(once)
+    })
+
+    it('reads a mermaid fence as a diagram and any other fence as code', () => {
+        const editor = new Editor({ extensions: brainExtensions(), content: '```mermaid\ngraph TD\n```\n\n```ts\nconst a = 1\n```' })
+        const types: string[] = []
+        editor.state.doc.forEach(node => types.push(node.type.name))
+        editor.destroy()
+        expect(types).toEqual(['brainDiagram', 'codeBlock'])
+    })
+
+    it('writes an inserted diagram as a mermaid fence', () => {
+        const editor = new Editor({ extensions: brainExtensions(), content: 'Intro.' })
+        editor.commands.focus('end')
+        editor.commands.insertContent({ type: 'brainDiagram', content: [{ type: 'text', text: DIAGRAM_STARTER }] })
+        const out = editorMarkdown(editor)
+        editor.destroy()
+        expect(out).toBe(`Intro.\n\n\`\`\`mermaid\n${DIAGRAM_STARTER}\n\`\`\``)
     })
 })

@@ -142,7 +142,9 @@
             "pageLink": "連結到頁面",
             "pageLinkHint": "或輸入 [[",
             "file": "檔案",
-            "fileHint": "引用共用資料夾中的檔案"
+            "fileHint": "引用共用資料夾中的檔案",
+            "diagram": "圖表",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "貼上連結",
@@ -156,6 +158,14 @@
             "strikethrough": "刪除線",
             "inlineCode": "行內程式碼",
             "link": "連結"
+        },
+        "diagram": {
+            "view": "檢視",
+            "diagram": "圖表",
+            "source": "原始碼",
+            "copy": "複製原始碼",
+            "cannotDraw": "無法繪製此圖表",
+            "syntaxError": "語法錯誤"
         }
     },
     "sidebar": {

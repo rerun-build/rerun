@@ -142,7 +142,9 @@
             "pageLink": "페이지 링크",
             "pageLinkHint": "또는 [[ 입력",
             "file": "파일",
-            "fileHint": "공유 폴더의 파일 인용"
+            "fileHint": "공유 폴더의 파일 인용",
+            "diagram": "다이어그램",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "링크 붙여넣기",
@@ -156,6 +158,14 @@
             "strikethrough": "취소선",
             "inlineCode": "인라인 코드",
             "link": "링크"
+        },
+        "diagram": {
+            "view": "보기",
+            "diagram": "다이어그램",
+            "source": "소스",
+            "copy": "소스 복사",
+            "cannotDraw": "이 다이어그램을 그릴 수 없습니다",
+            "syntaxError": "구문 오류"
         }
     },
     "sidebar": {

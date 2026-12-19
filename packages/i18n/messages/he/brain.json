@@ -142,7 +142,9 @@
             "pageLink": "קישור לדף",
             "pageLinkHint": "או להקליד [[",
             "file": "קובץ",
-            "fileHint": "לצטט קובץ מהתיקייה המשותפת"
+            "fileHint": "לצטט קובץ מהתיקייה המשותפת",
+            "diagram": "תרשים",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "להדביק קישור",
@@ -156,6 +158,14 @@
             "strikethrough": "קו חוצה",
             "inlineCode": "קוד בשורה",
             "link": "קישור"
+        },
+        "diagram": {
+            "view": "תצוגה",
+            "diagram": "תרשים",
+            "source": "קוד מקור",
+            "copy": "העתקת קוד המקור",
+            "cannotDraw": "לא ניתן לצייר את התרשים הזה",
+            "syntaxError": "שגיאת תחביר"
         }
     },
     "sidebar": {

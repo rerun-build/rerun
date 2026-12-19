@@ -142,7 +142,9 @@
             "pageLink": "Link către pagină",
             "pageLinkHint": "Sau tastați [[",
             "file": "Fișier",
-            "fileHint": "Citați un fișier din dosarul comun"
+            "fileHint": "Citați un fișier din dosarul comun",
+            "diagram": "Diagramă",
+            "diagramHint": "Mermaid"
         },
         "bubble": {
             "pasteLink": "Lipiți un link",
@@ -156,6 +158,14 @@
             "strikethrough": "Tăiat",
             "inlineCode": "Cod în linie",
             "link": "Link"
+        },
+        "diagram": {
+            "view": "Vizualizare",
+            "diagram": "Diagramă",
+            "source": "Sursă",
+            "copy": "Copiază sursa",
+            "cannotDraw": "Această diagramă nu poate fi desenată",
+            "syntaxError": "Eroare de sintaxă"
         }
     },
     "sidebar": {
