@@ -1,8 +1,10 @@
 import 'server-only'
-import { RERUN_SIDE, WHITE_LABEL_SIDE } from '@rerun/contracts'
+import { MOBILE_SIDE, RERUN_SIDE, WHITE_LABEL_SIDE } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { localizedChangelogText } from './translations'
@@ -26,22 +28,25 @@ export type ChangelogEntryView = {
     unread: boolean
 }
 
-export type ChangelogFeedSide = 'app' | 'console'
+export type ChangelogFeedSide = 'app' | 'console' | 'mobile'
 
 export type ChangelogFeed = { entries: ChangelogEntryView[]; seenAt: string | null; side: ChangelogFeedSide }
 
-export const emptyFeed = (side: ChangelogFeedSide): ChangelogFeed => ({ entries: [], seenAt: null, side })
+const emptyFeed = (side: ChangelogFeedSide): ChangelogFeed => ({ entries: [], seenAt: null, side })
 
 // Each feed has its own "already read" cursor: closing an entry of the app must not mark as read an
-// older one of the console that the person has not seen yet, nor the other way round.
+// older one of the console or the phone that the person has not seen yet, nor the other way round.
 const FEED_SIDES = {
     app: { audiences: RERUN_SIDE, cursor: 'changelog_seen_at' },
     console: { audiences: WHITE_LABEL_SIDE, cursor: 'organization_changelog_seen_at' },
+    mobile: { audiences: MOBILE_SIDE, cursor: 'mobile_changelog_seen_at' },
 } as const
+
+const CURSOR_COLUMNS = ['changelog_seen_at', 'organization_changelog_seen_at', 'mobile_changelog_seen_at'] as const
 
 export const isChangelogFeedSide = (value: unknown): value is ChangelogFeedSide => typeof value === 'string' && Object.hasOwn(FEED_SIDES, value)
 
-export const changelogCursorOf = (side: ChangelogFeedSide) => FEED_SIDES[side].cursor
+const cursorOf = (side: ChangelogFeedSide) => FEED_SIDES[side].cursor
 
 // Only the announcements: an improvement or a fix is listed on the public page, never pushed in the app.
 // Newest first: the popup only shows what is unread, the menu reopens the latest ones, and one read
@@ -50,7 +55,7 @@ export const changelogCursorOf = (side: ChangelogFeedSide) => FEED_SIDES[side].c
 // interface language when the entry has it, English otherwise.
 export async function readChangelogFeed(supabase: SupabaseClient<Database>, userId: string, side: ChangelogFeedSide, locale: string): Promise<ChangelogFeed> {
     const { audiences, cursor } = FEED_SIDES[side]
-    const { data: me } = await selectMaybeSingle(supabase, 'users', ['signed_up_at', 'changelog_seen_at', 'organization_changelog_seen_at'] as const, { id: userId })
+    const { data: me } = await selectMaybeSingle(supabase, 'users', ['signed_up_at', ...CURSOR_COLUMNS] as const, { id: userId })
     if (!me?.signed_up_at) return emptyFeed(side)
     const seenAt = me[cursor]
 
@@ -89,4 +94,24 @@ export async function readChangelogFeed(supabase: SupabaseClient<Database>, user
         ]
     })
     return { entries, seenAt, side }
+}
+
+// What Rerun ships, for Rerun's own customers, on the web or on the phone: a workspace an organization
+// runs has none, and an account still in onboarding waits for it.
+export async function readWorkspaceChangelog(ctx: Pick<WorkspaceContext, 'supabase' | 'userId' | 'workspace'>, side: 'app' | 'mobile', locale: string): Promise<ChangelogFeed> {
+    if (isManagedWorkspace(ctx.workspace) || !ctx.workspace.onboarded_at) return emptyFeed(side)
+    return readChangelogFeed(ctx.supabase, ctx.userId, side, locale)
+}
+
+// The cursor never moves back: two tabs, two phones, or a call that comes back late, must not reopen
+// what has already been read. It is the person's, not a workspace's: the team of an organization reads
+// its feed in the console, where there is no workspace open. The client is a service role one.
+export async function markChangelogSeen(supabase: SupabaseClient<Database>, userId: string, seenAt: string, side: ChangelogFeedSide): Promise<void> {
+    const cursor = cursorOf(side)
+    const { data: me } = await selectMaybeSingle(supabase, 'users', CURSOR_COLUMNS, { id: userId })
+    if (!me) return
+    if (Date.parse(seenAt) <= Date.parse(me[cursor])) return
+
+    const { error } = await supabase.from('users').update<Database['public']['Tables']['users']['Update']>({ [cursor]: seenAt }).eq('id', userId)
+    if (error) throw new Error(error.message)
 }

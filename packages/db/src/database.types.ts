@@ -4381,6 +4381,7 @@ export type Database = {
           expert_profile_id: string | null
           id: string
           locale: string | null
+          mobile_changelog_seen_at: string
           onboarding_answers: Json | null
           onboarding_completed_at: string | null
           organization_changelog_seen_at: string
@@ -4399,6 +4400,7 @@ export type Database = {
           expert_profile_id?: string | null
           id: string
           locale?: string | null
+          mobile_changelog_seen_at?: string
           onboarding_answers?: Json | null
           onboarding_completed_at?: string | null
           organization_changelog_seen_at?: string
@@ -4417,6 +4419,7 @@ export type Database = {
           expert_profile_id?: string | null
           id?: string
           locale?: string | null
+          mobile_changelog_seen_at?: string
           onboarding_answers?: Json | null
           onboarding_completed_at?: string | null
           organization_changelog_seen_at?: string
