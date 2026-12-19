@@ -22,6 +22,7 @@ const engine = vi.hoisted(() => ({
     getSessionMessages: vi.fn<typeof import('@/lib/engine/client').getSessionMessages>(),
     getSessionMessagePage: vi.fn<typeof import('@/lib/engine/client').getSessionMessagePage>(),
     listRuns: vi.fn<typeof import('@/lib/engine/client').listRuns>(),
+    getRunSteps: vi.fn<typeof import('@/lib/engine/client').getRunSteps>(),
     cancelRun: vi.fn<typeof import('@/lib/engine/client').cancelRun>(),
     listSkillProposals: vi.fn<typeof import('@/lib/engine/client').listSkillProposals>(),
     decideSkillProposal: vi.fn<typeof import('@/lib/engine/client').decideSkillProposal>(),
@@ -263,6 +264,7 @@ describe('a conversation in the mobile app', () => {
         engine.getSessionMessages.mockResolvedValue(transcript)
         engine.getSessionMessagePage.mockImplementation(async (_conn, _agent, _session, query) => pageOfMessages(transcript, query))
         engine.listRuns.mockResolvedValue([run({ id: 'run-1', status: 'done' }), run({ id: 'run-2', status: 'running', startedAt: '2026-11-19T08:38:00.000Z', finishedAt: null })])
+        engine.getRunSteps.mockResolvedValue([])
         engine.cancelRun.mockResolvedValue()
         engine.listSkillProposals.mockResolvedValue([proposal])
         engine.decideSkillProposal.mockResolvedValue({ ...proposal, status: 'accepted' })
@@ -343,6 +345,14 @@ describe('a conversation in the mobile app', () => {
             expect(page).toMatchObject({ olderCursor: null, from: null })
             expect(res.headers.get(TRANSCRIPT_UPDATED_AT_HEADER)).toBe('2026-11-19T08:40:00.000Z')
         }, 20_000)
+
+        it('carries what the context gauge reads: the last finished run and what every run spent', async () => {
+            engine.listRuns.mockResolvedValue([run({ id: 'run-1', status: 'done', totalTokens: 9_000, usageJson: JSON.stringify({ totalTokens: 9_000, context: { usedTokens: 41_000, maxTokens: 400_000 } }) }), run({ id: 'run-2', status: 'error', totalTokens: 1_000, startedAt: '2026-11-19T08:38:00.000Z' })])
+            const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')
+            const page = (await expectContract(mobileApi.getConversationPage, await callRoute(GET, mobileApi.getConversationPage, { params: { id: BAKERIES } }))) as { usage: unknown }
+
+            expect(page.usage).toEqual({ usage: { totalTokens: 9_000, context: { usedTokens: 41_000, maxTokens: 400_000 } }, provider: 'openrouter', model: 'openai/gpt-5', conversationTokens: 10_000 })
+        })
 
         it('reads only what follows the last message of the user the app holds', async () => {
             const { GET } = await import('@/app/api/v1/conversations/[id]/page/route')

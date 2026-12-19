@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import { messageReactionSchema } from './message-reactions.js'
+import { usageSeedSchema } from './token-usage.js'
 import { sessionSourceSchema, type SessionSource } from './session.js'
 
 export const sessionStatusSchema = z.enum(['idle', 'working', 'error', 'waiting_human', 'awaiting_question', 'awaiting_approval', 'awaiting_connector', 'awaiting_ack'])
@@ -144,7 +145,9 @@ export const conversationPageQuerySchema = z.object({ before: z.string().optiona
 // edited) or not asked, and the page then replaces the whole conversation.
 // `reactions`: every reaction of the conversation by message id, for the messages a chat already holds
 // above the page. Absent from a hub or a machine older than reactions: the chat keeps what it holds.
-export const conversationPageSchema = z.object({ messages: z.array(conversationMessageSchema), olderCursor: z.string().nullable(), from: z.string().nullable(), reactions: z.record(z.string(), z.array(messageReactionSchema)).optional() })
+// `usage`: what the context gauge reads, on the latest page only (null on an older one, or when the
+// runs could not be read); a hub that predates it leaves it out.
+export const conversationPageSchema = z.object({ messages: z.array(conversationMessageSchema), olderCursor: z.string().nullable(), from: z.string().nullable(), reactions: z.record(z.string(), z.array(messageReactionSchema)).optional(), usage: usageSeedSchema.nullable().optional() })
 export type ConversationPage = z.infer<typeof conversationPageSchema>
 
 // A thread General hangs between its messages, by the time it was opened.

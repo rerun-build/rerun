@@ -16850,6 +16850,62 @@
                                                 "type": "array"
                                             },
                                             "type": "object"
+                                        },
+                                        "usage": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "conversationTokens": {
+                                                    "type": "number"
+                                                },
+                                                "model": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "provider": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "usage": {
+                                                    "properties": {
+                                                        "cachedInputTokens": {
+                                                            "type": "number"
+                                                        },
+                                                        "context": {
+                                                            "properties": {
+                                                                "maxTokens": {
+                                                                    "type": "number"
+                                                                },
+                                                                "usedTokens": {
+                                                                    "type": "number"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "usedTokens",
+                                                                "maxTokens"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        "inputTokens": {
+                                                            "type": "number"
+                                                        },
+                                                        "outputTokens": {
+                                                            "type": "number"
+                                                        },
+                                                        "reasoningTokens": {
+                                                            "type": "number"
+                                                        },
+                                                        "totalTokens": {
+                                                            "type": "number"
+                                                        }
+                                                    },
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "usage",
+                                                "provider"
+                                            ],
+                                            "type": "object"
                                         }
                                     },
                                     "required": [
