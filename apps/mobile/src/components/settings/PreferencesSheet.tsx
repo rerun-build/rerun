@@ -3,7 +3,6 @@ import type { Locale } from '@rerun/i18n'
 import * as Application from 'expo-application'
 import { router } from 'expo-router'
 import * as WebBrowser from 'expo-web-browser'
-import { Fragment } from 'react'
 import { Linking, Pressable, ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useLocale, useTranslations } from 'use-intl'
@@ -19,21 +18,14 @@ import { useGroupMode, type GroupMode } from '@/components/home/useGroupMode'
 import { workspaceLabel } from '@/components/home/workspace-logos'
 import { AppText } from '@/components/ui/AppText'
 import { SheetHeader } from '@/components/ui/SheetHeader'
-import { Card, Section, SectionTitle, Separator, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
-import { SegmentedControl } from '@/components/ui/SegmentedControl'
+import { Card, Rows, Separator, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
 import { environment, onCustomServer, webHost } from '@/config/environment'
 import { track } from '@/lib/analytics'
 import { useLinkTarget, type LinkTarget } from '@/lib/link-target'
 import { usePushPermission } from '@/notifications/usePushPermission'
-import { useAppearancePreference, type AppearancePreference } from '@/theme/appearance'
+import { APPEARANCE_LABELS, useAppearancePreference, type AppearancePreference } from '@/theme/appearance'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
-
-const APPEARANCES: { value: AppearancePreference; label: 'appearanceSystem' | 'appearanceLight' | 'appearanceDark' }[] = [
-    { value: 'system', label: 'appearanceSystem' },
-    { value: 'light', label: 'appearanceLight' },
-    { value: 'dark', label: 'appearanceDark' },
-]
 
 const GROUPINGS: { value: GroupMode; label: 'groupRecent' | 'groupByBox' }[] = [
     { value: 'recent', label: 'groupRecent' },
@@ -74,9 +66,9 @@ export function PreferencesSheet() {
     const termsUrl = useLegalUrl('terms')
     const contactSupport = supportAction(me)
     const supportRows = [
-        ...(contactSupport ? [{ label: t('contactSupport'), external: false, onPress: contactSupport }] : []),
-        ...(privacyUrl ? [{ label: t('privacy'), external: true, onPress: () => void WebBrowser.openBrowserAsync(privacyUrl) }] : []),
-        ...(termsUrl ? [{ label: t('terms'), external: true, onPress: () => void WebBrowser.openBrowserAsync(termsUrl) }] : []),
+        ...(contactSupport ? [{ label: t('contactSupport'), icon: 'life-buoy' as const, external: false, onPress: contactSupport }] : []),
+        ...(privacyUrl ? [{ label: t('privacy'), icon: 'shield-check' as const, external: true, onPress: () => void WebBrowser.openBrowserAsync(privacyUrl) }] : []),
+        ...(termsUrl ? [{ label: t('terms'), icon: 'file-text' as const, external: true, onPress: () => void WebBrowser.openBrowserAsync(termsUrl) }] : []),
     ]
     const email = user?.email && !isPhoneAlias(user.email) ? user.email : null
     const version = `${Application.nativeApplicationVersion ?? '0.0.0'} (${appBuild})`
@@ -99,7 +91,7 @@ export function PreferencesSheet() {
                         </AppText>
                     </View>
                     <View style={{ flex: 1 }}>
-                        <AppText variant="headline" numberOfLines={1}>
+                        <AppText variant="headline" numberOfLines={1} style={{ fontSize: 17 }}>
                             {user?.name?.trim() || email || t('yourAccount')}
                         </AppText>
                         {email && user?.name?.trim() ? (
@@ -110,81 +102,64 @@ export function PreferencesSheet() {
                     </View>
                 </View>
                 <Separator />
-                <SettingsRow label={t('workspace')} value={workspaceLabel(me?.workspace)} />
+                <SettingsRow icon="building" label={t('workspace')} value={workspaceLabel(me?.workspace)} />
                 <Separator />
-                <SettingsRow label={t('aiProviders')} onPress={openAiProviders} />
+                <SettingsRow icon="cpu" label={t('aiProviders')} accessory="chevron" onPress={openAiProviders} />
             </Card>
 
-            <View style={{ gap: spacing.sm }}>
-                <SectionTitle>{t('appearance')}</SectionTitle>
-                <SegmentedControl options={APPEARANCES.map(option => ({ value: option.value, label: t(option.label) }))} value={appearance} onChange={chooseAppearance} />
-            </View>
+            <Card>
+                <Rows>
+                    {[
+                        <SettingsRow key="appearance" testID="row-appearance" icon="paintbrush" label={t('appearance')} menu={{ options: (Object.keys(APPEARANCE_LABELS) as AppearancePreference[]).map(value => ({ value, label: t(APPEARANCE_LABELS[value]) })), selected: appearance, onPick: value => chooseAppearance(value as AppearancePreference) }} />,
+                        <SettingsRow key="language" testID="row-language" icon="languages" label={t('language')} value={LANGUAGE_NAMES[locale]} accessory="external" onPress={() => Linking.openSettings()} />,
+                        <SettingsRow key="links" testID="row-links" icon="globe" label={t('openLinks')} menu={{ options: LINK_TARGETS.map(option => ({ value: option.value, label: t(option.label) })), selected: linkTarget, onPick: value => chooseLinkTarget(value as LinkTarget) }} />,
+                        <SettingsRow key="group" testID="row-group" icon="users" label={t('coworkerList')} menu={{ options: GROUPINGS.map(option => ({ value: option.value, label: t(option.label) })), selected: group, onPick: value => chooseGroup(value as GroupMode) }} />,
+                        <SettingsRow key="voice" testID="row-voice" icon="phone" label={t('voice')} value={callVoice?.name ?? tVoice('phone')} accessory="chevron" onPress={() => router.push('/settings/voice')} />,
+                        holidaySeason && <SwitchRow key="holiday" testID="row-holiday-theme" icon="gift" label={t('holidayTheme')} value={holidayTheme} onValueChange={chooseHolidayTheme} />,
+                    ]}
+                </Rows>
+            </Card>
 
-            {holidaySeason && (
-                <Section>
-                    <SwitchRow testID="row-holiday-theme" label={t('holidayTheme')} value={holidayTheme} onValueChange={chooseHolidayTheme} />
-                </Section>
-            )}
-
-            <View style={{ gap: spacing.sm }}>
-                <SectionTitle>{t('openLinksIn')}</SectionTitle>
-                <SegmentedControl options={LINK_TARGETS.map(option => ({ value: option.value, label: t(option.label) }))} value={linkTarget} onChange={chooseLinkTarget} />
-            </View>
-
-            <View style={{ gap: spacing.sm }}>
-                <SectionTitle>{t('coworkers')}</SectionTitle>
-                <SegmentedControl options={GROUPINGS.map(option => ({ value: option.value, label: t(option.label) }))} value={group} onChange={chooseGroup} />
-            </View>
-
-            <Section>
-                <SettingsRow testID="row-language" label={t('language')} value={LANGUAGE_NAMES[locale]} accessory="external" onPress={() => Linking.openSettings()} />
-                <Separator />
-                <SettingsRow testID="row-voice" label={t('voice')} value={callVoice?.name ?? tVoice('phone')} accessory="chevron" onPress={() => router.push('/settings/voice')} />
-            </Section>
-
-            <Section>
-                <SettingsRow testID="row-notifications" label={t('notifications')} value={push.status !== null && (push.status !== 'granted' || push.on === false) ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />
-                <Separator />
-                <SettingsRow testID="row-storage" label={t('storage')} accessory="chevron" onPress={() => router.push('/settings/storage')} />
-                {computers && computers.length > 0 && (
-                    <>
-                        <Separator />
-                        <SettingsRow testID="row-computers" label={t('computers')} accessory="chevron" onPress={() => router.push('/settings/computers')} />
-                    </>
-                )}
-            </Section>
+            <Card>
+                <Rows>
+                    {[
+                        <SettingsRow key="notifications" testID="row-notifications" icon="bell" label={t('notifications')} value={push.status !== null && (push.status !== 'granted' || push.on === false) ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />,
+                        <SettingsRow key="storage" testID="row-storage" icon="database" label={t('storage')} accessory="chevron" onPress={() => router.push('/settings/storage')} />,
+                        computers && computers.length > 0 && <SettingsRow key="computers" testID="row-computers" icon="monitor" label={t('computers')} accessory="chevron" onPress={() => router.push('/settings/computers')} />,
+                    ]}
+                </Rows>
+            </Card>
 
             {supportRows.length > 0 && (
-                <Section title={t('support')}>
-                    {supportRows.map((row, index) => (
-                        <Fragment key={row.label}>
-                            {index > 0 && <Separator />}
-                            <SettingsRow label={row.label} accessory={row.external ? 'external' : undefined} onPress={row.onPress} />
-                        </Fragment>
-                    ))}
-                </Section>
+                <Card>
+                    <Rows>
+                        {supportRows.map(row => (
+                            <SettingsRow key={row.label} icon={row.icon} label={row.label} accessory={row.external ? 'external' : undefined} onPress={row.onPress} />
+                        ))}
+                    </Rows>
+                </Card>
             )}
 
-            <Section title={t('about')}>
-                <SettingsRow label={t('version')} value={version} />
+            <Card>
+                <SettingsRow icon="info" label={t('version')} value={version} />
                 {onCustomServer ? (
                     <>
                         <Separator />
-                        <SettingsRow testID="row-server" label={t('server')} value={webHost} onPress={() => askToLeaveServer(signOut)} />
+                        <SettingsRow testID="row-server" icon="server" label={t('server')} value={webHost} onPress={() => askToLeaveServer(signOut)} />
                     </>
                 ) : (
                     environment.name !== 'production' && (
                         <>
                             <Separator />
-                            <SettingsRow label={t('environment')} value={environment.name} />
+                            <SettingsRow icon="server" label={t('environment')} value={environment.name} />
                         </>
                     )
                 )}
-            </Section>
+            </Card>
 
-            <Section>
-                <SettingsRow label={t('signOut')} onPress={signOut} />
-            </Section>
+            <Card>
+                <SettingsRow icon="log-out" label={t('signOut')} onPress={signOut} />
+            </Card>
 
             <Pressable onPress={() => session && askToDeleteAccount(session.access_token, signOut)} accessibilityRole="button" hitSlop={spacing.md} style={({ pressed }) => ({ alignSelf: 'center', opacity: pressed ? 0.5 : 1 })}>
                 <AppText variant="footnote" tone="destructive">

@@ -15,6 +15,15 @@ export type NativeMenuProps = {
     label?: string
 }
 
+export type ValueMenuProps = {
+    // The chosen value, shown as the trigger with ⌃⌄ after it.
+    value: string
+    // Read by the screen reader, before the value.
+    label: string
+    // MenuToggle rows, one per value.
+    children: ReactNode
+}
+
 export type MenuItemProps = {
     label: string
     icon?: MenuIcon

@@ -1,13 +1,14 @@
-import { Button, ContextMenu, Host, Image, Label, Menu, RNHostView, Section, Text, Toggle } from '@expo/ui/swift-ui'
-import { accessibilityLabel, buttonStyle, disabled as disabledModifier, glassEffect } from '@expo/ui/swift-ui/modifiers'
+import { Button, ContextMenu, HStack, Host, Image, Label, Menu, RNHostView, Section, Text, Toggle } from '@expo/ui/swift-ui'
+import { accessibilityLabel, accessibilityValue, buttonStyle, disabled as disabledModifier, font, foregroundStyle, glassEffect, lineLimit } from '@expo/ui/swift-ui/modifiers'
 import type { ReactNode } from 'react'
 import { View } from 'react-native'
 
 import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { Icon, type IconName } from '@/components/ui/Icon'
-import type { LongPressMenuProps, MenuItemProps, MenuSectionProps, MenuToggleProps, NativeMenuProps, SubMenuProps } from '@/components/ui/menu-types'
+import type { LongPressMenuProps, MenuItemProps, MenuSectionProps, MenuToggleProps, NativeMenuProps, SubMenuProps, ValueMenuProps } from '@/components/ui/menu-types'
 import { initialSymbol, systemSymbolOf } from '@/components/ui/system-symbols'
 import { useTheme } from '@/theme/theme'
+import { fonts } from '@/theme/tokens'
 
 export type { MenuBadge, MenuIcon } from '@/components/ui/menu-types'
 
@@ -19,6 +20,27 @@ export function NativeMenu({ trigger, children, glass, label }: NativeMenuProps)
     return (
         <Host matchContents colorScheme={theme.scheme}>
             <Menu label={<RNHostView matchContents>{trigger}</RNHostView>} modifiers={modifiers}>
+                {children}
+            </Menu>
+        </Host>
+    )
+}
+
+// The value of a settings row, opening its choices in place. Drawn by SwiftUI itself: a React Native label
+// hosted in the menu drifted over the next row while the list scrolled.
+export function ValueMenu({ value, label, children }: ValueMenuProps) {
+    const theme = useTheme()
+    return (
+        <Host matchContents colorScheme={theme.scheme}>
+            <Menu
+                label={
+                    <HStack spacing={4}>
+                        <Text modifiers={[font({ family: fonts.regular, size: 17 }), foregroundStyle(theme.mutedForeground), lineLimit(1)]}>{value}</Text>
+                        <Image systemName="chevron.up.chevron.down" size={13} color={theme.mutedForeground} />
+                    </HStack>
+                }
+                modifiers={[accessibilityLabel(label), accessibilityValue(value)]}
+            >
                 {children}
             </Menu>
         </Host>

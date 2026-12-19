@@ -5,6 +5,8 @@ import { Appearance, AppState } from 'react-native'
 
 export type AppearancePreference = 'system' | 'light' | 'dark'
 
+export const APPEARANCE_LABELS: Record<AppearancePreference, 'appearanceSystem' | 'appearanceLight' | 'appearanceDark'> = { system: 'appearanceSystem', light: 'appearanceLight', dark: 'appearanceDark' }
+
 const APPEARANCE_KEY = 'rerun.appearance'
 // Readable by a launch on a locked phone, and unlike the session it follows the person to a new iPhone.
 const READABLE_WHEN_LOCKED = { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK }

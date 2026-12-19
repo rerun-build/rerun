@@ -7,7 +7,7 @@ import { Keyboard, Pressable, View } from 'react-native'
 import { AppText } from '@/components/ui/AppText'
 import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
 import { Icon, type IconName } from '@/components/ui/Icon'
-import type { LongPressMenuProps, MenuBadge, MenuItemProps, MenuSectionProps, MenuToggleProps, NativeMenuProps, SubMenuProps } from '@/components/ui/menu-types'
+import type { LongPressMenuProps, MenuBadge, MenuItemProps, MenuSectionProps, MenuToggleProps, NativeMenuProps, SubMenuProps, ValueMenuProps } from '@/components/ui/menu-types'
 import { opaqueSurface } from '@/components/ui/surface'
 import { useSystemBack } from '@/lib/system-back'
 import { useTheme } from '@/theme/theme'
@@ -108,6 +108,25 @@ export function NativeMenu({ trigger, children, glass, label }: NativeMenuProps)
                 {trigger}
             </Pressable>
         </AnchoredMenu>
+    )
+}
+
+export function ValueMenu({ value, label, children }: ValueMenuProps) {
+    const theme = useTheme()
+    return (
+        <NativeMenu
+            label={label}
+            trigger={
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs, minHeight: 44 }}>
+                    <AppText variant="body" tone="muted" numberOfLines={1} style={{ fontSize: 17, lineHeight: 22 }}>
+                        {value}
+                    </AppText>
+                    <Icon name="chevrons-up-down" size={15} color={theme.mutedForeground} />
+                </View>
+            }
+        >
+            {children}
+        </NativeMenu>
     )
 }
 
