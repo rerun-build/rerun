@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "返回",
+        "share": "分享",
         "delete": "删除同事",
         "model": "模型",
         "backups": "备用模型",
@@ -183,6 +184,30 @@
             "teal": "蓝绿色",
             "graphite": "石墨灰"
         }
+    },
+    "share": {
+        "title": "分享 {name}",
+        "story": "故事",
+        "square": "方形",
+        "card": "{label}，第 {index} 张，共 {count} 张",
+        "label": {
+            "portrait": "他们的职业",
+            "start": "刚入职",
+            "work": "他们的工作",
+            "apps": "他们的应用",
+            "hour": "他们的时段",
+            "invite": "你也来一个"
+        },
+        "publishTitle": "公开 {name} 的页面？",
+        "publishBody": "任何拿到链接的人都能看到它的卡片：名字、头像和数据。绝不包含对话。",
+        "publish": "公开",
+        "cancel": "取消",
+        "stopSharing": "停止分享",
+        "more": "更多",
+        "shareMessage": "认识 {name}，我的 AI 同事：{link}",
+        "loadFailed": "无法准备卡片。",
+        "retry": "重试",
+        "failed": "无法分享，请重试。"
     },
     "profile": {
         "tabs": {

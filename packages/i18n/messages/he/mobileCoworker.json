@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "חזרה",
+        "share": "שיתוף",
         "delete": "למחוק את העמית",
         "model": "מודל",
         "backups": "גיבויים",
@@ -183,6 +184,30 @@
             "teal": "טורקיז",
             "graphite": "גרפיט"
         }
+    },
+    "share": {
+        "title": "לשתף את {name}",
+        "story": "סטורי",
+        "square": "ריבוע",
+        "card": "{label}, כרטיס {index} מתוך {count}",
+        "label": {
+            "portrait": "המקצוע",
+            "start": "בדיוק התחיל",
+            "work": "העבודה",
+            "apps": "האפליקציות",
+            "hour": "השעה",
+            "invite": "קבל משלך"
+        },
+        "publishTitle": "להפוך את הדף של {name} לציבורי?",
+        "publishBody": "כל מי שיש לו את הקישור רואה את הכרטיסים: השם, הפנים והמספרים. אף פעם לא את השיחות.",
+        "publish": "לפרסם",
+        "cancel": "ביטול",
+        "stopSharing": "להפסיק לשתף",
+        "more": "עוד",
+        "shareMessage": "הכר את {name}, עמית ה-AI שלי: {link}",
+        "loadFailed": "לא הצלחנו להכין את הכרטיסים.",
+        "retry": "לנסות שוב",
+        "failed": "לא הצלחנו לשתף. נסה שוב."
     },
     "profile": {
         "tabs": {

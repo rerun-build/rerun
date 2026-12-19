@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Retour",
+        "share": "Partager",
         "delete": "Supprimer le coworker",
         "model": "Modèle",
         "backups": "Secours",
@@ -183,6 +184,30 @@
             "teal": "Bleu canard",
             "graphite": "Graphite"
         }
+    },
+    "share": {
+        "title": "Partager {name}",
+        "story": "Story",
+        "square": "Carré",
+        "card": "{label}, carte {index} sur {count}",
+        "label": {
+            "portrait": "Son métier",
+            "start": "Vient d'arriver",
+            "work": "Son travail",
+            "apps": "Ses apps",
+            "hour": "Son heure",
+            "invite": "Prenez le vôtre"
+        },
+        "publishTitle": "Rendre la page de {name} publique ?",
+        "publishBody": "Toute personne disposant du lien voit ses cartes : son nom, son visage et ses chiffres. Jamais ses conversations.",
+        "publish": "Publier",
+        "cancel": "Annuler",
+        "stopSharing": "Arrêter le partage",
+        "more": "Plus",
+        "shareMessage": "Voici {name}, mon coworker IA : {link}",
+        "loadFailed": "Impossible de préparer les cartes.",
+        "retry": "Réessayer",
+        "failed": "Partage impossible. Réessayez."
     },
     "profile": {
         "tabs": {

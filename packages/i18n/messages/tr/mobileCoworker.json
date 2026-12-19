@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Geri",
+        "share": "Paylaş",
         "delete": "Coworker'ı sil",
         "model": "Model",
         "backups": "Yedekler",
@@ -183,6 +184,30 @@
             "teal": "Petrol mavisi",
             "graphite": "Grafit"
         }
+    },
+    "share": {
+        "title": "{name} paylaş",
+        "story": "Hikaye",
+        "square": "Kare",
+        "card": "{label}, kart {index} / {count}",
+        "label": {
+            "portrait": "Mesleği",
+            "start": "Yeni başladı",
+            "work": "İşi",
+            "apps": "Uygulamaları",
+            "hour": "Saati",
+            "invite": "Sizinki de olsun"
+        },
+        "publishTitle": "{name} sayfası herkese açılsın mı?",
+        "publishBody": "Bağlantıya sahip herkes kartlarını görür: adını, yüzünü ve rakamlarını. Konuşmalarını asla.",
+        "publish": "Yayınla",
+        "cancel": "Vazgeç",
+        "stopSharing": "Paylaşımı durdur",
+        "more": "Daha fazla",
+        "shareMessage": "{name} ile tanışın, AI coworker'ım: {link}",
+        "loadFailed": "Kartlar hazırlanamadı.",
+        "retry": "Tekrar deneyin",
+        "failed": "Paylaşılamadı. Tekrar deneyin."
     },
     "profile": {
         "tabs": {

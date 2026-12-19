@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "戻る",
+        "share": "共有",
         "delete": "コワーカーを削除",
         "model": "モデル",
         "backups": "バックアップ",
@@ -183,6 +184,30 @@
             "teal": "ティール",
             "graphite": "グラファイト"
         }
+    },
+    "share": {
+        "title": "{name}を共有",
+        "story": "ストーリー",
+        "square": "正方形",
+        "card": "{label}、{index}/{count}枚目",
+        "label": {
+            "portrait": "お仕事",
+            "start": "入社したて",
+            "work": "お仕事ぶり",
+            "apps": "よく使うアプリ",
+            "hour": "活動時間",
+            "invite": "あなたも迎えよう"
+        },
+        "publishTitle": "{name}のページを公開しますか？",
+        "publishBody": "リンクを知っている人は、名前、顔、数字のカードを見られます。会話は見られません。",
+        "publish": "公開",
+        "cancel": "キャンセル",
+        "stopSharing": "共有を停止",
+        "more": "その他",
+        "shareMessage": "AIコワーカーの{name}を紹介します：{link}",
+        "loadFailed": "カードを準備できませんでした。",
+        "retry": "再試行",
+        "failed": "共有できませんでした。もう一度お試しください。"
     },
     "profile": {
         "tabs": {

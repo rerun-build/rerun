@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Terug",
+        "share": "Delen",
         "delete": "Coworker verwijderen",
         "model": "Model",
         "backups": "Reservemodellen",
@@ -183,6 +184,30 @@
             "teal": "Blauwgroen",
             "graphite": "Grafiet"
         }
+    },
+    "share": {
+        "title": "{name} delen",
+        "story": "Story",
+        "square": "Vierkant",
+        "card": "{label}, kaart {index} van {count}",
+        "label": {
+            "portrait": "Zijn baan",
+            "start": "Net begonnen",
+            "work": "Zijn werk",
+            "apps": "Zijn apps",
+            "hour": "Zijn uur",
+            "invite": "Neem de jouwe"
+        },
+        "publishTitle": "De pagina van {name} openbaar maken?",
+        "publishBody": "Iedereen met de link ziet de kaarten: naam, gezicht en cijfers. Nooit de gesprekken.",
+        "publish": "Publiceren",
+        "cancel": "Annuleren",
+        "stopSharing": "Stoppen met delen",
+        "more": "Meer",
+        "shareMessage": "Maak kennis met {name}, mijn AI-coworker: {link}",
+        "loadFailed": "Kaarten niet klaar.",
+        "retry": "Opnieuw proberen",
+        "failed": "Delen mislukt. Probeer het opnieuw."
     },
     "profile": {
         "tabs": {

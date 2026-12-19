@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Atrás",
+        "share": "Compartir",
         "delete": "Eliminar coworker",
         "model": "Modelo",
         "backups": "Respaldos",
@@ -183,6 +184,30 @@
             "teal": "Verde azulado",
             "graphite": "Grafito"
         }
+    },
+    "share": {
+        "title": "Compartir a {name}",
+        "story": "Story",
+        "square": "Cuadrado",
+        "card": "{label}, tarjeta {index} de {count}",
+        "label": {
+            "portrait": "Su trabajo",
+            "start": "Acaba de llegar",
+            "work": "Su labor",
+            "apps": "Sus apps",
+            "hour": "Su hora",
+            "invite": "Consigue el tuyo"
+        },
+        "publishTitle": "¿Hacer pública la página de {name}?",
+        "publishBody": "Cualquiera con el enlace ve sus tarjetas: su nombre, su cara y sus cifras. Nunca sus conversaciones.",
+        "publish": "Publicar",
+        "cancel": "Cancelar",
+        "stopSharing": "Dejar de compartir",
+        "more": "Más",
+        "shareMessage": "Te presento a {name}, mi coworker con IA: {link}",
+        "loadFailed": "No se pudieron preparar las tarjetas.",
+        "retry": "Reintentar",
+        "failed": "No se pudo compartir."
     },
     "profile": {
         "tabs": {

@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Voltar",
+        "share": "Compartilhar",
         "delete": "Excluir coworker",
         "model": "Modelo",
         "backups": "Reservas",
@@ -183,6 +184,30 @@
             "teal": "Verde-azulado",
             "graphite": "Grafite"
         }
+    },
+    "share": {
+        "title": "Compartilhar {name}",
+        "story": "Story",
+        "square": "Quadrado",
+        "card": "{label}, cartão {index} de {count}",
+        "label": {
+            "portrait": "O trabalho dele",
+            "start": "Acabou de chegar",
+            "work": "O que faz",
+            "apps": "Os apps dele",
+            "hour": "A hora dele",
+            "invite": "Tenha o seu"
+        },
+        "publishTitle": "Tornar pública a página de {name}?",
+        "publishBody": "Qualquer pessoa com o link vê os cartões: nome, rosto e números. Nunca as conversas.",
+        "publish": "Publicar",
+        "cancel": "Cancelar",
+        "stopSharing": "Parar de compartilhar",
+        "more": "Mais",
+        "shareMessage": "Conheça {name}, meu coworker com IA: {link}",
+        "loadFailed": "Não foi possível preparar os cartões.",
+        "retry": "Tentar de novo",
+        "failed": "Falha ao compartilhar."
     },
     "profile": {
         "tabs": {

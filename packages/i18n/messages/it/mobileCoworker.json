@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Indietro",
+        "share": "Condividi",
         "delete": "Elimina coworker",
         "model": "Modello",
         "backups": "Backup",
@@ -183,6 +184,30 @@
             "teal": "Verde acqua",
             "graphite": "Grafite"
         }
+    },
+    "share": {
+        "title": "Condividi {name}",
+        "story": "Story",
+        "square": "Quadrato",
+        "card": "{label}, card {index} di {count}",
+        "label": {
+            "portrait": "Il suo lavoro",
+            "start": "Appena arrivato",
+            "work": "Il suo lavoro",
+            "apps": "Le sue app",
+            "hour": "La sua ora",
+            "invite": "Prendi il tuo"
+        },
+        "publishTitle": "Rendere pubblica la pagina di {name}?",
+        "publishBody": "Chiunque abbia il link vede le sue card: il nome, il volto e i numeri. Mai le conversazioni.",
+        "publish": "Pubblica",
+        "cancel": "Annulla",
+        "stopSharing": "Smetti di condividere",
+        "more": "Altro",
+        "shareMessage": "Ti presento {name}, il mio coworker AI: {link}",
+        "loadFailed": "Impossibile preparare le card.",
+        "retry": "Riprova",
+        "failed": "Impossibile condividere. Riprova."
     },
     "profile": {
         "tabs": {

@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Înapoi",
+        "share": "Partajați",
         "delete": "Ștergeți coworkerul",
         "model": "Model",
         "backups": "Rezerve",
@@ -183,6 +184,30 @@
             "teal": "Verde-albăstrui",
             "graphite": "Grafit"
         }
+    },
+    "share": {
+        "title": "Partajați {name}",
+        "story": "Poveste",
+        "square": "Pătrat",
+        "card": "{label}, cardul {index} din {count}",
+        "label": {
+            "portrait": "Meseria sa",
+            "start": "Abia a început",
+            "work": "Munca sa",
+            "apps": "Aplicațiile sale",
+            "hour": "Ora sa",
+            "invite": "Luați-vă unul"
+        },
+        "publishTitle": "Faceți publică pagina lui {name}?",
+        "publishBody": "Oricine are linkul vede cardurile: numele, chipul și cifrele. Niciodată conversațiile.",
+        "publish": "Publicați",
+        "cancel": "Anulați",
+        "stopSharing": "Opriți partajarea",
+        "more": "Mai multe",
+        "shareMessage": "Cunoaște {name}, coworkerul meu AI: {link}",
+        "loadFailed": "Cardurile nu s-au putut pregăti.",
+        "retry": "Reîncercați",
+        "failed": "Nu s-a putut partaja. Reîncercați."
     },
     "profile": {
         "tabs": {

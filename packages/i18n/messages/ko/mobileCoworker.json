@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "뒤로",
+        "share": "공유",
         "delete": "동료 삭제",
         "model": "모델",
         "backups": "백업",
@@ -183,6 +184,30 @@
             "teal": "청록",
             "graphite": "그래파이트"
         }
+    },
+    "share": {
+        "title": "{name} 공유",
+        "story": "스토리",
+        "square": "정사각형",
+        "card": "{label}, {count}장 중 {index}번째 카드",
+        "label": {
+            "portrait": "그들의 직업",
+            "start": "막 입사했어요",
+            "work": "그들의 일",
+            "apps": "그들의 앱",
+            "hour": "그들의 시간",
+            "invite": "나도 만들기"
+        },
+        "publishTitle": "{name} 페이지를 공개할까요?",
+        "publishBody": "링크가 있는 누구나 카드를 볼 수 있어요: 이름, 얼굴, 숫자. 대화는 절대 보이지 않아요.",
+        "publish": "공개",
+        "cancel": "취소",
+        "stopSharing": "공유 중지",
+        "more": "더 보기",
+        "shareMessage": "제 AI 동료 {name}, 소개해요: {link}",
+        "loadFailed": "카드를 준비하지 못했어요.",
+        "retry": "다시 시도",
+        "failed": "공유하지 못했어요. 다시 시도해 주세요."
     },
     "profile": {
         "tabs": {

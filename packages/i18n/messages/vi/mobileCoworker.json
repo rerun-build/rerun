@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Quay lại",
+        "share": "Chia sẻ",
         "delete": "Xóa coworker",
         "model": "Model",
         "backups": "Dự phòng",
@@ -183,6 +184,30 @@
             "teal": "Xanh mòng két",
             "graphite": "Xám than chì"
         }
+    },
+    "share": {
+        "title": "Chia sẻ {name}",
+        "story": "Story",
+        "square": "Hình vuông",
+        "card": "{label}, thẻ {index}/{count}",
+        "label": {
+            "portrait": "Nghề nghiệp",
+            "start": "Vừa bắt đầu",
+            "work": "Công việc",
+            "apps": "Ứng dụng",
+            "hour": "Giờ làm",
+            "invite": "Nhận của bạn"
+        },
+        "publishTitle": "Công khai trang của {name}?",
+        "publishBody": "Ai có liên kết đều xem được các thẻ: tên, gương mặt và số liệu. Không bao giờ có cuộc trò chuyện.",
+        "publish": "Công khai",
+        "cancel": "Hủy",
+        "stopSharing": "Ngừng chia sẻ",
+        "more": "Thêm",
+        "shareMessage": "Gặp {name}, coworker AI của mình: {link}",
+        "loadFailed": "Không thể chuẩn bị các thẻ.",
+        "retry": "Thử lại",
+        "failed": "Không thể chia sẻ. Hãy thử lại."
     },
     "profile": {
         "tabs": {

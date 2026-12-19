@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Back",
+        "share": "Share",
         "delete": "Delete coworker",
         "model": "Model",
         "backups": "Backups",
@@ -195,6 +196,30 @@
             "teal": "Teal",
             "graphite": "Graphite"
         }
+    },
+    "share": {
+        "title": "Share {name}",
+        "story": "Story",
+        "square": "Square",
+        "card": "{label}, card {index} of {count}",
+        "label": {
+            "portrait": "Their job",
+            "start": "Just started",
+            "work": "Their work",
+            "apps": "Their apps",
+            "hour": "Their hour",
+            "invite": "Get yours"
+        },
+        "publishTitle": "Make {name}'s page public?",
+        "publishBody": "Anyone with the link sees its cards: its name, its face and its numbers. Never its conversations.",
+        "publish": "Publish",
+        "cancel": "Cancel",
+        "stopSharing": "Stop sharing",
+        "more": "More",
+        "shareMessage": "Meet {name}, my AI coworker: {link}",
+        "loadFailed": "Couldn't prepare the cards.",
+        "retry": "Try again",
+        "failed": "Couldn't share. Try again."
     },
     "profile": {
         "tabs": {

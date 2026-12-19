@@ -11,6 +11,7 @@
     },
     "details": {
         "back": "Zurück",
+        "share": "Teilen",
         "delete": "Coworker löschen",
         "model": "Modell",
         "backups": "Ausweichmodelle",
@@ -183,6 +184,30 @@
             "teal": "Petrol",
             "graphite": "Graphit"
         }
+    },
+    "share": {
+        "title": "{name} teilen",
+        "story": "Story",
+        "square": "Quadrat",
+        "card": "{label}, Karte {index} von {count}",
+        "label": {
+            "portrait": "Sein Job",
+            "start": "Gerade angefangen",
+            "work": "Seine Arbeit",
+            "apps": "Seine Apps",
+            "hour": "Seine Stunde",
+            "invite": "Hol dir deinen"
+        },
+        "publishTitle": "Seite von {name} öffentlich machen?",
+        "publishBody": "Jeder mit dem Link sieht die Karten: Name, Gesicht und Zahlen. Nie die Unterhaltungen.",
+        "publish": "Veröffentlichen",
+        "cancel": "Abbrechen",
+        "stopSharing": "Nicht mehr teilen",
+        "more": "Mehr",
+        "shareMessage": "Das ist {name}, mein KI-Coworker: {link}",
+        "loadFailed": "Karten nicht bereit.",
+        "retry": "Erneut versuchen",
+        "failed": "Teilen fehlgeschlagen."
     },
     "profile": {
         "tabs": {

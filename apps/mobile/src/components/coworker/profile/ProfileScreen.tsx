@@ -117,13 +117,16 @@ function ActionTile({ label, spoken, symbol, onPress }: { label: string; spoken:
     )
 }
 
-// Chat and Call, like the tiles of a contact card of iOS. Share comes with the sharing of a coworker.
+// Chat, Call and Share, like the tiles of a contact card of iOS. The Chief of Staff has no page to share.
 function Actions({ profile }: { profile: CoworkerProfile }) {
     const t = useTranslations('mobileCoworker.profile')
+    const tDetails = useTranslations('mobileCoworker.details')
+    const tShare = useTranslations('mobileCoworker.share')
     return (
         <View style={{ flexDirection: 'row', gap: spacing.sm }}>
             <ActionTile label={t('chat')} spoken={t('chatWith', { name: profile.name })} symbol="message-circle" onPress={profile.chat} />
             {profile.call && <ActionTile label={t('call')} spoken={t('callName', { name: profile.name })} symbol="phone" onPress={profile.call} />}
+            {!profile.isForeman && <ActionTile label={tDetails('share')} spoken={tShare('title', { name: profile.name })} symbol="share" onPress={() => router.push({ pathname: '/coworker/[id]/share', params: { id: profile.agentId } })} />}
         </View>
     )
 }
