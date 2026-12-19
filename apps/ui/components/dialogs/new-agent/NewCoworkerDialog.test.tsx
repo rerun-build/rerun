@@ -16,14 +16,7 @@ const BOXES: NewCoworkerBox[] = [
 let root: Root | null = null
 
 // happy-dom never ends an animation: drawn without motion, what leaves is gone at once.
-vi.mock('motion/react', async importOriginal => {
-    const { createElement: h, forwardRef } = await import('react')
-    const MOTION_PROPS = new Set(['initial', 'animate', 'exit', 'transition', 'layout', 'custom', 'variants', 'mode'])
-    const plain = (tag: string) => forwardRef<HTMLElement, Record<string, unknown>>((props, ref) => h(tag, { ...Object.fromEntries(Object.entries(props).filter(([key]) => !MOTION_PROPS.has(key))), ref }))
-    const tags = new Map<string, ReturnType<typeof plain>>()
-    const motion = new Proxy({}, { get: (_, tag: string) => tags.get(tag) ?? tags.set(tag, plain(tag)).get(tag) })
-    return { ...(await importOriginal<object>()), AnimatePresence: ({ children }: { children: unknown }) => children, motion, useReducedMotion: () => true }
-})
+vi.mock('motion/react', async importOriginal => (await import('@/test/motion-mock')).motionMock({ original: await importOriginal<object>() }))
 
 afterEach(async () => {
     await act(async () => root?.unmount())
