@@ -87,6 +87,7 @@ const NAMES_ALLOWED: Record<string, string> = {
     'lib/foreman/checkin-context.ts': 'the context a session would give the founder or the member behind a key, signed through messageAuthorOf',
     'app/api/_services/naming.service.ts': 'the founder, staff left out, whose first name the workspace may carry',
     'lib/apps/analytics.ts': 'the first member for analytics, staff left out',
+    'lib/whatsapp/analytics.ts': 'the account a WhatsApp message went to, as the distinct id of its analytics; never shown',
     'trigger/explore-company.ts': 'the first member, staff left out',
     'lib/email/recipient.ts': 'the address of a recipient, whom every caller took from the helper or from the team of an organization',
     'lib/notifications/marketing-audience.ts': "the address of a recipient, only to keep the team's own addresses out of marketing; never shown",
