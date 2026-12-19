@@ -153,6 +153,7 @@
         "build_team": "Build Team",
         "write_agent": "Writing its SOUL and install",
         "rename_box": "Rename Box",
+        "move_box": "Move Box",
         "delete_box": "Delete Box",
         "focus_agent": "Open Coworker",
         "show_agents": "Show Coworkers",

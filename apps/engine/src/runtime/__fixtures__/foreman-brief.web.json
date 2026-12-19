@@ -2289,7 +2289,7 @@
         },
         {
             "name": "boxes",
-            "description": "The Boxes of the board: create, rename, delete or list them.",
+            "description": "The Boxes of the board: create, rename, move, delete or list them.",
             "tools": [
                 "create_boxes",
                 "rename_box",

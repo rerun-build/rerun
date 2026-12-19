@@ -145,6 +145,7 @@
         "build_team": "בניית צוות",
         "write_agent": "כותב את ה-SOUL וההתקנה",
         "rename_box": "שינוי שם של Box",
+        "move_box": "העברת Box",
         "delete_box": "מחיקת Box",
         "focus_agent": "פתיחת עמית",
         "show_agents": "הצגת עמיתים",

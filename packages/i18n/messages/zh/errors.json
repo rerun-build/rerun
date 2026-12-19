@@ -589,6 +589,7 @@
     "templateSlugTaken": "slug 为“{slug}”的模板已存在",
     "renameBoxFailedBecause": "无法重命名 Box：{message}",
     "deleteBoxFailedBecause": "无法删除 Box：{message}",
+    "moveBoxFailedBecause": "无法移动 Box：{message}",
     "cancelReasonRequired": "请简单告诉我们您离开的原因。",
     "cancelReasonTooLong": "请少于 1,000 个字符。",
     "selectAtLeastOneCoworker": "请至少选择一位同事。",

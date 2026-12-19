@@ -1,16 +1,18 @@
+import { reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-import { BOX_NOT_FOUND, assertSpaceAccess, can, managesEveryBox, type Actor } from '@/app/api/_auth/access'
+import { BOX_NOT_FOUND, assertSpaceAccess, can, managesEveryBox, spaceAccessMap, type Actor } from '@/app/api/_auth/access'
 import { assertPermissionInSpace } from '@/app/api/_auth/permissions'
 import { ensureWorkspaceNamed, resolveBoxName } from '@/app/api/_services/naming.service'
 import { ensureWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
-import { findRadialRect, rectOnSide, type SpaceSide } from '@/lib/board/space-layout'
+import { isPlaced } from '@/lib/board/iso'
+import { findRadialRect, rectBeside, rectOnSide, spaceBounds, spaceInTheWay, type BoardDirection, type SpaceSide } from '@/lib/board/space-layout'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany } from '@/supabase/supabase-helpers'
 import { AppError, failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 
-// Creating, renaming and deleting a Box, with the workspace handed in rather than read from a
+// Creating, renaming, moving and deleting a Box, with the workspace handed in rather than read from a
 // session. The board's server actions are the browser's door onto these; the foreman, which
 // runs its own loop on the hub, is the second caller, and both have to mean the same thing.
 //
@@ -116,6 +118,72 @@ export async function renameBox(actor: Actor, spaceId: string, newName: string):
     const supabase = createServiceRoleClient()
     const { error } = await supabase.from('spaces').update<Database['public']['Tables']['spaces']['Update']>({ name: newName }).eq('id', spaceId)
     if (error) throw new AppError('renameBoxFailedBecause', { message: error.message })
+}
+
+export type BoxPlacement = { nextTo: string; side: BoardDirection } | { col: number; row: number }
+
+type MovedRect = { colStart: number; rowStart: number; colEnd: number; rowEnd: number }
+// `blockedBy` is null when the Box in the way is one the actor cannot see: it is not named.
+export type MovedBox = { ok: true; rect: MovedRect; carried: number } | { ok: false; blockedBy: { id: string; name: string } | null }
+
+type SpaceUpdate = Database['public']['Tables']['spaces']['Update']
+type AgentUpdate = Database['public']['Tables']['agents']['Update']
+
+// The server's twin of the board's drag (moveSpace in stores/board/box-writes.slice.ts), for the
+// foreman: the Box keeps its size and its name, and each coworker placed in it moves by the same step,
+// since a coworker is drawn at its own cell, not relative to its Box. A place that overlaps or touches
+// another Box is refused with that Box, so the caller can say which one is in the way.
+export async function moveBox(actor: Actor, spaceId: string, placement: BoxPlacement): Promise<MovedBox> {
+    await assertPermissionInSpace(spaceId, 'boxes.delete', actor)
+    if ('nextTo' in placement) await assertSpaceAccess(placement.nextTo, 'use', actor)
+
+    const supabase = createServiceRoleClient()
+    const [{ data: spaces, error: spacesError }, { data: agents, error: agentsError }] = await Promise.all([
+        selectMany(supabase, 'spaces', SPACE_RECT_COLUMNS, { workspace_id: actor.workspaceId }),
+        selectMany(supabase, 'agents', ['id', 'col', 'row'] as const, { space_id: spaceId }),
+    ])
+    const readError = spacesError ?? agentsError
+    if (readError) throw new AppError('moveBoxFailedBecause', { message: readError.message })
+    const box = spaces?.find(space => space.id === spaceId)
+    if (!box) throw new AppError(BOX_NOT_FOUND)
+    const from = spaceBounds(box)
+
+    const placed = (): MovedRect => {
+        if (!('nextTo' in placement)) return { colStart: placement.col, rowStart: placement.row, colEnd: placement.col + from.colEnd - from.colStart, rowEnd: placement.row + from.rowEnd - from.rowStart }
+        const target = spaces?.find(space => space.id === placement.nextTo)
+        if (!target || target.id === spaceId) throw new AppError(BOX_NOT_FOUND)
+        return rectBeside(box, target, placement.side)
+    }
+    const rect = placed()
+    const blocker = spaceInTheWay(rect, (spaces ?? []).filter(space => space.id !== spaceId))
+    if (blocker) {
+        const seen = ((await spaceAccessMap(actor)).get(blocker.id) ?? 'none') !== 'none'
+        return { ok: false, blockedBy: seen ? { id: blocker.id, name: blocker.name ?? 'Box' } : null }
+    }
+
+    const delta = { col: rect.colStart - from.colStart, row: rect.rowStart - from.rowStart }
+    if (!delta.col && !delta.row) return { ok: true, rect, carried: 0 }
+    const carried = (agents ?? []).filter(isPlaced).map(agent => ({ id: agent.id, from: { col: agent.col, row: agent.row }, to: { col: agent.col + delta.col, row: agent.row + delta.row } }))
+    // Its coworkers move with it, which is configuring them.
+    if (carried.length) await assertPermissionInSpace(spaceId, 'coworkers.edit', actor)
+
+    const write = async (bounds: MovedRect, end: 'from' | 'to') => {
+        const results = await Promise.all([
+            supabase.from('spaces').update<SpaceUpdate>({ col_start: bounds.colStart, row_start: bounds.rowStart, col_end: bounds.colEnd, row_end: bounds.rowEnd }).eq('id', spaceId),
+            ...carried.map(moved => supabase.from('agents').update<AgentUpdate>({ col: moved[end].col, row: moved[end].row }).eq('id', moved.id)),
+        ])
+        return results.find(result => result.error)?.error ?? null
+    }
+
+    const failed = await write(rect, 'to')
+    if (failed) {
+        // No transaction across the Box and its coworkers: a failure on the way writes everyone's
+        // old place back rather than leaving coworkers outside their Box.
+        const unwound = await write(from, 'from')
+        if (unwound) reportBestEffortFailure(unwound, 'board: write a Box back to its place after a failed move', { spaceId })
+        throw new AppError('moveBoxFailedBecause', { message: failed.message })
+    }
+    return { ok: true, rect, carried: carried.length }
 }
 
 const DETACH_BATCH = 2000

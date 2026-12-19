@@ -145,6 +145,7 @@
         "build_team": "Сборка команды",
         "write_agent": "Пишет SOUL и установку",
         "rename_box": "Переименование Box",
+        "move_box": "Перемещение Box",
         "delete_box": "Удаление Box",
         "focus_agent": "Открытие коллеги",
         "show_agents": "Показ коллег",

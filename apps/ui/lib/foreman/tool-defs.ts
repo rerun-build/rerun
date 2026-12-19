@@ -1,4 +1,5 @@
 import type { Brand } from '@rerun/contracts'
+import { BOARD_DIRECTIONS } from '@/lib/board/space-layout'
 import { AGENT_FOCUS_TABS, AGENT_TAB_LABELS, type AgentFocusTab } from '@/lib/board/types'
 import { brandContact } from '@/lib/brand/text'
 import { FOREMAN_NAME_MAX } from './name'
@@ -125,6 +126,27 @@ export const FOREMAN_BOX_TOOL_DEFS = [
             type: 'object',
             properties: { boxId: { type: 'string' }, confirm: { type: 'boolean' } },
             required: ['boxId', 'confirm'],
+        },
+    },
+] as const
+
+// Handed over only to a box that takes a brief of more than 64 tools (supportsForemanVault): the belt of
+// an older one is full.
+export const FOREMAN_BOX_MOVE_TOOL_DEFS = [
+    {
+        name: 'move_box',
+        description:
+            'Move a Box on the board with every coworker in it: it keeps its coworkers, its size and its name, so never recreate a Box to move it. Say where with nextTo, another Box, and side, read as the user sees the board ("put Marketing to the right of Administration" is nextTo Administration, side right), or with col and row, the cell its top corner goes to. A place another Box holds or touches is refused, naming that Box: move that one first, or pick another side.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                boxId: { type: 'string', description: 'The Box that moves.' },
+                nextTo: { type: 'string', description: 'The id of the Box it goes beside.' },
+                side: { type: 'string', enum: [...BOARD_DIRECTIONS], description: 'Where it goes from nextTo, on the screen.' },
+                col: { type: 'integer', description: 'Instead of nextTo: the column of its top corner.' },
+                row: { type: 'integer', description: 'Instead of nextTo: the row of its top corner.' },
+            },
+            required: ['boxId'],
         },
     },
 ] as const

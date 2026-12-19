@@ -145,6 +145,7 @@
         "build_team": "Team aufbauen",
         "write_agent": "Schreibt seine SOUL und Installation",
         "rename_box": "Box umbenennen",
+        "move_box": "Box verschieben",
         "delete_box": "Box löschen",
         "focus_agent": "Coworker öffnen",
         "show_agents": "Coworker anzeigen",

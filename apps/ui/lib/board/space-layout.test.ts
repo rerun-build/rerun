@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BOXES_PER_ROW, SPACE_SIZE, findFreeRect, findRadialRect, freeRectOnSide, grownSpaceRect, rectOnSide, type SpaceRect } from './space-layout'
+import { BOXES_PER_ROW, BOARD_DIRECTIONS, SPACE_SIZE, findFreeRect, findRadialRect, freeRectOnSide, grownSpaceRect, rectBeside, rectOnSide, spaceInTheWay, type SpaceRect } from './space-layout'
 
 const rect = (colStart: number, rowStart: number, size = SPACE_SIZE): SpaceRect => ({
     col_start: colStart,
@@ -196,5 +196,50 @@ describe('grownSpaceRect', () => {
 
     it('gives up when every face is blocked', () => {
         expect(grownSpaceRect(box, [rect(9, 0), rect(-9, 0), rect(0, 9), rect(0, -9)])).toBeNull()
+    })
+})
+
+describe('rectBeside', () => {
+    const target = rect(0, 0)
+    const screenCenter = (r: { colStart: number; rowStart: number; colEnd: number; rowEnd: number }) => {
+        const col = (r.colStart + r.colEnd + 1) / 2
+        const row = (r.rowStart + r.rowEnd + 1) / 2
+        return { x: col - row, y: col + row }
+    }
+
+    it('lays the Box on the screen line through the middle of the target, one empty cell away', () => {
+        expect(rectBeside(rect(20, 20), target, 'right')).toEqual({ colStart: 9, rowStart: -9, colEnd: 16, rowEnd: -2 })
+        expect(rectBeside(rect(20, 20), target, 'left')).toEqual({ colStart: -9, rowStart: 9, colEnd: -2, rowEnd: 16 })
+        expect(rectBeside(rect(20, 20), target, 'below')).toEqual({ colStart: 9, rowStart: 9, colEnd: 16, rowEnd: 16 })
+        expect(rectBeside(rect(20, 20), target, 'above')).toEqual({ colStart: -9, rowStart: -9, colEnd: -2, rowEnd: -2 })
+    })
+
+    it('keeps the size of the Box that moves, and reads it as the user does', () => {
+        const wide = { col_start: 30, row_start: 30, col_end: 41, row_end: 35 }
+        const from = screenCenter({ colStart: 0, rowStart: 0, colEnd: 7, rowEnd: 7 })
+        for (const side of BOARD_DIRECTIONS) {
+            const moved = rectBeside(wide, target, side)
+            expect(moved.colEnd - moved.colStart).toBe(11)
+            expect(moved.rowEnd - moved.rowStart).toBe(5)
+            expect(spaceInTheWay(moved, [target])).toBeUndefined()
+            const to = screenCenter(moved)
+            if (side === 'right') expect(to.x).toBeGreaterThan(from.x)
+            if (side === 'left') expect(to.x).toBeLessThan(from.x)
+            if (side === 'below') expect(to.y).toBeGreaterThan(from.y)
+            if (side === 'above') expect(to.y).toBeLessThan(from.y)
+            const across = side === 'right' || side === 'left' ? Math.abs(to.y - from.y) : Math.abs(to.x - from.x)
+            expect(across).toBeLessThanOrEqual(1)
+        }
+    })
+
+    it('reads a target drawn upward, whose ends are stored in reverse', () => {
+        expect(rectBeside(rect(20, 20), { col_start: 7, row_start: 7, col_end: 0, row_end: 0 }, 'right')).toEqual(rectBeside(rect(20, 20), target, 'right'))
+    })
+
+    it('says which Box stands in the way', () => {
+        const blocker = rect(12, -12)
+        const moved = rectBeside(rect(20, 20), target, 'right')
+        expect(spaceInTheWay(moved, [target, blocker])).toBe(blocker)
+        expect(spaceInTheWay(moved, [target, rect(40, 40)])).toBeUndefined()
     })
 })

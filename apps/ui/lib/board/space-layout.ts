@@ -181,6 +181,46 @@ export function grownSpaceRect(space: SpaceRect, others: SpaceRect[]): NewSpaceR
     return candidates.find(({ strip }) => !others.some(other => collides(strip, other)))?.grown ?? null
 }
 
+// Where a Box stands from another as the user reads the board, not as a face of its diamond: the board
+// draws a cell further right the larger col - row is, and lower the larger col + row is.
+export const BOARD_DIRECTIONS = ['right', 'left', 'above', 'below'] as const
+export type BoardDirection = (typeof BOARD_DIRECTIONS)[number]
+
+// The farthest a Box is pushed away from its target: past it, the target would have to be hundreds of
+// cells wide.
+const MAX_BESIDE_STEPS = 1024
+
+// `moving` kept at its size, on the line through the middle of `target` that the side points along, at
+// the first spot where it keeps SPACE_GAP away from it. Other Boxes are not looked at: `spaceInTheWay`
+// says which one stands there.
+export function rectBeside(moving: SpaceRect, target: SpaceRect, side: BoardDirection): NewSpaceRect {
+    const own = spaceBounds(moving)
+    const width = own.colEnd - own.colStart + 1
+    const height = own.rowEnd - own.rowStart + 1
+    const anchor = spaceBounds(target)
+    const centerCol = (anchor.colStart + anchor.colEnd + 1) / 2
+    const centerRow = (anchor.rowStart + anchor.rowEnd + 1) / 2
+
+    // Sideways the screen height col + row stays put, up and down the screen abscissa col - row does.
+    const sideways = side === 'right' || side === 'left'
+    const step = side === 'right' || side === 'below' ? 1 : -1
+    const kept = sideways ? Math.round(centerCol + centerRow - (width + height) / 2) : Math.round(centerCol - centerRow - (width - height) / 2)
+    const at = (colStart: number): NewSpaceRect => {
+        const rowStart = sideways ? kept - colStart : colStart - kept
+        return { colStart, rowStart, colEnd: colStart + width - 1, rowEnd: rowStart + height - 1 }
+    }
+
+    const centred = Math.round(sideways ? (centerCol - centerRow + kept - (width - height) / 2) / 2 : (centerCol + centerRow + kept - (width + height) / 2) / 2)
+    let colStart = centred
+    for (let i = 0; i < MAX_BESIDE_STEPS && collides(at(colStart), target); i++) colStart += step
+    return at(colStart)
+}
+
+// The first Box `rect` would overlap or touch, `others` leaving out the Box that moves.
+export function spaceInTheWay<T extends SpaceRect>(rect: NewSpaceRect, others: T[]): T | undefined {
+    return others.find(other => collides(rect, other))
+}
+
 // Same, but always a slot: used by the creation path, where the slot may have been taken between the
 // "+" showing and the click. The Box then stacks at the bottom instead of failing.
 export function rectOnSide(source: SpaceRect, side: SpaceSide, existing: SpaceRect[]): NewSpaceRect {

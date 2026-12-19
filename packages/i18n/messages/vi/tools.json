@@ -145,6 +145,7 @@
         "build_team": "Xây dựng nhóm",
         "write_agent": "Đang viết SOUL và phần cài đặt",
         "rename_box": "Đổi tên Box",
+        "move_box": "Di chuyển Box",
         "delete_box": "Xóa Box",
         "focus_agent": "Mở coworker",
         "show_agents": "Hiện coworker",

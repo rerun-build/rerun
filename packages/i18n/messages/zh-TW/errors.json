@@ -589,6 +589,7 @@
     "templateSlugTaken": "網址代稱為「{slug}」的範本已存在",
     "renameBoxFailedBecause": "無法重新命名 Box：{message}",
     "deleteBoxFailedBecause": "無法刪除 Box：{message}",
+    "moveBoxFailedBecause": "無法移動 Box：{message}",
     "cancelReasonRequired": "請用幾句話告訴我們您離開的原因。",
     "cancelReasonTooLong": "請勿超過 1,000 個字元。",
     "selectAtLeastOneCoworker": "請至少選擇一位同事。",

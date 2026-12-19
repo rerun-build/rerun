@@ -18,7 +18,7 @@ import { saveForemanName } from '@/lib/foreman/profile'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { searchDocs } from '@/lib/foreman/search-docs'
 import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
-import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS } from '@/lib/foreman/tool-defs'
+import { FOREMAN_BOX_MOVE_TOOL_DEFS, FOREMAN_BOX_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS } from '@/lib/foreman/tool-defs'
 import { asString, asStringArray, requireString } from '@/lib/mcp/args'
 import { inviteMember, resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
 import { failure } from '@/lib/i18n/action-error'
@@ -27,7 +27,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectSingle } from '@/supabase/supabase-helpers'
 import { FOREMAN_AGENT_ID, grantsWithin, platformHost, rolePermissions } from '@rerun/contracts'
 
-const BOX_TOOL_NAMES = new Set<string>(FOREMAN_BOX_TOOL_DEFS.map(def => def.name))
+const BOX_TOOL_NAMES = new Set<string>([...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_BOX_MOVE_TOOL_DEFS].map(def => def.name))
 const INBOX_TOOL_NAMES = new Set<string>(FOREMAN_INBOX_TOOL_DEFS.map(def => def.name))
 
 // What the engine foreman may do to its workspace, and nothing more: the same allowlist the hub

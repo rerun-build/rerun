@@ -589,6 +589,7 @@
     "templateSlugTaken": "כבר קיימת תבנית עם המזהה \"{slug}\"",
     "renameBoxFailedBecause": "שינוי השם של ה-Box נכשל: {message}",
     "deleteBoxFailedBecause": "מחיקת ה-Box נכשלה: {message}",
+    "moveBoxFailedBecause": "העברת ה-Box נכשלה: {message}",
     "cancelReasonRequired": "ספר לנו בכמה מילים למה אתה עוזב.",
     "cancelReasonTooLong": "עד 1,000 תווים.",
     "selectAtLeastOneCoworker": "יש לבחור לפחות עמית אחד.",

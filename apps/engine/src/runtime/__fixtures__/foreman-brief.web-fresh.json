@@ -2122,6 +2122,46 @@
             "serial": false
         },
         {
+            "name": "move_box",
+            "description": "Move a Box on the board with every coworker in it: it keeps its coworkers, its size and its name, so never recreate a Box to move it. Say where with nextTo, another Box, and side, read as the user sees the board (\"put Marketing to the right of Administration\" is nextTo Administration, side right), or with col and row, the cell its top corner goes to. A place another Box holds or touches is refused, naming that Box: move that one first, or pick another side.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "boxId": {
+                        "type": "string",
+                        "description": "The Box that moves."
+                    },
+                    "nextTo": {
+                        "type": "string",
+                        "description": "The id of the Box it goes beside."
+                    },
+                    "side": {
+                        "type": "string",
+                        "enum": [
+                            "right",
+                            "left",
+                            "above",
+                            "below"
+                        ],
+                        "description": "Where it goes from nextTo, on the screen."
+                    },
+                    "col": {
+                        "type": "integer",
+                        "description": "Instead of nextTo: the column of its top corner."
+                    },
+                    "row": {
+                        "type": "integer",
+                        "description": "Instead of nextTo: the row of its top corner."
+                    }
+                },
+                "required": [
+                    "boxId"
+                ]
+            },
+            "kind": "hub",
+            "serial": true
+        },
+        {
             "name": "focus_agent",
             "description": "Open a coworker panel in front of the user, on one of its tabs. It takes over their screen and covers your answer, so call it only when their message asked you to open or show that coworker or that tab. Never call it to show what you just did: that is a show_agents row, which they click when they want to. The tabs: `chat` (\"Chat\": talk to it), `actions` (\"To handle\": its conversations waiting on the user), `services` (\"Apps\": the apps it is plugged into), `mcp` (\"MCP\": its MCP servers), `skills` (\"Skills\": its skills), `data` (\"Database\": its tables), `memories` (\"Knowledge\": what it remembers), `files` (\"Files\": its files), `published` (\"Published\": the links it published, and who can open each), `scheduled` (\"Routines\": its recurring tasks), `triggers` (\"Triggers\": its public URLs that start a run), `tools` (\"Capabilities\": the tools it is allowed to use), `monitoring` (\"Monitoring\": its usage and cost), `logs` (\"Logs\": its run history), `settings` (\"Settings\": its name, model and SOUL). Given a tab name you do not recognise, it answers with the exact list: never tell the user a tab does not exist without calling it. The files, the tables and the AI providers the whole workspace shares are no coworker's tab: open_settings, on knowledge_base and ai_providers.",
             "inputSchema": {
@@ -2487,10 +2527,11 @@
         },
         {
             "name": "boxes",
-            "description": "The Boxes of the board: create, rename, delete or list them.",
+            "description": "The Boxes of the board: create, rename, move, delete or list them.",
             "tools": [
                 "create_boxes",
                 "rename_box",
+                "move_box",
                 "delete_box",
                 "list_spaces"
             ]

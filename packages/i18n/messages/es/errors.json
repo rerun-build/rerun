@@ -589,6 +589,7 @@
     "templateSlugTaken": "Ya existe una plantilla con el slug \"{slug}\"",
     "renameBoxFailedBecause": "No se pudo renombrar la Box: {message}",
     "deleteBoxFailedBecause": "No se pudo eliminar la Box: {message}",
+    "moveBoxFailedBecause": "No se pudo mover la Box: {message}",
     "cancelReasonRequired": "Cuéntanos en pocas palabras por qué te vas.",
     "cancelReasonTooLong": "Usa menos de 1000 caracteres.",
     "selectAtLeastOneCoworker": "Selecciona al menos un coworker.",

@@ -145,6 +145,7 @@
         "build_team": "チームを編成",
         "write_agent": "SOULとインストールを作成中",
         "rename_box": "Boxの名前を変更",
+        "move_box": "Boxを移動",
         "delete_box": "Boxを削除",
         "focus_agent": "コワーカーを開く",
         "show_agents": "コワーカーを表示",

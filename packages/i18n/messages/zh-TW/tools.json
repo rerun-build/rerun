@@ -145,6 +145,7 @@
         "build_team": "組建團隊",
         "write_agent": "正在撰寫它的 SOUL 與安裝說明",
         "rename_box": "重新命名 Box",
+        "move_box": "移動 Box",
         "delete_box": "刪除 Box",
         "focus_agent": "開啟同事",
         "show_agents": "顯示同事",

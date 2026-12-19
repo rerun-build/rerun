@@ -589,6 +589,7 @@
     "templateSlugTaken": "Există deja un șablon cu slugul „{slug}”",
     "renameBoxFailedBecause": "Box-ul nu a putut fi redenumit: {message}",
     "deleteBoxFailedBecause": "Box-ul nu a putut fi șters: {message}",
+    "moveBoxFailedBecause": "Box-ul nu a putut fi mutat: {message}",
     "cancelReasonRequired": "Spuneți-ne în câteva cuvinte de ce plecați.",
     "cancelReasonTooLong": "Folosiți mai puțin de 1.000 de caractere.",
     "selectAtLeastOneCoworker": "Selectați cel puțin un coworker.",

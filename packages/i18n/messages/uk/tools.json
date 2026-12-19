@@ -145,6 +145,7 @@
         "build_team": "Зібрати команду",
         "write_agent": "Пише SOUL та встановлення",
         "rename_box": "Перейменувати Box",
+        "move_box": "Перемістити Box",
         "delete_box": "Видалити Box",
         "focus_agent": "Відкрити колегу",
         "show_agents": "Показати колег",

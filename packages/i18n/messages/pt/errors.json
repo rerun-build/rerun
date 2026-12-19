@@ -589,6 +589,7 @@
     "templateSlugTaken": "Já existe um template com o slug \"{slug}\"",
     "renameBoxFailedBecause": "Falha ao renomear a Box: {message}",
     "deleteBoxFailedBecause": "Falha ao excluir a Box: {message}",
+    "moveBoxFailedBecause": "Falha ao mover a Box: {message}",
     "cancelReasonRequired": "Conte em poucas palavras por que você está saindo.",
     "cancelReasonTooLong": "Use menos de 1.000 caracteres.",
     "selectAtLeastOneCoworker": "Selecione pelo menos um coworker.",

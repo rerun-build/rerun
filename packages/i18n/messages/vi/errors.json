@@ -589,6 +589,7 @@
     "templateSlugTaken": "Đã có một mẫu với slug \"{slug}\"",
     "renameBoxFailedBecause": "Không thể đổi tên Box: {message}",
     "deleteBoxFailedBecause": "Không thể xóa Box: {message}",
+    "moveBoxFailedBecause": "Không thể di chuyển Box: {message}",
     "cancelReasonRequired": "Hãy cho chúng tôi biết bằng vài từ vì sao bạn rời đi.",
     "cancelReasonTooLong": "Vui lòng giữ dưới 1.000 ký tự.",
     "selectAtLeastOneCoworker": "Hãy chọn ít nhất một coworker.",

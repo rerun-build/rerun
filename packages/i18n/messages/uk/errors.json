@@ -589,6 +589,7 @@
     "templateSlugTaken": "Шаблон зі slug «{slug}» уже існує",
     "renameBoxFailedBecause": "Не вдалося перейменувати Box: {message}",
     "deleteBoxFailedBecause": "Не вдалося видалити Box: {message}",
+    "moveBoxFailedBecause": "Не вдалося перемістити Box: {message}",
     "cancelReasonRequired": "Розкажіть кількома словами, чому ви йдете.",
     "cancelReasonTooLong": "Не більше 1000 символів.",
     "selectAtLeastOneCoworker": "Виберіть хоча б одного колегу.",

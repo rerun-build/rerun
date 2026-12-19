@@ -589,6 +589,7 @@
     "templateSlugTaken": "スラッグ「{slug}」のテンプレートはすでに存在します",
     "renameBoxFailedBecause": "Boxの名前を変更できませんでした：{message}",
     "deleteBoxFailedBecause": "Boxを削除できませんでした：{message}",
+    "moveBoxFailedBecause": "Boxを移動できませんでした：{message}",
     "cancelReasonRequired": "解約の理由を簡単に教えてください。",
     "cancelReasonTooLong": "1,000文字以内にしてください。",
     "selectAtLeastOneCoworker": "コワーカーを1人以上選択してください。",

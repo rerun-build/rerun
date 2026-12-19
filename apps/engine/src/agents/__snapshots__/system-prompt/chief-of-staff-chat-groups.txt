@@ -60,7 +60,7 @@ Some of your tools are not in your tool list, to keep it short. They work in thi
 - members: Invite people to the workspace by email. Tools: invite_members.
 - vault: The Vault, where the apps, keys and MCP servers of the coworkers are kept once and lent to them. Tools: list_vault, add_vault_entry, attach_vault_entry, detach_vault_entry, share_vault_entry, rename_vault_entry, delete_vault_entry.
 - workspace_profile: Your own name and the company website: set them, or read what a company does from its site. Tools: set_name, save_company_website, analyze_website.
-- boxes: The Boxes of the board: create, rename, delete or list them. Tools: create_boxes, rename_box, delete_box, list_spaces.
+- boxes: The Boxes of the board: create, rename, move, delete or list them. Tools: create_boxes, rename_box, move_box, delete_box, list_spaces.
 </tools_on_demand>
 
 <operating_notes>

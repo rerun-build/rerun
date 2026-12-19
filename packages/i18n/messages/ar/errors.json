@@ -589,6 +589,7 @@
     "templateSlugTaken": "يوجد بالفعل قالب بالمعرّف \"{slug}\"",
     "renameBoxFailedBecause": "تعذّرت إعادة تسمية Box: {message}",
     "deleteBoxFailedBecause": "تعذّر حذف Box: {message}",
+    "moveBoxFailedBecause": "تعذّر نقل Box: {message}",
     "cancelReasonRequired": "أخبرنا ببضع كلمات لماذا تغادر.",
     "cancelReasonTooLong": "اجعله أقل من 1,000 حرف.",
     "selectAtLeastOneCoworker": "اختر زميلًا واحدًا على الأقل.",

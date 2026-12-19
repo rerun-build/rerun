@@ -145,6 +145,7 @@
         "build_team": "Team samenstellen",
         "write_agent": "Schrijft zijn SOUL en installatie",
         "rename_box": "Box hernoemen",
+        "move_box": "Box verplaatsen",
         "delete_box": "Box verwijderen",
         "focus_agent": "Coworker openen",
         "show_agents": "Coworkers tonen",

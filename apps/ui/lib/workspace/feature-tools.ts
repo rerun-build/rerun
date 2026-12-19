@@ -14,6 +14,7 @@ const edits: FeatureNeed = { coworkerConfig: 'edit' }
 const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
     create_boxes: feature('createCoworkers'),
     rename_box: feature('createCoworkers'),
+    move_box: feature('createCoworkers'),
     delete_box: feature('createCoworkers'),
     create_agent: feature('createCoworkers'),
     delete_agent: feature('createCoworkers'),
@@ -105,6 +106,7 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
 const TOOL_PERMISSIONS: Readonly<Record<string, PermissionKey>> = {
     create_boxes: 'boxes.create',
     rename_box: 'boxes.delete',
+    move_box: 'boxes.delete',
     delete_box: 'boxes.delete',
     create_agent: 'coworkers.create',
     install_template: 'coworkers.create',

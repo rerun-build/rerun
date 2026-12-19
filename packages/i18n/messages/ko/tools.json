@@ -145,6 +145,7 @@
         "build_team": "팀 구성",
         "write_agent": "SOUL과 설치 작성 중",
         "rename_box": "Box 이름 변경",
+        "move_box": "Box 이동",
         "delete_box": "Box 삭제",
         "focus_agent": "동료 열기",
         "show_agents": "동료 보기",

@@ -589,6 +589,7 @@
     "templateSlugTaken": "\"{slug}\" slug'ına sahip bir şablon zaten var",
     "renameBoxFailedBecause": "Box yeniden adlandırılamadı: {message}",
     "deleteBoxFailedBecause": "Box silinemedi: {message}",
+    "moveBoxFailedBecause": "Box taşınamadı: {message}",
     "cancelReasonRequired": "Neden ayrıldığınızı birkaç kelimeyle anlatın.",
     "cancelReasonTooLong": "En fazla 1.000 karakter olmalı.",
     "selectAtLeastOneCoworker": "En az bir coworker seçin.",

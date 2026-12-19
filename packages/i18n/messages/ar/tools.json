@@ -145,6 +145,7 @@
         "build_team": "بناء الفريق",
         "write_agent": "كتابة SOUL والتثبيت",
         "rename_box": "إعادة تسمية Box",
+        "move_box": "نقل Box",
         "delete_box": "حذف Box",
         "focus_agent": "فتح زميل",
         "show_agents": "عرض الزملاء",

@@ -589,6 +589,7 @@
     "templateSlugTaken": "Er bestaat al een template met slug \"{slug}\"",
     "renameBoxFailedBecause": "Kan de Box niet hernoemen: {message}",
     "deleteBoxFailedBecause": "Kan de Box niet verwijderen: {message}",
+    "moveBoxFailedBecause": "Kan de Box niet verplaatsen: {message}",
     "cancelReasonRequired": "Vertel ons in een paar woorden waarom je vertrekt.",
     "cancelReasonTooLong": "Houd het onder 1.000 tekens.",
     "selectAtLeastOneCoworker": "Selecteer minstens één coworker.",

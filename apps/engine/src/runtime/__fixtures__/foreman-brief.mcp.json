@@ -2122,6 +2122,46 @@
             "serial": false
         },
         {
+            "name": "move_box",
+            "description": "Move a Box on the board with every coworker in it: it keeps its coworkers, its size and its name, so never recreate a Box to move it. Say where with nextTo, another Box, and side, read as the user sees the board (\"put Marketing to the right of Administration\" is nextTo Administration, side right), or with col and row, the cell its top corner goes to. A place another Box holds or touches is refused, naming that Box: move that one first, or pick another side.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "boxId": {
+                        "type": "string",
+                        "description": "The Box that moves."
+                    },
+                    "nextTo": {
+                        "type": "string",
+                        "description": "The id of the Box it goes beside."
+                    },
+                    "side": {
+                        "type": "string",
+                        "enum": [
+                            "right",
+                            "left",
+                            "above",
+                            "below"
+                        ],
+                        "description": "Where it goes from nextTo, on the screen."
+                    },
+                    "col": {
+                        "type": "integer",
+                        "description": "Instead of nextTo: the column of its top corner."
+                    },
+                    "row": {
+                        "type": "integer",
+                        "description": "Instead of nextTo: the row of its top corner."
+                    }
+                },
+                "required": [
+                    "boxId"
+                ]
+            },
+            "kind": "hub",
+            "serial": true
+        },
+        {
             "name": "show_agents",
             "description": "Put a short list of coworkers under your message, each one a row the user clicks to open that coworker and bring the board onto it. This is how you show what you just did, never by describing where it is: give the row the tab your work landed on (`chat` after creating a coworker, `skills` after writing a skill, `scheduled` after a scheduled task, `logs` when a run went wrong). Use it too whenever your answer names several coworkers (the ones plugged into an app, in error, in a Box) rather than writing their names out. One call per answer, every row in it; a row open_connector_setup left already leads to the Apps tab. The rows sit under your message: never point at them in your text. Nothing opens until the user clicks.",
             "inputSchema": {
@@ -2338,10 +2378,11 @@
         },
         {
             "name": "boxes",
-            "description": "The Boxes of the board: create, rename, delete or list them.",
+            "description": "The Boxes of the board: create, rename, move, delete or list them.",
             "tools": [
                 "create_boxes",
                 "rename_box",
+                "move_box",
                 "delete_box",
                 "list_spaces"
             ]

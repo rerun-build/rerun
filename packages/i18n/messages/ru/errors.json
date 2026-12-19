@@ -589,6 +589,7 @@
     "templateSlugTaken": "Шаблон со слагом «{slug}» уже существует",
     "renameBoxFailedBecause": "Не удалось переименовать Box: {message}",
     "deleteBoxFailedBecause": "Не удалось удалить Box: {message}",
+    "moveBoxFailedBecause": "Не удалось переместить Box: {message}",
     "cancelReasonRequired": "Расскажите в двух словах, почему вы уходите.",
     "cancelReasonTooLong": "Не длиннее 1 000 символов.",
     "selectAtLeastOneCoworker": "Выберите хотя бы одного коллегу.",

@@ -70,6 +70,15 @@ describe('foremanEngineBrief', () => {
         expect(brief.tools.length).toBeLessThanOrEqual(FOREMAN_LEGACY_MAX_TOOLS)
     })
 
+    it('hands move_box only to a box past the 64 tools, among the Box tools on demand', () => {
+        expect(brief.tools.map(tool => tool.name)).not.toContain('move_box')
+        const withBoxes = { ...state, spaces: [{ id: 'ops', name: 'Ops', col_start: 0, row_start: 0, col_end: 7, row_end: 7 }] } as unknown as ForemanState
+        const updated = foremanEngineBrief(withBoxes, { vault: true })
+        expect(updated.tools.find(tool => tool.name === 'move_box')?.serial).toBe(true)
+        expect(updated.toolsOnDemand?.find(group => group.name === 'boxes')?.tools).toContain('move_box')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('move_box')).toBe(true)
+    })
+
     it('hands the tools of the Brain skills only to a box whose skills have an audience', () => {
         expect(brief.tools.map(tool => tool.name)).not.toContain('share_skill_to_brain')
         const names = foremanEngineBrief(state, { vault: true, brainSkills: true }).tools.map(tool => tool.name)
