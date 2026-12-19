@@ -7,14 +7,14 @@ const SCRYPT_BLOCK = 8
 const SCRYPT_PARALLEL = 1
 const PREFIX = 'scrypt'
 
-export const MIN_PASSWORD_LENGTH = 4
-export const MAX_PASSWORD_LENGTH = 128
+const MIN_PASSWORD_LENGTH = 4
+const MAX_PASSWORD_LENGTH = 128
 
 function derive(password: string, salt: Buffer, options: ScryptOptions): Promise<Buffer> {
     return new Promise((resolve, reject) => scrypt(password, salt, KEY_LENGTH, options, (err, key) => (err ? reject(err) : resolve(key))))
 }
 
-export function validatePassword(password: string): string {
+function validatePassword(password: string): string {
     if (password.length < MIN_PASSWORD_LENGTH) throw new AppError('passwordTooShort', { min: MIN_PASSWORD_LENGTH })
     if (password.length > MAX_PASSWORD_LENGTH) throw new AppError('passwordTooLong', { max: MAX_PASSWORD_LENGTH })
     return password

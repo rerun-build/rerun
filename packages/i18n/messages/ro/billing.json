@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "Nu am putut încărca facturile",
-            "title": "Facturi",
-            "empty": "Nicio factură încă.",
             "status": {
                 "draft": "Ciornă",
                 "open": "Neachitată",

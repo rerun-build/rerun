@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "Faturalarınız yüklenemedi",
-            "title": "Faturalar",
-            "empty": "Henüz fatura yok.",
             "status": {
                 "draft": "Taslak",
                 "open": "Açık",

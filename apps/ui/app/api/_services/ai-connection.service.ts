@@ -172,19 +172,19 @@ async function assertPublicBaseUrl(baseUrl: string | undefined): Promise<void> {
 // OpenCode runs inside the engine's own loop, so a machine on an older engine would store the key and
 // fail every run with it. A workspace with no machine yet is offered it like any provider: plugging
 // one in claims its machine, which runs the current engine.
-export async function isOpencodeOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+async function isOpencodeOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
     return !conn || (await supportsOpencode(conn))
 }
 
 // A custom endpoint is run by the engine's own loop too, and probed by it: an older engine would
 // refuse the provider outright. Offered without a machine yet, for the same reason as OpenCode.
-export async function isCustomOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+async function isCustomOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
     return !conn || (await supportsCustomProvider(conn))
 }
 
 // Grok runs in the engine's own loop too, and only an engine that announces it keeps its tokens fresh.
 // Offered without a machine yet, for the same reason as OpenCode.
-export async function isGrokOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+async function isGrokOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
     return !conn || (await supportsGrok(conn))
 }
 
