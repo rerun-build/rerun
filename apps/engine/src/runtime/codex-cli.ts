@@ -4,12 +4,13 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { compareShellVersions } from '@rerun/contracts'
 import { env } from '../config/env.js'
+import { CLI_PINS } from './cli-pins.js'
 import { detectLayout } from './layout.js'
 
 // The one Codex every box runs, installed by `rerun update-cli-tools` from the release that names it.
-// The installer of Rerun Cloud's boxes and the Dockerfile carry the same version (codex-cli.test.ts holds them to it).
+// The installer of Rerun Cloud's boxes and the Dockerfile read it from the same file (`cli-pins.json`).
 // The subscription is only ever as capable as this binary: a model it has never heard of is refused.
-export const CODEX_VERSION = '0.177.1'
+export const CODEX_VERSION = CLI_PINS.codex.version
 
 export type CodexCommand = { cmd: string; args: string[] }
 

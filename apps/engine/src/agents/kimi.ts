@@ -75,7 +75,7 @@ async function kimiFailureSentence(failure: KimiFailure, connection: LoadedConne
         case 'concurrency':
             return KIMI_CONCURRENCY
         case 'client_refused':
-            logger.error({ connection: connection.id, version: KIMI_VERSION }, 'Kimi refused this version of Kimi Code CLI: move KIMI_VERSION to a release Kimi serves')
+            logger.error({ connection: connection.id, version: KIMI_VERSION }, 'Kimi refused this version of Kimi Code CLI: move the kimi pin of cli-pins.json to a release Kimi serves')
             return KIMI_CLIENT_REFUSED
         case 'context':
             return KIMI_CONTEXT_WINDOW

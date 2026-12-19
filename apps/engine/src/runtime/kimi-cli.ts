@@ -3,22 +3,18 @@ import { arch, platform } from 'node:os'
 import { join } from 'node:path'
 import { KIMI_REGION } from '@rerun/contracts'
 import { kimiToolsDir, noBrowserDir } from '../config/paths.js'
+import { CLI_PINS } from './cli-pins.js'
 import { passedThroughEnv, pinnedCli } from './pinned-cli.js'
 
 // The one Kimi Code CLI a box runs a Kimi Code plan on. A version too old can be cut off by Kimi
 // (403 `access_terminated_error`): the pin moves with an engine release, after a real run. Its own
 // updater is switched off (`KIMI_CODE_NO_AUTO_UPDATE`).
-export const KIMI_VERSION = '2.10.1'
+export const KIMI_VERSION = CLI_PINS.kimi.version
 
 // Per asset of the release `@moonshot-ai/kimi-code@<version>`: the `digest` GitHub publishes for the
 // archive, checked before it is unpacked, and the checksum the release's `manifest.json` gives for the
 // one binary inside it (`kimi`).
-export const KIMI_SHA256: Record<string, { archive: string; binary: string }> = {
-    'linux-x64': { archive: '305eaf72f5b5a604b4ee47f7b8e447d82c8197cccf5c2313545bbf9843322bd9', binary: '00bd19fe50514544e392026b84ce493c67f79f8100a24377eaa41026b58baec5' },
-    'linux-arm64': { archive: '9968acc41115f0c14eec136695a19ede46766dcb9cfd29f89e461bdfe5181b9a', binary: '9826b348efd7ad0085b1cf3e9a9f1fffffd22bcc298e58fda9fa803621dc6ae3' },
-    'darwin-arm64': { archive: '07a0da0f57c05a50b0403b815d5c678c97a7e86ee7e32ccde07daca43c3d6b9a', binary: 'f357ddd6d12936776b7e21b6d2845fbb14b71a15cc1a47daefe544358ce0a7a4' },
-    'darwin-x64': { archive: '80980c84f828fdc1350b779dc4a02c940fe5a0308b58d9dd07b58b60df845690', binary: '305a12dc757da4d7cbd6403480df5d5776aae8c5dd412113eb4d8c8fb0f519e9' },
-}
+export const KIMI_SHA256 = CLI_PINS.kimi.sha256
 
 const RELEASE_URL = 'https://github.com/MoonshotAI/kimi-code/releases/download'
 

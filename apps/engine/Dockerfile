@@ -21,9 +21,9 @@ RUN apt-get update \
 RUN useradd --create-home --shell /bin/bash rerun && mkdir -p /data && chown rerun:rerun /data
 COPY --from=build --chown=rerun:rerun /out /app
 RUN npx --yes patchright@1.64.3 install-deps chromium && rm -rf /var/lib/apt/lists/*
-# Codex drives a ChatGPT plan, at CODEX_VERSION (src/runtime/codex-cli.ts). Claude Code ships inside
+# Codex drives a ChatGPT plan, at the version src/runtime/cli-pins.json pins. Claude Code ships inside
 # the Agent SDK, already in /app.
-RUN npm install -g "@openai/codex@0.177.1"
+RUN CODEX_VERSION="$(node -p "require('/app/dist/runtime/cli-pins.json').codex.version")" && npm install -g "@openai/codex@${CODEX_VERSION}"
 USER rerun
 RUN cd /app && npx patchright install --no-shell chromium
 ENV PATH="/home/rerun/.local/bin:${PATH}" \

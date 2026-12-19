@@ -622,8 +622,8 @@ the proxy asks for.
 ### Antigravity connections
 
 `provider: "antigravity"` is a Google AI plan (Pro, Ultra, or the free tier of any Google account),
-run through Antigravity's CLI (`agy`). The engine pins one version (`AGY_VERSION` in
-`src/runtime/agy-cli.ts`) and downloads it from the GitHub release, checksum checked, on the first
+run through Antigravity's CLI (`agy`). The engine pins one version (`antigravity` in
+`src/runtime/cli-pins.json`) and downloads it from the GitHub release, checksum checked, on the first
 sign-in of a box or the first run after a restore: 126 MB, 355 MB once unpacked under
 `<data dir>/tools/agy/<version>/`, which the backups leave out. A box that never connects Google never
 downloads it. An engine that boots with an older version moves to the pin; `RERUN_AGY_PATH` points at
@@ -699,7 +699,7 @@ closed after 5 minutes without a session.
 guidelines reserve the plan for interactive use and ask not to use it for non-interactive automation:
 the engine runs it only through Kimi's own CLI, unchanged and under its own identity, one turn at a
 time per connection, and what Kimi makes of routines and triggers is on the customer's account. The
-engine pins one version (`KIMI_VERSION` in `src/runtime/kimi-cli.ts`, `2.10.1`) and downloads it from
+engine pins one version (`kimi` in `src/runtime/cli-pins.json`) and downloads it from
 the GitHub release of `@moonshot-ai/kimi-code`, archive and binary checksums checked, on the first
 sign-in of a box or the first run after a restore: about 65 MB, 185 MB once unpacked under
 `<data dir>/tools/kimi/<version>/`, which the backups leave out (400 MB of free disk asked for). A box
@@ -775,7 +775,7 @@ over the Agent Client Protocol:
   `/usages`); a model refused → "Kimi Code plan does not include" and its id; "concurrent request
   limit" → "Kimi limits how many requests this account runs at once", never retried; a sign-in
   refused → "Kimi sign-in refused (401)"; `access_terminated_error` → "Kimi refused this version of
-  Kimi Code CLI", logged as an error to move `KIMI_VERSION`. A busy or overloaded service goes on in
+  Kimi Code CLI", logged as an error to move the `kimi` pin. A busy or overloaded service goes on in
   Kimi's words, retried.
 
 ### Custom connections

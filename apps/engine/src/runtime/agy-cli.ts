@@ -2,21 +2,16 @@ import { existsSync } from 'node:fs'
 import { arch, platform } from 'node:os'
 import { resolve } from 'node:path'
 import { agyToolsDir } from '../config/paths.js'
+import { CLI_PINS } from './cli-pins.js'
 import { passedThroughEnv, pinnedCli } from './pinned-cli.js'
 
 // The one Antigravity CLI a box runs a Google AI plan on. It ships five or six times a week: the pin
 // moves with an engine release, after the live test (`antigravity.live.test.ts`). Its own updater is
 // switched off (`AGY_CLI_DISABLE_AUTO_UPDATE`): it renames the running binary under a live process.
-export const AGY_VERSION = '1.5.32'
+export const AGY_VERSION = CLI_PINS.antigravity.version
 
 // The `digest` GitHub publishes for each asset of the release (the archive holds one file, `antigravity`).
-export const AGY_SHA256: Record<string, string> = {
-    linux_x64: 'e27ebe5049e0dd31d5d7340ac02375e15cacc892e879050343ad2446ffb35a5b',
-    linux_arm64: '81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32',
-    linux_x64_musl: '0c083a2d9686a8a765dd4b855739021449af76d77edd764b0ca83389503e8d8e',
-    linux_arm64_musl: '10106a35c3f8bc5a70eebc2b24282d01b93b115d425867e095a5509dc51a5717',
-    mac_arm64: '635d63a0ef40890a9f5ed2079278925e3de568ae543e777309ead23b33699c82',
-}
+export const AGY_SHA256 = CLI_PINS.antigravity.sha256
 
 const RELEASE_URL = 'https://github.com/google-antigravity/antigravity-cli/releases/download'
 

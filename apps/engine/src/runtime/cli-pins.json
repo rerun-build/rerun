@@ -1,0 +1,27 @@
+{
+    "codex": {
+        "version": "0.177.1"
+    },
+    "kimi": {
+        "version": "2.10.1",
+        "sha256": {
+            "linux-x64": { "archive": "305eaf72f5b5a604b4ee47f7b8e447d82c8197cccf5c2313545bbf9843322bd9", "binary": "00bd19fe50514544e392026b84ce493c67f79f8100a24377eaa41026b58baec5" },
+            "linux-arm64": { "archive": "9968acc41115f0c14eec136695a19ede46766dcb9cfd29f89e461bdfe5181b9a", "binary": "9826b348efd7ad0085b1cf3e9a9f1fffffd22bcc298e58fda9fa803621dc6ae3" },
+            "darwin-arm64": { "archive": "07a0da0f57c05a50b0403b815d5c678c97a7e86ee7e32ccde07daca43c3d6b9a", "binary": "f357ddd6d12936776b7e21b6d2845fbb14b71a15cc1a47daefe544358ce0a7a4" },
+            "darwin-x64": { "archive": "80980c84f828fdc1350b779dc4a02c940fe5a0308b58d9dd07b58b60df845690", "binary": "305a12dc757da4d7cbd6403480df5d5776aae8c5dd412113eb4d8c8fb0f519e9" }
+        }
+    },
+    "antigravity": {
+        "version": "1.5.32",
+        "sha256": {
+            "linux_x64": "e27ebe5049e0dd31d5d7340ac02375e15cacc892e879050343ad2446ffb35a5b",
+            "linux_arm64": "81645d3773b58e47a172b714110cc86ac98ff3533d60bd6169b736234817fa32",
+            "linux_x64_musl": "0c083a2d9686a8a765dd4b855739021449af76d77edd764b0ca83389503e8d8e",
+            "linux_arm64_musl": "10106a35c3f8bc5a70eebc2b24282d01b93b115d425867e095a5509dc51a5717",
+            "mac_arm64": "635d63a0ef40890a9f5ed2079278925e3de568ae543e777309ead23b33699c82"
+        }
+    },
+    "claudeAgentSdk": {
+        "version": "0.3.322"
+    }
+}

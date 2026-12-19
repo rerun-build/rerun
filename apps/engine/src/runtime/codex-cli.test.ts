@@ -52,8 +52,10 @@ vi.mock('node:module', async importOriginal => {
 const { CODEX_VERSION, codexCommand, codexHasAgentsSwitch, codexOffPin, codexPath, parseCodexVersion } = await import('./codex-cli.js')
 
 const ENGINE_DIR = resolve(import.meta.dirname, '../..')
-const BOX_INSTALLER = '../../cloud/infra/engine/install.sh'
-const pinsIn = (file: string): string[] => [...readFileSync(resolve(ENGINE_DIR, file), 'utf8').matchAll(/@openai\/codex@([^"\s]+)/g)].map(match => match[1]!)
+const REPO_DIR = resolve(ENGINE_DIR, '../..')
+const BOX_INSTALLER = 'cloud/infra/engine/install.sh'
+const read = (file: string) => readFileSync(resolve(REPO_DIR, file), 'utf8')
+const writtenPins = (file: string): string[] => [...read(file).matchAll(/@openai\/codex@(\d[^"\s]*)/g)].map(match => match[1]!)
 
 beforeEach(() => {
     state.layout = 'monorepo'
@@ -64,14 +66,17 @@ beforeEach(() => {
     execFileSync.mockClear()
 })
 
+// The version is written once, in cli-pins.json: a copy elsewhere would stay behind the next bump.
 describe('CODEX_VERSION', () => {
-    it('is the exact version the image installs', () => {
-        expect(pinsIn('Dockerfile')).toEqual([CODEX_VERSION])
+    it('is what the image reads from the pins of the release', () => {
+        expect(writtenPins('apps/engine/Dockerfile')).toEqual([])
+        expect(read('apps/engine/Dockerfile')).toContain('dist/runtime/cli-pins.json')
     })
 
     // The installer of Rerun Cloud's boxes lives in the private cloud/ folder.
-    it.skipIf(!existsSync(resolve(ENGINE_DIR, BOX_INSTALLER)))('is the exact version a new box installs', () => {
-        expect(pinsIn(BOX_INSTALLER)).toEqual([CODEX_VERSION])
+    it.skipIf(!existsSync(resolve(REPO_DIR, BOX_INSTALLER)))('is what a new box reads from the pins of the release', () => {
+        expect(writtenPins(BOX_INSTALLER)).toEqual([])
+        expect(read(BOX_INSTALLER)).toContain('dist/runtime/cli-pins.json')
     })
 })
 
