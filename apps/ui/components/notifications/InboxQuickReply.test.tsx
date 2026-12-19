@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, createElement, type ReactNode } from 'react'
+import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -16,14 +16,7 @@ vi.mock('next-intl', async () => {
 })
 
 const presence = vi.hoisted(() => ({ present: true }))
-vi.mock('motion/react', async () => {
-    const { createElement: h, forwardRef } = await import('react')
-    const strip = ({ initial: _initial, animate: _animate, exit: _exit, transition: _transition, variants: _variants, ...rest }: Record<string, unknown>) => rest
-    // One component per tag: a fresh one on each read would remount the step, and its receipt, on every render.
-    const tags = new Map<string, unknown>()
-    const motion = new Proxy({}, { get: (_target, tag: string) => tags.get(tag) ?? tags.set(tag, forwardRef<HTMLElement, Record<string, unknown>>((props, ref) => h(tag, { ...strip(props), ref }))).get(tag) })
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion, useIsPresent: () => presence.present, useReducedMotion: () => false }
-})
+vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock({ reducedMotion: false, isPresent: () => presence.present }))
 
 vi.mock('@rerun/ui/inbox', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/ui/inbox')>()), CoworkerFace: () => null }))
 vi.mock('@/hooks/usePendingInView', () => ({ usePendingInView: () => 'in-view' }))

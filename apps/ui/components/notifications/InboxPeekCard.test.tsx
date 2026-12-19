@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, createElement, type ReactNode } from 'react'
+import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { InboxEntry } from '@rerun/ui/inbox'
@@ -17,12 +17,7 @@ vi.mock('next-intl', async () => {
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
 
-vi.mock('motion/react', async () => {
-    const { createElement: h, forwardRef } = await import('react')
-    const strip = ({ initial: _initial, animate: _animate, exit: _exit, transition: _transition, ...rest }: Record<string, unknown>) => rest
-    const div = forwardRef<HTMLDivElement, Record<string, unknown>>((props, ref) => h('div', { ...strip(props), ref }))
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion: { div } }
-})
+vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock())
 
 const visibility = vi.hoisted(() => ({ current: 'in-view' as 'in-view' | 'out-of-view' | 'absent' }))
 vi.mock('@/hooks/usePendingInView', () => ({ usePendingInView: (_scroll: unknown, _block: unknown, key: string | null) => (key === null ? 'absent' : visibility.current) }))

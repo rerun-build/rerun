@@ -13,12 +13,7 @@ vi.mock('next-intl', async () => {
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
 
-vi.mock('motion/react', async () => {
-    const { createElement: h, forwardRef } = await import('react')
-    const strip = ({ initial: _initial, animate: _animate, exit: _exit, transition: _transition, ...rest }: Record<string, unknown>) => rest
-    const div = forwardRef<HTMLDivElement, Record<string, unknown>>((props, ref) => h('div', { ...strip(props), ref }))
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion: { div } }
-})
+vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock())
 
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { agents: [] }) => unknown) => select({ agents: [] }) }))
 vi.mock('@/components/agent/sheet/OpenChatsTabs', () => ({ StateDot: () => null }))
