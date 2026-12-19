@@ -1,6 +1,7 @@
 'use client'
 
-import { BrainWorkspace, type BrainRequest } from '@/components/brain/BrainWorkspace'
+import { BrainWorkspace } from '@/components/brain/BrainWorkspace'
+import type { BrainRequest } from '@/components/brain/useBrainWorkspace'
 import { selectionForTab } from '@/components/brain/selection'
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog'
