@@ -4,7 +4,8 @@ import { capturePage } from '@/lib/og/shot'
 import { mintAccessTicket } from '@/lib/published/access-ticket'
 import { loadPublished } from '@/lib/published/gate'
 import { publishedOriginOf } from '@/lib/published/origin'
-import { PUBLISHED_BUCKET, thumbnailKeyFor } from '@/lib/services/publish'
+import { thumbnailKeyFor } from '@/lib/services/publish'
+import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 const THUMB_WIDTH = 1280
