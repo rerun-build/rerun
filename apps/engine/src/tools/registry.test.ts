@@ -1,57 +1,5 @@
-import { mkdtempSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { resolve } from 'node:path'
-import { vi } from 'vitest'
+import { registryState as state, resetRegistryState } from './__fixtures__/registry-mocks.js'
 import { runTool } from './__fixtures__/run-tool.js'
-
-process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-registry-'))
-process.env.RERUN_API_KEY = ''
-process.env.RERUN_DESKTOP = 'on'
-// Its tools only come with a linked computer, which this data-dir has none of: remote.test.ts covers them.
-process.env.RERUN_REMOTE_COMPUTERS = 'off'
-
-const state = vi.hoisted(() => ({
-    connected: [] as string[],
-    mcpTools: {} as Record<string, unknown>,
-    mcpServer: 'linear',
-    schemaOnError: [] as boolean[],
-    dbClosed: [] as string[],
-    desktop: true,
-    capture: true,
-    hubAnswer: undefined as string | undefined,
-}))
-
-// The fake pool hands back one server, `state.mcpServer`, holding the tools of `state.mcpTools`
-// under the names the loop gives them.
-vi.mock('./mcp-pool.js', () => ({
-    pooledMcpServers: async (agent: { id: string }) => {
-        state.connected.push(agent.id)
-        const prefix = `${state.mcpServer}_`
-        return [{ agentId: agent.id, name: state.mcpServer, tools: Object.entries(state.mcpTools).map(([name, t]) => ({ name: name.slice(prefix.length), description: (t as { description?: string }).description, inputSchema: { type: 'object' } })), call: async () => ({ content: [] }) }]
-    },
-    pooledMcpToolSet: (servers: { name: string; tools: { name: string }[] }[], schemaOnError = false) => {
-        state.schemaOnError.push(schemaOnError)
-        return Object.fromEntries(Object.entries(state.mcpTools).filter(([name]) => servers.some(server => server.tools.some(t => `${server.name}_${t.name}` === name))))
-    },
-}))
-
-vi.mock('../db/agentDb.js', async importOriginal => ({
-    ...(await importOriginal<typeof import('../db/agentDb.js')>()),
-    closeAgentDb: (id: string) => {
-        state.dbClosed.push(id)
-    },
-}))
-
-vi.mock('../desktop/session.js', async importOriginal => ({
-    ...(await importOriginal<typeof import('../desktop/session.js')>()),
-    desktopAvailable: () => state.desktop,
-    computerAvailable: () => state.desktop && state.capture,
-}))
-
-vi.mock('../runtime/hub.js', async importOriginal => {
-    const actual = await importOriginal<typeof import('../runtime/hub.js')>()
-    return { ...actual, callHub: (...args: Parameters<typeof actual.callHub>) => (state.hubAnswer === undefined ? actual.callHub(...args) : Promise.resolve(state.hubAnswer)) }
-})
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { ENGINE_TOOL_PERMISSIONS, TOOL_KEYS } = await import('@rerun/contracts')
@@ -81,16 +29,7 @@ async function namesOf(ctx: ReturnType<typeof ctxWith>): Promise<string[]> {
     return Object.keys(tools)
 }
 
-beforeEach(() => {
-    state.connected.length = 0
-    state.mcpTools = {}
-    state.mcpServer = 'linear'
-    state.schemaOnError.length = 0
-    state.dbClosed.length = 0
-    state.desktop = true
-    state.capture = true
-    state.hubAnswer = undefined
-})
+beforeEach(resetRegistryState)
 
 // The schemas of the tools sent ride along on every step of every run: the budget is what they may
 // cost a prompt (a ratchet, set just above what the list weighs today and lowered as families move

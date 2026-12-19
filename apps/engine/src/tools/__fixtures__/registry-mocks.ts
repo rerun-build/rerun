@@ -1,0 +1,67 @@
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { resolve } from 'node:path'
+import { vi } from 'vitest'
+
+// The data-dir and the modules buildTools reaches, mocked for the registry tests. A test file imports
+// this first, so the mocks are in place before the registry loads.
+
+process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-registry-'))
+process.env.RERUN_API_KEY = ''
+process.env.RERUN_DESKTOP = 'on'
+// Its tools only come with a linked computer, which this data-dir has none of: remote.test.ts covers them.
+process.env.RERUN_REMOTE_COMPUTERS = 'off'
+
+export const registryState = {
+    connected: [] as string[],
+    mcpTools: {} as Record<string, unknown>,
+    mcpServer: 'linear',
+    schemaOnError: [] as boolean[],
+    dbClosed: [] as string[],
+    desktop: true,
+    capture: true,
+    hubAnswer: undefined as string | undefined,
+}
+
+export function resetRegistryState() {
+    registryState.connected.length = 0
+    registryState.mcpTools = {}
+    registryState.mcpServer = 'linear'
+    registryState.schemaOnError.length = 0
+    registryState.dbClosed.length = 0
+    registryState.desktop = true
+    registryState.capture = true
+    registryState.hubAnswer = undefined
+}
+
+// The fake pool hands back one server, `registryState.mcpServer`, holding the tools of
+// `registryState.mcpTools` under the names the loop gives them.
+vi.mock('../mcp-pool.js', () => ({
+    pooledMcpServers: async (agent: { id: string }) => {
+        registryState.connected.push(agent.id)
+        const prefix = `${registryState.mcpServer}_`
+        return [{ agentId: agent.id, name: registryState.mcpServer, tools: Object.entries(registryState.mcpTools).map(([name, t]) => ({ name: name.slice(prefix.length), description: (t as { description?: string }).description, inputSchema: { type: 'object' } })), call: async () => ({ content: [] }) }]
+    },
+    pooledMcpToolSet: (servers: { name: string; tools: { name: string }[] }[], schemaOnError = false) => {
+        registryState.schemaOnError.push(schemaOnError)
+        return Object.fromEntries(Object.entries(registryState.mcpTools).filter(([name]) => servers.some(server => server.tools.some(t => `${server.name}_${t.name}` === name))))
+    },
+}))
+
+vi.mock('../../db/agentDb.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../../db/agentDb.js')>()),
+    closeAgentDb: (id: string) => {
+        registryState.dbClosed.push(id)
+    },
+}))
+
+vi.mock('../../desktop/session.js', async importOriginal => ({
+    ...(await importOriginal<typeof import('../../desktop/session.js')>()),
+    desktopAvailable: () => registryState.desktop,
+    computerAvailable: () => registryState.desktop && registryState.capture,
+}))
+
+vi.mock('../../runtime/hub.js', async importOriginal => {
+    const actual = await importOriginal<typeof import('../../runtime/hub.js')>()
+    return { ...actual, callHub: (...args: Parameters<typeof actual.callHub>) => (registryState.hubAnswer === undefined ? actual.callHub(...args) : Promise.resolve(registryState.hubAnswer)) }
+})

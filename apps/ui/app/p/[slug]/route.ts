@@ -1,5 +1,5 @@
 import { publishedOriginOf } from '@/lib/published/origin'
-import { PUBLISHED_BUCKET } from '@/lib/services/publish'
+import { PUBLISHED_BUCKET } from '@/lib/services/publish-storage'
 import { loadPublished } from '@/lib/published/gate'
 import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
