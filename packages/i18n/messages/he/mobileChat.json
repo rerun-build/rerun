@@ -203,7 +203,9 @@
         "copied": "הועתק",
         "copy": "להעתיק",
         "draft": "טיוטה",
-        "image": "תמונה"
+        "image": "תמונה",
+        "diagram": "תרשים",
+        "source": "קוד מקור"
     },
     "messages": {
         "badResponse": "תשובה גרועה",

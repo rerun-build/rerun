@@ -15,6 +15,7 @@ import { fonts, spacing, withAlpha } from '@/theme/tokens'
 
 import { useLinkOrigin } from './link-origin'
 import { CodeBlock, DraftBlock, inlineCodeBackground } from './markdown/CodeBlock'
+import { DiagramBlock } from './markdown/DiagramBlock'
 import { MarkdownImage } from './markdown/MarkdownImage'
 import { MarkdownTable } from './markdown/MarkdownTable'
 import { shortenUrl } from './markdown/short-link'
@@ -265,6 +266,8 @@ function Block({ token, first, streaming }: { token: Token; first: boolean; stre
             const code = token as Tokens.Code
             const [language = '', ...meta] = (code.lang ?? '').trim().split(/\s+/)
             if (language === 'draft') return <DraftBlock code={code.text} title={meta.join(' ')} />
+            // A diagram still being streamed stays code: drawing each half line would only flicker.
+            if (language === 'mermaid' && !streaming) return <DiagramBlock code={code.text} />
             return <CodeBlock code={code.text} language={language} />
         }
         case 'list':

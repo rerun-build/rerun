@@ -203,7 +203,9 @@
         "copied": "Copiat",
         "copy": "Copiați",
         "draft": "Ciornă",
-        "image": "Imagine"
+        "image": "Imagine",
+        "diagram": "Diagramă",
+        "source": "Sursă"
     },
     "messages": {
         "badResponse": "Răspuns slab",

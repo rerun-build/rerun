@@ -203,7 +203,9 @@
         "copied": "Đã sao chép",
         "copy": "Sao chép",
         "draft": "Bản nháp",
-        "image": "Ảnh"
+        "image": "Ảnh",
+        "diagram": "Sơ đồ",
+        "source": "Mã nguồn"
     },
     "messages": {
         "badResponse": "Phản hồi chưa tốt",

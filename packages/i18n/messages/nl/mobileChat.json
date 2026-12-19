@@ -203,7 +203,9 @@
         "copied": "Gekopieerd",
         "copy": "Kopiëren",
         "draft": "Concept",
-        "image": "Afbeelding"
+        "image": "Afbeelding",
+        "diagram": "Diagram",
+        "source": "Bron"
     },
     "messages": {
         "badResponse": "Slecht antwoord",

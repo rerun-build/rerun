@@ -203,7 +203,9 @@
         "copied": "تم النسخ",
         "copy": "نسخ",
         "draft": "مسودة",
-        "image": "صورة"
+        "image": "صورة",
+        "diagram": "مخطط",
+        "source": "المصدر"
     },
     "messages": {
         "badResponse": "رد سيئ",

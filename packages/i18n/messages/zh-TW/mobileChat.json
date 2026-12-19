@@ -203,7 +203,9 @@
         "copied": "已複製",
         "copy": "複製",
         "draft": "草稿",
-        "image": "圖片"
+        "image": "圖片",
+        "diagram": "圖表",
+        "source": "原始碼"
     },
     "messages": {
         "badResponse": "回應不佳",

@@ -203,7 +203,9 @@
         "copied": "복사됨",
         "copy": "복사",
         "draft": "초안",
-        "image": "이미지"
+        "image": "이미지",
+        "diagram": "다이어그램",
+        "source": "소스"
     },
     "messages": {
         "badResponse": "별로인 응답",

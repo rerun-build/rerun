@@ -203,7 +203,9 @@
         "copied": "Kopyalandı",
         "copy": "Kopyala",
         "draft": "Taslak",
-        "image": "Görsel"
+        "image": "Görsel",
+        "diagram": "Diyagram",
+        "source": "Kaynak"
     },
     "messages": {
         "badResponse": "Kötü yanıt",

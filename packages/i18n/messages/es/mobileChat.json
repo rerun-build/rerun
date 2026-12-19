@@ -203,7 +203,9 @@
         "copied": "Copiado",
         "copy": "Copiar",
         "draft": "Borrador",
-        "image": "Imagen"
+        "image": "Imagen",
+        "diagram": "Diagrama",
+        "source": "Código"
     },
     "messages": {
         "badResponse": "Mala respuesta",

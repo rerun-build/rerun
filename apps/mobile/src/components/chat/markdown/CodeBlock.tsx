@@ -45,7 +45,7 @@ function CopyButton({ text, disabled }: { text: string; disabled?: boolean }) {
 
 // The web's code block in a chat answer (Streamdown, framed by globals.css): a header naming the
 // language over a body on the page colour, both inside the muted frame of the answer's bubbles.
-function Frame({ label, copyText, incomplete, children }: { label: string; copyText: string; incomplete?: boolean; children: React.ReactNode }) {
+export function Frame({ label, copyText, incomplete, actions, children }: { label: string; copyText: string; incomplete?: boolean; actions?: React.ReactNode; children: React.ReactNode }) {
     const theme = useTheme()
     return (
         <View style={{ alignSelf: 'stretch', borderRadius: 20, borderCurve: 'continuous', backgroundColor: theme.muted, padding: 6, gap: 2 }}>
@@ -53,20 +53,23 @@ function Frame({ label, copyText, incomplete, children }: { label: string; copyT
                 <AppText variant="caption" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>
                     {label}
                 </AppText>
-                <CopyButton text={copyText} disabled={incomplete} />
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    {actions}
+                    <CopyButton text={copyText} disabled={incomplete} />
+                </View>
             </View>
             <View style={{ borderRadius: 14, borderCurve: 'continuous', backgroundColor: theme.background, overflow: 'hidden' }}>{children}</View>
         </View>
     )
 }
 
-export function CodeBlock({ code, language }: { code: string; language: string }) {
+export function CodeBlock({ code, language, label, actions }: { code: string; language: string; label?: string; actions?: React.ReactNode }) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.markdown')
     const text = code.replace(/\n+$/, '')
     const prismTheme = theme.scheme === 'dark' ? themes.vsDark : themes.github
     return (
-        <Frame label={language || t('code')} copyText={text}>
+        <Frame label={label ?? (language || t('code'))} copyText={text} actions={actions}>
             <HorizontalScroll contentContainerStyle={{ padding: spacing.md }}>
                 <Highlight theme={prismTheme} code={text} language={language.toLowerCase()}>
                     {({ tokens, getTokenProps }) => (

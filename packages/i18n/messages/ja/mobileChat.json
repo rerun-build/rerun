@@ -203,7 +203,9 @@
         "copied": "コピーしました",
         "copy": "コピー",
         "draft": "下書き",
-        "image": "画像"
+        "image": "画像",
+        "diagram": "図",
+        "source": "ソース"
     },
     "messages": {
         "badResponse": "良くない回答",

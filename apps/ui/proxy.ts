@@ -220,6 +220,8 @@ export const config = {
          * - rewind/ and rewind-embed (a shared Rewind, and the story the mobile app's web view draws
          *   from the year it hands over: anyone, no session)
          * - c/ (a shared coworker's page: anyone with the link, no session)
+         * - diagram-embed (a diagram the mobile app's web view draws from the source it hands over:
+         *   anyone, no session)
          * - api/edge (asked by the edge before it gets a certificate, with a key of its own)
          * - api/desktop/config (asked by the desktop app before it shows the server, staging
          *   included: it carries no session and must answer before anyone signs in)
@@ -227,7 +229,7 @@ export const config = {
          *   domain: fetched by their servers, with no session)
          * Feel free to modify this pattern to include more paths.
          */
-        '/((?!_next/static|_next/image|favicon.ico|\\.well-known/|api/version|api/desktop/config|api/t/|api/files|api/llm/|api/v1/|api/host-metrics|api/edge/|api/public/|og/|render/|email/|r/|p/|rewind/|rewind-embed|c/|published-auth|desktop-view|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
+        '/((?!_next/static|_next/image|favicon.ico|\\.well-known/|api/version|api/desktop/config|api/t/|api/files|api/llm/|api/v1/|api/host-metrics|api/edge/|api/public/|og/|render/|email/|r/|p/|rewind/|rewind-embed|c/|diagram-embed|published-auth|desktop-view|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)',
         // The labs put back in, for the gate alone: proxy() returns before it ever reaches
         // updateSession(). The UI kit (/render/kit) and the OG renders, /render/brand and
         // /render/templates, stay out: the screenshot service captures those on every card.

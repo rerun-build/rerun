@@ -25,6 +25,7 @@ export const ROUTE_MESSAGES = {
     rewind: ['rewind'],
     coworkerShare: ['coworkerShare'],
     desktopView: ['desktop'],
+    diagramEmbed: ['brain.editor.diagram'],
     hostUnavailable: ['managed'],
 } as const satisfies Record<string, 'all' | readonly string[]>
 
