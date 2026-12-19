@@ -299,7 +299,10 @@
         "badgeCount": "En attente · {count}",
         "order": "Envoyés un par un, dans l'ordre",
         "clear": "Tout retirer",
-        "clearLabel": "Retirer tous les messages en attente"
+        "clearLabel": "Retirer tous les messages en attente",
+        "dragToReorder": "Maintenez et glissez pour trier",
+        "moveUp": "Monter",
+        "moveDown": "Descendre"
     },
     "side": {
         "strip": "{name} continue de travailler · pas ajouté à la conversation",

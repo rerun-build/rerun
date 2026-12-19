@@ -79,7 +79,7 @@ export function ConversationFooter({ onHeight, coworkerName, composerReplaced, a
             )}
             {queued && (
                 <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
-                    <QueuedMessagePill items={queue.queue} busy={busy} pending={stopping} onSendNow={onSendQueuedNow} onRemove={queue.remove} onClear={queue.clear} />
+                    <QueuedMessagePill items={queue.queue} busy={busy} pending={stopping} onSendNow={onSendQueuedNow} onRemove={queue.remove} onMove={queue.move} onClear={queue.clear} />
                 </Animated.View>
             )}
             {/* The composer's glass goes blank under a parent below full opacity, and when it is laid while

@@ -36,7 +36,7 @@ jest.mock('@/auth/AuthProvider', () => {
     return { useAuth: () => auth }
 })
 jest.mock('@/chat/useQueuedMessage', () => {
-    const queue = { queue: [], restoredIds: [], enqueue: () => {}, remove: () => {}, promote: () => {}, rebind: () => {}, clear: () => {} }
+    const queue = { queue: [], restoredIds: [], enqueue: () => {}, remove: () => {}, promote: () => {}, move: () => {}, rebind: () => {}, clear: () => {} }
     return { useQueuedMessage: () => queue }
 })
 jest.mock('@/chat/useSkillProposals', () => {

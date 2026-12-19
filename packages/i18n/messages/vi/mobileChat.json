@@ -299,7 +299,10 @@
         "badgeCount": "Đang xếp hàng · {count}",
         "order": "Gửi lần lượt từng tin, theo thứ tự",
         "clear": "Xóa hết",
-        "clearLabel": "Xóa tất cả tin nhắn đang xếp hàng"
+        "clearLabel": "Xóa tất cả tin nhắn đang xếp hàng",
+        "dragToReorder": "Nhấn giữ rồi kéo để sắp xếp lại",
+        "moveUp": "Di chuyển lên",
+        "moveDown": "Di chuyển xuống"
     },
     "side": {
         "strip": "{name} vẫn đang làm việc · không thêm vào cuộc trò chuyện",

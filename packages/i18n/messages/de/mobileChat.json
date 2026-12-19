@@ -299,7 +299,10 @@
         "badgeCount": "Wartet · {count}",
         "order": "Werden der Reihe nach gesendet",
         "clear": "Leeren",
-        "clearLabel": "Alle wartenden Nachrichten entfernen"
+        "clearLabel": "Alle wartenden Nachrichten entfernen",
+        "dragToReorder": "Halten und ziehen zum Sortieren",
+        "moveUp": "Nach oben",
+        "moveDown": "Nach unten"
     },
     "side": {
         "strip": "{name} arbeitet weiter · nicht zur Unterhaltung hinzugefügt",

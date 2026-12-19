@@ -299,7 +299,10 @@
         "badgeCount": "In de wachtrij · {count}",
         "order": "Eén voor één verstuurd, op volgorde",
         "clear": "Alles wissen",
-        "clearLabel": "Alle berichten uit de wachtrij verwijderen"
+        "clearLabel": "Alle berichten uit de wachtrij verwijderen",
+        "dragToReorder": "Houd vast en sleep om te sorteren",
+        "moveUp": "Omhoog",
+        "moveDown": "Omlaag"
     },
     "side": {
         "strip": "{name} werkt door · niet toegevoegd aan het gesprek",

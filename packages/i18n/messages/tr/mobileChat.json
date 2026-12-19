@@ -299,7 +299,10 @@
         "badgeCount": "Sırada · {count}",
         "order": "Sırayla, tek tek gönderilir",
         "clear": "Temizle",
-        "clearLabel": "Sıradaki tüm mesajları kaldır"
+        "clearLabel": "Sıradaki tüm mesajları kaldır",
+        "dragToReorder": "Basılı tutup sürükleyerek sıralayın",
+        "moveUp": "Yukarı taşı",
+        "moveDown": "Aşağı taşı"
     },
     "side": {
         "strip": "{name} çalışmaya devam ediyor · konuşmaya eklenmez",

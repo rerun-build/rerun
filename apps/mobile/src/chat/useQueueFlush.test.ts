@@ -8,7 +8,7 @@ const waiting: QueuedMessage = { id: 'q1', text: 'Queued hello', createdAt: 0, b
 type Setup = { queue?: QueuedMessage[]; restoredIds?: string[]; busy?: boolean; activeRunId?: string | null; status?: SessionStatus | null; draft?: string; stopped?: boolean }
 
 async function flushWith({ queue = [waiting], restoredIds = [], busy = false, activeRunId = null, status = 'idle', draft = '', stopped = true }: Setup = {}) {
-    const queued = { queue, restoredIds, enqueue: jest.fn(), remove: jest.fn(), promote: jest.fn(), rebind: jest.fn(), clear: jest.fn() }
+    const queued = { queue, restoredIds, enqueue: jest.fn(), remove: jest.fn(), promote: jest.fn(), move: jest.fn(), rebind: jest.fn(), clear: jest.fn() }
     const chat = { fresh: true, busy, status: busy ? ('streaming' as const) : ('ready' as const), error: undefined, activeRunId: () => activeRunId, send: jest.fn(async () => {}) }
     const setDraft = jest.fn()
     const onFlush = jest.fn()

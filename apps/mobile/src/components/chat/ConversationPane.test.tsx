@@ -29,7 +29,7 @@ const mockChat = {
     loadOlder: jest.fn(async () => {}),
     activeRunId: jest.fn((): string | null => null),
 }
-const mockQueue = { queue: [] as QueuedMessage[], restoredIds: [] as string[], enqueue: jest.fn(), remove: jest.fn(), promote: jest.fn(), rebind: jest.fn(), clear: jest.fn() }
+const mockQueue = { queue: [] as QueuedMessage[], restoredIds: [] as string[], enqueue: jest.fn(), remove: jest.fn(), promote: jest.fn(), move: jest.fn(), rebind: jest.fn(), clear: jest.fn() }
 const mockDrafts = new Map<string, string>()
 const mockUploadChatFile = jest.fn((..._args: unknown[]) => Promise.resolve(''))
 const mockReturnKey = { press: () => {} }

@@ -299,7 +299,10 @@
         "badgeCount": "已排入佇列 · {count}",
         "order": "依序逐則傳送",
         "clear": "清除",
-        "clearLabel": "移除所有佇列中的訊息"
+        "clearLabel": "移除所有佇列中的訊息",
+        "dragToReorder": "長按後拖曳即可重新排序",
+        "moveUp": "上移",
+        "moveDown": "下移"
     },
     "side": {
         "strip": "{name} 會繼續工作 · 不會加入對話",

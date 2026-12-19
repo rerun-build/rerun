@@ -299,7 +299,10 @@
         "badgeCount": "Queued · {count}",
         "order": "Sent one by one, in order",
         "clear": "Clear",
-        "clearLabel": "Remove all queued messages"
+        "clearLabel": "Remove all queued messages",
+        "dragToReorder": "Hold, then drag to reorder",
+        "moveUp": "Move up",
+        "moveDown": "Move down"
     },
     "side": {
         "strip": "{name} keeps working · not added to the conversation",

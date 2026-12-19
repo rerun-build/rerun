@@ -299,7 +299,10 @@
         "badgeCount": "In coda · {count}",
         "order": "Inviati uno alla volta, in ordine",
         "clear": "Svuota",
-        "clearLabel": "Rimuovi tutti i messaggi in coda"
+        "clearLabel": "Rimuovi tutti i messaggi in coda",
+        "dragToReorder": "Tieni premuto e trascina",
+        "moveUp": "Sposta su",
+        "moveDown": "Sposta giù"
     },
     "side": {
         "strip": "{name} continua a lavorare · non aggiunto alla conversazione",

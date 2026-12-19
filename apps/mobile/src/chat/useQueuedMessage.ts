@@ -1,4 +1,4 @@
-import { parseQueue, type QueuedMessage } from '@rerun/contracts'
+import { moveQueued, parseQueue, type QueuedMessage } from '@rerun/contracts'
 import { randomUUID } from 'expo-crypto'
 import { Directory, File, Paths } from 'expo-file-system'
 import { useCallback, useEffect, useState } from 'react'
@@ -75,6 +75,8 @@ export function useQueuedMessage(key: string) {
         [update]
     )
 
+    const move = useCallback((id: string, toId: string) => update(queue => moveQueued(queue, id, toId)), [update])
+
     // Once the first message has started its own run, the others wait behind that one.
     const rebind = useCallback(
         (behindRunId: string) =>
@@ -84,5 +86,5 @@ export function useQueuedMessage(key: string) {
 
     const clear = useCallback(() => update(() => []), [update])
 
-    return { queue, restoredIds, enqueue, remove, promote, rebind, clear }
+    return { queue, restoredIds, enqueue, remove, promote, move, rebind, clear }
 }

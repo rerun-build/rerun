@@ -299,7 +299,10 @@
         "badgeCount": "排队中 · {count}",
         "order": "按顺序逐条发送",
         "clear": "清空",
-        "clearLabel": "移除所有排队的消息"
+        "clearLabel": "移除所有排队的消息",
+        "dragToReorder": "长按后拖动可重新排序",
+        "moveUp": "上移",
+        "moveDown": "下移"
     },
     "side": {
         "strip": "{name} 继续工作 · 不会加入对话",

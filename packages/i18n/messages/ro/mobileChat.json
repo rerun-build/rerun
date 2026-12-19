@@ -299,7 +299,10 @@
         "badgeCount": "În așteptare · {count}",
         "order": "Trimise pe rând, în ordine",
         "clear": "Golește",
-        "clearLabel": "Elimină toate mesajele în așteptare"
+        "clearLabel": "Elimină toate mesajele în așteptare",
+        "dragToReorder": "Țineți apăsat și trageți",
+        "moveUp": "Mutați în sus",
+        "moveDown": "Mutați în jos"
     },
     "side": {
         "strip": "{name} continuă să lucreze · nu se adaugă în conversație",

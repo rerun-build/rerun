@@ -299,7 +299,10 @@
         "badgeCount": "Na fila · {count}",
         "order": "Enviadas uma a uma, por ordem",
         "clear": "Limpar",
-        "clearLabel": "Remover todas as mensagens na fila"
+        "clearLabel": "Remover todas as mensagens na fila",
+        "dragToReorder": "Segure e arraste para reordenar",
+        "moveUp": "Mover para cima",
+        "moveDown": "Mover para baixo"
     },
     "side": {
         "strip": "{name} continua trabalhando · não é adicionado à conversa",
