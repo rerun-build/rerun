@@ -560,6 +560,29 @@ the probe found:
 { "name": "Team plan", "models": ["sonnet"], "baseUrl": "https://router.example.com/v1", "extraModels": ["acme/router-large"] }
 ```
 
+Two more fields are the hub's to write, once a day:
+
+- `modelWindows`: the context window of models this engine has never heard of, read off the
+  providers' catalogues (`{ "gpt-7-nova": 400000 }`). A run reads its window from the engine's own
+  list first, then from here, then assumes 128,000 tokens, so a new model always compacts.
+- `catalogSyncedAt`: when the hub last added the models discovered since to `models`. A model
+  switched off after that is never switched back on.
+
+### `POST /connections/retired-models`
+
+Models their provider stopped serving, each moved to its successor everywhere this engine names it:
+the connections of that provider (`models`, `extraModels`), the engine default, every coworker and the
+Chief of Staff (`model`, its own `backups` and `routes`), their schedules and triggers, and the engine's
+backups and routes. The same id on a connection of another provider (an OpenRouter router, a custom
+endpoint) is left alone. Re-runnable: a second call moves nothing.
+
+```json
+{ "retirements": [ { "provider": "google", "from": "gemini-4-argon", "to": "gemini-4-carbon" } ] }
+```
+
+Answers `{ "agentsMoved": 1 }`, the number of coworkers whose config changed. Up to 50 retirements per
+call. The hub sends them from its daily model sweep.
+
 ### OpenCode connections
 
 `provider: "opencode"` takes one key, `OPENCODE_API_KEY` (`oc_sk_…`), valid on both OpenCode

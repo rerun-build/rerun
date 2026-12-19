@@ -134,6 +134,11 @@ export const ENGINE_CAPABILITY_ANTIGRAVITY = 'connections.antigravity'
 // device code (`POST /connections/kimi/sign-in`): the hub offers Kimi only to a box that says so.
 export const ENGINE_CAPABILITY_KIMI = 'connections.kimi'
 
+// A connection keeps the `modelWindows` and `catalogSyncedAt` the hub's daily model sweep writes, and
+// `POST /connections/retired-models` moves the pins of a retired model (RER-1465). An older box drops
+// both fields, so the sweep leaves it alone.
+export const ENGINE_CAPABILITY_MODEL_CATALOG = 'connections.model-catalog'
+
 // The engine runs custom OpenAI-compatible connections and answers `POST /connections/probe`.
 export const ENGINE_CAPABILITY_CUSTOM = 'connections.custom'
 

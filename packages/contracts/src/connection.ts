@@ -11,6 +11,15 @@ import { reasoningEffortSchema } from './reasoning-effort.js'
 // completions and take them over Responses.
 const customWireSchema = z.enum(['chat', 'responses'])
 
+// What the hub's daily model sweep writes on a connection (RER-1465). `modelWindows`: the windows read off
+// the providers' catalogues for models this build has never heard of, so their runs compact, read after
+// `MODEL_CONTEXT_WINDOW`. `catalogSyncedAt`: when the sweep last added the models discovered since to
+// `models`, so one a member switched off after it is never switched back on.
+const SWEPT_CATALOG_FIELDS = {
+    modelWindows: z.record(z.string(), z.number().int().positive()).optional(),
+    catalogSyncedAt: z.string().optional(),
+}
+
 // A named credential held by the box rather than by an agent. Agents point at one through
 // `config.connectionId`, so plugging a subscription once is enough for every agent on the box, and
 // a single refresh lineage serves all of them instead of one per agent.
@@ -33,6 +42,7 @@ export const connectionConfigSchema = z.object({
     vision: z.boolean().optional(),
     // Absent is `chat`, what every endpoint was spoken to in before the choice existed.
     wire: customWireSchema.optional(),
+    ...SWEPT_CATALOG_FIELDS,
     createdAt: z.string(),
 })
 export type ConnectionConfig = z.infer<typeof connectionConfigSchema>
@@ -144,6 +154,17 @@ export type OrganizationCatalogModel = z.infer<typeof organizationCatalogModelSc
 export const accountTierSchema = z.object({ id: z.string(), name: z.string() })
 export type AccountTier = z.infer<typeof accountTierSchema>
 
+export const discoveredCatalogModelSchema = z.object({
+    id: z.string(),
+    label: z.string(),
+    contextWindow: z.number().int().positive().nullable(),
+    // First seen in the last two weeks: the picker badges it.
+    isNew: z.boolean(),
+})
+export type DiscoveredCatalogModel = z.infer<typeof discoveredCatalogModelSchema>
+export const catalogUpdateSchema = z.object({ added: z.array(discoveredCatalogModelSchema), retired: z.array(z.string()) })
+export type CatalogUpdate = z.infer<typeof catalogUpdateSchema>
+
 export const connectionSummarySchema = connectionConfigSchema.extend({
     id: z.string(),
     // Whether the credential behind it is present. The value itself is never returned.
@@ -170,6 +191,9 @@ export const connectionSummarySchema = connectionConfigSchema.extend({
     // Set by the hub, never the engine, on the Rerun connection of an organization's workspace: the
     // models it may pick, in the organization's order. A picker lists these and nothing else.
     organizationCatalog: z.array(organizationCatalogModelSchema).optional(),
+    // Set by the hub, never the engine: what its daily discovery found for the provider since this build
+    // (RER-1465). `added` joins the catalogue a picker offers, `retired` leaves it.
+    catalogUpdate: catalogUpdateSchema.optional(),
 })
 export type ConnectionSummary = z.infer<typeof connectionSummarySchema>
 
@@ -214,8 +238,16 @@ export const updateConnectionSchema = z.object({
     contextWindow: z.number().int().positive().nullable().optional(),
     vision: z.boolean().optional(),
     wire: customWireSchema.optional(),
+    ...SWEPT_CATALOG_FIELDS,
 })
 export type UpdateConnectionInput = z.infer<typeof updateConnectionSchema>
+
+// A model its provider stopped serving, and the one its pins move to. Scoped to the provider: the same
+// id behind an OpenRouter router or a custom endpoint is whatever that server serves.
+export const modelRetirementSchema = z.object({ provider: providerSchema, from: z.string().min(1), to: z.string().min(1) })
+export type ModelRetirement = z.infer<typeof modelRetirementSchema>
+export const MAX_RETIREMENTS_PER_CALL = 50
+export const retireModelsSchema = z.object({ retirements: z.array(modelRetirementSchema).min(1).max(MAX_RETIREMENTS_PER_CALL) })
 
 export const updateConnectionKeysSchema = z.object({
     set: z.record(z.string(), z.string()).default({}),

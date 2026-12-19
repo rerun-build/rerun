@@ -10,9 +10,11 @@ const { mkdir, readFile, rm, writeFile } = await import('node:fs/promises')
 const { RERUN_CONNECTION_ID } = await import('@rerun/contracts')
 const { agentDir, agentEnvPath, codexAuthPath, configPath, connectionConfigPath, connectionDir, connectionsDir, connectionsMigratedPath } = await import('../config/paths.js')
 const { readEnvFile, writeEnvFile } = await import('../lib/env-file.js')
-const { reconcileConnections } = await import('./migrate.js')
+const { reconcileConnections, retireModels } = await import('./migrate.js')
+const { clearBoxRoutes, readBoxRoutes, writeBoxRoutes } = await import('./routes.js')
 const { DATA_DIR_MIGRATIONS } = await import('../datadir/migrations.js')
 const { listConnections, unloadConnection } = await import('./registry.js')
+const { getAgent } = await import('../agents/registry.js')
 const { toSummary, loadConnectionFromDisk } = await import('./loader.js')
 const { readBoxDefault, writeBoxDefault } = await import('./default.js')
 const { agentsDir } = await import('../config/paths.js')
@@ -49,6 +51,7 @@ beforeEach(async () => {
     await rm(connectionsDir(), { recursive: true, force: true })
     await rm(agentsDir(), { recursive: true, force: true })
     await clearBoxBackups()
+    await clearBoxRoutes()
 })
 
 describe('migrateConnections', () => {
@@ -213,6 +216,56 @@ describe('migrateConnections', () => {
         const argon = 'gemini-4-argon'
         expect((await loadConnectionFromDisk('alpha')).config.models).toEqual([argon])
         expect(await pinnedModels()).toEqual({ agent: argon, schedule: argon, trigger: argon, backup: argon, ownBackup: argon })
+    })
+
+    // The hub's daily sweep names a model its provider retired after this build (RER-1465).
+    const retiredOpus = { provider: 'anthropic' as const, from: 'claude-opus-5', to: 'claude-opus-5-5' }
+
+    async function seedRoutesOn(model: string) {
+        const route = { id: 'code', name: 'Code', description: 'asks for code', examples: [], pick: { connectionId: 'alpha', model }, effort: null, template: null }
+        await writeBoxRoutes({ enabled: true, routes: [route] })
+        const config = await readConfig('seo')
+        await writeFile(configPath('seo'), JSON.stringify({ ...config, smartRouting: true, routes: [route] }, null, 4), 'utf8')
+    }
+
+    it('moves every pin of a model its provider retired, routes included, and says how many coworkers moved', async () => {
+        await seedPinnedOn({ provider: 'anthropic', models: ['claude-opus-5', 'claude-sonnet-5'] })
+        await writeFile(configPath('seo'), (await readFile(configPath('seo'), 'utf8')).replaceAll('gemini-4-argon', 'claude-opus-5'), 'utf8')
+        for (const schedule of await listSchedules('seo')) await writeSchedule('seo', { ...schedule, model: 'claude-opus-5' })
+        for (const trigger of await listTriggers('seo')) await writeTrigger('seo', { ...trigger, model: 'claude-opus-5' })
+        await writeBoxBackups({ backups: [{ connectionId: 'alpha', model: 'claude-opus-5' }], rerunCreditLastResort: false })
+        await writeBoxDefault({ connectionId: 'alpha', model: 'claude-opus-5' })
+        await seedRoutesOn('claude-opus-5')
+
+        expect(await retireModels([retiredOpus])).toEqual({ agentsMoved: 1 })
+
+        const opus = 'claude-opus-5-5'
+        expect((await loadConnectionFromDisk('alpha')).config.models).toEqual([opus, 'claude-sonnet-5'])
+        expect(await readBoxDefault()).toEqual({ connectionId: 'alpha', model: opus })
+        expect(await pinnedModels()).toEqual({ agent: opus, schedule: opus, trigger: opus, backup: opus, ownBackup: opus })
+        expect((await readBoxRoutes()).routes[0].pick?.model).toBe(opus)
+        const own = await readConfig('seo')
+        expect((own.routes as Array<{ pick: { model: string } }>)[0].pick.model).toBe(opus)
+        expect(own.smartRouting).toBe(true)
+    })
+
+    it('drops the coworkers a live engine holds loaded, so the next run reads the successor', async () => {
+        await seedPinnedOn({ provider: 'anthropic', models: ['claude-opus-5', 'claude-sonnet-5'] })
+        await writeFile(configPath('seo'), (await readFile(configPath('seo'), 'utf8')).replaceAll('gemini-4-argon', 'claude-opus-5'), 'utf8')
+        expect((await getAgent('seo')).config.model).toBe('claude-opus-5')
+
+        await retireModels([retiredOpus])
+
+        expect((await getAgent('seo')).config.model).toBe('claude-opus-5-5')
+    })
+
+    it('leaves a retired id alone on another provider, and a second sweep moves nothing', async () => {
+        await seedPinnedOn({ provider: 'openrouter', models: ['claude-opus-5'] })
+        await writeFile(configPath('seo'), (await readFile(configPath('seo'), 'utf8')).replaceAll('gemini-4-argon', 'claude-opus-5'), 'utf8')
+
+        expect(await retireModels([retiredOpus])).toEqual({ agentsMoved: 0 })
+        expect((await loadConnectionFromDisk('alpha')).config.models).toEqual(['claude-opus-5'])
+        expect((await readConfig('seo')).model).toBe('claude-opus-5')
     })
 
     it('provisions the keyless Rerun connection', async () => {

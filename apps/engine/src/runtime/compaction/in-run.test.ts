@@ -89,10 +89,14 @@ afterEach(() => {
 
 describe('createInRunCompactor', () => {
     // The CLI runs the whole turn as one step: the loop never gets a word in between.
-    it('stays out of the CLI providers and of a model whose window is unknown', () => {
+    it('stays out of the CLI providers', () => {
         expect(createInRunCompactor(context('claude', 'claude-opus-4-5').ctx, { system: '', toolChars: 0, initialMessages: OPENING })).toBeUndefined()
         expect(createInRunCompactor(context('codex', 'gpt-5').ctx, { system: '', toolChars: 0, initialMessages: OPENING })).toBeUndefined()
-        expect(createInRunCompactor(context('openai', 'no-such-model').ctx, { system: '', toolChars: 0, initialMessages: OPENING })).toBeUndefined()
+    })
+
+    // A model released after this build still compacts, on a cautious window (RER-1465).
+    it('compacts a model whose window is unknown', () => {
+        expect(createInRunCompactor(context('openai', 'no-such-model').ctx, { system: '', toolChars: 0, initialMessages: OPENING })).toBeDefined()
     })
 
     it('leaves the opening step and a run under the threshold alone', async () => {

@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
-import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, boxBackupsSchema, boxDefaultModelSchema, boxRoutesSchema, createConnectionSchema, customProbeInputSchema, openaiRegionProblem, trimBaseUrl, updateConnectionKeysSchema, updateConnectionSchema } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, boxBackupsSchema, boxDefaultModelSchema, boxRoutesSchema, createConnectionSchema, customProbeInputSchema, openaiRegionProblem, retireModelsSchema, trimBaseUrl, updateConnectionKeysSchema, updateConnectionSchema } from '@rerun/contracts'
 import { connectionExists, isConnected, toSummary } from '../../connections/loader.js'
 import { findConnection, getConnection, listConnections } from '../../connections/registry.js'
 import { assertConnectionDeletable, createConnection, deleteConnection, patchConnection, updateConnectionKeys } from '../../connections/store.js'
@@ -9,6 +9,7 @@ import { clearBoxDefault, readBoxDefault, writeBoxDefault } from '../../connecti
 import { dropConnectionBackups, readBoxBackups, refuseBackupChain, writeBoxBackups } from '../../connections/backups.js'
 import { readBoxRoutes, refuseRoutes, writeBoxRoutes } from '../../connections/routes.js'
 import { servesModel } from '../../connections/resolve.js'
+import { retireModels } from '../../connections/migrate.js'
 import { defaultModelOf, repairBoxDefault } from '../../agents/availability.js'
 import { refreshRerunCatalog, rerunCatalog } from '../../agents/rerun-upstream.js'
 import { codexPlanLimits } from '../../connections/codex-plan-limits.js'
@@ -92,6 +93,13 @@ connectionRoutes.put('/routes', async c => {
     const refused = await refuseRoutes(next.routes, (await readBoxRoutes()).routes)
     if (refused) return c.json({ error: refused.error }, refused.status)
     return c.json(await writeBoxRoutes(next))
+})
+
+// Models their provider stopped serving, moved to their successors everywhere the box names them: the
+// hub's daily sweep sends them (RER-1465), so a retirement needs no engine release.
+connectionRoutes.post('/retired-models', async c => {
+    const { retirements } = retireModelsSchema.parse(await c.req.json())
+    return c.json(await retireModels(retirements))
 })
 
 // A Google AI plan signs in on the box itself: Antigravity's CLI prints the Google link and only that

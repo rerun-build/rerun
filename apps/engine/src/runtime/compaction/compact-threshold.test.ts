@@ -25,16 +25,15 @@ afterEach(() => resetCompactState(state))
 
 // When a conversation is summarised: the model's window, the estimate and the measure of the last run.
 describe('prepareRunHistory', () => {
-    it('returns the history as stored when the model window is unknown', async () => {
+    // A model released after this build compacts on a cautious window rather than never (RER-1465).
+    it('summarises a long history on a model whose window is unknown', async () => {
         state.rows = longHistory()
-        const { ctx, writes } = context('no-such-model')
+        const { ctx } = context('no-such-model')
 
         const history = await prepareRunHistory(ctx, 'system')
 
-        expect(history).toHaveLength(12)
-        expect(state.afterArgs).toEqual([undefined])
-        expect(state.prompts).toHaveLength(0)
-        expect(writes).toHaveLength(0)
+        expect(history.length).toBeLessThan(12)
+        expect(state.prompts).toHaveLength(1)
     })
 
     // RER-314: an earlier summary has no copy to read again, a cut tool result does.

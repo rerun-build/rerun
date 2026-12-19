@@ -175,6 +175,10 @@ export function modelPriceStep(id: string | null | undefined): number | undefine
     return id ? MODEL_PRICE_STEP_TOKENS[id] : undefined
 }
 
+// What a run assumes of a model no catalogue gave a window for: low enough for any model a provider
+// serves today, so its history compacts before the provider refuses it.
+export const UNKNOWN_MODEL_CONTEXT_WINDOW = 128_000
+
 // `provider` is widened to string because the chat gauge reads it back off message metadata,
 // where it survives as a plain string.
 export function modelContextWindow(id: string | null | undefined, provider?: string | null): number | undefined {

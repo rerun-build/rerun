@@ -3,7 +3,7 @@ import { createAnthropic } from '@ai-sdk/anthropic'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createOpenAI } from '@ai-sdk/openai'
 import { generateText, type LanguageModel, type ModelMessage } from 'ai'
-import { modelContextWindow } from '@rerun/contracts'
+import { UNKNOWN_MODEL_CONTEXT_WINDOW, modelContextWindow } from '@rerun/contracts'
 import { COMPACTION_CLI_MAX_TRIGGER_TOKENS, COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens } from './estimate.js'
 import { tailStartIndex } from './split.js'
@@ -63,6 +63,15 @@ describe('compactionThreshold', () => {
             expect(runContextWindow(model, 'kimi')).toBe(240_000)
             expect(compactionThreshold(runContextWindow(model, 'kimi')!, 'kimi', model)).toBe(180_000)
         }
+    })
+
+    // A model released after this build: the window the hub read off the catalogues, else a cautious
+    // one, never none (RER-1465). A model the build knows keeps its own figure.
+    it('gives a model the build has never heard of the window the hub wrote on its connection, else a cautious one', () => {
+        const connection = { id: 'openai', config: { provider: 'openai', modelWindows: { 'gpt-7-nova': 400_000, 'gpt-6-sol': 1 } } } as unknown as Parameters<typeof runContextWindow>[2]
+        expect(runContextWindow('gpt-7-nova', 'openai', connection)).toBe(400_000)
+        expect(runContextWindow('gpt-6-sol', 'openai', connection)).toBe(modelContextWindow('gpt-6-sol', 'openai'))
+        expect(runContextWindow('gpt-7-nova', 'openai')).toBe(UNKNOWN_MODEL_CONTEXT_WINDOW)
     })
 
     // Haiku 5.5 bills every token of a call five times over past 100K of prompt.

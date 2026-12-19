@@ -2,7 +2,7 @@ import { customContextWindow } from '../../connections/custom-catalog.js'
 import type { LoadedConnection } from '../../connections/types.js'
 import { opencodeModel } from '../../connections/opencode-catalog.js'
 import { generateText, type LanguageModelUsage, type ModelMessage } from 'ai'
-import { COMPACTION_FINISH_REASON, RERUN_MODELS, isContextPart, modelContextWindow, modelPriceStep, rerunTierOf, type ContextOccupancy, type Provider } from '@rerun/contracts'
+import { COMPACTION_FINISH_REASON, RERUN_MODELS, isContextPart, modelContextWindow, modelPriceStep, rerunTierOf, UNKNOWN_MODEL_CONTEXT_WINDOW, type ContextOccupancy, type Provider } from '@rerun/contracts'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { workspaceDir } from '../../config/paths.js'
@@ -268,13 +268,15 @@ async function recordCompactionUsage(ctx: RunContext, stepNumber: number, summar
 }
 
 // An OpenCode model OpenCode published after this build is only known to the live catalog, which
-// also has the fresher figure for the others.
-export function runContextWindow(model: string, provider: Provider, connection?: LoadedConnection | null): number | undefined {
-    if (provider === 'opencode') return opencodeModel(model)?.contextWindow ?? modelContextWindow(model, provider)
+// also has the fresher figure for the others. A model released after this build carries the window the
+// hub's daily sweep read off the providers' catalogues, and failing that a cautious one: without a
+// window its history would never compact.
+export function runContextWindow(model: string, provider: Provider, connection?: LoadedConnection | null): number {
     if (provider === 'custom') return customContextWindow(connection, model)
+    const known = provider === 'opencode' ? (opencodeModel(model)?.contextWindow ?? modelContextWindow(model, provider)) : modelContextWindow(model, provider)
     // A model of an organization's catalogue carries the window the hub read off OpenRouter.
-    if (provider === 'rerun') return modelContextWindow(model, provider) ?? rerunCatalogModel(model)?.contextWindow ?? undefined
-    return modelContextWindow(model, provider)
+    const fromHub = provider === 'rerun' ? rerunCatalogModel(model)?.contextWindow : connection?.config.modelWindows?.[model]
+    return known ?? fromHub ?? UNKNOWN_MODEL_CONTEXT_WINDOW
 }
 
 // The model a run is billed for. A box provisioned before the `rerun-max` alias still names the id
@@ -363,7 +365,6 @@ async function historyOf(ctx: RunContext, system: string, { override, signSender
     const { messages: working, lastTurnChars } = withSavedResultsAsPointers(whole, { exists, keepLastTurn })
 
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
-    if (!contextWindow) return working
     const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     // The previous run still sent its own results whole: what of them now goes as a pointer is not counted.

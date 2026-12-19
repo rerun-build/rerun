@@ -426,7 +426,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                       fit: work => {
                           const contextWindow = runContextWindow(model, provider, connection)
                           const whole = [...cached.messages, ...work]
-                          if (!contextWindow || estimateTokens(whole, systemText, toolChars, modelCharsPerToken(billedModel(provider, model))) < compactionThreshold(contextWindow, provider, model)) return work
+                          if (estimateTokens(whole, systemText, toolChars, modelCharsPerToken(billedModel(provider, model))) < compactionThreshold(contextWindow, provider, model)) return work
                           return pruneToolOutputs(work, work.length).messages
                       },
                   })

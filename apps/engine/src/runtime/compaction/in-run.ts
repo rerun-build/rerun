@@ -80,7 +80,6 @@ function cutIndex(view: ModelMessage[], charsPerToken: number): number {
 export function createInRunCompactor(ctx: RunContext, { system, toolChars, override, initialMessages, workspaceState, onSummary, lastCall }: InRunCompactorOptions): InRunCompactor | undefined {
     if (CLI_PROVIDERS.has(ctx.provider)) return undefined
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
-    if (!contextWindow) return undefined
     const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     const estimate = (messages: ModelMessage[], withPrompt = false) => estimateTokens(messages, withPrompt ? system : undefined, withPrompt ? toolChars : 0, charsPerToken)

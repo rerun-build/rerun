@@ -8995,6 +8995,9 @@
                                             }
                                         ]
                                     },
+                                    "catalogSyncedAt": {
+                                        "type": "string"
+                                    },
                                     "contextWindow": {
                                         "exclusiveMinimum": true,
                                         "maximum": 9007199254740991,
@@ -9007,6 +9010,15 @@
                                             "type": "string"
                                         },
                                         "type": "array"
+                                    },
+                                    "modelWindows": {
+                                        "additionalProperties": {
+                                            "exclusiveMinimum": true,
+                                            "maximum": 9007199254740991,
+                                            "minimum": 0,
+                                            "type": "integer"
+                                        },
+                                        "type": "object"
                                     },
                                     "models": {
                                         "items": {

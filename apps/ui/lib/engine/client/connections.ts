@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { customProbeResultSchema, type BoxRoutes, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { customProbeResultSchema, type BoxRoutes, type CustomProbeInput, type CustomProbeResult, type ModelRetirement } from '@rerun/contracts'
 
 import {
     boxConnectionSchema,
@@ -62,6 +62,12 @@ export async function createConnection(conn: EngineConnection, params: CreateBox
 export async function patchConnection(conn: EngineConnection, id: string, patch: UpdateBoxConnectionInput): Promise<BoxConnection> {
     const timeout = patch.baseUrl ? PROBE_TIMEOUT_MS : CONNECTION_WRITE_TIMEOUT_MS
     return request(conn, `/connections/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(patch), signal: AbortSignal.timeout(timeout) }, d => boxConnectionSchema.parse(d))
+}
+
+// Models their provider stopped serving, moved to their successors on every pin of the box. Only a box
+// that lists ENGINE_CAPABILITY_MODEL_CATALOG answers it.
+export async function retireModels(conn: EngineConnection, retirements: ModelRetirement[]): Promise<{ agentsMoved: number }> {
+    return request(conn, '/connections/retired-models', { method: 'POST', body: JSON.stringify({ retirements }), signal: AbortSignal.timeout(CONNECTION_WRITE_TIMEOUT_MS) }, d => z.object({ agentsMoved: z.number() }).parse(d))
 }
 
 export async function probeCustomEndpoint(conn: EngineConnection, input: CustomProbeInput): Promise<CustomProbeResult> {
