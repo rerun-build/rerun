@@ -1,6 +1,8 @@
 import { PAID_DATA_TOOL, stripUntrusted, SUB_RUN_STOPPED_BY_USER, SUB_RUN_TOOL_NAMES } from '@rerun/contracts'
+import { CUSTOM_ENDPOINT_PATIENCE_MS } from '../../agents/custom-endpoint-fetch.js'
 import { abortRun } from '../../runtime/run-control.js'
 import type { AgentRun } from '../../runtime/loop.js'
+import { watchRunActivity } from '../../runtime/run-activity.js'
 import { BLOCKED_SOURCE_PREFIX, isFailureStatus } from '../host-breaker.js'
 import { canonicalBridgeName } from './hitl.js'
 
@@ -149,6 +151,10 @@ type FollowOptions = {
 
 type StreamPart = { type: string; text?: string; toolName?: string; toolCallId?: string; input?: unknown; output?: unknown; error?: unknown }
 
+// A local model behind a custom endpoint sends nothing while it reads a long prompt or waits in its
+// server's queue: it is given the silence each of its steps is given (RER-1411).
+const idleTimeoutFor = (provider: string | undefined): number => (provider === 'custom' ? CUSTOM_ENDPOINT_PATIENCE_MS : SUB_RUN_IDLE_TIMEOUT_MS)
+
 /**
  * Drains a sub-run into `progress` and returns its text. A run that goes silent for the idle timeout,
  * whose parent is stopped, or whose task is stopped by hand, is aborted: a hung provider stream never
@@ -156,10 +162,11 @@ type StreamPart = { type: string; text?: string; toolName?: string; toolCallId?:
  * already said comes back with the stop reason, so the caller keeps the partial work.
  */
 export async function followSubRun(
-    run: Pick<AgentRun, 'result' | 'runId'> & Partial<Pick<AgentRun, 'settled' | 'attempt'>>,
+    run: Pick<AgentRun, 'result' | 'runId'> & Partial<Pick<AgentRun, 'settled' | 'attempt' | 'provider'>>,
     progress: SubRunProgress,
-    { onChange, parentSignal, taskSignal, idleTimeoutMs = SUB_RUN_IDLE_TIMEOUT_MS }: FollowOptions,
+    { onChange, parentSignal, taskSignal, idleTimeoutMs: forcedIdleTimeoutMs }: FollowOptions,
 ): Promise<SubRunOutcome> {
+    let idleTimeoutMs = forcedIdleTimeoutMs ?? idleTimeoutFor(run.provider)
     let stop!: (reason: string) => void
     const stopped = new Promise<{ stopReason: string }>(resolve => {
         stop = stopReason => resolve({ stopReason })
@@ -172,7 +179,9 @@ export async function followSubRun(
         // A run waiting on its own sub-run says nothing until that sub-run ends, and the watcher of
         // that sub-run already stops it if it hangs.
         if ([...openCalls.values()].some(call => SUB_RUN_TOOLS.has(call.tool))) return
-        idleTimer = setTimeout(() => stop(`no activity for ${Math.round(idleTimeoutMs / 60_000)} min, sub-coworker stopped`), idleTimeoutMs)
+        // The patience of a slow endpoint is for its model: a tool that hangs is stopped as on any other.
+        const timeoutMs = forcedIdleTimeoutMs ?? (openCalls.size > 0 ? SUB_RUN_IDLE_TIMEOUT_MS : idleTimeoutMs)
+        idleTimer = setTimeout(() => stop(`no activity for ${Math.round(timeoutMs / 60_000)} min, sub-coworker stopped`), timeoutMs)
         idleTimer.unref?.()
     }
     const onParentAbort = () => stop(SUB_RUN_STOPPED_WITH_CALLER)
@@ -187,6 +196,10 @@ export async function followSubRun(
     let text = ''
     let streamError: string | undefined
     armIdleTimer()
+    const stopWatchingActivity = watchRunActivity(run.runId, () => {
+        progress.lastActivityAt = Date.now()
+        armIdleTimer()
+    })
     try {
         while (true) {
             const next = await Promise.race([iterator.next(), stopped])
@@ -202,6 +215,8 @@ export async function followSubRun(
                     attempt = ended.next
                     iterator = (attempt.result.fullStream as AsyncIterable<StreamPart>)[Symbol.asyncIterator]()
                     streamError = undefined
+                    idleTimeoutMs = forcedIdleTimeoutMs ?? idleTimeoutFor(attempt.provider)
+                    armIdleTimer()
                     continue
                 }
                 if ('stopReason' in ended) {
@@ -229,6 +244,7 @@ export async function followSubRun(
             onChange()
         }
     } finally {
+        stopWatchingActivity()
         clearTimeout(idleTimer)
         parentSignal?.removeEventListener('abort', onParentAbort)
         taskSignal?.removeEventListener('abort', onTaskAbort)

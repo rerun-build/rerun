@@ -1,3 +1,5 @@
+import { streamText } from 'ai'
+import { convertArrayToReadableStream, MockLanguageModelV3 } from 'ai/test'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const aborted: string[] = []
@@ -11,6 +13,8 @@ vi.mock('../../runtime/run-control.js', () => ({
 const { followSubRun, snapshotSubRun, beginSubRun, abortSubRun, registerSubRunStop, unregisterSubRunStop, renderSubRunOutcome, summarizeToolInput, isFailureResult, SUB_RUN_IDLE_TIMEOUT_MS, SUB_RUN_STOPPED_WITH_CALLER, endSubRun } = await import('./sub-run-watch.js')
 const { SUB_RUN_STOPPED_BY_USER } = await import('@rerun/contracts')
 const { BLOCKED_SOURCE_PREFIX } = await import('../host-breaker.js')
+const { CUSTOM_ENDPOINT_PATIENCE_MS } = await import('../../agents/custom-endpoint-fetch.js')
+const { noteRunActivity } = await import('../../runtime/run-activity.js')
 type SubRunProgress = import('./sub-run-watch.js').SubRunProgress
 
 type Part = { type: string; text?: string; toolName?: string; toolCallId?: string; input?: unknown; output?: unknown; error?: unknown }
@@ -226,6 +230,86 @@ describe('followSubRun', () => {
             end()
         })
         await expect(followSubRun(run, freshProgress(), { onChange: () => {} })).resolves.toEqual({ text: '', stopReason: '401 unauthorized' })
+    })
+
+    // RER-1411: a local model on a custom endpoint sends nothing while it reads a long prompt.
+    describe('on a custom endpoint', () => {
+        const PREFILL_MS = 16 * 60_000
+
+        it('waits for a model that reads its prompt for 16 min, then answers', async () => {
+            const model = new MockLanguageModelV3({
+                doStream: async () => {
+                    await new Promise(resolve => setTimeout(resolve, PREFILL_MS))
+                    return {
+                        stream: convertArrayToReadableStream([
+                            { type: 'stream-start', warnings: [] },
+                            { type: 'text-start', id: 't' },
+                            { type: 'text-delta', id: 't', delta: 'report done' },
+                            { type: 'text-end', id: 't' },
+                            { type: 'finish', finishReason: { unified: 'stop', raw: 'stop' }, usage: { inputTokens: { total: 20_000, noCache: 20_000, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 3, text: 3, reasoning: 0 } } },
+                        ]),
+                    }
+                },
+            })
+            const run = { runId: 'child-run', provider: 'custom', result: streamText({ model, prompt: 'write the report' }) } as unknown as Parameters<typeof followSubRun>[0]
+            const following = followSubRun(run, freshProgress(), { onChange: () => {} })
+            await vi.advanceTimersByTimeAsync(PREFILL_MS + 1000)
+            await expect(following).resolves.toEqual({ text: 'report done' })
+            expect(aborted).toEqual([])
+        })
+
+        it('still stops a run silent for as long as the endpoint is given', async () => {
+            const run = { ...scriptedRun(() => {}), provider: 'custom' }
+            const following = followSubRun(run, freshProgress(), { onChange: () => {} })
+            await vi.advanceTimersByTimeAsync(CUSTOM_ENDPOINT_PATIENCE_MS - 1000)
+            expect(aborted).toEqual([])
+            await vi.advanceTimersByTimeAsync(1000)
+            await expect(following).resolves.toEqual({ text: '', stopReason: 'no activity for 60 min, sub-coworker stopped' })
+            expect(aborted).toEqual(['child-run'])
+        })
+
+        it('stops a tool that hangs after 15 min, as on any other provider', async () => {
+            const run = { ...scriptedRun(push => push(call('c1', 'shell_exec', { command: 'sleep infinity' }))), provider: 'custom' }
+            const following = followSubRun(run, freshProgress(), { onChange: () => {} })
+            await vi.advanceTimersByTimeAsync(SUB_RUN_IDLE_TIMEOUT_MS)
+            await expect(following).resolves.toEqual({ text: '', stopReason: 'no activity for 15 min, sub-coworker stopped' })
+        })
+
+        it('gives the prompt read after a summary between two steps its own 60 min', async () => {
+            const run = { ...scriptedRun(() => {}), provider: 'custom' }
+            const progress = freshProgress()
+            const following = followSubRun(run, progress, { onChange: () => {} })
+            await vi.advanceTimersByTimeAsync(40 * 60_000)
+            noteRunActivity('child-run')
+            expect(progress.lastActivityAt).toBe(Date.now())
+            await vi.advanceTimersByTimeAsync(CUSTOM_ENDPOINT_PATIENCE_MS - 1000)
+            expect(aborted).toEqual([])
+            await vi.advanceTimersByTimeAsync(1000)
+            await expect(following).resolves.toEqual({ text: '', stopReason: 'no activity for 60 min, sub-coworker stopped' })
+        })
+
+        it('keeps 15 min on any other provider', async () => {
+            const run = { ...scriptedRun(() => {}), provider: 'openrouter' }
+            const following = followSubRun(run, freshProgress(), { onChange: () => {} })
+            await vi.advanceTimersByTimeAsync(SUB_RUN_IDLE_TIMEOUT_MS)
+            await expect(following).resolves.toEqual({ text: '', stopReason: 'no activity for 15 min, sub-coworker stopped' })
+        })
+
+        it('watches a backup that takes over with the backup provider timeout', async () => {
+            const backup = { ...scriptedRun(() => {}), provider: 'openrouter' }
+            let endFirst!: () => void
+            const first = {
+                ...scriptedRun((_, end) => {
+                    endFirst = end
+                }),
+                provider: 'custom',
+                attempt: Promise.resolve({ kind: 'handover' as const, next: backup }),
+            } as unknown as Parameters<typeof followSubRun>[0]
+            const following = followSubRun(first, freshProgress(), { onChange: () => {} })
+            endFirst()
+            await vi.advanceTimersByTimeAsync(SUB_RUN_IDLE_TIMEOUT_MS)
+            await expect(following).resolves.toEqual({ text: '', stopReason: 'no activity for 15 min, sub-coworker stopped' })
+        })
     })
 })
 

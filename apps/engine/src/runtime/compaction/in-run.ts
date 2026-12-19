@@ -9,6 +9,7 @@ import type { MessageRow } from '../../db/schema.js'
 import { newId } from '../../lib/ids.js'
 import type { RunContext } from '../context.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
+import { noteRunActivity } from '../run-activity.js'
 import { billedModel, checkedSummary, compactionThreshold, runContextWindow, summarizeConversation, summaryMessageOf, SUMMARY_PREAMBLE } from './compact.js'
 import { COMPACTION_TAIL_TOKEN_BUDGET } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
@@ -134,6 +135,7 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
 
         const checkpointId = newId()
         ctx.writer?.write({ type: 'data-compaction', id: checkpointId, data: { status: 'running' } })
+        noteRunActivity(ctx.runId)
         try {
             const call = lastCall?.()
             const summary = await summarizeConversation(ctx, override, view.slice(0, cut), threshold, stepNumber, call ? { call: () => call, conversation: view } : undefined)
@@ -151,6 +153,8 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
             ctx.writer?.write({ type: 'data-compaction', id: checkpointId, data: { status: 'error' } })
             ctx.logger.error({ agent: ctx.agent.id, run: ctx.runId, err: error }, 'mid-run compaction failed')
             return kept
+        } finally {
+            noteRunActivity(ctx.runId)
         }
     }
 }

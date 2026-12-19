@@ -46,6 +46,7 @@ const { afterEach, describe, expect, it } = await import('vitest')
 const { thoughtsOf } = await import('../__fixtures__/thoughts.js')
 const { withoutReasoning } = await import('../replayed-reasoning.js')
 const { createInRunCompactor, IN_RUN_SUMMARY_PREAMBLE, turnIndexOf } = await import('./in-run.js')
+const { watchRunActivity } = await import('../run-activity.js')
 
 // gpt-4o's window is 128k, so the run is compacted past 96k estimated tokens.
 const OUTPUT = 40_000
@@ -311,6 +312,22 @@ describe('createInRunCompactor', () => {
         await compact({ messages: runOf(9), steps: noSteps, stepNumber: 9 })
         expect(state.prompts).toHaveLength(2)
         expect(writes.filter(w => w.data.status === 'done')).toHaveLength(2)
+    })
+
+    // RER-1411: a summary sends nothing down the run's stream, which the watcher of a sub-coworker reads.
+    it('tells the watcher of the run it is at work as a summary starts and once it is done or failed', async () => {
+        const noted: number[] = []
+        const stopWatching = watchRunActivity('run-1', () => noted.push(state.prompts.length))
+        try {
+            await compactorFor(context().ctx)({ messages: runOf(12), steps: noSteps, stepNumber: 12 })
+            expect(noted).toEqual([0, 1])
+
+            state.summaries = [new Error('model overloaded')]
+            await compactorFor(context().ctx)({ messages: runOf(12), steps: noSteps, stepNumber: 12 })
+            expect(noted).toEqual([0, 1, 1, 2])
+        } finally {
+            stopWatching()
+        }
     })
 
     it('goes on uncompacted after a failed summary and waits for the run to grow before trying again', async () => {
