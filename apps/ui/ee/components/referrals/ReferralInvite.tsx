@@ -12,7 +12,7 @@ export async function ReferralInvite({ referrer }: { referrer: Referrer }) {
             </span>
             <div className="min-w-0">
                 <p className="truncate text-sm font-medium">{referrer.firstName ? t('invited', { name: referrer.firstName }) : t('invitedByFriend')}</p>
-                <p className="text-xs text-muted-foreground">{t('secondMonthFree')}</p>
+                <p className="text-xs text-muted-foreground">{t('monthOffered')}</p>
             </div>
         </div>
     )

@@ -1,17 +1,45 @@
 import type { Database } from '@/app/api/database.types'
 import { resolveMemberIdentities } from '@/app/api/_services/members.service'
-import { REFERRAL_FRIENDS_SHOWN, REFERRAL_MONTHS_CAP, REFERRAL_STATUS_ORDER, referralLink, referralStatus, type ReferralOverview } from '@/ee/lib/billing/referral'
+import { REFERRAL_FRIENDS_SHOWN, REFERRAL_MILESTONES, REFERRAL_MONTHS_CAP, REFERRAL_STATUS_ORDER, referralLink, referralStatus, type ReferralOverview } from '@/ee/lib/billing/referral'
 import { baseItemCents, idOf, intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
 import { paidPlanInvoiceWorkspace } from '@/ee/services/billing'
 import { ensureReferralCode } from '@/ee/services/referral-attach.service'
 import { getAppOrigin } from '@/lib/app-origin'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { basePriceCents } from '@/ee/lib/billing/plans'
+import { basePriceCents, isLifetimePlan } from '@/ee/lib/billing/plans'
+import { workspaceBrand } from '@/lib/brand/workspace'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
+import { isWhiteLabel, type ReferralView } from '@rerun/contracts'
 import type { User } from '@supabase/supabase-js'
 import type Stripe from 'stripe'
 
 type ReferralUpdate = Database['public']['Tables']['referrals']['Update']
+
+type ReferralUser = Pick<User, 'id' | 'app_metadata' | 'user_metadata' | 'email'>
+
+export type ReferrerWorkspace = { id: number; plan: string | null; subscription_status: string | null; stripe_customer_id: string | null; organization_id?: string | null }
+
+// Refer a friend is for a paying Stripe subscriber of Rerun itself, as the workspace menu offers it.
+async function canRefer(workspace: ReferrerWorkspace): Promise<boolean> {
+    if (isManagedWorkspace(workspace) || isLifetimePlan(workspace)) return false
+    if (workspace.subscription_status !== 'active' || !workspace.stripe_customer_id) return false
+    return !isWhiteLabel(await workspaceBrand(workspace.id))
+}
+
+// The overview as the app reads it, null where the workspace cannot refer.
+export async function referralViewFor(workspace: ReferrerWorkspace, user: ReferralUser): Promise<ReferralView | null> {
+    if (!(await canRefer(workspace))) return null
+    const overview = await getReferralOverview(workspace.id, user)
+    const url = new URL(overview.link)
+    const code = url.pathname.split('/').pop() ?? ''
+    return { ...overview, host: `${url.host}${url.pathname.slice(0, -code.length)}`, code, milestones: [...REFERRAL_MILESTONES] }
+}
+
+// The code a shared page sends its visitors through, null where the workspace cannot refer.
+export async function referralCodeFor(workspace: ReferrerWorkspace, user: ReferralUser): Promise<string | null> {
+    return (await canRefer(workspace)) ? ensureReferralCode(workspace.id, user) : null
+}
 
 // Only the friends shown by name cost an auth read each: a link shared widely brings hundreds.
 export async function getReferralOverview(workspaceId: number, user: Pick<User, 'id' | 'app_metadata' | 'user_metadata' | 'email'>): Promise<ReferralOverview> {

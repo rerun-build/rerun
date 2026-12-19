@@ -29,6 +29,7 @@ import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
 import { markWhatsNewSeenSchema, whatsNewFeedSchema, whatsNewQuerySchema } from './whats-new.js'
+import { referralViewSchema } from './referral.js'
 import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
 import { freeMachineStorageRequestSchema, machineStorageQuerySchema, machineStorageViewSchema } from './storage.js'
 import {
@@ -444,6 +445,8 @@ export const mobileApi = {
     // and one more show, kept before it opens and refused while the last one is too recent.
     getPlanNudge: hubEndpoint({ method: 'GET', path: '/api/v1/plan-nudge', response: planNudgeStateSchema }),
     recordPlanNudgeShown: hubEndpoint({ method: 'POST', path: '/api/v1/plan-nudge', response: planNudgeRecordSchema }),
+    // Refer a friend: the caller's link and the friends it brought. 404 where the workspace cannot refer.
+    getReferral: hubEndpoint({ method: 'GET', path: '/api/v1/referral', response: referralViewSchema, errors: { 404: hubErrorSchema } }),
 
     // The What's new sheet: the announcements written for the phone, and the cursor of what was read there.
     getWhatsNew: hubEndpoint({ method: 'GET', path: '/api/v1/changelog', query: whatsNewQuerySchema, response: whatsNewFeedSchema }),
