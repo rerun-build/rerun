@@ -108,9 +108,6 @@ const NAMES_ALLOWED: Record<string, string> = {
 
 const READS_A_NAME = new Set(['getUserById', 'listUsers', 'resolveMemberIdentities', 'displayNameOf', 'accountEmail'])
 
-// Names read past the brand, each one shown to a client: RER-1468 moves them onto resolveWorkspaceIdentities.
-const KNOWN_LEAKS = new Set(['app/api/_services/approver.service.ts', 'app/api/_actions/approver.actions.ts', 'app/api/_services/coworker-share.service.ts'])
-
 // Build an actor only to compute what someone reaches: it signs nothing.
 const UNSIGNED_ACTORS = new Set(['app/api/_actions/space-access.actions.ts', 'app/api/_auth/box-reach.ts'])
 
@@ -144,8 +141,8 @@ describe('the source', () => {
                 if (ts.isCallExpression(node) && READS_A_NAME.has(called(node))) found.add(name)
             })
         }
-        const unexpected = [...found].filter(name => !(name in NAMES_ALLOWED) && !KNOWN_LEAKS.has(name))
-        const stale = [...Object.keys(NAMES_ALLOWED), ...KNOWN_LEAKS].filter(name => !found.has(name) && appSources.some(file => file.name === name))
+        const unexpected = [...found].filter(name => !(name in NAMES_ALLOWED))
+        const stale = Object.keys(NAMES_ALLOWED).filter(name => !found.has(name) && appSources.some(file => file.name === name))
         expect({ unexpected, stale }).toEqual({ unexpected: [], stale: [] })
     })
 

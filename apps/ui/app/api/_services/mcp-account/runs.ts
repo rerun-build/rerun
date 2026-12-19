@@ -115,7 +115,7 @@ export const runTools: Record<string, AccountToolHandler> = {
         const awaited = await refusedForApprover(res)
         if (awaited) {
             discardBody(res)
-            throw new Error(`${(await approverOnlyRefusal(awaited)).error} They answer the card with answer_card; nothing else goes into this conversation until then.`)
+            throw new Error(`${(await approverOnlyRefusal(awaited, conn.workspaceId)).error} They answer the card with answer_card; nothing else goes into this conversation until then.`)
         }
         if (!res.ok) throw new Error(`The coworker could not be reached: ${res.status} ${await res.text().catch(() => '')}`.trim())
 

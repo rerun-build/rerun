@@ -79,7 +79,7 @@ export async function sendTurn(turn: Turn): Promise<Response> {
         const approver = await refusedForApprover(engineRes)
         if (approver) {
             discardBody(engineRes)
-            return Response.json(await approverOnlyRefusal(approver), { status: 403 })
+            return Response.json(await approverOnlyRefusal(approver, target.conn.workspaceId), { status: 403 })
         }
 
         // The engine allows a single live run per conversation. A 409 means this send raced one that

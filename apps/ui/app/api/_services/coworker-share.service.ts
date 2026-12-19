@@ -5,7 +5,7 @@ import { randomBytes } from 'node:crypto'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { usableCoworkerRow } from '@/app/api/_services/board-agents.service'
-import { resolveMemberIdentities } from '@/app/api/_services/members.service'
+import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { workspaceAppUrl } from '@/lib/brand/workspace'
 import { buildCoworkerShareStats } from '@/lib/coworker-share/build'
@@ -15,7 +15,7 @@ import { loadServiceCatalog } from '@/lib/templates/catalog'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { referralCodeFor } from '@rerun/cloud/billing.server'
-import { validTimeZone, type CoworkerShareView, type EngineRewind } from '@rerun/contracts'
+import { ORGANIZATION_AUTHOR_ID, validTimeZone, type CoworkerShareView, type EngineRewind } from '@rerun/contracts'
 
 type ShareInsert = Database['public']['Tables']['coworker_shares']['Insert']
 type ShareUpdate = Database['public']['Tables']['coworker_shares']['Update']
@@ -71,9 +71,12 @@ const pageUrl = async (workspaceId: number, slug: string) => `${await workspaceA
 // The address as the cards print it: no scheme.
 const printed = (url: string) => url.replace(/^https?:\/\//, '')
 
-async function ownerName(userId: string | null, fallback: string): Promise<string> {
+// A member signs with their first name; the team of the organization that runs the workspace with
+// its whole brand.
+async function ownerName(workspaceId: number, userId: string | null, fallback: string): Promise<string> {
     if (!userId) return fallback
-    const identity = (await resolveMemberIdentities(createServiceRoleClient(), [userId])).get(userId)
+    const identity = (await resolveWorkspaceIdentities(createServiceRoleClient(), workspaceId, [userId])).get(userId)
+    if (identity?.id === ORGANIZATION_AUTHOR_ID) return identity.name || fallback
     return identity?.name?.split(/\s+/)[0] || fallback
 }
 
@@ -97,7 +100,7 @@ async function liveStats(share: ShareRow, { requireEngine = false } = {}): Promi
     if (!agent || agent.workspace_id !== share.workspace_id) return null
     const [read, owner, link] = await Promise.all([
         agent.engine_agent_id ? engineNumbers(share.workspace_id, agent.engine_agent_id, new Date(agent.created_at).toISOString(), { retryFailed: requireEngine }) : null,
-        ownerName(share.created_by, workspace?.name ?? ''),
+        ownerName(share.workspace_id, share.created_by, workspace?.name ?? ''),
         pageUrl(share.workspace_id, share.slug),
     ])
     if (requireEngine && read?.failed) throw new CoworkerNumbersUnavailableError()

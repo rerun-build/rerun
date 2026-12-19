@@ -255,7 +255,7 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
     // The conversation waits on an approval addressed to someone else: only they answer it.
     if (awaited) {
         await react(botToken, event.channel, event.ts, 'hourglass_flowing_sand')
-        await postInThread(botToken, event.channel, replyThread, (await approverOnlyRefusal(awaited)).error, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
+        await postInThread(botToken, event.channel, replyThread, (await approverOnlyRefusal(awaited, connection.workspace_id)).error, decision.hops + 1).catch(err => reportBestEffortFailure(err, 'slack reply not posted'))
         return
     }
     if (res.status === 409) {

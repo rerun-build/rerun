@@ -7,7 +7,11 @@ const state = vi.hoisted(() => ({ db: null as unknown, patched: [] as unknown[] 
 vi.mock('server-only', () => ({}))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => (state.db as ReturnType<typeof fakeSupabase>).client }))
 vi.mock('@/lib/engine/client', () => ({ patchAgent: async (_conn: unknown, engineAgentId: string, patch: unknown) => void state.patched.push([engineAgentId, patch]) }))
-vi.mock('@/app/api/_services/members.service', () => ({ resolveMemberIdentities: async (_db: unknown, ids: string[]) => new Map(ids.map(id => [id, { email: null, name: 'Can Demir', avatarUrl: null }])) }))
+// The organization's team answers to its brand in the workspace it runs, its clients to their own name.
+vi.mock('@/app/api/_services/members.service', () => ({
+    resolveWorkspaceIdentities: async (_db: unknown, workspaceId: number, ids: string[]) =>
+        new Map(ids.map(id => [id, id === 'user-staff' && workspaceId === 31 ? { id: 'organization', email: null, name: 'Northwind Studio', avatarUrl: 'https://cdn.test/northwind.png' } : { id, email: null, name: 'Can Demir', avatarUrl: null }])),
+}))
 
 const { approvalsAddressedToOthers, approverOnlyRefusal, heldApprover, refusedForApprover, releaseDepartedApprover, startPastDepartedApprover } = await import('./approver.service')
 
@@ -52,7 +56,17 @@ describe('the refusal of an engine for a card addressed to someone else', () => 
 
     it('says who answers, under the name the workspace knows them by', async () => {
         world()
-        expect(await approverOnlyRefusal({ id: CAN, name: 'Can' })).toMatchObject({ code: 'approverOnly', params: { name: 'Can Demir' } })
+        expect(await approverOnlyRefusal({ id: CAN, name: 'Can' }, WORKSPACE)).toMatchObject({ code: 'approverOnly', params: { name: 'Can Demir' } })
+    })
+
+    it('says the brand when the approver is of the organization that runs the workspace', async () => {
+        world()
+        expect(await approverOnlyRefusal({ id: 'user-staff', name: 'Sam' }, WORKSPACE)).toMatchObject({ code: 'approverOnly', params: { name: 'Northwind Studio' } })
+    })
+
+    it('keeps the name the coworker was given when the workspace is not known', async () => {
+        world()
+        expect(await approverOnlyRefusal({ id: CAN, name: 'Can' }, undefined)).toMatchObject({ code: 'approverOnly', params: { name: 'Can' } })
     })
 })
 

@@ -6,7 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { membersReachingBox } from '@/app/api/_auth/box-reach'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
-import { resolveMemberIdentities } from '@/app/api/_services/members.service'
+import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
 import { patchAgent } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { refusal, type ActionRefusal } from '@/lib/i18n/action-error'
@@ -58,9 +58,10 @@ export async function startPastDepartedApprover(conn: EngineConnection, engineAg
     return send()
 }
 
-// The refusal a member reads, under the approver's name as the workspace knows it now.
-export async function approverOnlyRefusal(approver: Approver): Promise<ActionRefusal> {
-    const identity = (await resolveMemberIdentities(createServiceRoleClient(), [approver.id])).get(approver.id)
+// The refusal a member reads, under the approver's name as the workspace knows it now: the brand for
+// the team of the organization that runs it. Without the workspace, the name the coworker was given.
+export async function approverOnlyRefusal(approver: Approver, workspaceId: number | undefined): Promise<ActionRefusal> {
+    const identity = workspaceId ? (await resolveWorkspaceIdentities(createServiceRoleClient(), workspaceId, [approver.id])).get(approver.id) : null
     return refusal('approverOnly', { name: identity?.name ?? approver.name })
 }
 

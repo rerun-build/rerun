@@ -26,7 +26,11 @@ vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => client
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: vi.fn() }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<object>()), readEngineRewind: vi.fn() }))
 vi.mock('@/app/api/_services/board-agents.service', () => ({ usableCoworkerRow: vi.fn() }))
-vi.mock('@/app/api/_services/members.service', () => ({ resolveMemberIdentities: async () => new Map() }))
+// The organization's team answers to its brand in the workspace it runs, its clients to their own name.
+vi.mock('@/app/api/_services/members.service', () => ({
+    resolveWorkspaceIdentities: async (_db: unknown, workspaceId: number, ids: string[]) =>
+        new Map(ids.map(id => [id, id === 'user-staff' && workspaceId === 7 ? { id: 'organization', email: null, name: 'Northwind Studio', avatarUrl: null } : { id, email: null, name: 'Lina Okafor', avatarUrl: null }])),
+}))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ findWorkspaceEngine: async () => ({ conn: {} }) }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceAppUrl: async () => 'https://app.rerun.build' }))
 vi.mock('@/lib/templates/catalog', () => ({ loadServiceCatalog: async () => new Map() }))
@@ -94,5 +98,22 @@ describe('the numbers of a shared coworker', () => {
         vi.mocked(readEngineRewind).mockResolvedValue(numbers('atlas'))
         expect(await shareCoworker(ctx, agentId)).toBe('https://app.rerun.build/c/k7f3q2')
         expect(updates).toEqual([expect.objectContaining({ stats: expect.objectContaining({ runs: 40 }) })])
+    })
+})
+
+describe('who signs a shared coworker', () => {
+    it('is the first name of the member who shares it', async () => {
+        const agentId = coworker('lina')
+        vi.mocked(readEngineRewind).mockResolvedValue(numbers('lina'))
+        await shareCoworker(ctx, agentId)
+        expect(updates).toEqual([expect.objectContaining({ stats: expect.objectContaining({ owner: 'Lina' }) })])
+    })
+
+    it('is the whole brand when the team of the organization that runs the workspace shares it', async () => {
+        const agentId = coworker('northwind')
+        vi.mocked(readEngineRewind).mockResolvedValue(numbers('northwind'))
+        const staff = { workspace: { id: WORKSPACE_ID }, userId: 'user-staff', authUser: { id: 'user-staff' }, organizationStaff: true } as unknown as WorkspaceContext
+        await shareCoworker(staff, agentId)
+        expect(updates).toEqual([expect.objectContaining({ created_by: 'user-staff', stats: expect.objectContaining({ owner: 'Northwind Studio' }) })])
     })
 })

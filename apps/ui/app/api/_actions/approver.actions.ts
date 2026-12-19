@@ -6,7 +6,7 @@ import { earliestAdminFirst, requireWorkspaceContext } from '@/app/api/_auth/own
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { heldApprover } from '@/app/api/_services/approver.service'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
-import { resolveMemberIdentities } from '@/app/api/_services/members.service'
+import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
 import { listMentionMembers } from '@/app/api/_services/mention.service'
 import type { ApproverMember } from '@/components/agent/ApproverSetting'
 import { getAgent as engineGetAgent, supportsApprover } from '@/lib/engine/client'
@@ -46,7 +46,7 @@ export async function getAwaitedApproverAction(agentId: string, approverId: stri
         if (configured?.id !== approverId) return null
         const approver = await heldApprover(conn, engineAgentId, configured)
         if (!approver) return null
-        const identity = (await resolveMemberIdentities(createServiceRoleClient(), [approver.id])).get(approver.id)
+        const identity = (await resolveWorkspaceIdentities(createServiceRoleClient(), ctx.workspace.id, [approver.id])).get(approver.id)
         return { name: identity?.name ?? approver.name, photo: identity?.avatarUrl ?? null }
     } catch {
         return null

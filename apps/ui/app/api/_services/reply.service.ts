@@ -66,7 +66,7 @@ export async function replyAs(actor: UserActor, author: MessageAuthor, sessionId
         const body = await response.text().catch(() => '')
         await giveBack()
         if (archived) throw new ApiError(409, refusal('conversationArchived'))
-        if (stillRefused) throw new ApiError(403, await approverOnlyRefusal(stillRefused))
+        if (stillRefused) throw new ApiError(403, await approverOnlyRefusal(stillRefused, target.conn.workspaceId))
         if (response.status === 409) throw toolCallId ? alreadyAnswered() : new ApiError(409, refusal('coworkerStillWorking'))
         if (response.status === 404 && body.includes(ENGINE_SESSION_NOT_FOUND)) throw new ApiError(404, refusal('conversationNotFound'))
         throw new ApiError(502, refusal('boxDidNotAnswer'))
