@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Alert, TextInput, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { createBrainSkill, deleteBrainSkill, fetchBrainSkills, fetchShareableSkills, setBrainSkillAudience, shareSkillToBrain, updateBrainSkill } from '@/api/brain'
+import { createBrainSkill, deleteBrainSkill, fetchBrainSkillRevisions, fetchBrainSkills, fetchShareableSkills, setBrainSkillAudience, setBrainSkillJoinLock, shareSkillToBrain, updateBrainSkill } from '@/api/brain'
 import { BRAIN, BrainHeader, BrainScroll, BrainSectionHeader, Chip, EmptyState, LargeTitle, PropRow, TreeRow } from '@/components/brain/BrainParts'
 import { RowsSkeleton } from '@/components/brain/BrainScreen'
 import { authorLabel } from '@/components/brain/PageScreen'
@@ -13,6 +13,7 @@ import { refreshBrain, useBrain, useBrainRead } from '@/components/brain/useBrai
 import { AppText } from '@/components/ui/AppText'
 import { CircleTrigger, MenuItem, MenuSection, MenuToggle, NativeMenu } from '@/components/ui/NativeMenu'
 import { PillButton } from '@/components/ui/PillButton'
+import { Switch } from '@/components/ui/Switch'
 import { TextField } from '@/components/ui/TextField'
 import { useTheme } from '@/theme/theme'
 import { fonts, spacing } from '@/theme/tokens'
@@ -40,11 +41,22 @@ export function SkillScreen({ slug }: { slug: string }) {
         }
         setBody(null)
         void view.reload()
+        if (view.value?.historyAvailable) void refreshBrain(caller, `skill-revisions:${slug}`, current => fetchBrainSkillRevisions(current, slug))
     }
     const setAudience = async (audience: { boxes: string[]; coworkers: string[] } | null) => {
         if (!caller) return
         try {
             await setBrainSkillAudience(caller, slug, audience)
+        } catch {
+            return failed()
+        }
+        void view.reload()
+    }
+    // On: a coworker outside who uses the skill may add itself to it.
+    const setSelfJoin = async (open: boolean) => {
+        if (!caller) return
+        try {
+            await setBrainSkillJoinLock(caller, slug, !open)
         } catch {
             return failed()
         }
@@ -105,6 +117,11 @@ export function SkillScreen({ slug }: { slug: string }) {
                                     <AppText variant="callout">{audienceLabel}</AppText>
                                 )}
                             </PropRow>
+                            {view.value?.historyAvailable && audience !== null && (
+                                <PropRow icon="user-plus" label={t('skill.selfJoin')}>
+                                    <Switch value={!skill.joinLocked} onValueChange={open => void setSelfJoin(open)} accessibilityLabel={t('skill.selfJoin')} />
+                                </PropRow>
+                            )}
                             {skill.author && (
                                 <PropRow icon="user" label={t('page.addedBy')}>
                                     <AppText variant="callout">{authorLabel(parseBrainAuthor(skill.author), t)}</AppText>
@@ -130,6 +147,7 @@ export function SkillScreen({ slug }: { slug: string }) {
                     ) : skill ? (
                         <NativeMenu glass="circle" label={t('page.more')} trigger={<CircleTrigger symbol="ellipsis" />}>
                             <MenuItem label={t('skill.edit')} icon="pencil" onPress={() => setBody(skill.body)} />
+                            {view.value?.historyAvailable && <MenuItem label={t('page.history')} icon="history" onPress={() => router.push({ pathname: '/brain/skill-history/[slug]', params: { slug } })} />}
                             <MenuSection>
                                 <MenuItem label={t('page.delete')} icon="trash" destructive onPress={remove} />
                             </MenuSection>

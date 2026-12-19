@@ -121,7 +121,10 @@
         "empty": "以前のバージョンはありません",
         "restore": "復元",
         "restoreTitle": "このバージョンを復元しますか？",
-        "cancel": "キャンセル"
+        "cancel": "キャンセル",
+        "outside": "Brain外",
+        "undone": "取り消し済み",
+        "removed": "スキルを削除しました"
     },
     "box": {
         "readBy": "閲覧できるメンバー",
@@ -132,7 +135,8 @@
         "everyone": "全員",
         "nobody": "なし",
         "edit": "編集",
-        "deleteTitle": "「{name}」を削除しますか？"
+        "deleteTitle": "「{name}」を削除しますか？",
+        "selfJoin": "自動参加"
     },
     "share": {
         "empty": "共有できるスキルはありません",

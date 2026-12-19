@@ -121,7 +121,10 @@
         "empty": "Предыдущих версий нет",
         "restore": "Восстановить",
         "restoreTitle": "Восстановить эту версию?",
-        "cancel": "Отмена"
+        "cancel": "Отмена",
+        "outside": "Вне Brain",
+        "undone": "Отменено",
+        "removed": "Навык удалён"
     },
     "box": {
         "readBy": "Читают",
@@ -132,7 +135,8 @@
         "everyone": "Все",
         "nobody": "Никто",
         "edit": "Изменить",
-        "deleteTitle": "Удалить «{name}»?"
+        "deleteTitle": "Удалить «{name}»?",
+        "selfJoin": "Самодобавление"
     },
     "share": {
         "empty": "Нет навыков для публикации",

@@ -121,7 +121,10 @@
         "empty": "Nessuna versione precedente",
         "restore": "Ripristina",
         "restoreTitle": "Ripristinare questa versione?",
-        "cancel": "Annulla"
+        "cancel": "Annulla",
+        "outside": "Fuori dal Brain",
+        "undone": "Annullata",
+        "removed": "Skill rimossa"
     },
     "box": {
         "readBy": "Letto da",
@@ -132,7 +135,8 @@
         "everyone": "Tutti",
         "nobody": "Nessuno",
         "edit": "Modifica",
-        "deleteTitle": "Eliminare «{name}»?"
+        "deleteTitle": "Eliminare «{name}»?",
+        "selfJoin": "Aggiunta autonoma"
     },
     "share": {
         "empty": "Nessuna skill da condividere",

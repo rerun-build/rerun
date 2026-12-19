@@ -121,7 +121,10 @@
         "empty": "אין גרסה קודמת",
         "restore": "לשחזר",
         "restoreTitle": "לשחזר את הגרסה הזו?",
-        "cancel": "לבטל"
+        "cancel": "לבטל",
+        "outside": "מחוץ ל-Brain",
+        "undone": "בוטל",
+        "removed": "המיומנות הוסרה"
     },
     "box": {
         "readBy": "נקרא על ידי",
@@ -132,7 +135,8 @@
         "everyone": "כולם",
         "nobody": "אף אחד",
         "edit": "לערוך",
-        "deleteTitle": "למחוק את “{name}”?"
+        "deleteTitle": "למחוק את “{name}”?",
+        "selfJoin": "הצטרפות עצמית"
     },
     "share": {
         "empty": "אין מיומנות לשיתוף",

@@ -121,7 +121,10 @@
         "empty": "Nicio versiune anterioară",
         "restore": "Restaurați",
         "restoreTitle": "Restaurați această versiune?",
-        "cancel": "Anulați"
+        "cancel": "Anulați",
+        "outside": "În afara Brain",
+        "undone": "Anulat",
+        "removed": "Skill eliminat"
     },
     "box": {
         "readBy": "Citit de",
@@ -132,7 +135,8 @@
         "everyone": "Toți",
         "nobody": "Nimeni",
         "edit": "Editați",
-        "deleteTitle": "Ștergeți „{name}”?"
+        "deleteTitle": "Ștergeți „{name}”?",
+        "selfJoin": "Auto-adăugare"
     },
     "share": {
         "empty": "Niciun skill de partajat",

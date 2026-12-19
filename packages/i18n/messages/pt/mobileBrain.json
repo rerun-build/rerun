@@ -121,7 +121,10 @@
         "empty": "Nenhuma versão anterior",
         "restore": "Restaurar",
         "restoreTitle": "Restaurar esta versão?",
-        "cancel": "Cancelar"
+        "cancel": "Cancelar",
+        "outside": "Fora do Brain",
+        "undone": "Desfeito",
+        "removed": "Skill removido"
     },
     "box": {
         "readBy": "Lido por",
@@ -132,7 +135,8 @@
         "everyone": "Todos",
         "nobody": "Ninguém",
         "edit": "Editar",
-        "deleteTitle": "Excluir “{name}”?"
+        "deleteTitle": "Excluir “{name}”?",
+        "selfJoin": "Entrar sozinho"
     },
     "share": {
         "empty": "Nada a compartilhar",

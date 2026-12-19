@@ -36,6 +36,14 @@ export const deleteBrainSkill = (caller: Caller, slug: string) => hub(mobileApi.
 
 export const setBrainSkillAudience = async (caller: Caller, slug: string, audience: BrainSkillAudience) => (await hub(mobileApi.setBrainSkillAudience, { ...caller, params: { slug }, body: { audience } })).skill
 
+export const setBrainSkillJoinLock = async (caller: Caller, slug: string, locked: boolean) => (await hub(mobileApi.setBrainSkillJoinLock, { ...caller, params: { slug }, body: { locked } })).skill
+
+export const fetchBrainSkillRevisions = async (caller: Caller, slug: string) => (await hub(mobileApi.listBrainSkillRevisions, { ...caller, params: { slug } })).revisions
+
+export const fetchBrainSkillRevision = (caller: Caller, slug: string, revisionId: string) => hub(mobileApi.getBrainSkillRevision, { ...caller, params: { slug, revisionId } })
+
+export const restoreBrainSkillRevision = async (caller: Caller, slug: string, revisionId: string, expectedHash?: string) => (await hub(mobileApi.revertBrainSkill, { ...caller, params: { slug }, body: { revisionId, expectedHash } })).skill
+
 export const fetchShareableSkills = (caller: Caller) => hub(mobileApi.listShareableSkills, caller)
 
 export const shareSkillToBrain = async (caller: Caller, agentId: string, slug: string) => (await hub(mobileApi.shareSkillToBrain, { ...caller, body: { agentId, slug } })).skill

@@ -121,7 +121,10 @@
         "empty": "沒有更早的版本",
         "restore": "還原",
         "restoreTitle": "還原此版本？",
-        "cancel": "取消"
+        "cancel": "取消",
+        "outside": "Brain 之外",
+        "undone": "已復原",
+        "removed": "技能已移除"
     },
     "box": {
         "readBy": "讀取者",
@@ -132,7 +135,8 @@
         "everyone": "所有人",
         "nobody": "無人",
         "edit": "編輯",
-        "deleteTitle": "刪除「{name}」？"
+        "deleteTitle": "刪除「{name}」？",
+        "selfJoin": "自行加入"
     },
     "share": {
         "empty": "沒有可分享的技能",

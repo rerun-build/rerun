@@ -121,7 +121,10 @@
         "empty": "Chưa có phiên bản cũ hơn",
         "restore": "Khôi phục",
         "restoreTitle": "Khôi phục phiên bản này?",
-        "cancel": "Hủy"
+        "cancel": "Hủy",
+        "outside": "Ngoài Brain",
+        "undone": "Đã hoàn tác",
+        "removed": "Đã xóa skill"
     },
     "box": {
         "readBy": "Được đọc bởi",
@@ -132,7 +135,8 @@
         "everyone": "Mọi người",
         "nobody": "Không ai",
         "edit": "Sửa",
-        "deleteTitle": "Xóa “{name}”?"
+        "deleteTitle": "Xóa “{name}”?",
+        "selfJoin": "Tự tham gia"
     },
     "share": {
         "empty": "Không có skill để chia sẻ",

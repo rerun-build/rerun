@@ -121,7 +121,10 @@
         "empty": "لا إصدار سابق",
         "restore": "استعادة",
         "restoreTitle": "هل تريد استعادة هذا الإصدار؟",
-        "cancel": "إلغاء"
+        "cancel": "إلغاء",
+        "outside": "خارج Brain",
+        "undone": "تم التراجع",
+        "removed": "تمت إزالة المهارة"
     },
     "box": {
         "readBy": "قرأه",
@@ -132,7 +135,8 @@
         "everyone": "الجميع",
         "nobody": "لا أحد",
         "edit": "تعديل",
-        "deleteTitle": "هل تريد حذف «{name}»؟"
+        "deleteTitle": "هل تريد حذف «{name}»؟",
+        "selfJoin": "الانضمام الذاتي"
     },
     "share": {
         "empty": "لا مهارة للمشاركة",

@@ -121,7 +121,10 @@
         "empty": "이전 버전 없음",
         "restore": "복원",
         "restoreTitle": "이 버전을 복원할까요?",
-        "cancel": "취소"
+        "cancel": "취소",
+        "outside": "Brain 밖",
+        "undone": "되돌림",
+        "removed": "스킬 삭제됨"
     },
     "box": {
         "readBy": "읽는 동료",
@@ -132,7 +135,8 @@
         "everyone": "모두",
         "nobody": "없음",
         "edit": "편집",
-        "deleteTitle": "삭제할까요? “{name}”"
+        "deleteTitle": "삭제할까요? “{name}”",
+        "selfJoin": "자동 참여"
     },
     "share": {
         "empty": "공유할 스킬이 없어요",

@@ -121,7 +121,10 @@
         "empty": "Keine frühere Version",
         "restore": "Wiederherstellen",
         "restoreTitle": "Diese Version wiederherstellen?",
-        "cancel": "Abbrechen"
+        "cancel": "Abbrechen",
+        "outside": "Außerhalb des Brain",
+        "undone": "Rückgängig gemacht",
+        "removed": "Skill entfernt"
     },
     "box": {
         "readBy": "Gelesen von",
@@ -132,7 +135,8 @@
         "everyone": "Alle",
         "nobody": "Niemand",
         "edit": "Bearbeiten",
-        "deleteTitle": "„{name}“ löschen?"
+        "deleteTitle": "„{name}“ löschen?",
+        "selfJoin": "Selbst beitreten"
     },
     "share": {
         "empty": "Kein Skill zum Teilen",

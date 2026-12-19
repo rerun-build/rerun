@@ -121,7 +121,10 @@
         "empty": "Önceki sürüm yok",
         "restore": "Geri yükle",
         "restoreTitle": "Bu sürüm geri yüklensin mi?",
-        "cancel": "İptal"
+        "cancel": "İptal",
+        "outside": "Brain dışında",
+        "undone": "Geri alındı",
+        "removed": "Skill kaldırıldı"
     },
     "box": {
         "readBy": "Okuyanlar",
@@ -132,7 +135,8 @@
         "everyone": "Herkes",
         "nobody": "Kimse",
         "edit": "Düzenle",
-        "deleteTitle": "“{name}” silinsin mi?"
+        "deleteTitle": "“{name}” silinsin mi?",
+        "selfJoin": "Kendini ekleme"
     },
     "share": {
         "empty": "Paylaşılacak skill yok",

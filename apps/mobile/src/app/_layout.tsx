@@ -150,6 +150,8 @@ function App() {
                                             <Stack.Screen name="brain/new-page" />
                                             <Stack.Screen name="brain/history/[slug]/index" />
                                             <Stack.Screen name="brain/history/[slug]/[revisionId]" />
+                                            <Stack.Screen name="brain/skill-history/[slug]/index" />
+                                            <Stack.Screen name="brain/skill-history/[slug]/[revisionId]" />
                                             <Stack.Screen name="brain/proposals" />
                                             <Stack.Screen name="brain/box/[id]" />
                                             <Stack.Screen name="brain/skill/[slug]" />

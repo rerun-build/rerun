@@ -13911,6 +13911,549 @@
                 "x-mobile-api": "setBrainSkillAudience"
             }
         },
+        "/api/v1/brain/skills/{slug}/join-lock": {
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "locked": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "locked"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "skill": {
+                                            "properties": {
+                                                "addedAt": {
+                                                    "type": "string"
+                                                },
+                                                "audience": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "author": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "body": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "description": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "editors": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "maxLength": 120,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "maxItems": 500,
+                                                    "type": "array"
+                                                },
+                                                "files": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "joinLocked": {
+                                                    "default": false,
+                                                    "type": "boolean"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "name",
+                                                "author",
+                                                "addedAt",
+                                                "updatedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "skill"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setBrainSkillJoinLock"
+            }
+        },
+        "/api/v1/brain/skills/{slug}/revert": {
+            "post": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "expectedHash": {
+                                        "type": "string"
+                                    },
+                                    "revisionId": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "revisionId"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "skill": {
+                                            "properties": {
+                                                "addedAt": {
+                                                    "type": "string"
+                                                },
+                                                "audience": {
+                                                    "default": null,
+                                                    "nullable": true,
+                                                    "properties": {
+                                                        "boxes": {
+                                                            "items": {
+                                                                "maxLength": 64,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 200,
+                                                            "type": "array"
+                                                        },
+                                                        "coworkers": {
+                                                            "items": {
+                                                                "maxLength": 120,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "maxItems": 500,
+                                                            "type": "array"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "boxes",
+                                                        "coworkers"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "author": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "body": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "description": {
+                                                    "default": "",
+                                                    "type": "string"
+                                                },
+                                                "editors": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "maxLength": 120,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "maxItems": 500,
+                                                    "type": "array"
+                                                },
+                                                "files": {
+                                                    "default": [],
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "joinLocked": {
+                                                    "default": false,
+                                                    "type": "boolean"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                },
+                                                "updatedAt": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "slug",
+                                                "name",
+                                                "author",
+                                                "addedAt",
+                                                "updatedAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "skill"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "revertBrainSkill"
+            }
+        },
+        "/api/v1/brain/skills/{slug}/revisions": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "revisions": {
+                                            "items": {
+                                                "properties": {
+                                                    "author": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "createdAt": {
+                                                        "type": "string"
+                                                    },
+                                                    "hash": {
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "kind": {
+                                                        "enum": [
+                                                            "write",
+                                                            "restore",
+                                                            "baseline",
+                                                            "outside"
+                                                        ],
+                                                        "type": "string"
+                                                    },
+                                                    "slug": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "slug",
+                                                    "hash",
+                                                    "author",
+                                                    "kind",
+                                                    "createdAt"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "revisions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listBrainSkillRevisions"
+            }
+        },
+        "/api/v1/brain/skills/{slug}/revisions/{revisionId}": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "slug",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "revisionId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "body": {
+                                            "type": "string"
+                                        },
+                                        "description": {
+                                            "type": "string"
+                                        },
+                                        "files": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "restorable": {
+                                            "type": "boolean"
+                                        },
+                                        "revision": {
+                                            "properties": {
+                                                "author": {
+                                                    "nullable": true,
+                                                    "type": "string"
+                                                },
+                                                "createdAt": {
+                                                    "type": "string"
+                                                },
+                                                "hash": {
+                                                    "type": "string"
+                                                },
+                                                "id": {
+                                                    "type": "string"
+                                                },
+                                                "kind": {
+                                                    "enum": [
+                                                        "write",
+                                                        "restore",
+                                                        "baseline",
+                                                        "outside"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "slug": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "slug",
+                                                "hash",
+                                                "author",
+                                                "kind",
+                                                "createdAt"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "revision",
+                                        "description",
+                                        "body",
+                                        "files",
+                                        "restorable"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getBrainSkillRevision"
+            }
+        },
         "/api/v1/brain/tables": {
             "get": {
                 "parameters": [],

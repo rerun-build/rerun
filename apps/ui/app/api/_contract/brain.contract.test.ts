@@ -1,4 +1,4 @@
-import { mobileApi, type BrainPage, type BrainPageSummary, type BrainProposal, type BrainRevision, type BrainSkill } from '@rerun/contracts'
+import { mobileApi, type BrainPage, type BrainPageSummary, type BrainProposal, type BrainRevision, type BrainSkill, type BrainSkillRevision } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -22,6 +22,11 @@ const engine = vi.hoisted(() => ({
     listBrainSkills: vi.fn<typeof import('@/lib/engine/client').listBrainSkills>(),
     supportsBrainSkillAudience: vi.fn<typeof import('@/lib/engine/client').supportsBrainSkillAudience>(),
     supportsBrainSkillEditors: vi.fn<typeof import('@/lib/engine/client').supportsBrainSkillEditors>(),
+    supportsBrainSkillHistory: vi.fn<typeof import('@/lib/engine/client').supportsBrainSkillHistory>(),
+    listBrainSkillRevisions: vi.fn<typeof import('@/lib/engine/client').listBrainSkillRevisions>(),
+    readBrainSkillRevision: vi.fn<typeof import('@/lib/engine/client').readBrainSkillRevision>(),
+    revertBrainSkill: vi.fn<typeof import('@/lib/engine/client').revertBrainSkill>(),
+    setBrainSkillJoinLock: vi.fn<typeof import('@/lib/engine/client').setBrainSkillJoinLock>(),
     setBrainAgentBoxes: vi.fn<typeof import('@/lib/engine/client').setBrainAgentBoxes>(),
     readBrainPage: vi.fn<typeof import('@/lib/engine/client').readBrainPage>(),
     writeBrainPage: vi.fn<typeof import('@/lib/engine/client').writeBrainPage>(),
@@ -83,6 +88,8 @@ const proposal: BrainProposal = {
     decidedBy: null,
 }
 const skill: BrainSkill = { slug: 'weekly-report', name: 'Weekly report', description: 'The Monday report', body: 'Write it.', files: [], author: 'user:ada@atelier-nord.fr', addedAt: '2026-12-01T09:00:00.000Z', updatedAt: '2026-12-01T09:00:00.000Z', audience: null, editors: [] } as unknown as BrainSkill
+const skillRevision: BrainSkillRevision = { id: 'sr-1', slug: 'weekly-report', hash: 'sh-1', author: 'user:ada@atelier-nord.fr', kind: 'write', createdAt: '2026-12-01T09:00:00.000Z' }
+const outsideRevision: BrainSkillRevision = { id: 'sr-2', slug: 'weekly-report', hash: 'sh-2', author: null, kind: 'outside', createdAt: '2026-12-02T09:00:00.000Z' }
 
 beforeEach(() => {
     forgetMachine(7)
@@ -95,6 +102,11 @@ beforeEach(() => {
     engine.listBrainSkills.mockResolvedValue([skill])
     engine.supportsBrainSkillAudience.mockResolvedValue(true)
     engine.supportsBrainSkillEditors.mockResolvedValue(true)
+    engine.supportsBrainSkillHistory.mockResolvedValue(true)
+    engine.listBrainSkillRevisions.mockResolvedValue([outsideRevision, skillRevision])
+    engine.readBrainSkillRevision.mockResolvedValue({ revision: skillRevision, description: 'The Monday report', body: 'Write it.', files: ['references/template.md'], restorable: true })
+    engine.revertBrainSkill.mockResolvedValue(skill)
+    engine.setBrainSkillJoinLock.mockResolvedValue({ ...skill, joinLocked: true })
     engine.setBrainAgentBoxes.mockResolvedValue()
     engine.readBrainPage.mockResolvedValue({ page, revisions: [revision] })
     engine.writeBrainPage.mockResolvedValue({ page, revisions: [revision] })
@@ -184,6 +196,25 @@ describe('the Brain of the app', () => {
         await expectContract(mobileApi.listShareableSkills, await callRoute(shareable.GET, mobileApi.listShareableSkills))
         const share = await import('@/app/api/v1/brain/skill-shares/route')
         await expectContract(mobileApi.shareSkillToBrain, await callRoute(share.POST, mobileApi.shareSkillToBrain, { body: { agentId: 'agent-scout', slug: 'weekly-report' } }))
+    })
+
+    it('lists the versions of a skill, reads one, restores it and locks joining it', async () => {
+        const versions = await import('@/app/api/v1/brain/skills/[slug]/revisions/route')
+        expect(await expectContract(mobileApi.listBrainSkillRevisions, await callRoute(versions.GET, mobileApi.listBrainSkillRevisions, { params: { slug: 'weekly-report' } }))).toMatchObject({
+            revisions: [{ kind: 'outside', author: null }, { kind: 'write' }],
+        })
+        const one = await import('@/app/api/v1/brain/skills/[slug]/revisions/[revisionId]/route')
+        await expectContract(mobileApi.getBrainSkillRevision, await callRoute(one.GET, mobileApi.getBrainSkillRevision, { params: { slug: 'weekly-report', revisionId: 'sr-1' } }))
+        const revert = await import('@/app/api/v1/brain/skills/[slug]/revert/route')
+        await expectContract(mobileApi.revertBrainSkill, await callRoute(revert.POST, mobileApi.revertBrainSkill, { params: { slug: 'weekly-report' }, body: { revisionId: 'sr-1', expectedHash: 'sh-1' } }))
+        const lock = await import('@/app/api/v1/brain/skills/[slug]/join-lock/route')
+        expect(await expectContract(mobileApi.setBrainSkillJoinLock, await callRoute(lock.PUT, mobileApi.setBrainSkillJoinLock, { params: { slug: 'weekly-report' }, body: { locked: true } }))).toMatchObject({ skill: { joinLocked: true } })
+    })
+
+    it('answers 409 when the skill moved since the version was read', async () => {
+        engine.revertBrainSkill.mockRejectedValue(new EngineRequestError('rerun-engine POST /brain/skills/weekly-report/revert/sr-1 failed: 409', 409))
+        const revert = await import('@/app/api/v1/brain/skills/[slug]/revert/route')
+        await expectContract(mobileApi.revertBrainSkill, await callRoute(revert.POST, mobileApi.revertBrainSkill, { params: { slug: 'weekly-report' }, body: { revisionId: 'sr-1', expectedHash: 'stale' } }), 409)
     })
 
     it('lists a folder of the shared folder, the shared tables and their rows', async () => {

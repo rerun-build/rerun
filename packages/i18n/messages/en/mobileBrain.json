@@ -1,4 +1,9 @@
 {
+    "_context": {
+        "skill.selfJoin": "Label of a switch on a skill of the Brain: on, a coworker that does not use the skill may add itself to it; off, only an admin adds coworkers.",
+        "history.undone": "Badge on a version of a skill: a change made to its files outside the Brain (from a coworker's shell), undone at once.",
+        "history.outside": "Author of a version when no coworker can be named: the change was made to the files outside the Brain."
+    },
     "title": "Brain",
     "search": "Search",
     "compose": "New",
@@ -121,7 +126,10 @@
         "empty": "No earlier version",
         "restore": "Restore",
         "restoreTitle": "Restore this version?",
-        "cancel": "Cancel"
+        "cancel": "Cancel",
+        "outside": "Outside the Brain",
+        "undone": "Undone",
+        "removed": "Skill removed"
     },
     "box": {
         "readBy": "Read by",
@@ -132,7 +140,8 @@
         "everyone": "Everyone",
         "nobody": "Nobody",
         "edit": "Edit",
-        "deleteTitle": "Delete “{name}”?"
+        "deleteTitle": "Delete “{name}”?",
+        "selfJoin": "Self-join"
     },
     "share": {
         "empty": "No skill to share",

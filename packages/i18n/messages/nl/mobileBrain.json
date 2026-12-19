@@ -121,7 +121,10 @@
         "empty": "Geen eerdere versie",
         "restore": "Herstellen",
         "restoreTitle": "Deze versie herstellen?",
-        "cancel": "Annuleren"
+        "cancel": "Annuleren",
+        "outside": "Buiten de Brain",
+        "undone": "Ongedaan gemaakt",
+        "removed": "Skill verwijderd"
     },
     "box": {
         "readBy": "Gelezen door",
@@ -132,7 +135,8 @@
         "everyone": "Iedereen",
         "nobody": "Niemand",
         "edit": "Bewerken",
-        "deleteTitle": "“{name}” verwijderen?"
+        "deleteTitle": "“{name}” verwijderen?",
+        "selfJoin": "Zelf toevoegen"
     },
     "share": {
         "empty": "Geen skill om te delen",
