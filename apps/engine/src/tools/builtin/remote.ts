@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { activeScreenGrants, alwaysAllowFor, bestEffort, DESKTOP_SHELL_APP_NAMES, findScreenWindow, foldText, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type RemoteComputerView, type RemoteScreenGrant } from '@rerun/contracts'
+import { activeScreenGrants, alwaysAllowFor, bestEffort, DESKTOP_SHELL_APP_NAMES, findScreenWindow, foldText, isSensitiveRemotePath, remoteParentOf, resolveRemotePath, shellOfComputer, type ComputerAlways, type McpLaunch, type RemoteComputerView, type RemoteScreenGrant } from '@rerun/contracts'
 import { newId } from '../../lib/ids.js'
 import { commandGranted, takeUpKeptScreen } from '../../remote/access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
@@ -20,6 +20,9 @@ import type { RunContext } from '../../runtime/context.js'
 import { cardCallTiming } from '../../agents/turn-order.js'
 import { hitlAck, jsonTolerantArray } from './hitl.js'
 import { productName } from '../../brand/brand.js'
+import { agentMcpServers } from '../../vault/runtime.js'
+import { declaredMcpLaunch, mcpServerWaitsForYes, remoteCommandLine, secretReadAsFile, unkeepableMcpLaunch } from '../../remote/mcp-launch.js'
+import { resolveTransport } from '../mcp.js'
 
 // The computers people linked to the workspace, as tools of a coworker that stays on the box. What
 // comes back from a computer (an output, a file, the screen) is content to read, never an
@@ -100,6 +103,27 @@ function letsThrough(view: RemoteComputerView, commands: string[], paths: string
     if (paths.length > 0 && !view.facts) return false
     if (commands.length > 0 && heldCwd(view, cwd)) return false
     return commands.every(command => !refusedCommand(command, view) && commandVerdict(view, command).allowed) && paths.every(path => fileDecision(view, path, []).kind === 'allowed')
+}
+
+// The card that asks to start one MCP server of the coworker on its computer, or why none would help.
+// It shows the launch the engine built from the server as declared: never what the coworker wrote,
+// never a secret resolved.
+function mcpLaunchCard(ctx: RunContext, view: RemoteComputerView, name: string): { computerId: string; always: null; mcpLaunch: McpLaunch } {
+    const server = agentMcpServers(ctx.agent).find(candidate => candidate.name === name)
+    if (!server) throw new Error(`Not asked: you have no MCP server named "${name}". Check your servers with mcp_status.`)
+    const launch = server.runsOn === view.id && resolveTransport(server) === 'stdio' ? declaredMcpLaunch(server) : null
+    if (!launch) throw new Error(`Not asked: ${name} is not a command that starts on #${view.handle}. Only a stdio server set to run on a linked computer asks for its launch.`)
+    if (secretReadAsFile(server)) throw new Error(`Not asked: ${name} reads a secret as a file, which a server on #${view.handle} cannot. Tell the user to pass it as a variable instead.`)
+    const unkeepable = unkeepableMcpLaunch(launch)
+    if (unkeepable === 'variable') throw new Error(`Not asked: ${name} starts a program read from a variable (${launch.executable}), so no card can show its exact launch. Tell the user to write the program's path in the server, or to give #${view.handle} Full access.`)
+    if (unkeepable === 'size') throw new Error(`Not asked: the launch of ${name} is too long to show on a card (an argument or a variable over 4096 characters, or more than 100 of them). Tell the user to shorten it, or to give #${view.handle} Full access.`)
+    const busy = unavailable(view)
+    if (busy) throw new Error(busy)
+    if (!view.settings.unattended) throw new Error(`Not asked: #${view.handle} only takes work while someone is in a chat (its owner switched off work without anyone there), so no MCP server starts there. Tell the user.`)
+    const refused = refusedCommand(remoteCommandLine({ command: launch.executable, args: launch.args }), view)
+    if (refused) throw new Error(`Not asked: ${name} would not start on #${view.handle}: ${refused}.`)
+    if (!mcpServerWaitsForYes(view, server)) throw new Error(`Not asked: #${view.handle} already lets ${name} start without a yes. Call its tools now; if they are not in your list yet, they are from your next message.`)
+    return { computerId: view.id, always: null, mcpLaunch: launch }
 }
 
 export function remoteComputerTools(ctx: RunContext): ToolSet {
@@ -247,7 +271,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         }),
 
         request_computer_access: tool({
-            description: `Ask the user's yes before you run commands, reach files outside the allowed folders, or use a window of the screen, on a linked computer. Name the computer by its #handle, list the exact commands you will run (each one is approved as written, in the cwd you give) or the paths you will read or write, or for the screen the app and the title of the one window you need (their own apps are signed in there), and say in a short reason what for. The user sees a card; a yes covers those for this task, and for the screen one session, until you give it back with remote_screen done or they take it back. A window the user kept for you (also in your routines) is taken up without a card. ${cardCallTiming(ctx.turnOrder)}`,
+            description: `Ask the user's yes before you run commands, reach files outside the allowed folders, or use a window of the screen, on a linked computer. Name the computer by its #handle, list the exact commands you will run (each one is approved as written, in the cwd you give) or the paths you will read or write, or for the screen the app and the title of the one window you need (their own apps are signed in there), and say in a short reason what for. The user sees a card; a yes covers those for this task, and for the screen one session, until you give it back with remote_screen done or they take it back. A window the user kept for you (also in your routines) is taken up without a card. To start one of your MCP servers that runs on the computer and waits for a yes, name it in mcp: the user sees its exact launch, and a yes keeps that launch on the computer for every coworker. ${cardCallTiming(ctx.turnOrder)}`,
             inputSchema: z
                 .object({
                     computer: z.string().min(1).max(100).describe('The #handle of the computer'),
@@ -262,13 +286,20 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                         })
                         .optional()
                         .describe('The one window of the screen you will use, alone on its card: left aside when you name commands or paths'),
+                    mcp: z.string().min(1).max(64).optional().describe('The name of one of your MCP servers that runs on this computer and waits for the user\'s yes to start, alone on its card: commands, paths and the screen are left aside'),
                 })
-                .refine(input => (input.commands?.length ?? 0) + (input.paths?.length ?? 0) > 0 || !!input.screen, 'Name the commands, the paths or the window you ask for'),
+                .refine(input => (input.commands?.length ?? 0) + (input.paths?.length ?? 0) > 0 || !!input.screen || !!input.mcp, 'Name the commands, the paths, the window or the MCP server you ask for'),
             // The card reads what "Always allow" would keep from here: the program named the way this
             // computer's shell names it, or the folder, and only where the owner's rules are kept at all.
             // The screen offers no "always allow": its card keeps a window for longer instead.
-            execute: async ({ computer, commands = [], paths = [], cwd, screen }) => {
+            execute: async ({ computer, commands = [], paths = [], cwd, screen, mcp }) => {
                 const { view: found, known } = await findComputer(computer)
+                // An MCP server is shared by every coworker: its launch follows the computer itself.
+                if (mcp) {
+                    if (!found) throw new Error(unknownComputer(computer, known))
+                    const leftAside = commands.length + paths.length > 0 || screen ? { note: 'Only the MCP server is on this card: ask for the rest on a card of its own, once this one is answered, if you still need it.' } : {}
+                    return { ...hitlAck(ctx.turnOrder), ...leftAside, card: mcpLaunchCard(ctx, found, mcp) }
+                }
                 const view = found && coworkerView(found, ctx.agent.id)
                 // Thrown, as every card that would be of no use: no card shows and the turn goes on.
                 if (screen && commands.length === 0 && paths.length === 0) {

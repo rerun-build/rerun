@@ -49,11 +49,11 @@ describe('/remote/computers', () => {
         await mkdir(remoteDir(), { recursive: true })
         const previous = { id: 'c1', handle: 'studio-pc', name: 'Studio PC', settings: { mode: 'ask', unattended: false, allowedPrograms: ['ffmpeg'], allowedFolders: ['/Volumes/Rushes'], screenAlways: true } }
         await writeFile(remoteComputersPath(), JSON.stringify({ computers: [previous] }))
-        expect((await readComputers())[0]?.settings).toEqual({ ...previous.settings, screenGrants: [], coworkers: [], askAlways: [] })
+        expect((await readComputers())[0]?.settings).toEqual({ ...previous.settings, screenGrants: [], coworkers: [], askAlways: [], mcpLaunches: [] })
         const coworkers = [{ agentId: 'foreman', mode: 'full', expiresAt: '2026-12-22T10:00:00.000Z' }]
         const res = await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC', settings: { coworkers, askAlways: ['git'] } })
-        expect((await res.json()).settings).toEqual({ ...previous.settings, screenGrants: [], coworkers, askAlways: ['git'] })
-        expect(JSON.parse(await readFile(remoteComputersPath(), 'utf8')).computers[0].settings).toEqual({ ...previous.settings, screenGrants: [], coworkers, askAlways: ['git'] })
+        expect((await res.json()).settings).toEqual({ ...previous.settings, screenGrants: [], coworkers, askAlways: ['git'], mcpLaunches: [] })
+        expect(JSON.parse(await readFile(remoteComputersPath(), 'utf8')).computers[0].settings).toEqual({ ...previous.settings, screenGrants: [], coworkers, askAlways: ['git'], mcpLaunches: [] })
     })
 
     it('refuses a coworker mode out of shape', async () => {
@@ -99,6 +99,27 @@ describe('/remote/computers', () => {
         const removed = await send('DELETE', `/remote/computers/c1/screen-grants/${screenGrants[0].id}`)
         expect((await removed.json()).settings.screenGrants).toMatchObject([{ app: 'Notes', title: 'Ideas' }])
         expect((await send('DELETE', `/remote/computers/c9/screen-grants/${screenGrants[0].id}`)).status).toBe(404)
+    })
+
+    // RER-1388: the yes to one exact launch of an MCP server, kept on the computer without a secret,
+    // once per launch, and removed by its id.
+    it('keeps the launch of an MCP server, once per launch, and lets it be removed', async () => {
+        await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC' })
+        const launch = { kind: 'mcp', server: 'proton-diag', executable: '/opt/homebrew/bin/python3', args: ['diagnose.py', '--port', '1143'], env: [{ name: 'BRIDGE_PASSWORD', fromVault: true }, { name: 'BRIDGE_HOST', fromVault: false, value: '127.0.0.1' }] }
+        await send('POST', '/remote/computers/c1/rules', launch)
+        await send('POST', '/remote/computers/c1/rules', { ...launch, server: 'proton' })
+        const res = await send('POST', '/remote/computers/c1/rules', { ...launch, args: ['other.py'] })
+        const { mcpLaunches } = (await res.json()).settings
+        expect(mcpLaunches).toMatchObject([
+            { server: 'proton', args: ['diagnose.py', '--port', '1143'] },
+            { server: 'proton-diag', args: ['other.py'] },
+        ])
+        expect(mcpLaunches[0].env).toEqual(launch.env)
+        expect((await send('POST', '/remote/computers/c1/rules', { ...launch, env: [{ name: 'BRIDGE_PASSWORD', fromVault: false }] })).status).toBe(400)
+        await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC', settings: { mode: 'ask', mcpLaunches: [] } })
+        const removed = await send('DELETE', `/remote/computers/c1/mcp-launches/${mcpLaunches[0].id}`)
+        expect((await removed.json()).settings.mcpLaunches).toMatchObject([{ args: ['other.py'] }])
+        expect((await send('DELETE', `/remote/computers/c9/mcp-launches/${mcpLaunches[0].id}`)).status).toBe(404)
     })
 
     it('forgets an unlinked computer, and says so for one it never knew', async () => {

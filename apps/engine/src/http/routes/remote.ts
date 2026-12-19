@@ -5,7 +5,7 @@ import { notFound } from '../../lib/errors.js'
 import { forgetComputer, listComputerViews, liveConnection, viewOf } from '../../remote/registry.js'
 import { RemoteCallError } from '../../remote/connection.js'
 import { HttpError } from '../../lib/errors.js'
-import { addComputerRule, removeScreenGrant, upsertComputer } from '../../remote/store.js'
+import { addComputerRule, removeMcpLaunch, removeScreenGrant, upsertComputer } from '../../remote/store.js'
 import { screenCapture, stopScreenSessions } from '../../remote/screen-sessions.js'
 import { z } from 'zod'
 
@@ -35,6 +35,12 @@ remoteRoutes.post('/computers/:computerId/rules', async c => {
 
 remoteRoutes.delete('/computers/:computerId/screen-grants/:grantId', async c => {
     const stored = await removeScreenGrant(c.req.param('computerId'), c.req.param('grantId'))
+    if (!stored) throw notFound('computer')
+    return c.json(viewOf(stored))
+})
+
+remoteRoutes.delete('/computers/:computerId/mcp-launches/:launchId', async c => {
+    const stored = await removeMcpLaunch(c.req.param('computerId'), c.req.param('launchId'))
     if (!stored) throw notFound('computer')
     return c.json(viewOf(stored))
 })

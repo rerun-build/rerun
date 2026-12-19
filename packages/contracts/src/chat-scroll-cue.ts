@@ -1,4 +1,5 @@
-import { pendingApprovals, pendingComputerAccess, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingServices, type HitlKind } from './chat-hitl.js'
+import { pendingApprovals, pendingMcpSignIn, pendingQuestions, pendingSecrets, pendingServices, type HitlKind } from './chat-hitl.js'
+import { pendingComputerAccess } from './chat-hitl-computer.js'
 
 // The `chat.hitlCue` namespace, in the reader's language.
 export type HitlCueCopy = (key: 'question' | 'approval' | 'secret' | 'mcpNamed' | 'mcp' | 'service' | 'takeover' | 'spend' | 'computer' | 'computerLink' | 'feature', values?: Record<string, string | number>) => string

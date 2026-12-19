@@ -127,7 +127,7 @@ describe('heldPrograms', () => {
 })
 
 describe('commandVerdict', () => {
-    const view = (mode: 'ask' | 'remember' | 'full', allowedPrograms: string[] = [], shell = 'zsh') => ({ settings: { mode, unattended: true, allowedPrograms, allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [] }, facts: { shell } as never })
+    const view = (mode: 'ask' | 'remember' | 'full', allowedPrograms: string[] = [], shell = 'zsh') => ({ settings: { mode, unattended: true, allowedPrograms, allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [], mcpLaunches: [] }, facts: { shell } as never })
 
     it('lets nothing through on "ask every time"', () => {
         expect(commandVerdict(view('ask', ['ffmpeg']), 'ffmpeg -version').allowed).toBe(false)

@@ -7,13 +7,14 @@ import { extractWWWAuthenticateParams } from '@modelcontextprotocol/sdk/client/a
 import type { RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import type { FetchLike, Transport } from '@modelcontextprotocol/sdk/shared/transport.js'
 import { CallToolResultSchema, ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
-import { bestEffort, type Provider } from '@rerun/contracts'
+import { bestEffort, type McpLaunch, type Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS, type McpServer } from '../agents/types.js'
 import { agentMcpCredentialsDir, vaultMcpCredentialsDir, workspaceDir } from '../config/paths.js'
 import { serverCarriesCredential, withAuth } from './mcp-auth.js'
 import { withHubHeaders } from './mcp-hub-headers.js'
 import { withInstalledPackage } from './mcp-packages.js'
 import { RemoteStdioTransport } from './mcp-remote-transport.js'
+import { declaredMcpLaunch } from '../remote/mcp-launch.js'
 import { fileVariables, materializeFileSecrets } from './mcp-file-secrets.js'
 import { resolveServerSecrets } from './mcp-resolve.js'
 import { findVaultItem } from '../vault/store.js'
@@ -29,6 +30,8 @@ export type McpTool = Awaited<ReturnType<Client['listTools']>>['tools'][number]
 export type McpCallResult = Awaited<ReturnType<Client['callTool']>>
 export type McpCall = (name: string, args: Record<string, unknown>) => Promise<McpCallResult>
 export type McpTransport = 'stdio' | 'sse' | 'http'
+// `launch`: for a server on a linked computer, how it was declared before its secrets were resolved.
+export type PreparedMcpServer = McpServer & { launch?: McpLaunch | null }
 // `tools`: what a test shows of each tool, its name, its title and whether it reads.
 export type McpProbe = { ok: boolean; transport: McpTransport; toolNames: string[]; tools: McpProbedTool[]; error?: string }
 export type McpProbedTool = Pick<McpTool, 'name' | 'title' | 'annotations'>
@@ -80,12 +83,12 @@ export function clearRefusedCall(server: McpServer): void {
     if (dialedBare(server)) refusedWithoutCredential.delete(server.url)
 }
 
-function buildTransport(server: McpServer, spawn: McpSpawn, hooks?: McpDialHooks): Transport | null {
+function buildTransport(server: PreparedMcpServer, spawn: McpSpawn, hooks?: McpDialHooks): Transport | null {
     const kind = resolveTransport(server)
     if (kind === 'stdio') {
         if (!server.command) return null
         // Only what the server declares goes to the computer: the engine's spawn environment is its own.
-        if (server.runsOn) return new RemoteStdioTransport({ name: server.name, command: server.command, args: server.args, env: server.env, runsOn: server.runsOn })
+        if (server.runsOn) return new RemoteStdioTransport({ name: server.name, command: server.command, args: server.args, env: server.env, runsOn: server.runsOn, launch: server.launch ?? null })
         const env = { ...spawn.env, ...server.env }
         return new StdioClientTransport({ command: server.command, args: server.args, env, cwd: spawn.cwd })
     }
@@ -114,7 +117,7 @@ export async function listAllTools(client: Client, options?: RequestOptions): Pr
     return tools
 }
 
-export async function openMcpClient(server: McpServer, spawn: McpSpawn, hooks?: McpDialHooks): Promise<{ client: Client; tools: McpTool[] }> {
+export async function openMcpClient(server: PreparedMcpServer, spawn: McpSpawn, hooks?: McpDialHooks): Promise<{ client: Client; tools: McpTool[] }> {
     const transport = buildTransport(server, spawn, hooks)
     if (!transport) throw new Error(`server "${server.name}" needs a command (stdio) or a url (sse/http)`)
     const client = new Client({ name: 'rerun-engine', version: '1.0.0' })
@@ -194,12 +197,12 @@ export function mcpToolSet(serverName: string, tools: McpTool[], call: McpCall, 
 // A server of a Vault item resolves its ${VAR}s against that item's secrets only, never the
 // coworker's nor another item's, and takes its bearer from the item's own token. `${RERUN_AGENT_ID}`
 // names the coworker calling, which an item shared by several cannot carry as a literal.
-export async function prepareMcpServer(agentId: string, server: AgentMcpServer, env: Record<string, string>, hubAgentId = agentId): Promise<McpServer> {
+export async function prepareMcpServer(agentId: string, server: AgentMcpServer, env: Record<string, string>, hubAgentId = agentId): Promise<PreparedMcpServer> {
     const { vaultItemId, ...plain } = server
     // A server on a linked computer starts there as declared: no package installed on this machine,
-    // no secret written to a file of its disk.
+    // no secret written to a file of its disk. Its declared launch rides along for the computer's yes.
     const onComputer = server.runsOn !== undefined && resolveTransport(server) === 'stdio'
-    const installed = (prepared: McpServer) => (onComputer ? prepared : withInstalledPackage(prepared))
+    const installed = (prepared: McpServer): PreparedMcpServer => (onComputer ? { ...prepared, launch: declaredMcpLaunch(server) } : withInstalledPackage(prepared))
     const asFileSecrets = (prepared: McpServer, resolvable: Record<string, string>, dir: string) => (onComputer ? Promise.resolve(prepared) : materializeFileSecrets(prepared, resolvable, dir))
     if (vaultItemId) {
         const item = findVaultItem(vaultItemId)

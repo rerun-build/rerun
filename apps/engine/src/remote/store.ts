@@ -1,6 +1,6 @@
 import { mkdir, readFile } from 'node:fs/promises'
 import { z } from 'zod'
-import { activeScreenGrants, remoteCapabilitySchema, SCREEN_GRANTS_MAX, remoteComputerIdentitySchema, remoteComputerSettingsSchema, remoteFactsSchema, type RemoteCapability, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteFacts, type RemoteScreenGrant } from '@rerun/contracts'
+import { activeScreenGrants, MCP_LAUNCHES_MAX, remoteCapabilitySchema, sameMcpLaunch, SCREEN_GRANTS_MAX, remoteComputerIdentitySchema, remoteComputerSettingsSchema, remoteFactsSchema, type RemoteCapability, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteFacts, type RemoteMcpLaunchGrant, type RemoteScreenGrant, type McpLaunch } from '@rerun/contracts'
 import { remoteComputersPath, remoteDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { newId } from '../lib/ids.js'
@@ -109,18 +109,30 @@ function withScreenGrant(grants: RemoteScreenGrant[], grant: Omit<RemoteScreenGr
     return [...others, { ...grant, id: newId(), grantedAt: now.toISOString() }].slice(-SCREEN_GRANTS_MAX)
 }
 
-// One kept window taken off, by its id: a list sent back whole would undo a removal or a window kept
-// meanwhile. Null for a computer the box does not know.
-export function removeScreenGrant(id: string, grantId: string): Promise<StoredComputer | null> {
+// The same launch said yes to again replaces the one kept before, under the server's latest name.
+function withMcpLaunch(launches: RemoteMcpLaunchGrant[], launch: McpLaunch, now: Date): RemoteMcpLaunchGrant[] {
+    const others = launches.filter(kept => !sameMcpLaunch(kept, launch))
+    return [...others, { ...launch, id: newId(), grantedAt: now.toISOString() }].slice(-MCP_LAUNCHES_MAX)
+}
+
+type KeptBySettings = 'screenGrants' | 'mcpLaunches'
+
+// One kept window or MCP launch taken off, by its id: a list sent back whole would undo a removal or
+// one kept meanwhile. Null for a computer the box does not know.
+function removeKept(list: KeptBySettings, id: string, keptId: string): Promise<StoredComputer | null> {
     return updateComputers(computers => {
         const current = computers.find(computer => computer.id === id)
         if (!current) return { computers, result: null }
-        const next = { ...current, settings: { ...current.settings, screenGrants: current.settings.screenGrants.filter(grant => grant.id !== grantId) } }
+        const settings = list === 'screenGrants' ? { ...current.settings, screenGrants: current.settings.screenGrants.filter(grant => grant.id !== keptId) } : { ...current.settings, mcpLaunches: current.settings.mcpLaunches.filter(launch => launch.id !== keptId) }
+        const next = { ...current, settings }
         return { computers: replaceOrAppend(computers, next), result: next }
     })
 }
 
-// An "always allow" answered on a card, or a window kept for longer. Null for a computer the box does not know.
+export const removeScreenGrant = (id: string, grantId: string) => removeKept('screenGrants', id, grantId)
+export const removeMcpLaunch = (id: string, launchId: string) => removeKept('mcpLaunches', id, launchId)
+
+// An "always allow" answered on a card, a window kept for longer, or the launch of an MCP server. Null for a computer the box does not know.
 export function addComputerRule(id: string, rule: RemoteComputerRule): Promise<StoredComputer | null> {
     return updateComputers(computers => {
         const current = computers.find(computer => computer.id === id)
@@ -130,6 +142,7 @@ export function addComputerRule(id: string, rule: RemoteComputerRule): Promise<S
         if (rule.kind === 'folder') settings.allowedFolders = withEntry(settings.allowedFolders, rule.folder)
         if (rule.kind === 'screen') settings.screenAlways = true
         if (rule.kind === 'window') settings.screenGrants = withScreenGrant(settings.screenGrants, { agentId: rule.agentId, agentName: rule.agentName, app: rule.app, title: rule.title, until: rule.until }, new Date())
+        if (rule.kind === 'mcp') settings.mcpLaunches = withMcpLaunch(settings.mcpLaunches, { server: rule.server, executable: rule.executable, args: rule.args, env: rule.env }, new Date())
         const next = { ...current, settings: settingsOrDefaults.parse(settings) }
         return { computers: replaceOrAppend(computers, next), result: next }
     })

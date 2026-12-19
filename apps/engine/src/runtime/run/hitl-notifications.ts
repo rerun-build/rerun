@@ -25,7 +25,8 @@ function serviceSummary(input: Record<string, unknown> | undefined): string {
 }
 
 function computerAccessSummary(input: Record<string, unknown> | undefined): string {
-    const { computer, commands, window } = pendingComputerAccess(input ?? {})
+    const { computer, commands, window, mcp } = pendingComputerAccess(input ?? {})
+    if (mcp) return `Start ${mcp} on #${computer}`
     if (window) return `Use ${screenAppName(window.app)} on #${computer}`
     const first = commands[0]
     if (!first) return `Wants to use #${computer}`

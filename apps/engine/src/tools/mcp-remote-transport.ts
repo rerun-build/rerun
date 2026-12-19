@@ -1,29 +1,25 @@
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js'
 import { deserializeMessage, serializeMessage } from '@modelcontextprotocol/sdk/shared/stdio.js'
 import type { JSONRPCMessage } from '@modelcontextprotocol/sdk/types.js'
-import { bestEffort, errorMessage } from '@rerun/contracts'
+import { bestEffort, errorMessage, type McpLaunch } from '@rerun/contracts'
 import { productName } from '../brand/brand.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import type { RemoteConnection } from '../remote/connection.js'
 import { listComputerViews, liveConnection } from '../remote/registry.js'
 import { computerRefusal, coworkerView } from '../remote/policy.js'
+import { mcpLaunchKept, mcpLaunchWaitsForYes, mcpLaunchWaitsNote, remoteCommandLine, secretReadAsFile } from '../remote/mcp-launch.js'
 
-export type RemoteStdioServer = { name: string; command: string; args: string[]; env: Record<string, string>; runsOn: string }
+// `launch`: the server as it was declared, before its secrets were resolved: what its owner says yes to.
+export type RemoteStdioServer = { name: string; command: string; args: string[]; env: Record<string, string>; runsOn: string; launch: McpLaunch | null }
 
 const START_TIMEOUT_MS = 30_000
-
-// A word a POSIX shell reads back as it is, for the policy that reads the command line.
-const shellWord = (word: string) => (/^[\w@%+=:,./-]+$/.test(word) ? word : `'${word.replace(/'/g, `'\\''`)}'`)
-
-export function remoteCommandLine(server: Pick<RemoteStdioServer, 'command' | 'args'>): string {
-    return [server.command, ...server.args].map(shellWord).join(' ')
-}
 
 // A stdio MCP server started on a linked computer: the JSON-RPC lines the client writes go over the
 // computer's link (`mcp.send`), and what the server prints comes back as `mcp.output` events. Nobody
 // is in a chat to say yes to a server the pool keeps for every run, so it starts only where the
-// computer's owner already lets work through without anyone there, as a scheduled script does.
+// computer's owner already lets work through without anyone there, as a scheduled script does, or
+// once they said yes to this exact launch on a card a coworker showed them.
 export class RemoteStdioTransport implements Transport {
     onclose?: () => void
     onerror?: (error: Error) => void
@@ -44,12 +40,13 @@ export class RemoteStdioTransport implements Transport {
         const command = remoteCommandLine(this.server)
         const view = (await listComputerViews()).find(computer => computer.id === this.server.runsOn)
         if (!view) throw new Error(`${this.server.name} runs on a computer that is no longer linked to this workspace.`)
-        // Named by where it sits, never by its value: the rest of that value may hold a secret already resolved.
-        const asFile = (value: string) => value.includes('${file:')
-        const unreadable = this.server.args.some(asFile) ? 'one of its arguments' : Object.entries(this.server.env).find(([, value]) => asFile(value))?.[0]
+        const unreadable = secretReadAsFile(this.server)
         if (unreadable) throw new Error(`${this.server.name} reads a secret as a file (${unreadable}), which a server on #${view.handle} cannot: pass it as a variable instead.`)
         // Every coworker shares the server: it follows the computer, with nothing of "Always asks".
-        const refusal = computerRefusal(coworkerView(view, null), command)
+        const shared = coworkerView(view, null)
+        const { launch } = this.server
+        if (mcpLaunchWaitsForYes(shared, command, launch)) throw new Error(mcpLaunchWaitsNote(view.handle, this.server.name))
+        const refusal = computerRefusal(shared, command, launch !== null && mcpLaunchKept(shared, launch))
         if (refusal) throw new Error(refusal)
         const connection = liveConnection(view.id)
         if (!connection) throw new Error(`#${view.handle} was offline: the ${productName()} app is not running on it, or it is asleep.`)

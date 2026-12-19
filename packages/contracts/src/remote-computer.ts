@@ -1,5 +1,6 @@
 import { z } from 'zod'
 
+import { mcpLaunchSchema } from './remote-mcp-launch.js'
 import { foldText, slugify } from './slug.js'
 
 // A computer a person linked to a workspace from the desktop app: the hands of the workspace's
@@ -477,6 +478,12 @@ export const remoteScreenGrantSchema = z.object({
 export type RemoteScreenGrant = z.infer<typeof remoteScreenGrantSchema>
 export const SCREEN_GRANTS_MAX = 100
 
+// The launch of one stdio MCP server its owner said yes to on a card: that exact launch starts there
+// without a card, and nothing else does (not another command of the same program).
+export const remoteMcpLaunchGrantSchema = mcpLaunchSchema.extend({ id: z.string().min(1).max(64), grantedAt: z.string().datetime() })
+export type RemoteMcpLaunchGrant = z.infer<typeof remoteMcpLaunchGrantSchema>
+export const MCP_LAUNCHES_MAX = 100
+
 // A coworker's own mode on one computer, over the computer's, until `expiresAt` (null: until changed).
 export const remoteCoworkerApprovalSchema = z.object({ agentId: z.string().min(1).max(128), mode: remoteAccessModeSchema, expiresAt: z.string().datetime().nullable() })
 export type RemoteCoworkerApproval = z.infer<typeof remoteCoworkerApprovalSchema>
@@ -495,6 +502,7 @@ export const remoteComputerSettingsSchema = z.object({
     screenGrants: z.array(remoteScreenGrantSchema).max(SCREEN_GRANTS_MAX).default([]),
     coworkers: coworkerApprovals.default([]),
     askAlways: askAlways.default([]),
+    mcpLaunches: z.array(remoteMcpLaunchGrantSchema).max(MCP_LAUNCHES_MAX).default([]),
 })
 export type RemoteComputerSettings = z.infer<typeof remoteComputerSettingsSchema>
 
@@ -519,8 +527,8 @@ export type RemoteComputerView = z.infer<typeof remoteComputerViewSchema>
 export const remoteComputersListSchema = z.object({ computers: z.array(remoteComputerViewSchema) })
 
 // What a person changes in a computer's settings, nothing else touched. No defaults here: a missing
-// field is one left as it is. The kept windows are not in it: one is added by a card's rule and taken
-// off by its id, so two changes that cross never undo each other.
+// field is one left as it is. The kept windows and MCP launches are not in it: one is added by a
+// card's rule and taken off by its id, so two changes that cross never undo each other.
 export const remoteComputerSettingsPatchSchema = z.object({
     mode: remoteAccessModeSchema.optional(),
     unattended: z.boolean().optional(),
@@ -542,6 +550,7 @@ export const remoteComputerRuleSchema = z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('folder'), folder: z.string().min(1).max(4096) }),
     z.object({ kind: z.literal('screen') }),
     remoteScreenGrantSchema.pick({ agentId: true, agentName: true, app: true, title: true, until: true }).extend({ kind: z.literal('window') }),
+    mcpLaunchSchema.extend({ kind: z.literal('mcp') }),
 ])
 export type RemoteComputerRule = z.infer<typeof remoteComputerRuleSchema>
 

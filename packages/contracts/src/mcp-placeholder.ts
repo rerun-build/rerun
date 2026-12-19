@@ -19,3 +19,17 @@ export function renameMcpPlaceholders(value: string, rename: (name: string) => s
         return next ? `\${${file ?? ''}${next}}` : whole
     })
 }
+
+// A value cut where it reads a variable, for a card that shows which part of it is not fixed:
+// `--token ${API_TOKEN}` is the text `--token ` then the variable `${API_TOKEN}`.
+export function mcpPlaceholderParts(value: string): { text: string; variable: boolean }[] {
+    const parts: { text: string; variable: boolean }[] = []
+    let last = 0
+    for (const match of value.matchAll(MCP_PLACEHOLDER)) {
+        if (match.index > last) parts.push({ text: value.slice(last, match.index), variable: false })
+        parts.push({ text: match[0], variable: true })
+        last = match.index + match[0].length
+    }
+    if (last < value.length) parts.push({ text: value.slice(last), variable: false })
+    return parts
+}

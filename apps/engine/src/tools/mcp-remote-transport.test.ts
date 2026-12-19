@@ -15,10 +15,10 @@ const { McpServer: SdkMcpServer } = await import('@modelcontextprotocol/sdk/serv
 const { serializeMessage } = await import('@modelcontextprotocol/sdk/shared/stdio.js')
 const { acceptComputer } = await import('../remote/socket.js')
 const { forgetComputer, liveConnection } = await import('../remote/registry.js')
-const { upsertComputer } = await import('../remote/store.js')
+const { addComputerRule, upsertComputer } = await import('../remote/store.js')
 const { connectFakeComputer } = await import('../remote/__fixtures__/fake-computer.js')
 const { openMcpClient } = await import('./mcp.js')
-const { remoteCommandLine } = await import('./mcp-remote-transport.js')
+const { remoteCommandLine } = await import('../remote/mcp-launch.js')
 
 type Transport = import('@modelcontextprotocol/sdk/shared/transport.js').Transport
 type FakeComputer = Awaited<ReturnType<typeof connectFakeComputer>>
@@ -119,6 +119,28 @@ describe('a stdio MCP server on a linked computer', () => {
         await upsertComputer(studio, { unattended: false })
         await expect(openMcpClient(server, spawn)).rejects.toThrow(/without anyone there/)
         expect(computer.requests).toEqual([])
+    })
+
+    // RER-1388: an interpreter named by its path waits for its owner's yes to this exact launch, and
+    // that yes covers no other argument.
+    it('waits for a yes to its exact launch, starts once it is kept, and refuses any other', async () => {
+        const launch = { server: 'proton', executable: '/opt/homebrew/bin/python3', args: ['diagnose.py', '--arg'], env: [{ name: 'BRIDGE_PASSWORD', fromVault: true as const }] }
+        const proton = { name: 'proton', command: launch.executable, args: launch.args, env: { BRIDGE_PASSWORD: 's3cret' }, headers: {}, runsOn: studio.id, launch }
+        const computer = await linkComputer()
+        await upsertComputer(studio, { mode: 'ask' })
+        const waiting = await openMcpClient(proton, spawn).catch((err: Error) => err)
+        expect((waiting as Error).message).toBe('#studio-pc asks before starting proton: its owner says yes to this exact launch on a card in the chat of a coworker that needs its tools.')
+        expect(computer.requests).toEqual([])
+
+        await addComputerRule(studio.id, { kind: 'mcp', ...launch })
+        const { client } = await openMcpClient(proton, spawn)
+        expect(computer.requests[0]).toEqual({ method: 'mcp.start', params: expect.objectContaining({ command: '/opt/homebrew/bin/python3', args: ['diagnose.py', '--arg'], env: { BRIDGE_PASSWORD: 's3cret' } }) })
+        await client.close()
+
+        const other = { ...launch, args: ['-c', 'print(1)'] }
+        await expect(openMcpClient({ ...proton, args: other.args, launch: other }, spawn)).rejects.toThrow(/asks before starting proton/)
+        await upsertComputer(studio, { unattended: false })
+        await expect(openMcpClient(proton, spawn)).rejects.toThrow(/without anyone there/)
     })
 
     it('refuses a secret it would have to write to a file of this machine', async () => {

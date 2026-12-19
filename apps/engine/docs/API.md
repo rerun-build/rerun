@@ -314,7 +314,9 @@ Every computer the hub registered, online or not, read from the live socket:
   "connectedAt": "…", "lastSeenAt": "…", "appVersion": "0.2.0", "protocol": 1,
   "capabilities": ["shell", "files", "jobs"], "facts": { "os": "mac", "shell": "zsh", "workDir": "/Users/claire/Rerun", "…": "…" },
   "settings": { "mode": "remember", "unattended": true, "allowedPrograms": ["ffmpeg"], "allowedFolders": [], "screenAlways": false,
-    "screenGrants": [{ "id": "…", "agentId": "a1", "agentName": "Julia", "app": "Conductor", "title": "release", "until": "2026-12-15T22:59:00.000Z", "grantedAt": "…" }] },
+    "screenGrants": [{ "id": "…", "agentId": "a1", "agentName": "Julia", "app": "Conductor", "title": "release", "until": "2026-12-15T22:59:00.000Z", "grantedAt": "…" }],
+    "mcpLaunches": [{ "id": "…", "server": "proton-diag", "executable": "/opt/homebrew/bin/python3", "args": ["diagnose.py", "--port", "1143"],
+      "env": [{ "name": "BRIDGE_PASSWORD", "fromVault": true }, { "name": "BRIDGE_HOST", "fromVault": false, "value": "127.0.0.1" }], "grantedAt": "…" }] },
   "runningJobs": 0 }] }
 ```
 
@@ -334,10 +336,20 @@ replaces the one kept before for the same coworker and window, and drops the kep
 coworker's `request_computer_access` for that window then answers without a card, in a chat and, when `unattended` is
 on, in a run with nobody there. `PUT /remote/computers/:id` never changes them.
 
+The launch of one stdio MCP server, answered on its card: `{ "kind": "mcp", "server": "proton-diag", "executable": "…",
+"args": […], "env": […] }`, as the card showed it. A variable that comes from the Vault, or reads a `${VAR}`, is named
+without its value, and an argument that reads one stays written `${VAR}`: nothing kept holds a secret. That exact launch
+then starts on the computer without a card, whatever its mode, as long as `unattended` is on; another executable,
+another argument or another plain value asks again. It replaces the same launch kept before.
+
 ### `DELETE /remote/computers/:id/screen-grants/:grantId`
 
 Takes one kept window off, by its `id`, leaving the others. Answers the computer as listed above, `404` for a
 computer it does not know.
+
+### `DELETE /remote/computers/:id/mcp-launches/:launchId`
+
+Takes one kept MCP launch off, by its `id`, the same way.
 
 ### `DELETE /remote/computers/:id`
 

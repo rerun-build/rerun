@@ -2,10 +2,11 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { readFile, writeFile } from 'node:fs/promises'
 import { tool, type ToolSet } from 'ai'
+import type { RemoteComputerView } from '@rerun/contracts'
 import { z } from 'zod'
 import { remoteComputersEnabled } from '../../config/env.js'
 import { configPath, soulPath, workspaceDir } from '../../config/paths.js'
-import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE } from '../../agents/types.js'
+import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE, type McpServer } from '../../agents/types.js'
 import { reloadAgent } from '../../agents/registry.js'
 import { agyServerNames } from '../../agents/antigravity-stream.js'
 import { withAgentLock } from '../../agents/lock.js'
@@ -28,6 +29,8 @@ import {
 import type { RunContext } from '../../runtime/context.js'
 import { mcpSignInTool } from './hitl.js'
 import { findComputer, unknownComputer } from './remote-common.js'
+import { askForMcpLaunch, mcpServerWaitsForYes, reachesLinkedComputers } from '../../remote/mcp-launch.js'
+import { listComputerViews } from '../../remote/registry.js'
 import { recordAuditEvent } from '../../db/repos/audit.js'
 
 const run = promisify(execFile)
@@ -35,6 +38,13 @@ const run = promisify(execFile)
 export function selfTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
     const modelToolNames = (serverName: string, toolNames: string[]) => toolNames.map(toolName => mcpToolNameFor(ctx.provider, serverName, toolName)).join(', ')
+    const saveServer = (server: McpServer) =>
+        withAgentLock(id, async () => {
+            const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
+            config.mcpServers = mergeMcpServers(config.mcpServers, { upsert: [server] })
+            await writeAgentConfig(id, config)
+            await reloadAgent(id)
+        })
     const si = ctx.agent.config.selfImprovement
     const tools: ToolSet = {}
     if (si.allowSoulEdit) {
@@ -103,11 +113,13 @@ export function selfTools(ctx: RunContext): ToolSet {
             }),
             execute: async ({ runsOn: computerRef, ...input }) => {
                 let runsOn: string | undefined
+                let computer: RemoteComputerView | null = null
                 if (computerRef?.trim()) {
                     if (!ctx.agent.config.tools.remoteComputers || !remoteComputersEnabled()) return 'You do not reach the linked computers, so you cannot register a server on one. A member sets it up from the MCP tab of this coworker in the app.\nNothing was saved.'
                     const { view, known } = await findComputer(computerRef)
                     if (!view) return `${unknownComputer(computerRef, known)}\nNothing was saved.`
                     runsOn = view.id
+                    computer = view
                 }
                 const server = mcpServerSchema.parse({ ...input, env: {}, runsOn })
                 if (server.name === BRIDGE_SERVER_NAME) return `${new ReservedMcpServerNameError().message}\nNothing was saved.`
@@ -115,6 +127,13 @@ export function selfTools(ctx: RunContext): ToolSet {
                 // A server the Vault lends under this name would hide the one registered here.
                 if (agentMcpServers(ctx.agent).some(candidate => candidate.name === server.name && candidate.vaultItemId)) {
                     return `"${server.name}" is already the name of a server this coworker gets from the workspace's Vault. Register it under another name.\nNothing was saved.`
+                }
+                // Nothing to probe before the owner's yes: the server is kept, and the card asks for its launch.
+                if (computer && mcpServerWaitsForYes(computer, server)) {
+                    await saveServer(server)
+                    const registered = `Registered MCP server "${server.name}", to start on #${computer.handle}, which asks its owner before starting it.`
+                    if (!reachesLinkedComputers(ctx.agent.config)) return `${registered} ${askForMcpLaunch(ctx.agent.config, computer.handle, server.name)}.`
+                    return `${registered} Call request_computer_access now with computer "#${computer.handle}", mcp "${server.name}" and a short reason, in the same message, and end your turn: the user sees the exact launch on a card. Its tools come from your next message once they approve.`
                 }
                 const probe = await probeMcp(id, server, ctx.agent.env, { spawn: agentMcpSpawn(ctx.agent) })
                 const needsLogin = !probe.ok && isAuthError(probe.error)
@@ -124,12 +143,7 @@ export function selfTools(ctx: RunContext): ToolSet {
                 if (!probe.ok && !needsLogin) {
                     return `Could not connect to MCP server "${server.name}" via ${probe.transport}: ${probe.error}\nNothing was saved. Fix the url, transport, or auth headers and try again.`
                 }
-                await withAgentLock(id, async () => {
-                    const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
-                    config.mcpServers = mergeMcpServers(config.mcpServers, { upsert: [server] })
-                    await writeAgentConfig(id, config)
-                    await reloadAgent(id)
-                })
+                await saveServer(server)
                 if (needsLogin) {
                     return `Registered MCP server "${server.name}" (${probe.transport}), but it requires sign-in. Call request_mcp_sign_in with name "${server.name}" now, in the same message, and end your turn: the user gets a Connect card and you continue from their reply. Do not describe the sign-in steps yourself. Only if they skip it or say they cannot sign in, call mcp_login with name "${server.name}".`
                 }
@@ -190,9 +204,14 @@ export function selfTools(ctx: RunContext): ToolSet {
                 const servers = agentMcpServers({ ...ctx.agent, config })
                 if (servers.length === 0) return 'No MCP servers registered.'
                 const states = await agentConnectorStates(ctx.agent)
+                const computers = servers.some(server => server.runsOn) ? await listComputerViews() : []
                 const outcomes = await Promise.all(
                     servers.map(async (server): Promise<string | McpProbe> => {
                         const state = states.get(server.name)
+                        const computer = server.runsOn ? computers.find(candidate => candidate.id === server.runsOn) : undefined
+                        if (computer && mcpServerWaitsForYes(computer, server)) {
+                            return `needs approval ${server.name} (stdio): #${computer.handle} asks its owner before starting it. ${askForMcpLaunch(ctx.agent.config, computer.handle, server.name)}`
+                        }
                         if (state && state.status !== 'active') {
                             return `not connected yet ${server.name}: ${describeConnectorState(state, states)} is waiting for the user to connect it (suggest_service), every call to its tools fails until then`
                         }

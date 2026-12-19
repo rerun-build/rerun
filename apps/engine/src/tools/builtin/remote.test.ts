@@ -289,3 +289,42 @@ describe('request_computer_access', () => {
         expect(((await run('request_computer_access', { computer: '#studio-pc', reason: 'x', paths: ['D:\\Rushes\\day2.mov'] })) as { card: unknown }).card).toEqual({ computerId: 'c1', always: { rule: 'folder', value: 'D:\\Rushes', interpreter: false } })
     })
 })
+
+// RER-1388: the card that asks to start one MCP server on its computer shows the launch the engine
+// built from the server as declared, never a secret, and only where a yes would change something.
+describe('request_computer_access for an MCP server', () => {
+    const proton = { name: 'proton-diag', command: '/opt/homebrew/bin/python3', args: ['diagnose.py', '--arg'], env: { BRIDGE_PASSWORD: '${BRIDGE_PASSWORD}', BRIDGE_HOST: '127.0.0.1' }, headers: {}, runsOn: 'c1' }
+    const withServers = (mcpServers: unknown[]) => ({ agent: { id: 'a1', config: { mcpServers }, env: { BRIDGE_PASSWORD: 's3cret' } }, sessionId: 's1', author: { id: 'u1', name: 'Claire' }, turnOrder: 'message-first', unattended: false }) as never
+
+    async function ask(input: Record<string, unknown>, mcpServers: unknown[] = [proton]): Promise<{ card: unknown; note?: string }> {
+        const tool = remoteComputerTools(withServers(mcpServers)).request_computer_access as unknown as { inputSchema: { parse: (v: unknown) => unknown }; execute: (input: unknown, options: unknown) => Promise<{ card: unknown; note?: string }> }
+        return tool.execute(tool.inputSchema.parse(input), { toolCallId: 'x', messages: [] })
+    }
+
+    it('shows the exact launch, with the secret named and never its value, alone on its card', async () => {
+        await upsertComputer(studio, { mode: 'ask' })
+        await connect({ capabilities: ['shell', 'mcp'] })
+        const result = await ask({ computer: '#studio-pc', reason: 'Diagnose the bridge', mcp: 'proton-diag', commands: ['ls'] })
+        expect(result.card).toEqual({
+            computerId: 'c1',
+            always: null,
+            mcpLaunch: { server: 'proton-diag', executable: '/opt/homebrew/bin/python3', args: ['diagnose.py', '--arg'], env: [{ name: 'BRIDGE_PASSWORD', fromVault: true }, { name: 'BRIDGE_HOST', fromVault: false, value: '127.0.0.1' }] },
+        })
+        expect(result.note).toMatch(/Only the MCP server is on this card/)
+        expect(JSON.stringify(result)).not.toContain('s3cret')
+    })
+
+    it('is not asked where a yes would change nothing, or for a server it does not have there', async () => {
+        await upsertComputer(studio, { mode: 'full' })
+        await connect({ capabilities: ['shell', 'mcp'] })
+        await expect(ask({ computer: '#studio-pc', reason: 'x', mcp: 'proton-diag' })).rejects.toThrow(/^Not asked: #studio-pc already lets proton-diag start/)
+        await expect(ask({ computer: '#studio-pc', reason: 'x', mcp: 'resolve' })).rejects.toThrow(/no MCP server named "resolve"/)
+        await expect(ask({ computer: '#studio-pc', reason: 'x', mcp: 'proton-diag' }, [{ ...proton, runsOn: undefined }])).rejects.toThrow(/is not a command that starts on #studio-pc/)
+        await expect(ask({ computer: '#studio-pc', reason: 'x', mcp: 'proton-diag' }, [{ ...proton, args: ['--key', '${file:KEY}'] }])).rejects.toThrow(/reads a secret as a file/)
+        await upsertComputer(studio, { mode: 'ask' })
+        await expect(ask({ computer: '#studio-pc', reason: 'x', mcp: 'proton-diag' }, [{ ...proton, command: '${PYTHON_BIN}' }])).rejects.toThrow(/starts a program read from a variable/)
+        await expect(ask({ computer: '#studio-pc', reason: 'x', mcp: 'proton-diag' }, [{ ...proton, args: ['x'.repeat(5000)] }])).rejects.toThrow(/too long to show on a card/)
+        await upsertComputer(studio, { mode: 'ask', unattended: false })
+        await expect(ask({ computer: '#studio-pc', reason: 'x', mcp: 'proton-diag' })).rejects.toThrow(/only takes work while someone is in a chat/)
+    })
+})

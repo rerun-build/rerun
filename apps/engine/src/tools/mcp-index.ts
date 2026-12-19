@@ -3,8 +3,9 @@ import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpServerToolCounts, type McpCatalogEnt
 import { serverCarriesCredential, tokenSlotFor } from './mcp-auth.js'
 import { connectorServerStates, type ConnectorServerState } from '../services/registry.js'
 import type { Provider } from '@rerun/contracts'
-import type { LoadedAgent, McpServer } from '../agents/types.js'
+import type { LoadedAgent } from '../agents/types.js'
 import { listComputerViews } from '../remote/registry.js'
+import { askForMcpLaunch, mcpServerWaitsForYes } from '../remote/mcp-launch.js'
 import { agentMcpServers, vaultServerSignedOut, vaultServerStates, type AgentMcpServer } from '../vault/runtime.js'
 
 // Names the app behind a server, and which of its accounts when the agent holds several or the
@@ -68,10 +69,14 @@ export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, hel
     const states = await agentConnectorStates(agent)
     const toolCounts = heldBack ? mcpServerToolCounts(heldBack) : null
     const computers = servers.some(server => server.runsOn) ? await listComputerViews() : []
-    const commandWhere = (server: McpServer) => {
+    const commandWhere = (server: AgentMcpServer) => {
         if (!server.runsOn) return 'local command'
         const computer = computers.find(candidate => candidate.id === server.runsOn)
-        return computer ? `command on the linked computer #${computer.handle}${computer.online ? '' : ', offline for now'}` : 'command on a computer no longer linked to this workspace'
+        if (!computer) return 'command on a computer no longer linked to this workspace'
+        const where = `command on the linked computer #${computer.handle}`
+        if (!computer.online) return `${where}, offline for now`
+        if (mcpServerWaitsForYes(computer, server)) return `${where}, not started: the user says yes to its exact launch first. ${askForMcpLaunch(agent.config, computer.handle, server.name)}`
+        return where
     }
     const lines = await Promise.all(
         servers.map(async server => {

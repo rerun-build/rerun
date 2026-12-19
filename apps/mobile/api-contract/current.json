@@ -15285,6 +15285,95 @@
                                             "kind"
                                         ],
                                         "type": "object"
+                                    },
+                                    {
+                                        "properties": {
+                                            "args": {
+                                                "items": {
+                                                    "maxLength": 4096,
+                                                    "type": "string"
+                                                },
+                                                "maxItems": 100,
+                                                "type": "array"
+                                            },
+                                            "env": {
+                                                "items": {
+                                                    "oneOf": [
+                                                        {
+                                                            "properties": {
+                                                                "fromVault": {
+                                                                    "enum": [
+                                                                        true
+                                                                    ],
+                                                                    "type": "boolean"
+                                                                },
+                                                                "name": {
+                                                                    "maxLength": 256,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "name",
+                                                                "fromVault"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "properties": {
+                                                                "fromVault": {
+                                                                    "enum": [
+                                                                        false
+                                                                    ],
+                                                                    "type": "boolean"
+                                                                },
+                                                                "name": {
+                                                                    "maxLength": 256,
+                                                                    "minLength": 1,
+                                                                    "type": "string"
+                                                                },
+                                                                "value": {
+                                                                    "maxLength": 4096,
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "name",
+                                                                "fromVault",
+                                                                "value"
+                                                            ],
+                                                            "type": "object"
+                                                        }
+                                                    ]
+                                                },
+                                                "maxItems": 100,
+                                                "type": "array"
+                                            },
+                                            "executable": {
+                                                "maxLength": 4096,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "kind": {
+                                                "enum": [
+                                                    "mcp"
+                                                ],
+                                                "type": "string"
+                                            },
+                                            "server": {
+                                                "maxLength": 200,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "server",
+                                            "executable",
+                                            "args",
+                                            "env",
+                                            "kind"
+                                        ],
+                                        "type": "object"
                                     }
                                 ]
                             }

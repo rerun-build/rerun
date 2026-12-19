@@ -7,7 +7,7 @@ const NOW = new Date('2026-12-15T10:00:00Z')
 const facts = { os: 'mac', workDir: '/Users/claire/Rerun', homeDir: '/Users/claire', shell: 'zsh' } as never
 
 function computer(mode: RemoteAccessMode, coworkers: RemoteCoworkerApproval[] = [], askAlways: string[] = []): { settings: RemoteComputerSettings; facts: never } {
-    return { settings: { mode, unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false, screenGrants: [], coworkers, askAlways }, facts }
+    return { settings: { mode, unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false, screenGrants: [], coworkers, askAlways, mcpLaunches: [] }, facts }
 }
 
 const trusted = (mode: RemoteAccessMode, expiresAt: string | null = null) => [{ agentId: 'builder', mode, expiresAt }]

@@ -33,9 +33,12 @@ export function commandVerdict(view: Pick<RemoteComputerView, 'settings' | 'fact
 }
 
 // What the computer's owner has not let through without anyone in a chat, whether it is online or not.
-export function computerSettingsRefusal(view: RemoteComputerView, command: string): string | null {
+// `launchKept`: the command is the launch of an MCP server its owner said yes to, which the mode and
+// the programs no longer hold back.
+export function computerSettingsRefusal(view: RemoteComputerView, command: string, launchKept = false): string | null {
     const name = `#${view.handle}`
     if (!view.settings.unattended) return `${name} only takes work while someone is in a chat: its owner switched off work without anyone there.`
+    if (launchKept) return null
     const verdict = commandVerdict(view, command)
     if (verdict.allowed) return null
     if (verdict.asksAlways) return `${name} always asks before running ${verdict.asksAlways.join(', ')}: its owner listed ${verdict.asksAlways.length > 1 ? 'them' : 'it'} under Always asks.`
@@ -46,12 +49,12 @@ export function computerSettingsRefusal(view: RemoteComputerView, command: strin
 }
 
 // Why the computer cannot take the command now, said to whoever reads the run's output.
-export function computerRefusal(view: RemoteComputerView, command: string): string | null {
+export function computerRefusal(view: RemoteComputerView, command: string, launchKept = false): string | null {
     const name = `#${view.handle}`
     const refused = refusedCommand(command, view)
     if (refused) return `Not run on ${name}: ${refused}.`
     if (!view.online) return `${name} was offline: the ${productName()} app is not running on it, or it is asleep. Nothing was run.`
     if (view.paused) return `${name} is paused by its owner. Nothing was run.`
-    const refusal = computerSettingsRefusal(view, command)
+    const refusal = computerSettingsRefusal(view, command, launchKept)
     return refusal ? `${refusal} Nothing was run.` : null
 }

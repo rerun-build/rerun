@@ -9,6 +9,7 @@ import type { TakeoverResult } from './desktop.js'
 import { readSpendQuote } from './paid-data.js'
 import { pendingSecretVault } from './chat-hitl-vault.js'
 import { coerceJsonArray } from './json-input.js'
+import { parseComputerAccessDecision, parseComputerLinked, pendingComputerAccess, type ComputerAccessDecision, type ComputerLinked } from './chat-hitl-computer.js'
 
 export type QuestionOption = { label: string; description?: string }
 
@@ -42,23 +43,6 @@ export type McpSignInRequest = { name: string; reason?: string }
 export type SpendRequest = { purpose: string; soFar?: string }
 
 export type SpendDecision = { purpose: string; decision: 'approved' | 'declined'; always?: boolean }
-
-// The coworker asking to do something on a computer linked to the workspace (`#studio-pc`): run
-// commands, reach paths outside the working folder, or use one window of its screen. `cwd` is the
-// folder the commands run in, null for the computer's working folder: the yes is for the commands
-// there. `window` is the window the coworker named for the screen, by its app and part of its title.
-export type ComputerAccessRequest = { computer: string; reason: string; commands: string[]; cwd: string | null; paths: string[]; screen: boolean; window: ScreenWindowName | null }
-
-export type ScreenWindowName = { app: string; title: string | null }
-
-// `always` is the rule the person kept with their yes, already written to the computer's settings.
-export type ComputerAccessDecision = { computer: string; decision: 'approved' | 'declined'; always?: string }
-
-// The coworker asking the person to link their own computer, when the work needs it and none is
-// linked to the workspace yet. `handle` is the computer the reply says was linked.
-export type ComputerLinkRequest = { reason: string }
-
-export type ComputerLinked = { handle: string }
 
 // Something Rerun cannot do yet, or a bug of Rerun itself, drafted by the coworker for the Rerun
 // team. Nothing leaves before the person sends it, after editing it if they want.
@@ -188,6 +172,9 @@ const SECRET_VAULT_VERSION = 2
 // A client that knows only version 1 of the computer card reads a request for a window of the screen
 // as one for files, and says yes to something else than what it shows.
 const COMPUTER_SCREEN_VERSION = 2
+// 3: a card that asks to start one MCP server: a client that knows only 2 would offer a yes that keeps
+// nothing, and the server would stay refused.
+const COMPUTER_MCP_VERSION = 3
 
 // A client that knows only version 1 of the app card installs the apps on the agent it talks to: one
 // the Chief of Staff suggests for a coworker has to look unknown to it.
@@ -199,7 +186,11 @@ export function withHitlVersion<T>(toolName: string | undefined, input: T): T {
     if (!input || typeof input !== 'object' || Array.isArray(input)) return input
     const record = input as Record<string, unknown>
     if (kind === 'service') return hitlVersionOf(record) >= SERVICE_TARGET_VERSION || !pendingServiceTarget(record) ? input : ({ ...record, v: SERVICE_TARGET_VERSION } as T)
-    if (kind === 'computer') return hitlVersionOf(record) >= COMPUTER_SCREEN_VERSION || !pendingComputerAccess(record).window ? input : ({ ...record, v: COMPUTER_SCREEN_VERSION } as T)
+    if (kind === 'computer') {
+        const request = pendingComputerAccess(record)
+        const version = request.mcp ? COMPUTER_MCP_VERSION : request.window ? COMPUTER_SCREEN_VERSION : 0
+        return hitlVersionOf(record) >= version ? input : ({ ...record, v: version } as T)
+    }
     if (kind === 'secret') return hitlVersionOf(record) >= SECRET_VAULT_VERSION || !pendingSecretVault(record) ? input : ({ ...record, v: SECRET_VAULT_VERSION } as T)
     if (hitlVersionOf(record) >= QUESTION_OPTIONS_VERSION || !questionsCarryOptionObjects(record)) return input
     return { ...record, v: QUESTION_OPTIONS_VERSION } as T
@@ -522,76 +513,6 @@ export function parseApprovalDecisions(text: string): Omit<ApprovalDecision, 'de
 export function pendingSpend(input: Record<string, unknown>): SpendRequest {
     const purpose = typeof input.purpose === 'string' && input.purpose.trim() ? input.purpose : 'Use paid data'
     return typeof input.soFar === 'string' && input.soFar.trim() ? { purpose, soFar: input.soFar } : { purpose }
-}
-
-const stringList = (value: unknown): string[] => {
-    const list = coerceJsonArray(value)
-    return Array.isArray(list) ? list.filter((item): item is string => typeof item === 'string' && item.trim().length > 0) : []
-}
-
-// A handle as the coworker wrote it, `#studio-pc` or `studio-pc`, the way the card and the reply name it.
-export const computerHandleOf = (value: unknown): string => (typeof value === 'string' ? value.trim().replace(/^#/, '').toLowerCase() : '')
-
-// `{ app: "Google Chrome", window: "ChatGPT" }`, as the coworker names the window it asks for.
-export function screenWindowNameOf(value: unknown): ScreenWindowName | null {
-    if (!value || typeof value !== 'object' || Array.isArray(value)) return null
-    const { app, window } = value as { app?: unknown; window?: unknown }
-    if (typeof app !== 'string' || !app.trim()) return null
-    return { app: app.trim(), title: typeof window === 'string' && window.trim() ? window.trim() : null }
-}
-
-// A card asks for the screen alone: a window named next to commands or paths is left aside, since a
-// model that fills every optional field names one it never meant to ask for (RER-767).
-export function pendingComputerAccess(input: Record<string, unknown>): ComputerAccessRequest {
-    const commands = stringList(input.commands)
-    const paths = stringList(input.paths)
-    const screenAlone = commands.length === 0 && paths.length === 0
-    const window = screenAlone ? screenWindowNameOf(input.screen) : null
-    return {
-        computer: computerHandleOf(input.computer) || 'computer',
-        reason: typeof input.reason === 'string' ? input.reason : '',
-        commands,
-        cwd: typeof input.cwd === 'string' && input.cwd.trim() ? input.cwd.trim() : null,
-        paths,
-        screen: screenAlone && (input.screen === true || window !== null),
-        window,
-    }
-}
-
-const COMPUTER_APPROVED_NEXT = 'Go on: run exactly what you asked for, nothing else, and ask again for anything new.'
-const COMPUTER_DECLINED_NEXT = 'Do not run it, nor a variant of it, on this computer. Tell me what you would do instead, or ask what to change.'
-
-export function serializeComputerAccessDecision({ computer, decision, always }: ComputerAccessDecision): string {
-    const head = `Computer access: **${decision === 'approved' ? 'APPROVED' : 'DECLINED'}** — #${computerHandleOf(computer)}`
-    if (decision === 'declined') return `${head}\n\n${COMPUTER_DECLINED_NEXT}`
-    return `${head}${always ? `\nAlways allowed: ${always.replace(/\s*\n\s*/g, ' ')}` : ''}\n\n${COMPUTER_APPROVED_NEXT}`
-}
-
-const COMPUTER_RESULT = /^Computer access: \*\*(APPROVED|DECLINED)\*\* — #([a-z0-9-]+)(?:\nAlways allowed: ([^\n]+))?\n\n(?:Go on: run exactly|Do not run it)/
-
-export function parseComputerAccessDecision(text: string): ComputerAccessDecision | null {
-    const match = COMPUTER_RESULT.exec(text.trim())
-    if (!match) return null
-    const [, status, computer, always] = match
-    if (status === 'DECLINED') return { computer, decision: 'declined' }
-    return always ? { computer, decision: 'approved', always } : { computer, decision: 'approved' }
-}
-
-export function pendingComputerLink(input: Record<string, unknown>): ComputerLinkRequest {
-    return { reason: typeof input.reason === 'string' ? input.reason.trim() : '' }
-}
-
-const COMPUTER_LINKED_NEXT = 'Go on with the work on it: its remote_ tools are yours now, and each new program still asks the person first.'
-
-export function serializeComputerLinked({ handle }: ComputerLinked): string {
-    return `Computer link: **LINKED** — #${computerHandleOf(handle)}\n\n${COMPUTER_LINKED_NEXT}`
-}
-
-const COMPUTER_LINKED_RESULT = /^Computer link: \*\*LINKED\*\* — #([a-z0-9-]+)\n\nGo on with the work on it/
-
-export function parseComputerLinked(text: string): ComputerLinked | null {
-    const match = COMPUTER_LINKED_RESULT.exec(text.trim())
-    return match ? { handle: match[1] } : null
 }
 
 const isFeatureRequestKind = (value: unknown): value is FeatureRequestKind => FEATURE_REQUEST_KINDS.includes(value as FeatureRequestKind)

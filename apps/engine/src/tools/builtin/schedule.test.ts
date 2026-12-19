@@ -280,7 +280,7 @@ function computer(settings: Partial<RemoteComputerView['settings']> = {}): Remot
         protocol: 1,
         capabilities: ['shell', 'jobs'],
         facts: null,
-        settings: { mode: 'remember', unattended: true, allowedPrograms: ['python3'], allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [], ...settings },
+        settings: { mode: 'remember', unattended: true, allowedPrograms: ['python3'], allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [], mcpLaunches: [], ...settings },
         runningJobs: 0,
     }
 }
