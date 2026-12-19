@@ -241,7 +241,9 @@ describe('the system prompt of the Chief of Staff', () => {
 describe('the system prompt of a check-in', () => {
     it('on a CLI runtime, with the instructions of the members', async () => {
         const agent = { ...chiefOfStaff({ provider: 'claude' }), resolved: { connection: null, provider: 'claude' as const, model: 'claude-opus-5-5' } }
-        await expect(await promptText(agent, CHECKIN)).toMatchFileSnapshot(file('check-in'))
+        const prompt = await promptText(agent, CHECKIN)
+        expect(prompt).not.toContain('skill_propose')
+        await expect(prompt).toMatchFileSnapshot(file('check-in'))
     })
 
     it('when every store it reads fails', async () => {

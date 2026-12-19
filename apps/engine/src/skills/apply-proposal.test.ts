@@ -562,4 +562,24 @@ describe('applyProposalPrompt', () => {
         for (const prompt of [creating, editing]) expect(prompt).toContain(SKILL_STYLE)
         expect(editing).toContain('keep every other line exactly as it is')
     })
+
+    it('bounds large verbose neighbour lists while keeping existing skills visible', () => {
+        const others = Array.from({ length: 120 }, (_, i) => ({
+            slug: `skill-${String(i + 1).padStart(3, '0')}`,
+            name: `Skill ${String(i + 1).padStart(3, '0')}`,
+            description: `Detailed operational runbook for domain ${i + 1} covering onboarding, auditing, escalations, SLAs, templates, and review rules. `.repeat(4),
+        }))
+        const rawNeighboursChars = others.map(s => `- ${s.name}: ${s.description}`).join('\n').length
+        const prompt = applyProposalPrompt({
+            title: 'Invoice check',
+            instructions: ['Compare totals before approval.'],
+            current: null,
+            others,
+        })
+        expect(rawNeighboursChars).toBeGreaterThan(60_000)
+        expect(prompt.length).toBeLessThan(7_500)
+        expect(prompt).toContain('- Skill 001: ')
+        expect(prompt).toContain('Other skills (names only):')
+        expect(prompt).toContain('skill-035')
+    })
 })

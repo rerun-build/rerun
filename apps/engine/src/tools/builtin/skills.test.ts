@@ -401,3 +401,80 @@ describe('Brain skills a coworker edits', () => {
 function skillExistsOwn(slug: string): boolean {
     return existsSync(resolve(skillDir(id, slug), 'SKILL.md'))
 }
+
+describe('skill_list and skill_brain_list search and bounds', () => {
+    const bulkAgentId = 'bulk-skill-agent'
+    const bulkTools = skillTools({ agent: { id: bulkAgentId } } as unknown as Parameters<typeof skillTools>[0])
+    const runBulk = async (name: 'skill_list' | 'skill_brain_list' | 'skill_read' | 'skill_read_file', args: Record<string, unknown>): Promise<string> => {
+        const execute = bulkTools[name]?.execute
+        if (!execute) throw new Error(`Missing tool ${name}`)
+        return (await execute(args as never, {} as never)) as string
+    }
+
+    beforeAll(async () => {
+        const { writeSkill, writeSkillFile } = await import('../../skills/loader.js')
+        const { createBrainSkill, setBrainSkillAudience } = await import('../../skills/brain.js')
+
+        for (let i = 1; i <= 75; i++) {
+            const n = String(i).padStart(3, '0')
+            const deepKeyword = i === 70 ? ' deep-needle-reconciliation' : ''
+            const desc = `Comprehensive operating procedure ${n} covering discovery, triage, QA checks, escalation criteria, and stakeholder reporting.${' Repeated domain notes for realistic size.'.repeat(8)}${deepKeyword}`
+            await writeSkill(bulkAgentId, `Catalog Entry ${n}`, desc, `Follow steps for ${n}.`)
+        }
+        await writeSkillFile(bulkAgentId, 'catalog-entry-070', 'references/checklist.md', 'Reconciliation checklist')
+
+        for (let i = 1; i <= 60; i++) {
+            const n = String(i).padStart(3, '0')
+            const created = await createBrainSkill({
+                name: `Unused Brain SOP ${n}`,
+                description: `Shared workspace handbook ${n} for cross-team operations.${' Extra guidance text.'.repeat(16)}${i === 55 ? ' quarterly-tax-filing' : ''}`,
+                body: `Brain body ${n}.`,
+                author: 'user:ada@acme.test',
+            })
+            await setBrainSkillAudience(created.slug, { boxes: [], coworkers: ['other-coworker'] })
+        }
+    })
+
+    it('bounds unfiltered skill_list output while keeping overflow discoverable and directly readable', async () => {
+        const full = await runBulk('skill_list', {})
+        expect(full.length).toBeLessThan(11_000)
+        expect(full).toContain('Catalog Entry 001 (catalog-entry-001)')
+        expect(full).toMatch(/offset \d+/)
+        const page = await runBulk('skill_list', { offset: 69 })
+        expect(page).toContain('catalog-entry-070')
+
+        // Direct read and bundled file access stay intact for overflow skills.
+        const read = await runBulk('skill_read', { slug: 'catalog-entry-070' })
+        expect(read).toContain('Follow steps for 070.')
+        expect(read).toContain('- references/checklist.md')
+        expect(await runBulk('skill_read_file', { slug: 'catalog-entry-070', path: 'references/checklist.md' })).toBe('Reconciliation checklist')
+    })
+
+    it('filters skill_list by query including keywords deep inside verbose descriptions and /slug syntax', async () => {
+        const byDeepKeyword = await runBulk('skill_list', { query: 'deep-needle-reconciliation' })
+        expect(byDeepKeyword).toContain('Catalog Entry 070 (catalog-entry-070)')
+        expect(byDeepKeyword).not.toContain('catalog-entry-001')
+        expect(byDeepKeyword.length).toBeLessThan(650)
+
+        const bySlashSlug = await runBulk('skill_list', { query: '/catalog-entry-070' })
+        expect(bySlashSlug).toContain('Catalog Entry 070 (catalog-entry-070)')
+
+        const missing = await runBulk('skill_list', { query: 'quarterly-tax-filing' })
+        expect(missing).toContain('No matching skills')
+        expect(missing).not.toContain('unused-brain-sop-055')
+    })
+
+    it('filters and bounds skill_brain_list while preserving audience access controls', async () => {
+        const fullBrain = await runBulk('skill_brain_list', {})
+        expect(fullBrain.length).toBeLessThan(11_000)
+        expect(fullBrain).toContain('Unused Brain SOP 001 (unused-brain-sop-001)')
+        expect(fullBrain).toMatch(/offset \d+/)
+
+        const foundBrain = await runBulk('skill_brain_list', { query: 'quarterly-tax-filing' })
+        expect(foundBrain).toContain('Unused Brain SOP 055 (unused-brain-sop-055)')
+        expect(foundBrain).not.toContain('unused-brain-sop-001')
+
+        // Access control: reading an unjoined Brain skill is still refused.
+        expect(await runBulk('skill_read', { slug: 'unused-brain-sop-055' })).toContain('skill_brain_join')
+    })
+})

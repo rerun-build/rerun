@@ -13,6 +13,7 @@ import { generateStructured } from '../agents/structured.js'
 import { connectorSkillOwners } from '../services/registry.js'
 import { agentSkillShelf, readSkill, skillExists, skillSlugFor, writeSkillFolder, type SkillSummary } from './loader.js'
 import { listUsableSkillSummaries } from './brain.js'
+import { skillIndexLines } from './index.js'
 import { transitionSkillProposal } from '../db/repos/skill-proposals.js'
 import { SKILL_BODY_MAX_WORDS, SKILL_DESCRIPTION_MAX_CHARS, SKILL_STYLE } from './style.js'
 import { raceAbort } from '../lib/abort.js'
@@ -41,7 +42,8 @@ export function applyProposalPrompt(input: {
         return `The user approved folding these rules into an existing skill.\n\nRules:\n${rules}\n\nCurrent skill "${input.current.name}" (${input.current.description}):\n\n${input.current.body}\n\nReturn the complete revised skill. Change only what the rules touch and keep every other line exactly as it is. Keep the name unchanged. Write what you add or change as instructions to the coworker's future self, with no mention of this conversation. ${SKILL_STYLE}`
     }
 
-    const neighbours = input.others.length ? `\n\nSkills this coworker already has, so stay off their ground:\n${input.others.map(s => `- ${s.name}: ${s.description}`).join('\n')}` : ''
+    const neighboursList = skillIndexLines(input.others, (_, name, description) => `- ${name}: ${description}`)
+    const neighbours = neighboursList ? `\n\nSkills this coworker already has, so stay off their ground:\n${neighboursList}` : ''
     return `The user approved capturing these rules as a new skill named "${input.title}".\n\nRules:\n${rules}${neighbours}\n\nWrite the skill as instructions to the coworker's future self, with no mention of this conversation. ${SKILL_STYLE}`
 }
 

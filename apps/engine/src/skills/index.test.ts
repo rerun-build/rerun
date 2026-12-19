@@ -23,4 +23,19 @@ describe('buildSkillIndex', () => {
         expect(index.endsWith('- Research (slug: research): Looks things up\n- Writing (slug: writing): ')).toBe(true)
         expect(index).not.toContain('Do research.')
     })
+
+    it('keeps the end of a large catalog discoverable without loading procedures', async () => {
+        const id = 'large-index'
+        for (let i = 0; i < 65; i++) {
+            await writeSkill(id, `Playbook ${i}`, 'First line\nSecond line ' + 'very long description '.repeat(50), 'Never inline the body')
+        }
+        const last = await writeSkill(id, '週次レポート手順', 'A weekly report', 'Never inline the body')
+        const index = await buildSkillIndex(id)
+        expect(index.length).toBeLessThan(7000)
+        expect(index).toContain('First line Second line')
+        expect(index).not.toContain('Never inline the body')
+        expect(index).toContain('Other skills (names only)')
+        expect(index).toContain(`週次レポート手順 (${last.slug})`)
+        expect(index).toContain('skill_list')
+    })
 })

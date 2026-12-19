@@ -207,12 +207,19 @@ export function shareAgentSkillToBrain(agentId: string, slug: string, author: st
 // `editor`: a skill of the Brain this coworker may change the content of.
 export type UsableSkillSummary = SkillSummary & { fromBrain: boolean; editor: boolean }
 
-// The Brain's skills a coworker uses, or the ones it does not use yet with `used: false`.
-export async function listBrainSkillSummariesFor(agentId: string, used = true): Promise<(SkillSummary & { editor: boolean })[]> {
-    const [summaries, meta, spaceId] = await Promise.all([listBrainSkillSummaries().catch(() => []), readMeta(), agentSpaceId(agentId).catch(() => null)])
-    return summaries
-        .filter(skill => usesBrainSkill(meta[skill.slug]?.audience, agentId, spaceId) === used)
-        .map(skill => ({ ...skill, editor: meta[skill.slug]?.editors?.includes(agentId) ?? false }))
+// Load the Brain once. A local skill shadows the same slug in both the usable and joinable lists.
+export async function skillCatalog(agentId: string) {
+    const [own, brain, meta, spaceId] = await Promise.all([listSkillSummaries(agentId), listBrainSkillSummaries().catch(() => []), readMeta(), agentSpaceId(agentId).catch(() => null)])
+    const taken = new Set(own.map(skill => skill.slug))
+    const usable: UsableSkillSummary[] = own.map(skill => ({ ...skill, fromBrain: false, editor: false }))
+    const joinable: UsableSkillSummary[] = []
+    for (const skill of brain) {
+        if (taken.has(skill.slug)) continue
+        const entry = meta[skill.slug]
+        const list = usesBrainSkill(entry?.audience, agentId, spaceId) ? usable : joinable
+        list.push({ ...skill, fromBrain: true, editor: entry?.editors?.includes(agentId) ?? false })
+    }
+    return { usable, joinable }
 }
 
 export async function brainSkillUsableBy(agentId: string, slug: string): Promise<boolean> {
@@ -224,10 +231,7 @@ export async function brainSkillUsableBy(agentId: string, slug: string): Promise
 // What a coworker can use: its own skills, then the Brain's it is in the audience of and has no skill
 // of its own under.
 export async function listUsableSkillSummaries(agentId: string): Promise<UsableSkillSummary[]> {
-    const own = await listSkillSummaries(agentId)
-    const taken = new Set(own.map(skill => skill.slug))
-    const brain = (await listBrainSkillSummariesFor(agentId)).filter(skill => !taken.has(skill.slug))
-    return [...own.map(skill => ({ ...skill, fromBrain: false, editor: false })), ...brain.map(skill => ({ ...skill, fromBrain: true }))]
+    return (await skillCatalog(agentId)).usable
 }
 
 export async function brainSkillMarkdownFiles(): Promise<string[]> {

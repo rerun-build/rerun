@@ -5,6 +5,7 @@ import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { errorMessage, FOREMAN_AGENT_ID, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
 import { parseFrontmatter } from '../../skills/frontmatter.js'
+import { skillPreview } from '../../skills/index.js'
 import { SKILL_STYLE } from '../../skills/style.js'
 import { deleteSkill, deleteSkillFile, readShelfSkill, readSkill, resolveShelfSkillFile, skillExists, skillSlugFor, writeSkill, writeSkillFile, agentSkillShelf, type SkillShelf } from '../../skills/loader.js'
 import {
@@ -14,7 +15,8 @@ import {
     brainSkillUsableBy,
     deleteBrainSkillFile,
     joinBrainSkill,
-    listBrainSkillSummariesFor,
+    skillCatalog,
+    type UsableSkillSummary,
     listUsableSkillSummaries,
     readBrainSkill,
     shareAgentSkillToBrain,
@@ -29,6 +31,36 @@ import { resolveWithinReal } from '../sandbox.js'
 import { skillDir, workspaceDir } from '../../config/paths.js'
 import { connectorSkillOwners } from '../../services/registry.js'
 import type { RunContext } from '../../runtime/context.js'
+
+const skillListInput = z.object({
+    query: z.string().optional(),
+    offset: z.number().int().nonnegative().optional(),
+})
+
+// Search the full descriptions, then fit the matches into the tool result. The next page starts
+// at the first skill that did not fit, so even an unfiltered list can reach the whole catalog.
+function skillPage(skills: UsableSkillSummary[], { query, offset = 0 }: z.infer<typeof skillListInput>, origin: (skill: UsableSkillSummary) => string): string {
+    const terms = query?.trim().toLowerCase().replace(/^\//, '').split(/\s+/).filter(Boolean) ?? []
+    const lines: string[] = []
+    let count = 0
+    let remaining = 8_000
+    for (const skill of skills) {
+        if (terms.length) {
+            const text = `${skill.name} ${skill.slug} ${skill.description}`.toLowerCase()
+            if (!terms.every(term => text.includes(term))) continue
+        }
+        if (count++ < offset) continue
+        const description = skillPreview(skill.description, terms.length ? 500 : 240)
+        const line = `- ${skillPreview(skill.name, 80)} (${skill.slug}): ${description}${origin(skill)}`
+        if (line.length + 1 > remaining && lines.length) {
+            lines.push(`More matches. Repeat with offset ${offset + lines.length} or narrow the query.`)
+            break
+        }
+        lines.push(line)
+        remaining -= line.length + 1
+    }
+    return lines.join('\n') || 'No matching skills on this page.'
+}
 
 export function skillTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
@@ -74,29 +106,26 @@ export function skillTools(ctx: RunContext): ToolSet {
 
     return {
         skill_list: tool({
-            description: 'List your skills with their descriptions.',
-            inputSchema: z.object({}),
-            execute: async () => {
+            description: 'List or search your skills.',
+            inputSchema: skillListInput,
+            execute: async input => {
                 const skills = await listUsableSkillSummaries(id)
                 if (skills.length === 0) return 'No skills yet.'
                 const owners = await connectorSkillOwners(id)
-                return skills
-                    .map(s => {
-                        const service = owners.get(s.slug)
-                        const origin = s.fromBrain ? (s.editor ? ' [shared from the Brain, you can edit it]' : ' [read-only, shared from the Brain]') : service ? ` [read-only, installed by the ${service} app]` : ''
-                        return `- ${s.name} (${s.slug}): ${s.description}${origin}`
-                    })
-                    .join('\n')
+                return skillPage(skills, input, skill => {
+                    if (skill.fromBrain) return skill.editor ? ' [shared from the Brain, you can edit it]' : ' [read-only, shared from the Brain]'
+                    const service = owners.get(skill.slug)
+                    return service ? ` [read-only, installed by the ${service} app]` : ''
+                })
             },
         }),
         skill_brain_list: tool({
-            description: 'List the skills of the company Brain you do not use yet.',
-            inputSchema: z.object({}),
-            execute: async () => {
-                const own = new Set((await listUsableSkillSummaries(id)).map(skill => skill.slug))
-                const available = (await listBrainSkillSummariesFor(id, false)).filter(skill => !own.has(skill.slug))
-                if (available.length === 0) return 'You already use every skill of the Brain.'
-                return available.map(skill => `- ${skill.name} (${skill.slug}): ${skill.description}${skill.editor ? ' [you can edit it]' : ''}`).join('\n')
+            description: 'List or search the skills of the company Brain you do not use yet.',
+            inputSchema: skillListInput,
+            execute: async input => {
+                const { joinable } = await skillCatalog(id)
+                if (joinable.length === 0) return 'You already use every skill of the Brain.'
+                return skillPage(joinable, input, skill => skill.editor ? ' [you can edit it]' : '')
             },
         }),
         skill_brain_join: tool({

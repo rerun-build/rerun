@@ -4,6 +4,7 @@ import { modelFor, type ModelOverride } from '../agents/providers.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
 import { generateStructured } from '../agents/structured.js'
 import { writeMemory, updateMemory, deleteMemory, recallMemory, type RecalledMemory } from '../memory/store.js'
+import { skillIndexLines } from '../skills/index.js'
 import type { SkillSummary } from '../skills/loader.js'
 import { listUsableSkillSummaries } from '../skills/brain.js'
 import { logger } from '../lib/logger.js'
@@ -33,7 +34,7 @@ export type Exchange = { user: string; assistant: string }
 
 export function curatorPrompt({ exchanges, existing, skills }: { exchanges: Exchange[]; existing: RecalledMemory[]; skills: SkillSummary[] }): string {
     const skillsBlock = skills.length
-        ? `\n\nThese skills already govern how this coworker works, so anything belonging to one of them is not a memory:\n${skills.map(s => `- ${s.name} (slug: ${s.slug}): ${s.description}`).join('\n')}`
+        ? `\n\nThese skills already govern how this coworker works, so anything belonging to one of them is not a memory:\n${skillIndexLines(skills, (skill, name, description) => `- ${name} (slug: ${skill.slug}): ${description}`)}`
         : ''
     const existingBlock = existing.length
         ? `\n\nExisting related memories you already hold. You may UPDATE one in place by returning its id, or mark some obsolete to delete:\n${existing.map(m => `- [${m.id}] (${m.kind}) ${clipMemoryContent(m.content)}`).join('\n')}`

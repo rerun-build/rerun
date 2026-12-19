@@ -54,6 +54,13 @@ describe('curatorPrompt', () => {
         expect(prompt).toContain('- Write like Clement (slug: write-like-clement): His voice')
     })
 
+    it('keeps the skill catalog bounded even when imported descriptions are large', () => {
+        const skills = Array.from({ length: 100 }, (_, i) => ({ name: `Handbook ${i}`, slug: `handbook-${i}`, description: 'guide '.repeat(500) }))
+        const prompt = curatorPrompt({ ...exchange, existing: [], skills })
+        expect(prompt.length - curatorPrompt({ ...exchange, existing: [], skills: [] }).length).toBeLessThan(6500)
+        expect(prompt).toContain('handbook-99')
+    })
+
     it('says nothing about skills when the agent has none', () => {
         const prompt = curatorPrompt({ ...exchange, existing: [], skills: [] })
         expect(prompt).not.toContain('These skills already govern')

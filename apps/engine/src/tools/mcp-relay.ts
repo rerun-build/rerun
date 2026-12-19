@@ -33,7 +33,7 @@ export function relayMcpServer(relay: PooledMcp, callOptions: RequestOptions, gu
 
 function relayServer(relay: PooledMcp, callOptions: RequestOptions, guard?: GuardText): SdkMcpServer {
     const server = new SdkMcpServer({ name: relay.name, version: '1.0.0' }, { capabilities: { tools: {} } })
-    const tools = relay.tools.map(tool => withoutOutputSchema(modelReadyMcpTool(relay.name, tool)))
+    const tools = relay.tools.map(tool => listedTool(modelReadyMcpTool(relay.name, tool)))
     server.server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools }))
     server.server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
         try {
@@ -50,8 +50,15 @@ function relayServer(relay: PooledMcp, callOptions: RequestOptions, guard?: Guar
 
 // A cut result goes out without its structured part, which would carry the whole of it again, so
 // the CLI is never told of an output schema it would then hold the result to.
-function withoutOutputSchema(tool: McpTool): McpTool {
+// Rerun pins its own bridge. A relayed server pinning all its tools would put every schema
+// back in the first request, even with ToolSearch enabled. Leave the pooled catalog untouched.
+function listedTool(tool: McpTool): McpTool {
     const { outputSchema: _outputSchema, ...listed } = tool
+    if (listed._meta?.['anthropic/alwaysLoad']) {
+        listed._meta = { ...listed._meta }
+        delete listed._meta['anthropic/alwaysLoad']
+        if (!Object.keys(listed._meta).length) delete listed._meta
+    }
     return listed
 }
 

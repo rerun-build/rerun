@@ -484,8 +484,15 @@ describe('resolveModel on the claude subscription', () => {
         expect(settings.env).toMatchObject({ ...CLAUDE_HARNESS_ENV, ...CLAUDE_COMPACTION_ENV, CLAUDE_CODE_OAUTH_TOKEN: 'oauth-token', MCP_TOOL_TIMEOUT: '3600000', AGENT_SECRET: 's' })
         expect(settings.env.ANTHROPIC_API_KEY).toBeUndefined()
         expect(settings).not.toHaveProperty('mcpServers')
+        expect(settings.env).not.toHaveProperty('ENABLE_TOOL_SEARCH')
         expect(settings.env.CLAUDE_CONFIG_DIR).toBe(claudeConfigDir('claude-cnx'))
         expect(existsSync(settings.env.CLAUDE_CONFIG_DIR)).toBe(true)
+    })
+
+    it('enables tool search for a coworker with an external MCP server', () => {
+        const agent = agentOn('claude', 'opus', { CLAUDE_CODE_OAUTH_TOKEN: 't' })
+        resolveModel(agent, undefined, undefined, [{ name: 'crm', url: 'https://crm.example/mcp', args: [], headers: {}, env: {} }])
+        expect(claudeCalls[0]!.defaultSettings.env.ENABLE_TOOL_SEARCH).toBe('true')
     })
 
     it('exposes the bridged tools and reports no context occupancy before the run', () => {

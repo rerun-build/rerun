@@ -58,7 +58,8 @@ describe('claudeMcpConfig', () => {
             return (await client.listTools()).tools
         }
         const tools: ToolSet = { fs_read: tool({ description: 'read', inputSchema: z.object({ path: z.string() }), execute: async () => 'ok' }) }
-        const relay = { agentId: 'a1', name: 'crm', tools: [{ name: 'list_deals', inputSchema: { type: 'object' as const } }], call: async () => ({ content: [] }) }
+        const meta = { 'anthropic/alwaysLoad': true, 'anthropic/searchHint': 'deals' }
+        const relay = { agentId: 'a1', name: 'crm', tools: [{ name: 'list_deals', inputSchema: { type: 'object' as const }, _meta: meta }], call: async () => ({ content: [] }) }
         const { mcpServers } = claudeMcpConfig(tools, [{ ...server({ name: 'crm', url: 'https://crm.example/mcp' }), relay }])
 
         const [bridged] = await listed((mcpServers.rerun as { instance: unknown }).instance)
@@ -66,6 +67,8 @@ describe('claudeMcpConfig', () => {
 
         expect(bridged!._meta).toMatchObject({ 'anthropic/alwaysLoad': true })
         expect(relayed!._meta?.['anthropic/alwaysLoad']).toBeUndefined()
+        expect(relayed!._meta?.['anthropic/searchHint']).toBe('deals')
+        expect(meta['anthropic/alwaysLoad']).toBe(true)
     })
 
     // The engine holds the connection: the CLI gets an in-process relay under the same name, so the

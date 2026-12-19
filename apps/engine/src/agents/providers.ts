@@ -230,6 +230,9 @@ function claudeProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: RunMcpS
                 ...agentEnv,
                 ...CLAUDE_HARNESS_ENV,
                 ...CLAUDE_COMPACTION_ENV,
+                // In auto mode the threshold grows with the model's window. Keep external
+                // schemas behind ToolSearch even on a million-token session.
+                ...(mcpServers.length ? { ENABLE_TOOL_SEARCH: 'true' } : {}),
                 ...claudeAuthEnv(connectionEnv(agent)),
                 CLAUDE_CONFIG_DIR: claudeConfigFolder(agent),
                 ANTHROPIC_API_KEY: undefined,
