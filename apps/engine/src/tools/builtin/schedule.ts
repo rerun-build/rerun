@@ -188,9 +188,10 @@ export function scheduleTools(ctx: RunContext): ToolSet {
         schedule_create: foreman ? tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: foremanCreateInput, execute: create }) : tool({ description: SCHEDULE_CREATE_DESCRIPTION, inputSchema: createInput, execute: create }),
         schedule_update: tool({
             description:
-                'Update an existing scheduled task (description, cron, runAt, timezone, everyWeeks, provider, model, script settings, or enable/disable it). An instruction stays an instruction and a script stays a script: delete and recreate to change that. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with schedule_get, never for one you reconstructed from memory. For ANY partial change to the body, use schedule_edit instead.',
+                'Update an existing scheduled task (name, description, cron, runAt, timezone, everyWeeks, provider, model, script settings, or enable/disable it). To rename a routine, pass name here: it keeps its slug and its runs. Never delete and recreate it to rename it. An instruction stays an instruction and a script stays a script: delete and recreate to change that. Passing body overwrites the entire instruction body, discarding all of its existing content: use it ONLY for a deliberate full rewrite of a body you have just read with schedule_get, never for one you reconstructed from memory. For ANY partial change to the body, use schedule_edit instead.',
             inputSchema: z.object({
                 slug: z.string(),
+                name: z.string().trim().min(1).max(120).optional().describe('New display name. The slug, the schedule and the run history stay as they are.'),
                 description: z.string().optional(),
                 body: z.string().optional(),
                 cron: z.string().optional(),
@@ -203,7 +204,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                 model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one."),
                 script: agentScriptInputSchema.optional().describe('Change where and how a script runs. Only on a script.'),
             }),
-            execute: async ({ slug, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, provider, model, script }) => {
+            execute: async ({ slug, name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, provider, model, script }) => {
                 if (!scheduleExists(id, slug)) return `Schedule not found: ${slug}`
                 if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
                 if (runAt && Number.isNaN(new Date(runAt).getTime())) return `Invalid runAt timestamp: ${runAt}`
@@ -224,10 +225,11 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                     warning = settled.warning
                     nextScript = settled.script
                 }
-                await updateScheduleAt(id, slug, { description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, ...pin, ...(nextScript ? { script: nextScript } : {}) })
-                if (warning) return savedScript('Updated', slug, warning)
-                if (body !== undefined && body !== current.body) return `Updated schedule ${slug} (body replaced: ${current.body.length} → ${body.length} chars)`
-                return `Updated schedule ${slug}`
+                await updateScheduleAt(id, slug, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, enabled, ...pin, ...(nextScript ? { script: nextScript } : {}) })
+                const renamed = name !== undefined && name !== current.name ? `; renamed to "${name}", slug and run history unchanged` : ''
+                if (warning) return savedScript('Updated', `${slug}${renamed}`, warning)
+                if (body !== undefined && body !== current.body) return `Updated schedule ${slug} (body replaced: ${current.body.length} → ${body.length} chars)${renamed}`
+                return `Updated schedule ${slug}${renamed}`
             },
         }),
         schedule_edit: tool({
@@ -256,7 +258,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
             },
         }),
         schedule_delete: tool({
-            description: 'Delete a scheduled task.',
+            description: 'Delete a scheduled task. Never to rename it: schedule_update with name keeps its slug and its runs.',
             inputSchema: z.object({ slug: z.string() }),
             execute: async ({ slug }) => {
                 if (!scheduleExists(id, slug)) return `Schedule not found: ${slug}`

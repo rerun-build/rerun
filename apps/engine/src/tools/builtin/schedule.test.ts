@@ -15,7 +15,8 @@ process.env.RERUN_DATA_DIR = dataDir
 
 const { describe, expect, it, beforeEach } = await import('vitest')
 const { scheduleTools } = await import('./schedule.js')
-const { readSchedule, scheduleExists, writeSchedule } = await import('../../schedules/loader.js')
+const { markFired, readSchedule, scheduleExists, writeSchedule } = await import('../../schedules/loader.js')
+const { engineSlug } = await import('@rerun/contracts')
 const { createSession } = await import('../../db/repos/sessions.js')
 
 const id = 'testagent'
@@ -131,6 +132,29 @@ describe('schedule_update', () => {
         const schedule = await readSchedule(id, slug)
         expect(schedule.body).toBe(BODY)
         expect(schedule.enabled).toBe(false)
+        expect(schedule.name).toBe('Daily research')
+    })
+})
+
+describe('renaming a routine (RER-1408)', () => {
+    it('changes only its name: the slug, its file, its schedule and its last run stay', async () => {
+        await markFired(id, slug, '2026-12-18T08:00:00.000Z')
+        const res = await run('schedule_update', { slug, name: 'Morning sourcing' })
+        expect(res).toBe(`Updated schedule ${slug}; renamed to "Morning sourcing", slug and run history unchanged`)
+        const schedule = await readSchedule(id, slug)
+        expect(schedule).toMatchObject({ slug, name: 'Morning sourcing', body: BODY, cron: '0 8 * * *', timezone: 'Europe/Paris', lastRunAt: '2026-12-18T08:00:00.000Z' })
+        expect(scheduleExists(id, engineSlug('Morning sourcing'))).toBe(false)
+    })
+
+    it('refuses an empty name', () => {
+        const input = tools.schedule_update.inputSchema as unknown as { safeParse: (value: unknown) => { success: boolean } }
+        expect(input.safeParse({ slug, name: '   ' }).success).toBe(false)
+        expect(input.safeParse({ slug, name: ' Morning sourcing ' }).success).toBe(true)
+    })
+
+    it('is what the tools point at, never deleting it and creating it again', () => {
+        expect(tools.schedule_update.description).toContain('To rename a routine, pass name here')
+        expect(tools.schedule_delete.description).toContain('Never to rename it')
     })
 })
 

@@ -24,7 +24,7 @@ Creates a scheduled task, or updates it when `slug` is given.
 </ParamField>
 
 <ParamField body="name" type="string">
-  Required when creating. The slug is derived from it.
+  Required when creating. The slug is derived from it. On an update, renames the task: its slug and its run history stay.
 </ParamField>
 
 <ParamField body="body" type="string">
@@ -77,7 +77,7 @@ Creates a scheduled task, or updates it when `slug` is given.
 </ParamField>
 
 <Warning>
-  Three things to know. Passing `body` on an update replaces the whole instruction, so read the current one with `list_schedules` and edit that text rather than writing a body from memory. The slug is derived from the name and is what `run_schedule_now` and `delete_schedule` address, so read it back from the response. And an update can change a cron but cannot clear it, nor turn a recurring task into a one-off: delete and recreate for that.
+  Three things to know. Passing `body` on an update replaces the whole instruction, so read the current one with `list_schedules` and edit that text rather than writing a body from memory. The slug is derived from the name when the task is created, never changes and is what `run_schedule_now` and `delete_schedule` address, so read it back from the response; rename a task with `name` and its `slug` rather than deleting and recreating it. And an update can change a cron but cannot clear it, nor turn a recurring task into a one-off: delete and recreate for that.
 </Warning>
 
 ## run_schedule_now

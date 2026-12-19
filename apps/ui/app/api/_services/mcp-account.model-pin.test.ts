@@ -2,7 +2,7 @@ import type { ReasoningEffort } from '@rerun/contracts'
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsModelRoutes, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { createSchedule, deleteSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsModelRoutes, supportsScheduleRename, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import type { BoxConnection, EngineAgentDetail } from '@/lib/engine/types'
 
 import { renameAgent } from './agent.service'
@@ -199,6 +199,24 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         vi.mocked(getSchedule).mockResolvedValueOnce({ slug: 'nightly', kind: 'script', provider: null, model: null } as never)
 
         await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_schedule', { agentId: 'agent-own', slug: 'nightly', effort: 'high' })).rejects.toThrow(/nightly is a script, which runs no model/)
+
+        expect(updateSchedule).not.toHaveBeenCalled()
+    })
+
+    it("renames a coworker's scheduled task in place, keeping its slug (RER-1408)", async () => {
+        vi.mocked(supportsScheduleRename).mockResolvedValueOnce(true)
+
+        await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_schedule', { agentId: 'agent-own', slug: 'daily', name: 'Morning sourcing' })
+
+        expect(updateSchedule).toHaveBeenCalledWith(CONN, 'engine-agent', 'daily', expect.objectContaining({ name: 'Morning sourcing' }))
+        expect(createSchedule).not.toHaveBeenCalled()
+        expect(deleteSchedule).not.toHaveBeenCalled()
+    })
+
+    it('refuses a rename on an engine that would drop the name, and writes nothing', async () => {
+        vi.mocked(supportsScheduleRename).mockResolvedValueOnce(false)
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_schedule', { agentId: 'agent-own', slug: 'daily', name: 'Morning sourcing' })).rejects.toThrow(/too old to rename a routine/)
 
         expect(updateSchedule).not.toHaveBeenCalled()
     })
