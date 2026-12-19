@@ -240,7 +240,7 @@ export function QuoteBanner({ quote, onShowSource, onRemove }: { quote: MessageQ
     const glass = useGlassStyle()
     const t = useTranslations('mobileChat.quote')
     const authorOf = useQuoteAuthor()
-    const accent = theme.scheme === 'dark' ? brand.soft : brand.base
+    const accent = theme.brandText
     return (
         <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
             <GlassSurface key={theme.scheme} colorScheme={theme.scheme} glassEffectStyle={glass} tintColor={withAlpha(theme.card, GLASS_TINT_ALPHA)} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.md, paddingRight: spacing.xs, paddingVertical: 4, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border, boxShadow: GLASS_SHADOW[theme.scheme] }}>

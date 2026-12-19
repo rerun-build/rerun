@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { catalogEntryOfInput, effectiveAiData, normalizeCatalog, readOrganizationAiData, organizationModelTiersSchema, readCatalog, tiersOfCatalog, updateOrganizationModelsSchema, type CatalogEntry, type OpenRouterModel, type OrganizationModels, type OrganizationModelTiers, type RerunTier, type UpdateOrganizationModels } from '@rerun/contracts'
+import { catalogEntryOfInput, openRouterApiBase, effectiveAiData, normalizeCatalog, readOrganizationAiData, organizationModelTiersSchema, readCatalog, tiersOfCatalog, updateOrganizationModelsSchema, type CatalogEntry, type OpenRouterModel, type OrganizationModels, type OrganizationModelTiers, type RerunTier, type UpdateOrganizationModels } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { AuthorizationError } from '@/app/api/_auth/errors'
@@ -18,7 +18,7 @@ import type { OrganizationContext } from './organization-context.service'
 // workspace's own key is sealed the same way.
 export const organizationModelKeySealer = createSealer({ info: 'rerun organization model key', keyEnv: 'ORGANIZATION_MODEL_KEY_SEAL_KEY' })
 
-const OPENROUTER_KEY_URL = 'https://openrouter.ai/api/v1/key'
+const OPENROUTER_KEY_URL = `${openRouterApiBase()}/key`
 
 const MODEL_COLUMNS = ['model_source', 'model_key_hint', 'model_key_error', 'model_tiers', 'model_catalog', 'model_monthly_cap_micros'] as const
 

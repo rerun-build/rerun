@@ -4,12 +4,12 @@ import { Pressable, View, type LayoutChangeEvent } from 'react-native'
 import { AppText } from '@/components/ui/AppText'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useTheme } from '@/theme/theme'
-import { brand, mix, radius, spacing } from '@/theme/tokens'
+import { mix, radius, spacing } from '@/theme/tokens'
 
 // The square every choice of the appearance sheet sits in, ringed when it is the one worn.
 export function Cell({ selected, label, size, onPress, disabled, testID, children }: { selected: boolean; label: string; size: number; onPress: () => void; disabled?: boolean; testID?: string; children: ReactNode }) {
     const theme = useTheme()
-    const ring = theme.scheme === 'dark' ? brand.soft : brand.base
+    const ring = theme.brandText
     return (
         <Pressable
             testID={testID}

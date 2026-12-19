@@ -1,6 +1,7 @@
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
 import { generateText } from 'ai'
 
+import { openRouterApiBase } from '@rerun/contracts'
 import { AGENT_NAME_MAX, EMPTY_READING, parseJobReading, type JobReading } from '@rerun/ui/new-agent/reading'
 import type { CatalogEntry } from '@/lib/templates/catalog'
 
@@ -14,7 +15,7 @@ const TIMEOUT_MS = 6000
 function jobReaderModel() {
     const apiKey = process.env.OPENROUTER_API_KEY
     if (!apiKey) return null
-    return createOpenAICompatible({ name: 'openrouter', apiKey, baseURL: 'https://openrouter.ai/api/v1' })(JOB_READER_MODEL)
+    return createOpenAICompatible({ name: 'openrouter', apiKey, baseURL: openRouterApiBase() })(JOB_READER_MODEL)
 }
 
 function instructions(catalog: CatalogEntry[]): string {

@@ -1,4 +1,4 @@
-import type { PublishedAccessMode, WorkspaceFileRef } from '@rerun/contracts'
+import type { McpTransport, PublishedAccessMode, WorkspaceFileRef } from '@rerun/contracts'
 
 import type { ConnectionTest } from './connection-test'
 import type { InputDef, InstallOutcome } from './manifest'
@@ -180,12 +180,10 @@ export type ServiceChecklistItem = { slug: string; name: string; authMethods: Au
 
 // --- Custom MCP servers (registered by hand or by the agent, outside the catalog) ---
 
-export type McpTransportKind = 'stdio' | 'sse' | 'http'
-
 export type CustomMcpServer = {
     name: string
     displayName: string
-    transport: McpTransportKind
+    transport: McpTransport
     // Null for a stdio server, or a url hiding its host behind a ${VAR}.
     host: string | null
     // Either the matching catalog app's icon or a favicon already checked to exist; null draws the plug.

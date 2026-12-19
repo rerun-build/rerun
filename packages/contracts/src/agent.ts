@@ -15,9 +15,12 @@ import { tokenAuthMethodSchema } from './mcp-oauth-client.js'
 export const MCP_SERVER_NAME_RE = /^[a-zA-Z0-9_-]{1,64}$/
 export const mcpServerNameSchema = z.string().regex(MCP_SERVER_NAME_RE, 'must be 1-64 characters: letters, digits, underscores, or hyphens')
 
+export const MCP_TRANSPORTS = ['stdio', 'sse', 'http'] as const
+export type McpTransport = (typeof MCP_TRANSPORTS)[number]
+
 export const mcpServerSchema = z.object({
     name: z.string(),
-    transport: z.enum(['stdio', 'sse', 'http']).optional(),
+    transport: z.enum(MCP_TRANSPORTS).optional(),
     command: z.string().optional(),
     args: z.array(z.string()).default([]),
     url: z.string().optional(),
@@ -379,7 +382,7 @@ export const MCP_TOOLS_KEPT = 200
 export const mcpServerStatusSchema = z.object({
     name: z.string(),
     status: z.enum(['connected', 'needs_auth', 'error']),
-    transport: z.enum(['stdio', 'sse', 'http']),
+    transport: z.enum(MCP_TRANSPORTS),
     toolCount: z.number().int().nonnegative(),
     tools: z.array(mcpToolSummarySchema).max(MCP_TOOLS_KEPT).optional(),
     error: z.string().optional(),

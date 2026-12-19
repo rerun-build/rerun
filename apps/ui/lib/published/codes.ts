@@ -9,7 +9,7 @@ import { workspaceLocale } from '@/lib/i18n/recipient-locale'
 import type { PublishedEntry } from '@/lib/published/gate'
 import { loadWorkspaceBrand } from '@/lib/published/gate'
 import { claimAttempt } from '@/lib/rate-limit/attempts'
-import { reportBestEffortFailure } from '@rerun/contracts'
+import { EMAIL_SHAPE, reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { emailTranslator } from '@rerun/emails/i18n'
@@ -31,11 +31,9 @@ const PASSWORD_WINDOW_SECONDS = 15 * 60
 const PASSWORD_TRIES_PER_CALLER = 10
 const PASSWORD_TRIES_PER_LINK = 100
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
 export function normalizedEmail(raw: string | null | undefined): string | null {
     const email = (raw ?? '').trim().toLowerCase()
-    return EMAIL.test(email) && email.length <= 254 ? email : null
+    return EMAIL_SHAPE.test(email) && email.length <= 254 ? email : null
 }
 
 function secret(): string {

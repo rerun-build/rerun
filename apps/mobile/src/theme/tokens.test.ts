@@ -63,4 +63,11 @@ describe('the colours of the app follow the web theme', () => {
         expect(brand.base).toBe(declared(light, 'brand'))
         expect(brand.soft).toBe(declared(light, 'brand-tint'))
     })
+
+    it('brand text', () => {
+        expect(palette.light.brandText).toBe(brand.base)
+        expect(declared(block(':root,\n.light {'), 'brand-text')).toBe('var(--brand)')
+        expect(palette.dark.brandText).toBe(brand.soft)
+        expect(palette.dark.brandText).toBe(declared(block('.dark {'), 'brand-text'))
+    })
 })

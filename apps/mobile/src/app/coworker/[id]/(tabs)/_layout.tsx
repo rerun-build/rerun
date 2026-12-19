@@ -4,7 +4,6 @@ import { useTranslations } from 'use-intl'
 
 import { CoworkerProfileProvider } from '@/components/coworker/profile/CoworkerProfileProvider'
 import { useTheme } from '@/theme/theme'
-import { brand } from '@/theme/tokens'
 
 // A coworker's card: its sections in the native tab bar at the bottom of the screen, the card's top
 // above each of them (RER-1297). `/coworker/<id>` opens on Apps, `/coworker/<id>/routines` on its tab.
@@ -17,7 +16,7 @@ export default function CoworkerCardLayout() {
     const t = useTranslations('mobileCoworker.profile.tabs')
     return (
         <CoworkerProfileProvider agentId={agentId} nameParam={name} from={from} onBack={() => navigation.goBack()}>
-            <NativeTabs tintColor={theme.scheme === 'dark' ? brand.soft : brand.base} minimizeBehavior="never" labelVisibilityMode="labeled" disableIndicator>
+            <NativeTabs tintColor={theme.brandText} minimizeBehavior="never" labelVisibilityMode="labeled" disableIndicator>
                 <NativeTabs.Trigger name="index">
                     <NativeTabs.Trigger.Icon sf={{ default: 'square.grid.2x2', selected: 'square.grid.2x2.fill' }} />
                     <NativeTabs.Trigger.Label>{t('apps')}</NativeTabs.Trigger.Label>

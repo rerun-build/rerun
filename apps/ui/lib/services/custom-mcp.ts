@@ -2,7 +2,8 @@ import { humanizeToolSegment } from '@/lib/chat/connector-tools'
 import type { EngineMcpServer } from '@/lib/engine/types'
 import { siteDomain } from '@/lib/onboarding/site-favicon'
 import { connectorMcpServerNames, type ServiceRegistry } from '@/lib/services/registry'
-import type { CustomMcpServer, McpTransportKind } from '@/lib/services/types'
+import type { CustomMcpServer } from '@/lib/services/types'
+import type { McpTransport } from '@rerun/contracts'
 
 // The engine's own server for the Rerun bridge, never something the user registered.
 const BRIDGE_SERVER_NAME = 'rerun'
@@ -31,7 +32,7 @@ const SHARED_HOST_DOMAINS = new Set([
 ])
 
 // Mirror of the engine's resolveTransport, so the panel names the transport the engine will dial.
-export function resolveMcpTransport(server: EngineMcpServer): McpTransportKind {
+export function resolveMcpTransport(server: EngineMcpServer): McpTransport {
     if (server.transport) return server.transport
     if (server.command) return 'stdio'
     if (server.url) return server.url.replace(/\/+$/, '').endsWith('/sse') ? 'sse' : 'http'

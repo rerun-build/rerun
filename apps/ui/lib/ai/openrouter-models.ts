@@ -1,4 +1,6 @@
-const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models'
+import { openRouterApiBase } from '@rerun/contracts'
+
+const OPENROUTER_MODELS_URL = `${openRouterApiBase()}/models`
 
 export type OpenRouterListing = {
     id?: unknown

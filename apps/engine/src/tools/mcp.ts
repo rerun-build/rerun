@@ -7,7 +7,7 @@ import { extractWWWAuthenticateParams } from '@modelcontextprotocol/sdk/client/a
 import type { RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import type { FetchLike, Transport } from '@modelcontextprotocol/sdk/shared/transport.js'
 import { CallToolResultSchema, ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
-import { bestEffort, type McpLaunch, type Provider } from '@rerun/contracts'
+import { bestEffort, type McpLaunch, type McpTransport, type Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS, type McpServer } from '../agents/types.js'
 import { agentMcpCredentialsDir, vaultMcpCredentialsDir, workspaceDir } from '../config/paths.js'
 import { serverCarriesCredential, withAuth } from './mcp-auth.js'
@@ -29,7 +29,6 @@ export type McpSpawn = { cwd: string; env: Record<string, string> }
 export type McpTool = Awaited<ReturnType<Client['listTools']>>['tools'][number]
 export type McpCallResult = Awaited<ReturnType<Client['callTool']>>
 export type McpCall = (name: string, args: Record<string, unknown>) => Promise<McpCallResult>
-export type McpTransport = 'stdio' | 'sse' | 'http'
 // `launch`: for a server on a linked computer, how it was declared before its secrets were resolved.
 export type PreparedMcpServer = McpServer & { launch?: McpLaunch | null }
 // `tools`: what a test shows of each tool, its name, its title and whether it reads.
