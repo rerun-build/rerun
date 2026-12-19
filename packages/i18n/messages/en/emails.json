@@ -96,6 +96,8 @@
         "moreTime": "Need more time? Take {count} more days",
         "cardAbandonedReminder": "Didn't finish? We have a gift for you",
         "cardAbandonedCardless": "Your {days}-day {brand} free trial, no card needed",
+        "organizationCheckoutReminder": "{organization} is one step away",
+        "organizationCheckoutLastCall": "Your {days}-day free trial of {organization} is still waiting",
         "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}",
         "switchToYearly": "Save {percent}% on {brand} with the yearly plan",
         "referralInvite": "Give a friend a month of {brand}, get one too",
@@ -448,6 +450,22 @@
             "body": "Start your {days}-day trial now, no card needed: your Chief of Staff builds your first coworkers with you, and nothing is charged.",
             "button": "Start my trial without a card",
             "footnote": "The link works for 7 days, only for your workspace. At the end of the trial, add a card to keep your coworkers running."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, one {# client workspace} other {# client workspaces}}, ready to open",
+            "heading": "{organization} is one step away",
+            "body": "You chose {count, plural, one {# client workspace} other {# client workspaces}} for {organization}. Start your {days}-day free trial: nothing is charged today.",
+            "button": "Open {organization}",
+            "footnote": "The form is filled in, as you left it."
+        },
+        "lastCall": {
+            "preview": "Nothing is charged before the trial ends",
+            "heading": "Your free trial is still waiting",
+            "body": "{organization} and its {count, plural, one {# client workspace} other {# client workspaces}} are ready. Start your {days}-day free trial today: nothing is charged before it ends.",
+            "button": "Start my free trial",
+            "footnote": "We email you before the trial ends."
         }
     },
     "pauseResuming": {

@@ -23,6 +23,8 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'onboarding_resume',
     'card_abandoned_1h',
     'card_abandoned_24h',
+    'organization_checkout_1h',
+    'organization_checkout_24h',
     'agent_recommendations',
     'switch_to_yearly',
     'referral_invite',
@@ -125,6 +127,11 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // second opens, so a reminder that missed its day never goes out beside the link.
     card_abandoned_1h: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: HOUR, maxAgeMs: DAY, rank: 10 },
     card_abandoned_24h: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
+    // Left the payment of a new organization unpaid (organization_checkout_starts): the form filled in
+    // again an hour later, then a day later. Each once per person, closing where the next opens like
+    // the two above. Ahead of `onboarding_resume`, due the same day for an account born on the form.
+    organization_checkout_1h: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: HOUR, maxAgeMs: DAY, rank: 9 },
+    organization_checkout_24h: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 9 },
     onboarding_resume: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
     agent_recommendations: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 11 },
     // A monthly subscriber who uses it a lot, between day 35 and day 45 of paying: the yearly price.

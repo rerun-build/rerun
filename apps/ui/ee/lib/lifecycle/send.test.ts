@@ -31,6 +31,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendCardAbandonedEmail: vi.fn(),
     sendFounderNoteEmail: vi.fn(),
     sendOnboardingResumeEmail: vi.fn(),
+    sendOrganizationCheckoutAbandonedEmail: vi.fn(),
     sendPauseResumingEmail: vi.fn(),
     sendReferralInviteEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
@@ -80,6 +81,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         lifetimeSince: null,
         agencySignal: false,
         inOrganization: false,
+        organizationCheckout: null,
         cancelRequestedAt: null,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
@@ -231,6 +233,30 @@ describe('deliverLifecycleEmail', () => {
         await expect(deliverLifecycleEmail(withRuns({ routines: 0, failures: 0 }), input('trustpilot_invite'))).resolves.toEqual({ sent: false, reason: 'no routine worked lately' })
         await expect(deliverLifecycleEmail(withRuns({ routines: 3, failures: 1 }), input('trustpilot_invite'))).resolves.toEqual({ sent: false, reason: 'a coworker broke this week' })
         expect(emails.sendTrustpilotInviteEmail).not.toHaveBeenCalled()
+    })
+
+    const leftCheckout = { snapshot: { organizationCheckout: { startedAt: new Date(NOW.getTime() - 2 * HOUR), name: 'Studio & Co', workspaces: 10 } } }
+    const owning = (owners: number) => fakeSupabase(table => (table === 'organization_members' ? { data: Array.from({ length: owners }, () => ({ organization_id: 'org-1' })) } : undefined)).client
+
+    it('brings an agency back to its organization form, filled in with what it chose', async () => {
+        await expect(deliverLifecycleEmail(owning(0), input('organization_checkout_1h', leftCheckout))).resolves.toEqual({ sent: true })
+        expect(emails.sendOrganizationCheckoutAbandonedEmail).toHaveBeenCalledWith(expect.objectContaining({ to: 'ada@example.com' }), {
+            variant: 'reminder',
+            organizationName: 'Studio & Co',
+            workspaces: 10,
+            actionUrl: 'https://app.rerun.build/organization/start?name=Studio+%26+Co&workspaces=10',
+        })
+        await deliverLifecycleEmail(owning(0), input('organization_checkout_24h', leftCheckout))
+        expect(emails.sendOrganizationCheckoutAbandonedEmail).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ variant: 'lastCall' }))
+        expect(captureServer).toHaveBeenCalledWith('ada@example.com', 'lifecycle_email_sent', { sequence: 'organization_checkout_24h', category: 'product' }, expect.anything())
+    })
+
+    it('drops the reminder once the organization opened, or while that cannot be read', async () => {
+        await expect(deliverLifecycleEmail(owning(1), input('organization_checkout_24h', leftCheckout))).resolves.toEqual({ sent: false, reason: 'organization open' })
+        const unreadable = fakeSupabase(table => (table === 'organization_members' ? { data: null, error: { message: 'down' } } : undefined)).client
+        await expect(deliverLifecycleEmail(unreadable, input('organization_checkout_1h', leftCheckout))).resolves.toEqual({ sent: false, reason: 'organization unknown' })
+        expect(emails.sendOrganizationCheckoutAbandonedEmail).not.toHaveBeenCalled()
+        expect(recordLifecycleEmail).not.toHaveBeenCalled()
     })
 
     describe('skips', () => {

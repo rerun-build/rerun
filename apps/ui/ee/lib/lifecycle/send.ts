@@ -23,6 +23,7 @@ import {
     sendCardAbandonedEmail,
     sendFounderNoteEmail,
     sendOnboardingResumeEmail,
+    sendOrganizationCheckoutAbandonedEmail,
     sendPauseResumingEmail,
     sendRenewalReminderEmail,
     sendSubscriptionEndingEmail,
@@ -33,6 +34,8 @@ import {
     sendWorkspacePausedEmail,
 } from '@/ee/lib/email/lifecycle-emails'
 import { actionLinkUrl } from '@/ee/lib/billing/action-link'
+import { START_PATH } from '@/ee/lib/organizations/console-routes'
+import { selectMany } from '@/supabase/supabase-helpers'
 import { loadMoreTimeFacts, MORE_TIME_DAYS, moreTimeTier } from '@/ee/lib/billing/more-time'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
@@ -176,6 +179,19 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             const reminder = candidate.sequenceKey === 'card_abandoned_1h'
             const actionUrl = reminder ? appUrl : actionLinkUrl(appUrl, 'trial', candidate.userId, candidate.workspaceId, now)
             return { send: () => sendCardAbandonedEmail(to, { variant: reminder ? 'reminder' : 'cardless', actionUrl }) }
+        }
+
+        case 'organization_checkout_1h':
+        case 'organization_checkout_24h': {
+            const checkout = snapshot.organizationCheckout
+            if (!checkout) return { skip: 'no checkout left' }
+            if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
+            // Read again: the trial may have started since the sweep read the organizations.
+            const owns = await ownsOrganization(supabase, candidate.userId)
+            if (owns !== false) return { skip: owns ? 'organization open' : 'organization unknown' }
+            const actionUrl = `${appUrl}${START_PATH}?${new URLSearchParams({ name: checkout.name, workspaces: String(checkout.workspaces) })}`
+            const variant = candidate.sequenceKey === 'organization_checkout_1h' ? 'reminder' : 'lastCall'
+            return { send: () => sendOrganizationCheckoutAbandonedEmail(to, { variant, organizationName: checkout.name, workspaces: checkout.workspaces, actionUrl }) }
         }
 
         case 'founder_note':
@@ -488,6 +504,17 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'payment_failed':
             return { skip: 'sent inline, never from the sweeper' }
     }
+}
+
+// Not `ownedOrganization` of the sign-up service: it is server-only, and this module runs in Trigger.dev.
+// Null when it cannot be read: the email waits for the next sweep rather than reaching an agency that paid.
+async function ownsOrganization(supabase: Client, userId: string): Promise<boolean | null> {
+    const { data, error } = await selectMany(supabase, 'organization_members', ['organization_id'] as const, { user_id: userId, role: 'owner' }, undefined, 1)
+    if (error) {
+        console.error('[lifecycle] could not read the organizations of', userId, error)
+        return null
+    }
+    return (data?.length ?? 0) > 0
 }
 
 // Whether doing this step still adds a trial day, as the checklist says it.

@@ -14,6 +14,7 @@
             "accessEnds": "Toegang eindigt",
             "amount": "Bedrag",
             "archivedOn": "Gearchiveerd op",
+            "backOn": "Terug op",
             "coworker": "Coworker",
             "coworkers": "Coworkers",
             "coworkersSaved": "Coworkers bewaard",
@@ -24,14 +25,13 @@
             "pausedSince": "Gepauzeerd sinds",
             "renewsOn": "Verlengt op",
             "runs": "Runs",
+            "runsLast90Days": "Runs, laatste 90 dagen",
             "savedUntil": "Bewaard tot",
             "then": "Daarna",
             "trialEnded": "Proefperiode beëindigd",
             "trialEnds": "Proefperiode eindigt",
             "workspace": "Workspace",
-            "workspacePaused": "Workspace gepauzeerd",
-            "backOn": "Terug op",
-            "runsLast90Days": "Runs, laatste 90 dagen"
+            "workspacePaused": "Workspace gepauzeerd"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {Je {brand}-abonnement verlengt morgen} other {Je {brand}-abonnement verlengt over # dagen}}",
         "organizationCreditOut": "{workspaceName} heeft geen tegoed meer",
         "organizationBillingWelcome": "{organization} staat klaar op {brand}",
+        "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
+        "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen",
         "organizationBillingPaymentFailed": "Betaling geweigerd voor {organization}",
         "organizationBillingSuspended": "{organization} is opgeschort",
         "organizationBillingDeletion": "{organization} en zijn workspaces worden verwijderd op {date}",
@@ -70,6 +72,8 @@
         "moreTime": "Meer tijd nodig? Neem {count} extra dagen",
         "cardAbandonedReminder": "Niet afgemaakt? We hebben een cadeautje voor je",
         "cardAbandonedCardless": "Je gratis proefperiode van {days} dagen voor {brand}, zonder kaart",
+        "organizationCheckoutReminder": "{organization} is nog één stap verwijderd",
+        "organizationCheckoutLastCall": "Je gratis proefperiode van {days} dagen voor {organization} wacht nog op je",
         "pauseResuming": "{daysLeft, plural, =1 {Je {brand}-workspace is morgen terug} other {Je {brand}-workspace is terug op {date}}}",
         "switchToYearly": "Bespaar {percent}% op {brand} met het jaarplan",
         "referralInvite": "Geef een vriend een maand {brand} en krijg er zelf ook een",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "Voordat je gaat: past {brand} White Label bij je?",
         "trustpilotInvite": "Je feedback over {brand} zou ons enorm helpen",
         "connectToolAny": "Koppel LinkedIn en WhatsApp aan {brand} zodat je coworkers erin kunnen werken",
-        "moreTimeLight": "Meer tijd nodig? Neem {count} extra dagen proefperiode",
-        "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
-        "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
+        "moreTimeLight": "Meer tijd nodig? Neem {count} extra dagen proefperiode"
     },
     "reasons": {
         "mine": "Je hebt deze run gestart.",
@@ -210,9 +212,9 @@
         "preview": "{agentName} kan elke dag zelfstandig werken",
         "heading": "Laat {agentName} zonder jou werken",
         "body": "Voorlopig werkt <strong>{agentName}</strong> alleen als jij het vraagt. Geef een taak die elke dag vanzelf draait, ook als je er niet bent.",
+        "examples": "Elke ochtend een briefing, een weekrapport, een opvolging van leads die stil zijn gevallen: je stelt het één keer in.",
         "button": "Geef een dagelijkse taak",
-        "footnote": "Je bekijkt de planning voordat hij wordt opgeslagen, en je kunt hem altijd pauzeren.",
-        "examples": "Elke ochtend een briefing, een weekrapport, een opvolging van leads die stil zijn gevallen: je stelt het één keer in."
+        "footnote": "Je bekijkt de planning voordat hij wordt opgeslagen, en je kunt hem altijd pauzeren."
     },
     "onboardingResume": {
         "preview": "Je {brand}-setup is nog niet af",
@@ -320,6 +322,16 @@
             "body": "Je organisatie is open, met ruimte voor {count, plural, one {# klant-workspace} other {# klant-workspaces}}. Voeg je logo en je kleur toe, koppel je domein, nodig je team uit en open dan je eerste klant.",
             "button": "Je console openen"
         },
+        "trialStarted": {
+            "heading": "Je gratis proefperiode is gestart, {organization}",
+            "body": "{organization} is {days} dagen open met één klant-workspace, gratis. Op {date} wordt {amount} per maand van je kaart afgeschreven voor {count, plural, one {# klant-workspace} other {# klant-workspaces}}, excl. btw, daarna elke maand tot je opzegt. Om eerder te stoppen, zeg je op via Facturatie in je console: er wordt niets afgeschreven.",
+            "button": "Je console openen"
+        },
+        "trialEnding": {
+            "heading": "Je gratis proefperiode eindigt morgen",
+            "body": "Op {date} wordt {amount} van je kaart afgeschreven voor {count, plural, one {# klant-workspace} other {# klant-workspaces}} van {organization}, excl. btw, daarna elke maand tot je opzegt. Om te stoppen, zeg je tot dan op via Facturatie in je console.",
+            "button": "Facturatie beheren"
+        },
         "paymentFailed": {
             "heading": "Je betaling is geweigerd",
             "bodyWithAmount": "We konden {amount} voor {organization} niet afschrijven. We proberen het de komende dagen opnieuw: betaal de factuur of wijzig je kaart om je klant-workspaces te laten draaien.",
@@ -340,16 +352,6 @@
             "heading": "Je apps komen eraan, {organization}",
             "body": "{organization} heeft nu eigen apps onder het eigen merk. In de gids staan de accounts die je opent en wie je uitnodigt; wij bouwen, testen en publiceren de apps zodra jouw deel klaar is. In het tabblad Apps van je console zie je hoe ver elke stap is.",
             "button": "Open de gids"
-        },
-        "trialStarted": {
-            "heading": "Je gratis proefperiode is gestart, {organization}",
-            "body": "{organization} is {days} dagen open met één klant-workspace, gratis. Op {date} wordt {amount} per maand van je kaart afgeschreven voor {count, plural, one {# klant-workspace} other {# klant-workspaces}}, excl. btw, daarna elke maand tot je opzegt. Om eerder te stoppen, zeg je op via Facturatie in je console: er wordt niets afgeschreven.",
-            "button": "Je console openen"
-        },
-        "trialEnding": {
-            "heading": "Je gratis proefperiode eindigt morgen",
-            "body": "Op {date} wordt {amount} van je kaart afgeschreven voor {count, plural, one {# klant-workspace} other {# klant-workspaces}} van {organization}, excl. btw, daarna elke maand tot je opzegt. Om te stoppen, zeg je tot dan op via Facturatie in je console.",
-            "button": "Facturatie beheren"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "Start nu je proefperiode van {days} dagen, zonder kaart: je Chief of Staff bouwt samen met jou je eerste coworkers, en er wordt niets afgeschreven.",
             "button": "Start mijn proefperiode zonder kaart",
             "footnote": "De link werkt 7 dagen, alleen voor je workspace. Voeg aan het einde van de proefperiode een kaart toe, zodat je coworkers blijven draaien."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, one {# klant-workspace} other {# klant-workspaces}}, klaar om te openen",
+            "heading": "{organization} is nog één stap verwijderd",
+            "body": "Je koos {count, plural, one {# klant-workspace} other {# klant-workspaces}} voor {organization}. Start je gratis proefperiode van {days} dagen: er wordt vandaag niets afgeschreven.",
+            "button": "Open {organization}",
+            "footnote": "Het formulier is ingevuld, zoals je het achterliet."
+        },
+        "lastCall": {
+            "preview": "Niets afgeschreven vóór het einde van de proef",
+            "heading": "Je gratis proefperiode wacht nog op je",
+            "body": "{organization} en de {count, plural, one {# klant-workspace} other {# klant-workspaces}} staan klaar. Start vandaag je gratis proefperiode van {days} dagen: er wordt niets afgeschreven voordat die afloopt.",
+            "button": "Start mijn gratis proefperiode",
+            "footnote": "We mailen je voordat de proefperiode afloopt."
         }
     },
     "pauseResuming": {

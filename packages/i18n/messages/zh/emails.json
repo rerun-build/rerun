@@ -14,6 +14,7 @@
             "accessEnds": "访问截止",
             "amount": "金额",
             "archivedOn": "归档日期",
+            "backOn": "恢复日期",
             "coworker": "同事",
             "coworkers": "同事",
             "coworkersSaved": "已保存的同事",
@@ -24,14 +25,13 @@
             "pausedSince": "暂停起始",
             "renewsOn": "续订日期",
             "runs": "运行次数",
+            "runsLast90Days": "运行次数，近 90 天",
             "savedUntil": "保存至",
             "then": "之后",
             "trialEnded": "试用已结束",
             "trialEnds": "试用结束",
             "workspace": "工作区",
-            "workspacePaused": "工作区已暂停",
-            "backOn": "恢复日期",
-            "runsLast90Days": "运行次数，近 90 天"
+            "workspacePaused": "工作区已暂停"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {您的 {brand} 套餐将于明天续订} other {您的 {brand} 套餐将于 # 天后续订}}",
         "organizationCreditOut": "{workspaceName} 的积分已用完",
         "organizationBillingWelcome": "{organization} 已在 {brand} 上开通",
+        "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
+        "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束",
         "organizationBillingPaymentFailed": "{organization} 的付款被拒绝",
         "organizationBillingSuspended": "{organization} 已被暂停",
         "organizationBillingDeletion": "{organization} 及其工作区将于 {date} 删除",
@@ -70,6 +72,8 @@
         "moreTime": "需要更多时间？再领取 {count} 天",
         "cardAbandonedReminder": "没完成？我们为您准备了一份礼物",
         "cardAbandonedCardless": "{brand} {days} 天免费试用，无需银行卡",
+        "organizationCheckoutReminder": "{organization} 只差一步",
+        "organizationCheckoutLastCall": "您的 {organization} {days} 天免费试用仍在等您",
         "pauseResuming": "{daysLeft, plural, =1 {您的 {brand} 工作区明天回来} other {您的 {brand} 工作区将于 {date} 回来}}",
         "switchToYearly": "年付方案，{brand} 可省 {percent}%",
         "referralInvite": "送朋友一个月 {brand}，您也能得到一个月",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "离开之前：{brand} White Label 适合您吗？",
         "trustpilotInvite": "您对 {brand} 的反馈对我们帮助很大",
         "connectToolAny": "把 LinkedIn 和 WhatsApp 连接到 {brand}，让您的同事在其中工作",
-        "moreTimeLight": "需要更多时间？再领取 {count} 天试用",
-        "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
-        "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束"
+        "moreTimeLight": "需要更多时间？再领取 {count} 天试用"
     },
     "reasons": {
         "mine": "这次运行由您发起。",
@@ -210,9 +212,9 @@
         "preview": "{agentName} 可以每天自己工作",
         "heading": "让 {agentName} 不用您也能工作",
         "body": "目前 <strong>{agentName}</strong> 只在您吩咐时才工作。给它一个每天自动运行的任务，即使您不在也一样。",
+        "examples": "每天早上的简报、每周的报告、对不再回复的潜在客户的跟进：只需设置一次。",
         "button": "给它一个每日任务",
-        "footnote": "保存前您会先检查计划，并且可以随时暂停。",
-        "examples": "每天早上的简报、每周的报告、对不再回复的潜在客户的跟进：只需设置一次。"
+        "footnote": "保存前您会先检查计划，并且可以随时暂停。"
     },
     "onboardingResume": {
         "preview": "您的 {brand} 设置尚未完成",
@@ -320,6 +322,16 @@
             "body": "您的组织已开通，可容纳 {count, plural, other {# 个客户工作区}}。添加您的标志和品牌色，绑定您的域名，邀请您的团队，然后打开您的第一个客户。",
             "button": "打开您的控制台"
         },
+        "trialStarted": {
+            "heading": "您的免费试用已开始，{organization}",
+            "body": "{organization} 已开通，免费使用 {days} 天，含一个客户工作区。{date} 将从您的银行卡扣取每月 {amount}，对应 {count, plural, other {# 个客户工作区}}，不含税，之后每月扣款，直到您取消。如需提前停止，请在控制台的“账单”中取消：不会收取任何费用。",
+            "button": "打开您的控制台"
+        },
+        "trialEnding": {
+            "heading": "您的免费试用将于明天结束",
+            "body": "{date} 将从您的银行卡扣取 {amount}，对应 {organization} 的 {count, plural, other {# 个客户工作区}}，不含税，之后每月扣款，直到您取消。如需停止，请在此之前于控制台的“账单”中取消。",
+            "button": "管理账单"
+        },
         "paymentFailed": {
             "heading": "您的付款被拒绝",
             "bodyWithAmount": "我们无法为 {organization} 扣款 {amount}。接下来几天我们会再次尝试：请支付账单或更换银行卡，以保持您的客户工作区正常运行。",
@@ -340,16 +352,6 @@
             "heading": "您的应用正在路上，{organization}",
             "body": "{organization} 现已拥有以自己品牌命名的应用。指南列出了要开通的账号和要邀请的人。您完成自己的部分后，我们会构建、测试并发布应用。可在控制台的“应用”标签页查看每一步的进度。",
             "button": "打开指南"
-        },
-        "trialStarted": {
-            "heading": "您的免费试用已开始，{organization}",
-            "body": "{organization} 已开通，免费使用 {days} 天，含一个客户工作区。{date} 将从您的银行卡扣取每月 {amount}，对应 {count, plural, other {# 个客户工作区}}，不含税，之后每月扣款，直到您取消。如需提前停止，请在控制台的“账单”中取消：不会收取任何费用。",
-            "button": "打开您的控制台"
-        },
-        "trialEnding": {
-            "heading": "您的免费试用将于明天结束",
-            "body": "{date} 将从您的银行卡扣取 {amount}，对应 {organization} 的 {count, plural, other {# 个客户工作区}}，不含税，之后每月扣款，直到您取消。如需停止，请在此之前于控制台的“账单”中取消。",
-            "button": "管理账单"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "立即开始 {days} 天试用，无需银行卡：您的 Chief of Staff 会与您一起打造第一批同事，不会产生任何扣款。",
             "button": "无需银行卡，开始我的试用",
             "footnote": "链接 7 天内有效，仅限您的工作区。试用结束后，请添加银行卡，让您的同事继续运行。"
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, other {# 个客户工作区}}，随时可以打开",
+            "heading": "{organization} 只差一步",
+            "body": "您已为 {organization} 选择了 {count, plural, other {# 个客户工作区}}。开始 {days} 天免费试用：今天不会扣费。",
+            "button": "打开 {organization}",
+            "footnote": "表单已按您离开时的状态填好。"
+        },
+        "lastCall": {
+            "preview": "试用结束前不会扣费",
+            "heading": "您的免费试用仍在等您",
+            "body": "{organization} 及其 {count, plural, other {# 个客户工作区}} 已准备就绪。今天就开始 {days} 天免费试用：试用结束前不会扣费。",
+            "button": "开始免费试用",
+            "footnote": "试用结束前，我们会给您发邮件。"
         }
     },
     "pauseResuming": {

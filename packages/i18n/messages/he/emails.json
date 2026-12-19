@@ -14,6 +14,7 @@
             "accessEnds": "הגישה מסתיימת",
             "amount": "סכום",
             "archivedOn": "הועבר לארכיון ב",
+            "backOn": "חוזר ב",
             "coworker": "עמית",
             "coworkers": "עמיתים",
             "coworkersSaved": "עמיתים שנשמרו",
@@ -24,14 +25,13 @@
             "pausedSince": "מושהה מאז",
             "renewsOn": "מתחדש ב",
             "runs": "הרצות",
+            "runsLast90Days": "הרצות, 90 הימים האחרונים",
             "savedUntil": "נשמר עד",
             "then": "לאחר מכן",
             "trialEnded": "הניסיון הסתיים",
             "trialEnds": "הניסיון מסתיים",
             "workspace": "סביבת העבודה",
-            "workspacePaused": "סביבת העבודה הושהתה",
-            "backOn": "חוזר ב",
-            "runsLast90Days": "הרצות, 90 הימים האחרונים"
+            "workspacePaused": "סביבת העבודה הושהתה"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {תוכנית {brand} שלך מתחדשת מחר} one {תוכנית {brand} שלך מתחדשת מחר} two {תוכנית {brand} שלך מתחדשת בעוד יומיים} other {תוכנית {brand} שלך מתחדשת בעוד # ימים}}",
         "organizationCreditOut": "הקרדיטים של {workspaceName} נגמרו",
         "organizationBillingWelcome": "{organization} מוכן ב-{brand}",
+        "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
+        "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר",
         "organizationBillingPaymentFailed": "התשלום של {organization} נדחה",
         "organizationBillingSuspended": "{organization} מושעה",
         "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}",
@@ -70,6 +72,8 @@
         "moreTime": "צריך עוד זמן? קח עוד {count} ימים",
         "cardAbandonedReminder": "לא סיימת? יש לנו מתנה בשבילך",
         "cardAbandonedCardless": "ניסיון חינם של {days} ימים ב-{brand}, בלי כרטיס",
+        "organizationCheckoutReminder": "{organization} במרחק צעד אחד",
+        "organizationCheckoutLastCall": "תקופת הניסיון החינמית שלך בת {days} ימים ל-{organization} עדיין מחכה לך",
         "pauseResuming": "{daysLeft, plural, =1 {סביבת העבודה שלך ב-{brand} חוזרת מחר} other {סביבת העבודה שלך ב-{brand} חוזרת ב-{date}}}",
         "switchToYearly": "חסוך {percent}% ב-{brand} עם התוכנית השנתית",
         "referralInvite": "תן לחבר חודש של {brand}, וקבל גם אתה חודש",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "לפני שאתה הולך: האם {brand} White Label מתאים לך?",
         "trustpilotInvite": "המשוב שלך על {brand} יעזור לנו מאוד",
         "connectToolAny": "חבר את LinkedIn ואת WhatsApp ל-{brand} כדי שהעמיתים שלך יעבדו בתוכם",
-        "moreTimeLight": "צריך עוד זמן? קח עוד {count} ימי ניסיון",
-        "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
-        "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
+        "moreTimeLight": "צריך עוד זמן? קח עוד {count} ימי ניסיון"
     },
     "reasons": {
         "mine": "אתה התחלת את ההרצה הזו.",
@@ -210,9 +212,9 @@
         "preview": "{agentName} יכול לעבוד לבד, כל יום",
         "heading": "תן ל-{agentName} לעבוד בלעדיך",
         "body": "בינתיים <strong>{agentName}</strong> עובד רק כשאתה מבקש. תן לו משימה שרצה בעצמה, כל יום, גם כשאתה לא שם.",
+        "examples": "תקציר בכל בוקר, דוח שבועי, מעקב אחרי לידים שנעלמו: מגדירים פעם אחת.",
         "button": "תן לו משימה יומית",
-        "footnote": "אתה בודק את התזמון לפני שהוא נשמר, ואפשר להשהות אותו בכל עת.",
-        "examples": "תקציר בכל בוקר, דוח שבועי, מעקב אחרי לידים שנעלמו: מגדירים פעם אחת."
+        "footnote": "אתה בודק את התזמון לפני שהוא נשמר, ואפשר להשהות אותו בכל עת."
     },
     "onboardingResume": {
         "preview": "ההגדרה של {brand} עדיין לא הסתיימה",
@@ -320,6 +322,16 @@
             "body": "הארגון שלך פתוח, עם מקום ל{count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}. להוסיף את הלוגו והצבע שלך, לחבר את הדומיין, להזמין את הצוות ואז לפתוח את הלקוח הראשון.",
             "button": "לפתוח את הקונסולה"
         },
+        "trialStarted": {
+            "heading": "ניסיון החינם שלך התחיל, {organization}",
+            "body": "{organization} פתוח ל-{days} ימים עם סביבת עבודה אחת של לקוח, בחינם. ב-{date} הכרטיס שלך יחויב ב-{amount} לחודש עבור {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}, לא כולל מסים, ואז בכל חודש עד שתבטל. כדי לעצור לפני כן, לבטל דרך חיובים בקונסולה: לא יחויב דבר.",
+            "button": "לפתוח את הקונסולה"
+        },
+        "trialEnding": {
+            "heading": "ניסיון החינם שלך מסתיים מחר",
+            "body": "ב-{date} הכרטיס שלך יחויב ב-{amount} עבור {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}} של {organization}, לא כולל מסים, ואז בכל חודש עד שתבטל. כדי לעצור, לבטל דרך חיובים בקונסולה לפני כן.",
+            "button": "לנהל חיובים"
+        },
         "paymentFailed": {
             "heading": "התשלום שלך נדחה",
             "bodyWithAmount": "לא הצלחנו לחייב {amount} עבור {organization}. ננסה שוב בימים הקרובים: לשלם את החשבונית או להחליף כרטיס כדי שסביבות העבודה של הלקוחות שלך ימשיכו לפעול.",
@@ -340,16 +352,6 @@
             "heading": "האפליקציות שלכם בדרך, {organization}",
             "body": "ל-{organization} יש עכשיו אפליקציות משלה תחת המותג שלה. המדריך מפרט את החשבונות לפתוח ואת מי להזמין. אנחנו בונים, בודקים ומפרסמים את האפליקציות ברגע שהחלק שלכם הושלם. אפשר לעקוב אחרי כל שלב בלשונית האפליקציות של הקונסולה.",
             "button": "לפתוח את המדריך"
-        },
-        "trialStarted": {
-            "heading": "ניסיון החינם שלך התחיל, {organization}",
-            "body": "{organization} פתוח ל-{days} ימים עם סביבת עבודה אחת של לקוח, בחינם. ב-{date} הכרטיס שלך יחויב ב-{amount} לחודש עבור {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}, לא כולל מסים, ואז בכל חודש עד שתבטל. כדי לעצור לפני כן, לבטל דרך חיובים בקונסולה: לא יחויב דבר.",
-            "button": "לפתוח את הקונסולה"
-        },
-        "trialEnding": {
-            "heading": "ניסיון החינם שלך מסתיים מחר",
-            "body": "ב-{date} הכרטיס שלך יחויב ב-{amount} עבור {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}} של {organization}, לא כולל מסים, ואז בכל חודש עד שתבטל. כדי לעצור, לבטל דרך חיובים בקונסולה לפני כן.",
-            "button": "לנהל חיובים"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "התחל עכשיו את ניסיון {days} הימים שלך, בלי כרטיס: ה-Chief of Staff שלך בונה איתך את העמיתים הראשונים שלך, ושום דבר לא מחויב.",
             "button": "התחל את הניסיון שלי בלי כרטיס",
             "footnote": "הקישור תקף ל-7 ימים, רק לסביבת העבודה שלך. בסוף הניסיון, הוסף כרטיס כדי שהעמיתים שלך ימשיכו לעבוד."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, one {סביבת עבודה אחת ללקוח} two {# סביבות עבודה ללקוח} other {# סביבות עבודה ללקוח}}, מוכנות לפתיחה",
+            "heading": "{organization} במרחק צעד אחד",
+            "body": "בחרת {count, plural, one {סביבת עבודה אחת ללקוח} two {# סביבות עבודה ללקוח} other {# סביבות עבודה ללקוח}} עבור {organization}. התחל את תקופת הניסיון החינמית בת {days} ימים: לא יחויב דבר היום.",
+            "button": "פתיחת {organization}",
+            "footnote": "הטופס מלא, בדיוק כפי שהשארת אותו."
+        },
+        "lastCall": {
+            "preview": "לא יחויב דבר לפני סיום תקופת הניסיון",
+            "heading": "תקופת הניסיון החינמית שלך עדיין מחכה",
+            "body": "{organization} ו{count, plural, one {סביבת עבודה אחת ללקוח} two {# סביבות עבודה ללקוח} other {# סביבות עבודה ללקוח}} מוכנות. התחל היום את תקופת הניסיון החינמית בת {days} ימים: לא יחויב דבר לפני סיומה.",
+            "button": "התחלת תקופת הניסיון החינמית",
+            "footnote": "נשלח לך אימייל לפני סיום תקופת הניסיון."
         }
     },
     "pauseResuming": {

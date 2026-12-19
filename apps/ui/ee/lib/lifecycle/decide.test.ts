@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { isTemplateApproved } from '@/lib/whatsapp/templates'
 import type * as Templates from '@/lib/whatsapp/templates'
 import { pickLifecycleEmail, type LifecycleSnapshot } from './decide'
+import { ago, ahead, DAY, HOUR, NOW, sent, snapshot } from './decide.fixtures'
 import type * as Sequences from './sequences'
 
 // No template is approved unless a case says so: what Bird has approved must not move these cases.
@@ -16,69 +17,6 @@ vi.mock('./sequences', async importOriginal => {
     )
     return { ...actual, LIFECYCLE_LADDER }
 })
-
-const NOW = new Date('2026-09-03T12:00:00.000Z')
-const HOUR = 60 * 60_000
-const DAY = 24 * HOUR
-
-function ago(ms: number): Date {
-    return new Date(NOW.getTime() - ms)
-}
-
-function ahead(ms: number): Date {
-    return new Date(NOW.getTime() + ms)
-}
-
-function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot {
-    return {
-        userId: 'user-1',
-        workspaceId: 1,
-        isFounder: true,
-        signedUpAt: ago(30 * HOUR),
-        lastActiveAt: ago(HOUR),
-        trialStartedAt: null,
-        onboardingStep: null,
-        onboardingCompletedAt: ago(30 * HOUR),
-        trialEndsAt: ahead(5 * DAY),
-        subscriptionEntitled: true,
-        trialLapsed: false,
-        trialPaymentFailed: false,
-        subscriptionPaid: false,
-        firstPaidAt: null,
-        planInterval: null,
-        lifetimeSince: null,
-        agencySignal: false,
-        inOrganization: false,
-        cancelRequestedAt: null,
-        subscriptionCancelAt: null,
-        boxesArchivedAt: null,
-        paymentFailedAt: null,
-        pausedArchive: null,
-        pauseStartsAt: null,
-        pauseEndsAt: null,
-        renewalReminderAt: null,
-        memberCount: 2,
-        agentCount: 1,
-        successfulRuns: 0,
-        idleAgents: [],
-        firstAgent: null,
-        activeDays: new Set(),
-        moreTimeClaimedAt: null,
-        cardScreenShownAt: null,
-        recommendationCount: 0,
-        sent: [],
-        stepsDone: new Set(),
-        whatsappReachable: false,
-        whatsappSent: new Map(),
-        wantsProduct: true,
-        wantsBilling: true,
-        ...overrides,
-    }
-}
-
-function sent(sequenceKey: LifecycleSnapshot['sent'][number]['sequenceKey'], overrides: Partial<LifecycleSnapshot['sent'][number]> = {}) {
-    return { sequenceKey, agentId: null, sentAt: ago(30 * DAY), recipientId: 'user-1', ...overrides }
-}
 
 describe('pickLifecycleEmail', () => {
     it('picks the activation email highest on the ladder', () => {

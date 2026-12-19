@@ -14,6 +14,7 @@
             "accessEnds": "이용 종료",
             "amount": "금액",
             "archivedOn": "보관일",
+            "backOn": "재개일",
             "coworker": "동료",
             "coworkers": "동료",
             "coworkersSaved": "저장된 동료",
@@ -24,14 +25,13 @@
             "pausedSince": "일시 중지 시작일",
             "renewsOn": "갱신일",
             "runs": "실행",
+            "runsLast90Days": "실행 횟수, 최근 90일",
             "savedUntil": "보관 기한",
             "then": "이후",
             "trialEnded": "체험 종료일",
             "trialEnds": "체험 종료 예정일",
             "workspace": "워크스페이스",
-            "workspacePaused": "워크스페이스 일시 중지",
-            "backOn": "재개일",
-            "runsLast90Days": "실행 횟수, 최근 90일"
+            "workspacePaused": "워크스페이스 일시 중지"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {{brand} 요금제가 내일 갱신돼요} other {{brand} 요금제가 #일 후에 갱신돼요}}",
         "organizationCreditOut": "{workspaceName}의 크레딧이 모두 소진됐어요",
         "organizationBillingWelcome": "{brand}에서 {organization} 준비 완료",
+        "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
+        "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요",
         "organizationBillingPaymentFailed": "{organization} 결제 실패",
         "organizationBillingSuspended": "{organization} 일시 중지됨",
         "organizationBillingDeletion": "{date}에 {organization}과 워크스페이스가 삭제돼요",
@@ -70,6 +72,8 @@
         "moreTime": "시간이 더 필요하세요? {count}일을 더 받으세요",
         "cardAbandonedReminder": "다 못 끝내셨나요? 선물이 있어요",
         "cardAbandonedCardless": "{brand} {days}일 무료 체험, 카드 없이",
+        "organizationCheckoutReminder": "{organization}까지 한 단계만 남았어요",
+        "organizationCheckoutLastCall": "{organization}의 {days}일 무료 체험이 기다리고 있어요",
         "pauseResuming": "{daysLeft, plural, =1 {{brand} 워크스페이스가 내일 돌아와요} other {{brand} 워크스페이스가 {date}에 돌아와요}}",
         "switchToYearly": "연간 플랜으로 {brand} 비용 {percent}% 절약",
         "referralInvite": "친구에게 {brand} 한 달을 선물하고, 나도 한 달 받으세요",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "떠나시기 전에: {brand} White Label, 맞을까요?",
         "trustpilotInvite": "{brand}에 대한 의견을 들려 주세요, 큰 도움이 돼요",
         "connectToolAny": "LinkedIn과 WhatsApp을 {brand}에 연결해 동료가 그 안에서 일하게 하세요",
-        "moreTimeLight": "시간이 더 필요하세요? 체험 {count}일을 더 받으세요",
-        "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
-        "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
+        "moreTimeLight": "시간이 더 필요하세요? 체험 {count}일을 더 받으세요"
     },
     "reasons": {
         "mine": "내가 시작한 실행이에요.",
@@ -210,9 +212,9 @@
         "preview": "{agentName}도 매일 스스로 일할 수 있어요",
         "heading": "{agentName}에게 알아서 일하게 하세요",
         "body": "지금은 시킬 때만 일해요. 자리를 비워도 매일 알아서 실행되는 작업을 <strong>{agentName}</strong>에게 맡겨 보세요.",
+        "examples": "매일 아침 브리핑, 주간 보고서, 연락이 끊긴 리드 후속 조치까지: 한 번만 설정하면 돼요.",
         "button": "매일 할 작업 맡기기",
-        "footnote": "저장하기 전에 일정을 검토할 수 있고, 언제든 일시 중지할 수 있어요.",
-        "examples": "매일 아침 브리핑, 주간 보고서, 연락이 끊긴 리드 후속 조치까지: 한 번만 설정하면 돼요."
+        "footnote": "저장하기 전에 일정을 검토할 수 있고, 언제든 일시 중지할 수 있어요."
     },
     "onboardingResume": {
         "preview": "{brand} 설정이 아직 끝나지 않았어요",
@@ -320,6 +322,16 @@
             "body": "조직이 열렸어요. 고객 워크스페이스 {count, plural, other {#개}}를 쓸 수 있어요. 로고와 색상을 추가하고, 도메인을 연결하고, 팀을 초대한 뒤 첫 고객을 열어 보세요.",
             "button": "콘솔 열기"
         },
+        "trialStarted": {
+            "heading": "무료 체험이 시작됐어요, {organization}",
+            "body": "{organization} 조직이 {days}일 동안 열려 있고, 고객 워크스페이스 1개를 무료로 쓸 수 있어요. {date}에 카드로 {count, plural, other {고객 워크스페이스 #개}} 요금이 청구돼요(세금 별도, 월 {amount}). 이후 취소할 때까지 매달 청구돼요. 그 전에 멈추려면 콘솔의 결제에서 취소하세요. 아무것도 청구되지 않아요.",
+            "button": "콘솔 열기"
+        },
+        "trialEnding": {
+            "heading": "무료 체험이 내일 끝나요",
+            "body": "{date}에 카드로 {organization}의 {count, plural, other {고객 워크스페이스 #개}} 요금이 청구돼요(세금 별도, {amount}). 이후 취소할 때까지 매달 청구돼요. 멈추려면 그 전에 콘솔의 결제에서 취소하세요.",
+            "button": "결제 관리"
+        },
         "paymentFailed": {
             "heading": "결제가 거절됐어요",
             "bodyWithAmount": "{organization}의 {amount}을 결제하지 못했어요. 며칠 동안 다시 시도할 예정이에요. 고객 워크스페이스를 계속 운영하려면 청구서를 결제하거나 카드를 변경해 주세요.",
@@ -340,16 +352,6 @@
             "heading": "앱이 준비되고 있어요, {organization}",
             "body": "{organization}에 이제 브랜드를 담은 자체 앱이 생겼어요. 가이드에서 만들어야 할 계정과 초대할 사람을 확인하세요. 고객님 단계가 끝나면 저희가 앱을 빌드, 테스트, 게시해요. 각 단계의 진행 상황은 콘솔의 앱 탭에서 볼 수 있어요.",
             "button": "가이드 열기"
-        },
-        "trialStarted": {
-            "heading": "무료 체험이 시작됐어요, {organization}",
-            "body": "{organization} 조직이 {days}일 동안 열려 있고, 고객 워크스페이스 1개를 무료로 쓸 수 있어요. {date}에 카드로 {count, plural, other {고객 워크스페이스 #개}} 요금이 청구돼요(세금 별도, 월 {amount}). 이후 취소할 때까지 매달 청구돼요. 그 전에 멈추려면 콘솔의 결제에서 취소하세요. 아무것도 청구되지 않아요.",
-            "button": "콘솔 열기"
-        },
-        "trialEnding": {
-            "heading": "무료 체험이 내일 끝나요",
-            "body": "{date}에 카드로 {organization}의 {count, plural, other {고객 워크스페이스 #개}} 요금이 청구돼요(세금 별도, {amount}). 이후 취소할 때까지 매달 청구돼요. 멈추려면 그 전에 콘솔의 결제에서 취소하세요.",
-            "button": "결제 관리"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "지금 카드 없이 {days}일 체험을 시작하세요. Chief of Staff가 첫 동료를 함께 만들어 주고, 아무것도 결제되지 않아요.",
             "button": "카드 없이 체험 시작하기",
             "footnote": "링크는 7일 동안, 워크스페이스에서만 사용할 수 있어요. 체험이 끝나면 카드를 추가해 동료들이 계속 일하게 하세요."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, other {클라이언트 워크스페이스 #개}}, 열 준비가 됐어요",
+            "heading": "{organization}까지 한 단계만 남았어요",
+            "body": "{organization}에 쓸 {count, plural, other {클라이언트 워크스페이스 #개}}를 선택하셨어요. {days}일 무료 체험을 시작하세요. 오늘은 아무것도 결제되지 않아요.",
+            "button": "{organization} 열기",
+            "footnote": "양식은 남겨 두신 그대로 작성되어 있어요."
+        },
+        "lastCall": {
+            "preview": "체험이 끝나기 전에는 결제되지 않아요",
+            "heading": "무료 체험이 기다리고 있어요",
+            "body": "{organization}과 {count, plural, other {클라이언트 워크스페이스 #개}}가 준비됐어요. {days}일 무료 체험을 오늘 시작하세요. 체험이 끝나기 전에는 결제되지 않아요.",
+            "button": "무료 체험 시작",
+            "footnote": "체험이 끝나기 전에 이메일로 알려 드려요."
         }
     },
     "pauseResuming": {

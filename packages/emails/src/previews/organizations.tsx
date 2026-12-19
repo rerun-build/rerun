@@ -1,9 +1,25 @@
 import OrganizationCreditOut from "../../emails/organization-credit-out";
 import OrganizationBilling from "../../emails/organization-billing";
+import OrganizationCheckoutAbandoned from "../../emails/organization-checkout-abandoned";
 import { type EmailPreview, APP_URL } from "./shared";
 
 // An organization and the workspaces it runs: their credit, and what it pays Rerun.
 export const ORGANIZATION_PREVIEWS: EmailPreview[] = [
+  ...(["reminder", "lastCall"] as const).map((variant) => ({
+    id: `organization-checkout-abandoned/${variant}`,
+    group: "Before the organization",
+    label: { reminder: "An hour after the payment was left", lastCall: "A day after the payment was left" }[variant],
+    element: (
+      <OrganizationCheckoutAbandoned
+        variant={variant}
+        organizationName="Studio Nova"
+        workspaces={10}
+        actionUrl={`${APP_URL}/organization/start?name=Studio+Nova&workspaces=10`}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
+      />
+    ),
+  })),
   {
     id: "organization-credit-out",
     group: "Organization credit",

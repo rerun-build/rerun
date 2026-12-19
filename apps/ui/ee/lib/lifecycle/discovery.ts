@@ -22,7 +22,7 @@ import { loadRecommendCandidates, recommendContext, shortlistTemplates, type Tem
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectAll, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
 import { latestCompletedArchives } from '@/lib/archive/latest'
-import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
+import type { LifecycleAgent, LifecycleArchive, LifecycleOrganizationCheckout, LifecycleSnapshot } from './decide'
 import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
 import { CANDIDATE_LIMIT, foundersOf, loadSentIndex, rowsOrThrow, sendsFor } from './store'
 import { findCustomerCandidates, loadAgencyFacts, loadRedeemedAt, planIntervalOf } from './discovery-customers'
@@ -274,6 +274,20 @@ async function findReminderRequesters(supabase: Client, now: Date): Promise<Set<
     return new Set(data.flatMap(row => (row.renewal_reminder_user_id && row.renewal_reminder_at && Date.parse(row.renewal_reminder_at) <= now.getTime() ? [row.renewal_reminder_user_id] : [])))
 }
 
+// The payments of a new organization opened inside the reminders' window, the latest of each person:
+// the table keeps one row per person.
+async function findOrganizationCheckouts(supabase: Client, now: Date): Promise<Map<string, LifecycleOrganizationCheckout>> {
+    const data = rowsOrThrow('organization_checkout_starts', await selectMany(
+        supabase,
+        'organization_checkout_starts',
+        ['user_id', 'name', 'workspaces', 'started_at'] as const,
+        { started_at: { gte: since(now, LIFECYCLE_SEQUENCES.organization_checkout_24h.maxAgeMs, lifecycleFloor()) } },
+        { column: 'started_at', ascending: false },
+        CANDIDATE_LIMIT,
+    ))
+    return new Map(data.map(row => [row.user_id, { startedAt: new Date(row.started_at), name: row.name, workspaces: row.workspaces }]))
+}
+
 async function findIdleAgents(supabase: Client, now: Date): Promise<Map<number, LifecycleAgent[]>> {
     const agents = rowsOrThrow('agents', await selectMany(
         supabase,
@@ -382,7 +396,7 @@ async function loadTemplatesIfNeeded(supabase: Client, users: UserRow[], workspa
 export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[]): Promise<LifecycleContext> {
     const empty: LifecycleContext = { snapshots: [], users: new Map(), workspaces: new Map(), agentNames: new Map() }
 
-    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding, customers] = await Promise.all([
+    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding, customers, organizationCheckouts] = await Promise.all([
         findCandidateUsers(supabase, now),
         findCandidateWorkspaces(supabase, now),
         findEndingWorkspaces(supabase, now),
@@ -395,10 +409,12 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
         findRunningTrials(supabase, now),
         findPausedEnding(supabase, now),
         findCustomerCandidates(supabase, now),
+        findOrganizationCheckouts(supabase, now),
     ])
 
     for (const userId of reminderRequesters) userIds.add(userId)
     for (const userId of customers.userIds) userIds.add(userId)
+    for (const userId of organizationCheckouts.keys()) userIds.add(userId)
 
     for (const workspaceId of endingWorkspaceIds) workspaceIds.add(workspaceId)
     for (const workspaceId of pausedAfterDecline) workspaceIds.add(workspaceId)
@@ -462,13 +478,17 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     const snapshots = recipients.map(user => {
         const workspace = workspaces.get(user.workspace_id)
         const answers = (workspace?.onboarding_answers ?? null) as OnboardingAnswers | null
+        const organizationCheckout = organizationCheckouts.get(user.id) ?? null
+        const seenAt = lastActiveAt({ lastSeenAt: lastSeen.presence.get(user.id) ?? null, lastWebDay: lastSeen.webDays.get(user.id) ?? null, lastAppDay: lastSeen.appDays.get(user.id) ?? null, signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null })
 
         return {
             userId: user.id,
             workspaceId: user.workspace_id,
             isFounder: founders.get(user.workspace_id) === user.id,
             signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null,
-            lastActiveAt: lastActiveAt({ lastSeenAt: lastSeen.presence.get(user.id) ?? null, lastWebDay: lastSeen.webDays.get(user.id) ?? null, lastAppDay: lastSeen.appDays.get(user.id) ?? null, signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null }),
+            // The form of an organization runs outside the app, where no presence is recorded: opening its
+            // payment is a sign of life all the same.
+            lastActiveAt: organizationCheckout && (!seenAt || organizationCheckout.startedAt > seenAt) ? organizationCheckout.startedAt : seenAt,
             onboardingCompletedAt: workspace?.onboarded_at ? new Date(workspace.onboarded_at) : null,
             cardScreenShownAt: answers?.onboarding?.trialShownAt ? new Date(answers.onboarding.trialShownAt) : null,
             onboardingStep: workspace && !workspace.onboarded_at ? onboardingStep({ answers: (answers ?? {}) as ForemanAnswers, entitled: isSubscriptionEntitled(workspace.subscription_status), billing: BILLING_ENABLED }) : null,
@@ -485,6 +505,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             // own, or "yes" to the question under it. A free address alone is no sign.
             agencySignal: isAgencySector(answers?.onboarding?.sector) && ((agency.workspaceCounts.get(user.id) ?? 0) >= 2 || answers?.onboarding?.forClients === true),
             inOrganization: agency.inOrganization.has(user.id),
+            organizationCheckout,
             cancelRequestedAt: workspace?.subscription_cancel_at && workspace.subscription_cancel_requested_at ? new Date(workspace.subscription_cancel_requested_at) : null,
             // A lifetime plan never ends: a date there is the one its cancelled trial left before the code.
             subscriptionCancelAt: workspace?.subscription_cancel_at && !isLifetimePlan(workspace) ? new Date(workspace.subscription_cancel_at) : null,

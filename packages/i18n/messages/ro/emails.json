@@ -14,6 +14,7 @@
             "accessEnds": "Accesul se încheie",
             "amount": "Sumă",
             "archivedOn": "Arhivat pe",
+            "backOn": "Revine pe",
             "coworker": "Coworker",
             "coworkers": "Coworkeri",
             "coworkersSaved": "Coworkeri salvați",
@@ -24,14 +25,13 @@
             "pausedSince": "Pus pe pauză din",
             "renewsOn": "Se reînnoiește pe",
             "runs": "Rulări",
+            "runsLast90Days": "Rulări, ultimele 90 de zile",
             "savedUntil": "Salvat până pe",
             "then": "Apoi",
             "trialEnded": "Perioada de probă s-a încheiat",
             "trialEnds": "Perioada de probă se încheie",
             "workspace": "Spațiu de lucru",
-            "workspacePaused": "Spațiu de lucru pus pe pauză",
-            "backOn": "Revine pe",
-            "runsLast90Days": "Rulări, ultimele 90 de zile"
+            "workspacePaused": "Spațiu de lucru pus pe pauză"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {Planul {brand} se reînnoiește mâine} one {Planul {brand} se reînnoiește în # zi} few {Planul {brand} se reînnoiește în # zile} other {Planul {brand} se reînnoiește în # de zile}}",
         "organizationCreditOut": "{workspaceName} a rămas fără credite",
         "organizationBillingWelcome": "{organization} este gata pe {brand}",
+        "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
+        "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine",
         "organizationBillingPaymentFailed": "Plată refuzată pentru {organization}",
         "organizationBillingSuspended": "{organization} este suspendată",
         "organizationBillingDeletion": "{organization} și spațiile sale de lucru vor fi șterse pe {date}",
@@ -70,6 +72,8 @@
         "moreTime": "Aveți nevoie de mai mult timp? Luați încă {count} zile",
         "cardAbandonedReminder": "Nu ați terminat? Avem un cadou pentru dumneavoastră",
         "cardAbandonedCardless": "Proba gratuită de {days} zile {brand}, fără card",
+        "organizationCheckoutReminder": "{organization} este la un pas distanță",
+        "organizationCheckoutLastCall": "Perioada dvs. de probă gratuită de {days} zile pentru {organization} vă așteaptă încă",
         "pauseResuming": "{daysLeft, plural, =1 {Spațiul dumneavoastră de lucru {brand} revine mâine} other {Spațiul dumneavoastră de lucru {brand} revine pe {date}}}",
         "switchToYearly": "Economisiți {percent}% la {brand} cu planul anual",
         "referralInvite": "Oferiți unui prieten o lună de {brand} și primiți și dumneavoastră una",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "Înainte să plecați: ar putea {brand} White Label să vi se potrivească?",
         "trustpilotInvite": "Părerea dumneavoastră despre {brand} ne-ar ajuta enorm",
         "connectToolAny": "Conectați LinkedIn și WhatsApp la {brand} ca să lucreze coworkerii dumneavoastră în ele",
-        "moreTimeLight": "Aveți nevoie de mai mult timp? Luați încă {count} zile de probă",
-        "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
-        "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
+        "moreTimeLight": "Aveți nevoie de mai mult timp? Luați încă {count} zile de probă"
     },
     "reasons": {
         "mine": "Ați pornit această rulare.",
@@ -210,9 +212,9 @@
         "preview": "{agentName} poate lucra singur, în fiecare zi",
         "heading": "Lăsați {agentName} să lucreze fără dumneavoastră",
         "body": "Deocamdată <strong>{agentName}</strong> lucrează doar când îi cereți. Dați-i o sarcină care rulează singură, în fiecare zi, chiar și când nu sunteți acolo.",
+        "examples": "Un briefing în fiecare dimineață, un raport săptămânal, o urmărire a lead-urilor care au tăcut: configurați o singură dată.",
         "button": "Dați-i o sarcină zilnică",
-        "footnote": "Verificați programarea înainte să fie salvată și o puteți pune pe pauză oricând.",
-        "examples": "Un briefing în fiecare dimineață, un raport săptămânal, o urmărire a lead-urilor care au tăcut: configurați o singură dată."
+        "footnote": "Verificați programarea înainte să fie salvată și o puteți pune pe pauză oricând."
     },
     "onboardingResume": {
         "preview": "Configurarea {brand} nu este finalizată",
@@ -320,6 +322,16 @@
             "body": "Organizația dumneavoastră este deschisă, cu loc pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}. Adăugați logoul și culoarea, conectați domeniul, invitați echipa, apoi deschideți primul client.",
             "button": "Deschideți consola"
         },
+        "trialStarted": {
+            "heading": "Perioada de probă gratuită a început, {organization}",
+            "body": "{organization} este deschisă timp de {days, plural, one {# zi} few {# zile} other {# de zile}}, cu un spațiu de lucru pentru clienți, gratuit. Pe {date}, cardul dumneavoastră este debitat cu {amount} pe lună pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, taxe excluse, apoi în fiecare lună până anulați. Pentru a vă opri înainte, anulați din Facturare în consolă: nu se percepe nimic.",
+            "button": "Deschideți consola"
+        },
+        "trialEnding": {
+            "heading": "Perioada de probă gratuită se încheie mâine",
+            "body": "Pe {date}, cardul dumneavoastră este debitat cu {amount} pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} ale {organization}, taxe excluse, apoi în fiecare lună până anulați. Pentru a vă opri, anulați din Facturare în consolă înainte de această dată.",
+            "button": "Gestionați facturarea"
+        },
         "paymentFailed": {
             "heading": "Plata dumneavoastră a fost refuzată",
             "bodyWithAmount": "Nu am putut debita {amount} pentru {organization}. Vom încerca din nou în zilele următoare: plătiți factura sau schimbați cardul pentru ca spațiile de lucru ale clienților să continue să ruleze.",
@@ -340,16 +352,6 @@
             "heading": "Aplicațiile dumneavoastră sunt pe drum, {organization}",
             "body": "{organization} are acum aplicații proprii, sub brandul său. Ghidul enumeră conturile de deschis și persoanele de invitat. Noi construim, testăm și publicăm aplicațiile după ce partea dumneavoastră este gata. Urmăriți stadiul fiecărui pas în fila Aplicații din consolă.",
             "button": "Deschideți ghidul"
-        },
-        "trialStarted": {
-            "heading": "Perioada de probă gratuită a început, {organization}",
-            "body": "{organization} este deschisă timp de {days, plural, one {# zi} few {# zile} other {# de zile}}, cu un spațiu de lucru pentru clienți, gratuit. Pe {date}, cardul dumneavoastră este debitat cu {amount} pe lună pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, taxe excluse, apoi în fiecare lună până anulați. Pentru a vă opri înainte, anulați din Facturare în consolă: nu se percepe nimic.",
-            "button": "Deschideți consola"
-        },
-        "trialEnding": {
-            "heading": "Perioada de probă gratuită se încheie mâine",
-            "body": "Pe {date}, cardul dumneavoastră este debitat cu {amount} pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} ale {organization}, taxe excluse, apoi în fiecare lună până anulați. Pentru a vă opri, anulați din Facturare în consolă înainte de această dată.",
-            "button": "Gestionați facturarea"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "Începeți acum proba de {days} zile, fără card: Chief of Staff creează împreună cu dumneavoastră primii coworkeri, și nu se debitează nimic.",
             "button": "Începeți proba fără card",
             "footnote": "Linkul este valabil 7 zile, doar pentru spațiul dumneavoastră de lucru. La sfârșitul probei, adăugați un card pentru ca coworkerii dumneavoastră să lucreze în continuare."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, gata de deschis",
+            "heading": "{organization} este la un pas distanță",
+            "body": "Ați ales {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} pentru {organization}. Începeți perioada de probă gratuită de {days} zile: astăzi nu se percepe nimic.",
+            "button": "Deschideți {organization}",
+            "footnote": "Formularul este completat, exact cum l-ați lăsat."
+        },
+        "lastCall": {
+            "preview": "Nu se percepe nimic în perioada de probă",
+            "heading": "Proba gratuită vă așteaptă încă",
+            "body": "{organization} și {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} sunt gata. Începeți astăzi perioada de probă gratuită de {days} zile: nu se percepe nimic înainte de sfârșitul ei.",
+            "button": "Începeți proba gratuită",
+            "footnote": "Vă scriem înainte de finalul probei."
         }
     },
     "pauseResuming": {

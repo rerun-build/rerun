@@ -14,6 +14,7 @@
             "accessEnds": "アクセス終了日",
             "amount": "金額",
             "archivedOn": "アーカイブ日",
+            "backOn": "再開日",
             "coworker": "コワーカー",
             "coworkers": "コワーカー",
             "coworkersSaved": "保存済みのコワーカー",
@@ -24,14 +25,13 @@
             "pausedSince": "一時停止日",
             "renewsOn": "更新日",
             "runs": "実行",
+            "runsLast90Days": "実行回数、過去90日間",
             "savedUntil": "保存期限",
             "then": "その後",
             "trialEnded": "トライアル終了日",
             "trialEnds": "トライアル終了日",
             "workspace": "ワークスペース",
-            "workspacePaused": "ワークスペースの一時停止",
-            "backOn": "再開日",
-            "runsLast90Days": "実行回数、過去90日間"
+            "workspacePaused": "ワークスペースの一時停止"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {{brand}のプランは明日更新されます} other {{brand}のプランは#日後に更新されます}}",
         "organizationCreditOut": "{workspaceName}のクレジットがなくなりました",
         "organizationBillingWelcome": "{brand}で{organization}の準備ができました",
+        "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
+        "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します",
         "organizationBillingPaymentFailed": "{organization}のお支払いが拒否されました",
         "organizationBillingSuspended": "{organization}は停止されました",
         "organizationBillingDeletion": "{organization}とそのワークスペースは{date}に削除されます",
@@ -70,6 +72,8 @@
         "moreTime": "もっと時間が必要ですか？あと{count}日分をどうぞ",
         "cardAbandonedReminder": "まだ途中ですか？プレゼントがあります",
         "cardAbandonedCardless": "{brand}の{days}日間無料トライアル、カード不要",
+        "organizationCheckoutReminder": "{organization}まであと一歩です",
+        "organizationCheckoutLastCall": "{organization}の{days}日間無料トライアルがお待ちです",
         "pauseResuming": "{daysLeft, plural, =1 {{brand}のワークスペースは明日戻ります} other {{brand}のワークスペースは{date}に戻ります}}",
         "switchToYearly": "年間プランなら{brand}が{percent}%お得",
         "referralInvite": "友だちに{brand}を1か月プレゼント、あなたにも1か月",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "お帰りになる前に：{brand} White Labelは合いそうですか？",
         "trustpilotInvite": "{brand}についてのご意見が、私たちの大きな助けになります",
         "connectToolAny": "LinkedInとWhatsAppを{brand}に接続して、コワーカーがその中で働けるようにしましょう",
-        "moreTimeLight": "もっと時間が必要ですか？トライアルをあと{count}日どうぞ",
-        "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
-        "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
+        "moreTimeLight": "もっと時間が必要ですか？トライアルをあと{count}日どうぞ"
     },
     "reasons": {
         "mine": "あなたが開始した実行です。",
@@ -210,9 +212,9 @@
         "preview": "{agentName}は毎日、自分で働けます",
         "heading": "{agentName}にあなたなしで働いてもらいましょう",
         "body": "今のところ<strong>{agentName}</strong>は、あなたが頼んだときだけ働きます。留守のときでも毎日自動で実行されるタスクを任せましょう。",
+        "examples": "毎朝のブリーフィング、週次レポート、返信が途絶えたリードへのフォローアップ。設定は一度だけです。",
         "button": "毎日のタスクを任せる",
-        "footnote": "スケジュールは保存前に確認でき、いつでも一時停止できます。",
-        "examples": "毎朝のブリーフィング、週次レポート、返信が途絶えたリードへのフォローアップ。設定は一度だけです。"
+        "footnote": "スケジュールは保存前に確認でき、いつでも一時停止できます。"
     },
     "onboardingResume": {
         "preview": "{brand}のセットアップが完了していません",
@@ -320,6 +322,16 @@
             "body": "組織の準備ができました。{count, plural, other {クライアントワークスペースを#件}}まで作成できます。ロゴとカラーを追加し、ドメインを接続してチームを招待したら、最初のクライアントを開きましょう。",
             "button": "コンソールを開く"
         },
+        "trialStarted": {
+            "heading": "無料トライアルが始まりました、{organization}",
+            "body": "{organization}は{days}日間、クライアントのワークスペース1件で無料でご利用いただけます。{date}にカードへ月額{amount}が請求されます（{count, plural, other {クライアントのワークスペース#件}}、税抜）。以降は解約するまで毎月請求されます。それより前に止めるには、コンソールの請求から解約してください。請求は発生しません。",
+            "button": "コンソールを開く"
+        },
+        "trialEnding": {
+            "heading": "無料トライアルは明日終了します",
+            "body": "{date}に、{organization}の{count, plural, other {クライアントのワークスペース#件}}の分として{amount}がカードに請求されます（税抜）。以降は解約するまで毎月請求されます。止めるには、それまでにコンソールの請求から解約してください。",
+            "button": "請求を管理"
+        },
         "paymentFailed": {
             "heading": "お支払いが拒否されました",
             "bodyWithAmount": "{organization}の{amount}を請求できませんでした。数日以内に再度請求を試みます。クライアントワークスペースを動かし続けるには、請求書を支払うか、カードを変更してください。",
@@ -340,16 +352,6 @@
             "heading": "アプリをまもなくお届けします、{organization}",
             "body": "{organization}に、ブランド名の専用アプリができました。ガイドには、開設するアカウントと招待する相手が載っています。お客様の作業が終わり次第、アプリのビルド、テスト、公開は私たちが行います。各ステップの進み具合は、コンソールのアプリタブで確認できます。",
             "button": "ガイドを開く"
-        },
-        "trialStarted": {
-            "heading": "無料トライアルが始まりました、{organization}",
-            "body": "{organization}は{days}日間、クライアントのワークスペース1件で無料でご利用いただけます。{date}にカードへ月額{amount}が請求されます（{count, plural, other {クライアントのワークスペース#件}}、税抜）。以降は解約するまで毎月請求されます。それより前に止めるには、コンソールの請求から解約してください。請求は発生しません。",
-            "button": "コンソールを開く"
-        },
-        "trialEnding": {
-            "heading": "無料トライアルは明日終了します",
-            "body": "{date}に、{organization}の{count, plural, other {クライアントのワークスペース#件}}の分として{amount}がカードに請求されます（税抜）。以降は解約するまで毎月請求されます。止めるには、それまでにコンソールの請求から解約してください。",
-            "button": "請求を管理"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "カード不要で、今すぐ{days}日間のトライアルを始めましょう。Chief of Staffが最初のコワーカーを一緒に作ります。請求は一切発生しません。",
             "button": "カードなしでトライアルを始める",
             "footnote": "リンクは7日間有効で、お使いのワークスペース専用です。トライアル終了時にカードを追加すると、コワーカーが動き続けます。"
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, other {クライアントのワークスペース#件}}、開く準備ができています",
+            "heading": "{organization}まであと一歩です",
+            "body": "{organization}用に{count, plural, other {クライアントのワークスペース#件}}を選択されました。{days}日間の無料トライアルを開始してください。本日は料金は発生しません。",
+            "button": "{organization}を開く",
+            "footnote": "フォームは、お客様が離れたときの状態で入力済みです。"
+        },
+        "lastCall": {
+            "preview": "トライアル終了前に料金は発生しません",
+            "heading": "無料トライアルがお待ちです",
+            "body": "{organization}と{count, plural, other {クライアントのワークスペース#件}}の準備ができています。{days}日間の無料トライアルを今日開始してください。終了前に料金は発生しません。",
+            "button": "無料トライアルを開始",
+            "footnote": "トライアル終了前にメールでお知らせします。"
         }
     },
     "pauseResuming": {

@@ -14,6 +14,7 @@
             "accessEnds": "Quyền truy cập kết thúc",
             "amount": "Số tiền",
             "archivedOn": "Lưu trữ ngày",
+            "backOn": "Quay lại vào",
             "coworker": "Coworker",
             "coworkers": "Coworker",
             "coworkersSaved": "Coworker được giữ lại",
@@ -24,14 +25,13 @@
             "pausedSince": "Tạm dừng từ",
             "renewsOn": "Gia hạn ngày",
             "runs": "Lượt chạy",
+            "runsLast90Days": "Lượt chạy, 90 ngày qua",
             "savedUntil": "Được giữ đến",
             "then": "Sau đó",
             "trialEnded": "Dùng thử đã kết thúc",
             "trialEnds": "Dùng thử kết thúc",
             "workspace": "Workspace",
-            "workspacePaused": "Workspace bị tạm dừng",
-            "backOn": "Quay lại vào",
-            "runsLast90Days": "Lượt chạy, 90 ngày qua"
+            "workspacePaused": "Workspace bị tạm dừng"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {Gói {brand} của bạn gia hạn vào ngày mai} other {Gói {brand} của bạn gia hạn sau # ngày}}",
         "organizationCreditOut": "{workspaceName} đã hết credit",
         "organizationBillingWelcome": "{organization} đã sẵn sàng trên {brand}",
+        "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
+        "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai",
         "organizationBillingPaymentFailed": "Thanh toán của {organization} bị từ chối",
         "organizationBillingSuspended": "{organization} đã bị đình chỉ",
         "organizationBillingDeletion": "{organization} và các workspace của nó sẽ bị xóa vào {date}",
@@ -70,6 +72,8 @@
         "moreTime": "Cần thêm thời gian? Nhận thêm {count} ngày",
         "cardAbandonedReminder": "Chưa xong? Chúng tôi có quà cho bạn",
         "cardAbandonedCardless": "Dùng thử {brand} miễn phí {days} ngày, không cần thẻ",
+        "organizationCheckoutReminder": "{organization} chỉ còn một bước nữa",
+        "organizationCheckoutLastCall": "Bản dùng thử miễn phí {days} ngày của {organization} vẫn đang chờ bạn",
         "pauseResuming": "{daysLeft, plural, =1 {Workspace {brand} của bạn quay lại vào ngày mai} other {Workspace {brand} của bạn quay lại vào {date}}}",
         "switchToYearly": "Tiết kiệm {percent}% khi dùng {brand} với gói năm",
         "referralInvite": "Tặng bạn bè một tháng {brand}, bạn cũng nhận một tháng",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} White Label có phù hợp với bạn không?",
         "trustpilotInvite": "Phản hồi của bạn về {brand} sẽ giúp chúng tôi rất nhiều",
         "connectToolAny": "Kết nối LinkedIn và WhatsApp với {brand} để các coworker làm việc ngay bên trong",
-        "moreTimeLight": "Cần thêm thời gian? Nhận thêm {count} ngày dùng thử",
-        "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
-        "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
+        "moreTimeLight": "Cần thêm thời gian? Nhận thêm {count} ngày dùng thử"
     },
     "reasons": {
         "mine": "Bạn đã bắt đầu lượt chạy này.",
@@ -210,9 +212,9 @@
         "preview": "{agentName} có thể tự làm việc mỗi ngày",
         "heading": "Để {agentName} làm việc mà không cần bạn",
         "body": "Hiện giờ <strong>{agentName}</strong> chỉ làm việc khi bạn yêu cầu. Hãy giao một việc tự chạy mỗi ngày, kể cả khi bạn vắng mặt.",
+        "examples": "Bản tóm tắt mỗi sáng, báo cáo hằng tuần, theo dõi các lead đã im lặng: bạn chỉ cần thiết lập một lần.",
         "button": "Giao việc hằng ngày",
-        "footnote": "Bạn sẽ xem lại lịch trước khi lưu, và có thể tạm dừng bất cứ lúc nào.",
-        "examples": "Bản tóm tắt mỗi sáng, báo cáo hằng tuần, theo dõi các lead đã im lặng: bạn chỉ cần thiết lập một lần."
+        "footnote": "Bạn sẽ xem lại lịch trước khi lưu, và có thể tạm dừng bất cứ lúc nào."
     },
     "onboardingResume": {
         "preview": "Thiết lập {brand} của bạn chưa hoàn tất",
@@ -320,6 +322,16 @@
             "body": "Tổ chức của bạn đã sẵn sàng, với chỗ cho {count, plural, other {# workspace khách hàng}}. Hãy thêm logo và màu của bạn, kết nối tên miền, mời nhóm của bạn, rồi mở khách hàng đầu tiên.",
             "button": "Mở bảng điều khiển của bạn"
         },
+        "trialStarted": {
+            "heading": "Bản dùng thử miễn phí của bạn đã bắt đầu, {organization}",
+            "body": "{organization} mở trong {days} ngày với một workspace khách hàng, miễn phí. Vào {date}, thẻ của bạn bị tính {amount} mỗi tháng cho {count, plural, other {# workspace khách hàng}}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Để dừng trước đó, hãy hủy từ Thanh toán trong bảng điều khiển: sẽ không bị tính phí.",
+            "button": "Mở bảng điều khiển của bạn"
+        },
+        "trialEnding": {
+            "heading": "Bản dùng thử miễn phí của bạn kết thúc vào ngày mai",
+            "body": "Vào {date}, thẻ của bạn bị tính {amount} cho {count, plural, other {# workspace khách hàng}} của {organization}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Để dừng, hãy hủy từ Thanh toán trong bảng điều khiển trước thời điểm đó.",
+            "button": "Quản lý thanh toán"
+        },
         "paymentFailed": {
             "heading": "Thanh toán của bạn bị từ chối",
             "bodyWithAmount": "Chúng tôi không thể trừ {amount} cho {organization}. Chúng tôi sẽ thử lại trong vài ngày tới: hãy thanh toán hóa đơn hoặc đổi thẻ để các workspace khách hàng tiếp tục chạy.",
@@ -340,16 +352,6 @@
             "heading": "Ứng dụng của bạn sắp có mặt, {organization}",
             "body": "{organization} giờ đã có ứng dụng riêng mang thương hiệu của mình. Hướng dẫn liệt kê các tài khoản cần mở và người cần mời; chúng tôi sẽ xây dựng, thử nghiệm và xuất bản ứng dụng khi phần việc của bạn hoàn tất. Theo dõi tiến độ từng bước trong tab Ứng dụng của console.",
             "button": "Mở hướng dẫn"
-        },
-        "trialStarted": {
-            "heading": "Bản dùng thử miễn phí của bạn đã bắt đầu, {organization}",
-            "body": "{organization} mở trong {days} ngày với một workspace khách hàng, miễn phí. Vào {date}, thẻ của bạn bị tính {amount} mỗi tháng cho {count, plural, other {# workspace khách hàng}}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Để dừng trước đó, hãy hủy từ Thanh toán trong bảng điều khiển: sẽ không bị tính phí.",
-            "button": "Mở bảng điều khiển của bạn"
-        },
-        "trialEnding": {
-            "heading": "Bản dùng thử miễn phí của bạn kết thúc vào ngày mai",
-            "body": "Vào {date}, thẻ của bạn bị tính {amount} cho {count, plural, other {# workspace khách hàng}} của {organization}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Để dừng, hãy hủy từ Thanh toán trong bảng điều khiển trước thời điểm đó.",
-            "button": "Quản lý thanh toán"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "Bắt đầu ngay bản dùng thử {days} ngày, không cần thẻ: Chief of Staff sẽ cùng bạn tạo những coworker đầu tiên, và sẽ không bị trừ khoản nào.",
             "button": "Bắt đầu dùng thử không cần thẻ",
             "footnote": "Liên kết có hiệu lực 7 ngày, chỉ dành cho workspace của bạn. Khi bản dùng thử kết thúc, hãy thêm thẻ để các coworker của bạn tiếp tục chạy."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, other {# workspace khách hàng}}, sẵn sàng để mở",
+            "heading": "{organization} chỉ còn một bước nữa",
+            "body": "Bạn đã chọn {count, plural, other {# workspace khách hàng}} cho {organization}. Bắt đầu dùng thử miễn phí {days} ngày: hôm nay sẽ không bị tính phí.",
+            "button": "Mở {organization}",
+            "footnote": "Biểu mẫu đã được điền, đúng như bạn để lại."
+        },
+        "lastCall": {
+            "preview": "Sẽ không bị tính phí trước khi hết thời gian dùng thử",
+            "heading": "Bản dùng thử miễn phí vẫn đang chờ bạn",
+            "body": "{organization} và {count, plural, other {# workspace khách hàng}} đã sẵn sàng. Bắt đầu dùng thử miễn phí {days} ngày ngay hôm nay: sẽ không bị tính phí trước khi hết hạn.",
+            "button": "Bắt đầu dùng thử miễn phí",
+            "footnote": "Chúng tôi sẽ email trước khi hết hạn."
         }
     },
     "pauseResuming": {

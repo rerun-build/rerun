@@ -47,6 +47,8 @@ export type LifecycleAgent = { id: string; name: string; at: Date; runs?: number
 // The archive a paused workspace sits on: the latest one that completed.
 export type LifecycleArchive = { archivedAt: Date; expiresAt: Date }
 
+export type LifecycleOrganizationCheckout = { startedAt: Date; name: string; workspaces: number }
+
 export type LifecycleSend = { sequenceKey: LifecycleSequenceKey; agentId: string | null; sentAt: Date; recipientId: string }
 
 // Everything the ladder needs about one recipient, already resolved: no client, no promises, so a
@@ -88,6 +90,9 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     agencySignal: boolean
     // Whether the person runs or belongs to an organization, the white label's way in.
     inOrganization: boolean
+    // The last payment of a new organization this person opened, with what they chose. Null when they
+    // never opened one in the reminders' window.
+    organizationCheckout: LifecycleOrganizationCheckout | null
     // When the end of the subscription was asked for, while it is set to end.
     cancelRequestedAt: Date | null
     // When the subscription is scheduled to end. Null means it renews, and the countdown rungs
@@ -296,6 +301,12 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             // is past the card screen, with nothing left to start.
             if (!snapshot.isFounder || snapshot.onboardingStep !== 'trial' || !snapshot.cardScreenShownAt || snapshot.trialStartedAt || snapshot.trialEndsAt || snapshot.subscriptionEntitled) return null
             return { agentId: null, agentName: null, at: snapshot.cardScreenShownAt }
+        }
+        case 'organization_checkout_1h':
+        case 'organization_checkout_24h': {
+            // An organization only exists once its trial started or it was paid: either ends the reminders.
+            if (!snapshot.organizationCheckout || snapshot.inOrganization) return null
+            return { agentId: null, agentName: null, at: snapshot.organizationCheckout.startedAt }
         }
         case 'more_time': {
             // WhatsApp or email, never both: the message carries the offer wherever it can, and the

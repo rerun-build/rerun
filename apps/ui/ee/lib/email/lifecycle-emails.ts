@@ -13,6 +13,7 @@ import {
     ConnectTool,
     MoreTime,
     OnboardingResume,
+    OrganizationCheckoutAbandoned,
     PauseResuming,
     ReferralInvite,
     PaymentFailed,
@@ -158,6 +159,13 @@ export function sendCardAbandonedEmail(recipient: Recipient, input: { variant: '
     const key = input.variant === 'reminder' ? 'card_abandoned_1h' : 'card_abandoned_24h'
     const subject = input.variant === 'reminder' ? translatorFor(recipient)('subjects.cardAbandonedReminder') : translatorFor(recipient)('subjects.cardAbandonedCardless', { days: TRIAL_DAYS })
     return deliver(recipient, key, subject, React.createElement(CardAbandoned, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendOrganizationCheckoutAbandonedEmail(recipient: Recipient, input: { variant: 'reminder' | 'lastCall'; organizationName: string; workspaces: number; actionUrl: string }): Promise<SendEmailResult> {
+    const key = input.variant === 'reminder' ? 'organization_checkout_1h' : 'organization_checkout_24h'
+    const values = { organization: input.organizationName, days: TRIAL_DAYS }
+    const subject = input.variant === 'reminder' ? translatorFor(recipient)('subjects.organizationCheckoutReminder', values) : translatorFor(recipient)('subjects.organizationCheckoutLastCall', values)
+    return deliver(recipient, key, subject, React.createElement(OrganizationCheckoutAbandoned, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendMoreTimeEmail(recipient: Recipient, input: { light: boolean; agentName: string; days: number; claimUrl: string; boardUrl?: string }): Promise<SendEmailResult> {

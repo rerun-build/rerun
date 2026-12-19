@@ -14,6 +14,7 @@
             "accessEnds": "Erişim bitişi",
             "amount": "Tutar",
             "archivedOn": "Arşivlenme tarihi",
+            "backOn": "Dönüş tarihi",
             "coworker": "Coworker",
             "coworkers": "Coworker'lar",
             "coworkersSaved": "Kayıtlı coworker'lar",
@@ -24,14 +25,13 @@
             "pausedSince": "Duraklatılma tarihi",
             "renewsOn": "Yenilenme tarihi",
             "runs": "Çalıştırmalar",
+            "runsLast90Days": "Çalıştırmalar, son 90 gün",
             "savedUntil": "Saklanma süresi",
             "then": "Sonra",
             "trialEnded": "Deneme bitti",
             "trialEnds": "Deneme bitişi",
             "workspace": "Çalışma alanı",
-            "workspacePaused": "Çalışma alanı duraklatıldı",
-            "backOn": "Dönüş tarihi",
-            "runsLast90Days": "Çalıştırmalar, son 90 gün"
+            "workspacePaused": "Çalışma alanı duraklatıldı"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {{brand} planınız yarın yenileniyor} other {{brand} planınız # gün içinde yenileniyor}}",
         "organizationCreditOut": "{workspaceName} çalışma alanının kredisi kalmadı",
         "organizationBillingWelcome": "{organization}, {brand} üzerinde hazır",
+        "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
+        "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor",
         "organizationBillingPaymentFailed": "{organization} için ödeme reddedildi",
         "organizationBillingSuspended": "{organization} askıya alındı",
         "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek",
@@ -70,6 +72,8 @@
         "moreTime": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha alın",
         "cardAbandonedReminder": "Bitiremediniz mi? Size bir hediyemiz var",
         "cardAbandonedCardless": "{brand} {days} günlük ücretsiz deneme, kart gerekmez",
+        "organizationCheckoutReminder": "{organization} için son bir adım kaldı",
+        "organizationCheckoutLastCall": "{organization} için {days} günlük ücretsiz denemeniz sizi bekliyor",
         "pauseResuming": "{daysLeft, plural, =1 {{brand} çalışma alanınız yarın geri dönüyor} other {{brand} çalışma alanınız {date} tarihinde geri dönüyor}}",
         "switchToYearly": "Yıllık planla {brand}'da %{percent} tasarruf edin",
         "referralInvite": "Bir arkadaşınıza bir ay {brand} hediye edin, siz de bir ay kazanın",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "Ayrılmadan önce: {brand} White Label size uygun olabilir mi?",
         "trustpilotInvite": "{brand} hakkındaki geri bildiriminiz bize çok yardımcı olur",
         "connectToolAny": "LinkedIn ve WhatsApp'ı {brand} ürününe bağlayın, coworker'larınız içlerinde çalışsın",
-        "moreTimeLight": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha deneme alın",
-        "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
-        "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
+        "moreTimeLight": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha deneme alın"
     },
     "reasons": {
         "mine": "Bu çalıştırmayı siz başlattınız.",
@@ -210,9 +212,9 @@
         "preview": "{agentName} her gün kendi başına çalışabilir",
         "heading": "{agentName} siz olmadan çalışsın",
         "body": "Şimdilik <strong>{agentName}</strong> yalnızca siz istediğinizde çalışıyor. {agentName} için her gün, siz yokken bile kendi kendine çalışan bir görev verin.",
+        "examples": "Her sabah bir özet, haftalık bir rapor, sessizleşen potansiyel müşterilerin takibi: bir kez ayarlarsınız.",
         "button": "Günlük bir görev verin",
-        "footnote": "Zamanlamayı kaydedilmeden önce gözden geçirirsiniz ve istediğiniz zaman duraklatabilirsiniz.",
-        "examples": "Her sabah bir özet, haftalık bir rapor, sessizleşen potansiyel müşterilerin takibi: bir kez ayarlarsınız."
+        "footnote": "Zamanlamayı kaydedilmeden önce gözden geçirirsiniz ve istediğiniz zaman duraklatabilirsiniz."
     },
     "onboardingResume": {
         "preview": "{brand} kurulumunuz tamamlanmadı",
@@ -320,6 +322,16 @@
             "body": "Kuruluşunuz açıldı ve {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için yeriniz var. Logonuzu ve rengenizi ekleyin, alan adınızı bağlayın, ekibinizi davet edin, ardından ilk müşterinizi açın.",
             "button": "Konsolunuzu açın"
         },
+        "trialStarted": {
+            "heading": "Ücretsiz denemeniz başladı, {organization}",
+            "body": "{organization}, bir müşteri çalışma alanıyla {days} gün boyunca ücretsiz açık. {date} tarihinde kartınızdan {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için aylık {amount} tahsil edilir, vergiler hariç, ardından siz iptal edene kadar her ay. Öncesinde durdurmak için konsolunuzda Faturalandırma bölümünden iptal edin: hiçbir şey tahsil edilmez.",
+            "button": "Konsolunuzu açın"
+        },
+        "trialEnding": {
+            "heading": "Ücretsiz denemeniz yarın bitiyor",
+            "body": "{date} tarihinde kartınızdan {organization} için {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} karşılığında {amount} tahsil edilir, vergiler hariç, ardından siz iptal edene kadar her ay. Durdurmak için o tarihten önce konsolunuzda Faturalandırma bölümünden iptal edin.",
+            "button": "Faturalandırmayı yönet"
+        },
         "paymentFailed": {
             "heading": "Ödemeniz reddedildi",
             "bodyWithAmount": "{organization} için {amount} tahsil edemedik. Önümüzdeki günlerde yeniden deneyeceğiz: müşteri çalışma alanlarınızın çalışmaya devam etmesi için faturayı ödeyin ya da kartınızı değiştirin.",
@@ -340,16 +352,6 @@
             "heading": "Uygulamalarınız yolda, {organization}",
             "body": "{organization} artık markası altında kendi uygulamalarına sahip. Kılavuz, açılacak hesapları ve davet edilecek kişileri listeler. Sizin payınıza düşenler bitince uygulamaları biz derler, test eder ve yayınlarız. Her adımın durumunu konsolunuzun Uygulamalar sekmesinden izleyin.",
             "button": "Kılavuzu aç"
-        },
-        "trialStarted": {
-            "heading": "Ücretsiz denemeniz başladı, {organization}",
-            "body": "{organization}, bir müşteri çalışma alanıyla {days} gün boyunca ücretsiz açık. {date} tarihinde kartınızdan {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için aylık {amount} tahsil edilir, vergiler hariç, ardından siz iptal edene kadar her ay. Öncesinde durdurmak için konsolunuzda Faturalandırma bölümünden iptal edin: hiçbir şey tahsil edilmez.",
-            "button": "Konsolunuzu açın"
-        },
-        "trialEnding": {
-            "heading": "Ücretsiz denemeniz yarın bitiyor",
-            "body": "{date} tarihinde kartınızdan {organization} için {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} karşılığında {amount} tahsil edilir, vergiler hariç, ardından siz iptal edene kadar her ay. Durdurmak için o tarihten önce konsolunuzda Faturalandırma bölümünden iptal edin.",
-            "button": "Faturalandırmayı yönet"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "{days} günlük denemenizi şimdi başlatın, kart gerekmez: Chief of Staff'ınız ilk coworker'larınızı sizinle birlikte oluşturur ve hiçbir ücret alınmaz.",
             "button": "Denememi kartsız başlat",
             "footnote": "Bağlantı 7 gün geçerlidir ve yalnızca çalışma alanınız içindir. Deneme sonunda coworker'larınızın çalışmaya devam etmesi için bir kart ekleyin."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}, açılmaya hazır",
+            "heading": "{organization} için son bir adım kaldı",
+            "body": "{organization} için {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} seçtiniz. {days} günlük ücretsiz denemenizi başlatın: bugün hiçbir ücret alınmaz.",
+            "button": "Aç: {organization}",
+            "footnote": "Form bıraktığınız gibi doldurulmuş durumda."
+        },
+        "lastCall": {
+            "preview": "Deneme bitmeden hiçbir ücret alınmaz",
+            "heading": "Ücretsiz denemeniz sizi bekliyor",
+            "body": "{organization} ve {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} hazır. {days} günlük ücretsiz denemenizi bugün başlatın: deneme bitmeden hiçbir ücret alınmaz.",
+            "button": "Ücretsiz denememi başlat",
+            "footnote": "Deneme bitmeden önce size e-posta göndeririz."
         }
     },
     "pauseResuming": {

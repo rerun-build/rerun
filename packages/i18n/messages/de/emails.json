@@ -14,6 +14,7 @@
             "accessEnds": "Zugang endet",
             "amount": "Betrag",
             "archivedOn": "Archiviert am",
+            "backOn": "Zurück am",
             "coworker": "Coworker",
             "coworkers": "Coworker",
             "coworkersSaved": "Gespeicherte Coworker",
@@ -24,14 +25,13 @@
             "pausedSince": "Pausiert seit",
             "renewsOn": "Verlängert am",
             "runs": "Ausführungen",
+            "runsLast90Days": "Ausführungen, letzte 90 Tage",
             "savedUntil": "Gespeichert bis",
             "then": "Danach",
             "trialEnded": "Testphase endete",
             "trialEnds": "Testphase endet",
             "workspace": "Workspace",
-            "workspacePaused": "Workspace pausiert",
-            "backOn": "Zurück am",
-            "runsLast90Days": "Ausführungen, letzte 90 Tage"
+            "workspacePaused": "Workspace pausiert"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {Dein {brand}-Tarif verlängert sich morgen} other {Dein {brand}-Tarif verlängert sich in # Tagen}}",
         "organizationCreditOut": "Guthaben von {workspaceName} aufgebraucht",
         "organizationBillingWelcome": "{organization} ist bereit auf {brand}",
+        "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
+        "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen",
         "organizationBillingPaymentFailed": "Zahlung für {organization} abgelehnt",
         "organizationBillingSuspended": "{organization} ist gesperrt",
         "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht",
@@ -70,6 +72,8 @@
         "moreTime": "Brauchst du mehr Zeit? Hol dir {count} Tage mehr",
         "cardAbandonedReminder": "Nicht fertig geworden? Wir haben ein Geschenk für dich",
         "cardAbandonedCardless": "Deine {days}-tägige kostenlose Testphase bei {brand}, ohne Karte",
+        "organizationCheckoutReminder": "{organization} fast geöffnet",
+        "organizationCheckoutLastCall": "Deine kostenlose {days}-Tage-Testphase für {organization} wartet noch",
         "pauseResuming": "{daysLeft, plural, =1 {Dein {brand}-Workspace ist morgen wieder da} other {Dein {brand}-Workspace ist am {date} wieder da}}",
         "switchToYearly": "Spare {percent} % bei {brand} mit dem Jahresplan",
         "referralInvite": "Schenke einem Freund einen Monat {brand} und erhalte selbst einen",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "Bevor du gehst: Könnte {brand} White Label passen?",
         "trustpilotInvite": "Dein Feedback zu {brand} würde uns enorm helfen",
         "connectToolAny": "Verbinde LinkedIn und WhatsApp mit {brand}, damit deine Coworker darin arbeiten können",
-        "moreTimeLight": "Brauchst du mehr Zeit? Hol dir {count} Tage Testphase dazu",
-        "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
-        "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen"
+        "moreTimeLight": "Brauchst du mehr Zeit? Hol dir {count} Tage Testphase dazu"
     },
     "reasons": {
         "mine": "Du hast diese Ausführung gestartet.",
@@ -210,9 +212,9 @@
         "preview": "{agentName} kann jeden Tag von selbst arbeiten",
         "heading": "Lass {agentName} ohne dich arbeiten",
         "body": "Bisher arbeitet <strong>{agentName}</strong> nur, wenn du es verlangst. Gib {agentName} eine Aufgabe, die jeden Tag von selbst läuft, auch wenn du nicht da bist.",
+        "examples": "Ein Briefing jeden Morgen, ein Wochenbericht, ein Nachfassen bei Leads, die verstummt sind: Du richtest es einmal ein.",
         "button": "Tägliche Aufgabe geben",
-        "footnote": "Du prüfst den Zeitplan, bevor er gespeichert wird, und kannst ihn jederzeit pausieren.",
-        "examples": "Ein Briefing jeden Morgen, ein Wochenbericht, ein Nachfassen bei Leads, die verstummt sind: Du richtest es einmal ein."
+        "footnote": "Du prüfst den Zeitplan, bevor er gespeichert wird, und kannst ihn jederzeit pausieren."
     },
     "onboardingResume": {
         "preview": "Deine {brand}-Einrichtung ist noch offen",
@@ -320,6 +322,16 @@
             "body": "Deine Organisation ist eröffnet, mit Platz für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}. Füge dein Logo und deine Farbe hinzu, verbinde deine Domain, lade dein Team ein und öffne dann deinen ersten Kunden.",
             "button": "Konsole öffnen"
         },
+        "trialStarted": {
+            "heading": "Dein kostenloser Test hat begonnen, {organization}",
+            "body": "{organization} ist {days} Tage lang geöffnet, mit einem Kunden-Workspace, kostenlos. Am {date} werden {amount} im Monat von deiner Karte abgebucht, für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, zzgl. Steuern, danach jeden Monat bis zur Kündigung. Um vorher zu stoppen, kündige unter Abrechnung in deiner Konsole: Es wird nichts abgebucht.",
+            "button": "Konsole öffnen"
+        },
+        "trialEnding": {
+            "heading": "Dein kostenloser Test endet morgen",
+            "body": "Am {date} werden {amount} von deiner Karte abgebucht, für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}} von {organization}, zzgl. Steuern, danach jeden Monat bis zur Kündigung. Um zu stoppen, kündige vorher unter Abrechnung in deiner Konsole.",
+            "button": "Abrechnung verwalten"
+        },
         "paymentFailed": {
             "heading": "Deine Zahlung wurde abgelehnt",
             "bodyWithAmount": "Wir konnten {amount} für {organization} nicht abbuchen. Wir versuchen es in den nächsten Tagen erneut: Bezahle die Rechnung oder ändere deine Karte, damit deine Kunden-Workspaces weiterlaufen.",
@@ -340,16 +352,6 @@
             "heading": "Deine Apps sind unterwegs, {organization}",
             "body": "{organization} hat jetzt eigene Apps unter eigener Marke. Die Anleitung listet die Konten, die du eröffnen musst, und wen du einladen sollst; wir erstellen, testen und veröffentlichen die Apps, sobald dein Teil erledigt ist. Den Stand jedes Schritts siehst du im Tab Apps deiner Konsole.",
             "button": "Anleitung öffnen"
-        },
-        "trialStarted": {
-            "heading": "Dein kostenloser Test hat begonnen, {organization}",
-            "body": "{organization} ist {days} Tage lang geöffnet, mit einem Kunden-Workspace, kostenlos. Am {date} werden {amount} im Monat von deiner Karte abgebucht, für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, zzgl. Steuern, danach jeden Monat bis zur Kündigung. Um vorher zu stoppen, kündige unter Abrechnung in deiner Konsole: Es wird nichts abgebucht.",
-            "button": "Konsole öffnen"
-        },
-        "trialEnding": {
-            "heading": "Dein kostenloser Test endet morgen",
-            "body": "Am {date} werden {amount} von deiner Karte abgebucht, für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}} von {organization}, zzgl. Steuern, danach jeden Monat bis zur Kündigung. Um zu stoppen, kündige vorher unter Abrechnung in deiner Konsole.",
-            "button": "Abrechnung verwalten"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "Starte jetzt deine {days}-tägige Testphase, ohne Karte: Dein Chief of Staff baut mit dir deine ersten Coworker, und es wird nichts berechnet.",
             "button": "Meine Testphase ohne Karte starten",
             "footnote": "Der Link gilt 7 Tage und nur für deinen Workspace. Füge am Ende der Testphase eine Karte hinzu, damit deine Coworker weiterlaufen."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, bereit zum Öffnen",
+            "heading": "{organization} fast geöffnet",
+            "body": "Du hast {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}} für {organization} gewählt. Starte deine kostenlose {days}-Tage-Testphase: Heute wird nichts abgebucht.",
+            "button": "{organization} öffnen",
+            "footnote": "Das Formular ist wie du es verlassen hast."
+        },
+        "lastCall": {
+            "preview": "Vor Ende der Testphase wird nichts abgebucht",
+            "heading": "Deine kostenlose Testphase wartet noch",
+            "body": "{organization} und {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}} sind bereit. Starte heute deine kostenlose {days}-Tage-Testphase: Vor ihrem Ende wird nichts abgebucht.",
+            "button": "Kostenlose Testphase starten",
+            "footnote": "Wir schreiben dir vor Ende der Testphase."
         }
     },
     "pauseResuming": {

@@ -14,6 +14,7 @@
             "accessEnds": "Fin de l'accès",
             "amount": "Montant",
             "archivedOn": "Archivage le",
+            "backOn": "Retour le",
             "coworker": "Coworker",
             "coworkers": "Coworkers",
             "coworkersSaved": "Coworkers conservés",
@@ -24,14 +25,13 @@
             "pausedSince": "En pause depuis",
             "renewsOn": "Renouvellement le",
             "runs": "Exécutions",
+            "runsLast90Days": "Exécutions, 90 derniers jours",
             "savedUntil": "Conservé jusqu'au",
             "then": "Ensuite",
             "trialEnded": "Fin de l'essai",
             "trialEnds": "Fin de l'essai",
             "workspace": "Workspace",
-            "workspacePaused": "Mise en pause",
-            "backOn": "Retour le",
-            "runsLast90Days": "Exécutions, 90 derniers jours"
+            "workspacePaused": "Mise en pause"
         }
     },
     "subjects": {
@@ -58,6 +58,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {Votre abonnement {brand} se renouvelle demain} other {Votre abonnement {brand} se renouvelle dans # jours}}",
         "organizationCreditOut": "{workspaceName} n'a plus de crédits",
         "organizationBillingWelcome": "{organization} est prête sur {brand}",
+        "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
+        "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain",
         "organizationBillingPaymentFailed": "Paiement refusé pour {organization}",
         "organizationBillingSuspended": "{organization} est suspendue",
         "organizationBillingDeletion": "{organization} et ses workspaces seront supprimés le {date}",
@@ -70,6 +72,8 @@
         "moreTime": "Besoin de plus de temps ? Prenez {count} jours de plus",
         "cardAbandonedReminder": "Vous n'avez pas terminé ? On a un cadeau pour vous",
         "cardAbandonedCardless": "Votre essai gratuit {brand} de {days} jours, sans carte",
+        "organizationCheckoutReminder": "{organization} vous attend",
+        "organizationCheckoutLastCall": "Votre essai gratuit de {days} jours de {organization} vous attend toujours",
         "pauseResuming": "{daysLeft, plural, =1 {Votre workspace {brand} revient demain} other {Votre workspace {brand} revient le {date}}}",
         "switchToYearly": "Économisez {percent} % sur {brand} avec le plan annuel",
         "referralInvite": "Offrez un mois de {brand} à un ami, et recevez-en un aussi",
@@ -79,9 +83,7 @@
         "agencyWhiteLabelCancelled": "Avant de partir : {brand} White Label pourrait vous convenir ?",
         "trustpilotInvite": "Votre avis sur {brand} nous aiderait énormément",
         "connectToolAny": "Connectez LinkedIn et WhatsApp à {brand} pour que vos coworkers y travaillent",
-        "moreTimeLight": "Besoin de plus de temps ? Prenez {count} jours d'essai de plus",
-        "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
-        "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
+        "moreTimeLight": "Besoin de plus de temps ? Prenez {count} jours d'essai de plus"
     },
     "reasons": {
         "mine": "Vous avez lancé cette exécution.",
@@ -210,9 +212,9 @@
         "preview": "{agentName} peut travailler seul, chaque jour",
         "heading": "Laissez {agentName} travailler sans vous",
         "body": "Pour l'instant, <strong>{agentName}</strong> ne travaille que lorsque vous le demandez. Donnez-lui une tâche qui se lance seule, chaque jour, même quand vous êtes absent.",
+        "examples": "Un briefing chaque matin, un rapport hebdomadaire, une relance des prospects qui ne répondent plus : vous le réglez une seule fois.",
         "button": "Lui donner une tâche quotidienne",
-        "footnote": "Vous vérifiez la planification avant son enregistrement, et vous pouvez la mettre en pause à tout moment.",
-        "examples": "Un briefing chaque matin, un rapport hebdomadaire, une relance des prospects qui ne répondent plus : vous le réglez une seule fois."
+        "footnote": "Vous vérifiez la planification avant son enregistrement, et vous pouvez la mettre en pause à tout moment."
     },
     "onboardingResume": {
         "preview": "Votre configuration {brand} n'est pas terminée",
@@ -320,6 +322,16 @@
             "body": "Votre organisation est ouverte, avec de la place pour {count, plural, one {# workspace client} other {# workspaces clients}}. Ajoutez votre logo et votre couleur, connectez votre domaine, invitez votre équipe, puis ouvrez votre premier client.",
             "button": "Ouvrir votre console"
         },
+        "trialStarted": {
+            "heading": "Votre essai gratuit a commencé, {organization}",
+            "body": "{organization} est ouverte pendant {days} jours avec un workspace client, gratuit. Le {date}, votre carte est débitée de {amount} par mois pour {count, plural, one {# workspace client} other {# workspaces clients}}, hors taxes, puis chaque mois jusqu’à votre résiliation. Pour arrêter avant, résiliez depuis Facturation dans votre console : rien n’est prélevé.",
+            "button": "Ouvrir votre console"
+        },
+        "trialEnding": {
+            "heading": "Votre essai gratuit se termine demain",
+            "body": "Le {date}, votre carte est débitée de {amount} pour {count, plural, one {# workspace client} other {# workspaces clients}} de {organization}, hors taxes, puis chaque mois jusqu’à votre résiliation. Pour arrêter, résiliez depuis Facturation dans votre console avant cette date.",
+            "button": "Gérer la facturation"
+        },
         "paymentFailed": {
             "heading": "Votre paiement a été refusé",
             "bodyWithAmount": "Nous n’avons pas pu prélever {amount} pour {organization}. Nous réessaierons dans les jours qui viennent : réglez la facture ou changez de carte pour que vos workspaces clients continuent de tourner.",
@@ -340,16 +352,6 @@
             "heading": "Vos apps arrivent, {organization}",
             "body": "{organization} a maintenant ses propres apps à sa marque. Le guide liste les comptes à ouvrir et les personnes à inviter ; nous créons, testons et publions les apps une fois votre part terminée. Suivez l'avancement de chaque étape dans l'onglet Apps de votre console.",
             "button": "Ouvrir le guide"
-        },
-        "trialStarted": {
-            "heading": "Votre essai gratuit a commencé, {organization}",
-            "body": "{organization} est ouverte pendant {days} jours avec un workspace client, gratuit. Le {date}, votre carte est débitée de {amount} par mois pour {count, plural, one {# workspace client} other {# workspaces clients}}, hors taxes, puis chaque mois jusqu’à votre résiliation. Pour arrêter avant, résiliez depuis Facturation dans votre console : rien n’est prélevé.",
-            "button": "Ouvrir votre console"
-        },
-        "trialEnding": {
-            "heading": "Votre essai gratuit se termine demain",
-            "body": "Le {date}, votre carte est débitée de {amount} pour {count, plural, one {# workspace client} other {# workspaces clients}} de {organization}, hors taxes, puis chaque mois jusqu’à votre résiliation. Pour arrêter, résiliez depuis Facturation dans votre console avant cette date.",
-            "button": "Gérer la facturation"
         }
     },
     "machineDisk": {
@@ -424,6 +426,22 @@
             "body": "Démarrez dès maintenant votre essai de {days} jours, sans carte : votre Chief of Staff construit avec vous vos premiers coworkers, et rien n'est prélevé.",
             "button": "Démarrer mon essai sans carte",
             "footnote": "Le lien fonctionne 7 jours, uniquement pour votre workspace. À la fin de l'essai, ajoutez une carte pour que vos coworkers continuent de tourner."
+        }
+    },
+    "organizationCheckoutAbandoned": {
+        "reminder": {
+            "preview": "{count, plural, one {# workspace client prêt à ouvrir} other {# workspaces clients prêts à ouvrir}}",
+            "heading": "{organization} vous attend",
+            "body": "Vous avez choisi {count, plural, one {# workspace client} other {# workspaces clients}} pour {organization}. Démarrez votre essai gratuit de {days} jours : rien n'est débité aujourd'hui.",
+            "button": "Ouvrir {organization}",
+            "footnote": "Le formulaire est rempli, tel que vous l'avez laissé."
+        },
+        "lastCall": {
+            "preview": "Rien n'est débité avant la fin de l'essai",
+            "heading": "Votre essai gratuit vous attend toujours",
+            "body": "{organization} et ses {count, plural, one {# workspace client} other {# workspaces clients}} sont prêts. Démarrez votre essai gratuit de {days} jours dès aujourd'hui : rien n'est débité avant sa fin.",
+            "button": "Démarrer mon essai gratuit",
+            "footnote": "Nous vous écrivons avant la fin de l'essai."
         }
     },
     "pauseResuming": {
