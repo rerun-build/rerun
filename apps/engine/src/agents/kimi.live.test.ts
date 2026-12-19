@@ -6,7 +6,7 @@
 //
 //   RERUN_LIVE=1 KIMI_LIVE_HOME=/path/to/home pnpm --filter rerun-engine exec vitest run src/agents/kimi.live.test.ts
 //
-// Run it before moving KIMI_VERSION: Kimi can cut a version it no longer serves.
+// Run it before moving the kimi pin of cli-pins.json: Kimi can cut a version it no longer serves.
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { deflateSync } from 'node:zlib'
 import { tmpdir } from 'node:os'
@@ -15,6 +15,7 @@ import { resolve } from 'node:path'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-kimi-live-'))
 
 const { afterAll, describe, expect, it } = await import('vitest')
+const { writeListedModels } = await import('./__fixtures__/live-models.js')
 const { generateText, stepCountIs, streamText, tool } = await import('ai')
 const { z } = await import('zod')
 const { connectionConfigSchema, DEFAULT_CONNECTION_MODELS, KIMI_MODEL_NOT_IN_PLAN } = await import('@rerun/contracts')
@@ -42,6 +43,7 @@ async function connection() {
 }
 
 afterAll(async () => {
+    writeListedModels(ID)
     await stopAllAcpHosts()
     const held = kimiCredentialsPath(kimiHomeDir(ID))
     if (LIVE && existsSync(held)) copyFileSync(held, TOKEN)

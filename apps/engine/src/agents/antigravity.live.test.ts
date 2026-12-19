@@ -5,7 +5,7 @@
 //
 //   RERUN_LIVE=1 AGY_LIVE_HOME=/path/to/home pnpm --filter rerun-engine exec vitest run src/agents/antigravity.live.test.ts
 //
-// Run it before moving AGY_VERSION: the CLI ships five times a week and its protocol is not frozen.
+// Run it before moving the antigravity pin of cli-pins.json: the CLI ships five times a week and its protocol is not frozen.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
@@ -13,6 +13,7 @@ import { resolve } from 'node:path'
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-agy-live-'))
 
 const { afterAll, describe, expect, it } = await import('vitest')
+const { writeListedModels } = await import('./__fixtures__/live-models.js')
 const { generateText, stepCountIs, streamText, tool } = await import('ai')
 const { z } = await import('zod')
 const { connectionConfigSchema, DEFAULT_CONNECTION_MODELS } = await import('@rerun/contracts')
@@ -39,7 +40,10 @@ async function connection() {
     return getConnection(ID)
 }
 
-afterAll(() => stopAllAcpHosts())
+afterAll(() => {
+    writeListedModels(ID)
+    return stopAllAcpHosts()
+})
 
 describe.skipIf(!LIVE)('Antigravity on a real Google AI plan', () => {
     it('answers a one-shot call, from a token written back from the connection alone', async () => {
