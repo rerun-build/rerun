@@ -1,7 +1,7 @@
 import { MESSAGE_PAGE_TURNS, type Me } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
-import { cachedBoard, cachedDraft, cachedForeman, cachedMe, clearLocalCache, loadCoworkerDetail, loadTranscript, loadTranscriptPage, readCoworkerDetails, readCoworkerScreen, readTranscript, sameTranscript, saveCoworkerScreen, saveTranscript } from './local-cache'
+import { cachedBoard, cachedDraft, cachedForeman, cachedMe, clearLocalCache, loadCoworkerDetail, loadTranscript, loadTranscriptPage, readCoworkerDetails, readCoworkerScreen, readTranscript, sameTranscript, saveCoworkerScreen, saveTranscript, saveTranscriptReactions } from './local-cache'
 
 // The cache folder as a map of file name to its text, written in order.
 const mockDisk = new Map<string, { text: string; writtenAt: number }>()
@@ -127,6 +127,19 @@ describe('chat cache', () => {
         expect(readPage).toHaveBeenCalledWith({ from: 'engine-u1' })
         expect(loaded).toEqual({ messages: [message('engine-u1'), reply('engine-a1b'), message('engine-u2')], unchanged: false, updatedAt: '2026-11-19T08:05:00Z', replaced: false, olderLeft: true })
         expect(readTranscript(7, 's1')?.olderLeft).toBe(true)
+    })
+
+    it('gives the turns kept above the page their reactions again, and keeps those the person just set', async () => {
+        const reacted = (id: string, emoji: string): UIMessage => ({ ...message(id), metadata: { reactions: [{ emoji, memberIds: ['ana'] }] } })
+        saveTranscript(7, 's1', [message('engine-u0'), reacted('engine-a0', '👍'), message('engine-u1')], { updatedAt: null, olderLeft: false })
+        saveTranscriptReactions(7, 's1', 'engine-u0', [{ emoji: '🇫🇷', memberIds: ['ana'] }])
+        expect(readTranscript(7, 's1')?.messages[0]).toEqual(reacted('engine-u0', '🇫🇷'))
+
+        const readPage = jest.fn(async () => ({ messages: [message('engine-u1')], olderCursor: 'engine-u1', from: 'engine-u1', updatedAt: null, reactions: { 'engine-u0': [{ emoji: '🎉', memberIds: ['ben'] }] } }))
+        const loaded = await loadTranscriptPage(7, 's1', readPage)
+
+        expect(loaded.messages.map(item => item.metadata)).toEqual([{ reactions: [{ emoji: '🎉', memberIds: ['ben'] }] }, {}, undefined])
+        expect(readTranscript(7, 's1')?.messages).toEqual(loaded.messages)
     })
 
     it('opens on the last turns of a conversation it kept nothing of', async () => {

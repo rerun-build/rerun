@@ -25,8 +25,6 @@
         "tooManyTitle": "Te veel bestanden",
         "computers": "Computers",
         "offline": "offline",
-        "placeholder": "@ coworker, / skill, # computer",
-        "placeholderNoSkill": "@ coworker, # computer",
         "commands": {
             "coworker": {
                 "menuLabel": "@ Coworker noemen",
@@ -50,7 +48,8 @@
                 "description": "Snelle vraag, je coworker werkt gewoon door"
             }
         },
-        "defaultFor": "Standaard voor {name}"
+        "defaultFor": "Standaard voor {name}",
+        "request": "Schrijf je verzoek"
     },
     "desktop": {
         "connecting": "Verbinden met het scherm…",
@@ -180,11 +179,11 @@
         "deleteConversation": "Verwijderen",
         "deleteFailed": "Verwijderen mislukt",
         "deleteMessage": "De berichten zijn dan voorgoed weg. Archiveer hem liever om ze te bewaren.",
-        "deleteTitle": "Deze thread verwijderen?",
+        "deleteTitle": "Dit gesprek verwijderen?",
         "general": "Algemeen",
         "generalActions": "Acties voor General",
         "identityLabel": "{name}, {title}",
-        "newThread": "Nieuwe thread",
+        "newThread": "Nieuw gesprek",
         "rename": "Naam wijzigen",
         "renameConversation": "Naam van gesprek wijzigen",
         "renameFailed": "Kon de naam niet wijzigen",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "Wist je gesprek.",
         "resetTitle": "General opnieuw instellen?",
         "save": "Opslaan",
-        "threadActions": "Thread-acties",
-        "threads": "Threads",
-        "threadsWaiting": "Threads, {count} wachten op jou"
+        "conversations": "Gesprekken",
+        "conversationsWaiting": "Gesprekken, {count} wachten op jou",
+        "waitingOnYou": "Wacht op jou"
     },
     "markdown": {
         "code": "code",
@@ -350,13 +349,13 @@
         "needs": "Wacht op jou",
         "error": "Fout",
         "running": "Actief",
-        "open": "Thread {title} openen",
+        "open": "Gesprek {title} openen",
         "opener": {
             "schedule": "Geplande run · {name}",
             "trigger": "Webhook · {name}",
             "askedBy": "Gevraagd door {name}",
             "askedByUnknown": "Gevraagd door een andere coworker",
-            "started": "Heeft een thread gestart"
+            "started": "Heeft een gesprek gestart"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "Wacht tot het antwoord klaar is voordat je een bericht wijzigt.",
         "engineOutdated": "Werk de machine van deze workspace bij om berichten te bewerken.",
         "notReady": "Dit bericht wordt nog opgeslagen. Probeer het zo opnieuw.",
-        "failed": "Het bericht kon niet worden gewijzigd. Probeer het opnieuw."
+        "failed": "Het bericht kon niet worden gewijzigd. Probeer het opnieuw.",
+        "select": "Selecteren",
+        "share": "Delen"
     },
     "fork": {
-        "forkedNew": "Afgesplitst naar een nieuwe thread",
+        "forkedNew": "Gesplitst naar een nieuw gesprek",
         "open": "Openen",
         "dismiss": "OK",
         "forkedFrom": "Afgesplitst van",
@@ -419,21 +420,6 @@
         "resumesAt": "gaat verder om {time}",
         "resumesOn": "gaat verder op {date}, {time}",
         "resuming": "gaat nu verder"
-    },
-    "threadsSheet": {
-        "close": "Sluiten",
-        "emptyDescription": "Een thread start wanneer jij er een begint, of wanneer een routine of een andere coworker deze coworker werk geeft.",
-        "emptyTitle": "Nog geen threads",
-        "places": {
-            "needsYou": "Wacht op jou",
-            "chats": "Chats",
-            "fromCoworkers": "Van coworkers"
-        },
-        "placesLabel": "Plekken van de threads",
-        "emptyNeeds": "Er wacht niets op jou",
-        "emptyPlace": "Hier staan nog geen threads",
-        "showOlder": "Oudere threads tonen",
-        "title": "Threads"
     },
     "call": {
         "call": "Bellen",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} is gepauzeerd",
         "body": "Je abonnement heeft geen vrije coworker-plek. Wijzig het op rerun.build."
+    },
+    "panel": {
+        "title": "Gesprekken",
+        "new": "Nieuw gesprek",
+        "back": "Gesprekken",
+        "search": "Zoeken",
+        "filters": {
+            "all": "Alle",
+            "chats": "Chats",
+            "automatic": "Automatisch"
+        },
+        "sections": {
+            "today": "Vandaag",
+            "yesterday": "Gisteren",
+            "week": "Afgelopen 7 dagen",
+            "older": "Ouder",
+            "routines": "Routines en triggers",
+            "fromCoworkers": "Van coworkers"
+        },
+        "results": "{count, plural, one {# resultaat} other {# resultaten}}",
+        "noMatch": "Geen gesprek heet “{query}”.",
+        "emptyTitle": "Nog geen gesprekken",
+        "emptyDescription": "Een gesprek houdt een verzoek los van General.",
+        "waiting": "Wacht op jou",
+        "running": "Bezig",
+        "handedBy": "{title}, overgedragen door {from}",
+        "runs": "{count, plural, one {# run} other {# runs}}",
+        "showOlder": "Oudere gesprekken tonen",
+        "close": "Gesprekken sluiten"
+    },
+    "reactions": {
+        "close": "Sluiten",
+        "more": "Meer emoji's",
+        "chip": "{emoji}, {count, plural, one {# persoon} other {# personen}}{mine, select, true {, jij ook} other {}}",
+        "names": {
+            "thumbsUp": "Duim omhoog",
+            "heart": "Hart",
+            "laugh": "Lachen",
+            "surprise": "Verrassing",
+            "sad": "Verdrietig",
+            "thanks": "Bedankt",
+            "fire": "Vuur",
+            "party": "Feest"
+        },
+        "react": "Reactie toevoegen",
+        "recent": "Recent",
+        "title": "Reacties",
+        "all": "Alle"
     }
 }

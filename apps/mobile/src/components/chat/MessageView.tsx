@@ -24,6 +24,8 @@ import { CallEndDivider, ForkedFromDivider, InstallDivider, JobEndDivider, Route
 import { ParagraphSelectable } from './Markdown'
 import { AssistantMessage, UserBubble } from './Messages'
 import { MessageTimeReveal, type MessageStamp } from './MessageTimeReveal'
+import { MessageReactions } from './reactions/MessageReactions'
+import type { MessageRect } from './reactions/MessagePressOverlay'
 import { PaidSourcesPill } from './PaidSourcesPill'
 import { CompactionStep, ReasoningStep, StepGroup, toolStatusOf, ToolCallStep, type StepItem } from './steps/StepGroup'
 import { SubRunBlock, subRunStatus } from './steps/SubRunBlock'
@@ -99,7 +101,7 @@ type MessageViewProps = {
     // The links published in this turn that are drawn under this message's text (publishCardsByMessage).
     publishedCards?: PublishCard[]
     // A long press on what the person wrote or what the coworker answered: edit, copy, delete…
-    onActions?: (message: UIMessage) => void
+    onActions?: (message: UIMessage, rect: MessageRect) => void
     // Opens another thread of this coworker: the one a forked thread came from.
     onOpenThread?: (sessionId: string) => void
     // The first message of the thread: a routine's own thread opens on its divider, a routine run
@@ -128,13 +130,18 @@ export const MessageView = memo(MessageViewBody, (previous, next) => {
 })
 
 function MessageViewBody(props: MessageViewProps) {
-    const body = <MessageViewContent {...props} />
+    const body = (
+        <>
+            <MessageViewContent {...props} />
+            <MessageReactions message={props.message} />
+        </>
+    )
     return props.onActions ? <ParagraphSelectable value={false}>{body}</ParagraphSelectable> : body
 }
 
 function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions, onOpenThread, opensThread = false, wroteNothing = false }: MessageViewProps) {
     noteRender('MessageView')
-    const stamp = timeStamp && onActions ? { ...timeStamp, onLongPress: () => onActions(message) } : timeStamp
+    const stamp = timeStamp && onActions ? { ...timeStamp, onLongPress: (rect: MessageRect) => onActions(message, rect) } : timeStamp
     const t = useTranslations('mobileChat.messages')
     const tTools = useTranslations('tools')
     if (message.role === 'user') {

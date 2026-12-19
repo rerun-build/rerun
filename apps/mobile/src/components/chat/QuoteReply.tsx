@@ -12,6 +12,7 @@ import { GlassSurface } from '@/components/ui/GlassSurface'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
 import * as Haptics from '@/lib/haptics'
+import { READING_SIGN } from '@/lib/reading-direction'
 import { useStableCallback } from '@/lib/use-stable-callback'
 import { useTheme } from '@/theme/theme'
 import { brand, radius, spacing, withAlpha } from '@/theme/tokens'
@@ -142,8 +143,9 @@ export function useQuoteReply({ enabled, sessionId, authorOf, scroll, scrollOffs
 // would resolve against this content-sized view and cut a short reply mid-word.
 type SwipeToQuoteProps = { side: QuoteSide; messageId: string; text: string; maxWidth?: DimensionValue; children: ReactNode }
 
-// One bubble, quoted on its own with a swipe to the right: an arrow comes up behind it, grows with
-// the swipe and turns brand once letting go quotes it. A vertical move scrolls the thread.
+// One bubble, quoted on its own with a swipe toward the end of the line (to the right, to the left in
+// Arabic or Hebrew): an arrow comes up behind it, grows with the swipe and turns brand once letting go
+// quotes it. A vertical move scrolls the thread.
 export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', children }: SwipeToQuoteProps) {
     const reply = useContext(QuoteReplyContext)
     const key = useId()
@@ -178,15 +180,15 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
     const touchEnd = () => reply?.touch(null)
     const armedTick = () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
 
-    // Started on a bubble, a swipe to the right quotes it rather than turning the pager back to the
-    // previous conversation; to the left, it fails at once and leaves the pager its swipe.
+    // Started on a bubble, a swipe toward the end of the line quotes it; the other way, it fails at once
+    // and leaves the Conversations panel its swipe.
     const pan = Gesture.Pan()
         .enabled(!!reply && !!messageId && !!text.trim())
-        .activeOffsetX(SWIPE_ACTIVATE)
-        .failOffsetX(-SWIPE_ACTIVATE)
+        .activeOffsetX(READING_SIGN * SWIPE_ACTIVATE)
+        .failOffsetX(-READING_SIGN * SWIPE_ACTIVATE)
         .failOffsetY([-SWIPE_ACTIVATE, SWIPE_ACTIVATE])
         .onUpdate(event => {
-            const pulled = Math.max(0, event.translationX)
+            const pulled = Math.max(0, READING_SIGN * event.translationX)
             const next = pulled <= SWIPE_FREE ? pulled : SWIPE_FREE + (pulled - SWIPE_FREE) * SWIPE_RESISTANCE
             const nowArmed = next >= SWIPE_ARMED
             if (nowArmed && !armed.value) runOnJS(armedTick)()
@@ -201,7 +203,7 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
             offset.value = withTiming(0, { duration: 220 })
         })
 
-    const bubbleStyle = useAnimatedStyle(() => ({ transform: [{ translateX: offset.value }] }))
+    const bubbleStyle = useAnimatedStyle(() => ({ transform: [{ translateX: READING_SIGN * offset.value }] }))
     const hintStyle = useAnimatedStyle(() => {
         const shown = Math.min(offset.value / SWIPE_ARMED, 1)
         return { opacity: shown, transform: [{ translateY: -14 }, { scale: 0.6 + shown * 0.4 }], backgroundColor: interpolateColor(offset.value, [SWIPE_ARMED - 1, SWIPE_ARMED], [theme.muted, brand.base]) }
@@ -212,7 +214,7 @@ export function SwipeToQuote({ side, messageId, text, maxWidth = '100%', childre
     return (
         <View style={{ alignSelf: 'stretch', flexDirection: 'row', justifyContent: side === 'user' ? 'flex-end' : 'flex-start' }}>
             {reply && (
-                <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: 4, top: '50%', width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }, hintStyle]}>
+                <Animated.View pointerEvents="none" style={[{ position: 'absolute', start: 4, top: '50%', width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' }, hintStyle]}>
                     <Animated.View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center' }, mutedIconStyle]}>
                         <Icon name="reply" size={14} color={theme.mutedForeground} />
                     </Animated.View>

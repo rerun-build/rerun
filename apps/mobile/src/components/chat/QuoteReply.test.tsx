@@ -7,8 +7,6 @@ import type { ChatEndpoints } from '@/chat/endpoints'
 
 import { useQuoteReply, type QuoteSide } from './QuoteReply'
 
-const mockSheet = jest.fn<void, [{ options: string[] }, (index: number) => void]>()
-jest.mock('@/components/ui/system-dialogs', () => ({ showActionSheet: (request: { options: string[] }, onSelect: (index: number) => void) => mockSheet(request, onSelect) }))
 
 const answer: UIMessage = { id: 'a1', role: 'assistant', parts: [{ type: 'text', text: 'First beat.\n\nSecond beat.' }] }
 const question: UIMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', text: 'Which one?' }] }
@@ -81,24 +79,24 @@ describe('useQuoteReply, another conversation', () => {
 
 describe('useMessageActions, the Reply action', () => {
     const chat = { messages: [question, answer], setMessages: () => {}, sessionId: 's1', busy: false, send: () => {}, regenerate: () => {}, error: undefined, clearError: () => {}, retry: () => {} }
-    const actionsWith = (replyTo?: (message: UIMessage) => (() => void) | null) => renderHook(() => useMessageActions({ chat, caller: null, endpoints: {} as ChatEndpoints, agentId: 'agent-1', coworkerName: 'Ada', onEdit: () => {}, replyTo }))
+    const actionsWith = (replyTo?: (message: UIMessage) => (() => void) | null, foreman = false) => renderHook(() => useMessageActions({ chat, caller: null, endpoints: {} as ChatEndpoints, agentId: 'agent-1', coworkerName: 'Ada', onEdit: () => {}, replyTo, foreman, memberId: 'user-1', onSelect: () => {} }))
 
-    beforeEach(() => mockSheet.mockReset())
-
-    it('comes first in the sheet when a bubble of the message was pressed, and quotes it', async () => {
+    it('comes first in the menu when a bubble of the message was pressed, and quotes it', async () => {
         const quote = jest.fn()
         const { result } = await actionsWith(() => quote)
-        await act(async () => result.current.open(answer))
-
-        const [request, onSelect] = mockSheet.mock.calls[0]
-        expect(request.options).toEqual(['Reply', 'Regenerate', 'Copy', 'Copy link', 'Fork', 'Delete', 'Cancel'])
-        onSelect(0)
+        const menu = result.current.menuOf(answer)
+        expect(menu.actions).toEqual(['reply', 'copy', 'select', 'share', 'regenerate', 'copyLink', 'fork', 'delete'])
+        await act(async () => menu.run('reply'))
         expect(quote).toHaveBeenCalledTimes(1)
     })
 
     it('is left out when the press landed on nothing quotable', async () => {
         const { result } = await actionsWith(() => null)
-        await act(async () => result.current.open(answer))
-        expect(mockSheet.mock.calls[0][0].options).toEqual(['Regenerate', 'Copy', 'Copy link', 'Fork', 'Delete', 'Cancel'])
+        expect(result.current.menuOf(answer).actions).toEqual(['copy', 'select', 'share', 'regenerate', 'copyLink', 'fork', 'delete'])
+    })
+
+    it('keeps the Chief of Staff’s menu to reading and passing on its words, Fork and Delete', async () => {
+        const { result } = await actionsWith(() => () => {}, true)
+        expect(result.current.menuOf(answer).actions).toEqual(['copy', 'select', 'share', 'fork', 'delete'])
     })
 })

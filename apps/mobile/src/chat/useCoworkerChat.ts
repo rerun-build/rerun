@@ -1,5 +1,5 @@
 import { useChat } from '@ai-sdk/react'
-import { engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, MESSAGE_SEEK_PAGES, messageText, turnOpenerId, turnsToCover, withOlderPage } from '@rerun/contracts'
+import { engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, MESSAGE_SEEK_PAGES, withConversationReactions, messageText, turnOpenerId, turnsToCover, withOlderPage } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState } from 'react-native'
@@ -124,7 +124,8 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
             // The hub's copy is set unless it is the very one on screen: a regenerate or a send that
             // failed since left the screen on something else, even when the hub's copy did not move.
             // The older turns read by scrolling stay above what the read brought.
-            const messages = readPage ? keepOlderTurns(shownRef.current, transcript.messages) : transcript.messages
+            const held = readPage ? keepOlderTurns(shownRef.current, transcript.messages) : transcript.messages
+            const messages = transcript.reactions ? withConversationReactions(held, transcript.reactions) : held
             if (messages !== shownRef.current && !sameTranscript(messages, shownRef.current)) setMessages(messages)
             if (!runId) return
             runRef.current = runId
@@ -148,7 +149,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         try {
             const page = await readPage(caller, id, { before: first })
             if (sessionRef.current !== id) return
-            setMessages(live => withOlderPage(live, page))
+            setMessages(live => (page.reactions ? withConversationReactions(withOlderPage(live, page), page.reactions) : withOlderPage(live, page)))
             setOlderLeft(page.olderCursor !== null)
         } catch {
             olderFailedAt.current = Date.now()

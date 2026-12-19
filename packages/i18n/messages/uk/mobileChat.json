@@ -25,8 +25,6 @@
         "tooManyTitle": "Забагато файлів",
         "computers": "Компʼютери",
         "offline": "офлайн",
-        "placeholder": "@ колега, / навичка, # компʼютер",
-        "placeholderNoSkill": "@ колега, # компʼютер",
         "commands": {
             "coworker": {
                 "menuLabel": "@ Згадати колегу",
@@ -50,7 +48,8 @@
                 "description": "Швидке запитання, колега працює далі"
             }
         },
-        "defaultFor": "За замовчуванням для {name}"
+        "defaultFor": "За замовчуванням для {name}",
+        "request": "Напишіть свій запит"
     },
     "desktop": {
         "connecting": "Підключення до екрана…",
@@ -180,11 +179,11 @@
         "deleteConversation": "Видалити",
         "deleteFailed": "Не вдалося видалити",
         "deleteMessage": "Його повідомлення зникнуть назавжди. Щоб зберегти їх, краще архівуйте його.",
-        "deleteTitle": "Видалити цей тред?",
+        "deleteTitle": "Видалити цю розмову?",
         "general": "Загальна",
         "generalActions": "Дії для «Загальної»",
         "identityLabel": "{name}, {title}",
-        "newThread": "Новий тред",
+        "newThread": "Нова розмова",
         "rename": "Перейменувати",
         "renameConversation": "Перейменувати розмову",
         "renameFailed": "Не вдалося перейменувати",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "Очищає вашу розмову.",
         "resetTitle": "Скинути «Загальна»?",
         "save": "Зберегти",
-        "threadActions": "Дії з тредом",
-        "threads": "Треди",
-        "threadsWaiting": "Треди, на вас чекають: {count}"
+        "conversations": "Розмови",
+        "conversationsWaiting": "Розмови, чекають на вас: {count}",
+        "waitingOnYou": "Чекає на вас"
     },
     "markdown": {
         "code": "код",
@@ -350,13 +349,13 @@
         "needs": "Чекає на вас",
         "error": "Помилка",
         "running": "Виконується",
-        "open": "Відкрити тред {title}",
+        "open": "Відкрити розмову {title}",
         "opener": {
             "schedule": "Запланований запуск · {name}",
             "trigger": "Вебхук · {name}",
             "askedBy": "Попросив {name}",
             "askedByUnknown": "Попросив інший колега",
-            "started": "Почав тред"
+            "started": "Розпочато розмову"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "Дочекайтеся кінця відповіді, перш ніж змінювати повідомлення.",
         "engineOutdated": "Оновіть машину цього робочого простору, щоб редагувати повідомлення.",
         "notReady": "Повідомлення ще зберігається. Спробуйте ще раз за мить.",
-        "failed": "Не вдалося змінити повідомлення. Спробуйте ще раз."
+        "failed": "Не вдалося змінити повідомлення. Спробуйте ще раз.",
+        "select": "Вибрати",
+        "share": "Поділитися"
     },
     "fork": {
-        "forkedNew": "Відгалужено в новий тред",
+        "forkedNew": "Відгалужено в нову розмову",
         "open": "Відкрити",
         "dismiss": "OK",
         "forkedFrom": "Відгалужено з",
@@ -419,21 +420,6 @@
         "resumesAt": "продовжиться о {time}",
         "resumesOn": "продовжиться {date}, {time}",
         "resuming": "продовжується зараз"
-    },
-    "threadsSheet": {
-        "close": "Закрити",
-        "emptyDescription": "Тред відкривається, коли ви його починаєте або коли рутина чи інший колега дає цьому колезі роботу.",
-        "emptyTitle": "Тредів ще немає",
-        "places": {
-            "needsYou": "Чекає на вас",
-            "chats": "Чати",
-            "fromCoworkers": "Від колег"
-        },
-        "placesLabel": "Місця тредів",
-        "emptyNeeds": "Ніщо не чекає на вас",
-        "emptyPlace": "Тут ще немає тредів",
-        "showOlder": "Показати старіші треди",
-        "title": "Треди"
     },
     "call": {
         "call": "Дзвінок",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} на паузі",
         "body": "У вашому тарифі немає вільного місця для колеги. Змініть тариф на rerun.build."
+    },
+    "panel": {
+        "title": "Розмови",
+        "new": "Нова розмова",
+        "back": "Розмови",
+        "search": "Пошук",
+        "filters": {
+            "all": "Усі",
+            "chats": "Чати",
+            "automatic": "Автоматичні"
+        },
+        "sections": {
+            "today": "Сьогодні",
+            "yesterday": "Учора",
+            "week": "Попередні 7 днів",
+            "older": "Старіші",
+            "routines": "Рутини й тригери",
+            "fromCoworkers": "Від колег"
+        },
+        "results": "Результатів: {count, plural, other {#}}",
+        "noMatch": "Розмови «{query}» немає.",
+        "emptyTitle": "Розмов поки немає",
+        "emptyDescription": "Розмова відокремлює запит від General.",
+        "waiting": "Чекає на вас",
+        "running": "Виконується",
+        "handedBy": "{title}, передав(ла) {from}",
+        "runs": "Запусків: {count, plural, other {#}}",
+        "showOlder": "Показати старіші розмови",
+        "close": "Закрити розмови"
+    },
+    "reactions": {
+        "close": "Закрити",
+        "more": "Інші емодзі",
+        "chip": "{emoji}, {count, plural, one {# людина} few {# людини} many {# людей} other {# людини}}{mine, select, true {, разом із вами} other {}}",
+        "names": {
+            "thumbsUp": "Великий палець угору",
+            "heart": "Серце",
+            "laugh": "Сміх",
+            "surprise": "Подив",
+            "sad": "Смуток",
+            "thanks": "Дякую",
+            "fire": "Вогонь",
+            "party": "Свято"
+        },
+        "react": "Додати реакцію",
+        "recent": "Нещодавні",
+        "title": "Реакції",
+        "all": "Усі"
     }
 }

@@ -23,7 +23,7 @@ export function BottomSearchBar({ value, onChangeText, placeholder, inset = spac
     const lifted = useAnimatedStyle(() => ({ bottom: Math.max(safe.bottom, height.value + spacing.sm) }))
     return (
         <Animated.View style={[{ position: 'absolute', left: inset, right: inset }, lifted]}>
-            <GlassSurface glassEffectStyle="regular" isInteractive style={{ height: BOTTOM_SEARCH_HEIGHT, borderRadius: radius.pill, overflow: 'hidden' }}>
+            <GlassSurface glassEffectStyle="regular" colorScheme={theme.scheme} isInteractive style={{ height: BOTTOM_SEARCH_HEIGHT, borderRadius: radius.pill, overflow: 'hidden' }}>
                 <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg }}>
                     <Icon name="search" size={19} color={theme.mutedForeground} />
                     <TextInput

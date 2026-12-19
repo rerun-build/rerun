@@ -25,8 +25,6 @@
         "tooManyTitle": "Trop de fichiers",
         "computers": "Ordinateurs",
         "offline": "hors ligne",
-        "placeholder": "@ coworker, / skill, # ordinateur",
-        "placeholderNoSkill": "@ coworker, # ordinateur",
         "commands": {
             "coworker": {
                 "menuLabel": "@ Mentionner un coworker",
@@ -50,7 +48,8 @@
                 "description": "Question rapide, votre coworker continue de travailler"
             }
         },
-        "defaultFor": "Par défaut pour {name}"
+        "defaultFor": "Par défaut pour {name}",
+        "request": "Écrivez votre demande"
     },
     "desktop": {
         "connecting": "Connexion à l'écran…",
@@ -180,11 +179,11 @@
         "deleteConversation": "Supprimer",
         "deleteFailed": "Impossible de supprimer",
         "deleteMessage": "Ses messages disparaissent pour de bon. Archivez-le plutôt pour les garder.",
-        "deleteTitle": "Supprimer ce fil ?",
+        "deleteTitle": "Supprimer cette conversation ?",
         "general": "Général",
         "generalActions": "Actions de Général",
         "identityLabel": "{name}, {title}",
-        "newThread": "Nouveau fil",
+        "newThread": "Nouvelle conversation",
         "rename": "Renommer",
         "renameConversation": "Renommer la conversation",
         "renameFailed": "Impossible de renommer",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "Efface votre conversation.",
         "resetTitle": "Réinitialiser Général ?",
         "save": "Enregistrer",
-        "threadActions": "Actions du fil",
-        "threads": "Fils",
-        "threadsWaiting": "Fils, {count} en attente de votre part"
+        "conversations": "Conversations",
+        "conversationsWaiting": "Conversations, {count} en attente de vous",
+        "waitingOnYou": "En attente de vous"
     },
     "markdown": {
         "code": "code",
@@ -350,13 +349,13 @@
         "needs": "Pour vous",
         "error": "Erreur",
         "running": "En cours",
-        "open": "Ouvrir le fil {title}",
+        "open": "Ouvrir la conversation {title}",
         "opener": {
             "schedule": "Exécution planifiée · {name}",
             "trigger": "Webhook · {name}",
             "askedBy": "Demandé par {name}",
             "askedByUnknown": "Demandé par un autre coworker",
-            "started": "A lancé un fil"
+            "started": "A démarré une conversation"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "Attendez la fin de la réponse avant de modifier un message.",
         "engineOutdated": "Mettez à jour la machine de ce workspace pour modifier les messages.",
         "notReady": "Ce message est encore en cours d'enregistrement. Réessayez dans un instant.",
-        "failed": "Le message n'a pas pu être modifié. Réessayez."
+        "failed": "Le message n'a pas pu être modifié. Réessayez.",
+        "select": "Sélectionner",
+        "share": "Partager"
     },
     "fork": {
-        "forkedNew": "Bifurqué vers un nouveau fil",
+        "forkedNew": "Dupliquée dans une nouvelle conversation",
         "open": "Ouvrir",
         "dismiss": "OK",
         "forkedFrom": "Bifurqué depuis",
@@ -419,21 +420,6 @@
         "resumesAt": "reprise à {time}",
         "resumesOn": "reprise le {date}, {time}",
         "resuming": "reprise en cours"
-    },
-    "threadsSheet": {
-        "close": "Fermer",
-        "emptyDescription": "Un fil s’ouvre quand vous en lancez un, ou quand une routine ou un autre coworker confie du travail à celui-ci.",
-        "emptyTitle": "Aucun fil pour l’instant",
-        "places": {
-            "needsYou": "Pour vous",
-            "chats": "Discussions",
-            "fromCoworkers": "Des coworkers"
-        },
-        "placesLabel": "Emplacements des fils",
-        "emptyNeeds": "Rien ne vous attend",
-        "emptyPlace": "Aucun fil ici pour l’instant",
-        "showOlder": "Voir les fils plus anciens",
-        "title": "Fils"
     },
     "call": {
         "call": "Appeler",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} est en pause",
         "body": "Votre offre n’a plus de place libre pour un coworker. Changez-la sur rerun.build."
+    },
+    "panel": {
+        "title": "Conversations",
+        "new": "Nouvelle conversation",
+        "back": "Conversations",
+        "search": "Rechercher",
+        "filters": {
+            "all": "Toutes",
+            "chats": "Chats",
+            "automatic": "Automatiques"
+        },
+        "sections": {
+            "today": "Aujourd'hui",
+            "yesterday": "Hier",
+            "week": "7 derniers jours",
+            "older": "Plus anciennes",
+            "routines": "Routines et déclencheurs",
+            "fromCoworkers": "Des coworkers"
+        },
+        "results": "{count, plural, one {# résultat} other {# résultats}}",
+        "noMatch": "Aucune conversation ne s'appelle « {query} ».",
+        "emptyTitle": "Aucune conversation",
+        "emptyDescription": "Une conversation garde une demande à part de General.",
+        "waiting": "En attente de vous",
+        "running": "En cours",
+        "handedBy": "{title}, transmise par {from}",
+        "runs": "{count, plural, one {# exécution} other {# exécutions}}",
+        "showOlder": "Voir les plus anciennes",
+        "close": "Fermer les conversations"
+    },
+    "reactions": {
+        "close": "Fermer",
+        "more": "Plus d'emojis",
+        "chip": "{emoji}, {count, plural, one {# personne} many {# de personnes} other {# personnes}}{mine, select, true {, vous compris} other {}}",
+        "names": {
+            "thumbsUp": "Pouce levé",
+            "heart": "Cœur",
+            "laugh": "Rire",
+            "surprise": "Surprise",
+            "sad": "Triste",
+            "thanks": "Merci",
+            "fire": "Feu",
+            "party": "Fête"
+        },
+        "react": "Ajouter une réaction",
+        "recent": "Récents",
+        "title": "Réactions",
+        "all": "Toutes"
     }
 }

@@ -25,8 +25,6 @@
         "tooManyTitle": "文件过多",
         "computers": "电脑",
         "offline": "离线",
-        "placeholder": "@ 同事，/ 技能，# 电脑",
-        "placeholderNoSkill": "@ 同事，# 电脑",
         "commands": {
             "coworker": {
                 "menuLabel": "@ 提及同事",
@@ -50,7 +48,8 @@
                 "description": "快速提问，您的同事继续工作"
             }
         },
-        "defaultFor": "{name} 的默认模型"
+        "defaultFor": "{name} 的默认模型",
+        "request": "输入您的请求"
     },
     "desktop": {
         "connecting": "正在连接屏幕…",
@@ -180,11 +179,11 @@
         "deleteConversation": "删除",
         "deleteFailed": "无法删除",
         "deleteMessage": "其中的消息将被永久删除。如需保留，请改为归档。",
-        "deleteTitle": "删除此话题？",
+        "deleteTitle": "删除此对话？",
         "general": "常规",
         "generalActions": "常规操作",
         "identityLabel": "{name}，{title}",
-        "newThread": "新话题",
+        "newThread": "新对话",
         "rename": "重命名",
         "renameConversation": "重命名对话",
         "renameFailed": "无法重命名",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "清空你的对话。",
         "resetTitle": "重置常规？",
         "save": "保存",
-        "threadActions": "话题操作",
-        "threads": "话题",
-        "threadsWaiting": "话题，{count} 个等待您处理"
+        "conversations": "对话",
+        "conversationsWaiting": "对话，{count} 个等待您处理",
+        "waitingOnYou": "等待您处理"
     },
     "markdown": {
         "code": "代码",
@@ -350,13 +349,13 @@
         "needs": "需要您处理",
         "error": "错误",
         "running": "运行中",
-        "open": "打开话题 {title}",
+        "open": "打开对话 {title}",
         "opener": {
             "schedule": "计划运行 · {name}",
             "trigger": "Webhook 触发 · {name}",
             "askedBy": "由 {name} 发起",
             "askedByUnknown": "由另一位同事发起",
-            "started": "发起了一个话题"
+            "started": "开始了一个对话"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "请等待回复完成后再更改消息。",
         "engineOutdated": "请更新此工作区的机器以编辑消息。",
         "notReady": "此消息仍在保存中，请稍后重试。",
-        "failed": "无法更改消息，请重试。"
+        "failed": "无法更改消息，请重试。",
+        "select": "选择",
+        "share": "分享"
     },
     "fork": {
-        "forkedNew": "已分叉到新话题",
+        "forkedNew": "已分叉到新对话",
         "open": "打开",
         "dismiss": "好",
         "forkedFrom": "分叉自",
@@ -419,21 +420,6 @@
         "resumesAt": "{time} 恢复",
         "resumesOn": "{date} {time} 恢复",
         "resuming": "正在恢复"
-    },
-    "threadsSheet": {
-        "close": "关闭",
-        "emptyDescription": "您发起话题，或例行任务、其他同事给这位同事分配工作时，就会开启一个话题。",
-        "emptyTitle": "还没有话题",
-        "places": {
-            "needsYou": "需要您处理",
-            "chats": "聊天",
-            "fromCoworkers": "来自同事"
-        },
-        "placesLabel": "话题所在位置",
-        "emptyNeeds": "没有需要您处理的事项",
-        "emptyPlace": "这里还没有话题",
-        "showOlder": "显示更早的话题",
-        "title": "话题"
     },
     "call": {
         "call": "通话",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} 已暂停",
         "body": "您的套餐没有空闲的同事名额。请在 rerun.build 上更改套餐。"
+    },
+    "panel": {
+        "title": "对话",
+        "new": "新对话",
+        "back": "对话",
+        "search": "搜索",
+        "filters": {
+            "all": "全部",
+            "chats": "聊天",
+            "automatic": "自动"
+        },
+        "sections": {
+            "today": "今天",
+            "yesterday": "昨天",
+            "week": "过去 7 天",
+            "older": "更早",
+            "routines": "例行任务和触发器",
+            "fromCoworkers": "来自同事"
+        },
+        "results": "{count, plural, other {# 个结果}}",
+        "noMatch": "没有名为“{query}”的对话。",
+        "emptyTitle": "暂无对话",
+        "emptyDescription": "对话可将请求与 General 分开。",
+        "waiting": "等待您处理",
+        "running": "运行中",
+        "handedBy": "{title}，由 {from} 转交",
+        "runs": "{count, plural, other {# 次运行}}",
+        "showOlder": "显示更早的对话",
+        "close": "关闭对话列表"
+    },
+    "reactions": {
+        "close": "关闭",
+        "more": "更多表情",
+        "chip": "{emoji}，{count, plural, other {# 人}}{mine, select, true {，包括您} other {}}",
+        "names": {
+            "thumbsUp": "点赞",
+            "heart": "爱心",
+            "laugh": "大笑",
+            "surprise": "惊讶",
+            "sad": "难过",
+            "thanks": "感谢",
+            "fire": "火焰",
+            "party": "庆祝"
+        },
+        "react": "添加回应",
+        "recent": "最近使用",
+        "title": "回应",
+        "all": "全部"
     }
 }

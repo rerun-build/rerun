@@ -9,6 +9,7 @@ import { fetchForemanEngineFiles, fetchForemanState } from '@/api/foreman'
 import { useAuth } from '@/auth/AuthProvider'
 import { takePendingAsk } from '@/chat/pending-ask'
 import { foremanEndpoints } from '@/chat/endpoints'
+import { SideShell } from '@/components/layout/SideShell'
 import { useChatBack } from '@/components/layout/useChatBack'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
 import { AppText } from '@/components/ui/AppText'
@@ -25,6 +26,7 @@ import { CONTROL } from './ComposerControls'
 import { ConversationPane, type ChatCoworker } from './ConversationPane'
 import { ConversationSkeleton } from './ConversationSkeleton'
 import { ResumeChatPill } from './ResumeChatPill'
+import { ConversationsPanel } from './threads/ConversationsPanel'
 import { opensGeneral } from './threads/thread-navigation'
 import { useConversationPages } from './useConversationPages'
 import { BLUR_ABOVE_FOOTER } from './useThreadScroll'
@@ -74,6 +76,7 @@ function Notice({ title, body, onRetry }: { title: string; body: string; onRetry
 export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const theme = useTheme()
     const t = useTranslations('mobileChat.foreman')
+    const tPanel = useTranslations('mobileChat.panel')
     const name = useForemanName()
     const foreman = useMemo<ChatCoworker>(() => ({ ...FOREMAN, name: foremanLabel(name), role: t('role') }), [t, name])
     const chatBack = useChatBack()
@@ -89,6 +92,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     // meanwhile, it would ask twice. That send lands in the same General, read once it ends.
     const pages = useConversationPages(list, { agentId: FOREMAN_AGENT_ID, sessionId, holdGeneralPane: Boolean(ask) })
     const { general, conversation } = pages
+    const [headerFolded, setHeaderFolded] = useState(false)
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     // Read by the pane's endpoints at upload time, long after the render that built them.
     const filesOnEngineRef = useRef(false)
@@ -145,52 +149,55 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const engine = surface === 'engine'
 
     return (
-        <View style={{ flex: 1, backgroundColor: theme.background }}>
-            {surface === 'loading' && <LoadingConversation />}
-            {engine && (pages.waitingForGeneral ? (
-                <LoadingConversation />
-            ) : (
-                <ConversationPane
-                    key={pages.paneKey}
+        <SideShell edge="end" anywhere={engine} closeLabel={tPanel('close')} panel={engine ? <ConversationsPanel agentId={FOREMAN_AGENT_ID} name={foreman.name} feed={pages.threads} listed={pages.listed} generalId={pages.generalId} currentId={general ? null : (conversation?.id ?? null)} actions={pages.conversationActions} /> : null}>
+            <View style={{ flex: 1, backgroundColor: theme.background }}>
+                {surface === 'loading' && <LoadingConversation />}
+                {engine && (pages.waitingForGeneral ? (
+                    <LoadingConversation />
+                ) : (
+                    <ConversationPane
+                        key={pages.paneKey}
+                        coworker={foreman}
+                        makeEndpoints={() => foremanEndpoints(() => filesOnEngineRef.current, { general })}
+                        initialSessionId={pages.initialSessionId}
+                        onSessionCreated={pages.onSessionCreated}
+                        models={models}
+                        status={conversation?.status ?? null}
+                        limitResumesAt={conversation?.limitResumesAt ?? null}
+                        onStatusChange={list.reload}
+                        onRunFinished={reloadModels}
+                        webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {})}`}
+                        initialMessage={general && !pages.restarted ? (ask ?? greeting) : undefined}
+                        canAttach={filesOnEngine}
+                        threadFeed={pages.threadFeed}
+                        onOpenThread={pages.openThread}
+                        aboveComposer={pages.resumeOffer ? <ResumeChatPill {...pages.resumeOffer} /> : undefined}
+                        onHeaderFold={setHeaderFolded}
+                    />
+                ))}
+                {(surface === 'onboarding' || surface === 'none') && <Notice title={t(`away.${surface}.title`)} body={t(`away.${surface}.body`, { host: webHost })} />}
+                {surface === 'error' && (
+                    <Notice
+                        title={t('unreachableTitle')}
+                        body={t('unreachableBody')}
+                        onRetry={() => {
+                            setSurface('loading')
+                            setAttempt(current => current + 1)
+                        }}
+                    />
+                )}
+                <ChatHeader
                     coworker={foreman}
-                    makeEndpoints={() => foremanEndpoints(() => filesOnEngineRef.current, { general })}
-                    initialSessionId={pages.initialSessionId}
-                    onSessionCreated={pages.onSessionCreated}
-                    models={models}
-                    status={conversation?.status ?? null}
-                    limitResumesAt={conversation?.limitResumesAt ?? null}
-                    onStatusChange={list.reload}
-                    onRunFinished={reloadModels}
-                    webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {})}`}
-                    initialMessage={general && !pages.restarted ? (ask ?? greeting) : undefined}
-                    canAttach={filesOnEngine}
-                    threadFeed={pages.threadFeed}
-                    onOpenThread={pages.openThread}
-                    aboveComposer={pages.resumeOffer ? <ResumeChatPill {...pages.resumeOffer} /> : undefined}
+                    conversation={pages.header}
+                    running={conversation?.status === 'working'}
+                    folded={headerFolded}
+                    onBack={general ? chatBack : pages.backToGeneral}
+                    onOpenDetails={engine ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name, from: 'chat' } }) : undefined}
+                    threads={engine ? { waiting: pages.waitingThreads } : undefined}
+                    callable
+                    onCall={engine ? () => router.push({ pathname: '/call/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined}
                 />
-            ))}
-            {(surface === 'onboarding' || surface === 'none') && <Notice title={t(`away.${surface}.title`)} body={t(`away.${surface}.body`, { host: webHost })} />}
-            {surface === 'error' && (
-                <Notice
-                    title={t('unreachableTitle')}
-                    body={t('unreachableBody')}
-                    onRetry={() => {
-                        setSurface('loading')
-                        setAttempt(current => current + 1)
-                    }}
-                />
-            )}
-            <ChatHeader
-                coworker={foreman}
-                conversation={pages.header}
-                running={conversation?.status === 'working'}
-                onBack={general ? chatBack : pages.backToGeneral}
-                onOpenDetails={engine ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name, from: 'chat' } }) : undefined}
-                threads={general && engine ? { waiting: pages.waitingThreads, onOpen: () => router.push({ pathname: '/threads', params: { name: foreman.name } }) } : undefined}
-                callable
-                onCall={engine ? () => router.push({ pathname: '/call/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined}
-                {...(engine ? pages.threadActions : undefined)}
-            />
-        </View>
+            </View>
+        </SideShell>
     )
 }

@@ -1,4 +1,4 @@
-import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type ActiveRun, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationRoutine, type ConversationMessage, type ForkedThread, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineOfferDecision, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
+import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type ActiveRun, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationRoutine, type ConversationMessage, type ForkedThread, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type MessageReaction, type RoutineOfferDecision, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
 
 import { hub, hubConditional, type Caller } from '@/api/client'
 
@@ -33,7 +33,7 @@ export async function fetchMessages(caller: Caller, sessionId: string, etag: str
 // A page of the conversation: its last turns, the turns `before` a message, or what follows `from`
 // one. `updatedAt` as on the whole transcript.
 export type PageQuery = { before?: string; from?: string; turns?: number }
-export type PageRead = { messages: ConversationMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null }
+export type PageRead = { messages: ConversationMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null; reactions?: Record<string, MessageReaction[]> }
 
 export async function fetchConversationPage(caller: Caller, sessionId: string, { before, from, turns }: PageQuery): Promise<PageRead> {
     const query = { ...(before && { before }), ...(from !== undefined && { from }), ...(turns !== undefined && { turns: String(turns) }) }
@@ -49,6 +49,11 @@ export async function fetchActiveRun(caller: Caller, sessionId: string): Promise
 // A reply goes whole, its tool calls with it. `messageId` is the id the transcript gives the message.
 export async function deleteConversationMessage(caller: Caller, sessionId: string, messageId: string): Promise<void> {
     await hub(mobileApi.deleteConversationMessage, { ...caller, params: { id: sessionId, messageId } })
+}
+
+// The person's emoji on a message, set or taken back: every reaction the message holds after it.
+export async function setMessageReaction(caller: Caller, sessionId: string, messageId: string, reaction: { emoji: string; reacted: boolean }): Promise<MessageReaction[]> {
+    return (await hub(mobileApi.setMessageReaction, { ...caller, params: { id: sessionId, messageId }, body: reaction })).reactions
 }
 
 // A new thread of the same coworker that opens on a copy of the message. `messageId` as above.

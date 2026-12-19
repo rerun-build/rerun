@@ -47,14 +47,20 @@ type SideShellProps = {
     panel: ReactNode
     // `start` is the left (the right, right to left); `end` the other side.
     edge?: 'start' | 'end'
+    // A drag toward the panel's edge opens it from anywhere on the screen, not only from the edge.
+    anywhere?: boolean
     closeLabel: string
     children: ReactNode
 }
 
+// From anywhere, the drag only takes over past this run sideways and toward the panel, so a scroll or
+// a swipe the other way (a bubble pulled to quote it) keeps its own gesture.
+const ANYWHERE_START = 14
+
 // The screen sits on top of its panel. Opening it (a button, or a drag from the edge) pushes the screen
 // aside as it is, its corners rounded and a little dimmed; a touch on it, a drag back or Android's back
 // closes it.
-export function SideShell({ panel, edge = 'start', closeLabel, children }: SideShellProps) {
+export function SideShell({ panel, edge = 'start', anywhere = false, closeLabel, children }: SideShellProps) {
     const theme = useTheme()
     const { width: screenWidth } = useWindowDimensions()
     const insets = useSafeAreaInsets()
@@ -88,6 +94,7 @@ export function SideShell({ panel, edge = 'start', closeLabel, children }: SideS
     useSystemBack(open, control.hide)
 
     const drag = useDrag({ offset, width, sign, fromOpen: open, settle })
+    const dragAnywhere = useDrag({ offset, width, sign, fromOpen: false, settle, activeOffsetX: sign * ANYWHERE_START, failOffsetY: [-10, 10] })
 
     const screenStyle = useAnimatedStyle(() => {
         const progress = Math.min(1, Math.max(0, offset.get()) / width)
@@ -106,15 +113,23 @@ export function SideShell({ panel, edge = 'start', closeLabel, children }: SideS
                     <PaneSizeProvider side={edge === 'start' ? 'sidebar' : null}>{panel}</PaneSizeProvider>
                 </Animated.View>
                 <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: theme.background, overflow: 'hidden', borderCurve: 'continuous', shadowColor: '#000', shadowOpacity: theme.scheme === 'dark' ? 0.6 : 0.16, shadowRadius: 24, shadowOffset: { width: 0, height: 12 } }, screenStyle]}>
-                    <View style={{ flex: 1 }} accessibilityElementsHidden={open} importantForAccessibility={open ? 'no-hide-descendants' : 'auto'}>
-                        {children}
-                    </View>
+                    {anywhere ? (
+                        <GestureDetector gesture={dragAnywhere}>
+                            <View style={{ flex: 1 }} accessibilityElementsHidden={open} importantForAccessibility={open ? 'no-hide-descendants' : 'auto'}>
+                                {children}
+                            </View>
+                        </GestureDetector>
+                    ) : (
+                        <View style={{ flex: 1 }} accessibilityElementsHidden={open} importantForAccessibility={open ? 'no-hide-descendants' : 'auto'}>
+                            {children}
+                        </View>
+                    )}
                     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, dimStyle]} />
                     {open ? (
                         <GestureDetector gesture={drag}>
                             <Pressable accessibilityRole="button" accessibilityLabel={closeLabel} onPress={control.hide} style={StyleSheet.absoluteFill} />
                         </GestureDetector>
-                    ) : (
+                    ) : anywhere ? null : (
                         <GestureDetector gesture={drag}>
                             <View style={[{ position: 'absolute', top: insets.top + GLASS_BUTTON_SIZE + spacing.lg, bottom: 0, width: SIDE_EDGE }, edge === 'start' ? { start: EDGE_START } : { end: EDGE_START }]} />
                         </GestureDetector>
@@ -125,15 +140,15 @@ export function SideShell({ panel, edge = 'start', closeLabel, children }: SideS
     )
 }
 
-type DragInput = { offset: SharedValue<number>; width: number; sign: number; fromOpen: boolean; settle: (to: boolean, velocity?: number) => void }
+type DragInput = { offset: SharedValue<number>; width: number; sign: number; fromOpen: boolean; settle: (to: boolean, velocity?: number) => void; activeOffsetX?: number | [number, number]; failOffsetY?: [number, number] }
 
 // Follows the finger with a rubber band past either end; on release, past the threshold or on a flick it
 // goes the way it was dragged, otherwise back.
-function useDrag({ offset, width, sign, fromOpen, settle }: DragInput) {
+function useDrag({ offset, width, sign, fromOpen, settle, activeOffsetX = [-10, 10], failOffsetY = [-14, 14] }: DragInput) {
     const start = useSharedValue(0)
     return Gesture.Pan()
-        .activeOffsetX([-10, 10])
-        .failOffsetY([-14, 14])
+        .activeOffsetX(activeOffsetX)
+        .failOffsetY(failOffsetY)
         .onBegin(() => {
             start.set(offset.get())
         })

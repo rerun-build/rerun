@@ -25,8 +25,6 @@
         "tooManyTitle": "יותר מדי קבצים",
         "computers": "מחשבים",
         "offline": "לא מחובר",
-        "placeholder": "@ עמית, / מיומנות, # מחשב",
-        "placeholderNoSkill": "@ עמית, # מחשב",
         "commands": {
             "coworker": {
                 "menuLabel": "@ לתייג עמית",
@@ -50,7 +48,8 @@
                 "description": "שאלה מהירה, העמית שלך ממשיך לעבוד"
             }
         },
-        "defaultFor": "ברירת מחדל עבור {name}"
+        "defaultFor": "ברירת מחדל עבור {name}",
+        "request": "כתוב את הבקשה שלך"
     },
     "desktop": {
         "connecting": "מתחבר למסך…",
@@ -180,11 +179,11 @@
         "deleteConversation": "למחוק",
         "deleteFailed": "לא ניתן למחוק",
         "deleteMessage": "ההודעות שלו יימחקו לתמיד. כדי לשמור אותן, אפשר להעביר אותו לארכיון במקום.",
-        "deleteTitle": "למחוק את השרשור הזה?",
+        "deleteTitle": "למחוק את השיחה הזו?",
         "general": "כללי",
         "generalActions": "פעולות עבור כללי",
         "identityLabel": "{name}, {title}",
-        "newThread": "שרשור חדש",
+        "newThread": "שיחה חדשה",
         "rename": "שינוי שם",
         "renameConversation": "לשנות את שם השיחה",
         "renameFailed": "לא ניתן לשנות את השם",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "מנקה את השיחה שלך.",
         "resetTitle": "לאפס את כללי?",
         "save": "לשמור",
-        "threadActions": "פעולות לשרשור",
-        "threads": "שרשורים",
-        "threadsWaiting": "שרשורים, {count} מחכים לך"
+        "conversations": "שיחות",
+        "conversationsWaiting": "שיחות, {count} ממתינות לך",
+        "waitingOnYou": "ממתין לך"
     },
     "markdown": {
         "code": "קוד",
@@ -350,13 +349,13 @@
         "needs": "מחכה לך",
         "error": "שגיאה",
         "running": "פועל",
-        "open": "לפתוח את השרשור {title}",
+        "open": "פתיחת השיחה {title}",
         "opener": {
             "schedule": "הרצה מתוזמנת · {name}",
             "trigger": "וובהוק · {name}",
             "askedBy": "התבקש על ידי {name}",
             "askedByUnknown": "התבקש על ידי עמית אחר",
-            "started": "פתח שרשור"
+            "started": "פתח שיחה"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "יש להמתין לסיום התשובה לפני שינוי הודעה.",
         "engineOutdated": "יש לעדכן את המכונה של סביבת העבודה הזו כדי לערוך הודעות.",
         "notReady": "ההודעה הזו עדיין נשמרת. יש לנסות שוב בעוד רגע.",
-        "failed": "לא ניתן היה לשנות את ההודעה. יש לנסות שוב."
+        "failed": "לא ניתן היה לשנות את ההודעה. יש לנסות שוב.",
+        "select": "בחירה",
+        "share": "שיתוף"
     },
     "fork": {
-        "forkedNew": "פוצל לשרשור חדש",
+        "forkedNew": "הועתק לשיחה חדשה",
         "open": "לפתוח",
         "dismiss": "אישור",
         "forkedFrom": "פוצל מתוך",
@@ -419,21 +420,6 @@
         "resumesAt": "ממשיך ב-{time}",
         "resumesOn": "ממשיך ב-{date}, {time}",
         "resuming": "ממשיך עכשיו"
-    },
-    "threadsSheet": {
-        "close": "לסגור",
-        "emptyDescription": "שרשור נפתח כשאתה מתחיל אחד, או כששגרה או עמית אחר נותנים לעמית הזה עבודה.",
-        "emptyTitle": "אין עדיין שרשורים",
-        "places": {
-            "needsYou": "מחכה לך",
-            "chats": "צ'אטים",
-            "fromCoworkers": "מעמיתים"
-        },
-        "placesLabel": "מקומות השרשורים",
-        "emptyNeeds": "שום דבר לא מחכה לך",
-        "emptyPlace": "עדיין אין כאן שרשורים",
-        "showOlder": "להציג שרשורים ישנים יותר",
-        "title": "שרשורים"
     },
     "call": {
         "call": "שיחה",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} מושהה",
         "body": "בחבילה שלך אין מקום פנוי לעמית. אפשר לשנות אותה ב-rerun.build."
+    },
+    "panel": {
+        "title": "שיחות",
+        "new": "שיחה חדשה",
+        "back": "שיחות",
+        "search": "חיפוש",
+        "filters": {
+            "all": "הכול",
+            "chats": "צ'אטים",
+            "automatic": "אוטומטי"
+        },
+        "sections": {
+            "today": "היום",
+            "yesterday": "אתמול",
+            "week": "7 הימים האחרונים",
+            "older": "ישנות יותר",
+            "routines": "שגרות וטריגרים",
+            "fromCoworkers": "מעמיתים"
+        },
+        "results": "{count, plural, one {תוצאה אחת} two {# תוצאות} other {# תוצאות}}",
+        "noMatch": "אין שיחה בשם “{query}”.",
+        "emptyTitle": "אין שיחות עדיין",
+        "emptyDescription": "שיחה מפרידה בקשה מהשיחה הכללית.",
+        "waiting": "ממתין לך",
+        "running": "רץ",
+        "handedBy": "{title}, הועברה על ידי {from}",
+        "runs": "{count, plural, one {הרצה} two {# הרצות} other {# הרצות}}",
+        "showOlder": "הצגת שיחות ישנות יותר",
+        "close": "סגירת השיחות"
+    },
+    "reactions": {
+        "close": "סגירה",
+        "more": "עוד אימוג'ים",
+        "chip": "{emoji}, {count, plural, one {אדם אחד} two {# אנשים} other {# אנשים}}{mine, select, true {, כולל אותך} other {}}",
+        "names": {
+            "thumbsUp": "לייק",
+            "heart": "לב",
+            "laugh": "צחוק",
+            "surprise": "הפתעה",
+            "sad": "עצב",
+            "thanks": "תודה",
+            "fire": "אש",
+            "party": "חגיגה"
+        },
+        "react": "הוספת תגובה",
+        "recent": "אחרונים",
+        "title": "תגובות",
+        "all": "הכול"
     }
 }

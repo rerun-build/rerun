@@ -25,8 +25,6 @@
         "tooManyTitle": "Arquivos demais",
         "computers": "Computadores",
         "offline": "offline",
-        "placeholder": "@ coworker, / skill, # computador",
-        "placeholderNoSkill": "@ coworker, # computador",
         "commands": {
             "coworker": {
                 "menuLabel": "@ Mencionar um coworker",
@@ -50,7 +48,8 @@
                 "description": "Pergunta rápida, seu coworker continua trabalhando"
             }
         },
-        "defaultFor": "Padrão para {name}"
+        "defaultFor": "Padrão para {name}",
+        "request": "Escreva seu pedido"
     },
     "desktop": {
         "connecting": "Conectando à tela…",
@@ -180,11 +179,11 @@
         "deleteConversation": "Excluir",
         "deleteFailed": "Não foi possível excluir",
         "deleteMessage": "As mensagens dele somem para sempre. Arquive-o em vez disso para mantê-las.",
-        "deleteTitle": "Excluir este tópico?",
+        "deleteTitle": "Excluir esta conversa?",
         "general": "Geral",
         "generalActions": "Ações de Geral",
         "identityLabel": "{name}, {title}",
-        "newThread": "Novo tópico",
+        "newThread": "Nova conversa",
         "rename": "Renomear",
         "renameConversation": "Renomear conversa",
         "renameFailed": "Não foi possível renomear",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "Apaga a sua conversa.",
         "resetTitle": "Redefinir Geral?",
         "save": "Salvar",
-        "threadActions": "Ações do tópico",
-        "threads": "Tópicos",
-        "threadsWaiting": "Tópicos, {count} aguardando você"
+        "conversations": "Conversas",
+        "conversationsWaiting": "Conversas, {count} aguardando você",
+        "waitingOnYou": "Aguardando você"
     },
     "markdown": {
         "code": "código",
@@ -350,13 +349,13 @@
         "needs": "Precisa de você",
         "error": "Erro",
         "running": "Em execução",
-        "open": "Abrir o tópico {title}",
+        "open": "Abrir a conversa {title}",
         "opener": {
             "schedule": "Execução agendada · {name}",
             "trigger": "Webhook · {name}",
             "askedBy": "Pedido de {name}",
             "askedByUnknown": "Pedido de outro coworker",
-            "started": "Iniciou um tópico"
+            "started": "Iniciou uma conversa"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "Espere a resposta terminar antes de alterar uma mensagem.",
         "engineOutdated": "Atualize a máquina deste workspace para editar mensagens.",
         "notReady": "Esta mensagem ainda está sendo salva. Tente de novo em instantes.",
-        "failed": "Não foi possível alterar a mensagem. Tente de novo."
+        "failed": "Não foi possível alterar a mensagem. Tente de novo.",
+        "select": "Selecionar",
+        "share": "Compartilhar"
     },
     "fork": {
-        "forkedNew": "Bifurcado para um novo tópico",
+        "forkedNew": "Bifurcada em uma nova conversa",
         "open": "Abrir",
         "dismiss": "OK",
         "forkedFrom": "Bifurcado de",
@@ -419,21 +420,6 @@
         "resumesAt": "retoma às {time}",
         "resumesOn": "retoma em {date}, {time}",
         "resuming": "retomando agora"
-    },
-    "threadsSheet": {
-        "close": "Fechar",
-        "emptyDescription": "Um tópico abre quando você inicia um, ou quando uma rotina ou outro coworker passa algum trabalho para este.",
-        "emptyTitle": "Nenhum tópico ainda",
-        "places": {
-            "needsYou": "Precisa de você",
-            "chats": "Chats",
-            "fromCoworkers": "De coworkers"
-        },
-        "placesLabel": "Locais dos tópicos",
-        "emptyNeeds": "Nada espera por você",
-        "emptyPlace": "Nenhum tópico aqui ainda",
-        "showOlder": "Mostrar tópicos mais antigos",
-        "title": "Tópicos"
     },
     "call": {
         "call": "Ligar",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} está pausado",
         "body": "Seu plano não tem vaga livre para coworker. Altere em rerun.build."
+    },
+    "panel": {
+        "title": "Conversas",
+        "new": "Nova conversa",
+        "back": "Conversas",
+        "search": "Buscar",
+        "filters": {
+            "all": "Todas",
+            "chats": "Chats",
+            "automatic": "Automáticas"
+        },
+        "sections": {
+            "today": "Hoje",
+            "yesterday": "Ontem",
+            "week": "Últimos 7 dias",
+            "older": "Mais antigas",
+            "routines": "Rotinas e gatilhos",
+            "fromCoworkers": "De coworkers"
+        },
+        "results": "{count, plural, one {# resultado} other {# resultados}}",
+        "noMatch": "Nenhuma conversa se chama “{query}”.",
+        "emptyTitle": "Nenhuma conversa ainda",
+        "emptyDescription": "Uma conversa mantém um pedido separado do General.",
+        "waiting": "Aguardando você",
+        "running": "Em andamento",
+        "handedBy": "{title}, repassada por {from}",
+        "runs": "{count, plural, one {# execução} other {# execuções}}",
+        "showOlder": "Mostrar conversas mais antigas",
+        "close": "Fechar conversas"
+    },
+    "reactions": {
+        "close": "Fechar",
+        "more": "Mais emojis",
+        "chip": "{emoji}, {count, plural, one {# pessoa} many {# de pessoas} other {# pessoas}}{mine, select, true {, incluindo você} other {}}",
+        "names": {
+            "thumbsUp": "Joinha",
+            "heart": "Coração",
+            "laugh": "Risada",
+            "surprise": "Surpresa",
+            "sad": "Triste",
+            "thanks": "Obrigado",
+            "fire": "Fogo",
+            "party": "Festa"
+        },
+        "react": "Adicionar uma reação",
+        "recent": "Recentes",
+        "title": "Reações",
+        "all": "Todas"
     }
 }

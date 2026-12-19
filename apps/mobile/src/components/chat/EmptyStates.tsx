@@ -5,7 +5,6 @@ import { useTranslations } from 'use-intl'
 
 import { useAuth } from '@/auth/AuthProvider'
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
-import type { BuddyMood } from '@/components/buddy/look'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
 import { AppText } from '@/components/ui/AppText'
 import { Icon, type IconName } from '@/components/ui/Icon'
@@ -29,14 +28,14 @@ function StarterChip({ text, onPress }: { text: string; onPress: () => void }) {
 }
 
 /**
- * The web's empty conversation with a coworker (AgentChat): its buddy, an invitation, and the four
- * starter questions, each sent on a tap. A coworker turned off says that a message wakes it.
+ * The web's empty conversation with a coworker (AgentChat), under the face the header already shows:
+ * an invitation and the four starter questions, each sent on a tap. A coworker turned off says that a
+ * message wakes it.
  */
-export function CoworkerEmptyState({ agentId, mood, asleep, onSend }: { agentId: string; mood: BuddyMood; asleep: boolean; onSend: (text: string) => void }) {
+export function CoworkerEmptyState({ asleep, onSend }: { asleep: boolean; onSend: (text: string) => void }) {
     const t = useTranslations('mobileChat.empty')
     return (
         <View style={{ alignItems: 'center', gap: spacing.lg, paddingHorizontal: spacing.md }}>
-            <AgentBuddy agentId={agentId} size={96} mood={mood} />
             <View style={{ alignItems: 'center', gap: 2 }}>
                 <AppText variant="headline">{t('startTitle')}</AppText>
                 <AppText variant="callout" tone="muted" style={{ textAlign: 'center' }}>

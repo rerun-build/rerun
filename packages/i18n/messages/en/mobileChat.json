@@ -25,8 +25,6 @@
         "tooManyTitle": "Too many files",
         "computers": "Computers",
         "offline": "offline",
-        "placeholder": "@ coworker, / skill, # computer",
-        "placeholderNoSkill": "@ coworker, # computer",
         "commands": {
             "coworker": {
                 "menuLabel": "@ Mention a coworker",
@@ -50,7 +48,8 @@
                 "description": "Quick question, your coworker keeps working"
             }
         },
-        "defaultFor": "Default for {name}"
+        "defaultFor": "Default for {name}",
+        "request": "Write your request"
     },
     "desktop": {
         "connecting": "Connecting to the screen…",
@@ -180,11 +179,11 @@
         "deleteConversation": "Delete",
         "deleteFailed": "Could not delete",
         "deleteMessage": "Its messages are gone for good. Archive it instead to keep them.",
-        "deleteTitle": "Delete this thread?",
+        "deleteTitle": "Delete this conversation?",
         "general": "General",
         "generalActions": "General actions",
         "identityLabel": "{name}, {title}",
-        "newThread": "New thread",
+        "newThread": "New conversation",
         "rename": "Rename",
         "renameConversation": "Rename conversation",
         "renameFailed": "Could not rename",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "Clears your conversation.",
         "resetTitle": "Reset General?",
         "save": "Save",
-        "threadActions": "Thread actions",
-        "threads": "Threads",
-        "threadsWaiting": "Threads, {count} waiting on you"
+        "conversations": "Conversations",
+        "conversationsWaiting": "Conversations, {count} waiting on you",
+        "waitingOnYou": "Waiting on you"
     },
     "markdown": {
         "code": "code",
@@ -350,13 +349,13 @@
         "needs": "Needs you",
         "error": "Error",
         "running": "Running",
-        "open": "Open thread {title}",
+        "open": "Open conversation {title}",
         "opener": {
             "schedule": "Scheduled run · {name}",
             "trigger": "Webhook · {name}",
             "askedBy": "Asked by {name}",
             "askedByUnknown": "Asked by another coworker",
-            "started": "Started a thread"
+            "started": "Started a conversation"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "Wait for the reply to finish before changing a message.",
         "engineOutdated": "Update the machine of this workspace to edit messages.",
         "notReady": "This message is still being saved. Try again in a moment.",
-        "failed": "The message could not be changed. Try again."
+        "failed": "The message could not be changed. Try again.",
+        "select": "Select",
+        "share": "Share"
     },
     "fork": {
-        "forkedNew": "Forked to a new thread",
+        "forkedNew": "Forked to a new conversation",
         "open": "Open",
         "dismiss": "OK",
         "forkedFrom": "Forked from",
@@ -420,29 +421,12 @@
         "resumesOn": "resumes {date}, {time}",
         "resuming": "resuming now"
     },
-    "threadsSheet": {
-        "close": "Close",
-        "emptyDescription": "A thread opens when you start one, or when a routine or another coworker gives this one some work.",
-        "emptyTitle": "No threads yet",
-        "places": {
-            "needsYou": "Needs you",
-            "chats": "Chats",
-            "fromCoworkers": "From coworkers"
-        },
-        "placesLabel": "Places of the threads",
-        "emptyNeeds": "Nothing waits on you",
-        "emptyPlace": "No threads here yet",
-        "showOlder": "Show older threads",
-        "title": "Threads"
-    },
     "_context": {
         "origins.routeModelOn": "The model a chat runs on, then the name of the AI connection it runs through, as the user named it in AI providers (e.g. \"GPT-6 Astra on OpenAI\"). Keep {connection} as it is.",
         "pane.attachConnectionLost": "Body of the alert titled pane.attachFailed, when the phone lost the server in the middle of sending the files (a weak mobile network, a large file).",
         "messageActions.editHint": "Above the message box while the user edits a message they sent: sending it removes every message after it and the coworker answers again.",
         "messageActions.deleteUserDescription": "{name} is the coworker's name. The message deleted is one the user wrote.",
         "messageActions.deleteReplyDescription": "{name} is the coworker's name. The message deleted is one of the coworker's replies.",
-        "composer.placeholder": "Empty message box of the chat, on a phone: keep it short, one line. The symbols @, / and # stay as they are; coworker and skill stay in English.",
-        "composer.placeholderNoSkill": "Same as composer.placeholder for the Chief of Staff, which has no skill: no / part.",
         "messages.relayedFor": "Under a message the Chief of Staff sent into a coworker's conversation in a person's name, answering the coworker's card for them. {name} is the Chief of Staff's own name when the workspace gave it one, {person} the first name of that person.",
         "foreman.away.none.body": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one).",
         "foreman.away.onboarding.body": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one).",
@@ -466,10 +450,10 @@
         "empty.team.handOff.prefill": "Prefilled in the composer: the start of the user's own sentence to the assistant. {mention} is a coworker's handle, like @scout. Keep the trailing space.",
         "empty.team.checkWorking.send": "Sent as the user's own message to the assistant. {mention} is a coworker's handle, like @scout. Same for checkIdle.send.",
         "empty.team.template.send": "Sent as the user's own message to the assistant when the row is tapped. Same for guide.send.",
-        "threadBranch.open": "Accessibility label of a thread row in the coworker's General conversation. {title} is the thread's title.",
-        "threadBranch.opener.askedBy": "Stands in for the first message of a thread another coworker asked for. {name} is that coworker's name.",
-        "threadBranch.opener.schedule": "Stands in for the first message of a thread a schedule started. {name} is the routine's name.",
-        "threadBranch.opener.trigger": "Stands in for the first message of a thread a webhook started. {name} is the trigger's name.",
+        "threadBranch.open": "Accessibility label of a conversation row in the coworker's General conversation. {title} is the conversation's title.",
+        "threadBranch.opener.askedBy": "Stands in for the first message of a conversation another coworker asked for. {name} is that coworker's name.",
+        "threadBranch.opener.schedule": "Stands in for the first message of a conversation a schedule started. {name} is the routine's name.",
+        "threadBranch.opener.trigger": "Stands in for the first message of a conversation a webhook started. {name} is the trigger's name.",
         "browser.pageActions": "Accessibility label of the menu button of the app's in-app web browser. {host} is the web address of the page shown, like notion.so.",
         "browser.openInBrowser": "Menu item: opens the page in the phone's own web browser (Safari, Chrome), where the person is signed in.",
         "browser.brand": "Name of the app, shown under a web page opened in the app, beside the coworker who wrote the link. Keep {brand}: it becomes the product name.",
@@ -484,9 +468,6 @@
         "limitPause.resumesAt": "Part of a thin line across the chat after '<plan> usage limit reached ·': the AI subscription ran out and the coworker carries on by itself at {time} (e.g. 4:40 PM). Lowercase, no final period.",
         "limitPause.resumesOn": "Same as limitPause.resumesAt when the reset is on another day: {date} is a short date (e.g. Dec 6).",
         "limitPause.resuming": "Same line, once the reset time has passed and the coworker is about to carry on.",
-        "header.threadsWaiting": "Accessibility label of the button that opens the list of a coworker's threads, with how many need an answer, an approval or a fix from the person.",
-        "threadsSheet.places.needsYou": "Place of the threads waiting on the person: a question, an approval, or a run that failed.",
-        "threadsSheet.placesLabel": "Accessibility label of the row of chips that sorts a coworker’s threads (needs you, chats, from coworkers, one per routine).",
         "call.noMachine": "Tooltip of the disabled Call button when the workspace has no machine running its coworkers yet.",
         "call.thinking": "Status under the coworker on a phone call while it works on the answer.",
         "call.ack1": "Short spoken acknowledgement the coworker says out loud on a phone call while its answer is not ready. Keep it as short and natural as a person on the phone would say it.",
@@ -523,5 +504,53 @@
     "paused": {
         "title": "{name} is paused",
         "body": "Your plan has no free coworker slot. Change it on rerun.build."
+    },
+    "panel": {
+        "title": "Conversations",
+        "new": "New conversation",
+        "back": "Conversations",
+        "search": "Search",
+        "filters": {
+            "all": "All",
+            "chats": "Chats",
+            "automatic": "Automatic"
+        },
+        "sections": {
+            "today": "Today",
+            "yesterday": "Yesterday",
+            "week": "Previous 7 days",
+            "older": "Older",
+            "routines": "Routines and triggers",
+            "fromCoworkers": "From coworkers"
+        },
+        "results": "{count, plural, one {# result} other {# results}}",
+        "noMatch": "No conversation is called “{query}”.",
+        "emptyTitle": "No conversations yet",
+        "emptyDescription": "A conversation keeps a request apart from General.",
+        "waiting": "Waiting on you",
+        "running": "Running",
+        "handedBy": "{title}, handed over by {from}",
+        "runs": "{count, plural, one {# run} other {# runs}}",
+        "showOlder": "Show older conversations",
+        "close": "Close conversations"
+    },
+    "reactions": {
+        "close": "Close",
+        "more": "More emojis",
+        "chip": "{emoji}, {count, plural, one {# person} other {# people}}{mine, select, true {, you included} other {}}",
+        "names": {
+            "thumbsUp": "Thumbs up",
+            "heart": "Heart",
+            "laugh": "Laugh",
+            "surprise": "Surprise",
+            "sad": "Sad",
+            "thanks": "Thanks",
+            "fire": "Fire",
+            "party": "Party"
+        },
+        "react": "Add a reaction",
+        "recent": "Recent",
+        "title": "Reactions",
+        "all": "All"
     }
 }

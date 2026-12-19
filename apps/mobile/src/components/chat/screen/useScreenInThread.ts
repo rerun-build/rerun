@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-import { CHAT_HEADER_HEIGHT } from '../ChatHeader'
+import { FOLDED_HEADER_HEIGHT } from '../ChatHeader'
 import { seenInThread } from './seen-in-thread'
 import { useAgentScreen } from './useAgentScreen'
 
@@ -33,7 +33,7 @@ export function useScreenInThread({ agentId, shown, takeover, focused, raisedAtR
     const [viewport, setViewport] = useState(0)
     const [threadTop, setThreadTop] = useState(0)
     const [box, setBox] = useState<{ y: number; height: number } | null>(null)
-    const visibleTop = scrollTop + raisedAtRest + topInset + CHAT_HEADER_HEIGHT + SEEN_BAND
+    const visibleTop = scrollTop + raisedAtRest + topInset + FOLDED_HEADER_HEIGHT + SEEN_BAND
     const visibleBottom = scrollTop + viewport - footerHeight
     const seen = !box || seenInThread({ top: threadTop + box.y, bottom: threadTop + box.y + box.height }, { top: visibleTop, bottom: visibleBottom })
     const floating = inThread && screen.status === 'live' && !seen && focused

@@ -25,8 +25,6 @@
         "tooManyTitle": "Слишком много файлов",
         "computers": "Компьютеры",
         "offline": "не в сети",
-        "placeholder": "@ коллега, / навык, # компьютер",
-        "placeholderNoSkill": "@ коллега, # компьютер",
         "commands": {
             "coworker": {
                 "menuLabel": "@ Упомянуть коллегу",
@@ -50,7 +48,8 @@
                 "description": "Быстрый вопрос, коллега продолжает работу"
             }
         },
-        "defaultFor": "По умолчанию для {name}"
+        "defaultFor": "По умолчанию для {name}",
+        "request": "Напишите свой запрос"
     },
     "desktop": {
         "connecting": "Подключаемся к экрану…",
@@ -180,11 +179,11 @@
         "deleteConversation": "Удалить",
         "deleteFailed": "Не удалось удалить",
         "deleteMessage": "Сообщения будут удалены навсегда. Архивируйте ветку, чтобы их сохранить.",
-        "deleteTitle": "Удалить эту ветку?",
+        "deleteTitle": "Удалить эту беседу?",
         "general": "Общий чат",
         "generalActions": "Действия с общим чатом",
         "identityLabel": "{name}, {title}",
-        "newThread": "Новая ветка",
+        "newThread": "Новая беседа",
         "rename": "Переименовать",
         "renameConversation": "Переименовать разговор",
         "renameFailed": "Не удалось переименовать",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "Ваш разговор будет очищен.",
         "resetTitle": "Сбросить общий чат?",
         "save": "Сохранить",
-        "threadActions": "Действия с веткой",
-        "threads": "Ветки",
-        "threadsWaiting": "Ветки, ждут вас: {count}"
+        "conversations": "Беседы",
+        "conversationsWaiting": "Беседы, ждут вас: {count}",
+        "waitingOnYou": "Ждёт вас"
     },
     "markdown": {
         "code": "код",
@@ -350,13 +349,13 @@
         "needs": "Нужны вы",
         "error": "Ошибка",
         "running": "Выполняется",
-        "open": "Открыть ветку {title}",
+        "open": "Открыть беседу {title}",
         "opener": {
             "schedule": "Запуск по расписанию · {name}",
             "trigger": "Вебхук · {name}",
             "askedBy": "Запрос: {name}",
             "askedByUnknown": "Запрос другого коллеги",
-            "started": "Начата ветка"
+            "started": "Начата беседа"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "Дождитесь конца ответа, прежде чем менять сообщение.",
         "engineOutdated": "Обновите машину этого рабочего пространства, чтобы изменять сообщения.",
         "notReady": "Сообщение ещё сохраняется. Попробуйте через минуту.",
-        "failed": "Не удалось изменить сообщение. Попробуйте ещё раз."
+        "failed": "Не удалось изменить сообщение. Попробуйте ещё раз.",
+        "select": "Выбрать",
+        "share": "Поделиться"
     },
     "fork": {
-        "forkedNew": "Создана новая ветка",
+        "forkedNew": "Ветка перенесена в новую беседу",
         "open": "Открыть",
         "dismiss": "OK",
         "forkedFrom": "Ответвлено от",
@@ -419,21 +420,6 @@
         "resumesAt": "продолжит в {time}",
         "resumesOn": "продолжит {date}, {time}",
         "resuming": "продолжает сейчас"
-    },
-    "threadsSheet": {
-        "close": "Закрыть",
-        "emptyDescription": "Ветка появляется, когда вы её начинаете или когда рутина либо другой коллега даёт этому коллеге работу.",
-        "emptyTitle": "Веток пока нет",
-        "places": {
-            "needsYou": "Нужны вы",
-            "chats": "Чаты",
-            "fromCoworkers": "От коллег"
-        },
-        "placesLabel": "Разделы веток",
-        "emptyNeeds": "Вас никто не ждёт",
-        "emptyPlace": "Здесь пока нет веток",
-        "showOlder": "Показать старые ветки",
-        "title": "Ветки"
     },
     "call": {
         "call": "Позвонить",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} на паузе",
         "body": "В вашем тарифе нет свободного места для коллеги. Измените тариф на rerun.build."
+    },
+    "panel": {
+        "title": "Беседы",
+        "new": "Новая беседа",
+        "back": "Беседы",
+        "search": "Поиск",
+        "filters": {
+            "all": "Все",
+            "chats": "Чаты",
+            "automatic": "Автоматические"
+        },
+        "sections": {
+            "today": "Сегодня",
+            "yesterday": "Вчера",
+            "week": "Предыдущие 7 дней",
+            "older": "Более старые",
+            "routines": "Рутины и триггеры",
+            "fromCoworkers": "От коллег"
+        },
+        "results": "Результатов: {count, plural, other {#}}",
+        "noMatch": "Беседы «{query}» нет.",
+        "emptyTitle": "Бесед пока нет",
+        "emptyDescription": "Беседа отделяет запрос от General.",
+        "waiting": "Ждёт вас",
+        "running": "Выполняется",
+        "handedBy": "{title}, передал(а) {from}",
+        "runs": "Запусков: {count, plural, other {#}}",
+        "showOlder": "Показать более старые беседы",
+        "close": "Закрыть беседы"
+    },
+    "reactions": {
+        "close": "Закрыть",
+        "more": "Другие эмодзи",
+        "chip": "{emoji}, {count, plural, one {# человек} few {# человека} many {# человек} other {# человека}}{mine, select, true {, включая вас} other {}}",
+        "names": {
+            "thumbsUp": "Большой палец вверх",
+            "heart": "Сердце",
+            "laugh": "Смех",
+            "surprise": "Удивление",
+            "sad": "Грусть",
+            "thanks": "Спасибо",
+            "fire": "Огонь",
+            "party": "Праздник"
+        },
+        "react": "Добавить реакцию",
+        "recent": "Недавние",
+        "title": "Реакции",
+        "all": "Все"
     }
 }

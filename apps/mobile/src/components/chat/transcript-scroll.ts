@@ -6,6 +6,7 @@ import type { useThreadScroll } from './useThreadScroll'
 
 type TranscriptScrollParts = {
     thread: ReturnType<typeof useThreadScroll>
+    header: { onScroll: (offsetY: number) => void }
     above: ReturnType<typeof useReadAbove>
     liveScreen: ReturnType<typeof useScreenInThread>
     // The turns above are measured only once the transcript is drawn and no older page is on its way.
@@ -14,12 +15,13 @@ type TranscriptScrollParts = {
 }
 
 // The handlers of the transcript's ScrollView: each event goes to the position of the thread, to the
-// reading of the turns above it and to the coworker's live screen.
-export function transcriptScrollProps({ thread, above, liveScreen, readsAbove, onContentSize }: TranscriptScrollParts) {
+// fold of the header, to the reading of the turns above it and to the coworker's live screen.
+export function transcriptScrollProps({ thread, header, above, liveScreen, readsAbove, onContentSize }: TranscriptScrollParts) {
     return {
         onScroll: ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
             thread.onScroll(nativeEvent)
             const { contentOffset, layoutMeasurement } = nativeEvent
+            header.onScroll(contentOffset.y)
             // A screen from the top of what is drawn, the stretch before it comes in above.
             // Past what the phone holds, the turns before it are read from the hub, then drawn the same way.
             above.onScroll(contentOffset.y, nativeEvent.contentSize.height, layoutMeasurement.height)

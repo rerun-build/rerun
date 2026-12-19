@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, mobileApi, type ActiveRun } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, mobileApi, type ActiveRun, type MessageReaction } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { randomUUID } from 'expo-crypto'
 
@@ -11,7 +11,7 @@ import { stopForeman } from '@/api/foreman'
 export type TranscriptRead = { messages: UIMessage[] | null; etag: string | null; updatedAt: string | null }
 
 // A page of the conversation, as `fetchConversationPage` reads it.
-export type TranscriptPageRead = { messages: UIMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null }
+export type TranscriptPageRead = { messages: UIMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null; reactions?: Record<string, MessageReaction[]> }
 
 // Where one conversation is sent, read back and stopped. A coworker talks through /api/chat and the
 // hub names a new conversation in a header; the Foreman has its own route and is handed the id of

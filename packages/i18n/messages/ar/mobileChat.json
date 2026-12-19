@@ -25,8 +25,6 @@
         "tooManyTitle": "ملفات كثيرة جدًا",
         "computers": "الأجهزة",
         "offline": "غير متصل",
-        "placeholder": "@ زميل، / مهارة، # جهاز",
-        "placeholderNoSkill": "@ زميل، # جهاز",
         "commands": {
             "coworker": {
                 "menuLabel": "@ الإشارة إلى زميل",
@@ -50,7 +48,8 @@
                 "description": "سؤال سريع، ويواصل زميلك عمله"
             }
         },
-        "defaultFor": "افتراضي لـ {name}"
+        "defaultFor": "افتراضي لـ {name}",
+        "request": "اكتب طلبك"
     },
     "desktop": {
         "connecting": "جارٍ الاتصال بالشاشة…",
@@ -180,11 +179,11 @@
         "deleteConversation": "حذف",
         "deleteFailed": "تعذّر الحذف",
         "deleteMessage": "ستُحذف رسائلها نهائيًا. أرشفها بدلًا من ذلك للاحتفاظ بها.",
-        "deleteTitle": "حذف هذه السلسلة؟",
+        "deleteTitle": "حذف هذه المحادثة؟",
         "general": "عام",
         "generalActions": "إجراءات عام",
         "identityLabel": "{name}، {title}",
-        "newThread": "سلسلة جديدة",
+        "newThread": "محادثة جديدة",
         "rename": "إعادة تسمية",
         "renameConversation": "إعادة تسمية المحادثة",
         "renameFailed": "تعذّرت إعادة التسمية",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "تمسح محادثتك.",
         "resetTitle": "إعادة تعيين عام؟",
         "save": "حفظ",
-        "threadActions": "إجراءات السلسلة",
-        "threads": "السلاسل",
-        "threadsWaiting": "السلاسل، {count} بانتظارك"
+        "conversations": "المحادثات",
+        "conversationsWaiting": "المحادثات، {count} بانتظارك",
+        "waitingOnYou": "بانتظارك"
     },
     "markdown": {
         "code": "شيفرة",
@@ -350,13 +349,13 @@
         "needs": "بانتظارك",
         "error": "خطأ",
         "running": "قيد التشغيل",
-        "open": "فتح السلسلة {title}",
+        "open": "فتح المحادثة {title}",
         "opener": {
             "schedule": "تشغيل مجدول · {name}",
             "trigger": "خطاف ويب · {name}",
             "askedBy": "طلبها {name}",
             "askedByUnknown": "طلبها زميل آخر",
-            "started": "بدأ سلسلة"
+            "started": "بدأ محادثة"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "انتظر حتى ينتهي الرد قبل تغيير رسالة.",
         "engineOutdated": "حدّث جهاز مساحة العمل هذه لتعديل الرسائل.",
         "notReady": "لا يزال حفظ هذه الرسالة جاريًا. أعد المحاولة بعد قليل.",
-        "failed": "تعذّر تغيير الرسالة. أعد المحاولة."
+        "failed": "تعذّر تغيير الرسالة. أعد المحاولة.",
+        "select": "تحديد",
+        "share": "مشاركة"
     },
     "fork": {
-        "forkedNew": "تم التفريع إلى سلسلة جديدة",
+        "forkedNew": "تم التفرع إلى محادثة جديدة",
         "open": "فتح",
         "dismiss": "حسنًا",
         "forkedFrom": "متفرّع من",
@@ -419,21 +420,6 @@
         "resumesAt": "يستأنف عند {time}",
         "resumesOn": "يستأنف في {date}، {time}",
         "resuming": "يُستأنف الآن"
-    },
-    "threadsSheet": {
-        "close": "إغلاق",
-        "emptyDescription": "تُفتح سلسلة عندما تبدأ واحدة، أو عندما تُسند مهمة روتينية أو زميل آخر عملًا إلى هذا الزميل.",
-        "emptyTitle": "لا سلاسل بعد",
-        "places": {
-            "needsYou": "بانتظارك",
-            "chats": "الدردشات",
-            "fromCoworkers": "من الزملاء"
-        },
-        "placesLabel": "أماكن السلاسل",
-        "emptyNeeds": "لا شيء ينتظرك",
-        "emptyPlace": "لا سلاسل هنا بعد",
-        "showOlder": "عرض السلاسل الأقدم",
-        "title": "السلاسل"
     },
     "call": {
         "call": "اتصال",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} متوقف مؤقتًا",
         "body": "ليس في باقتك مكان شاغر لزميل. غيّرها على rerun.build."
+    },
+    "panel": {
+        "title": "المحادثات",
+        "new": "محادثة جديدة",
+        "back": "المحادثات",
+        "search": "بحث",
+        "filters": {
+            "all": "الكل",
+            "chats": "الدردشات",
+            "automatic": "تلقائي"
+        },
+        "sections": {
+            "today": "اليوم",
+            "yesterday": "أمس",
+            "week": "آخر 7 أيام",
+            "older": "أقدم",
+            "routines": "الروتينات والمشغّلات",
+            "fromCoworkers": "من الزملاء"
+        },
+        "results": "{count, plural, zero {#} one {1} two {2} few {# نتائج} other {#}}",
+        "noMatch": "لا توجد محادثة باسم «{query}».",
+        "emptyTitle": "لا توجد محادثات بعد",
+        "emptyDescription": "تفصل المحادثة الطلب عن المحادثة العامة.",
+        "waiting": "بانتظارك",
+        "running": "قيد التشغيل",
+        "handedBy": "{title}، أحالها {from}",
+        "runs": "{count, plural, zero {#} one {1} two {2} few {#} other {#}}",
+        "showOlder": "عرض المحادثات الأقدم",
+        "close": "إغلاق المحادثات"
+    },
+    "reactions": {
+        "close": "إغلاق",
+        "more": "رموز أخرى",
+        "chip": "{emoji}، {count, plural, zero {#} one {شخص} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}{mine, select, true {، وأنت} other {}}",
+        "names": {
+            "thumbsUp": "إعجاب",
+            "heart": "قلب",
+            "laugh": "ضحك",
+            "surprise": "دهشة",
+            "sad": "حزن",
+            "thanks": "شكرًا",
+            "fire": "نار",
+            "party": "احتفال"
+        },
+        "react": "إضافة تفاعل",
+        "recent": "الأخيرة",
+        "title": "التفاعلات",
+        "all": "الكل"
     }
 }

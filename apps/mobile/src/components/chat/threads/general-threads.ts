@@ -1,6 +1,6 @@
 import { isRunOf, needsHuman, routineRefOf, threadOriginOf, type Conversation, type RoutineRef, type SessionStatus, type ThreadOrigin, type ThreadRoutine } from '@rerun/contracts'
 
-export type ThreadItem = Pick<Conversation, 'title' | 'status' | 'source' | 'automationName' | 'outcome' | 'originAgentName'> & { id: string; createdAt: string; firstMessage?: string | null }
+export type ThreadItem = Pick<Conversation, 'title' | 'status' | 'source' | 'automationName' | 'outcome' | 'originAgentName' | 'originAgentId'> & { id: string; createdAt: string; firstMessage?: string | null }
 
 /**
  * The threads General hangs between its messages, as the web lists them: the coworker's
@@ -11,7 +11,7 @@ export function generalThreadsOf(conversations: readonly Conversation[]): Thread
     return conversations
         .flatMap(conversation =>
             conversation.kind === 'thread' && conversation.id && conversation.createdAt
-                ? [{ id: conversation.id, title: conversation.title, status: conversation.status, source: conversation.source, automationName: conversation.automationName, outcome: conversation.outcome, originAgentName: conversation.originAgentName, createdAt: conversation.createdAt, firstMessage: conversation.firstMessage }]
+                ? [{ id: conversation.id, title: conversation.title, status: conversation.status, source: conversation.source, automationName: conversation.automationName, outcome: conversation.outcome, originAgentName: conversation.originAgentName, originAgentId: conversation.originAgentId, createdAt: conversation.createdAt, firstMessage: conversation.firstMessage }]
                 : []
         )
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))

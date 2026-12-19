@@ -25,8 +25,6 @@
         "tooManyTitle": "Prea multe fișiere",
         "computers": "Calculatoare",
         "offline": "deconectat",
-        "placeholder": "@ coworker, / skill, # calculator",
-        "placeholderNoSkill": "@ coworker, # calculator",
         "commands": {
             "coworker": {
                 "menuLabel": "@ Menționați un coworker",
@@ -50,7 +48,8 @@
                 "description": "O întrebare rapidă, coworkerul continuă să lucreze"
             }
         },
-        "defaultFor": "Implicit pentru {name}"
+        "defaultFor": "Implicit pentru {name}",
+        "request": "Scrieți cererea dumneavoastră"
     },
     "desktop": {
         "connecting": "Se conectează la ecran…",
@@ -180,11 +179,11 @@
         "deleteConversation": "Ștergeți",
         "deleteFailed": "Ștergerea a eșuat",
         "deleteMessage": "Mesajele lui dispar definitiv. Arhivați-l în schimb pentru a le păstra.",
-        "deleteTitle": "Ștergeți acest fir?",
+        "deleteTitle": "Ștergeți această conversație?",
         "general": "General",
         "generalActions": "Acțiuni pentru General",
         "identityLabel": "{name}, {title}",
-        "newThread": "Fir nou",
+        "newThread": "Conversație nouă",
         "rename": "Redenumiți",
         "renameConversation": "Redenumiți conversația",
         "renameFailed": "Redenumirea a eșuat",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "Vă șterge conversația.",
         "resetTitle": "Resetați General?",
         "save": "Salvați",
-        "threadActions": "Acțiuni pentru fir",
-        "threads": "Fire",
-        "threadsWaiting": "Fire, {count} vă așteaptă"
+        "conversations": "Conversații",
+        "conversationsWaiting": "Conversații, {count} în așteptare",
+        "waitingOnYou": "În așteptare"
     },
     "markdown": {
         "code": "cod",
@@ -350,13 +349,13 @@
         "needs": "Vă așteaptă",
         "error": "Eroare",
         "running": "În curs",
-        "open": "Deschideți firul {title}",
+        "open": "Deschideți conversația {title}",
         "opener": {
             "schedule": "Rulare programată · {name}",
             "trigger": "Webhook · {name}",
             "askedBy": "Cerut de {name}",
             "askedByUnknown": "Cerut de alt coworker",
-            "started": "A pornit un fir"
+            "started": "A început o conversație"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "Așteptați să se termine răspunsul înainte să modificați un mesaj.",
         "engineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a edita mesaje.",
         "notReady": "Acest mesaj încă se salvează. Încercați din nou peste câteva momente.",
-        "failed": "Mesajul nu a putut fi modificat. Încercați din nou."
+        "failed": "Mesajul nu a putut fi modificat. Încercați din nou.",
+        "select": "Selectați",
+        "share": "Distribuiți"
     },
     "fork": {
-        "forkedNew": "Ramificat într-un fir nou",
+        "forkedNew": "Ramificat într-o conversație nouă",
         "open": "Deschideți",
         "dismiss": "OK",
         "forkedFrom": "Ramificat din",
@@ -419,21 +420,6 @@
         "resumesAt": "se reia la {time}",
         "resumesOn": "se reia pe {date}, {time}",
         "resuming": "se reia acum"
-    },
-    "threadsSheet": {
-        "close": "Închideți",
-        "emptyDescription": "Un fir se deschide când porniți unul sau când o rutină ori alt coworker îi dă de lucru acestui coworker.",
-        "emptyTitle": "Niciun fir deocamdată",
-        "places": {
-            "needsYou": "Vă așteaptă",
-            "chats": "Discuții",
-            "fromCoworkers": "De la coworkeri"
-        },
-        "placesLabel": "Locurile firelor",
-        "emptyNeeds": "Nimic nu vă așteaptă",
-        "emptyPlace": "Niciun fir aici deocamdată",
-        "showOlder": "Afișați firele mai vechi",
-        "title": "Fire"
     },
     "call": {
         "call": "Apel",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} este în pauză",
         "body": "Planul dumneavoastră nu are un loc liber pentru coworker. Schimbați-l pe rerun.build."
+    },
+    "panel": {
+        "title": "Conversații",
+        "new": "Conversație nouă",
+        "back": "Conversații",
+        "search": "Căutare",
+        "filters": {
+            "all": "Toate",
+            "chats": "Chaturi",
+            "automatic": "Automate"
+        },
+        "sections": {
+            "today": "Astăzi",
+            "yesterday": "Ieri",
+            "week": "Ultimele 7 zile",
+            "older": "Mai vechi",
+            "routines": "Rutine și declanșatoare",
+            "fromCoworkers": "De la coworkeri"
+        },
+        "results": "{count, plural, one{# rezultat} few{# rezultate} other{# rezultate}}",
+        "noMatch": "Nicio conversație nu se numește „{query}”.",
+        "emptyTitle": "Nicio conversație încă",
+        "emptyDescription": "O conversație ține o cerere separat de General.",
+        "waiting": "În așteptare",
+        "running": "În rulare",
+        "handedBy": "{title}, predată de {from}",
+        "runs": "{count, plural, one{# rulare} few{# rulări} other{# rulări}}",
+        "showOlder": "Afișați conversațiile mai vechi",
+        "close": "Închideți conversațiile"
+    },
+    "reactions": {
+        "close": "Închideți",
+        "more": "Mai multe emoji-uri",
+        "chip": "{emoji}, {count, plural, one {# persoană} few {# persoane} other {# de persoane}}{mine, select, true {, inclusiv dumneavoastră} other {}}",
+        "names": {
+            "thumbsUp": "Aprobare",
+            "heart": "Inimă",
+            "laugh": "Râs",
+            "surprise": "Surprindere",
+            "sad": "Tristețe",
+            "thanks": "Mulțumiri",
+            "fire": "Foc",
+            "party": "Sărbătoare"
+        },
+        "react": "Adăugați o reacție",
+        "recent": "Recente",
+        "title": "Reacții",
+        "all": "Toate"
     }
 }

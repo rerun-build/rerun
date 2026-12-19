@@ -25,8 +25,6 @@
         "tooManyTitle": "Quá nhiều file",
         "computers": "Máy tính",
         "offline": "ngoại tuyến",
-        "placeholder": "@ coworker, / skill, # máy tính",
-        "placeholderNoSkill": "@ coworker, # máy tính",
         "commands": {
             "coworker": {
                 "menuLabel": "@ Nhắc một coworker",
@@ -50,7 +48,8 @@
                 "description": "Câu hỏi nhanh, coworker của bạn vẫn tiếp tục làm việc"
             }
         },
-        "defaultFor": "Mặc định cho {name}"
+        "defaultFor": "Mặc định cho {name}",
+        "request": "Nhập yêu cầu của bạn"
     },
     "desktop": {
         "connecting": "Đang kết nối với màn hình…",
@@ -180,11 +179,11 @@
         "deleteConversation": "Xóa",
         "deleteFailed": "Không thể xóa",
         "deleteMessage": "Các tin nhắn của nó sẽ mất vĩnh viễn. Hãy lưu trữ thay vì xóa để giữ lại.",
-        "deleteTitle": "Xóa chuỗi trò chuyện này?",
+        "deleteTitle": "Xóa cuộc trò chuyện này?",
         "general": "Chung",
         "generalActions": "Hành động của Chung",
         "identityLabel": "{name}, {title}",
-        "newThread": "Chuỗi trò chuyện mới",
+        "newThread": "Cuộc trò chuyện mới",
         "rename": "Đổi tên",
         "renameConversation": "Đổi tên cuộc trò chuyện",
         "renameFailed": "Không thể đổi tên",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "Xóa cuộc trò chuyện của bạn.",
         "resetTitle": "Đặt lại Chung?",
         "save": "Lưu",
-        "threadActions": "Thao tác với chuỗi trò chuyện",
-        "threads": "Cuộc trò chuyện",
-        "threadsWaiting": "Cuộc trò chuyện, {count} đang chờ bạn"
+        "conversations": "Cuộc trò chuyện",
+        "conversationsWaiting": "Cuộc trò chuyện, {count} đang chờ bạn",
+        "waitingOnYou": "Đang chờ bạn"
     },
     "markdown": {
         "code": "code",
@@ -350,13 +349,13 @@
         "needs": "Cần bạn",
         "error": "Lỗi",
         "running": "Đang chạy",
-        "open": "Mở luồng {title}",
+        "open": "Mở cuộc trò chuyện {title}",
         "opener": {
             "schedule": "Lượt chạy theo lịch · {name}",
             "trigger": "Webhook · {name}",
             "askedBy": "Được {name} yêu cầu",
             "askedByUnknown": "Được một coworker khác yêu cầu",
-            "started": "Đã bắt đầu một luồng"
+            "started": "Đã bắt đầu một cuộc trò chuyện"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "Hãy chờ câu trả lời hoàn tất trước khi thay đổi một tin nhắn.",
         "engineOutdated": "Hãy cập nhật máy chủ của workspace này để sửa tin nhắn.",
         "notReady": "Tin nhắn này vẫn đang được lưu. Hãy thử lại sau ít phút.",
-        "failed": "Không thể thay đổi tin nhắn. Hãy thử lại."
+        "failed": "Không thể thay đổi tin nhắn. Hãy thử lại.",
+        "select": "Chọn",
+        "share": "Chia sẻ"
     },
     "fork": {
-        "forkedNew": "Đã tách sang chuỗi trò chuyện mới",
+        "forkedNew": "Đã tách sang một cuộc trò chuyện mới",
         "open": "Mở",
         "dismiss": "OK",
         "forkedFrom": "Tách nhánh từ",
@@ -419,21 +420,6 @@
         "resumesAt": "tiếp tục lúc {time}",
         "resumesOn": "tiếp tục {date}, {time}",
         "resuming": "đang tiếp tục"
-    },
-    "threadsSheet": {
-        "close": "Đóng",
-        "emptyDescription": "Một luồng sẽ mở khi bạn bắt đầu một luồng, hoặc khi một tác vụ định kỳ hay một coworker khác giao việc cho coworker này.",
-        "emptyTitle": "Chưa có luồng nào",
-        "places": {
-            "needsYou": "Cần bạn",
-            "chats": "Chat",
-            "fromCoworkers": "Từ coworker"
-        },
-        "placesLabel": "Vị trí của các luồng",
-        "emptyNeeds": "Không có gì đang chờ bạn",
-        "emptyPlace": "Chưa có luồng nào ở đây",
-        "showOlder": "Hiện các luồng cũ hơn",
-        "title": "Luồng"
     },
     "call": {
         "call": "Gọi",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name} đang tạm dừng",
         "body": "Gói của bạn không còn chỗ trống cho coworker. Hãy đổi gói trên rerun.build."
+    },
+    "panel": {
+        "title": "Cuộc trò chuyện",
+        "new": "Cuộc trò chuyện mới",
+        "back": "Cuộc trò chuyện",
+        "search": "Tìm kiếm",
+        "filters": {
+            "all": "Tất cả",
+            "chats": "Chat",
+            "automatic": "Tự động"
+        },
+        "sections": {
+            "today": "Hôm nay",
+            "yesterday": "Hôm qua",
+            "week": "7 ngày trước",
+            "older": "Cũ hơn",
+            "routines": "Tác vụ định kỳ và trigger",
+            "fromCoworkers": "Từ coworker"
+        },
+        "results": "{count, plural, other {# kết quả}}",
+        "noMatch": "Không có cuộc trò chuyện nào tên “{query}”.",
+        "emptyTitle": "Chưa có cuộc trò chuyện nào",
+        "emptyDescription": "Một cuộc trò chuyện giữ yêu cầu tách khỏi General.",
+        "waiting": "Đang chờ bạn",
+        "running": "Đang chạy",
+        "handedBy": "{title}, được {from} chuyển giao",
+        "runs": "{count, plural, other {# lượt chạy}}",
+        "showOlder": "Xem các cuộc trò chuyện cũ hơn",
+        "close": "Đóng danh sách cuộc trò chuyện"
+    },
+    "reactions": {
+        "close": "Đóng",
+        "more": "Thêm emoji",
+        "chip": "{emoji}, {count, plural, other {# người}}{mine, select, true {, gồm cả bạn} other {}}",
+        "names": {
+            "thumbsUp": "Thích",
+            "heart": "Trái tim",
+            "laugh": "Cười",
+            "surprise": "Ngạc nhiên",
+            "sad": "Buồn",
+            "thanks": "Cảm ơn",
+            "fire": "Lửa",
+            "party": "Ăn mừng"
+        },
+        "react": "Thêm cảm xúc",
+        "recent": "Gần đây",
+        "title": "Cảm xúc",
+        "all": "Tất cả"
     }
 }

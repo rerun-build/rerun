@@ -8,6 +8,7 @@ import { useAuth } from '@/auth/AuthProvider'
 import type { HeaderConversation } from './ChatHeader'
 import { GENERAL_PAGE_ID, generalPaneKey, pageOf } from './conversation-pages'
 import { stateOf } from './conversation-sections'
+import type { ConversationActions } from './threads/ConversationLongPress'
 import { waitingThreadCount } from './threads/general-threads'
 import { opensGeneral, useThreadNavigation } from './threads/thread-navigation'
 import { useGeneralThreads } from './threads/useGeneralThreads'
@@ -65,9 +66,9 @@ export function useConversationPages(list: LiveConversations, { agentId, session
     const threadGone = useCallback(
         (id: string) => {
             forget(id)
-            backToGeneral()
+            if (id === conversationId) backToGeneral()
         },
-        [forget, backToGeneral]
+        [forget, backToGeneral, conversationId]
     )
     const threadArchive = useConversationArchive({ onGone: threadGone, reload })
 
@@ -113,7 +114,6 @@ export function useConversationPages(list: LiveConversations, { agentId, session
         openThread(id)
     }
 
-    const threadId = general ? null : conversationId
     const header: HeaderConversation = general ? { kind: 'general' } : { kind: 'thread', title: conversation?.title ?? null, loading: !!sessionId && !conversation && !loaded }
     const resumeOffer: { resume: ResumeChat; onContinue: (id: string) => void; onDismiss: () => void } | null = general && resume ? { resume, onContinue: continueResume, onDismiss: dismissResume } : null
 
@@ -129,17 +129,19 @@ export function useConversationPages(list: LiveConversations, { agentId, session
         initialSessionId: general ? generalId : sessionId,
         onSessionCreated: general ? onGeneralCreated : onThreadCreated,
         threadFeed: general ? generalThreads : undefined,
+        // Every thread of the coworker, read a page at a time: what the Conversations panel lists. `listed`:
+        // the list followed live, for the panel to read the runs of one routine over it.
+        threads: generalThreads,
+        listed: { conversations, complete: list.complete },
         waitingThreads: waitingThreadCount(generalThreads.threads),
         openThread,
         backToGeneral,
         resumeOffer,
         header,
-        threadActions: threadId
-            ? {
-                  onRenameSession: () => rename(threadId, conversation?.title ?? null),
-                  onArchiveSession: () => threadArchive.archive(threadId),
-                  onDeleteSession: () => threadArchive.remove(threadId),
-              }
-            : undefined,
+        conversationActions: {
+            onRename: (id: string, title: string) => rename(id, title),
+            onArchive: threadArchive.archive,
+            onDelete: threadArchive.remove,
+        } satisfies ConversationActions,
     }
 }

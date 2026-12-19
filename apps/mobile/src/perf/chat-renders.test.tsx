@@ -161,6 +161,8 @@ describeOnIos('a conversation of 200 messages', () => {
     it('redraws its messages within budget while the thread scrolls', async () => {
         await openLongConversation()
         const thread = screen.getByTestId('conversation-thread')
+        // The conversation opens on its last message, so its header is already folded when the person scrolls.
+        await fireEvent.scroll(thread, { nativeEvent: { contentOffset: { x: 0, y: 4000 }, contentSize: { width: 390, height: 20_000 }, layoutMeasurement: { width: 390, height: 844 } } })
         const counts = await measure('scrolling 10 events', async () => {
             for (let step = 1; step <= 10; step++) await fireEvent.scroll(thread, { nativeEvent: { contentOffset: { x: 0, y: 4000 - step * 120 }, contentSize: { width: 390, height: 20_000 }, layoutMeasurement: { width: 390, height: 844 } } })
         })

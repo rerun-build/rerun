@@ -14,11 +14,13 @@ import { useAgentModels } from '@/data/useAgentModels'
 // The pane and the header are stood in for: what is checked is the page, not what they draw.
 
 type PaneProps = Record<string, unknown> & { initialSessionId: string | null; onSessionCreated: (id: string) => void; onOpenThread?: (id: string) => void; aboveComposer?: unknown }
-type HeaderProps = Record<string, unknown> & { conversation: unknown; onBack?: () => void; onOpenDetails?: () => void; threads?: { waiting: number; onOpen: () => void }; onRenameSession?: () => void; onArchiveSession?: () => void; onDeleteSession?: () => void }
+type HeaderProps = Record<string, unknown> & { conversation: unknown; onBack?: () => void; onOpenDetails?: () => void; threads?: { waiting: number; onOpen?: () => void } }
+type PanelProps = { agentId: string; name: string; currentId: string | null; feed: unknown }
 type ListState = { conversations: Conversation[]; loaded: boolean; fresh: boolean; reload: () => Promise<unknown> }
 
 const mockPane = { props: null as PaneProps | null, mounts: [] as (string | null)[] }
 const mockHeader = { props: null as HeaderProps | null }
+const mockPanel = { props: null as PanelProps | null }
 const mockList = { state: null as unknown as ListState, set: (_next: ListState) => {} }
 const mockOpenChats = { resume: null as ResumeChat | null, options: null as unknown, agentId: null as string | null, select: jest.fn(), dismiss: jest.fn(), settle: jest.fn() }
 const mockThreads = { agentId: null as string | null, feed: { threads: [], olderLeft: false, loadingOlder: false, loadOlder: async () => {} } }
@@ -37,6 +39,13 @@ jest.mock('@/components/chat/ConversationPane', () => {
     }
     return { BLUR_ABOVE_FOOTER: 32, ConversationPane }
 })
+jest.mock('@/components/layout/SideShell', () => ({ SideShell: ({ panel, children }: { panel: unknown; children: unknown }) => [panel, children] }))
+jest.mock('@/components/chat/threads/ConversationsPanel', () => ({
+    ConversationsPanel: (props: PanelProps) => {
+        mockPanel.props = props
+        return null
+    },
+}))
 jest.mock('@/components/chat/ChatHeader', () => ({
     CHAT_HEADER_HEIGHT: 52,
     ChatHeader: (props: HeaderProps) => {
@@ -149,9 +158,6 @@ describe('a coworker’s chat', () => {
         expect(header().conversation).toEqual({ kind: 'general' })
         expect(header().onBack).toBe(mockChatBack)
         expect(header().threads?.waiting).toBe(0)
-        expect(header().onRenameSession).toBeUndefined()
-        expect(header().onArchiveSession).toBeUndefined()
-        expect(header().onDeleteSession).toBeUndefined()
         expect(mockOpenChats.options).toEqual({ openedOn: null, activeId: null })
         expect(pane().webUrl).toBe(`${WEB}${hubPath(mobilePages.webApp, {}, { agent: AGENT })}`)
     })
@@ -193,10 +199,7 @@ describe('a coworker’s chat', () => {
         expect(pane().focusMessageId).toBe('m9')
         expect(header().conversation).toEqual({ kind: 'thread', title: 'Invoices', loading: false })
         expect(header().running).toBe(true)
-        expect(header().threads).toBeUndefined()
-        expect(header().onRenameSession).toEqual(expect.any(Function))
-        expect(header().onArchiveSession).toEqual(expect.any(Function))
-        expect(header().onDeleteSession).toEqual(expect.any(Function))
+        expect(header().threads?.waiting).toBe(0)
         expect(mockOpenChats.options).toEqual({ openedOn: 't1', activeId: 't1' })
     })
 
@@ -219,15 +222,15 @@ describe('a coworker’s chat', () => {
         expect(router.replace).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'general', to: AGENT, general: 'g1', returning: '1' } })
     })
 
-    it('opens a thread of General, its details and its threads sheet', async () => {
+    it('opens a thread of General, its details, and holds its Conversations panel', async () => {
         listOf([general('g1')])
         await open('general')
         await act(async () => pane().onOpenThread!('t5'))
         expect(router.push).toHaveBeenLastCalledWith({ pathname: '/chat/[id]', params: { id: 't5', to: AGENT } })
         await act(async () => header().onOpenDetails!())
         expect(router.push).toHaveBeenLastCalledWith({ pathname: '/coworker/[id]', params: { id: AGENT, name: 'Pulse', from: 'chat' } })
-        await act(async () => header().threads!.onOpen())
-        expect(router.push).toHaveBeenLastCalledWith({ pathname: '/threads', params: { to: AGENT, name: 'Pulse' } })
+        expect(header().threads).toEqual({ waiting: 0 })
+        expect(mockPanel.props).toMatchObject({ agentId: AGENT, name: 'Pulse', currentId: null, feed: mockThreads.feed })
     })
 
     it('marks an unread thread read once it is on screen', async () => {
@@ -262,7 +265,6 @@ describe('a coworker’s chat', () => {
         expect(mockOpenChats.options).toEqual({ openedOn: 't9', activeId: 't9' })
         await act(async () => mockList.set({ ...mockList.state, conversations: [general('g1'), conversation('t9', { title: 'Refunds' })] }))
         expect(header().conversation).toEqual({ kind: 'thread', title: 'Refunds', loading: false })
-        expect(header().onRenameSession).toEqual(expect.any(Function))
     })
 
     it('keeps the pane of a General born from its first send, and its run', async () => {
@@ -339,8 +341,8 @@ describe('the Chief of Staff’s chat', () => {
         expect(jest.mocked(useAgentModels)).toHaveBeenLastCalledWith(FOREMAN_AGENT_ID)
         expect(header().conversation).toEqual({ kind: 'general' })
         expect(header().onBack).toBe(mockChatBack)
-        await act(async () => header().threads!.onOpen())
-        expect(router.push).toHaveBeenLastCalledWith({ pathname: '/threads', params: { name: 'Chief of Staff' } })
+        expect(header().threads).toEqual({ waiting: 0 })
+        expect(mockPanel.props).toMatchObject({ agentId: FOREMAN_AGENT_ID, name: 'Chief of Staff', currentId: null })
         await act(async () => header().onOpenDetails!())
         expect(router.push).toHaveBeenLastCalledWith({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: 'Chief of Staff', from: 'chat' } })
     })
@@ -366,7 +368,6 @@ describe('the Chief of Staff’s chat', () => {
         expect(pane().threadFeed).toBeUndefined()
         expect(header().conversation).toEqual({ kind: 'thread', title: 'Hiring plan', loading: false })
         expect(header().running).toBe(true)
-        expect(header().onRenameSession).toEqual(expect.any(Function))
         await act(async () => header().onBack!())
         expect(router.replace).toHaveBeenCalledWith({ pathname: '/chat/[id]', params: { id: 'general', returning: '1' } })
         await act(async () => pane().onOpenThread!('t2'))
@@ -416,16 +417,13 @@ describe('the Chief of Staff’s chat', () => {
         expect(pane().canAttach).toBe(false)
     })
 
-    it('sends a workspace still in its onboarding to the web, with no thread actions', async () => {
+    it('sends a workspace still in its onboarding to the web, with no conversations', async () => {
         listOf([general('g1'), conversation('t1')])
         hubSays({ surface: 'onboarding' })
         await open('t1')
         expect(screen.queryByTestId('conversation-pane')).toBeNull()
         expect(screen.getByText('Rerun is setting up your workspace')).toBeTruthy()
         expect(header().onOpenDetails).toBeUndefined()
-        expect(header().onRenameSession).toBeUndefined()
-        expect(header().onArchiveSession).toBeUndefined()
-        expect(header().onDeleteSession).toBeUndefined()
         expect(header().threads).toBeUndefined()
         expect(jest.mocked(useAgentModels)).toHaveBeenLastCalledWith(null)
     })

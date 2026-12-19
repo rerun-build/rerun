@@ -13,6 +13,7 @@ import { StartedByBanner, type StartedBy } from './origins/StartedByBanner'
 import type { ThreadItem } from './threads/general-threads'
 import { ThreadBranch } from './threads/ThreadBranch'
 import { TimedTurns } from './TimedTurns'
+import type { MessageRect } from './reactions/MessagePressOverlay'
 
 type TranscriptProps = {
     messages: UIMessage[]
@@ -40,7 +41,7 @@ type TranscriptProps = {
     threadRows: { leading: ThreadItem[]; after: Map<number, ThreadItem[]> }
     onOpenThread: (sessionId: string) => void
     // The long press of a message: Copy, Fork and Delete alone in the Chief of Staff's conversations.
-    onMessageActions?: (message: UIMessage) => void
+    onMessageActions?: (message: UIMessage, rect: MessageRect) => void
     // The message a mention opened the conversation on, held by `focusRef` for the pane to scroll to.
     focusMessageId?: string
     focusRef?: RefObject<ViewInstance | null>

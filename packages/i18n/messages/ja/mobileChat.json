@@ -25,8 +25,6 @@
         "tooManyTitle": "ファイルが多すぎます",
         "computers": "コンピューター",
         "offline": "オフライン",
-        "placeholder": "@ コワーカー、/ スキル、# コンピューター",
-        "placeholderNoSkill": "@ コワーカー、# コンピューター",
         "commands": {
             "coworker": {
                 "menuLabel": "@ コワーカーをメンション",
@@ -50,7 +48,8 @@
                 "description": "ちょっとした質問。コワーカーは作業を続けます"
             }
         },
-        "defaultFor": "{name}のデフォルト"
+        "defaultFor": "{name}のデフォルト",
+        "request": "リクエストを入力"
     },
     "desktop": {
         "connecting": "画面に接続しています…",
@@ -180,11 +179,11 @@
         "deleteConversation": "削除",
         "deleteFailed": "削除できませんでした",
         "deleteMessage": "メッセージは完全に削除されます。残したい場合はアーカイブしてください。",
-        "deleteTitle": "このスレッドを削除しますか？",
+        "deleteTitle": "この会話を削除しますか？",
         "general": "全般",
         "generalActions": "全般の操作",
         "identityLabel": "{name}、{title}",
-        "newThread": "新しいスレッド",
+        "newThread": "新しい会話",
         "rename": "名前を変更",
         "renameConversation": "会話の名前を変更",
         "renameFailed": "名前を変更できませんでした",
@@ -195,9 +194,9 @@
         "resetMessageOwn": "あなたの会話を消去します。",
         "resetTitle": "全般をリセットしますか？",
         "save": "保存",
-        "threadActions": "スレッドの操作",
-        "threads": "スレッド",
-        "threadsWaiting": "スレッド、{count}件があなたを待っています"
+        "conversations": "会話",
+        "conversationsWaiting": "会話、{count} 件が対応待ち",
+        "waitingOnYou": "対応待ち"
     },
     "markdown": {
         "code": "コード",
@@ -350,13 +349,13 @@
         "needs": "要対応",
         "error": "エラー",
         "running": "実行中",
-        "open": "スレッド「{title}」を開く",
+        "open": "会話 {title} を開く",
         "opener": {
             "schedule": "スケジュール実行・{name}",
             "trigger": "Webhook・{name}",
             "askedBy": "{name}からの依頼",
             "askedByUnknown": "別のコワーカーからの依頼",
-            "started": "スレッドを開始しました"
+            "started": "会話を開始しました"
         }
     },
     "voice": {
@@ -406,10 +405,12 @@
         "busy": "メッセージを変更する前に、返信が終わるまでお待ちください。",
         "engineOutdated": "メッセージを編集するには、このワークスペースのマシンを更新してください。",
         "notReady": "このメッセージはまだ保存中です。しばらくしてからもう一度お試しください。",
-        "failed": "メッセージを変更できませんでした。もう一度お試しください。"
+        "failed": "メッセージを変更できませんでした。もう一度お試しください。",
+        "select": "選択",
+        "share": "共有"
     },
     "fork": {
-        "forkedNew": "新しいスレッドにフォークしました",
+        "forkedNew": "新しい会話に分岐しました",
         "open": "開く",
         "dismiss": "OK",
         "forkedFrom": "フォーク元",
@@ -419,21 +420,6 @@
         "resumesAt": "{time}に再開",
         "resumesOn": "{date} {time}に再開",
         "resuming": "まもなく再開"
-    },
-    "threadsSheet": {
-        "close": "閉じる",
-        "emptyDescription": "スレッドは、あなたが開始したとき、またはルーティンや別のコワーカーがこのコワーカーに仕事を任せたときに開きます。",
-        "emptyTitle": "スレッドはまだありません",
-        "places": {
-            "needsYou": "要対応",
-            "chats": "チャット",
-            "fromCoworkers": "コワーカーから"
-        },
-        "placesLabel": "スレッドの場所",
-        "emptyNeeds": "対応待ちのものはありません",
-        "emptyPlace": "ここにはまだスレッドがありません",
-        "showOlder": "以前のスレッドを表示",
-        "title": "スレッド"
     },
     "call": {
         "call": "通話",
@@ -462,5 +448,53 @@
     "paused": {
         "title": "{name}は一時停止中です",
         "body": "現在のプランには空きのコワーカー枠がありません。rerun.buildで変更してください。"
+    },
+    "panel": {
+        "title": "会話",
+        "new": "新しい会話",
+        "back": "会話",
+        "search": "検索",
+        "filters": {
+            "all": "すべて",
+            "chats": "チャット",
+            "automatic": "自動"
+        },
+        "sections": {
+            "today": "今日",
+            "yesterday": "昨日",
+            "week": "過去7日間",
+            "older": "それ以前",
+            "routines": "ルーティンとトリガー",
+            "fromCoworkers": "コワーカーから"
+        },
+        "results": "{count, plural, other {# 件の結果}}",
+        "noMatch": "「{query}」という会話はありません。",
+        "emptyTitle": "まだ会話はありません",
+        "emptyDescription": "会話を使うと、リクエストを General から分けられます。",
+        "waiting": "対応待ち",
+        "running": "実行中",
+        "handedBy": "{title}、{from} から引き継ぎ",
+        "runs": "{count, plural, other {# 回の実行}}",
+        "showOlder": "以前の会話を表示",
+        "close": "会話を閉じる"
+    },
+    "reactions": {
+        "close": "閉じる",
+        "more": "その他の絵文字",
+        "chip": "{emoji}、{count, plural, other {# 人}}{mine, select, true {（自分を含む）} other {}}",
+        "names": {
+            "thumbsUp": "いいね",
+            "heart": "ハート",
+            "laugh": "笑い",
+            "surprise": "驚き",
+            "sad": "悲しい",
+            "thanks": "ありがとう",
+            "fire": "炎",
+            "party": "お祝い"
+        },
+        "react": "リアクションを追加",
+        "recent": "最近使用",
+        "title": "リアクション",
+        "all": "すべて"
     }
 }

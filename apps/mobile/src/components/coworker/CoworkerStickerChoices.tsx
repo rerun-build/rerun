@@ -1,24 +1,24 @@
-import { COWORKER_STICKER_SIZE, firstEmoji, matchesEveryWord, STICKER_EMOJI_COUNT, STICKER_PICTURE_MAX_CHARS, stickerEmojiCategories, type CoworkerSticker, type StickerEmojiCategory, type StickerIconPage } from '@rerun/contracts'
+import { COWORKER_STICKER_SIZE, STICKER_PICTURE_MAX_CHARS, type CoworkerSticker, type StickerIconPage } from '@rerun/contracts'
 import { File } from 'expo-file-system'
 import * as ImagePicker from 'expo-image-picker'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Image, Text, TextInput, View } from 'react-native'
+import { Image, View } from 'react-native'
 import { SvgXml } from 'react-native-svg'
 import { useTranslations } from 'use-intl'
 
-import { Cell, Cells, ChoicesTitle, SkeletonCells } from '@/components/coworker/look-cells'
+import { EmojiPicker } from '@/components/coworker/EmojiPicker'
+import { ChoiceGrid, ChoiceSearch, NoChoice, type GridItem } from '@/components/coworker/choice-grid'
+import { SkeletonCells } from '@/components/coworker/look-cells'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { useTheme } from '@/theme/theme'
-import { fonts, radius, spacing } from '@/theme/tokens'
+import { radius, spacing } from '@/theme/tokens'
 
 type Source = 'icons' | 'emoji' | 'picture'
 
 const COLUMNS = 6
-// Drawn a page at a time as the sheet scrolls, as on the web: the whole set at once would stall it.
-const EMOJI_PAGE = 120
 const SKELETON_CELLS = 24
 const SEARCH_DELAY_MS = 250
 
@@ -43,49 +43,9 @@ function useSearch(query: string): string {
     return settled
 }
 
-function SearchField({ value, onChange, placeholder }: { value: string; onChange: (text: string) => void; placeholder: string }) {
-    const theme = useTheme()
-    return (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: 40, paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: theme.muted }}>
-            <Icon name="search" size={15} color={theme.mutedForeground} />
-            <TextInput testID="sticker-search" value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor={theme.mutedForeground} autoCorrect={false} autoCapitalize="none" returnKeyType="search" clearButtonMode="while-editing" style={{ flex: 1, fontFamily: fonts.regular, fontSize: 16, color: theme.foreground }} />
-        </View>
-    )
-}
-
-function Nothing({ query }: { query: string }) {
-    const t = useTranslations('mobileCoworker.look')
-    return (
-        <AppText variant="footnote" tone="muted" style={{ textAlign: 'center', paddingVertical: spacing.lg }}>
-            {t('stickerNothing', { query })}
-        </AppText>
-    )
-}
-
-type GridItem = { key: string; label: string; selected: boolean; onPress: () => void; content: (size: number) => ReactNode }
-
-function Grid({ items, disabled }: { items: GridItem[]; disabled?: boolean }) {
-    return (
-        <Cells
-            items={items}
-            columns={COLUMNS}
-            cellOf={(item, size) => (
-                <Cell key={item.key} testID={`sticker-${item.key}`} size={size} label={item.label} selected={item.selected} disabled={disabled} onPress={item.onPress}>
-                    {item.content(size)}
-                </Cell>
-            )}
-        />
-    )
-}
-
 function IconGlyph({ svg, size }: { svg: string; size: number }) {
     const theme = useTheme()
     return <SvgXml xml={svg.replaceAll('currentColor', theme.foreground)} width={size} height={size} />
-}
-
-function EmojiGlyph({ emoji, size }: { emoji: string; size: number }) {
-    const theme = useTheme()
-    return <Text style={{ fontSize: size * 0.5, color: theme.foreground }}>{emoji}</Text>
 }
 
 function useNone(sticker: CoworkerSticker | undefined, onPick: StickerChoicesProps['onPick']): GridItem {
@@ -149,89 +109,24 @@ function IconChoices({ sticker, iconSvgs, onPick, listIcons, more, disabled }: S
 
     return (
         <View style={{ gap: spacing.md }}>
-            <SearchField value={query} onChange={setQuery} placeholder={t('searchIcons')} />
+            <ChoiceSearch value={query} onChange={setQuery} placeholder={t('searchIcons')} />
             {list.failed && listed.length === 0 ? (
                 <Button label={t('tryAgain')} variant="secondary" size="sm" onPress={() => load(search, 0)} />
             ) : listed.length === 0 && (list.loading || list.query !== search) ? (
                 <SkeletonCells columns={COLUMNS} count={SKELETON_CELLS} />
             ) : search && listed.length === 0 ? (
-                <Nothing query={search} />
+                <NoChoice query={search} />
             ) : (
-                <Grid items={items} disabled={disabled} />
+                <ChoiceGrid items={items} columns={COLUMNS} disabled={disabled} />
             )}
         </View>
     )
-}
-
-let emojiCatalog: Promise<StickerEmojiCategory[]> | null = null
-
-// The emoji and their names, read the first time the tab opens.
-function loadEmoji(): Promise<StickerEmojiCategory[]> {
-    emojiCatalog ??= import('emojibase-data/en/data.json')
-        .then(({ default: data }) => stickerEmojiCategories(data))
-        .catch(error => {
-            emojiCatalog = null
-            throw error
-        })
-    return emojiCatalog
 }
 
 function EmojiChoices({ sticker, onPick, more, disabled }: StickerChoicesProps) {
     const t = useTranslations('mobileCoworker.look')
-    const [query, setQuery] = useState('')
-    const [categories, setCategories] = useState<StickerEmojiCategory[] | null>(null)
-    // Each time the sheet nears its end shows one more page, counted from the search typed.
-    const [start, setStart] = useState({ search: '', more })
     const none = useNone(sticker, onPick)
-    const search = query.trim()
-    const typed = firstEmoji(query)
-
-    useEffect(() => {
-        let current = true
-        loadEmoji().then(loaded => current && setCategories(loaded), () => {})
-        return () => {
-            current = false
-        }
-    }, [])
-    if (start.search !== search) setStart({ search, more })
-    const shownCount = EMOJI_PAGE * (1 + more - start.more)
-
-    const worn = sticker?.kind === 'emoji' ? sticker.emoji : null
-    const itemOf = (emoji: string, label: string): GridItem => ({ key: `emoji-${emoji}`, label, selected: worn === emoji, onPress: () => onPick({ kind: 'emoji', emoji }), content: size => <EmojiGlyph emoji={emoji} size={size} /> })
-
-    const groups: { title: string; items: GridItem[] }[] = []
-    let budget = shownCount
-    if (typed) groups.push({ title: t('typedEmoji'), items: [itemOf(typed, typed)] })
-    // While the list is on its way, an emoji typed can already be worn.
-    if (categories && search) {
-        const found = categories.flatMap(category => category.emoji).filter(entry => matchesEveryWord(entry.words, search))
-        if (found.length > 0) groups.push({ title: t('emoji'), items: found.slice(0, budget).map(entry => itemOf(entry.emoji, entry.label)) })
-    } else if (categories) {
-        groups.push({ title: t('sticker'), items: [none] })
-        for (const category of categories) {
-            if (budget <= 0) break
-            groups.push({ title: t(`emojiCategories.${category.id}`), items: category.emoji.slice(0, budget).map(entry => itemOf(entry.emoji, entry.label)) })
-            budget -= category.emoji.length
-        }
-    }
-
-    return (
-        <View style={{ gap: spacing.md }}>
-            <SearchField value={query} onChange={setQuery} placeholder={t('searchEmoji', { count: STICKER_EMOJI_COUNT })} />
-            {!categories && !typed ? (
-                <SkeletonCells columns={COLUMNS} count={SKELETON_CELLS} />
-            ) : groups.length === 0 ? (
-                <Nothing query={search} />
-            ) : (
-                groups.map((group, index) => (
-                    <View key={`${group.title}-${index}`} style={{ gap: spacing.sm }}>
-                        {index > 0 || search || typed ? <ChoicesTitle>{group.title}</ChoicesTitle> : null}
-                        <Grid items={group.items} disabled={disabled} />
-                    </View>
-                ))
-            )}
-        </View>
-    )
+    return <EmojiPicker selected={sticker?.kind === 'emoji' ? sticker.emoji : null} onPick={emoji => onPick({ kind: 'emoji', emoji })} more={more} columns={COLUMNS} leading={{ title: t('sticker'), items: [none] }} disabled={disabled} />
 }
 
 function PictureChoices({ sticker, onPick, shrinkPicture, disabled }: StickerChoicesProps) {

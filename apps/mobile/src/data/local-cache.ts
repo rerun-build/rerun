@@ -1,8 +1,9 @@
-import { agentConversationsOverviewSchema, lastEngineUserId, lastTurns, MESSAGE_PAGE_TURNS, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type NotificationPrefs, type RoutineView, type WorkspaceSummary } from '@rerun/contracts'
+import { agentConversationsOverviewSchema, lastEngineUserId, lastTurns, MESSAGE_PAGE_TURNS, withConversationReactions, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type MessageReaction, type NotificationPrefs, type RoutineView, type WorkspaceSummary } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Directory, File, Paths } from 'expo-file-system'
 
 import type { BoardRead } from '@/api/board'
+import { withReactions } from '@/components/chat/reactions/reactions'
 import { forgetHub } from '@/data/hub-store'
 
 // Bumped when what is stored changes shape: a file of another version is read as nothing. What comes
@@ -256,8 +257,18 @@ export function saveTranscript(workspaceId: number, sessionId: string, messages:
 }
 
 // `replaced`: the read started the conversation over (its last turns), rather than going on from what
-// the phone kept; `olderLeft` then says what is left above it.
-export type TranscriptLoad = { messages: UIMessage[]; unchanged: boolean; updatedAt: string | null; replaced: boolean; olderLeft: boolean | null }
+// the phone kept; `olderLeft` then says what is left above it. `reactions`: every reaction of the
+// conversation, for the turns the chat holds above what was read.
+export type TranscriptLoad = { messages: UIMessage[]; unchanged: boolean; updatedAt: string | null; replaced: boolean; olderLeft: boolean | null; reactions?: Record<string, MessageReaction[]> }
+
+// The reactions the person just set on a message, kept with the transcript so the conversation opens
+// again with them. The version stays: the hub's next copy differs, and replaces it.
+export function saveTranscriptReactions(workspaceId: number, sessionId: string, messageId: string, reactions: MessageReaction[]) {
+    const kept = readTranscript(workspaceId, sessionId)
+    if (!kept?.messages.some(message => message.id === messageId)) return
+    const messages = kept.messages.map(message => (message.id === messageId ? withReactions(message, reactions) : message))
+    write(transcriptKey(workspaceId, sessionId), { ...kept, messages })
+}
 
 // One read per conversation at a time: the row touched on the home starts it, the page opening
 // behind takes the same answer instead of asking again. The transcript kept is named to the hub,
@@ -283,7 +294,7 @@ export function loadTranscript(workspaceId: number, sessionId: string, fetchMess
     return loading
 }
 
-type PageRead = { messages: UIMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null }
+type PageRead = { messages: UIMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null; reactions?: Record<string, MessageReaction[]> }
 
 // The same, a page at a time: what follows the last message of the user the phone kept, or the last
 // turns of a conversation it kept nothing of (`turns`, for one streamed on the phone and not read back).
@@ -296,12 +307,14 @@ export function loadTranscriptPage(workspaceId: number, sessionId: string, readP
     const from = kept ? lastEngineUserId(kept.messages) : null
     const loading = readPage(from ? { from } : { turns })
         .then((page): TranscriptLoad => {
-            const messages = withTail(kept?.messages ?? [], page)
+            // The messages kept above the tail take their reactions again, set or taken back elsewhere since.
+            const tailed = withTail(kept?.messages ?? [], page)
+            const messages = page.reactions ? withConversationReactions(tailed, page.reactions) : tailed
             const replaced = !page.from
             const olderLeft = replaced ? page.olderCursor !== null : (kept?.olderLeft ?? null)
             const unchanged = !!kept && sameTranscript(messages, kept.messages)
             if (askedFor === generation) saveTranscript(workspaceId, sessionId, messages, { updatedAt: page.updatedAt, olderLeft })
-            return { messages: unchanged && kept ? kept.messages : messages, unchanged, updatedAt: page.updatedAt, replaced, olderLeft }
+            return { messages: unchanged && kept ? kept.messages : messages, unchanged, updatedAt: page.updatedAt, replaced, olderLeft, ...(page.reactions && { reactions: page.reactions }) }
         })
         .finally(() => inFlight.delete(key))
     inFlight.set(key, loading)

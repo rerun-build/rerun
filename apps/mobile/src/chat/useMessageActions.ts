@@ -1,15 +1,16 @@
-import { counterpartIn, editableTextOf, engineMessageIdOf, messageEditRefusalOf, messageLinkOf, messageText, replyBounds, userIndexBefore } from '@rerun/contracts'
+import { counterpartIn, editableTextOf, engineMessageIdOf, messageEditRefusalOf, messageLinkOf, messageText, replyBounds, toggledReactions, userIndexBefore, type MessageReaction } from '@rerun/contracts'
 import { generateId, type UIMessage } from 'ai'
 import * as Clipboard from 'expo-clipboard'
 import { useTranslations } from 'use-intl'
 import { useEffect, useRef, useState } from 'react'
-import { Alert } from 'react-native'
+import { Alert, Share } from 'react-native'
 
-import type { Caller } from '@/api/client'
-import { deleteConversationMessage, forkConversationMessage } from '@/api/chat'
+import { ApiError, type Caller } from '@/api/client'
+import { deleteConversationMessage, forkConversationMessage, setMessageReaction } from '@/api/chat'
 import type { ChatEndpoints } from '@/chat/endpoints'
-import { showActionSheet } from '@/components/ui/system-dialogs'
+import { reactionsOf, withReactions, type MessageAction } from '@/components/chat/reactions/reactions'
 import { environment } from '@/config/environment'
+import { saveTranscriptReactions } from '@/data/local-cache'
 import * as Haptics from '@/lib/haptics'
 import { useStableCallback } from '@/lib/use-stable-callback'
 
@@ -26,7 +27,9 @@ type ChatLike = {
     retry: () => unknown
 }
 
-type MessageActionsOptions = {
+export type MessageMenu = { actions: MessageAction[]; run: (action: MessageAction) => void }
+
+export type MessageActionsOptions = {
     chat: ChatLike
     caller: Caller | null
     endpoints: ChatEndpoints
@@ -41,11 +44,15 @@ type MessageActionsOptions = {
     // The Chief of Staff's route replays no turn and a link to one of its messages opens nothing: Copy,
     // Fork and Delete, as on the web.
     foreman?: boolean
+    // Who reacts: the person signed in.
+    memberId: string | null
+    // Opens the words of the message where they can be selected.
+    onSelect: (text: string) => void
 }
 
-// The long press of a message: the same actions as the web's menu. An edit goes through the composer,
-// with a line above it saying so.
-export function useMessageActions({ chat, caller, endpoints, agentId, coworkerName, onEdit, replyTo, onOpenThread, foreman = false }: MessageActionsOptions) {
+// The long press of a message: the same actions as the web's menu, and its reactions. An edit goes
+// through the composer, with a line above it saying so.
+export function useMessageActions({ chat, caller, endpoints, agentId, coworkerName, onEdit, replyTo, onOpenThread, foreman = false, memberId, onSelect }: MessageActionsOptions) {
     const t = useTranslations('mobileChat.messageActions')
     const tFork = useTranslations('mobileChat.fork')
     const [editingId, setEditingId] = useState<string | null>(null)
@@ -167,35 +174,79 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
         }
     }
 
-    const open = useStableCallback((message: UIMessage) => {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
-        const isUser = message.role === 'user'
-        const editable = isUser ? editableTextOf(message) : null
-        const changing = (run: () => void) => () => (live.current.busy ? failed('busy') : run())
-        const actions: { label: string; run: () => void }[] = []
-        const reply = foreman ? null : replyTo?.(message)
-        if (reply) actions.push({ label: t('reply'), run: reply })
-        if (editable && !foreman)
-            actions.push({
-                label: t('edit'),
-                run: changing(() => {
+    const copy = (message: UIMessage) => {
+        Clipboard.setStringAsync(editableTextOf(message)?.text ?? messageText(message))
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+    }
+
+    const run = (action: MessageAction, message: UIMessage, reply: (() => void) | null) => {
+        const changing = (act: () => void) => (live.current.busy ? failed('busy') : act())
+        const editable = editableTextOf(message)
+        switch (action) {
+            case 'reply':
+                return reply?.()
+            case 'copy':
+                return copy(message)
+            case 'select':
+                return onSelect(editable?.text ?? messageText(message))
+            case 'share':
+                return void Share.share({ message: editable?.text ?? messageText(message) })
+            case 'edit':
+                return changing(() => {
+                    if (!editable) return
                     setEditingId(message.id)
                     onEdit(editable.text)
-                }),
-            })
-        if (!isUser && !foreman) actions.push({ label: t('regenerate'), run: changing(() => void regenerateReply(message.id)) })
-        actions.push({
-            label: t('copy'),
-            run: () => {
-                Clipboard.setStringAsync(editable?.text ?? messageText(message))
-                Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-            },
-        })
-        if (!foreman) actions.push({ label: t('copyLink'), run: () => void copyLink(message.id) })
-        actions.push({ label: t('fork'), run: () => void fork(message.id) })
-        actions.push({ label: t('delete'), run: changing(() => confirmDelete(message)) })
-        showActionSheet({ options: [...actions.map(action => action.label), t('cancel')], cancelButtonIndex: actions.length, destructiveButtonIndex: actions.length - 1 }, index => actions[index]?.run())
+                })
+            case 'regenerate':
+                return changing(() => void regenerateReply(message.id))
+            case 'copyLink':
+                return void copyLink(message.id)
+            case 'fork':
+                return void fork(message.id)
+            case 'delete':
+                return changing(() => confirmDelete(message))
+        }
+    }
+
+    // The menu of a message held down, in its order. Reply quotes the bubble under the finger, read while
+    // it is still down. The Chief of Staff's conversation keeps what reads or passes on its words, Fork
+    // and Delete.
+    const menuOf = useStableCallback((message: UIMessage): MessageMenu => {
+        const isUser = message.role === 'user'
+        const reply = foreman ? null : (replyTo?.(message) ?? null)
+        const canEdit = isUser && !foreman && editableTextOf(message) !== null
+        const actions: MessageAction[] = [...(reply ? (['reply'] as const) : []), 'copy', 'select', 'share', ...(canEdit ? (['edit'] as const) : []), ...(!isUser && !foreman ? (['regenerate'] as const) : []), ...(!foreman ? (['copyLink'] as const) : []), 'fork', 'delete']
+        return { actions, run: action => run(action, message, reply) }
     })
 
-    return { open, editingId, cancelEdit: () => setEditingId(null), sendEdit, regenerateReply }
+    // A machine older than reactions refuses the first one: the reactions leave the conversation.
+    const [reactionsRefused, setReactionsRefused] = useState(false)
+
+    const setReactions = (messageId: string, reactions: MessageReaction[]) => live.current.setMessages(live.current.messages.map(message => (message.id === messageId ? withReactions(message, reactions) : message)))
+
+    // The person's emoji set or taken back at once on screen, then as the machine kept it; a refusal puts
+    // the message back as it was.
+    const react = useStableCallback(async (message: UIMessage, emoji: string) => {
+        if (!memberId) return
+        Haptics.selectionAsync()
+        const resolved = await withEngineId(message.id)
+        const sessionId = live.current.sessionId
+        if (!resolved || !caller || !sessionId) return failed('notReady')
+        const held = live.current.messages.find(item => item.id === resolved.id)
+        const before = held ? reactionsOf(held) : []
+        const after = toggledReactions(before, emoji, memberId)
+        setReactions(resolved.id, after)
+        const reacted = after.some(reaction => reaction.emoji === emoji && reaction.memberIds.includes(memberId))
+        try {
+            const kept = await setMessageReaction(caller, sessionId, resolved.id, { emoji, reacted })
+            setReactions(resolved.id, kept)
+            saveTranscriptReactions(caller.workspaceId, sessionId, resolved.id, kept)
+        } catch (error) {
+            setReactions(resolved.id, before)
+            if (error instanceof ApiError && error.code === 'messageReactionsEngineOutdated') setReactionsRefused(true)
+            Alert.alert(t('failed'), error instanceof Error ? error.message : undefined)
+        }
+    })
+
+    return { menuOf, react: reactionsRefused ? null : react, editingId, cancelEdit: () => setEditingId(null), sendEdit, regenerateReply }
 }

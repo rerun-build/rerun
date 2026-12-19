@@ -5,7 +5,7 @@ import { placeOf, rememberPlace } from '@/chat/reading-place'
 import type { HistoryState } from '@/chat/useCoworkerChat'
 import { spacing } from '@/theme/tokens'
 
-import { CHAT_HEADER_HEIGHT } from './ChatHeader'
+import { FOLDED_HEADER_HEIGHT } from './ChatHeader'
 import { useKeyboardShown } from './useKeyboardShown'
 
 // The transcript scrolls under the suggestions and the composer, going out of focus this far above
@@ -84,7 +84,7 @@ export function useThreadScroll({ initialSessionId, sessionId, history, messageC
             focusedOnce.current = true
             target.measureLayout(content, (_x: number, y: number) => {
                 stick(false)
-                scroll.current?.scrollTo({ y: Math.max(0, y - topInset - CHAT_HEADER_HEIGHT - spacing.lg), animated: true })
+                scroll.current?.scrollTo({ y: Math.max(0, y - topInset - FOLDED_HEADER_HEIGHT - spacing.lg), animated: true })
             })
         }, FOCUS_AFTER_MS)
         return () => clearTimeout(timer)
@@ -98,7 +98,7 @@ export function useThreadScroll({ initialSessionId, sessionId, history, messageC
     // The web's `bringBlockIn`: a block taller than the room left between the header and the footer
     // comes in by its top, so its first line is read before its buttons.
     const jumpToBlock = () => {
-        const top = topInset + CHAT_HEADER_HEIGHT + spacing.sm
+        const top = topInset + FOLDED_HEADER_HEIGHT + spacing.sm
         const room = metrics.current.viewport - top - footerHeight
         if (blockHeight <= room) return followEnd()
         stick(false)

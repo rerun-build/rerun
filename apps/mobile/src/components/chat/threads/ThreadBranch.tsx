@@ -14,7 +14,7 @@ import { brand, fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
 import { threadStateOf, type ThreadItem } from './general-threads'
 
-export const STATE_BADGE_TONE = { needs: 'orange', error: 'red' } as const
+const STATE_BADGE_TONE = { needs: 'brand', error: 'red' } as const
 
 const ROW_HEIGHT = 40
 const CONNECTOR_INSET = 14
@@ -23,7 +23,7 @@ export const isAutomated = (thread: ThreadItem) => thread.source === 'schedule' 
 
 // What stands in for the opening message when the hub never saw one: a run the engine started, a
 // coworker's request, or a thread older than the column that keeps it.
-export function genericOpener(thread: ThreadItem, t: ReturnType<typeof useTranslations<'mobileChat.threadBranch.opener'>>): string {
+function genericOpener(thread: ThreadItem, t: ReturnType<typeof useTranslations<'mobileChat.threadBranch.opener'>>): string {
     if (thread.source === 'schedule') return t('schedule', { name: thread.automationName ?? thread.title })
     if (thread.source === 'trigger') return t('trigger', { name: thread.automationName ?? thread.title })
     if (thread.source === 'agent' || thread.source === 'delegate') return thread.originAgentName ? t('askedBy', { name: thread.originAgentName }) : t('askedByUnknown')
@@ -76,7 +76,7 @@ export const ThreadBranch = memo(function ThreadBranch({ thread, onOpen }: Threa
     const badge = state === 'needs' || state === 'error' ? { label: t(state), tone: STATE_BADGE_TONE[state] } : null
     const opener = thread.firstMessage?.trim() || genericOpener(thread, tOpener)
     const live = theme.scheme === 'dark' ? brand.soft : brand.base
-    const branchTone = { live: withAlpha(live, 0.7), needs: withAlpha(TONES.orange[theme.scheme], 0.7), error: withAlpha(TONES.red[theme.scheme], 0.7), done: theme.border }[state]
+    const branchTone = { live: withAlpha(live, 0.7), needs: withAlpha(TONES.brand[theme.scheme], 0.7), error: withAlpha(TONES.red[theme.scheme], 0.7), done: theme.border }[state]
     const titleColor = thread.outcome === 'failed' ? theme.destructive : thread.outcome === 'nothing' ? theme.mutedForeground : theme.foreground
     return (
         <View style={{ gap: spacing.sm }}>
