@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 // browser_navigate: how a browser is launched, what it may reach, and the breaker that closes a host.
 
@@ -254,8 +255,8 @@ describe('browser_navigate', () => {
     it('keeps its own breaker when the run has none', async () => {
         pw.page.status = 429
         const tools = browserTools({ agent: { id: agentId, config: {} } } as never)
-        for (let i = 0; i < 3; i++) await (tools.browser_navigate as any).execute({ url: 'https://rate.example/', timeoutMs: 1000 }, {})
-        expect(await (tools.browser_navigate as any).execute({ url: 'https://rate.example/', timeoutMs: 1000 }, {})).toMatch(new RegExp(`^${BLOCKED_SOURCE_PREFIX}`))
+        for (let i = 0; i < 3; i++) await runTool(tools.browser_navigate, { url: 'https://rate.example/', timeoutMs: 1000 }, {})
+        expect(await runTool(tools.browser_navigate, { url: 'https://rate.example/', timeoutMs: 1000 }, {})).toMatch(new RegExp(`^${BLOCKED_SOURCE_PREFIX}`))
         expect(pw.launches).toHaveLength(3)
     })
 })

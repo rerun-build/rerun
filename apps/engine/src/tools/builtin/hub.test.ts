@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-hub-tools-'))
 process.env.RERUN_API_KEY = ''
@@ -25,7 +26,7 @@ const tools = hubTools({ agent: { id: 'hub-agent', config: { tools: { shared: tr
 const foremanToolNames = Object.keys(foremanHubTools({ agent: { id: 'foreman' }, sessionId: 's' } as unknown as Parameters<typeof foremanHubTools>[0]))
 
 function run(name: string, args: Record<string, unknown>, set = tools) {
-    return (set[name] as any).execute(args, { toolCallId: 'c', messages: [] })
+    return runTool(set[name], args, { toolCallId: 'c', messages: [] })
 }
 
 beforeEach(() => {

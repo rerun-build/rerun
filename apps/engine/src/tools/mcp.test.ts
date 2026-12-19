@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { runTool } from './__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-mcp-'))
 process.env.RERUN_API_KEY = ''
@@ -124,7 +125,7 @@ describe('pooled MCP tools', () => {
         expect(tools.gh_ping.description).toBe('ping')
         expect((tools.gh_ping.inputSchema as { jsonSchema: unknown }).jsonSchema).toEqual({ type: 'object' })
 
-        const result = await (tools.gh_search as any).execute({ q: 'bug' }, { toolCallId: 'c', messages: [] })
+        const result = await runTool(tools.gh_search, { q: 'bug' }, { toolCallId: 'c', messages: [] })
         expect(result).toBe(JSON.stringify([{ type: 'text', text: 'search ran' }]))
         expect(mcp.calls).toEqual([{ target: 'https://gh.example/mcp', name: 'search', arguments: { q: 'bug' } }])
     })

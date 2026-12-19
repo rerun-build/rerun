@@ -1,6 +1,6 @@
 import { chmod, mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
-import { CONNECTION_TOKEN_KEY } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, reportBestEffortFailure } from '@rerun/contracts'
 import { agyHomeDir, agyStateDir, agyTokenPath, connectionEnvPath } from '../config/paths.js'
 import { readEnvFile, writeEnvFile } from '../lib/env-file.js'
 import { logger } from '../lib/logger.js'
@@ -39,7 +39,7 @@ export async function readAgyAccount(home: string): Promise<AgyAccount | null> {
 
 // The CLI writes its token readable by every user of the machine.
 export async function lockAgyTokenFile(home: string): Promise<void> {
-    await chmod(agyTokenPath(home), 0o600).catch(() => {})
+    await chmod(agyTokenPath(home), 0o600).catch(error => reportBestEffortFailure(error, 'agy token not locked to the engine user'))
 }
 
 async function writeTokenFile(home: string, account: AgyAccount): Promise<void> {

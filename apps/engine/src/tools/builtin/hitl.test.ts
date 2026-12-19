@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { z } from 'zod'
 import { asSchema, type ModelMessage } from 'ai'
 import { HITL_ACK, HITL_ACK_CALL_FIRST, approvalSummary, askUserTool, findPendingHitl, hitlAck, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, lastStepHasHitlCall, mcpSignInTool, requestApprovalTool, requestComputerLinkTool, requestFeatureTool, requestSecretTool, requestTakeoverTool, secretSummary, suggestServiceTool, takeoverSummary } from './hitl.js'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 function askUserCall(toolCallId: string, toolName = 'ask_user'): ModelMessage {
     return { role: 'assistant', content: [{ type: 'tool-call', toolCallId, toolName, input: { questions: [{ question: 'Which domain?' }] } }] } as unknown as ModelMessage
@@ -62,7 +63,7 @@ describe('the ack of a card', () => {
     it('is the one a card returns on each runtime', async () => {
         for (const order of ['message-first', 'call-first'] as const) {
             const { request_secret } = requestSecretTool({ turnOrder: order })
-            expect(await (request_secret as any).execute({ secrets: [{ key: 'A_KEY', label: 'A key' }] }, {})).toBe(hitlAck(order))
+            expect(await runTool(request_secret, { secrets: [{ key: 'A_KEY', label: 'A key' }] }, {})).toBe(hitlAck(order))
         }
     })
 })

@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-self-mcp-'))
 process.env.RERUN_API_KEY = ''
@@ -52,7 +53,7 @@ function ctxWith(selfImprovement: Record<string, boolean> = {}) {
 }
 
 async function call(name: string, args: Record<string, unknown>, ctx = ctxWith()): Promise<string> {
-    return (await (selfTools(ctx)[name] as any).execute(args, { toolCallId: 'c', messages: [] })) as string
+    return (await runTool(selfTools(ctx)[name], args, { toolCallId: 'c', messages: [] })) as string
 }
 
 async function storedServers() {

@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-fstools-'))
 process.env.RERUN_API_KEY = ''
@@ -21,7 +22,7 @@ writeFileSync(resolve(root, 'same.txt'), 'keep me')
 const tools = makeFsTools({ prefix: 'box', label: 'test root', rootDir: root })
 
 async function run(name: string, args: Record<string, unknown>): Promise<string> {
-    return (await (tools[name] as any).execute(args, { toolCallId: 'c', messages: [] })) as string
+    return (await runTool(tools[name], args, { toolCallId: 'c', messages: [] })) as string
 }
 
 describe('makeFsTools', () => {
@@ -88,9 +89,9 @@ describe('makeFsTools with a root chosen per call', () => {
     })
 
     it('resolves the root from the scope field of each call', async () => {
-        await (scoped.pick_write as any).execute({ which: 'two', path: 'f.txt', content: 'second' }, {})
+        await runTool(scoped.pick_write, { which: 'two', path: 'f.txt', content: 'second' }, {})
         expect(await readFile(resolve(roots.two, 'f.txt'), 'utf8')).toBe('second')
-        expect(await (scoped.pick_list as any).execute({ which: 'one', path: '.' }, {})).toBe('(empty)')
+        expect(await runTool(scoped.pick_list, { which: 'one', path: '.' }, {})).toBe('(empty)')
         expect(seen[0]).toMatchObject({ which: 'two', path: 'f.txt' })
     })
 
