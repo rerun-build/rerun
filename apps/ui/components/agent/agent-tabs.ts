@@ -16,13 +16,13 @@ const SKILLS_TAB: Tab = { id: 'skills', icon: Layers, label: AGENT_TAB_LABELS.sk
 const DATA_TAB: Tab = { id: 'data', icon: TableIcon, label: AGENT_TAB_LABELS.data, description: "This coworker's data" }
 const MEMORIES_TAB: Tab = { id: 'memories', icon: BrainIcon, label: AGENT_TAB_LABELS.memories, description: 'What this coworker remembers' }
 const FILES_TAB: Tab = { id: 'files', icon: FolderIcon, label: AGENT_TAB_LABELS.files, description: "This coworker's files" }
-export const PUBLISHED_TAB: Tab = { id: 'published', icon: GlobeIcon, label: AGENT_TAB_LABELS.published, description: 'What this coworker published, and who can open it' }
-export const SCHEDULED_TAB: Tab = { id: 'scheduled', icon: CalendarClockIcon, label: AGENT_TAB_LABELS.scheduled, description: 'Recurring and scheduled tasks' }
-export const TRIGGERS_TAB: Tab = { id: 'triggers', icon: WebhookIcon, label: AGENT_TAB_LABELS.triggers, description: 'Public URLs that start a run when called' }
-export const TOOLS_TAB: Tab = { id: 'tools', icon: SlidersHorizontalIcon, label: AGENT_TAB_LABELS.tools, description: 'Tools this coworker can use' }
-export const MONITORING_TAB: Tab = { id: 'monitoring', icon: GaugeIcon, label: AGENT_TAB_LABELS.monitoring, description: 'Usage, cost and activity for this coworker' }
-export const LOGS_TAB: Tab = { id: 'logs', icon: ScrollTextIcon, label: AGENT_TAB_LABELS.logs, description: 'Activity and run logs' }
-export const SETTINGS_TAB: Tab = { id: 'settings', icon: SettingsIcon, label: AGENT_TAB_LABELS.settings, description: 'Configure this coworker' }
+const PUBLISHED_TAB: Tab = { id: 'published', icon: GlobeIcon, label: AGENT_TAB_LABELS.published, description: 'What this coworker published, and who can open it' }
+const SCHEDULED_TAB: Tab = { id: 'scheduled', icon: CalendarClockIcon, label: AGENT_TAB_LABELS.scheduled, description: 'Recurring and scheduled tasks' }
+const TRIGGERS_TAB: Tab = { id: 'triggers', icon: WebhookIcon, label: AGENT_TAB_LABELS.triggers, description: 'Public URLs that start a run when called' }
+const TOOLS_TAB: Tab = { id: 'tools', icon: SlidersHorizontalIcon, label: AGENT_TAB_LABELS.tools, description: 'Tools this coworker can use' }
+const MONITORING_TAB: Tab = { id: 'monitoring', icon: GaugeIcon, label: AGENT_TAB_LABELS.monitoring, description: 'Usage, cost and activity for this coworker' }
+const LOGS_TAB: Tab = { id: 'logs', icon: ScrollTextIcon, label: AGENT_TAB_LABELS.logs, description: 'Activity and run logs' }
+const SETTINGS_TAB: Tab = { id: 'settings', icon: SettingsIcon, label: AGENT_TAB_LABELS.settings, description: 'Configure this coworker' }
 
 // In the order the rail lists them.
 export const AGENT_TABS: Tab[] = [CHAT_TAB, ACTIONS_TAB, SERVICES_TAB, MCP_TAB, SKILLS_TAB, DATA_TAB, MEMORIES_TAB, FILES_TAB, PUBLISHED_TAB, SCHEDULED_TAB, TRIGGERS_TAB, TOOLS_TAB, MONITORING_TAB, LOGS_TAB, SETTINGS_TAB]

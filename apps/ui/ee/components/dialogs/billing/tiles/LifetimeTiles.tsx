@@ -16,7 +16,7 @@ import { useSession } from '@/supabase/session/SessionProvider'
 
 import { appSlotsOf, useAppSlots, type AppSlotsState } from '../AppsSection'
 import { useCreditUsage } from '../credit-usage/useCreditUsage'
-import { useInvoices } from '../InvoicesPane'
+import { useInvoices } from '../invoices'
 import { SuccessPanel } from '../parts'
 import { usePageHeader } from './BillingTiles'
 import { billingDate, TILE_FRAME } from './bits'

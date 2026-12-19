@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "Impossible de charger vos factures",
-            "title": "Factures",
-            "empty": "Aucune facture pour l'instant.",
             "status": {
                 "draft": "Brouillon",
                 "open": "En attente",

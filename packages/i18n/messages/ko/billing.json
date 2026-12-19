@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "청구서를 불러오지 못했어요",
-            "title": "청구서",
-            "empty": "아직 청구서가 없어요.",
             "status": {
                 "draft": "초안",
                 "open": "미결제",

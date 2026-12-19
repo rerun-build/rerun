@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "Não foi possível carregar suas faturas",
-            "title": "Faturas",
-            "empty": "Nenhuma fatura ainda.",
             "status": {
                 "draft": "Rascunho",
                 "open": "Em aberto",
