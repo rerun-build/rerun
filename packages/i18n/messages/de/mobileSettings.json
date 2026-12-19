@@ -27,6 +27,7 @@
         "deleteAccount": "Konto löschen",
         "server": "Server",
         "voice": "Anrufstimme",
+        "appLock": "App-Sperre",
         "openLinks": "Links öffnen",
         "coworkerList": "Coworker-Liste"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Kannst du dich bei Clara wegen des Angebots melden?",
         "previewTheirs1": "Erledigt. Ich habe ihr heute Morgen geschrieben, sie antwortet bis heute Abend.",
         "previewMine2": "Perfekt, danke!"
+    },
+    "lock": {
+        "title": "App-Sperre",
+        "toggle": "{biometry, select, face {Mit Face ID sperren} touch {Mit Touch ID sperren} fingerprint {Mit Fingerabdruck sperren} other {Mit Code sperren}}",
+        "refused": "{brand} hat keinen Zugriff auf Face ID.",
+        "refusedHint": "Erlaube es in den iPhone-Einstellungen.",
+        "openSettings": "Einstellungen öffnen",
+        "noScreenLock": "Dein Telefon hat keine Bildschirmsperre.",
+        "after": "Sperren",
+        "immediately": "Sofort",
+        "afterMinutes": "{minutes, plural, one {Nach # Minute} other {Nach # Minuten}}",
+        "afterHour": "Nach 1 Stunde",
+        "locked": "{brand} ist gesperrt",
+        "failed": "{biometry, select, face {Face ID hat dich nicht erkannt.} touch {Touch ID hat dich nicht erkannt.} fingerprint {Dein Fingerabdruck wurde nicht erkannt.} other {Das hat nicht geklappt.}} Versuche es erneut.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Die Fingerabdruck-Entsperrung} other {Das Entsperren}} ist nach zu vielen Versuchen blockiert. Entsperre dein Telefon mit dem Code und komm dann zurück.",
+        "unlock": "{biometry, select, face {Mit Face ID entsperren} touch {Mit Touch ID entsperren} fingerprint {Mit Fingerabdruck entsperren} other {Entsperren}}",
+        "retry": "{biometry, select, face {Face ID erneut versuchen} touch {Touch ID erneut versuchen} other {Erneut versuchen}}",
+        "signOut": "Abmelden",
+        "prompt": "{brand} entsperren",
+        "cancel": "Abbrechen"
     }
 }

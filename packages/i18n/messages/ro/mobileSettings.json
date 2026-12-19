@@ -27,6 +27,7 @@
         "deleteAccount": "Ștergeți contul",
         "server": "Server",
         "voice": "Vocea apelului",
+        "appLock": "Blocarea aplicației",
         "openLinks": "Deschiderea linkurilor",
         "coworkerList": "Lista de coworkeri"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Puteți reveni către Clara în legătură cu oferta?",
         "previewTheirs1": "Gata. I-am scris azi-dimineață, va răspunde până diseară.",
         "previewMine2": "Perfect, mulțumesc!"
+    },
+    "lock": {
+        "title": "Blocarea aplicației",
+        "toggle": "{biometry, select, face {Blocare cu Face ID} touch {Blocare cu Touch ID} fingerprint {Blocare cu amprenta} other {Blocare cu codul de acces}}",
+        "refused": "{brand} nu are acces la Face ID.",
+        "refusedHint": "Permiteți accesul din Setările iPhone-ului, apoi încercați din nou.",
+        "openSettings": "Deschideți Setările",
+        "noScreenLock": "Telefonul tău nu are blocarea ecranului.",
+        "after": "Blocare",
+        "immediately": "Imediat",
+        "afterMinutes": "{minutes, plural, one {După # minut} few {După # minute} other {După # de minute}}",
+        "afterHour": "După 1 oră",
+        "locked": "{brand} este blocat",
+        "failed": "{biometry, select, face {Face ID nu v-a recunoscut.} touch {Touch ID nu v-a recunoscut.} fingerprint {Amprenta nu a fost recunoscută.} other {Nu a funcționat.}} Încercați din nou.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Deblocarea cu amprenta} other {Deblocarea}} este blocat după prea multe încercări. Deblocați telefonul cu codul de acces, apoi reveniți.",
+        "unlock": "{biometry, select, face {Deblocați cu Face ID} touch {Deblocați cu Touch ID} fingerprint {Deblocați cu amprenta} other {Deblocați}}",
+        "retry": "{biometry, select, face {Reîncercați cu Face ID} touch {Reîncercați cu Touch ID} other {Reîncercați}}",
+        "signOut": "Deconectați-vă",
+        "prompt": "Deblocați {brand}",
+        "cancel": "Anulați"
     }
 }

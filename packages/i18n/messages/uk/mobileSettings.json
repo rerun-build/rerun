@@ -27,6 +27,7 @@
         "deleteAccount": "Видалити акаунт",
         "server": "Сервер",
         "voice": "Голос дзвінка",
+        "appLock": "Блокування",
         "openLinks": "Відкриття посилань",
         "coworkerList": "Список колег"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Можеш нагадати Клері про кошторис?",
         "previewTheirs1": "Готово. Я написав їй зранку, вона відповість до вечора.",
         "previewMine2": "Чудово, дякую!"
+    },
+    "lock": {
+        "title": "Блокування",
+        "toggle": "{biometry, select, face {Блокувати через Face ID} touch {Блокувати через Touch ID} fingerprint {Блокувати відбитком пальця} other {Блокувати кодом-паролем}}",
+        "refused": "{brand} не має доступу до Face ID.",
+        "refusedHint": "Дозвольте доступ у налаштуваннях iPhone і спробуйте ще раз.",
+        "openSettings": "Відкрити налаштування",
+        "noScreenLock": "Блокування екрана немає.",
+        "after": "Блокувати",
+        "immediately": "Одразу",
+        "afterMinutes": "{minutes, plural, one {Через # хвилину} few {Через # хвилини} many {Через # хвилин} other {Через # хвилини}}",
+        "afterHour": "Через 1 годину",
+        "locked": "{brand} заблоковано",
+        "failed": "{biometry, select, face {Face ID вас не розпізнав.} touch {Touch ID вас не розпізнав.} fingerprint {Відбиток пальця не розпізнано.} other {Не вийшло.}} Спробуйте ще раз.",
+        "lockout": "Після забагатьох спроб {biometry, select, face {Face ID заблоковано} touch {Touch ID заблоковано} fingerprint {розблокування відбитком заблоковано} other {розблокування заблоковано}}. Розблокуйте телефон кодом-паролем і поверніться.",
+        "unlock": "{biometry, select, face {Розблокувати через Face ID} touch {Розблокувати через Touch ID} fingerprint {Розблокувати відбитком пальця} other {Розблокувати}}",
+        "retry": "{biometry, select, face {Повторити Face ID} touch {Повторити Touch ID} other {Спробувати ще раз}}",
+        "signOut": "Вийти",
+        "prompt": "Розблокувати {brand}",
+        "cancel": "Скасувати"
     }
 }

@@ -27,6 +27,7 @@
         "deleteAccount": "Elimina account",
         "server": "Server",
         "voice": "Voce della chiamata",
+        "appLock": "Blocco app",
         "openLinks": "Apri link",
         "coworkerList": "Elenco coworker"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Puoi fare un sollecito a Clara per il preventivo?",
         "previewTheirs1": "Fatto. Le ho scritto stamattina, risponderà prima di stasera.",
         "previewMine2": "Perfetto, grazie!"
+    },
+    "lock": {
+        "title": "Blocco app",
+        "toggle": "{biometry, select, face {Blocca con Face ID} touch {Blocca con Touch ID} fingerprint {Blocca con la tua impronta} other {Blocca con il tuo codice}}",
+        "refused": "{brand} non ha accesso a Face ID.",
+        "refusedHint": "Consentilo nelle Impostazioni di iPhone, poi riprova.",
+        "openSettings": "Apri Impostazioni",
+        "noScreenLock": "Il tuo telefono non ha un blocco schermo.",
+        "after": "Blocca",
+        "immediately": "Subito",
+        "afterMinutes": "{minutes, plural, one {Dopo # minuto} other {Dopo # minuti}}",
+        "afterHour": "Dopo 1 ora",
+        "locked": "{brand} è bloccato",
+        "failed": "{biometry, select, face {Face ID non ti ha riconosciuto.} touch {Touch ID non ti ha riconosciuto.} fingerprint {La tua impronta non è stata riconosciuta.} other {Non ha funzionato.}} Riprova.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Lo sblocco con impronta} other {Lo sblocco}} è bloccato dopo troppi tentativi. Sblocca il telefono con il suo codice, poi torna qui.",
+        "unlock": "{biometry, select, face {Sblocca con Face ID} touch {Sblocca con Touch ID} fingerprint {Sblocca con la tua impronta} other {Sblocca}}",
+        "retry": "{biometry, select, face {Riprova con Face ID} touch {Riprova con Touch ID} other {Riprova}}",
+        "signOut": "Esci",
+        "prompt": "Sblocca {brand}",
+        "cancel": "Annulla"
     }
 }

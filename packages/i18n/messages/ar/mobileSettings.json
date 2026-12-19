@@ -27,6 +27,7 @@
         "deleteAccount": "حذف الحساب",
         "server": "الخادم",
         "voice": "صوت المكالمة",
+        "appLock": "قفل التطبيق",
         "openLinks": "فتح الروابط",
         "coworkerList": "قائمة الزملاء"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "هل يمكنك متابعة الأمر مع كلارا بخصوص عرض السعر؟",
         "previewTheirs1": "تم. راسلتها هذا الصباح وستردّ قبل المساء.",
         "previewMine2": "ممتاز، شكرًا!"
+    },
+    "lock": {
+        "title": "قفل التطبيق",
+        "toggle": "{biometry, select, face {اقفل باستخدام Face ID} touch {اقفل باستخدام Touch ID} fingerprint {اقفل باستخدام بصمتك} other {اقفل باستخدام رمز المرور}}",
+        "refused": "ليس لدى {brand} صلاحية الوصول إلى Face ID.",
+        "refusedHint": "اسمح بذلك من إعدادات iPhone ثم حاول مرة أخرى.",
+        "openSettings": "افتح الإعدادات",
+        "noScreenLock": "لا يوجد قفل شاشة على هاتفك.",
+        "after": "القفل",
+        "immediately": "فورًا",
+        "afterMinutes": "{minutes, plural, zero {بعد # دقيقة} one {بعد دقيقة واحدة} two {بعد دقيقتين} few {بعد # دقائق} many {بعد # دقيقة} other {بعد # دقيقة}}",
+        "afterHour": "بعد ساعة واحدة",
+        "locked": "{brand} مقفل",
+        "failed": "{biometry, select, face {لم يتعرف Face ID عليك.} touch {لم يتعرف Touch ID عليك.} fingerprint {لم يتم التعرف على بصمتك.} other {لم تنجح العملية.}} حاول مرة أخرى.",
+        "lockout": "{biometry, select, face {تم حظر Face ID} touch {تم حظر Touch ID} fingerprint {تم حظر فتح القفل بالبصمة} other {تم حظر فتح القفل}} بعد محاولات كثيرة. افتح قفل هاتفك برمز المرور ثم عد.",
+        "unlock": "{biometry, select, face {افتح القفل باستخدام Face ID} touch {افتح القفل باستخدام Touch ID} fingerprint {افتح القفل باستخدام بصمتك} other {افتح القفل}}",
+        "retry": "{biometry, select, face {جرّب Face ID مرة أخرى} touch {جرّب Touch ID مرة أخرى} other {حاول مرة أخرى}}",
+        "signOut": "تسجيل الخروج",
+        "prompt": "افتح قفل {brand}",
+        "cancel": "إلغاء"
     }
 }

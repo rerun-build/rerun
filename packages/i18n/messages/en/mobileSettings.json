@@ -27,6 +27,7 @@
         "deleteAccount": "Delete account",
         "server": "Server",
         "voice": "Call voice",
+        "appLock": "App lock",
         "openLinks": "Open links",
         "coworkerList": "Coworker list"
     },
@@ -307,5 +308,25 @@
         "previewMine1": "Can you follow up with Clara about the quote?",
         "previewTheirs1": "Done. I wrote to her this morning, she will answer before tonight.",
         "previewMine2": "Perfect, thanks!"
+    },
+    "lock": {
+        "title": "App lock",
+        "toggle": "{biometry, select, face {Lock with Face ID} touch {Lock with Touch ID} fingerprint {Lock with your fingerprint} other {Lock with your passcode}}",
+        "refused": "{brand} has no access to Face ID.",
+        "refusedHint": "Allow it in the iPhone Settings, then try again.",
+        "openSettings": "Open Settings",
+        "noScreenLock": "Your phone has no screen lock.",
+        "after": "Lock",
+        "immediately": "Immediately",
+        "afterMinutes": "{minutes, plural, one {After # minute} other {After # minutes}}",
+        "afterHour": "After 1 hour",
+        "locked": "{brand} is locked",
+        "failed": "{biometry, select, face {Face ID did not recognize you.} touch {Touch ID did not recognize you.} fingerprint {Your fingerprint was not recognized.} other {That did not work.}} Try again.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Fingerprint unlock} other {Unlocking}} is blocked after too many tries. Unlock your phone with its passcode, then come back.",
+        "unlock": "{biometry, select, face {Unlock with Face ID} touch {Unlock with Touch ID} fingerprint {Unlock with your fingerprint} other {Unlock}}",
+        "retry": "{biometry, select, face {Try Face ID again} touch {Try Touch ID again} other {Try again}}",
+        "signOut": "Sign out",
+        "prompt": "Unlock {brand}",
+        "cancel": "Cancel"
     }
 }

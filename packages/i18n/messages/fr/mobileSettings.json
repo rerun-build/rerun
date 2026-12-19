@@ -27,6 +27,7 @@
         "deleteAccount": "Supprimer le compte",
         "server": "Serveur",
         "voice": "Voix d’appel",
+        "appLock": "Verrouillage",
         "openLinks": "Ouvrir les liens",
         "coworkerList": "Liste des coworkers"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Tu peux relancer Clara pour le devis ?",
         "previewTheirs1": "C’est fait. Je lui ai écrit ce matin, elle répond avant ce soir.",
         "previewMine2": "Parfait, merci !"
+    },
+    "lock": {
+        "title": "Verrouillage",
+        "toggle": "{biometry, select, face {Verrouiller avec Face ID} touch {Verrouiller avec Touch ID} fingerprint {Verrouiller avec l’empreinte} other {Verrouiller avec le code}}",
+        "refused": "{brand} n’a pas accès à Face ID.",
+        "refusedHint": "Autorisez-le dans les Réglages de l’iPhone, puis réessayez.",
+        "openSettings": "Ouvrir les Réglages",
+        "noScreenLock": "Aucun verrouillage d’écran.",
+        "after": "Verrouiller",
+        "immediately": "Immédiatement",
+        "afterMinutes": "{minutes, plural, one {Après # minute} other {Après # minutes}}",
+        "afterHour": "Après 1 heure",
+        "locked": "{brand} est verrouillé",
+        "failed": "{biometry, select, face {Face ID ne vous a pas reconnu.} touch {Touch ID ne vous a pas reconnu.} fingerprint {Votre empreinte n’a pas été reconnue.} other {Ça n’a pas marché.}} Réessayez.",
+        "lockout": "{biometry, select, face {Face ID est bloqué} touch {Touch ID est bloqué} fingerprint {L’empreinte est bloquée} other {Le déverrouillage est bloqué}} après trop d’essais. Déverrouillez votre téléphone avec son code, puis revenez ici.",
+        "unlock": "{biometry, select, face {Déverrouiller avec Face ID} touch {Déverrouiller avec Touch ID} fingerprint {Déverrouiller avec l’empreinte} other {Déverrouiller}}",
+        "retry": "{biometry, select, face {Réessayer Face ID} touch {Réessayer Touch ID} other {Réessayer}}",
+        "signOut": "Se déconnecter",
+        "prompt": "Déverrouiller {brand}",
+        "cancel": "Annuler"
     }
 }

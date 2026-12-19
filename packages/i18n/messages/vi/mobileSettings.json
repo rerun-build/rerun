@@ -27,6 +27,7 @@
         "deleteAccount": "Xóa tài khoản",
         "server": "Máy chủ",
         "voice": "Giọng cuộc gọi",
+        "appLock": "Khóa ứng dụng",
         "openLinks": "Mở liên kết",
         "coworkerList": "Danh sách coworker"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Bạn nhắc Clara về báo giá giúp mình nhé?",
         "previewTheirs1": "Xong rồi. Sáng nay mình đã nhắn cho cô ấy, tối nay cô ấy sẽ trả lời.",
         "previewMine2": "Tuyệt, cảm ơn bạn!"
+    },
+    "lock": {
+        "title": "Khóa ứng dụng",
+        "toggle": "{biometry, select, face {Khóa bằng Face ID} touch {Khóa bằng Touch ID} fingerprint {Khóa bằng vân tay} other {Khóa bằng mật mã}}",
+        "refused": "{brand} không có quyền truy cập Face ID.",
+        "refusedHint": "Hãy cho phép trong Cài đặt của iPhone, rồi thử lại.",
+        "openSettings": "Mở Cài đặt",
+        "noScreenLock": "Điện thoại của bạn chưa đặt khóa màn hình.",
+        "after": "Khóa",
+        "immediately": "Ngay lập tức",
+        "afterMinutes": "{minutes, plural, other {Sau # phút}}",
+        "afterHour": "Sau 1 giờ",
+        "locked": "{brand} đã khóa",
+        "failed": "{biometry, select, face {Face ID không nhận ra bạn.} touch {Touch ID không nhận ra bạn.} fingerprint {Không nhận ra vân tay của bạn.} other {Không thành công.}} Hãy thử lại.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Mở khóa bằng vân tay} other {Mở khóa}} bị chặn do thử quá nhiều lần. Hãy mở khóa điện thoại bằng mật mã rồi quay lại.",
+        "unlock": "{biometry, select, face {Mở khóa bằng Face ID} touch {Mở khóa bằng Touch ID} fingerprint {Mở khóa bằng vân tay} other {Mở khóa}}",
+        "retry": "{biometry, select, face {Thử lại Face ID} touch {Thử lại Touch ID} other {Thử lại}}",
+        "signOut": "Đăng xuất",
+        "prompt": "Mở khóa {brand}",
+        "cancel": "Hủy"
     }
 }

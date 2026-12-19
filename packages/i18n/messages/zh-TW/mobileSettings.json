@@ -27,6 +27,7 @@
         "deleteAccount": "刪除帳號",
         "server": "伺服器",
         "voice": "通話語音",
+        "appLock": "App 鎖定",
         "openLinks": "開啟連結",
         "coworkerList": "同事列表"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "你可以幫我跟進 Clara 的報價嗎？",
         "previewTheirs1": "好了。我今天早上已寫信給她，她今晚前會回覆。",
         "previewMine2": "太好了，謝謝！"
+    },
+    "lock": {
+        "title": "App 鎖定",
+        "toggle": "{biometry, select, face {使用 Face ID 鎖定} touch {使用 Touch ID 鎖定} fingerprint {使用指紋鎖定} other {使用密碼鎖定}}",
+        "refused": "{brand} 無法使用 Face ID。",
+        "refusedHint": "請在 iPhone 設定中允許，然後再試一次。",
+        "openSettings": "開啟設定",
+        "noScreenLock": "你的手機未設定螢幕鎖定。",
+        "after": "鎖定",
+        "immediately": "立即",
+        "afterMinutes": "{minutes, plural, other {# 分鐘後}}",
+        "afterHour": "1 小時後",
+        "locked": "{brand} 已鎖定",
+        "failed": "{biometry, select, face {Face ID 無法辨識您。} touch {Touch ID 無法辨識您。} fingerprint {無法辨識您的指紋。} other {驗證未通過。}}請再試一次。",
+        "lockout": "嘗試次數過多，{biometry, select, face {Face ID} touch {Touch ID} fingerprint {指紋解鎖} other {解鎖}}已被鎖定。請先用手機密碼解鎖，然後再回來。",
+        "unlock": "{biometry, select, face {使用 Face ID 解鎖} touch {使用 Touch ID 解鎖} fingerprint {使用指紋解鎖} other {解鎖}}",
+        "retry": "{biometry, select, face {再試一次 Face ID} touch {再試一次 Touch ID} other {再試一次}}",
+        "signOut": "登出",
+        "prompt": "解鎖 {brand}",
+        "cancel": "取消"
     }
 }

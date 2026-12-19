@@ -2,6 +2,7 @@
     "ios": {
         "NSPhotoLibraryUsageDescription": "Rerun uses your photo library to attach photos to a message.",
         "NSCameraUsageDescription": "Rerun uses the camera to attach a photo to a message.",
-        "NSMicrophoneUsageDescription": "Rerun uses the microphone to record voice messages."
+        "NSMicrophoneUsageDescription": "Rerun uses the microphone to record voice messages.",
+        "NSFaceIDUsageDescription": "Rerun uses Face ID to unlock the app when you turn on App lock."
     }
 }

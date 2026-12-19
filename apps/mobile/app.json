@@ -71,6 +71,12 @@
         }
       ],
       [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Rerun uses Face ID to unlock the app when you turn on App lock."
+        }
+      ],
+      [
         "expo-media-library",
         {
           "photosPermission": "Rerun uses your photo library to attach photos to a message.",

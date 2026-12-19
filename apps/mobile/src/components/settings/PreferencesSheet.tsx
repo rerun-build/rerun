@@ -21,6 +21,7 @@ import { SheetHeader } from '@/components/ui/SheetHeader'
 import { Card, Rows, Separator, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
 import { environment, onCustomServer, webHost } from '@/config/environment'
 import { track } from '@/lib/analytics'
+import { useAppLockAvailable } from '@/lib/app-lock'
 import { useLinkTarget, type LinkTarget } from '@/lib/link-target'
 import { usePushPermission } from '@/notifications/usePushPermission'
 import { APPEARANCE_LABELS, useAppearancePreference } from '@/theme/appearance'
@@ -49,6 +50,7 @@ export function PreferencesSheet() {
     const insets = useSafeAreaInsets()
     const { me, session, signOut } = useAuth()
     const [appearance] = useAppearancePreference()
+    const appLock = useAppLockAvailable()
     const [group, chooseGroup] = useGroupMode()
     const [linkTarget, chooseLinkTarget] = useLinkTarget()
     const holidaySeason = useHolidaySeason()
@@ -124,6 +126,7 @@ export function PreferencesSheet() {
                 <Rows>
                     {[
                         <SettingsRow key="notifications" testID="row-notifications" icon="bell" label={t('notifications')} value={push.status !== null && (push.status !== 'granted' || push.on === false) ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />,
+                        appLock && <SettingsRow key="lock" testID="row-app-lock" icon="scan-face" label={t('appLock')} accessory="chevron" onPress={() => router.push('/settings/lock')} />,
                         <SettingsRow key="storage" testID="row-storage" icon="database" label={t('storage')} accessory="chevron" onPress={() => router.push('/settings/storage')} />,
                         computers && computers.length > 0 && <SettingsRow key="computers" testID="row-computers" icon="monitor" label={t('computers')} accessory="chevron" onPress={() => router.push('/settings/computers')} />,
                     ]}

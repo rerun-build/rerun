@@ -27,6 +27,7 @@
         "deleteAccount": "アカウントを削除",
         "server": "サーバー",
         "voice": "通話の音声",
+        "appLock": "アプリロック",
         "openLinks": "リンクを開く",
         "coworkerList": "コワーカー一覧"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "見積もりの件、クララにフォローしてもらえますか？",
         "previewTheirs1": "完了しました。今朝連絡したので、今夜までに返事が来ます。",
         "previewMine2": "完璧です、ありがとう！"
+    },
+    "lock": {
+        "title": "アプリロック",
+        "toggle": "{biometry, select, face {Face IDでロック} touch {Touch IDでロック} fingerprint {指紋でロック} other {パスコードでロック}}",
+        "refused": "{brand}はFace IDにアクセスできません。",
+        "refusedHint": "iPhoneの設定で許可してから、もう一度お試しください。",
+        "openSettings": "設定を開く",
+        "noScreenLock": "スマートフォンに画面ロックが設定されていません。",
+        "after": "ロック",
+        "immediately": "すぐに",
+        "afterMinutes": "{minutes, plural, other {#分後}}",
+        "afterHour": "1時間後",
+        "locked": "{brand}はロックされています",
+        "failed": "{biometry, select, face {Face IDで認識できませんでした。} touch {Touch IDで認識できませんでした。} fingerprint {指紋を認識できませんでした。} other {うまくいきませんでした。}}もう一度お試しください。",
+        "lockout": "試行回数が多すぎるため、{biometry, select, face {Face ID} touch {Touch ID} fingerprint {指紋認証} other {ロック解除}}がブロックされました。パスコードで端末のロックを解除してから戻ってください。",
+        "unlock": "{biometry, select, face {Face IDでロック解除} touch {Touch IDでロック解除} fingerprint {指紋でロック解除} other {ロック解除}}",
+        "retry": "{biometry, select, face {Face IDをもう一度試す} touch {Touch IDをもう一度試す} other {再試行}}",
+        "signOut": "サインアウト",
+        "prompt": "{brand}のロックを解除",
+        "cancel": "キャンセル"
     }
 }

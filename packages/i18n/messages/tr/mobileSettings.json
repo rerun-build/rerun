@@ -27,6 +27,7 @@
         "deleteAccount": "Hesabı sil",
         "server": "Sunucu",
         "voice": "Arama sesi",
+        "appLock": "Uygulama kilidi",
         "openLinks": "Bağlantıları aç",
         "coworkerList": "Coworker listesi"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Clara ile teklif konusunu takip eder misiniz?",
         "previewTheirs1": "Tamam. Sabah ona yazdım, akşama kadar yanıtlayacak.",
         "previewMine2": "Harika, teşekkürler!"
+    },
+    "lock": {
+        "title": "Uygulama kilidi",
+        "toggle": "{biometry, select, face {Face ID ile kilitle} touch {Touch ID ile kilitle} fingerprint {Parmak izinizle kilitleyin} other {Parolanızla kilitleyin}}",
+        "refused": "{brand} uygulamasının Face ID erişimi yok.",
+        "refusedHint": "iPhone Ayarları'ndan izin verin, sonra tekrar deneyin.",
+        "openSettings": "Ayarları aç",
+        "noScreenLock": "Telefonunuzda ekran kilidi yok.",
+        "after": "Kilitle",
+        "immediately": "Hemen",
+        "afterMinutes": "{minutes, plural, one {# dakika sonra} other {# dakika sonra}}",
+        "afterHour": "1 saat sonra",
+        "locked": "{brand} kilitli",
+        "failed": "{biometry, select, face {Face ID sizi tanımadı.} touch {Touch ID sizi tanımadı.} fingerprint {Parmak iziniz tanınmadı.} other {İşe yaramadı.}} Tekrar deneyin.",
+        "lockout": "Çok fazla denemeden sonra {biometry, select, face {Face ID} touch {Touch ID} fingerprint {parmak izi ile kilit açma} other {kilit açma}} engellendi. Telefonunuzun kilidini parolayla açıp geri dönün.",
+        "unlock": "{biometry, select, face {Face ID ile kilidi aç} touch {Touch ID ile kilidi aç} fingerprint {Parmak iziyle kilidi aç} other {Kilidi aç}}",
+        "retry": "{biometry, select, face {Face ID'yi tekrar dene} touch {Touch ID'yi tekrar dene} other {Tekrar dene}}",
+        "signOut": "Çıkış yap",
+        "prompt": "{brand} kilidini aç",
+        "cancel": "İptal"
     }
 }

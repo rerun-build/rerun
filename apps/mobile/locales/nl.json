@@ -2,6 +2,7 @@
     "ios": {
         "NSPhotoLibraryUsageDescription": "Rerun gebruikt je fotobibliotheek om foto's aan een bericht toe te voegen.",
         "NSCameraUsageDescription": "Rerun gebruikt de camera om een foto aan een bericht toe te voegen.",
-        "NSMicrophoneUsageDescription": "Rerun gebruikt de microfoon om spraakberichten op te nemen."
+        "NSMicrophoneUsageDescription": "Rerun gebruikt de microfoon om spraakberichten op te nemen.",
+        "NSFaceIDUsageDescription": "Rerun gebruikt Face ID om de app te ontgrendelen wanneer je de app-vergrendeling aanzet."
     }
 }

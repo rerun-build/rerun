@@ -27,6 +27,7 @@
         "deleteAccount": "계정 삭제",
         "server": "서버",
         "voice": "통화 음성",
+        "appLock": "앱 잠금",
         "openLinks": "링크 열기",
         "coworkerList": "동료 목록"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "견적 건으로 클라라에게 다시 연락해 줄래요?",
         "previewTheirs1": "완료했어요. 오늘 아침에 메시지를 보냈고, 오늘 밤 전에 답장이 올 거예요.",
         "previewMine2": "완벽해요, 고마워요!"
+    },
+    "lock": {
+        "title": "앱 잠금",
+        "toggle": "{biometry, select, face {Face ID로 잠금} touch {Touch ID로 잠금} fingerprint {지문으로 잠금} other {암호로 잠금}}",
+        "refused": "{brand} 앱이 Face ID에 접근할 수 없어요.",
+        "refusedHint": "iPhone 설정에서 허용한 뒤 다시 시도하세요.",
+        "openSettings": "설정 열기",
+        "noScreenLock": "휴대폰에 화면 잠금이 설정되어 있지 않습니다.",
+        "after": "잠금",
+        "immediately": "즉시",
+        "afterMinutes": "{minutes, plural, other {#분 후}}",
+        "afterHour": "1시간 후",
+        "locked": "{brand} 앱이 잠겨 있어요",
+        "failed": "{biometry, select, face {Face ID가 인식되지 않았어요.} touch {Touch ID가 인식되지 않았어요.} fingerprint {지문이 인식되지 않았어요.} other {잘 되지 않았어요.}} 다시 시도하세요.",
+        "lockout": "시도가 너무 많아 {biometry, select, face {Face ID} touch {Touch ID} fingerprint {지문 인식} other {잠금 해제}} 사용이 차단됐어요. 휴대폰을 암호로 잠금 해제한 뒤 다시 오세요.",
+        "unlock": "{biometry, select, face {Face ID로 잠금 해제} touch {Touch ID로 잠금 해제} fingerprint {지문으로 잠금 해제} other {잠금 해제}}",
+        "retry": "{biometry, select, face {Face ID 다시 시도} touch {Touch ID 다시 시도} other {다시 시도}}",
+        "signOut": "로그아웃",
+        "prompt": "{brand} 잠금 해제",
+        "cancel": "취소"
     }
 }

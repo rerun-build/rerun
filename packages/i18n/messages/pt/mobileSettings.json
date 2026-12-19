@@ -27,6 +27,7 @@
         "deleteAccount": "Excluir conta",
         "server": "Servidor",
         "voice": "Voz da chamada",
+        "appLock": "Bloqueio do app",
         "openLinks": "Abrir links",
         "coworkerList": "Lista de coworkers"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Pode fazer um follow-up com a Clara sobre o orçamento?",
         "previewTheirs1": "Feito. Escrevi para ela hoje de manhã, ela responde até a noite.",
         "previewMine2": "Perfeito, obrigado!"
+    },
+    "lock": {
+        "title": "Bloqueio do app",
+        "toggle": "{biometry, select, face {Bloquear com Face ID} touch {Bloquear com Touch ID} fingerprint {Bloquear com sua digital} other {Bloquear com seu código}}",
+        "refused": "O {brand} não tem acesso ao Face ID.",
+        "refusedHint": "Permita nos Ajustes do iPhone e tente de novo.",
+        "openSettings": "Abrir Ajustes",
+        "noScreenLock": "Seu telefone não tem bloqueio de tela.",
+        "after": "Bloquear",
+        "immediately": "Imediatamente",
+        "afterMinutes": "{minutes, plural, one {Após # minuto} other {Após # minutos}}",
+        "afterHour": "Após 1 hora",
+        "locked": "O {brand} está bloqueado",
+        "failed": "{biometry, select, face {O Face ID não reconheceu você.} touch {O Touch ID não reconheceu você.} fingerprint {Sua digital não foi reconhecida.} other {Não funcionou.}} Tente de novo.",
+        "lockout": "{biometry, select, face {O Face ID} touch {O Touch ID} fingerprint {O desbloqueio por digital} other {O desbloqueio}} foi bloqueado após muitas tentativas. Desbloqueie o celular com o código e volte.",
+        "unlock": "{biometry, select, face {Desbloquear com Face ID} touch {Desbloquear com Touch ID} fingerprint {Desbloquear com sua digital} other {Desbloquear}}",
+        "retry": "{biometry, select, face {Tentar o Face ID de novo} touch {Tentar o Touch ID de novo} other {Tentar de novo}}",
+        "signOut": "Sair",
+        "prompt": "Desbloquear o {brand}",
+        "cancel": "Cancelar"
     }
 }

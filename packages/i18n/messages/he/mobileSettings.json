@@ -27,6 +27,7 @@
         "deleteAccount": "למחוק את החשבון",
         "server": "שרת",
         "voice": "קול השיחה",
+        "appLock": "נעילת אפליקציה",
         "openLinks": "פתיחת קישורים",
         "coworkerList": "רשימת עמיתים"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "אפשר לעקוב עם קלרה לגבי הצעת המחיר?",
         "previewTheirs1": "בוצע. כתבתי לה הבוקר, היא תענה עד הערב.",
         "previewMine2": "מושלם, תודה!"
+    },
+    "lock": {
+        "title": "נעילת אפליקציה",
+        "toggle": "{biometry, select, face {נעילה עם Face ID} touch {נעילה עם Touch ID} fingerprint {נעילה עם טביעת האצבע} other {נעילה עם קוד הגישה}}",
+        "refused": "ל-{brand} אין גישה ל-Face ID.",
+        "refusedHint": "אפשר גישה בהגדרות ה-iPhone ונסה שוב.",
+        "openSettings": "פתיחת הגדרות",
+        "noScreenLock": "אין נעילת מסך בטלפון שלך.",
+        "after": "נעילה",
+        "immediately": "מיד",
+        "afterMinutes": "{minutes, plural, one {אחרי דקה} two {אחרי שתי דקות} other {אחרי # דקות}}",
+        "afterHour": "אחרי שעה",
+        "locked": "{brand} נעול",
+        "failed": "{biometry, select, face {Face ID לא זיהה אותך.} touch {Touch ID לא זיהה אותך.} fingerprint {טביעת האצבע לא זוהתה.} other {זה לא עבד.}} נסה שוב.",
+        "lockout": "יותר מדי ניסיונות: הפתיחה עם {biometry, select, face {Face ID} touch {Touch ID} fingerprint {טביעת אצבע} other {קוד גישה}} נחסמה. פתח את נעילת הטלפון בקוד הגישה וחזור.",
+        "unlock": "{biometry, select, face {פתיחת נעילה עם Face ID} touch {פתיחת נעילה עם Touch ID} fingerprint {פתיחת נעילה עם טביעת אצבע} other {פתיחת נעילה}}",
+        "retry": "{biometry, select, face {ניסיון נוסף עם Face ID} touch {ניסיון נוסף עם Touch ID} other {ניסיון נוסף}}",
+        "signOut": "התנתקות",
+        "prompt": "פתיחת הנעילה של {brand}",
+        "cancel": "ביטול"
     }
 }

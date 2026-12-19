@@ -14,6 +14,7 @@ import { SecondFactor } from '@/components/auth/SecondFactor'
 import { AiConsent } from '@/components/consent/AiConsent'
 import { HolidayTheme } from '@/components/festive/festive'
 import { NoPlan } from '@/components/home/NoPlan'
+import { AppLockGate } from '@/components/lock/AppLockGate'
 import { useIsSplit } from '@/components/layout/PaneSize'
 import { sheetOptions } from '@/components/layout/sheet-options'
 import { SplitShell } from '@/components/layout/SplitShell'
@@ -31,6 +32,7 @@ import { InboxProvider } from '@/data/InboxProvider'
 import { I18nProvider } from '@/i18n/I18nProvider'
 import { useAiConsent } from '@/lib/ai-consent'
 import { posthog } from '@/lib/analytics'
+import { useAppLockLoaded } from '@/lib/app-lock'
 import '@/notifications/background-pushes'
 import { OpenPushTarget, usePushTarget, useShortcutTarget } from '@/notifications/PushRouting'
 import { FrameMonitor } from '@/perf/FrameMonitor'
@@ -53,6 +55,7 @@ function App() {
         'GeistMono-Regular': require('@/assets/fonts/GeistMono-Regular.ttf'),
     })
     const appearanceLoaded = useAppearanceLoaded()
+    const appLockLoaded = useAppLockLoaded()
     const scheme = useColorSchemeName()
     const updateRequired = useUpdateRequired()
     const { ready, session, secondStep, me, refreshMe, signOut } = useAuth()
@@ -85,15 +88,15 @@ function App() {
     }
 
     useEffect(() => {
-        if (fontsLoaded && ready && appearanceLoaded && consentKnown) SplashScreen.hideAsync()
-    }, [fontsLoaded, ready, appearanceLoaded, consentKnown])
+        if (fontsLoaded && ready && appearanceLoaded && appLockLoaded && consentKnown) SplashScreen.hideAsync()
+    }, [fontsLoaded, ready, appearanceLoaded, appLockLoaded, consentKnown])
 
     const pathname = usePathname()
     useEffect(() => {
         posthog.screen(pathname)
     }, [pathname])
 
-    if (!fontsLoaded || !ready || !appearanceLoaded || !consentKnown) return null
+    if (!fontsLoaded || !ready || !appearanceLoaded || !appLockLoaded || !consentKnown) return null
 
     const base = scheme === 'dark' ? DarkTheme : DefaultTheme
     const navigationTheme = { ...base, colors: { ...base.colors, primary: brand.base, background: palette[scheme].background, card: palette[scheme].card, text: palette[scheme].foreground, border: palette[scheme].border } }
@@ -185,6 +188,7 @@ function App() {
                                 </SplitShell>
                                 <MediaViewerHost />
                                 <SystemDialogHost />
+                                {signedIn && <AppLockGate onSignOut={() => void signOut()} />}
                                 {signedIn && <PlanNudgeWatch />}
                                 {signedIn && <WhatsNewWatch />}
                                 {PERF_LOG && <FrameMonitor top={4} />}

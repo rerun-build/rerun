@@ -27,6 +27,7 @@
         "deleteAccount": "删除账号",
         "server": "服务器",
         "voice": "通话语音",
+        "appLock": "应用锁",
         "openLinks": "打开链接",
         "coworkerList": "同事列表"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "你能跟进一下 Clara 的报价吗？",
         "previewTheirs1": "好了。我今早已写信给她，她今晚前会回复。",
         "previewMine2": "太好了，谢谢！"
+    },
+    "lock": {
+        "title": "应用锁",
+        "toggle": "{biometry, select, face {使用 Face ID 锁定} touch {使用 Touch ID 锁定} fingerprint {使用指纹锁定} other {使用密码锁定}}",
+        "refused": "{brand} 无法使用 Face ID。",
+        "refusedHint": "请在 iPhone 设置中允许，然后重试。",
+        "openSettings": "打开设置",
+        "noScreenLock": "你的手机未设置锁屏。",
+        "after": "锁定",
+        "immediately": "立即",
+        "afterMinutes": "{minutes, plural, other {# 分钟后}}",
+        "afterHour": "1 小时后",
+        "locked": "{brand} 已锁定",
+        "failed": "{biometry, select, face {Face ID 未能识别您。} touch {Touch ID 未能识别您。} fingerprint {未能识别您的指纹。} other {验证未通过。}}请重试。",
+        "lockout": "尝试次数过多，{biometry, select, face {Face ID} touch {Touch ID} fingerprint {指纹解锁} other {解锁}}已被锁定。请先用手机密码解锁，然后再回来。",
+        "unlock": "{biometry, select, face {使用 Face ID 解锁} touch {使用 Touch ID 解锁} fingerprint {使用指纹解锁} other {解锁}}",
+        "retry": "{biometry, select, face {重试 Face ID} touch {重试 Touch ID} other {重试}}",
+        "signOut": "退出登录",
+        "prompt": "解锁 {brand}",
+        "cancel": "取消"
     }
 }

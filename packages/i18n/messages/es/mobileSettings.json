@@ -27,6 +27,7 @@
         "deleteAccount": "Eliminar cuenta",
         "server": "Servidor",
         "voice": "Voz de llamada",
+        "appLock": "Bloqueo de la app",
         "openLinks": "Abrir enlaces",
         "coworkerList": "Lista de coworkers"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "¿Puedes dar seguimiento a Clara sobre el presupuesto?",
         "previewTheirs1": "Hecho. Le escribí esta mañana, responderá antes de esta noche.",
         "previewMine2": "¡Perfecto, gracias!"
+    },
+    "lock": {
+        "title": "Bloqueo de la app",
+        "toggle": "{biometry, select, face {Bloquear con Face ID} touch {Bloquear con Touch ID} fingerprint {Bloquear con tu huella} other {Bloquear con tu código}}",
+        "refused": "{brand} no tiene acceso a Face ID.",
+        "refusedHint": "Permítelo en los Ajustes del iPhone y vuelve a intentarlo.",
+        "openSettings": "Abrir Ajustes",
+        "noScreenLock": "Tu teléfono no tiene bloqueo de pantalla.",
+        "after": "Bloquear",
+        "immediately": "Inmediatamente",
+        "afterMinutes": "{minutes, plural, one {Después de # minuto} many {Después de # minutos} other {Después de # minutos}}",
+        "afterHour": "Después de 1 hora",
+        "locked": "{brand} está bloqueado",
+        "failed": "{biometry, select, face {Face ID no te reconoció.} touch {Touch ID no te reconoció.} fingerprint {No se reconoció tu huella.} other {No funcionó.}} Inténtalo de nuevo.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {El desbloqueo con huella} other {El desbloqueo}} se bloqueó tras demasiados intentos. Desbloquea tu teléfono con su código y vuelve.",
+        "unlock": "{biometry, select, face {Desbloquear con Face ID} touch {Desbloquear con Touch ID} fingerprint {Desbloquear con tu huella} other {Desbloquear}}",
+        "retry": "{biometry, select, face {Probar Face ID de nuevo} touch {Probar Touch ID de nuevo} other {Reintentar}}",
+        "signOut": "Cerrar sesión",
+        "prompt": "Desbloquear {brand}",
+        "cancel": "Cancelar"
     }
 }

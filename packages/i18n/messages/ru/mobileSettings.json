@@ -27,6 +27,7 @@
         "deleteAccount": "Удалить аккаунт",
         "server": "Сервер",
         "voice": "Голос звонка",
+        "appLock": "Блокировка",
         "openLinks": "Открытие ссылок",
         "coworkerList": "Список коллег"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Можешь напомнить Кларе про смету?",
         "previewTheirs1": "Готово. Я написал ей утром, она ответит до вечера.",
         "previewMine2": "Отлично, спасибо!"
+    },
+    "lock": {
+        "title": "Блокировка",
+        "toggle": "{biometry, select, face {Блокировать по Face ID} touch {Блокировать по Touch ID} fingerprint {Блокировать по отпечатку} other {Блокировать по коду-паролю}}",
+        "refused": "У {brand} нет доступа к Face ID.",
+        "refusedHint": "Разрешите доступ в настройках iPhone и попробуйте ещё раз.",
+        "openSettings": "Открыть настройки",
+        "noScreenLock": "На вашем телефоне нет блокировки экрана.",
+        "after": "Блокировать",
+        "immediately": "Сразу",
+        "afterMinutes": "{minutes, plural, one {Через # минуту} few {Через # минуты} many {Через # минут} other {Через # минуты}}",
+        "afterHour": "Через 1 час",
+        "locked": "{brand} заблокирован",
+        "failed": "{biometry, select, face {Face ID вас не распознал.} touch {Touch ID вас не распознал.} fingerprint {Отпечаток не распознан.} other {Не получилось.}} Попробуйте ещё раз.",
+        "lockout": "{biometry, select, face {Face ID заблокирован} touch {Touch ID заблокирован} fingerprint {Разблокировка по отпечатку заблокирована} other {Разблокировка заблокирована}} после слишком большого числа попыток. Разблокируйте телефон кодом-паролем и вернитесь.",
+        "unlock": "{biometry, select, face {Разблокировать по Face ID} touch {Разблокировать по Touch ID} fingerprint {Разблокировать по отпечатку} other {Разблокировать}}",
+        "retry": "{biometry, select, face {Повторить Face ID} touch {Повторить Touch ID} other {Попробовать ещё раз}}",
+        "signOut": "Выйти",
+        "prompt": "Разблокировать {brand}",
+        "cancel": "Отмена"
     }
 }

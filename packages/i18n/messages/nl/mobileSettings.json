@@ -27,6 +27,7 @@
         "deleteAccount": "Account verwijderen",
         "server": "Server",
         "voice": "Gespreksstem",
+        "appLock": "App-vergrendeling",
         "openLinks": "Links openen",
         "coworkerList": "Coworker-lijst"
     },
@@ -284,5 +285,25 @@
         "previewMine1": "Kun je Clara nog opvolgen over de offerte?",
         "previewTheirs1": "Gedaan. Ik heb haar vanochtend geschreven, ze antwoordt vóór vanavond.",
         "previewMine2": "Perfect, bedankt!"
+    },
+    "lock": {
+        "title": "App-vergrendeling",
+        "toggle": "{biometry, select, face {Vergrendelen met Face ID} touch {Vergrendelen met Touch ID} fingerprint {Vergrendelen met je vingerafdruk} other {Vergrendelen met je toegangscode}}",
+        "refused": "{brand} heeft geen toegang tot Face ID.",
+        "refusedHint": "Sta het toe in de iPhone-instellingen en probeer het opnieuw.",
+        "openSettings": "Instellingen openen",
+        "noScreenLock": "Geen schermvergrendeling.",
+        "after": "Vergrendelen",
+        "immediately": "Direct",
+        "afterMinutes": "{minutes, plural, one {Na # minuut} other {Na # minuten}}",
+        "afterHour": "Na 1 uur",
+        "locked": "{brand} is vergrendeld",
+        "failed": "{biometry, select, face {Face ID herkende je niet.} touch {Touch ID herkende je niet.} fingerprint {Je vingerafdruk is niet herkend.} other {Dat is niet gelukt.}} Probeer het opnieuw.",
+        "lockout": "{biometry, select, face {Face ID} touch {Touch ID} fingerprint {Ontgrendelen met vingerafdruk} other {Ontgrendelen}} is geblokkeerd na te veel pogingen. Ontgrendel je telefoon met de toegangscode en kom dan terug.",
+        "unlock": "{biometry, select, face {Ontgrendelen met Face ID} touch {Ontgrendelen met Touch ID} fingerprint {Ontgrendelen met je vingerafdruk} other {Ontgrendelen}}",
+        "retry": "{biometry, select, face {Face ID opnieuw proberen} touch {Touch ID opnieuw proberen} other {Opnieuw proberen}}",
+        "signOut": "Afmelden",
+        "prompt": "{brand} ontgrendelen",
+        "cancel": "Annuleren"
     }
 }
