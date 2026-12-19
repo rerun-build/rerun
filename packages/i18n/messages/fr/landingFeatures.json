@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Où sont les serveurs ?",
-                    "answer": "Chez Hetzner ou OVH, en Allemagne, en Finlande, en France, au Canada ou aux États-Unis. Votre workspace y a sa propre machine : c’est là que vos Coworkers travaillent et gardent ce qu’il leur faut entre deux exécutions."
+                    "answer": "Chez Hetzner ou OVH, en Allemagne, en Finlande, en France, en Pologne, au Canada ou aux États-Unis. Votre workspace y a sa propre machine : c’est là que vos Coworkers travaillent et gardent ce qu’il leur faut entre deux exécutions."
                 },
                 "third": {
                     "question": "Un Coworker peut-il réagir à un événement plutôt qu’attendre son heure ?",

@@ -338,7 +338,7 @@
             },
             "where": {
                 "question": "Unde sunt găzduite datele?",
-                "answer": "Pe mașini private din centre de date din Uniunea Europeană (Germania, Finlanda și Franța), Canada și Statele Unite, iar mașina unui client poate fi plasată în oricare dintre ele. Conturile se află într-o bază de date la Frankfurt, iar copiile de siguranță sunt păstrate în Germania. Modelele AI accesate prin creditul Rerun rulează în Statele Unite."
+                "answer": "Pe mașini private din centre de date din Uniunea Europeană (Germania, Finlanda, Franța și Polonia), Canada și Statele Unite, iar țara mașinii unui client o alegi dintre cele oferite de consolă. Conturile se află într-o bază de date la Frankfurt, iar copiile de siguranță sunt păstrate în Germania. Modelele AI accesate prin creditul Rerun rulează în Statele Unite."
             },
             "gdpr": {
                 "question": "Cum funcționează în raport cu RGPD?",

@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Sunucular nerede?",
-                    "answer": "Hetzner veya OVH'de; Almanya, Finlandiya, Fransa, Kanada veya ABD'de. Çalışma alanınızın orada kendi makinesi var; Coworker'larınız orada çalışır, çalıştırmalar arasında ihtiyaç duyduklarını orada tutar."
+                    "answer": "Hetzner veya OVH'de; Almanya, Finlandiya, Fransa, Polonya, Kanada veya ABD'de. Çalışma alanınızın orada kendi makinesi var; Coworker'larınız orada çalışır, çalıştırmalar arasında ihtiyaç duyduklarını orada tutar."
                 },
                 "third": {
                     "question": "Bir Coworker saatini beklemeden bir olaya tepki verebilir mi?",

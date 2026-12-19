@@ -338,7 +338,7 @@
             },
             "where": {
                 "question": "Waar wordt de data gehost?",
-                "answer": "Op privémachines in datacenters in de Europese Unie (Duitsland, Finland en Frankrijk), Canada en de Verenigde Staten, en de machine van een klant kan in elk ervan staan. Accounts staan in een database in Frankfurt, en back-ups worden in Duitsland bewaard. De AI-modellen die je via Rerun-tegoed bereikt, draaien in de Verenigde Staten."
+                "answer": "Op privémachines in datacenters in de Europese Unie (Duitsland, Finland, Frankrijk en Polen), Canada en de Verenigde Staten, en je kiest het land van de machine van een klant uit de landen die de console aanbiedt. Accounts staan in een database in Frankfurt, en back-ups worden in Duitsland bewaard. De AI-modellen die je via Rerun-tegoed bereikt, draaien in de Verenigde Staten."
             },
             "gdpr": {
                 "question": "Hoe werkt het met de AVG?",

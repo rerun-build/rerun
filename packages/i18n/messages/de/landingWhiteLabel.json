@@ -338,7 +338,7 @@
             },
             "where": {
                 "question": "Wo werden die Daten gehostet?",
-                "answer": "Auf privaten Maschinen in Rechenzentren in der Europäischen Union (Deutschland, Finnland, Frankreich), Kanada und den USA, und die Maschine eines Kunden kann in jedem davon stehen. Konten liegen in einer Datenbank in Frankfurt, Backups in Deutschland. Die KI-Modelle, die über Rerun-Guthaben laufen, sitzen in den USA."
+                "answer": "Auf privaten Maschinen in Rechenzentren in der Europäischen Union (Deutschland, Finnland, Frankreich, Polen), Kanada und den USA, und du wählst das Land der Maschine eines Kunden aus denen, die die Konsole anbietet. Konten liegen in einer Datenbank in Frankfurt, Backups in Deutschland. Die KI-Modelle, die über Rerun-Guthaben laufen, sitzen in den USA."
             },
             "gdpr": {
                 "question": "Wie funktioniert es mit der DSGVO?",

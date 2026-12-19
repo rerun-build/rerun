@@ -338,7 +338,7 @@
             },
             "where": {
                 "question": "Veriler nerede barındırılıyor?",
-                "answer": "Avrupa Birliği (Almanya, Finlandiya ve Fransa), Kanada ve Amerika Birleşik Devletleri'ndeki veri merkezlerinde bulunan özel makinelerde; bir müşterinin makinesi bunlardan herhangi birine yerleştirilebilir. Hesaplar Frankfurt'taki bir veritabanında durur, yedekler Almanya'da saklanır. Rerun kredisiyle ulaşılan AI modelleri Amerika Birleşik Devletleri'nde çalışır."
+                "answer": "Avrupa Birliği (Almanya, Finlandiya, Fransa ve Polonya), Kanada ve Amerika Birleşik Devletleri'ndeki veri merkezlerinde bulunan özel makinelerde; bir müşterinin makinesinin ülkesini konsolun sunduğu ülkeler arasından siz seçersiniz. Hesaplar Frankfurt'taki bir veritabanında durur, yedekler Almanya'da saklanır. Rerun kredisiyle ulaşılan AI modelleri Amerika Birleşik Devletleri'nde çalışır."
             },
             "gdpr": {
                 "question": "GDPR ile nasıl çalışır?",

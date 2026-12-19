@@ -398,7 +398,7 @@
             },
             "where": {
                 "question": "Where is the data hosted?",
-                "answer": "On private machines in data centers in the European Union (Germany, Finland and France), Canada and the United States, and a client's machine may be placed in any of them. Accounts sit in a database in Frankfurt, and backups are kept in Germany. The AI models reached through Rerun credit run in the United States."
+                "answer": "On private machines in data centers in the European Union (Germany, Finland, France and Poland), Canada and the United States, and you pick the country of a client's machine among those the console offers. Accounts sit in a database in Frankfurt, and backups are kept in Germany. The AI models reached through Rerun credit run in the United States."
             },
             "gdpr": {
                 "question": "How does it work with GDPR?",

@@ -338,7 +338,7 @@
             },
             "where": {
                 "question": "Dữ liệu được lưu ở đâu?",
-                "answer": "Trên các máy riêng trong trung tâm dữ liệu ở Liên minh châu Âu (Đức, Phần Lan và Pháp), Canada và Hoa Kỳ, và máy của khách có thể đặt ở bất kỳ nơi nào trong số đó. Tài khoản nằm trong cơ sở dữ liệu ở Frankfurt, bản sao lưu giữ ở Đức. Model AI truy cập qua credit Rerun chạy ở Hoa Kỳ."
+                "answer": "Trên các máy riêng trong trung tâm dữ liệu ở Liên minh châu Âu (Đức, Phần Lan, Pháp và Ba Lan), Canada và Hoa Kỳ, và bạn chọn quốc gia đặt máy của khách trong số các quốc gia mà bảng điều khiển cung cấp. Tài khoản nằm trong cơ sở dữ liệu ở Frankfurt, bản sao lưu giữ ở Đức. Model AI truy cập qua credit Rerun chạy ở Hoa Kỳ."
             },
             "gdpr": {
                 "question": "Nó tuân thủ GDPR thế nào?",

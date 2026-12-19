@@ -338,7 +338,7 @@
             },
             "where": {
                 "question": "Où sont hébergées les données ?",
-                "answer": "Sur des machines privées dans des centres de données de l’Union européenne (Allemagne, Finlande et France), du Canada et des États-Unis, et la machine d’un client peut être placée dans n’importe lequel. Les comptes sont dans une base à Francfort, les sauvegardes en Allemagne. Les modèles d’IA atteints via le crédit Rerun tournent aux États-Unis."
+                "answer": "Sur des machines privées dans des centres de données de l’Union européenne (Allemagne, Finlande, France et Pologne), du Canada et des États-Unis, et vous choisissez le pays de la machine d’un client parmi ceux que propose la console. Les comptes sont dans une base à Francfort, les sauvegardes en Allemagne. Les modèles d’IA atteints via le crédit Rerun tournent aux États-Unis."
             },
             "gdpr": {
                 "question": "Comment cela fonctionne-t-il avec le RGPD ?",

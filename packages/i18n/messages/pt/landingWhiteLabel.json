@@ -338,7 +338,7 @@
             },
             "where": {
                 "question": "Onde os dados ficam hospedados?",
-                "answer": "Em máquinas privadas em data centers na União Europeia (Alemanha, Finlândia e França), no Canadá e nos Estados Unidos, e a máquina de um cliente pode ser colocada em qualquer um deles. As contas ficam em um banco de dados em Frankfurt, e os backups são guardados na Alemanha. Os modelos de IA acessados pelo crédito Rerun rodam nos Estados Unidos."
+                "answer": "Em máquinas privadas em data centers na União Europeia (Alemanha, Finlândia, França e Polônia), no Canadá e nos Estados Unidos, e você escolhe o país da máquina de um cliente entre os que o console oferece. As contas ficam em um banco de dados em Frankfurt, e os backups são guardados na Alemanha. Os modelos de IA acessados pelo crédito Rerun rodam nos Estados Unidos."
             },
             "gdpr": {
                 "question": "Como funciona com o RGPD?",

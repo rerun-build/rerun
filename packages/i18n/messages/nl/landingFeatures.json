@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Waar staan de servers?",
-                    "answer": "Bij Hetzner of OVH, in Duitsland, Finland, Frankrijk, Canada of de Verenigde Staten. Je workspace heeft daar een eigen machine, waar je Coworkers werken en bewaren wat ze tussen runs nodig hebben."
+                    "answer": "Bij Hetzner of OVH, in Duitsland, Finland, Frankrijk, Polen, Canada of de Verenigde Staten. Je workspace heeft daar een eigen machine, waar je Coworkers werken en bewaren wat ze tussen runs nodig hebben."
                 },
                 "third": {
                     "question": "Kan een Coworker ergens op reageren in plaats van op zijn tijdstip te wachten?",
