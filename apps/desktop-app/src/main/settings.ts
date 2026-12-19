@@ -1,6 +1,7 @@
 import { app } from 'electron'
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import type { MacApp } from '@rerun/contracts'
 
 export type WindowBounds = { x?: number; y?: number; width: number; height: number; maximized: boolean }
 
@@ -26,7 +27,9 @@ export type ShellSettings = {
     // This computer, as the coworkers of the linked workspaces use it.
     // `screen`: coworkers may ask for a window of this screen (macOS), switched on here only.
     // `admin`: Admin commands, sudo with the password kept by remote-computer/admin.ts, switched on here only.
-    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean }
+    // `macApps`: the apps of this Mac coworkers may use, switched on here only; `macAutomation`: the last
+    // Automation answer macOS gave for each, which it only gives about a running app.
+    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean; macApps?: MacApp[]; macAutomation?: Partial<Record<'notes' | 'mail' | 'messages', boolean>> }
     // The coworker dock: on unless turned off, and where the person put it.
     coworkerDock?: StoredCoworkerDock
     // The island hung from the notch (macOS), and its sounds: both on unless turned off.

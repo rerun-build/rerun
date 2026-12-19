@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { WebSocketServer, type WebSocket } from 'ws'
-import { REMOTE_CLOSE, type RemoteCapability } from '@rerun/contracts'
+import { REMOTE_CLOSE, REMOTE_PROTOCOL_MAX, type RemoteCapability } from '@rerun/contracts'
 import type { WorkerLinkState, WorkerToMain } from '../src/shared/remote-worker'
 import { ComputerWorker } from '../src/worker/computer-worker'
 import { fakeSudo } from './fake-sudo'
@@ -112,7 +112,7 @@ describe('a linked computer', () => {
         startWorker()
         await vi.waitFor(() => expect(lastState()?.status).toBe('online'), { timeout: 10_000 })
         expect(hubCalls[0]).toEqual({ authorization: 'Bearer rrn_computer_secret', body: { appVersion: '0.2.0' } })
-        expect(hellos[0]).toMatchObject({ type: 'hello', protocol: { min: 1, max: 3 }, app: { version: '0.2.0' }, capabilities: ['shell'], paused: false, facts: { workDir, os: expect.any(String) } })
+        expect(hellos[0]).toMatchObject({ type: 'hello', protocol: { min: 1, max: REMOTE_PROTOCOL_MAX }, app: { version: '0.2.0' }, capabilities: ['shell'], paused: false, facts: { workDir, os: expect.any(String) } })
     })
 
     it.runIf(process.platform !== 'win32')('runs a command the engine sends in its working folder, and logs who asked', async () => {

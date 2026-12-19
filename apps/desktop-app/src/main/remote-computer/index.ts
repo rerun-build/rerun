@@ -1,7 +1,8 @@
-import { app, BrowserWindow, dialog, net, powerSaveBlocker, type MenuItemConstructorOptions } from 'electron'
+import { app, BrowserWindow, dialog, net, powerSaveBlocker, shell, type MenuItemConstructorOptions } from 'electron'
+import { existsSync } from 'node:fs'
 import { arch, homedir, hostname } from 'node:os'
 import { join } from 'node:path'
-import { errorMessage, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopAdminPasswordResult, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
+import { errorMessage, MAC_APPS, MAC_PERMISSIONS, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopAdminPasswordResult, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type MacApp, type MacPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
 import { IPC, IPC_EVENTS } from '../../shared/ipc-channels'
 import type { WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../../shared/remote-worker'
 import { shellPlatform } from '../identity'
@@ -10,8 +11,10 @@ import { currentServer } from '../main-window'
 import { t } from '../messages'
 import { readSettings, updateSettings } from '../settings'
 import { adminSupported, forgetSudoPassword, saveSudoPassword, sudoPassword } from './admin'
+import { MacApps, MacAppsFailure } from './apps'
 import { readLinks, removeLink, saveLink, tokenOf, workerLinks } from './links'
 import { keychainAvailable } from './secrets'
+import { NativeHelper } from '../native-helper'
 import { WorkerHost } from './worker-host'
 import { ScreenFailure } from './screen/controller'
 import { askScreenPermissions, openScreenPermission, screenController, screenPermissions, screenSupported } from './screen'
@@ -24,6 +27,11 @@ const LOCAL_CAPABILITIES: RemoteCapability[] = ['shell', 'files', 'jobs', 'mcp']
 
 const screenEnabled = (): boolean => screenSupported() && readSettings().remoteComputer?.screen === true
 
+const APPS_HELPER = 'rerun-apps-helper'
+const appsHelperPath = (): string => (app.isPackaged ? join(process.resourcesPath, APPS_HELPER) : join(app.getAppPath(), 'native', 'mac', 'build', APPS_HELPER))
+const macAppsSupported = (): boolean => process.platform === 'darwin' && existsSync(appsHelperPath())
+const enabledMacApps = (): MacApp[] => (macAppsSupported() ? (readSettings().remoteComputer?.macApps ?? []).filter(item => MAC_APPS.includes(item)) : [])
+
 let linkStates = new Map<string, WorkerLinkState>()
 let runningJobs = 0
 let keepAwake: number | null = null
@@ -34,8 +42,9 @@ const listeners = new Set<() => void>()
 function localSettings(): WorkerLocalSettings {
     const saved = readSettings().remoteComputer
     const password = saved?.admin === true ? sudoPassword() : null
-    const capabilities: RemoteCapability[] = [...LOCAL_CAPABILITIES, ...(screenEnabled() ? (['screen'] as const) : []), ...(password ? (['admin'] as const) : [])]
-    return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities, sudoPassword: password }
+    const macApps = enabledMacApps()
+    const capabilities: RemoteCapability[] = [...LOCAL_CAPABILITIES, ...(screenEnabled() ? (['screen'] as const) : []), ...(password ? (['admin'] as const) : []), ...(macApps.length > 0 ? (['apps'] as const) : [])]
+    return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities, sudoPassword: password, macApps }
 }
 
 const host = new WorkerHost(
@@ -51,18 +60,39 @@ const screen = () =>
         onChange: () => changed(),
     })
 
-function answerScreen(id: string, computerId: string, method: string, params: Record<string, unknown>): void {
-    void screen()
-        .handle(computerId, method, params)
-        .then(result => host.post({ type: 'screen.answer', id, result }))
+let macAppsInstance: MacApps | null = null
+
+function macApps(): MacApps {
+    macAppsInstance ??= new MacApps({
+        request: (cmd, fields, timeoutMs) => appsHelper.request(cmd, fields, timeoutMs),
+        icon: async path => {
+            const { dataUrl } = await appsHelper.request('icon', { path })
+            return typeof dataUrl === 'string' ? dataUrl : undefined
+        },
+        enabled: enabledMacApps,
+        saveEnabled: list => void setLocal({ macApps: list }),
+        automation: () => readSettings().remoteComputer?.macAutomation ?? {},
+        saveAutomation: macAutomation => updateSettings({ remoteComputer: { ...readSettings().remoteComputer, macAutomation } }),
+        openExternal: url => shell.openExternal(url),
+        onChange: () => changed(),
+    })
+    return macAppsInstance
+}
+
+const appsHelper = new NativeHelper({ path: appsHelperPath, name: 'apps helper' })
+
+function answerMain(id: string, computerId: string, method: string, params: Record<string, unknown>): void {
+    const answer = method.startsWith('apps.') ? macApps().call(params) : screen().handle(computerId, method, params)
+    void answer
+        .then(result => host.post({ type: 'main.answer', id, result }))
         .catch((err: unknown) => {
-            const code: RemoteErrorCode = err instanceof ScreenFailure ? err.code : 'internal'
-            host.post({ type: 'screen.answer', id, error: { code, message: errorMessage(err) } })
+            const code: RemoteErrorCode = err instanceof ScreenFailure || err instanceof MacAppsFailure ? err.code : 'internal'
+            host.post({ type: 'main.answer', id, error: { code, message: errorMessage(err) } })
         })
 }
 
 function receive(message: WorkerToMain): void {
-    if (message.type === 'screen.call') return answerScreen(message.id, message.computerId, message.method, message.params)
+    if (message.type === 'main.call') return answerMain(message.id, message.computerId, message.method, message.params)
     if (message.type === 'state') {
         linkStates = new Map(message.links.map(state => [state.computerId, state]))
         if (screenSupported()) for (const state of message.links) if (state.status !== 'online') screen().linkGone(state.computerId)
@@ -118,6 +148,7 @@ export function remoteComputerState(): DesktopRemoteComputerState {
         screen: screenSupported() ? { enabled: screenEnabled(), permissions: screenPermissions(), session: screen().current } : null,
         // The keychain is asked about only once a link is there, as above.
         admin: links.length > 0 && adminSupported() ? { enabled: readSettings().remoteComputer?.admin === true, passwordSaved: sudoPassword() !== null } : null,
+        macApps: links.length > 0 && macAppsSupported() ? macApps().state() : null,
     }
 }
 
@@ -196,7 +227,7 @@ async function unlink(computerId: string): Promise<DesktopRemoteComputerState> {
     return remoteComputerState()
 }
 
-function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean }): DesktopRemoteComputerState {
+function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean; macApps?: MacApp[] }): DesktopRemoteComputerState {
     const current = readSettings().remoteComputer ?? {}
     updateSettings({ remoteComputer: { ...current, ...patch } })
     host.post({ type: 'settings', settings: localSettings() })
@@ -236,6 +267,13 @@ function forgetAdminPassword(): DesktopRemoteComputerState {
     return setLocal({})
 }
 
+// Switched on here only, on the computer itself, like the screen.
+async function setMacApp(item: MacApp, enabled: boolean): Promise<DesktopRemoteComputerState> {
+    if (!macAppsSupported() || !MAC_APPS.includes(item)) return remoteComputerState()
+    await macApps().setEnabled(item, enabled)
+    return remoteComputerState()
+}
+
 async function chooseWorkDir(window: BrowserWindow | null): Promise<DesktopRemoteComputerState> {
     const options = { title: t('computer.chooseFolder'), defaultPath: localSettings().workDir, properties: ['openDirectory', 'createDirectory'] as ('openDirectory' | 'createDirectory')[] }
     const picked = window ? await dialog.showOpenDialog(window, options) : await dialog.showOpenDialog(options)
@@ -254,6 +292,8 @@ export function registerRemoteComputerHandlers(): void {
     handle(IPC.remoteComputerSetAdmin, ['app'], (_event, enabled: boolean) => setAdmin(enabled === true))
     handle(IPC.remoteComputerSaveAdminPassword, ['app'], (_event, password: string) => saveAdminPassword(String(password)))
     handle(IPC.remoteComputerForgetAdminPassword, ['app'], () => forgetAdminPassword())
+    handle(IPC.remoteComputerSetMacApp, ['app'], (_event, item: MacApp, enabled: boolean) => setMacApp(item, enabled === true))
+    handle(IPC.remoteComputerOpenMacAppPermission, ['app'], (_event, permission: MacPermission) => (macAppsSupported() && MAC_PERMISSIONS.includes(permission) ? macApps().openPermission(permission) : undefined))
     handle(IPC.localScreenStop, ['local'], () => screen().end('stopped'))
 }
 

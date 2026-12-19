@@ -10,5 +10,13 @@
     <!-- Voice notes and push to talk. -->
     <key>com.apple.security.device.audio-input</key>
     <true/>
+    <!-- The Mac apps a coworker may use: Notes, Mail and Messages are driven by Apple events,
+         Reminders and Calendar through EventKit, Contacts through its framework. -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+    <key>com.apple.security.personal-information.calendars</key>
+    <true/>
+    <key>com.apple.security.personal-information.addressbook</key>
+    <true/>
 </dict>
 </plist>

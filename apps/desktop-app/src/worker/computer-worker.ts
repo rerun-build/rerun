@@ -1,7 +1,7 @@
 import { stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
-import { asksForSudo, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
+import { asksForSudo, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type MacApp, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
 import type { ActivityEntry, WorkerLink, WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../shared/remote-worker'
 import { ActivityLog } from './activity'
 import { RemoteFailure } from './failure'
@@ -16,7 +16,7 @@ import { runCommand, shellFor, type ShellSpec } from './shell'
 
 // What this build of the worker can do. A capability the person switched off in the app is left out
 // of what the computer offers, and refused if the engine asks anyway.
-const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin']
+const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin', 'apps']
 
 export type ComputerWorkerOptions = {
     dataDir: string
@@ -27,8 +27,9 @@ export type ComputerWorkerOptions = {
     env?: Promise<NodeJS.ProcessEnv>
     fetch?: typeof fetch
     pingIntervalMs?: number
-    // The main process, which drives the screen: it answers a `screen.*` request or throws a RemoteFailure.
-    callScreen?: (computerId: string, method: RemoteMethod, params: Record<string, unknown>) => Promise<unknown>
+    // The main process, which drives the screen and the Mac apps: it answers a `screen.*` or `apps.*`
+    // request or throws a RemoteFailure.
+    callMain?: (computerId: string, method: RemoteMethod, params: Record<string, unknown>) => Promise<unknown>
 }
 
 const summarize = (command: string) => (command.length > 300 ? `${command.slice(0, 300)}…` : command)
@@ -69,7 +70,7 @@ export class ComputerWorker {
 
     private jobCountChanged(running: number): void {
         this.options.send({ type: 'busy', runningJobs: running })
-        for (const connection of this.links.values()) connection.send({ type: 'event', event: 'status', paused: this.settings.paused, capabilities: this.capabilities(), runningJobs: running })
+        for (const connection of this.links.values()) connection.send({ ...this.status(), runningJobs: running })
     }
 
     // The end of a job goes to the engine of the link that started it, and again until it says it
@@ -107,6 +108,14 @@ export class ComputerWorker {
         return WORKER_CAPABILITIES.filter(capability => this.settings.capabilities.includes(capability))
     }
 
+    private macApps(): MacApp[] {
+        return this.capabilities().includes('apps') ? (this.settings.macApps ?? []) : []
+    }
+
+    private status() {
+        return { type: 'event' as const, event: 'status' as const, paused: this.settings.paused, capabilities: this.capabilities(), apps: this.macApps() }
+    }
+
     setLinks(links: WorkerLink[]): void {
         const wanted = new Map(links.map(link => [link.computerId, link]))
         for (const [id, connection] of this.links) {
@@ -141,8 +150,8 @@ export class ComputerWorker {
             for (const connection of this.links.values()) connection.reconnectNow()
             return
         }
-        if (before.paused === settings.paused && before.capabilities.join() === settings.capabilities.join()) return
-        for (const connection of this.links.values()) connection.send({ type: 'event', event: 'status', paused: settings.paused, capabilities: this.capabilities() })
+        if (before.paused === settings.paused && before.capabilities.join() === settings.capabilities.join() && (before.macApps ?? []).join() === (settings.macApps ?? []).join()) return
+        for (const connection of this.links.values()) connection.send(this.status())
         if (settings.paused) {
             for (const controller of this.running.values()) controller.abort()
             void this.jobs.stopAll()
@@ -182,7 +191,7 @@ export class ComputerWorker {
     }
 
     private async hello() {
-        return { appVersion: this.options.appVersion, capabilities: this.capabilities(), facts: await this.readFactsOnce(), paused: this.settings.paused, runningJobs: this.jobs.count() }
+        return { appVersion: this.options.appVersion, capabilities: this.capabilities(), facts: await this.readFactsOnce(), paused: this.settings.paused, runningJobs: this.jobs.count(), apps: this.macApps() }
     }
 
     private record(entry: Omit<ActivityEntry, 'at'>): void {
@@ -222,6 +231,7 @@ export class ComputerWorker {
         if (method.startsWith('fs.')) return this.file(method, params, link)
         if (method.startsWith('job.')) return this.job(method, params, link)
         if (method.startsWith('screen.')) return this.screen(method, params, link)
+        if (method === 'apps.call') return this.app(params as { call: { action: string }; author?: string }, link)
         if (method === 'mcp.send') return this.mcp.send(link.computerId, params.procId as string, params.data as string)
         if (method === 'mcp.stop') return this.mcp.stop(link.computerId, params.procId as string)
         if (method === 'mcp.start') return this.startMcp(params as { procId: string; command: string; args: string[]; env: Record<string, string>; cwd?: string; author?: string }, link)
@@ -260,7 +270,7 @@ export class ComputerWorker {
     }
 
     private async screen(method: RemoteMethod, params: Record<string, unknown>, link: WorkerLink): Promise<unknown> {
-        const call = this.options.callScreen
+        const call = this.options.callMain
         if (!call) throw new RemoteFailure('unsupported', 'This computer cannot share its screen.')
         if (method !== 'screen.begin') return call(link.computerId, method, params)
         const coworker = (params.coworker as { name?: string } | undefined)?.name ?? null
@@ -270,6 +280,20 @@ export class ComputerWorker {
             return result
         } catch (err) {
             this.record({ computerId: link.computerId, author: coworker, kind: 'screen', summary: 'Asked to use the screen', outcome: 'refused' })
+            throw err
+        }
+    }
+
+    private async app(params: { call: { action: string }; author?: string }, link: WorkerLink): Promise<unknown> {
+        const call = this.options.callMain
+        if (!call) throw new RemoteFailure('unsupported', 'This computer cannot use its apps for a coworker.')
+        const base = { computerId: link.computerId, author: params.author ?? null, kind: 'app' as const, summary: params.call.action }
+        try {
+            const result = await call(link.computerId, 'apps.call', params)
+            this.record({ ...base, outcome: 'ok' })
+            return result
+        } catch (err) {
+            this.record({ ...base, outcome: err instanceof RemoteFailure && err.code === 'capability_off' ? 'refused' : 'failed' })
             throw err
         }
     }

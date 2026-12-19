@@ -1,5 +1,6 @@
 import type { CoworkerLook } from './coworker-look.js'
 import type { QuickAskShortcutKind } from './desktop-shell-shortcut.js'
+import type { DesktopMacAppState, MacApp, MacPermission } from './mac-apps.js'
 
 // The contract between the Rerun desktop app (`apps/desktop-app`, an Electron shell that loads the web
 // app) and the web app it loads. The web is deployed continuously while old shells stay installed for
@@ -258,6 +259,9 @@ export type DesktopRemoteComputerState = {
     // Admin commands: whether a coworker's command may run sudo here, with the password kept in this
     // computer's keychain, switched on only here. Null where it cannot be (Windows, or no keychain).
     admin?: DesktopRemoteAdminState | null
+    // The apps of this Mac a coworker may use, in the order they show, each switched on only here.
+    // Null away from a Mac, or where the app ships no helper for them.
+    macApps?: DesktopMacAppState[] | null
 }
 
 export type DesktopRemoteAdminState = { enabled: boolean; passwordSaved: boolean }
@@ -502,6 +506,9 @@ export type DesktopShellApi = {
         setAdmin?(enabled: boolean): Promise<DesktopRemoteComputerState>
         saveAdminPassword?(password: string): Promise<DesktopAdminPasswordResult>
         forgetAdminPassword?(): Promise<DesktopRemoteComputerState>
+        // Mac apps, from here to the end. Switching one on asks macOS for what it needs the first time.
+        setMacApp?(app: MacApp, enabled: boolean): Promise<DesktopRemoteComputerState>
+        openMacAppPermission?(permission: MacPermission): Promise<void>
     }
 }
 

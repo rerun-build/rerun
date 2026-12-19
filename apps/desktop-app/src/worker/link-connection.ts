@@ -10,6 +10,7 @@ import {
     parseRemoteFrame,
     remoteCapabilitiesFor,
     remoteEngineFrameSchema,
+    type MacApp,
     type RemoteCapability,
     type RemoteEventFrame,
     type RemoteFacts,
@@ -18,7 +19,7 @@ import {
 import type { WorkerLink, WorkerLinkState } from '../shared/remote-worker'
 import { RemoteFailure } from './failure'
 
-export type HelloParts = { appVersion: string; capabilities: RemoteCapability[]; facts: RemoteFacts; paused: boolean; runningJobs?: number }
+type HelloParts = { appVersion: string; capabilities: RemoteCapability[]; facts: RemoteFacts; paused: boolean; runningJobs?: number; apps?: MacApp[] }
 
 export type LinkDeps = {
     hello: () => Promise<HelloParts>
@@ -78,8 +79,7 @@ export class LinkConnection {
 
     send(frame: RemoteEventFrame): boolean {
         if (this.state.status !== 'online' || this.ws?.readyState !== WebSocket.OPEN) return false
-        const told = frame.event === 'status' && frame.capabilities ? { ...frame, capabilities: remoteCapabilitiesFor(frame.capabilities, this.protocol) } : frame
-        this.ws.send(JSON.stringify(told))
+        this.ws.send(JSON.stringify(frame.event === 'status' ? this.forProtocol(frame) : frame))
         return true
     }
 
@@ -202,12 +202,21 @@ export class LinkConnection {
         })
     }
 
+    // What an engine of this link's protocol reads: the capabilities it knows, the apps only with `apps`.
+    private forProtocol(frame: Extract<RemoteEventFrame, { event: 'status' }>): RemoteEventFrame {
+        if (!frame.capabilities) return frame
+        const capabilities = remoteCapabilitiesFor(frame.capabilities, this.protocol)
+        const { apps, ...rest } = frame
+        return { ...rest, capabilities, ...(capabilities.includes('apps') && apps ? { apps } : {}) }
+    }
+
     // What the hello could not name (a capability of a later protocol) for an engine that speaks it.
+
     private async tellLaterCapabilities(): Promise<void> {
         const hello = await this.deps.hello()
         const capabilities = remoteCapabilitiesFor(hello.capabilities, this.protocol)
         if (capabilities.length === remoteCapabilitiesFor(hello.capabilities, REMOTE_PROTOCOL_MIN).length) return
-        this.send({ type: 'event', event: 'status', paused: hello.paused, capabilities, runningJobs: hello.runningJobs })
+        this.send({ type: 'event', event: 'status', paused: hello.paused, capabilities, runningJobs: hello.runningJobs, apps: hello.apps })
     }
 
     private async answer(ws: WebSocket, request: RemoteRequestFrame): Promise<void> {

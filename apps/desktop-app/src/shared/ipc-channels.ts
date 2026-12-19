@@ -44,6 +44,8 @@ export const IPC = {
     remoteComputerSetAdmin: 'rerun-shell:remote-computer:set-admin',
     remoteComputerSaveAdminPassword: 'rerun-shell:remote-computer:save-admin-password',
     remoteComputerForgetAdminPassword: 'rerun-shell:remote-computer:forget-admin-password',
+    remoteComputerSetMacApp: 'rerun-shell:remote-computer:set-mac-app',
+    remoteComputerOpenMacAppPermission: 'rerun-shell:remote-computer:open-mac-app-permission',
     localScreenStop: 'rerun-shell:local:screen-stop',
     coworkerDockPublish: 'rerun-shell:coworker-dock:publish',
     coworkerDockGet: 'rerun-shell:coworker-dock:get',

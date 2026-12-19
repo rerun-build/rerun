@@ -78,11 +78,21 @@ const config: Configuration = {
         entitlementsInherit: 'resources/entitlements.mac.plist',
         notarize,
         ...(developerId ? {} : { identity: '-' }),
-        // The helper of screen control, out of the asar: it is a program the app starts, signed with it.
-        extraResources: [{ from: 'native/mac/build/rerun-screen-helper', to: 'rerun-screen-helper' }],
+        // The helpers of screen control and of the Mac apps, out of the asar: programs the app starts, signed with it.
+        extraResources: [
+            { from: 'native/mac/build/rerun-screen-helper', to: 'rerun-screen-helper' },
+            { from: 'native/mac/build/rerun-apps-helper', to: 'rerun-apps-helper' },
+        ],
         extendInfo: {
             NSMicrophoneUsageDescription: 'Rerun uses the microphone for voice notes and push to talk.',
             NSScreenCaptureUsageDescription: 'Rerun shows a coworker the one window you let it use, when you allow it.',
+            // The Mac apps a coworker may use, each turned on by the person in the app's settings.
+            NSRemindersUsageDescription: 'Rerun lets your coworkers read and add reminders, once you turn Reminders on.',
+            NSRemindersFullAccessUsageDescription: 'Rerun lets your coworkers read and add reminders, once you turn Reminders on.',
+            NSCalendarsUsageDescription: 'Rerun lets your coworkers read and add events, once you turn Calendar on.',
+            NSCalendarsFullAccessUsageDescription: 'Rerun lets your coworkers read and add events, once you turn Calendar on.',
+            NSContactsUsageDescription: 'Rerun lets your coworkers look up your contacts, once you turn Contacts on.',
+            NSAppleEventsUsageDescription: 'Rerun lets your coworkers use Notes, Mail and Messages, once you turn them on.',
             // The window takes the system's appearance before the page loads.
             NSRequiresAquaSystemAppearance: false,
         },

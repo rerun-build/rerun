@@ -257,7 +257,7 @@ describe('the computer worker and the screen', () => {
                 settings: { paused: false, workDir: dir, capabilities },
                 send: () => {},
                 env: Promise.resolve({}),
-                callScreen: async (_computerId, method) => {
+                callMain: async (_computerId, method) => {
                     calls.push(method)
                     return { windows: [] }
                 },

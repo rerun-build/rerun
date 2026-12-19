@@ -1,6 +1,6 @@
-// Builds the native helper of screen control where the app ships it:
-//   macOS    `native/mac/screen-helper.swift` into `native/mac/build/rerun-screen-helper`, one universal
-//            binary for both chips
+// Builds the native helpers where the app ships them:
+//   macOS    `native/mac/screen-helper.swift` and `native/mac/apps-helper.swift` into
+//            `native/mac/build/rerun-{screen,apps}-helper`, one universal binary for both chips
 //   Windows  the Rust crate `native/win` into `native/win/build/<x64|arm64>/rerun-screen-helper.exe`,
 //            one per installer
 // Elsewhere there is nothing to build and the app offers no screen control.
@@ -15,20 +15,30 @@ const MINIMUM_MACOS = '13.0'
 const newestChange = path => (statSync(path).isDirectory() ? Math.max(...readdirSync(path).map(name => newestChange(join(path, name)))) : statSync(path).mtimeMs)
 const upToDate = (outputs, sources) => outputs.every(existsSync) && Math.min(...outputs.map(output => statSync(output).mtimeMs)) >= Math.max(...sources.map(newestChange))
 
-function buildMac() {
-    const source = join(root, 'native/mac/screen-helper.swift')
+// The screen helper, and the helper of the Mac apps a coworker may use (Reminders, Notes…).
+const MAC_HELPERS = [
+    ['screen-helper.swift', 'rerun-screen-helper'],
+    ['apps-helper.swift', 'rerun-apps-helper'],
+]
+
+function buildMacHelper(sourceName, binary) {
+    const source = join(root, 'native/mac', sourceName)
     const buildDir = join(root, 'native/mac/build')
-    const output = join(buildDir, 'rerun-screen-helper')
+    const output = join(buildDir, binary)
     if (upToDate([output], [source])) return
     mkdirSync(buildDir, { recursive: true })
     const slices = ['arm64', 'x86_64'].map(arch => {
-        const slice = join(buildDir, `rerun-screen-helper-${arch}`)
+        const slice = join(buildDir, `${binary}-${arch}`)
         execFileSync('xcrun', ['swiftc', '-O', '-target', `${arch}-apple-macos${MINIMUM_MACOS}`, source, '-o', slice], { stdio: 'inherit' })
         return slice
     })
     execFileSync('lipo', ['-create', ...slices, '-output', output], { stdio: 'inherit' })
     for (const slice of slices) rmSync(slice, { force: true })
     console.log(`[build-native] ${output}`)
+}
+
+function buildMac() {
+    for (const [source, binary] of MAC_HELPERS) buildMacHelper(source, binary)
 }
 
 const WINDOWS_TARGETS = { x64: 'x86_64-pc-windows-msvc', arm64: 'aarch64-pc-windows-msvc' }

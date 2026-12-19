@@ -180,6 +180,8 @@ if (bootstrap?.audience === 'app') {
             setAdmin: (enabled) => ipcRenderer.invoke(IPC.remoteComputerSetAdmin, enabled === true) as Promise<DesktopRemoteComputerState>,
             saveAdminPassword: (password) => ipcRenderer.invoke(IPC.remoteComputerSaveAdminPassword, String(password)) as Promise<DesktopAdminPasswordResult>,
             forgetAdminPassword: () => ipcRenderer.invoke(IPC.remoteComputerForgetAdminPassword) as Promise<DesktopRemoteComputerState>,
+            setMacApp: (item, enabled) => ipcRenderer.invoke(IPC.remoteComputerSetMacApp, String(item), enabled === true) as Promise<DesktopRemoteComputerState>,
+            openMacAppPermission: (permission) => ipcRenderer.invoke(IPC.remoteComputerOpenMacAppPermission, String(permission)) as Promise<void>,
         },
     }
     contextBridge.exposeInMainWorld('rerunShell', api)
