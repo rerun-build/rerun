@@ -1,11 +1,12 @@
 'use client'
 
-import { counterpartIn, editableTextOf, engineMessageIdOf, messageEditRefusalOf, messageLinkOf, messageText, replyBounds, userIndexBefore } from '@rerun/contracts'
+import { counterpartIn, editableTextOf, engineMessageIdOf, messageEditRefusalOf, messageLinkOf, messageText, reactionChipsOf, replyBounds, toggledReactions, userIndexBefore, type ConversationMessageMetadata, type MessageReaction } from '@rerun/contracts'
 import { generateId, type UIMessage } from 'ai'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactElement, type ReactNode, type RefObject } from 'react'
 import { toast } from 'sonner'
 
+import { setMessageReactionAction } from '@/app/api/_actions/message-reactions.actions'
 import { deleteConversationMessageAction, forkConversationMessageAction, messageEditsAvailableAction } from '@/app/api/_actions/session.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -50,7 +51,12 @@ type MessageActionsOptions = {
     offered?: readonly MessageAction[]
     // Opens a thread of this coworker: the one a message was just forked into.
     onOpenThread?: (sessionId: string, title: string) => void
+    // The person signed in, who reacts to messages. Without it the chat shows no reactions.
+    memberId?: string | null
 }
+
+const reactionsOf = (message: UIMessage): MessageReaction[] => (message.metadata as ConversationMessageMetadata | undefined)?.reactions ?? []
+const withReactions = (message: UIMessage, reactions: MessageReaction[]): UIMessage => ({ ...message, metadata: { ...(message.metadata as ConversationMessageMetadata | undefined), reactions } })
 
 // Parsing the markers of every message on every streamed chunk adds up; a message object only
 // changes while it is the one being written.
@@ -70,7 +76,7 @@ function rowOf(root: HTMLElement | null, messageId: string): HTMLElement | null 
     return root?.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(messageId)}"]`) ?? null
 }
 
-export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, offered, onOpenThread }: MessageActionsOptions) {
+export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, offered, onOpenThread, memberId }: MessageActionsOptions) {
     const t = useTranslations('chat.messageActions')
     const tFork = useTranslations('chat.fork')
     const errorText = useErrorText()
@@ -181,6 +187,31 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             toast.success(t('linkCopied'), { description: url })
         },
         [withEngineIds, sessionId, agentId, t]
+    )
+
+    // A machine older than reactions refuses the first one: the reactions leave the conversation.
+    const [reactionsRefused, setReactionsRefused] = useState(false)
+
+    const setReactions = useCallback((messageId: string, reactions: MessageReaction[]) => setMessages(messagesRef.current.map(message => (message.id === messageId ? withReactions(message, reactions) : message))), [setMessages])
+
+    // The person's emoji set or taken back at once on screen, then as the machine kept it; a refusal puts
+    // the message back as it was.
+    const react = useCallback(
+        async (messageId: string, emoji: string) => {
+            if (!memberId) return
+            const resolved = await withEngineIds(messageId)
+            if (!resolved || !sessionId) return void toast.error(t('notReady'))
+            const held = messagesRef.current.find(message => message.id === resolved.id)
+            const before = held ? reactionsOf(held) : []
+            const after = toggledReactions(before, emoji, memberId)
+            setReactions(resolved.id, after)
+            const result = await setMessageReactionAction(sessionId, resolved.id, emoji, after.some(reaction => reaction.emoji === emoji && reaction.memberIds.includes(memberId)))
+            if (result.ok) return setReactions(resolved.id, result.reactions)
+            setReactions(resolved.id, before)
+            if (result.code === 'messageReactionsEngineOutdated') setReactionsRefused(true)
+            toast.error(errorText(result))
+        },
+        [memberId, withEngineIds, sessionId, setReactions, errorText, t]
     )
 
     // A second press, or F held down, while the first fork is on its way would open a second thread.
@@ -378,13 +409,14 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
             }
             const isUser = message.role === 'user'
             const items = messageActionItems({ isUser, changeBlockedReason, editBlockedReason: isUser && !editableTextOf(message) ? t('voiceNotEditable') : undefined, offered })
+            const reactions = memberId && !reactionsRefused ? { chips: reactionChipsOf(reactionsOf(message), memberId), onReact: (emoji: string) => void react(message.id, emoji) } : undefined
             return (
-                <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={(action, selectedText) => run(action, message, selectedText)}>
+                <SelectableMessage key={message.id} messageId={message.id} isUser={isUser} selected={selectedId === message.id} leaving={leavingId === message.id} items={items} onSelect={() => (selectedId === message.id ? release() : select(message.id))} onAction={(action, selectedText) => run(action, message, selectedText)} reactions={reactions}>
                     {view}
                 </SelectableMessage>
             )
         },
-        [editingId, selectedId, leavingId, changeBlockedReason, offered, saveEdit, release, select, run, t]
+        [editingId, selectedId, leavingId, changeBlockedReason, offered, saveEdit, release, select, run, memberId, reactionsRefused, react, t]
     )
 
     const deletingMessage = messages.find(message => message.id === deletingId)

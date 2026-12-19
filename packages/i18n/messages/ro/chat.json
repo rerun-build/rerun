@@ -818,5 +818,18 @@
         "forkedNew": "Ramificat într-un fir nou",
         "open": "Deschideți",
         "forkedFrom": "Ramificat din"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# persoană} few {# persoane} other {# de persoane}}{mine, select, true {, inclusiv dumneavoastră} other {}}",
+        "names": {
+            "thumbsUp": "Aprobare",
+            "heart": "Inimă",
+            "laugh": "Râs",
+            "surprise": "Surprindere",
+            "sad": "Tristețe",
+            "thanks": "Mulțumiri",
+            "fire": "Foc",
+            "party": "Sărbătoare"
+        }
     }
 }

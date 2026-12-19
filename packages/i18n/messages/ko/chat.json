@@ -818,5 +818,18 @@
         "forkedNew": "새 스레드로 포크됨",
         "open": "열기",
         "forkedFrom": "포크한 위치"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, other {#명}}{mine, select, true {, 나 포함} other {}}",
+        "names": {
+            "thumbsUp": "좋아요",
+            "heart": "하트",
+            "laugh": "웃음",
+            "surprise": "놀람",
+            "sad": "슬픔",
+            "thanks": "감사",
+            "fire": "불꽃",
+            "party": "축하"
+        }
     }
 }

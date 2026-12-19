@@ -818,5 +818,18 @@
         "forkedNew": "新しいスレッドにフォークしました",
         "open": "開く",
         "forkedFrom": "フォーク元"
+    },
+    "reactions": {
+        "chip": "{emoji}、{count, plural, other {# 人}}{mine, select, true {（自分を含む）} other {}}",
+        "names": {
+            "thumbsUp": "いいね",
+            "heart": "ハート",
+            "laugh": "笑い",
+            "surprise": "驚き",
+            "sad": "悲しい",
+            "thanks": "ありがとう",
+            "fire": "炎",
+            "party": "お祝い"
+        }
     }
 }

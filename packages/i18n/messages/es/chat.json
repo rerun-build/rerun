@@ -818,5 +818,18 @@
         "forkedNew": "Bifurcado a un nuevo hilo",
         "open": "Abrir",
         "forkedFrom": "Bifurcado de"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# persona} many {# de personas} other {# personas}}{mine, select, true {, incluido tú} other {}}",
+        "names": {
+            "thumbsUp": "Pulgar arriba",
+            "heart": "Corazón",
+            "laugh": "Risa",
+            "surprise": "Sorpresa",
+            "sad": "Tristeza",
+            "thanks": "Gracias",
+            "fire": "Fuego",
+            "party": "Fiesta"
+        }
     }
 }

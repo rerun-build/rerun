@@ -818,5 +818,18 @@
         "forkedNew": "已分叉到新话题",
         "open": "打开",
         "forkedFrom": "分叉自"
+    },
+    "reactions": {
+        "chip": "{emoji}，{count, plural, other {# 人}}{mine, select, true {，包括您} other {}}",
+        "names": {
+            "thumbsUp": "点赞",
+            "heart": "爱心",
+            "laugh": "大笑",
+            "surprise": "惊讶",
+            "sad": "难过",
+            "thanks": "感谢",
+            "fire": "火焰",
+            "party": "庆祝"
+        }
     }
 }

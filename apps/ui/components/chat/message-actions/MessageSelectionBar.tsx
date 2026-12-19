@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactionChip } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
@@ -8,13 +9,15 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { MESSAGE_ACTION_KEYS, type MessageAction } from '@/lib/chat/message-actions'
 import { cn } from '@/lib/utils'
 
+import { QuickReactions } from '@/components/chat/reactions/MessageReactions'
+
 import type { MessageActionItem } from './message-action-items'
 
 const LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'link', fork: 'fork', delete: 'delete' } as const
 
 // Under the selected message, each action with its key. Below 480px of chat, the icons alone. Once the
 // message is let go, it fades and folds away so the thread closes up smoothly instead of jumping.
-export function MessageSelectionBar({ items, isUser, leaving = false, onAction }: { items: MessageActionItem[]; isUser: boolean; leaving?: boolean; onAction: (action: MessageAction) => void }) {
+export function MessageSelectionBar({ items, isUser, leaving = false, onAction, reactions }: { items: MessageActionItem[]; isUser: boolean; leaving?: boolean; onAction: (action: MessageAction) => void; reactions?: { chips: ReactionChip[]; onReact: (emoji: string) => void } }) {
     const t = useTranslations('chat.messageActions')
     return (
         <div
@@ -27,6 +30,12 @@ export function MessageSelectionBar({ items, isUser, leaving = false, onAction }
             )}
             onClick={event => event.stopPropagation()}
         >
+            {reactions && (
+                <>
+                    <QuickReactions chips={reactions.chips} onReact={reactions.onReact} />
+                    <div aria-hidden className="mx-0.5 h-5 w-px bg-border" />
+                </>
+            )}
             {items.map(({ action, icon: Icon, disabledReason }) => (
                 <TooltipDisabledReason key={action} reason={disabledReason}>
                     <Button variant="ghost" size="sm" disabled={!!disabledReason} className={cn('h-7 gap-1.5 px-2 text-xs', action === 'delete' && 'text-destructive hover:text-destructive')} onClick={() => onAction(action)} aria-label={t(LABEL_KEYS[action])} aria-keyshortcuts={MESSAGE_ACTION_KEYS[action] === '⌫' ? 'Backspace' : MESSAGE_ACTION_KEYS[action]}>

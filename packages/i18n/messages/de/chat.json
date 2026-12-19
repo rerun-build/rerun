@@ -818,5 +818,18 @@
         "forkedNew": "In einen neuen Thread abgezweigt",
         "open": "Öffnen",
         "forkedFrom": "Abgezweigt aus"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# Person} other {# Personen}}{mine, select, true {, du auch} other {}}",
+        "names": {
+            "thumbsUp": "Daumen hoch",
+            "heart": "Herz",
+            "laugh": "Lachen",
+            "surprise": "Überraschung",
+            "sad": "Traurig",
+            "thanks": "Danke",
+            "fire": "Feuer",
+            "party": "Party"
+        }
     }
 }

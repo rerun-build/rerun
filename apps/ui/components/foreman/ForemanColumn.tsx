@@ -1,7 +1,7 @@
 'use client'
 
 import { type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FOREMAN_AGENT_ID, type TableTarget } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, type TableTarget } from '@rerun/contracts'
 import { cancelSubRunAction } from '@/app/api/_actions/agent.actions'
 import type { ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMessageActions } from '@/components/chat/message-actions/useMessageActions'
@@ -61,6 +61,7 @@ import { useSimpleDetailsStore } from '@/stores/simple-details.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { useTranslations } from 'next-intl'
 
 const FOREMAN_MESSAGE_ACTIONS = ['copy', 'fork', 'delete'] as const satisfies readonly MessageAction[]
@@ -367,6 +368,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const readHistoryOrNothing = useCallback(() => readHistory().catch(() => []), [readHistory])
     // A routine's check that found nothing new streamed its turn here, then the engine dropped it.
     const routineRuns = useRoutineRuns(hasCard ? sessionId : null, busy || activeRunId !== null, { readHistory: readHistoryOrNothing, applyHistory, sendingRef })
+    const { user, organizationStaff } = useSession()
     const selection = useMessageActions({
         active: chatOnScreen && hasThreads,
         agentId: FOREMAN_AGENT_ID,
@@ -386,6 +388,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         clearError,
         offered: FOREMAN_MESSAGE_ACTIONS,
         onOpenThread: openThread,
+        memberId: organizationStaff ? ORGANIZATION_AUTHOR_ID : (user?.id ?? null),
     })
 
     const panelRef = useRef<HTMLDivElement>(null)

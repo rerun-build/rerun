@@ -818,5 +818,18 @@
         "forkedNew": "Yeni bir konuya dallandırıldı",
         "open": "Aç",
         "forkedFrom": "Şuradan dallandırıldı"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# kişi} other {# kişi}}{mine, select, true {, siz dahil} other {}}",
+        "names": {
+            "thumbsUp": "Beğeni",
+            "heart": "Kalp",
+            "laugh": "Gülme",
+            "surprise": "Şaşkınlık",
+            "sad": "Üzüntü",
+            "thanks": "Teşekkürler",
+            "fire": "Ateş",
+            "party": "Kutlama"
+        }
     }
 }

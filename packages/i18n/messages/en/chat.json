@@ -953,5 +953,18 @@
         "forkedNew": "Forked to a new thread",
         "open": "Open",
         "forkedFrom": "Forked from"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# person} other {# people}}{mine, select, true {, you included} other {}}",
+        "names": {
+            "thumbsUp": "Thumbs up",
+            "heart": "Heart",
+            "laugh": "Laugh",
+            "surprise": "Surprise",
+            "sad": "Sad",
+            "thanks": "Thanks",
+            "fire": "Fire",
+            "party": "Party"
+        }
     }
 }

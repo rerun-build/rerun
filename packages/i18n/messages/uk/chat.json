@@ -818,5 +818,18 @@
         "forkedNew": "Відгалужено в новий тред",
         "open": "Відкрити",
         "forkedFrom": "Відгалужено з"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# людина} few {# людини} many {# людей} other {# людини}}{mine, select, true {, разом із вами} other {}}",
+        "names": {
+            "thumbsUp": "Великий палець угору",
+            "heart": "Серце",
+            "laugh": "Сміх",
+            "surprise": "Подив",
+            "sad": "Смуток",
+            "thanks": "Дякую",
+            "fire": "Вогонь",
+            "party": "Свято"
+        }
     }
 }

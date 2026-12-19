@@ -818,5 +818,18 @@
         "forkedNew": "تم التفريع إلى سلسلة جديدة",
         "open": "فتح",
         "forkedFrom": "متفرّع من"
+    },
+    "reactions": {
+        "chip": "{emoji}، {count, plural, zero {#} one {شخص} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}{mine, select, true {، وأنت} other {}}",
+        "names": {
+            "thumbsUp": "إعجاب",
+            "heart": "قلب",
+            "laugh": "ضحك",
+            "surprise": "دهشة",
+            "sad": "حزن",
+            "thanks": "شكرًا",
+            "fire": "نار",
+            "party": "احتفال"
+        }
     }
 }

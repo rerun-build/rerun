@@ -368,7 +368,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const openThread = useCallback((threadId: string, title: string) => onOpenThreadRef.current?.(threadId, title), [])
     const stopFollowing = useCallback(() => conversationRef.current?.stopScroll(), [])
     const focusComposer = useCallback(() => composerRef.current?.focus(), [])
-    const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, onOpenThread: openThread })
+    const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, onOpenThread: openThread, memberId: authorId ?? null })
     // Inline, this arrow would be a new prop on every render and would defeat the transcript's memo.
     const { regenerateReply: handleRegenerate, onComposerKeyDown } = messageActions
     const composerTextareaProps = useMemo(

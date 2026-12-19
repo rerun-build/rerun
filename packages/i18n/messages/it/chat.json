@@ -818,5 +818,18 @@
         "forkedNew": "Diramato in un nuovo thread",
         "open": "Apri",
         "forkedFrom": "Diramato da"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# persona} other {# persone}}{mine, select, true {, anche tu} other {}}",
+        "names": {
+            "thumbsUp": "Pollice in su",
+            "heart": "Cuore",
+            "laugh": "Risata",
+            "surprise": "Sorpresa",
+            "sad": "Triste",
+            "thanks": "Grazie",
+            "fire": "Fuoco",
+            "party": "Festa"
+        }
     }
 }

@@ -818,5 +818,18 @@
         "forkedNew": "Ответвлено в новую ветку",
         "open": "Открыть",
         "forkedFrom": "Ответвлено от"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# человек} few {# человека} many {# человек} other {# человека}}{mine, select, true {, включая вас} other {}}",
+        "names": {
+            "thumbsUp": "Большой палец вверх",
+            "heart": "Сердце",
+            "laugh": "Смех",
+            "surprise": "Удивление",
+            "sad": "Грусть",
+            "thanks": "Спасибо",
+            "fire": "Огонь",
+            "party": "Праздник"
+        }
     }
 }

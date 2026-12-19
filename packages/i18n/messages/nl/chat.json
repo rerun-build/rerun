@@ -818,5 +818,18 @@
         "forkedNew": "Afgesplitst naar een nieuwe thread",
         "open": "Openen",
         "forkedFrom": "Afgesplitst van"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {# persoon} other {# personen}}{mine, select, true {, jij ook} other {}}",
+        "names": {
+            "thumbsUp": "Duim omhoog",
+            "heart": "Hart",
+            "laugh": "Lachen",
+            "surprise": "Verrassing",
+            "sad": "Verdrietig",
+            "thanks": "Bedankt",
+            "fire": "Vuur",
+            "party": "Feest"
+        }
     }
 }

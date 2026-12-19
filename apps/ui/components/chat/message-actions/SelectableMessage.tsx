@@ -1,11 +1,14 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import type { ReactionChip } from '@rerun/contracts'
 import { useRef, type MouseEvent, type ReactNode } from 'react'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { MESSAGE_ACTION_KEYS, selectedTextIn, type MessageAction } from '@/lib/chat/message-actions'
 import { cn } from '@/lib/utils'
+
+import { MessageReactionChips } from '@/components/chat/reactions/MessageReactions'
 
 import { MessageSelectionBar } from './MessageSelectionBar'
 import type { MessageActionItem } from './message-action-items'
@@ -30,12 +33,14 @@ type SelectableMessageProps = {
     onSelect: () => void
     // `selectedText`: what was highlighted over the message when its menu opened, for Copy.
     onAction: (action: MessageAction, selectedText?: string) => void
+    // The emojis set on it and how to set one, in a conversation that takes reactions.
+    reactions?: { chips: ReactionChip[]; onReact: (emoji: string) => void }
     children: ReactNode
 }
 
 // One message of the chat as the actions see it: a click or the arrows select it, the bar under it
 // and the menu of a right click (a long press on a touch screen) run the same actions.
-export function SelectableMessage({ messageId, isUser, selected, leaving = false, items, onSelect, onAction, children }: SelectableMessageProps) {
+export function SelectableMessage({ messageId, isUser, selected, leaving = false, items, onSelect, onAction, reactions, children }: SelectableMessageProps) {
     const t = useTranslations('chat.messageActions')
     // Kept when the menu opens, since a click in the menu may clear the highlight before Copy runs.
     // Only a highlight already there at the press counts: Safari selects the word under the right
@@ -68,7 +73,8 @@ export function SelectableMessage({ messageId, isUser, selected, leaving = false
                     )}
                 >
                     {children}
-                    {(selected || leaving) && <MessageSelectionBar items={items} isUser={isUser} leaving={leaving} onAction={onAction} />}
+                    {reactions && <MessageReactionChips chips={reactions.chips} isUser={isUser} onToggle={reactions.onReact} />}
+                    {(selected || leaving) && <MessageSelectionBar items={items} isUser={isUser} leaving={leaving} onAction={onAction} reactions={reactions} />}
                 </div>
             </ContextMenuTrigger>
             <ContextMenuContent className="min-w-48">

@@ -818,5 +818,18 @@
         "forkedNew": "Đã tách sang chuỗi trò chuyện mới",
         "open": "Mở",
         "forkedFrom": "Tách nhánh từ"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, other {# người}}{mine, select, true {, gồm cả bạn} other {}}",
+        "names": {
+            "thumbsUp": "Thích",
+            "heart": "Trái tim",
+            "laugh": "Cười",
+            "surprise": "Ngạc nhiên",
+            "sad": "Buồn",
+            "thanks": "Cảm ơn",
+            "fire": "Lửa",
+            "party": "Ăn mừng"
+        }
     }
 }

@@ -818,5 +818,18 @@
         "forkedNew": "פוצל לשרשור חדש",
         "open": "לפתוח",
         "forkedFrom": "פוצל מתוך"
+    },
+    "reactions": {
+        "chip": "{emoji}, {count, plural, one {אדם אחד} two {# אנשים} other {# אנשים}}{mine, select, true {, כולל אותך} other {}}",
+        "names": {
+            "thumbsUp": "לייק",
+            "heart": "לב",
+            "laugh": "צחוק",
+            "surprise": "הפתעה",
+            "sad": "עצב",
+            "thanks": "תודה",
+            "fire": "אש",
+            "party": "חגיגה"
+        }
     }
 }
