@@ -176,6 +176,14 @@
             "tonight": "Đến tối nay",
             "always": "Luôn luôn",
             "cancel": "Hủy"
+        },
+        "mcp": {
+            "title": "Khởi động {server} trên #{computer}?",
+            "exact": "Chỉ đúng lệnh này",
+            "hidden": "Giá trị bị ẩn",
+            "vault": "Vault",
+            "allow": "Cho phép lần khởi động này",
+            "failed": "Chưa lưu vào máy tính. Thử lại."
         }
     },
     "feature": {

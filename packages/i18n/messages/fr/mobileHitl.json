@@ -176,6 +176,14 @@
             "tonight": "Jusqu'à ce soir",
             "always": "Toujours",
             "cancel": "Annuler"
+        },
+        "mcp": {
+            "title": "Démarrer {server} sur #{computer} ?",
+            "exact": "Cette commande exacte uniquement",
+            "hidden": "Valeur masquée",
+            "vault": "Vault",
+            "allow": "Autoriser ce lancement",
+            "failed": "Non enregistré sur l'ordinateur. Réessayez."
         }
     },
     "feature": {

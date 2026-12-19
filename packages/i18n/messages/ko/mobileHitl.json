@@ -176,6 +176,14 @@
             "tonight": "오늘 밤까지",
             "always": "항상",
             "cancel": "취소"
+        },
+        "mcp": {
+            "title": "#{computer}에서 {server} 시작할까요?",
+            "exact": "이 정확한 명령만",
+            "hidden": "숨겨진 값",
+            "vault": "Vault",
+            "allow": "이 시작 허용",
+            "failed": "컴퓨터에 저장되지 않았어요. 다시 시도하세요."
         }
     },
     "feature": {

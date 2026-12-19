@@ -176,6 +176,14 @@
             "tonight": "Fino a stasera",
             "always": "Sempre",
             "cancel": "Annulla"
+        },
+        "mcp": {
+            "title": "Avviare {server} su #{computer}?",
+            "exact": "Solo questo comando esatto",
+            "hidden": "Valore nascosto",
+            "vault": "Vault",
+            "allow": "Consenti questo avvio",
+            "failed": "Non salvato sul computer. Riprova."
         }
     },
     "feature": {

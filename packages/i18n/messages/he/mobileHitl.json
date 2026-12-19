@@ -176,6 +176,14 @@
             "tonight": "עד הערב",
             "always": "תמיד",
             "cancel": "ביטול"
+        },
+        "mcp": {
+            "title": "להפעיל את {server} במחשב #{computer}?",
+            "exact": "רק הפקודה המדויקת הזו",
+            "hidden": "ערך מוסתר",
+            "vault": "Vault",
+            "allow": "לאשר הפעלה זו",
+            "failed": "לא נשמר במחשב. נסה שוב."
         }
     },
     "feature": {

@@ -176,6 +176,14 @@
             "tonight": "Până diseară",
             "always": "Mereu",
             "cancel": "Anulați"
+        },
+        "mcp": {
+            "title": "Porniți {server} pe #{computer}?",
+            "exact": "Doar această comandă exactă",
+            "hidden": "Valoare ascunsă",
+            "vault": "Vault",
+            "allow": "Permiteți această pornire",
+            "failed": "Nesalvat pe computer. Reîncercați."
         }
     },
     "feature": {

@@ -12,13 +12,16 @@ import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { HitlAction, HitlCard } from './HitlCard'
+import { McpLaunchWidget } from './McpLaunchWidget'
 import type { HitlWidgetProps } from './registry'
 
-// A coworker asks to run commands, reach files, or use one window of the screen, on a computer linked
-// to the workspace: the web's card, answered the same way. "Always allow", or a window kept for
+// A coworker asks to run commands, reach files, use one window of the screen, or start one MCP server,
+// on a computer linked to the workspace: the web's card, answered the same way. "Always allow", or a window kept for
 // longer, is written to the computer before the answer leaves; a failed write still answers yes, once.
 export function ComputerWidget(props: HitlWidgetProps) {
     const request = pendingComputerAccess(props.pending.input)
+    const { mcpLaunch } = computerCardFacts(props.pending.output)
+    if (request.mcp) return <McpLaunchWidget {...props} server={request.mcp} launch={mcpLaunch} />
     return request.window ? <ScreenWidget {...props} /> : <CommandsWidget {...props} />
 }
 

@@ -176,6 +176,14 @@
             "tonight": "Hasta esta noche",
             "always": "Siempre",
             "cancel": "Cancelar"
+        },
+        "mcp": {
+            "title": "¿Iniciar {server} en #{computer}?",
+            "exact": "Solo este comando exacto",
+            "hidden": "Valor oculto",
+            "vault": "Vault",
+            "allow": "Permitir este inicio",
+            "failed": "No se guardó en la computadora. Inténtalo de nuevo."
         }
     },
     "feature": {

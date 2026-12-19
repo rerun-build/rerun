@@ -62,7 +62,8 @@ export function firstAsk(kind: HitlKind, input: Record<string, unknown>): string
             return pendingSpend(input).purpose
         case 'computer': {
             const request = pendingComputerAccess(input)
-            return request.commands[0] ? `#${request.computer}: ${request.commands[0]}` : textOf(request.reason)
+            const shown = request.mcp ?? request.commands[0]
+            return shown ? `#${request.computer}: ${shown}` : textOf(request.reason)
         }
         case 'computerLink':
             return textOf(pendingComputerLink(input).reason)

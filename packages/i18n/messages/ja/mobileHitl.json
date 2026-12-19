@@ -176,6 +176,14 @@
             "tonight": "今夜まで",
             "always": "常に",
             "cancel": "キャンセル"
+        },
+        "mcp": {
+            "title": "{server}を#{computer}で起動しますか？",
+            "exact": "この正確なコマンドのみ",
+            "hidden": "非表示の値",
+            "vault": "Vault",
+            "allow": "この起動を許可",
+            "failed": "コンピューターに保存されませんでした。もう一度お試しください。"
         }
     },
     "feature": {

@@ -176,6 +176,14 @@
             "tonight": "Bis heute Abend",
             "always": "Immer",
             "cancel": "Abbrechen"
+        },
+        "mcp": {
+            "title": "{server} auf #{computer} starten?",
+            "exact": "Nur dieser genaue Befehl",
+            "hidden": "Verborgener Wert",
+            "vault": "Vault",
+            "allow": "Diesen Start erlauben",
+            "failed": "Nicht gespeichert. Versuche es erneut."
         }
     },
     "feature": {

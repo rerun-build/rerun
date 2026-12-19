@@ -176,6 +176,14 @@
             "tonight": "Bu akşama kadar",
             "always": "Her zaman",
             "cancel": "İptal"
+        },
+        "mcp": {
+            "title": "{server} başlatılsın mı: #{computer}?",
+            "exact": "Yalnızca bu tam komut",
+            "hidden": "Gizli değer",
+            "vault": "Vault",
+            "allow": "Bu başlatmaya izin ver",
+            "failed": "Bilgisayara kaydedilmedi. Yeniden deneyin."
         }
     },
     "feature": {

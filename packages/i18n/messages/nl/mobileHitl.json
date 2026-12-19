@@ -176,6 +176,14 @@
             "tonight": "Tot vanavond",
             "always": "Altijd",
             "cancel": "Annuleren"
+        },
+        "mcp": {
+            "title": "{server} starten op #{computer}?",
+            "exact": "Alleen dit exacte commando",
+            "hidden": "Verborgen waarde",
+            "vault": "Vault",
+            "allow": "Deze start toestaan",
+            "failed": "Niet opgeslagen op de computer. Probeer opnieuw."
         }
     },
     "feature": {

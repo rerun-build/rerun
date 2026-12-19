@@ -195,6 +195,14 @@
             "tonight": "Until tonight",
             "always": "Always",
             "cancel": "Cancel"
+        },
+        "mcp": {
+            "title": "Start {server} on #{computer}?",
+            "exact": "This exact command only",
+            "hidden": "Hidden value",
+            "vault": "Vault",
+            "allow": "Allow this launch",
+            "failed": "Not saved on the computer. Try again."
         }
     },
     "feature": {

@@ -64,3 +64,53 @@ describe('ComputerWidget for a window of the screen', () => {
         expect(card.onAnswer.mock.calls[0][0]).toMatch(/^Computer access: \*\*DECLINED\*\*/)
     })
 })
+
+// RER-1388: the card that starts one MCP server, its launch kept on the computer before the yes.
+describe('ComputerWidget for the launch of an MCP server', () => {
+    const launch = { server: 'proton-diag', executable: '/opt/homebrew/bin/python3', args: ['diagnose.py', '--arg'], env: [{ name: 'BRIDGE_PASSWORD', fromVault: true }, { name: 'BRIDGE_HOST', fromVault: false, value: '127.0.0.1' }] }
+    const mcpInput = { computer: '#abder-mbp', reason: 'Diagnose the bridge', mcp: 'proton-diag', v: 3 }
+    const card = () => ({ ...props({ computerId: 'c1', always: null, mcpLaunch: launch }), pending: { kind: 'computer' as const, toolCallId: 'call-2', input: mcpInput, output: { status: 'delivered', card: { computerId: 'c1', always: null, mcpLaunch: launch } } } })
+
+    beforeEach(() => jest.clearAllMocks())
+
+    it('shows the exact launch with the Vault secret hidden, and keeps it before answering yes', async () => {
+        const answered = card()
+        await render(<ComputerWidget {...answered} />)
+        expect(screen.getByText('Start proton-diag on #abder-mbp?')).toBeTruthy()
+        expect(screen.getByText('/opt/homebrew/bin/python3')).toBeTruthy()
+        expect(screen.getByText('--arg')).toBeTruthy()
+        expect(screen.getByLabelText('Hidden value')).toBeTruthy()
+        expect(screen.getByText('127.0.0.1')).toBeTruthy()
+        await fireEvent.press(screen.getByLabelText('Allow this launch'))
+        await waitFor(() => expect(answered.onAnswer).toHaveBeenCalled())
+        expect(allowOnComputer).toHaveBeenCalledWith({ accessToken: 't', workspaceId: 7 }, 'c1', { kind: 'mcp', ...launch })
+        expect(answered.onAnswer.mock.calls[0][0]).toMatch(/^Computer access: \*\*APPROVED\*\* — #abder-mbp\n\n/)
+    })
+
+    it('answers nothing when the computer could not keep the launch', async () => {
+        jest.mocked(allowOnComputer).mockRejectedValueOnce(new Error('offline'))
+        const answered = card()
+        await render(<ComputerWidget {...answered} />)
+        await fireEvent.press(screen.getByLabelText('Allow this launch'))
+        await waitFor(() => expect(screen.getByText('Not saved on the computer. Try again.')).toBeTruthy())
+        expect(answered.onAnswer).not.toHaveBeenCalled()
+    })
+
+    it('only says no when its launch cannot be read, never the card of the commands', async () => {
+        const unreadable = { ...card(), pending: { ...card().pending, output: { status: 'delivered', card: { computerId: 'c1', always: null, mcpLaunch: { server: 'proton-diag' } } } } }
+        await render(<ComputerWidget {...unreadable} />)
+        expect(screen.getByText('Start proton-diag on #abder-mbp?')).toBeTruthy()
+        expect(screen.queryByLabelText('Allow this launch')).toBeNull()
+        expect(screen.queryByLabelText('Allow once')).toBeNull()
+        await fireEvent.press(screen.getByLabelText('Deny'))
+        expect(unreadable.onAnswer.mock.calls[0][0]).toMatch(/^Computer access: \*\*DECLINED\*\* — #abder-mbp/)
+        expect(allowOnComputer).not.toHaveBeenCalled()
+    })
+
+    it('marks an argument that reads a variable', async () => {
+        const withVariable = { ...launch, args: ['--token', '${API_TOKEN}'] }
+        const answered = { ...card(), pending: { ...card().pending, output: { status: 'delivered', card: { computerId: 'c1', always: null, mcpLaunch: withVariable } } } }
+        await render(<ComputerWidget {...answered} />)
+        expect(screen.getByText('${API_TOKEN}')).toBeTruthy()
+    })
+})

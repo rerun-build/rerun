@@ -176,6 +176,14 @@
             "tonight": "直到今晚",
             "always": "永遠",
             "cancel": "取消"
+        },
+        "mcp": {
+            "title": "要在 #{computer} 上啟動 {server} 嗎？",
+            "exact": "僅限此完整指令",
+            "hidden": "隱藏的值",
+            "vault": "Vault",
+            "allow": "允許此次啟動",
+            "failed": "未儲存到電腦。請重試。"
         }
     },
     "feature": {
