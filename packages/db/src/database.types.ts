@@ -270,6 +270,57 @@ export type Database = {
           },
         ]
       }
+      ai_models: {
+        Row: {
+          baseline: boolean
+          context_window: number | null
+          first_seen_at: string
+          input_price_per_million: number | null
+          last_seen_at: string
+          missing_runs: number
+          model_id: string
+          name: string | null
+          output_price_per_million: number | null
+          provider: string
+          retired_at: string | null
+          retirement_reported_at: string | null
+          source: string
+          successor_id: string | null
+        }
+        Insert: {
+          baseline?: boolean
+          context_window?: number | null
+          first_seen_at?: string
+          input_price_per_million?: number | null
+          last_seen_at?: string
+          missing_runs?: number
+          model_id: string
+          name?: string | null
+          output_price_per_million?: number | null
+          provider: string
+          retired_at?: string | null
+          retirement_reported_at?: string | null
+          source: string
+          successor_id?: string | null
+        }
+        Update: {
+          baseline?: boolean
+          context_window?: number | null
+          first_seen_at?: string
+          input_price_per_million?: number | null
+          last_seen_at?: string
+          missing_runs?: number
+          model_id?: string
+          name?: string | null
+          output_price_per_million?: number | null
+          provider?: string
+          retired_at?: string | null
+          retirement_reported_at?: string | null
+          source?: string
+          successor_id?: string | null
+        }
+        Relationships: []
+      }
       api_keys: {
         Row: {
           bound_agent_id: string | null
