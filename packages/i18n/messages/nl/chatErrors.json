@@ -26,7 +26,7 @@
         "interrupted": "Run onderbroken",
         "run_in_flight": "Dit gesprek is nog bezig",
         "session_gone": "Gesprek niet beschikbaar",
-        "session_archived": "Thread gearchiveerd",
+        "session_archived": "Gesprek gearchiveerd",
         "machine_memory": "Geheugen van de machine vol",
         "machine_disk": "Schijf van de machine vol",
         "machine_busy": "Machine te druk",
@@ -42,7 +42,7 @@
         "thinking_replay": "De engine heeft deze beurt opnieuw afgespeeld op een manier die de modelprovider weigert. Dit is een bug in de engine, niet in het model: een ander model kiezen helpt niet. Probeer het opnieuw en werk de engine bij als het blijft gebeuren.",
         "interrupted": "De run werd afgebroken voordat hij klaar was.",
         "session_gone": "Deze coworker kan dit gesprek niet meer bereiken, dus het bericht is niet verstuurd. Begin een nieuw gesprek om verder te gaan.",
-        "session_archived": "Deze thread is gearchiveerd, dus het bericht is niet verstuurd. Zet hem terug om hier verder te gaan.",
+        "session_archived": "Dit gesprek is gearchiveerd, dus het bericht is niet verstuurd. Herstel het om hier verder te gaan.",
         "machine_memory": "Het geheugen van je machine liep vol en een opdracht is gestopt. Sluit de browsers die de coworkers niet meer nodig hebben, geef ze kleinere stappen, of stap over op een grotere machine.",
         "machine_disk": "De schijf van je machine is vol, dus er kan niets meer worden opgeslagen. Verwijder bestanden die de coworkers niet meer nodig hebben, of voeg opslag toe.",
         "machine_busy": "Je machine had het te druk om op tijd te antwoorden: er draait te veel tegelijk op. Probeer het zo opnieuw, of stap over op een grotere machine.",
@@ -76,6 +76,7 @@
             "openaiCredits": "Je OpenAI API-account heeft geen tegoed meer. Voeg credits toe op platform.openai.com, of zet deze coworker op een ander model.",
             "anthropicCredits": "Je Anthropic API-account heeft geen tegoed meer. Voeg credits toe in de Anthropic Console onder Billing, of zet deze coworker op een ander model.",
             "grokNoSubscription": "Dit xAI-account heeft geen Grok-abonnement met Grok Build. Neem een abonnement op grok.com, of zet deze coworker op een andere provider.",
+            "googleFreeTier": "De gratis laag van Google bevat {model} niet. Zet facturering aan voor je AI Studio-sleutel, of kies een ander model.",
             "chatgptCredits": "Je ChatGPT-workspace heeft geen tegoed meer. Voeg credits toe in ChatGPT of vraag de eigenaar dat te doen, of zet deze coworker op een ander model.",
             "chatgptSpend": "Je ChatGPT-workspace heeft zijn uitgavenlimiet bereikt. De eigenaar kan die verhogen; zet deze coworker in de tussentijd op een ander model.",
             "opencodeCredits": "Geen Console-tegoed meer. Voeg credits toe op opencode.ai, of kies een Go-model om verder te gaan.",
@@ -95,8 +96,7 @@
             "sessionResets": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich weer om {resetsAt}; zet deze coworker in de tussentijd op een ander model.",
             "session": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich vanzelf weer; zet deze coworker in de tussentijd op een ander model.",
             "antigravityVerify": "Google houdt dit account tegen tot je het verifieert. Log er op een computer mee in bij Antigravity, volg de stappen van Google en verstuur je bericht opnieuw.",
-            "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw.",
-            "googleFreeTier": "De gratis laag van Google bevat {model} niet. Zet facturering aan voor je AI Studio-sleutel, of kies een ander model."
+            "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw."
         }
     }
 }

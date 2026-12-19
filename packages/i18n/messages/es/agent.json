@@ -27,8 +27,8 @@
         }
     },
     "agentChatsList": {
-        "title": "Hilos",
-        "newThread": "Nuevo hilo",
+        "title": "Conversaciones",
+        "newThread": "Nueva conversación",
         "close": "Cerrar",
         "places": {
             "needsYou": "Te necesita",
@@ -36,21 +36,21 @@
             "fromCoworkers": "De coworkers",
             "automations": "Automatizaciones"
         },
-        "search": "Buscar hilos",
-        "noMatch": "Ningún hilo coincide.",
+        "search": "Buscar conversaciones",
+        "noMatch": "Ninguna conversación coincide.",
         "markAllRead": {
             "title": "¿Marcar todo como leído?",
-            "description": "{count, plural, one {# hilo saldrá} other {# hilos saldrán}} de esta lista. Las solicitudes que aún esperan respuesta también se borran, sin responderse.",
+            "description": "{count, plural, one {# conversación saldrá} many {# de conversaciones saldrán} other {# conversaciones saldrán}} de esta lista. Las solicitudes que aún esperan respuesta también se borran, sin responderlas.",
             "confirm": "Marcar todo como leído"
         },
         "emptyNeeds": "Nada te espera.",
         "emptyChats": "Aún no hay chats.",
-        "emptyThreads": "Aún no hay hilos.",
+        "emptyThreads": "Aún no hay conversaciones.",
         "running": "En curso",
         "notOpened": "Aún sin abrir",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Más opciones de {title}",
-        "loadOlderFailed": "No se pudieron cargar los hilos anteriores. Reintentar",
+        "loadOlderFailed": "Error al cargar. Inténtalo de nuevo",
         "fromSlack": "Iniciado en Slack",
         "archive": "Archivar",
         "stopAndArchive": "Detener y archivar",
@@ -59,14 +59,14 @@
         "delete": "Eliminar",
         "archived": "Archivados",
         "toast": {
-            "archived": "Hilo archivado",
-            "restored": "Hilo restaurado",
-            "deleted": "Hilo eliminado",
+            "archived": "Conversación archivada",
+            "restored": "Conversación restaurada",
+            "deleted": "Conversación eliminada",
             "undo": "Deshacer",
             "dismiss": "Cerrar"
         },
         "deleteConfirm": {
-            "title": "¿Eliminar este hilo?",
+            "title": "¿Eliminar esta conversación?",
             "description": "Sus mensajes desaparecen para siempre. Archívalo en su lugar para conservarlos.",
             "confirm": "Eliminar"
         }
@@ -109,7 +109,7 @@
         "closeTab": "Cerrar {title}",
         "closeTabMenu": "Cerrar pestaña",
         "closeOtherTabs": "Cerrar las demás pestañas",
-        "newThread": "Nuevo hilo",
+        "newThread": "Nueva conversación",
         "general": "General"
     },
     "resumeChat": {
@@ -130,7 +130,7 @@
             "trigger": "Webhook · {name}",
             "askedBy": "Pedido por {name}",
             "askedByUnknown": "Pedido por otro coworker",
-            "started": "Inició un hilo"
+            "started": "Inició una conversación"
         }
     },
     "floating": {
@@ -1018,7 +1018,7 @@
         "closePanel": "Cerrar panel"
     },
     "agentPanel": {
-        "threads": "Hilos",
+        "threads": "Conversaciones",
         "coworkerCard": "Ficha del coworker"
     },
     "agentAccessRow": {

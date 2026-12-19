@@ -71,7 +71,7 @@
         "empty": "Noch kein Check-in",
         "clear": "Leeren",
         "clearTitle": "Letzte Check-ins leeren?",
-        "clearDescription": "Sie verschwinden aus dieser Liste, und die nächsten Check-ins wissen nicht mehr, was diese dir schon gesagt haben. Ihre Threads in Allgemein bleiben.",
+        "clearDescription": "Sie verschwinden aus dieser Liste, und die nächsten Check-ins wissen nicht mehr, was dir diese schon gesagt haben. Ihre Unterhaltungen in General bleiben erhalten.",
         "nothingToClear": "Nichts zu leeren",
         "clearUnsupported": "Aktualisiere die Maschine, um Check-ins zu leeren",
         "cleared": "Check-ins geleert",

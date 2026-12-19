@@ -153,7 +153,7 @@ describe('AgentChatsList', () => {
         expect(onThreadGone).toHaveBeenCalledWith('t1')
         expect(titles()).toEqual(['t2 title'])
         expect(chip('Archived').textContent).toBe('Archived1')
-        expect(container.textContent).toContain('Thread archived')
+        expect(container.textContent).toContain('Conversation archived')
 
         await act(async () => chip('Undo').click())
 
@@ -221,7 +221,7 @@ describe('AgentChatsList', () => {
         await render()
 
         await scrollToTheEnd()
-        const retry = [...container.querySelectorAll('button')].find(button => button.textContent === "Couldn't load older threads. Try again")
+        const retry = [...container.querySelectorAll('button')].find(button => button.textContent === "Couldn't load older conversations. Try again")
         expect(retry).toBeDefined()
 
         await act(async () => retry!.click())
@@ -261,8 +261,8 @@ describe('AgentChatsList', () => {
         listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1))], before: null })
         await render()
 
-        await act(async () => container.querySelector<HTMLButtonElement>('button[aria-label="Search threads"]')!.click())
-        const field = container.querySelector<HTMLInputElement>('input[aria-label="Search threads"]')!
+        await act(async () => container.querySelector<HTMLButtonElement>('button[aria-label="Search conversations"]')!.click())
+        const field = container.querySelector<HTMLInputElement>('input[aria-label="Search conversations"]')!
         await act(async () => {
             const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
             setValue.call(field, 'old')
@@ -276,7 +276,7 @@ describe('AgentChatsList', () => {
 
         await act(async () => field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
 
-        expect(container.querySelector('input[aria-label="Search threads"]')).toBeNull()
+        expect(container.querySelector('input[aria-label="Search conversations"]')).toBeNull()
         expect(titles()).toEqual(['t1 title'])
     })
 

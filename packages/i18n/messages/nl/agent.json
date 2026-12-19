@@ -27,8 +27,8 @@
         }
     },
     "agentChatsList": {
-        "title": "Threads",
-        "newThread": "Nieuwe thread",
+        "title": "Gesprekken",
+        "newThread": "Nieuw gesprek",
         "close": "Sluiten",
         "places": {
             "needsYou": "Wacht op jou",
@@ -36,21 +36,21 @@
             "fromCoworkers": "Van coworkers",
             "automations": "Automatiseringen"
         },
-        "search": "Threads zoeken",
-        "noMatch": "Geen thread komt overeen.",
+        "search": "Gesprekken zoeken",
+        "noMatch": "Geen gesprek gevonden.",
         "markAllRead": {
             "title": "Alles als gelezen markeren?",
-            "description": "{count, plural, one {# thread verdwijnt} other {# threads verdwijnen}} uit deze lijst. Verzoeken die nog op een antwoord wachten, worden ook gewist, zonder antwoord.",
+            "description": "{count, plural, one {# gesprek verdwijnt} other {# gesprekken verdwijnen}} uit deze lijst. Verzoeken die nog op antwoord wachten, worden ook gewist, zonder beantwoord te worden.",
             "confirm": "Alles als gelezen markeren"
         },
         "emptyNeeds": "Er wacht niets op jou.",
         "emptyChats": "Nog geen chat.",
-        "emptyThreads": "Nog geen thread.",
+        "emptyThreads": "Nog geen gesprek.",
         "running": "Bezig",
         "notOpened": "Nog niet geopend",
         "startedBy": "Gestart door {name}",
         "moreFor": "Meer voor {title}",
-        "loadOlderFailed": "Oudere threads laden mislukt. Probeer het opnieuw",
+        "loadOlderFailed": "Oudere gesprekken laden mislukt. Opnieuw proberen",
         "fromSlack": "Gestart in Slack",
         "archive": "Archiveren",
         "stopAndArchive": "Stoppen en archiveren",
@@ -59,14 +59,14 @@
         "delete": "Verwijderen",
         "archived": "Gearchiveerd",
         "toast": {
-            "archived": "Thread gearchiveerd",
-            "restored": "Thread teruggezet",
-            "deleted": "Thread verwijderd",
+            "archived": "Gesprek gearchiveerd",
+            "restored": "Gesprek hersteld",
+            "deleted": "Gesprek verwijderd",
             "undo": "Ongedaan maken",
             "dismiss": "Sluiten"
         },
         "deleteConfirm": {
-            "title": "Deze thread verwijderen?",
+            "title": "Dit gesprek verwijderen?",
             "description": "De berichten zijn dan voorgoed weg. Archiveer hem liever om ze te bewaren.",
             "confirm": "Verwijderen"
         }
@@ -109,7 +109,7 @@
         "closeTab": "{title} sluiten",
         "closeTabMenu": "Tabblad sluiten",
         "closeOtherTabs": "Andere tabbladen sluiten",
-        "newThread": "Nieuwe thread",
+        "newThread": "Nieuw gesprek",
         "general": "Algemeen"
     },
     "resumeChat": {
@@ -130,7 +130,7 @@
             "trigger": "Webhook · {name}",
             "askedBy": "Gevraagd door {name}",
             "askedByUnknown": "Gevraagd door een andere coworker",
-            "started": "Startte een thread"
+            "started": "Heeft een gesprek gestart"
         }
     },
     "floating": {
@@ -1018,7 +1018,7 @@
         "closePanel": "Paneel sluiten"
     },
     "agentPanel": {
-        "threads": "Threads",
+        "threads": "Gesprekken",
         "coworkerCard": "Coworker-kaart"
     },
     "agentAccessRow": {

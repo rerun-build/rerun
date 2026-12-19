@@ -11,8 +11,8 @@
         "agentCard.destinations.monitoring": "Card button opening the coworker's activity and usage.",
         "agentCard.destinations.scheduled": "Card button opening the coworker's scheduled tasks.",
         "agentCard.share": "Button: share this coworker through a link.",
-        "agentChatsList.filters.chats": "Filter chip: threads a person started, as opposed to automated runs.",
-        "agentChatsList.filters.needs": "Filter chip: threads waiting on the user's answer.",
+        "agentChatsList.filters.chats": "Filter chip: conversations a person started, as opposed to automated runs.",
+        "agentChatsList.filters.needs": "Filter chip: conversations waiting on the user's answer.",
         "agentChatsList.moreFor": "Accessible name of the three-dot button opening the actions of one conversation; {title} is its title.",
         "openChatsTabs.closeTabMenu": "Right-click menu item on the tab of an open conversation.",
         "openChatsTabs.closeOtherTabs": "Right-click menu item on the tab of an open conversation: closes every other open conversation tab, keeping this one.",
@@ -21,7 +21,7 @@
         "agentComputerThumbnail.computer": "Label above the preview of the coworker's virtual computer screen.",
         "agentLockedOverlay.saved": "Shown on a paused or archived coworker. Followed by a second sentence saying how to get it back.",
         "agentLockedOverlay.slot.activeCount": "Under the upgrade button: how many coworkers run out of the plan's maximum.",
-        "agentPanel.threads": "Button opening the list of the coworker's conversation threads.",
+        "agentPanel.threads": "Button opening the list of the coworker's conversations.",
         "agentPanelLogs.input": "Label above the JSON arguments a tool was called with.",
         "agentPanelLogs.tokensShort": "Abbreviation of tokens, in a dense row.",
         "agentPanelMcp.appBadge": "Badge on an MCP server that an installed app provides.",
@@ -54,7 +54,7 @@
         "agentPanelTriggers.paused": "Lowercase badge on a disabled trigger.",
         "agentPanelTriggers.summary": "{methods} lists the HTTP methods (POST, GET/POST). {count} is how many times the trigger URL was called.",
         "agentSetupFields.needsSetup.label": "Yes/No question asked to a template author.",
-        "agentSheetChat.replyPlaceholder": "Composer placeholder inside a thread; {title} is the thread's title.",
+        "agentSheetChat.replyPlaceholder": "Composer placeholder inside a conversation; {title} is the conversation's title.",
         "agentSheetChat.startedBy": "Banner over a conversation another coworker started; {name} is that coworker.",
         "agentTabs.actions.label": "Tab listing the conversations that wait on the user (a question, an approval).",
         "agentTabs.memories.label": "Tab of what the coworker has learned and remembers.",
@@ -94,9 +94,9 @@
         "skillFilesSection.add": "Button that confirms adding a file.",
         "taskOutcomeFooter.done": "Badge: the last run of the task finished successfully.",
         "taskOutcomeFooter.lastRun": "{time} is a short duration like 5m, 3h, 2d.",
-        "threadBranch.opener.askedBy": "Stands in for the first message of a thread another coworker asked for. {name} is that coworker's name.",
-        "threadBranch.opener.schedule": "Stands in for the first message of a thread a schedule started. {name} is the routine's name.",
-        "threadBranch.opener.trigger": "Stands in for the first message of a thread a webhook started. {name} is the trigger's name.",
+        "threadBranch.opener.askedBy": "Stands in for the first message of a conversation another coworker asked for. {name} is that coworker's name.",
+        "threadBranch.opener.schedule": "Stands in for the first message of a conversation a schedule started. {name} is the routine's name.",
+        "threadBranch.opener.trigger": "Stands in for the first message of a conversation a webhook started. {name} is the trigger's name.",
         "schedule.everyMinutes": "{count} is a number of minutes, such as 15.",
         "schedule.everyWeekday": "{day} is a weekday name such as Monday; {time} a clock time such as 9:00 AM.",
         "schedule.monthly": "{day} is a day of the month, a number such as 1 or 15; {time} a clock time.",
@@ -142,8 +142,8 @@
         }
     },
     "agentChatsList": {
-        "title": "Threads",
-        "newThread": "New thread",
+        "title": "Conversations",
+        "newThread": "New conversation",
         "close": "Close",
         "places": {
             "needsYou": "Needs you",
@@ -151,21 +151,21 @@
             "fromCoworkers": "From coworkers",
             "automations": "Automations"
         },
-        "search": "Search threads",
-        "noMatch": "No thread matches.",
+        "search": "Search conversations",
+        "noMatch": "No conversation matches.",
         "markAllRead": {
             "title": "Mark everything as read?",
-            "description": "{count, plural, one {# thread} other {# threads}} will leave this list. Requests still waiting on an answer are cleared too, without being answered.",
+            "description": "{count, plural, one {# conversation} other {# conversations}} will leave this list. Requests still waiting on an answer are cleared too, without being answered.",
             "confirm": "Mark all as read"
         },
         "emptyNeeds": "Nothing waits on you.",
         "emptyChats": "No chat yet.",
-        "emptyThreads": "No thread yet.",
+        "emptyThreads": "No conversation yet.",
         "running": "Running",
         "notOpened": "Not opened yet",
         "startedBy": "Started by {name}",
         "moreFor": "More for {title}",
-        "loadOlderFailed": "Couldn't load older threads. Try again",
+        "loadOlderFailed": "Couldn't load older conversations. Try again",
         "fromSlack": "Started in Slack",
         "archive": "Archive",
         "stopAndArchive": "Stop and archive",
@@ -174,14 +174,14 @@
         "delete": "Delete",
         "archived": "Archived",
         "toast": {
-            "archived": "Thread archived",
-            "restored": "Thread restored",
-            "deleted": "Thread deleted",
+            "archived": "Conversation archived",
+            "restored": "Conversation restored",
+            "deleted": "Conversation deleted",
             "undo": "Undo",
             "dismiss": "Dismiss"
         },
         "deleteConfirm": {
-            "title": "Delete this thread?",
+            "title": "Delete this conversation?",
             "description": "Its messages are gone for good. Archive it instead to keep them.",
             "confirm": "Delete"
         }
@@ -224,7 +224,7 @@
         "closeTab": "Close {title}",
         "closeTabMenu": "Close tab",
         "closeOtherTabs": "Close other tabs",
-        "newThread": "New thread",
+        "newThread": "New conversation",
         "general": "General"
     },
     "resumeChat": {
@@ -245,7 +245,7 @@
             "trigger": "Webhook · {name}",
             "askedBy": "Asked by {name}",
             "askedByUnknown": "Asked by another coworker",
-            "started": "Started a thread"
+            "started": "Started a conversation"
         }
     },
     "floating": {
@@ -1133,7 +1133,7 @@
         "closePanel": "Close panel"
     },
     "agentPanel": {
-        "threads": "Threads",
+        "threads": "Conversations",
         "coworkerCard": "Coworker card"
     },
     "agentAccessRow": {

@@ -490,7 +490,7 @@
             "description": "Opent een nieuw gesprek met deze coworker."
         },
         "restore": {
-            "title": "Deze thread terugzetten",
+            "title": "Dit gesprek herstellen",
             "cta": "Terugzetten",
             "description": "Zet hem terug in de lijst en verstuurt je bericht opnieuw."
         },
@@ -815,7 +815,7 @@
         "download": "{name} downloaden"
     },
     "fork": {
-        "forkedNew": "Afgesplitst naar een nieuwe thread",
+        "forkedNew": "Gesplitst naar een nieuw gesprek",
         "open": "Openen",
         "forkedFrom": "Afgesplitst van"
     },

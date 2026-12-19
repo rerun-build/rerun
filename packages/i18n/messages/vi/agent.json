@@ -40,7 +40,7 @@
         "noMatch": "Không có cuộc trò chuyện nào khớp.",
         "markAllRead": {
             "title": "Đánh dấu tất cả là đã đọc?",
-            "description": "{count, plural, other {# cuộc trò chuyện}} sẽ rời khỏi danh sách này. Các yêu cầu còn đang chờ trả lời cũng bị xóa, mà không được trả lời.",
+            "description": "{count, plural, other {# cuộc trò chuyện}} sẽ rời khỏi danh sách này. Các yêu cầu đang chờ trả lời cũng bị xóa mà không được trả lời.",
             "confirm": "Đánh dấu tất cả là đã đọc"
         },
         "emptyNeeds": "Không có gì đang chờ bạn.",
@@ -50,7 +50,7 @@
         "notOpened": "Chưa mở",
         "startedBy": "Bắt đầu bởi {name}",
         "moreFor": "Thêm tùy chọn cho {title}",
-        "loadOlderFailed": "Không tải được các cuộc trò chuyện cũ hơn. Hãy thử lại",
+        "loadOlderFailed": "Không tải được các cuộc trò chuyện cũ hơn. Thử lại",
         "fromSlack": "Bắt đầu từ Slack",
         "archive": "Lưu trữ",
         "stopAndArchive": "Dừng và lưu trữ",

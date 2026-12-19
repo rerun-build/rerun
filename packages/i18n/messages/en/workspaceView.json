@@ -107,7 +107,7 @@
         "empty": "No check-in yet",
         "clear": "Clear",
         "clearTitle": "Clear the recent check-ins?",
-        "clearDescription": "They leave this list, and the next check-ins no longer know what these ones already told you. Their threads in General stay.",
+        "clearDescription": "They leave this list, and the next check-ins no longer know what these ones already told you. Their conversations in General stay.",
         "nothingToClear": "Nothing to clear",
         "clearUnsupported": "Update the machine to clear check-ins",
         "cleared": "Check-ins cleared",

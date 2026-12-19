@@ -51,7 +51,7 @@
         "context.title": "Header of a hover card: how much of the AI model's context window (memory) the conversation uses.",
         "draft.label": "Header of a block holding a text the user will copy and send elsewhere (an email, a post).",
         "feedback.submit": "Verb, button.",
-        "hitlCue.question": "Pill at the bottom of the chat when the coworker waits for an answer further up the thread.",
+        "hitlCue.question": "Pill at the bottom of the chat when the coworker waits for an answer further up the conversation.",
         "installGate.facts": "Under the coworker's name before its setup: {apps} is the number of apps to connect, {minutes} a rough setup duration in minutes.",
         "installGate.inProgressHint": "The coworker's setup already runs in another conversation.",
         "mcpServer.customWithHost": "{host} is the domain of a custom MCP server.",
@@ -74,7 +74,7 @@
         "receipt.status.notNow": "Badge: the user declined an action the coworker asked to approve, for now.",
         "receipt.status.stored": "Badge: the key (credential) was saved.",
         "receipt.takeover.handedBackOn": "The user gave control of the remote browser back to the AI coworker. {url} is the page it was on.",
-        "scheduledRun.label": "Divider in the thread where a scheduled (recurring) run started.",
+        "scheduledRun.label": "Divider in the conversation where a scheduled (recurring) run started.",
         "scheduledRun.promptTitle": "{name} is the name of the scheduled routine.",
         "screen.takeControl": "Button on a mini view of the coworker's live computer screen: lets the user drive it.",
         "setupEvents.read": "Badge: the notification has been read (past participle).",
@@ -102,11 +102,11 @@
         "voice.transcribing": "Shown while a recording is being turned into words.",
         "voice.seek": "Accessible label of the waveform: clicking it jumps to that point of the recording.",
         "voice.transcript": "Tooltip of a button that shows the text transcribed from a voice message.",
-        "webhookRun.label": "Divider in the thread where an incoming webhook started a run.",
+        "webhookRun.label": "Divider in the conversation where an incoming webhook started a run.",
         "webhookRun.promptTitle": "{name} is the webhook's slug.",
         "agentChat.continueWhereLeftOff": "Message sent to the coworker in the user's name when they resume a run that was cut off. The user speaking to the coworker.",
         "agentChat.alwaysAllowFailed": "Toast after the user picked \"Always allow\" on a paid data spend card and saving that setting failed. \"Spend without asking\" is the name of the setting in the coworker's Tools tab.",
-        "hitlCue.spend": "Pill at the bottom of the chat when the coworker waits for the user to approve spending credits on paid data further up the thread.",
+        "hitlCue.spend": "Pill at the bottom of the chat when the coworker waits for the user to approve spending credits on paid data further up the conversation.",
         "spend.addCredits": "Button shown instead of the approve buttons when the workspace has not enough credits: opens the purchase of more credits.",
         "spend.alwaysAllow": "Button: approve this spend and let this coworker spend credits on paid data without asking again.",
         "spend.approveOnce": "Button: approve this one spend only.",
@@ -625,7 +625,7 @@
             "description": "Opens a fresh conversation with this coworker."
         },
         "restore": {
-            "title": "Restore this thread",
+            "title": "Restore this conversation",
             "cta": "Restore",
             "description": "Brings it back to the list and sends your message again."
         },
@@ -950,7 +950,7 @@
         "download": "Download {name}"
     },
     "fork": {
-        "forkedNew": "Forked to a new thread",
+        "forkedNew": "Forked to a new conversation",
         "open": "Open",
         "forkedFrom": "Forked from"
     },

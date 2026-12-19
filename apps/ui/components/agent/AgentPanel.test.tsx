@@ -173,13 +173,13 @@ describe('AgentPanel, a screen opened from the card', () => {
 })
 
 describe('AgentPanel, the conversations button', () => {
-    it('stays a plain bubble named Threads, with no count, while conversations are running (RER-657)', async () => {
+    it('stays a plain bubble named Conversations, with no count, while conversations are running (RER-657)', async () => {
         mocks.board.sessions = [
             { id: 's1', agentId: 'a1', status: 'working' },
             { id: 's2', agentId: 'a1', status: 'working' },
             { id: 's3', agentId: 'a1', status: 'idle' },
         ]
         await mount()
-        expect(button('Threads').textContent).toBe('')
+        expect(button('Conversations').textContent).toBe('')
     })
 })

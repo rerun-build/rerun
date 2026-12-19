@@ -27,8 +27,8 @@
         }
     },
     "agentChatsList": {
-        "title": "Ветки",
-        "newThread": "Новая ветка",
+        "title": "Беседы",
+        "newThread": "Новая беседа",
         "close": "Закрыть",
         "places": {
             "needsYou": "Ждут вас",
@@ -36,21 +36,21 @@
             "fromCoworkers": "От коллег",
             "automations": "Автоматизации"
         },
-        "search": "Поиск по веткам",
-        "noMatch": "Подходящих веток нет.",
+        "search": "Поиск по беседам",
+        "noMatch": "Подходящих бесед нет.",
         "markAllRead": {
             "title": "Отметить всё прочитанным?",
-            "description": "{count, plural, one {# ветка исчезнет} few {# ветки исчезнут} many {# веток исчезнут} other {# ветки исчезнут}} из списка. Запросы, которые ждут ответа, тоже будут очищены без ответа.",
+            "description": "Из списка пропадут: {count, plural, one {# беседа} few {# беседы} many {# бесед} other {# беседы}}. Запросы, ожидающие ответа, тоже будут убраны без ответа.",
             "confirm": "Отметить всё прочитанным"
         },
         "emptyNeeds": "Никто вас не ждёт.",
         "emptyChats": "Пока нет чатов.",
-        "emptyThreads": "Пока нет веток.",
+        "emptyThreads": "Бесед пока нет.",
         "running": "Выполняется",
         "notOpened": "Ещё не открыта",
         "startedBy": "Начал(а): {name}",
         "moreFor": "Ещё: {title}",
-        "loadOlderFailed": "Не удалось загрузить старые ветки. Попробуйте ещё раз",
+        "loadOlderFailed": "Не удалось загрузить более старые беседы. Попробуйте ещё раз",
         "fromSlack": "Начато в Slack",
         "archive": "В архив",
         "stopAndArchive": "Остановить и в архив",
@@ -59,14 +59,14 @@
         "delete": "Удалить",
         "archived": "В архиве",
         "toast": {
-            "archived": "Ветка в архиве",
-            "restored": "Ветка восстановлена",
-            "deleted": "Ветка удалена",
+            "archived": "Беседа в архиве",
+            "restored": "Беседа восстановлена",
+            "deleted": "Беседа удалена",
             "undo": "Отменить",
             "dismiss": "Скрыть"
         },
         "deleteConfirm": {
-            "title": "Удалить эту ветку?",
+            "title": "Удалить эту беседу?",
             "description": "Сообщения исчезнут навсегда. Чтобы сохранить их, отправьте ветку в архив.",
             "confirm": "Удалить"
         }
@@ -109,7 +109,7 @@
         "closeTab": "Закрыть: {title}",
         "closeTabMenu": "Закрыть вкладку",
         "closeOtherTabs": "Закрыть другие вкладки",
-        "newThread": "Новая ветка",
+        "newThread": "Новая беседа",
         "general": "Общий"
     },
     "resumeChat": {
@@ -130,7 +130,7 @@
             "trigger": "Вебхук · {name}",
             "askedBy": "Попросил(а) {name}",
             "askedByUnknown": "Попросил другой коллега",
-            "started": "Начал ветку"
+            "started": "Начата беседа"
         }
     },
     "floating": {
@@ -1018,7 +1018,7 @@
         "closePanel": "Закрыть панель"
     },
     "agentPanel": {
-        "threads": "Ветки",
+        "threads": "Беседы",
         "coworkerCard": "Карточка коллеги"
     },
     "agentAccessRow": {

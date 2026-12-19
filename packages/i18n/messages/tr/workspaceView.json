@@ -71,7 +71,7 @@
         "empty": "Henüz check-in yok",
         "clear": "Temizle",
         "clearTitle": "Son check-in'ler temizlensin mi?",
-        "clearDescription": "Bu listeden çıkarlar ve sonraki check-in'ler bunların sana zaten ne söylediğini artık bilmez. Genel'deki konuşmaları kalır.",
+        "clearDescription": "Bu listeden kalkarlar ve sonraki check-in'ler, bunların size daha önce ne anlattığını artık bilmez. General'daki konuşmaları kalır.",
         "nothingToClear": "Temizlenecek bir şey yok",
         "clearUnsupported": "Check-in'leri temizlemek için makineyi güncelle",
         "cleared": "Check-in'ler temizlendi",

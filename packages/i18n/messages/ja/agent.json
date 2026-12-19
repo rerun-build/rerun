@@ -27,8 +27,8 @@
         }
     },
     "agentChatsList": {
-        "title": "スレッド",
-        "newThread": "新しいスレッド",
+        "title": "会話",
+        "newThread": "新しい会話",
         "close": "閉じる",
         "places": {
             "needsYou": "対応待ち",
@@ -36,21 +36,21 @@
             "fromCoworkers": "コワーカーから",
             "automations": "自動化"
         },
-        "search": "スレッドを検索",
-        "noMatch": "一致するスレッドはありません。",
+        "search": "会話を検索",
+        "noMatch": "一致する会話はありません。",
         "markAllRead": {
             "title": "すべて既読にしますか？",
-            "description": "{count, plural, other {#件のスレッド}}がこの一覧から消えます。回答待ちのリクエストも、回答されないままクリアされます。",
+            "description": "{count, plural, other {# 件の会話}}がこの一覧から外れます。回答待ちのリクエストも、回答されないまま消去されます。",
             "confirm": "すべて既読にする"
         },
         "emptyNeeds": "対応待ちのものはありません。",
         "emptyChats": "チャットはまだありません。",
-        "emptyThreads": "スレッドはまだありません。",
+        "emptyThreads": "まだ会話はありません。",
         "running": "実行中",
         "notOpened": "未読",
         "startedBy": "{name}が開始",
         "moreFor": "{title}のその他の操作",
-        "loadOlderFailed": "以前のスレッドを読み込めませんでした。もう一度お試しください",
+        "loadOlderFailed": "以前の会話を読み込めませんでした。もう一度お試しください",
         "fromSlack": "Slackで開始",
         "archive": "アーカイブ",
         "stopAndArchive": "停止してアーカイブ",
@@ -59,14 +59,14 @@
         "delete": "削除",
         "archived": "アーカイブ済み",
         "toast": {
-            "archived": "スレッドをアーカイブしました",
-            "restored": "スレッドを復元しました",
-            "deleted": "スレッドを削除しました",
+            "archived": "会話をアーカイブしました",
+            "restored": "会話を復元しました",
+            "deleted": "会話を削除しました",
             "undo": "元に戻す",
             "dismiss": "閉じる"
         },
         "deleteConfirm": {
-            "title": "このスレッドを削除しますか？",
+            "title": "この会話を削除しますか？",
             "description": "メッセージは完全に削除されます。残したい場合はアーカイブしてください。",
             "confirm": "削除"
         }
@@ -109,7 +109,7 @@
         "closeTab": "{title}を閉じる",
         "closeTabMenu": "タブを閉じる",
         "closeOtherTabs": "他のタブを閉じる",
-        "newThread": "新しいスレッド",
+        "newThread": "新しい会話",
         "general": "全般"
     },
     "resumeChat": {
@@ -130,7 +130,7 @@
             "trigger": "Webhook · {name}",
             "askedBy": "{name}からの依頼",
             "askedByUnknown": "別のコワーカーからの依頼",
-            "started": "スレッドを開始しました"
+            "started": "会話を開始しました"
         }
     },
     "floating": {
@@ -1018,7 +1018,7 @@
         "closePanel": "パネルを閉じる"
     },
     "agentPanel": {
-        "threads": "スレッド",
+        "threads": "会話",
         "coworkerCard": "コワーカーカード"
     },
     "agentAccessRow": {

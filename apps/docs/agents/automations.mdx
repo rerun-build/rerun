@@ -18,13 +18,13 @@ flowchart LR
   needs -.->|your answer| run
 ```
 
-Every automated run opens a thread of its own, so it never lands in the middle of your conversation. There are two exceptions. A trigger with a [Conversation key](/api/webhooks#one-conversation-per-issue) runs every call about the same piece of work, like one GitHub issue, in one shared thread. A task a coworker set up in a chat as its follow-up runs in that chat ([Follow-ups in the chat](#follow-ups-in-the-chat)). Open **Threads** from the pill at the top left of the coworker panel and pick the task or the trigger under **Automations** to see its runs: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
+Every automated run opens a conversation of its own, so it never lands in the middle of your conversation. There are two exceptions. A trigger with a [Conversation key](/api/webhooks#one-conversation-per-issue) runs every call about the same piece of work, like one GitHub issue, in one shared conversation. A task a coworker set up in a chat as its follow-up runs in that chat ([Follow-ups in the chat](#follow-ups-in-the-chat)). Open **Conversations** from the pill at the top left of the coworker panel and pick the task or the trigger under **Automations** to see its runs: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
 
 When the Claude, ChatGPT, Grok or Google AI plan of the coworker hit its usage limit and no [backup](/agents/configure#backups) is free, a scheduled task does not start and waits for the reset. A webhook call is never lost: its run starts, pauses on the limit and carries on by itself once the plan is back.
 
 ## Scheduled tasks
 
-A scheduled task is a schedule plus an instruction. When it fires, the coworker runs with no user message and follows that instruction, in a fresh thread each time, unless the task is a [follow-up](#follow-ups-in-the-chat) of a chat.
+A scheduled task is a schedule plus an instruction. When it fires, the coworker runs with no user message and follows that instruction, in a fresh conversation each time, unless the task is a [follow-up](#follow-ups-in-the-chat) of a chat.
 
 Click **New** on the **Scheduled** tab, or just ask the coworker to set it up.
 
@@ -64,7 +64,7 @@ During a trial, once a coworker (or the Chief of Staff) finishes its first real 
 
 Once the task exists, its editor also shows **Enabled**, to pause it without deleting it, **Notify me**, to get a [notification](/agents/human-in-the-loop#notifications) each time it finishes, and **History**, the runs it produced. To hear only when a task keeps failing, set an [alert](/agents/human-in-the-loop#alerts) instead.
 
-A one-off task fires once at its date. Once its run succeeds, it deletes itself: the run stays in the coworker's threads, or in the chat it followed up. If the run fails, is stopped or ends on a question waiting for your answer, the task stays, switched off, so you can see what happened and run it again.
+A one-off task fires once at its date. Once its run succeeds, it deletes itself: the run stays in the coworker's conversations, or in the chat it followed up. If the run fails, is stopped or ends on a question waiting for your answer, the task stays, switched off, so you can see what happened and run it again.
 
 The **Scheduled** tab lists the tasks by when they run next (**This morning**, **Tomorrow**, **This week**, **Later**…), the paused ones folded under **Paused**, the same list as the [Chief of Staff's routines](/chief-of-staff#its-chat). Each row has a switch to pause or resume the task, and a menu to **Rename**, **Edit** or **Run now**.
 
@@ -111,21 +111,21 @@ A coworker or the [Chief of Staff](/chief-of-staff) can set one up too when you 
 When you ask a coworker or the Chief of Staff in a chat to set up a task, it decides where the runs go:
 
 - **In that chat**, when the task follows up the conversation and needs its context: "remind me in 10 minutes to run the test again", "check this here every 10 minutes". The reminder, its approvals and its questions show up there, and the coworker still has the whole conversation in front of it.
-- **In a thread of its own**, when the task stands alone, like a daily digest.
+- **In a conversation of its own**, when the task stands alone, like a daily digest.
 
-This also works in the thread of a scheduled run or a check-in: once you write there, it is your chat, and a follow-up you ask for in it comes back to it.
+This also works in the conversation of a scheduled run or a check-in: once you write there, it is your chat, and a follow-up you ask for in it comes back to it.
 
 When your request does not make it clear, the coworker asks you before setting the task up. For a task that runs in the chat:
 
 - If you are writing in the chat, or a card there is waiting for your answer, the run waits for that to finish before it starts.
-- If the chat was archived or deleted in the meantime, stayed busy for more than 12 hours, or you click **Run now** while it is busy, the run opens a fresh thread instead.
+- If the chat was archived or deleted in the meantime, stayed busy for more than 12 hours, or you click **Run now** while it is busy, the run opens a fresh conversation instead.
 - A run writes in the chat only when it has something new to tell you, a question or an error. A check that found nothing new leaves no message: the checks in a row fold into one line, **Checked 6 times · nothing new**, and a click on it shows when each ran and when the next one does.
 - A message a run wrote opens on the task's name and the time it ran. Click the name to see the task and its instruction.
 - A run that failed shows its own line, with when it is tried again; click it to see why. A paused task ends the chat on **Paused**.
 
 ### Continuity between runs
 
-A scheduled run opens a fresh thread every time, unless it is a [follow-up](#follow-ups-in-the-chat) of a chat. The coworker does not remember last Monday's conversation.
+A scheduled run opens a fresh conversation every time, unless it is a [follow-up](#follow-ups-in-the-chat) of a chat. The coworker does not remember last Monday's conversation.
 
 What carries over is [memory](/concepts#memory) and the [database](/agents/data). If a task needs to know where it left off, tell it to write that down.
 
@@ -141,7 +141,7 @@ Write the **Trigger prompt** as if the event had already happened:
 
 The payload lands right after your prompt, so the coworker does not have to fetch anything.
 
-A payload that reads as orders planted for the coworker, rather than an event to handle, starts nothing: its thread opens with the message held, and you decide. See [Prompt injection](/prompt-injection#held-messages).
+A payload that reads as orders planted for the coworker, rather than an event to handle, starts nothing: its conversation opens with the message held, and you decide. See [Prompt injection](/prompt-injection#held-messages).
 
 **Accepted methods** are `GET`, `POST`, `PUT`, `PATCH` and `DELETE`. A new trigger accepts `POST` only, which is what most services send. Turn on `GET` for a service that can only call a plain URL: link previews and browser visits are ignored.
 
@@ -153,7 +153,7 @@ A payload that reads as orders planted for the coworker, rather than an event to
 
 To make sure a call really comes from the service, pick a mode under **Verify the sender**: a **Signature (HMAC-SHA256)** of the body, or a **Token in the body**, checked against a secret of the coworker's [Vault](/vault). Set **Delivery ID header** to the header that names each delivery, and a delivery sent twice starts only one run. See [Verify the sender](/api/webhooks#verify-the-sender).
 
-To keep every call about one piece of work in one thread, set **Conversation key** to the fields of the payload that name it, like `{repository.full_name}#{issue.number}` for a GitHub issue. Calls with the same key continue the thread named after it, and a call that comes while the coworker is still working there waits for its turn. See [One conversation per issue](/api/webhooks#one-conversation-per-issue).
+To keep every call about one piece of work in one conversation, set **Conversation key** to the fields of the payload that name it, like `{repository.full_name}#{issue.number}` for a GitHub issue. Calls with the same key continue the conversation named after it, and a call that comes while the coworker is still working there waits for its turn. See [One conversation per issue](/api/webhooks#one-conversation-per-issue).
 
 Like a scheduled task, a trigger has **Enabled**, **Notify me** and **History**, and its list shows how many calls it received. See [Webhook triggers](/api/webhooks) for the full HTTP contract: methods, response codes, size limits and how link previews are filtered out.
 
@@ -184,7 +184,7 @@ On a WhatsApp number the team shares, **Who answers** can send each sender to on
 
 ## Unattended runs still pause for you
 
-A coworker running at 3am can still stop and ask you a question or request an approval. The run pauses, you get notified, and it resumes from your answer whenever you give it. The thread shows **Needs you** until then.
+A coworker running at 3am can still stop and ask you a question or request an approval. The run pauses, you get notified, and it resumes from your answer whenever you give it. The conversation shows **Needs you** until then.
 
 This is deliberate: a coworker should not skip an approval just because nobody is watching. See [Human in the loop](/agents/human-in-the-loop).
 

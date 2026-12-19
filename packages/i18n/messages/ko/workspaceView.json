@@ -71,7 +71,7 @@
         "empty": "아직 체크인이 없어요",
         "clear": "지우기",
         "clearTitle": "최근 체크인을 지울까요?",
-        "clearDescription": "이 목록에서 사라지고, 다음 체크인은 이 체크인들이 이미 알려 드린 내용을 더 이상 알지 못해요. 일반에 있는 대화는 그대로 남아요.",
+        "clearDescription": "이 목록에서 사라지고, 다음 체크인은 이미 전달한 내용을 더 이상 알지 못해요. General의 대화는 그대로 남아요.",
         "nothingToClear": "지울 항목이 없어요",
         "clearUnsupported": "체크인을 지우려면 머신을 업데이트하세요",
         "cleared": "체크인을 지웠어요",

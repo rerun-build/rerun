@@ -31,7 +31,7 @@ Open the trigger on the **Triggers** tab and pick a mode under **Verify the send
 | --- | --- | --- |
 | **URL only** | Calls the URL | The token in the URL, nothing else (the default) |
 | **Signature (HMAC-SHA256)** | Signs the raw body with the shared secret and sends the signature in a header | The HMAC-SHA256 of the body, read as UTF-8 text, against the **Signature header**, after the optional **Signature prefix** (`sha256=`). Hex and base64 signatures both work. A body that is not valid UTF-8, or that starts with a byte order mark, never matches |
-| **Token in the body** | Puts the shared secret in a field of a JSON or form body | The **Token field** (`token` by default) against the secret. The field is then removed: it never reaches the prompt, the thread, a tool or the logs |
+| **Token in the body** | Puts the shared secret in a field of a JSON or form body | The **Token field** (`token` by default) against the secret. The field is then removed: it never reaches the prompt, the conversation, a tool or the logs |
 
 A call that fails the check answers `404`, like a wrong URL, and starts nothing. Signature schemes that sign a timestamp along with the body (Stripe, Slack) are not supported. A signature proves who wrote the body, not when: a signed call someone captured can be sent again and still passes, so keep the URL secret.
 
@@ -57,18 +57,18 @@ A Mattermost outgoing webhook, which puts its token in the body: pick **Token in
 
 ## One conversation per issue
 
-By default each call opens its own thread. To keep everything about one piece of work in one thread (a GitHub issue, its comments, its pull request reviews, the CI runs on it), set **Conversation key** on the trigger. It is read from the JSON body of each call: `{field}` takes a field, dots go down into objects, a number picks an item of a list, and `|` names the field to read when the one before it is missing.
+By default each call opens its own conversation. To keep everything about one piece of work in one conversation (a GitHub issue, its comments, its pull request reviews, the CI runs on it), set **Conversation key** on the trigger. It is read from the JSON body of each call: `{field}` takes a field, dots go down into objects, a number picks an item of a list, and `|` names the field to read when the one before it is missing.
 
 ```
 {repository.full_name}#{issue.number|pull_request.number}
 ```
 
-With that key, every call about issue 123 of `acme/api` lands in the thread `acme/api#123`, and issue 123 of `acme/web` in another one. Comments on a pull request carry its number in `issue.number`, so they join the pull request's thread. A CI result can join it too with a second trigger whose key reads `{repository.full_name}#{workflow_run.pull_requests.0.number}`: keys are shared by every trigger of the coworker.
+With that key, every call about issue 123 of `acme/api` lands in the conversation `acme/api#123`, and issue 123 of `acme/web` in another one. Comments on a pull request carry its number in `issue.number`, so they join the pull request's conversation. A CI result can join it too with a second trigger whose key reads `{repository.full_name}#{workflow_run.pull_requests.0.number}`: keys are shared by every trigger of the coworker.
 
-- A call whose body lacks a field of the key, or is not JSON, opens its own thread, as without a key.
-- A call that arrives while the coworker is still working in that thread, or while a card there waits for you, answers at once with `"queued": true`. Its run starts in the thread as soon as it is free, after the calls that came before it. A restart of the machine drops a call still waiting, and so does a thread still busy 12 hours later.
-- Archive or delete the thread, and the next call with that key opens a new one.
-- A payload [held as planted orders](/prompt-injection#held-messages) still opens a thread of its own.
+- A call whose body lacks a field of the key, or is not JSON, opens its own conversation, as without a key.
+- A call that arrives while the coworker is still working in that conversation, or while a card there waits for you, answers at once with `"queued": true`. Its run starts in the conversation as soon as it is free, after the calls that came before it. A restart of the machine drops a call still waiting, and so does a conversation still busy 12 hours later.
+- Archive or delete the conversation, and the next call with that key opens a new one.
+- A payload [held as planted orders](/prompt-injection#held-messages) still opens a conversation of its own.
 
 ## Methods
 
@@ -121,10 +121,10 @@ sequenceDiagram
     R->>M: your prompt and the payload
     M-->>R: run started, within 15 seconds
     R-->>S: 200 { runId, sessionId, trigger }
-    Note over M: the coworker works on, in a new thread
+    Note over M: the coworker works on, in a new conversation
   else payload read as planted orders
     R->>M: your prompt and the payload
-    M-->>R: thread opened, nothing run
+    M-->>R: conversation opened, nothing run
     R-->>S: 200 { trigger }
   end
 ```
@@ -132,8 +132,8 @@ sequenceDiagram
 | Code | Body | When |
 | --- | --- | --- |
 | `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…" }` | The run started |
-| `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…", "queued": true }` | The thread of the call's [Conversation key](#one-conversation-per-issue) is busy: the run starts there once it is free |
-| `200` | `{ "trigger": "…" }` | The payload reads as orders planted for the coworker: its thread was opened with nothing run, and the owner decides. See [Prompt injection](/prompt-injection#held-messages) |
+| `200` | `{ "runId": "…", "sessionId": "…", "trigger": "…", "queued": true }` | The conversation of the call's [Conversation key](#one-conversation-per-issue) is busy: the run starts there once it is free |
+| `200` | `{ "trigger": "…" }` | The payload reads as orders planted for the coworker: its conversation was opened with nothing run, and the owner decides. See [Prompt injection](/prompt-injection#held-messages) |
 | `200` | `{ "trigger": "…" }` | The trigger already took in this delivery: nothing run again. See [One run per delivery](#one-run-per-delivery) |
 | `204` | empty | Passive visit, or `OPTIONS` |
 | `200` | empty | `HEAD` |
@@ -162,7 +162,7 @@ A `POST`, `PUT`, `PATCH` or `DELETE` always goes through to your coworker, whate
 | Headers read for a check | 64, up to 8 KB each |
 | Delivery IDs remembered | 7 days, 200 characters each |
 | Conversation key | 200 characters |
-| Call waiting for its busy thread | 12 hours, dropped by a restart |
+| Call waiting for its busy conversation | 12 hours, dropped by a restart |
 | Time the front door waits for the machine to acknowledge | 15 seconds |
 | Rate limit | None |
 
@@ -178,4 +178,4 @@ curl -i -X POST "https://app.rerun.build/api/t/AGENT_ID/SLUG/TOKEN" \
 
 Or use [`test_trigger`](/api/tools/triggers#test_trigger), which pre-checks the method and the enabled state so you get a readable error instead of a bare `404`. Either way it is a real fire: it counts towards the trigger fire count.
 
-Read the outcome with [`get_run`](/api/tools/runs#get_run), using the `runId` from the `200`. A `200` without a `runId` is a held message: open its thread to read it.
+Read the outcome with [`get_run`](/api/tools/runs#get_run), using the `runId` from the `200`. A `200` without a `runId` is a held message: open its conversation to read it.

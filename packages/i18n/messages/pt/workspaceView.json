@@ -71,7 +71,7 @@
         "empty": "Nenhum check-in ainda",
         "clear": "Limpar",
         "clearTitle": "Limpar os check-ins recentes?",
-        "clearDescription": "Eles saem desta lista, e os próximos check-ins deixam de saber o que estes já te disseram. As conversas deles em Geral continuam.",
+        "clearDescription": "Eles saem desta lista, e os próximos check-ins deixam de saber o que estes já contaram a você. As conversas deles no General permanecem.",
         "nothingToClear": "Nada para limpar",
         "clearUnsupported": "Atualize a máquina para limpar os check-ins",
         "cleared": "Check-ins limpos",

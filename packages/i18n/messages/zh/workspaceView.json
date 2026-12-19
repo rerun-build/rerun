@@ -71,7 +71,7 @@
         "empty": "暂无查看记录",
         "clear": "清除",
         "clearTitle": "清除最近的查看记录？",
-        "clearDescription": "它们会从此列表中移除，之后的例行查看将不再知道这些记录已经告诉过你什么。它们在常规中的对话会保留。",
+        "clearDescription": "它们将从此列表中移除，之后的签到也不再知道这些签到已告诉过您什么。它们在 General 中的对话会保留。",
         "nothingToClear": "没有可清除的内容",
         "clearUnsupported": "请更新机器以清除查看记录",
         "cleared": "查看记录已清除",

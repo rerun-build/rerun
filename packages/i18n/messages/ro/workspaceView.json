@@ -71,7 +71,7 @@
         "empty": "Niciun check-in încă",
         "clear": "Șterge",
         "clearTitle": "Ștergi check-inurile recente?",
-        "clearDescription": "Dispar din această listă, iar următoarele check-inuri nu mai știu ce ți-au spus deja acestea. Conversațiile lor din General rămân.",
+        "clearDescription": "Dispar din această listă, iar următoarele check-in-uri nu mai știu ce v-au spus deja acestea. Conversațiile lor din General rămân.",
         "nothingToClear": "Nimic de șters",
         "clearUnsupported": "Actualizează mașina pentru a șterge check-inurile",
         "cleared": "Check-inuri șterse",

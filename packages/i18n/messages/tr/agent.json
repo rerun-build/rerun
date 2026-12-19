@@ -27,8 +27,8 @@
         }
     },
     "agentChatsList": {
-        "title": "Konular",
-        "newThread": "Yeni konu",
+        "title": "Konuşmalar",
+        "newThread": "Yeni konuşma",
         "close": "Kapat",
         "places": {
             "needsYou": "Sizi bekliyor",
@@ -36,21 +36,21 @@
             "fromCoworkers": "Coworker'lardan",
             "automations": "Otomasyonlar"
         },
-        "search": "Konularda ara",
-        "noMatch": "Eşleşen konu yok.",
+        "search": "Konuşmalarda ara",
+        "noMatch": "Eşleşen konuşma yok.",
         "markAllRead": {
             "title": "Tümü okundu olarak işaretlensin mi?",
-            "description": "{count, plural, one {# konu} other {# konu}} bu listeden çıkacak. Yanıt bekleyen istekler de yanıtlanmadan temizlenir.",
+            "description": "{count, plural, one {# konuşma} other {# konuşma}} bu listeden kalkacak. Yanıt bekleyen istekler de yanıtlanmadan temizlenecek.",
             "confirm": "Tümünü okundu işaretle"
         },
         "emptyNeeds": "Sizi bekleyen bir şey yok.",
         "emptyChats": "Henüz sohbet yok.",
-        "emptyThreads": "Henüz konu yok.",
+        "emptyThreads": "Henüz konuşma yok.",
         "running": "Çalışıyor",
         "notOpened": "Henüz açılmadı",
         "startedBy": "Başlatan: {name}",
         "moreFor": "Diğer işlemler: {title}",
-        "loadOlderFailed": "Eski konular yüklenemedi. Tekrar dene",
+        "loadOlderFailed": "Eski konuşmalar yüklenemedi. Tekrar deneyin",
         "fromSlack": "Slack'te başlatıldı",
         "archive": "Arşivle",
         "stopAndArchive": "Durdur ve arşivle",
@@ -59,14 +59,14 @@
         "delete": "Sil",
         "archived": "Arşivlenenler",
         "toast": {
-            "archived": "Konu arşivlendi",
-            "restored": "Konu geri yüklendi",
-            "deleted": "Konu silindi",
+            "archived": "Konuşma arşivlendi",
+            "restored": "Konuşma geri yüklendi",
+            "deleted": "Konuşma silindi",
             "undo": "Geri al",
             "dismiss": "Kapat"
         },
         "deleteConfirm": {
-            "title": "Bu konu silinsin mi?",
+            "title": "Bu konuşma silinsin mi?",
             "description": "Mesajları kalıcı olarak silinir. Saklamak için bunun yerine arşivleyin.",
             "confirm": "Sil"
         }
@@ -109,7 +109,7 @@
         "closeTab": "Kapat: {title}",
         "closeTabMenu": "Sekmeyi kapat",
         "closeOtherTabs": "Diğer sekmeleri kapat",
-        "newThread": "Yeni konu",
+        "newThread": "Yeni konuşma",
         "general": "Genel"
     },
     "resumeChat": {
@@ -130,7 +130,7 @@
             "trigger": "Webhook · {name}",
             "askedBy": "İsteyen: {name}",
             "askedByUnknown": "Başka bir coworker istedi",
-            "started": "Bir konu başlattı"
+            "started": "Bir konuşma başlattı"
         }
     },
     "floating": {
@@ -1018,7 +1018,7 @@
         "closePanel": "Paneli kapat"
     },
     "agentPanel": {
-        "threads": "Konular",
+        "threads": "Konuşmalar",
         "coworkerCard": "Coworker kartı"
     },
     "agentAccessRow": {

@@ -490,7 +490,7 @@
             "description": "Apre una conversazione nuova con questo coworker."
         },
         "restore": {
-            "title": "Ripristina questo thread",
+            "title": "Ripristina questa conversazione",
             "cta": "Ripristina",
             "description": "Lo riporta nell'elenco e invia di nuovo il tuo messaggio."
         },
@@ -815,7 +815,7 @@
         "download": "Scarica {name}"
     },
     "fork": {
-        "forkedNew": "Diramato in un nuovo thread",
+        "forkedNew": "Biforcata in una nuova conversazione",
         "open": "Apri",
         "forkedFrom": "Diramato da"
     },

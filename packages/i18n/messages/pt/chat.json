@@ -490,7 +490,7 @@
             "description": "Abre uma nova conversa com este coworker."
         },
         "restore": {
-            "title": "Restaurar este tópico",
+            "title": "Restaurar esta conversa",
             "cta": "Restaurar",
             "description": "Devolve o tópico à lista e envia sua mensagem de novo."
         },
@@ -815,7 +815,7 @@
         "download": "Baixar {name}"
     },
     "fork": {
-        "forkedNew": "Bifurcado para um novo tópico",
+        "forkedNew": "Bifurcada em uma nova conversa",
         "open": "Abrir",
         "forkedFrom": "Bifurcado de"
     },

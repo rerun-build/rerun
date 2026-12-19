@@ -92,7 +92,7 @@ describe('useThreadArchive', () => {
     it('says why Delete is off on a machine that cannot delete a thread', async () => {
         conversationsDeletableAction.mockResolvedValue(false)
         await draw([entry('t1')], [])
-        expect(hook.actionsFor(entry('t1')).deleteLockedReason).toBe('Update the machine of this workspace to delete threads. You can archive them meanwhile.')
+        expect(hook.actionsFor(entry('t1')).deleteLockedReason).toBe('Update the machine of this workspace to delete conversations. You can archive them meanwhile.')
     })
 
     it('leaves Delete on otherwise', async () => {

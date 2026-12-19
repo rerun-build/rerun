@@ -26,7 +26,7 @@
         "interrupted": "Lượt chạy bị gián đoạn",
         "run_in_flight": "Cuộc trò chuyện này vẫn đang bận",
         "session_gone": "Cuộc trò chuyện không khả dụng",
-        "session_archived": "Chuỗi trò chuyện đã được lưu trữ",
+        "session_archived": "Cuộc trò chuyện đã lưu trữ",
         "machine_memory": "Máy hết bộ nhớ",
         "machine_disk": "Ổ đĩa của máy đã đầy",
         "machine_busy": "Máy quá bận",
@@ -42,7 +42,7 @@
         "thinking_replay": "Engine đã phát lại lượt này theo cách mà nhà cung cấp model từ chối. Đây là lỗi của engine, không phải của model: đổi model sẽ không giúp được gì. Hãy thử lại, và cập nhật engine nếu lỗi vẫn tiếp diễn.",
         "interrupted": "Lượt chạy bị ngắt trước khi hoàn thành.",
         "session_gone": "Coworker này không còn truy cập được cuộc trò chuyện này, nên tin nhắn chưa được gửi. Hãy bắt đầu cuộc trò chuyện mới để tiếp tục.",
-        "session_archived": "Chuỗi trò chuyện này đã được lưu trữ, nên tin nhắn chưa được gửi. Hãy khôi phục để tiếp tục tại đây.",
+        "session_archived": "Cuộc trò chuyện này đã được lưu trữ nên tin nhắn chưa được gửi. Hãy khôi phục để tiếp tục tại đây.",
         "machine_memory": "Bộ nhớ của máy bạn đã đầy và một lệnh đã bị dừng. Hãy đóng các trình duyệt mà coworker không còn cần, chia nhỏ các bước cho họ, hoặc chuyển sang máy lớn hơn.",
         "machine_disk": "Ổ đĩa của máy bạn đã đầy, nên không thể lưu thêm gì. Hãy xóa các file mà coworker không còn cần, hoặc thêm dung lượng lưu trữ.",
         "machine_busy": "Máy của bạn quá bận nên không kịp trả lời: có quá nhiều tác vụ chạy cùng lúc. Hãy thử lại sau giây lát, hoặc chuyển sang máy lớn hơn.",
@@ -76,6 +76,7 @@
             "openaiCredits": "Tài khoản OpenAI API của bạn đã hết credit. Hãy thêm credit tại platform.openai.com, hoặc chuyển coworker này sang model khác.",
             "anthropicCredits": "Tài khoản Anthropic API của bạn đã hết credit. Hãy thêm credit trong Anthropic Console, mục Billing, hoặc chuyển coworker này sang model khác.",
             "grokNoSubscription": "Tài khoản xAI này không có gói đăng ký Grok nào bao gồm Grok Build. Hãy đăng ký tại grok.com, hoặc chuyển coworker này sang nhà cung cấp khác.",
+            "googleFreeTier": "Gói miễn phí của Google không bao gồm {model}. Hãy bật thanh toán cho khóa AI Studio của bạn, hoặc chọn mô hình khác.",
             "chatgptCredits": "Workspace ChatGPT của bạn đã hết credit. Hãy thêm credit trong ChatGPT hoặc nhờ chủ sở hữu thêm, hoặc chuyển coworker này sang model khác.",
             "chatgptSpend": "Workspace ChatGPT của bạn đã đạt mức chi tiêu tối đa. Chủ sở hữu có thể nâng mức này; trong lúc đó hãy chuyển coworker này sang model khác.",
             "opencodeCredits": "Console đã hết credit. Hãy thêm credit tại opencode.ai, hoặc chọn một model Go để tiếp tục.",
@@ -95,8 +96,7 @@
             "sessionResets": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ được nạp lại lúc {resetsAt}; trong lúc đó hãy chuyển coworker này sang model khác.",
             "session": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ tự nạp lại; trong lúc đó hãy chuyển coworker này sang model khác.",
             "antigravityVerify": "Google đang giữ tài khoản này cho đến khi bạn xác minh. Hãy đăng nhập Antigravity bằng tài khoản này trên máy tính, làm theo các bước của Google, rồi gửi lại tin nhắn.",
-            "antigravityVerifyLink": "Google đang giữ tài khoản này cho đến khi bạn xác minh. Hãy mở {url}, làm theo các bước của Google, rồi gửi lại tin nhắn.",
-            "googleFreeTier": "Gói miễn phí của Google không bao gồm {model}. Hãy bật thanh toán cho khóa AI Studio của bạn, hoặc chọn mô hình khác."
+            "antigravityVerifyLink": "Google đang giữ tài khoản này cho đến khi bạn xác minh. Hãy mở {url}, làm theo các bước của Google, rồi gửi lại tin nhắn."
         }
     }
 }

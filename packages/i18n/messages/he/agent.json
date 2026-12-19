@@ -27,8 +27,8 @@
         }
     },
     "agentChatsList": {
-        "title": "שרשורים",
-        "newThread": "שרשור חדש",
+        "title": "שיחות",
+        "newThread": "שיחה חדשה",
         "close": "סגירה",
         "places": {
             "needsYou": "מחכה לך",
@@ -36,21 +36,21 @@
             "fromCoworkers": "מעמיתים",
             "automations": "אוטומציות"
         },
-        "search": "חיפוש בשרשורים",
-        "noMatch": "אין שרשור תואם.",
+        "search": "חיפוש שיחות",
+        "noMatch": "אין שיחה תואמת.",
         "markAllRead": {
             "title": "לסמן הכול כנקרא?",
-            "description": "{count, plural, one {שרשור אחד ייצא} two {שני שרשורים ייצאו} other {# שרשורים ייצאו}} מהרשימה הזו. גם בקשות שעדיין ממתינות לתשובה יימחקו, בלי לקבל תשובה.",
+            "description": "{count, plural, one {שיחה אחת} two {# שיחות} other {# שיחות}} יוסרו מהרשימה הזו. גם בקשות שעדיין ממתינות לתשובה יימחקו, בלי שיענו.",
             "confirm": "לסמן הכול כנקרא"
         },
         "emptyNeeds": "שום דבר לא מחכה לך.",
         "emptyChats": "עדיין אין צ'אטים.",
-        "emptyThreads": "עדיין אין שרשורים.",
+        "emptyThreads": "אין שיחות עדיין.",
         "running": "פועל",
         "notOpened": "עדיין לא נפתח",
         "startedBy": "הותחל על ידי {name}",
         "moreFor": "עוד עבור {title}",
-        "loadOlderFailed": "לא הצלחנו לטעון שרשורים ישנים יותר. כדאי לנסות שוב",
+        "loadOlderFailed": "לא ניתן לטעון שיחות ישנות יותר. נסה שוב",
         "fromSlack": "הותחל ב-Slack",
         "archive": "לארכב",
         "stopAndArchive": "לעצור ולארכב",
@@ -59,14 +59,14 @@
         "delete": "למחוק",
         "archived": "בארכיון",
         "toast": {
-            "archived": "השרשור הועבר לארכיון",
-            "restored": "השרשור שוחזר",
-            "deleted": "השרשור נמחק",
+            "archived": "השיחה הועברה לארכיון",
+            "restored": "השיחה שוחזרה",
+            "deleted": "השיחה נמחקה",
             "undo": "ביטול",
             "dismiss": "סגירה"
         },
         "deleteConfirm": {
-            "title": "למחוק את השרשור הזה?",
+            "title": "למחוק את השיחה הזו?",
             "description": "ההודעות שלו יימחקו לתמיד. כדי לשמור אותן, אפשר להעביר אותו לארכיון במקום.",
             "confirm": "למחוק"
         }
@@ -109,7 +109,7 @@
         "closeTab": "לסגור את {title}",
         "closeTabMenu": "לסגור את הלשונית",
         "closeOtherTabs": "לסגור את שאר הלשוניות",
-        "newThread": "שרשור חדש",
+        "newThread": "שיחה חדשה",
         "general": "כללי"
     },
     "resumeChat": {
@@ -130,7 +130,7 @@
             "trigger": "וובהוק · {name}",
             "askedBy": "התבקש על ידי {name}",
             "askedByUnknown": "התבקש על ידי עמית אחר",
-            "started": "התחיל שרשור"
+            "started": "פתח שיחה"
         }
     },
     "floating": {
@@ -1018,7 +1018,7 @@
         "closePanel": "לסגור את החלונית"
     },
     "agentPanel": {
-        "threads": "שרשורים",
+        "threads": "שיחות",
         "coworkerCard": "כרטיס העמית"
     },
     "agentAccessRow": {

@@ -26,7 +26,7 @@
         "interrupted": "執行已中斷",
         "run_in_flight": "這個對話仍在進行中",
         "session_gone": "無法使用此對話",
-        "session_archived": "討論串已封存",
+        "session_archived": "對話已封存",
         "machine_memory": "機器記憶體已滿",
         "machine_disk": "機器磁碟已滿",
         "machine_busy": "機器太忙",
@@ -42,7 +42,7 @@
         "thinking_replay": "引擎重播這一輪的方式遭到模型供應商拒絕。這是引擎的錯誤，不是模型的問題：更換模型也沒有幫助。請再試一次，如果持續發生，請更新引擎。",
         "interrupted": "執行在完成前就被中斷了。",
         "session_gone": "這位同事已無法存取這個對話，因此訊息未傳送。請開始新的對話以繼續。",
-        "session_archived": "這個討論串已封存，因此訊息未傳送。請還原後在此繼續。",
+        "session_archived": "此對話已封存，訊息未傳送。請先還原，再在此繼續。",
         "machine_memory": "你的機器記憶體已滿，有一個指令被停止。關閉同事不再需要的瀏覽器，把工作拆成更小的步驟，或換一台更大的機器。",
         "machine_disk": "你的機器磁碟已滿，無法再儲存任何內容。刪除同事不再需要的檔案，或新增儲存空間。",
         "machine_busy": "你的機器太忙，沒能及時回應：同時執行的工作太多。請稍後再試，或換一台更大的機器。",
@@ -75,6 +75,8 @@
         "messages": {
             "openaiCredits": "您的 OpenAI API 帳號已沒有點數。請在 platform.openai.com 加值，或將這位同事切換到其他模型。",
             "anthropicCredits": "您的 Anthropic API 帳號已沒有點數。請在 Anthropic Console 的 Billing 中加值，或將這位同事切換到其他模型。",
+            "grokNoSubscription": "此 xAI 帳號沒有包含 Grok Build 的 Grok 訂閱。請在 grok.com 訂閱，或將這位同事切換到其他供應商。",
+            "googleFreeTier": "Google 的免費方案不包含 {model}。請為你的 AI Studio 金鑰啟用計費，或選擇其他模型。",
             "chatgptCredits": "您的 ChatGPT 工作區已沒有點數。請在 ChatGPT 中加值或請擁有者加值，或將這位同事切換到其他模型。",
             "chatgptSpend": "您的 ChatGPT 工作區已達支出上限。擁有者可以調高上限；在此期間，請將這位同事切換到其他模型。",
             "opencodeCredits": "Console 點數已用完。請在 opencode.ai 加值，或選擇 Go 模型以繼續。",
@@ -94,9 +96,7 @@
             "sessionResets": "您的 {plan} 方案已用完目前的使用時段。額度將於 {resetsAt} 恢復；在此期間，請將這位同事切換到其他模型。",
             "session": "您的 {plan} 方案已用完目前的使用時段。額度會自動恢復；在此期間，請將這位同事切換到其他模型。",
             "antigravityVerify": "在您驗證之前，Google 會暫時限制此帳號。請在電腦上用它登入 Antigravity，依照 Google 的步驟操作，然後重新傳送訊息。",
-            "antigravityVerifyLink": "在您驗證之前，Google 會暫時限制此帳號。請開啟 {url}，依照 Google 的步驟操作，然後重新傳送訊息。",
-            "grokNoSubscription": "此 xAI 帳號沒有包含 Grok Build 的 Grok 訂閱。請在 grok.com 訂閱，或將這位同事切換到其他供應商。",
-            "googleFreeTier": "Google 的免費方案不包含 {model}。請為你的 AI Studio 金鑰啟用計費，或選擇其他模型。"
+            "antigravityVerifyLink": "在您驗證之前，Google 會暫時限制此帳號。請開啟 {url}，依照 Google 的步驟操作，然後重新傳送訊息。"
         }
     }
 }

@@ -36,11 +36,11 @@
             "fromCoworkers": "De la coworkeri",
             "automations": "Automatizări"
         },
-        "search": "Căutați în conversații",
-        "noMatch": "Nicio conversație nu se potrivește.",
+        "search": "Căutați conversații",
+        "noMatch": "Nicio conversație nu corespunde.",
         "markAllRead": {
             "title": "Marcați totul ca citit?",
-            "description": "{count, plural, one {# conversație va dispărea} few {# conversații vor dispărea} other {# de conversații vor dispărea}} din această listă. Cererile care încă așteaptă un răspuns sunt și ele eliminate, fără să primească răspuns.",
+            "description": "{count, plural, one {# conversație va dispărea} few {# conversații vor dispărea} other {# de conversații vor dispărea}} din această listă. Cererile care încă așteaptă un răspuns sunt șterse și ele, fără a primi răspuns.",
             "confirm": "Marcați toate ca citite"
         },
         "emptyNeeds": "Nimic nu vă așteaptă.",
@@ -50,7 +50,7 @@
         "notOpened": "Încă nedeschis",
         "startedBy": "Începută de {name}",
         "moreFor": "Mai multe pentru {title}",
-        "loadOlderFailed": "Conversațiile mai vechi nu au putut fi încărcate. Încercați din nou",
+        "loadOlderFailed": "Conversațiile mai vechi nu au putut fi încărcate. Reîncercați",
         "fromSlack": "Începută în Slack",
         "archive": "Arhivați",
         "stopAndArchive": "Opriți și arhivați",

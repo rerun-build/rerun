@@ -27,8 +27,8 @@
         }
     },
     "agentChatsList": {
-        "title": "Fils",
-        "newThread": "Nouveau fil",
+        "title": "Conversations",
+        "newThread": "Nouvelle conversation",
         "close": "Fermer",
         "places": {
             "needsYou": "Pour vous",
@@ -36,21 +36,21 @@
             "fromCoworkers": "Des coworkers",
             "automations": "Automatisations"
         },
-        "search": "Rechercher des fils",
-        "noMatch": "Aucun fil ne correspond.",
+        "search": "Rechercher une conversation",
+        "noMatch": "Aucune conversation ne correspond.",
         "markAllRead": {
             "title": "Tout marquer comme lu ?",
-            "description": "{count, plural, one {# fil quittera} other {# fils quitteront}} cette liste. Les demandes qui attendent encore une réponse sont aussi effacées, sans réponse.",
+            "description": "{count, plural, one {# conversation} many {# de conversations} other {# conversations}} quitteront cette liste. Les demandes qui attendent encore une réponse sont aussi effacées, sans réponse.",
             "confirm": "Tout marquer comme lu"
         },
         "emptyNeeds": "Rien ne vous attend.",
         "emptyChats": "Aucune discussion pour l’instant.",
-        "emptyThreads": "Aucun fil pour l’instant.",
+        "emptyThreads": "Aucune conversation.",
         "running": "En cours",
         "notOpened": "Pas encore ouvert",
         "startedBy": "Lancé par {name}",
         "moreFor": "Plus d’actions pour {title}",
-        "loadOlderFailed": "Impossible de charger les fils plus anciens. Réessayer",
+        "loadOlderFailed": "Échec du chargement. Réessayer",
         "fromSlack": "Lancé dans Slack",
         "archive": "Archiver",
         "stopAndArchive": "Arrêter et archiver",
@@ -59,14 +59,14 @@
         "delete": "Supprimer",
         "archived": "Archivés",
         "toast": {
-            "archived": "Fil archivé",
-            "restored": "Fil restauré",
-            "deleted": "Fil supprimé",
+            "archived": "Conversation archivée",
+            "restored": "Conversation restaurée",
+            "deleted": "Conversation supprimée",
             "undo": "Annuler",
             "dismiss": "Fermer"
         },
         "deleteConfirm": {
-            "title": "Supprimer ce fil ?",
+            "title": "Supprimer cette conversation ?",
             "description": "Ses messages disparaissent pour de bon. Archivez-le plutôt pour les garder.",
             "confirm": "Supprimer"
         }
@@ -109,7 +109,7 @@
         "closeTab": "Fermer {title}",
         "closeTabMenu": "Fermer l’onglet",
         "closeOtherTabs": "Fermer les autres onglets",
-        "newThread": "Nouveau fil",
+        "newThread": "Nouvelle conversation",
         "general": "Général"
     },
     "resumeChat": {
@@ -130,7 +130,7 @@
             "trigger": "Webhook · {name}",
             "askedBy": "Demandé par {name}",
             "askedByUnknown": "Demandé par un autre coworker",
-            "started": "A lancé un fil"
+            "started": "A démarré une conversation"
         }
     },
     "floating": {
@@ -1018,7 +1018,7 @@
         "closePanel": "Fermer le panneau"
     },
     "agentPanel": {
-        "threads": "Fils",
+        "threads": "Conversations",
         "coworkerCard": "Fiche du coworker"
     },
     "agentAccessRow": {

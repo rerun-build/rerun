@@ -490,7 +490,7 @@
             "description": "Öffnet eine neue Unterhaltung mit diesem Coworker."
         },
         "restore": {
-            "title": "Diesen Thread wiederherstellen",
+            "title": "Diese Unterhaltung wiederherstellen",
             "cta": "Wiederherstellen",
             "description": "Holt ihn zurück in die Liste und sendet deine Nachricht erneut."
         },
@@ -815,7 +815,7 @@
         "download": "{name} herunterladen"
     },
     "fork": {
-        "forkedNew": "In einen neuen Thread abgezweigt",
+        "forkedNew": "In eine neue Unterhaltung verzweigt",
         "open": "Öffnen",
         "forkedFrom": "Abgezweigt aus"
     },

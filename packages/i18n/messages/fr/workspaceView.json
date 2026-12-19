@@ -71,7 +71,7 @@
         "empty": "Aucun check-in pour l'instant",
         "clear": "Effacer",
         "clearTitle": "Effacer les check-ins récents ?",
-        "clearDescription": "Ils quittent cette liste, et les prochains check-ins ne savent plus ce que ceux-ci vous ont déjà dit. Leurs fils dans Général restent.",
+        "clearDescription": "Ils quittent cette liste, et les prochains check-ins ne savent plus ce que ceux-ci vous ont déjà dit. Leurs conversations dans General restent.",
         "nothingToClear": "Rien à effacer",
         "clearUnsupported": "Mettez à jour la machine pour effacer les check-ins",
         "cleared": "Check-ins effacés",

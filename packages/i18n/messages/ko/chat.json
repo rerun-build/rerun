@@ -490,7 +490,7 @@
             "description": "이 동료와 새 대화를 열어요."
         },
         "restore": {
-            "title": "이 스레드 복원",
+            "title": "이 대화 복원",
             "cta": "복원",
             "description": "목록에 다시 표시하고 메시지를 다시 보내요."
         },
@@ -815,7 +815,7 @@
         "download": "{name} 다운로드"
     },
     "fork": {
-        "forkedNew": "새 스레드로 포크됨",
+        "forkedNew": "새 대화로 분기했어요",
         "open": "열기",
         "forkedFrom": "포크한 위치"
     },

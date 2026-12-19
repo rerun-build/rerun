@@ -490,7 +490,7 @@
             "description": "與這位同事開啟全新的對話。"
         },
         "restore": {
-            "title": "還原這個討論串",
+            "title": "還原此對話",
             "cta": "還原",
             "description": "將它放回清單，並再次傳送您的訊息。"
         },
@@ -815,7 +815,7 @@
         "download": "下載 {name}"
     },
     "fork": {
-        "forkedNew": "已分岔到新討論串",
+        "forkedNew": "已分支到新對話",
         "open": "開啟",
         "forkedFrom": "分岔自"
     },

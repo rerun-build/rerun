@@ -45,12 +45,12 @@
         },
         "emptyNeeds": "没有需要您处理的事项。",
         "emptyChats": "还没有聊天。",
-        "emptyThreads": "还没有对话。",
+        "emptyThreads": "暂无对话。",
         "running": "运行中",
         "notOpened": "尚未打开",
         "startedBy": "由 {name} 发起",
         "moreFor": "{title} 的更多操作",
-        "loadOlderFailed": "无法加载更早的对话，请重试",
+        "loadOlderFailed": "无法加载更早的对话。请重试",
         "fromSlack": "从 Slack 发起",
         "archive": "归档",
         "stopAndArchive": "停止并归档",
@@ -130,7 +130,7 @@
             "trigger": "Webhook 触发 · {name}",
             "askedBy": "由 {name} 请求",
             "askedByUnknown": "由另一位同事请求",
-            "started": "发起了一个对话"
+            "started": "开始了一个对话"
         }
     },
     "floating": {

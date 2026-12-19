@@ -27,8 +27,8 @@
         }
     },
     "agentChatsList": {
-        "title": "Tópicos",
-        "newThread": "Novo tópico",
+        "title": "Conversas",
+        "newThread": "Nova conversa",
         "close": "Fechar",
         "places": {
             "needsYou": "Precisa de você",
@@ -36,21 +36,21 @@
             "fromCoworkers": "De coworkers",
             "automations": "Automações"
         },
-        "search": "Buscar tópicos",
-        "noMatch": "Nenhum tópico corresponde.",
+        "search": "Buscar conversas",
+        "noMatch": "Nenhuma conversa corresponde.",
         "markAllRead": {
             "title": "Marcar tudo como lido?",
-            "description": "{count, plural, one {# tópico sai} other {# tópicos saem}} desta lista. Pedidos que ainda esperam resposta também são limpos, sem serem respondidos.",
+            "description": "{count, plural, one {# conversa sairá} many {# de conversas sairão} other {# conversas sairão}} desta lista. Os pedidos que ainda aguardam resposta também são limpos, sem serem respondidos.",
             "confirm": "Marcar tudo como lido"
         },
         "emptyNeeds": "Nada espera por você.",
         "emptyChats": "Nenhum chat ainda.",
-        "emptyThreads": "Nenhum tópico ainda.",
+        "emptyThreads": "Nenhuma conversa ainda.",
         "running": "Em execução",
         "notOpened": "Ainda não aberto",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Mais opções de {title}",
-        "loadOlderFailed": "Não foi possível carregar os tópicos mais antigos. Tentar novamente",
+        "loadOlderFailed": "Falha ao carregar. Tente de novo",
         "fromSlack": "Iniciado no Slack",
         "archive": "Arquivar",
         "stopAndArchive": "Parar e arquivar",
@@ -59,14 +59,14 @@
         "delete": "Excluir",
         "archived": "Arquivados",
         "toast": {
-            "archived": "Tópico arquivado",
-            "restored": "Tópico restaurado",
-            "deleted": "Tópico excluído",
+            "archived": "Conversa arquivada",
+            "restored": "Conversa restaurada",
+            "deleted": "Conversa excluída",
             "undo": "Desfazer",
             "dismiss": "Dispensar"
         },
         "deleteConfirm": {
-            "title": "Excluir este tópico?",
+            "title": "Excluir esta conversa?",
             "description": "As mensagens dele somem para sempre. Arquive-o em vez disso para mantê-las.",
             "confirm": "Excluir"
         }
@@ -109,7 +109,7 @@
         "closeTab": "Fechar {title}",
         "closeTabMenu": "Fechar aba",
         "closeOtherTabs": "Fechar as outras abas",
-        "newThread": "Novo tópico",
+        "newThread": "Nova conversa",
         "general": "Geral"
     },
     "resumeChat": {
@@ -130,7 +130,7 @@
             "trigger": "Webhook · {name}",
             "askedBy": "Pedido de {name}",
             "askedByUnknown": "Pedido de outro coworker",
-            "started": "Iniciou um tópico"
+            "started": "Iniciou uma conversa"
         }
     },
     "floating": {
@@ -1018,7 +1018,7 @@
         "closePanel": "Fechar painel"
     },
     "agentPanel": {
-        "threads": "Tópicos",
+        "threads": "Conversas",
         "coworkerCard": "Cartão do coworker"
     },
     "agentAccessRow": {

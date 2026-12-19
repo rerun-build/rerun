@@ -490,7 +490,7 @@
             "description": "Mở một cuộc trò chuyện mới với coworker này."
         },
         "restore": {
-            "title": "Khôi phục luồng này",
+            "title": "Khôi phục cuộc trò chuyện này",
             "cta": "Khôi phục",
             "description": "Đưa luồng trở lại danh sách và gửi lại tin nhắn của bạn."
         },
@@ -815,7 +815,7 @@
         "download": "Tải xuống {name}"
     },
     "fork": {
-        "forkedNew": "Đã tách sang chuỗi trò chuyện mới",
+        "forkedNew": "Đã tách sang một cuộc trò chuyện mới",
         "open": "Mở",
         "forkedFrom": "Tách nhánh từ"
     },

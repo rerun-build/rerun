@@ -26,7 +26,7 @@
         "interrupted": "Esecuzione interrotta",
         "run_in_flight": "Questa conversazione è ancora occupata",
         "session_gone": "Conversazione non disponibile",
-        "session_archived": "Thread archiviato",
+        "session_archived": "Conversazione archiviata",
         "machine_memory": "Memoria della macchina esaurita",
         "machine_disk": "Disco della macchina pieno",
         "machine_busy": "Macchina troppo occupata",
@@ -42,7 +42,7 @@
         "thinking_replay": "L'engine ha riproposto questo turno in un modo che il provider del modello rifiuta. È un bug dell'engine, non del modello: cambiare modello non aiuta. Riprova e aggiorna l'engine se succede ancora.",
         "interrupted": "L'esecuzione è stata interrotta prima di finire.",
         "session_gone": "Questo coworker non riesce più a raggiungere questa conversazione, quindi il messaggio non è stato inviato. Avvia una nuova conversazione per continuare.",
-        "session_archived": "Questo thread è archiviato, quindi il messaggio non è stato inviato. Ripristinalo per continuare qui.",
+        "session_archived": "Questa conversazione è archiviata, quindi il messaggio non è stato inviato. Ripristinala per continuare qui.",
         "machine_memory": "La memoria della tua macchina si è riempita e un comando è stato fermato. Chiudi i browser che i coworker non usano più, dai loro passaggi più piccoli, o passa a una macchina più grande.",
         "machine_disk": "Il disco della tua macchina è pieno, quindi non si può salvare altro. Elimina i file che i coworker non usano più, o aggiungi spazio.",
         "machine_busy": "La tua macchina era troppo occupata per rispondere in tempo: gira troppa roba insieme. Riprova tra poco, o passa a una macchina più grande.",
@@ -76,6 +76,7 @@
             "openaiCredits": "Il tuo account API OpenAI non ha più crediti. Aggiungi crediti su platform.openai.com, oppure passa questo coworker a un altro modello.",
             "anthropicCredits": "Il tuo account API Anthropic non ha più crediti. Aggiungi crediti nella Anthropic Console in Billing, oppure passa questo coworker a un altro modello.",
             "grokNoSubscription": "Questo account xAI non ha un abbonamento Grok che includa Grok Build. Abbonati su grok.com, oppure passa questo coworker a un altro provider.",
+            "googleFreeTier": "Il livello gratuito di Google non include {model}. Attiva la fatturazione per la tua chiave AI Studio, oppure scegli un altro modello.",
             "chatgptCredits": "Il tuo workspace ChatGPT non ha più crediti. Aggiungi crediti in ChatGPT o chiedilo al suo proprietario, oppure passa questo coworker a un altro modello.",
             "chatgptSpend": "Il tuo workspace ChatGPT ha raggiunto il tetto di spesa. Il suo proprietario può alzarlo; nel frattempo passa questo coworker a un altro modello.",
             "opencodeCredits": "Nessun credito Console rimasto. Aggiungi crediti su opencode.ai, oppure scegli un modello Go per continuare.",
@@ -95,8 +96,7 @@
             "sessionResets": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica alle {resetsAt}; nel frattempo passa questo coworker a un altro modello.",
             "session": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica da sola; nel frattempo passa questo coworker a un altro modello.",
             "antigravityVerify": "Google tiene in sospeso questo account finché non lo verifichi. Accedi ad Antigravity con questo account da un computer, segui i passaggi di Google, poi invia di nuovo il messaggio.",
-            "antigravityVerifyLink": "Google tiene in sospeso questo account finché non lo verifichi. Apri {url}, segui i passaggi di Google, poi invia di nuovo il messaggio.",
-            "googleFreeTier": "Il livello gratuito di Google non include {model}. Attiva la fatturazione per la tua chiave AI Studio, oppure scegli un altro modello."
+            "antigravityVerifyLink": "Google tiene in sospeso questo account finché non lo verifichi. Apri {url}, segui i passaggi di Google, poi invia di nuovo il messaggio."
         }
     }
 }

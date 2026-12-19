@@ -815,7 +815,7 @@
         "download": "Descărcați {name}"
     },
     "fork": {
-        "forkedNew": "Ramificat într-un fir nou",
+        "forkedNew": "Ramificat într-o conversație nouă",
         "open": "Deschideți",
         "forkedFrom": "Ramificat din"
     },

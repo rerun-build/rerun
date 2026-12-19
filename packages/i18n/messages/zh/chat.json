@@ -815,7 +815,7 @@
         "download": "下载 {name}"
     },
     "fork": {
-        "forkedNew": "已分叉到新话题",
+        "forkedNew": "已分叉到新对话",
         "open": "打开",
         "forkedFrom": "分叉自"
     },
