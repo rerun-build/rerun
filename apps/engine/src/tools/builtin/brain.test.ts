@@ -189,6 +189,14 @@ describe("the foreman's brain tools", () => {
         expect(Object.keys(foreman)).toEqual(['brain_search', 'brain_read', 'brain_write', 'brain_delete', 'brain_proposals', 'brain_decide'])
     })
 
+    it('tells every writer that a diagram is a mermaid block of the page, read back as it was written', async () => {
+        for (const description of [foreman.brain_write, tools.brain_write, tools.brain_propose].map(entry => (entry as { description?: string }).description))
+            expect(description).toContain('```mermaid block')
+        const diagram = '```mermaid\nflowchart LR\n    A[[kickoff]] --> B[Live]\n```'
+        await call(foreman, 'brain_write', { slug: 'onboarding-flow', title: 'Onboarding flow', type: 'note', content: diagram, sources: ['told by the user in chat'], baseHash: null })
+        expect(await call(foreman, 'brain_read', { slug: 'onboarding-flow' })).toContain(diagram)
+    })
+
     it('writes a new page at once, signed by the foreman', async () => {
         const out = JSON.parse(await call(foreman, 'brain_write', { slug: 'refunds', title: 'Refunds', type: 'decision', content: '30 days, no questions.', sources: ['told by the user in chat'], baseHash: null }))
         expect(out).toMatchObject({ status: 'saved', slug: 'refunds', title: 'Refunds', mode: 'create' })

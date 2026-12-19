@@ -70,4 +70,13 @@ describe('parseLinks', () => {
     it('ignores bracketed prose that is not a slug', () => {
         expect(parseLinks('[[not a slug]] [[ok-one]]')).toEqual(['ok-one'])
     })
+
+    it('leaves the brackets of a mermaid diagram and of inline code alone', () => {
+        const page = ['Flow of [[onboarding]]:', '', '```mermaid', 'flowchart LR', '    A[[kickoff]] --> B[[delivery]]', '```', '', 'Type `[[slug]]` to link [[pricing]].'].join('\n')
+        expect(parseLinks(page)).toEqual(['onboarding', 'pricing'])
+    })
+
+    it('treats an unclosed fence as code to the end of the page', () => {
+        expect(parseLinks('[[before]]\n~~~\n[[inside]]')).toEqual(['before'])
+    })
 })

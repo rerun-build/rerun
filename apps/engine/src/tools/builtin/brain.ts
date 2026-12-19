@@ -116,7 +116,7 @@ export function brainTools(ctx: RunContext): ToolSet {
         ),
         brain_propose: tool({
             description:
-                'Propose a new page or a change to a page of the company brain, for a fact you found on your own (the web, a file, a tool result); a fact the user told you goes to brain_write. It writes nothing: a person accepts or dismisses it, so never tell the user it is saved. content: the complete page in markdown, keeping what is still true; it replaces the page once accepted. headline: the news in a few words ("Pricing is now public"); highlights: one to four facts that move, each a short unique label, before (null when new) and after. baseHash: the hash brain_read gave, null for a new page. slug: kebab-case; link pages with [[slug]]. reason: what changed and why; sources: where it comes from; tags: topic tags (a customer, a project) or null.',
+                'Propose a new page or a change to a page of the company brain, for a fact you found on your own (the web, a file, a tool result); a fact the user told you goes to brain_write. It writes nothing: a person accepts or dismisses it, so never tell the user it is saved. content: the complete page in markdown, keeping what is still true; it replaces the page once accepted. headline: the news in a few words ("Pricing is now public"); highlights: one to four facts that move, each a short unique label, before (null when new) and after. baseHash: the hash brain_read gave, null for a new page. slug: kebab-case; link pages with [[slug]]. A diagram is a ```mermaid block of the page, drawn for the reader. reason: what changed and why; sources: where it comes from; tags: topic tags (a customer, a project) or null.',
             inputSchema: brainProposalInputSchema,
             execute: async input => {
                 const slug = input.slug
@@ -177,7 +177,7 @@ async function recoverable(fn: () => Promise<string>): Promise<string> {
 }
 
 const WRITE_PAGE_HOW =
-    'content: the whole page in markdown, keeping what is still true. baseHash: the hash brain_read gave, null for a new page. slug: kebab-case; link pages with [[slug]]. sources: where the fact comes from; tags: topic tags or null.'
+    'content: the whole page in markdown, keeping what is still true; a diagram (flowchart, sequence, timeline) is a ```mermaid block, drawn on the page. baseHash: the hash brain_read gave, null for a new page. slug: kebab-case; link pages with [[slug]]. sources: where the fact comes from; tags: topic tags or null.'
 
 function writeTool(author: string, description: string, ownBox: OwnBox, refusal: () => string | null = () => null) {
     return tool({

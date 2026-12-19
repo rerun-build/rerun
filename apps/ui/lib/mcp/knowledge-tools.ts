@@ -130,7 +130,7 @@ export const KNOWLEDGE_TOOL_DEFS = [
                 slug: { type: 'string', description: 'Lowercase kebab-case, 64 characters at most, e.g. "pricing" or "acme-corp".' },
                 title: { type: 'string', description: '120 characters at most.' },
                 type: { type: 'string', enum: BRAIN_PAGE_TYPES, description: 'company, offering, market, team, voice, stack and priorities are the cards of the company; customer, competitor, person, product, decision and note are pages about one thing.' },
-                content: { type: 'string', description: 'The whole page, in markdown.' },
+                content: { type: 'string', description: 'The whole page, in markdown. A diagram is a ```mermaid block, drawn on the page.' },
                 sources: { type: 'array', items: { type: 'string' }, description: 'Where the facts come from: URLs or file paths, 50 at most.' },
                 baseHash: { type: ['string', 'null'], description: 'null to create the page; the hash from get_brain_page to change it.' },
                 spaceId: { type: 'string', description: 'File the page under this Box, so it reads as belonging to that team. Leave it out to keep it for everyone.' },
