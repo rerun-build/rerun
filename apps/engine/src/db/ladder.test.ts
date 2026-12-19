@@ -165,6 +165,10 @@ describe('sqlite ladders', () => {
               22,
               "run-outcome",
             ],
+            [
+              23,
+              "message-reactions",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`

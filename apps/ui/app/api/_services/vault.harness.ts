@@ -37,11 +37,11 @@ vi.mock('./services.service', () => ({ loadManifest: vi.fn() }))
 
 export const WORKSPACE = 7
 export const conn = { baseUrl: 'https://engine.test', apiKey: null }
-export const admin: Actor = { kind: 'user', userId: 'admin-1', workspaceId: WORKSPACE, role: 'admin', boxScope: 'all' }
+export const admin: Actor = { kind: 'user', userId: 'admin-1', workspaceId: WORKSPACE, role: 'admin', boxScope: 'all', organizationStaff: false }
 // Manages Box A, uses Box B through the workspace-wide scope.
-export const managerOfA: Actor = { kind: 'user', userId: 'manager-a', workspaceId: WORKSPACE, role: 'member', boxScope: 'all' }
+export const managerOfA: Actor = { kind: 'user', userId: 'manager-a', workspaceId: WORKSPACE, role: 'member', boxScope: 'all', organizationStaff: false }
 // Reaches Box B only through a `use` grant, manages nothing.
-export const user: Actor = { kind: 'user', userId: 'user-1', workspaceId: WORKSPACE, role: 'member', boxScope: 'none' as never }
+export const user: Actor = { kind: 'user', userId: 'user-1', workspaceId: WORKSPACE, role: 'member', boxScope: 'none' as never, organizationStaff: false }
 export const workspace: Actor = { kind: 'workspace', workspaceId: WORKSPACE }
 
 export const AGENTS = [

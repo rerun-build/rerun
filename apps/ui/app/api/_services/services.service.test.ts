@@ -488,7 +488,7 @@ describe('search_docs', () => {
         vi.mocked(searchDocs).mockResolvedValue(answer)
 
         await expect(dispatchHubTool('agent', 'search_docs', { query: 'webhook trigger' }, 7)).resolves.toEqual(answer)
-        expect(searchDocs).toHaveBeenCalledWith('webhook trigger', RERUN_BRAND)
+        expect(searchDocs).toHaveBeenCalledWith('webhook trigger', RERUN_BRAND, { chiefOfStaff: true })
         expect(resolveAgentTarget).not.toHaveBeenCalled()
     })
 
