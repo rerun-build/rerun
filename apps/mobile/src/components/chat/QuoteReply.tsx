@@ -11,6 +11,7 @@ import { useGlassStyle } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
+import { useBubbleInk } from '@/lib/chat-look'
 import * as Haptics from '@/lib/haptics'
 import { READING_SIGN } from '@/lib/reading-direction'
 import { useStableCallback } from '@/lib/use-stable-callback'
@@ -266,12 +267,13 @@ export function QuoteCard({ quote }: { quote: MessageQuote }) {
     const reply = useContext(QuoteReplyContext)
     const t = useTranslations('mobileChat.quote')
     const authorOf = useQuoteAuthor()
+    const ink = useBubbleInk()
     return (
-        <Pressable onPress={() => reply?.showSource(quote)} disabled={!reply} accessibilityRole="button" accessibilityLabel={t('showSource')} style={({ pressed }) => ({ marginBottom: spacing.xs, paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.md, borderLeftWidth: 2, borderLeftColor: 'rgba(255,255,255,0.6)', backgroundColor: pressed ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.15)' })}>
-            <AppText variant="caption" medium style={{ color: '#ffffff' }}>
+        <Pressable onPress={() => reply?.showSource(quote)} disabled={!reply} accessibilityRole="button" accessibilityLabel={t('showSource')} style={({ pressed }) => ({ marginBottom: spacing.xs, paddingHorizontal: spacing.sm, paddingVertical: 4, borderRadius: radius.md, borderLeftWidth: 2, borderLeftColor: withAlpha(ink, 0.6), backgroundColor: withAlpha(ink, pressed ? 0.25 : 0.15) })}>
+            <AppText variant="caption" medium style={{ color: ink }}>
                 {authorOf(quote)}
             </AppText>
-            <AppText variant="caption" numberOfLines={2} style={{ color: '#ffffff', opacity: 0.9 }}>
+            <AppText variant="caption" numberOfLines={2} style={{ color: ink, opacity: 0.9 }}>
                 {quotePreview(quote.text)}
             </AppText>
         </Pressable>

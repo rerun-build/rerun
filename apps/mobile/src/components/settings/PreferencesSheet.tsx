@@ -23,7 +23,7 @@ import { environment, onCustomServer, webHost } from '@/config/environment'
 import { track } from '@/lib/analytics'
 import { useLinkTarget, type LinkTarget } from '@/lib/link-target'
 import { usePushPermission } from '@/notifications/usePushPermission'
-import { APPEARANCE_LABELS, useAppearancePreference, type AppearancePreference } from '@/theme/appearance'
+import { APPEARANCE_LABELS, useAppearancePreference } from '@/theme/appearance'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
@@ -48,7 +48,7 @@ export function PreferencesSheet() {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const { me, session, signOut } = useAuth()
-    const [appearance, chooseAppearance] = useAppearancePreference()
+    const [appearance] = useAppearancePreference()
     const [group, chooseGroup] = useGroupMode()
     const [linkTarget, chooseLinkTarget] = useLinkTarget()
     const holidaySeason = useHolidaySeason()
@@ -110,7 +110,7 @@ export function PreferencesSheet() {
             <Card>
                 <Rows>
                     {[
-                        <SettingsRow key="appearance" testID="row-appearance" icon="paintbrush" label={t('appearance')} menu={{ options: (Object.keys(APPEARANCE_LABELS) as AppearancePreference[]).map(value => ({ value, label: t(APPEARANCE_LABELS[value]) })), selected: appearance, onPick: value => chooseAppearance(value as AppearancePreference) }} />,
+                        <SettingsRow key="appearance" testID="row-appearance" icon="paintbrush" label={t('appearance')} value={t(APPEARANCE_LABELS[appearance])} accessory="chevron" onPress={() => router.push('/settings/appearance')} />,
                         <SettingsRow key="language" testID="row-language" icon="languages" label={t('language')} value={LANGUAGE_NAMES[locale]} accessory="external" onPress={() => Linking.openSettings()} />,
                         <SettingsRow key="links" testID="row-links" icon="globe" label={t('openLinks')} menu={{ options: LINK_TARGETS.map(option => ({ value: option.value, label: t(option.label) })), selected: linkTarget, onPick: value => chooseLinkTarget(value as LinkTarget) }} />,
                         <SettingsRow key="group" testID="row-group" icon="users" label={t('coworkerList')} menu={{ options: GROUPINGS.map(option => ({ value: option.value, label: t(option.label) })), selected: group, onPick: value => chooseGroup(value as GroupMode) }} />,

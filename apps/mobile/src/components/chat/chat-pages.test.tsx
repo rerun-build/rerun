@@ -47,7 +47,7 @@ jest.mock('@/components/chat/threads/ConversationsPanel', () => ({
     },
 }))
 jest.mock('@/components/chat/ChatHeader', () => ({
-    CHAT_HEADER_HEIGHT: 52,
+    useChatHeaderHeight: () => 52,
     ChatHeader: (props: HeaderProps) => {
         mockHeader.props = props
         return null

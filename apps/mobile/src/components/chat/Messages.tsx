@@ -9,8 +9,9 @@ import { AppText } from '@/components/ui/AppText'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import * as Haptics from '@/lib/haptics'
 import { EASE_OUT, MOTION } from '@/theme/motion'
+import { BubbleInk, useBubbleFill, useBubbleInk } from '@/lib/chat-look'
 import { useTheme } from '@/theme/theme'
-import { brand, radius, spacing } from '@/theme/tokens'
+import { radius, spacing, withAlpha } from '@/theme/tokens'
 
 import type { FileOwner } from '@/api/files'
 import { isImageItem, openViewer, type ViewerItem } from '@/components/viewer/viewer-store'
@@ -37,6 +38,7 @@ function ExpandableText({ children }: { children: ReactNode }) {
     const [height, setHeight] = useState(0)
     const [expanded, setExpanded] = useState(false)
     const t = useTranslations('mobileChat.messages')
+    const ink = useBubbleInk()
     const overflows = height > COLLAPSED_HEIGHT
     return (
         <View>
@@ -46,11 +48,11 @@ function ExpandableText({ children }: { children: ReactNode }) {
                 <View onLayout={event => setHeight(Math.max(height, event.nativeEvent.layout.height))}>{children}</View>
             </View>
             {overflows && (
-                <Pressable onPress={() => setExpanded(open => !open)} accessibilityRole="button" accessibilityState={{ expanded }} hitSlop={8} style={({ pressed }) => ({ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: spacing.sm, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)', opacity: pressed ? 0.6 : 0.9 })}>
-                    <AppText variant="caption" style={{ color: '#ffffff', fontSize: 11, lineHeight: 15 }}>
+                <Pressable onPress={() => setExpanded(open => !open)} accessibilityRole="button" accessibilityState={{ expanded }} hitSlop={8} style={({ pressed }) => ({ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: spacing.sm, paddingHorizontal: 8, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: withAlpha(ink, 0.12), borderWidth: 1, borderColor: withAlpha(ink, 0.3), opacity: pressed ? 0.6 : 0.9 })}>
+                    <AppText variant="caption" style={{ color: ink, fontSize: 11, lineHeight: 15 }}>
                         {expanded ? t('showLess') : t('showMore')}
                     </AppText>
-                    <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={9} bold color="#ffffff" />
+                    <Icon name={expanded ? 'chevron-up' : 'chevron-down'} size={9} bold color={ink} />
                 </Pressable>
             )}
         </View>
@@ -65,6 +67,7 @@ function ExpandableText({ children }: { children: ReactNode }) {
 // `messageId` lets the bubble be swiped to quote it; `quote` is the passage the message replies to.
 export function UserBubble({ text, media, owner = null, stamp, children, footer, messageId, quote }: { text: string; media?: ViewerItem[]; owner?: FileOwner | null; stamp?: MessageStamp; children?: ReactNode; footer?: ReactNode; messageId?: string; quote?: MessageQuote | null }) {
     const theme = useTheme()
+    const bubble = useBubbleFill(theme.foreground)
     const t = useTranslations('mobileChat.messages')
     const photos = media?.filter(isImageItem) ?? []
     const files = media?.filter(item => !isImageItem(item)) ?? []
@@ -91,14 +94,16 @@ export function UserBubble({ text, media, owner = null, stamp, children, footer,
                     ))}
                     {(children || text.length > 0 || quote) && (
                         <SwipeToQuote side="user" messageId={messageId ?? ''} text={text}>
-                            <View style={{ backgroundColor: brand.base, borderRadius: radius.xl, borderBottomRightRadius: 6, borderCurve: 'continuous', paddingHorizontal: children ? spacing.md : spacing.lg, paddingVertical: children ? spacing.sm : spacing.md - 2 }}>
-                                {quote && <QuoteCard quote={quote} />}
-                                {children ??
-                                    (text.length > 0 && (
-                                        <ExpandableText>
-                                            <Markdown text={text} surface="brand" owner={owner} shortLinks />
-                                        </ExpandableText>
-                                    ))}
+                            <View style={{ backgroundColor: bubble.fill, borderRadius: radius.xl, borderBottomRightRadius: 6, borderCurve: 'continuous', paddingHorizontal: children ? spacing.md : spacing.lg, paddingVertical: children ? spacing.sm : spacing.md - 2 }}>
+                                <BubbleInk value={bubble.ink}>
+                                    {quote && <QuoteCard quote={quote} />}
+                                    {children ??
+                                        (text.length > 0 && (
+                                            <ExpandableText>
+                                                <Markdown text={text} surface="brand" owner={owner} shortLinks />
+                                            </ExpandableText>
+                                        ))}
+                                </BubbleInk>
                             </View>
                         </SwipeToQuote>
                     )}

@@ -12,6 +12,7 @@ import { EdgeFade } from '@/components/ui/EdgeFade'
 import { GlassButton, GLASS_BUTTON_SIZE, GlassShown, useGlassStyle } from '@/components/ui/GlassButton'
 import { GlassSurface } from '@/components/ui/GlassSurface'
 import { Icon } from '@/components/ui/Icon'
+import { useHeaderFace } from '@/lib/chat-look'
 import type { Coworker } from '@/types/coworker'
 import { EASE_OUT, MOTION } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
@@ -23,14 +24,15 @@ const AVATAR_INSET = (PILL_HEIGHT - AVATAR) / 2
 export const FOLDED_HEADER_HEIGHT = PILL_HEIGHT + spacing.sm
 const BADGE = 20
 
-// The face of the unfolded header: a glass disc holding the coworker, its name in a pill that overlaps it.
-const DISC = 72
-const FACE = 64
+// The face of the unfolded header: a disc holding the coworker (glass, or none, and its size chosen on the
+// Appearance page), its name in a pill that overlaps it.
 const NAME_PILL = 38
 const NAME_OVERLAP = 10
-export const EXPANDED_HEADER_HEIGHT = DISC - NAME_OVERLAP + NAME_PILL
+
 // What the top of a conversation keeps clear under the safe area, for the unfolded header.
-export const CHAT_HEADER_HEIGHT = spacing.xs + EXPANDED_HEADER_HEIGHT
+export function useChatHeaderHeight(): number {
+    return spacing.xs + useHeaderFace().disc - NAME_OVERLAP + NAME_PILL
+}
 
 // What the screen shows: the coworker's General, or one of its conversations (`title` null on a new one,
 // `loading` while the hub has not said yet what it is called).
@@ -66,13 +68,22 @@ function ChatHeaderFace({ coworker, running, waiting = false, onPress }: { cowor
     const theme = useTheme()
     const glass = useGlassStyle()
     const t = useTranslations('mobileChat.header')
+    const face = useHeaderFace()
     const status = running ? 'working' : coworker.status === 'working' ? 'idle' : coworker.status
+    const disc = { width: face.disc, height: face.disc, borderRadius: face.disc / 2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' } as const
+    const avatar = <CoworkerAvatar coworker={{ ...coworker, status }} size={face.buddy} facing="right" />
     const body = (
         <View style={{ alignItems: 'center' }}>
             <View>
-                <GlassSurface colorScheme={theme.scheme} glassEffectStyle={glass} style={{ width: DISC, height: DISC, borderRadius: DISC / 2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                    <CoworkerAvatar coworker={{ ...coworker, status }} size={FACE} facing="right" />
-                </GlassSurface>
+                {face.backdrop === 'system' ? (
+                    <GlassSurface colorScheme={theme.scheme} glassEffectStyle={glass} style={disc}>
+                        {avatar}
+                    </GlassSurface>
+                ) : (
+                    <View testID="chat-header-face-bare" style={disc}>
+                        {avatar}
+                    </View>
+                )}
                 {waiting && <View accessibilityLabel={t('waitingOnYou')} style={{ position: 'absolute', top: 4, end: 4, width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: theme.background, backgroundColor: theme.brandText }} />}
             </View>
             <GlassSurface colorScheme={theme.scheme} glassEffectStyle={glass} style={{ marginTop: -NAME_OVERLAP, height: NAME_PILL, maxWidth: 240, paddingHorizontal: spacing.lg, borderRadius: NAME_PILL / 2, justifyContent: 'center', overflow: 'hidden' }}>
@@ -169,7 +180,8 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
 
     const faceStyle = useAnimatedStyle(() => ({ opacity: 1 - progress.get(), transform: [{ translateY: -14 * progress.get() }, { scale: 1 - 0.45 * progress.get() }] }))
     const capsuleStyle = useAnimatedStyle(() => ({ opacity: progress.get(), transform: [{ translateY: 10 * (1 - progress.get()) }, { scale: 0.94 + 0.06 * progress.get() }] }))
-    const bandHeight = folded ? FOLDED_HEADER_HEIGHT : CHAT_HEADER_HEIGHT
+    const unfoldedHeight = useChatHeaderHeight()
+    const bandHeight = folded ? FOLDED_HEADER_HEIGHT : unfoldedHeight
 
     const capsule = (
         <GlassSurface isInteractive={Boolean(onOpenDetails)} colorScheme={theme.scheme} glassEffectStyle={glass} style={{ height: PILL_HEIGHT, maxWidth: capsuleWidth, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingStart: AVATAR_INSET, paddingEnd: spacing.lg, borderRadius: PILL_HEIGHT / 2, overflow: 'hidden' }}>

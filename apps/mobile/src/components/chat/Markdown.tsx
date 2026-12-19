@@ -6,6 +6,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated'
 import remend from 'remend'
 
 import { ownedFileUrl, rawFileUrl, type FileOwner } from '@/api/files'
+import { useBubbleInk, useBubbleTextStyle } from '@/lib/chat-look'
 import { AppText } from '@/components/ui/AppText'
 import { Icon } from '@/components/ui/Icon'
 import { noteRender } from '@/perf/renders'
@@ -47,7 +48,8 @@ const WORD_ENTERING = FadeInDown.duration(120)
 function useInk() {
     const theme = useTheme()
     const { surface, muted } = use(Scope)
-    if (surface === 'brand') return { text: '#ffffff', link: '#ffffff', muted: withAlpha('#ffffff', 0.7), faint: withAlpha('#ffffff', 0.4) }
+    const bubbleInk = useBubbleInk()
+    if (surface === 'brand') return { text: bubbleInk, link: bubbleInk, muted: withAlpha(bubbleInk, 0.7), faint: withAlpha(bubbleInk, 0.4) }
     return { text: muted ? theme.mutedForeground : theme.foreground, link: theme.primary, muted: theme.mutedForeground, faint: surface === 'bubble' ? withAlpha(theme.foreground, 0.2) : theme.border }
 }
 
@@ -89,6 +91,7 @@ function renderInline(tokens: Token[] | undefined, key = ''): ReactNode[] {
 
 function Inline({ token }: { token: Token }) {
     const theme = useTheme()
+    const bubbleInk = useBubbleInk()
     const { surface, shortLinks } = use(Scope)
     switch (token.type) {
         case 'strong':
@@ -98,7 +101,7 @@ function Inline({ token }: { token: Token }) {
         case 'del':
             return <Text style={{ textDecorationLine: 'line-through' }}>{renderInline(token.tokens)}</Text>
         case 'codespan':
-            return <Text style={{ fontFamily: fonts.mono, fontSize: 14, backgroundColor: inlineCodeBackground(theme, surface) }}>{` ${token.text} `}</Text>
+            return <Text style={{ fontFamily: fonts.mono, fontSize: 14, backgroundColor: inlineCodeBackground(theme, surface, bubbleInk) }}>{` ${token.text} `}</Text>
         case 'br':
             return <Text>{'\n'}</Text>
         case 'link': {
@@ -134,8 +137,9 @@ export const ParagraphSelectable = createContext(true)
 function Paragraph({ tokens, style }: { tokens: Token[] | undefined; style?: TextStyle }) {
     const ink = useInk()
     const selectable = use(ParagraphSelectable)
+    const size = useBubbleTextStyle()
     return (
-        <AppText variant="body" selectable={selectable} style={[{ color: ink.text }, style]}>
+        <AppText variant="body" selectable={selectable} style={[{ color: ink.text }, size, style]}>
             {renderInline(tokens)}
         </AppText>
     )
@@ -166,6 +170,7 @@ function wordsOf(tokens: Token[] | undefined, style: TextStyle, words: Word[] = 
 // already there stays put and only the new ones come in. Once the turn ends it is plain text again.
 function StreamingParagraph({ tokens }: { tokens: Token[] | undefined }) {
     const ink = useInk()
+    const size = useBubbleTextStyle()
     return (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
             {wordsOf(tokens, {}).map((word, i) =>
@@ -173,7 +178,7 @@ function StreamingParagraph({ tokens }: { tokens: Token[] | undefined }) {
                     <View key={i} style={{ width: '100%' }} />
                 ) : (
                     <Animated.View key={i} entering={WORD_ENTERING}>
-                        <AppText variant="body" style={[{ color: ink.text }, word.style]}>
+                        <AppText variant="body" style={[{ color: ink.text }, size, word.style]}>
                             {word.text}
                         </AppText>
                     </Animated.View>

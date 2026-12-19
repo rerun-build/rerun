@@ -13,6 +13,7 @@ import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api
 import { useAuth } from '@/auth/AuthProvider'
 import { useCaller } from '@/auth/useCaller'
 import { setPendingDesktopOpen } from '@/desktop/pending-open'
+import { ChatSubject } from '@/lib/chat-look'
 import * as Haptics from '@/lib/haptics'
 import { LIFTS_BY_SLIDING, useKeyboardHeight, useKeyboardLift, useRaiseAtRest } from '@/lib/keyboard-height'
 import { useStableCallback } from '@/lib/use-stable-callback'
@@ -46,7 +47,8 @@ import { PillButton } from '@/components/ui/PillButton'
 import { spacing } from '@/theme/tokens'
 
 import { attachFailureMessage, uploadAttachments, type ComposerAttachment } from './attachments'
-import { CHAT_HEADER_HEIGHT, FOLDED_HEADER_HEIGHT } from './ChatHeader'
+import { FOLDED_HEADER_HEIGHT, useChatHeaderHeight } from './ChatHeader'
+import { ChatWallpaper } from './ChatWallpaper'
 import { useChatHeaderFold } from './ChatHeaderFold'
 import { ReactionsProvider } from './reactions/MessageReactions'
 import { useMessagePress } from './reactions/useMessagePress'
@@ -282,6 +284,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     // The live screen stands in for the run's status while the run works on it.
     const screenShown = chat.history === 'ready' && ((chat.busy && runOnScreen) || !!takeoverPending)
     const headerFold = useChatHeaderFold(keyboardRaise > 0, onHeaderFold)
+    const headerHeight = useChatHeaderHeight()
     const liveScreen = useScreenInThread({ agentId: coworker.id, shown: screenShown, takeover: !!takeoverPending, focused, raisedAtRest, topInset: insets.top, footerHeight })
     const { screen } = liveScreen
     const phase = runPhase(chat.status, chat.messages.at(-1))
@@ -483,10 +486,12 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     }
 
     return (
+        <ChatSubject agentId={isForeman ? null : coworker.id}>
         <QuoteReplyContext value={quoteReply}>
             <ReactionsProvider value={press.scope}>
                 <Animated.View style={[{ flex: 1, paddingBottom: LIFTS_BY_SLIDING ? insets.bottom : 0 }, lift]}>
                     <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+                        <ChatWallpaper />
                         <ScrollView
                             ref={scroll}
                             testID="conversation-thread"
@@ -498,7 +503,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             scrollEventThrottle={64}
                             maintainVisibleContentPosition={KEEP_PLACE_ABOVE}
                             {...transcriptScrollProps({ thread, header: headerFold, above, liveScreen, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })}
-                            contentContainerStyle={{ flexGrow: 1, justifyContent: empty ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: insets.top + CHAT_HEADER_HEIGHT + spacing.lg, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
+                            contentContainerStyle={{ flexGrow: 1, justifyContent: empty ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: insets.top + headerHeight + spacing.lg, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
                         >
                             {chat.history === 'loading' && <ConversationSkeleton />}
                             {chat.history === 'error' && (
@@ -565,7 +570,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             )}
                         </ScrollView>
                         {liveScreen.floating && (
-                            <FloatingScreen top={insets.top + (headerFold.folded ? FOLDED_HEADER_HEIGHT : CHAT_HEADER_HEIGHT) + spacing.xs} label={takeover ? t('openBrowser') : t('takeControl')} onTakeControl={takeControl}>
+                            <FloatingScreen top={insets.top + (headerFold.folded ? FOLDED_HEADER_HEIGHT : headerHeight) + spacing.xs} label={takeover ? t('openBrowser') : t('takeControl')} onTakeControl={takeControl}>
                                 <ScreenMirror frames={screen.frames} />
                             </FloatingScreen>
                         )}
@@ -593,6 +598,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                 </Animated.View>
             </ReactionsProvider>
         </QuoteReplyContext>
+        </ChatSubject>
     )
 }
 

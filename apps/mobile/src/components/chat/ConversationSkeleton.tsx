@@ -9,7 +9,7 @@ import { MOTION } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 
-import { CHAT_HEADER_HEIGHT } from './ChatHeader'
+import { useChatHeaderHeight } from './ChatHeader'
 import { BUBBLE_GAP, BUBBLE_PADDING_X, BUBBLE_PADDING_Y, BUBBLE_RADIUS } from './Messages'
 
 // A body line is 24 high: each bar sits in the middle of the line it stands for.
@@ -65,8 +65,9 @@ export function ConversationSkeleton() {
 // thread will be, and no composer, so no keyboard opens on a draft about to be replaced.
 export function ConversationPagePlaceholder() {
     const insets = useSafeAreaInsets()
+    const headerHeight = useChatHeaderHeight()
     return (
-        <View style={{ flex: 1, justifyContent: 'flex-end', paddingTop: insets.top + CHAT_HEADER_HEIGHT + spacing.lg, paddingBottom: insets.bottom + spacing.xl, paddingHorizontal: spacing.xl - 4 }}>
+        <View style={{ flex: 1, justifyContent: 'flex-end', paddingTop: insets.top + headerHeight + spacing.lg, paddingBottom: insets.bottom + spacing.xl, paddingHorizontal: spacing.xl - 4 }}>
             <ConversationSkeleton />
         </View>
     )

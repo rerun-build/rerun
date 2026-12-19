@@ -21,7 +21,7 @@ import { foremanLabel, rememberForemanName, useForemanName } from '@/data/useFor
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-import { CHAT_HEADER_HEIGHT, ChatHeader } from './ChatHeader'
+import { ChatHeader, useChatHeaderHeight } from './ChatHeader'
 import { CONTROL } from './ComposerControls'
 import { ConversationPane, type ChatCoworker } from './ConversationPane'
 import { ConversationSkeleton } from './ConversationSkeleton'
@@ -43,8 +43,9 @@ const COMPOSER_AREA = CONTROL + spacing.sm * 3 + BLUR_ABOVE_FOOTER
 
 function LoadingConversation() {
     const insets = useSafeAreaInsets()
+    const headerHeight = useChatHeaderHeight()
     return (
-        <View style={{ flex: 1, justifyContent: 'flex-end', paddingHorizontal: spacing.xl - 4, paddingTop: insets.top + CHAT_HEADER_HEIGHT + spacing.lg, paddingBottom: insets.bottom + COMPOSER_AREA }}>
+        <View style={{ flex: 1, justifyContent: 'flex-end', paddingHorizontal: spacing.xl - 4, paddingTop: insets.top + headerHeight + spacing.lg, paddingBottom: insets.bottom + COMPOSER_AREA }}>
             <ConversationSkeleton />
         </View>
     )
@@ -52,9 +53,10 @@ function LoadingConversation() {
 
 function Notice({ title, body, onRetry }: { title: string; body: string; onRetry?: () => void }) {
     const insets = useSafeAreaInsets()
+    const headerHeight = useChatHeaderHeight()
     const t = useTranslations('mobileChat.foreman')
     return (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, paddingHorizontal: spacing.xl, paddingTop: insets.top + CHAT_HEADER_HEIGHT, paddingBottom: insets.bottom + spacing.xxl }}>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, paddingHorizontal: spacing.xl, paddingTop: insets.top + headerHeight, paddingBottom: insets.bottom + spacing.xxl }}>
             <ForemanOrb size={64} />
             <View style={{ alignItems: 'center', gap: spacing.xs }}>
                 <AppText variant="title" style={{ textAlign: 'center' }}>
