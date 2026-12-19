@@ -4,8 +4,9 @@ import { HUB_ROUTES, hubRead, type HubCaller } from './hub-fetch.js'
 
 const TIMEOUT_MS = 20_000
 
-// `send_message` waits on the agent it wrote to, and the first Box of a workspace claims a machine:
-// the calls that act on the account routinely outlast the 20 s the service-catalog calls get.
+// `send_message` waits on the agent it wrote to, the first Box of a workspace claims a machine, and a
+// published video of up to 200 MB is copied to storage before the hub answers: these calls routinely
+// outlast the 20 s the service-catalog calls get.
 export const ACCOUNT_HUB_TIMEOUT_MS = 180_000
 
 let serialTail: Promise<unknown> = Promise.resolve()

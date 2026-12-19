@@ -9,6 +9,7 @@ process.env.RERUN_API_KEY = ''
 const calls = vi.hoisted(() => [] as Array<{ agentId: string; tool: string; args: Record<string, unknown>; timeoutMs?: number }>)
 
 vi.mock('../../runtime/hub.js', () => ({
+    ACCOUNT_HUB_TIMEOUT_MS: 180_000,
     callHub: async (caller: { id: string }, tool: string, args: Record<string, unknown>, timeoutMs?: number) => {
         calls.push({ agentId: caller.id, tool, args, timeoutMs })
         if (tool === 'service_uninstall') throw new Error('Hub call failed (404)')
@@ -18,12 +19,13 @@ vi.mock('../../runtime/hub.js', () => ({
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { foremanHubTools, hubTools } = await import('./hub.js')
+const { sharedDir, workspaceDir } = await import('../../config/paths.js')
 
-const tools = hubTools({ agent: { id: 'hub-agent' }, sessionId: 'session-now' } as any)
+const tools = hubTools({ agent: { id: 'hub-agent', config: { tools: { shared: true } } }, sessionId: 'session-now' } as any)
 const foremanToolNames = Object.keys(foremanHubTools({ agent: { id: 'foreman' }, sessionId: 's' } as unknown as Parameters<typeof foremanHubTools>[0]))
 
-function run(name: string, args: Record<string, unknown>) {
-    return (tools[name] as any).execute(args, { toolCallId: 'c', messages: [] })
+function run(name: string, args: Record<string, unknown>, set = tools) {
+    return (set[name] as any).execute(args, { toolCallId: 'c', messages: [] })
 }
 
 beforeEach(() => {
@@ -39,18 +41,18 @@ describe('hubTools', () => {
         ['rerun_hub_board_look', {}, 'board_look', {}],
         ['rerun_hub_board_move', { col: 4, row: 2 }, 'board_move', { col: 4, row: 2, box: undefined }],
         ['rerun_hub_board_move', { box: 'Marketing' }, 'board_move', { col: undefined, row: undefined, box: 'Marketing' }],
-        ['rerun_hub_publish_file', { path: 'r.html', slug: 'report' }, 'publish_file', { path: 'r.html', slug: 'report', access: undefined, invite: undefined, password: undefined, tables: undefined }],
+        ['rerun_hub_publish_file', { path: 'r.html', slug: 'report' }, 'publish_file', { path: 'r.html', scope: 'agent', slug: 'report', access: undefined, invite: undefined, password: undefined, tables: undefined }],
         [
             'rerun_hub_publish_file',
             { path: 'q3/', access: 'invited', invite: ['marie@northwind.com', '@northwind.com'] },
             'publish_file',
-            { path: 'q3/', slug: undefined, access: 'invited', invite: ['marie@northwind.com', '@northwind.com'], password: undefined, tables: undefined },
+            { path: 'q3', scope: 'agent', slug: undefined, access: 'invited', invite: ['marie@northwind.com', '@northwind.com'], password: undefined, tables: undefined },
         ],
         [
             'rerun_hub_publish_file',
             { path: 'clients/', tables: [{ name: 'clients', access: 'write' }, { name: 'notes', database: 'own', access: 'read' }] },
             'publish_file',
-            { path: 'clients/', slug: undefined, access: undefined, invite: undefined, password: undefined, tables: [{ name: 'clients', access: 'write' }, { name: 'notes', database: 'own', access: 'read' }] },
+            { path: 'clients', scope: 'agent', slug: undefined, access: undefined, invite: undefined, password: undefined, tables: [{ name: 'clients', access: 'write' }, { name: 'notes', database: 'own', access: 'read' }] },
         ],
         ['rerun_hub_unpublish_file', { slug: 'report' }, 'unpublish_file', { path: undefined, slug: 'report' }],
         ['rerun_hub_list_published', {}, 'list_published', {}],
@@ -67,7 +69,41 @@ describe('hubTools', () => {
         ['rerun_hub_archive_thread', { sessionId: 'old-run', automation: true }, 'archive_thread', { sessionId: 'old-run', automation: true, currentSessionId: 'session-now' }],
     ])('%s calls the hub tool with its arguments', async (name, args, hubTool, hubArgs) => {
         expect(await run(name, args)).toEqual({ tool: hubTool })
-        expect(calls).toEqual([{ agentId: 'hub-agent', tool: hubTool, args: hubArgs, timeoutMs: undefined }])
+        // A published video is copied to storage before the hub answers.
+        expect(calls).toEqual([{ agentId: 'hub-agent', tool: hubTool, args: hubArgs, timeoutMs: hubTool === 'publish_file' ? 180_000 : undefined }])
+    })
+
+    // RER-1393: the videos a coworker makes sit in the shared space, and a social network fetches them by URL.
+    it('publishes from the shared space, by its scope or by an absolute path copied from a listing', async () => {
+        await run('rerun_hub_publish_file', { path: 'videos/launch.mp4', scope: 'shared', access: 'public' })
+        await run('rerun_hub_publish_file', { path: resolve(sharedDir(), 'videos/launch.mp4') })
+        await run('rerun_hub_publish_file', { path: resolve(workspaceDir('hub-agent'), 'reports/q3.pdf'), scope: 'shared' })
+
+        expect(calls.map(call => ({ path: call.args.path, scope: call.args.scope }))).toEqual([
+            { path: 'videos/launch.mp4', scope: 'shared' },
+            { path: 'videos/launch.mp4', scope: 'shared' },
+            { path: 'reports/q3.pdf', scope: 'agent' },
+        ])
+    })
+
+    it('unpublishes a path of the shared space under its scope', async () => {
+        await run('rerun_hub_unpublish_file', { path: 'videos/launch.mp4', scope: 'shared' })
+        expect(calls[0]).toMatchObject({ tool: 'unpublish_file', args: { path: 'videos/launch.mp4', scope: 'shared' } })
+    })
+
+    it('refuses a path that leaves its folder before calling the hub', async () => {
+        await expect(run('rerun_hub_publish_file', { path: '../other-agent/workspace/secret.pdf' })).rejects.toThrow('escapes the root')
+        expect(calls).toEqual([])
+    })
+
+    it('refuses the shared space to a coworker it is switched off for, by scope or by an absolute path', async () => {
+        const isolated = hubTools({ agent: { id: 'hub-agent', config: { tools: { shared: false } } }, sessionId: 'session-now' } as any)
+        await expect(run('rerun_hub_publish_file', { path: 'videos/launch.mp4', scope: 'shared' }, isolated)).rejects.toThrow('shared space is off')
+        await expect(run('rerun_hub_publish_file', { path: resolve(sharedDir(), 'videos/launch.mp4') }, isolated)).rejects.toThrow('shared space is off')
+        expect(calls).toEqual([])
+
+        await run('rerun_hub_publish_file', { path: 'reports/q3.pdf' }, isolated)
+        expect(calls).toHaveLength(1)
     })
 
     it('forwards only the arguments each tool declares', async () => {

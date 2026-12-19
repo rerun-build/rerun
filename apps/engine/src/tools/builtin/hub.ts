@@ -1,11 +1,22 @@
 import { tool, type ToolSet } from 'ai'
+import { relative } from 'node:path'
 import { z } from 'zod'
 import type { RunContext } from '../../runtime/context.js'
-import { callHub } from '../../runtime/hub.js'
+import { ACCOUNT_HUB_TIMEOUT_MS, callHub } from '../../runtime/hub.js'
 import { boxBrand, productName, productText } from '../../brand/brand.js'
+import { resolveScopedPath, type FileScope } from '../file-scope.js'
+
+const scopeInput = z.enum(['agent', 'shared']).optional().describe('"agent" for your workspace (the default), "shared" for the shared space. An absolute path names its own folder.')
+
+// The hub reads the file relative to the root of its scope, so an absolute path copied from a listing
+// or the shell is turned into that.
+async function hubFileRef(agentId: string, path: string, scope: FileScope | undefined): Promise<{ path: string; scope: FileScope }> {
+    const resolved = await resolveScopedPath(agentId, path, scope)
+    return { path: relative(resolved.root, resolved.absolute) || '.', scope: resolved.scope }
+}
 
 export function hubTools(ctx: RunContext): ToolSet {
-    const call = (name: string, args: Record<string, unknown>) => callHub(ctx.agent, name, args)
+    const call = (name: string, args: Record<string, unknown>, timeoutMs?: number) => callHub(ctx.agent, name, args, timeoutMs)
     return {
         rerun_hub_service_search: tool({
             description:
@@ -58,9 +69,10 @@ export function hubTools(ctx: RunContext): ToolSet {
         }),
         rerun_hub_publish_file: tool({
             description:
-                `Publish a file or folder from your workspace to a URL the user can open. Use it whenever the user needs to see, open or share something you produced (a page, site, report, chart, PDF, export) instead of saying it is in your workspace. Returns the URL and who can open it. Served as-is, so make it final. A page or site gets its own address${boxBrand().whiteLabel ? '' : ' (https://<slug>.rerun.site) with a "Made with Rerun" badge'}. For several pages, publish the FOLDER with an index.html at its root; never inline images as base64. Re-publishing a path keeps its URL and who can open it. The url of a single file opens a viewer page: give fileUrl, the file itself, to a service that downloads it (an image Instagram fetches). A public link may wait for a person to approve it: say so when the result does. A page that shows or collects data from your database names its tables in \`tables\` and reads them live (how, in \`tables\`): never copy rows into the HTML.`,
+                `Publish a file or folder of your workspace, or of the shared space (scope "shared"), to a URL the user can open. Use it whenever the user needs to see, open or share something you produced (a page, site, report, chart, PDF, video) instead of saying where it is. Returns the URL and who can open it. Served as-is, so make it final. A page or site gets its own address${boxBrand().whiteLabel ? '' : ' (https://<slug>.rerun.site) with a "Made with Rerun" badge'}. For several pages, publish the FOLDER with an index.html at its root; never inline images as base64. Re-publishing a path keeps its URL and access. Up to 200 MB a file; 25 MB a page, an image, a Markdown or CSV file. The url of a file opens a viewer: a service that fetches a file by URL (a Facebook video file_url, an Instagram image) gets fileUrl of a public link, never a third-party host. A public link may wait for a person's approval: say so when the result does. A page that shows or collects data from your database names its tables in \`tables\` and reads them live (how, in \`tables\`): never copy rows into the HTML.`,
             inputSchema: z.object({
-                path: z.string().describe('Path to the file or folder in your workspace, e.g. "reports/q2.pdf" or "sites/launch" (a folder needs an index.html at its root).'),
+                path: z.string().describe('Path to the file or folder, e.g. "reports/q2.pdf" or "sites/launch" (a folder needs an index.html at its root).'),
+                scope: scopeInput,
                 slug: z.string().optional().describe('Optional readable name for the URL (lowercase letters, digits, hyphens). A random suffix is appended: "q2-report" gives "q2-report-k3m9xqw7pt". Share the URL returned, never guess it.'),
                 access: z
                     .enum(['public', 'workspace', 'password', 'invited'])
@@ -81,18 +93,24 @@ export function hubTools(ctx: RunContext): ToolSet {
                         'The tables the page reads live, for a page built on your data. Omit on a republish to keep them; [] takes them all away. The published page then gets window.rerun.data, which reads and writes them live. In the page script: await rerun.data.rows("clients", { limit, offset, sort, dir, q, where: { column: value } }) gives { columns, rows, total } (each row has its __rowid); await rerun.data.add("clients", { name }) adds a row; await rerun.data.update("clients", row.__rowid, { email }) edits one; rerun.data.watch("clients", options, ({ rows }) => render(rows)) reads now and again every few seconds, so rows added elsewhere show up without republishing. Row values may come from visitors: put them in the page with textContent, never innerHTML. These calls only work on the published page, not on a file opened from your folder.'
                     ),
             }),
-            execute: ({ path, slug, access, invite, password, tables }) => call('publish_file', { path, slug, access, invite, password, tables }),
+            execute: async ({ path, scope, slug, access, invite, password, tables }) => {
+                const file = await hubFileRef(ctx.agent.id, path, scope)
+                // The hub reads the shared space for any coworker: what this one may reach is only known here.
+                if (file.scope === 'shared' && !ctx.agent.config.tools.shared) throw new Error('The shared space is off for you: publish a file of your workspace.')
+                return call('publish_file', { ...file, slug, access, invite, password, tables }, ACCOUNT_HUB_TIMEOUT_MS)
+            },
         }),
         rerun_hub_unpublish_file: tool({
-            description: 'Remove a file you previously published: deletes the published copy and makes its URL stop working. Identify it by the workspace path you published, or by its slug.',
+            description: 'Remove a file you previously published: deletes the published copy and makes its URL stop working. Identify it by the path you published (with its scope), or by its slug.',
             inputSchema: z.object({
-                path: z.string().optional().describe('The workspace path you originally published.'),
+                path: z.string().optional().describe('The path you originally published.'),
+                scope: scopeInput,
                 slug: z.string().optional().describe('Or the slug of the published file.'),
             }),
-            execute: ({ path, slug }) => call('unpublish_file', { path, slug }),
+            execute: async ({ path, scope, slug }) => call('unpublish_file', path ? { ...(await hubFileRef(ctx.agent.id, path, scope)), slug } : { slug }),
         }),
         rerun_hub_list_published: tool({
-            description: 'List the files you currently have published, with their URLs, who can open each one and their original workspace paths.',
+            description: 'List the files you currently have published, with their URLs, who can open each one and the path and scope (your workspace or the shared space) they were published from.',
             inputSchema: z.object({}),
             execute: () => call('list_published', {}),
         }),

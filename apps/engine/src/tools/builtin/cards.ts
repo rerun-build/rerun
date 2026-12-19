@@ -1,13 +1,13 @@
 import { tool, type ToolSet } from 'ai'
-import { basename, isAbsolute, relative } from 'node:path'
+import { basename, relative } from 'node:path'
 import { stat } from 'node:fs/promises'
 import { z } from 'zod'
 import { CARD_MAX_FILES, type FileCard, type FileCardEntry } from '@rerun/contracts'
 import { AGENT_HIDDEN_TABLES, getAgentDb } from '../../db/agentDb.js'
 import { getSharedDb, SHARED_HIDDEN_TABLES } from '../../db/sharedDb.js'
 import { deleteView, findView, listViews, saveView } from '../../db/tableViews.js'
-import { sharedDir, workspaceDir } from '../../config/paths.js'
-import { resolveWithinReal } from '../sandbox.js'
+import { workspaceDir } from '../../config/paths.js'
+import { resolveScopedPath } from '../file-scope.js'
 import type { RunContext } from '../../runtime/context.js'
 import { buildTableCard, tableCardInput, tableDisplayInput, tableTargetInput } from './table-card.js'
 import { jsonTolerantArray } from './hitl.js'
@@ -105,20 +105,8 @@ export function cardTools(ctx: RunContext): ToolSet {
     }
 }
 
-const inside = (root: string, path: string) => isAbsolute(path) && !relative(root, path).startsWith('..')
-
-// A path the model copied from a shared_ or fs_ listing is absolute and names its own root, whatever
-// scope it was given.
-function scopeOf(agentId: string, path: string, scope: FileCardEntry['scope'] | undefined): FileCardEntry['scope'] {
-    if (inside(sharedDir(), path)) return 'shared'
-    if (inside(workspaceDir(agentId), path)) return 'agent'
-    return scope ?? 'agent'
-}
-
 async function fileCardEntry(agentId: string, path: string, requestedScope: FileCardEntry['scope'] | undefined): Promise<FileCardEntry> {
-    const scope = scopeOf(agentId, path, requestedScope)
-    const root = scope === 'shared' ? sharedDir() : workspaceDir(agentId)
-    const absolute = await resolveWithinReal(root, path)
+    const { scope, root, absolute } = await resolveScopedPath(agentId, path, requestedScope)
     const info = await stat(absolute)
     if (info.isDirectory()) throw new Error('it is a folder, not a file. Point to a file inside it.')
     // The chat opens files through the app's own proxy, which addresses them relative to the root
