@@ -28,7 +28,7 @@ vi.mock('@/lib/engine/client', async importOriginal => {
 vi.mock('@/lib/chat/engine-history', () => ({ transformEngineMessages: vi.fn() }))
 vi.mock('@/app/api/_services/approver.service', () => ({ approvalsAddressedToOthers: vi.fn(async () => []) }))
 
-export const adminActor: Actor = { kind: 'user', userId: 'admin', workspaceId: 7, role: 'admin', boxScope: 'all' }
+export const adminActor: Actor = { kind: 'user', userId: 'admin', workspaceId: 7, role: 'admin', boxScope: 'all', organizationStaff: false }
 export const reached = (agent = { id: 'agent-1', workspace_id: 7, kind: 'coworker' as const, space_id: 'space-1', engine_agent_id: 'engine-agent' }) => ({ actor: adminActor, access: 'manage' as const, agent })
 
 export function session(agentId: string, id: string, updatedAt: string, status = 'idle') {
