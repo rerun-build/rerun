@@ -1,6 +1,7 @@
 'use client'
 
 import { messagePreview, type CoworkerDockCoworker, type CoworkerDockEdge } from '@rerun/contracts'
+import { FieldFrame } from '@rerun/ui/forms'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Button, useScrollFade } from '@rerun/ui/primitives'
 import { shortRelativeTime } from '@rerun/ui/time'
@@ -129,20 +130,22 @@ export function ComposerField({ placeholder, busy, autoFocus, className, onSend 
     }
     return (
         <div className={cn('flex items-end gap-1.5 rounded-xl border bg-background/60 p-1.5 focus-within:ring-1 focus-within:ring-ring', className)}>
-            <Textarea
-                ref={fieldRef}
-                value={text}
-                rows={1}
-                onChange={event => setText(event.target.value)}
-                onKeyDown={event => {
-                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-                        event.preventDefault()
-                        void send()
-                    }
-                }}
-                placeholder={placeholder}
-                className="max-h-28 min-h-8 resize-none border-0 bg-transparent px-1.5 py-1.5 text-sm shadow-none focus-visible:ring-0 dark:bg-transparent"
-            />
+            <FieldFrame>
+                <Textarea
+                    ref={fieldRef}
+                    value={text}
+                    rows={1}
+                    onChange={event => setText(event.target.value)}
+                    onKeyDown={event => {
+                        if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                            event.preventDefault()
+                            void send()
+                        }
+                    }}
+                    placeholder={placeholder}
+                    className="max-h-28 min-h-8 resize-none px-1.5 py-1.5 text-sm"
+                />
+            </FieldFrame>
             <Button size="icon-sm" aria-label={t('send')} disabled={!text.trim() || busy} onClick={() => void send()}>
                 <ArrowUpIcon className="size-3.5" />
             </Button>

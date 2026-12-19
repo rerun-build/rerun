@@ -22,7 +22,7 @@ function ReferralLinkField({ link }: { link: string }) {
     const t = useTranslations('billing.plan.referrals')
     const { copied, copy } = useCopy()
     return (
-        <InputGroup className="h-10">
+        <InputGroup>
             <InputGroupInput readOnly value={link.replace(/^https?:\/\//, '')} aria-label={t('linkLabel')} className="font-mono text-xs" onFocus={event => event.currentTarget.select()} />
             <InputGroupAddon align="inline-end">
                 <InputGroupButton size="sm" variant="secondary" onClick={() => copy(link)}>

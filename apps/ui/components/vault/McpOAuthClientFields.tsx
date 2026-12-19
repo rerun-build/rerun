@@ -38,7 +38,7 @@ export function McpOAuthClientFields({ value, onChange, redirectUri }: Props) {
     return (
         <div className="space-y-3">
             <Field label={t('redirect')} htmlFor="vault-mcp-redirect" helperText={t('redirectHint')}>
-                <InputGroup className="h-10">
+                <InputGroup>
                     <div className="min-w-0 flex-1">
                         <InputGroupInput id="vault-mcp-redirect" readOnly className="font-mono text-muted-foreground" value={redirectUri} onFocus={e => e.target.select()} />
                     </div>
@@ -51,7 +51,7 @@ export function McpOAuthClientFields({ value, onChange, redirectUri }: Props) {
                 <Input id="vault-mcp-client-id" className="font-mono" autoComplete="off" value={value.clientId} onChange={e => onChange({ clientId: e.target.value.trim() })} />
             </Field>
             <Field label={t('secret')} htmlFor="vault-mcp-client-secret" optional>
-                <InputGroup className="h-10">
+                <InputGroup>
                     <div className="min-w-0 flex-1">
                         <InputGroupInput id="vault-mcp-client-secret" type="password" autoComplete="off" className="font-mono" value={value.clientSecret} onChange={e => onChange({ clientSecret: e.target.value })} />
                     </div>

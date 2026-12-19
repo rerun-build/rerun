@@ -80,7 +80,7 @@ function FontList({ role, current, catalog, onPick, className }: { role: ThemeFo
         <div className={cn('flex min-h-0 flex-col', className)}>
             <div className="relative shrink-0 p-1">
                 <SearchIcon className="pointer-events-none absolute top-1/2 start-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-                <Input type="search" aria-label={t('googlePlaceholder')} placeholder={t('googlePlaceholder')} value={query} onChange={event => setQuery(event.target.value)} className="h-9 ps-9" />
+                <Input type="search" aria-label={t('googlePlaceholder')} placeholder={t('googlePlaceholder')} value={query} onChange={event => setQuery(event.target.value)} className="ps-9" />
             </div>
             <GoogleSamples families={shown.slice(0, SAMPLED_MAX)} />
             <ScrollFade className="min-h-0 flex-1">

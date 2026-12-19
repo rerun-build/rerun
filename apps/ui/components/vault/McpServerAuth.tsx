@@ -90,7 +90,7 @@ function KeyFields({ auth, onAuth, faulty }: Pick<Props, 'auth' | 'onAuth' | 'fa
         <>
             <Field label={t('key')} htmlFor="vault-mcp-key" optional helperText={auth.key ? t('keyHint') : t('emptyKeyHint')}>
                 <div className="relative rounded-lg">
-                    <InputGroup className="h-10">
+                    <InputGroup>
                         <div className="min-w-0 flex-1">
                             <InputGroupInput id="vault-mcp-key" type="password" autoComplete="off" className="font-mono" value={auth.key} onChange={e => typeKey(e.target.value)} placeholder={t('keyPlaceholder')} />
                         </div>

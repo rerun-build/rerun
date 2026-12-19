@@ -8,6 +8,7 @@ import { Bold, CodeIcon, Heading2, Heading3, Italic, LinkIcon, ListIcon, ListOrd
 
 import { cn } from '../cn'
 import { richTextClassName } from './rich-text-styles'
+import { useFieldSurface } from '../forms/field-surface'
 import { useKitTranslations } from '../locale'
 
 interface RichTextEditorProps {
@@ -64,7 +65,7 @@ export function RichTextEditor({ value, onChange, placeholder, id, contentClassN
                 dir: 'auto',
                 class: cn(
                     richTextClassName,
-                    'min-h-28 w-full rounded-b-lg bg-background px-3 py-2 text-sm text-foreground/70 outline-none',
+                    'min-h-28 w-full rounded-b-lg px-3 py-2 text-sm text-foreground/70 outline-none',
                     contentClassName,
                 ),
             },
@@ -76,6 +77,8 @@ export function RichTextEditor({ value, onChange, placeholder, id, contentClassN
         },
     })
 
+    const surface = useFieldSurface('within')
+
     React.useEffect(() => {
         if (!editor) return
         if (value === lastEmitted.current) return
@@ -85,7 +88,7 @@ export function RichTextEditor({ value, onChange, placeholder, id, contentClassN
     }, [editor, value])
 
     return (
-        <div className="rounded-lg border border-input bg-background transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+        <div className={surface}>
             <Toolbar editor={editor} />
             <EditorContent editor={editor} id={id} data-placeholder={placeholder} />
         </div>
@@ -124,7 +127,7 @@ function Toolbar({ editor }: { editor: Editor | null }) {
     }
 
     return (
-        <div className="flex flex-wrap items-center gap-0.5 border-b border-input p-1">
+        <div className="flex flex-wrap items-center gap-0.5 border-b border-foreground/5 p-1">
             <ToolbarButton icon={Bold} label={t('richText.bold')} active={active.bold} onClick={() => editor.chain().focus().toggleBold().run()} />
             <ToolbarButton icon={Italic} label={t('richText.italic')} active={active.italic} onClick={() => editor.chain().focus().toggleItalic().run()} />
             <Divider />
@@ -152,8 +155,8 @@ function ToolbarButton({ icon: Icon, label, active, onClick }: { icon: LucideIco
             aria-pressed={active}
             title={label}
             className={cn(
-                'flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
-                active && 'bg-muted text-foreground',
+                'flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground',
+                active && 'bg-foreground/8 text-foreground',
             )}
         >
             <Icon className="size-4" />

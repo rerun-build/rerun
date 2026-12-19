@@ -98,7 +98,7 @@ export function WorkspaceCredit({ workspace, reserveMicros, reason, onAllocate, 
                                 setError(null)
                                 setRequestId(randomUuid())
                             }}
-                            className="h-9 min-w-0 flex-1 tabular-nums"
+                            className="min-w-0 flex-1 tabular-nums"
                         />
                         <TooltipDisabledReason reason={blocked}>
                             <Button type="submit" size="lg" variant={empty ? 'default' : 'outline'} loading={sending} disabled={!!blocked || !amount}>

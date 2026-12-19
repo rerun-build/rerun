@@ -63,7 +63,7 @@ export function ChatRowRenameField(props: RenameFieldProps) {
     return (
         <div className="flex flex-col gap-1 px-1 py-1">
             <div className="relative">
-                <Input {...fieldProps} className="h-9 pe-8 read-only:opacity-50" />
+                <Input {...fieldProps} className="pe-8 read-only:opacity-50" />
                 {busy && <Spinner className="absolute end-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />}
             </div>
             {props.status === 'error' && (

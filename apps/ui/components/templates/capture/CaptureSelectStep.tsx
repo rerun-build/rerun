@@ -85,7 +85,6 @@ export function CaptureSelectStep({
                                 value={query}
                                 onChange={event => setQuery(event.target.value)}
                                 placeholder={t('search')}
-                                className="h-9"
                             />
                         )}
 

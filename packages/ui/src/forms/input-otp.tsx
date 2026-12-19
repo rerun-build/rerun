@@ -4,6 +4,7 @@ import * as React from 'react'
 import { OTPInput, OTPInputContext } from 'input-otp'
 
 import { cn } from '../cn'
+import { useFieldSurface } from './field-surface'
 
 function InputOTP({ className, containerClassName, ...props }: React.ComponentProps<typeof OTPInput> & { containerClassName?: string }) {
     return (
@@ -24,13 +25,15 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<'div'>) {
 function InputOTPSlot({ index, className, ...props }: React.ComponentProps<'div'> & { index: number }) {
     const inputOTPContext = React.useContext(OTPInputContext)
     const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
+    const surface = useFieldSurface('slot')
 
     return (
         <div
             data-slot="input-otp-slot"
             data-active={isActive}
             className={cn(
-                'relative flex h-12 w-10 items-center justify-center rounded-lg border border-input bg-background font-mono text-lg transition-all aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-primary data-[active=true]:ring-1 data-[active=true]:ring-primary',
+                'relative flex h-12 w-10 items-center justify-center font-mono text-lg data-[active=true]:z-10',
+                surface,
                 className,
             )}
             {...props}

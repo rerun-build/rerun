@@ -4,10 +4,10 @@ import * as React from 'react'
 import { Switch as SwitchPrimitive } from 'radix-ui'
 
 import { cn } from '../cn'
+import { CHIP_LAYER } from './chip-layer'
 
 // The track wears the Badge: the neutral chip when off, the green one when on, the two layers
 // cross-fading. The thumb's colours live in `.switch-chip-thumb` (styles.css), read off the chip.
-const CHIP_LAYER = 'absolute inset-0 rounded-full bg-[var(--badge-soft)] shadow-(--badge-relief) transition-opacity ease-standard duration-(--motion-fast)'
 
 function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimitive.Root>) {
     return (

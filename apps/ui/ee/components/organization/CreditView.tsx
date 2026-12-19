@@ -249,7 +249,7 @@ function GiveRow({ workspace, credits, refusal, blockReason, disabled, onType }:
                     disabled={disabled || !!reason}
                     value={credits === null ? '' : formatNumber(credits, locale)}
                     onChange={event => onType(readCredits(event.target.value))}
-                    className={cn('h-9 text-end tabular-nums', COLUMNS.give)}
+                    className={cn('text-end tabular-nums', COLUMNS.give)}
                 />
             </TooltipDisabledReason>
             <span className={cn('text-sm tabular-nums', COLUMNS.then, credits ? 'font-medium' : 'text-muted-foreground')}>{formatCredits(creditMicros + (credits ?? 0) * MICROS_PER_CREDIT, locale)}</span>

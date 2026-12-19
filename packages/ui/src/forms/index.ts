@@ -1,4 +1,5 @@
 export { Field } from './field'
+export { FIELD_HEIGHT, FieldFrame, useFieldList, useFieldSurface } from './field-surface'
 export { Input } from './input'
 export { Textarea } from './textarea'
 export { Form, FormItem, FormControl, FormMessage, FormField } from './form'

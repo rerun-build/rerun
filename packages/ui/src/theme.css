@@ -70,6 +70,11 @@
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
+  /* A field once focused or opened, and the list it opens. */
+  --field-raised: var(--card);
+  /* A field at rest, and under the pointer. */
+  --field-rest: color-mix(in oklab, var(--muted) 80%, transparent);
+  --field-rest-hover: color-mix(in oklab, var(--muted) 40%, transparent);
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
@@ -216,6 +221,9 @@
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
+  --field-raised: color-mix(in oklab, var(--card) 90%, white);
+  --field-rest: color-mix(in oklab, var(--input) 40%, transparent);
+  --field-rest-hover: color-mix(in oklab, var(--input) 55%, transparent);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
