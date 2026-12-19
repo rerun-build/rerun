@@ -134,6 +134,10 @@
             "until": "Tot {time}",
             "always": "Altijd",
             "remove": "{app} niet meer toestaan"
+        },
+        "mcpLaunches": {
+            "title": "MCP-servers",
+            "remove": "{server} niet meer toestaan"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "Machine van de workspace",
         "linkedComputer": "{name} (gekoppelde computer)",
         "unlinkedComputer": "Een computer die niet meer gekoppeld is"
+    },
+    "mcpLaunch": {
+        "title": "{server} starten op <computer></computer>?",
+        "exact": "Alleen dit exacte commando",
+        "hidden": "Verborgen waarde",
+        "vault": "Vault",
+        "deny": "Weigeren",
+        "allow": "Deze start toestaan",
+        "allowed": "Toegestaan",
+        "denied": "Geweigerd",
+        "failed": "Niet opgeslagen op de computer. Probeer opnieuw."
     }
 }

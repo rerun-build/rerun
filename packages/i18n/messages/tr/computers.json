@@ -134,6 +134,10 @@
             "until": "Bitiş: {time}",
             "always": "Her zaman",
             "remove": "İzni kaldır: {app}"
+        },
+        "mcpLaunches": {
+            "title": "MCP sunucuları",
+            "remove": "{server} için izni kaldır"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "Çalışma alanı makinesi",
         "linkedComputer": "{name} (bağlı bilgisayar)",
         "unlinkedComputer": "Artık bağlı olmayan bir bilgisayar"
+    },
+    "mcpLaunch": {
+        "title": "{server} başlatılsın mı: <computer></computer>?",
+        "exact": "Yalnızca bu tam komut",
+        "hidden": "Gizli değer",
+        "vault": "Vault",
+        "deny": "Reddet",
+        "allow": "Bu başlatmaya izin ver",
+        "allowed": "İzin verildi",
+        "denied": "Reddedildi",
+        "failed": "Bilgisayara kaydedilmedi. Yeniden deneyin."
     }
 }

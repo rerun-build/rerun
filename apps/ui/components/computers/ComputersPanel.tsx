@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
-import { removeScreenGrantAction, unlinkComputerAction, updateComputerSettingsAction } from '@/app/api/_actions/remote-computers.actions'
+import { removeMcpLaunchAction, removeScreenGrantAction, unlinkComputerAction, updateComputerSettingsAction } from '@/app/api/_actions/remote-computers.actions'
 import { OPTION_LIST_CLASS, OptionWithDescription } from '@/components/dialogs/AccessLevelOption'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
@@ -28,6 +28,7 @@ import { AllowedChip, ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile,
 import { ComputerJobs } from './ComputerJobs'
 import { CoworkerApprovals } from './CoworkerApprovals'
 import { remoteComputerShell, useThisComputer } from './link-this-computer'
+import { McpLaunches } from './McpLaunches'
 import { ScreenGrants } from './ScreenGrants'
 import { canSetScreenHere, ScreenControlSetting, ThisComputerLinkRow } from './ThisComputer'
 
@@ -217,13 +218,14 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
         }
     }
 
-    // A kept window goes from the list at once; it comes back only if the box refused to take it off.
+    // A kept window or MCP launch goes from the list at once; it comes back only if the box refused to
+    // take it off.
     const [removedGrants, setRemovedGrants] = useState<string[]>([])
-    const removeGrant = async (grantId: string) => {
-        setRemovedGrants(current => [...current, grantId])
-        const putBack = () => setRemovedGrants(current => current.filter(id => id !== grantId))
+    const removeKept = async (keptId: string, remove: (computerId: string, keptId: string) => ReturnType<typeof removeScreenGrantAction>) => {
+        setRemovedGrants(current => [...current, keptId])
+        const putBack = () => setRemovedGrants(current => current.filter(id => id !== keptId))
         try {
-            const res = await removeScreenGrantAction(computer.id, grantId)
+            const res = await remove(computer.id, keptId)
             if (!res.ok) {
                 putBack()
                 toast.error(errorText(res))
@@ -335,10 +337,16 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                                 .filter(grant => !removedGrants.includes(grant.id))
                                 .map(({ id, agentName, app, title, until }) => ({ id, coworker: agentName, app, title, until }))}
                             reason={reason}
-                            onRemove={id => void removeGrant(id)}
+                            onRemove={id => void removeKept(id, removeScreenGrantAction)}
                         />
                     )}
                 </PanelSection>
+
+                {settings && settings.mcpLaunches.some(launch => !removedGrants.includes(launch.id)) && (
+                    <PanelSection label={tDetail('mcpLaunches.title')}>
+                        <McpLaunches launches={settings.mcpLaunches.filter(launch => !removedGrants.includes(launch.id))} reason={reason} onRemove={id => void removeKept(id, removeMcpLaunchAction)} />
+                    </PanelSection>
+                )}
 
                 {facts && (
                     <PanelSection label={tDetail('machine')}>

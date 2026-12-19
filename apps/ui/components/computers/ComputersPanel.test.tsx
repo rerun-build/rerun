@@ -14,9 +14,11 @@ vi.mock('next-intl', async () => {
 })
 vi.mock('@rerun/ui', () => ({ BorderBeam: () => null }))
 const removeScreenGrant = vi.hoisted(() => vi.fn<(computerId: string, grantId: string) => Promise<{ ok: true }>>())
+const removeMcpLaunch = vi.hoisted(() => vi.fn<(computerId: string, launchId: string) => Promise<{ ok: true }>>(async () => ({ ok: true })))
 const updateSettings = vi.fn<(id: string, patch: unknown) => Promise<{ ok: true }>>(async () => ({ ok: true }))
 vi.mock('@/app/api/_actions/remote-computers.actions', () => ({
     removeScreenGrantAction: (computerId: string, grantId: string) => removeScreenGrant(computerId, grantId),
+    removeMcpLaunchAction: (computerId: string, launchId: string) => removeMcpLaunch(computerId, launchId),
     computerJobsAction: async () => ({ ok: true, jobs: [] }),
     stopComputerJobAction: async () => ({ ok: true }),
     unlinkComputerAction: async () => ({ ok: true }),
@@ -53,7 +55,7 @@ function computer(overrides: Partial<ComputerItem>): ComputerItem {
         status: 'online',
         capabilities: ['shell', 'files', 'jobs'],
         facts: null,
-        settings: { mode: 'remember', unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [] },
+        settings: { mode: 'remember', unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [], mcpLaunches: [] },
         runningJobs: 0,
         canManage: true,
         ...overrides,
@@ -178,6 +180,27 @@ describe('the windows kept on a computer', () => {
     it('shows nothing under Screen when no window is kept', async () => {
         await openDetail(MBP)
         expect(container.textContent).not.toContain('No window kept')
+    })
+})
+
+// RER-1388: the MCP launches kept on a computer show in every mode, each taken off by its id.
+describe('the MCP launches kept on a computer', () => {
+    const launch = { id: 'l1', server: 'proton-diag', executable: '/opt/homebrew/bin/python3', args: ['diagnose.py', '--arg'], env: [{ name: 'BRIDGE_PASSWORD', fromVault: true as const }], grantedAt: '2026-12-19T10:00:00.000Z' }
+    const KEPT = computer({ settings: { ...MBP.settings!, mode: 'ask', mcpLaunches: [launch] } })
+
+    it('lists one even in Ask every time, and takes it off by its id', async () => {
+        await openDetail(KEPT, [KEPT])
+        expect(container.textContent).toContain('MCP servers')
+        expect(container.textContent).toContain('/opt/homebrew/bin/python3 diagnose.py --arg')
+        const stop = container.querySelector<HTMLElement>('[aria-label="Stop allowing proton-diag"]')
+        await act(async () => stop?.click())
+        expect(removeMcpLaunch).toHaveBeenCalledWith(KEPT.id, 'l1')
+        expect(container.textContent).not.toContain('MCP servers')
+    })
+
+    it('has no section when none is kept', async () => {
+        await openDetail(MBP)
+        expect(container.textContent).not.toContain('MCP servers')
     })
 })
 

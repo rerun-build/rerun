@@ -134,6 +134,10 @@
             "until": "До {time}",
             "always": "Завжди",
             "remove": "Більше не дозволяти {app}"
+        },
+        "mcpLaunches": {
+            "title": "Сервери MCP",
+            "remove": "Більше не дозволяти {server}"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "Машина робочого простору",
         "linkedComputer": "{name} (привʼязаний компʼютер)",
         "unlinkedComputer": "Компʼютер, який більше не привʼязаний"
+    },
+    "mcpLaunch": {
+        "title": "Запустити {server} на <computer></computer>?",
+        "exact": "Лише ця точна команда",
+        "hidden": "Приховане значення",
+        "vault": "Vault",
+        "deny": "Відхилити",
+        "allow": "Дозволити цей запуск",
+        "allowed": "Дозволено",
+        "denied": "Відхилено",
+        "failed": "Не збережено на комп’ютері. Спробуйте ще раз."
     }
 }

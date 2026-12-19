@@ -134,6 +134,10 @@
             "until": "Fino alle {time}",
             "always": "Sempre",
             "remove": "Non consentire più {app}"
+        },
+        "mcpLaunches": {
+            "title": "Server MCP",
+            "remove": "Non consentire più {server}"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "Macchina del workspace",
         "linkedComputer": "{name} (computer collegato)",
         "unlinkedComputer": "Un computer non più collegato"
+    },
+    "mcpLaunch": {
+        "title": "Avviare {server} su <computer></computer>?",
+        "exact": "Solo questo comando esatto",
+        "hidden": "Valore nascosto",
+        "vault": "Vault",
+        "deny": "Rifiuta",
+        "allow": "Consenti questo avvio",
+        "allowed": "Consentito",
+        "denied": "Rifiutato",
+        "failed": "Non salvato sul computer. Riprova."
     }
 }

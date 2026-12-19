@@ -27,6 +27,10 @@ export async function deleteRemoteScreenGrant(conn: EngineConnection, id: string
     return request(conn, `${computerPath(id)}/screen-grants/${encodeURIComponent(grantId)}`, { method: 'DELETE' }, d => remoteComputerViewSchema.parse(d))
 }
 
+export async function deleteRemoteMcpLaunch(conn: EngineConnection, id: string, launchId: string): Promise<RemoteComputerView> {
+    return request(conn, `${computerPath(id)}/mcp-launches/${encodeURIComponent(launchId)}`, { method: 'DELETE' }, d => remoteComputerViewSchema.parse(d))
+}
+
 export async function deleteRemoteComputer(conn: EngineConnection, id: string): Promise<void> {
     await request(conn, computerPath(id), { method: 'DELETE' }, () => undefined)
 }

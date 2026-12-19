@@ -134,6 +134,10 @@
             "until": "Bis {time}",
             "always": "Immer",
             "remove": "{app} nicht mehr erlauben"
+        },
+        "mcpLaunches": {
+            "title": "MCP-Server",
+            "remove": "{server} nicht mehr erlauben"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "Workspace-Maschine",
         "linkedComputer": "{name} (verknüpfter Computer)",
         "unlinkedComputer": "Ein nicht mehr verknüpfter Computer"
+    },
+    "mcpLaunch": {
+        "title": "{server} auf <computer></computer> starten?",
+        "exact": "Nur dieser genaue Befehl",
+        "hidden": "Verborgener Wert",
+        "vault": "Vault",
+        "deny": "Ablehnen",
+        "allow": "Diesen Start erlauben",
+        "allowed": "Erlaubt",
+        "denied": "Abgelehnt",
+        "failed": "Nicht gespeichert. Versuche es erneut."
     }
 }

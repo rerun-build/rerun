@@ -134,6 +134,10 @@
             "until": "{time}까지",
             "always": "항상",
             "remove": "{app} 허용 중지"
+        },
+        "mcpLaunches": {
+            "title": "MCP 서버",
+            "remove": "허용 해제: {server}"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "워크스페이스 머신",
         "linkedComputer": "{name} (연결된 컴퓨터)",
         "unlinkedComputer": "더 이상 연결되지 않은 컴퓨터"
+    },
+    "mcpLaunch": {
+        "title": "<computer></computer>에서 {server} 시작할까요?",
+        "exact": "이 정확한 명령만",
+        "hidden": "숨겨진 값",
+        "vault": "Vault",
+        "deny": "거부",
+        "allow": "이 시작 허용",
+        "allowed": "허용됨",
+        "denied": "거부됨",
+        "failed": "컴퓨터에 저장되지 않았어요. 다시 시도하세요."
     }
 }

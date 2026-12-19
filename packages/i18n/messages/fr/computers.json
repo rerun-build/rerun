@@ -134,6 +134,10 @@
             "until": "Jusqu'à {time}",
             "always": "Toujours",
             "remove": "Ne plus autoriser {app}"
+        },
+        "mcpLaunches": {
+            "title": "Serveurs MCP",
+            "remove": "Ne plus autoriser {server}"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "Machine du workspace",
         "linkedComputer": "{name} (ordinateur lié)",
         "unlinkedComputer": "Un ordinateur qui n'est plus lié"
+    },
+    "mcpLaunch": {
+        "title": "Démarrer {server} sur <computer></computer> ?",
+        "exact": "Cette commande exacte uniquement",
+        "hidden": "Valeur masquée",
+        "vault": "Vault",
+        "deny": "Refuser",
+        "allow": "Autoriser ce lancement",
+        "allowed": "Autorisé",
+        "denied": "Refusé",
+        "failed": "Non enregistré sur l'ordinateur. Réessayez."
     }
 }

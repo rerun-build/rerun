@@ -134,6 +134,10 @@
             "until": "{time}まで",
             "always": "常に",
             "remove": "{app}の許可を取り消す"
+        },
+        "mcpLaunches": {
+            "title": "MCPサーバー",
+            "remove": "許可を解除: {server}"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "ワークスペースのマシン",
         "linkedComputer": "{name}（リンクしたコンピューター）",
         "unlinkedComputer": "リンクが解除されたコンピューター"
+    },
+    "mcpLaunch": {
+        "title": "{server}を<computer></computer>で起動しますか？",
+        "exact": "この正確なコマンドのみ",
+        "hidden": "非表示の値",
+        "vault": "Vault",
+        "deny": "拒否",
+        "allow": "この起動を許可",
+        "allowed": "許可済み",
+        "denied": "拒否済み",
+        "failed": "コンピューターに保存されませんでした。もう一度お試しください。"
     }
 }

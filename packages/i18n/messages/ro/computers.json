@@ -134,6 +134,10 @@
             "until": "Până la {time}",
             "always": "Mereu",
             "remove": "Nu mai permiteți {app}"
+        },
+        "mcpLaunches": {
+            "title": "Servere MCP",
+            "remove": "Nu mai permiteți {server}"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "Mașina spațiului de lucru",
         "linkedComputer": "{name} (computer asociat)",
         "unlinkedComputer": "Un computer care nu mai este asociat"
+    },
+    "mcpLaunch": {
+        "title": "Porniți {server} pe <computer></computer>?",
+        "exact": "Doar această comandă exactă",
+        "hidden": "Valoare ascunsă",
+        "vault": "Vault",
+        "deny": "Refuzați",
+        "allow": "Permiteți această pornire",
+        "allowed": "Permis",
+        "denied": "Refuzat",
+        "failed": "Nesalvat pe computer. Reîncercați."
     }
 }

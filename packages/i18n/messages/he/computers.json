@@ -134,6 +134,10 @@
             "until": "עד {time}",
             "always": "תמיד",
             "remove": "להפסיק לאפשר את {app}"
+        },
+        "mcpLaunches": {
+            "title": "שרתי MCP",
+            "remove": "להפסיק לאשר את {server}"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "מכונת סביבת העבודה",
         "linkedComputer": "{name} (מחשב מקושר)",
         "unlinkedComputer": "מחשב שכבר לא מקושר"
+    },
+    "mcpLaunch": {
+        "title": "להפעיל את {server} במחשב <computer></computer>?",
+        "exact": "רק הפקודה המדויקת הזו",
+        "hidden": "ערך מוסתר",
+        "vault": "Vault",
+        "deny": "לדחות",
+        "allow": "לאשר הפעלה זו",
+        "allowed": "אושר",
+        "denied": "נדחה",
+        "failed": "לא נשמר במחשב. נסה שוב."
     }
 }

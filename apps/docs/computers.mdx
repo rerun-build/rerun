@@ -98,7 +98,11 @@ Some MCP servers have to run on your own machine, next to the app they drive: th
 
 The command starts on that computer, the coworker lists its tools and calls them as with any other server, and the server keeps running between calls. It stops after 10 minutes without a call, when the computer goes offline or is paused, and when the desktop app quits. It starts again at the next call.
 
-- Like a script on a schedule, it needs **Without anyone in the chat** on, and a program the approval mode lets through without a card: always allow it, or give the computer **Full access**. `npx` and `uvx` run another program the card cannot show, so they need **Full access**.
+- Like a script on a schedule, it needs **Without anyone in the chat** on.
+- When the approval mode would ask first (**Ask every time**, a program not always allowed, a program named by its path such as `/opt/homebrew/bin/python3`), the server waits for your yes. The first coworker that needs its tools shows a card in its chat with the exact launch: the program, each argument, and the variables, the values from the [Vault](/vault) hidden. **Allow this launch** keeps that launch on the computer, for every coworker: it starts from then on without a card. It covers nothing else: another command of the same program still asks, and a changed program, argument or variable asks again. A new value of a Vault secret does not.
+- An argument written `${VAR}` is marked on the card: it takes the value of that variable for each coworker that starts the server. A program read from a variable (`${PYTHON_BIN}`) has no card: write its path in the server, or give the computer **Full access**.
+- The launches you allowed are listed under **MCP servers** in the computer's settings, whatever its mode: remove one there and the server asks again.
+- A program always allowed, or **Full access**, starts the server without a card. `npx` and `uvx` run another program the card cannot show: allow their launch on the card, or give the computer **Full access**.
 - It gets only the environment variables you set on the server, on top of your account's own.
 - It starts in the computer's working folder.
 - A computer runs eight MCP servers at once at most, apart from its jobs.

@@ -4,7 +4,8 @@
         "status.busy": "Badge on a computer currently running one or more long jobs started by a coworker.",
         "modes.remember.label": "Approval mode: the first time a program runs the person is asked, and can say \"always allow\" for it.",
         "linkDialog.handle": "{handle} is rendered as #handle, the word typed in the chat to name this computer (e.g. #studio-pc). Keep the tag around it.",
-        "thisComputer.inWorkspace": "Follows the #handle of the computer, e.g. \"#studio-pc in Acme\". {workspace} is the workspace name."
+        "thisComputer.inWorkspace": "Follows the #handle of the computer, e.g. \"#studio-pc in Acme\". {workspace} is the workspace name.",
+        "mcpLaunch.title": "Card asking to start one MCP server (a local tool server) on a linked computer. {server} is the server's name, <computer> wraps the computer's handle (#studio-pc)."
     },
     "title": "Computers",
     "description": "Your own computers, where coworkers run commands and long jobs",
@@ -141,6 +142,10 @@
             "until": "Until {time}",
             "always": "Always",
             "remove": "Stop allowing {app}"
+        },
+        "mcpLaunches": {
+            "title": "MCP servers",
+            "remove": "Stop allowing {server}"
         }
     },
     "linkDialog": {
@@ -160,5 +165,16 @@
         "workspaceMachine": "Workspace machine",
         "linkedComputer": "{name} (linked computer)",
         "unlinkedComputer": "A computer no longer linked"
+    },
+    "mcpLaunch": {
+        "title": "Start {server} on <computer></computer>?",
+        "exact": "This exact command only",
+        "hidden": "Hidden value",
+        "vault": "Vault",
+        "deny": "Deny",
+        "allow": "Allow this launch",
+        "allowed": "Allowed",
+        "denied": "Denied",
+        "failed": "Not saved on the computer. Try again."
     }
 }

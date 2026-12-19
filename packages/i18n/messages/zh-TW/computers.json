@@ -134,6 +134,10 @@
             "until": "直到 {time}",
             "always": "永遠",
             "remove": "停止允許 {app}"
+        },
+        "mcpLaunches": {
+            "title": "MCP 伺服器",
+            "remove": "停止允許 {server}"
         }
     },
     "linkDialog": {
@@ -153,5 +157,16 @@
         "workspaceMachine": "工作區機器",
         "linkedComputer": "{name}（已連結的電腦）",
         "unlinkedComputer": "已不再連結的電腦"
+    },
+    "mcpLaunch": {
+        "title": "要在 <computer></computer> 上啟動 {server} 嗎？",
+        "exact": "僅限此完整指令",
+        "hidden": "隱藏的值",
+        "vault": "Vault",
+        "deny": "拒絕",
+        "allow": "允許此次啟動",
+        "allowed": "已允許",
+        "denied": "已拒絕",
+        "failed": "未儲存到電腦。請重試。"
     }
 }

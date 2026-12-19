@@ -4,7 +4,7 @@ import { remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteOsSc
 import { z } from 'zod'
 
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, removeScreenGrant, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, removeMcpLaunch, removeScreenGrant, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { RemoteJob, RemoteJobLogs } from '@rerun/contracts'
 import type { ComputersList } from '@/lib/computers/types'
 import { assertComputersFor, managedComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
@@ -80,6 +80,16 @@ export async function removeScreenGrantAction(computerId: string, grantId: strin
     try {
         const { ctx } = await managedComputerOfCaller(computerId)
         await removeScreenGrant(ctx.workspace.id, computerId, grantId)
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err)
+    }
+}
+
+export async function removeMcpLaunchAction(computerId: string, launchId: string): Promise<{ ok: true } | ActionFailure> {
+    try {
+        const { ctx } = await managedComputerOfCaller(computerId)
+        await removeMcpLaunch(ctx.workspace.id, computerId, launchId)
         return { ok: true }
     } catch (err) {
         return failureOf(err)

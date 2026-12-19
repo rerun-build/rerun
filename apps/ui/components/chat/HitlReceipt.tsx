@@ -94,14 +94,15 @@ function ComputerAccessReceipt({ reply, request }: { reply: Extract<HitlReply, {
     const t = useTranslations('chat.receipt.computer')
     const approved = reply.decision === 'approved'
     const status = !approved ? 'denied' : reply.always ? 'always' : 'allowed'
+    const mcp = request?.mcp ?? null
     const commands = request?.commands ?? []
     const paths = commands.length > 0 ? [] : (request?.paths ?? [])
     const screen = request?.screen === true && commands.length === 0 && paths.length === 0
-    const lines = commands.length > 0 ? commands : paths
+    const lines = mcp ? [mcp] : commands.length > 0 ? commands : paths
 
     return (
         <ReceiptCard
-            icon={paths.length > 0 ? FileIcon : screen ? MousePointer2Icon : TerminalIcon}
+            icon={mcp ? PlugIcon : paths.length > 0 ? FileIcon : screen ? MousePointer2Icon : TerminalIcon}
             title={<ComputerHandle handle={reply.computer} className="block truncate" />}
             meta={
                 <Badge size="xs" tone={COMPUTER_STATUS_TONE[status]} glow={false}>
