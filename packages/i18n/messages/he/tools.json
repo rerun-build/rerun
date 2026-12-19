@@ -196,6 +196,7 @@
         "remote_file_write": "כתב קובץ ב-#{computer}",
         "remote_transfer": "העתיק קובץ עם #{computer}",
         "remote_screen": "{action, select, look {הציץ ב-#{computer}} click {לחץ ב-#{computer}} double_click {לחץ ב-#{computer}} right_click {לחץ ב-#{computer}} type {הקליד ב-#{computer}} key {הקיש מקשים ב-#{computer}} scroll {גלל ב-#{computer}} done {החזיר את המסך של #{computer}} other {השתמש במסך של #{computer}}}",
+        "remote_mac_app": "השתמש ב{app, select, reminders {תזכורות} notes {פתקים} messages {הודעות} mail {דואר} contacts {אנשי קשר} calendar {לוח שנה} other {אפליקציה}} ב-#{computer}",
         "request_feature": "ניסח בקשה לצוות של {brand}",
         "routine_nothing_new": "אין חדש"
     },
@@ -272,7 +273,8 @@
         "install_template": "מתקין תבנית",
         "remote_computers": "בודק את המחשבים המקושרים",
         "remote_exec": "{program, select, none {מריץ פקודה} other {מריץ את {program}}} ב-#{computer}",
-        "remote_screen": "{action, select, look {מציץ ב-#{computer}} type {מקליד ב-#{computer}} done {מחזיר את המסך של #{computer}} other {משתמש במסך של #{computer}}}"
+        "remote_screen": "{action, select, look {מציץ ב-#{computer}} type {מקליד ב-#{computer}} done {מחזיר את המסך של #{computer}} other {משתמש במסך של #{computer}}}",
+        "remote_mac_app": "משתמש ב{app, select, reminders {תזכורות} notes {פתקים} messages {הודעות} mail {דואר} contacts {אנשי קשר} calendar {לוח שנה} other {אפליקציה}} ב-#{computer}"
     },
     "paidData": {
         "people": {

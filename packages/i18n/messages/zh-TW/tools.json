@@ -196,6 +196,7 @@
         "remote_file_write": "在 #{computer} 上寫入了檔案",
         "remote_transfer": "與 #{computer} 複製了檔案",
         "remote_screen": "{action, select, look {查看了 #{computer}} click {點擊了 #{computer}} double_click {點擊了 #{computer}} right_click {點擊了 #{computer}} type {在 #{computer} 上輸入了} key {在 #{computer} 上按了按鍵} scroll {在 #{computer} 上捲動了} done {交還了 #{computer} 的螢幕} other {使用了 #{computer} 的螢幕}}",
+        "remote_mac_app": "在 #{computer} 上使用了{app, select, reminders {提醒事項} notes {備忘錄} messages {訊息} mail {郵件} contacts {聯絡人} calendar {行事曆} other {一個 App}}",
         "request_feature": "為 {brand} 團隊草擬了需求",
         "routine_nothing_new": "沒有新內容"
     },
@@ -272,7 +273,8 @@
         "install_template": "正在安裝範本",
         "remote_computers": "正在查看已連結的電腦",
         "remote_exec": "{program, select, none {正在 #{computer} 上執行指令} other {正在 #{computer} 上執行 {program}}}",
-        "remote_screen": "{action, select, look {正在查看 #{computer}} type {正在 #{computer} 上輸入} done {正在交還 #{computer} 的螢幕} other {正在使用 #{computer} 的螢幕}}"
+        "remote_screen": "{action, select, look {正在查看 #{computer}} type {正在 #{computer} 上輸入} done {正在交還 #{computer} 的螢幕} other {正在使用 #{computer} 的螢幕}}",
+        "remote_mac_app": "正在 #{computer} 上使用{app, select, reminders {提醒事項} notes {備忘錄} messages {訊息} mail {郵件} contacts {聯絡人} calendar {行事曆} other {一個 App}}"
     },
     "paidData": {
         "people": {

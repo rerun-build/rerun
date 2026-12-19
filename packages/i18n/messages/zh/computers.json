@@ -41,6 +41,45 @@
             "saved": "已存入钥匙串",
             "change": "更改",
             "forget": "移除"
+        },
+        "macApps": {
+            "heading": "Mac 应用",
+            "turnAllOn": "全部开启",
+            "allowed": "已允许",
+            "openSettings": "打开系统设置",
+            "apps": {
+                "reminders": {
+                    "label": "提醒事项",
+                    "does": "创建和勾选"
+                },
+                "notes": {
+                    "label": "备忘录",
+                    "does": "读取和编写"
+                },
+                "messages": {
+                    "label": "信息",
+                    "does": "读取和发送"
+                },
+                "mail": {
+                    "label": "邮件",
+                    "does": "读取和起草"
+                },
+                "contacts": {
+                    "label": "通讯录",
+                    "does": "查找"
+                },
+                "calendar": {
+                    "label": "日历",
+                    "does": "读取和添加"
+                }
+            },
+            "permissions": {
+                "reminders": "提醒事项",
+                "calendars": "日历",
+                "contacts": "通讯录",
+                "automation": "自动化",
+                "fullDiskAccess": "完全磁盘访问权限"
+            }
         }
     },
     "linked": "已关联",

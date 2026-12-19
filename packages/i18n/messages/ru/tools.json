@@ -196,6 +196,7 @@
         "remote_file_write": "Записал файл на #{computer}",
         "remote_transfer": "Скопировал файл с #{computer}",
         "remote_screen": "{action, select, look {Посмотрел на #{computer}} click {Нажал на #{computer}} double_click {Нажал на #{computer}} right_click {Нажал на #{computer}} type {Ввёл текст на #{computer}} key {Нажал клавиши на #{computer}} scroll {Прокрутил на #{computer}} done {Вернул экран #{computer}} other {Работал с экраном #{computer}}}",
+        "remote_mac_app": "Использовал {app, select, reminders {Напоминания} notes {Заметки} messages {Сообщения} mail {Почта} contacts {Контакты} calendar {Календарь} other {приложение}} на #{computer}",
         "request_feature": "Подготовил запрос для команды {brand}",
         "routine_nothing_new": "Ничего нового"
     },
@@ -272,7 +273,8 @@
         "install_template": "Устанавливает шаблон",
         "remote_computers": "Смотрит на подключённые компьютеры",
         "remote_exec": "{program, select, none {Выполняет команду} other {Запускает {program}}} на #{computer}",
-        "remote_screen": "{action, select, look {Смотрит на #{computer}} type {Вводит текст на #{computer}} done {Возвращает экран #{computer}} other {Работает с экраном #{computer}}}"
+        "remote_screen": "{action, select, look {Смотрит на #{computer}} type {Вводит текст на #{computer}} done {Возвращает экран #{computer}} other {Работает с экраном #{computer}}}",
+        "remote_mac_app": "Использует {app, select, reminders {Напоминания} notes {Заметки} messages {Сообщения} mail {Почта} contacts {Контакты} calendar {Календарь} other {приложение}} на #{computer}"
     },
     "paidData": {
         "people": {

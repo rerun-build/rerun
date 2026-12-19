@@ -196,6 +196,7 @@
         "remote_file_write": "#{computer} üzerine bir dosya yazdı",
         "remote_transfer": "#{computer} ile bir dosya kopyaladı",
         "remote_screen": "{action, select, look {#{computer} ekranına baktı} click {#{computer} üzerinde tıkladı} double_click {#{computer} üzerinde tıkladı} right_click {#{computer} üzerinde tıkladı} type {#{computer} üzerinde yazdı} key {#{computer} üzerinde tuşlara bastı} scroll {#{computer} üzerinde kaydırdı} done {#{computer} ekranını geri verdi} other {#{computer} ekranını kullandı}}",
+        "remote_mac_app": "#{computer} üzerinde {app, select, reminders {Anımsatıcılar} notes {Notlar} messages {Mesajlar} mail {Mail} contacts {Kişiler} calendar {Takvim} other {bir uygulama}} kullandı",
         "request_feature": "{brand} ekibi için bir talep hazırladı",
         "routine_nothing_new": "Yeni bir şey yok"
     },
@@ -272,7 +273,8 @@
         "install_template": "Şablon kuruluyor",
         "remote_computers": "Bağlı bilgisayarlara bakıyor",
         "remote_exec": "#{computer} üzerinde {program, select, none {bir komut çalıştırılıyor} other {{program} çalıştırılıyor}}",
-        "remote_screen": "{action, select, look {#{computer} ekranına bakıyor} type {#{computer} üzerinde yazıyor} done {#{computer} ekranını geri veriyor} other {#{computer} ekranını kullanıyor}}"
+        "remote_screen": "{action, select, look {#{computer} ekranına bakıyor} type {#{computer} üzerinde yazıyor} done {#{computer} ekranını geri veriyor} other {#{computer} ekranını kullanıyor}}",
+        "remote_mac_app": "#{computer} üzerinde {app, select, reminders {Anımsatıcılar} notes {Notlar} messages {Mesajlar} mail {Mail} contacts {Kişiler} calendar {Takvim} other {bir uygulama}} kullanıyor"
     },
     "paidData": {
         "people": {

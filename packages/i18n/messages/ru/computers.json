@@ -41,6 +41,45 @@
             "saved": "В связке ключей",
             "change": "Изменить",
             "forget": "Удалить"
+        },
+        "macApps": {
+            "heading": "Приложения Mac",
+            "turnAllOn": "Включить все",
+            "allowed": "Разрешено",
+            "openSettings": "Открыть системные настройки",
+            "apps": {
+                "reminders": {
+                    "label": "Напоминания",
+                    "does": "Создавать и отмечать"
+                },
+                "notes": {
+                    "label": "Заметки",
+                    "does": "Читать и писать"
+                },
+                "messages": {
+                    "label": "Сообщения",
+                    "does": "Читать и отправлять"
+                },
+                "mail": {
+                    "label": "Почта",
+                    "does": "Читать, черновики"
+                },
+                "contacts": {
+                    "label": "Контакты",
+                    "does": "Искать"
+                },
+                "calendar": {
+                    "label": "Календарь",
+                    "does": "Читать и добавлять"
+                }
+            },
+            "permissions": {
+                "reminders": "Напоминания",
+                "calendars": "Календари",
+                "contacts": "Контакты",
+                "automation": "Автоматизация",
+                "fullDiskAccess": "Доступ к диску"
+            }
         }
     },
     "linked": "Подключён",

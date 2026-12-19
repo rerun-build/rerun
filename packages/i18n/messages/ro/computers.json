@@ -41,6 +41,45 @@
             "saved": "În keychain",
             "change": "Schimbă",
             "forget": "Elimină"
+        },
+        "macApps": {
+            "heading": "Aplicații Mac",
+            "turnAllOn": "Activați tot",
+            "allowed": "Permis",
+            "openSettings": "Deschideți Setări de sistem",
+            "apps": {
+                "reminders": {
+                    "label": "Mementouri",
+                    "does": "Creează și bifează"
+                },
+                "notes": {
+                    "label": "Notițe",
+                    "does": "Citește și scrie"
+                },
+                "messages": {
+                    "label": "Mesaje",
+                    "does": "Citește și trimite"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Citește și redactează"
+                },
+                "contacts": {
+                    "label": "Contacte",
+                    "does": "Caută"
+                },
+                "calendar": {
+                    "label": "Calendar",
+                    "does": "Citește și adaugă"
+                }
+            },
+            "permissions": {
+                "reminders": "Mementouri",
+                "calendars": "Calendare",
+                "contacts": "Contacte",
+                "automation": "Automatizare",
+                "fullDiskAccess": "Acces complet la disc"
+            }
         }
     },
     "linked": "Conectat",

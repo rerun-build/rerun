@@ -41,6 +41,45 @@
             "saved": "Im Schlüsselbund",
             "change": "Ändern",
             "forget": "Entfernen"
+        },
+        "macApps": {
+            "heading": "Mac-Apps",
+            "turnAllOn": "Alle aktivieren",
+            "allowed": "Erlaubt",
+            "openSettings": "Systemeinstellungen öffnen",
+            "apps": {
+                "reminders": {
+                    "label": "Erinnerungen",
+                    "does": "Erstellen und abhaken"
+                },
+                "notes": {
+                    "label": "Notizen",
+                    "does": "Lesen und schreiben"
+                },
+                "messages": {
+                    "label": "Nachrichten",
+                    "does": "Lesen und senden"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Lesen und entwerfen"
+                },
+                "contacts": {
+                    "label": "Kontakte",
+                    "does": "Nachschlagen"
+                },
+                "calendar": {
+                    "label": "Kalender",
+                    "does": "Lesen und hinzufügen"
+                }
+            },
+            "permissions": {
+                "reminders": "Erinnerungen",
+                "calendars": "Kalender",
+                "contacts": "Kontakte",
+                "automation": "Automation",
+                "fullDiskAccess": "Festplattenvollzugriff"
+            }
         }
     },
     "linked": "Verknüpft",

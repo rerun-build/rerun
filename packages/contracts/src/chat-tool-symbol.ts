@@ -223,6 +223,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     remote_file_write: 'file-plus',
     remote_transfer: 'download',
     remote_screen: 'pointer',
+    remote_mac_app: 'monitor',
     notify_user: 'bell',
     install_complete: 'circle-check',
 }

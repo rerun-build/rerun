@@ -41,6 +41,45 @@
             "saved": "키체인에 저장됨",
             "change": "변경",
             "forget": "삭제"
+        },
+        "macApps": {
+            "heading": "Mac 앱",
+            "turnAllOn": "모두 켜기",
+            "allowed": "허용됨",
+            "openSettings": "시스템 설정 열기",
+            "apps": {
+                "reminders": {
+                    "label": "미리 알림",
+                    "does": "만들기 및 완료"
+                },
+                "notes": {
+                    "label": "메모",
+                    "does": "읽기 및 쓰기"
+                },
+                "messages": {
+                    "label": "메시지",
+                    "does": "읽기 및 보내기"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "읽기 및 초안 작성"
+                },
+                "contacts": {
+                    "label": "연락처",
+                    "does": "찾기"
+                },
+                "calendar": {
+                    "label": "캘린더",
+                    "does": "읽기 및 추가"
+                }
+            },
+            "permissions": {
+                "reminders": "미리 알림",
+                "calendars": "캘린더",
+                "contacts": "연락처",
+                "automation": "자동화",
+                "fullDiskAccess": "전체 디스크 접근 권한"
+            }
         }
     },
     "linked": "연결됨",

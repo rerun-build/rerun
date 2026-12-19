@@ -41,6 +41,45 @@
             "saved": "Trong keychain",
             "change": "Đổi",
             "forget": "Gỡ bỏ"
+        },
+        "macApps": {
+            "heading": "Ứng dụng Mac",
+            "turnAllOn": "Bật tất cả",
+            "allowed": "Đã cho phép",
+            "openSettings": "Mở Cài đặt hệ thống",
+            "apps": {
+                "reminders": {
+                    "label": "Lời nhắc",
+                    "does": "Tạo và đánh dấu xong"
+                },
+                "notes": {
+                    "label": "Ghi chú",
+                    "does": "Đọc và viết"
+                },
+                "messages": {
+                    "label": "Tin nhắn",
+                    "does": "Đọc và gửi"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Đọc và soạn nháp"
+                },
+                "contacts": {
+                    "label": "Danh bạ",
+                    "does": "Tra cứu"
+                },
+                "calendar": {
+                    "label": "Lịch",
+                    "does": "Đọc và thêm"
+                }
+            },
+            "permissions": {
+                "reminders": "Lời nhắc",
+                "calendars": "Lịch",
+                "contacts": "Danh bạ",
+                "automation": "Tự động hóa",
+                "fullDiskAccess": "Truy cập toàn bộ ổ đĩa"
+            }
         }
     },
     "linked": "Đã liên kết",

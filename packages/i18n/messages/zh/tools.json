@@ -196,6 +196,7 @@
         "remote_file_write": "在 #{computer} 上写入了文件",
         "remote_transfer": "与 #{computer} 复制了文件",
         "remote_screen": "{action, select, look {查看了 #{computer}} click {点击了 #{computer}} double_click {点击了 #{computer}} right_click {点击了 #{computer}} type {在 #{computer} 上输入了} key {在 #{computer} 上按了按键} scroll {在 #{computer} 上滚动了} done {交还了 #{computer} 的屏幕} other {使用了 #{computer} 的屏幕}}",
+        "remote_mac_app": "在 #{computer} 上使用了{app, select, reminders {提醒事项} notes {备忘录} messages {信息} mail {邮件} contacts {通讯录} calendar {日历} other {一个应用}}",
         "request_feature": "为 {brand} 团队起草了一份请求",
         "routine_nothing_new": "没有新内容"
     },
@@ -272,7 +273,8 @@
         "install_template": "正在安装模板",
         "remote_computers": "正在查看已关联的电脑",
         "remote_exec": "正在 #{computer} 上{program, select, none {运行命令} other {运行 {program}}}",
-        "remote_screen": "{action, select, look {正在查看 #{computer}} type {正在 #{computer} 上输入} done {正在交还 #{computer} 的屏幕} other {正在使用 #{computer} 的屏幕}}"
+        "remote_screen": "{action, select, look {正在查看 #{computer}} type {正在 #{computer} 上输入} done {正在交还 #{computer} 的屏幕} other {正在使用 #{computer} 的屏幕}}",
+        "remote_mac_app": "正在 #{computer} 上使用{app, select, reminders {提醒事项} notes {备忘录} messages {信息} mail {邮件} contacts {通讯录} calendar {日历} other {一个应用}}"
     },
     "paidData": {
         "people": {

@@ -41,6 +41,45 @@
             "saved": "已存入鑰匙圈",
             "change": "變更",
             "forget": "移除"
+        },
+        "macApps": {
+            "heading": "Mac App",
+            "turnAllOn": "全部開啟",
+            "allowed": "已允許",
+            "openSettings": "開啟系統設定",
+            "apps": {
+                "reminders": {
+                    "label": "提醒事項",
+                    "does": "建立與勾選"
+                },
+                "notes": {
+                    "label": "備忘錄",
+                    "does": "讀取與編寫"
+                },
+                "messages": {
+                    "label": "訊息",
+                    "does": "讀取與傳送"
+                },
+                "mail": {
+                    "label": "郵件",
+                    "does": "讀取與起草"
+                },
+                "contacts": {
+                    "label": "聯絡人",
+                    "does": "查詢"
+                },
+                "calendar": {
+                    "label": "行事曆",
+                    "does": "讀取與新增"
+                }
+            },
+            "permissions": {
+                "reminders": "提醒事項",
+                "calendars": "行事曆",
+                "contacts": "聯絡人",
+                "automation": "自動化",
+                "fullDiskAccess": "完整磁碟取用權限"
+            }
         }
     },
     "linked": "已連結",

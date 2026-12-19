@@ -41,6 +41,45 @@
             "saved": "Dans le trousseau",
             "change": "Changer",
             "forget": "Retirer"
+        },
+        "macApps": {
+            "heading": "Apps du Mac",
+            "turnAllOn": "Tout activer",
+            "allowed": "Autorisé",
+            "openSettings": "Ouvrir les Réglages Système",
+            "apps": {
+                "reminders": {
+                    "label": "Rappels",
+                    "does": "Créer et cocher"
+                },
+                "notes": {
+                    "label": "Notes",
+                    "does": "Lire et écrire"
+                },
+                "messages": {
+                    "label": "Messages",
+                    "does": "Lire et envoyer"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Lire et préparer"
+                },
+                "contacts": {
+                    "label": "Contacts",
+                    "does": "Rechercher"
+                },
+                "calendar": {
+                    "label": "Calendrier",
+                    "does": "Lire et ajouter"
+                }
+            },
+            "permissions": {
+                "reminders": "Rappels",
+                "calendars": "Calendriers",
+                "contacts": "Contacts",
+                "automation": "Automatisation",
+                "fullDiskAccess": "Accès complet au disque"
+            }
         }
     },
     "linked": "Liés",

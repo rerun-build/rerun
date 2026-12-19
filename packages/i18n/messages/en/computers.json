@@ -49,6 +49,45 @@
             "saved": "In the keychain",
             "change": "Change",
             "forget": "Remove"
+        },
+        "macApps": {
+            "heading": "Mac apps",
+            "turnAllOn": "Turn all on",
+            "allowed": "Allowed",
+            "openSettings": "Open System Settings",
+            "apps": {
+                "reminders": {
+                    "label": "Reminders",
+                    "does": "Create and check off"
+                },
+                "notes": {
+                    "label": "Notes",
+                    "does": "Read and write"
+                },
+                "messages": {
+                    "label": "Messages",
+                    "does": "Read and send"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Read and draft"
+                },
+                "contacts": {
+                    "label": "Contacts",
+                    "does": "Look up"
+                },
+                "calendar": {
+                    "label": "Calendar",
+                    "does": "Read and add events"
+                }
+            },
+            "permissions": {
+                "reminders": "Reminders",
+                "calendars": "Calendars",
+                "contacts": "Contacts",
+                "automation": "Automation",
+                "fullDiskAccess": "Full Disk Access"
+            }
         }
     },
     "linked": "Linked",

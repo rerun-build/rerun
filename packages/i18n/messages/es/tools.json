@@ -196,6 +196,7 @@
         "remote_file_write": "Escribió un archivo en #{computer}",
         "remote_transfer": "Copió un archivo con #{computer}",
         "remote_screen": "{action, select, look {Miró #{computer}} click {Hizo clic en #{computer}} double_click {Hizo clic en #{computer}} right_click {Hizo clic en #{computer}} type {Escribió en #{computer}} key {Pulsó teclas en #{computer}} scroll {Se desplazó en #{computer}} done {Devolvió la pantalla de #{computer}} other {Usó la pantalla de #{computer}}}",
+        "remote_mac_app": "Usó {app, select, reminders {Recordatorios} notes {Notas} messages {Mensajes} mail {Mail} contacts {Contactos} calendar {Calendario} other {una app}} en #{computer}",
         "request_feature": "Redactó una solicitud para el equipo de {brand}",
         "routine_nothing_new": "Nada nuevo"
     },
@@ -272,7 +273,8 @@
         "install_template": "Instalando un template",
         "remote_computers": "Revisando las computadoras vinculadas",
         "remote_exec": "{program, select, none {Ejecutando un comando} other {Ejecutando {program}}} en #{computer}",
-        "remote_screen": "{action, select, look {Mirando #{computer}} type {Escribiendo en #{computer}} done {Devolviendo la pantalla de #{computer}} other {Usando la pantalla de #{computer}}}"
+        "remote_screen": "{action, select, look {Mirando #{computer}} type {Escribiendo en #{computer}} done {Devolviendo la pantalla de #{computer}} other {Usando la pantalla de #{computer}}}",
+        "remote_mac_app": "Usando {app, select, reminders {Recordatorios} notes {Notas} messages {Mensajes} mail {Mail} contacts {Contactos} calendar {Calendario} other {una app}} en #{computer}"
     },
     "paidData": {
         "people": {

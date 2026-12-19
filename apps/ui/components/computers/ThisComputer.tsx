@@ -19,6 +19,7 @@ import { desktopShell } from '@/lib/desktop-shell/client'
 import { CheckIcon, ExternalLinkIcon, FolderIcon, MonitorIcon, MousePointer2Icon, PauseIcon, PlusIcon } from '@/lib/icons'
 
 import { AdminCommandsSetting } from './AdminCommands'
+import { MacApps } from './MacApps'
 import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile } from './ComputerBits'
 import { desktopRefusal, remoteComputerShell, useLinkThisComputer, useThisComputer, type RemoteComputerShell } from './link-this-computer'
 
@@ -91,6 +92,13 @@ function AdminCommandsHere({ state, shell }: { state: DesktopRemoteComputerState
             onForgetPassword={() => void forgetAdminPassword()}
         />
     )
+}
+
+// The apps of this Mac coworkers may use, where the desktop app is recent enough to lend them.
+function MacAppsHere({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
+    const { setMacApp, openMacAppPermission } = shell
+    if (state.machine.os !== 'mac' || !state.macApps || !setMacApp || !openMacAppPermission) return null
+    return <MacApps apps={state.macApps} onEnabledChange={(app, enabled) => void setMacApp(app, enabled)} onOpenPermission={permission => void openMacAppPermission(permission)} />
 }
 
 function statusOf(link: DesktopRemoteLink, state: DesktopRemoteComputerState): ComputerStatus {
@@ -214,6 +222,7 @@ export function ThisComputerSection() {
                             }
                         />
                     </PanelList>
+                    <MacAppsHere state={state} shell={shell} />
                     {here && (
                         <div>
                             <Button size="sm" variant="destructive" onClick={() => setUnlinking(here)}>

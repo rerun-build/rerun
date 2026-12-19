@@ -5,7 +5,8 @@
         "paidData": "What an AI coworker is doing while it buys data from a paid source, or makes a video, a music track or an image, shown in its steps and under its reply.",
         "errors.notFound": "A step failed because the AI called a tool that does not exist.",
         "labels.remote_exec": "A coworker ran a command on a person's own computer linked to Rerun. {program} is the program (ffmpeg) or 'a command'; #{computer} is its handle, e.g. #studio-pc. Keep the # before it.",
-        "labels.remote_screen": "A coworker acted in one window of a person's own computer linked to Rerun (looked at it, clicked, typed…). #{computer} is its handle, e.g. #studio-pc. Keep the # before it."
+        "labels.remote_screen": "A coworker acted in one window of a person's own computer linked to Rerun (looked at it, clicked, typed…). #{computer} is its handle, e.g. #studio-pc. Keep the # before it.",
+        "labels.remote_mac_app": "A coworker used an app of a person's own Mac linked to Rerun (Reminders, Notes, Messages…). Keep the app names as Apple names them in that language; #{computer} is the Mac's handle, e.g. #studio-mac. Keep the # before it."
     },
     "labels": {
         "shell_exec": "Terminal",
@@ -204,6 +205,7 @@
         "remote_file_write": "Wrote a file on #{computer}",
         "remote_transfer": "Copied a file with #{computer}",
         "remote_screen": "{action, select, look {Looked at #{computer}} click {Clicked on #{computer}} double_click {Clicked on #{computer}} right_click {Clicked on #{computer}} type {Typed on #{computer}} key {Pressed keys on #{computer}} scroll {Scrolled on #{computer}} done {Gave back the screen of #{computer}} other {Used the screen of #{computer}}}",
+        "remote_mac_app": "Used {app, select, reminders {Reminders} notes {Notes} messages {Messages} mail {Mail} contacts {Contacts} calendar {Calendar} other {an app}} on #{computer}",
         "request_feature": "Drafted a request for the {brand} team",
         "routine_nothing_new": "Nothing new"
     },
@@ -280,7 +282,8 @@
         "install_template": "Installing a template",
         "remote_computers": "Looking at the linked computers",
         "remote_exec": "{program, select, none {Running a command} other {Running {program}}} on #{computer}",
-        "remote_screen": "{action, select, look {Looking at #{computer}} type {Typing on #{computer}} done {Giving back the screen of #{computer}} other {Using the screen of #{computer}}}"
+        "remote_screen": "{action, select, look {Looking at #{computer}} type {Typing on #{computer}} done {Giving back the screen of #{computer}} other {Using the screen of #{computer}}}",
+        "remote_mac_app": "Using {app, select, reminders {Reminders} notes {Notes} messages {Messages} mail {Mail} contacts {Contacts} calendar {Calendar} other {an app}} on #{computer}"
     },
     "paidData": {
         "people": {

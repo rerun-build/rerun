@@ -41,6 +41,45 @@
             "saved": "キーチェーンに保存済み",
             "change": "変更",
             "forget": "削除"
+        },
+        "macApps": {
+            "heading": "Mac のアプリ",
+            "turnAllOn": "すべてオン",
+            "allowed": "許可済み",
+            "openSettings": "システム設定を開く",
+            "apps": {
+                "reminders": {
+                    "label": "リマインダー",
+                    "does": "作成と完了"
+                },
+                "notes": {
+                    "label": "メモ",
+                    "does": "読み書き"
+                },
+                "messages": {
+                    "label": "メッセージ",
+                    "does": "読み取りと送信"
+                },
+                "mail": {
+                    "label": "メール",
+                    "does": "読み取りと下書き"
+                },
+                "contacts": {
+                    "label": "連絡先",
+                    "does": "検索"
+                },
+                "calendar": {
+                    "label": "カレンダー",
+                    "does": "読み取りと追加"
+                }
+            },
+            "permissions": {
+                "reminders": "リマインダー",
+                "calendars": "カレンダー",
+                "contacts": "連絡先",
+                "automation": "オートメーション",
+                "fullDiskAccess": "フルディスクアクセス"
+            }
         }
     },
     "linked": "リンク済み",

@@ -41,6 +41,45 @@
             "saved": "Anahtar zincirinde",
             "change": "Değiştir",
             "forget": "Kaldır"
+        },
+        "macApps": {
+            "heading": "Mac uygulamaları",
+            "turnAllOn": "Tümünü aç",
+            "allowed": "İzin verildi",
+            "openSettings": "Sistem Ayarları'nı aç",
+            "apps": {
+                "reminders": {
+                    "label": "Anımsatıcılar",
+                    "does": "Oluştur ve tamamla"
+                },
+                "notes": {
+                    "label": "Notlar",
+                    "does": "Oku ve yaz"
+                },
+                "messages": {
+                    "label": "Mesajlar",
+                    "does": "Oku ve gönder"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Oku ve taslak hazırla"
+                },
+                "contacts": {
+                    "label": "Kişiler",
+                    "does": "Ara"
+                },
+                "calendar": {
+                    "label": "Takvim",
+                    "does": "Oku ve ekle"
+                }
+            },
+            "permissions": {
+                "reminders": "Anımsatıcılar",
+                "calendars": "Takvimler",
+                "contacts": "Kişiler",
+                "automation": "Otomasyon",
+                "fullDiskAccess": "Tam Disk Erişimi"
+            }
         }
     },
     "linked": "Bağlı",

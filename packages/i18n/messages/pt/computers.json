@@ -41,6 +41,45 @@
             "saved": "No chaveiro",
             "change": "Alterar",
             "forget": "Remover"
+        },
+        "macApps": {
+            "heading": "Apps do Mac",
+            "turnAllOn": "Ativar todos",
+            "allowed": "Permitido",
+            "openSettings": "Abrir Ajustes do Sistema",
+            "apps": {
+                "reminders": {
+                    "label": "Lembretes",
+                    "does": "Criar e concluir"
+                },
+                "notes": {
+                    "label": "Notas",
+                    "does": "Ler e escrever"
+                },
+                "messages": {
+                    "label": "Mensagens",
+                    "does": "Ler e enviar"
+                },
+                "mail": {
+                    "label": "Mail",
+                    "does": "Ler e rascunhar"
+                },
+                "contacts": {
+                    "label": "Contatos",
+                    "does": "Consultar"
+                },
+                "calendar": {
+                    "label": "Calendário",
+                    "does": "Ler e adicionar"
+                }
+            },
+            "permissions": {
+                "reminders": "Lembretes",
+                "calendars": "Calendários",
+                "contacts": "Contatos",
+                "automation": "Automação",
+                "fullDiskAccess": "Acesso Total ao Disco"
+            }
         }
     },
     "linked": "Vinculados",

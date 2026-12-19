@@ -41,6 +41,45 @@
             "saved": "במחזיק המפתחות",
             "change": "שינוי",
             "forget": "הסרה"
+        },
+        "macApps": {
+            "heading": "אפליקציות ה-Mac",
+            "turnAllOn": "להפעיל הכול",
+            "allowed": "מותר",
+            "openSettings": "לפתוח את הגדרות המערכת",
+            "apps": {
+                "reminders": {
+                    "label": "תזכורות",
+                    "does": "יצירה וסימון"
+                },
+                "notes": {
+                    "label": "פתקים",
+                    "does": "קריאה וכתיבה"
+                },
+                "messages": {
+                    "label": "הודעות",
+                    "does": "קריאה ושליחה"
+                },
+                "mail": {
+                    "label": "דואר",
+                    "does": "קריאה וטיוטות"
+                },
+                "contacts": {
+                    "label": "אנשי קשר",
+                    "does": "חיפוש"
+                },
+                "calendar": {
+                    "label": "לוח שנה",
+                    "does": "קריאה והוספה"
+                }
+            },
+            "permissions": {
+                "reminders": "תזכורות",
+                "calendars": "לוחות שנה",
+                "contacts": "אנשי קשר",
+                "automation": "אוטומציה",
+                "fullDiskAccess": "גישה מלאה לדיסק"
+            }
         }
     },
     "linked": "מקושר",

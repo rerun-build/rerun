@@ -41,6 +41,45 @@
             "saved": "في سلسلة المفاتيح",
             "change": "تغيير",
             "forget": "إزالة"
+        },
+        "macApps": {
+            "heading": "تطبيقات Mac",
+            "turnAllOn": "تفعيل الكل",
+            "allowed": "مسموح",
+            "openSettings": "فتح إعدادات النظام",
+            "apps": {
+                "reminders": {
+                    "label": "التذكيرات",
+                    "does": "إنشاء وإنجاز"
+                },
+                "notes": {
+                    "label": "الملاحظات",
+                    "does": "قراءة وكتابة"
+                },
+                "messages": {
+                    "label": "الرسائل",
+                    "does": "قراءة وإرسال"
+                },
+                "mail": {
+                    "label": "البريد",
+                    "does": "قراءة وكتابة مسودات"
+                },
+                "contacts": {
+                    "label": "جهات الاتصال",
+                    "does": "بحث"
+                },
+                "calendar": {
+                    "label": "التقويم",
+                    "does": "قراءة وإضافة"
+                }
+            },
+            "permissions": {
+                "reminders": "التذكيرات",
+                "calendars": "التقويمات",
+                "contacts": "جهات الاتصال",
+                "automation": "الأتمتة",
+                "fullDiskAccess": "الوصول الكامل إلى القرص"
+            }
         }
     },
     "linked": "مرتبط",

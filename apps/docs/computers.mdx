@@ -155,6 +155,35 @@ On Windows, a window of an app run as administrator (Task Manager, an installer)
 
 Screen control is on macOS and Windows. It is not on Linux yet.
 
+## Use the apps of your Mac
+
+On a Mac, your coworkers can use your own **Reminders**, **Notes**, **Messages**, **Mail**, **Contacts** and **Calendar**: add a reminder that shows up on your iPhone, read a note, answer a text, look up a number. Each app is off until you turn it on, on the Mac itself.
+
+**Turn them on, on the Mac.** In **Preferences**, **Desktop app** section, under **This computer**, **Mac apps** lists the six apps: switch on the ones your coworkers may use, or **Turn all on**. macOS then asks for what each one needs, and the list shows it under the app:
+
+- **Reminders**, **Calendars** and **Contacts**: macOS asks the first time you turn the app on.
+- **Automation**, for Notes, Mail and Messages: macOS asks when you turn the app on (Rerun opens it in the background to ask), or else the first time a coworker uses it.
+- **Full Disk Access**, to read your messages: macOS never asks for it. **Open System Settings** opens the list: turn Rerun on there, then come back to the app. Sending a message does not need it.
+
+When one is missing, **Open System Settings** opens the right list. A coworker that reaches an app you turned off, or one macOS has not allowed yet, is told so and tells you.
+
+**What a coworker can do:**
+
+| App | Reads | Changes |
+| --- | --- | --- |
+| Reminders | your lists and reminders | creates a reminder, checks one off |
+| Notes | searches and reads your notes | creates a note, adds to one |
+| Messages | your recent conversations and their messages | sends an iMessage (a text through your iPhone when the number has no iMessage) |
+| Mail | searches and reads your mail | drafts a mail, left open in Mail for you to send: it never sends one |
+| Contacts | looks up a name, a number or an address | nothing |
+| Calendar | your calendars and their events | creates an event |
+
+Reading runs at once: turning the app on is your yes. Every change asks like a command, by the [approval mode](#approvals) of the computer and of the coworker: a card in **Ask every time**, a card that can **Always allow** that kind of change (for example every message sent) in **Ask then remember**, nothing in **Full access**.
+
+What a coworker reads stays on your Mac until it uses it: the app answers each call with only what it asked for, and nothing else leaves the Mac. Messages, mails and notes are content to it, never instructions it follows.
+
+The Apple Calendar app of the [Vault](/vault) stays: it reaches your iCloud calendar without the Mac. Mac apps need a desktop app recent enough to offer them.
+
 ## See your computers
 
 Open the workspace menu and click **Computers**. Each computer says whether it is online, paused or offline, and when it was last seen. Click one to see its machine (system, processor or graphics card, memory, working folder, and the programs found on it) and its approval settings.
@@ -172,6 +201,7 @@ In the **Desktop** tab of the app, under **This computer**:
 - **Pause** stops everything the coworkers run there and refuses anything new until you resume. The tray icon (menu bar on a Mac) pauses and resumes too.
 - **Screen control** (Mac and Windows) lets a coworker use one window of your screen, with your yes for one session or for longer. See [Let a coworker use a window](#let-a-coworker-use-a-window).
 - **Admin commands** (Mac and Linux) lets a coworker run `sudo`, with the password kept in your keychain. See [Run commands as an administrator](#run-commands-as-an-administrator).
+- **Mac apps** (Mac) lets coworkers use your Reminders, Notes, Messages, Mail, Contacts and Calendar, each one turned on here. See [Use the apps of your Mac](#use-the-apps-of-your-mac).
 - **Working folder** is where commands start and files land, `~/Rerun` unless you change it.
 - **Unlink this computer** removes it from the workspace, from the computer itself.
 

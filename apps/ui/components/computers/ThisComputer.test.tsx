@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { DESKTOP_SHELL_API_VERSION, type DesktopAdminPasswordResult, type DesktopRemoteAdminState, type DesktopRemoteComputerState } from '@rerun/contracts'
+import { DESKTOP_SHELL_API_VERSION, type DesktopAdminPasswordResult, type DesktopMacAppState, type DesktopRemoteAdminState, type DesktopRemoteComputerState, type MacApp, type MacPermission } from '@rerun/contracts'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -135,5 +135,78 @@ describe('Admin commands in This computer', () => {
         runInDesktopApp({ enabled: false, passwordSaved: false }, false)
         await render()
         expect(container.textContent).not.toContain('Admin commands')
+    })
+})
+
+const setMacApp = vi.fn<(app: MacApp, enabled: boolean) => Promise<DesktopRemoteComputerState>>()
+const openMacAppPermission = vi.fn<(permission: MacPermission) => Promise<void>>()
+
+const MIXED: DesktopMacAppState[] = [
+    { app: 'reminders', enabled: true, granted: { reminders: true } },
+    { app: 'notes', enabled: true, granted: { automation: false } },
+    { app: 'messages', enabled: true, granted: { automation: true, fullDiskAccess: false } },
+    { app: 'mail', enabled: false, granted: { automation: false } },
+    { app: 'contacts', enabled: false, granted: { contacts: false } },
+    { app: 'calendar', enabled: false, granted: { calendars: false } },
+]
+
+function runOnMac(macApps: DesktopMacAppState[] | null, { os = 'mac', withApi = true }: { os?: 'mac' | 'win'; withApi?: boolean } = {}) {
+    const state: DesktopRemoteComputerState = { ...stateWith(null), machine: { os, arch: 'arm64', hostname: 'studio', suggestedName: 'Studio' }, macApps }
+    setMacApp.mockResolvedValue(state)
+    window.rerunShell = {
+        apiVersion: DESKTOP_SHELL_API_VERSION,
+        version: '0.16.0',
+        platform: os,
+        channel: 'stable',
+        capabilities: ['remoteComputer'],
+        remoteComputer: {
+            getState: async () => state,
+            onState: () => () => {},
+            setPaused: async () => state,
+            chooseWorkDir: async () => state,
+            ...(withApi ? { setMacApp, openMacAppPermission } : {}),
+        },
+    } as never
+}
+
+describe('Mac apps in This computer', () => {
+    beforeEach(() => {
+        setMacApp.mockReset()
+        openMacAppPermission.mockReset()
+    })
+
+    it('lists the apps of the Mac with what macOS still has to allow under the ones turned on', async () => {
+        runOnMac(MIXED)
+        await render()
+        expect(container.textContent).toContain('Mac apps')
+        for (const label of ['Reminders', 'Notes', 'Messages', 'Mail', 'Contacts', 'Calendar']) expect(container.textContent).toContain(label)
+        expect(container.textContent).toContain('Full Disk Access')
+        await act(async () => button('Open System Settings')?.click())
+        expect(openMacAppPermission).toHaveBeenCalledWith('automation')
+    })
+
+    it('turns one app on or off from its switch, and all the others with Turn all on', async () => {
+        runOnMac(MIXED)
+        await render()
+        await act(async () => container.querySelector<HTMLElement>('[data-testid="mac-app-mail"]')?.click())
+        expect(setMacApp).toHaveBeenCalledWith('mail', true)
+        setMacApp.mockClear()
+        await act(async () => button('Turn all on')?.click())
+        expect(setMacApp.mock.calls).toEqual([
+            ['mail', true],
+            ['contacts', true],
+            ['calendar', true],
+        ])
+    })
+
+    it('stays out of sight away from a Mac, and in an app too old to lend its apps', async () => {
+        runOnMac(MIXED, { os: 'win' })
+        await render()
+        expect(container.textContent).not.toContain('Mac apps')
+        act(() => root.unmount())
+        root = createRoot(container)
+        runOnMac(MIXED, { withApi: false })
+        await render()
+        expect(container.textContent).not.toContain('Mac apps')
     })
 })

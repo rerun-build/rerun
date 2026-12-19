@@ -196,6 +196,7 @@
         "remote_file_write": "Đã ghi một tệp trên #{computer}",
         "remote_transfer": "Đã sao chép một tệp với #{computer}",
         "remote_screen": "{action, select, look {Đã xem #{computer}} click {Đã bấm trên #{computer}} double_click {Đã bấm trên #{computer}} right_click {Đã bấm trên #{computer}} type {Đã gõ trên #{computer}} key {Đã nhấn phím trên #{computer}} scroll {Đã cuộn trên #{computer}} done {Đã trả lại màn hình của #{computer}} other {Đã dùng màn hình của #{computer}}}",
+        "remote_mac_app": "Đã dùng {app, select, reminders {Lời nhắc} notes {Ghi chú} messages {Tin nhắn} mail {Mail} contacts {Danh bạ} calendar {Lịch} other {một ứng dụng}} trên #{computer}",
         "request_feature": "Đã soạn một yêu cầu gửi đội ngũ {brand}",
         "routine_nothing_new": "Không có gì mới"
     },
@@ -272,7 +273,8 @@
         "install_template": "Đang cài một mẫu",
         "remote_computers": "Đang xem các máy tính đã liên kết",
         "remote_exec": "{program, select, none {Đang chạy một lệnh} other {Đang chạy {program}}} trên #{computer}",
-        "remote_screen": "{action, select, look {Đang xem #{computer}} type {Đang gõ trên #{computer}} done {Đang trả lại màn hình của #{computer}} other {Đang dùng màn hình của #{computer}}}"
+        "remote_screen": "{action, select, look {Đang xem #{computer}} type {Đang gõ trên #{computer}} done {Đang trả lại màn hình của #{computer}} other {Đang dùng màn hình của #{computer}}}",
+        "remote_mac_app": "Đang dùng {app, select, reminders {Lời nhắc} notes {Ghi chú} messages {Tin nhắn} mail {Mail} contacts {Danh bạ} calendar {Lịch} other {một ứng dụng}} trên #{computer}"
     },
     "paidData": {
         "people": {
