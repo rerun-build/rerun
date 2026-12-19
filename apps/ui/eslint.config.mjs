@@ -102,6 +102,10 @@ const eslintConfig = defineConfig([
   {
     rules: { '@next/next/no-img-element': 'off' },
   },
+  // `const { ok: _ok, ...rest } = result` takes a field out on purpose: the rest is what is read.
+  {
+    rules: { '@typescript-eslint/no-unused-vars': ['warn', { ignoreRestSiblings: true }] },
+  },
   {
     files: ['lib/random-uuid.ts', 'lib/random-uuid.test.ts'],
     rules: { 'no-restricted-properties': 'off' },

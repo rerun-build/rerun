@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, createElement, type ReactNode } from 'react'
+import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -9,13 +9,7 @@ import type { GlanceActivity } from './CoworkerGlance'
 
 // The member a card is addressed to reads the session: these cards answer anyone in the chat.
 vi.mock('@/hooks/useApprovalApprover', () => ({ useApprovalApprover: () => undefined, useApproverComposerGate: (_pending: unknown, _agentId: unknown, otherwise: unknown) => ({ gate: otherwise, held: false }) }))
-vi.mock('motion/react', async () => {
-    const { createElement: h, forwardRef } = await import('react')
-    const motionProps = new Set(['initial', 'animate', 'exit', 'transition', 'variants', 'custom'])
-    const strip = (props: Record<string, unknown>) => Object.fromEntries(Object.entries(props).filter(([key]) => !motionProps.has(key)))
-    const div = forwardRef<HTMLDivElement, Record<string, unknown>>((props, ref) => h('div', { ...strip(props), ref }))
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion: { div } }
-})
+vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock())
 vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: () => createElement('span') }))
 vi.mock('@/components/ai-elements/message', () => ({ MessageResponse: () => null }))
 vi.mock('@/components/chat/HitlReceipt', () => ({ HitlReceipt: () => null }))

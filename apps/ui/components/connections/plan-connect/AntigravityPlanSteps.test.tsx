@@ -10,13 +10,7 @@ vi.mock('@/app/api/_actions/workspace-connection.actions', () => actions)
 vi.mock('@/lib/engine/ai-connection-analytics', () => ({ trackAiConnectionFailed: vi.fn() }))
 vi.mock('@rerun/ui/foreman', () => ({ Orb: () => null }))
 // The track's cursor and bubbles animate; happy-dom cancels each animation with an AbortError.
-vi.mock('motion/react', async () => {
-    const { createElement: h, forwardRef } = await import('react')
-    const MOTION_PROPS = new Set(['initial', 'animate', 'exit', 'transition', 'layout', 'layoutId'])
-    const strip = (props: Record<string, unknown>) => Object.fromEntries(Object.entries(props).filter(([key]) => !MOTION_PROPS.has(key)))
-    const element = (tag: string) => forwardRef<HTMLElement, Record<string, unknown>>((props, ref) => h(tag, { ...strip(props), ref }))
-    return { useReducedMotion: () => true, LayoutGroup: ({ children }: { children: unknown }) => children, AnimatePresence: ({ children }: { children: unknown }) => children, motion: new Proxy({}, { get: (_target, tag: string) => element(tag) }) }
-})
+vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock())
 
 const { PlanConnect } = await import('./PlanConnect')
 

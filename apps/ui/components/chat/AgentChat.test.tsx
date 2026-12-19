@@ -59,13 +59,7 @@ const history = vi.hoisted(() => ({
 
 vi.mock('@ai-sdk/react', async () => ({ useChat: (await import('@/test/fake-use-chat')).useFakeChat }))
 
-vi.mock('motion/react', async () => {
-    const { forwardRef } = await import('react')
-    const MOTION_PROPS = new Set(['initial', 'animate', 'exit', 'transition', 'layout'])
-    const strip = (props: Record<string, unknown>) => Object.fromEntries(Object.entries(props).filter(([key]) => !MOTION_PROPS.has(key)))
-    const div = forwardRef<HTMLDivElement, Record<string, unknown>>((props, ref) => h('div', { ...strip(props), ref }))
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion: { div }, useReducedMotion: () => true }
-})
+vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock())
 
 vi.mock('@/components/ai-elements/conversation', () => ({
     Conversation: ({ contextRef, children }: { contextRef: { current: unknown }; children: ReactNode }) => {

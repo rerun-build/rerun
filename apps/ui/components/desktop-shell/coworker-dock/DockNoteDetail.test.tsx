@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import type { CoworkerDockNote } from '@rerun/contracts'
-import { act, createElement, type ReactNode } from 'react'
+import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -11,13 +11,7 @@ vi.mock('next-intl', async () => {
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
 
-vi.mock('motion/react', async () => {
-    const { createElement: h, forwardRef } = await import('react')
-    const MOTION_PROPS = new Set(['initial', 'animate', 'exit', 'transition'])
-    const strip = (props: Record<string, unknown>) => Object.fromEntries(Object.entries(props).filter(([key]) => !MOTION_PROPS.has(key)))
-    const div = forwardRef<HTMLDivElement, Record<string, unknown>>((props, ref) => h('div', { ...strip(props), ref }))
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion: { div } }
-})
+vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock())
 
 vi.mock('@rerun/ui/inbox', () => ({ AttentionBuddy: () => null }))
 vi.mock('./DockChatParts', () => ({ ComposerField: () => null, MARKDOWN: '' }))

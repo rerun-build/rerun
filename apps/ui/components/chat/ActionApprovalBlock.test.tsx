@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, createElement, type ReactNode } from 'react'
+import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ApprovalDecision } from '@rerun/contracts'
@@ -7,12 +7,7 @@ import type { ApprovalDecision } from '@rerun/contracts'
 // "Not now" used to open a "Why not?" field that had to be confirmed, so refusing took two clicks on
 // every approval of a batch. It now refuses at once; the reason sits behind its own "Explain" button.
 
-vi.mock('motion/react', async () => {
-    const { createElement: h, forwardRef } = await import('react')
-    const strip = ({ initial: _initial, animate: _animate, exit: _exit, transition: _transition, ...rest }: Record<string, unknown>) => rest
-    const div = forwardRef<HTMLDivElement, Record<string, unknown>>((props, ref) => h('div', { ...strip(props), ref }))
-    return { AnimatePresence: ({ children }: { children: ReactNode }) => children, motion: { div } }
-})
+vi.mock('motion/react', async () => (await import('@/test/motion-mock')).motionMock())
 
 const { ActionApprovalBlock } = await import('./ActionApprovalBlock')
 
