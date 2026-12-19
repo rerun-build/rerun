@@ -1,5 +1,6 @@
 import { BILLING_ENABLED, isLifetimePlan, rerunCreditTotalMicros, type RerunCreditColumns } from '@rerun/cloud/billing'
 import { catalogFor, modelLabel, modelPower, type CatalogModel } from '@/lib/engine/models'
+import { withCatalogUpdate } from '@/lib/engine/model-catalog'
 import type { BoxConnection, BoxConnectionsList, BoxDefault } from '@/lib/engine/types'
 import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
 import { shortUntil } from '@/lib/time'
@@ -205,7 +206,7 @@ export function discoveredModelName(connections: readonly Pick<BoxConnection, 'i
 function catalogOf(source: BoxConnection, brandName?: string): CatalogModel[] {
     if (source.providerModels) return source.providerModels.map(m => ({ id: m.id, label: m.label }))
     if (source.discoveredModels) return source.discoveredModels.map(m => ({ id: m.id, label: m.name ?? m.id }))
-    return catalogFor(source.provider, brandName).models
+    return withCatalogUpdate(catalogFor(source.provider, brandName).models, source.catalogUpdate)
 }
 
 // The models an organization lets its workspace pick on the Rerun connection, among those its box runs

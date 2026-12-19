@@ -9,6 +9,7 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ModelPillTrigger, type PillConfirmation } from '@/components/agent/ModelPillTrigger'
 import { PlanLimitDetail, PlanLimitHint, RerunCreditHint, usePlanWindowsSummary, useRerunCreditDetail } from '@/components/agent/PlanLimitHint'
+import { NewModelBadge } from '@/components/agent/NewModelBadge'
 import { ModelTierRow } from '@/components/agent/ModelTierRow'
 import { PinnedRowLabel, PinToggle, type PinnedRow } from '@/components/agent/ModelPickerPins'
 import { ModelRowMenu, useHoverSubmenu } from '@/components/agent/ModelRowMenu'
@@ -425,7 +426,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
                 <TooltipDisabledReason key={key} reason={disabledReason} side="right" className="group/model flex w-full">
                     <CommandItem className={cn('flex-1', LEADING_CHECK_ROW)} value={value} disabled>
                         <LeadingCheck checked={false} />
-                        {label ?? <ModelTierRow label={m.label} description={m.description} />}
+                        {label ?? <ModelTierRow label={m.label} description={m.description} isNew={m.isNew} />}
                         <ModelRowControls pin={lockedReason || pinned ? pin : null} power={m.power} />
                     </CommandItem>
                 </TooltipDisabledReason>
@@ -455,6 +456,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
                     <ModelTierRow
                         label={m.label}
                         description={m.description}
+                        isNew={m.isNew}
                         trailing={
                             <>
                                 {effortLabel}
@@ -469,6 +471,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
             <CommandItem key={key} {...itemProps}>
                 {leading}
                 <MarqueeText className="flex-1">{m.label}</MarqueeText>
+                {m.isNew && <NewModelBadge />}
                 {effortLabel}
                 {controls}
             </CommandItem>

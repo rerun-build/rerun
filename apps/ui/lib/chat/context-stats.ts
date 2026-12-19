@@ -1,5 +1,6 @@
 import type { MessageUsageMetadata, Usage } from '@rerun/contracts'
 import { modelContextWindow } from '@/lib/engine/models'
+import { discoveredContextWindow } from '@/lib/engine/discovered-windows'
 
 export type ContextStats = { used: number; max: number | undefined; usage: Usage; model: string | undefined; provider: string | undefined }
 
@@ -33,9 +34,9 @@ export function contextStatsOf(messages: readonly MessageLike[], seed: UsageSeed
     return seed ? statsFrom(seed.usage, seed.provider ?? undefined, fallbackModel) : null
 }
 
-// The size of the window: the engine's word, else the model's.
+// The size of the window: the engine's word, else the model's, else what the discovery read for it.
 export function contextWindowOf(stats: ContextStats): number | undefined {
-    return stats.max ?? modelContextWindow(stats.model, stats.provider)
+    return stats.max ?? modelContextWindow(stats.model, stats.provider) ?? (stats.model ? discoveredContextWindow(stats.model) : undefined)
 }
 
 // How full the window is, as the gauge says it. Null when neither the engine nor the model says how big it is.

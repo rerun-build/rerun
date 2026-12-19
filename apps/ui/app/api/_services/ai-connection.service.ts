@@ -59,6 +59,7 @@ import {
 import { type CodexDeviceAuthStart, codexKeysFrom, pollCodexDeviceAuth, startCodexDeviceAuth } from '@/lib/engine/codex-oauth'
 import { type GrokDeviceAuthStart, grokKeysFrom, pollGrokDeviceAuth, revokeGrokKeys, startGrokDeviceAuth } from '@/lib/engine/grok-oauth'
 import { pinFirst } from '@/lib/engine/model-groups'
+import { withCatalogUpdates } from '@/app/api/_services/model-catalog.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { NoPlanError } from '@/app/api/_services/capacity.service'
@@ -128,7 +129,7 @@ async function renameAliasedModels(conn: EngineConnection, list: BoxConnectionsL
 export async function listAiConnections(workspaceId: number, { fresh = false }: { fresh?: boolean } = {}): Promise<BoxConnectionsList> {
     const conn = await getWorkspaceConnection(workspaceId)
     const [brand, list] = await Promise.all([getBrand(), engineListConnections(conn, {}, { fresh })])
-    return withOrganizationCatalog(brandConnections(await renameAliasedModels(conn, list), brand), workspaceId)
+    return withCatalogUpdates(await withOrganizationCatalog(brandConnections(await renameAliasedModels(conn, list), brand), workspaceId))
 }
 
 export async function setWorkspaceDefaultModel(workspaceId: number, pick: BoxDefault | null): Promise<void> {

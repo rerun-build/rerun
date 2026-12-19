@@ -1,6 +1,7 @@
 'use client'
 
 import { ModelTierRow } from '@/components/agent/ModelTierRow'
+import { NewModelBadge } from '@/components/agent/NewModelBadge'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Command, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -63,7 +64,7 @@ export function DefaultModelPicker({ connections, current, exclude, withoutRerun
                                     if (description) {
                                         return (
                                             <CommandItem key={model.id} value={`${source.id} ${model.id}`} onSelect={pick} className="[&>svg:last-child]:hidden">
-                                                <ModelTierRow label={model.label} description={description} power={model.power} />
+                                                <ModelTierRow label={model.label} description={description} power={model.power} isNew={model.isNew} />
                                                 <CheckIcon className={cn('size-3.5', !selected && 'invisible')} />
                                             </CommandItem>
                                         )
@@ -71,7 +72,8 @@ export function DefaultModelPicker({ connections, current, exclude, withoutRerun
                                     return (
                                         <CommandItem key={model.id} value={`${source.id} ${model.id}`} onSelect={pick} className="gap-2 [&>svg:last-child]:hidden">
                                             <ProviderIcon provider={source.provider} className="size-3.5" />
-                                            <MarqueeText className="flex-1">{modelName(source.id, model.id, brandName, connections)}</MarqueeText>
+                                            <MarqueeText className="flex-1">{source.id === RERUN_CONNECTION_ID ? modelName(source.id, model.id, brandName, connections) : model.label}</MarqueeText>
+                                            {model.isNew && <NewModelBadge />}
                                             <IntelligenceLevel power={model.power} />
                                             <CheckIcon className={cn('size-3.5', !selected && 'invisible')} />
                                         </CommandItem>

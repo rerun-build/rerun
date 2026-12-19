@@ -1,5 +1,6 @@
 'use client'
 
+import { NewModelBadge } from '@/components/agent/NewModelBadge'
 import { DetailBlock } from '@/components/connections/DetailBlock'
 import { Input } from '@/components/ui/input'
 import { PanelList } from '@/components/ui/panel-list'
@@ -33,11 +34,7 @@ function ModelRow({ row, isDefault, lockReason, onToggle }: { row: OpencodeModel
             <Badge size="xs" tone={row.free ? 'yellow' : row.plan === 'go' ? 'green' : 'cyan'} className="shrink-0">
                 {row.free ? t('opencode.free') : row.plan === 'go' ? t('opencode.included') : t('opencode.credits')}
             </Badge>
-            {row.isNew && (
-                <Badge size="xs" tone="brand" className="shrink-0">
-                    {t('opencode.new')}
-                </Badge>
-            )}
+            {row.isNew && <NewModelBadge />}
             {row.info && !row.info.images && (
                 <Badge size="xs" tone="neutral" className="shrink-0">
                     {t('opencode.noVision')}

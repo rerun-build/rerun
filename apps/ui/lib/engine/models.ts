@@ -18,7 +18,8 @@ export { modelContextWindow, modelLabel } from '@rerun/contracts'
 // Model context windows are not stored here: the authoritative values live in
 // `@rerun/contracts` (MODEL_CONTEXT_WINDOW) so the engine can read them too. Use
 // `modelContextWindow(id)` for the in-chat context gauge.
-export type CatalogModel = { id: string; label: string; power?: number }
+// `isNew` marks a model the daily discovery found in the last two weeks (`model-catalog.ts`).
+export type CatalogModel = { id: string; label: string; power?: number; isNew?: boolean }
 
 // The spelling of every label lives in `@rerun/contracts` (MODEL_LABEL) so the iOS app, which
 // cannot import from here, names the same models the same way.

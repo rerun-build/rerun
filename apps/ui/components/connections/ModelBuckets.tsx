@@ -1,5 +1,6 @@
 'use client'
 
+import { NewModelBadge } from '@/components/agent/NewModelBadge'
 import { AutoScrollActivator, closestCenter, DndContext, DragOverlay, KeyboardSensor, PointerSensor, pointerWithin, useDroppable, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragOverEvent, type DragStartEvent } from '@dnd-kit/core'
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
@@ -39,7 +40,10 @@ function ChipFace({ model }: { model: CatalogModel }) {
             <span className="flex h-5 items-end">
                 <IntelligenceLevel power={model.power} />
             </span>
-            <span className="truncate text-xs font-medium">{model.label}</span>
+            <span className="flex min-w-0 items-center gap-1.5">
+                <span className="truncate text-xs font-medium">{model.label}</span>
+                {model.isNew && <NewModelBadge />}
+            </span>
             <BorderBeam angle={beamAngle(model.id)} outset={1} />
         </span>
     )
@@ -51,6 +55,7 @@ function RowFace({ model, muted, lifted, quietBrain, corner, grip = true }: { mo
         <span className={cn('flex h-9 w-full items-center gap-2 rounded-md border bg-background ps-1.5 pe-2.5 text-xs', muted && 'text-muted-foreground', lifted && 'cursor-grabbing shadow-lg ring-1 ring-foreground/10')}>
             {grip ? <GripVerticalIcon className="size-3.5 shrink-0 text-muted-foreground/60" /> : <span className="w-0.5" />}
             <span className="min-w-0 flex-1 truncate font-medium">{model.label}</span>
+            {model.isNew && <NewModelBadge />}
             {corner}
             <IntelligenceLevel power={model.power} tooltip={!quietBrain} className={muted ? 'opacity-50' : ''} />
         </span>

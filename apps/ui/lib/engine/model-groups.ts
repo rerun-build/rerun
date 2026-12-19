@@ -1,4 +1,5 @@
 import { cliUnavailableReason, discoveredModelName, inPlanOrder, inTierOrder, isHiddenModel, livePlanWindows, modelDescription, organizationModels, type SourceCopy } from '@/lib/engine/ai-sources'
+import { discoveredModel } from '@/lib/engine/model-catalog'
 import { modelLabel, modelPower } from '@/lib/engine/models'
 import type { BoxConnection, BoxDefault, EngineProvider } from '@/lib/engine/types'
 import { RERUN_CONNECTION_ID, type PlanLimitWindow } from '@rerun/contracts'
@@ -11,7 +12,8 @@ export type ConnectionGroup = {
     // two-line rows. One group per connection even for OpenCode's two catalogs: the iOS app keys the
     // running model on the connection. `unavailable` is why the subscription's CLI cannot run it on
     // this box: the row is disabled and says so.
-    models: { id: string; label: string; power?: number; description?: string; unavailable?: string }[]
+    // `isNew` is a model the daily discovery found in the last two weeks: the picker badges it.
+    models: { id: string; label: string; power?: number; description?: string; unavailable?: string; isNew?: boolean }[]
     // What the connection runs when no model is named, as the engine reads it: the first id of its
     // own list, not the first row shown.
     defaultModel: string
@@ -41,13 +43,17 @@ export function toGroup(connection: BoxConnection, t: SourceCopy, brandName?: st
     }
     const offered = connection.models.filter(id => !isHiddenModel(connection.id, id))
     const named = (id: string) => discoveredModelName([connection], connection.id, id)
-    const catalog = offered.map(id => ({
-        id,
-        label: named(id) ?? modelLabel(id, brandName),
-        power: modelPower(id),
-        description: modelDescription(connection, id, t),
-        unavailable: cliUnavailableReason(connection, id, t),
-    }))
+    const catalog = offered.map(id => {
+        const discovered = discoveredModel(connection.catalogUpdate, id)
+        return {
+            id,
+            label: named(id) ?? discovered?.label ?? modelLabel(id, brandName),
+            power: modelPower(id),
+            description: modelDescription(connection, id, t),
+            unavailable: cliUnavailableReason(connection, id, t),
+            ...(discovered?.isNew ? { isNew: true } : {}),
+        }
+    })
     // Ids the catalog does not know (a custom router's own): the name its server lists, else the id.
     const extra = connection.extraModels.map(id => ({ id, label: named(id) ?? id, unavailable: cliUnavailableReason(connection, id, t) }))
     const models = inPlanOrder(connection.provider, inTierOrder(connection.id, [...catalog, ...extra]))

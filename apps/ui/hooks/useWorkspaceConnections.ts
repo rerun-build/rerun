@@ -3,6 +3,7 @@
 import type { AiConnectionsList } from '@/app/api/_services/ai-connection.service'
 import { createAiConnectionAction, deleteAiConnectionAction, refreshAiConnectionsAction, setBackupModelsAction, setDefaultModelAction, setRoutesAction, updateAiConnectionAction, updateAiConnectionKeysAction } from '@/app/api/_actions/workspace-connection.actions'
 import { readBootPart } from '@/lib/boot/read-boot-part'
+import { rememberCatalogUpdates } from '@/lib/engine/discovered-windows'
 import { invalidateLoadedAgentContexts } from '@/hooks/useAgentContext'
 import { connectionMethod, trackAiConnectionConnected, trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import type { BoxBackupModels, BoxConnection, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
@@ -33,6 +34,7 @@ let inflight: Promise<void> | null = null
 
 function setState(patch: Partial<ConnectionsState>) {
     snapshot = { ...snapshot, ...patch }
+    if (patch.connections) rememberCatalogUpdates(patch.connections)
     for (const listener of listeners) listener()
 }
 

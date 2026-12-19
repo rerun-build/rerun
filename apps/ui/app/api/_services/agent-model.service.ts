@@ -5,6 +5,7 @@ import { assertActorFeature } from '@/lib/workspace/features.server'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { resolveRunTarget, type TargetNeed } from '@/app/api/_services/chat.service'
 import { readModelPins } from '@/app/api/_services/model-pins.service'
+import { withCatalogUpdates } from '@/app/api/_services/model-catalog.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { ApiError } from '@/lib/api-error'
 import { getBrand } from '@/lib/brand/server'
@@ -39,7 +40,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
     const brand = await getBrand()
     const [detail, list, { locale, t }, pinnedToTop] = await Promise.all([
         engineGetAgent(conn, engineAgentId),
-        listConnections(conn).then(list => withOrganizationCatalog(list, ctx.workspace.id)),
+        listConnections(conn).then(list => withOrganizationCatalog(list, ctx.workspace.id)).then(withCatalogUpdates),
         recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id).then(async locale => ({ locale, t: await translatorFor(locale, 'connections', brand.name) })),
         // The pins only order the list: without them the picker still answers.
         readModelPins(ctx.supabase, { workspaceId: ctx.workspace.id, userId: ctx.userId }).catch(() => []),
@@ -53,7 +54,8 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
             label: group.label,
             provider: group.provider,
             defaultModel: group.defaultModel,
-            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description, ...(group.connectionId === RERUN_CONNECTION_ID && credit.none && creditGatesModels(credit) ? { locked: true } : {}) })),
+            // The app shows a model's description as is: a discovered model says it is new there, on every build.
+            models: group.models.map(model => ({ id: model.id, label: model.label, description: model.description ?? (model.isNew ? t('opencode.new') : undefined), ...(group.connectionId === RERUN_CONNECTION_ID && credit.none && creditGatesModels(credit) ? { locked: true } : {}) })),
             planWindows: group.connectionId === RERUN_CONNECTION_ID ? (creditWindow ? [creditWindow] : []) : group.planWindows.map(window => planWindowView(window, t, group.provider, locale)),
         })),
         pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),
