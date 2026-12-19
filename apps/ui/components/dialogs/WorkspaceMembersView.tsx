@@ -1,7 +1,7 @@
 'use client'
 
 import { useBrand } from '@/components/brand/BrandProvider'
-import { exampleEmailDomain, isWhiteLabel } from '@rerun/contracts'
+import { EMAIL_SHAPE, exampleEmailDomain, isWhiteLabel } from '@rerun/contracts'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import type { WorkspaceInviteRow, WorkspaceMember } from '@/app/api/_actions/members.actions'
 import type { MemberAccessView, MemberBoxAccess } from '@/app/api/_actions/space-access.actions'
@@ -30,8 +30,6 @@ import { useCan, useRoleCan } from '@/hooks/useCan'
 import { CardAvatar } from '@rerun/ui/chat'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 // The person whose Boxes are open in the drill-in, and those Boxes once read.
 export type OpenedMember = { member: WorkspaceMember; access: MemberAccessView | null }
@@ -133,7 +131,7 @@ function MembersList({ loading, members, invites, currentUserId, roles, maxSeats
     const email = draft.trim().toLowerCase()
 
     const invite = async () => {
-        if (!EMAIL_RE.test(email) || inviting || inviteDisabledReason) return
+        if (!EMAIL_SHAPE.test(email) || inviting || inviteDisabledReason) return
         setInviting(true)
         const sent = await onInvite(email, boxScope, inviteRoleId)
         setInviting(false)
@@ -229,7 +227,7 @@ function MembersList({ loading, members, invites, currentUserId, roles, maxSeats
                             </Select>
                         </Field>
                         <TooltipDisabledReason reason={inviteDisabledReason} className="max-sm:w-full">
-                            <Button className="max-sm:w-full" onClick={invite} disabled={!!inviteDisabledReason || loading || !EMAIL_RE.test(email) || inviting}>
+                            <Button className="max-sm:w-full" onClick={invite} disabled={!!inviteDisabledReason || loading || !EMAIL_SHAPE.test(email) || inviting}>
                                 {inviting && <Loader2Icon className="animate-spin" />}
                                 {t('invite.submit')}
                             </Button>

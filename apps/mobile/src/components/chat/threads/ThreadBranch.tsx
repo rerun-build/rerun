@@ -10,7 +10,7 @@ import { Icon } from '@/components/ui/Icon'
 import { useTimeAgo } from '@/lib/time'
 import { noteRender } from '@/perf/renders'
 import { useTheme } from '@/theme/theme'
-import { brand, fonts, radius, spacing, withAlpha } from '@/theme/tokens'
+import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
 import { threadStateOf, type ThreadItem } from './general-threads'
 
@@ -75,7 +75,7 @@ export const ThreadBranch = memo(function ThreadBranch({ thread, onOpen }: Threa
     const state = threadStateOf(thread.status)
     const badge = state === 'needs' || state === 'error' ? { label: t(state), tone: STATE_BADGE_TONE[state] } : null
     const opener = thread.firstMessage?.trim() || genericOpener(thread, tOpener)
-    const live = theme.scheme === 'dark' ? brand.soft : brand.base
+    const live = theme.brandText
     const branchTone = { live: withAlpha(live, 0.7), needs: withAlpha(TONES.brand[theme.scheme], 0.7), error: withAlpha(TONES.red[theme.scheme], 0.7), done: theme.border }[state]
     const titleColor = thread.outcome === 'failed' ? theme.destructive : thread.outcome === 'nothing' ? theme.mutedForeground : theme.foreground
     return (

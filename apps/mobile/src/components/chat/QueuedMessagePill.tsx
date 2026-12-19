@@ -10,7 +10,7 @@ import { GlassSurface } from '@/components/ui/GlassSurface'
 import { Icon } from '@/components/ui/Icon'
 import { MaskedView } from '@/components/ui/MaskedView'
 import { useTheme } from '@/theme/theme'
-import { brand, radius, spacing, withAlpha } from '@/theme/tokens'
+import { radius, spacing, withAlpha } from '@/theme/tokens'
 
 import { GLASS_SHADOW, GLASS_TINT_ALPHA } from './glass'
 
@@ -39,7 +39,7 @@ function StripButton({ symbol, label, disabled, onPress }: { symbol: 'arrow-up' 
 
 function QueuedBadge({ label }: { label: string }) {
     const theme = useTheme()
-    const accent = theme.scheme === 'dark' ? brand.soft : brand.base
+    const accent = theme.brandText
     return (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 7, paddingVertical: 1, borderRadius: radius.pill, borderWidth: 1, borderColor: withAlpha(accent, 0.3), backgroundColor: withAlpha(accent, 0.1) }}>
             <Icon name="clock" size={10} bold color={accent} />

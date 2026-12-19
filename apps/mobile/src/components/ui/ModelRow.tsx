@@ -5,7 +5,7 @@ import { AppText } from '@/components/ui/AppText'
 import { GROUPED_ROW_HEIGHT } from '@/components/ui/GroupedList'
 import { Icon } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
-import { brand, spacing } from '@/theme/tokens'
+import { spacing } from '@/theme/tokens'
 
 // One model in a picker: ticked when it is the one, a lock when the plan does not include it.
 // `disabled` keeps the tick: the choice is shown, only not changeable. `trailing` sits before the tick,
@@ -14,7 +14,7 @@ import { brand, spacing } from '@/theme/tokens'
 export function ModelRow({ id, label, description, selected, locked, disabled, leading, trailing, onPress }: { id: string; label: string; description?: string; selected: boolean; locked?: boolean; disabled?: boolean; leading: ReactNode; trailing?: ReactNode; onPress: () => void }) {
     const theme = useTheme()
     const inactive = locked || disabled
-    const endIcon = locked ? <Icon name="lock" size={14} color={theme.mutedForeground} /> : selected ? <Icon name="check" size={16} bold color={theme.scheme === 'dark' ? brand.soft : brand.base} /> : null
+    const endIcon = locked ? <Icon name="lock" size={14} color={theme.mutedForeground} /> : selected ? <Icon name="check" size={16} bold color={theme.brandText} /> : null
     const body = (
         <>
             <View style={{ width: 20, alignItems: 'center' }}>{leading}</View>

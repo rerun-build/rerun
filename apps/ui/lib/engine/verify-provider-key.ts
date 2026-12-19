@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
-import { CONNECTION_TOKEN_KEY, OPENAI_DEFAULT_BASE_URL, OPENCODE_USAGE_URL, openaiRegionProblem, trimBaseUrl, type Provider } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, OPENAI_DEFAULT_BASE_URL, OPENCODE_USAGE_URL, openaiRegionProblem, openRouterApiBase, trimBaseUrl, type Provider } from '@rerun/contracts'
 import type { ErrorCode, ErrorParams } from '@/lib/i18n/action-error'
 import { fetchPublic } from '@/lib/net/public-fetch'
 
@@ -62,7 +62,7 @@ const KEY_CHECKS: Partial<Record<Provider, KeyCheck>> = {
     },
     openrouter: {
         name: 'OpenRouter',
-        request: key => ['https://openrouter.ai/api/v1/key', { headers: { Authorization: `Bearer ${key}` } }],
+        request: key => [`${openRouterApiBase()}/key`, { headers: { Authorization: `Bearer ${key}` } }],
         rejects: deniedAuth,
     },
 }

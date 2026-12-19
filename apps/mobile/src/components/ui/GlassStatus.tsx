@@ -18,10 +18,9 @@ const AnimatedPath = Animated.createAnimatedComponent(Path)
 const AnimatedCircle = Animated.createAnimatedComponent(Circle)
 
 function toneColors(tone: GlassStatusTone, theme: ReturnType<typeof useTheme>) {
-    const dark = theme.scheme === 'dark'
     switch (tone) {
         case 'brand':
-            return { color: brand.base, ink: dark ? brand.soft : brand.base }
+            return { color: brand.base, ink: theme.brandText }
         case 'neutral':
             return { color: theme.mutedForeground, ink: theme.mutedForeground }
         default:

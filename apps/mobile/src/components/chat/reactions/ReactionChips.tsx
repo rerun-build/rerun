@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl'
 import { AppText } from '@/components/ui/AppText'
 import { useTheme } from '@/theme/theme'
 import { MOTION } from '@/theme/motion'
-import { brand, radius, spacing, withAlpha } from '@/theme/tokens'
+import { radius, spacing, withAlpha } from '@/theme/tokens'
 
 
 const CHIP = 28
@@ -38,14 +38,14 @@ export function ReactionChips({ reactions, side, onToggle, onShowAll }: { reacti
                             justifyContent: 'center',
                             gap: 4,
                             opacity: pressed ? 0.6 : 1,
-                            backgroundColor: reaction.mine ? withAlpha(theme.scheme === 'dark' ? brand.soft : brand.base, theme.scheme === 'dark' ? 0.3 : 0.14) : theme.muted,
+                            backgroundColor: reaction.mine ? withAlpha(theme.brandText, theme.scheme === 'dark' ? 0.3 : 0.14) : theme.muted,
                         })}
                     >
                         <AppText maxFontSizeMultiplier={1.2} style={{ fontSize: 15, lineHeight: 18 }}>
                             {reaction.emoji}
                         </AppText>
                         {reaction.count > 1 && (
-                            <AppText variant="caption" medium maxFontSizeMultiplier={1.2} style={{ fontVariant: ['tabular-nums'], color: reaction.mine ? (theme.scheme === 'dark' ? brand.soft : brand.base) : theme.mutedForeground }}>
+                            <AppText variant="caption" medium maxFontSizeMultiplier={1.2} style={{ fontVariant: ['tabular-nums'], color: reaction.mine ? (theme.brandText) : theme.mutedForeground }}>
                                 {reaction.count}
                             </AppText>
                         )}

@@ -1,4 +1,5 @@
-import { bearerToken, handleAccountMcp } from '@/lib/mcp/account-rpc'
+import { handleAccountMcp } from '@/lib/mcp/account-rpc'
+import { bearerToken } from '@/lib/secure-compare'
 import { CHATGPT_APP_TOOL_NAMES } from '@/lib/mcp/chatgpt-app'
 import { MCP_CHATGPT_PATH } from '@/lib/mcp/connect'
 

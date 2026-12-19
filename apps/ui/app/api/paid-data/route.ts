@@ -5,6 +5,7 @@ import { notifyBudgetExhausted } from '@/ee/services/budgetNotification.service'
 import { ensureCurrentPeriod, getWorkspaceBudgetByEngineKey, hasRemainingBudget, pendingPaidMicros, remainingMicros, RERUN_CREDIT_PAUSED_ERROR, recordPaidDataUsage, type WorkspaceBudget } from '@/ee/services/rerunBudget.service'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import { billedMicros, paidDataPriceMultiplier } from '@/lib/paid-data/pricing'
+import { bearerToken } from '@/lib/secure-compare'
 import { callTregCapability, startTregGeneration, type TregCall, type TregFullAnswer } from '@/lib/paid-data/treg'
 
 // The one door a coworker's paid data tools go through. The engine calls it with its RERUN_API_KEY,
@@ -20,11 +21,6 @@ const ROUTE_MAX_COST_MESSAGE = 'no source answered this at the catalog price: th
 
 // `tool` is how an engine not updated to the catalog yet names what it buys.
 const bodySchema = z.object({ capability: z.string().optional(), tool: z.string().optional(), params: z.record(z.string(), z.unknown()).default({}) })
-
-function bearerToken(req: Request): string {
-    const header = req.headers.get('authorization') ?? ''
-    return header.startsWith('Bearer ') ? header.slice(7) : ''
-}
 
 // What the engine needs before it offers paid data: whether this hub sells any (it bills them on the
 // Rerun credit, so only a deployment that sells plans does), and the multiplier POST bills with.

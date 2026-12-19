@@ -6,12 +6,11 @@ import { Input } from '@/components/ui/input'
 import { useErrorText } from '@/hooks/useErrorText'
 import { CopyIcon, LinkIcon, MailIcon, UserIcon } from '@/lib/icons'
 import { useCopy } from '@/lib/use-copy'
+import { EMAIL_SHAPE } from '@rerun/contracts'
 import { Badge, GlassStatus, PanelList, PanelRow } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { StepFrame } from './StepFrame'
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export type SentInvite = { email: string; url?: string }
 
@@ -43,7 +42,7 @@ export function TeamStep({ invites, onInvited, onDone, onBack, saving, error }: 
     const [sending, setSending] = useState(false)
     const [refused, setRefused] = useState<string | null>(null)
     const email = typed.trim().toLowerCase()
-    const valid = EMAIL.test(email)
+    const valid = EMAIL_SHAPE.test(email)
 
     const invite = async () => {
         if (!valid || sending) return
