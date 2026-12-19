@@ -167,6 +167,29 @@ describe('the whole catalog', () => {
         expect(body).toMatch(/`get_fulfillment_orders`.*`create_fulfillment`.*`line_items`.*`notify_customer: true` only when the user asked/)
     })
 
+    // A customer checked their Meta tracking by hand in Events Manager and wanted a connection that cannot touch a campaign (RER-1413).
+    it('connects Meta Ads read and write as before, or read only, and reads Pixel quality either way', () => {
+        const metaAds = catalog.find(manifest => manifest.slug === 'meta-ads')
+        const methods = metaAds?.authMethods ?? []
+        expect(methods.map(method => [method.id, method.label, method.recommended])).toEqual([
+            ['default', 'Read and write', true],
+            ['read-only', 'Read only', false],
+        ])
+        for (const method of methods) {
+            expect(method.mcpServers[0].args).toEqual(['-y', 'github:Rerun-build/meta-ads-mcp-server#v1.5.1-rerun.1'])
+            expect(method.inputs.map(input => [input.key, input.secret, input.required])).toEqual([['META_ADS_ACCESS_TOKEN', true, true]])
+        }
+        const [readWrite, readOnly] = methods.map(method => compileServiceParts(metaAds!, { META_ADS_ACCESS_TOKEN: 'EAAB-token' }, method.id, '${RERUN_AGENT_ID}').servers[0].env)
+        expect(readWrite.META_ADS_ENABLE_WRITE_TOOLS).toBe('true')
+        expect(readOnly).not.toHaveProperty('META_ADS_ENABLE_WRITE_TOOLS')
+        expect(readOnly.META_ADS_ACCESS_TOKEN).toBe(readWrite.META_ADS_ACCESS_TOKEN)
+        expect(methods[1].inputs[0].help).toMatch(/^Token with `ads_read` only\./)
+        const body = metaAds?.skills[0]?.body ?? ''
+        for (const tool of ['meta_ads_list_ad_account_pixels', 'meta_ads_get_pixel_stats', 'meta_ads_get_dataset_quality']) expect(body).toContain(tool)
+        expect(body).toContain('this connection is read only: say so')
+        expect(metaAds?.description).not.toMatch(/Rerun/)
+    })
+
     const compiled = catalog.filter(usesInstances).flatMap(manifest => manifest.authMethods.map(method => ({ slug: manifest.slug, methodId: method.id, manifest })))
 
     it.each(compiled)('keeps two accounts of $slug ($methodId) apart', ({ manifest, methodId }) => {
