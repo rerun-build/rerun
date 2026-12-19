@@ -1,7 +1,7 @@
 'use client'
 
 import { useBrand } from '@/components/brand/BrandProvider'
-import { exampleEmailDomain } from '@rerun/contracts'
+import { EMAIL_SHAPE, exampleEmailDomain } from '@rerun/contracts'
 import { useErrorText } from '@/hooks/useErrorText'
 import { inviteToWorkspaceAction } from '@/app/api/_actions/members.actions'
 import { createWorkspaceAction } from '@/app/api/_actions/workspace.actions'
@@ -27,8 +27,6 @@ import { z } from 'zod'
 type Step = 'Name' | 'Icon' | 'Team'
 
 const STEPS: readonly Step[] = BLOB_ILLUSTRATIONS.length > 0 ? ['Name', 'Icon', 'Team'] : ['Name', 'Team']
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 type FormValues = { name: string; iconFile: string; members: string[]; memberDraft: string }
 
@@ -73,7 +71,7 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
 
     const addMember = () => {
         const email = memberDraft.trim().toLowerCase()
-        if (!EMAIL_RE.test(email) || members.includes(email)) return
+        if (!EMAIL_SHAPE.test(email) || members.includes(email)) return
         form.setValue('members', [...members, email])
         form.setValue('memberDraft', '')
     }
@@ -186,7 +184,7 @@ export function CreateWorkspaceDialog({ open, onOpenChange }: { open: boolean; o
                                                     }}
                                                 />
                                             </div>
-                                            <Button type="button" variant="outline" onClick={addMember} disabled={!EMAIL_RE.test(memberDraft.trim().toLowerCase())}>
+                                            <Button type="button" variant="outline" onClick={addMember} disabled={!EMAIL_SHAPE.test(memberDraft.trim().toLowerCase())}>
                                                 {t('add')}
                                             </Button>
                                         </div>

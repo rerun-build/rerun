@@ -19,7 +19,7 @@ import type { EngineMcpServer } from '@/lib/engine/types'
 import { cn } from '@/lib/utils'
 import { parseArgLines, parsePairs, vaultMcpInputOf, type ServerForm } from '@/components/agent/mcp-server-form'
 import type { AddVaultMcpInput } from '@/lib/vault/types'
-import { MCP_SERVER_NAME_RE } from '@rerun/contracts'
+import { MCP_SERVER_NAME_RE, MCP_TRANSPORTS } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
 
@@ -200,7 +200,7 @@ export function McpServerEditor({
 
                 <Field label={t('transport')} helperText={transportHelper}>
                     <div className="flex gap-1 rounded-md border border-border p-0.5">
-                        {(['stdio', 'sse', 'http'] as const).map(option => (
+                        {MCP_TRANSPORTS.map(option => (
                             <button key={option} type="button" disabled={fieldsLocked} onClick={() => updateForm({ transport: option })} className={`flex-1 rounded px-2 py-1 text-xs transition-colors ${form.transport === option ? 'bg-accent text-foreground' : 'text-muted-foreground'}`}>
                                 {option}
                             </button>

@@ -7,7 +7,7 @@ import type { ActionSheetRequest, TextPromptRequest } from '@/components/ui/dial
 import { translatorFor } from '@/i18n/translator'
 import { fieldOutline } from '@/theme/field'
 import { useTheme } from '@/theme/theme'
-import { brand, controlSize, fonts, radius, spacing, withAlpha } from '@/theme/tokens'
+import { controlSize, fonts, radius, spacing, withAlpha } from '@/theme/tokens'
 
 export type { ActionSheetRequest, TextPromptRequest } from '@/components/ui/dialog-types'
 
@@ -129,7 +129,7 @@ function TextPrompt({ request }: { request: TextPromptRequest }) {
                     <TextInput ref={input} testID="prompt-input" value={text} onChangeText={setText} selectTextOnFocus accessibilityLabel={request.title} onSubmitEditing={submit} returnKeyType="done" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} placeholderTextColor={theme.mutedForeground} style={{ minHeight: controlSize.md.height, paddingHorizontal: spacing.md, borderRadius: controlSize.md.radius, ...fieldOutline(theme, { focused }), backgroundColor: theme.background, color: theme.foreground, fontFamily: fonts.regular, fontSize: 16 }} />
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: spacing.xs, marginTop: spacing.xs }}>
                         <DialogButton label={request.cancelLabel ?? t('actions.cancel')} color={theme.mutedForeground} onPress={cancel} />
-                        <DialogButton label={request.submitLabel ?? t('actions.done')} color={theme.scheme === 'dark' ? brand.soft : brand.base} onPress={submit} />
+                        <DialogButton label={request.submitLabel ?? t('actions.done')} color={theme.brandText} onPress={submit} />
                     </View>
                 </View>
             </View>

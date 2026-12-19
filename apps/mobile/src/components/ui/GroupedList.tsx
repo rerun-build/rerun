@@ -6,7 +6,7 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Switch } from '@/components/ui/Switch'
 import { useTheme } from '@/theme/theme'
-import { brand, radius, spacing } from '@/theme/tokens'
+import { radius, spacing } from '@/theme/tokens'
 
 export const GROUPED_ROW_HEIGHT = 52
 
@@ -160,7 +160,7 @@ export function CheckRow({ label, detail, icon, badge, checked, disabled, onPres
                     </AppText>
                 ) : null}
             </View>
-            <View style={{ width: 20, alignItems: 'center', paddingTop: detail ? 3 : 0 }}>{checked && <Icon name="check" size={16} bold color={theme.scheme === 'dark' ? brand.soft : brand.base} />}</View>
+            <View style={{ width: 20, alignItems: 'center', paddingTop: detail ? 3 : 0 }}>{checked && <Icon name="check" size={16} bold color={theme.brandText} />}</View>
         </Pressable>
     )
 }

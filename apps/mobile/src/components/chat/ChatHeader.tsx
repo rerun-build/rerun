@@ -15,7 +15,7 @@ import { Icon } from '@/components/ui/Icon'
 import type { Coworker } from '@/types/coworker'
 import { EASE_OUT, MOTION } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
-import { brand, fonts, spacing } from '@/theme/tokens'
+import { fonts, spacing } from '@/theme/tokens'
 
 const PILL_HEIGHT = GLASS_BUTTON_SIZE
 const AVATAR = 32
@@ -73,7 +73,7 @@ function ChatHeaderFace({ coworker, running, waiting = false, onPress }: { cowor
                 <GlassSurface colorScheme={theme.scheme} glassEffectStyle={glass} style={{ width: DISC, height: DISC, borderRadius: DISC / 2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                     <CoworkerAvatar coworker={{ ...coworker, status }} size={FACE} facing="right" />
                 </GlassSurface>
-                {waiting && <View accessibilityLabel={t('waitingOnYou')} style={{ position: 'absolute', top: 4, end: 4, width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: theme.background, backgroundColor: theme.scheme === 'dark' ? brand.soft : brand.base }} />}
+                {waiting && <View accessibilityLabel={t('waitingOnYou')} style={{ position: 'absolute', top: 4, end: 4, width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: theme.background, backgroundColor: theme.brandText }} />}
             </View>
             <GlassSurface colorScheme={theme.scheme} glassEffectStyle={glass} style={{ marginTop: -NAME_OVERLAP, height: NAME_PILL, maxWidth: 240, paddingHorizontal: spacing.lg, borderRadius: NAME_PILL / 2, justifyContent: 'center', overflow: 'hidden' }}>
                 <AppText numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ fontFamily: fonts.semibold, fontSize: 17, lineHeight: 22, letterSpacing: -0.3, color: theme.foreground }}>
@@ -125,7 +125,7 @@ function ConversationsButtons({ conversations, call }: { conversations?: { waiti
 function Badge({ count }: { count: string }) {
     const theme = useTheme()
     return (
-        <View pointerEvents="none" style={{ position: 'absolute', top: -2, end: -2, minWidth: BADGE, height: BADGE, paddingHorizontal: 4, borderRadius: BADGE / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.scheme === 'dark' ? brand.soft : brand.base }}>
+        <View pointerEvents="none" style={{ position: 'absolute', top: -2, end: -2, minWidth: BADGE, height: BADGE, paddingHorizontal: 4, borderRadius: BADGE / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.brandText }}>
             <AppText variant="caption" medium maxFontSizeMultiplier={1} style={{ color: theme.scheme === 'dark' ? '#16112e' : '#ffffff', fontSize: count.length > 2 ? 8 : 11, lineHeight: 13, fontVariant: ['tabular-nums'] }}>
                 {count}
             </AppText>
@@ -177,7 +177,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
             <AppText numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1, fontFamily: fonts.semibold, fontSize: 16, lineHeight: 20, letterSpacing: -0.2, color: theme.foreground }}>
                 {coworker.name}
             </AppText>
-            {waiting && <View accessibilityLabel={t('waitingOnYou')} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: theme.scheme === 'dark' ? brand.soft : brand.base }} />}
+            {waiting && <View accessibilityLabel={t('waitingOnYou')} style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: theme.brandText }} />}
         </GlassSurface>
     )
 

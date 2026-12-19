@@ -10,7 +10,7 @@ import { Icon } from '@/components/ui/Icon'
 import * as Haptics from '@/lib/haptics'
 import { searchCountries, type PhoneCountry } from '@/lib/phone'
 import { useTheme } from '@/theme/theme'
-import { brand, fonts, radius, spacing } from '@/theme/tokens'
+import { fonts, radius, spacing } from '@/theme/tokens'
 
 const ROW = 52
 
@@ -53,7 +53,7 @@ export default function PickCountry() {
                         <AppText variant="body" tone="muted">
                             +{item.callingCode}
                         </AppText>
-                        <View style={{ width: 18 }}>{item.code === country && <Icon name="check" size={16} bold color={theme.scheme === 'dark' ? brand.soft : brand.base} />}</View>
+                        <View style={{ width: 18 }}>{item.code === country && <Icon name="check" size={16} bold color={theme.brandText} />}</View>
                     </Pressable>
                 )}
             />

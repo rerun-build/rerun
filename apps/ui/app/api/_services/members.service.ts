@@ -1,4 +1,4 @@
-import { isWhiteLabel, ORGANIZATION_AUTHOR_ID, type MemberProfile } from '@rerun/contracts'
+import { EMAIL_SHAPE, isWhiteLabel, ORGANIZATION_AUTHOR_ID, type MemberProfile } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { after } from 'next/server'
 
@@ -23,13 +23,11 @@ import { emailTranslator } from '@rerun/emails/i18n'
 import { emitMemberEvent } from '@/lib/webhooks/hub-events'
 import { ROLE_OF_MEMBERSHIP, isAdminMembership, permissionsOfMembership, roleLabelOf } from '@/lib/auth/role-permissions'
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
 export const BOX_SCOPE_LABELS: Record<BoxScope, string> = { all: 'Every Box', assigned: 'Assigned Boxes' }
 export const INVITE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
 export function isEmailAddress(value: string): boolean {
-    return EMAIL_RE.test(value)
+    return EMAIL_SHAPE.test(value)
 }
 
 type MemberIdentity = { email: string | null; name: string | null; avatarUrl: string | null }

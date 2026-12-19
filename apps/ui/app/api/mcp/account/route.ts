@@ -1,4 +1,5 @@
-import { bearerToken, handleAccountMcp } from '@/lib/mcp/account-rpc'
+import { handleAccountMcp } from '@/lib/mcp/account-rpc'
+import { bearerToken } from '@/lib/secure-compare'
 
 export const dynamic = 'force-dynamic'
 

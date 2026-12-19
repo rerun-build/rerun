@@ -1,9 +1,7 @@
-import { isRecord, MCP_SERVER_NAME_RE } from '@rerun/contracts'
+import { isRecord, MCP_SERVER_NAME_RE, type McpTransport } from '@rerun/contracts'
 
 // Reads the JSON people copy from an MCP server's README (Claude Desktop, Cursor, Claude Code,
 // VS Code, Windsurf) and returns the servers it holds, ready to fill the MCP server forms.
-
-export type McpTransport = 'stdio' | 'sse' | 'http'
 
 export type ParsedMcpServer = {
     name: string

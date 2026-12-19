@@ -7,7 +7,7 @@ import { Card, Separator } from '@/components/ui/GroupedList'
 import { GlassStatus } from '@/components/ui/GlassStatus'
 import { Icon } from '@/components/ui/Icon'
 import { useTheme } from '@/theme/theme'
-import { brand, radius, spacing } from '@/theme/tokens'
+import { radius, spacing } from '@/theme/tokens'
 
 import type { Connector, RowState } from './connectors-model'
 import { ConnectorLogo } from './ConnectorLogo'
@@ -20,7 +20,7 @@ export const ROW_INSET = spacing.lg + ROW_LOGO + ROW_GAP
 function RowEnd({ state, busy }: { state: RowState; busy: boolean }) {
     const theme = useTheme()
     const t = useTranslations('mobileConnectors.row')
-    const brandText = theme.scheme === 'dark' ? brand.soft : brand.base
+    const brandText = theme.brandText
     if (busy) return <ActivityIndicator color={theme.mutedForeground} />
     if (state.action === 'added') return <GlassStatus size="sm" label={t('added')} />
     if (state.action === 'open') return <Icon name="chevron-right" size={14} color={theme.mutedForeground} />

@@ -53,11 +53,6 @@ async function bindCreatedAgent(key: AuthenticatedApiKey, out: unknown): Promise
     throw new Error('This import key already created its coworker. Keep writing to that one.')
 }
 
-export function bearerToken(req: Request): string {
-    const header = req.headers.get('authorization') ?? ''
-    return header.startsWith('Bearer ') ? header.slice(7) : ''
-}
-
 // A script that provisions a workspace calls a few tools a second at most: past this, it is a loop.
 const workspaceCalls = minuteWindow(600, key => console.warn('[mcp-account] a workspace is over its tool calls of the minute', { workspaceId: key }))
 

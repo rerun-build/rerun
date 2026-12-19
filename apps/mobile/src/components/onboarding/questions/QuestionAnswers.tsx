@@ -12,7 +12,7 @@ import { Card, CheckRow, Separator } from '@/components/ui/GroupedList'
 import { GlassStatus } from '@/components/ui/GlassStatus'
 import { SearchField } from '@/components/ui/SearchField'
 import { useTheme } from '@/theme/theme'
-import { brand, fonts, spacing } from '@/theme/tokens'
+import { fonts, spacing } from '@/theme/tokens'
 
 import type { InviteRefusal, SectorAnswer } from './useQuestions'
 
@@ -108,7 +108,7 @@ export function NotificationsAnswer() {
 export function TeamAnswers({ typed, invites, inviting, refusal, onType, onInvite }: { typed: string; invites: string[]; inviting: boolean; refusal: InviteRefusal | null; onType: (text: string) => void; onInvite: () => void }) {
     const theme = useTheme()
     const t = useTranslations('mobileOnboarding.questions.team')
-    const brandText = theme.scheme === 'dark' ? brand.soft : brand.base
+    const brandText = theme.brandText
     const ready = looksLikeEmail(typed)
     return (
         <View style={{ gap: spacing.sm }}>
