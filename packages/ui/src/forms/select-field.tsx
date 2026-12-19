@@ -6,6 +6,7 @@ import { Popover as PopoverPrimitive } from 'radix-ui'
 import { cn } from '../cn'
 import { Check, ChevronDown } from '../icons'
 import { Field } from './field'
+import { FIELD_HEIGHT, useFieldList, useFieldSurface } from './field-surface'
 import { useKitTranslations } from '../locale'
 
 interface SelectFieldProps {
@@ -21,6 +22,8 @@ interface SelectFieldProps {
 
 export function SelectField({ options, value, onChange, label, optional, helperText, placeholder, disabled }: SelectFieldProps) {
     const t = useKitTranslations()
+    const surface = useFieldSurface('trigger')
+    const list = useFieldList()
     const [open, setOpen] = React.useState(false)
 
     const handleSelect = (option: string) => {
@@ -36,7 +39,9 @@ export function SelectField({ options, value, onChange, label, optional, helperT
                         type="button"
                         disabled={disabled}
                         className={cn(
-                            'flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50',
+                            'flex w-full items-center justify-between gap-2 pe-2.5 ps-3 text-sm',
+                            FIELD_HEIGHT.default,
+                            surface,
                             !value && 'text-muted-foreground',
                         )}
                     >
@@ -48,8 +53,8 @@ export function SelectField({ options, value, onChange, label, optional, helperT
                 <PopoverPrimitive.Portal>
                     <PopoverPrimitive.Content
                         align="start"
-                        sideOffset={6}
-                        className="z-50 w-[var(--radix-popover-trigger-width)] overflow-hidden rounded-lg border border-input bg-popover p-1 text-popover-foreground shadow-md outline-none"
+                        sideOffset={list.sideOffset}
+                        className={cn('z-50 w-[var(--radix-popover-trigger-width)] overflow-hidden', list.content)}
                     >
                         <div className="max-h-64 overflow-y-auto">
                             {options.map(option => {
@@ -58,14 +63,12 @@ export function SelectField({ options, value, onChange, label, optional, helperT
                                     <button
                                         key={option}
                                         type="button"
+                                        data-checked={selected}
                                         onClick={() => handleSelect(option)}
-                                        className={cn(
-                                            'flex w-full items-center justify-between rounded-md px-2.5 py-2 text-start text-sm transition-colors',
-                                            selected ? 'text-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                                        )}
+                                        className={cn(list.item, list.itemHover, 'ps-8')}
                                     >
                                         {option}
-                                        {selected && <Check className="size-4 text-primary" />}
+                                        {selected && <Check className="absolute start-2.5 size-4" />}
                                     </button>
                                 )
                             })}

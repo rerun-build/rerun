@@ -3,10 +3,14 @@
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy, arrayMove, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from './command'
+import { Command as CommandPrimitive } from 'cmdk'
+import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from './command'
 import { Popover, PopoverContent, PopoverTrigger } from './popover'
 import { cn } from '../cn'
-import { ChevronsUpDownIcon, GripVerticalIcon, XIcon } from '../icons'
+import { CheckboxMark } from './checkbox'
+import { useFieldList, useFieldSurface } from './field-surface'
+import { CHIP_LAYER } from '../primitives/chip-layer'
+import { ChevronsUpDownIcon, GripVerticalIcon, SearchIcon, XIcon } from '../icons'
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { useKitTranslations } from '../locale'
 
@@ -46,6 +50,8 @@ export function Combobox(props: SingleProps | MultiProps) {
         disabled,
         className,
     } = props
+    const surface = useFieldSurface('trigger')
+    const list = useFieldList()
     const [open, setOpen] = useState(false)
     const triggerRef = useRef<HTMLButtonElement>(null)
     const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null)
@@ -104,7 +110,8 @@ export function Combobox(props: SingleProps | MultiProps) {
                     type="button"
                     disabled={disabled}
                     className={cn(
-                        'flex min-h-8 w-full items-center justify-between gap-2 rounded-md border border-input bg-transparent px-3 py-1 text-sm transition-colors hover:bg-muted aria-expanded:bg-muted disabled:cursor-not-allowed disabled:opacity-50',
+                        'flex min-h-9 w-full items-center justify-between gap-2 py-1 pe-2.5 ps-3 text-sm',
+                        surface,
                         className,
                     )}
                 >
@@ -115,7 +122,7 @@ export function Combobox(props: SingleProps | MultiProps) {
                             {selected.map(option => (
                                 <span
                                     key={option.value}
-                                    className="flex max-w-full items-center gap-1 rounded-sm border border-border/60 bg-background/50 py-0.5 pe-1 ps-1.5 text-xs"
+                                    className="flex max-w-full items-center gap-1 rounded-md bg-foreground/8 py-0.5 pe-1.5 ps-2 text-xs font-medium"
                                 >
                                     <span className="truncate">{option.label}</span>
                                     <span
@@ -139,16 +146,19 @@ export function Combobox(props: SingleProps | MultiProps) {
                             <span className="truncate">{selected[0].label}</span>
                         </span>
                     )}
-                    <ChevronsUpDownIcon className="size-3.5 shrink-0 opacity-50" />
+                    <ChevronsUpDownIcon className="size-4 shrink-0 text-muted-foreground" />
                 </button>
             </PopoverTrigger>
-            <PopoverContent container={portalContainer} align="start" className="w-(--radix-popover-trigger-width) p-0">
-                <Command>
-                    <CommandInput placeholder={searchPlaceholder} className="h-8 text-sm" />
-                    <CommandList className="mt-1 border-t border-border/50">
+            <PopoverContent container={portalContainer} align="start" sideOffset={list.sideOffset} className={cn('w-(--radix-popover-trigger-width) gap-0 overflow-hidden', list.content)}>
+                <Command className="rounded-none! bg-transparent p-0">
+                    <div className={list.search}>
+                        <SearchIcon className="size-4 shrink-0" />
+                        <CommandPrimitive.Input placeholder={searchPlaceholder} className="h-full w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground" />
+                    </div>
+                    <CommandList>
                         <CommandEmpty>{emptyText}</CommandEmpty>
                         {props.multiple && selected.length > 0 && (
-                            <CommandGroup heading={t('forms.combobox.selected')} className="border-b border-border/50">
+                            <CommandGroup heading={t('forms.combobox.selected')} className="border-b border-foreground/6 p-0 pb-1 **:[[cmdk-group-heading]]:px-2.5">
                                 <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
                                     <SortableContext items={props.value} strategy={verticalListSortingStrategy}>
                                         {selected.map((option, index) => (
@@ -164,7 +174,7 @@ export function Combobox(props: SingleProps | MultiProps) {
                             </CommandGroup>
                         )}
                         {visibleGroups.map(group => (
-                            <CommandGroup key={group.id} heading={group.heading}>
+                            <CommandGroup key={group.id} heading={group.heading} className="p-0 pt-1 **:[[cmdk-group-heading]]:px-2.5">
                                 {group.options.map(option => (
                                     <CommandItem
                                         key={option.value}
@@ -173,7 +183,7 @@ export function Combobox(props: SingleProps | MultiProps) {
                                         onSelect={() => onSelectOption(option.value)}
                                         disabled={option.disabled}
                                         data-checked={!props.multiple && selectedValues.includes(option.value) ? 'true' : undefined}
-                                        className={cn('gap-2.5 py-1.5', props.multiple && '[&>svg:last-child]:hidden')}
+                                        className={cn(list.item, props.multiple && '[&>svg:last-child]:hidden')}
                                     >
                                         {props.multiple && <SelectionBox />}
                                         {option.leading}
@@ -192,6 +202,7 @@ export function Combobox(props: SingleProps | MultiProps) {
 
 function SortableSelectedItem({ option, order, onSelect }: { option: ComboboxOption; order: number; onSelect: () => void }) {
     const t = useKitTranslations()
+    const list = useFieldList()
     const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: option.value })
     const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.5 : 1 }
     return (
@@ -200,7 +211,7 @@ function SortableSelectedItem({ option, order, onSelect }: { option: ComboboxOpt
                 value={option.value}
                 keywords={option.keywords ?? [option.label]}
                 onSelect={onSelect}
-                className="gap-2.5 py-1.5 [&>svg:last-child]:hidden"
+                className={cn(list.item, '[&>svg:last-child]:hidden')}
             >
                 <SelectionBox order={order} />
                 {option.leading}
@@ -220,29 +231,16 @@ function SortableSelectedItem({ option, order, onSelect }: { option: ComboboxOpt
     )
 }
 
+// The box of a multiple choice wears the Checkbox's chips: the neutral one while unpicked, the
+// green one with its rank once picked, since the picked options keep an order.
 function SelectionBox({ order }: { order?: number }) {
+    if (order == null) return <CheckboxMark size="sm" checked={false} />
     return (
-        <span
-            className={cn(
-                'relative flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-[5px] border transition-all duration-150',
-                order
-                    ? 'border-border bg-primary/5 text-[11px] font-semibold tabular-nums text-foreground group-data-selected/command-item:border-foreground/25 group-data-selected/command-item:bg-background'
-                    : 'border-input group-data-selected/command-item:border-foreground/25',
-            )}
-        >
-            {order != null && (
-                <>
-                    <span
-                        aria-hidden
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                            background:
-                                'radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18), rgba(255,255,255,0.04) 45%, transparent 70%)',
-                        }}
-                    />
-                    <span className="relative z-10">{order}</span>
-                </>
-            )}
+        <span className="badge-beam badge-beam--green relative flex size-4 shrink-0 items-center justify-center rounded-[5px] text-[10px] font-semibold text-(--badge-fg) tabular-nums">
+            <span aria-hidden className={CHIP_LAYER}>
+                <span className="border-beam badge-fade-ring" />
+            </span>
+            <span className="relative">{order}</span>
         </span>
     )
 }

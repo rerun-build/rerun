@@ -4,8 +4,10 @@ import * as React from 'react'
 import { Popover as PopoverPrimitive } from 'radix-ui'
 
 import { cn } from '../cn'
-import { Check, ChevronDown, SearchIcon, XIcon } from '../icons'
+import { ChevronDown, SearchIcon, XIcon } from '../icons'
 import { Field } from './field'
+import { CheckboxMark } from './checkbox'
+import { useFieldList, useFieldSurface } from './field-surface'
 import { useKitTranslations } from '../locale'
 
 interface MultiSelectProps {
@@ -23,6 +25,8 @@ interface MultiSelectProps {
 
 export function MultiSelect({ options, optionLabel = option => option, value, onChange, label, optional, helperText, placeholder, disabled }: MultiSelectProps) {
     const t = useKitTranslations()
+    const surface = useFieldSurface('trigger')
+    const list = useFieldList()
     const [open, setOpen] = React.useState(false)
     const [query, setQuery] = React.useState('')
 
@@ -51,14 +55,15 @@ export function MultiSelect({ options, optionLabel = option => option, value, on
                         type="button"
                         disabled={disabled}
                         className={cn(
-                            'flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-input bg-background px-2 py-1.5 text-start outline-none transition-all focus:border-primary focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:opacity-50',
+                            'flex min-h-9 w-full flex-wrap items-center gap-1.5 py-1 pe-2.5 ps-2 text-start',
+                            surface,
                         )}
                     >
                         {value.length === 0 ? (
                             <span className="px-1 text-sm text-muted-foreground">{placeholder ?? t('forms.select')}</span>
                         ) : (
                             value.map(item => (
-                                <span key={item} className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-foreground">
+                                <span key={item} className="inline-flex items-center gap-1 rounded-md bg-foreground/8 px-2 py-0.5 text-xs font-medium text-foreground">
                                     {optionLabel(item)}
                                     <span
                                         role="button"
@@ -82,10 +87,10 @@ export function MultiSelect({ options, optionLabel = option => option, value, on
                 <PopoverPrimitive.Portal>
                     <PopoverPrimitive.Content
                         align="start"
-                        sideOffset={6}
-                        className="z-50 w-[var(--radix-popover-trigger-width)] overflow-hidden rounded-lg border border-input bg-popover p-1 text-popover-foreground shadow-md outline-none"
+                        sideOffset={list.sideOffset}
+                        className={cn('z-50 w-[var(--radix-popover-trigger-width)] overflow-hidden', list.content)}
                     >
-                        <div className="flex items-center gap-2 border-b border-input px-2.5 pb-2 pt-1">
+                        <div className={list.search}>
                             <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
                             <input
                                 autoFocus
@@ -96,24 +101,16 @@ export function MultiSelect({ options, optionLabel = option => option, value, on
                             />
                         </div>
 
-                        <div className="mt-1 max-h-56 overflow-y-auto py-1">
+                        <div className="max-h-56 overflow-y-auto">
                             {filtered.length === 0 ? (
                                 <p className="px-3 py-6 text-center text-sm text-muted-foreground">{t('forms.noResults')}</p>
                             ) : (
                                 filtered.map(option => {
                                     const selected = value.includes(option)
                                     return (
-                                        <button
-                                            key={option}
-                                            type="button"
-                                            onClick={() => toggle(option)}
-                                            className={cn(
-                                                'flex w-full items-center justify-between rounded-md px-2.5 py-2 text-start text-sm transition-colors',
-                                                selected ? 'text-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                                            )}
-                                        >
-                                            {optionLabel(option)}
-                                            {selected && <Check className="size-4 text-primary" />}
+                                        <button key={option} type="button" aria-pressed={selected} data-checked={selected} onClick={() => toggle(option)} className={cn(list.item, list.itemHover)}>
+                                            <CheckboxMark size="sm" checked={selected} />
+                                            <span className="min-w-0 flex-1 truncate">{optionLabel(option)}</span>
                                         </button>
                                     )
                                 })

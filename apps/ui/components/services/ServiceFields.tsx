@@ -69,7 +69,7 @@ export function ServiceFields({ inputs, values, onChange, faulty, readOnly }: Se
                     </label>
                     {field.type === 'select' ? (
                         <Select value={values[field.key] ?? ''} onValueChange={v => onChange(field.key, v)}>
-                            <SelectTrigger className="h-8 w-full text-sm">
+                            <SelectTrigger className="w-full">
                                 <SelectValue placeholder={field.placeholder ?? t('selectPlaceholder')} />
                             </SelectTrigger>
                             <SelectContent>

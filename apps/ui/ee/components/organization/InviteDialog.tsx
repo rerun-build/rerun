@@ -83,7 +83,7 @@ function InviteForm({ title, roles, onInvite, hold, onClose }: Omit<InviteDialog
                 </Field>
                 <Field label={t('role')} htmlFor="invite-role">
                     <Select value={role} onValueChange={setRole}>
-                        <SelectTrigger id="invite-role" className="w-full data-[size=default]:h-10">
+                        <SelectTrigger id="invite-role" className="w-full">
                             <SelectValue>{roles.find(option => option.value === role)?.label}</SelectValue>
                         </SelectTrigger>
                         <SelectContent position="popper" className="w-(--radix-select-trigger-width)">

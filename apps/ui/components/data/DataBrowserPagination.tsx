@@ -35,7 +35,7 @@ export function DataBrowserPagination({ pageIndex, pageSize, shown, total, onPag
             </span>
             <span className="flex items-center gap-1">
                 <Select value={String(pageSize)} onValueChange={value => onPageSizeChange(Number(value))}>
-                    <SelectTrigger size="sm" aria-label={t('rowsPerPage')} className="h-6 w-auto gap-1 border-transparent bg-transparent px-1.5 text-[11px] shadow-none hover:bg-accent dark:bg-transparent">
+                    <SelectTrigger size="sm" aria-label={t('rowsPerPage')} variant="ghost" className="h-6 w-auto gap-1 px-1.5 text-[11px]">
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

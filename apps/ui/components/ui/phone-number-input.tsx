@@ -4,7 +4,7 @@ import { Field } from '@/components/ui/field'
 import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover'
 import { countryDialling, countryFlag, exampleNationalNumber, formatAsTyped, readTypedPhone, searchCountries } from '@/lib/phone/normalize'
 import { cn } from '@/lib/utils'
-import { useDialogPortalContainer } from '@rerun/ui/forms'
+import { FIELD_HEIGHT, useDialogPortalContainer, useFieldList, useFieldSurface } from '@rerun/ui/forms'
 import { getCountryCallingCode, type CountryCode } from 'libphonenumber-js/min'
 import { useLocale, useTranslations } from 'next-intl'
 import { forwardRef, useEffect, useId, useImperativeHandle, useMemo, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type KeyboardEvent, type ReactNode } from 'react'
@@ -25,6 +25,8 @@ type PhoneNumberInputProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'value'
 export const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(({ label, labelTrailing, value, onChange, country, onCountryChange, onKeyDown, disabled, ...props }, ref) => {
     const t = useTranslations('ui.phone')
     const listId = useId()
+    const surface = useFieldSurface('within')
+    const list = useFieldList()
     // Null while the code is at rest, a string (possibly empty) while it is being searched.
     const [query, setQuery] = useState<string | null>(null)
     const [activeIndex, setActiveIndex] = useState(0)
@@ -109,14 +111,14 @@ export const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputPro
                     <div
                         ref={boxRef}
                         dir="ltr"
-                        className="flex h-10 w-full items-center rounded-lg border border-input bg-background text-base transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary has-[input[aria-invalid=true]]:border-destructive has-[input[aria-invalid=true]]:focus-within:ring-destructive md:text-sm"
+                        className={cn('flex w-full items-center text-base md:text-sm', FIELD_HEIGHT.default, surface)}
                     >
                         <label className="group flex h-full shrink-0 cursor-text items-center gap-1.5 pe-1.5 ps-3 has-disabled:cursor-not-allowed has-disabled:opacity-50">
                             <span ref={dialogProbeRef} key={country} aria-hidden className="animate-in text-base leading-none duration-200 fade-in-0 slide-in-from-bottom-1">
                                 {countryFlag(country)}
                             </span>
                             {/* The hidden twin gives the code its width, the input lies over it. */}
-                            <span className="relative inline-grid border-b border-dotted border-transparent transition-colors duration-200 group-hover:border-muted-foreground group-focus-within:border-primary">
+                            <span className="relative inline-grid border-b border-dotted border-transparent transition-colors duration-200 group-hover:border-muted-foreground group-focus-within:border-foreground">
                                 <span aria-hidden className="invisible whitespace-pre tabular-nums">
                                     {query || currentCode}
                                 </span>
@@ -159,7 +161,8 @@ export const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputPro
                 <PopoverContent
                     container={portalContainer}
                     align="start"
-                    className="w-(--radix-popover-trigger-width) p-1"
+                    sideOffset={list.sideOffset}
+                    className={cn('w-(--radix-popover-trigger-width) gap-0', list.content)}
                     onOpenAutoFocus={event => event.preventDefault()}
                     onCloseAutoFocus={event => event.preventDefault()}
                     onInteractOutside={event => {
@@ -176,7 +179,7 @@ export const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputPro
                                 onMouseDown={event => event.preventDefault()}
                                 onMouseMove={() => setActiveIndex(index)}
                                 onClick={() => pick(candidate.code)}
-                                className={cn('flex cursor-default items-center gap-2.5 rounded-sm px-2 py-1.5 text-sm select-none', index === activeIndex && 'bg-muted')}
+                                className={cn(list.item, 'text-foreground')}
                             >
                                 <span aria-hidden className="text-base leading-none">
                                     {countryFlag(candidate.code)}

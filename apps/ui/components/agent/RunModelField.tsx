@@ -107,7 +107,7 @@ export function RunModelField({ id, value, onChange, availableGroups, helperText
     return (
         <Field label={t('label')} htmlFor={id} helperText={value.smartRoute && !value.smartRoute.name && !value.model ? t('smartRoutingHint') : helperText}>
             <Select value={encode(value)} onValueChange={pick} disabled={disabled}>
-                <SelectTrigger id={id} className="h-8 w-full text-sm">
+                <SelectTrigger id={id} className="w-full">
                     <SelectValue placeholder={t('placeholder')}>{triggerLabel}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>

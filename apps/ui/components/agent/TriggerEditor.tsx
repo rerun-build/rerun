@@ -77,7 +77,7 @@ function TriggerVerificationFields({ agentId, draft, onChange, deliveryHeader, o
         <>
             <Field label={t('verification')} htmlFor="trigger-verification" helperText={modeHelper}>
                 <Select value={draft.mode} onValueChange={mode => set({ mode: mode as VerificationMode })} disabled={disabled}>
-                    <SelectTrigger id="trigger-verification" className="h-8 w-full text-sm">
+                    <SelectTrigger id="trigger-verification" className="w-full">
                         <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -91,7 +91,7 @@ function TriggerVerificationFields({ agentId, draft, onChange, deliveryHeader, o
             {draft.mode !== 'none' && (
                 <Field label={t('secret')} htmlFor="trigger-secret" helperText={secretHelper}>
                     <Select value={draft.secret} onValueChange={secret => set({ secret })} disabled={disabled || choices.length === 0}>
-                        <SelectTrigger id="trigger-secret" className={cn('h-8 w-full text-sm', draft.secret && 'font-mono')} aria-invalid={detached || undefined}>
+                        <SelectTrigger id="trigger-secret" className={cn('w-full', draft.secret && 'font-mono')} aria-invalid={detached || undefined}>
                             <SelectValue placeholder={t('secretPlaceholder')} />
                         </SelectTrigger>
                         <SelectContent>

@@ -47,7 +47,7 @@ function PersonLine<Role extends string>({ person, roles, labelOf, removeDescrip
             </div>
             <TooltipDisabledReason reason={lockedReason}>
                 <Select value={person.role} onValueChange={role => onRoleChange(role as Role)} disabled={!!lockedReason}>
-                    <SelectTrigger aria-label={t('role', { name })} className="border-transparent bg-transparent shadow-none hover:bg-muted dark:bg-transparent">
+                    <SelectTrigger variant="ghost" aria-label={t('role', { name })}>
                         <SelectValue>{labelOf(person.role)}</SelectValue>
                     </SelectTrigger>
                     <SelectContent position="popper" align="end">

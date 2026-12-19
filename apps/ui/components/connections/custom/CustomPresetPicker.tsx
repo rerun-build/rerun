@@ -22,7 +22,7 @@ export function CustomPresetPicker({ id, presets, selected, onPick }: CustomPres
     return (
         <Field label={t('server')} htmlFor={id}>
             <Select value={selected ?? OTHER} onValueChange={pick}>
-                <SelectTrigger id={id} className="h-8 w-full text-sm">
+                <SelectTrigger id={id} className="w-full">
                     <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

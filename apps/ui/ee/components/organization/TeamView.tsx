@@ -99,10 +99,10 @@ function InviteForm({ reason, onInvite }: { reason?: string; onInvite: TeamViewP
                         setDraft(event.target.value)
                         setError(null)
                     }}
-                    className="h-9 min-w-0 flex-1 basis-56"
+                    className="min-w-0 flex-1 basis-56"
                 />
                 <Select value={role} onValueChange={next => setRole(next as OrganizationRole)} disabled={!!reason}>
-                    <SelectTrigger aria-label={t('invite.role')} className="data-[size=default]:h-9">
+                    <SelectTrigger aria-label={t('invite.role')}>
                         <SelectValue>{t(`roles.${role}`)}</SelectValue>
                     </SelectTrigger>
                     <SelectContent position="popper" align="end">
