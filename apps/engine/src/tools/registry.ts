@@ -45,7 +45,7 @@ import { guardText, type UntrustedGuard } from '../security/guard.js'
 import { untrustedSourceOf } from '../security/tool-sources.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpSearchTool, mcpToolCatalog, mcpToolsAreDeferred, type McpCatalogEntry } from './mcp-search.js'
 import { mcpCallTool } from './mcp-wire.js'
-import { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, type HeldGroup } from './tool-search.js'
+import { MAX_SENT_TOOLS, NO_MCP, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, type HeldGroup, type McpReach } from './tool-search.js'
 import { onDemandFamilyNote, switchedOffFamilies, type CapabilityKey } from './catalog.js'
 import { productText } from '../brand/brand.js'
 import { CLI_PROVIDERS } from '../agents/providers.js'
@@ -241,17 +241,27 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
 
     // The connections are the pool's, kept across runs: the run's close leaves them open.
     let heldBackMcp: McpCatalogEntry[] | undefined
+    let mcpReach: McpReach = NO_MCP
     if (!CLI_PROVIDERS.has(ctx.provider) && agentMcpServers(ctx.agent).length > 0) {
         const pooled = await pooledMcpServers(ctx.agent)
         const servers = config.readOnly ? pooled.map(readingMcp) : pooled
         const mcpTools = pooledMcpToolSet(servers)
-        for (const server of servers) for (const t of server.tools) mcpToolServers.set(mcpToolNameFor(undefined, server.name, t.name), server.name)
+        const listed: McpReach['tools'] = []
+        for (const server of servers) {
+            for (const t of server.tools) {
+                const name = mcpToolNameFor(undefined, server.name, t.name)
+                mcpToolServers.set(name, server.name)
+                listed.push({ name, server: server.name, tool: t.name })
+            }
+        }
+        mcpReach = { tools: listed, held: false }
         Object.assign(tools, mcpTools)
         // Too heavy to ride along on every step, or too many for the list a provider takes: the model
         // finds them with a search and runs them through one call, both always in its list. A refusal
         // of a tool it is not sent carries the schema it may not have read.
         if (mcpToolsAreDeferred(mcpTools) || Object.keys(tools).length - heldOwn + ownRouting > MAX_SENT_TOOLS) {
             heldBackMcp = mcpToolCatalog(servers).filter(entry => !ROUTING_TOOL_NAMES.has(entry.name))
+            mcpReach = { tools: heldBackMcp, held: true }
             Object.assign(tools, pooledMcpToolSet(servers, true), mcpSearchTool(heldBackMcp), mcpCallTool())
         }
     }
@@ -261,7 +271,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const inList = (name: string): boolean => Object.hasOwn(tools, name) && !heldNames.has(name) && !heldMcpNames.has(name)
     const offFamilyOf = new Map(switchedOffFamilies(config).flatMap(({ name: family, tools: names }) => names.map(name => [name, family] as const)))
     const switchedOff = (name: string): string | null => offFamilyOf.get(name) ?? null
-    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools, heldLog), bridged ? {} : toolCallTool(inList, name => heldMcpNames.has(name), switchedOff, heldLog))
+    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools, heldLog, mcpReach), bridged ? {} : toolCallTool(inList, mcpReach, switchedOff, heldLog))
 
     const sent = Object.keys(tools).length - heldOwn - (heldBackMcp?.length ?? 0)
     if (!bridged && sent > MAX_SENT_TOOLS) ctx.logger.warn({ agent: ctx.agent.id, sent }, 'more tools sent than a chat completions provider takes')

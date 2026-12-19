@@ -2,7 +2,7 @@ import { createOpenAI } from '@ai-sdk/openai'
 import { asSchema, generateText, tool } from 'ai'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, toolWire, toolsOnDemandNote } from './tool-search.js'
+import { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, type McpReach, bridgedToolCallTool, checkingItsArguments, heldGroup, heldToolsOf, toolCallTool, toolSearchTool, toolWire, toolsOnDemandNote } from './tool-search.js'
 
 const built = (description: string, shape: Record<string, z.ZodType> = {}) => tool({ description, inputSchema: z.object(shape), execute: async () => 'ok' })
 const groups = [
@@ -18,6 +18,17 @@ const groups = [
 ]
 
 const search = (input: Record<string, unknown>) => toolSearchTool(groups)[TOOL_SEARCH_TOOL].execute!(input, { toolCallId: 'c', messages: [] }) as Promise<Record<string, any>>
+const HELD_LINEAR: McpReach = { tools: [{ name: 'linear_list_issues', server: 'linear', tool: 'list_issues' }], held: true }
+// The server of RER-1443: a small one, whose tools are in the list.
+const REPLIENT = 'replient-community-manager-nur-kommentar-lesen'
+const LISTED_MCP: McpReach = {
+    tools: [
+        { name: `${REPLIENT}_get_account`, server: REPLIENT, tool: 'get_account' },
+        { name: `${REPLIENT}_list_comments`, server: REPLIENT, tool: 'list_comments' },
+        { name: 'notion_get_account', server: 'notion', tool: 'get_account' },
+    ],
+    held: false,
+}
 
 describe('heldGroup', () => {
     it('keeps for each tool the description and the input schema the model would have been sent', () => {
@@ -84,7 +95,7 @@ describe('tool_search', () => {
 describe('tool_call', () => {
     const callTool = toolCallTool(
         name => name === 'fs_read',
-        name => name === 'linear_list_issues',
+        HELD_LINEAR,
         name => (name === 'shell_exec' ? 'shell' : null),
     )[TOOL_CALL_TOOL]
     const call = (asked: string) => callTool.execute!({ tool: asked }, { toolCallId: 'c', messages: [] }) as Promise<{ error: string }>
@@ -115,6 +126,97 @@ describe('tool_call', () => {
         expect(error).toContain('"shell_exec" belongs to shell, a capability a person switched off for you. Nothing was run.')
         expect(error).toContain('switch it back on in your Capabilities')
         expect(error).not.toContain('None of your tools')
+    })
+})
+
+// RER-1443: a small model took an MCP server for a group, then went round in circles until it gave up.
+describe('an MCP server asked for through tool_search and tool_call', () => {
+    const options = { toolCallId: 'c', messages: [] }
+    const searchWith = (mcp: McpReach, input: Record<string, unknown>) => toolSearchTool(groups, undefined, mcp)[TOOL_SEARCH_TOOL].execute!(input, options) as Promise<{ tools: { name: string }[]; note: string }>
+    const callWith = (mcp: McpReach, asked: string) => toolCallTool(name => mcp.tools.some(ref => ref.name === name && !mcp.held), mcp)[TOOL_CALL_TOOL].execute!({ tool: asked }, options) as Promise<{ error: string }>
+
+    it('gives the exact names of the tools of a server asked for as a group, to call directly', async () => {
+        const found = await searchWith(LISTED_MCP, { query: 'get_account list_comments', group: REPLIENT })
+        expect(found.tools).toEqual([])
+        expect(found.note).toContain(`"${REPLIENT}" is one of your MCP servers, not a group of tool_search.`)
+        expect(found.note).toContain('already in your tool list: call each one directly')
+        expect(found.note).toContain(`${REPLIENT}_get_account, ${REPLIENT}_list_comments.`)
+        expect(found.note).not.toContain('notion_get_account')
+    })
+
+    it('takes the start of a server name as a group, and its whole name as a query', async () => {
+        expect((await searchWith(LISTED_MCP, { query: 'get_account', group: 'replient' })).note).toContain(`"${REPLIENT}" is one of your MCP servers`)
+        expect((await searchWith(LISTED_MCP, { query: REPLIENT })).note).toContain(`${REPLIENT}_get_account, ${REPLIENT}_list_comments.`)
+        expect((await searchWith(LISTED_MCP, { query: 'replient' })).note).not.toContain('is one of your MCP servers')
+    })
+
+    it('points tools named in the query, by any of their names, to the names to call', async () => {
+        const full = await searchWith(LISTED_MCP, { query: `${REPLIENT}_get_account ${REPLIENT}_list_comments`, group: '' })
+        expect(full).toMatchObject({ tools: [], note: expect.stringContaining(`Their exact names: ${REPLIENT}_get_account, ${REPLIENT}_list_comments.`) })
+        expect((await searchWith(LISTED_MCP, { query: 'list_comments' })).note).toContain(`${REPLIENT}_list_comments`)
+        expect((await searchWith(LISTED_MCP, { query: 'get_account' })).note).toContain(`your MCP servers "${REPLIENT}", "notion"`)
+        const mixed = await searchWith(LISTED_MCP, { query: 'schedule_list list_comments' })
+        expect(mixed.tools.map((t: { name: string }) => t.name)).toContain('schedule_list')
+        expect(mixed.note).toContain(`${REPLIENT}_list_comments`)
+    })
+
+    it('still ranks the tools held back for words, one of which is the short name of an MCP tool', async () => {
+        const WORDY_MCP: McpReach = {
+            tools: [
+                { name: 'web_create', server: 'web', tool: 'create' },
+                { name: 'web_fetch', server: 'web', tool: 'fetch' },
+            ],
+            held: false,
+        }
+        const ranked = await searchWith(WORDY_MCP, { query: 'create webhook' })
+        expect(ranked.tools.map(t => t.name)).toContain('trigger_create')
+        expect(ranked.note).toContain('Their exact names: web_create.')
+        const nothing = await searchWith(WORDY_MCP, { query: 'fetch invoice' })
+        expect(nothing.tools).toEqual([])
+        expect(nothing.note).toContain('No tool matches these words.')
+        expect(nothing.note).toContain('Their exact names: web_fetch.')
+    })
+
+    it('reads MCP names quoted, in backticks, as a JSON array or in another case', async () => {
+        for (const query of ['"get_account"', '["get_account"]', 'GET_ACCOUNT']) {
+            expect((await searchWith(LISTED_MCP, { query })).note).toContain(`Their exact names: ${REPLIENT}_get_account, notion_get_account.`)
+        }
+        expect((await searchWith(LISTED_MCP, { query: `\`${REPLIENT}_list_comments\`` })).note).toContain(`Their exact names: ${REPLIENT}_list_comments.`)
+        const mixed = await searchWith(LISTED_MCP, { query: 'Schedule_List list_comments' })
+        expect(mixed.tools.map(t => t.name)).toContain('schedule_list')
+        expect(mixed.note).toContain(`${REPLIENT}_list_comments`)
+    })
+
+    it('sends a server held back to mcp_search and mcp_call', async () => {
+        const held = { ...LISTED_MCP, held: true }
+        const found = await searchWith(held, { group: REPLIENT })
+        expect(found.note).toContain('not in your tool list: get their input schema with mcp_search and run them with mcp_call')
+        expect(found.note).toContain(`${REPLIENT}_get_account`)
+    })
+
+    it('names the MCP servers when a group does not exist or nothing matches', async () => {
+        expect((await searchWith(LISTED_MCP, { group: 'vault' })).note).toContain(`No group is named "vault". Your groups and their tools: trigger`)
+        expect((await searchWith(LISTED_MCP, { group: 'vault' })).note).toContain(`Your MCP servers ("${REPLIENT}", "notion") are not searched here: their tools are already in your tool list`)
+        expect((await searchWith(LISTED_MCP, { query: 'invoice' })).note).toContain('Your MCP servers')
+        expect((await searchWith(LISTED_MCP, {})).note).toContain('Your MCP servers')
+        expect((await search({ group: 'vault' })).note).not.toContain('MCP')
+    })
+
+    it('tells a call of a tool of the list through tool_call which server it is from, and to call it itself', async () => {
+        const { error } = await callWith(LISTED_MCP, `${REPLIENT}_get_account`)
+        expect(error).toContain(`"${REPLIENT}_get_account" is the tool get_account of your MCP server "${REPLIENT}", and it is in your tool list as a tool of its own: call ${REPLIENT}_get_account itself`)
+        expect(error).toContain('Nothing was run.')
+    })
+
+    it('gives the name to call for a tool named as its server or a CLI names it', async () => {
+        const short = (await callWith(LISTED_MCP, 'list_comments')).error
+        expect(short).toContain('"list_comments" is not the name to call.')
+        expect(short).toContain(`Their exact names: ${REPLIENT}_list_comments.`)
+        expect((await callWith(LISTED_MCP, `mcp__${REPLIENT}__list_comments`)).error).toContain(`Their exact names: ${REPLIENT}_list_comments.`)
+        expect((await callWith(LISTED_MCP, 'get_account')).error).toContain(`${REPLIENT}_get_account, notion_get_account`)
+        const held = (await callWith({ ...LISTED_MCP, held: true }, 'list_comments')).error
+        expect(held).toContain(`run them with mcp_call, by these exact names: ${REPLIENT}_list_comments.`)
+        expect((await callWith({ ...LISTED_MCP, held: true }, `${REPLIENT}_list_comments`)).error).toContain('is a tool of your MCP servers: run it with mcp_call')
     })
 })
 
@@ -295,13 +397,28 @@ describe('the journal of the tools held back', () => {
         ])
     })
 
+    it('writes the MCP tools a search pointed to', async () => {
+        const { lines, log } = recorder()
+        await toolSearchTool(groups, log, LISTED_MCP)[TOOL_SEARCH_TOOL].execute!({ group: REPLIENT }, options)
+        expect(lines[0]?.fields).toMatchObject({ group: REPLIENT, found: [], mcpTools: [`${REPLIENT}_get_account`, `${REPLIENT}_list_comments`], mcpToolsTotal: 2 })
+    })
+
+    it('writes the first 30 names of a large server, and how many it has', async () => {
+        const { lines, log } = recorder()
+        const large: McpReach = { tools: Array.from({ length: 40 }, (_, i) => ({ name: `big_tool_${i}`, server: 'big', tool: `tool_${i}` })), held: true }
+        await toolSearchTool(groups, log, large)[TOOL_SEARCH_TOOL].execute!({ group: 'big' }, options)
+        expect(lines[0]?.fields.mcpTools).toHaveLength(30)
+        expect(lines[0]?.fields.mcpToolsTotal).toBe(40)
+    })
+
     it('writes a name the call tool could not run, with why', async () => {
         const { lines, log } = recorder()
-        const callTool = toolCallTool(name => name === 'fs_read', name => name === 'linear_list_issues', name => (name === 'shell_exec' ? 'shell' : null), log)[TOOL_CALL_TOOL]
-        for (const asked of ['fs_read', 'linear_list_issues', 'shell_exec', 'trigger_explode']) await callTool.execute!({ tool: asked }, options)
+        const callTool = toolCallTool(name => name === 'fs_read', HELD_LINEAR, name => (name === 'shell_exec' ? 'shell' : null), log)[TOOL_CALL_TOOL]
+        for (const asked of ['fs_read', 'linear_list_issues', 'list_issues', 'shell_exec', 'trigger_explode']) await callTool.execute!({ tool: asked }, options)
         expect(lines.map(line => [line.level, line.message, line.fields.asked, line.fields.reason])).toEqual([
             ['warn', 'held tool not found', 'fs_read', 'inList'],
             ['warn', 'held tool not found', 'linear_list_issues', 'mcp'],
+            ['warn', 'held tool not found', 'list_issues', 'mcpName'],
             ['warn', 'held tool not found', 'shell_exec', 'switchedOff'],
             ['warn', 'held tool not found', 'trigger_explode', 'none'],
         ])

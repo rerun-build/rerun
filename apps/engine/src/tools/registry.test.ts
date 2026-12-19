@@ -325,6 +325,18 @@ describe('buildTools', () => {
             expect(state.schemaOnError).toEqual([false, true])
         })
 
+        it('points tool_search and tool_call at the names of the MCP tools, in the list or held back (RER-1443)', async () => {
+            const answer = async (count: number, name: string, input: object) => {
+                state.mcpTools = mcpToolsWeighing(count, count > 2 ? 1_000 : 100)
+                const built = await buildTools(ctxWith({ mcpServers: servers }))
+                await built.close()
+                return JSON.stringify(await built.tools[name]!.execute!(input, { toolCallId: 'c', messages: [] }))
+            }
+            expect(await answer(2, TOOL_SEARCH_TOOL, { group: 'linear' })).toContain('Their exact names: linear_tool_0, linear_tool_1.')
+            expect(await answer(2, TOOL_CALL_TOOL, { tool: 'tool_0' })).toContain('Their exact names: linear_tool_0.')
+            expect(await answer(50, TOOL_SEARCH_TOOL, { group: 'linear' })).toContain(`get their input schema with ${MCP_SEARCH_TOOL} and run them with ${MCP_CALL_TOOL}`)
+        })
+
         it('sends the same list after a search as before it', async () => {
             state.mcpTools = mcpToolsWeighing(50, 1_000)
             const { tools, heldBackMcp, close } = await buildTools(ctxWith({ mcpServers: servers }))

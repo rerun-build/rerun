@@ -52,6 +52,12 @@ function limitOf(limit: number | undefined): number {
     return Math.min(Math.max(Math.trunc(limit), 1), SEARCH_MAX_LIMIT)
 }
 
+// The pieces keep their case: `getChannelMessages` is still three words once it is not a full name.
+// Names come quoted, in backticks or as a JSON array too.
+export function queryPiecesOf(text: string): string[] {
+    return text.trim().split(/[\s,"'`[\]]+/).filter(Boolean)
+}
+
 // Full names give exactly those tools. Otherwise the tools are ranked by the words of the query they
 // carry, a word of the name weighing more than one of the description, the tool named like the query
 // first. `shortName` is the other name a tool answers to, when it has one: it names the tool when the
@@ -59,9 +65,7 @@ function limitOf(limit: number | undefined): number {
 export function rankTools<T extends SearchableTool>(tools: T[], query: string, limit?: number, shortName: (tool: T) => string = tool => tool.name): { matches: T[]; total: number; named: T[] } {
     const asked = query.trim()
     if (!asked) return { matches: [], total: 0, named: [] }
-    // The pieces keep their case: `getChannelMessages` is still three words once it is not a full name.
-    // Names come quoted, in backticks or as a JSON array too.
-    const pieces = asked.split(/[\s,"'`[\]]+/).filter(Boolean)
+    const pieces = queryPiecesOf(asked)
     if (pieces.length === 0) return { matches: [], total: 0, named: [] }
     const askedNames = new Set(pieces.map(piece => piece.toLowerCase()))
     const answersTo = (tool: T, name: string) => tool.name.toLowerCase() === name || shortName(tool).toLowerCase() === name

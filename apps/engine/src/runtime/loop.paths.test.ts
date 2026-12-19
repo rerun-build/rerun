@@ -144,7 +144,7 @@ const { dynamicTool, jsonSchema, tool } = await import('ai')
 const { z } = await import('zod')
 const { MCP_CALL_TOOL, MCP_SEARCH_TOOL, mcpSearchTool, mcpToolCatalog } = await import('../tools/mcp-search.js')
 const { mcpCallTool } = await import('../tools/mcp-wire.js')
-const { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, heldGroup, toolCallTool, toolSearchTool } = await import('../tools/tool-search.js')
+const { NO_MCP, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, heldGroup, toolCallTool, toolSearchTool } = await import('../tools/tool-search.js')
 
 const id = 'pathsagent'
 const quietId = 'quietagent'
@@ -395,7 +395,7 @@ describe('run loop paths', () => {
             )
             const signIn = { request_mcp_sign_in: tool({ description: 'A card.', inputSchema: z.record(z.string(), z.unknown()), execute: async () => ({ status: 'delivered' }) }) }
             const heldBackTools = [heldGroup('trigger', 'Webhook triggers.', own), heldGroup('self', 'Self-improvement.', signIn)]
-            prep.mcp = { tools: { ...own, ...signIn, ...toolSearchTool(heldBackTools), ...toolCallTool(name => name === 'ask_user', () => false) }, heldBackTools }
+            prep.mcp = { tools: { ...own, ...signIn, ...toolSearchTool(heldBackTools), ...toolCallTool(name => name === 'ask_user', NO_MCP) }, heldBackTools }
         }
 
         const searchThenCreate = () => [
