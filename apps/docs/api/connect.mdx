@@ -21,15 +21,19 @@ It is an HTTP MCP server. Claude Desktop, claude.ai and the ChatGPT app take thi
 claude mcp add --transport http rerun https://app.rerun.build/api/mcp/account --header "Authorization: Bearer rk_your_key"
 ```
 
-Then ask Claude Code what it can do with Rerun. It calls `tools/list` on its own and discovers the 84 tools.
+Then ask Claude Code what it can do with Rerun. It calls `tools/list` on its own and discovers the 85 tools.
 
 ## Claude Desktop, claude.ai and the ChatGPT app
 
 These apps take a connector URL and nothing else, so they need no key: they sign in by OAuth, and Rerun creates the key for them.
 
+<Note>
+  ChatGPT only lets you add a custom MCP server on its Business, Enterprise and Edu plans, on chatgpt.com and not in its phone apps. On Business, only an admin or an owner of the ChatGPT workspace can add it. On another ChatGPT plan, connect Rerun from [Codex](#codex) instead.
+</Note>
+
 <Steps>
   <Step title="Add a custom connector">
-    In Claude Desktop or claude.ai, open **Settings**, then **Connectors**, and add a custom connector. In ChatGPT, add a connector from its settings. Paste `https://app.rerun.build/api/mcp/account` as the URL and leave every other field empty.
+    In Claude Desktop or claude.ai, open **Settings**, then **Connectors**, and add a custom connector. In ChatGPT, open **Plugins**, click **+**, then **Add custom MCP server**. Paste `https://app.rerun.build/api/mcp/account` as the URL (under **Connection** in ChatGPT) and leave every other field empty.
   </Step>
   <Step title="Sign in to Rerun">
     The app opens the Rerun sign-in. Once you are signed in, Rerun asks which workspace the app may work in and with which access: **Full access** is picked, **Read only** and **Custom** are there too. See [Key types](/api/authentication#key-types).
