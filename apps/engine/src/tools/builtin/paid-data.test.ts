@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-paid-data-'))
 process.env.RERUN_API_KEY = 'engine-secret'
@@ -49,11 +50,11 @@ function makeCtx(config: { requestApproval?: boolean; paidDataAlwaysAllow?: bool
 const ctx = makeCtx()
 
 async function run(name: string, args: Record<string, unknown>): Promise<any> {
-    return await (paidDataTools(ctx)[name] as any).execute(args, { toolCallId: 'call-1', messages: [] })
+    return await runTool(paidDataTools(ctx)[name], args, { toolCallId: 'call-1', messages: [] })
 }
 
 async function buy(capability: string, params: Record<string, unknown>, toolCallId = 'call-1'): Promise<any> {
-    return await (paidDataTools(ctx).paid_data as any).execute({ capability, params }, { toolCallId, messages: [] })
+    return await runTool(paidDataTools(ctx).paid_data, { capability, params }, { toolCallId, messages: [] })
 }
 
 beforeEach(() => {
@@ -388,7 +389,7 @@ describe('paidDataTools', () => {
 
         function runTools() {
             const tools = paidDataTools({ ...ctx, hostBreaker: new HostBreaker() })
-            return (params: Record<string, unknown>) => (tools.paid_data as any).execute({ capability: 'people.search', params }, { toolCallId: 'call-1', messages: [] })
+            return (params: Record<string, unknown>) => runTool(tools.paid_data, { capability: 'people.search', params }, { toolCallId: 'call-1', messages: [] })
         }
 
         it('tells the coworker to go on and retry once, unbilled', async () => {
@@ -574,7 +575,7 @@ describe('a media generation', () => {
     it('names the params key when the inputs came under another one', async () => {
         const fetchMock = hub({ start: {} })
 
-        const output = await (paidDataTools(ctx).paid_data as any).execute({ capability: 'video.generate', inputs: { prompt: 'a bottle' } }, { toolCallId: 'call-1', messages: [] })
+        const output = await runTool(paidDataTools(ctx).paid_data, { capability: 'video.generate', inputs: { prompt: 'a bottle' } }, { toolCallId: 'call-1', messages: [] })
 
         expect(output).toMatchObject({ status: 'not_run', billedMicros: 0 })
         expect(output.message).toContain('The inputs came under "inputs": put them under "params"')

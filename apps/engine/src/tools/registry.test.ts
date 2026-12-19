@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { runTool } from './__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-registry-'))
 process.env.RERUN_API_KEY = ''
@@ -342,7 +343,7 @@ describe('buildTools', () => {
             const { tools, heldBackMcp, close } = await buildTools(ctxWith({ mcpServers: servers }))
             await close()
             const before = sentToolNames(tools, heldBackMcp!)
-            const result = await (tools[MCP_SEARCH_TOOL] as any).execute({ query: 'linear_tool_7, linear_tool_9' }, { toolCallId: 'c', messages: [] })
+            const result = await runTool(tools[MCP_SEARCH_TOOL], { query: 'linear_tool_7, linear_tool_9' }, { toolCallId: 'c', messages: [] })
             expect(result.tools.map((found: { name: string }) => found.name)).toEqual(['linear_tool_7', 'linear_tool_9'])
             expect(result.tools[0].inputSchema).toEqual({ type: 'object' })
             expect(sentToolNames(tools, heldBackMcp!)).toEqual(before)
@@ -400,7 +401,7 @@ describe('buildTools', () => {
         it('gives the schema of a tool held back in the result of the search', async () => {
             const { tools, close } = await buildTools(ctxWith())
             await close()
-            const result = await (tools[TOOL_SEARCH_TOOL] as any).execute({ query: 'schedule_create trigger_rotate_token' }, { toolCallId: 'c', messages: [] })
+            const result = await runTool(tools[TOOL_SEARCH_TOOL], { query: 'schedule_create trigger_rotate_token' }, { toolCallId: 'c', messages: [] })
             expect(result.tools.map((found: { name: string }) => found.name)).toEqual(['schedule_create', 'trigger_rotate_token'])
             expect(result.tools[0].inputSchema.properties).toBeDefined()
         })
@@ -418,11 +419,11 @@ describe('buildTools', () => {
                 const { tools, heldBackTools, close } = await buildTools(ctxWith({}, { provider }))
                 await close()
                 expect(heldBackTools?.map(group => group.name)).toEqual(HELD_GROUPS)
-                const call = (input: unknown) => (tools[TOOL_CALL_TOOL] as any).execute(input, { toolCallId: 'c', messages: [] })
+                const call = (input: unknown) => runTool(tools[TOOL_CALL_TOOL], input, { toolCallId: 'c', messages: [] })
 
                 // The bridge of a CLI only serves tools with a zod schema.
                 expect(tools[TOOL_CALL_TOOL].inputSchema).toHaveProperty('_def')
-                expect(await call({ tool: 'mcp__rerun__schedule_list', arguments: {} })).toEqual(await (tools.schedule_list as any).execute({}, { toolCallId: 'c', messages: [] }))
+                expect(await call({ tool: 'mcp__rerun__schedule_list', arguments: {} })).toEqual(await runTool(tools.schedule_list, {}, { toolCallId: 'c', messages: [] }))
                 expect(await call({ tool: 'schedule_get', arguments: { name: 12 } })).toMatchObject({ error: expect.stringContaining('These arguments do not fit schedule_get'), inputSchema: { type: 'object' } })
                 expect((await call({ tool: 'schedule_explode' })).error).toContain('None of your tools is named "schedule_explode"')
                 expect((await call({ tool: 'fs_read', arguments: { path: 'a' } })).error).toContain('"fs_read" is in your tool list')
@@ -537,7 +538,7 @@ describe('buildTools', () => {
                 state.hubAnswer = 'v'.repeat(100_000)
                 const { tools, close } = await buildTools(chiefOfStaff(GROUPS, { provider: 'claude' }))
                 await close()
-                const out = (await (tools[TOOL_CALL_TOOL] as any).execute({ tool: 'list_vault', arguments: {} }, { toolCallId: 'c', messages: [] })) as string
+                const out = (await runTool(tools[TOOL_CALL_TOOL], { tool: 'list_vault', arguments: {} }, { toolCallId: 'c', messages: [] })) as string
                 expect(out.length).toBeLessThan(TOOL_RESULT_CHAR_LIMIT + 500)
                 expect(out).toContain('of 100000 characters')
                 expect(out).toContain('The whole result of list_vault')

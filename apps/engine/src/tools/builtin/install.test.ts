@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-install-tool-'))
 process.env.RERUN_API_KEY = ''
@@ -36,7 +37,7 @@ const { installTools } = await import('./install.js')
 const tools = installTools({ agent: { id: 'installing' } } as any)
 
 async function complete(summary?: string) {
-    return (await (tools.install_complete as any).execute({ summary }, { toolCallId: 'c', messages: [] })) as { status: string; summary: string; activated: unknown; instruction: string }
+    return (await runTool(tools.install_complete, { summary }, { toolCallId: 'c', messages: [] })) as { status: string; summary: string; activated: unknown; instruction: string }
 }
 
 beforeEach(() => {

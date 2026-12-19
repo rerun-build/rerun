@@ -1,6 +1,7 @@
 import { mkdtempSync, readdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-skill-propose-'))
 process.env.RERUN_DATA_DIR = dataDir
@@ -27,7 +28,7 @@ const otherSession = runOn('session-2', 'claude-sub', 'claude', 'claude-opus-5-5
 let callId = 0
 async function propose(tool: typeof tools, args: Record<string, unknown>): Promise<string> {
     callId += 1
-    return (await (tool.skill_propose as any).execute(args, { toolCallId: `call-${callId}` })) as string
+    return (await runTool(tool.skill_propose, args, { toolCallId: `call-${callId}` })) as string
 }
 
 function parse(result: string): { status?: string; proposalId?: string; message?: string } {
@@ -157,7 +158,7 @@ describe('skill_propose', () => {
     it('saves proposals whose bridge request ids repeat across runs', async () => {
         const firstRun = runOn('session-run-1', 'claude-sub', 'claude', 'claude-opus-5-5', { skillProposals: [] })
         const secondRun = runOn('session-run-2', 'claude-sub', 'claude', 'claude-opus-5-5', { skillProposals: [] })
-        const execute = (tool: typeof tools, instruction: string) => (tool.skill_propose as any).execute({ ...rule, instruction }, { toolCallId: '7' }) as Promise<string>
+        const execute = (tool: typeof tools, instruction: string) => runTool(tool.skill_propose, { ...rule, instruction }, { toolCallId: '7' }) as Promise<string>
 
         const first = parse(await execute(firstRun, 'Every invoice is checked twice before it goes out.'))
         const second = parse(await execute(secondRun, 'Every quote names the person who approved it.'))
@@ -173,7 +174,7 @@ describe('skill_propose', () => {
         await client.execute('DROP TABLE skill_proposals')
         const tool = skillProposeTool({ agent: { id: broken, resolved: { connection: null } }, sessionId: 'session-1', provider: 'claude', model: 'claude-opus-5-5', skillProposals: [] } as any)
 
-        const result = await (tool.skill_propose as any).execute(rule, { toolCallId: 'call-broken' })
+        const result = await runTool(tool.skill_propose, rule, { toolCallId: 'call-broken' })
 
         expect(result).toBe('Could not save the proposal. Nothing shown. Do not retry.')
     })

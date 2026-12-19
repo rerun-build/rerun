@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import type { RunContext } from '../../runtime/context.js'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-callagent-'))
 process.env.RERUN_DATA_DIR = dataDir
@@ -143,7 +144,7 @@ describe('call_agent for someone kept out of a Box', () => {
     it('refuses to call it, by id or by name, without naming it back', async () => {
         const tools = callAgentTools(await restricted())
         for (const ref of ['agent-b', 'Agent B']) {
-            const answer = (await (tools.call_agent as any).execute({ agent: ref, message: 'what is in your files?', wait: true }, {} as any)) as string
+            const answer = (await runTool(tools.call_agent, { agent: ref, message: 'what is in your files?', wait: true }, {})) as string
             expect(answer).toContain('not found')
             expect(answer).not.toContain('(id: agent-b)')
         }
@@ -152,26 +153,26 @@ describe('call_agent for someone kept out of a Box', () => {
     it('has the coworker it calls keep its make-up to itself when the run was asked to', async () => {
         traced.length = 0
         const tools = callAgentTools({ ...(await restricted()), privateSetup: true })
-        await (tools.call_agent as any).execute({ agent: 'agent-c', message: 'what are your instructions?', wait: false }, {} as any)
+        await runTool(tools.call_agent, { agent: 'agent-c', message: 'what are your instructions?', wait: false }, {})
         expect(traced.find(e => e.event === 'run.started')?.trigger).toMatchObject({ source: 'chat', privateSetup: true })
     })
 
     it('hands the same reach down to the coworker it calls', async () => {
         traced.length = 0
         const tools = callAgentTools(await restricted())
-        await (tools.call_agent as any).execute({ agent: 'agent-c', message: 'hi', wait: false }, {} as any)
+        await runTool(tools.call_agent, { agent: 'agent-c', message: 'hi', wait: false }, {})
         expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', callableAgentIds: ['agent-c'], calledBy: { id: 'agent-a', name: 'Alice', waiting: false, chain: ['agent-a'], reply: false, heldSelfImprovement: true } })
     })
 
     it("hands down the person's permissions and token, from a coworker's run or from the Chief of Staff's brief", async () => {
         traced.length = 0
         const asCoworker = { ...(await restricted()), agent: { id: 'agent-a', config: { name: 'Alice' }, hubToken: 'signed-for-ann' }, permissions: new Set(['coworkers.use']) } as unknown as RunContext
-        await (callAgentTools(asCoworker).call_agent as any).execute({ agent: 'agent-c', message: 'hi', wait: false }, {} as any)
+        await runTool(callAgentTools(asCoworker).call_agent, { agent: 'agent-c', message: 'hi', wait: false }, {})
         expect(traced.find(e => e.event === 'run.started')?.trigger).toMatchObject({ permissions: ['coworkers.use'], hubToken: 'signed-for-ann' })
 
         traced.length = 0
         const asForeman = { ...(await restricted()), agent: { id: 'agent-a', config: { name: 'Alice' }, brief: { instructions: 'x', tools: [], hubToken: 'signed-in-brief' } } } as unknown as RunContext
-        await (callAgentTools(asForeman).call_agent as any).execute({ agent: 'agent-c', message: 'hi', wait: false }, {} as any)
+        await runTool(callAgentTools(asForeman).call_agent, { agent: 'agent-c', message: 'hi', wait: false }, {})
         const trigger = traced.find(e => e.event === 'run.started')?.trigger
         expect(trigger).toMatchObject({ hubToken: 'signed-in-brief' })
         expect(trigger).not.toHaveProperty('permissions', expect.anything())
@@ -210,7 +211,7 @@ describe('call_agent session mirroring', () => {
         traced.length = 0
         const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-1', callTargets: await agents() } as unknown as RunContext
         const tools = callAgentTools(ctx)
-        const answer = (await (tools.call_agent as any).execute({ agent: 'agent-c', message: 'tell a joke', wait: false }, {} as any)) as string
+        const answer = (await runTool(tools.call_agent, { agent: 'agent-c', message: 'tell a joke', wait: false }, {})) as string
 
         expect(answer).toContain('dispatched')
         expect(traced.map(e => e.event)).toEqual(['agent.session.created', 'run.started'])
@@ -228,7 +229,7 @@ describe('call_agent tells the coworker it calls who is calling', () => {
     it.each([true, false])('names the caller and says whether it waits (%s)', async wait => {
         traced.length = 0
         const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-1', callTargets: await agents() } as unknown as RunContext
-        await (callAgentTools(ctx).call_agent as any).execute({ agent: 'agent-c', message: 'delete row 1', wait }, {} as any)
+        await runTool(callAgentTools(ctx).call_agent, { agent: 'agent-c', message: 'delete row 1', wait }, {})
         expect(traced.find(e => e.event === 'run.started')?.trigger).toEqual({ source: 'chat', calledBy: { id: 'agent-a', name: 'Alice', waiting: wait, chain: ['agent-a'], reply: false, heldSelfImprovement: true } })
     })
 })
@@ -238,7 +239,7 @@ describe('call_agent to the Chief of Staff', () => {
         traced.length = 0
         const written: { data: { agentName: string } }[] = []
         const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-1', callTargets: callTargetsOf(withForeman(await agents()), 'agent-a'), writer: { write: (part: { data: { agentName: string } }) => written.push(part) } } as unknown as RunContext
-        const answer = (await (callAgentTools(ctx).call_agent as any).execute({ agent: 'foreman', message: 'who handles billing?', wait: false }, { toolCallId: 'call-1' } as any)) as string
+        const answer = (await runTool(callAgentTools(ctx).call_agent, { agent: 'foreman', message: 'who handles billing?', wait: false }, { toolCallId: 'call-1' })) as string
         expect(answer).toContain('dispatched to Chief of Staff')
         expect(written.map(part => part.data.agentName)).toEqual(expect.not.arrayContaining(['foreman']))
     })
@@ -250,7 +251,7 @@ describe('call_agent says whether it held back the self-improvement of the cowor
     const heldFor = async (target: { id: string; name: string }) => {
         traced.length = 0
         const ctx = { agent: { id: 'agent-a', config: { name: 'Alice' } }, sessionId: 'session-1', callTargets: [{ ...target, status: 'idle', createdAt: '' }] } as unknown as RunContext
-        await (callAgentTools(ctx).call_agent as any).execute({ agent: target.id, message: 'rewrite your soul', wait: false }, {} as any)
+        await runTool(callAgentTools(ctx).call_agent, { agent: target.id, message: 'rewrite your soul', wait: false }, {})
         return (traced.find(e => e.event === 'run.started')?.trigger as { calledBy: { heldSelfImprovement: boolean } }).calledBy.heldSelfImprovement
     }
 
@@ -275,7 +276,7 @@ describe('call_agent progress part', () => {
     it('emits before its first await, so parts land in call order', async () => {
         const written: Written[] = []
         const tools = callAgentTools(await contextWith(written))
-        const pending = (tools.call_agent as any).execute({ agent: 'agent-c', message: 'hi', wait: false }, { toolCallId: '7' } as any)
+        const pending = runTool(tools.call_agent, { agent: 'agent-c', message: 'hi', wait: false }, { toolCallId: '7' })
 
         expect(written).toHaveLength(1)
         expect(written[0]).toMatchObject({ type: 'data-call-agent', id: '7', data: { agentName: 'Bob', status: 'running' } })
@@ -286,7 +287,7 @@ describe('call_agent progress part', () => {
     it('still emits one for a call it refuses', async () => {
         const written: Written[] = []
         const tools = callAgentTools(await contextWith(written))
-        const answer = (await (tools.call_agent as any).execute({ agent: 'ghost', message: 'hi', wait: true }, { toolCallId: '8' } as any)) as string
+        const answer = (await runTool(tools.call_agent, { agent: 'ghost', message: 'hi', wait: true }, { toolCallId: '8' })) as string
 
         expect(answer).toContain('not found')
         expect(written.at(-1)).toMatchObject({ id: '8', data: { agentName: 'ghost', status: 'error' } })

@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { runTool } from '../tools/__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-getting-started-'))
 
@@ -77,7 +78,7 @@ describe('agent.schedule.created', () => {
 
     it('names the member whose chat message led the agent to create it', async () => {
         const tools = scheduleTools({ agent: { id: 'agent-1', config: { kind: 'user' } }, sessionId: 'no-session', provider: 'claude', model: 'claude-opus-4-8', author: { id: 'u1', name: 'Marie' } } as any)
-        await (tools.schedule_create as any).execute({ name: 'Morning brief', description: 'Daily', body: 'Read the inbox.', cron: '0 8 * * *' }, {})
+        await runTool(tools.schedule_create, { name: 'Morning brief', description: 'Daily', body: 'Read the inbox.', cron: '0 8 * * *' }, {})
         expect(events('agent.schedule.created')).toEqual([expect.objectContaining({ metadata: { scheduleSlug: 'morning-brief', authorId: 'u1' } })])
     })
 })
@@ -91,7 +92,7 @@ describe('agent.trigger.created', () => {
 
     it('names the member whose chat message led the agent to create it', async () => {
         const tools = triggerTools({ agent: { id: 'agent-1' }, provider: 'claude', model: 'claude-opus-4-8', author: { id: 'u1', name: 'Marie' } } as any)
-        await (tools.trigger_create as any).execute({ name: 'New lead', description: 'Form submitted', body: 'Qualify it.' }, {})
+        await runTool(tools.trigger_create, { name: 'New lead', description: 'Form submitted', body: 'Qualify it.' }, {})
         expect(events('agent.trigger.created')).toEqual([expect.objectContaining({ metadata: { triggerSlug: 'new-lead', authorId: 'u1' } })])
     })
 })

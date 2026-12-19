@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-memory-tool-'))
 process.env.RERUN_API_KEY = ''
@@ -28,7 +29,7 @@ import type { LoadedAgent } from '../../agents/types.js'
 const agent = { id: 'memtool' } as LoadedAgent
 const tools = memoryTools({ agent, provider: 'openrouter', model: 'acme/model' } as any)
 
-const call = (name: string, args: Record<string, unknown>) => (tools[name] as any).execute(args, { toolCallId: 'c', messages: [] }) as Promise<string>
+const call = (name: string, args: Record<string, unknown>) => runTool(tools[name], args, { toolCallId: 'c', messages: [] }) as Promise<string>
 
 beforeEach(() => {
     reconcile.calls = []

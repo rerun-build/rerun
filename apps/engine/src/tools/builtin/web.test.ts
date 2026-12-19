@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
 import type { z } from 'zod'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-web-'))
 process.env.RERUN_API_KEY = ''
@@ -27,7 +28,7 @@ function ctxWith() {
 const withoutSavedLine = (text: string): string => text.replace(/\nSaved whole: [^\n]*/, '')
 
 async function fetchPage(ctx: ReturnType<typeof ctxWith>, url: string, timeoutMs?: number): Promise<string> {
-    return withoutSavedLine((await (webTools(ctx, timeoutMs).web_fetch as any).execute({ url, raw: false }, { toolCallId: 'call-1', messages: [] })) as string)
+    return withoutSavedLine((await runTool(webTools(ctx, timeoutMs).web_fetch, { url, raw: false }, { toolCallId: 'call-1', messages: [] })) as string)
 }
 
 const inputSchema = (name: string) => (webTools(ctxWith())[name] as any).inputSchema as z.ZodTypeAny
@@ -129,7 +130,7 @@ describe('download', () => {
     it('refuses a private host without fetching nor writing anything', async () => {
         const fetchMock = vi.fn()
         globalThis.fetch = fetchMock as unknown as typeof fetch
-        const out = await (webTools(ctxWith()).download as any).execute({ url: 'http://127.0.0.1:9/loot', path: 'loot.txt' }, { toolCallId: 'call-1', messages: [] })
+        const out = await runTool(webTools(ctxWith()).download, { url: 'http://127.0.0.1:9/loot', path: 'loot.txt' }, { toolCallId: 'call-1', messages: [] })
         expect(out).toBe('Download refused: 127.0.0.1:9 is not a public host (http://127.0.0.1:9/loot), only http and https URLs on public hosts are accepted.')
         expect(fetchMock).not.toHaveBeenCalled()
         expect(existsSync(resolve(workspaceDir('surfer'), 'loot.txt'))).toBe(false)
@@ -138,7 +139,7 @@ describe('download', () => {
     it('refuses a redirect to a private host', async () => {
         const fetchMock = vi.fn(async () => new Response(null, { status: 302, headers: { location: 'http://10.0.0.5/' } }))
         globalThis.fetch = fetchMock as unknown as typeof fetch
-        const out = await (webTools(ctxWith()).download as any).execute({ url: 'https://cdn.example.com/a.bin', path: 'a.bin' }, { toolCallId: 'call-1', messages: [] })
+        const out = await runTool(webTools(ctxWith()).download, { url: 'https://cdn.example.com/a.bin', path: 'a.bin' }, { toolCallId: 'call-1', messages: [] })
         expect(out).toMatch(/^Download refused: 10\.0\.0\.5 is not a public host/)
         expect(fetchMock).toHaveBeenCalledOnce()
     })

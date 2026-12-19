@@ -9,13 +9,14 @@ import { formatResetTime } from '../lib/reset-time.js'
 import type { LoadedConnection } from '../connections/types.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
-import { resolveTransport } from '../tools/mcp.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { serveAgyBridge, type AgyBridge } from '../tools/agy-bridge.js'
 import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpSessionMeta } from './acp/client.js'
 import { agyHost, agyRunHost, type AgyAgent, type AgyHost } from './acp/host.js'
 import { gatheredAnswer, jsonAnswerBlock, TurnTranslator } from './acp/turn.js'
-import { AGY_TOOL_NAME_MAX, agyFailureOf, agyFinishReason, agyPromptBlocks, agyServerNames, agyToolCall, agyUsage, isAgyFileRead, isClientMcpCall, opensLikeAFailure, promptSystem, type AgyFailure, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
+import { acpMcpServers, acpRelayNames } from './acp/mcp-servers.js'
+import { acpFinishReason, acpPromptBlocks, acpUsage, promptSystem, type CallOptions, type Prompt, type StreamPart } from './acp/stream.js'
+import { agyFailureOf, agyToolCall, isAgyFileRead, isClientMcpCall, opensLikeAFailure, type AgyFailure } from './antigravity-stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
 import type { LanguageModelV3 } from './opencode.js'
 import { BRIDGE_SERVER_NAME } from './types.js'
@@ -51,35 +52,6 @@ class AntigravityError extends Error {
         super(message)
         this.name = 'AntigravityError'
     }
-}
-
-const headersOf = (headers: Record<string, string> | undefined) => Object.entries(headers ?? {}).map(([name, value]) => ({ name, value }))
-
-// The coworker's servers as Antigravity takes them: over HTTP (a relay of the engine, or the server's
-// own address), or started by Antigravity itself. It has no SSE transport: an SSE server it would dial
-// is left out rather than mangled, as with Codex.
-export function agyMcpServers(servers: RunMcpServer[], names: ReadonlyMap<string, string> = relayedAgyNames(servers)): AcpMcpServer[] {
-    return servers.flatMap((server): AcpMcpServer[] => {
-        if (server.name === BRIDGE_SERVER_NAME) return []
-        if (server.relayHttp) return [{ type: 'http', name: names.get(server.name) ?? server.name, url: server.relayHttp.url, headers: [{ name: 'Authorization', value: `Bearer ${server.relayHttp.bearerToken}` }] }]
-        if (server.runsOn) return []
-        const kind = resolveTransport(server)
-        if (kind === 'http' && server.url) return [{ type: 'http', name: server.name, url: server.url, headers: headersOf(server.headers) }]
-        if (kind === 'stdio' && server.command) return [{ name: server.name, command: server.command, args: server.args ?? [], env: headersOf(server.env) }]
-        return []
-    })
-}
-
-// Only a relay's tools are known before the session opens: only a relayed server can be renamed.
-function relayedAgyNames(servers: RunMcpServer[]): Map<string, string> {
-    const relayed = servers.map(server => ({ name: server.name, tools: server.relayHttp && server.relay && server.name !== BRIDGE_SERVER_NAME ? server.relay.tools.map(tool => tool.name) : undefined }))
-    const names = agyServerNames(relayed)
-    for (const server of relayed) {
-        const name = names.get(server.name) ?? server.name
-        const unreachable = server.tools?.filter(tool => `mcp_${name}_${tool}`.length > AGY_TOOL_NAME_MAX) ?? []
-        if (unreachable.length) logger.warn({ server: server.name, tools: unreachable }, 'antigravity: tool names too long for agy, their calls will be refused')
-    }
-    return names
 }
 
 const SESSION_GONE = new Set([-32002, -32602, -32603])
@@ -157,7 +129,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
     const agent: AgyAgent = options.fileReader ? 'rerun' : 'rerun-readonly'
 
     const servers = async (names: ReadonlyMap<string, string>): Promise<AcpMcpServer[]> => {
-        const relayed = agyMcpServers(options.mcpServers ?? [], names)
+        const relayed = acpMcpServers(options.mcpServers ?? [], names)
         if (!tools) return relayed
         bridge ??= serveAgyBridge(tools, { agentId, screenshots: options.screenshots, signal: options.runSignal })
         const served = await bridge
@@ -191,7 +163,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
     const doStream = async (callOptions: CallOptions) => {
         if (!connection) throw new AntigravityError('No Google AI plan is connected for this run')
         await ensureAgyAuth(connection)
-        const agyNames = relayedAgyNames(options.mcpServers ?? [])
+        const agyNames = acpRelayNames(options.mcpServers ?? [])
         const mcpServers = await servers(agyNames)
         const host = mcpServers.length > 0 ? agyRunHost(connection.id, agent) : agyHost(connection.id, agent)
         const system = options.system ?? (promptSystem(callOptions.prompt as Prompt) || undefined)
@@ -213,7 +185,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
         const serverNames = [BRIDGE_SERVER_NAME, ...mcpServers.map(server => server.name)]
         const realNames = new Map([...agyNames].map(([own, short]) => [short, own]))
         const bridgeTools = new Set(Object.keys(tools ?? {}))
-        const blocks = [...agyPromptBlocks(callOptions.prompt as Prompt, resumed), ...jsonAnswerBlock(callOptions)]
+        const blocks = [...acpPromptBlocks(callOptions.prompt as Prompt, resumed), ...jsonAnswerBlock(callOptions)]
 
         let closed = false
         const stream = new ReadableStream<StreamPart>({
@@ -247,7 +219,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
                         translator.closeAll()
                         translator.closeCalls('The turn ended before this call answered.')
                         if (failure) emit({ type: 'error', error: new AntigravityError(await agyFailureSentence(failure, connection, model)) })
-                        emit({ type: 'finish', finishReason: agyFinishReason(result.stopReason), usage: agyUsage(result.usage), providerMetadata: { [ANTIGRAVITY_PROVIDER]: { sessionId } } })
+                        emit({ type: 'finish', finishReason: acpFinishReason(result.stopReason), usage: acpUsage(result.usage), providerMetadata: { [ANTIGRAVITY_PROVIDER]: { sessionId } } })
                     })
                     .catch((error: unknown) => {
                         translator.closeAll()
