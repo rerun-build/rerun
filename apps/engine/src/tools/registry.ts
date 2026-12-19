@@ -271,6 +271,9 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
             Object.assign(tools, pooledMcpToolSet(servers, true), mcpSearchTool(heldBackMcp), mcpCallTool())
         }
     }
+    // The Claude CLI dials the servers itself and holds their tools behind its ToolSearch (RER-1473).
+    const cliMcpSearch = providerRuntime(ctx.provider).mcpToolSearch
+    if (cliMcpSearch) mcpReach = { tools: [], held: false, cliSearch: { tool: cliMcpSearch, servers: agentMcpServers(ctx.agent).map(server => server.name) } }
     // Last, so that a server's tool of the same name never takes their place.
     const heldNames = new Set(heldToolsOf(heldBackTools).map(held => held.name))
     const heldMcpNames = new Set(heldBackMcp?.map(entry => entry.name) ?? [])
@@ -286,7 +289,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // A CLI runs a tool held back through its bridge, where the call tool runs it itself: the tool it
     // runs is cut already, so the call tool is left uncut, or a long result would be cut twice and lose
     // the path of the whole one.
-    if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(name => (heldNames.has(name) ? capped[name] : undefined), inList, switchedOff, heldLog))
+    if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(name => (heldNames.has(name) ? capped[name] : undefined), inList, switchedOff, heldLog, mcpReach))
 
     return {
         tools: bridged ? capped : withoutSchemaUri(capped),

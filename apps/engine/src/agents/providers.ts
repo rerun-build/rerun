@@ -36,7 +36,7 @@ import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endp
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
 import { inlineThinkMiddleware } from './inline-think.js'
 import { agentProcessEnv } from './process-env.js'
-import { BRIDGE_SERVER_NAME, BRIDGE_TOOL_TIMEOUT_SEC, CLI_PROVIDERS, keepsAgyFileReader, type LoadedAgent } from './types.js'
+import { BRIDGE_SERVER_NAME, BRIDGE_TOOL_TIMEOUT_SEC, CLAUDE_TOOL_SEARCH, CLI_PROVIDERS, keepsAgyFileReader, type LoadedAgent } from './types.js'
 import { HUB_ROUTES, hubBaseUrl, hubCallerHeaders } from '../runtime/hub-fetch.js'
 import { COMPACTION_TRIGGER_RATIO } from '../runtime/compaction/config.js'
 
@@ -168,11 +168,6 @@ function oneShotSessionId(agent: LoadedAgent, options?: { sessionId?: string }):
 // The subscription pays for the CLI's own web search, where Rerun's web_search would bill its search provider to
 // Rerun. Its WebFetch stays closed: it hands back a summary of the page, web_fetch the page itself.
 export const CLAUDE_RUN_TOOLS = ['WebSearch'] as const
-
-// Without its tool search the CLI puts every tool of every MCP server of the coworker in every call:
-// 400K to 560K tokens a call for coworkers with a few services of the Vault (RER-851, 08/12/2026).
-// With it they wait, named, until the model looks one up. The APIs do the same with `mcp_search`.
-export const CLAUDE_TOOL_SEARCH = 'ToolSearch'
 
 // A token handed over by environment variable is read by the CLI as inference-only whatever it was
 // issued with, and the plan limits are only read with the profile scope. Only the sign-in flow asks

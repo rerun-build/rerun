@@ -265,16 +265,23 @@ describe('buildTools', () => {
             expect(state.schemaOnError).toEqual([false, true])
         })
 
+        const answer = async (name: string, input: object, { count = 2, provider = 'rerun' } = {}) => {
+            state.mcpTools = mcpToolsWeighing(count, count > 2 ? 1_000 : 100)
+            const built = await buildTools(ctxWith({ mcpServers: servers }, { provider }))
+            await built.close()
+            return JSON.stringify(await built.tools[name]!.execute!(input, { toolCallId: 'c', messages: [] }))
+        }
+
         it('points tool_search and tool_call at the names of the MCP tools, in the list or held back (RER-1443)', async () => {
-            const answer = async (count: number, name: string, input: object) => {
-                state.mcpTools = mcpToolsWeighing(count, count > 2 ? 1_000 : 100)
-                const built = await buildTools(ctxWith({ mcpServers: servers }))
-                await built.close()
-                return JSON.stringify(await built.tools[name]!.execute!(input, { toolCallId: 'c', messages: [] }))
-            }
-            expect(await answer(2, TOOL_SEARCH_TOOL, { group: 'linear' })).toContain('Their exact names: linear_tool_0, linear_tool_1.')
-            expect(await answer(2, TOOL_CALL_TOOL, { tool: 'tool_0' })).toContain('Their exact names: linear_tool_0.')
-            expect(await answer(50, TOOL_SEARCH_TOOL, { group: 'linear' })).toContain(`get their input schema with ${MCP_SEARCH_TOOL} and run them with ${MCP_CALL_TOOL}`)
+            expect(await answer(TOOL_SEARCH_TOOL, { group: 'linear' })).toContain('Their exact names: linear_tool_0, linear_tool_1.')
+            expect(await answer(TOOL_CALL_TOOL, { tool: 'tool_0' })).toContain('Their exact names: linear_tool_0.')
+            expect(await answer(TOOL_SEARCH_TOOL, { group: 'linear' }, { count: 50 })).toContain(`get their input schema with ${MCP_SEARCH_TOOL} and run them with ${MCP_CALL_TOOL}`)
+        })
+
+        it('points tool_search and tool_call of a Claude run to the CLI\'s ToolSearch, where its MCP tools wait (RER-1473)', async () => {
+            expect(await answer(TOOL_SEARCH_TOOL, { group: 'linear' }, { provider: 'claude' })).toContain('Its tools are named mcp__linear__<tool> and wait behind ToolSearch')
+            expect(await answer(TOOL_CALL_TOOL, { tool: 'mcp__linear__tool_0' }, { provider: 'claude' })).toContain('load it with ToolSearch (\\"select:mcp__linear__tool_0\\")')
+            expect(await answer(TOOL_CALL_TOOL, { tool: 'mcp__linear__tool_0' }, { provider: 'codex' })).toContain('None of your tools is named')
         })
 
         it('sends the same list after a search as before it', async () => {

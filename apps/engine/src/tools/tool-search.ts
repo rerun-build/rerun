@@ -7,6 +7,7 @@ import { heldCallTool, type HeldWire } from './held-wire.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL, type McpCatalogEntry } from './mcp-search.js'
 import { mcpToolNameFor } from './mcp.js'
 import type { Logger } from '../lib/logger.js'
+import { BRIDGE_SERVER_NAME } from '../agents/types.js'
 
 // The agent's own tools that few runs use are not sent to the model either: it is told which groups
 // it has and the names of their tools, reads the schema of the ones it needs in the result of a
@@ -32,7 +33,10 @@ export type HeldLog = { logger: Pick<Logger, 'info' | 'warn'>; agent: string }
 // The tools of the agent's MCP servers under the names the model is given, and whether they are held
 // back behind `mcp_search` and `mcp_call`. A small model takes a server for a group of `tool_search`,
 // or names a tool as its server does: both are pointed to the name to call (RER-1443).
-export type McpReach = { tools: Pick<McpCatalogEntry, 'name' | 'server' | 'tool'>[]; held: boolean }
+// `cliSearch`: a CLI that holds the MCP tools back behind a search of its own (the Claude CLI's
+// ToolSearch), which neither tool_search nor tool_call reaches. The engine knows only the servers
+// there, the CLI lists their tools (RER-1473).
+export type McpReach = { tools: Pick<McpCatalogEntry, 'name' | 'server' | 'tool'>[]; held: boolean; cliSearch?: { tool: string; servers: string[] } }
 type McpToolRef = McpReach['tools'][number]
 export const NO_MCP: McpReach = { tools: [], held: false }
 const MCP_NAMES_SHOWN = 30
@@ -41,12 +45,30 @@ function serversOf(refs: McpToolRef[]): string[] {
     return [...new Set(refs.map(ref => ref.server))]
 }
 
+function serverNamesOf(mcp: McpReach): string[] {
+    return mcp.cliSearch?.servers ?? serversOf(mcp.tools)
+}
+
+// Told to call ToolSearch, Haiku called mcp__rerun__ToolSearch, the way Rerun's own tools are named:
+// 15 times in 10 runs of the RER-1473 bench.
+export function cliSearchNamedAlone(tool: string): string {
+    return `${tool} is the CLI's own tool: call it by that name alone, never as mcp__${BRIDGE_SERVER_NAME}__${tool}.`
+}
+
+// A tool named `mcp__<server>__<tool>` after a server of the run, when its CLI holds them back.
+function cliHeldTool(mcp: McpReach, asked: string): McpToolRef | undefined {
+    const name = asked.trim()
+    const server = mcp.cliSearch?.servers.find(candidate => name.toLowerCase().startsWith(`mcp__${candidate.toLowerCase()}__`))
+    const tool = server ? name.slice(`mcp__${server}__`.length) : ''
+    return server && tool ? { name, server, tool } : undefined
+}
+
 // By its name or, given as a group, by the start of it when only one server begins so ("replient"):
 // words of a query would too often begin the name of a server they are not about.
 function mcpServerNamed(mcp: McpReach, asked: string, { orItsStart = false } = {}): string | undefined {
     const wanted = asked.trim().toLowerCase()
     if (!wanted) return undefined
-    const servers = serversOf(mcp.tools)
+    const servers = serverNamesOf(mcp)
     const exact = servers.find(server => server.toLowerCase() === wanted)
     if (exact || !orItsStart) return exact
     const starting = servers.filter(server => server.toLowerCase().startsWith(wanted))
@@ -61,6 +83,10 @@ function isFullMcpName(ref: McpToolRef, wanted: string): boolean {
 
 // A tool asked for by the name the model is given, by its CLI name or by its name on its server.
 function mcpToolsNamed(mcp: McpReach, asked: string): McpToolRef[] {
+    if (mcp.cliSearch) {
+        const held = cliHeldTool(mcp, asked)
+        return held ? [held] : []
+    }
     const wanted = asked.trim().toLowerCase()
     if (!wanted) return []
     const exact = mcp.tools.filter(ref => isFullMcpName(ref, wanted))
@@ -72,27 +98,34 @@ function namesLine(refs: McpToolRef[]): string {
     return refs.length > shown.length ? `${shown.join(', ')} and ${refs.length - shown.length} more` : shown.join(', ')
 }
 
-function mcpToolsNote(refs: McpToolRef[], held: boolean): string {
+function mcpToolsNote(refs: McpToolRef[], mcp: McpReach): string {
     const servers = serversOf(refs)
     const whose = servers.length === 1 ? `your MCP server "${servers[0]}"` : `your MCP servers ${servers.map(server => `"${server}"`).join(', ')}`
-    return held
+    if (mcp.cliSearch) return `They are tools of ${whose}, which wait behind ${mcp.cliSearch.tool}, not behind ${TOOL_SEARCH_TOOL}: call ${mcp.cliSearch.tool} with "select:${refs.map(ref => ref.name).join(',')}" to load them, then call each one directly, by its name. ${cliSearchNamedAlone(mcp.cliSearch.tool)}`
+    return mcp.held
         ? `They are tools of ${whose}, not in your tool list: get their input schema with ${MCP_SEARCH_TOOL} and run them with ${MCP_CALL_TOOL}, by these exact names: ${namesLine(refs)}.`
         : `They are tools of ${whose}, already in your tool list: call each one directly, as a tool of its own, with no search first. Their exact names: ${namesLine(refs)}.`
 }
 
 function mcpServerAnswer(mcp: McpReach, server: string): { answer: SearchAnswer; mcpTools: McpToolRef[] } {
+    const cli = mcp.cliSearch
+    if (cli) {
+        const note = `"${server}" is one of your MCP servers, not a group of ${TOOL_SEARCH_TOOL}. Its tools are named mcp__${server}__<tool> and wait behind ${cli.tool}: call ${cli.tool} with a few words of what you need, or with "select:mcp__${server}__<tool>" for the ones you know, then call them directly. ${cliSearchNamedAlone(cli.tool)}`
+        return { answer: { tools: [], note }, mcpTools: [] }
+    }
     const refs = mcp.tools.filter(ref => ref.server === server)
     return {
-        answer: { tools: [], note: `"${server}" is one of your MCP servers, not a group of ${TOOL_SEARCH_TOOL}. ${mcpToolsNote(refs, mcp.held)}` },
+        answer: { tools: [], note: `"${server}" is one of your MCP servers, not a group of ${TOOL_SEARCH_TOOL}. ${mcpToolsNote(refs, mcp)}` },
         mcpTools: refs,
     }
 }
 
 // Ends a note that found nothing, so that a server's name misspelt still leads to its tools.
 function mcpServersLine(mcp: McpReach): string {
-    const servers = serversOf(mcp.tools)
+    const servers = serverNamesOf(mcp)
     if (servers.length === 0) return ''
     const listed = servers.map(server => `"${server}"`).join(', ')
+    if (mcp.cliSearch) return ` Your MCP servers (${listed}) are not searched here: load their tools with ${mcp.cliSearch.tool} ("select:mcp__<server>__<tool>", or a few words), then call them directly. ${cliSearchNamedAlone(mcp.cliSearch.tool)}`
     return mcp.held
         ? ` Your MCP servers (${listed}) are not searched here: find their tools with ${MCP_SEARCH_TOOL}.`
         : ` Your MCP servers (${listed}) are not searched here: their tools are already in your tool list, named <server>_<tool>, and are called directly.`
@@ -191,6 +224,7 @@ function searchAnswer(groups: HeldGroup[], all: HeldTool[], mcp: McpReach, { que
     // A group asked for alone, by its field or as the query, gives its tools.
     const whole = query?.trim() ? (scoped ? undefined : groupNamed(groups, query)) : scoped
     let mcpNamed: McpToolRef[] = []
+    let alsoMcp = ''
     let rankedQuery = query ?? ''
     if (!whole && !scoped && query?.trim()) {
         const server = mcpServerNamed(mcp, query)
@@ -201,11 +235,14 @@ function searchAnswer(groups: HeldGroup[], all: HeldTool[], mcp: McpReach, { que
         mcpNamed = [...new Set(namedBy.flat())]
         // Only MCP tools named: ranked against the tools held back, their words would match unrelated ones.
         // A query with one word more ("search docs" beside a server's `search`) is still ranked.
-        if (mcpNamed.length > 0 && pieces.every((piece, i) => namedBy[i]!.length > 0 && !heldNames.has(piece.toLowerCase()))) return { answer: { tools: [], note: mcpToolsNote(mcpNamed, mcp.held) }, mcpTools: mcpNamed }
+        if (mcpNamed.length > 0 && pieces.every((piece, i) => namedBy[i]!.length > 0 && !heldNames.has(piece.toLowerCase()))) return { answer: { tools: [], note: mcpToolsNote(mcpNamed, mcp) }, mcpTools: mcpNamed }
+        if (mcpNamed.length > 0) alsoMcp = ` ${mcpToolsNote(mcpNamed, mcp)}`
+        // The engine cannot list the tools a CLI holds back: any word that is not a tool held here
+        // (`search_orders`, "gmail fetch emails") may be one of theirs, which ranking never finds.
+        else if (mcp.cliSearch && pieces.some(piece => !heldNames.has(piece.toLowerCase()))) alsoMcp = mcpServersLine(mcp)
         // A full MCP name is no word to rank the tools held back by; a short one (`search`) still is.
-        rankedQuery = pieces.filter(piece => heldNames.has(piece.toLowerCase()) || !mcp.tools.some(ref => isFullMcpName(ref, piece.toLowerCase()))).join(' ')
+        rankedQuery = pieces.filter(piece => heldNames.has(piece.toLowerCase()) || !(mcp.tools.some(ref => isFullMcpName(ref, piece.toLowerCase())) || cliHeldTool(mcp, piece))).join(' ')
     }
-    const alsoMcp = mcpNamed.length > 0 ? ` ${mcpToolsNote(mcpNamed, mcp.held)}` : ''
     const mcpTools = mcpNamed.length > 0 ? mcpNamed : undefined
     const ranked = whole ? { matches: whole.tools, total: whole.tools.length } : rankTools(scoped?.tools ?? all, rankedQuery, SEARCH_MAX_LIMIT)
     if (ranked.matches.length === 0) return { answer: { tools: [], note: `No tool matches these words. Your groups and their tools: ${groupsLine(scoped ? [scoped] : groups)}.${alsoMcp || mcpServersLine(mcp)}` }, mcpTools }
@@ -227,7 +264,8 @@ function searchAnswer(groups: HeldGroup[], all: HeldTool[], mcp: McpReach, { que
 export type SwitchedOffLookup = (name: string) => string | null
 
 // `mcpName`: a tool of the MCP servers named as its server or a CLI names it, not as the run does.
-type NotFoundReason = 'inList' | 'mcp' | 'mcpName' | 'switchedOff' | 'none'
+// `cliDeferred`: a tool of the MCP servers its CLI holds back behind a search of its own.
+type NotFoundReason = 'inList' | 'mcp' | 'mcpName' | 'cliDeferred' | 'switchedOff' | 'none'
 
 function notFoundAnswer(asked: string, inList: (name: string) => boolean, mcp: McpReach, switchedOff: SwitchedOffLookup): { reason: NotFoundReason; text: string } {
     const name = asked.trim()
@@ -237,11 +275,14 @@ function notFoundAnswer(asked: string, inList: (name: string) => boolean, mcp: M
         return { reason: 'inList', text: `"${name}" is the tool ${mcpTool.tool} of your MCP server "${mcpTool.server}", and it is in your tool list as a tool of its own: call ${name} itself, the way you called ${TOOL_CALL_TOOL}, with its arguments. Nothing was run.` }
     }
     if (inList(name)) return { reason: 'inList', text: `"${name}" is in your tool list: call it directly, not through ${TOOL_CALL_TOOL}. Nothing was run.` }
+    if (mcp.cliSearch && mcpTool) {
+        return { reason: 'cliDeferred', text: `"${name}" is a tool of your MCP server "${mcpTool.server}", not one ${TOOL_CALL_TOOL} runs: load it with ${mcp.cliSearch.tool} ("select:${name}"), then call ${name} directly. Nothing was run. ${cliSearchNamedAlone(mcp.cliSearch.tool)}` }
+    }
     if (mcp.held && mcpTool) return { reason: 'mcp', text: `"${name}" is a tool of your MCP servers: run it with ${MCP_CALL_TOOL}, with the input schema ${MCP_SEARCH_TOOL} gives for it. Nothing was run.` }
-    if (mcpNamed.length > 0) return { reason: 'mcpName', text: `"${name}" is not the name to call. ${mcpToolsNote(mcpNamed, mcp.held)} Nothing was run.` }
+    if (mcpNamed.length > 0) return { reason: 'mcpName', text: `"${name}" is not the name to call. ${mcpToolsNote(mcpNamed, mcp)} Nothing was run.` }
     const family = switchedOff(name)
     if (family) return { reason: 'switchedOff', text: `"${name}" belongs to ${family}, a capability a person switched off for you. Nothing was run. Tell the user, and that they can switch it back on in your Capabilities.` }
-    return { reason: 'none', text: `None of your tools is named "${asked}". Nothing was run. Call ${TOOL_SEARCH_TOOL} with no argument to list the tools you can run this way.` }
+    return { reason: 'none', text: `None of your tools is named "${asked}". Nothing was run. Call ${TOOL_SEARCH_TOOL} with no argument to list the tools you can run this way.${mcp.cliSearch ? mcpServersLine(mcp) : ''}` }
 }
 
 function notFound(asked: string, inList: (name: string) => boolean, mcp: McpReach = NO_MCP, switchedOff: SwitchedOffLookup = () => null, log?: HeldLog): string {
@@ -264,7 +305,7 @@ export function toolCallTool(inList: (name: string) => boolean, mcp: McpReach, s
 // the tool: there the call tool runs the tool it names itself. `heldTool` gives the tool held back
 // under a name, as the run holds it: checking its own arguments, but for a card. A card is checked
 // here, and refused by throwing: a thrown call is stored as a refused one, never as a card pending.
-export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined, inList: (name: string) => boolean, switchedOff?: SwitchedOffLookup, log?: HeldLog): ToolSet {
+export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined, inList: (name: string) => boolean, switchedOff?: SwitchedOffLookup, log?: HeldLog, mcp: McpReach = NO_MCP): ToolSet {
     return {
         [TOOL_CALL_TOOL]: tool({
             description: TOOL_CALL_DESCRIPTION,
@@ -275,7 +316,7 @@ export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined
             execute: async ({ tool: asked, arguments: given = {} }, options) => {
                 const name = canonicalBridgeName(asked.trim())
                 const held = heldTool(name)
-                if (!held?.execute) return { error: notFound(asked, candidate => inList(canonicalBridgeName(candidate)), undefined, candidate => switchedOff?.(canonicalBridgeName(candidate)) ?? null, log) }
+                if (!held?.execute) return { error: notFound(asked, candidate => inList(canonicalBridgeName(candidate)), mcp, candidate => switchedOff?.(canonicalBridgeName(candidate)) ?? null, log) }
                 const schema = asSchema(held.inputSchema)
                 const checked = schema.validate ? await schema.validate(given) : { success: true as const, value: given }
                 if (!checked.success) log?.logger.warn({ agent: log.agent, tool: name }, 'held tool arguments rejected')

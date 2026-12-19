@@ -5,6 +5,8 @@ import { connectorServerStates, type ConnectorServerState } from '../services/re
 import type { Provider } from '@rerun/contracts'
 import type { LoadedAgent } from '../agents/types.js'
 import { listComputerViews } from '../remote/registry.js'
+import { providerRuntime } from '../agents/provider-registry.js'
+import { TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, cliSearchNamedAlone } from './tool-search.js'
 import { askForMcpLaunch, mcpServerWaitsForYes } from '../remote/mcp-launch.js'
 import { agentMcpServers, vaultServerSignedOut, vaultServerStates, type AgentMcpServer } from '../vault/runtime.js'
 
@@ -99,8 +101,11 @@ export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, hel
         ? ` A server marked "not connected yet" or "not set up yet" belongs to an app the user has not connected: its tools are listed but every call fails, so do not call them and never tell the user that app is connected; when the next step needs it, ${catalogConnectStep(agent)}.`
         : ''
     const toolName = `\`${mcpToolNameFor(provider, '<name>', '<tool>')}\``
+    const cliSearch = provider ? providerRuntime(provider).mcpToolSearch : undefined
     const reaching = heldBack
         ? `Their tools are named ${toolName} and are not in your tool list: call ${MCP_SEARCH_TOOL} with a few words of what you need and the server's name to find their names, then with the exact names of the ones you will run to get their input schemas, then run one with ${MCP_CALL_TOOL}. A schema you already got in this conversation still holds: search again only for a tool whose schema is no longer in it.`
-        : `Their tools are loaded as ${toolName}.`
+        : cliSearch
+          ? `Their tools are named ${toolName} and wait behind ${cliSearch}. ${cliSearchNamedAlone(cliSearch)} Load the ones you need with it ("select:mcp__<name>__<tool>", several names at once, or a few words), then call them directly. ${TOOL_SEARCH_TOOL} and ${TOOL_CALL_TOOL} never reach them.`
+          : `Their tools are loaded as ${toolName}.`
     return `These MCP servers are already configured. ${reaching} For a server marked connected or authenticated, do NOT claim you lack credentials or session info; just call the tools.${pendingNote} Check live status with mcp_status.\n\n${lines.join('\n')}`
 }

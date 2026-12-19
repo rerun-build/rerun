@@ -53,9 +53,14 @@ function limitOf(limit: number | undefined): number {
 }
 
 // The pieces keep their case: `getChannelMessages` is still three words once it is not a full name.
-// Names come quoted, in backticks or as a JSON array too.
+// Names come quoted, in backticks or as a JSON array too, or after the `select:` of the Claude CLI's
+// ToolSearch, which a model carries over to tool_search and mcp_search.
 export function queryPiecesOf(text: string): string[] {
-    return text.trim().split(/[\s,"'`[\]]+/).filter(Boolean)
+    return text
+        .trim()
+        .split(/[\s,"'`[\]]+/)
+        .map(piece => piece.replace(/^select:/i, ''))
+        .filter(Boolean)
 }
 
 // Full names give exactly those tools. Otherwise the tools are ranked by the words of the query they

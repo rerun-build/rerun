@@ -18,6 +18,11 @@ export const BRIDGE_TOOL_TIMEOUT_SEC = 3600
 // Rerun's tools reach them bridged as an MCP server rather than through the AI SDK `tools` param.
 export const CLI_PROVIDERS = new Set<Provider>(['claude', 'codex', 'antigravity', 'kimi'])
 
+// Without its tool search the CLI puts every tool of every MCP server of the coworker in every call:
+// 400K to 560K tokens a call for coworkers with a few services of the Vault (RER-851, 08/12/2026).
+// With it they wait, named, until the model looks one up. The APIs do the same with `mcp_search`.
+export const CLAUDE_TOOL_SEARCH = 'ToolSearch'
+
 // Antigravity's own `read_file`, its permission granted by the engine, reads whatever the engine's
 // user can, past the root of the fs tools and the block an outside text is wrapped in. Only a run that
 // already has the shell, and with it the whole machine, keeps it; the others see a picture through

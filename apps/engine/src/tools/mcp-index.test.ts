@@ -80,9 +80,15 @@ describe('buildMcpIndex', () => {
 
     it('gives the tool name format of the model the run is on', async () => {
         const agent = agentWith('idx-format', [{ name: 'local', command: 'npx' }])
-        expect(await buildMcpIndex(agent, 'claude')).toContain('Their tools are loaded as `mcp__<name>__<tool>`.')
         expect(await buildMcpIndex(agent, 'codex')).toContain('Their tools are loaded as `mcp__<name>__<tool>`.')
         expect(await buildMcpIndex(agent, 'rerun')).toContain('Their tools are loaded as `<name>_<tool>`.')
+    })
+
+    // RER-1473: told its tools were loaded, a Claude run looked for them with tool_search, which never reaches them.
+    it('tells a Claude run its MCP tools wait behind ToolSearch, out of reach of tool_search and tool_call', async () => {
+        const index = await buildMcpIndex(agentWith('idx-claude', [{ name: 'shopify', command: 'npx' }]), 'claude')
+        expect(index).toContain('Their tools are named `mcp__<name>__<tool>` and wait behind ToolSearch. ToolSearch is the CLI\'s own tool: call it by that name alone, never as mcp__rerun__ToolSearch. Load the ones you need with it ("select:mcp__<name>__<tool>", several names at once, or a few words), then call them directly. tool_search and tool_call never reach them.')
+        expect(index).not.toContain('Their tools are loaded as')
     })
 
     it('tells a run that holds its MCP tools back how to find and run them, with what each server holds', async () => {

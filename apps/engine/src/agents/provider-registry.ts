@@ -5,7 +5,7 @@ import { syncCodexAuth } from '../connections/codex-auth.js'
 import { syncAgyAuth } from '../connections/agy-auth.js'
 import { syncKimiAuth } from '../connections/kimi-auth.js'
 import type { LoadedConnection } from '../connections/types.js'
-import { CLI_PROVIDERS } from './types.js'
+import { CLAUDE_TOOL_SEARCH, CLI_PROVIDERS } from './types.js'
 
 // How a run reaches the MCP servers of the coworker through the engine's connections, whose relay
 // cuts and saves a long result: Claude takes the relay in process, Codex, Antigravity and Kimi Code over loopback HTTP. The
@@ -23,6 +23,8 @@ type ProviderRuntime = {
     // The CLI searches the web with a tool of its own, paid by the subscription: Rerun's web_search is
     // not offered. Antigravity's is closed with the rest of its tools.
     ownWebSearch: boolean
+    // The CLI's own tool that loads the MCP tools it holds back, out of reach of tool_search and tool_call.
+    mcpToolSearch?: string
     // The keyless Rerun connection, billed on the workspace's Rerun credit.
     billsRerunCredit: boolean
     // A server its owner runs at an address of their own, which may well be out of reach.
@@ -50,6 +52,7 @@ const OWN_RUNTIMES: Partial<Record<Provider, Partial<ProviderRuntime>>> = {
     claude: {
         mcpRelay: 'in-process',
         ownWebSearch: true,
+        mcpToolSearch: CLAUDE_TOOL_SEARCH,
         signInOutlived: (connection, spawnToken) => claudeTokenOutlived(connection, spawnToken),
         refreshPlanLimitsAfterRun: (connection, runStartedAt) => refreshClaudePlanLimitsAfterRun(connection, runStartedAt),
     },
