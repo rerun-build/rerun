@@ -1,10 +1,6 @@
 import type { ManagedProvider, ManagedTool } from '../types'
-import { bool, num, requireStr, str, strList } from './args'
-
-const GRAPH_VERSION = 'v26.0'
-const GRAPH_BASE = `https://graph.facebook.com/${GRAPH_VERSION}`
-const GRAPH_VIDEO_BASE = `https://graph-video.facebook.com/${GRAPH_VERSION}`
-const MAX_PAGE_SIZE = 100
+import { bool, requireStr, str, strList } from './args'
+import { GRAPH_BASE, GRAPH_VERSION, GRAPH_VIDEO_BASE, MAX_PAGE_SIZE, graph, id, limit, pageToken, unixTime, uploadReelFromUrl } from './facebook-graph'
 
 // The Facebook Login for Business configuration on the Rerun app: Pages as assets, the seven
 // Pages permissions plus pages_messaging, and a system-user token that never expires. The
@@ -22,62 +18,34 @@ const DEFAULT_POST_METRICS = ['post_media_view', 'post_total_media_view_unique',
 // Code 10 alone is not enough: Meta also answers it for a private reply sent past its window.
 const MESSAGING_DENIED = /pages_messaging|\(code 230\)/
 
-type GraphError = { error?: { message?: string; code?: number; error_subcode?: number; error_user_msg?: string } }
-
-async function graph(token: string, method: string, path: string, params: Record<string, string | number | boolean | undefined> = {}, base = GRAPH_BASE): Promise<Record<string, unknown>> {
-    const search = new URLSearchParams()
-    for (const [key, value] of Object.entries(params)) {
-        if (value !== undefined) search.set(key, String(value))
-    }
-    const isRead = method === 'GET' || method === 'DELETE'
-    const qs = isRead ? `?${search.toString()}` : ''
-    const res = await fetch(`${base}${path}${qs}`, {
-        method,
-        headers: { Authorization: `Bearer ${token}`, Accept: 'application/json', ...(isRead ? {} : { 'Content-Type': 'application/x-www-form-urlencoded' }) },
-        ...(isRead ? {} : { body: search.toString() }),
-    })
-    const text = await res.text()
-    const data = (text ? JSON.parse(text) : {}) as Record<string, unknown> & GraphError
-    if (!res.ok || data.error) {
-        const message = data.error?.error_user_msg ?? data.error?.message ?? res.statusText
-        const code = data.error?.code ? ` (code ${data.error.code})` : ''
-        throw new Error(`Facebook API ${res.status}${code}: ${message}`)
-    }
-    return typeof data === 'object' && !Array.isArray(data) ? data : { result: data }
-}
-
-// The connected token belongs to the business, but Page endpoints only accept the Page's own
-// token, which the business token can always read back.
-async function pageToken(token: string, pageId: string): Promise<string> {
-    const data = await graph(token, 'GET', `/${encodeURIComponent(pageId)}`, { fields: 'access_token' })
-    if (typeof data.access_token !== 'string') throw new Error(`No access to Page ${pageId}. List the connected Pages with facebook_list_pages.`)
-    return data.access_token
-}
-
-function id(args: Record<string, unknown>, key: string): string {
-    return encodeURIComponent(requireStr(args, key))
-}
-
-function limit(args: Record<string, unknown>): number | undefined {
-    const value = num(args, 'limit')
-    return value === undefined ? undefined : Math.min(Math.max(1, Math.floor(value)), MAX_PAGE_SIZE)
-}
-
-function unixTime(args: Record<string, unknown>, key: string): number | undefined {
-    const raw = args[key]
-    if (typeof raw === 'number') return Math.floor(raw)
-    if (typeof raw !== 'string' || !raw) return undefined
-    const ms = Date.parse(raw)
-    if (Number.isNaN(ms)) throw new Error(`${key} must be an ISO 8601 datetime or a Unix timestamp`)
-    return Math.floor(ms / 1000)
-}
-
 const PAGE_ID = { type: 'string', description: 'The Page id, as returned by facebook_list_pages.' }
 const LIMIT = { type: 'number', description: `Items per page (default 25, max ${MAX_PAGE_SIZE}).` }
 const AFTER = { type: 'string', description: 'Pagination cursor: paging.cursors.after from the previous result.' }
 const SCHEDULE = {
     type: 'string',
     description: 'Publish later instead of now: ISO 8601 datetime (e.g. 2026-11-02T09:00:00+01:00) between 10 minutes and 30 days ahead.',
+}
+const REEL_SCHEDULE = { ...SCHEDULE, description: 'Publish later instead of now: ISO 8601 datetime (e.g. 2026-11-02T09:00:00+01:00) between 10 minutes and 29 days ahead.' }
+const AI_GENERATED = {
+    type: 'boolean',
+    description: 'true to add Facebook\'s "AI info" label, which Meta requires on realistic images and videos made or edited with AI.',
+}
+
+// Facebook takes the label on a post edit only, never on the call that creates the post. A label
+// that fails once the post exists is reported instead of thrown, so the post is not published twice.
+async function withAiLabel(args: Record<string, unknown>, pageAccessToken: string, created: Record<string, unknown>, postIdKey: 'id' | 'post_id'): Promise<Record<string, unknown>> {
+    if (!bool(args, 'isAiGenerated')) return created
+    const postId = created[postIdKey]
+    if (typeof postId !== 'string') {
+        return { ...created, aiLabel: { applied: false, error: 'Facebook returned no post id. Find the post with facebook_list_scheduled_posts (or facebook_list_posts once published), then add the label with facebook_update_post.' } }
+    }
+    try {
+        await graph(pageAccessToken, 'POST', `/${encodeURIComponent(postId)}`, { is_ai_generated: true })
+        return { ...created, aiLabel: { applied: true } }
+    } catch (error) {
+        const message = error instanceof Error ? error.message : String(error)
+        return { ...created, aiLabel: { applied: false, error: `${message}. The post was created without the label: add it with facebook_update_post.` } }
+    }
 }
 
 const tools: ManagedTool[] = [
@@ -260,7 +228,7 @@ const tools: ManagedTool[] = [
     },
     {
         name: 'facebook_create_post',
-        description: 'Publish a text post on the Page, optionally with a link preview. Pass scheduledAt to schedule it instead. Returns the new post id.',
+        description: 'Publish a text post on the Page, optionally with a link preview. Pass scheduledAt to schedule it instead, isAiGenerated to label it as made with AI. Returns the new post id.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -268,21 +236,24 @@ const tools: ManagedTool[] = [
                 message: { type: 'string', description: 'The post text.' },
                 link: { type: 'string', description: 'A URL to attach as a link preview.' },
                 scheduledAt: SCHEDULE,
+                isAiGenerated: AI_GENERATED,
             },
             required: ['pageId', 'message'],
         },
         execute: async (args, token) => {
             const scheduledAt = unixTime(args, 'scheduledAt')
-            return graph(await pageToken(token, requireStr(args, 'pageId')), 'POST', `/${id(args, 'pageId')}/feed`, {
+            const accessToken = await pageToken(token, requireStr(args, 'pageId'))
+            const created = await graph(accessToken, 'POST', `/${id(args, 'pageId')}/feed`, {
                 message: requireStr(args, 'message'),
                 link: str(args, 'link'),
                 ...(scheduledAt ? { published: false, scheduled_publish_time: scheduledAt } : {}),
             })
+            return withAiLabel(args, accessToken, created, 'id')
         },
     },
     {
         name: 'facebook_create_photo_post',
-        description: 'Publish a photo on the Page from a public image URL, with an optional caption. Pass scheduledAt to schedule it instead.',
+        description: 'Publish a photo on the Page from a public image URL, with an optional caption. Pass scheduledAt to schedule it instead, isAiGenerated to label it as made with AI.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -290,21 +261,24 @@ const tools: ManagedTool[] = [
                 imageUrl: { type: 'string', description: 'Public URL of the image (JPEG, PNG, GIF, under 4 MB).' },
                 caption: { type: 'string', description: 'The text shown with the photo.' },
                 scheduledAt: SCHEDULE,
+                isAiGenerated: AI_GENERATED,
             },
             required: ['pageId', 'imageUrl'],
         },
         execute: async (args, token) => {
             const scheduledAt = unixTime(args, 'scheduledAt')
-            return graph(await pageToken(token, requireStr(args, 'pageId')), 'POST', `/${id(args, 'pageId')}/photos`, {
+            const accessToken = await pageToken(token, requireStr(args, 'pageId'))
+            const created = await graph(accessToken, 'POST', `/${id(args, 'pageId')}/photos`, {
                 url: requireStr(args, 'imageUrl'),
                 caption: str(args, 'caption'),
                 ...(scheduledAt ? { published: false, scheduled_publish_time: scheduledAt } : {}),
             })
+            return withAiLabel(args, accessToken, created, 'post_id')
         },
     },
     {
         name: 'facebook_create_multi_photo_post',
-        description: 'Publish one post with several photos (2 to 10) from public image URLs, with an optional text.',
+        description: 'Publish one post with several photos (2 to 10) from public image URLs, with an optional text. Pass scheduledAt to schedule it instead, isAiGenerated to label it as made with AI.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -312,6 +286,7 @@ const tools: ManagedTool[] = [
                 imageUrls: { type: 'array', items: { type: 'string' }, description: 'Public URLs of the images, in display order.' },
                 message: { type: 'string', description: 'The post text.' },
                 scheduledAt: SCHEDULE,
+                isAiGenerated: AI_GENERATED,
             },
             required: ['pageId', 'imageUrls'],
         },
@@ -330,16 +305,17 @@ const tools: ManagedTool[] = [
             photoIds.forEach((photoId, index) => {
                 attached[`attached_media[${index}]`] = JSON.stringify({ media_fbid: photoId })
             })
-            return graph(accessToken, 'POST', `/${encodeURIComponent(pageId)}/feed`, {
+            const created = await graph(accessToken, 'POST', `/${encodeURIComponent(pageId)}/feed`, {
                 message: str(args, 'message'),
                 ...attached,
                 ...(scheduledAt ? { published: false, scheduled_publish_time: scheduledAt } : {}),
             })
+            return withAiLabel(args, accessToken, created, 'id')
         },
     },
     {
         name: 'facebook_create_video_post',
-        description: 'Publish a video on the Page from a public video URL, with an optional title and description. Pass scheduledAt to schedule it instead.',
+        description: 'Publish a video on the Page from a public video URL, with an optional title and description. Pass scheduledAt to schedule it instead. For a video made with AI, publish it with facebook_create_reel, which carries the AI label; a video too long or not vertical for a reel goes out here, then gets the label on its post with facebook_update_post.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -368,14 +344,60 @@ const tools: ManagedTool[] = [
         },
     },
     {
-        name: 'facebook_update_post',
-        description: "Edit the text of one of the Page's posts.",
+        name: 'facebook_create_reel',
+        description:
+            'Publish a reel on the Page from a public video URL (not a Facebook CDN link): a vertical 9:16 MP4 of 3 to 90 seconds, at least 540x960. A video outside these limits is refused as a reel: publish it with facebook_create_video_post instead. Optional description. Pass scheduledAt to schedule it instead, isAiGenerated to label it as made with AI. At most 30 reels a day per Page. Returns the video_id and, once published, the post_id.',
         inputSchema: {
             type: 'object',
-            properties: { pageId: PAGE_ID, postId: { type: 'string', description: 'The post to edit.' }, message: { type: 'string', description: 'The new text.' } },
-            required: ['pageId', 'postId', 'message'],
+            properties: {
+                pageId: PAGE_ID,
+                videoUrl: { type: 'string', description: 'Public URL of the video file, which Facebook downloads itself.' },
+                description: { type: 'string', description: 'The text shown with the reel.' },
+                title: { type: 'string', description: 'The reel title.' },
+                scheduledAt: REEL_SCHEDULE,
+                isAiGenerated: AI_GENERATED,
+            },
+            required: ['pageId', 'videoUrl'],
         },
-        execute: async (args, token) => graph(await pageToken(token, requireStr(args, 'pageId')), 'POST', `/${id(args, 'postId')}`, { message: requireStr(args, 'message') }),
+        execute: async (args, token) => {
+            const scheduledAt = unixTime(args, 'scheduledAt')
+            const videoUrl = requireStr(args, 'videoUrl')
+            const accessToken = await pageToken(token, requireStr(args, 'pageId'))
+            const started = await graph(accessToken, 'POST', `/${id(args, 'pageId')}/video_reels`, { upload_phase: 'start' })
+            const videoId = started.video_id
+            if (typeof videoId !== 'string') throw new Error('Facebook returned no video_id when starting the reel upload')
+            await uploadReelFromUrl(accessToken, videoId, videoUrl)
+            const finished = await graph(accessToken, 'POST', `/${id(args, 'pageId')}/video_reels`, {
+                upload_phase: 'finish',
+                video_id: videoId,
+                video_state: scheduledAt ? 'SCHEDULED' : 'PUBLISHED',
+                scheduled_publish_time: scheduledAt,
+                description: str(args, 'description'),
+                title: str(args, 'title'),
+                is_ai_generated: bool(args, 'isAiGenerated'),
+            })
+            return { ...finished, video_id: videoId }
+        },
+    },
+    {
+        name: 'facebook_update_post',
+        description: "Edit the text of one of the Page's posts, or add or remove its AI label (isAiGenerated). Facebook does not report the label back when reading a post.",
+        inputSchema: {
+            type: 'object',
+            properties: {
+                pageId: PAGE_ID,
+                postId: { type: 'string', description: 'The post to edit.' },
+                message: { type: 'string', description: 'The new text.' },
+                isAiGenerated: { type: 'boolean', description: 'true to add Facebook\'s "AI info" label, false to remove it. Leave it out to keep the label as it is.' },
+            },
+            required: ['pageId', 'postId'],
+        },
+        execute: async (args, token) => {
+            const message = str(args, 'message') || undefined
+            const isAiGenerated = bool(args, 'isAiGenerated')
+            if (!message && isAiGenerated === undefined) throw new Error('Pass a message, isAiGenerated, or both')
+            return graph(await pageToken(token, requireStr(args, 'pageId')), 'POST', `/${id(args, 'postId')}`, { message, is_ai_generated: isAiGenerated })
+        },
     },
     {
         name: 'facebook_publish_scheduled_post',
