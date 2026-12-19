@@ -132,7 +132,7 @@ function AddRouteMenu({ routes, connections, current, disabledReason, onAdd }: A
     const custom = useCustomRoute(routes)
     const picks = { light: weightedPick(connections, current, 'light'), strong: weightedPick(connections, current, 'strong') }
     const provider = connections.find(c => c.id === current.connectionId)?.provider
-    const heading = (weight: RouteWeight, pick: BoxDefault) => t(weight === 'light' ? 'groupLight' : 'groupStrong', { model: modelName(pick.connectionId, pick.model, brandName) })
+    const heading = (weight: RouteWeight, pick: BoxDefault) => t(weight === 'light' ? 'groupLight' : 'groupStrong', { model: modelName(pick.connectionId, pick.model, brandName, connections) })
     const fromTemplate = (key: RouteTemplateKey, weight: RouteWeight) =>
         newRoute({ name: uniqueRouteName(t(`templates.${key}.name`), routes.map(route => route.name)), description: t(`templates.${key}.description`), examples: [t(`templates.${key}.example1`), t(`templates.${key}.example2`)], template: key, pick: picks[weight] })
     const slot = (

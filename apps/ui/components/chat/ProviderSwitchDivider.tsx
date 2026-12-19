@@ -1,6 +1,7 @@
 'use client'
 
 import { useBrand } from '@/components/brand/BrandProvider'
+import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { modelName, planName } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { ArrowRightIcon } from '@/lib/icons'
@@ -16,7 +17,8 @@ export function ProviderSwitchDivider({ change }: { change: ProviderSwitch }) {
     const brand = useBrand()
     const locale = useLocale()
     const [now] = useState(() => Date.now())
-    const model = modelName(change.to.connectionId, change.to.model, brand.name)
+    const { connections } = useWorkspaceConnections()
+    const model = modelName(change.to.connectionId, change.to.model, brand.name, connections)
 
     const text = (() => {
         if (change.kind === 'back') return t('back', { plan: planName(change.to, brand), model })

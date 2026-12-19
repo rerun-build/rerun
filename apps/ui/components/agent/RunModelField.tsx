@@ -9,7 +9,7 @@ import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { useAvailableModels, type ConnectionGroup } from '@/hooks/useAvailableModels'
 import { modelName } from '@/lib/engine/ai-sources'
-import { modelLabel } from '@/lib/engine/models'
+import { pickedModelLabel } from '@/lib/engine/model-groups'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { EngineProvider } from '@/lib/engine/types'
 import { ZapIcon } from '@/lib/icons'
@@ -83,6 +83,7 @@ export function RunModelField({ id, value, onChange, availableGroups, helperText
     const t = useTranslations('agent.runModelField')
     const { name: brandName } = useBrand()
     const modelPicker = useWorkspaceFeature('modelPicker')
+    const { connections } = useWorkspaceConnections()
     // Keep a pair that is no longer available (connection deleted, model switched off) selectable,
     // so the routine stays editable instead of silently losing it.
     const orphan = useMemo(
@@ -90,10 +91,10 @@ export function RunModelField({ id, value, onChange, availableGroups, helperText
         [availableGroups, value]
     )
 
-    const agentDefaultLabel = agentModel ? t('coworkerDefaultWithModel', { model: modelLabel(agentModel, brandName) }) : t('coworkerDefault')
+    const agentDefaultLabel = agentModel ? t('coworkerDefaultWithModel', { model: pickedModelLabel(availableGroups, null, agentModel, brandName) }) : t('coworkerDefault')
     // Spelled out rather than mirrored from the picked item: a tier's item is a two-line row.
-    const pickedLabel = value.model ? modelName(value.connectionId ?? '', value.model, brandName) : agentDefaultLabel
-    const routedModel = value.model ? modelName(value.connectionId ?? '', value.model, brandName) : modelLabel(agentModel ?? '', brandName)
+    const pickedLabel = value.model ? modelName(value.connectionId ?? '', value.model, brandName, connections) : agentDefaultLabel
+    const routedModel = value.model ? modelName(value.connectionId ?? '', value.model, brandName, connections) : pickedModelLabel(availableGroups, null, agentModel ?? '', brandName)
     const smartLabel = !value.smartRoute ? null : value.smartRoute.name ? t('smartRoutingRoute', { route: value.smartRoute.name, model: routedModel }) : value.model || agentModel ? t('smartRoutingOther', { model: routedModel }) : t('smartRouting')
     const triggerLabel = smartLabel ?? pickedLabel
     // A routine already on Smart routing stays so even once the workspace has no route left to give it.
@@ -148,7 +149,7 @@ export function RunModelField({ id, value, onChange, availableGroups, helperText
                     {orphan && (
                         <SelectGroup>
                             <SelectLabel>{t('current')}</SelectLabel>
-                            <SelectItem value={encode(orphan)}>{modelLabel(orphan.model, brandName)}</SelectItem>
+                            <SelectItem value={encode(orphan)}>{modelName(orphan.connectionId ?? '', orphan.model, brandName, connections)}</SelectItem>
                         </SelectGroup>
                     )}
                 </SelectContent>

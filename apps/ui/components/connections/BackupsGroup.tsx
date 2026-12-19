@@ -61,7 +61,7 @@ export function BackupsGroup({ connections, backups, current, credit, onChange, 
                         {list.map((backup, index) => {
                             const source = connections.find(c => c.id === backup.connectionId)
                             const ready = !!source && isUsable(source, credit) && isModelEnabled(source, backup.model)
-                            const name = modelName(backup.connectionId, backup.model, brandName)
+                            const name = modelName(backup.connectionId, backup.model, brandName, connections)
                             return (
                                 <PanelRow
                                     key={pickKey(backup)}

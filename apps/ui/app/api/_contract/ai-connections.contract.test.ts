@@ -24,6 +24,20 @@ describe('the AI providers of the mobile app', () => {
         expect(view.addable.map(entry => entry.provider)).toEqual(['claude', 'codex', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
     })
 
+    // A custom endpoint whose ids are UUIDs names its models in its own list: the app shows that name.
+    it("names a custom endpoint's models as its server does, by their id otherwise", async () => {
+        const uuid = '37f691dd-4788-4041-b199-ed083b8e3636'
+        const named = boxConnection({ id: 'cnx-custom', name: 'NeuroBlock', provider: 'custom', models: [uuid, 'qwen3:4b'], baseUrl: 'https://llm.atelier-nord.fr/v1', discoveredModels: [{ id: uuid, contextWindow: null, name: 'Operador Rerun 20261216' }, { id: 'qwen3:4b', contextWindow: 32768 }] })
+        engine.listConnections.mockResolvedValue({ connections: [claude, named, rerun], default: { connectionId: 'cnx-custom', model: uuid }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
+        const { GET } = await import('@/app/api/v1/ai-connections/route')
+        const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.5.0 (50)' }))) as z.infer<typeof aiConnectionsViewSchema>
+        expect(view.connections.find(connection => connection.id === 'cnx-custom')?.models.map(model => [model.id, model.label])).toEqual([
+            [uuid, 'Operador Rerun 20261216'],
+            ['qwen3:4b', 'qwen3:4b'],
+        ])
+        expect(view.default).toMatchObject({ connectionId: 'cnx-custom', model: uuid, label: 'Operador Rerun 20261216' })
+    })
+
     // The Rerun row of a build in the stores reads "Credits used up" or "Ready", both wrong for a plan
     // that never carried Rerun credit: the row is left out, for the builds of today and of before.
     it('leaves Rerun out for a plan that carries no Rerun credit', async () => {

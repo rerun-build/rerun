@@ -129,8 +129,9 @@ export function opencodeServesModel(provider: Provider, providerModels: Provider
 }
 
 // One model a custom endpoint lists, with the context window when the server states it (OpenRouter
-// and LM Studio say `context_length`, vLLM `max_model_len`, Ollama nothing).
-export const discoveredModelSchema = z.object({ id: z.string(), contextWindow: z.number().nullable() })
+// and LM Studio say `context_length`, vLLM `max_model_len`, Ollama nothing), and the name it gives a
+// model whose id is no name (a UUID). Absent from an engine older than it.
+export const discoveredModelSchema = z.object({ id: z.string(), contextWindow: z.number().nullable(), name: z.string().optional() })
 export type DiscoveredModel = z.infer<typeof discoveredModelSchema>
 
 // One model of an organization's catalogue a workspace may pick on the Rerun connection, as the

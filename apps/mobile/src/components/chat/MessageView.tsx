@@ -83,6 +83,7 @@ type MessageViewProps = {
     coworkerName: string
     // The name of each connection, which names the one a route took.
     connectionNames?: ReadonlyMap<string, string>
+    modelNames?: ReadonlyMap<string, string>
     // A call drawn elsewhere for now, like the notification pinned until read.
     hiddenCallId: string | null
     // The conversation's skill proposals, which a `skill_propose` call points at.
@@ -139,7 +140,7 @@ function MessageViewBody(props: MessageViewProps) {
     return props.onActions ? <ParagraphSelectable value={false}>{body}</ParagraphSelectable> : body
 }
 
-function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions, onOpenThread, opensThread = false, wroteNothing = false }: MessageViewProps) {
+function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, modelNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions, onOpenThread, opensThread = false, wroteNothing = false }: MessageViewProps) {
     noteRender('MessageView')
     const stamp = timeStamp && onActions ? { ...timeStamp, onLongPress: (rect: MessageRect) => onActions(message, rect) } : timeStamp
     const t = useTranslations('mobileChat.messages')
@@ -237,7 +238,7 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
         }
         if (part.type === ROUTE_PART) {
             const choice = routeChoiceSchema.safeParse((part as { data?: unknown }).data)
-            if (choice.success) addBlock({ key: `rt${index}`, node: <RouteDivider choice={choice.data} connectionNames={connectionNames} /> }, index)
+            if (choice.success) addBlock({ key: `rt${index}`, node: <RouteDivider choice={choice.data} connectionNames={connectionNames} modelNames={modelNames} /> }, index)
             return
         }
         if (part.type === 'data-compaction') {

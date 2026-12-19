@@ -39,17 +39,23 @@ function positiveNumber(value: unknown): number | null {
     return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null
 }
 
+function trimmedText(value: unknown): string {
+    return typeof value === 'string' ? value.trim() : ''
+}
+
 // The OpenAI shape is `{ data: [{ id }] }`; a few servers answer the bare array. The window comes
-// under whichever name the server family uses, and most say nothing.
+// under whichever name the server family uses, and most say nothing. Some name a model apart from
+// its id (`name`, or `display_name`), which is the only readable thing about an id that is a UUID.
 export function parseModelList(body: unknown): DiscoveredModel[] {
     const rows = Array.isArray(body) ? body : Array.isArray((body as { data?: unknown })?.data) ? (body as { data: unknown[] }).data : []
     const models: DiscoveredModel[] = []
     for (const row of rows) {
         const entry = row as Record<string, unknown> | null
-        const id = typeof entry?.id === 'string' ? entry.id.trim() : ''
+        const id = trimmedText(entry?.id)
         if (!id || models.some(model => model.id === id)) continue
         const contextWindow = positiveNumber(entry?.context_length) ?? positiveNumber(entry?.max_model_len) ?? positiveNumber(entry?.context_window) ?? positiveNumber(entry?.max_context_length)
-        models.push({ id, contextWindow })
+        const name = trimmedText(entry?.name) || trimmedText(entry?.display_name)
+        models.push(name && name !== id ? { id, contextWindow, name } : { id, contextWindow })
     }
     return models
 }

@@ -21,7 +21,7 @@ export function RouteDivider({ choice }: { choice: RouteChoice }) {
     // Two connections can serve the same model (a ChatGPT plan and an OpenAI key): the name of the
     // connection tells which one bills the chat. Rerun's own models already carry the brand.
     const connection = choice.connectionId === RERUN_CONNECTION_ID ? undefined : connections.find(candidate => candidate.id === choice.connectionId)?.name
-    const label = modelName(choice.connectionId, choice.model, brandName)
+    const label = modelName(choice.connectionId, choice.model, brandName, connections)
     const model = connection ? t('modelOn', { model: label, connection }) : label
     const runsOn = choice.effort ? tPicker('pillWithEffort', { model, effort: tPicker(REASONING_EFFORT_KEY[choice.effort]) }) : model
     const route = choice.name ?? t('otherwise')

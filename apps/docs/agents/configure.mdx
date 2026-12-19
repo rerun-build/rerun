@@ -142,6 +142,10 @@ On a custom endpoint, **Default** sends no level and the model thinks as long as
   Connecting your own subscription or API key needs an active plan or a running trial. The picker offers **Start free trial** or **Subscribe** until then.
 </Note>
 
+### The models of a custom endpoint
+
+A **Custom endpoint** offers the models its server lists at `GET /models`. Each one is shown under the name the server gives it (`name`, else `display_name`), so a model whose id is a UUID reads as its name in the pickers, the connection, a coworker's run log and **Usage**; a model the server does not name is shown by its id. Rerun reads the list again once its last reading is more than 30 minutes old, and whenever you change the address, so a name changed on the server follows without reconnecting. Requests always send the model's id.
+
 ### Your own Ollama
 
 A model running in Ollama on your own computer can run your coworkers through a **Custom endpoint**. On Rerun Cloud, your coworkers run on a machine of ours, which cannot reach your computer: expose Ollama through a tunnel first.

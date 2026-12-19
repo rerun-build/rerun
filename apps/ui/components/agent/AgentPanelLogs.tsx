@@ -7,6 +7,8 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PANEL_ROW_HOVER } from '@/components/ui/panel-row'
 import { useUsageFormat } from '@/components/usage/usage-directory'
+import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
+import { discoveredModelName } from '@/lib/engine/ai-sources'
 import { SkeletonPanelRows, SkeletonRows } from '@/components/ui/skeleton'
 import { modelLogLabel } from '@/lib/engine/models'
 import type { EngineRun, EngineRunStep, EngineToolCall } from '@/lib/engine/types'
@@ -118,6 +120,7 @@ function RouteMeta({ route }: { route: RouteChoice }) {
 function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; onOpen: () => void }) {
     const t = useTranslations('agent.agentPanelLogs')
     const { name: brandName } = useBrand()
+    const { connections } = useWorkspaceConnections()
     const locale = useLocale()
     const { tokenSplit, tokens } = useUsageFormat()
     const usage = tokenSplit(run) ?? (run.totalTokens ? t('tokens', { total: formatNumber(run.totalTokens, locale) }) : '')
@@ -129,7 +132,7 @@ function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; o
         { key: 'usage', node: usage },
         { key: 'cacheWrite', node: cacheWrite },
         { key: 'route', node: route && <RouteMeta route={route} /> },
-        { key: 'model', node: run.model && <span className="font-mono">{modelLogLabel(run.model, brandName)}</span> },
+        { key: 'model', node: run.model && <span className="font-mono">{discoveredModelName(connections, null, run.model) ?? modelLogLabel(run.model, brandName)}</span> },
         { key: 'trigger', node: trigger },
     ].filter(part => part.node)
     return (

@@ -300,7 +300,7 @@ export function ModelBuckets({ connection: saved, defaultModel, readOnly = false
                 setDraft(null)
             }}
         >
-            <div className="grid items-start gap-5 sm:grid-cols-2 sm:gap-4">
+            <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 sm:gap-4">
                 <DetailBlock title={t('picker.title')}>
                     <p className="-mt-1 text-[11px] text-muted-foreground">{t('picker.hint')}</p>
                     {pickerBox}

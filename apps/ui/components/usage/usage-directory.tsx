@@ -10,6 +10,8 @@ import { createContext, useContext, useMemo, type ComponentType, type ReactNode 
 
 import type { UsageCoworker, UsagePerson } from '@/app/api/_services/usage.service'
 import { useBrand } from '@/components/brand/BrandProvider'
+import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
+import { discoveredModelName } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { AlertTriangleIcon, BellIcon, CalendarClockIcon, KeyIcon, MonitorIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -119,6 +121,7 @@ export function useUsageLabels() {
     const { coworkers, people } = useContext(DirectoryContext)
     const t = useTranslations('usage')
     const brandName = useBrand().name
+    const { connections } = useWorkspaceConnections()
 
     return useMemo(() => {
         const coworkerName = (id: string) => coworkers.get(id)?.name ?? t('coworker.gone')
@@ -154,7 +157,7 @@ export function useUsageLabels() {
         const modelName = (key: string) => {
             const { model, subscription } = splitModelKey(key)
             if (model === UNKNOWN_MODEL) return t('model.unknown')
-            const label = modelLabel(model, brandName)
+            const label = discoveredModelName(connections, null, model) ?? modelLabel(model, brandName)
             const name = label === model ? readableModelId(model) : label
             return subscription ? t('model.subscription', { model: name }) : name
         }
@@ -164,7 +167,7 @@ export function useUsageLabels() {
         }
 
         return { coworker, coworkerFace, coworkerName, starter, model, modelName, coworkerIds: [...coworkers.keys()] }
-    }, [brandName, coworkers, people, t])
+    }, [brandName, connections, coworkers, people, t])
 }
 
 export type UsageLabels = ReturnType<typeof useUsageLabels>

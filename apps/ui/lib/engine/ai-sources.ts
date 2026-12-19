@@ -185,12 +185,26 @@ export function isHiddenModel(connectionId: string, model: string): boolean {
     return connectionId === RERUN_CONNECTION_ID && HIDDEN_RERUN_MODELS.has(model)
 }
 
+// The name a custom endpoint gives one of its models at `/models`, read on the connection that runs it,
+// or on any connection when only the id is known (usage). Undefined when the server names none.
+export function discoveredModelName(connections: readonly Pick<BoxConnection, 'id' | 'discoveredModels'>[], connectionId: string | null, model: string): string | undefined {
+    // Without the connection, an id the catalog already names keeps that name: an OpenRouter key may serve it too.
+    if (!connectionId && modelLabel(model) !== model) return undefined
+    for (const connection of connections) {
+        if (connectionId && connection.id !== connectionId) continue
+        const name = connection.discoveredModels?.find(entry => entry.id === model)?.name
+        if (name) return name
+    }
+    return undefined
+}
+
 // Extra ids are served on top of `models` by the engine, so they are always on.
 // OpenCode's list is the box's live reading of its catalog when there is one, the snapshot this build
-// was cut with otherwise. A custom endpoint's is what it last listed at `/models`, ids as labels.
+// was cut with otherwise. A custom endpoint's is what it last listed at `/models`, named as the server
+// names them, by their ids otherwise.
 function catalogOf(source: BoxConnection, brandName?: string): CatalogModel[] {
     if (source.providerModels) return source.providerModels.map(m => ({ id: m.id, label: m.label }))
-    if (source.discoveredModels) return source.discoveredModels.map(m => ({ id: m.id, label: m.id }))
+    if (source.discoveredModels) return source.discoveredModels.map(m => ({ id: m.id, label: m.name ?? m.id }))
     return catalogFor(source.provider, brandName).models
 }
 
@@ -233,7 +247,10 @@ export function enabledModels(source: BoxConnection, brandName?: string): Catalo
 }
 
 // Balanced is labelled with the brand's name already; only a tier pinned before the others were hidden needs the prefix.
-export function modelName(connectionId: string, model: string, brandName: string = RERUN_BRAND.name) {
+// A custom endpoint's model goes by the name its server gives it, when `connections` holds its reading.
+export function modelName(connectionId: string, model: string, brandName: string = RERUN_BRAND.name, connections: readonly Pick<BoxConnection, 'id' | 'discoveredModels'>[] = []) {
+    const discovered = discoveredModelName(connections, connectionId, model)
+    if (discovered) return discovered
     const label = modelLabel(model, brandName)
     return connectionId === RERUN_CONNECTION_ID && canonicalModelId(model) !== RERUN_MODEL ? `${brandName} ${label}` : label
 }

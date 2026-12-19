@@ -1,4 +1,4 @@
-import { cliUnavailableReason, inPlanOrder, inTierOrder, isHiddenModel, livePlanWindows, modelDescription, organizationModels, type SourceCopy } from '@/lib/engine/ai-sources'
+import { cliUnavailableReason, discoveredModelName, inPlanOrder, inTierOrder, isHiddenModel, livePlanWindows, modelDescription, organizationModels, type SourceCopy } from '@/lib/engine/ai-sources'
 import { modelLabel, modelPower } from '@/lib/engine/models'
 import type { BoxConnection, BoxDefault, EngineProvider } from '@/lib/engine/types'
 import { RERUN_CONNECTION_ID, type PlanLimitWindow } from '@rerun/contracts'
@@ -40,15 +40,16 @@ export function toGroup(connection: BoxConnection, t: SourceCopy, brandName?: st
         return { connectionId: connection.id, label: connection.name, provider: connection.provider, models, defaultModel: models.find(model => model.id === connection.models[0])?.id ?? models[0]?.id ?? '', planWindows: livePlanWindows(connection) }
     }
     const offered = connection.models.filter(id => !isHiddenModel(connection.id, id))
+    const named = (id: string) => discoveredModelName([connection], connection.id, id)
     const catalog = offered.map(id => ({
         id,
-        label: modelLabel(id, brandName),
+        label: named(id) ?? modelLabel(id, brandName),
         power: modelPower(id),
         description: modelDescription(connection, id, t),
         unavailable: cliUnavailableReason(connection, id, t),
     }))
-    // Ids the catalog does not know (a custom router's own): the id is the only label there is.
-    const extra = connection.extraModels.map(id => ({ id, label: id, unavailable: cliUnavailableReason(connection, id, t) }))
+    // Ids the catalog does not know (a custom router's own): the name its server lists, else the id.
+    const extra = connection.extraModels.map(id => ({ id, label: named(id) ?? id, unavailable: cliUnavailableReason(connection, id, t) }))
     const models = inPlanOrder(connection.provider, inTierOrder(connection.id, [...catalog, ...extra]))
     // The engine skips what the CLI does not serve when it picks a connection's default.
     const runnable = [...offered, ...connection.extraModels]

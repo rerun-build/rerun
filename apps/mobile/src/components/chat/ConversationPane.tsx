@@ -57,6 +57,7 @@ import { LimitPauseDivider } from './LimitPauseDivider'
 import { ConversationFooter } from './ConversationFooter'
 import { ConversationSkeleton } from './ConversationSkeleton'
 import { CoworkerEmptyState, ForemanEmptyState } from './EmptyStates'
+import { routeModelKey } from './origins/RunOrigins'
 import type { StartedBy } from './origins/StartedByBanner'
 import type { VoiceSender } from './useVoiceMessage'
 import { HitlBlock, UnknownCallBlock } from './hitl/HitlBlock'
@@ -470,7 +471,11 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const connectionNamesKey = models?.groups.map(group => `${group.connectionId}\u0000${group.label}`).join('\u0001') ?? ''
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the names matter, and the key holds them all
     const connectionNames = useMemo(() => new Map(models?.groups.map(group => [group.connectionId, group.label])), [connectionNamesKey])
-    const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: press.open, focusMessageId, focusRef: thread.focusRef, routineRuns, olderLeft: chat.olderLeft }
+    // The names of their models, the ones a custom endpoint gives included, on the same terms.
+    const modelNamesKey = models?.groups.flatMap(group => group.models.map(model => `${group.connectionId}\u0000${model.id}\u0000${model.label}`)).join('\u0001') ?? ''
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only the names matter, and the key holds them all
+    const modelNames = useMemo(() => new Map(models?.groups.flatMap(group => group.models.map(model => [routeModelKey(group.connectionId, model.id), model.label] as const))), [modelNamesKey])
+    const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, modelNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: press.open, focusMessageId, focusRef: thread.focusRef, routineRuns, olderLeft: chat.olderLeft }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer('request')
 
     const timeChatOpen = () => {

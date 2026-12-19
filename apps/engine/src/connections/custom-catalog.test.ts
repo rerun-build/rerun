@@ -58,6 +58,27 @@ describe('parseModelList', () => {
         ])
         expect(parseModelList('garbage')).toEqual([])
     })
+
+    it('keeps the name a server gives a model, `display_name` when it has no `name`', () => {
+        const uuid = '37f691dd-4788-4041-b199-ed083b8e3636'
+        expect(
+            parseModelList({
+                data: [
+                    { id: uuid, object: 'model', display_name: 'Operador Rerun y ZeroWork 20261216', name: ' Operador Rerun 20261216 ' },
+                    { id: 'b', display_name: 'Model B' },
+                    { id: 'c', name: '   ', display_name: '' },
+                    { id: 'd', name: 'd' },
+                    { id: 'e', name: 42 },
+                ],
+            })
+        ).toEqual([
+            { id: uuid, contextWindow: null, name: 'Operador Rerun 20261216' },
+            { id: 'b', contextWindow: null, name: 'Model B' },
+            { id: 'c', contextWindow: null },
+            { id: 'd', contextWindow: null },
+            { id: 'e', contextWindow: null },
+        ])
+    })
 })
 
 describe('candidateBaseUrls', () => {
@@ -255,6 +276,17 @@ describe('the live reading of a connection', () => {
         expect(toSummary(cnx).discoveredModels).toHaveLength(2)
         expect(runContextWindow('listed', 'custom', cnx)).toBe(40_000)
         expect(runContextWindow('silent', 'custom', cnx)).toBe(64_000)
+    })
+
+    it('takes the names the endpoint gives on the next reading, without reconnecting', async () => {
+        handler = (_req, _body, res) => json(res, 200, { data: [{ id: 'uuid-1' }] })
+        const cnx = connection({ models: ['uuid-1'] })
+        await refreshCustomCatalog(cnx)
+        expect(toSummary(cnx).discoveredModels).toEqual([{ id: 'uuid-1', contextWindow: null }])
+
+        handler = (_req, _body, res) => json(res, 200, { data: [{ id: 'uuid-1', name: 'Operador 20261216' }] })
+        await refreshCustomCatalog(cnx)
+        expect(toSummary(cnx).discoveredModels).toEqual([{ id: 'uuid-1', contextWindow: null, name: 'Operador 20261216' }])
     })
 
     it('keeps its last reading when the endpoint stops answering', async () => {

@@ -330,7 +330,7 @@ export function DefaultRow({ connections, current, credit, onPick, onFix, readOn
             <PanelRow
                 className={cn('relative', broken && 'bg-warning/5')}
                 leading={<SourceAvatar provider={source?.provider ?? 'rerun'} />}
-                title={modelName(current.connectionId, current.model, brandName)}
+                title={modelName(current.connectionId, current.model, brandName, connections)}
                 description={description}
                 actions={
                     <>

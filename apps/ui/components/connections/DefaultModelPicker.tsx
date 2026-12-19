@@ -71,7 +71,7 @@ export function DefaultModelPicker({ connections, current, exclude, withoutRerun
                                     return (
                                         <CommandItem key={model.id} value={`${source.id} ${model.id}`} onSelect={pick} className="gap-2 [&>svg:last-child]:hidden">
                                             <ProviderIcon provider={source.provider} className="size-3.5" />
-                                            <MarqueeText className="flex-1">{modelName(source.id, model.id, brandName)}</MarqueeText>
+                                            <MarqueeText className="flex-1">{modelName(source.id, model.id, brandName, connections)}</MarqueeText>
                                             <IntelligenceLevel power={model.power} />
                                             <CheckIcon className={cn('size-3.5', !selected && 'invisible')} />
                                         </CommandItem>

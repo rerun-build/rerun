@@ -48,7 +48,7 @@ export function useRouteModel(route: ModelRoute, connections: BoxConnection[], c
     const source = connections.find(c => c.id === pick.connectionId)
     return {
         provider: source?.provider ?? 'rerun',
-        label: modelName(pick.connectionId, pick.model, brandName),
+        label: modelName(pick.connectionId, pick.model, brandName, connections),
         followsDefault: route.pick === null,
         ready: !!source && isUsable(source, credit) && isModelEnabled(source, pick.model),
         sourceName: source?.name ?? pick.connectionId,

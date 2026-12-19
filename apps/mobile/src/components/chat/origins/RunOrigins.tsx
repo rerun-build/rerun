@@ -148,16 +148,21 @@ export function WebhookRunDivider({ payload, owner }: { payload: TriggerPayload;
     )
 }
 
+// How `modelNames` keys a model: one id can run on two connections under two names.
+export function routeModelKey(connectionId: string, model: string): string {
+    return `${connectionId}\u0000${model}`
+}
+
 // Where Smart routing picked the model of the conversation, as on the web: why it did is a tap away.
 // The connection's name says which one bills the chat when two serve the same model (a ChatGPT plan
 // and an OpenAI key). Rerun's own models already carry the brand.
-export function RouteDivider({ choice, connectionNames }: { choice: RouteChoice; connectionNames?: ReadonlyMap<string, string> }) {
+export function RouteDivider({ choice, connectionNames, modelNames }: { choice: RouteChoice; connectionNames?: ReadonlyMap<string, string>; modelNames?: ReadonlyMap<string, string> }) {
     const t = useTranslations('mobileChat.origins')
     const tSheet = useTranslations('mobileProviders.modelSheet')
     const theme = useTheme()
     const [open, setOpen] = useState(false)
     const connection = choice.connectionId === RERUN_CONNECTION_ID ? undefined : connectionNames?.get(choice.connectionId)
-    const label = modelLabel(choice.model)
+    const label = modelNames?.get(routeModelKey(choice.connectionId, choice.model)) ?? modelLabel(choice.model)
     const model = connection ? t('routeModelOn', { model: label, connection }) : label
     const runsOn = choice.effort ? `${model} · ${tSheet(REASONING_EFFORT_KEY[choice.effort])}` : model
     const route = choice.name ?? t('routeOtherwise')

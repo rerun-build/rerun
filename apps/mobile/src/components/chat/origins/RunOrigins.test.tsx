@@ -1,7 +1,7 @@
 import type { RouteChoice } from '@rerun/contracts'
 import { fireEvent, render, screen } from '@testing-library/react-native'
 
-import { CallEndDivider, ForkedFromDivider, RouteDivider } from './RunOrigins'
+import { CallEndDivider, ForkedFromDivider, RouteDivider, routeModelKey } from './RunOrigins'
 
 jest.mock('@/config/environment', () => ({ environment: { apiUrl: 'https://hub.test' } }))
 jest.mock('@/auth/AuthProvider', () => ({ AuthProvider: ({ children }: { children: unknown }) => children, useAuth: () => ({ status: 'signedIn', workspaceId: 1, caller: {} }), useWorkspacePermissions: () => new Set(), useCan: () => false }))
@@ -26,6 +26,17 @@ describe('RouteDivider', () => {
         await render(<RouteDivider choice={fallback('cnx-gone')} connectionNames={NAMES} />)
         expect(screen.getByText(/GPT-6 Astra/)).toBeTruthy()
         expect(screen.queryByText(/ on /)).toBeNull()
+    })
+
+    // RER-1371: a custom endpoint whose ids are UUIDs names its models in its own list.
+    it("names a custom endpoint's model as the hub does, by its id otherwise", async () => {
+        const uuid = '37f691dd-4788-4041-b199-ed083b8e3636'
+        const choice: RouteChoice = { ...fallback('cnx-custom'), provider: 'custom', model: uuid }
+        const names = new Map([['cnx-custom', 'NeuroBlock']])
+        const { rerender } = await render(<RouteDivider choice={choice} connectionNames={names} modelNames={new Map([[routeModelKey('cnx-custom', uuid), 'Operador Rerun 20261216']])} />)
+        expect(screen.getByText(/Operador Rerun 20261216 on NeuroBlock/)).toBeTruthy()
+        await rerender(<RouteDivider choice={choice} connectionNames={names} modelNames={new Map()} />)
+        expect(screen.getByText(new RegExp(`${uuid} on NeuroBlock`))).toBeTruthy()
     })
 })
 

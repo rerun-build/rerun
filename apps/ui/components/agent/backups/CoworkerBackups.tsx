@@ -35,7 +35,7 @@ export type CoworkerBackupsProps = {
 export function CoworkerBackups({ connections, workspace, own, main, credit, onChange, onOpenWorkspaceChain, readOnlyReason }: CoworkerBackupsProps) {
     const t = useTranslations('agent.coworkerBackups')
     const { name: brandName } = useBrand()
-    const mainName = modelName(main.connectionId, main.model, brandName)
+    const mainName = modelName(main.connectionId, main.model, brandName, connections)
     const follows = own === null
     const chain = own ?? workspace.backups
     const mainSource = connections.find(c => c.id === main.connectionId)
@@ -57,7 +57,7 @@ export function CoworkerBackups({ connections, workspace, own, main, credit, onC
                 {chain.map((step, index) => {
                     const source = connections.find(c => c.id === step.connectionId)
                     const ready = !!source && isUsable(source, credit) && isModelEnabled(source, step.model)
-                    const name = modelName(step.connectionId, step.model, brandName)
+                    const name = modelName(step.connectionId, step.model, brandName, connections)
                     return (
                         <PathStep
                             key={pickKey(step)}

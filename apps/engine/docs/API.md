@@ -798,8 +798,9 @@ other than a tab (fetch could not send it).
   `prompt_cache_key`). A `reasoning_content` the server streams back shows as the model's thought.
 - `GET {baseUrl}/models` is read at boot, on `GET /connections` when older than 30 minutes, on
   create and when `baseUrl` changes. `discoveredModels` on the summary lists what it answered, with
-  the window when the server states one (`context_length`, `max_model_len`). A failed read keeps the
-  previous one.
+  the window when the server states one (`context_length`, `max_model_len`) and the `name` it gives a
+  model (`name`, else `display_name`; absent when it gives none or repeats the id). A failed read keeps
+  the previous one.
 - Compaction, before a turn and in the middle of a long run, budgets against the listed window, then
   the connection's `contextWindow`, then 128k.
 - `vision` (default `false`) says whether the models see images: without it no screenshot is sent

@@ -570,7 +570,7 @@ export async function readAiConnectionsView(ctx: WorkspaceContext): Promise<AiCo
         connections: pinFirst(list.connections, connection => connection.id === RERUN_CONNECTION_ID)
             .filter(source => !isRerunNotIncluded(source, credit))
             .map(source => connectionView(source, list, credit, t, locale, brand.name)),
-        default: { ...pick, label: modelName(pick.connectionId, pick.model, brand.name) },
+        default: { ...pick, label: modelName(pick.connectionId, pick.model, brand.name, list.connections) },
         credit: { percent: credit.percent, usedUp: isCreditUsedUp(credit), backOn: creditResetPhrase(credit, t, locale) },
         addable: [...planProviders(await isOpencodeOffered(engine?.conn), { claude: isClaudePlanOffered(ctx.workspace), grok: await isGrokOffered(engine?.conn), antigravity: await isAntigravityOffered(engine?.conn), kimi: await isKimiOffered(engine?.conn) }), ...keyProviders(await isCustomOffered(engine?.conn))].map(provider => ({
             provider,

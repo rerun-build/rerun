@@ -14,7 +14,7 @@ export function DefaultRouteLabel({ current, connections }: { current: BoxDefaul
     return (
         <span className="flex min-w-0 items-center gap-1.5">
             <ProviderIcon provider={provider} className="size-3.5 shrink-0" />
-            <span className="truncate">{t('followsDefault', { model: modelName(current.connectionId, current.model, brandName) })}</span>
+            <span className="truncate">{t('followsDefault', { model: modelName(current.connectionId, current.model, brandName, connections) })}</span>
         </span>
     )
 }
