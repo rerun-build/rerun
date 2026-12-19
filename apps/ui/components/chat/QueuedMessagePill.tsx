@@ -3,6 +3,7 @@
 import { PromptInputButton } from '@/components/ai-elements/prompt-input'
 import { TooltipDisabledReason, TooltipProvider } from '@/components/ui/tooltip'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
+import { useEnterKey } from '@/lib/chat/enter-key'
 import { queuedPreview, type QueuedMessage } from '@/lib/chat/queued-message'
 import { ClockIcon, CornerDownLeftIcon, PaperclipIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -25,12 +26,13 @@ type QueuedMessagePillProps = {
     onClear: () => void
 }
 
-/** `first`: the message ⌘↵ sends from an empty composer during a run, whose tooltip then shows the shortcut. */
+/** `first`: the message ⌘↵ sends from an empty composer during a run, whose tooltip then shows the shortcut (unless Enter starts a new line, where ⌘↵ queues). */
 type RowProps = { item: QueuedMessage; first: boolean } & Pick<QueuedMessagePillProps, 'busy' | 'pending' | 'onSendNow' | 'onRemove'>
 
 function QueuedRow({ item, first, busy, pending, onSendNow, onRemove }: RowProps) {
     const t = useTranslations('chat.queued')
     const mod = useModKeyLabel()
+    const enterKey = useEnterKey()
     const preview = queuedPreview(item.text)
     // A disabled button emits no hover of its own, so the reason has to come from the wrapper.
     const waiting = pending ? t('stopping') : undefined
@@ -46,7 +48,7 @@ function QueuedRow({ item, first, busy, pending, onSendNow, onRemove }: RowProps
                 </span>
             )}
             <TooltipDisabledReason reason={waiting} className="relative shrink-0">
-                <PromptInputButton className="relative" tooltip={waiting ? undefined : { content: busy ? t('sendNowStops') : t('sendNow'), shortcut: first && busy ? `${mod}↵` : undefined }} aria-label={t('sendNowLabel')} disabled={pending} onClick={() => onSendNow(item.id)}>
+                <PromptInputButton className="relative" tooltip={waiting ? undefined : { content: busy ? t('sendNowStops') : t('sendNow'), shortcut: first && busy && enterKey === 'send' ? `${mod}↵` : undefined }} aria-label={t('sendNowLabel')} disabled={pending} onClick={() => onSendNow(item.id)}>
                     {/* The composer's own send glyph: same action, so the same arrow. */}
                     <CornerDownLeftIcon className="size-4 rotate-90" />
                 </PromptInputButton>

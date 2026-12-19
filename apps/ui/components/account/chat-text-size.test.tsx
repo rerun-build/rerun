@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ChatTextSizeBootstrap } from '@/components/chat/ChatTextSizeBootstrap'
 import { setChatTextSize, useChatTextSize } from '@/lib/chat/chat-text-size'
 import { CHAT_TEXT_SIZE_ATTRIBUTE, CHAT_TEXT_SIZE_STORAGE_KEY } from '@/lib/chat/chat-text-size-keys'
+import { readEnterKey } from '@/lib/chat/enter-key'
 
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')
@@ -105,5 +106,17 @@ describe('DisplayPanel', () => {
         expect(option('Large').getAttribute('aria-checked')).toBe('true')
         await act(async () => option('Default').click())
         expect(appliedSize()).toBeNull()
+    })
+
+    it('switches Enter between sending and a new line, and says which key does the other', async () => {
+        await render(createElement(TooltipProvider, null, createElement(DisplayPanel)))
+        const enterOption = (label: string) => [...container.querySelectorAll<HTMLButtonElement>('[aria-label="Enter key"] [role="radio"]')].find(button => button.textContent === label)!
+        expect(enterOption('Send').getAttribute('aria-checked')).toBe('true')
+        expect(container.textContent).toContain('Shift + Enter for a new line')
+        await act(async () => enterOption('New line').click())
+        expect(readEnterKey()).toBe('newline')
+        expect(container.textContent).toMatch(/(⌘|Ctrl) \+ Enter sends/)
+        await act(async () => enterOption('Send').click())
+        expect(readEnterKey()).toBe('send')
     })
 })

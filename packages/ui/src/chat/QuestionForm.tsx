@@ -5,7 +5,7 @@ import { BorderBeam } from '../BorderBeam'
 import { cn } from '../cn'
 import { ArrowRight, Check, MicIcon, PaperclipIcon, X } from '../icons'
 import { AnimatePresence, motion } from 'motion/react'
-import { useImperativeHandle, useRef, useState, type ComponentProps, type ReactNode, type Ref, type RefObject } from 'react'
+import { useImperativeHandle, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from 'react'
 import { useForm } from 'react-hook-form'
 import type { QuestionItem } from '@rerun/contracts'
 import { CustomOptionRow, OptionRow } from './OptionRow'
@@ -63,13 +63,17 @@ export type QuestionFormProps = {
     className?: string
     textareaRef?: RefObject<HTMLTextAreaElement | null>
     textareaProps?: Pick<ComponentProps<'textarea'>, 'onChange' | 'onSelect' | 'onKeyDown'>
+    /** Whether a key in the answer field sends it rather than starting a new line. Enter without Shift by default. */
+    isSendKey?: (event: KeyboardEvent<HTMLTextAreaElement>) => boolean
 }
 
 type QuestionAnswer = { selected: string[]; custom: string }
 
 const EMPTY_ANSWER: QuestionAnswer = { selected: [], custom: '' }
 
-export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, renderText = text => text, attachments, voice, inline, skippable = true, className, textareaRef, textareaProps }: QuestionFormProps) {
+const isEnterWithoutShift = (event: KeyboardEvent<HTMLTextAreaElement>) => event.key === 'Enter' && !event.shiftKey
+
+export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, renderText = text => text, attachments, voice, inline, skippable = true, className, textareaRef, textareaProps, isSendKey = isEnterWithoutShift }: QuestionFormProps) {
     const t = useKitTranslations()
     const form = useForm<Record<string, QuestionAnswer>>({ defaultValues: {} })
     const answers = form.watch()
@@ -270,7 +274,7 @@ export function QuestionForm({ ref, questions, onSubmit, onCancel, disabled, ren
                     e.stopPropagation()
                     textareaProps?.onKeyDown?.(e)
                     if (e.defaultPrevented) return
-                    if (e.key === 'Enter' && !e.shiftKey) {
+                    if (isSendKey(e)) {
                         e.preventDefault()
                         advance()
                     }

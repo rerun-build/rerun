@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "Спросите своего Chief of Staff…",
         "hint": "Enter отправляет, Esc закрывает",
+        "hintNewLine": "{mod} + Enter отправляет, Esc закрывает",
         "send": "Отправить",
         "holdToTalk": "Удерживайте <key>пробел</key>, чтобы говорить",
         "releaseToSend": "Отпустите, чтобы отправить, Esc отменяет",

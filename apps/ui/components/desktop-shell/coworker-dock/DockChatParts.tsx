@@ -14,6 +14,7 @@ import { MessageResponse } from '@/components/ai-elements/message'
 import { Orb } from '@/components/foreman/Orb'
 import { Textarea } from '@/components/ui/textarea'
 import { TooltipLabeled } from '@/components/ui/tooltip'
+import { isComposerSendKey, useEnterKey } from '@/lib/chat/enter-key'
 import { foremanDockOrbState, isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
 import { ArrowUpIcon, type LucideIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -112,12 +113,13 @@ export function ChatMessages({ conversationKey, messages, live, emptyText, after
 }
 
 /**
- * The field under a chat or a note: Enter sends, Shift+Enter breaks the line. It empties as the message
- * leaves, and takes it back when `onSend` says it was refused, unless something new was typed meanwhile.
+ * The field under a chat or a note: Enter sends (or ⌘↵, when Enter is set to start a new line). It
+ * empties as the message leaves, and takes it back when `onSend` says it was refused, unless something new was typed meanwhile.
  */
 export function ComposerField({ placeholder, busy, autoFocus, className, onSend }: { placeholder: string; busy: boolean; autoFocus?: boolean; className?: string; onSend: (text: string) => Promise<boolean> }) {
     const t = useTranslations('desktopShell.coworkerDock')
     const [text, setText] = useState('')
+    const enterKey = useEnterKey()
     const fieldRef = useRef<HTMLTextAreaElement>(null)
     useEffect(() => {
         if (autoFocus) fieldRef.current?.focus()
@@ -137,7 +139,7 @@ export function ComposerField({ placeholder, busy, autoFocus, className, onSend 
                     rows={1}
                     onChange={event => setText(event.target.value)}
                     onKeyDown={event => {
-                        if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                        if (isComposerSendKey(event, enterKey)) {
                             event.preventDefault()
                             void send()
                         }

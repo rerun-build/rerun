@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "Hỏi Chief of Staff của bạn…",
         "hint": "Enter để gửi, Esc để đóng",
+        "hintNewLine": "{mod} + Enter để gửi, Esc để đóng",
         "send": "Gửi",
         "holdToTalk": "Giữ <key>Space</key> để nói",
         "releaseToSend": "Thả ra để gửi, Esc để hủy",

@@ -4,8 +4,10 @@ import { loadWorkspaceHasChiefOfStaffAction } from '@/app/api/_actions/workspace
 import { VoiceRecorderBar } from '@/components/chat/VoiceRecorderBar'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
+import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { usePushToTalk } from '@/hooks/usePushToTalk'
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder'
+import { isComposerSendKey, useEnterKey } from '@/lib/chat/enter-key'
 import { desktopAppName, desktopShell } from '@/lib/desktop-shell/client'
 import { handOverQuickAsk, QUICK_ASK_MAX_LENGTH } from '@/lib/desktop-shell/quick-ask'
 import { isTalkKey } from '@/lib/foreman/push-to-talk'
@@ -29,14 +31,17 @@ function holdWindow(busy: boolean) {
     desktopShell('quickAskVoice')?.quickAsk.hold(busy)
 }
 
-// One field for the Chief of Staff, over whatever the person is doing. Enter sends: the text is handed
-// to the main window, which opens a new conversation with it; Escape puts the window away. Space held
-// in the empty field records the question instead, and letting go sends its transcript; the voice
-// shortcut opens the window listening, and a second press sends.
+// One field for the Chief of Staff, over whatever the person is doing. Enter sends (or ⌘↵, when Enter
+// is set to start a new line): the text is handed to the main window, which opens a new conversation
+// with it; Escape puts the window away. Space held in the empty field records the question instead,
+// and letting go sends its transcript; the voice shortcut opens the window listening, and a second
+// press sends.
 export function QuickAskComposer() {
     const t = useTranslations('desktopShell.quickAsk')
     const field = useRef<HTMLTextAreaElement>(null)
     const [text, setText] = useState('')
+    const enterKey = useEnterKey()
+    const mod = useModKeyLabel()
     const [step, setStep] = useState<Step>('text')
     const [notice, setNotice] = useState<string | null>(null)
     const [mode, setMode] = useState<ListenMode>('hold')
@@ -220,7 +225,7 @@ export function QuickAskComposer() {
             event.preventDefault()
             desktopShell('quickAsk')?.quickAsk.close()
         }
-        if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+        if (isComposerSendKey(event, enterKey)) {
             event.preventDefault()
             send()
         }
@@ -254,7 +259,7 @@ export function QuickAskComposer() {
                                 </span>
                             ) : (
                                 <span className="flex min-w-0 items-center gap-2 truncate text-xs text-muted-foreground">
-                                    <span className="truncate">{t('hint')}</span>
+                                    <span className="truncate">{enterKey === 'newline' ? t('hintNewLine', { mod }) : t('hint')}</span>
                                     {!text && (
                                         <span className="flex shrink-0 items-center gap-1">
                                             {t.rich('holdToTalk', {

@@ -4,12 +4,14 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import { isComposerSendKey, useEnterKey } from '@/lib/chat/enter-key'
 
-// The bubble of the message turned into a field. Enter sends, Shift+Enter starts a new line, Escape
-// gives up.
+// The bubble of the message turned into a field. Enter sends (or ⌘↵, when Enter is set to start a new
+// line), Escape gives up.
 export function InlineMessageEditor({ initial, onSave, onCancel }: { initial: string; onSave: (text: string) => void; onCancel: () => void }) {
     const t = useTranslations('chat.messageActions')
     const [value, setValue] = useState(initial)
+    const enterKey = useEnterKey()
     const unchanged = !value.trim() || value.trim() === initial.trim()
     const save = () => {
         if (!unchanged) onSave(value)
@@ -28,7 +30,7 @@ export function InlineMessageEditor({ initial, onSave, onCancel }: { initial: st
                         event.stopPropagation()
                         onCancel()
                     }
-                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                    if (isComposerSendKey(event, enterKey)) {
                         event.preventDefault()
                         save()
                     }

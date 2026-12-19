@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "向您的 Chief of Staff 提问…",
         "hint": "Enter 发送，Esc 关闭",
+        "hintNewLine": "{mod} + Enter 发送，Esc 关闭",
         "send": "发送",
         "holdToTalk": "按住<key>空格键</key>说话",
         "releaseToSend": "松开发送，Esc 取消",

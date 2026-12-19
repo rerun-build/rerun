@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "اسأل Chief of Staff…",
         "hint": "Enter للإرسال، Esc للإغلاق",
+        "hintNewLine": "{mod} + Enter للإرسال، Esc للإغلاق",
         "send": "إرسال",
         "holdToTalk": "اضغط مطولًا على <key>المسافة</key> للتحدث",
         "releaseToSend": "اترك للإرسال، Esc للإلغاء",

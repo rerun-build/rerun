@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "Chief of Staff'ınıza sorun…",
         "hint": "Göndermek için Enter, kapatmak için Esc",
+        "hintNewLine": "Göndermek için {mod} + Enter, kapatmak için Esc",
         "send": "Gönder",
         "holdToTalk": "Konuşmak için <key>Space</key> tuşunu basılı tutun",
         "releaseToSend": "Göndermek için bırakın, iptal için Esc",

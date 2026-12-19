@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "Запитайте вашого Chief of Staff…",
         "hint": "Enter, щоб надіслати, Esc, щоб закрити",
+        "hintNewLine": "{mod} + Enter, щоб надіслати, Esc, щоб закрити",
         "send": "Надіслати",
         "holdToTalk": "Утримуйте <key>Space</key>, щоб говорити",
         "releaseToSend": "Відпустіть, щоб надіслати, Esc, щоб скасувати",

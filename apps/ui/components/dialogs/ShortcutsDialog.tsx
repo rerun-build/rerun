@@ -10,6 +10,7 @@ import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useTranslations } from 'next-intl'
+import { type EnterKeyMode, useEnterKey } from '@/lib/chat/enter-key'
 import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 type ShortcutAction = 'controlCenter' | 'askRerun' | 'askRerunAnywhere' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'sendNow' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
@@ -19,7 +20,22 @@ type ShortcutGroup = { title: 'general' | 'chat' | 'files' | 'board'; shortcuts:
 // What speaks to the Chief of Staff, gone where the workspace has none.
 const CHIEF_OF_STAFF_ACTIONS: ReadonlySet<ShortcutAction> = new Set(['askRerun', 'askRerunAnywhere', 'holdToTalk'])
 
-function buildGroups(mod: string, chiefOfStaff: boolean): ShortcutGroup[] {
+// Where Enter starts a new line, ⌘↵ sends and queues during a run: sending now is left to the queued strip.
+function sendShortcuts(mod: string, enterKey: EnterKeyMode): Shortcut[] {
+    if (enterKey === 'newline') {
+        return [
+            { keys: [mod, 'Enter'], action: 'sendMessage' },
+            { keys: ['Enter'], action: 'newLine' },
+        ]
+    }
+    return [
+        { keys: ['Enter'], action: 'sendMessage' },
+        { keys: ['Shift', 'Enter'], action: 'newLine' },
+        { keys: [mod, 'Enter'], action: 'sendNow' },
+    ]
+}
+
+function buildGroups(mod: string, chiefOfStaff: boolean, enterKey: EnterKeyMode): ShortcutGroup[] {
     const groups: ShortcutGroup[] = [
         {
             title: 'general',
@@ -36,9 +52,7 @@ function buildGroups(mod: string, chiefOfStaff: boolean): ShortcutGroup[] {
             shortcuts: [
                 { keys: [mod, 'K'], action: 'newConversation' },
                 { keys: [mod, '⌫'], action: 'closeTab' },
-                { keys: ['Enter'], action: 'sendMessage' },
-                { keys: ['Shift', 'Enter'], action: 'newLine' },
-                { keys: [mod, 'Enter'], action: 'sendNow' },
+                ...sendShortcuts(mod, enterKey),
                 { keys: ['↑', '↓'], action: 'selectMessage' },
                 { keys: ['E'], action: 'editMessage' },
                 { keys: ['R'], action: 'regenerateReply' },
@@ -75,7 +89,7 @@ export function ShortcutsDialog() {
     const { open, setOpen } = useShortcutsStore()
     const mod = useModKeyLabel()
 
-    const groups = buildGroups(mod, useHasChiefOfStaff())
+    const groups = buildGroups(mod, useHasChiefOfStaff(), useEnterKey())
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>

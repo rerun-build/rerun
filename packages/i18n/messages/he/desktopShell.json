@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "לשאול את ה-Chief of Staff שלך…",
         "hint": "Enter לשליחה, Esc לסגירה",
+        "hintNewLine": "{mod} + Enter לשליחה, Esc לסגירה",
         "send": "לשלוח",
         "holdToTalk": "יש להחזיק <key>רווח</key> כדי לדבר",
         "releaseToSend": "לשחרר כדי לשלוח, Esc לביטול",

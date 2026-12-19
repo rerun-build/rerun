@@ -4,6 +4,8 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { QuestionForm, type QuestionItem } from '@rerun/ui/chat'
 
+import { isComposerSendKey } from '@/lib/chat/enter-key'
+
 let container: HTMLDivElement
 let root: Root
 const onSubmit = vi.fn()
@@ -24,7 +26,7 @@ afterEach(() => {
 const render = (questions: QuestionItem[], props: Partial<ComponentProps<typeof QuestionForm>> = {}) => act(() => root.render(createElement(QuestionForm, { questions, onSubmit, inline: true, skippable: false, ...props })))
 const next = () => container.querySelector<HTMLButtonElement>('[data-hitl="next"]')!
 const field = () => container.querySelector<HTMLTextAreaElement>('textarea')!
-const enter = () => act(async () => void field().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
+const enter = (modifiers: KeyboardEventInit = {}) => act(async () => void field().dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, ...modifiers })))
 function type(text: string) {
     act(() => {
         Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(field(), text)
@@ -61,5 +63,25 @@ describe('QuestionForm without Skip', () => {
         render([freeText], { skippable: true })
         expect(container.querySelector('[data-hitl="skip"]')).not.toBeNull()
         expect(next().disabled).toBe(false)
+    })
+})
+
+describe('QuestionForm where Enter starts a new line', () => {
+    const newLine = { isSendKey: (event: Parameters<typeof isComposerSendKey>[0]) => isComposerSendKey(event, 'newline') }
+
+    it('leaves Enter to the field and sends on ⌘↵', async () => {
+        render([freeText], newLine)
+        type('Atlas')
+        await enter()
+        expect(onSubmit).not.toHaveBeenCalled()
+        await enter({ metaKey: true })
+        expect(onSubmit).toHaveBeenCalledWith([{ question: freeText.question, answers: ['Atlas'] }])
+    })
+
+    it('sends on Ctrl+↵ too', async () => {
+        render([freeText], newLine)
+        type('Atlas')
+        await enter({ ctrlKey: true })
+        expect(onSubmit).toHaveBeenCalledOnce()
     })
 })

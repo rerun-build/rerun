@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "Întrebați Chief of Staff…",
         "hint": "Enter trimite, Esc închide",
+        "hintNewLine": "{mod} + Enter trimite, Esc închide",
         "send": "Trimiteți",
         "holdToTalk": "Țineți <key>Space</key> ca să vorbiți",
         "releaseToSend": "Eliberați ca să trimiteți, Esc anulează",

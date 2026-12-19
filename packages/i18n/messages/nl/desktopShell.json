@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "Vraag het je Chief of Staff…",
         "hint": "Enter verstuurt, Esc sluit",
+        "hintNewLine": "{mod} + Enter verstuurt, Esc sluit",
         "send": "Versturen",
         "holdToTalk": "Houd <key>Spatie</key> in om te praten",
         "releaseToSend": "Loslaten verstuurt, Esc annuleert",

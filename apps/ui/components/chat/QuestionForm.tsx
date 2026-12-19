@@ -7,6 +7,7 @@ import { QuestionAttachmentStack } from '@/components/chat/QuestionAttachmentSta
 import { useFileUploads } from '@/hooks/useFileUploads'
 import { useQuestionVoice } from '@/hooks/useQuestionVoice'
 import { CHAT_ATTACHMENTS_DIR, uniqueAttachmentName } from '@/lib/chat/attachments-marker'
+import { isComposerSendKey, useEnterKey } from '@/lib/chat/enter-key'
 import { serializeAnswers } from '@/lib/chat-hitl'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
@@ -54,6 +55,7 @@ function revokePreview(entry: AttachedFile) {
 export function QuestionForm({ ref, target, maxFileSize = MAX_UPLOAD_FILE_BYTES, questions, onSend, onCancel, disabled, inline, skippable, textareaRef, textareaProps }: QuestionFormProps) {
     const t = useTranslations('chat.question')
     const tUpload = useTranslations('files.uploadOutcome')
+    const enterKey = useEnterKey()
     const uploads = useFileUploads({
         target: target ?? NO_UPLOADS,
         nameFor: uniqueAttachmentName,
@@ -155,5 +157,5 @@ export function QuestionForm({ ref, target, maxFileSize = MAX_UPLOAD_FILE_BYTES,
         onCancel?.()
     }
 
-    return <QuestionFormBase ref={ref} questions={questions} onSubmit={submit} onCancel={onCancel ? cancel : undefined} disabled={disabled} inline={inline} skippable={skippable} renderText={renderMarkdown} attachments={target ? attachments : undefined} voice={voice} textareaRef={textareaRef} textareaProps={textareaProps} />
+    return <QuestionFormBase ref={ref} questions={questions} onSubmit={submit} onCancel={onCancel ? cancel : undefined} disabled={disabled} inline={inline} skippable={skippable} renderText={renderMarkdown} attachments={target ? attachments : undefined} voice={voice} textareaRef={textareaRef} textareaProps={textareaProps} isSendKey={event => isComposerSendKey(event, enterKey)} />
 }

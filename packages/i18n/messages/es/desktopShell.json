@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "Pregúntale a tu Chief of Staff…",
         "hint": "Intro para enviar, Esc para cerrar",
+        "hintNewLine": "{mod} + Intro para enviar, Esc para cerrar",
         "send": "Enviar",
         "holdToTalk": "Mantén <key>Espacio</key> para hablar",
         "releaseToSend": "Suelta para enviar, Esc para cancelar",

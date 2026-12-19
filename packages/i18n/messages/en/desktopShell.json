@@ -26,6 +26,7 @@
         "quickAsk.releaseToSend": "Shown while the Quick ask window records the person's voice, with Space held down.",
         "quickAsk.sent": "Badge shown for a second once the spoken question left for the Chief of Staff (the workspace assistant).",
         "quickAsk.micDeniedBody": "The computer does not let the desktop app use the microphone. {app} is its name as the computer lists it. A button next to it opens the system settings.",
+        "quickAsk.hintNewLine": "Hint in the Quick ask window when the person set Enter to start a new line. {mod} is ⌘ on a Mac, Ctrl elsewhere. Esc is the Escape key.",
         "quickAsk.toggleHint": "Shown while the Quick ask window records the person's voice after the voice keyboard shortcut was pressed.",
         "coworkerDock.move": "Accessible name of the grip at the top of the coworker dock, a small bar of coworker avatars on the edge of the screen: drag it to move the bar.",
         "coworkerDock.show": "Accessible name of the folded coworker dock, a small tab on the edge of the screen: a click unfolds it.",
@@ -140,6 +141,7 @@
     "quickAsk": {
         "placeholder": "Ask your Chief of Staff…",
         "hint": "Enter to send, Esc to close",
+        "hintNewLine": "{mod} + Enter to send, Esc to close",
         "send": "Send",
         "holdToTalk": "Hold <key>Space</key> to talk",
         "releaseToSend": "Release to send, Esc to cancel",

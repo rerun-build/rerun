@@ -99,6 +99,7 @@
     "quickAsk": {
         "placeholder": "Chief of Staffに質問…",
         "hint": "Enterで送信、Escで閉じる",
+        "hintNewLine": "{mod} + Enterで送信、Escで閉じる",
         "send": "送信",
         "holdToTalk": "<key>Space</key>を押したまま話す",
         "releaseToSend": "離すと送信、Escでキャンセル",
