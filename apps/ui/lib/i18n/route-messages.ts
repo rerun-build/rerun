@@ -23,6 +23,7 @@ export const ROUTE_MESSAGES = {
     // A published page, its gate and its sign-in, opened by anyone.
     published: ['publicPages', 'published'],
     rewind: ['rewind'],
+    coworkerShare: ['coworkerShare'],
     desktopView: ['desktop'],
     hostUnavailable: ['managed'],
 } as const satisfies Record<string, 'all' | readonly string[]>

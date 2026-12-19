@@ -212,7 +212,7 @@ describe('a published page on a domain of its own', () => {
 describe('a request the edge marks, on an organization’s address', () => {
     const edge = { headers: { 'x-rerun-edge': '1' } }
 
-    it.each(['/p/report-x1y2z3w4v5', '/rewind/abc', '/desktop-view', '/logo.png', '/_next/static/chunk.js'])('goes on to %s untouched, as without the mark', async path => {
+    it.each(['/p/report-x1y2z3w4v5', '/rewind/abc', '/c/k7f3q2', '/desktop-view', '/logo.png', '/_next/static/chunk.js'])('goes on to %s untouched, as without the mark', async path => {
         const response = await proxy(request('nordlys.rerun.work', path, edge))
         expect(response.headers.get('x-middleware-next')).toBe('1')
         expect(mocks.updateSession).not.toHaveBeenCalled()
