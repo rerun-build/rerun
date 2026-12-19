@@ -51,6 +51,18 @@
         "defaultFor": "Padrão para {name}",
         "request": "Escreva seu pedido"
     },
+    "context": {
+        "usedLabel": "Contexto usado: {percent}%",
+        "percent": "{percent}%",
+        "title": "Contexto",
+        "input": "Entrada",
+        "cached": "Em cache",
+        "reasoning": "Raciocínio",
+        "output": "Saída",
+        "total": "Total",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Esta conversa"
+    },
     "desktop": {
         "connecting": "Conectando à tela…",
         "dropping": "A tela continua caindo. Tente de novo em instantes.",

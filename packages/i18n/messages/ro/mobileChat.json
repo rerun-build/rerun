@@ -51,6 +51,18 @@
         "defaultFor": "Implicit pentru {name}",
         "request": "Scrieți cererea dumneavoastră"
     },
+    "context": {
+        "usedLabel": "Context folosit: {percent}%",
+        "percent": "{percent}%",
+        "title": "Context",
+        "input": "Intrare",
+        "cached": "Din cache",
+        "reasoning": "Raționament",
+        "output": "Ieșire",
+        "total": "Total",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Această conversație"
+    },
     "desktop": {
         "connecting": "Se conectează la ecran…",
         "dropping": "Ecranul se tot deconectează. Reîncercați în curând.",

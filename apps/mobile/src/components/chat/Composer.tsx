@@ -1,5 +1,5 @@
 import { SIDE_QUESTION_COMMAND, type SkillSummary } from '@rerun/contracts'
-import { type Ref, useEffect, useEffectEvent, useImperativeHandle, useRef, useState } from 'react'
+import { type ReactNode, type Ref, useEffect, useEffectEvent, useImperativeHandle, useRef, useState } from 'react'
 import { StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -41,6 +41,8 @@ type ComposerProps = {
     onOpenModel?: () => void
     // The coworker the model chip confirms a saved pick for.
     modelOf?: { agentId: string; name: string }
+    // How full the model's context is, next to the model chip.
+    context?: ReactNode
     canAttach?: boolean
     voice?: VoiceSender
     // What `@`, `/` and `#` offer, as on the web: with none, a bare symbol says so. `null` while a list
@@ -63,7 +65,7 @@ type ComposerProps = {
 const SIDE_QUESTION_PREFIX = new RegExp(`^/${SIDE_QUESTION_COMMAND}\\s`)
 
 // A pill at rest, a card once in use (focused, holding text or attachments, or listening).
-export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, sending = false, placeholder, model, onOpenModel, modelOf, canAttach = true, voice, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, sendDisabled = false, ref }: ComposerProps) {
+export function Composer({ value, onChangeText, attachments = [], onAttachmentsChange = () => {}, onSend, onStop, running, sending = false, placeholder, model, onOpenModel, modelOf, context, canAttach = true, voice, skills = [], mentionAgents = [], mentionComputers = [], mentionPeople = null, triggers = MENTION_TRIGGERS, autoFocus, side, sendDisabled = false, ref }: ComposerProps) {
     noteRender('Composer')
     const theme = useTheme()
     const glass = useGlassStyle()
@@ -221,6 +223,7 @@ export function Composer({ value, onChangeText, attachments = [], onAttachmentsC
                             <>
                                 {canAttach && <AttachMenu onPhotos={pickPhotos} onCamera={takePhoto} onFiles={pickFiles} skills={skills ?? []} onSkill={pickSkill} commands={{ triggers, onPick: pickCommand }} onSide={onSide} />}
                                 <View style={{ flex: 1 }} />
+                                {context}
                                 {model && onOpenModel && <ModelChip model={model} onPress={onOpenModel} confirmation={modelOf} />}
                                 {actions}
                             </>

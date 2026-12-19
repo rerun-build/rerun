@@ -51,6 +51,18 @@
         "defaultFor": "{name}のデフォルト",
         "request": "リクエストを入力"
     },
+    "context": {
+        "usedLabel": "コンテキスト使用率：{percent}%",
+        "percent": "{percent}%",
+        "title": "コンテキスト",
+        "input": "入力",
+        "cached": "キャッシュ",
+        "reasoning": "推論",
+        "output": "出力",
+        "total": "合計",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "この会話"
+    },
     "desktop": {
         "connecting": "画面に接続しています…",
         "dropping": "画面の接続が何度も切れています。しばらくしてからもう一度お試しください。",

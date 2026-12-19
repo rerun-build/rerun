@@ -51,6 +51,18 @@
         "defaultFor": "Par défaut pour {name}",
         "request": "Écrivez votre demande"
     },
+    "context": {
+        "usedLabel": "Contexte utilisé : {percent} %",
+        "percent": "{percent} %",
+        "title": "Contexte",
+        "input": "Entrée",
+        "cached": "En cache",
+        "reasoning": "Réflexion",
+        "output": "Sortie",
+        "total": "Total",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Cette conversation"
+    },
     "desktop": {
         "connecting": "Connexion à l'écran…",
         "dropping": "L'écran se déconnecte sans cesse. Réessayez dans un instant.",

@@ -51,6 +51,18 @@
         "defaultFor": "{name}의 기본 모델",
         "request": "요청을 입력하세요"
     },
+    "context": {
+        "usedLabel": "사용한 컨텍스트: {percent}%",
+        "percent": "{percent}%",
+        "title": "컨텍스트",
+        "input": "입력",
+        "cached": "캐시됨",
+        "reasoning": "추론",
+        "output": "출력",
+        "total": "합계",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "이 대화"
+    },
     "desktop": {
         "connecting": "화면에 연결하는 중…",
         "dropping": "화면 연결이 자꾸 끊겨요. 잠시 후 다시 시도하세요.",

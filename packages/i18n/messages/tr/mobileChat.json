@@ -51,6 +51,18 @@
         "defaultFor": "{name} için varsayılan",
         "request": "İsteğinizi yazın"
     },
+    "context": {
+        "usedLabel": "Kullanılan bağlam: %{percent}",
+        "percent": "%{percent}",
+        "title": "Bağlam",
+        "input": "Girdi",
+        "cached": "Önbellekte",
+        "reasoning": "Akıl yürütme",
+        "output": "Çıktı",
+        "total": "Toplam",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Bu sohbet"
+    },
     "desktop": {
         "connecting": "Ekrana bağlanılıyor…",
         "dropping": "Ekran bağlantısı sürekli kopuyor. Birazdan tekrar deneyin.",

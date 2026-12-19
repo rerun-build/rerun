@@ -51,6 +51,18 @@
         "defaultFor": "{name} 的默认模型",
         "request": "输入您的请求"
     },
+    "context": {
+        "usedLabel": "已用上下文：{percent}%",
+        "percent": "{percent}%",
+        "title": "上下文",
+        "input": "输入",
+        "cached": "缓存",
+        "reasoning": "推理",
+        "output": "输出",
+        "total": "总计",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "本次对话"
+    },
     "desktop": {
         "connecting": "正在连接屏幕…",
         "dropping": "屏幕连接不断中断，请稍后重试。",

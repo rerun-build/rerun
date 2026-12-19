@@ -51,6 +51,18 @@
         "defaultFor": "Standard für {name}",
         "request": "Schreib deine Anfrage"
     },
+    "context": {
+        "usedLabel": "Kontext genutzt: {percent} %",
+        "percent": "{percent} %",
+        "title": "Kontext",
+        "input": "Eingabe",
+        "cached": "Gecacht",
+        "reasoning": "Reasoning",
+        "output": "Ausgabe",
+        "total": "Gesamt",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Diese Unterhaltung"
+    },
     "desktop": {
         "connecting": "Verbinde mit dem Bildschirm…",
         "dropping": "Der Bildschirm bricht immer wieder ab. Versuch es gleich erneut.",

@@ -51,6 +51,18 @@
         "defaultFor": "{name} 的預設模型",
         "request": "輸入您的請求"
     },
+    "context": {
+        "usedLabel": "已使用的上下文：{percent}%",
+        "percent": "{percent}%",
+        "title": "上下文",
+        "input": "輸入",
+        "cached": "快取",
+        "reasoning": "推理",
+        "output": "輸出",
+        "total": "總計",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "這段對話"
+    },
     "desktop": {
         "connecting": "正在連線到螢幕…",
         "dropping": "螢幕連線一直中斷，請稍後再試。",

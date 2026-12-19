@@ -1,4 +1,4 @@
-import { agentConversationsOverviewSchema, lastEngineUserId, lastTurns, MESSAGE_PAGE_TURNS, withConversationReactions, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type MessageReaction, type NotificationPrefs, type RoutineView, type WorkspaceSummary } from '@rerun/contracts'
+import { agentConversationsOverviewSchema, lastEngineUserId, lastTurns, MESSAGE_PAGE_TURNS, withConversationReactions, withTail, agentViewSchema, aiConnectionsViewSchema, boardAgentSchema, boxSchema, coworkerFilesSchema, foremanSurfaceSchema, inboxSchema, installedServiceSchema, memberProfileSchema, meSchema, notificationPrefsSchema, routineViewSchema, workspaceSummarySchema, type AgentModels, type AgentView, type AiConnectionsView, type Box, type Conversation, type CoworkerFiles, type ForemanSurface, type Inbox, type InstalledServiceView, type Me, type MemberProfile, type MessageReaction, type NotificationPrefs, type RoutineView, type UsageSeed, type WorkspaceSummary } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { Directory, File, Paths } from 'expo-file-system'
 
@@ -258,8 +258,9 @@ export function saveTranscript(workspaceId: number, sessionId: string, messages:
 
 // `replaced`: the read started the conversation over (its last turns), rather than going on from what
 // the phone kept; `olderLeft` then says what is left above it. `reactions`: every reaction of the
-// conversation, for the turns the chat holds above what was read.
-export type TranscriptLoad = { messages: UIMessage[]; unchanged: boolean; updatedAt: string | null; replaced: boolean; olderLeft: boolean | null; reactions?: Record<string, MessageReaction[]> }
+// conversation, for the turns the chat holds above what was read. `usage`: what the context gauge
+// reads, from a page read; undefined from a whole transcript.
+export type TranscriptLoad = { messages: UIMessage[]; unchanged: boolean; updatedAt: string | null; replaced: boolean; olderLeft: boolean | null; reactions?: Record<string, MessageReaction[]>; usage?: UsageSeed | null }
 
 // The reactions the person just set on a message, kept with the transcript so the conversation opens
 // again with them. The version stays: the hub's next copy differs, and replaces it.
@@ -294,7 +295,7 @@ export function loadTranscript(workspaceId: number, sessionId: string, fetchMess
     return loading
 }
 
-type PageRead = { messages: UIMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null; reactions?: Record<string, MessageReaction[]> }
+type PageRead = { messages: UIMessage[]; olderCursor: string | null; from: string | null; updatedAt: string | null; reactions?: Record<string, MessageReaction[]>; usage?: UsageSeed | null }
 
 // The same, a page at a time: what follows the last message of the user the phone kept, or the last
 // turns of a conversation it kept nothing of (`turns`, for one streamed on the phone and not read back).
@@ -314,7 +315,7 @@ export function loadTranscriptPage(workspaceId: number, sessionId: string, readP
             const olderLeft = replaced ? page.olderCursor !== null : (kept?.olderLeft ?? null)
             const unchanged = !!kept && sameTranscript(messages, kept.messages)
             if (askedFor === generation) saveTranscript(workspaceId, sessionId, messages, { updatedAt: page.updatedAt, olderLeft })
-            return { messages: unchanged && kept ? kept.messages : messages, unchanged, updatedAt: page.updatedAt, replaced, olderLeft, ...(page.reactions && { reactions: page.reactions }) }
+            return { messages: unchanged && kept ? kept.messages : messages, unchanged, updatedAt: page.updatedAt, replaced, olderLeft, ...(page.reactions && { reactions: page.reactions }), usage: page.usage ?? null }
         })
         .finally(() => inFlight.delete(key))
     inFlight.set(key, loading)

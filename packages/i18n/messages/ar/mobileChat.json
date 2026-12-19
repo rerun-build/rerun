@@ -51,6 +51,18 @@
         "defaultFor": "افتراضي لـ {name}",
         "request": "اكتب طلبك"
     },
+    "context": {
+        "usedLabel": "السياق المستخدم: {percent}%",
+        "percent": "{percent}%",
+        "title": "السياق",
+        "input": "المدخلات",
+        "cached": "من الذاكرة المؤقتة",
+        "reasoning": "التفكير",
+        "output": "المخرجات",
+        "total": "الإجمالي",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "هذه المحادثة"
+    },
     "desktop": {
         "connecting": "جارٍ الاتصال بالشاشة…",
         "dropping": "الشاشة تنقطع باستمرار. أعد المحاولة بعد قليل.",

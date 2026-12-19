@@ -120,12 +120,13 @@ describe('chat cache', () => {
     it('reads a page at a time: what follows the last message of the user it kept, the turns above it left as they were', async () => {
         const reply = (id: string): UIMessage => ({ id, role: 'assistant', parts: [{ type: 'text', text: id }] })
         saveTranscript(7, 's1', [message('engine-u1'), reply('engine-a1')], { updatedAt: null, olderLeft: true })
-        const readPage = jest.fn(async () => ({ messages: [message('engine-u1'), reply('engine-a1b'), message('engine-u2')], olderCursor: 'engine-u1', from: 'engine-u1', updatedAt: '2026-11-19T08:05:00Z' }))
+        const usage = { usage: { totalTokens: 40 }, provider: null, conversationTokens: 900 }
+        const readPage = jest.fn(async () => ({ messages: [message('engine-u1'), reply('engine-a1b'), message('engine-u2')], olderCursor: 'engine-u1', from: 'engine-u1', updatedAt: '2026-11-19T08:05:00Z', usage }))
 
         const loaded = await loadTranscriptPage(7, 's1', readPage)
 
         expect(readPage).toHaveBeenCalledWith({ from: 'engine-u1' })
-        expect(loaded).toEqual({ messages: [message('engine-u1'), reply('engine-a1b'), message('engine-u2')], unchanged: false, updatedAt: '2026-11-19T08:05:00Z', replaced: false, olderLeft: true })
+        expect(loaded).toEqual({ messages: [message('engine-u1'), reply('engine-a1b'), message('engine-u2')], unchanged: false, updatedAt: '2026-11-19T08:05:00Z', replaced: false, olderLeft: true, usage })
         expect(readTranscript(7, 's1')?.olderLeft).toBe(true)
     })
 

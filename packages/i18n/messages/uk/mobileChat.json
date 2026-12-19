@@ -51,6 +51,18 @@
         "defaultFor": "За замовчуванням для {name}",
         "request": "Напишіть свій запит"
     },
+    "context": {
+        "usedLabel": "Використано контексту: {percent}%",
+        "percent": "{percent}%",
+        "title": "Контекст",
+        "input": "Вхід",
+        "cached": "З кешу",
+        "reasoning": "Міркування",
+        "output": "Вихід",
+        "total": "Разом",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Ця розмова"
+    },
     "desktop": {
         "connecting": "Підключення до екрана…",
         "dropping": "Зʼєднання з екраном постійно обривається. Спробуйте ще раз за мить.",

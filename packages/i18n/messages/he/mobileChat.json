@@ -51,6 +51,18 @@
         "defaultFor": "ברירת מחדל עבור {name}",
         "request": "כתוב את הבקשה שלך"
     },
+    "context": {
+        "usedLabel": "הקשר בשימוש: {percent}%",
+        "percent": "{percent}%",
+        "title": "הקשר",
+        "input": "קלט",
+        "cached": "במטמון",
+        "reasoning": "חשיבה",
+        "output": "פלט",
+        "total": "סה״כ",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "השיחה הזו"
+    },
     "desktop": {
         "connecting": "מתחבר למסך…",
         "dropping": "החיבור למסך ממשיך להתנתק. יש לנסות שוב בעוד רגע.",

@@ -51,6 +51,18 @@
         "defaultFor": "Standaard voor {name}",
         "request": "Schrijf je verzoek"
     },
+    "context": {
+        "usedLabel": "Context gebruikt: {percent}%",
+        "percent": "{percent}%",
+        "title": "Context",
+        "input": "Input",
+        "cached": "Gecachet",
+        "reasoning": "Reasoning",
+        "output": "Output",
+        "total": "Totaal",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Dit gesprek"
+    },
     "desktop": {
         "connecting": "Verbinden met het scherm…",
         "dropping": "Het scherm valt steeds weg. Probeer het zo opnieuw.",

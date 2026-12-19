@@ -1,4 +1,4 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, approvalApproverId, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError, contextStatsOf, conversationTokensOf } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, ScrollView, StyleSheet, View } from 'react-native'
@@ -51,6 +51,7 @@ import { useChatHeaderFold } from './ChatHeaderFold'
 import { ReactionsProvider } from './reactions/MessageReactions'
 import { useMessagePress } from './reactions/useMessagePress'
 import { Composer, type ComposerHandle } from './Composer'
+import { ContextRing, contextFiguresOf } from './ContextRing'
 import { useChatMachineGate } from './MachineComposerNotice'
 import { ErrorCard, errorCardActions } from './ErrorCard'
 import { LimitPauseDivider } from './LimitPauseDivider'
@@ -406,6 +407,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             }
 
     const model = modelChip(models, label => t('defaultModel', { model: label }), t('smartRouting'))
+    const contextStats = useMemo(() => contextStatsOf(chat.messages, chat.usageSeed, model?.id), [chat.messages, chat.usageSeed, model?.id])
+    const conversationTokens = useMemo(() => conversationTokensOf(chat.messages, chat.usageSeed), [chat.messages, chat.usageSeed])
+    const contextFigures = contextStats && contextFiguresOf(contextStats, conversationTokens)
 
     const skills = useCoworkerSkills(isForeman ? null : coworker.id)
     const mentionComputers = useMentionComputers()
@@ -586,7 +590,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             side={side} queue={queue} queued={!!queued} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
                             editing={!!messageActions.editingId} onCancelEdit={cancelEdit} quote={quote} onShowQuoteSource={showQuoteSource} onRemoveQuote={() => setQuote(null)}
                             sessionId={chat.sessionId} mentionsShown={focused && chat.history === 'ready'}
-                            composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked || awaitedApprover !== null} />}
+                            composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy} sending={uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} context={contextFigures && <ContextRing figures={contextFigures} />} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked || awaitedApprover !== null} />}
                         />
                     </View>
                     {press.overlay}

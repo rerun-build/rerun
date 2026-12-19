@@ -51,6 +51,18 @@
         "defaultFor": "Mặc định cho {name}",
         "request": "Nhập yêu cầu của bạn"
     },
+    "context": {
+        "usedLabel": "Ngữ cảnh đã dùng: {percent}%",
+        "percent": "{percent}%",
+        "title": "Ngữ cảnh",
+        "input": "Đầu vào",
+        "cached": "Đã lưu đệm",
+        "reasoning": "Suy luận",
+        "output": "Đầu ra",
+        "total": "Tổng",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Cuộc trò chuyện này"
+    },
     "desktop": {
         "connecting": "Đang kết nối với màn hình…",
         "dropping": "Màn hình liên tục bị ngắt. Hãy thử lại sau giây lát.",

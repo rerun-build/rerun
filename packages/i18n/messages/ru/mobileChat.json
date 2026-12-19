@@ -51,6 +51,18 @@
         "defaultFor": "По умолчанию для {name}",
         "request": "Напишите свой запрос"
     },
+    "context": {
+        "usedLabel": "Использовано контекста: {percent}%",
+        "percent": "{percent}%",
+        "title": "Контекст",
+        "input": "Ввод",
+        "cached": "Из кэша",
+        "reasoning": "Размышления",
+        "output": "Вывод",
+        "total": "Всего",
+        "usedOfMax": "{used} / {max}",
+        "conversation": "Этот разговор"
+    },
     "desktop": {
         "connecting": "Подключаемся к экрану…",
         "dropping": "Экран постоянно отключается. Попробуйте чуть позже.",
