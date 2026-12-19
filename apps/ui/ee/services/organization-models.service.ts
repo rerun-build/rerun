@@ -5,6 +5,7 @@ import { catalogEntryOfInput, effectiveAiData, normalizeCatalog, readOrganizatio
 import type { Database } from '@/app/api/database.types'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { MICROS_PER_USD } from '@/ee/lib/billing/plans'
+import { fetchOpenRouterList } from '@/lib/ai/openrouter-models'
 import { assertKeyReachesRegion } from '@/lib/ai/region-models'
 import { createSealer } from '@/lib/crypto/seal'
 import { AppError } from '@/lib/i18n/action-error'
@@ -18,7 +19,6 @@ import type { OrganizationContext } from './organization-context.service'
 export const organizationModelKeySealer = createSealer({ info: 'rerun organization model key', keyEnv: 'ORGANIZATION_MODEL_KEY_SEAL_KEY' })
 
 const OPENROUTER_KEY_URL = 'https://openrouter.ai/api/v1/key'
-const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models'
 
 const MODEL_COLUMNS = ['model_source', 'model_key_hint', 'model_key_error', 'model_tiers', 'model_catalog', 'model_monthly_cap_micros'] as const
 
@@ -68,15 +68,6 @@ async function assertKeyReachesRoute(ctx: OrganizationContext, key: string): Pro
 export async function assertKeyWorks(key: string): Promise<void> {
     const res = await fetch(OPENROUTER_KEY_URL, { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(15_000) }).catch(() => null)
     if (!res?.ok) throw new AppError('organizationModelKeyRefused')
-}
-
-type OpenRouterListing = { id?: unknown; name?: unknown; context_length?: unknown; pricing?: { prompt?: unknown; completion?: unknown } }
-
-async function fetchOpenRouterList(): Promise<OpenRouterListing[] | null> {
-    const res = await fetch(OPENROUTER_MODELS_URL, { signal: AbortSignal.timeout(15_000) }).catch(() => null)
-    const list = res?.ok ? ((await res.json().catch(() => null)) as { data?: OpenRouterListing[]; total_count?: unknown } | null) : null
-    if (!Array.isArray(list?.data) || (typeof list.total_count === 'number' && list.total_count !== list.data.length)) return null
-    return list.data
 }
 
 // A model OpenRouter does not list would fail every call of every workspace, with nothing on the console
