@@ -2,22 +2,12 @@
 
 import { readBrainRevisionAction } from '@/app/api/_actions/brain.actions'
 import { BrainEditor } from '@/components/brain/editor/BrainEditor'
-import { PageColumn } from '@/components/brain/BrainPageParts'
-import { BrainTopBar } from '@/components/brain/BrainTopBar'
-import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
-import { Button } from '@/components/ui/button'
-import { ReadError } from '@/components/ui/read-error'
-import { Skeleton } from '@/components/ui/skeleton'
-import { isCardType } from '@/lib/brain/labels'
+import { BrainHistory } from '@/components/brain/BrainHistory'
 import { useBrainAuthorLabel } from '@/components/brain/BrainItemProperties'
+import { isCardType } from '@/lib/brain/labels'
 import { BRAIN_PAGE_ICONS } from '@/lib/brain/page-icons'
-import { useActionRead } from '@/hooks/useActionRead'
-import { ArrowLeftIcon } from '@/lib/icons'
-import { fullDateTime, shortRelativeTime } from '@/lib/time'
-import { cn } from '@/lib/utils'
 import type { BrainPage, BrainRevision } from '@rerun/contracts'
-import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 
 type BrainPageHistoryProps = {
     page: BrainPage
@@ -29,124 +19,39 @@ type BrainPageHistoryProps = {
     onRestore: (revisionId: string) => Promise<void>
 }
 
-function PreviewSkeleton() {
-    return (
-        <PageColumn>
-            <Skeleton className="h-8 w-1/2" />
-            <div className="mt-8 space-y-3">
-                <Skeleton className="h-3 w-full" />
-                <Skeleton className="h-3 w-5/6" />
-                <Skeleton className="h-3 w-2/3" />
-            </div>
-        </PageColumn>
-    )
-}
-
-// Every version of a page, newest first, as Notion lays its history out: what the page said on the
-// left, who changed it and when on the right.
 export function BrainPageHistory({ page, revisions, titles, onBack, onOpenPage, onOpenFile, onRestore }: BrainPageHistoryProps) {
     const t = useTranslations('brain')
     const authorLabel = useBrainAuthorLabel()
-    const locale = useLocale()
-    const [selectedId, setSelectedId] = useState<string | null>(revisions[0]?.id ?? null)
-    const [restoring, setRestoring] = useState(false)
-
-    const selected = revisions.find(revision => revision.id === selectedId) ?? null
-    const isCurrent = selected !== null && selected.id === revisions[0]?.id && selected.hash === page.hash
-
-    // A version the engine cannot give back is said, never shown as an empty page.
-    const preview = useActionRead(selectedId ? `${page.slug}:${selectedId}` : null, async () => {
-        const found = selectedId ? await readBrainRevisionAction(page.slug, selectedId) : null
-        if (!found) throw new Error('revision unreadable')
-        return found.content
-    })
-
-    // Escape steps back to the page rather than closing the whole Brain.
-    useEffect(() => {
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key !== 'Escape' || document.querySelector('[role="alertdialog"]')) return
-            event.preventDefault()
-            onBack()
-        }
-        window.addEventListener('keydown', onKey, true)
-        return () => window.removeEventListener('keydown', onKey, true)
-    }, [onBack])
-
-    const restore = async () => {
-        if (!selected) return
-        setRestoring(true)
-        await onRestore(selected.id)
-        setRestoring(false)
-    }
+    const newest = revisions[0]
+    const versions = revisions.map(revision => ({
+        id: revision.id,
+        createdAt: revision.createdAt,
+        byline: revision.proposalId ? t('history.authorFromProposal', { author: authorLabel(revision.author) }) : authorLabel(revision.author),
+        title: revision.title,
+    }))
+    const titleOf = new Map(versions.map(version => [version.id, version.title]))
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col">
-            <BrainTopBar crumbs={[{ label: isCardType(page.type) ? t('crumbs.company') : t('crumbs.pages') }, { label: page.title, icon: BRAIN_PAGE_ICONS[page.type], onClick: onBack }, { label: t('crumbs.versionHistory') }]}>
-                <Button size="sm" variant="ghost" onClick={onBack}>
-                    <ArrowLeftIcon /> {t('history.backToPage')}
-                </Button>
-            </BrainTopBar>
-
-            <div className="flex min-h-0 flex-1 border-t border-border max-sm:flex-col-reverse">
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-                    {selected && (
-                        <div className="flex items-center gap-2 border-b border-border px-4 py-2 text-sm">
-                            <span className="min-w-0 flex-1 truncate text-muted-foreground">
-                                {isCurrent ? t('history.current') : t('history.versionFrom', { date: fullDateTime(selected.createdAt, locale) })}
-                            </span>
-                            {!isCurrent && (
-                                <ConfirmDialog
-                                    title={t('history.restoreTitle')}
-                                    description={t('history.restoreDescription')}
-                                    confirmLabel={t('history.restore')}
-                                    confirmVariant="default"
-                                    pending={restoring}
-                                    onConfirm={() => void restore()}
-                                >
-                                    <Button size="xs">{t('history.restoreThis')}</Button>
-                                </ConfirmDialog>
-                            )}
-                        </div>
-                    )}
-                    <div className="min-h-0 flex-1 overflow-y-auto">
-                        {!selected ? (
-                            <p className="p-6 text-sm text-muted-foreground">{t('history.empty')}</p>
-                        ) : preview.error ? (
-                            <PageColumn>
-                                <ReadError error={preview.error} onRetry={preview.retry} />
-                            </PageColumn>
-                        ) : preview.data === undefined ? (
-                            <PreviewSkeleton />
-                        ) : (
-                            <PageColumn>
-                                <h1 className="text-[2rem] font-semibold leading-tight tracking-tight">{selected.title}</h1>
-                                <BrainEditor key={selected.id} className="mt-6" content={preview.data} editable={false} titles={titles} onOpenPage={onOpenPage} onOpenFile={onOpenFile} />
-                            </PageColumn>
-                        )}
-                    </div>
-                </div>
-
-                <aside className="flex min-h-0 shrink-0 flex-col border-border sm:w-64 sm:border-s max-sm:max-h-48 max-sm:border-b">
-                    <p className="px-4 pb-1 pt-3 text-[11px] font-medium text-muted-foreground/80">{t('history.versions')}</p>
-                    <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
-                        {revisions.map((revision, index) => (
-                            <button
-                                key={revision.id}
-                                type="button"
-                                onClick={() => setSelectedId(revision.id)}
-                                className={cn('block w-full rounded-md px-2 py-1.5 text-start transition-colors', revision.id === selectedId ? 'bg-accent' : 'hover:bg-accent/60')}
-                            >
-                                <span className="block text-sm font-medium" title={fullDateTime(revision.createdAt, locale)}>
-                                    {index === 0 && revision.hash === page.hash ? t('history.currentShort') : shortRelativeTime(revision.createdAt, locale)}
-                                </span>
-                                <span className="block truncate text-xs text-muted-foreground">
-                                    {revision.proposalId ? t('history.authorFromProposal', { author: authorLabel(revision.author) }) : authorLabel(revision.author)}
-                                </span>
-                            </button>
-                        ))}
-                    </div>
-                </aside>
-            </div>
-        </div>
+        <BrainHistory
+            crumbs={[{ label: isCardType(page.type) ? t('crumbs.company') : t('crumbs.pages') }, { label: page.title, icon: BRAIN_PAGE_ICONS[page.type], onClick: onBack }, { label: t('crumbs.versionHistory') }]}
+            backLabel={t('history.backToPage')}
+            versions={versions}
+            currentId={newest && newest.hash === page.hash ? newest.id : null}
+            previewScope={`page:${page.slug}`}
+            readPreview={async revisionId => {
+                const found = await readBrainRevisionAction(page.slug, revisionId)
+                return found ? { id: revisionId, content: found.content } : null
+            }}
+            renderPreview={({ id, content }) => (
+                <>
+                    <h1 className="text-[2rem] font-semibold leading-tight tracking-tight">{titleOf.get(id)}</h1>
+                    <BrainEditor key={id} className="mt-6" content={content} editable={false} titles={titles} onOpenPage={onOpenPage} onOpenFile={onOpenFile} />
+                </>
+            )}
+            restoreDescription={t('history.restoreDescription')}
+            emptyLabel={t('history.empty')}
+            onBack={onBack}
+            onRestore={onRestore}
+        />
     )
 }

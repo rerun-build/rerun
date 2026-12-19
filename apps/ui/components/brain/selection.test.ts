@@ -13,6 +13,7 @@ describe('brainTabOf', () => {
         [{ kind: 'published' }, 'pages'],
         [{ kind: 'skills' }, 'skills'],
         [{ kind: 'skill', slug: 'invoices' }, 'skills'],
+        [{ kind: 'skill-history', slug: 'invoices' }, 'skills'],
         [{ kind: 'new-skill' }, 'skills'],
         [{ kind: 'share-skill' }, 'skills'],
         [{ kind: 'folder', path: '' }, 'files'],

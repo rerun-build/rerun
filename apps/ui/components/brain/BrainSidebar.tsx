@@ -207,7 +207,7 @@ export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = fals
         )
     }
 
-    const skillRow = (skill: BrainSkill) => <SidebarRow key={skill.slug} icon={LayersIcon} label={skill.name} active={selection?.kind === 'skill' && selection.slug === skill.slug} onClick={() => onSelect({ kind: 'skill', slug: skill.slug })} />
+    const skillRow = (skill: BrainSkill) => <SidebarRow key={skill.slug} icon={LayersIcon} label={skill.name} active={(selection?.kind === 'skill' || selection?.kind === 'skill-history') && selection.slug === skill.slug} onClick={() => onSelect({ kind: 'skill', slug: skill.slug })} />
 
     const tableRow = (table: EngineDbTable) => (
         <SidebarRow

@@ -15,7 +15,7 @@ import { BrainPublishedView } from '@/components/brain/BrainPublishedView'
 import { BrainSeedForm } from '@/components/brain/BrainSeedForm'
 import { BrainSidebar, useBrainTab } from '@/components/brain/BrainSidebar'
 import { BrainSidebarFrame, useBrainSidebarFrame } from '@/components/brain/BrainSidebarFrame'
-import { BrainNewSkill, BrainShareSkill, BrainSkillMissing, BrainSkillPage, BrainSkillsList } from '@/components/brain/BrainSkills'
+import { BrainSkillsPanel } from '@/components/brain/BrainSkillsPanel'
 import { BrainChromeContext, BrainTopBar } from '@/components/brain/BrainTopBar'
 import { selectionDepth, selectionKey, type BrainSelection } from '@/components/brain/selection'
 import { useSharedFilesTree } from '@/components/brain/useSharedFilesTree'
@@ -35,9 +35,8 @@ import type { UploadEntry } from '@/lib/files/upload'
 import { importedPaths, type ImportFile } from '@/lib/brain/import'
 import { allTags, EMPTY_FILING, type BrainFiling } from '@/lib/brain/items'
 import { BrainIcon, DatabaseIcon, RefreshCwIcon, TableIcon } from '@/lib/icons'
-import { invalidateAllAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { useBrainStore } from '@/stores/brain.store'
-import type { BrainFileMeta, BrainOverview, BrainPageSummary, BrainProposal, BrainSkill } from '@rerun/contracts'
+import type { BrainFileMeta, BrainOverview, BrainPageSummary, BrainProposal } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -228,35 +227,6 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
             setPageState(current => (current?.slug === open.slug ? { slug: open.slug, detail, missing: !detail, version: current.version + 1 } : current))
         })
     }, [brainVersion, reloadOverview, reloadProposals])
-
-    const savedSkill = useCallback((skill: BrainSkill) => {
-        invalidateAllAgentSkillSummaries()
-        setOverview(current => {
-            if (!current?.available) return current
-            const known = current.skills.some(item => item.slug === skill.slug)
-            const next = known ? current.skills.map(item => (item.slug === skill.slug ? skill : item)) : [...current.skills, skill].sort((a, b) => a.slug.localeCompare(b.slug))
-            return { ...current, skills: next }
-        })
-    }, [])
-
-    const createdSkill = useCallback(
-        (skill: BrainSkill) => {
-            savedSkill(skill)
-            select({ kind: 'skill', slug: skill.slug })
-        },
-        [savedSkill, select],
-    )
-
-    const deletedSkill = useCallback(
-        (slug: string) => {
-            invalidateAllAgentSkillSummaries()
-            setOverview(current => (current?.available ? { ...current, skills: current.skills.filter(item => item.slug !== slug) } : current))
-            select({ kind: 'skills' })
-        },
-        [select],
-    )
-
-    const openSkills = useCallback(() => select({ kind: 'skills' }), [select])
 
     const filedFiles = useCallback((list: BrainFileMeta[]) => setOverview(current => (current?.available ? { ...current, files: list } : current)), [])
 
@@ -535,16 +505,23 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
             case 'box':
                 return <BrainBoxView spaceId={selection.spaceId} pages={pages} filing={filing} onSelect={select} onImport={openImport} />
             case 'skills':
-                return <BrainSkillsList skills={skills} filing={filing} onOpen={slug => select({ kind: 'skill', slug })} onShare={() => select({ kind: 'share-skill' })} onNew={() => select({ kind: 'new-skill' })} />
-            case 'skill': {
-                const skill = skills.find(item => item.slug === selection.slug)
-                if (!skill) return <BrainSkillMissing slug={selection.slug} onOpenList={openSkills} />
-                return <BrainSkillPage key={skill.slug} skill={skill} filing={filing} audienceAvailable={audienceAvailable} editorsAvailable={overview?.available === true && overview.editorsAvailable} onOpenList={openSkills} onSaved={savedSkill} onDeleted={deletedSkill} />
-            }
+            case 'skill':
+            case 'skill-history':
             case 'new-skill':
-                return <BrainNewSkill onOpenList={openSkills} onCreated={createdSkill} />
             case 'share-skill':
-                return <BrainShareSkill skills={skills} filing={filing} audienceAvailable={audienceAvailable} onOpenList={openSkills} onShared={savedSkill} />
+                return (
+                    <BrainSkillsPanel
+                        selection={selection}
+                        skills={skills}
+                        filing={filing}
+                        audienceAvailable={audienceAvailable}
+                        editorsAvailable={overview?.available === true && overview.editorsAvailable}
+                        historyAvailable={overview?.available === true && overview.historyAvailable}
+                        onSkillsChange={update => setOverview(current => (current?.available ? { ...current, skills: update(current.skills) } : current))}
+                        onSelect={select}
+                        onNavigate={setSelection}
+                    />
+                )
             case 'database':
                 if (!tables || tables.length > 0) return <PageSkeleton />
                 return (

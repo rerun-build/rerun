@@ -10980,6 +10980,10 @@
                                                     },
                                                     "type": "array"
                                                 },
+                                                "historyAvailable": {
+                                                    "default": false,
+                                                    "type": "boolean"
+                                                },
                                                 "openProposals": {
                                                     "maximum": 9007199254740991,
                                                     "minimum": 0,
@@ -13292,6 +13296,10 @@
                                                 "type": "object"
                                             },
                                             "type": "array"
+                                        },
+                                        "historyAvailable": {
+                                            "default": false,
+                                            "type": "boolean"
                                         },
                                         "skills": {
                                             "items": {

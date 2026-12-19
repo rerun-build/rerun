@@ -298,6 +298,7 @@
         "emptyDescription": "Escreva uma aqui ou compartilhe uma que um coworker já tem.",
         "usedBy": "Usada por",
         "canEdit": "Pode editar",
+        "selfJoin": "Entrar sozinho",
         "addedBy": "Adicionada por",
         "files": "Arquivos",
         "edit": "Editar",
@@ -350,6 +351,15 @@
             "outdated": "Atualize a máquina deste workspace para escolher quem a usa. Até lá, ela vai para todo o workspace.",
             "cancel": "Cancelar",
             "confirm": "Compartilhar"
+        },
+        "history": {
+            "title": "Histórico de versões",
+            "back": "Voltar ao skill",
+            "outside": "Fora do Brain",
+            "undone": "Desfeito",
+            "removed": "Skill removido",
+            "restoreDescription": "O skill volta ao que dizia naquele momento. A versão atual continua no histórico.",
+            "empty": "Nenhuma versão registrada para este skill ainda."
         }
     }
 }

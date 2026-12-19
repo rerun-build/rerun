@@ -298,6 +298,7 @@
         "emptyDescription": "在這裡撰寫一個，或分享某位同事已有的技能。",
         "usedBy": "使用者",
         "canEdit": "可編輯",
+        "selfJoin": "自行加入",
         "addedBy": "新增者",
         "files": "檔案",
         "edit": "編輯",
@@ -350,6 +351,15 @@
             "outdated": "請更新此工作區的機器，才能選擇誰來使用。在此之前，它會分享給整個工作區。",
             "cancel": "取消",
             "confirm": "分享"
+        },
+        "history": {
+            "title": "版本記錄",
+            "back": "返回技能",
+            "outside": "Brain 之外",
+            "undone": "已復原",
+            "removed": "技能已移除",
+            "restoreDescription": "技能將恢復到當時的內容。目前版本會保留在記錄中。",
+            "empty": "此技能尚無任何已記錄的版本。"
         }
     }
 }

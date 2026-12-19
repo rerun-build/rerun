@@ -17,6 +17,7 @@ export type BrainSelection =
     // The skills every coworker uses: their list, one of them, a new one, or a coworker's to share.
     | { kind: 'skills' }
     | { kind: 'skill'; slug: string }
+    | { kind: 'skill-history'; slug: string }
     | { kind: 'new-skill' }
     | { kind: 'share-skill' }
 
@@ -34,7 +35,8 @@ export function selectionKey(selection: BrainSelection | null): string {
         case 'box':
             return `box:${selection.spaceId}`
         case 'skill':
-            return `skill:${selection.slug}`
+        case 'skill-history':
+            return `${selection.kind}:${selection.slug}`
         case 'new-page':
             return `new-page:${selection.spaceId ?? ''}`
         default:
@@ -46,6 +48,7 @@ export function selectionKey(selection: BrainSelection | null): string {
 export function selectionDepth(selection: BrainSelection | null): number {
     if (!selection) return 0
     if (selection.kind === 'history' || selection.kind === 'skill' || selection.kind === 'new-skill' || selection.kind === 'share-skill') return 1
+    if (selection.kind === 'skill-history') return 2
     if (selection.kind === 'folder') return selection.path.split('/').filter(Boolean).length
     if (selection.kind === 'file') return selection.path.split('/').filter(Boolean).length + 1
     return 0
@@ -58,6 +61,7 @@ export function brainTabOf(selection: BrainSelection | null): BrainTabValue {
     switch (selection?.kind) {
         case 'skills':
         case 'skill':
+        case 'skill-history':
         case 'new-skill':
         case 'share-skill':
             return 'skills'

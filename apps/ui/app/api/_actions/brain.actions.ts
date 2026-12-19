@@ -14,8 +14,8 @@ import * as engine from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
 import { selectMany } from '@/supabase/supabase-helpers'
-import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type BrainBox, type BrainCoworker, type BrainOverview, type BrainSkillsView, type ShareableSkills } from '@rerun/contracts'
-import { failure, failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal } from '@/lib/i18n/action-error'
+import { brainFilesMetaWriteSchema, brainItemMetaPatchSchema, type BrainFileMeta, type BrainItemMetaPatch, type BrainPageType, type BrainProposal, type BrainRevision, type BrainSkill, type BrainSkillRevision, type BrainSkillRevisionContent, type BrainBox, type BrainCoworker, type BrainOverview, type BrainSkillsView, type ShareableSkills } from '@rerun/contracts'
+import { AppError, failure, failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal } from '@/lib/i18n/action-error'
 import { sitsInABox } from '@/lib/agents/in-box'
 import { brainProposalPayload, emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
@@ -74,6 +74,7 @@ async function readBrainSkills(conn: EngineConnection, workspaceId: number): Pro
 
 const readAudienceAvailable = (conn: EngineConnection) => engine.supportsBrainSkillAudience(conn).catch(() => false)
 const readEditorsAvailable = (conn: EngineConnection) => engine.supportsBrainSkillEditors(conn).catch(() => false)
+const readHistoryAvailable = (conn: EngineConnection) => engine.supportsBrainSkillHistory(conn).catch(() => false)
 
 const visibleOf = ({ boxes, coworkers }: { boxes: BrainBox[]; coworkers: BrainCoworker[] }) => ({ boxes: new Set(boxes.map(box => box.id)), coworkers: new Set(coworkers.map(coworker => coworker.id)) })
 
@@ -92,17 +93,18 @@ export async function loadBrainAction(): Promise<BrainOverview> {
         await requirePermission('brain.read')
         const conn = await requireWorkspaceConnection()
         const seen = readBoxes()
-        const [pages, openProposals, files, skills, audienceAvailable, editorsAvailable, { boxes, coworkers, workspaceId }] = await Promise.all([
+        const [pages, openProposals, files, skills, audienceAvailable, editorsAvailable, historyAvailable, { boxes, coworkers, workspaceId }] = await Promise.all([
             engine.listBrainPages(conn),
             engine.countBrainProposals(conn),
             readFileMeta(conn),
             seen.then(({ workspaceId }) => readBrainSkills(conn, workspaceId)),
             readAudienceAvailable(conn),
             readEditorsAvailable(conn),
+            readHistoryAvailable(conn),
             seen,
         ])
         await syncCoworkerBoxes(workspaceId)
-        return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null, audienceAvailable, editorsAvailable }
+        return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null, audienceAvailable, editorsAvailable, historyAvailable }
     } catch (err) {
         if (err instanceof NoEngineError) return { available: false, reason: 'no_machine' }
         if (isMissingRoute(err)) return { available: false, reason: 'outdated' }
@@ -269,8 +271,8 @@ export async function listBrainSkillsAction(): Promise<BrainSkillsView | null> {
         if (!contextCan(await requireWorkspaceContext(), 'brain.read')) return null
         const conn = await requireWorkspaceConnection()
         const { boxes, coworkers, workspaceId } = await readBoxes()
-        const [skills, audienceAvailable] = await Promise.all([readBrainSkills(conn, workspaceId), readAudienceAvailable(conn)])
-        return { available: skills !== null, audienceAvailable, skills: skills ?? [], coworkers, boxes }
+        const [skills, audienceAvailable, historyAvailable] = await Promise.all([readBrainSkills(conn, workspaceId), readAudienceAvailable(conn), readHistoryAvailable(conn)])
+        return { available: skills !== null, audienceAvailable, historyAvailable, skills: skills ?? [], coworkers, boxes }
     } catch {
         return null
     }
@@ -327,13 +329,67 @@ export async function createBrainSkillAction(input: { name: string; description:
     }
 }
 
+// The person is the author of the version the change makes.
 export async function updateBrainSkillAction(slug: string, patch: { description?: string; body?: string }): Promise<BrainSkillResult> {
     try {
-        const ctx = await requirePermission('brain.approve')
-        const [conn, directory] = await Promise.all([requireWorkspaceConnection(), readAudienceDirectory(ctx.workspace.id)])
-        return { ok: true, skill: hubSkillOf(await engine.updateBrainSkill(conn, slug, patch), directory) }
+        await requirePermission('brain.approve')
+        const { conn, author, workspaceId } = await authorContext()
+        const directory = await readAudienceDirectory(workspaceId)
+        return { ok: true, skill: hubSkillOf(await engine.updateBrainSkill(conn, slug, { ...patch, author }), directory) }
     } catch (err) {
         return failureOf(err, 'saveBrainSkillFailed')
+    }
+}
+
+async function requireSkillHistory(conn: EngineConnection): Promise<void> {
+    if (!(await engine.supportsBrainSkillHistory(conn))) throw new AppError('brainSkillHistoryOutdated')
+}
+
+// Every version of a skill of the Brain, newest first, for whoever reads the Brain. Null when the
+// engine cannot give them.
+export async function listBrainSkillRevisionsAction(slug: string): Promise<BrainSkillRevision[] | null> {
+    try {
+        await requirePermission('brain.read')
+        const conn = await requireWorkspaceConnection()
+        await requireSkillHistory(conn)
+        return await engine.listBrainSkillRevisions(conn, slug)
+    } catch {
+        return null
+    }
+}
+
+export async function readBrainSkillRevisionAction(slug: string, revisionId: string): Promise<BrainSkillRevisionContent | null> {
+    try {
+        await requirePermission('brain.read')
+        return await engine.readBrainSkillRevision(await requireWorkspaceConnection(), slug, revisionId)
+    } catch {
+        return null
+    }
+}
+
+// Lands only on the version the person was looking at: `expectedHash` is the skill's newest version.
+export async function revertBrainSkillAction(slug: string, revisionId: string, expectedHash?: string): Promise<BrainSkillResult> {
+    try {
+        await requirePermission('brain.approve')
+        const { conn, author, workspaceId } = await authorContext()
+        await requireSkillHistory(conn)
+        const [skill, directory] = await Promise.all([engine.revertBrainSkill(conn, slug, revisionId, author, expectedHash), readAudienceDirectory(workspaceId)])
+        return { ok: true, skill: hubSkillOf(skill, directory) }
+    } catch (err) {
+        return isConflict(err) ? failure('brainSkillChangedSince') : failureOf(err, 'restoreVersionFailed')
+    }
+}
+
+// Whether a coworker outside the audience may join the skill on its own: `brain.approve`, like the audience.
+export async function setBrainSkillJoinLockAction(slug: string, locked: boolean): Promise<BrainSkillResult> {
+    try {
+        const ctx = await requirePermission('brain.approve')
+        const conn = await requireWorkspaceConnection()
+        await requireSkillHistory(conn)
+        const [skill, directory] = await Promise.all([engine.setBrainSkillJoinLock(conn, slug, locked), readAudienceDirectory(ctx.workspace.id)])
+        return { ok: true, skill: hubSkillOf(skill, directory) }
+    } catch (err) {
+        return failureOf(err, 'saveBrainSkillJoinLockFailed')
     }
 }
 

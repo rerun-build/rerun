@@ -47,6 +47,8 @@ export const brainOverviewSchema = z.discriminatedUnion('available', [
         skillsAvailable: z.boolean(),
         audienceAvailable: z.boolean(),
         editorsAvailable: z.boolean(),
+        // The engine keeps the versions of the skills and their join lock.
+        historyAvailable: z.boolean().default(false),
     }),
     z.object({ available: z.literal(false), reason: z.enum(['no_machine', 'outdated']) }),
 ])
@@ -80,7 +82,14 @@ export type BrainProposalDecision = z.infer<typeof brainProposalDecisionSchema>
 
 export const brainPublishedListSchema = z.object({ links: z.array(publishedLinkSchema) })
 
-export const brainSkillsViewSchema = z.object({ available: z.boolean(), audienceAvailable: z.boolean(), skills: z.array(brainSkillSchema), boxes: z.array(brainBoxSchema), coworkers: z.array(brainCoworkerSchema) })
+export const brainSkillsViewSchema = z.object({
+    available: z.boolean(),
+    audienceAvailable: z.boolean(),
+    historyAvailable: z.boolean().default(false),
+    skills: z.array(brainSkillSchema),
+    boxes: z.array(brainBoxSchema),
+    coworkers: z.array(brainCoworkerSchema),
+})
 export type BrainSkillsView = z.infer<typeof brainSkillsViewSchema>
 
 export const brainSkillViewSchema = z.object({ skill: brainSkillSchema })

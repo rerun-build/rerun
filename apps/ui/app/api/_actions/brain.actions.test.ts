@@ -7,7 +7,23 @@ import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createBrainSkillAction, deleteBrainSkillAction, listBrainProposalsAction, listBrainSkillsAction, loadBrainAction, saveBrainPageAction, setBrainFilesMetaAction, setBrainSkillAudienceAction, setBrainSkillEditorsAction, setCoworkerUsesBrainSkillAction, shareSkillToBrainAction } from './brain.actions'
+import {
+    createBrainSkillAction,
+    deleteBrainSkillAction,
+    listBrainProposalsAction,
+    listBrainSkillRevisionsAction,
+    listBrainSkillsAction,
+    loadBrainAction,
+    revertBrainSkillAction,
+    saveBrainPageAction,
+    setBrainFilesMetaAction,
+    setBrainSkillAudienceAction,
+    setBrainSkillEditorsAction,
+    setBrainSkillJoinLockAction,
+    setCoworkerUsesBrainSkillAction,
+    shareSkillToBrainAction,
+    updateBrainSkillAction,
+} from './brain.actions'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { listWorkspaceTablesAction } from './workspace-db.actions'
 import { listWorkspaceFilesAction } from './workspace-file.actions'
@@ -47,6 +63,11 @@ vi.mock('@/lib/engine/client', () => ({
     shareSkillToBrain: vi.fn(),
     supportsBrainSkillAudience: vi.fn(async () => true),
     supportsBrainSkillEditors: vi.fn(async () => true),
+    supportsBrainSkillHistory: vi.fn(async () => true),
+    updateBrainSkill: vi.fn(),
+    listBrainSkillRevisions: vi.fn(),
+    revertBrainSkill: vi.fn(),
+    setBrainSkillJoinLock: vi.fn(),
     setBrainFileMeta: vi.fn(),
     writeBrainPage: vi.fn(),
     setBrainPageMeta: vi.fn(),
@@ -155,6 +176,7 @@ describe('the Boxes the Brain files under', () => {
             skillsAvailable: true,
             audienceAvailable: true,
             editorsAvailable: true,
+            historyAvailable: true,
         })
         expect(syncCoworkerBoxes).toHaveBeenCalledWith(7)
     })
@@ -353,5 +375,54 @@ describe('the permission each part of the Brain asks', () => {
         vi.mocked(getWorkspaceConnection).mockResolvedValue(conn as never)
         await saveBrainPageAction('notes', { title: 'Notes', type: 'note', content: '', sources: [], baseHash: null } as never)
         expect(requirePermission).toHaveBeenCalledWith('brain.edit')
+    })
+})
+
+describe('the versions and the join lock of a skill of the Brain', () => {
+    const skill = { slug: 'planning-qc', name: 'Planning QC', description: '', body: 'Steps.', files: [], author: null, addedAt: '2026-01-01', updatedAt: '2026-01-01', audience: { boxes: [], coworkers: ['e1'] }, editors: [], joinLocked: true } as never
+
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(requireWorkspaceConnection).mockResolvedValue(conn)
+        vi.mocked(getWorkspaceConnection).mockResolvedValue(conn as never)
+        vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'u1', userEmail: 'theo@example.com', supabase: {} } as never)
+        vi.mocked(requirePermission).mockImplementation(async () => requireWorkspaceContext())
+        vi.mocked(engine.supportsBrainSkillHistory).mockResolvedValue(true)
+        rows.spaces = []
+        rows.agents = [{ id: 'a1', name: 'Beck', handle: 'beck', space_id: 'b1', engine_agent_id: 'e1' }]
+    })
+
+    it('signs a change of the content with the person, whatever the client sent', async () => {
+        vi.mocked(engine.updateBrainSkill).mockResolvedValue(skill)
+        await updateBrainSkillAction('planning-qc', { body: 'New steps.', author: 'agent:spoof' } as never)
+        expect(engine.updateBrainSkill).toHaveBeenCalledWith(conn, 'planning-qc', { body: 'New steps.', author: 'user:theo@example.com' })
+    })
+
+    it('lists the versions for whoever reads the Brain, and none on a machine from before them', async () => {
+        vi.mocked(engine.listBrainSkillRevisions).mockResolvedValue([])
+        expect(await listBrainSkillRevisionsAction('planning-qc')).toEqual([])
+        expect(requirePermission).toHaveBeenCalledWith('brain.read')
+        vi.mocked(engine.supportsBrainSkillHistory).mockResolvedValue(false)
+        expect(await listBrainSkillRevisionsAction('planning-qc')).toBeNull()
+    })
+
+    it('restores a version as the person, only with brain.approve, and says when the skill moved since', async () => {
+        vi.mocked(engine.revertBrainSkill).mockResolvedValue(skill)
+        expect(await revertBrainSkillAction('planning-qc', 'r1', 'h1')).toMatchObject({ ok: true, skill: { audience: { coworkers: ['a1'] } } })
+        expect(requirePermission).toHaveBeenCalledWith('brain.approve')
+        expect(engine.revertBrainSkill).toHaveBeenCalledWith(conn, 'planning-qc', 'r1', 'user:theo@example.com', 'h1')
+        vi.mocked(engine.revertBrainSkill).mockRejectedValue(new engine.EngineRequestError('failed: 409', 409))
+        expect(await revertBrainSkillAction('planning-qc', 'r1', 'stale')).toMatchObject({ ok: false, code: 'brainSkillChangedSince' })
+    })
+
+    it('locks joining only with brain.approve, on a machine that knows the lock', async () => {
+        vi.mocked(engine.setBrainSkillJoinLock).mockResolvedValue(skill)
+        expect(await setBrainSkillJoinLockAction('planning-qc', true)).toMatchObject({ ok: true, skill: { joinLocked: true } })
+        expect(engine.setBrainSkillJoinLock).toHaveBeenCalledWith(conn, 'planning-qc', true)
+        vi.mocked(engine.supportsBrainSkillHistory).mockResolvedValue(false)
+        expect(await setBrainSkillJoinLockAction('planning-qc', true)).toMatchObject({ ok: false, code: 'brainSkillHistoryOutdated' })
+        vi.mocked(requirePermission).mockRejectedValue(new AuthorizationError('missingPermission'))
+        expect(await setBrainSkillJoinLockAction('planning-qc', false)).toMatchObject({ ok: false, code: 'missingPermission' })
+        expect(engine.setBrainSkillJoinLock).toHaveBeenCalledTimes(1)
     })
 })

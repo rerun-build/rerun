@@ -298,6 +298,7 @@
         "emptyDescription": "Scrieți unul aici sau partajați unul pe care un coworker îl are deja.",
         "usedBy": "Folosit de",
         "canEdit": "Poate edita",
+        "selfJoin": "Auto-adăugare",
         "addedBy": "Adăugat de",
         "files": "Fișiere",
         "edit": "Editați",
@@ -350,6 +351,15 @@
             "outdated": "Actualizați mașina acestui spațiu de lucru pentru a alege cine îl folosește. Până atunci, merge la tot spațiul de lucru.",
             "cancel": "Anulați",
             "confirm": "Partajați"
+        },
+        "history": {
+            "title": "Istoricul versiunilor",
+            "back": "Înapoi la skill",
+            "outside": "În afara Brain",
+            "undone": "Anulat",
+            "removed": "Skill eliminat",
+            "restoreDescription": "Skill-ul revine la ce conținea atunci. Versiunea curentă rămâne în istoric.",
+            "empty": "Nicio versiune înregistrată încă pentru acest skill."
         }
     }
 }

@@ -298,6 +298,7 @@
         "emptyDescription": "Hãy viết một skill tại đây, hoặc chia sẻ skill mà một coworker đã có.",
         "usedBy": "Được dùng bởi",
         "canEdit": "Có thể sửa",
+        "selfJoin": "Tự tham gia",
         "addedBy": "Thêm bởi",
         "files": "Tệp",
         "edit": "Chỉnh sửa",
@@ -350,6 +351,15 @@
             "outdated": "Hãy cập nhật máy của workspace này để chọn ai được dùng. Cho đến lúc đó, skill sẽ dành cho cả workspace.",
             "cancel": "Hủy",
             "confirm": "Chia sẻ"
+        },
+        "history": {
+            "title": "Lịch sử phiên bản",
+            "back": "Quay lại skill",
+            "outside": "Ngoài Brain",
+            "undone": "Đã hoàn tác",
+            "removed": "Đã xóa skill",
+            "restoreDescription": "Skill sẽ trở lại nội dung lúc đó. Phiên bản hiện tại vẫn nằm trong lịch sử.",
+            "empty": "Skill này chưa có phiên bản nào được ghi lại."
         }
     }
 }

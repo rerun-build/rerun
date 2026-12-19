@@ -298,6 +298,7 @@
         "emptyDescription": "Schrijf er hier een, of deel er een die een coworker al heeft.",
         "usedBy": "Gebruikt door",
         "canEdit": "Mag bewerken",
+        "selfJoin": "Zelf toevoegen",
         "addedBy": "Toegevoegd door",
         "files": "Bestanden",
         "edit": "Bewerken",
@@ -350,6 +351,15 @@
             "outdated": "Werk de machine van deze workspace bij om te kiezen wie hem gebruikt. Tot dan gaat hij naar de hele workspace.",
             "cancel": "Annuleren",
             "confirm": "Delen"
+        },
+        "history": {
+            "title": "Versiegeschiedenis",
+            "back": "Terug naar skill",
+            "outside": "Buiten de Brain",
+            "undone": "Ongedaan gemaakt",
+            "removed": "Skill verwijderd",
+            "restoreDescription": "De skill gaat terug naar wat er toen stond. De huidige versie blijft in de geschiedenis.",
+            "empty": "Nog geen versie opgeslagen voor deze skill."
         }
     }
 }

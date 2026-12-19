@@ -298,6 +298,7 @@
         "emptyDescription": "Burada bir tane yazın veya bir coworker'ın zaten sahip olduğu birini paylaşın.",
         "usedBy": "Kullananlar",
         "canEdit": "Düzenleyebilir",
+        "selfJoin": "Kendini ekleme",
         "addedBy": "Ekleyen",
         "files": "Dosyalar",
         "edit": "Düzenle",
@@ -350,6 +351,15 @@
             "outdated": "Kimin kullanacağını seçmek için bu çalışma alanının makinesini güncelleyin. O zamana kadar tüm çalışma alanına gider.",
             "cancel": "İptal",
             "confirm": "Paylaş"
+        },
+        "history": {
+            "title": "Sürüm geçmişi",
+            "back": "Skill'e dön",
+            "outside": "Brain dışında",
+            "undone": "Geri alındı",
+            "removed": "Skill kaldırıldı",
+            "restoreDescription": "Skill, o zamanki haline döner. Geçerli sürüm geçmişte kalır.",
+            "empty": "Bu skill için henüz kayıtlı sürüm yok."
         }
     }
 }

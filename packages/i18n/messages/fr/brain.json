@@ -298,6 +298,7 @@
         "emptyDescription": "Écrivez-en un ici, ou partagez celui d'un coworker.",
         "usedBy": "Utilisé par",
         "canEdit": "Peut modifier",
+        "selfJoin": "Auto-ajout",
         "addedBy": "Ajouté par",
         "files": "Fichiers",
         "edit": "Modifier",
@@ -350,6 +351,15 @@
             "outdated": "Mettez à jour la machine de ce workspace pour choisir qui l'utilise. D'ici là, il va à tout le workspace.",
             "cancel": "Annuler",
             "confirm": "Partager"
+        },
+        "history": {
+            "title": "Historique des versions",
+            "back": "Retour au skill",
+            "outside": "Hors du Brain",
+            "undone": "Annulé",
+            "removed": "Skill supprimé",
+            "restoreDescription": "Le skill revient à ce qu'il disait alors. La version actuelle reste dans l'historique.",
+            "empty": "Aucune version enregistrée pour ce skill."
         }
     }
 }

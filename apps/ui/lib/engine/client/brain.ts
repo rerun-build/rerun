@@ -8,6 +8,8 @@ import {
     brainRevisionContentSchema,
     brainSearchResultSchema,
     brainSeedResultSchema,
+    brainSkillRevisionContentSchema,
+    brainSkillRevisionsListSchema,
     brainSkillSchema,
     brainSkillsListSchema,
     type BrainFileMeta,
@@ -26,7 +28,9 @@ import {
     type BrainSkill,
     type BrainSkillAudience,
     type BrainSkillCreate,
-    type BrainSkillUpdate,
+    type BrainSkillRevision,
+    type BrainSkillRevisionContent,
+    type BrainSkillEngineUpdate,
 } from '@rerun/contracts'
 
 import type { EngineConnection } from '../types'
@@ -92,7 +96,7 @@ export async function createBrainSkill(conn: EngineConnection, input: BrainSkill
     return request(conn, '/brain/skills', { method: 'POST', body: JSON.stringify(input) }, d => brainSkillSchema.parse(d))
 }
 
-export async function updateBrainSkill(conn: EngineConnection, slug: string, patch: BrainSkillUpdate): Promise<BrainSkill> {
+export async function updateBrainSkill(conn: EngineConnection, slug: string, patch: BrainSkillEngineUpdate): Promise<BrainSkill> {
     return request(conn, skillPath(slug), { method: 'PATCH', body: JSON.stringify(patch) }, d => brainSkillSchema.parse(d))
 }
 
@@ -114,6 +118,25 @@ export async function setBrainSkillAudience(conn: EngineConnection, slug: string
 // Editors are engine agent ids.
 export async function setBrainSkillEditors(conn: EngineConnection, slug: string, editors: string[]): Promise<BrainSkill> {
     return request(conn, `${skillPath(slug)}/editors`, { method: 'PUT', body: JSON.stringify({ editors }) }, d => brainSkillSchema.parse(d))
+}
+
+// Whether a coworker outside the audience may join the skill on its own.
+export async function setBrainSkillJoinLock(conn: EngineConnection, slug: string, locked: boolean): Promise<BrainSkill> {
+    return request(conn, `${skillPath(slug)}/join-lock`, { method: 'PUT', body: JSON.stringify({ locked }) }, d => brainSkillSchema.parse(d))
+}
+
+// Every version of a skill, newest first, the changes undone because they were made outside the Brain
+// included.
+export async function listBrainSkillRevisions(conn: EngineConnection, slug: string): Promise<BrainSkillRevision[]> {
+    return request(conn, `${skillPath(slug)}/revisions`, { method: 'GET' }, d => brainSkillRevisionsListSchema.parse(d).revisions)
+}
+
+export async function readBrainSkillRevision(conn: EngineConnection, slug: string, revisionId: string): Promise<BrainSkillRevisionContent> {
+    return request(conn, `${skillPath(slug)}/revisions/${encodeURIComponent(revisionId)}`, { method: 'GET' }, d => brainSkillRevisionContentSchema.parse(d))
+}
+
+export async function revertBrainSkill(conn: EngineConnection, slug: string, revisionId: string, author: string, expectedHash?: string): Promise<BrainSkill> {
+    return request(conn, `${skillPath(slug)}/revert/${encodeURIComponent(revisionId)}`, { method: 'POST', body: JSON.stringify({ author, expectedHash }) }, d => brainSkillSchema.parse(d))
 }
 
 // How the Brain files the shared folder: tags, who added each file and its Box.
