@@ -413,7 +413,13 @@
         "badgeCount": "대기 중 · {count}",
         "order": "순서대로 하나씩 보냄",
         "clear": "지우기",
-        "clearLabel": "대기 중인 메시지 모두 삭제"
+        "clearLabel": "대기 중인 메시지 모두 삭제",
+        "reorderRole": "대기 중인 메시지",
+        "reorderInstructions": "스페이스바로 메시지를 집고, 방향키로 옮기고, 스페이스바를 다시 눌러 놓으세요. Esc를 누르면 제자리로 돌아가요.",
+        "reorderPicked": "메시지 {count}개 중 {position}번째를 집었어요",
+        "reorderMoved": "현재 {count}개 중 {position}번째 위치예요",
+        "reorderDropped": "{count}개 중 {position}번째 위치에 놓았어요",
+        "reorderCancelled": "제자리로 돌렸어요"
     },
     "side": {
         "command": "옆에서 질문하기",

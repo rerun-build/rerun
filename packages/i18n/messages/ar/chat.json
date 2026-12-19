@@ -413,7 +413,13 @@
         "badgeCount": "في قائمة الانتظار · {count}",
         "order": "تُرسَل واحدةً تلو الأخرى بالترتيب",
         "clear": "مسح",
-        "clearLabel": "إزالة كل الرسائل المنتظرة"
+        "clearLabel": "إزالة كل الرسائل المنتظرة",
+        "reorderRole": "رسالة في قائمة الانتظار",
+        "reorderInstructions": "اضغط على مفتاح المسافة لالتقاط الرسالة، وعلى مفاتيح الأسهم لتحريكها، وعلى مفتاح المسافة مرة أخرى لإفلاتها، وعلى Escape لإعادتها.",
+        "reorderPicked": "تم التقاط الرسالة {position} من {count}",
+        "reorderMoved": "الآن في الموضع {position} من {count}",
+        "reorderDropped": "تم الإفلات في الموضع {position} من {count}",
+        "reorderCancelled": "أُعيدت إلى مكانها"
     },
     "side": {
         "command": "اسأل جانبيًا",

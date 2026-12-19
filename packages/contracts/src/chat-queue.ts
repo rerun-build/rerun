@@ -81,6 +81,20 @@ export function shouldKeepQueue(queue: readonly QueuedMessage[], activeRunId: st
 }
 
 /**
+ * The queue with `id` moved to the place `toId` holds, the others shifting by one: a line dragged up
+ * or down the strip. The ids are looked up in the queue as stored, which may hold a message another
+ * tab added since the strip was drawn; an id that is no longer there leaves the queue as it is.
+ */
+export function moveQueued<T extends { id: string }>(queue: readonly T[], id: string, toId: string): T[] {
+    const from = queue.findIndex(item => item.id === id)
+    const to = queue.findIndex(item => item.id === toId)
+    if (from === -1 || to === -1 || from === to) return [...queue]
+    const next = queue.filter(item => item.id !== id)
+    next.splice(to, 0, queue[from] as T)
+    return next
+}
+
+/**
  * A queue found waiting once its run is over, as one draft for the composer: the words of each
  * message in order, every attachment under a single marker, and the first passage quoted.
  */

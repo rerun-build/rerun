@@ -548,7 +548,13 @@
         "badgeCount": "Queued · {count}",
         "order": "Sent one by one, in order",
         "clear": "Clear",
-        "clearLabel": "Remove all queued messages"
+        "clearLabel": "Remove all queued messages",
+        "reorderRole": "queued message",
+        "reorderInstructions": "Press Space to pick up the message, the arrow keys to move it, Space again to drop it, Escape to put it back.",
+        "reorderPicked": "Picked up message {position} of {count}",
+        "reorderMoved": "Now at position {position} of {count}",
+        "reorderDropped": "Dropped at position {position} of {count}",
+        "reorderCancelled": "Put back where it was"
     },
     "side": {
         "command": "Ask on the side",

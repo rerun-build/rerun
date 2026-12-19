@@ -413,7 +413,13 @@
         "badgeCount": "В очереди · {count}",
         "order": "Отправляются по одному, по порядку",
         "clear": "Очистить",
-        "clearLabel": "Удалить все сообщения из очереди"
+        "clearLabel": "Удалить все сообщения из очереди",
+        "reorderRole": "сообщение в очереди",
+        "reorderInstructions": "Нажмите пробел, чтобы взять сообщение, стрелки, чтобы переместить его, ещё раз пробел, чтобы положить, Escape, чтобы вернуть на место.",
+        "reorderPicked": "Взято сообщение {position} из {count}",
+        "reorderMoved": "Теперь на позиции {position} из {count}",
+        "reorderDropped": "Положено на позицию {position} из {count}",
+        "reorderCancelled": "Возвращено на место"
     },
     "side": {
         "command": "Спросить в сторонке",

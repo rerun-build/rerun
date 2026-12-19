@@ -413,7 +413,13 @@
         "badgeCount": "Na fila · {count}",
         "order": "Enviadas uma a uma, por ordem",
         "clear": "Limpar",
-        "clearLabel": "Remover todas as mensagens na fila"
+        "clearLabel": "Remover todas as mensagens na fila",
+        "reorderRole": "mensagem na fila",
+        "reorderInstructions": "Pressione Espaço para pegar a mensagem, as setas para movê-la, Espaço de novo para soltá-la e Esc para devolvê-la.",
+        "reorderPicked": "Mensagem {position} de {count} selecionada",
+        "reorderMoved": "Agora na posição {position} de {count}",
+        "reorderDropped": "Solta na posição {position} de {count}",
+        "reorderCancelled": "Devolvida ao lugar de origem"
     },
     "side": {
         "command": "Perguntar de passagem",

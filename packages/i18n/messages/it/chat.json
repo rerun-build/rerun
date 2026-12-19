@@ -413,7 +413,13 @@
         "badgeCount": "In coda · {count}",
         "order": "Inviati uno alla volta, in ordine",
         "clear": "Svuota",
-        "clearLabel": "Rimuovi tutti i messaggi in coda"
+        "clearLabel": "Rimuovi tutti i messaggi in coda",
+        "reorderRole": "messaggio in coda",
+        "reorderInstructions": "Premi Spazio per prendere il messaggio, le frecce per spostarlo, di nuovo Spazio per rilasciarlo, Esc per rimetterlo a posto.",
+        "reorderPicked": "Messaggio {position} di {count} preso",
+        "reorderMoved": "Ora in posizione {position} di {count}",
+        "reorderDropped": "Rilasciato in posizione {position} di {count}",
+        "reorderCancelled": "Rimesso al suo posto"
     },
     "side": {
         "command": "Chiedi a parte",

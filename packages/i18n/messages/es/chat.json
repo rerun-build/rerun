@@ -413,7 +413,13 @@
         "badgeCount": "En cola · {count}",
         "order": "Se envían uno a uno, en orden",
         "clear": "Borrar",
-        "clearLabel": "Quitar todos los mensajes en cola"
+        "clearLabel": "Quitar todos los mensajes en cola",
+        "reorderRole": "mensaje en cola",
+        "reorderInstructions": "Pulsa Espacio para coger el mensaje, las flechas para moverlo, Espacio otra vez para soltarlo y Escape para devolverlo.",
+        "reorderPicked": "Mensaje {position} de {count} seleccionado",
+        "reorderMoved": "Ahora en la posición {position} de {count}",
+        "reorderDropped": "Soltado en la posición {position} de {count}",
+        "reorderCancelled": "Devuelto a su sitio"
     },
     "side": {
         "command": "Preguntar al margen",

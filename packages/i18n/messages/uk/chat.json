@@ -413,7 +413,13 @@
         "badgeCount": "У черзі · {count}",
         "order": "Надсилаються по черзі, по одному",
         "clear": "Очистити",
-        "clearLabel": "Видалити всі повідомлення в черзі"
+        "clearLabel": "Видалити всі повідомлення в черзі",
+        "reorderRole": "повідомлення в черзі",
+        "reorderInstructions": "Натисніть пробіл, щоб узяти повідомлення, стрілки, щоб перемістити його, ще раз пробіл, щоб покласти, Escape, щоб повернути на місце.",
+        "reorderPicked": "Взято повідомлення {position} з {count}",
+        "reorderMoved": "Тепер на позиції {position} з {count}",
+        "reorderDropped": "Покладено на позицію {position} з {count}",
+        "reorderCancelled": "Повернуто на місце"
     },
     "side": {
         "command": "Запитати побіжно",

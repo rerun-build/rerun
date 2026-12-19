@@ -413,7 +413,13 @@
         "badgeCount": "排队中 · {count}",
         "order": "按顺序逐条发送",
         "clear": "清空",
-        "clearLabel": "移除所有排队的消息"
+        "clearLabel": "移除所有排队的消息",
+        "reorderRole": "排队中的消息",
+        "reorderInstructions": "按空格键拿起消息，按方向键移动，再按空格键放下，按 Esc 键放回原位。",
+        "reorderPicked": "已拿起第 {position} 条消息，共 {count} 条",
+        "reorderMoved": "现在位于第 {position} 位，共 {count} 位",
+        "reorderDropped": "已放在第 {position} 位，共 {count} 位",
+        "reorderCancelled": "已放回原位"
     },
     "side": {
         "command": "顺便问一下",

@@ -413,7 +413,13 @@
         "badgeCount": "Đang chờ · {count}",
         "order": "Gửi lần lượt, theo thứ tự",
         "clear": "Xóa hết",
-        "clearLabel": "Gỡ tất cả tin nhắn đang chờ"
+        "clearLabel": "Gỡ tất cả tin nhắn đang chờ",
+        "reorderRole": "tin nhắn đang chờ",
+        "reorderInstructions": "Nhấn Phím cách để nhấc tin nhắn, phím mũi tên để di chuyển, nhấn Phím cách lần nữa để thả, Escape để đặt lại.",
+        "reorderPicked": "Đã nhấc tin nhắn {position} trên {count}",
+        "reorderMoved": "Hiện ở vị trí {position} trên {count}",
+        "reorderDropped": "Đã thả ở vị trí {position} trên {count}",
+        "reorderCancelled": "Đã đặt lại chỗ cũ"
     },
     "side": {
         "command": "Hỏi riêng",

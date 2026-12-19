@@ -66,6 +66,23 @@ describe('useQueuedMessage', () => {
         expect(localStorage.getItem(KEY)).toBeNull()
     })
 
+    it('moves a dragged message to the place of another, where a reload finds the new order', async () => {
+        await mount()
+        for (const text of ['A', 'B', 'C']) await act(async () => queue.enqueue(text, 'run-1'))
+        await act(async () => queue.move(queue.queue[2].id, queue.queue[0].id))
+        expect(texts()).toEqual(['C', 'A', 'B'])
+        expect(stored()).toEqual(['C', 'A', 'B'])
+    })
+
+    it('keeps what another tab queued while a message was being dragged', async () => {
+        await mount()
+        for (const text of ['A', 'B']) await act(async () => queue.enqueue(text, 'run-1'))
+        const [a, b] = queue.queue
+        localStorage.setItem(KEY, JSON.stringify([...JSON.parse(localStorage.getItem(KEY) ?? '[]'), { id: 'other', text: 'From the other tab', createdAt: 2, behindRunId: 'run-1' }]))
+        await act(async () => queue.move(b!.id, a!.id))
+        expect(texts()).toEqual(['B', 'A', 'From the other tab'])
+    })
+
     it('waits behind the run the first message started', async () => {
         await mount()
         await act(async () => queue.enqueue('A', 'run-1'))

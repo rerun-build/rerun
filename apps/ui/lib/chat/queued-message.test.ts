@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { appendAttachmentsRef, buildAttachmentsRef } from './attachments-marker'
 import { buildQuoteBlock } from '@rerun/contracts'
-import { isSendNowKey, mergeQueued, parseQueue, parseQueued, queuedPreview, shouldFlush, shouldKeepQueue, shouldKeepQueued, type QueuedMessage } from './queued-message'
+import { isSendNowKey, mergeQueued, moveQueued, parseQueue, parseQueued, queuedPreview, shouldFlush, shouldKeepQueue, shouldKeepQueued, type QueuedMessage } from './queued-message'
 
 const queued: QueuedMessage = { id: 'q1', text: 'Ship it', createdAt: 1_757_000_000_000, behindRunId: 'run-1' }
 
@@ -143,6 +143,32 @@ describe('shouldFlush', () => {
         ['the run ended on an error', { hasError: true }],
     ])('waits while %s', (_label, override) => {
         expect(shouldFlush({ ...free, ...override })).toBe(false)
+    })
+})
+
+describe('moveQueued', () => {
+    const line = (id: string): QueuedMessage => ({ ...queued, id, text: id })
+    const ids = (queue: QueuedMessage[]) => queue.map(item => item.id)
+    const three = [line('a'), line('b'), line('c')]
+
+    it('moves the third message to the front, the others shifting down', () => {
+        expect(ids(moveQueued(three, 'c', 'a'))).toEqual(['c', 'a', 'b'])
+    })
+
+    it('moves the first message down to the place of the last', () => {
+        expect(ids(moveQueued(three, 'a', 'c'))).toEqual(['b', 'c', 'a'])
+    })
+
+    it('keeps a message another tab added since the strip was drawn', () => {
+        expect(ids(moveQueued([...three, line('d')], 'c', 'a'))).toEqual(['c', 'a', 'b', 'd'])
+    })
+
+    it.each([
+        ['the dragged message already left', 'gone', 'a'],
+        ['the target already left', 'c', 'gone'],
+        ['it is dropped where it was', 'b', 'b'],
+    ])('leaves the queue as it is when %s', (_label, id, toId) => {
+        expect(ids(moveQueued(three, id, toId))).toEqual(['a', 'b', 'c'])
     })
 })
 

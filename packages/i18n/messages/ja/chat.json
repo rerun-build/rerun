@@ -413,7 +413,13 @@
         "badgeCount": "送信待ち・{count}",
         "order": "順番に1件ずつ送信されます",
         "clear": "クリア",
-        "clearLabel": "送信待ちのメッセージをすべて削除"
+        "clearLabel": "送信待ちのメッセージをすべて削除",
+        "reorderRole": "待機中のメッセージ",
+        "reorderInstructions": "スペースキーでメッセージを持ち上げ、矢印キーで移動し、もう一度スペースキーで置きます。Escapeキーで元に戻します。",
+        "reorderPicked": "{count}件中{position}件目のメッセージを持ち上げました",
+        "reorderMoved": "{count}件中{position}番目に移動しました",
+        "reorderDropped": "{count}件中{position}番目に置きました",
+        "reorderCancelled": "元の位置に戻しました"
     },
     "side": {
         "command": "横から質問",

@@ -413,7 +413,13 @@
         "badgeCount": "In Warteschlange · {count}",
         "order": "Werden der Reihe nach gesendet",
         "clear": "Leeren",
-        "clearLabel": "Alle wartenden Nachrichten entfernen"
+        "clearLabel": "Alle wartenden Nachrichten entfernen",
+        "reorderRole": "wartende Nachricht",
+        "reorderInstructions": "Leertaste: Nachricht aufnehmen. Pfeiltasten: verschieben. Leertaste: ablegen. Esc: zurücklegen.",
+        "reorderPicked": "Nachricht {position} von {count} aufgenommen",
+        "reorderMoved": "Jetzt an Position {position} von {count}",
+        "reorderDropped": "Abgelegt an Position {position} von {count}",
+        "reorderCancelled": "Zurückgelegt"
     },
     "side": {
         "command": "Nebenbei fragen",

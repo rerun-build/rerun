@@ -413,7 +413,13 @@
         "badgeCount": "En attente · {count}",
         "order": "Envoyés un par un, dans l'ordre",
         "clear": "Tout retirer",
-        "clearLabel": "Retirer tous les messages en attente"
+        "clearLabel": "Retirer tous les messages en attente",
+        "reorderRole": "message en attente",
+        "reorderInstructions": "Appuyez sur Espace pour saisir le message, sur les flèches pour le déplacer, de nouveau sur Espace pour le déposer, sur Échap pour le remettre.",
+        "reorderPicked": "Message {position} sur {count} saisi",
+        "reorderMoved": "Maintenant en position {position} sur {count}",
+        "reorderDropped": "Déposé en position {position} sur {count}",
+        "reorderCancelled": "Remis à sa place"
     },
     "side": {
         "command": "Demander en passant",

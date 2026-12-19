@@ -1,6 +1,6 @@
 'use client'
 
-import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSensors, type DragEndEvent, type Modifier } from '@dnd-kit/core'
+import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { BorderBeam } from '@rerun/ui'
@@ -12,6 +12,7 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
 import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
+import { alongTheAxis } from '@/lib/dnd'
 import { MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
@@ -130,13 +131,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
     )
 }
 
-// Left and right only, and never past the first or last thread: held against the edge, the row scrolls
-// to its end and no further.
-const alongTheRow: Modifier = ({ transform, draggingNodeRect, containerNodeRect }) => {
-    if (!draggingNodeRect || !containerNodeRect) return { ...transform, y: 0 }
-    const x = Math.min(Math.max(transform.x, containerNodeRect.left - draggingNodeRect.left), containerNodeRect.right - draggingNodeRect.right)
-    return { ...transform, x, y: 0 }
-}
+const alongTheRow = alongTheAxis('x')
 
 // A click, a double-click and the close button still answer: the mouse drags once it has moved a few
 // pixels, a finger once it has held the tab a moment, so a swipe still scrolls the row.

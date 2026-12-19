@@ -413,7 +413,13 @@
         "badgeCount": "已排入佇列 · {count}",
         "order": "依序逐則傳送",
         "clear": "清除",
-        "clearLabel": "移除所有佇列中的訊息"
+        "clearLabel": "移除所有佇列中的訊息",
+        "reorderRole": "排隊中的訊息",
+        "reorderInstructions": "按空白鍵拿起訊息，按方向鍵移動，再按空白鍵放下，按 Esc 鍵放回原位。",
+        "reorderPicked": "已拿起第 {position} 則訊息，共 {count} 則",
+        "reorderMoved": "目前位於第 {position} 個，共 {count} 個",
+        "reorderDropped": "已放在第 {position} 個，共 {count} 個",
+        "reorderCancelled": "已放回原位"
     },
     "side": {
         "command": "順便問一下",

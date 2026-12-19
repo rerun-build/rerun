@@ -413,7 +413,13 @@
         "badgeCount": "In de wachtrij · {count}",
         "order": "Eén voor één verstuurd, op volgorde",
         "clear": "Alles wissen",
-        "clearLabel": "Alle berichten uit de wachtrij verwijderen"
+        "clearLabel": "Alle berichten uit de wachtrij verwijderen",
+        "reorderRole": "wachtende bericht",
+        "reorderInstructions": "Spatie: bericht oppakken. Pijltjes: verplaatsen. Spatie: neerzetten. Escape: terugzetten.",
+        "reorderPicked": "Bericht {position} van {count} opgepakt",
+        "reorderMoved": "Nu op positie {position} van {count}",
+        "reorderDropped": "Neergezet op positie {position} van {count}",
+        "reorderCancelled": "Teruggezet"
     },
     "side": {
         "command": "Tussendoor vragen",

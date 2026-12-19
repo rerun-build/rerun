@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { nanoid } from 'nanoid'
-import { parseQueue, type QueuedMessage } from '@/lib/chat/queued-message'
+import { moveQueued, parseQueue, type QueuedMessage } from '@/lib/chat/queued-message'
 
 function getStorageKey(uid: string) {
     return `composer-queued-${uid}`
@@ -91,6 +91,8 @@ export function useQueuedMessage(uid: string) {
         [update]
     )
 
+    const move = useCallback((id: string, toId: string) => update(queue => moveQueued(queue, id, toId)), [update])
+
     // The queue waits behind each run in turn: once the first message has started its own, the others
     // wait behind that one, and a reload during it has to find them still waiting.
     const rebind = useCallback(
@@ -116,5 +118,5 @@ export function useQueuedMessage(uid: string) {
     }, [uid])
 
     const { queue, restoredIds } = state.uid === uid ? state : NOTHING_QUEUED
-    return { queue, restoredIds, enqueue, remove, promote, rebind, clear, claimFlush }
+    return { queue, restoredIds, enqueue, remove, promote, move, rebind, clear, claimFlush }
 }

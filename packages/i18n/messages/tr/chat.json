@@ -413,7 +413,13 @@
         "badgeCount": "Sırada · {count}",
         "order": "Sırayla, tek tek gönderilir",
         "clear": "Temizle",
-        "clearLabel": "Sıradaki tüm mesajları kaldır"
+        "clearLabel": "Sıradaki tüm mesajları kaldır",
+        "reorderRole": "sıradaki mesaj",
+        "reorderInstructions": "Mesajı almak için Boşluk tuşuna, taşımak için ok tuşlarına, bırakmak için tekrar Boşluk tuşuna, eski yerine koymak için Escape tuşuna basın.",
+        "reorderPicked": "{count} mesajdan {position}. alındı",
+        "reorderMoved": "Şimdi {count} içinde {position}. sırada",
+        "reorderDropped": "{count} içinde {position}. sıraya bırakıldı",
+        "reorderCancelled": "Eski yerine konuldu"
     },
     "side": {
         "command": "Arada sor",

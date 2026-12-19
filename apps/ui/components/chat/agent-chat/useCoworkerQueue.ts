@@ -43,7 +43,7 @@ type CoworkerQueueOptions = {
  */
 export function useCoworkerQueue({ active, sessionId, queue: queueState, status, busy, stopping, uploading, hasError, attachRunId, activeRunIdRef, snapshotRun, composerRef, conversationRef, send, stopRun, clearRunError, askNotificationPermission, onMessageSent }: CoworkerQueueOptions) {
     const t = useTranslations('chat.agentChat')
-    const { queue, restoredIds, enqueue, remove, promote, clear, claimFlush } = queueState
+    const { queue, restoredIds, enqueue, remove, promote, move, clear, claimFlush } = queueState
     const queued = queue[0] ?? null
     const onMessageSentRef = useRef(onMessageSent)
     onMessageSentRef.current = onMessageSent
@@ -128,5 +128,5 @@ export function useCoworkerQueue({ active, sessionId, queue: queueState, status,
         [askNotificationPermission, enqueue, activeRunIdRef, conversationRef, sendQueuedNow]
     )
 
-    return { items: queue, pending: stopping, enqueue: enqueueFromComposer, onSendNow: (id: string) => void sendQueuedNow(id), onRemove: remove, onClear: clear }
+    return { items: queue, pending: stopping, enqueue: enqueueFromComposer, onSendNow: (id: string) => void sendQueuedNow(id), onRemove: remove, onMove: move, onClear: clear }
 }

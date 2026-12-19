@@ -413,7 +413,13 @@
         "badgeCount": "În coadă · {count}",
         "order": "Trimise pe rând, în ordine",
         "clear": "Golește",
-        "clearLabel": "Elimină toate mesajele în așteptare"
+        "clearLabel": "Elimină toate mesajele în așteptare",
+        "reorderRole": "mesaj în așteptare",
+        "reorderInstructions": "Apăsați Spațiu pentru a prelua mesajul, săgețile pentru a-l muta, din nou Spațiu pentru a-l plasa și Escape pentru a-l readuce.",
+        "reorderPicked": "Mesajul {position} din {count} preluat",
+        "reorderMoved": "Acum pe poziția {position} din {count}",
+        "reorderDropped": "Plasat pe poziția {position} din {count}",
+        "reorderCancelled": "Readus la locul inițial"
     },
     "side": {
         "command": "Întrebați în paralel",

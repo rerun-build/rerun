@@ -127,7 +127,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // server, which swaps the one it opened on once its first read is back.
     const inThread = useForemanStore(selectForemanInThread)
     const composerUid = inThread ? `foreman:${sessionId}` : 'foreman'
-    const { queue: queuedItems, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, rebind: rebindQueue, clear: clearQueued, claimFlush } = useQueuedMessage(composerUid)
+    const { queue: queuedItems, restoredIds: restoredQueuedIds, enqueue: enqueueMessage, remove: removeQueued, promote: promoteQueued, move: moveQueued, rebind: rebindQueue, clear: clearQueued, claimFlush } = useQueuedMessage(composerUid)
     const queued = queuedItems[0] ?? null
     // The queue waits behind each run a send of this tab starts while that run holds the thread, as in a
     // coworker's chat: what was queued before the run had an id, and what waited behind the one before.
@@ -338,7 +338,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         onSent: removeQueued,
     })
 
-    const queue = useForemanComposerQueue({ queue: queuedItems, enqueue: enqueueMessage, promote: promoteQueued, remove: removeQueued, clear: clearQueued, activeRunId, stopping, stop, restoredQueue, restoredKey, releasedRef })
+    const queue = useForemanComposerQueue({ queue: queuedItems, enqueue: enqueueMessage, promote: promoteQueued, remove: removeQueued, move: moveQueued, clear: clearQueued, activeRunId, stopping, stop, restoredQueue, restoredKey, releasedRef })
 
     const { filesOnEngine, rawUrlFor, readFile, sharedFiles, answerAttachments } = useForemanFiles({ open, sessionId })
     const routineOfferSessionId = hasCard ? sessionId : null

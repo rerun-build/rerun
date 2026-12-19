@@ -14,7 +14,7 @@ import { AttachButton, ChatAttachments } from '@/components/chat/ChatAttachments
 import { ComposerLinkMirror } from '@/components/chat/ComposerLinkMirror'
 import { ComposerSend } from '@/components/chat/ComposerSend'
 import { MentionCommandsButton, type MentionCommands } from '@/components/chat/MentionAutocomplete'
-import { QueuedMessagePill } from '@/components/chat/QueuedMessagePill'
+import { QueuedMessagePill, type QueuedMessagePillProps } from '@/components/chat/QueuedMessagePill'
 import { QuoteStrip } from '@/components/chat/quote/QuoteCards'
 import { SideQuestionCard } from '@/components/chat/SideQuestionCard'
 import { SideQuestionStrip } from '@/components/chat/SideQuestionStrip'
@@ -56,10 +56,7 @@ export type ComposerQueue = {
     /** A stop is under way: the strip waits rather than firing twice. */
     pending: boolean
     enqueue: (text: string, options?: { sendNow?: boolean }) => void
-    onSendNow: (id: string) => void
-    onRemove: (id: string) => void
-    onClear: () => void
-}
+} & Pick<QueuedMessagePillProps, 'onSendNow' | 'onRemove' | 'onMove' | 'onClear'>
 
 /** A composer that may refuse to send: the agent chat does, until a usable model is picked. */
 export type ComposerGate = {
@@ -434,7 +431,7 @@ export function ChatComposer({
         <>
             {side?.current && <SideQuestionCard side={side.current} name={side.name} active={active} onClose={side.close} />}
             {gate?.hint && <div className="mb-2">{gate.hint}</div>}
-            <QueuedMessagePill items={queue?.items ?? []} busy={busy} pending={queue?.pending ?? false} onSendNow={id => queue?.onSendNow(id)} onRemove={id => queue?.onRemove(id)} onClear={() => queue?.onClear()} />
+            <QueuedMessagePill items={queue?.items ?? []} busy={busy} pending={queue?.pending ?? false} onSendNow={id => queue?.onSendNow(id)} onRemove={id => queue?.onRemove(id)} onMove={(id, toId) => queue?.onMove(id, toId)} onClear={() => queue?.onClear()} />
             {side && <SideQuestionStrip visible={sideMode} name={side.name} onExit={side.exit} />}
             {onClearQuote && <QuoteStrip quote={quote} onRemove={onClearQuote} onShowSource={source => onShowQuoteSource?.(source)} />}
             <PromptInput

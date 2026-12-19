@@ -8,14 +8,14 @@ import type { useQueuedMessage } from '@/hooks/useQueuedMessage'
 
 type QueuedMessageState = ReturnType<typeof useQueuedMessage>
 
-type ForemanComposerQueueOptions = Pick<QueuedMessageState, 'queue' | 'enqueue' | 'promote' | 'remove' | 'clear'> & Pick<ReturnType<typeof useForemanChat>, 'activeRunId' | 'stopping' | 'stop'> & {
+type ForemanComposerQueueOptions = Pick<QueuedMessageState, 'queue' | 'enqueue' | 'promote' | 'remove' | 'move' | 'clear'> & Pick<ReturnType<typeof useForemanChat>, 'activeRunId' | 'stopping' | 'stop'> & {
     restoredQueue: boolean
     restoredKey: string
     releasedRef: RefObject<string | null>
 }
 
 /** The queue the Chief of Staff's composer shows, as `useCoworkerQueue` gives a coworker's. */
-export function useForemanComposerQueue({ queue: items, enqueue, promote, remove, clear, activeRunId, stopping, stop, restoredQueue, restoredKey, releasedRef }: ForemanComposerQueueOptions): ComposerQueue {
+export function useForemanComposerQueue({ queue: items, enqueue, promote, remove, move, clear, activeRunId, stopping, stop, restoredQueue, restoredKey, releasedRef }: ForemanComposerQueueOptions): ComposerQueue {
     const tChat = useTranslations('chat.agentChat')
     const queued = items[0] ?? null
 
@@ -38,8 +38,9 @@ export function useForemanComposerQueue({ queue: items, enqueue, promote, remove
             enqueue: (text: string, options?: { sendNow?: boolean }) => (options?.sendNow ? void sendNow({ text }) : enqueue(text, activeRunId)),
             onSendNow: (id: string) => void sendNow({ id }),
             onRemove: remove,
+            onMove: move,
             onClear: clear,
         }),
-        [items, stopping, activeRunId, enqueue, sendNow, remove, clear]
+        [items, stopping, activeRunId, enqueue, sendNow, remove, move, clear]
     )
 }

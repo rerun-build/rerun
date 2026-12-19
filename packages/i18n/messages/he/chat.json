@@ -413,7 +413,13 @@
         "badgeCount": "בתור · {count}",
         "order": "נשלחות אחת אחרי השנייה, לפי הסדר",
         "clear": "ניקוי",
-        "clearLabel": "הסרת כל ההודעות הממתינות"
+        "clearLabel": "הסרת כל ההודעות הממתינות",
+        "reorderRole": "הודעה בתור",
+        "reorderInstructions": "לחצו על רווח כדי לקחת את ההודעה, על מקשי החיצים כדי להזיז אותה, שוב על רווח כדי להניח אותה, ועל Escape כדי להחזיר אותה.",
+        "reorderPicked": "הודעה {position} מתוך {count} נלקחה",
+        "reorderMoved": "כעת במקום {position} מתוך {count}",
+        "reorderDropped": "הונחה במקום {position} מתוך {count}",
+        "reorderCancelled": "הוחזרה למקומה"
     },
     "side": {
         "command": "לשאול בצד",

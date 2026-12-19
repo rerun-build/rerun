@@ -320,7 +320,8 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
         const onKeyDown = (event: KeyboardEvent) => {
             if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return
             const target = event.target as HTMLElement | null
-            if (isTypingTarget(target) || target?.closest('[role="menu"], [role="dialog"], [role="alertdialog"], [role="listbox"]')) return
+            // `aria-roledescription`: an item dnd-kit drags from the keyboard (a queued message), whose arrows move it.
+            if (isTypingTarget(target) || target?.closest('[role="menu"], [role="dialog"], [role="alertdialog"], [role="listbox"], [aria-roledescription]')) return
             const index = selectedId ? selectableIds.indexOf(selectedId) : -1
             const insideChat = !!target && !!rootRef.current?.contains(target)
             if (index < 0 && !insideChat) return
