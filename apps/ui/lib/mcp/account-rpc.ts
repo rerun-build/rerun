@@ -61,14 +61,22 @@ export function bearerToken(req: Request): string {
 // A script that provisions a workspace calls a few tools a second at most: past this, it is a loop.
 const workspaceCalls = minuteWindow(600, key => console.warn('[mcp-account] a workspace is over its tool calls of the minute', { workspaceId: key }))
 
-// `importOnly` is the URL-borne door, for clients that take nothing but a connector URL: a key in
-// a URL ends up in histories and logs, so that door refuses the long-lived account keys.
-export async function handleAccountMcp(req: Request, token: string, { importOnly = false }: { importOnly?: boolean } = {}): Promise<Response> {
+type AccountMcpDoor = {
+    // The URL-borne door, for clients that take nothing but a connector URL: a key in a URL ends up
+    // in histories and logs, so that door refuses the long-lived account keys.
+    importOnly?: boolean
+    // A server at its own address with a fixed list of the tools (the ChatGPT app): any other name is
+    // out of its reach, whatever the key may do on the account server.
+    tools?: readonly string[]
+    resourcePath?: string
+}
+
+export async function handleAccountMcp(req: Request, token: string, { importOnly = false, tools, resourcePath }: AccountMcpDoor = {}): Promise<Response> {
     const key = await authenticateApiKey(token)
     if (!key || (importOnly && !isImportKey(key))) {
         // The URL-borne door takes an import key or nothing: sending its clients off to an OAuth
         // sign-in would only lead them into one this door cannot use.
-        const challenge: HeadersInit = importOnly ? {} : { 'WWW-Authenticate': resourceMetadataChallenge(requestOrigin(req.headers)) }
+        const challenge: HeadersInit = importOnly ? {} : { 'WWW-Authenticate': resourceMetadataChallenge(requestOrigin(req.headers), 'account', resourcePath) }
         return new Response('Unauthorized', { status: 401, headers: challenge })
     }
 
@@ -102,7 +110,7 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
 
     if (method === 'tools/list') {
         const keyDefs = isImportKey(key) ? importToolDefs(ACCOUNT_TOOL_DEFS) : scopedToolDefs(key, ACCOUNT_TOOL_DEFS)
-        const defs = keyDefs.filter(def => toolAllowed(features, def.name))
+        const defs = keyDefs.filter(def => toolAllowed(features, def.name) && (!tools || tools.includes(def.name)))
         return rpcResult(id, { tools: withAnnotations(brandTools(defs, await workspaceBrand(key.workspaceId))) })
     }
 
@@ -111,7 +119,7 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
         const args = (params?.arguments ?? {}) as Record<string, unknown>
         const actor = await keyActor(key)
         if (!actor) return rpcError(id, -32001, CREATOR_LEFT)
-        const refusal = scopeRefusal(key, name)
+        const refusal = tools && !tools.includes(name) ? `"${name}" is not available on this server.` : scopeRefusal(key, name)
         if (refusal) return rpcError(id, OUT_OF_SCOPE, brandText(refusal, await workspaceBrand(key.workspaceId)))
         // Answered as a tool that failed, like any other refusal the client's model has to read.
         const retryAfter = workspaceCalls.retryAfterSeconds(String(key.workspaceId))

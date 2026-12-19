@@ -27,7 +27,7 @@ const RESOURCES: Record<McpAudience, { path: string; issuerPath: string; authori
     organization: { path: ORGANIZATION_MCP_PATH, issuerPath: ORGANIZATION_MCP_PATH, authorizePath: MCP_ORGANIZATION_AUTHORIZE_PATH, keysTable: 'organization_api_keys' },
 }
 
-const resourceMetadataPath = (audience: McpAudience) => `/.well-known/oauth-protected-resource${RESOURCES[audience].path}`
+const resourceMetadataPath = (resourcePath: string) => `/.well-known/oauth-protected-resource${resourcePath}`
 
 const trimmed = (origin: string) => origin.replace(/\/$/, '')
 
@@ -60,14 +60,16 @@ export type OAuthError = { error: string; error_description: string }
 
 const oauthError = (error: string, description: string): OAuthError => ({ error, error_description: description })
 
-export function resourceMetadataChallenge(origin: string, audience: McpAudience = 'account'): string {
-    return `Bearer resource_metadata="${trimmed(origin)}${resourceMetadataPath(audience)}"`
+// `resourcePath` is another address of the same audience (the ChatGPT app's server): it signs in and
+// gets its key exactly as the audience's own path does.
+export function resourceMetadataChallenge(origin: string, audience: McpAudience = 'account', resourcePath = RESOURCES[audience].path): string {
+    return `Bearer resource_metadata="${trimmed(origin)}${resourceMetadataPath(resourcePath)}"`
 }
 
 // RFC 9728. The origin is the host the request came on, an organization's own address included.
-export function protectedResourceMetadata(origin: string, audience: McpAudience = 'account') {
+export function protectedResourceMetadata(origin: string, audience: McpAudience = 'account', resourcePath = RESOURCES[audience].path) {
     const base = trimmed(origin)
-    return { resource: `${base}${RESOURCES[audience].path}`, authorization_servers: [`${base}${RESOURCES[audience].issuerPath}`], bearer_methods_supported: ['header'] }
+    return { resource: `${base}${resourcePath}`, authorization_servers: [`${base}${RESOURCES[audience].issuerPath}`], bearer_methods_supported: ['header'] }
 }
 
 // The resource a client names (RFC 8707) when it found the server at the root rather than at its path.

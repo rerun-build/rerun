@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { GET as authorizationServer } from '@/app/.well-known/oauth-authorization-server/route'
 import { GET as resourceAtPath } from '@/app/.well-known/oauth-protected-resource/api/mcp/account/route'
+import { GET as chatgptResource } from '@/app/.well-known/oauth-protected-resource/api/mcp/chatgpt/route'
+import { GET as openaiChallenge } from '@/app/.well-known/openai-apps-challenge/route'
 import { GET as resourceAtRoot } from '@/app/.well-known/oauth-protected-resource/route'
 
 import { OPTIONS as registerPreflight, POST as register } from './register/route'
@@ -35,6 +37,23 @@ describe('the OAuth routes of the account MCP', () => {
         expect(atPath).toMatchObject({ resource: 'https://app.rerun.build/api/mcp/account', authorization_servers: ['https://app.rerun.build'] })
     })
 
+    it('sends the ChatGPT app server to the sign-in of the account', async () => {
+        const metadata = await (await chatgptResource(get('app.rerun.build'))).json()
+
+        expect(metadata).toEqual({ resource: 'https://app.rerun.build/api/mcp/chatgpt', authorization_servers: ['https://app.rerun.build'], bearer_methods_supported: ['header'] })
+    })
+
+    it('serves the domain token OpenAI hands out, and nothing without one', async () => {
+        vi.stubEnv('OPENAI_APPS_CHALLENGE', '')
+        expect(openaiChallenge().status).toBe(404)
+
+        vi.stubEnv('OPENAI_APPS_CHALLENGE', ' token-from-openai\n')
+        const response = openaiChallenge()
+        expect(response.status).toBe(200)
+        expect(await response.text()).toBe('token-from-openai')
+        expect(response.headers.get('content-type')).toContain('text/plain')
+    })
+
     it('lets a browser client read the metadata and register', async () => {
         const response = await authorizationServer(get('app.rerun.build'))
 
@@ -49,6 +68,9 @@ describe('the OAuth routes of the account MCP', () => {
         const created = await post({ client_name: 'Claude', redirect_uris: ['https://claude.ai/api/mcp/auth_callback'] })
         expect(created.status).toBe(201)
         expect(await created.json()).toMatchObject({ client_id: expect.any(String), token_endpoint_auth_method: 'none' })
+
+        const chatgpt = await post({ client_name: 'ChatGPT', redirect_uris: ['https://chatgpt.com/connector_platform_oauth_redirect'] })
+        expect(chatgpt.status).toBe(201)
 
         const refused = await post({ redirect_uris: ['http://evil.example/cb'] })
         expect(refused.status).toBe(400)

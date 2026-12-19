@@ -4,9 +4,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { executeDb, getAgent } from '@/lib/engine/client'
 import { hashApiKey } from '@/lib/mcp/api-keys'
+import { CHATGPT_APP_TOOL_NAMES } from '@/lib/mcp/chatgpt-app'
 import { fakeSupabase, type FakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 
+import { POST as POST_CHATGPT } from '../chatgpt/route'
 import { POST as POST_KEY_IN_URL } from './[key]/route'
 import { POST } from './route'
 
@@ -215,6 +217,39 @@ describe('POST /api/mcp/account', () => {
         expect(tools.find(tool => tool.name === 'delete_agent')?.annotations).toEqual({ readOnlyHint: false, destructiveHint: true, openWorldHint: false })
         expect(tools.find(tool => tool.name === 'list_agents')?.annotations).toEqual({ readOnlyHint: true, destructiveHint: false, openWorldHint: false })
         expect(tools.filter(tool => !tool.annotations)).toEqual([])
+    })
+
+    describe('the ChatGPT app server', () => {
+        const listed = async (token: string) => ((await (await POST_CHATGPT(mcpRequest(token, { jsonrpc: '2.0', id: 1, method: 'tools/list' }))).json()) as { result: { tools: { name: string; annotations: unknown }[] } }).result.tools
+
+        it('lists its own short set of tools, annotated', async () => {
+            const tools = await listed(LIVE_KEY)
+
+            expect(tools.map(tool => tool.name).sort()).toEqual([...CHATGPT_APP_TOOL_NAMES].sort())
+            expect(tools.every(tool => tool.annotations)).toBe(true)
+        })
+
+        it('leaves a read only key the tools that read', async () => {
+            const names = (await listed(READ_ONLY_KEY)).map(tool => tool.name)
+
+            expect(names).toContain('get_team_status')
+            expect(names).not.toContain('send_message')
+            expect(names).not.toContain('run_schedule_now')
+        })
+
+        it('refuses a tool of the account server it does not list, even to a full key', async () => {
+            const response = await POST_CHATGPT(mcpRequest(LIVE_KEY, toolCall('db_execute', { agentId: 'agent-1', sql: 'DELETE FROM notes' })))
+
+            expect(await response.json()).toEqual({ jsonrpc: '2.0', id: 1, error: { code: -32002, message: '"db_execute" is not available on this server.' } })
+            expect(dispatchAccountTool).not.toHaveBeenCalled()
+        })
+
+        it('points a request without a key to its own OAuth metadata', async () => {
+            const response = await POST_CHATGPT(mcpRequest(null, toolCall('list_agents', {})))
+
+            expect(response.status).toBe(401)
+            expect(response.headers.get('www-authenticate')).toBe('Bearer resource_metadata="https://rerun.test/.well-known/oauth-protected-resource/api/mcp/chatgpt"')
+        })
     })
 
     it('refuses a change to a read only key with a JSON-RPC error, without running the tool', async () => {

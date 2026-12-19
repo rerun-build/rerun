@@ -122,6 +122,15 @@ describe('the OAuth server of the account MCP', () => {
             })
         })
 
+        it('gives another address of the account server its own resource, signed in by the account', () => {
+            expect(protectedResourceMetadata('https://app.rerun.build', 'account', '/api/mcp/chatgpt')).toEqual({
+                resource: 'https://app.rerun.build/api/mcp/chatgpt',
+                authorization_servers: ['https://app.rerun.build'],
+                bearer_methods_supported: ['header'],
+            })
+            expect(audienceOfResource('https://app.rerun.build/api/mcp/chatgpt')).toBe('account')
+        })
+
         it('serves the organization MCP from an issuer at its path, sharing registration and token exchange', () => {
             expect(protectedResourceMetadata('https://acme.rerun.work', 'organization')).toEqual({
                 resource: 'https://acme.rerun.work/api/mcp/organization',
