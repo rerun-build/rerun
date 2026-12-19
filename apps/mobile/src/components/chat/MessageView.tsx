@@ -85,7 +85,7 @@ type MessageViewProps = {
     connectionNames?: ReadonlyMap<string, string>
     // A call drawn elsewhere for now, like the notification pinned until read.
     hiddenCallId: string | null
-    // The conversation's skill proposals, which a `skill_propose` call points at; none for the Foreman.
+    // The conversation's skill proposals, which a `skill_propose` call points at.
     skillProposals?: SkillProposals
     // Stops one task of a delegation while its run goes on.
     onStopTask?: (taskId: string) => void

@@ -82,9 +82,15 @@ jest.mock('@/auth/AuthProvider', () => {
     const auth = { session: { access_token: 'token' }, me: { user: { id: 'u1' }, workspace: { id: 7 } } }
     return { useAuth: () => auth }
 })
+const mockSkillProposalsFor = jest.fn()
 jest.mock('@/chat/useSkillProposals', () => {
     const proposals = { proposals: new Map(), pinned: [], pinnedIds: new Set(), pendingId: null, decide: async () => {} }
-    return { useSkillProposals: () => proposals }
+    return {
+        useSkillProposals: (sessionId: string | null) => {
+            mockSkillProposalsFor(sessionId)
+            return proposals
+        },
+    }
 })
 jest.mock('@/chat/useMessageFeedback', () => {
     const feedback = { ratingOf: () => null, rate: async () => {} }
@@ -255,6 +261,11 @@ describeOnIos('what a conversation shows', () => {
         await openPane({ coworker: FOREMAN })
         expect(screen.getByTestId('foreman-empty')).toBeTruthy()
         expect(screen.queryByTestId('coworker-empty')).toBeNull()
+    })
+
+    it('reads the skill proposals of a Chief of Staff conversation, as a coworker’s', async () => {
+        await openPane({ coworker: FOREMAN })
+        expect(mockSkillProposalsFor).toHaveBeenLastCalledWith('s1')
     })
 
     it('shows General’s threads instead of the empty state when it has no message yet', async () => {

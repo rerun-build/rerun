@@ -174,7 +174,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     })
     const queue = useQueuedMessage(`${coworker.id}-${chat.sessionId ?? 'new'}`)
     const side = useSideQuestion(caller, { kind: coworker.kind, agentId: coworker.id }, chat.sessionId)
-    const proposals = useSkillProposals(coworker.kind === 'coworker' ? chat.sessionId : null, chat.busy)
+    const proposals = useSkillProposals(chat.sessionId, chat.busy)
     const routineOffer = useRoutineOffer(chat.sessionId, chat.busy)
     const routineRuns = useRoutineRuns(chat.sessionId, chat.busy)
     // A decision lifts the wait the proposal raised on the session, as on the web.

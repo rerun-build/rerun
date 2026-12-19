@@ -28,10 +28,10 @@ function reload(current: Loaded, sessionId: string, proposals: Map<string, Skill
     return { sessionId, proposals, pinnedIds: sameIds(held, next) ? held : next }
 }
 
-// The web's useSkillProposals: the rules a coworker offered to remember in one conversation, keyed by
-// their own id (the transcript finds a row through the id the tool returned). `pinned` is what the dock
-// above the composer holds, only what still waits on the person. Null `sessionId` for the Foreman,
-// which proposes none, and for a conversation not created yet.
+// The web's useSkillProposals: the rules a coworker or the Chief of Staff offered to remember in one
+// conversation, keyed by their own id (the transcript finds a row through the id the tool returned).
+// `pinned` is what the dock above the composer holds, only what still waits on the person. Null
+// `sessionId` for a conversation not created yet.
 export function useSkillProposals(sessionId: string | null, busy: boolean) {
     const caller = useCaller()
     const [loaded, setLoaded] = useState<Loaded>(EMPTY)
