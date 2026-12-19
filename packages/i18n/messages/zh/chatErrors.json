@@ -106,7 +106,7 @@
             "model": "您的 {plan} 套餐已达到 {model} 上限。其他 {plan} 模型仍可运行：请切换到其中之一。",
             "sessionResets": "您的 {plan} 套餐已用完当前用量窗口。它将于 {resetsAt} 恢复；在此期间，请将此同事切换到其他模型。",
             "session": "您的 {plan} 套餐已用完当前用量窗口。它会自动恢复；在此期间，请将此同事切换到其他模型。",
-            "antigravityVerify": "在您验证之前，Google 会暂时限制此账号。请在电脑上用它登录 Antigravity，按 Google 的步骤操作，然后重新发送消息。",
+            "antigravityVerify": "在完成验证之前，Google 会暂时限制此账号。请用此账号打开 Antigravity 并发送一条消息，例如“你好”：Google 随后会开始验证。完成验证后，请在这里重新发送消息。如果没有开始验证，请在 {url} 确认您的年龄，并在不使用 VPN 或代理的情况下等待几分钟。",
             "antigravityVerifyLink": "在您验证之前，Google 会暂时限制此账号。请打开 {url}，按 Google 的步骤操作，然后重新发送消息。",
             "kimiNoPlan": "此 Kimi 账户没有包含 Kimi Code 的套餐。请在 kimi.com 订阅 Plus 或更高套餐，或将此同事切换到其他提供商。",
             "monthlyResets": "您的 {plan} 套餐已达到每月上限。它将于 {resetsAt} 重置；在此之前，请将此同事切换到其他模型。",

@@ -106,7 +106,7 @@
             "model": "Je {plan}-abonnement heeft zijn limiet voor {model} bereikt. De andere {plan}-modellen werken nog: stap over op een daarvan.",
             "sessionResets": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich weer om {resetsAt}; zet deze coworker in de tussentijd op een ander model.",
             "session": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich vanzelf weer; zet deze coworker in de tussentijd op een ander model.",
-            "antigravityVerify": "Google houdt dit account tegen tot je het verifieert. Log er op een computer mee in bij Antigravity, volg de stappen van Google en verstuur je bericht opnieuw.",
+            "antigravityVerify": "Google houdt dit account tegen tot het geverifieerd is. Open Antigravity met dit account en stuur het een bericht, zoals \"hoi\": Google start dan zijn controle. Rond die af en verstuur je bericht hier opnieuw. Start er geen controle, bevestig dan je leeftijd op {url} en wacht een paar minuten zonder VPN of proxy.",
             "antigravityVerifyLink": "Google houdt dit account tegen tot je het verifieert. Open {url}, volg de stappen van Google en verstuur je bericht opnieuw.",
             "kimiNoPlan": "Dit Kimi-account heeft geen abonnement met Kimi Code. Neem Plus of hoger op kimi.com, of zet deze coworker op een andere provider.",
             "monthlyResets": "Je {plan}-abonnement heeft zijn maandlimiet bereikt. Die wordt gereset op {resetsAt}; zet deze coworker tot dan op een ander model.",

@@ -106,7 +106,7 @@
             "model": "{plan} 요금제가 {model} 한도에 도달했어요. 다른 {plan} 모델은 계속 실행돼요. 그중 하나로 바꾸세요.",
             "sessionResets": "{plan} 요금제의 현재 사용 기간 한도를 모두 썼어요. 다시 채워지는 시점: {resetsAt}. 그동안 이 동료를 다른 모델로 바꾸세요.",
             "session": "{plan} 요금제의 현재 사용 기간 한도를 모두 썼어요. 자동으로 다시 채워져요. 그동안 이 동료를 다른 모델로 바꾸세요.",
-            "antigravityVerify": "확인하기 전까지 Google에서 이 계정을 보류해요. 컴퓨터에서 이 계정으로 Antigravity에 로그인해 Google의 안내를 따른 뒤 메시지를 다시 보내세요.",
+            "antigravityVerify": "확인될 때까지 Google에서 이 계정을 보류해요. 이 계정으로 Antigravity를 열고 \"안녕\" 같은 메시지를 보내면 Google이 확인을 시작해요. 확인을 마친 뒤 여기서 메시지를 다시 보내세요. 확인이 시작되지 않으면 {url}에서 나이를 확인하고 VPN이나 프록시 없이 몇 분 기다리세요.",
             "antigravityVerifyLink": "확인하기 전까지 Google에서 이 계정을 보류해요. 열기: {url}. Google의 안내를 따른 뒤 메시지를 다시 보내세요.",
             "kimiNoPlan": "이 Kimi 계정에 Kimi Code가 포함된 요금제가 없어요. kimi.com에서 Plus 이상으로 구독하거나 이 동료를 다른 제공업체로 바꾸세요.",
             "monthlyResets": "{plan} 요금제가 월간 한도에 도달했어요. 초기화 시점: {resetsAt}. 그때까지 이 동료를 다른 모델로 바꾸세요.",

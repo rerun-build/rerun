@@ -155,6 +155,9 @@ export function describeSubscriptionLimit(raw: string): SubscriptionLimit {
     return { plan: null, scope: 'session' }
 }
 
+// Without a link of its own, Google's answer on its forum is the age check of the account.
+const GOOGLE_AGE_VERIFICATION_URL = 'myaccount.google.com/age-verification'
+
 const PLAN_LABELS: Record<'claude' | 'chatgpt' | 'opencode' | 'grok' | 'antigravity' | 'kimi', string> = { claude: 'Claude', chatgpt: 'ChatGPT', opencode: 'OpenCode Go', grok: 'Grok', antigravity: 'Google AI', kimi: 'Kimi Code' }
 
 type TitledKind = Exclude<ChatErrorKind, 'generic' | 'usage_limit'>
@@ -186,7 +189,7 @@ function opencodeLimitTitle(limit: SubscriptionLimit, t: ChatErrorCopy): string 
 export function subscriptionLimitMessage(limit: SubscriptionLimit, t: ChatErrorCopy): string {
     if (limit.plan === 'opencode') return opencodeLimitMessage(limit, t)
     if (limit.scope === 'no_subscription') return limit.plan === 'kimi' ? t('limits.messages.kimiNoPlan') : t('limits.messages.grokNoSubscription')
-    if (limit.scope === 'verify') return limit.verifyUrl ? t('limits.messages.antigravityVerifyLink', { url: limit.verifyUrl }) : t('limits.messages.antigravityVerify')
+    if (limit.scope === 'verify') return limit.verifyUrl ? t('limits.messages.antigravityVerifyLink', { url: limit.verifyUrl }) : t('limits.messages.antigravityVerify', { url: GOOGLE_AGE_VERIFICATION_URL })
     if (limit.plan === 'openai') return t('limits.messages.openaiCredits')
     if (limit.plan === 'anthropic') return t('limits.messages.anthropicCredits')
     if (limit.plan === 'google') return t('limits.messages.googleFreeTier', { model: limit.modelName ?? '' })

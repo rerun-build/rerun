@@ -109,7 +109,7 @@
             "model": "Planul dumneavoastră {plan} a atins limita pentru {model}. Celelalte modele {plan} încă funcționează: treceți la unul dintre ele.",
             "sessionResets": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă la {resetsAt}; între timp, treceți acest coworker la alt model.",
             "session": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă automat; între timp, treceți acest coworker la alt model.",
-            "antigravityVerify": "Google blochează acest cont până îl verificați. Conectați-vă cu el la Antigravity pe un computer, urmați pașii Google, apoi trimiteți din nou mesajul.",
+            "antigravityVerify": "Google blochează acest cont până este verificat. Deschideți Antigravity cu acest cont și trimiteți-i un mesaj, de exemplu „salut”: Google pornește atunci verificarea. Finalizați-o, apoi trimiteți din nou mesajul aici. Dacă nu pornește nicio verificare, confirmați-vă vârsta pe {url} și așteptați câteva minute fără VPN sau proxy.",
             "antigravityVerifyLink": "Google blochează acest cont până îl verificați. Deschideți {url}, urmați pașii Google, apoi trimiteți din nou mesajul."
         }
     }

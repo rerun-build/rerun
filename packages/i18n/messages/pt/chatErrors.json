@@ -106,7 +106,7 @@
             "model": "Seu plano {plan} atingiu o limite do {model}. Os outros modelos do {plan} continuam funcionando: mude para um deles.",
             "sessionResets": "Seu plano {plan} esgotou a janela de uso atual. Ela é recarregada às {resetsAt}; enquanto isso, mude este coworker para outro modelo.",
             "session": "Seu plano {plan} esgotou a janela de uso atual. Ela é recarregada sozinha; enquanto isso, mude este coworker para outro modelo.",
-            "antigravityVerify": "O Google mantém esta conta bloqueada até você verificá-la. Entre no Antigravity com ela em um computador, siga as etapas do Google e envie sua mensagem de novo.",
+            "antigravityVerify": "O Google mantém esta conta bloqueada até ela ser verificada. Abra o Antigravity com esta conta e envie uma mensagem, como \"oi\": o Google inicia então a verificação. Conclua-a e envie sua mensagem de novo aqui. Se nenhuma verificação começar, confirme sua idade em {url} e aguarde alguns minutos sem VPN nem proxy.",
             "antigravityVerifyLink": "O Google mantém esta conta bloqueada até você verificá-la. Abra {url}, siga as etapas do Google e envie sua mensagem de novo.",
             "kimiNoPlan": "Esta conta Kimi não tem um plano que inclua o Kimi Code. Assine o Plus ou superior em kimi.com ou mude este coworker para outro provedor.",
             "monthlyResets": "Seu plano {plan} atingiu o limite mensal. Ele é renovado {resetsAt}; até lá, mude este coworker para outro modelo.",

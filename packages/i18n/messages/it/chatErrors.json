@@ -106,7 +106,7 @@
             "model": "Il tuo piano {plan} ha raggiunto il limite {model}. Gli altri modelli {plan} funzionano ancora: passa a uno di quelli.",
             "sessionResets": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica alle {resetsAt}; nel frattempo passa questo coworker a un altro modello.",
             "session": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica da sola; nel frattempo passa questo coworker a un altro modello.",
-            "antigravityVerify": "Google tiene in sospeso questo account finché non lo verifichi. Accedi ad Antigravity con questo account da un computer, segui i passaggi di Google, poi invia di nuovo il messaggio.",
+            "antigravityVerify": "Google tiene in sospeso questo account finché non viene verificato. Apri Antigravity con questo account e invia un messaggio, ad esempio \"ciao\": Google avvia allora la verifica. Completala, poi invia di nuovo il messaggio qui. Se non parte nessuna verifica, conferma la tua età su {url} e attendi qualche minuto senza VPN né proxy.",
             "antigravityVerifyLink": "Google tiene in sospeso questo account finché non lo verifichi. Apri {url}, segui i passaggi di Google, poi invia di nuovo il messaggio.",
             "kimiNoPlan": "Questo account Kimi non ha un piano che includa Kimi Code. Abbonati a Plus o superiore su kimi.com, oppure passa questo coworker a un altro provider.",
             "monthlyResets": "Il tuo piano {plan} ha raggiunto il limite mensile. Si azzera {resetsAt}; fino ad allora passa questo coworker a un altro modello.",

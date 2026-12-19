@@ -106,7 +106,7 @@
             "model": "{plan} planınız {model} sınırına ulaştı. Diğer {plan} modelleri hâlâ çalışıyor: bunlardan birine geçin.",
             "sessionResets": "{plan} planınız mevcut kullanım penceresini tüketti. Yenilenme zamanı: {resetsAt}. Bu arada bu coworker'ı başka bir modele geçirin.",
             "session": "{plan} planınız mevcut kullanım penceresini tüketti. Kendiliğinden yenilenecek; bu arada bu coworker'ı başka bir modele geçirin.",
-            "antigravityVerify": "Google, doğrulayana kadar bu hesabı bekletiyor. Bir bilgisayarda Antigravity'ye bu hesapla giriş yapın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin.",
+            "antigravityVerify": "Google, doğrulanana kadar bu hesabı bekletiyor. Antigravity'yi bu hesapla açıp ona \"merhaba\" gibi bir mesaj gönderin: Google o zaman doğrulamayı başlatır. Doğrulamayı tamamlayın, ardından mesajınızı burada yeniden gönderin. Doğrulama başlamazsa yaşınızı {url} adresinde onaylayın ve VPN veya proxy olmadan birkaç dakika bekleyin.",
             "antigravityVerifyLink": "Google, doğrulayana kadar bu hesabı bekletiyor. {url} adresini açın, Google'ın adımlarını izleyin, ardından mesajınızı yeniden gönderin.",
             "kimiNoPlan": "Bu Kimi hesabının Kimi Code içeren bir planı yok. kimi.com üzerinden Plus veya üstüne abone olun ya da bu coworker'ı başka bir sağlayıcıya geçirin.",
             "monthlyResets": "{plan} planınız aylık sınırına ulaştı. Sıfırlanma zamanı: {resetsAt}. O zamana kadar bu coworker'ı başka bir modele geçirin.",

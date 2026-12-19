@@ -106,7 +106,7 @@
             "model": "Votre forfait {plan} a atteint sa limite {model}. Les autres modèles {plan} fonctionnent toujours : passez à l'un d'eux.",
             "sessionResets": "Votre forfait {plan} a épuisé sa fenêtre d'utilisation actuelle. Elle se recharge à {resetsAt} ; en attendant, passez ce coworker sur un autre modèle.",
             "session": "Votre forfait {plan} a épuisé sa fenêtre d'utilisation actuelle. Elle se recharge d'elle-même ; en attendant, passez ce coworker sur un autre modèle.",
-            "antigravityVerify": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Connectez-vous à Antigravity avec ce compte sur un ordinateur, suivez les étapes de Google, puis renvoyez votre message.",
+            "antigravityVerify": "Google bloque ce compte tant qu’il n’est pas vérifié. Ouvrez Antigravity avec ce compte et envoyez-lui un message, par exemple « bonjour » : Google lance alors sa vérification. Terminez-la, puis renvoyez votre message ici. Si rien ne se lance, confirmez votre âge sur {url} et attendez quelques minutes sans VPN ni proxy.",
             "antigravityVerifyLink": "Google bloque ce compte tant que vous ne l’avez pas vérifié. Ouvrez {url}, suivez les étapes de Google, puis renvoyez votre message.",
             "kimiNoPlan": "Ce compte Kimi n'a pas de forfait qui inclut Kimi Code. Souscrivez à Plus ou supérieur sur kimi.com, ou passez ce coworker sur un autre fournisseur.",
             "monthlyResets": "Votre forfait {plan} a atteint sa limite mensuelle. Réinitialisation : {resetsAt}. D'ici là, passez ce coworker sur un autre modèle.",

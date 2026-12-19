@@ -36,7 +36,7 @@ describe('Google AI plan limits', () => {
         expect(describeSubscriptionLimit(verify)).toEqual({ plan: 'antigravity', scope: 'verify', verifyUrl: 'https://accounts.google.com/signin/continue?sarp=1&scc=1' })
         expect(chatErrorTitle('usage_limit', verify)).toBe('Google needs to verify this account')
         expect(friendlyError(verify)).toContain('Open https://accounts.google.com/signin/continue?sarp=1&scc=1,')
-        expect(friendlyError(verifyBare)).toContain('Sign in to Antigravity with it on a computer')
+        expect(friendlyError(verifyBare)).toBe('Google holds this account back until it\'s verified. Open Antigravity with this account and send it a message, like "hi": Google then starts its check. Finish it, then send your message again here. If no check starts, confirm your age at myaccount.google.com/age-verification and wait a few minutes with no VPN or proxy.')
     })
 
     it('leaves a Gemini model reached with a key to the generic rules', () => {

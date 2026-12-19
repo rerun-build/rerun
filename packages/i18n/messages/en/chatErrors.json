@@ -24,7 +24,7 @@
         "limits.titles.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). Google's free tier is the free use of the Gemini API that a key without billing gets.",
         "limits.messages.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). An AI Studio key is a Gemini API key made on Google AI Studio; turning on billing makes it a paid key. Keep AI Studio as it is.",
         "limits.titles.antigravityVerify": "Google checks some accounts before it lets them use Antigravity, Google's coding agent and the way a Google AI plan runs here.",
-        "limits.messages.antigravityVerify": "Antigravity is Google's coding agent, a product name. Google AI is the name of Google's paid plans.",
+        "limits.messages.antigravityVerify": "Antigravity is Google's coding agent, a product name. \"hi\" is an example of a first message: translate it. {url} is the address of Google's age verification page, keep it as it is. A VPN or a proxy hides where the person connects from.",
         "limits.messages.antigravityVerifyLink": "{url} is the address of Google's verification page, keep it as it is.",
         "kimi.concurrency.message": "Kimi is Moonshot AI's assistant, a product name. Kimi Code is the name of its paid coding plan and of its command-line tool.",
         "kimi.clientRefused.message": "Kimi Code is the name of Moonshot AI's coding plan and of its command-line tool, a product name. The engine is the program that runs the coworkers on the workspace's machine."
@@ -139,7 +139,7 @@
             "model": "Your {plan} plan has reached its {model} limit. The other {plan} models still run: switch to one of them.",
             "sessionResets": "Your {plan} plan has used up its current usage window. It refills at {resetsAt}; switch this coworker to another model in the meantime.",
             "session": "Your {plan} plan has used up its current usage window. It refills on its own; switch this coworker to another model in the meantime.",
-            "antigravityVerify": "Google holds this account back until you verify it. Sign in to Antigravity with it on a computer, follow Google's steps, then send your message again.",
+            "antigravityVerify": "Google holds this account back until it's verified. Open Antigravity with this account and send it a message, like \"hi\": Google then starts its check. Finish it, then send your message again here. If no check starts, confirm your age at {url} and wait a few minutes with no VPN or proxy.",
             "antigravityVerifyLink": "Google holds this account back until you verify it. Open {url}, follow Google's steps, then send your message again."
         }
     }
