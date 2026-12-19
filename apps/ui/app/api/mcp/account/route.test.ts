@@ -208,6 +208,15 @@ describe('POST /api/mcp/account', () => {
         expect(names).not.toContain('upsert_trigger')
     })
 
+    it('annotates every tool it lists', async () => {
+        const response = await POST(mcpRequest(LIVE_KEY, { jsonrpc: '2.0', id: 1, method: 'tools/list' }))
+        const tools = ((await response.json()) as { result: { tools: { name: string; annotations: Record<string, boolean> }[] } }).result.tools
+
+        expect(tools.find(tool => tool.name === 'delete_agent')?.annotations).toEqual({ readOnlyHint: false, destructiveHint: true, openWorldHint: false })
+        expect(tools.find(tool => tool.name === 'list_agents')?.annotations).toEqual({ readOnlyHint: true, destructiveHint: false, openWorldHint: false })
+        expect(tools.filter(tool => !tool.annotations)).toEqual([])
+    })
+
     it('refuses a change to a read only key with a JSON-RPC error, without running the tool', async () => {
         const response = await POST(mcpRequest(READ_ONLY_KEY, toolCall('delete_agent', { agentId: 'agent-1' })))
 

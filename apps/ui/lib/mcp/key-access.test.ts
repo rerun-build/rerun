@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { ACCOUNT_TOOL_DEFS, ACCOUNT_TOOL_NAMES } from './account-tools'
-import { keyAllows, parseToolAccess, scopeRefusal, scopedToolDefs, TOOL_ACCESS, withoutCredentialUrls, type ToolAccess } from './key-access'
+import { keyAllows, parseToolAccess, scopeRefusal, scopedToolDefs, TOOL_ACCESS, toolAnnotations, withoutCredentialUrls, type ToolAccess } from './key-access'
 
 const READ_ONLY = { scope: 'read_only', toolAccess: null } as const
 const FULL = { scope: 'account', toolAccess: null } as const
@@ -18,6 +18,22 @@ describe('the tool groups of a key', () => {
         const changes = /^(create_|update_|upsert_|delete_|detach_|attach_|add_|archive_|restore_|rename_|share_|revoke_|rotate_|run_|test_|send_message|cancel_run|answer_card|write_|upload_|publish_|unpublish_|install_|submit_|withdraw_|capture_|remove_|set_|db_execute|space_db_execute)/
         expect(scopedToolDefs(READ_ONLY, ACCOUNT_TOOL_DEFS).filter(tool => changes.test(tool.name)).map(tool => tool.name)).toEqual([])
         expect(scopedToolDefs(READ_ONLY, ACCOUNT_TOOL_DEFS).map(tool => tool.name)).toEqual(expect.arrayContaining(['list_agents', 'get_agent', 'read_conversation', 'recall_memories', 'db_query', 'space_db_query', 'list_vault']))
+    })
+
+    // ChatGPT reviews the three hints of every tool, as explicit booleans, and asks before a change.
+    it('says of every tool whether it reads, destroys or reaches outside the workspace', () => {
+        for (const { name } of ACCOUNT_TOOL_DEFS) {
+            const hints = toolAnnotations(name)
+            expect(Object.values(hints).every(hint => typeof hint === 'boolean')).toBe(true)
+            expect(hints.readOnlyHint).toBe(!TOOL_ACCESS[name].write)
+            if (hints.readOnlyHint) expect([name, hints.destructiveHint, hints.openWorldHint]).toEqual([name, false, false])
+        }
+        const destroys = /^(delete_|revoke_|unpublish_|detach_|rotate_)|^(cancel_run|archive_conversation|db_execute|space_db_execute)$/
+        expect(ACCOUNT_TOOL_NAMES.filter(name => destroys.test(name) && !toolAnnotations(name).destructiveHint)).toEqual([])
+        expect(['send_message', 'answer_card'].map(name => toolAnnotations(name))).toEqual(Array(2).fill({ readOnlyHint: false, destructiveHint: true, openWorldHint: false }))
+        expect(toolAnnotations('run_schedule_now')).toEqual({ readOnlyHint: false, destructiveHint: false, openWorldHint: false })
+        expect(toolAnnotations('publish_file')).toEqual({ readOnlyHint: false, destructiveHint: false, openWorldHint: true })
+        expect(toolAnnotations('upsert_trigger')).toEqual({ readOnlyHint: false, destructiveHint: true, openWorldHint: true })
     })
 
     it('leaves an account key every tool', () => {

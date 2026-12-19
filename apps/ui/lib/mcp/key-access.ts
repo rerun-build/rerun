@@ -2,7 +2,7 @@ import type { Database } from '@/app/api/database.types'
 import type { AuthenticatedApiKey } from './api-keys'
 
 export const TOOL_GROUPS = ['coworkers', 'conversations', 'memory', 'databases', 'automations', 'vault'] as const
-export type ToolGroup = (typeof TOOL_GROUPS)[number]
+type ToolGroup = (typeof TOOL_GROUPS)[number]
 
 export const TOOL_LEVELS = ['none', 'read', 'write'] as const
 export type ToolLevel = (typeof TOOL_LEVELS)[number]
@@ -18,10 +18,15 @@ const GROUP_TITLE: Record<ToolGroup, string> = {
     vault: 'Vault and apps',
 }
 
-type ToolClass = { group: ToolGroup; write: boolean }
+// `destructive`: a write that deletes, overwrites, cancels or revokes, or sends what cannot be taken
+// back (a message, an approval, a spend). `openWorld`: a write that puts
+// something where people outside the workspace reach it (a public page, a share link, a webhook).
+type ToolClass = { group: ToolGroup; write: boolean; destructive: boolean; openWorld: boolean }
 
-const read = (group: ToolGroup): ToolClass => ({ group, write: false })
-const write = (group: ToolGroup): ToolClass => ({ group, write: true })
+const read = (group: ToolGroup): ToolClass => ({ group, write: false, destructive: false, openWorld: false })
+const write = (group: ToolGroup): ToolClass => ({ group, write: true, destructive: false, openWorld: false })
+const destroy = (group: ToolGroup): ToolClass => ({ ...write(group), destructive: true })
+const publish = (group: ToolGroup): ToolClass => ({ ...write(group), openWorld: true })
 
 // Every tool of the account server, in one group, as a read or a write. A tool missing here is
 // refused to every read only or custom key, and the test of this file fails on it.
@@ -29,93 +34,106 @@ export const TOOL_ACCESS: Readonly<Record<string, ToolClass>> = {
     list_spaces: read('coworkers'),
     create_boxes: write('coworkers'),
     rename_box: write('coworkers'),
-    delete_box: write('coworkers'),
+    delete_box: destroy('coworkers'),
     list_agents: read('coworkers'),
     get_team_status: read('coworkers'),
     get_agent: read('coworkers'),
     create_agent: write('coworkers'),
-    update_agent: write('coworkers'),
+    update_agent: destroy('coworkers'),
     list_ai_connections: read('coworkers'),
     set_default_model: write('coworkers'),
     set_backup_models: write('coworkers'),
     enable_smart_routing_for_all: write('coworkers'),
-    delete_agent: write('coworkers'),
+    delete_agent: destroy('coworkers'),
     list_skills: read('coworkers'),
     get_skill: read('coworkers'),
     read_skill_file: read('coworkers'),
-    upsert_skill: write('coworkers'),
-    delete_skill: write('coworkers'),
+    upsert_skill: destroy('coworkers'),
+    delete_skill: destroy('coworkers'),
     plan_agent_share: read('coworkers'),
-    create_agent_share: write('coworkers'),
+    create_agent_share: publish('coworkers'),
     list_agent_shares: read('coworkers'),
-    revoke_agent_share: write('coworkers'),
+    revoke_agent_share: destroy('coworkers'),
     search_template_library: read('coworkers'),
     install_template: write('coworkers'),
 
-    send_message: write('conversations'),
+    send_message: destroy('conversations'),
     list_runs: read('conversations'),
     get_run: read('conversations'),
     list_conversations: read('conversations'),
     read_conversation: read('conversations'),
     search_conversations: read('conversations'),
-    cancel_run: write('conversations'),
-    archive_conversation: write('conversations'),
+    cancel_run: destroy('conversations'),
+    archive_conversation: destroy('conversations'),
     restore_conversation: write('conversations'),
-    delete_conversation: write('conversations'),
+    delete_conversation: destroy('conversations'),
     list_pending_cards: read('conversations'),
-    answer_card: write('conversations'),
+    answer_card: destroy('conversations'),
 
     write_memory: write('memory'),
-    update_memory: write('memory'),
-    upload_workspace_file: write('memory'),
+    update_memory: destroy('memory'),
+    upload_workspace_file: destroy('memory'),
     list_memories: read('memory'),
     recall_memories: read('memory'),
     search_brain: read('memory'),
-    delete_memory: write('memory'),
+    delete_memory: destroy('memory'),
     list_files: read('memory'),
     read_file: read('memory'),
     list_brain_pages: read('memory'),
     get_brain_page: read('memory'),
-    write_brain_page: write('memory'),
-    delete_brain_page: write('memory'),
+    write_brain_page: destroy('memory'),
+    delete_brain_page: destroy('memory'),
     list_brain_skills: read('memory'),
     share_skill_to_brain: write('coworkers'),
     set_brain_skill_audience: write('memory'),
-    delete_brain_skill: write('memory'),
+    delete_brain_skill: destroy('memory'),
     list_published_pages: read('memory'),
-    publish_file: write('memory'),
-    update_published_page: write('memory'),
-    unpublish_page: write('memory'),
+    publish_file: publish('memory'),
+    update_published_page: { ...publish('memory'), destructive: true },
+    unpublish_page: destroy('memory'),
 
     list_tables: read('databases'),
     db_query: read('databases'),
-    db_execute: write('databases'),
+    db_execute: destroy('databases'),
     list_space_tables: read('databases'),
     space_db_query: read('databases'),
-    space_db_execute: write('databases'),
+    space_db_execute: destroy('databases'),
 
     list_schedules: read('automations'),
-    upsert_schedule: write('automations'),
+    upsert_schedule: destroy('automations'),
     run_schedule_now: write('automations'),
-    delete_schedule: write('automations'),
+    delete_schedule: destroy('automations'),
     list_triggers: read('automations'),
-    upsert_trigger: write('automations'),
+    upsert_trigger: { ...publish('automations'), destructive: true },
     test_trigger: write('automations'),
-    rotate_trigger_token: write('automations'),
-    delete_trigger: write('automations'),
+    rotate_trigger_token: destroy('automations'),
+    delete_trigger: destroy('automations'),
 
     search_connectors: read('vault'),
     list_connectors: read('vault'),
     list_agent_connectors: read('vault'),
     attach_connector: write('vault'),
-    detach_connector: write('vault'),
+    detach_connector: destroy('vault'),
     list_vault: read('vault'),
     add_vault_entry: write('vault'),
     attach_vault_entry: write('vault'),
-    detach_vault_entry: write('vault'),
-    share_vault_entry: write('vault'),
+    detach_vault_entry: destroy('vault'),
+    share_vault_entry: destroy('vault'),
     rename_vault_entry: write('vault'),
-    delete_vault_entry: write('vault'),
+    delete_vault_entry: destroy('vault'),
+}
+
+type ToolAnnotations = { readOnlyHint: boolean; destructiveHint: boolean; openWorldHint: boolean }
+
+// The MCP hints a client reads before it calls (ChatGPT asks for all three, as explicit booleans).
+export function toolAnnotations(name: string): ToolAnnotations {
+    const tool = TOOL_ACCESS[name]
+    if (!tool) return { readOnlyHint: false, destructiveHint: true, openWorldHint: true }
+    return { readOnlyHint: !tool.write, destructiveHint: tool.destructive, openWorldHint: tool.openWorld }
+}
+
+export function withAnnotations<T extends { name: string }>(defs: readonly T[]): (T & { annotations: ToolAnnotations })[] {
+    return defs.map(def => ({ ...def, annotations: toolAnnotations(def.name) }))
 }
 
 type KeyReach = Pick<AuthenticatedApiKey, 'scope' | 'toolAccess'>

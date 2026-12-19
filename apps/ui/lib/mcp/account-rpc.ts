@@ -10,7 +10,7 @@ import { ACCOUNT_TOOL_DEFS } from '@/lib/mcp/account-tools'
 import { authenticateApiKey, bindImportKey, type AuthenticatedApiKey } from '@/lib/mcp/api-keys'
 import { mcpServerName } from '@/lib/mcp/connect'
 import { assertImportCall, importToolDefs, isImportKey } from '@/lib/mcp/import-scope'
-import { scopeRefusal, scopedToolDefs, withoutCredentialUrls } from '@/lib/mcp/key-access'
+import { scopeRefusal, scopedToolDefs, withAnnotations, withoutCredentialUrls } from '@/lib/mcp/key-access'
 import { resourceMetadataChallenge } from '@/lib/mcp/oauth-server'
 import { minuteWindow, tooManyCalls } from '@/lib/rate-limit/window'
 import { responseTooLarge, tooLargeMessage } from '@/lib/mcp/truncate'
@@ -103,7 +103,7 @@ export async function handleAccountMcp(req: Request, token: string, { importOnly
     if (method === 'tools/list') {
         const keyDefs = isImportKey(key) ? importToolDefs(ACCOUNT_TOOL_DEFS) : scopedToolDefs(key, ACCOUNT_TOOL_DEFS)
         const defs = keyDefs.filter(def => toolAllowed(features, def.name))
-        return rpcResult(id, { tools: brandTools(defs, await workspaceBrand(key.workspaceId)) })
+        return rpcResult(id, { tools: withAnnotations(brandTools(defs, await workspaceBrand(key.workspaceId))) })
     }
 
     if (method === 'tools/call') {
