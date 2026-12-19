@@ -1,10 +1,10 @@
 {
-    "systemChars": 22419,
+    "systemChars": 22977,
     "toolsChars": 38386,
     "sections": {
         "identity": 693,
         "vocabulary": 1448,
-        "environment": 1196,
+        "environment": 1766,
         "your_workspace": 577,
         "tools_on_demand": 2610,
         "operating_notes": 2917,

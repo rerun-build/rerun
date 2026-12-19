@@ -1,6 +1,6 @@
 ---
 title: "Machine resources"
-description: "What happens when the memory, the processors or the disk of your workspace's machine fill up, and what to do."
+description: "What happens when the memory, the processors or the disk of your workspace's machine fill up, what to do, and what the machine can reach."
 ---
 
 Every coworker of the workspace runs on the same [machine](/concepts#workspace): they share its memory, its processors and its disk, with the system the machine runs on. When one of them fills up, Rerun keeps the machine answering, tells you at the top of the app, and says what to do.
@@ -62,3 +62,9 @@ The machine measures again when the page opens and the last measure is more than
 ## When the machine was full while you were away
 
 A banner shows only while the machine is full. When it stayed saturated for at least 10 minutes over the last 24 hours (counting only stretches of 3 minutes or more), the same place shows a reminder instead, as soon as you open the app or the Home of the mobile app: **Machine full 7h 26m in the last 24 h**, with the number of tasks that failed during it and, on a wide screen of the web app, the day drawn hour by hour. The mobile app shows it without a button. On a workspace that sells machines, an admin gets **Switch to Medium** (or **Switch to Large**), which opens the **Machine** tile of [Billing](/billing#machine-sizes). Dismiss it with the cross: it comes back only if the machine is saturated again. A self-hosted server does not show it, for the same reason as **Your machine is saturated**.
+
+## Network
+
+A coworker reaches the internet from its machine on every port but 25 and, on some Rerun Cloud servers, 465: mail goes out on 587 (STARTTLS). Addresses of private networks (10.x, 172.16 to 172.31, 192.168.x, 169.254.x, and 100.64.x, which includes Tailscale addresses) are not reachable either. Every machine of one Rerun Cloud server goes out with that server's address, so your workspace has no address of its own: a remote firewall can only allow the server's, which other workspaces share. On a self-hosted server, Rerun blocks nothing.
+
+When a connection to a reachable port and address times out, the server on the other side dropped it. A coworker can tell with `curl -sv --max-time 5 telnet://portquiz.net:<port>`, which answers on every port. To let a coworker change the files of a site over FTP or SFTP, give it the FTP host your hosting panel shows (often `ftp.yourdomain.com`, with SFTP on a port of its own, like 65002 at Hostinger), never the site's own address, which usually answers only web traffic. Keep the user name and the password in the [Vault](/vault).
