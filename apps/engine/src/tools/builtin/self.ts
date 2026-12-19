@@ -3,6 +3,7 @@ import { promisify } from 'node:util'
 import { readFile, writeFile } from 'node:fs/promises'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
+import { MCP_TRANSPORTS } from '@rerun/contracts'
 import { remoteComputersEnabled } from '../../config/env.js'
 import { configPath, soulPath, workspaceDir } from '../../config/paths.js'
 import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE } from '../../agents/types.js'
@@ -94,7 +95,7 @@ export function selfTools(ctx: RunContext): ToolSet {
             description: 'Register an MCP server, verifying it actually connects before saving. Supports stdio (command), sse and http (url). Transport is auto-detected from the url/command if omitted. Pass headers for bearer-token auth. Never inline a raw credential: reference a coworker variable as ${KEY} in a header, url or arg (e.g. "Authorization": "Bearer ${LINEAR_API_KEY}") and it is resolved at connect time. Get the value into that variable by calling request_secret first, so the secret never passes through the conversation.',
             inputSchema: z.object({
                 name: z.string(),
-                transport: z.enum(['stdio', 'sse', 'http']).optional(),
+                transport: z.enum(MCP_TRANSPORTS).optional(),
                 command: z.string().optional(),
                 args: z.array(z.string()).default([]),
                 url: z.string().optional(),

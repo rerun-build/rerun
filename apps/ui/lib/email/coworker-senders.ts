@@ -1,3 +1,5 @@
+import { EMAIL_SHAPE } from '@rerun/contracts'
+
 // Who may write to a coworker's address without asking, besides the workspace's members: outside
 // addresses, or whole domains written `@company.com`. Shared by the popover, the server action that
 // saves the list and the inbound webhook that reads it.
@@ -12,7 +14,6 @@ export const UNKNOWN_SENDER_POLICIES: readonly UnknownSenderPolicy[] = ['ask', '
 
 const MAX_ALLOWED_SENDERS = 50
 
-const ADDRESS = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const DOMAIN = /^@[^\s@]+\.[^\s@]+$/
 const MAX_SENDER_LENGTH = 254
 
@@ -20,7 +21,7 @@ export type SenderCheck = { ok: true; sender: string } | { ok: false; reason: 'i
 
 export function checkSender(input: string, allowed: readonly string[]): SenderCheck {
     const sender = input.trim().toLowerCase()
-    if (sender.length > MAX_SENDER_LENGTH || (!ADDRESS.test(sender) && !DOMAIN.test(sender))) return { ok: false, reason: 'invalid' }
+    if (sender.length > MAX_SENDER_LENGTH || (!EMAIL_SHAPE.test(sender) && !DOMAIN.test(sender))) return { ok: false, reason: 'invalid' }
     if (allowed.includes(sender)) return { ok: false, reason: 'duplicate' }
     return { ok: true, sender }
 }

@@ -16,7 +16,7 @@ import { Skeleton } from '@/components/ui/Skeleton'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { useTimeAgo } from '@/lib/time'
 import { useTheme } from '@/theme/theme'
-import { brand, fonts, radius, spacing } from '@/theme/tokens'
+import { fonts, radius, spacing } from '@/theme/tokens'
 
 import { ConversationLongPress, type ConversationActions } from './ConversationLongPress'
 import { byDate, handedByCoworker, matching, startedByPerson, type DateSection, type PanelFilter } from './conversation-panel'
@@ -194,7 +194,7 @@ function PanelRow({ thread, current, withTime, query, onOpen, actions }: PanelRo
     const from = handedByCoworker(thread) ? thread.originAgentName : null
     const fromId = handedByCoworker(thread) ? thread.originAgentId : null
     const label = from ? t('handedBy', { title: thread.title, from }) : thread.title
-    const accent = theme.scheme === 'dark' ? brand.soft : brand.base
+    const accent = theme.brandText
     const time = timeAgo(minutesSince(thread.createdAt) ?? 0)
 
     const trailing = (
@@ -235,7 +235,7 @@ function Highlighted({ text, query }: { text: string; query: string }) {
     return (
         <>
             {text.slice(0, at)}
-            <AppText style={{ fontFamily: fonts.semibold, color: theme.scheme === 'dark' ? brand.soft : brand.base }}>{text.slice(at, at + wanted.length)}</AppText>
+            <AppText style={{ fontFamily: fonts.semibold, color: theme.brandText }}>{text.slice(at, at + wanted.length)}</AppText>
             {text.slice(at + wanted.length)}
         </>
     )

@@ -15,11 +15,12 @@ export function looksLikeSite(input: string): boolean {
     return SITE.test(input.trim())
 }
 
-// Same reasoning for an address typed in a form: the hub checks it again.
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+// The shape of an address: something, an @, a domain with a dot. Nothing trimmed, no case folded, no
+// length cap: each reader adds what its field needs. Same reasoning for a form: the hub checks it again.
+export const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function looksLikeEmail(input: string): boolean {
-    return EMAIL.test(input.trim())
+    return EMAIL_SHAPE.test(input.trim())
 }
 
 // Platforms people type instead of their own site: reading one describes the platform, not them.

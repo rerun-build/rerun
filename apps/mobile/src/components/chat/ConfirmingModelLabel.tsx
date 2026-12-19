@@ -43,7 +43,7 @@ export function ConfirmingModelLabel({ confirmation, label, variant, tinted = fa
             <Animated.View accessibilityElementsHidden={!shown} importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'} style={[shown ? inFlow : overlaid, { gap: 4 }, doneSlide]}>
                 <GlassStatus animated replayKey={confirmation.key} />
                 <View style={{ flexShrink: 1 }}>
-                    <AppText variant={variant} medium numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color: theme.scheme === 'dark' ? brand.soft : brand.base }}>
+                    <AppText variant={variant} medium numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color: theme.brandText }}>
                         {label}
                     </AppText>
                 </View>

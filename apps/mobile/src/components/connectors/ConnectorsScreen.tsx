@@ -16,7 +16,7 @@ import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useTheme } from '@/theme/theme'
 import type { Coworker } from '@/types/coworker'
-import { brand, spacing } from '@/theme/tokens'
+import { spacing } from '@/theme/tokens'
 
 import { connectorSections, featuredConnectors, searchConnectors, SECTION_PREVIEW, type Connector, type RowState } from './connectors-model'
 import { ConnectorList, FeaturedList } from './ConnectorRow'
@@ -130,7 +130,7 @@ function MissingApp({ onPress }: { onPress: () => void }) {
             <AppText variant="callout" tone="muted">
                 {t('missing')}
             </AppText>
-            <AppText variant="callout" medium style={{ color: theme.scheme === 'dark' ? brand.soft : brand.base }}>
+            <AppText variant="callout" medium style={{ color: theme.brandText }}>
                 {t('missingAction')}
             </AppText>
         </Pressable>

@@ -12,7 +12,7 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 import { PillButton } from '@/components/ui/PillButton'
 import { TextField } from '@/components/ui/TextField'
 import { useTheme } from '@/theme/theme'
-import { brand, spacing } from '@/theme/tokens'
+import { spacing } from '@/theme/tokens'
 
 import type { Connector } from './connectors-model'
 import type { ConnectorsCoworker } from './ConnectorsScreen'
@@ -75,7 +75,7 @@ function FinePrint({ name, onPrivacy }: { name: string; onPrivacy: (() => void) 
                 {onPrivacy ? t.rich('finePrint', {
                     name,
                     link: chunks => (
-                        <AppText variant="callout" style={{ color: theme.scheme === 'dark' ? brand.soft : brand.base }} onPress={onPrivacy} suppressHighlighting>
+                        <AppText variant="callout" style={{ color: theme.brandText }} onPress={onPrivacy} suppressHighlighting>
                             {chunks}
                         </AppText>
                     ),
@@ -108,7 +108,7 @@ function AccountChoice({ connector, accounts, value, onChange }: { connector: Co
                                     {option.detail}
                                 </AppText>
                             </View>
-                            <View style={{ width: 20 }}>{value === option.id && <Icon name="check" size={16} bold color={theme.scheme === 'dark' ? brand.soft : brand.base} />}</View>
+                            <View style={{ width: 20 }}>{value === option.id && <Icon name="check" size={16} bold color={theme.brandText} />}</View>
                         </Pressable>
                     </View>
                 ))}

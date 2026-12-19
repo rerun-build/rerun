@@ -1,6 +1,23 @@
 import { describe, expect, it } from 'vitest'
 
-import { bearerTokenMatches, secretMatches } from './secure-compare'
+import { bearerToken, bearerTokenMatches, secretMatches } from './secure-compare'
+
+const withAuthorization = (value?: string) => new Request('https://hub.test', value === undefined ? {} : { headers: { authorization: value } })
+
+describe('bearerToken', () => {
+    it('reads the token after the Bearer scheme, as it is', () => {
+        expect(bearerToken(withAuthorization('Bearer s3cret'))).toBe('s3cret')
+        expect(bearerToken(withAuthorization('Bearer  s3cret'))).toBe(' s3cret')
+    })
+
+    it('is empty without the exact Bearer scheme', () => {
+        expect(bearerToken(withAuthorization())).toBe('')
+        expect(bearerToken(withAuthorization(''))).toBe('')
+        expect(bearerToken(withAuthorization('bearer s3cret'))).toBe('')
+        expect(bearerToken(withAuthorization('s3cret'))).toBe('')
+        expect(bearerToken(withAuthorization('Bearer '))).toBe('')
+    })
+})
 
 describe('bearerTokenMatches', () => {
     it('accepts the exact bearer token', () => {

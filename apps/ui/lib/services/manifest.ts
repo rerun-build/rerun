@@ -1,4 +1,4 @@
-import { inputDefSchema, mcpServerNameSchema, SERVICE_CATEGORIES, type InputDef } from '@rerun/contracts'
+import { inputDefSchema, MCP_TRANSPORTS, mcpServerNameSchema, SERVICE_CATEGORIES, type InputDef } from '@rerun/contracts'
 import { z } from 'zod'
 
 // A Service is a UI-only concept. Its manifest is the single source of truth for:
@@ -28,7 +28,7 @@ const mcpOAuthSchema = z.object({
 // `${input.KEY}` placeholders substituted from the user's input values at compile time.
 const mcpServerTemplateSchema = z.object({
     name: mcpServerNameSchema,
-    transport: z.enum(['stdio', 'sse', 'http']).optional(),
+    transport: z.enum(MCP_TRANSPORTS).optional(),
     command: z.string().optional(),
     args: z.array(z.string()).default([]),
     url: z.string().optional(),
