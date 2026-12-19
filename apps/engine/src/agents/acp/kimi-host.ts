@@ -7,6 +7,13 @@ import { BRIDGE_TOOL_TIMEOUT_SEC } from '../types.js'
 import { acpHost, type AcpCliSpec, type AcpHost } from './cli-host.js'
 import type { AcpConnection } from './client.js'
 
+// What Rerun's bridge gives Kimi Code: an answer within 165 s (a longer call answers with an id and goes
+// on), a wait of 150 s, 9,000 bytes of result. Antigravity's values, which agy's cut at 180 s set; Kimi's
+// own client waits `tool_timeout_ms`, an hour, and its limits are not measured yet.
+export const KIMI_BRIDGE_ANSWER_MS = 165_000
+export const KIMI_BRIDGE_WAIT_MS = 150_000
+export const KIMI_BRIDGE_RESULT_MAX_BYTES = 9_000
+
 // The one agent Kimi Code runs every session as: `agent`, the CLI's own default, replaced whole
 // (`override: true`). Its tools are the MCP servers the run hands over (Rerun's bridge, the coworker's
 // relays), none of Kimi's own: no shell, no file tools, no search. Rerun's prompt changes with every

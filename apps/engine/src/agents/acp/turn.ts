@@ -1,5 +1,5 @@
 import type { ContextOccupancy } from '@rerun/contracts'
-import { agyToolResult, type CallOptions, type StreamPart } from '../antigravity-stream.js'
+import { acpToolResult, type CallOptions, type StreamPart } from './stream.js'
 import type { AcpToolCall, AcpUpdate } from './client.js'
 
 // A one-shot call that wants an object (`generateObject`) is asked for it in words: a CLI over ACP takes
@@ -127,7 +127,7 @@ export class TurnTranslator {
         const call = this.calls.get(update.toolCallId)!
         if (call.done || (update.status !== 'completed' && update.status !== 'failed')) return
         call.done = true
-        this.emit({ type: 'tool-result', toolCallId: update.toolCallId, toolName: call.toolName, result: (agyToolResult(update) ?? '') as ToolResultValue, dynamic: true, ...(update.status === 'failed' ? { isError: true } : {}) })
+        this.emit({ type: 'tool-result', toolCallId: update.toolCallId, toolName: call.toolName, result: (acpToolResult(update) ?? '') as ToolResultValue, dynamic: true, ...(update.status === 'failed' ? { isError: true } : {}) })
     }
 
     update(update: AcpUpdate): void {

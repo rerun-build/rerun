@@ -1,6 +1,6 @@
 import { isRecord } from '@rerun/contracts'
 import { AcpRequestError, type AcpToolCall, type AcpUpdate } from './acp/client.js'
-import { agyPromptBlocks, type Prompt } from './antigravity-stream.js'
+import { acpPromptBlocks, type Prompt } from './acp/stream.js'
 
 // Kimi Code names a tool of a client MCP server the way Claude does, `mcp__<server>__<tool>` (the
 // pattern its agent files take, `mcp__rerun__*`): kept as it is, which every reader of the engine
@@ -17,8 +17,8 @@ export function isKimiClientMcpCall(call: Pick<AcpToolCall, 'name' | 'title'>): 
 // Kimi Code takes no system prompt from a client, and one process serves every coworker of the
 // connection: Rerun's prompt opens the conversation, ahead of its history, and stays in the session a
 // resumed turn picks up again.
-export function kimiPromptBlocks(prompt: Prompt, resumed: boolean, system: string | undefined): ReturnType<typeof agyPromptBlocks> {
-    const blocks = agyPromptBlocks(prompt, resumed)
+export function kimiPromptBlocks(prompt: Prompt, resumed: boolean, system: string | undefined): ReturnType<typeof acpPromptBlocks> {
+    const blocks = acpPromptBlocks(prompt, resumed)
     return !resumed && system ? [{ type: 'text', text: system }, ...blocks] : blocks
 }
 

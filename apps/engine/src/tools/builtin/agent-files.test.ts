@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-agent-files-'))
 process.env.RERUN_API_KEY = ''
@@ -45,16 +46,16 @@ describe('agentWorkspaceOf', () => {
 describe('agentFilesTools', () => {
     it('writes into the named agent workspace', async () => {
         const tools = agentFilesTools()
-        expect(await (tools.agent_files_write as any).execute({ agent: '@scout', path: 'n.md', content: 'hi' }, {})).toBe('Wrote 2 bytes to n.md')
-        expect(await (tools.agent_files_read as any).execute({ agent: 'agent-scout', path: 'n.md' }, {})).toBe('hi')
+        expect(await runTool(tools.agent_files_write, { agent: '@scout', path: 'n.md', content: 'hi' }, {})).toBe('Wrote 2 bytes to n.md')
+        expect(await runTool(tools.agent_files_read, { agent: 'agent-scout', path: 'n.md' }, {})).toBe('hi')
     })
 })
 
 describe('agentFilesTools for someone kept out of a Box', () => {
     it('opens only the coworkers they reach, and names no other', async () => {
         const tools = agentFilesTools(['agent-scout'])
-        expect(await (tools.agent_files_read as any).execute({ agent: '@scout', path: 'n.md' }, {})).toBe('hi')
-        const refused = String(await (tools.agent_files_read as any).execute({ agent: '@writer', path: 'n.md' }, {}).catch((e: Error) => e.message))
+        expect(await runTool(tools.agent_files_read, { agent: '@scout', path: 'n.md' }, {})).toBe('hi')
+        const refused = String(await runTool(tools.agent_files_read, { agent: '@writer', path: 'n.md' }, {}).catch((e: Error) => e.message))
         expect(refused).toContain('No coworker "@writer"')
         expect(refused).not.toContain('@other')
     })

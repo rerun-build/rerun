@@ -9,7 +9,7 @@ import { remoteComputersEnabled } from '../../config/env.js'
 import { configPath, soulPath, workspaceDir } from '../../config/paths.js'
 import { agentConfigSchema, mcpServerSchema, verbositySchema, BRIDGE_SERVER_NAME, MCP_SERVER_NAME_RE, type McpServer } from '../../agents/types.js'
 import { reloadAgent } from '../../agents/registry.js'
-import { agyServerNames } from '../../agents/antigravity-stream.js'
+import { acpServerNames } from '../../agents/acp/mcp-servers.js'
 import { withAgentLock } from '../../agents/lock.js'
 import { writeAgentConfig, mergeMcpServers, ReservedMcpServerNameError, InvalidMcpServerNameError } from '../../agents/config-write.js'
 import { mcpToolNameFor, probeMcp, resolveTransport, type McpProbe } from '../mcp.js'
@@ -226,7 +226,7 @@ export function selfTools(ctx: RunContext): ToolSet {
                         return `failed ${server.name} (${probe.transport}): ${probe.error}`
                     }),
                 )
-                const agyNames = ctx.provider === 'antigravity' ? agyServerNames(servers.map((server, index) => ({ name: server.name, tools: typeof outcomes[index] === 'string' ? undefined : outcomes[index]!.toolNames }))) : new Map<string, string>()
+                const agyNames = ctx.provider === 'antigravity' ? acpServerNames(servers.map((server, index) => ({ name: server.name, tools: typeof outcomes[index] === 'string' ? undefined : outcomes[index]!.toolNames }))) : new Map<string, string>()
                 const lines = outcomes.map((outcome, index) => {
                     if (typeof outcome === 'string') return outcome
                     const name = servers[index]!.name

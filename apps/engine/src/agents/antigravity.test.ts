@@ -11,7 +11,8 @@ const { afterAll, beforeEach, describe, expect, it, vi } = await import('vitest'
 const { generateText, tool } = await import('ai')
 const { z } = await import('zod')
 const { connectionConfigSchema } = await import('@rerun/contracts')
-const { antigravityLanguageModel, agyMcpServers, withoutCodeFence } = await import('./antigravity.js')
+const { antigravityLanguageModel, withoutCodeFence } = await import('./antigravity.js')
+const { acpMcpServers } = await import('./acp/mcp-servers.js')
 const { stopAllAcpHosts } = await import('./acp/cli-host.js')
 const { readAccountTier } = await import('../connections/agy-account.js')
 const { readCliModels } = await import('../connections/cli-models.js')
@@ -353,10 +354,10 @@ describe('MCP servers across runs of one connection', () => {
     })
 })
 
-describe('agyMcpServers', () => {
+describe('acpMcpServers', () => {
     it('hands the relays over HTTP with their token, the servers it can dial as they are, and drops the rest', () => {
         expect(
-            agyMcpServers([
+            acpMcpServers([
                 { name: 'rerun', url: 'http://x' },
                 { name: 'notion', url: 'https://mcp.notion.com/mcp', relayHttp: { url: 'http://127.0.0.1:9/notion', bearerToken: 't' } },
                 { name: 'local', command: 'npx', args: ['server'], env: { KEY: 'v' } },
@@ -385,7 +386,7 @@ describe('agyMcpServers', () => {
 
     it('names a relayed server so that every tool of it fits the 64 characters agy takes', () => {
         const servers = [relayed('google-search-console', SEARCH_CONSOLE), relayed('google-business-profile-z9otgd', BUSINESS_PROFILE), relayed('notion', ['search_pages'])]
-        const named = agyMcpServers(servers as never)
+        const named = acpMcpServers(servers as never)
         for (const [index, server] of servers.entries()) {
             for (const tool of server.relay.tools) expect(`mcp_${named[index]!.name}_${tool.name}`).toMatch(AGY_TOOL_NAME)
         }
@@ -394,6 +395,6 @@ describe('agyMcpServers', () => {
 
     it('tells two short names apart, and from the plain name of another server', () => {
         const servers = [relayed('google-search-console', SEARCH_CONSOLE), relayed('gsc', ['list']), relayed('global-search-catalog', SEARCH_CONSOLE)]
-        expect(agyMcpServers(servers as never).map(server => server.name)).toEqual(['gs2', 'gsc', 'gs3'])
+        expect(acpMcpServers(servers as never).map(server => server.name)).toEqual(['gs2', 'gsc', 'gs3'])
     })
 })

@@ -1,6 +1,8 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
+import type { RunContext } from '../../runtime/context.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-callagent-gaps-'))
 process.env.RERUN_API_KEY = ''
@@ -57,7 +59,7 @@ function hangingStream(): AsyncIterable<unknown> {
 async function callBob(args: { message?: string; context?: string; wait?: boolean }, abortSignal?: AbortSignal) {
     const written: Written[] = []
     const ctx = { agent: { id: 'agent-alice', config: { name: 'Alice' } }, sessionId: 'session-alice', callTargets: targets, writer: { write: (part: Written) => written.push(part) }, abortSignal }
-    const answer = (await (callAgentTools(ctx as any).call_agent as any).execute({ agent: 'Bob', message: args.message ?? 'Summarize the week', context: args.context, wait: args.wait ?? true }, { toolCallId: 'tc-1' })) as string
+    const answer = (await runTool(callAgentTools(ctx as unknown as RunContext).call_agent, { agent: 'Bob', message: args.message ?? 'Summarize the week', context: args.context, wait: args.wait ?? true }, { toolCallId: 'tc-1' })) as string
     return { answer, written }
 }
 

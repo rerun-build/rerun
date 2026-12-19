@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-fs-'))
 process.env.RERUN_DATA_DIR = dataDir
@@ -16,7 +17,7 @@ const tools = filesystemTools(ctx)
 const ws = workspaceDir(id)
 
 async function run(name: string, args: Record<string, unknown>): Promise<string> {
-    return (await (tools[name] as any).execute(args, {} as any)) as string
+    return (await runTool(tools[name], args, {})) as string
 }
 
 beforeAll(async () => {

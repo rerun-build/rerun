@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-delegate-'))
 process.env.RERUN_API_KEY = ''
@@ -85,7 +86,7 @@ function ctxWith(extra: Record<string, unknown> = {}) {
 }
 
 async function delegate(ctx: any, tasks: Array<Record<string, unknown>>, abortSignal?: AbortSignal): Promise<string> {
-    return (await (delegateTools(ctx).delegate_tasks as any).execute({ tasks }, { toolCallId: 'call-1', messages: [], abortSignal })) as string
+    return (await runTool(delegateTools(ctx).delegate_tasks, { tasks }, { toolCallId: 'call-1', messages: [], abortSignal })) as string
 }
 
 beforeAll(async () => {

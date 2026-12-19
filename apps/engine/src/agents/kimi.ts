@@ -11,14 +11,13 @@ import { logger } from '../lib/logger.js'
 import { formatResetTime } from '../lib/reset-time.js'
 import { KIMI_VERSION } from '../runtime/kimi-cli.js'
 import { serveAcpBridge, type AcpBridge } from '../tools/acp-bridge.js'
-import { AGY_RESULT_MAX_BYTES, AGY_TOOL_ANSWER_MS, AGY_WAIT_MS } from '../tools/agy-bridge.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpUpdate } from './acp/client.js'
-import { kimiHost, type KimiHost } from './acp/kimi-host.js'
+import { KIMI_BRIDGE_ANSWER_MS, KIMI_BRIDGE_RESULT_MAX_BYTES, KIMI_BRIDGE_WAIT_MS, kimiHost, type KimiHost } from './acp/kimi-host.js'
 import { gatheredAnswer, jsonAnswerBlock, TurnTranslator } from './acp/turn.js'
 import { asTurnOf, takeTurn, type HeldTurn } from './acp/turn-queue.js'
-import { agyMcpServers } from './antigravity.js'
-import { agyFinishReason, agyUsage, promptSystem, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
+import { acpMcpServers } from './acp/mcp-servers.js'
+import { acpFinishReason, acpUsage, promptSystem, type CallOptions, type Prompt, type StreamPart } from './acp/stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
 import { KIMI_CONTEXT_WINDOW, KIMI_SIGN_IN_REFUSED, isKimiClientMcpCall, kimiFailureOf, kimiPromptBlocks, kimiRetryNotice, kimiToolCall, type KimiFailure, type KimiWindow } from './kimi-stream.js'
 import type { LanguageModelV3 } from './opencode.js'
@@ -150,17 +149,16 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
     let heldTurn: HeldTurn | null = null
     const tools = options.tools && Object.keys(options.tools).length > 0 ? options.tools : undefined
 
-    // The limits of Kimi Code's MCP client are not measured yet: the bridge keeps Antigravity's.
     const servers = async (): Promise<AcpMcpServer[]> => {
-        const relayed = agyMcpServers(options.mcpServers ?? [])
+        const relayed = acpMcpServers(options.mcpServers ?? [])
         if (!tools) return relayed
         bridge ??= serveAcpBridge(tools, {
             agentId,
             screenshots: options.screenshots,
             signal: options.runSignal,
-            answerMs: AGY_TOOL_ANSWER_MS,
-            waitMs: AGY_WAIT_MS,
-            resultMaxBytes: AGY_RESULT_MAX_BYTES,
+            answerMs: KIMI_BRIDGE_ANSWER_MS,
+            waitMs: KIMI_BRIDGE_WAIT_MS,
+            resultMaxBytes: KIMI_BRIDGE_RESULT_MAX_BYTES,
             around: call => (heldTurn ? asTurnOf(heldTurn, call) : call()),
             label: 'Kimi Code',
         })
@@ -271,7 +269,7 @@ export function kimiLanguageModel(options: KimiModelOptions): KimiModel {
                         if (refused) throw new Error(refused)
                         translator.closeAll()
                         translator.closeCalls('The turn ended before this call answered.')
-                        emit({ type: 'finish', finishReason: agyFinishReason(result.stopReason), usage: agyUsage(result.usage), providerMetadata: { [KIMI_PROVIDER]: { sessionId } } })
+                        emit({ type: 'finish', finishReason: acpFinishReason(result.stopReason), usage: acpUsage(result.usage), providerMetadata: { [KIMI_PROVIDER]: { sessionId } } })
                     })
                     .catch(async (error: unknown) => {
                         translator.closeAll()

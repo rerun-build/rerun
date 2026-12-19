@@ -2,6 +2,7 @@ import { mkdtempSync } from 'node:fs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-trigger-gaps-'))
 process.env.RERUN_API_KEY = ''
@@ -31,7 +32,7 @@ let agentCount = 0
 function freshAgent() {
     const id = `trig-${++agentCount}`
     const tools = triggerTools({ agent: { id, resolved: { connection: { id: 'cnx-openai' }, provider: 'openai', model: 'gpt-5' } }, provider: 'openai', model: 'gpt-5' } as any)
-    const run = async (name: string, args: Record<string, unknown>) => (await (tools[name] as any).execute(args, {} as any)) as string
+    const run = async (name: string, args: Record<string, unknown>) => (await runTool(tools[name], args, {})) as string
     return { id, run }
 }
 

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
 import type { RemoteComputerView } from '@rerun/contracts'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 const computers = vi.hoisted(() => ({ views: [] as RemoteComputerView[] }))
 vi.mock('../../remote/registry.js', async importOriginal => ({
@@ -89,7 +90,7 @@ describe('schedule_edit', () => {
 
 describe('the workspace time zone', () => {
     const zoned = scheduleTools({ ...ctx, agent: { ...ctx.agent, config: { ...ctx.agent.config, timezone: 'Asia/Kolkata' } } })
-    const runZoned = async (args: Record<string, unknown>) => (await (zoned.schedule_create as any).execute(args, {} as any)) as string
+    const runZoned = async (args: Record<string, unknown>) => (await runTool(zoned.schedule_create, args, {})) as string
 
     it('is the zone of a new routine created without one', async () => {
         expect(await runZoned({ name: 'Kolkata brief', description: 'x', body: 'x', cron: '0 9 * * *' })).toBe('Created schedule kolkata-brief')
@@ -162,10 +163,10 @@ describe('a promise of the Chief of Staff', () => {
     const foreman = scheduleTools({ ...ctx, agent: { ...ctx.agent, id: 'foreman', config: { kind: 'foreman' } } })
 
     it('is a routine it creates with checkIn, which wakes it in a check-in', async () => {
-        const res = await (foreman.schedule_create as any).execute({ name: 'Back on the invoices', description: 'Check the invoices coworker', body: 'See whether the Stripe sign-in of the invoices coworker was fixed, for Ana.', runAt: '2026-11-21T08:00:00.000Z', checkIn: true }, {})
+        const res = await runTool(foreman.schedule_create, { name: 'Back on the invoices', description: 'Check the invoices coworker', body: 'See whether the Stripe sign-in of the invoices coworker was fixed, for Ana.', runAt: '2026-11-21T08:00:00.000Z', checkIn: true }, {})
         expect(res).toBe('Created schedule back-on-the-invoices: it wakes you in a check-in')
         expect((await readSchedule('foreman', 'back-on-the-invoices')).checkIn).toBe(true)
-        expect(await (foreman.schedule_get as any).execute({ slug: 'back-on-the-invoices' }, {})).toContain('Wakes you in a check-in')
+        expect(await runTool(foreman.schedule_get, { slug: 'back-on-the-invoices' }, {})).toContain('Wakes you in a check-in')
     })
 
     it('is not offered to a coworker, whose routines stay plain runs', async () => {
@@ -313,7 +314,7 @@ describe('a script routine', () => {
 
     it('is refused, and nothing is written, without the tools that run it', async () => {
         const noShell = scheduleTools({ ...ctx, agent: { ...ctx.agent, config: { kind: 'user', tools: { shell: false, remoteComputers: false } } } })
-        const create = (args: Record<string, unknown>) => (noShell.schedule_create as any).execute({ description: 'x', body: 'python3 x.py', cron: '0 2 * * *', ...args }, {})
+        const create = (args: Record<string, unknown>) => runTool(noShell.schedule_create, { description: 'x', body: 'python3 x.py', cron: '0 2 * * *', ...args }, {})
         expect(await create({ name: 'On the box', script: {} })).toContain('You have no shell')
         expect(await create({ name: 'On the nas', script: { runsOn: '#synology' } })).toContain('You do not reach the linked computers')
         await expect(readSchedule(id, 'on-the-box')).rejects.toThrow()
