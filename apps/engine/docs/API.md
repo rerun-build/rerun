@@ -123,7 +123,8 @@ version the folder is at against the one this build takes it to.
   `automations.effort` (a schedule and a trigger keep an `effort` of their own, see
   [`POST /agents/:id/schedules`](#post-agentsidschedules)), `brain.skills.audience` (a skill of the Brain has an
   audience), `brain.skills.editors` (a skill of the Brain has editors, see
-  [`PUT /brain/skills/:slug/editors`](#put-brainskillsslugeditors)), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
+  [`PUT /brain/skills/:slug/editors`](#put-brainskillsslugeditors)), `brain.skills.history` (a skill of the Brain keeps
+  its versions and a join lock, see [Versions of a skill of the Brain](#versions-of-a-skill-of-the-brain)), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
   its card connects the apps to, the hub's id that `get_team_status` gives), `agent.backups` (an agent's
   config keeps its own `backups`, see [`PATCH /agents/:id`](#patch-agentsid)), and `desktop`
   only when the desktop packages are installed.
@@ -1839,11 +1840,12 @@ in the `capabilities` of `/health`.
 ### `GET /brain/skills` · `GET /brain/skills/:slug`
 
 ```json
-{ "skills": [ { "slug": "brand-voice", "name": "Brand voice", "description": "...", "body": "...", "files": [], "author": "user:ada@acme.com", "addedAt": "...", "updatedAt": "...", "audience": null, "editors": [] } ] }
+{ "skills": [ { "slug": "brand-voice", "name": "Brand voice", "description": "...", "body": "...", "files": [], "author": "user:ada@acme.com", "addedAt": "...", "updatedAt": "...", "audience": null, "editors": [], "joinLocked": false } ] }
 ```
 
 One skill answers the object alone, `404` for an unknown slug. `editors` lists the coworkers (engine agent
-ids) that may change its content; an entry written before them has none.
+ids) that may change its content; an entry written before them has none. `joinLocked` says a coworker
+outside the audience cannot add itself with `skill_brain_join`.
 
 ### `POST /brain/skills`
 
@@ -1852,7 +1854,8 @@ workspace. `201` with the skill, `409` when the Brain already holds that slug.
 
 ### `PATCH /brain/skills/:slug` · `DELETE /brain/skills/:slug`
 
-`{ "description"?, "body"? }`, the name and the author kept. `DELETE` answers `204` and takes the skill
+`{ "description"?, "body"?, "author"? }`, the name and the author of the skill kept; `author` signs the
+version the change makes. `DELETE` answers `204` and takes the skill
 away from every coworker that used it.
 
 ### `PUT /brain/skills/:slug/audience`
@@ -1866,6 +1869,34 @@ deduplicated. `200` with the skill, `404` for an unknown slug.
 on, with `skill_edit`, `skill_update`, `skill_write_file` and `skill_delete_file`, ids deduplicated. They
 never delete it nor change its audience. `200` with the skill, `404` for an unknown slug. Announced by the
 capability `brain.skills.editors`.
+
+### `PUT /brain/skills/:slug/join-lock`
+
+`{ "locked": true | false }`: with `true`, a coworker outside the audience can no longer add itself to the
+skill; only a person changes the audience. `200` with the skill, `404` for an unknown slug. Announced by the
+capability `brain.skills.history`.
+
+### Versions of a skill of the Brain
+
+Every change made through the Brain (these routes, the editors' skill tools, a share, a restore) is a
+version of the whole folder of the skill, kept in `brain.db` with its author, each file content stored
+once however many versions hold it. Before and after each `shell_exec` and before every read of the
+skills, the engine compares each folder, and `.brain-skills.json`, with what it last wrote: a change made
+outside the Brain is kept as a version of `kind` `outside` (its `author` the coworker whose command was
+running, or `null`), then undone; the same change tried again adds no version, and a file over 10 MB (or
+past 50 MB for the folder) is removed without being kept. A skill folder no version knows is removed, with
+no version. When the engine starts, what the skills hold is taken in as it is, a skill that differs from
+its last version getting a version of `kind` `baseline`: a data-dir from before the versions, or files
+changed while it was not running (an older engine put back, a restore of the machine). The last 100
+versions of a skill are kept and the last 20 changes undone, the one it holds always among them.
+
+- `GET /brain/skills/:slug/revisions`: `{ "revisions": [ { "id", "slug", "hash", "author", "kind", "createdAt" } ] }`,
+  newest first; `kind` is `write`, `restore`, `baseline` or `outside`.
+- `GET /brain/skills/:slug/revisions/:id`: `{ "revision", "description", "body", "files", "restorable" }`;
+  `restorable` is `false` for a version without a `SKILL.md`. `404` for an unknown version.
+- `POST /brain/skills/:slug/revert/:id` with `{ "author", "expectedHash"? }`: the skill goes back to that
+  version, as a new version of `kind` `restore`. `409` when `expectedHash` is not the hash of what the skill
+  holds, `400` for a version without a `SKILL.md`.
 
 ### `POST /brain/skills/share`
 

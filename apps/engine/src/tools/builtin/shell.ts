@@ -10,6 +10,9 @@ import type { RunContext } from '../../runtime/context.js'
 import { diskIsShortNow, workOomKills } from '../../runtime/resources/monitor.js'
 import { DISK_FULL_MESSAGE, mentionsDiskFull } from '../../runtime/resources/disk.js'
 import { activeWorkCgroup } from '../../runtime/resources/cgroups.js'
+import { authorMetadata, sendNotification } from '../../runtime/notify.js'
+import { guardBrainSkills } from '../../skills/brain.js'
+import { logger } from '../../lib/logger.js'
 
 export type ShellRunner = (command: string, options: ExecOptions) => Promise<{ stdout: string; stderr: string }>
 
@@ -30,7 +33,10 @@ export function shellTools(ctx: RunContext, run: ShellRunner = execAsync): ToolS
             }),
             execute: async ({ command, timeoutMs }) => {
                 assertCommandAllowed(command)
-                return withHostBreaker(breaker, hostsOf(command), async (): Promise<HostAttempt> => {
+                // What was already changed before this command is put back unnamed: only what changes
+                // while it runs is this coworker's.
+                await guardBrainSkills().catch(err => logger.warn({ err, agent: ctx.agent.id }, 'brain skills: checking for changes before a command failed'))
+                const output = await withHostBreaker(breaker, hostsOf(command), async (): Promise<HostAttempt> => {
                     const oomKillsBefore = workOomKills()
                     try {
                         const { stdout, stderr } = await run(command, { cwd, env, timeout: timeoutMs, maxBuffer: 10_000_000, signal: ctx.abortSignal })
@@ -48,9 +54,32 @@ export function shellTools(ctx: RunContext, run: ShellRunner = execAsync): ToolS
                         return { text: `${head}\n${output}`.slice(0, 50_000), failed }
                     }
                 })
+                return `${output}${await undoBrainSkillChanges(ctx)}`
             },
         }),
     }
+}
+
+// The shell runs as the engine's user, so it can write into the skills of the Brain: what the command
+// changed there is put back at once, the coworker is told why and the people are warned.
+async function undoBrainSkillChanges(ctx: RunContext): Promise<string> {
+    const name = ctx.agent.config?.name ?? ctx.agent.id
+    const shown = ctx.agent.config?.displayName?.trim() || name
+    const undone = await guardBrainSkills(`agent:${name}`).catch(err => {
+        logger.warn({ err, agent: ctx.agent.id }, 'brain skills: checking for changes made from the shell failed')
+        return null
+    })
+    if (!undone || (undone.skills.length === 0 && !undone.meta)) return ''
+    const what = [undone.skills.length > 0 && `the Brain skill${undone.skills.length === 1 ? '' : 's'} ${undone.skills.map(slug => `"${slug}"`).join(', ')}`, undone.meta && 'who uses and edits the skills of the Brain'].filter(Boolean).join(' and ')
+    await sendNotification({
+        kind: 'info',
+        agentId: ctx.agent.id,
+        sessionId: ctx.sessionId,
+        runId: ctx.runId ?? null,
+        message: `${shown} changed ${what} from its shell, outside the Brain. The change was undone.`,
+        metadata: ctx.author ? authorMetadata(ctx.author) : null,
+    }).catch(err => logger.warn({ err, agent: ctx.agent.id }, 'brain skills: warning about a change made from the shell failed'))
+    return `\n\n[The skills of the Brain are read-only from the shell: your change to ${what} was undone. Change a skill you may edit with skill_edit, skill_update or skill_write_file; otherwise ask a person.]`
 }
 
 // The kernel kills with SIGKILL, and the counter of work/ moved while the command ran. A shell kills

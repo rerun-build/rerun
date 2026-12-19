@@ -3,7 +3,7 @@ import { cp, lstat, readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { errorMessage, FOREMAN_AGENT_ID, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
+import { errorMessage, FOREMAN_AGENT_ID, brainSkillJoinLockedError, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
 import { parseFrontmatter } from '../../skills/frontmatter.js'
 import { SKILL_STYLE } from '../../skills/style.js'
 import { deleteSkill, deleteSkillFile, readShelfSkill, readSkill, resolveShelfSkillFile, skillExists, skillSlugFor, writeSkill, writeSkillFile, agentSkillShelf, type SkillShelf } from '../../skills/loader.js'
@@ -32,6 +32,7 @@ import type { RunContext } from '../../runtime/context.js'
 
 export function skillTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
+    const author = `agent:${ctx.agent.config?.name ?? id}`
 
     // Read at call time, not once per run: a connector installed mid-conversation must protect
     // its skills from the very next tool call.
@@ -96,7 +97,9 @@ export function skillTools(ctx: RunContext): ToolSet {
                 const own = new Set((await listUsableSkillSummaries(id)).map(skill => skill.slug))
                 const available = (await listBrainSkillSummariesFor(id, false)).filter(skill => !own.has(skill.slug))
                 if (available.length === 0) return 'You already use every skill of the Brain.'
-                return available.map(skill => `- ${skill.name} (${skill.slug}): ${skill.description}${skill.editor ? ' [you can edit it]' : ''}`).join('\n')
+                return available
+                    .map(skill => `- ${skill.name} (${skill.slug}): ${skill.description}${skill.joinLocked ? ' [an admin chooses who uses it: ask a person]' : skill.editor ? ' [you can edit it]' : ''}`)
+                    .join('\n')
             },
         }),
         skill_brain_join: tool({
@@ -105,8 +108,13 @@ export function skillTools(ctx: RunContext): ToolSet {
             execute: async ({ slug }) => {
                 if (!brainSkillExists(slug)) return `No skill "${slug}" in the Brain. List them with skill_brain_list.`
                 if (skillExists(id, slug)) return `You already have a skill of your own under "${slug}": it wins over the Brain's.`
-                const skill = await joinBrainSkill(slug, id)
-                return `You now use the Brain skill ${skill.name} (${slug}). Read it with skill_read.`
+                try {
+                    const skill = await joinBrainSkill(slug, id)
+                    return `You now use the Brain skill ${skill.name} (${slug}). Read it with skill_read.`
+                } catch (err) {
+                    if (errorMessage(err) === brainSkillJoinLockedError(slug)) return brainSkillJoinLockedError(slug)
+                    throw err
+                }
             },
         }),
         skill_share: tool({
@@ -132,7 +140,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                 const box = myBox ? await agentSpaceId(id) : null
                 if (myBox && !box) return 'You are not in a Box: name the coworkers instead, or share it with the whole workspace.'
                 const audience = wholeWorkspace ? undefined : { boxes: box ? [box] : [], coworkers: named }
-                const skill = await shareAgentSkillToBrain(id, slug, `agent:${ctx.agent.config?.name ?? id}`, audience)
+                const skill = await shareAgentSkillToBrain(id, slug, author, audience)
                 const who = wholeWorkspace ? 'the whole workspace' : [box && 'your Box', named.length > 0 && `${named.length} other coworker${named.length === 1 ? '' : 's'}`].filter(Boolean).join(' and ') || 'you only'
                 return `${skill.name} is in the Brain, used by ${who}. You keep using it, read-only from now on: a person changes it in the Brain.`
             },
@@ -195,7 +203,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                 const target = await writableShelf(slug)
                 if (typeof target === 'object') return target.refusal
                 try {
-                    if (target === 'brain') await writeBrainSkillFile(slug, path, content)
+                    if (target === 'brain') await writeBrainSkillFile(slug, path, content, author)
                     else await writeSkillFile(id, slug, path, content)
                     return `Wrote ${path} in skill ${slug}`
                 } catch (err) {
@@ -210,7 +218,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                 const target = await writableShelf(slug)
                 if (typeof target === 'object') return target.refusal
                 try {
-                    if (target === 'brain') await deleteBrainSkillFile(slug, path)
+                    if (target === 'brain') await deleteBrainSkillFile(slug, path, author)
                     else await deleteSkillFile(id, slug, path)
                     return `Deleted ${path} from skill ${slug}`
                 } catch (err) {
@@ -292,7 +300,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                 if (occurrences === 0) return `oldString not found in ${slug}`
                 if (occurrences > 1 && !replaceAll) return `oldString matches ${occurrences} times in ${slug}; pass replaceAll or provide a more specific string.`
                 const body = replaceAll ? current.body.split(oldString).join(newString) : current.body.replace(oldString, newString)
-                if (target === 'brain') await updateBrainSkill(slug, { body })
+                if (target === 'brain') await updateBrainSkill(slug, { body }, author)
                 else await writeSkill(id, current.name, current.description, body)
                 return `Edited skill ${slug} (${occurrences} replacement${occurrences === 1 ? '' : 's'})`
             },
@@ -305,7 +313,7 @@ export function skillTools(ctx: RunContext): ToolSet {
                 const target = await writableShelf(slug)
                 if (typeof target === 'object') return target.refusal
                 if (target === 'brain') {
-                    await updateBrainSkill(slug, { description, body })
+                    await updateBrainSkill(slug, { description, body }, author)
                     return `Updated skill ${slug} in the Brain`
                 }
                 const current = await readSkill(id, slug)

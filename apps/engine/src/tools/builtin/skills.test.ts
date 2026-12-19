@@ -334,6 +334,17 @@ describe('Brain skills with an audience', () => {
         expect(await run('skill_brain_join', { slug: 'nope' })).toContain('No skill "nope" in the Brain')
     })
 
+    it('cannot join a skill an admin locked, and is told to ask a person', async () => {
+        const { createBrainSkill, readBrainSkill, setBrainSkillAudience, setBrainSkillJoinLocked } = await import('../../skills/brain.js')
+        await createBrainSkill({ name: 'Payroll', description: 'Pay runs', body: 'Twice a month.', author: 'user:ada@acme.test' })
+        await setBrainSkillAudience('payroll', { boxes: [], coworkers: ['someone-else'] })
+        await setBrainSkillJoinLocked('payroll', true)
+        expect(await run('skill_brain_list', {})).toContain('- Payroll (payroll): Pay runs [an admin chooses who uses it: ask a person]')
+        expect(await run('skill_brain_join', { slug: 'payroll' })).toContain('you cannot join it on your own')
+        expect((await readBrainSkill('payroll')).audience).toEqual({ boxes: [], coworkers: ['someone-else'] })
+        expect(await run('skill_read', { slug: 'payroll' })).toContain('skill_brain_join')
+    })
+
     it('shares one of its own skills, keeping it, and refuses one already in the Brain', async () => {
         await run('skill_create', { name: 'Variations', description: 'Claims', body: 'Photos then the clause.' })
         expect(await run('skill_share', { slug: 'variations' })).toContain('used by you only')

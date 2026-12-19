@@ -262,6 +262,11 @@ export const ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE = 'brain.skills.audience'
 // change its content with their own skill tools.
 export const ENGINE_CAPABILITY_BRAIN_SKILL_EDITORS = 'brain.skills.editors'
 
+// A skill of the Brain keeps its versions: `GET /brain/skills/:slug/revisions` and
+// `POST /brain/skills/:slug/revert/:id` answer, a change made to its files outside the Brain is put back,
+// and `PUT /brain/skills/:slug/join-lock` stops coworkers from joining it on their own.
+export const ENGINE_CAPABILITY_BRAIN_SKILL_HISTORY = 'brain.skills.history'
+
 // The Chief of Staff's suggest_service keeps an `agentId`, the coworker its card connects the apps to,
 // and refuses one that is not the hub's id of a coworker. An older box drops the field, and the card
 // connects the apps to the Chief of Staff itself.

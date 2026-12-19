@@ -30,6 +30,13 @@ export const BRAIN_DB_MIGRATIONS: SqliteMigration[] = [
         id: 'drop-vector-index',
         up: frozen.dropChunkVectorIndex,
     },
+    {
+        // The versions of the skills of the Brain, and the copy of who uses and edits them that the
+        // engine last wrote. An older engine opening the file ignores both tables.
+        version: 5,
+        id: 'brain-skill-history',
+        up: frozen.brainSkillHistory,
+    },
 ]
 
 export const BRAIN_DB_VERSION = latestVersion(BRAIN_DB_MIGRATIONS)

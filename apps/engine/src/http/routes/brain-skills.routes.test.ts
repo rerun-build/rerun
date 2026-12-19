@@ -15,12 +15,13 @@ const { agentDir, skillDir } = await import('../../config/paths.js')
 const { buildSkillIndex } = await import('../../skills/index.js')
 const { setAgentBoxes } = await import('../../brain/boxes.js')
 const { brainSkillsDir } = await import('../../config/paths.js')
+const { getBrainDb } = await import('../../db/brainDb.js')
 
 const app = createServer()
 const sales = 'sales'
 const support = 'support'
 
-type BrainSkill = { slug: string; name: string; description: string; body: string; files: string[]; author: string | null; addedAt: string; updatedAt: string; audience: { boxes: string[]; coworkers: string[] } | null; editors: string[] }
+type BrainSkill = { slug: string; name: string; description: string; body: string; files: string[]; author: string | null; addedAt: string; updatedAt: string; audience: { boxes: string[]; coworkers: string[] } | null; editors: string[]; joinLocked: boolean }
 
 function send(method: string, path: string, body?: unknown) {
     return app.request(path, { method, headers: { 'content-type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
@@ -28,6 +29,13 @@ function send(method: string, path: string, body?: unknown) {
 
 async function brainSlugs(): Promise<string[]> {
     return ((await (await send('GET', '/brain/skills')).json()) as { skills: BrainSkill[] }).skills.map(s => s.slug)
+}
+
+// A meta file from before the versions arrives with a brain.db that holds no copy of it: the engine takes
+// it as it is instead of putting its own back.
+async function restoreOlderMeta(content: string): Promise<void> {
+    await writeFile(resolve(brainSkillsDir(), '.brain-skills.json'), content, 'utf8')
+    await (await getBrainDb()).execute('DELETE FROM brain_skill_meta')
 }
 
 async function summaries(agentId: string): Promise<string[]> {
@@ -180,7 +188,7 @@ describe('Brain skill audience', () => {
         const { readFile } = await import('node:fs/promises')
         const metaPath = resolve(brainSkillsDir(), '.brain-skills.json')
         const meta = JSON.parse(await readFile(metaPath, 'utf8')) as Record<string, Record<string, unknown>>
-        await writeFile(metaPath, JSON.stringify({ ...meta, 'planning-qc': { author: 'user:ada@acme.test', addedAt: '2026-11-01T00:00:00.000Z' } }), 'utf8')
+        await restoreOlderMeta(JSON.stringify({ ...meta, 'planning-qc': { author: 'user:ada@acme.test', addedAt: '2026-11-01T00:00:00.000Z' } }))
         expect(((await (await send('GET', '/brain/skills/planning-qc')).json()) as BrainSkill).audience).toBeNull()
         expect(await summaries('ivy')).toContain('planning-qc')
         expect(((await (await send('GET', '/brain/skills/estimating')).json()) as BrainSkill).audience).toEqual({ boxes: [], coworkers: ['beck', 'assistant'] })
@@ -213,7 +221,38 @@ describe('Brain skill editors', () => {
         const { readFile } = await import('node:fs/promises')
         const metaPath = resolve(brainSkillsDir(), '.brain-skills.json')
         const meta = JSON.parse(await readFile(metaPath, 'utf8')) as Record<string, Record<string, unknown>>
-        await writeFile(metaPath, JSON.stringify({ ...meta, 'site-diary': { author: 'user:ada@acme.test', addedAt: '2026-11-01T00:00:00.000Z', audience: null } }), 'utf8')
+        await restoreOlderMeta(JSON.stringify({ ...meta, 'site-diary': { author: 'user:ada@acme.test', addedAt: '2026-11-01T00:00:00.000Z', audience: null } }))
         expect(((await (await send('GET', '/brain/skills/site-diary')).json()) as BrainSkill).editors).toEqual([])
+    })
+})
+
+describe('Brain skill versions and join lock', () => {
+    beforeAll(async () => {
+        await send('POST', '/brain/skills', { name: 'Handover', description: 'End of shift', body: 'Write the log.', author: 'user:ada@acme.test' })
+    })
+
+    it('lists the versions with their author, reads one and restores it', async () => {
+        expect((await send('PATCH', '/brain/skills/handover', { body: 'Write the log and sign it.', author: 'user:bo@acme.test' })).status).toBe(200)
+        const { revisions } = (await (await send('GET', '/brain/skills/handover/revisions')).json()) as { revisions: { id: string; hash: string; author: string; kind: string }[] }
+        expect(revisions.map(revision => [revision.kind, revision.author])).toEqual([
+            ['write', 'user:bo@acme.test'],
+            ['write', 'user:ada@acme.test'],
+        ])
+        const first = (await (await send('GET', `/brain/skills/handover/revisions/${revisions[1]!.id}`)).json()) as { body: string }
+        expect(first.body).toBe('Write the log.')
+        expect((await send('GET', '/brain/skills/handover/revisions/nope')).status).toBe(404)
+        expect((await send('POST', `/brain/skills/handover/revert/${revisions[1]!.id}`, { author: 'user:ada@acme.test', expectedHash: 'stale' })).status).toBe(409)
+        const restored = await send('POST', `/brain/skills/handover/revert/${revisions[1]!.id}`, { author: 'user:ada@acme.test', expectedHash: revisions[0]!.hash })
+        expect(restored.status).toBe(200)
+        expect(((await restored.json()) as BrainSkill).body).toBe('Write the log.')
+    })
+
+    it('locks joining without touching who uses the skill', async () => {
+        const res = await send('PUT', '/brain/skills/handover/join-lock', { locked: true })
+        expect(res.status).toBe(200)
+        expect(((await res.json()) as BrainSkill).joinLocked).toBe(true)
+        expect(((await (await send('GET', '/brain/skills/handover')).json()) as BrainSkill).audience).toBeNull()
+        expect((await send('PUT', '/brain/skills/handover/join-lock', { locked: 'yes' })).status).toBe(400)
+        expect((await send('PUT', '/brain/skills/nope/join-lock', { locked: true })).status).toBe(404)
     })
 })

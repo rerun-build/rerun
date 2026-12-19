@@ -116,3 +116,30 @@ export async function itemTagsAndBox(client: Client): Promise<void> {
 export function dropChunkVectorIndex(client: Client): Promise<void> {
     return dropVectorIndex(client, 'brain_chunks_vec_idx')
 }
+
+// Every version of each skill of the Brain, its whole folder in `files_json` (path to the hash of its
+// content), each content kept once in `brain_skill_blobs`, and the last copy of `.brain-skills.json`
+// the engine wrote: what a change made outside the Brain is put back to.
+export async function brainSkillHistory(client: Client): Promise<void> {
+    await client.executeMultiple(`
+                CREATE TABLE IF NOT EXISTS brain_skill_revisions (
+                    id TEXT PRIMARY KEY,
+                    slug TEXT NOT NULL,
+                    hash TEXT NOT NULL,
+                    files_json TEXT NOT NULL,
+                    author TEXT,
+                    kind TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS brain_skill_revisions_slug_idx ON brain_skill_revisions(slug, created_at);
+                CREATE TABLE IF NOT EXISTS brain_skill_blobs (
+                    hash TEXT PRIMARY KEY,
+                    content BLOB NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS brain_skill_meta (
+                    id INTEGER PRIMARY KEY CHECK (id = 1),
+                    content TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+            `)
+}

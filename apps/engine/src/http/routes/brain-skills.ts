@@ -1,8 +1,29 @@
 import { Hono } from 'hono'
-import { brainSkillAudienceUpdateSchema, brainSkillCreateSchema, brainSkillEditorsUpdateSchema, brainSkillShareSchema, brainSkillUpdateSchema } from '@rerun/contracts'
+import {
+    brainSkillAudienceUpdateSchema,
+    brainSkillCreateSchema,
+    brainSkillEditorsUpdateSchema,
+    brainSkillEngineUpdateSchema,
+    brainSkillJoinLockUpdateSchema,
+    brainSkillRevertSchema,
+    brainSkillShareSchema,
+} from '@rerun/contracts'
 import { agentExists } from '../../agents/loader.js'
 import { notFound } from '../../lib/errors.js'
-import { createBrainSkill, deleteBrainSkill, listBrainSkills, readBrainSkill, setBrainSkillAudience, setBrainSkillEditors, shareAgentSkillToBrain, updateBrainSkill } from '../../skills/brain.js'
+import {
+    createBrainSkill,
+    deleteBrainSkill,
+    listBrainSkills,
+    listBrainSkillVersions,
+    readBrainSkill,
+    readBrainSkillVersion,
+    restoreBrainSkillVersion,
+    setBrainSkillAudience,
+    setBrainSkillEditors,
+    setBrainSkillJoinLocked,
+    shareAgentSkillToBrain,
+    updateBrainSkill,
+} from '../../skills/brain.js'
 
 // The skills of the Brain, each used by its audience: the whole workspace, or chosen Boxes and
 // coworkers, and written by people and the coworkers named its editors. Like the pages, the hub is the
@@ -25,8 +46,8 @@ brainSkillRoutes.post('/share', async c => {
 brainSkillRoutes.get('/:slug', async c => c.json(await readBrainSkill(c.req.param('slug'))))
 
 brainSkillRoutes.patch('/:slug', async c => {
-    const patch = brainSkillUpdateSchema.parse(await c.req.json())
-    return c.json(await updateBrainSkill(c.req.param('slug'), patch))
+    const { author, ...patch } = brainSkillEngineUpdateSchema.parse(await c.req.json())
+    return c.json(await updateBrainSkill(c.req.param('slug'), patch, author ?? null))
 })
 
 brainSkillRoutes.put('/:slug/audience', async c => {
@@ -38,6 +59,22 @@ brainSkillRoutes.put('/:slug/audience', async c => {
 brainSkillRoutes.put('/:slug/editors', async c => {
     const { editors } = brainSkillEditorsUpdateSchema.parse(await c.req.json())
     return c.json(await setBrainSkillEditors(c.req.param('slug'), editors))
+})
+
+// Whether a coworker outside the audience may join the skill on its own.
+brainSkillRoutes.put('/:slug/join-lock', async c => {
+    const { locked } = brainSkillJoinLockUpdateSchema.parse(await c.req.json())
+    return c.json(await setBrainSkillJoinLocked(c.req.param('slug'), locked))
+})
+
+// Every version of the skill, newest first, the changes made outside the Brain included.
+brainSkillRoutes.get('/:slug/revisions', async c => c.json({ revisions: await listBrainSkillVersions(c.req.param('slug')) }))
+
+brainSkillRoutes.get('/:slug/revisions/:id', async c => c.json(await readBrainSkillVersion(c.req.param('slug'), c.req.param('id'))))
+
+brainSkillRoutes.post('/:slug/revert/:id', async c => {
+    const { author, expectedHash } = brainSkillRevertSchema.parse(await c.req.json())
+    return c.json(await restoreBrainSkillVersion(c.req.param('slug'), c.req.param('id'), author, expectedHash))
 })
 
 brainSkillRoutes.delete('/:slug', async c => {

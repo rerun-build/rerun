@@ -261,6 +261,7 @@ data    /agents/:id/data   /shared/data
 
 GET    /brain/pages   GET|PUT|DELETE /brain/pages/:slug   ...   GET /brain/proposals   POST /brain/seed
 GET|POST /brain/skills   GET|PATCH|DELETE /brain/skills/:slug   POST /brain/skills/share
+PUT    /brain/skills/:slug/join-lock   GET /brain/skills/:slug/revisions[/:id]   POST /brain/skills/:slug/revert/:id
 GET    /desktop   POST /agents/:id/desktop/session /apps /takeover   DELETE /agents/:id/desktop/takeover
 GET    /desktop/ws?ticket=…                  VNC WebSocket (ticket, no bearer)
 GET    /remote/computers   PUT|DELETE /remote/computers/:id   POST /remote/computers/:id/rules

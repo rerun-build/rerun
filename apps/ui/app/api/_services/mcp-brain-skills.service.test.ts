@@ -69,7 +69,7 @@ const directory = {
     ],
 }
 
-const skill = (audience: BrainSkill['audience'], editors: string[] = []): BrainSkill => ({ slug: 'planning-qc', name: 'Planning QC', description: 'Hold points', body: 'Check.', files: [], author: null, addedAt: '2026-12-01', updatedAt: '2026-12-01', audience, editors })
+const skill = (audience: BrainSkill['audience'], editors: string[] = []): BrainSkill => ({ slug: 'planning-qc', name: 'Planning QC', description: 'Hold points', body: 'Check.', files: [], author: null, addedAt: '2026-12-01', updatedAt: '2026-12-01', audience, editors, joinLocked: false })
 
 beforeEach(() => {
     vi.clearAllMocks()

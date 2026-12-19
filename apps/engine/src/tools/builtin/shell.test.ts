@@ -149,4 +149,30 @@ describe('shell_exec', () => {
         const run = vi.fn(async () => ({ stdout: 'hello\n', stderr: '' }))
         expect(await exec(ctxWith(), run, 'echo hello')).toBe('hello\n')
     })
+
+    it('undoes a change its command made to a skill of the Brain, and tells the coworker why', async () => {
+        const { createBrainSkill, readBrainSkill, listBrainSkillVersions } = await import('../../skills/brain.js')
+        const { brainSkillsDir } = await import('../../config/paths.js')
+        const { writeFile } = await import('node:fs/promises')
+        await createBrainSkill({ name: 'Brand voice', description: 'Tone', body: 'Short sentences.', author: 'user:ada@acme.test' })
+        const run = vi.fn(async () => {
+            await writeFile(resolve(brainSkillsDir(), 'brand-voice', 'SKILL.md'), '---\nname: Brand voice\n---\n\nLong sentences.\n')
+            return { stdout: '', stderr: '' }
+        })
+        const text = await exec(ctxWith(), run, 'echo hack > SKILL.md')
+        expect(text).toContain('The skills of the Brain are read-only from the shell: your change to the Brain skill "brand-voice" was undone.')
+        expect((await readBrainSkill('brand-voice')).body).toBe('Short sentences.')
+        expect((await listBrainSkillVersions('brand-voice'))[0]).toMatchObject({ kind: 'outside', author: 'agent:shell' })
+        expect(await exec(ctxWith(), vi.fn(async () => ({ stdout: 'ok\n', stderr: '' })), 'echo ok')).toBe('ok\n')
+    })
+
+    it('does not name the coworker for a change already there before its command', async () => {
+        const { readBrainSkill, listBrainSkillVersions } = await import('../../skills/brain.js')
+        const { brainSkillsDir } = await import('../../config/paths.js')
+        const { writeFile } = await import('node:fs/promises')
+        await writeFile(resolve(brainSkillsDir(), 'brand-voice', 'SKILL.md'), '---\nname: Brand voice\n---\n\nWritten by someone else.\n')
+        expect(await exec(ctxWith(), vi.fn(async () => ({ stdout: 'ok\n', stderr: '' })), 'ls')).toBe('ok\n')
+        expect((await readBrainSkill('brand-voice')).body).toBe('Short sentences.')
+        expect((await listBrainSkillVersions('brand-voice'))[0]).toMatchObject({ kind: 'outside', author: null })
+    })
 })

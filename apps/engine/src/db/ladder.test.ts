@@ -193,6 +193,10 @@ describe('sqlite ladders', () => {
               4,
               "drop-vector-index",
             ],
+            [
+              5,
+              "brain-skill-history",
+            ],
           ]
         `)
     })
@@ -272,7 +276,7 @@ describe('brain.db v3 to v4', () => {
         expect(await vectorIndexes(client)).toContain('brain_chunks_vec_idx')
         const before = statSync(file).size
 
-        await migrateSqlite(client, BRAIN_DB_MIGRATIONS, 'v3-brain.db')
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 4), 'v3-brain.db')
         expect(await sqliteVersion(client)).toBe(4)
         await BRAIN_DB_MIGRATIONS[3].up(client)
 
@@ -314,5 +318,23 @@ describe('brain.db v0 to v1', () => {
         expect(tables).toEqual(expect.arrayContaining(['brain_chunks', 'brain_chunks_fts', 'brain_links', 'brain_pages', 'brain_proposals', 'brain_revisions']))
         expect(await vectorIndexes(client)).toContain('brain_chunks_vec_idx')
         expect((await client.execute('SELECT slug FROM brain_pages')).rows.map(r => r.slug)).toEqual(['pricing'])
+    })
+})
+
+describe('brain.db v4 to v5', () => {
+    it('adds the versions of the skills of the Brain and the copy of their meta, and replays', async () => {
+        const client = freshFile('v4-brain')
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 4), 'v4-brain.db')
+        expect(await sqliteVersion(client)).toBe(4)
+        await client.execute("INSERT INTO brain_revisions (id, slug, title, content, hash, author, created_at) VALUES ('r1', 'pricing', 'Pricing', 'v1', 'h1', 'agent:scout', '2026-01-01')")
+
+        await migrateSqlite(client, BRAIN_DB_MIGRATIONS.slice(0, 5), 'v4-brain.db')
+        await BRAIN_DB_MIGRATIONS[4].up(client)
+
+        expect(await sqliteVersion(client)).toBe(5)
+        expect(await columns(client, 'brain_skill_revisions')).toEqual(['id', 'slug', 'hash', 'files_json', 'author', 'kind', 'created_at'])
+        expect(await columns(client, 'brain_skill_blobs')).toEqual(['hash', 'content'])
+        expect(await columns(client, 'brain_skill_meta')).toEqual(['id', 'content', 'updated_at'])
+        expect((await client.execute('SELECT COUNT(*) AS n FROM brain_revisions')).rows[0]?.n).toBe(1)
     })
 })
