@@ -47,6 +47,7 @@ const LISTS_ALLOWED: Record<string, { reads: number; why: string }> = {
     'app/api/_auth/workspace-members.ts': { reads: 5, why: 'the helper itself' },
     'app/api/_services/account-deletion.service.ts': { reads: 1, why: 'the workspaces of the account being deleted, the ones it only runs for an organization left out' },
     'app/api/_services/default-workspace.service.ts': { reads: 1, why: 'where one account is moved to, its own workspaces first' },
+    'app/api/_services/model-sweep.service.ts': { reads: 1, why: "each member's pinned models, only to move a retired model to its successor; nobody is named" },
     'app/api/_services/workspace-deletion.service.ts': { reads: 1, why: 'where the person deleting it lands, their own workspaces first' },
     'app/api/_services/workspace.service.ts': { reads: 1, why: "the caller's own switcher, with the client workspaces they opened" },
     'app/(authflow)/(onboarding)/welcome/page.tsx': { reads: 1, why: "the caller's own switcher" },
