@@ -182,8 +182,6 @@
         },
         "invoices": {
             "loadFailed": "Could not load your invoices",
-            "title": "Invoices",
-            "empty": "No invoice yet.",
             "status": {
                 "draft": "Draft",
                 "open": "Open",

@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "Không thể tải hóa đơn của bạn",
-            "title": "Hóa đơn",
-            "empty": "Chưa có hóa đơn nào.",
             "status": {
                 "draft": "Nháp",
                 "open": "Chưa thanh toán",

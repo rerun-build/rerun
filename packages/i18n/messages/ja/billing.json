@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "請求書を読み込めませんでした",
-            "title": "請求書",
-            "empty": "請求書はまだありません。",
             "status": {
                 "draft": "下書き",
                 "open": "未払い",
