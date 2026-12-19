@@ -46,6 +46,7 @@ import { MARKETING_FROM, REPLY_TO, TRANSACTIONAL_FROM, getResendClient, redirect
 import { FOUNDER_SENDER } from '@rerun/cloud/senders'
 import { emailSender } from '@/lib/email/sender'
 import { failureMarker, sendThrottled } from '@/lib/email/throttle'
+import { tagAppLinks } from '@/lib/email/tracked-links'
 import { listUnsubscribeHeaders } from '@/lib/email/unsubscribeToken'
 import { LIFECYCLE_SEQUENCES, type LifecycleSequenceKey } from '@/ee/lib/lifecycle/sequences'
 
@@ -78,7 +79,7 @@ async function deliver(recipient: Recipient, key: LifecycleSequenceKey, subject:
         return { ok: true, id: null, skipped: true }
     }
 
-    const { html, text } = await renderEmail(element)
+    const { html, text } = tagAppLinks(await renderEmail(element), brandAppUrl(recipient.brand ?? RERUN_BRAND), key)
     const delivery = redirectDelivery(recipient.to, subject)
 
     const { data, error } = await sendThrottled(() =>

@@ -20,6 +20,7 @@ import { selectSingle } from '@/supabase/supabase-helpers'
 import { TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, formatAmount } from '@rerun/contracts'
 import { emailTranslator } from '@rerun/emails/i18n'
 import { loadRecipient } from './recipient'
+import { reportLifecycleEmailSent } from './analytics'
 import { recordLifecycleEmail } from './store'
 
 const SEQUENCE_KEY = 'trial_started' as const
@@ -53,7 +54,7 @@ export async function sendTrialStartedReceipt(supabase: SupabaseClient<Database>
         const brand = await workspaceBrand(workspaceId)
         const appUrl = brandAppUrl(brand)
         const boardUrl = await emailBoardBanner(supabase, workspaceId, 'working', BANNER_WARM_INLINE_MS, brand)
-        await sendTrialStartedEmail(
+        const result = await sendTrialStartedEmail(
             { to: recipient.email, unsubscribeUrl: `${buildUnsubscribeUrl(owner.user_id, appUrl)}&category=billing`, locale, brand },
             {
                 workspaceName: workspace.name,
@@ -68,6 +69,7 @@ export async function sendTrialStartedReceipt(supabase: SupabaseClient<Database>
                 boardUrl,
             },
         )
+        if (result.ok && !result.skipped) await reportLifecycleEmailSent(recipient.email, SEQUENCE_KEY, result.id, workspaceId)
     } catch (err) {
         // A receipt is never worth failing a Stripe webhook over.
         console.error('[lifecycle] trial receipt failed', err)

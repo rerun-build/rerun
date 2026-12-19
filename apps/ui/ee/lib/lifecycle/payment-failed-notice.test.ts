@@ -4,12 +4,14 @@ import { pushWorkspaceNotice } from '@/app/api/_services/push.service'
 import { sendPaymentFailedEmail } from '@/ee/lib/email/lifecycle-emails'
 import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { sendPaymentFailedNotice, type DeclinedInvoice } from './payment-failed-notice'
+import { reportLifecycleEmailSent } from './analytics'
 import { loadRecipient } from './recipient'
 
 vi.mock('@/ee/lib/email/lifecycle-emails', () => ({ sendPaymentFailedEmail: vi.fn() }))
 vi.mock('@/app/api/_services/push.service', () => ({ pushWorkspaceNotice: vi.fn(async () => true) }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => (await import('@rerun/contracts')).RERUN_BRAND }))
 vi.mock('./recipient', () => ({ loadRecipient: vi.fn() }))
+vi.mock('./analytics', () => ({ reportLifecycleEmailSent: vi.fn() }))
 vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_INLINE_MS: 0, alertBanner: vi.fn(async () => 'https://app.rerun.build/og/board?sig=banner') }))
 
 type Tables = { workspaces?: SupabaseResult; workspace_members?: SupabaseResult; lifecycle_emails?: SupabaseResult }
@@ -125,6 +127,13 @@ describe('sendPaymentFailedNotice', () => {
         await sendPaymentFailedNotice(db.client, 1, INVOICE, NOW)
 
         expect(db.writes('lifecycle_emails')[0].payload).toMatchObject({ status: 'failed' })
+        expect(reportLifecycleEmailSent).not.toHaveBeenCalled()
+    })
+
+    it('reports each email that left to PostHog, like the sweep does', async () => {
+        await sendPaymentFailedNotice(database().client, 1, INVOICE, NOW)
+
+        expect(reportLifecycleEmailSent).toHaveBeenCalledWith('owner@example.com', 'payment_failed', 'email_1', 1)
     })
 
     it('skips a workspace an organization runs, whose card it is not', async () => {

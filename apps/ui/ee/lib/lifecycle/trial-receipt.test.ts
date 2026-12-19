@@ -2,12 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { RERUN_BRAND } from '@rerun/contracts'
 import { sendTrialStartedEmail } from '@/ee/lib/email/lifecycle-emails'
 import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
+import { reportLifecycleEmailSent } from './analytics'
 import { loadRecipient } from './recipient'
 import { sendTrialStartedReceipt } from './trial-receipt'
 
 vi.mock('@/ee/lib/email/lifecycle-emails', () => ({ sendTrialStartedEmail: vi.fn() }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => (await import('@rerun/contracts')).RERUN_BRAND }))
 vi.mock('./recipient', () => ({ loadRecipient: vi.fn() }))
+vi.mock('./analytics', () => ({ reportLifecycleEmailSent: vi.fn() }))
 vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_INLINE_MS: 0, emailBoardBanner: vi.fn(async () => undefined) }))
 
 type Tables = { workspaces?: SupabaseResult; workspace_members?: SupabaseResult; users?: SupabaseResult; lifecycle_emails?: SupabaseResult }
@@ -67,6 +69,19 @@ describe('sendTrialStartedReceipt', () => {
         await receipt(db)
 
         expect(sendTrialStartedEmail).not.toHaveBeenCalled()
+        expect(reportLifecycleEmailSent).not.toHaveBeenCalled()
+    })
+
+    it('reports the receipt to PostHog once it left, and not when it did not', async () => {
+        await receipt(database())
+        expect(reportLifecycleEmailSent).toHaveBeenCalledWith('owner@example.com', 'trial_started', 'email_1', 1)
+
+        vi.mocked(reportLifecycleEmailSent).mockClear()
+        vi.mocked(sendTrialStartedEmail).mockResolvedValue({ ok: false, error: 'bounced' })
+        await receipt(database())
+        vi.mocked(sendTrialStartedEmail).mockResolvedValue({ ok: true, id: null, skipped: true })
+        await receipt(database())
+        expect(reportLifecycleEmailSent).not.toHaveBeenCalled()
     })
 
 

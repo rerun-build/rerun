@@ -22,6 +22,7 @@ import { selectSingle } from '@/supabase/supabase-helpers'
 import { formatAmount, type Brand } from '@rerun/contracts'
 import type { Locale } from '@rerun/i18n'
 import { loadRecipient } from './recipient'
+import { reportLifecycleEmailSent } from './analytics'
 import { recordLifecycleEmail } from './store'
 
 const SEQUENCE_KEY = 'payment_failed' as const
@@ -75,6 +76,7 @@ async function tellAdmin(supabase: SupabaseClient<Database>, workspace: NoticeWo
         },
     )
     await recordLifecycleEmail(supabase, { sequenceKey: SEQUENCE_KEY, userId, workspaceId: workspace.id, agentId: null }, result.ok ? 'sent' : 'failed', { invoice_id: invoice.id })
+    if (result.ok && !result.skipped) await reportLifecycleEmailSent(recipient.email, SEQUENCE_KEY, result.id, workspace.id)
 }
 
 async function tellAdmins(supabase: SupabaseClient<Database>, workspace: NoticeWorkspace, invoice: DeclinedInvoice, now: Date): Promise<void> {

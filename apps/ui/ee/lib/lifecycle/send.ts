@@ -5,7 +5,6 @@
 //
 // No 'server-only' anywhere in the import graph, see lib/email/client.ts.
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { captureServer, deterministicUuid } from '@rerun/analytics/server'
 import type { Database } from '@/app/api/database.types'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -54,6 +53,7 @@ import { BOX_DELETION_GRACE_MS, paymentFailedPauseAt } from '@/ee/lib/billing/gr
 import { warmTemplateEmailCards } from '@/lib/templates/email-card'
 import { loadRecommendCandidates, recommendTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
 import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
+import { reportLifecycleEmailSent } from './analytics'
 import type { LifecycleCandidate, LifecycleSnapshot } from './decide'
 import { loadRecipient, type LifecycleRecipient } from './recipient'
 import { LIFECYCLE_SEQUENCES } from './sequences'
@@ -563,12 +563,7 @@ export async function deliverLifecycleEmail(supabase: Client, input: DeliverInpu
     const outcome = await recordSent(supabase, input.candidate, result.id)
     if (outcome === 'duplicate') return { sent: false, reason: 'already recorded' }
 
-    await captureServer(
-        recipient.email,
-        'lifecycle_email_sent',
-        { sequence: input.candidate.sequenceKey, category: LIFECYCLE_SEQUENCES[input.candidate.sequenceKey].category },
-        { uuid: result.id ? deterministicUuid(`lifecycle_email_sent:${result.id}`) : undefined, workspaceId: input.candidate.workspaceId },
-    ).catch(err => console.error('[lifecycle] analytics capture failed', err))
+    await reportLifecycleEmailSent(recipient.email, input.candidate.sequenceKey, result.id, input.candidate.workspaceId)
 
     // The email is out, but without its row the next sweep picks the same candidate and sends it again.
     if (outcome === 'failed') return { sent: false, reason: 'delivered but not recorded, the next sweep may send it again' }
