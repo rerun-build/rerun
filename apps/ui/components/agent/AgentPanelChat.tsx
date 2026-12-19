@@ -319,9 +319,9 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     )
 
     return (
-        <div className={cn('flex flex-col h-full', docked && '[--chat-column:48rem]')}>
+        <div className={cn('flex flex-col h-full', docked && '[--chat-column:48rem] **:data-[slot=chat-footer]:border-t-0')}>
             {docked ? (
-                <div className="flex min-h-12 shrink-0 items-center gap-1 border-b border-border px-2">
+                <div className="flex min-h-12 shrink-0 items-center gap-1 px-2">
                     {headerStart}
                     <div className="min-w-0 flex-1">{openChatsTabs}</div>
                     <Popover open={chats !== null} onOpenChange={open => (open ? onOpenChats?.() : onCloseChats())}>

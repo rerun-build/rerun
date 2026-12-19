@@ -50,7 +50,7 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
     const attentionCount = useMemo(() => sessions.filter(s => s.agentId === selectedAgentId && ATTENTION_STATUSES.has(s.status)).length, [sessions, selectedAgentId])
 
     return (
-        <section aria-label={agent?.name} className="relative flex h-full min-h-0 min-w-0 flex-1 flex-col bg-background">
+        <section aria-label={agent?.name} className="relative isolate m-1.5 flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-shell bg-background shadow-shell [--background:var(--shell-surface)] [--border:var(--shell-line)] md:my-2 md:ms-0 md:me-2">
             {openedAgentIds.map(id => (
                 <div key={id} className={selectedAgentId === id ? 'absolute inset-0 flex flex-col' : 'hidden'}>
                     <AgentPanelChat
@@ -86,7 +86,7 @@ const TAB_WIDTHS = ['w-16', 'w-28']
 function ChatPaneSkeleton() {
     return (
         <div aria-hidden className="flex h-full flex-col">
-            <div className="flex min-h-12 shrink-0 items-center gap-1 border-b border-border px-2">
+            <div className="flex min-h-12 shrink-0 items-center gap-1 px-2">
                 <Skeleton className="size-9 rounded-md" />
                 <div className="flex min-w-0 flex-1 items-center gap-1 px-3">
                     {TAB_WIDTHS.map(width => (
@@ -98,7 +98,7 @@ function ChatPaneSkeleton() {
             <div className="min-h-0 flex-1 overflow-hidden">
                 <SkeletonChat className="mx-auto w-full max-w-[48rem] p-4" />
             </div>
-            <div className="border-t border-border p-3">
+            <div className="px-3 pb-3 md:px-4 md:pb-4">
                 <div className="mx-auto flex max-w-[48rem] flex-col gap-3 rounded-md border border-border p-2.5">
                     <Skeleton className="h-3.5 w-48" />
                     <div className="flex items-center justify-between pt-6">

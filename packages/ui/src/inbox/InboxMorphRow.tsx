@@ -79,7 +79,7 @@ export function InboxMorphRow({ buttonRef, announcement, needs, pulse, reducedMo
                             <InboxIcon className="size-4 shrink-0" />
                             <span className="min-w-0 flex-1 truncate">{t('inbox.needsYouRow')}</span>
                             {needs > 0 && (
-                                <span className="relative flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-medium text-white tabular-nums">
+                                <span className="relative flex h-[18px] min-w-[18px] shrink-0 items-center justify-center rounded-md bg-destructive/12 px-1.5 text-[11px] font-semibold text-destructive tabular-nums">
                                     {pulse > 0 && !reducedMotion && (
                                         <motion.span
                                             key={pulse}
@@ -87,7 +87,7 @@ export function InboxMorphRow({ buttonRef, announcement, needs, pulse, reducedMo
                                             initial={{ opacity: 0.8, scale: 1 }}
                                             animate={{ opacity: 0, scale: 1.8 }}
                                             transition={{ duration: 0.8, ease: 'easeOut' }}
-                                            className="pointer-events-none absolute inset-0 rounded-full border border-destructive"
+                                            className="pointer-events-none absolute inset-0 rounded-md border border-destructive"
                                         />
                                     )}
                                     {needs}

@@ -24,7 +24,7 @@ type AgentChatFooterProps = {
 /** The bottom of a coworker's conversation: the unread alert, the routine offer, the pinned skill proposals, the live call, and the field. */
 export function AgentChatFooter({ agentId, alert, proposals, routineOffer, meeting, field }: AgentChatFooterProps) {
     return (
-        <div className="border-t border-border p-3 *:mx-auto *:max-w-[var(--chat-column,none)]">
+        <div data-slot="chat-footer" className="border-t border-border p-3 *:mx-auto *:max-w-[var(--chat-column,none)]">
             <AnimatePresence initial={false}>
                 {alert && (
                     <motion.div key="alert" {...SLIDE} className="overflow-hidden">

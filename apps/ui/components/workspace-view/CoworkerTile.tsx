@@ -4,7 +4,9 @@ import { formatNumber, shortRelativeTime } from '@rerun/i18n/format'
 import { coworkerLine, type MachineTransition } from '@rerun/contracts'
 import { useCoworkerPortraits } from '@rerun/ui/inbox'
 import { AgentBuddy, type BuddyMood } from '@rerun/ui/iso-grid'
+import { TRANSITION } from '@rerun/ui/motion'
 import { StatusDot } from '@rerun/ui/primitives'
+import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
@@ -80,7 +82,9 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
 
     const tile = (
         <TileMenu agent={agent} actions={actions} onOpenChange={setMenuOpen}>
-            <div className={cn('group relative flex items-center rounded-lg transition-colors', selected ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60')}>
+            <div className={cn('group relative isolate flex items-center rounded-lg transition-colors', selected ? 'text-accent-foreground' : 'hover:bg-accent')}>
+                {/* One chip for the whole list: it glides from the coworker left to the one opened. */}
+                {selected && <motion.span aria-hidden layoutId="coworker-selection" transition={TRANSITION.base} className="absolute inset-0 -z-10 rounded-lg bg-shell-selected shadow-shell-selected" />}
                 <button type="button" onClick={onOpen} aria-current={selected ? 'true' : undefined} className={cn('flex min-w-0 flex-1 items-center text-start', large ? 'gap-4 py-[17px] pe-12 ps-5' : 'gap-3 py-2.5 pe-1 ps-2')}>
                     <span className="relative flex shrink-0 items-center justify-center" style={{ width: avatarSize, height: avatarSize }}>
                         {avatar ? avatar(avatarSize) : <AgentBuddy agentId={agent.id} mood={whiteLabel ? (RING_OF[state] ?? 'idle') : paused || state === 'asleep' ? 'asleep' : 'idle'} size={avatarSize} animated={!whiteLabel} facing="right" />}

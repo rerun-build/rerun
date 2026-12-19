@@ -13,7 +13,6 @@ import { SimpleSidebar } from '@/components/workspace-view/SimpleSidebar'
 import { useDetailsBesideChat, useDetailsColumn, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { useAgentSheetView, type AgentSheetRequest } from '@/hooks/useAgentSheetView'
-import { cn } from '@/lib/utils'
 import { FOREMAN_OPENED, SIMPLE_LIST_WIDTH, initialOpenOf } from '@/lib/workspace-view'
 import { useBoardStore } from '@/stores/board.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
@@ -131,10 +130,10 @@ export function SimpleWorkspace() {
     const changeChats = useCallback((filter: ChatsFilter | null) => setChatsOf(filter && selectedAgentId ? { agentId: selectedAgentId, filter } : null), [selectedAgentId])
 
     return (
-        <div className="relative flex h-full min-h-0 w-full overflow-hidden">
+        <div className="relative flex h-full min-h-0 w-full overflow-hidden bg-shell-frame">
             {/* Its widths are the list's track in BoardChatSplit, where the Chief of Staff takes the rest. */}
-            {/* With the Chief of Staff in the middle the card is the list's width: its own edge is the line. */}
-            <div ref={listRef} className={cn('relative h-full w-[var(--simple-list-w,18rem)] shrink-0 bg-sidebar', !foremanInCenter && 'border-e border-border')}>
+            {/* On the frame: what hovers there takes the frame's own step, not the surface's grey. */}
+            <div ref={listRef} className="relative h-full w-[var(--simple-list-w,18rem)] shrink-0 [--accent:var(--shell-hover)] [--sidebar:var(--shell-frame)]">
                 <SimpleSidebar onOpenCoworker={openCoworker} actionsFor={menu.actionsFor} />
                 <SidePanelResizeHandle panelRef={listRef} config={SIMPLE_LIST_WIDTH} widthVar="--simple-list-w" edge="right" varTarget={splitOf} />
             </div>

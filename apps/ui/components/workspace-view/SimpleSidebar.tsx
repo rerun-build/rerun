@@ -101,7 +101,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     return (
         <aside className="flex h-full min-h-0 w-full flex-col">
             {/* As tall as the chat's tabs beside it, so both lines run as one. */}
-            <div className="flex h-12 shrink-0 items-center border-b border-border px-2">
+            <div className="flex h-12 shrink-0 items-center px-2">
                 <WorkspaceSwitcher placement="column" />
             </div>
 
@@ -231,7 +231,7 @@ function SidebarFoot() {
     const label = profile?.name || accountLabel(authUser?.email) || tMenu('account')
 
     return (
-        <div className="border-t border-border px-3 py-2">
+        <div className="px-3 py-2">
             <div className="flex flex-col gap-2 pb-2 empty:hidden max-sm:hidden">
                 <RewindCornerCard className="w-full" />
                 <WhatsNewCornerCard className="w-full" />
