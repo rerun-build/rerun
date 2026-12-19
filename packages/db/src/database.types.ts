@@ -846,6 +846,61 @@ export type Database = {
           },
         ]
       }
+      coworker_shares: {
+        Row: {
+          agent_id: string
+          created_at: string
+          created_by: string | null
+          published_at: string | null
+          referral_code: string | null
+          slug: string
+          stats: Json | null
+          workspace_id: number
+        }
+        Insert: {
+          agent_id: string
+          created_at?: string
+          created_by?: string | null
+          published_at?: string | null
+          referral_code?: string | null
+          slug: string
+          stats?: Json | null
+          workspace_id: number
+        }
+        Update: {
+          agent_id?: string
+          created_at?: string
+          created_by?: string | null
+          published_at?: string | null
+          referral_code?: string | null
+          slug?: string
+          stats?: Json | null
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coworker_shares_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: true
+            referencedRelation: "agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coworker_shares_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coworker_shares_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       creator_accounts: {
         Row: {
           charges_enabled: boolean

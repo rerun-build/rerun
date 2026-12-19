@@ -79,9 +79,10 @@ export async function listUsageRuns(conn: EngineConnection, query: UsageRunsQuer
 // A year of a busy machine is a lot of rows to add up: the Rewind waits longer than a usual call.
 const REWIND_TIMEOUT_MS = 45_000
 
-// What every coworker of the machine did in a window, for the yearly Rewind.
+// What every coworker of the machine did in a window, for the yearly Rewind, or one of them for its
+// share card.
 export async function readEngineRewind(conn: EngineConnection, query: EngineRewindQuery): Promise<EngineRewind> {
-    const qs = new URLSearchParams({ from: query.from, to: query.to })
+    const qs = new URLSearchParams({ from: query.from, to: query.to, ...(query.agentId ? { agentId: query.agentId } : {}) })
     return request(conn, `/rewind?${qs}`, { method: 'GET', signal: AbortSignal.timeout(REWIND_TIMEOUT_MS) }, d => engineRewindSchema.parse(d))
 }
 

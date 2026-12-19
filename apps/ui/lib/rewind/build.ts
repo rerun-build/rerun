@@ -7,7 +7,7 @@ import { REWIND_MIN_RUNS } from './period'
 const HOUR_MS = 3_600_000
 const MINUTE_MS = 60_000
 // About six characters to a word, space included, in the languages the coworkers write in.
-const CHARS_PER_WORD = 6
+export const CHARS_PER_WORD = 6
 // The title the engine gives a conversation nobody named.
 const UNTITLED_SESSION = 'Untitled'
 
@@ -26,7 +26,7 @@ export function rewindWindow(year: number, timezone: string, now: Date = new Dat
 const pad = (value: number) => String(value).padStart(2, '0')
 
 // Runs per hour of the day and per day, moved from the engine's UTC hours into the workspace's zone.
-function localHours(hours: EngineRewind['hours'], timezone: string): { hourly: number[]; busiestDay: RewindYear['busiestDay'] } {
+export function localHours(hours: EngineRewind['hours'], timezone: string): { hourly: number[]; busiestDay: RewindYear['busiestDay'] } {
     const hourly = Array.from({ length: 24 }, () => 0)
     const days = new Map<string, number>()
     for (const { hour, runs } of hours) {
