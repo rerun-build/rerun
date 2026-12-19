@@ -136,6 +136,13 @@ describe('mergeRunStream', () => {
         expect(captured.messageMetadata!({ part: { type: 'text-delta', text: 'hi' } })).toBeUndefined()
         expect(captured.messageMetadata!({ part: { type: 'finish', totalUsage: {} } })).toBeUndefined()
     })
+
+    it('stamps the end of the turn with what every step of it spent', () => {
+        const { run, writer, captured } = fakeRun([], undefined, { provider: 'rerun', model: 'rerun-max' })
+        mergeRunStream(writer, run)
+
+        expect(captured.messageMetadata!({ part: { type: 'finish', totalUsage: { inputTokens: 900, outputTokens: 60, totalTokens: 960 } } })).toEqual({ turnTokens: 960 })
+    })
 })
 
 describe('cutOffWhenSettled edge cases', () => {

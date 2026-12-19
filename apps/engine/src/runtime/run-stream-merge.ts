@@ -174,6 +174,8 @@ function attemptStream(run: AgentRun): ReadableStream<UIMessageChunk> {
                             const context = run.contextUsage?.()
                             return { ...meta, usage: context ? { ...usage, context } : usage }
                         }
+                        // A step's usage is that step's alone: what the whole turn spent comes with its end.
+                        if (part.type === 'finish' && typeof part.totalUsage.totalTokens === 'number') return { turnTokens: part.totalUsage.totalTokens }
                         return undefined
                     },
                 }),
