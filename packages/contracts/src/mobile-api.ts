@@ -28,6 +28,7 @@ import { brainSkillUpdateSchema } from './skill.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
+import { markWhatsNewSeenSchema, whatsNewFeedSchema, whatsNewQuerySchema } from './whats-new.js'
 import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
 import { freeMachineStorageRequestSchema, machineStorageQuerySchema, machineStorageViewSchema } from './storage.js'
 import {
@@ -432,6 +433,10 @@ export const mobileApi = {
     // and one more show, kept before it opens and refused while the last one is too recent.
     getPlanNudge: hubEndpoint({ method: 'GET', path: '/api/v1/plan-nudge', response: planNudgeStateSchema }),
     recordPlanNudgeShown: hubEndpoint({ method: 'POST', path: '/api/v1/plan-nudge', response: planNudgeRecordSchema }),
+
+    // The What's new sheet: the announcements written for the phone, and the cursor of what was read there.
+    getWhatsNew: hubEndpoint({ method: 'GET', path: '/api/v1/changelog', query: whatsNewQuerySchema, response: whatsNewFeedSchema }),
+    markWhatsNewSeen: hubEndpoint({ method: 'POST', path: '/api/v1/changelog/seen', body: markWhatsNewSeenSchema, response: 'none' }),
 
     getOnboarding: hubEndpoint({ method: 'GET', path: '/api/v1/onboarding', response: onboardingStateSchema }),
     saveOnboardingIntake: hubEndpoint({ method: 'POST', path: '/api/v1/onboarding/intake', body: foremanIntakeSchema, response: 'none', status: 200 }),
