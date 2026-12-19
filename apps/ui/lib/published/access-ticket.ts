@@ -11,9 +11,9 @@ export type AccessClaims = { slug: string; v: number; grant: AccessGrant; sub: s
 
 type Kind = 'ticket' | 'cookie'
 
-export const ACCESS_TICKET_TTL_MS = 60_000
-export const MEMBER_COOKIE_TTL_MS = 12 * 60 * 60_000
-export const GUEST_COOKIE_TTL_MS = 7 * 24 * 60 * 60_000
+const ACCESS_TICKET_TTL_MS = 60_000
+const MEMBER_COOKIE_TTL_MS = 12 * 60 * 60_000
+const GUEST_COOKIE_TTL_MS = 7 * 24 * 60 * 60_000
 
 function secret(): string {
     const value = process.env.PUBLISHED_ACCESS_SECRET

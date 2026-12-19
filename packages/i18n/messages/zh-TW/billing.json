@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "無法載入您的發票",
-            "title": "發票",
-            "empty": "尚無發票。",
             "status": {
                 "draft": "草稿",
                 "open": "未付款",

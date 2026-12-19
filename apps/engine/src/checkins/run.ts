@@ -18,8 +18,8 @@ import { fetchCheckinBrief } from './brief.js'
 import { listReports, parseCheckinLog, writeCheckinLog } from './log.js'
 import { buildCheckinMessage } from './message.js'
 
-export const CHECKIN_SLUG = 'checkin'
-export const CHECKIN_NAME = 'Check-in'
+const CHECKIN_SLUG = 'checkin'
+const CHECKIN_NAME = 'Check-in'
 
 export type StartedCheckin = { runId: string; sessionId: string }
 

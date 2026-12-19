@@ -4,11 +4,11 @@ export type PulseDecision = 'checkin' | 'skip' | 'ask'
 
 const HOUR_MS = 60 * 60_000
 // A workspace this young gets a check-in every day: it is when the Chief of Staff shows what it can do.
-export const GUARANTEED_DAYS = 14
+const GUARANTEED_DAYS = 14
 // Past this without a check-in, one happens whatever the digest says.
-export const WEEKLY_DAYS = 7
+const WEEKLY_DAYS = 7
 // Nobody has written for this long: the workspace is left alone.
-export const DORMANT_DAYS = 30
+const DORMANT_DAYS = 30
 // Two pulses never land closer than this. What woke the Chief of Staff in between, someone asking or
 // one of its own promises, does not count.
 const MIN_GAP_HOURS = 20

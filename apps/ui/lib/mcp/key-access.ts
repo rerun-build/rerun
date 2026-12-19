@@ -138,7 +138,7 @@ export function withAnnotations<T extends { name: string }>(defs: readonly T[]):
 
 type KeyReach = Pick<AuthenticatedApiKey, 'scope' | 'toolAccess'>
 
-export function isScopedKey(key: Pick<AuthenticatedApiKey, 'scope'>): boolean {
+function isScopedKey(key: Pick<AuthenticatedApiKey, 'scope'>): boolean {
     return key.scope === 'read_only' || key.scope === 'custom'
 }
 

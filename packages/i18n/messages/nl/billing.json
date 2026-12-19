@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "Kan je facturen niet laden",
-            "title": "Facturen",
-            "empty": "Nog geen factuur.",
             "status": {
                 "draft": "Concept",
                 "open": "Open",

@@ -70,8 +70,6 @@
         },
         "invoices": {
             "loadFailed": "Deine Rechnungen konnten nicht geladen werden",
-            "title": "Rechnungen",
-            "empty": "Noch keine Rechnung.",
             "status": {
                 "draft": "Entwurf",
                 "open": "Offen",
