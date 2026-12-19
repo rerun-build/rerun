@@ -2,17 +2,22 @@ import { z } from 'zod'
 
 import { coworkerLookSchema } from './coworker-look.js'
 
-// GET /rewind on the engine: what every coworker of the machine did in [from, to). Hours are
-// counted in UTC: the hub moves them into the workspace's time zone.
+// GET /rewind on the engine: what every coworker of the machine did in [from, to), or only the one
+// `agentId` names (the card of a shared coworker). Hours are counted in UTC: the hub moves them into
+// the workspace's time zone.
 export const engineRewindQuerySchema = z.object({
     from: z.string().datetime(),
     to: z.string().datetime(),
+    agentId: z.string().min(1).optional(),
 })
 export type EngineRewindQuery = z.infer<typeof engineRewindQuerySchema>
 
 export const engineRewindSchema = z.object({
     from: z.string(),
     to: z.string(),
+    // The coworker the numbers were read for: absent from an engine older than the filter, which
+    // answered for every coworker of the machine instead.
+    agentId: z.string().optional(),
     coworkers: z.array(
         z.object({
             agentId: z.string(),

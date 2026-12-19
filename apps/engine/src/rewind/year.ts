@@ -142,8 +142,9 @@ async function filesWritten(window: Window): Promise<number> {
     return numberOf(result.rows[0]?.files)
 }
 
-// What every coworker of the machine did in the window, for the yearly Rewind of the workspace.
-export async function readRewind(agentIds: string[], window: Window): Promise<EngineRewind> {
+// What the coworkers did in the window: all of them for the yearly Rewind of the workspace, one for
+// its share card. The Brain's files belong to the workspace, not to a coworker: `files: false` leaves them out.
+export async function readRewind(agentIds: string[], window: Window, { files = true }: { files?: boolean } = {}): Promise<EngineRewind> {
     const years = await Promise.all(agentIds.filter(systemDbExists).map(agentId => readCoworkerYear(agentId, window)))
 
     const hours = new Map<string, number>()
@@ -167,7 +168,7 @@ export async function readRewind(agentIds: string[], window: Window): Promise<En
         apps: [...apps].sort(([, a], [, b]) => b - a).map(([slug, calls]) => ({ slug, calls })),
         pagesRead: years.reduce((sum, year) => sum + year.pagesRead, 0),
         textChars: years.reduce((sum, year) => sum + year.textChars, 0),
-        filesWritten: await filesWritten(window),
+        filesWritten: files ? await filesWritten(window) : 0,
         memory,
         firstRunAt: firstRuns.length ? firstRuns.sort()[0] : null,
     }

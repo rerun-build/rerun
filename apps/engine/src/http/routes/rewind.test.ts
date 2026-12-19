@@ -137,6 +137,22 @@ describe('GET /rewind', () => {
         expect(body.firstRunAt).toBe('2025-12-31T23:00:00.000Z')
     })
 
+    it('reads one coworker alone when the hub names it, and says which', async () => {
+        const { status, body } = await rewind({ ...YEAR, agentId: 'quill' })
+        expect(status).toBe(200)
+        expect(body.agentId).toBe('quill')
+        expect(body.coworkers).toEqual([expect.objectContaining({ agentId: 'quill', runs: 1 })])
+        expect(body.apps).toEqual([])
+        expect(body.textChars).toBe(300)
+        expect(body.filesWritten).toBe(0)
+        expect(body.firstRunAt).toBe('2026-03-14T10:05:00.000Z')
+        expect((await rewind()).body.agentId).toBeUndefined()
+    })
+
+    it('answers 404 for a coworker the machine does not have', async () => {
+        expect((await rewind({ ...YEAR, agentId: 'ghost' })).status).toBe(404)
+    })
+
     it('refuses a window that ends before it starts', async () => {
         const { status } = await rewind({ from: YEAR.to, to: YEAR.from })
         expect(status).toBe(400)

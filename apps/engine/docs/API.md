@@ -2238,11 +2238,16 @@ never reached the model counts in `runCount` with no tokens.
 { "buckets": [ { "day": "2026-11-15", "model": "claude-sonnet-4-6", "inputTokens": 12000, "outputTokens": 3400, "cachedInputTokens": 0, "reasoningTokens": 0, "totalTokens": 15400, "costMicros": 18300, "runCount": 7 } ] }
 ```
 
-### `GET /rewind?from=&to=`
+### `GET /rewind?from=&to=&agentId=`
 
 What every agent of the machine did between `from` and `to` (ISO datetimes, required), for the
 yearly Rewind of the workspace. An engine from before it answers `404`. A window that ends before it
 starts answers `400 { "error": "invalid rewind window" }`. Read only: nothing is kept.
+
+`agentId` keeps only that agent, for the cards of a shared coworker: the answer then carries
+`agentId` back, leaves `filesWritten` at `0`, and an agent the machine does not have answers
+`404 { "error": "agent not found" }`. An engine from before the filter ignores it and answers for
+every agent, without `agentId`.
 
 - `coworkers`: the agents with at least one run, with `runs`, `workMs` (the time their steps took; a
   run whose steps carry no time counts from its start to its end, at most two hours, so a wait for a
