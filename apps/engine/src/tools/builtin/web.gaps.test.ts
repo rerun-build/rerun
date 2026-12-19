@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
 import type { RunContext } from '../../runtime/context.js'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-web-gaps-'))
 
@@ -39,7 +40,7 @@ function ctxWith(env: Record<string, string> = {}, abortSignal?: AbortSignal) {
 const withoutSavedLine = (text: string): string => text.replace(/\nSaved whole: [^\n]*/, '')
 
 async function call(ctx: ReturnType<typeof ctxWith>, name: string, args: Record<string, unknown>, timeoutMs?: number): Promise<string> {
-    return withoutSavedLine((await (webTools(ctx, timeoutMs)[name] as any).execute(args, { toolCallId: 'call-1', messages: [] })) as string)
+    return withoutSavedLine((await runTool(webTools(ctx, timeoutMs)[name], args, { toolCallId: 'call-1', messages: [] })) as string)
 }
 
 afterEach(() => {
@@ -170,7 +171,7 @@ describe('download', () => {
 
 describe('web_fetch saving the page', () => {
     async function fetchSaved(url: string, raw = false): Promise<string> {
-        return (await (webTools(ctxWith()).web_fetch as any).execute({ url, raw }, { toolCallId: 'call-1', messages: [] })) as string
+        return (await runTool(webTools(ctxWith()).web_fetch, { url, raw }, { toolCallId: 'call-1', messages: [] })) as string
     }
 
     it('keeps the HTML as served in the workspace and says where, right under the status', async () => {

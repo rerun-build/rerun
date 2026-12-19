@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-shell-env-'))
 process.env.RERUN_API_KEY = 'engine-space-key'
@@ -18,7 +19,7 @@ type Options = Parameters<Runner>[1]
 async function optionsSeenBy(agentEnv: Record<string, string>, tools: Record<string, boolean> = {}): Promise<Options> {
     const run = vi.fn<Runner>(async () => ({ stdout: '', stderr: '' }))
     const ctx = { agent: { id: 'env-agent', env: agentEnv, config: agentConfigSchema.parse({ name: 'env', tools }) }, sessionId: 's', logger: { warn() {} }, hostBreaker: new HostBreaker() } as any
-    await (shellTools(ctx, run).shell_exec as any).execute({ command: 'env', timeoutMs: 1000 }, { toolCallId: 'c', messages: [] })
+    await runTool(shellTools(ctx, run).shell_exec, { command: 'env', timeoutMs: 1000 }, { toolCallId: 'c', messages: [] })
     return run.mock.calls[0][1]
 }
 

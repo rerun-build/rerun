@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-verbosity-'))
 
@@ -29,7 +30,7 @@ beforeEach(async () => {
 describe('verbosity_set', () => {
     it('persists the new level without touching the rest of the config', async () => {
         const tools = selfTools(ctxWith({ enabled: true }))
-        const message = (await (tools.verbosity_set as any).execute({ level: 'minimal', reason: 'The user asked for shorter answers.' }, {} as any)) as string
+        const message = (await runTool(tools.verbosity_set, { level: 'minimal', reason: 'The user asked for shorter answers.' }, {})) as string
         expect(message).toContain('minimal')
         expect(await readVerbosity()).toBe('minimal')
 

@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
 import type { RunContext } from '../../runtime/context.js'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-vision-'))
 
@@ -51,7 +52,7 @@ function ctxWith(abortSignal?: AbortSignal) {
 }
 
 async function analyze(ctx: ReturnType<typeof ctxWith>, imagePath: string, timeoutMs?: number): Promise<string> {
-    return (await (visionTools(ctx, timeoutMs).vision_analyze as any).execute({ imagePath, prompt: 'What is it?' }, { toolCallId: 'call-1', messages: [] })) as string
+    return (await runTool(visionTools(ctx, timeoutMs).vision_analyze, { imagePath, prompt: 'What is it?' }, { toolCallId: 'call-1', messages: [] })) as string
 }
 
 function sentImage(): { data: Uint8Array; mediaType: string } {

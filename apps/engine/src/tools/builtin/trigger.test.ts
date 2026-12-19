@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-triggers-'))
 process.env.RERUN_DATA_DIR = dataDir
@@ -17,7 +18,7 @@ const slug = 'incoming-lead'
 const BODY = ['Handle the incoming lead.', '', '1. Qualify the payload.', '2. Create the CRM record.'].join('\n')
 
 async function run(name: string, args: Record<string, unknown>): Promise<string> {
-    return (await (tools[name] as any).execute(args, {} as any)) as string
+    return (await runTool(tools[name], args, {})) as string
 }
 
 beforeEach(async () => {

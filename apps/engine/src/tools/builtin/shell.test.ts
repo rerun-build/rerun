@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-shell-'))
 
@@ -19,7 +20,7 @@ function ctxWith() {
 }
 
 async function exec(ctx: ReturnType<typeof ctxWith>, run: Runner, command: string): Promise<string> {
-    return (await (shellTools(ctx, run).shell_exec as any).execute({ command, timeoutMs: 120_000 }, { toolCallId: 'call-1', messages: [] })) as string
+    return (await runTool(shellTools(ctx, run).shell_exec, { command, timeoutMs: 120_000 }, { toolCallId: 'call-1', messages: [] })) as string
 }
 
 function failure(code: number, stderr: string): Error {

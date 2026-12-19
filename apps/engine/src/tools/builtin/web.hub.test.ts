@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
 import type { RunContext } from '../../runtime/context.js'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-web-hub-'))
 
@@ -39,11 +40,11 @@ function ctxWith(env: Record<string, string> = {}) {
 const withoutSavedLine = (text: string): string => text.replace(/\nSaved whole: [^\n]*/, '')
 
 async function search(ctx: ReturnType<typeof ctxWith>, args: Record<string, unknown>): Promise<string> {
-    return (await (webTools(ctx).web_search as any).execute(args, { toolCallId: 'call-1', messages: [] })) as string
+    return (await runTool(webTools(ctx).web_search, args, { toolCallId: 'call-1', messages: [] })) as string
 }
 
 async function fetchPage(ctx: ReturnType<typeof ctxWith>, url: string, raw = false): Promise<string> {
-    return withoutSavedLine((await (webTools(ctx).web_fetch as any).execute({ url, raw }, { toolCallId: 'call-1', messages: [] })) as string)
+    return withoutSavedLine((await runTool(webTools(ctx).web_fetch, { url, raw }, { toolCallId: 'call-1', messages: [] })) as string)
 }
 
 const HUB_FETCH_URL = 'https://hub.example.test/api/fetch'
@@ -129,7 +130,7 @@ describe('web_fetch saving the hub page', () => {
 
         await fetchPage(ctxWith(), 'https://mometic.test/')
         refuse = true
-        const out = (await (webTools(ctxWith()).web_fetch as any).execute({ url: 'https://mometic.test/', raw: false }, { toolCallId: 'call-1', messages: [] })) as string
+        const out = (await runTool(webTools(ctxWith()).web_fetch, { url: 'https://mometic.test/', raw: false }, { toolCallId: 'call-1', messages: [] })) as string
 
         expect(out).toContain("(read through Rerun: the site answered 403 to Rerun's reader, not proof that Google or visitors get the same)\nSaved whole: .rerun/pages/mometic.test/index.rendered.html")
         const dir = resolve(workspaceDir('surfer'), '.rerun/pages/mometic.test')
@@ -140,7 +141,7 @@ describe('web_fetch saving the hub page', () => {
     it('keeps the markdown when the hub sends no HTML', async () => {
         mockFetch(url => (url === HUB_FETCH_URL ? Response.json({ markdown: '# Reviews' }) : new Response('nope', { status: 403 })))
 
-        const out = (await (webTools(ctxWith()).web_fetch as any).execute({ url: 'https://refuser.test/reviews', raw: false }, { toolCallId: 'call-1', messages: [] })) as string
+        const out = (await runTool(webTools(ctxWith()).web_fetch, { url: 'https://refuser.test/reviews', raw: false }, { toolCallId: 'call-1', messages: [] })) as string
 
         expect(out).toContain("(read through Rerun: the site answered 403 to Rerun's reader, not proof that Google or visitors get the same)\nSaved whole: .rerun/pages/refuser.test/reviews.rendered.md")
         expect(await readFile(resolve(workspaceDir('surfer'), '.rerun/pages/refuser.test/reviews.rendered.md'), 'utf8')).toBe('# Reviews')

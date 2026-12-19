@@ -9,9 +9,9 @@ import { serveAcpBridge, type AcpBridge } from './acp-bridge.js'
 //   goes on; `tool_result_wait` waits for it, as long as the run lasts;
 // - a result past 10 KiB, or an image, is saved to a file instead of being read: the text is cut
 //   below that here and saved whole in the workspace, for `tool_result_read` to read on.
-export const AGY_TOOL_ANSWER_MS = 165_000
+const AGY_TOOL_ANSWER_MS = 165_000
 export const AGY_RESULT_MAX_BYTES = 9_000
-export const AGY_WAIT_MS = 150_000
+const AGY_WAIT_MS = 150_000
 
 export type AgyBridge = AcpBridge
 

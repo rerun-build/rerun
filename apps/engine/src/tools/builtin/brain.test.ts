@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-brain-tool-'))
 process.env.RERUN_API_KEY = ''
@@ -18,7 +19,7 @@ const ctxFor = (id: string, name: string) => ({ agent: { id, config: { name } },
 const tools = brainTools(ctxFor('agent-sales', 'Sales'))
 const otherTools = brainTools(ctxFor('agent-support', 'Support'))
 
-const call = (set: typeof tools, name: string, args: Record<string, unknown>) => (set[name] as any).execute(args, { toolCallId: 'c', messages: [] }) as Promise<string>
+const call = (set: typeof tools, name: string, args: Record<string, unknown>) => runTool(set[name], args, { toolCallId: 'c', messages: [] }) as Promise<string>
 const propose = (set: typeof tools, args: Record<string, unknown>) =>
     call(set, 'brain_propose', { title: 'Pricing', headline: 'Starter costs more', highlights: [{ label: 'Starter', before: '49', after: '59' }], type: 'offering', reason: 'Price changed', sources: ['told by the user in chat'], baseHash: null, ...args })
 
@@ -176,7 +177,7 @@ describe('the company brain section once pages exist', () => {
 describe('shared_ tools', () => {
     it('cannot reach the brain folder, which only changes through a review', async () => {
         const shared = sharedTools({ agent: { id: 'agent-sales' } } as any)
-        await expect((shared.shared_write as any).execute({ path: '../brain/pricing.md', content: 'hacked' }, { toolCallId: 'c', messages: [] })).rejects.toThrow(/escapes the root/)
+        await expect(runTool(shared.shared_write, { path: '../brain/pricing.md', content: 'hacked' }, { toolCallId: 'c', messages: [] })).rejects.toThrow(/escapes the root/)
         expect((await readPageFile('pricing'))!.content).not.toBe('hacked')
     })
 })
@@ -322,7 +323,7 @@ describe('a coworker filing what it adds under its Box', () => {
     it('lists the pages and files of its Box first in its prompt', async () => {
         await setAgentBoxes({ 'agent-seo': 'box-marketing' })
         const shared = sharedTools(marketing)
-        await (shared.shared_write as any).execute({ path: 'seo/keywords.csv', content: 'agency,ai' }, { toolCallId: 'c', messages: [] })
+        await runTool(shared.shared_write, { path: 'seo/keywords.csv', content: 'agency,ai' }, { toolCallId: 'c', messages: [] })
         expect(await listFileMeta()).toEqual(expect.arrayContaining([expect.objectContaining({ path: 'seo/keywords.csv', createdBy: 'agent:seo-writer', spaceId: 'box-marketing' })]))
         const section = await buildBrainSection(false, 'agent-seo')
         expect(section).toContain('Filed under your Box, read these first:\n- [[seo-plan]] SEO plan (priorities) #seo #q1')

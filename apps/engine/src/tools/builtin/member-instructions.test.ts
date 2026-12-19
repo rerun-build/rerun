@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { runTool } from '../__fixtures__/run-tool.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-member-instructions-tool-'))
 
@@ -16,7 +17,7 @@ const coworker = { id: 'scout', config: { kind: 'agent' } }
 
 const contextOf = (overrides: Partial<RunContext>) => ({ agent: foreman, author: { id: 'u-ana', name: 'Ana' }, ...overrides }) as RunContext
 
-const call = (ctx: RunContext, instructions: string) => (memberInstructionsTools(ctx)[SAVE_INSTRUCTIONS_TOOL] as any).execute({ instructions }, { toolCallId: 'c', messages: [] })
+const call = (ctx: RunContext, instructions: string) => runTool(memberInstructionsTools(ctx)[SAVE_INSTRUCTIONS_TOOL], { instructions }, { toolCallId: 'c', messages: [] })
 
 describe('save_instructions', () => {
     it('saves the instructions of the person who wrote the turn', async () => {
