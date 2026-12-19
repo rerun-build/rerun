@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# time} other {# times}}",
+        "hours": "{hours} h",
+        "hour": "{hour} h",
+        "runs": "{runs, plural, one {# task} other {# tasks}}",
+        "weeks": "{weeks, plural, one {# week} other {# weeks}} at 35 h",
+        "sinceDay": "Since {since}",
+        "ofWork": "of work",
+        "favouriteHour": "Their favourite hour",
+        "recruit": "Hire your AI coworker",
+        "voice": {
+            "portrait": "Hi, I'm {name}, {owner}'s AI coworker. {job}",
+            "start": "Hi, I'm {name}. {job}",
+            "work": "Since {since}, I've worked {hours} hours for {owner}. Not one coffee break.",
+            "apps": "My favourite tools. {app}, I open it {count, plural, one {# time} other {# times}}. At least.",
+            "hour": "{mood} My hour: {hour} h.",
+            "invite": "I work for {owner}. Yours is waiting on {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "On probation",
+            "me": "I just got here, and I can't wait."
+        },
+        "concierge": {
+            "title": "Palace concierge",
+            "me": "If I were a job, I'd be a palace concierge."
+        },
+        "closer": {
+            "title": "Star salesperson",
+            "me": "If I were a job, I'd be a star salesperson."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "If I were a job, I'd be a community manager."
+        },
+        "detective": {
+            "title": "Private detective",
+            "me": "If I were a job, I'd be a private detective."
+        },
+        "rightHand": {
+            "title": "Right hand",
+            "me": "If I were a job, I'd be the right hand."
+        },
+        "cfo": {
+            "title": "Chief financial officer",
+            "me": "If I were a job, I'd be the CFO."
+        },
+        "engineer": {
+            "title": "On-call engineer",
+            "me": "If I were a job, I'd be the on-call engineer."
+        },
+        "analyst": {
+            "title": "Analyst",
+            "me": "If I were a job, I'd be an analyst."
+        },
+        "writer": {
+            "title": "Writer",
+            "me": "If I were a job, I'd be a writer."
+        },
+        "swissKnife": {
+            "title": "Swiss army knife",
+            "me": "If I were a job, I'd be a Swiss army knife."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Early bird",
+            "me": "Everything's done before your coffee."
+        },
+        "morning": {
+            "title": "Morning person",
+            "me": "Flat out from the moment we open."
+        },
+        "lunch": {
+            "title": "No lunch break",
+            "me": "The lunch rush is my moment."
+        },
+        "afternoon": {
+            "title": "Busy afternoons",
+            "me": "The afternoon slump? Never heard of it."
+        },
+        "evening": {
+            "title": "Overtime",
+            "me": "When you head home, I get going."
+        },
+        "night": {
+            "title": "Night owl",
+            "me": "While you sleep, I work."
+        }
+    },
+    "page": {
+        "kicker": "{owner}'s AI coworker",
+        "title": "Meet {name}",
+        "body": "{hours} hours of work and {runs, plural, one {# task} other {# tasks}} since {since}.",
+        "bodyNew": "Started {days, plural, one {# day} other {# days}} ago.",
+        "invite": "{owner} invites you",
+        "gift": "One month of {brand} Pro, on us.",
+        "create": "Create my coworker",
+        "discover": "Discover {brand}",
+        "previous": "Previous card",
+        "next": "Next card",
+        "story": "{name}'s story",
+        "job": "If it were a job: {title}.",
+        "goneTitle": "This page is no longer shared"
+    }
+}

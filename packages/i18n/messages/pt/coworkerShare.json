@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# vez} many {# vezes} other {# vezes}}",
+        "hours": "{hours} h",
+        "hour": "{hour} h",
+        "runs": "{runs,plural,one{# tarefa}many{# tarefas}other{# tarefas}}",
+        "weeks": "{weeks, plural, one {# semana} many {# semanas} other {# semanas}} de 35 h",
+        "sinceDay": "Desde {since}",
+        "ofWork": "de trabalho",
+        "favouriteHour": "A hora favorita",
+        "recruit": "Contrate seu coworker com IA",
+        "voice": {
+            "portrait": "Oi, eu sou {name}, o coworker com IA de {owner}. {job}",
+            "start": "Oi, eu sou {name}. {job}",
+            "work": "Desde {since}, trabalhei {hours} horas para {owner}. Nenhuma pausa para o café.",
+            "apps": "Minhas ferramentas favoritas. {app}, abro {count, plural, one {# vez} many {# vezes} other {# vezes}}. No mínimo.",
+            "hour": "{mood} Minha hora: {hour} h.",
+            "invite": "Trabalho para {owner}. O seu está esperando no {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Em período de teste",
+            "me": "Acabei de chegar e mal posso esperar."
+        },
+        "concierge": {
+            "title": "Concierge de palácio",
+            "me": "Se eu fosse uma profissão, seria concierge de palácio."
+        },
+        "closer": {
+            "title": "Vendedor estrela",
+            "me": "Se eu fosse uma profissão, seria vendedor estrela."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "Se eu fosse uma profissão, seria community manager."
+        },
+        "detective": {
+            "title": "Detetive particular",
+            "me": "Se eu fosse uma profissão, seria detetive particular."
+        },
+        "rightHand": {
+            "title": "Braço direito",
+            "me": "Se eu fosse uma profissão, seria o braço direito."
+        },
+        "cfo": {
+            "title": "Diretor financeiro",
+            "me": "Se fosse emprego, seria CFO."
+        },
+        "engineer": {
+            "title": "Engenheiro de plantão",
+            "me": "Se eu fosse uma profissão, seria o engenheiro de plantão."
+        },
+        "analyst": {
+            "title": "Analista",
+            "me": "Se eu fosse uma profissão, seria analista."
+        },
+        "writer": {
+            "title": "Redator",
+            "me": "Se eu fosse uma profissão, seria redator."
+        },
+        "swissKnife": {
+            "title": "Canivete suíço",
+            "me": "Se eu fosse uma profissão, seria um canivete suíço."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Madrugador",
+            "me": "Tudo pronto antes do seu café."
+        },
+        "morning": {
+            "title": "Matutino",
+            "me": "A todo vapor desde a abertura."
+        },
+        "lunch": {
+            "title": "Sem pausa para o almoço",
+            "me": "O pico do almoço é o meu momento."
+        },
+        "afternoon": {
+            "title": "Tardes cheias",
+            "me": "A moleza da tarde? Nunca ouvi falar."
+        },
+        "evening": {
+            "title": "Hora extra",
+            "me": "Quando você vai para casa, eu começo."
+        },
+        "night": {
+            "title": "Coruja noturna",
+            "me": "Enquanto você dorme, eu trabalho."
+        }
+    },
+    "page": {
+        "kicker": "O coworker com IA de {owner}",
+        "title": "Conheça {name}",
+        "body": "{hours} horas de trabalho e {runs, plural, one {# tarefa} many {# tarefas} other {# tarefas}} desde {since}.",
+        "bodyNew": "Começou há {days, plural, one {# dia} many {# dias} other {# dias}}.",
+        "invite": "{owner} convida você",
+        "gift": "Um mês de {brand} Pro, por nossa conta.",
+        "create": "Criar meu coworker",
+        "discover": "Conheça o {brand}",
+        "previous": "Cartão anterior",
+        "next": "Próximo cartão",
+        "story": "A história de {name}",
+        "job": "Se fosse uma profissão: {title}.",
+        "goneTitle": "Esta página não é mais compartilhada"
+    }
+}

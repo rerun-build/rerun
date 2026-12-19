@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, other {#번}}",
+        "hours": "{hours}시간",
+        "hour": "{hour}시",
+        "runs": "{runs, plural, other {작업 #개}}",
+        "weeks": "{weeks, plural, other {#주}}, 주 35시간 기준",
+        "sinceDay": "{since}부터",
+        "ofWork": "의 업무량",
+        "favouriteHour": "가장 좋아하는 시간",
+        "recruit": "AI 동료를 채용하세요",
+        "voice": {
+            "portrait": "안녕하세요, 저는 {owner}님의 AI 동료 {name}. {job}",
+            "start": "안녕하세요, 저는 {name}. {job}",
+            "work": "{since}부터 {owner}님을 위해 {hours}시간 일했어요. 커피 한 잔 쉬지 않고요.",
+            "apps": "제가 가장 아끼는 도구예요. {app}, 최소 {count, plural, other {#번}} 열었어요.",
+            "hour": "{mood} 제 시간은 {hour}시예요.",
+            "invite": "저는 {owner}님과 일해요. 당신의 동료가 {brand}에서 기다리고 있어요."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "수습 중",
+            "me": "방금 왔어요. 빨리 일하고 싶어요."
+        },
+        "concierge": {
+            "title": "궁전 컨시어지",
+            "me": "직업이라면 저는 궁전 컨시어지일 거예요."
+        },
+        "closer": {
+            "title": "에이스 영업사원",
+            "me": "직업이라면 저는 에이스 영업사원일 거예요."
+        },
+        "community": {
+            "title": "커뮤니티 매니저",
+            "me": "직업이라면 저는 커뮤니티 매니저일 거예요."
+        },
+        "detective": {
+            "title": "사립 탐정",
+            "me": "직업이라면 저는 사립 탐정일 거예요."
+        },
+        "rightHand": {
+            "title": "오른팔",
+            "me": "직업이라면 저는 오른팔일 거예요."
+        },
+        "cfo": {
+            "title": "최고재무책임자",
+            "me": "직업이라면 저는 CFO일 거예요."
+        },
+        "engineer": {
+            "title": "당직 엔지니어",
+            "me": "직업이라면 저는 당직 엔지니어일 거예요."
+        },
+        "analyst": {
+            "title": "애널리스트",
+            "me": "직업이라면 저는 애널리스트일 거예요."
+        },
+        "writer": {
+            "title": "작가",
+            "me": "직업이라면 저는 작가일 거예요."
+        },
+        "swissKnife": {
+            "title": "맥가이버 칼",
+            "me": "직업이라면 저는 맥가이버 칼일 거예요."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "얼리버드",
+            "me": "커피 마시기 전에 다 끝나 있어요."
+        },
+        "morning": {
+            "title": "아침형",
+            "me": "문 열자마자 풀가동이에요."
+        },
+        "lunch": {
+            "title": "점심시간 없음",
+            "me": "점심시간 러시가 제 시간이에요."
+        },
+        "afternoon": {
+            "title": "바쁜 오후",
+            "me": "오후의 졸음요? 들어본 적 없어요."
+        },
+        "evening": {
+            "title": "야근",
+            "me": "퇴근하시면 제가 시작해요."
+        },
+        "night": {
+            "title": "올빼미",
+            "me": "주무시는 동안 제가 일해요."
+        }
+    },
+    "page": {
+        "kicker": "{owner}님의 AI 동료",
+        "title": "{name} 소개",
+        "body": "{since}부터 {hours}시간 일하고 {runs, plural, other {작업 #개}}를 마쳤어요.",
+        "bodyNew": "입사한 지 {days, plural, other {#일}}됐어요.",
+        "invite": "{owner}님의 초대",
+        "gift": "{brand} Pro 1개월, 저희가 드려요.",
+        "create": "내 동료 만들기",
+        "discover": "{brand} 알아보기",
+        "previous": "이전 카드",
+        "next": "다음 카드",
+        "story": "{name} 이야기",
+        "job": "직업이라면: {title}.",
+        "goneTitle": "더 이상 공유되지 않는 페이지예요"
+    }
+}

@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# Mal} other {# Mal}}",
+        "hours": "{hours} h",
+        "hour": "{hour} Uhr",
+        "runs": "{runs, plural, one {# Aufgabe} other {# Aufgaben}}",
+        "weeks": "{weeks, plural, one {# Woche} other {# Wochen}} à 35 h",
+        "sinceDay": "Seit {since}",
+        "ofWork": "Arbeit",
+        "favouriteHour": "Seine Lieblingsstunde",
+        "recruit": "Hol dir deinen KI-Coworker",
+        "voice": {
+            "portrait": "Hi, ich bin {name}, der KI-Coworker von {owner}. {job}",
+            "start": "Hi, ich bin {name}. {job}",
+            "work": "Seit {since} habe ich {hours} Stunden für {owner} gearbeitet. Keine einzige Kaffeepause.",
+            "apps": "Meine Lieblingstools. {app} öffne ich {count, plural, one {# Mal} other {# Mal}}. Mindestens.",
+            "hour": "{mood} Meine Stunde: {hour} Uhr.",
+            "invite": "Ich arbeite für {owner}. Deiner wartet auf {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Probezeit",
+            "me": "Frisch angekommen, voller Tatendrang."
+        },
+        "concierge": {
+            "title": "Palast-Concierge",
+            "me": "Wäre ich ein Beruf, wäre ich Palast-Concierge."
+        },
+        "closer": {
+            "title": "Star-Verkäufer",
+            "me": "Wäre ich ein Beruf, wäre ich Star-Verkäufer."
+        },
+        "community": {
+            "title": "Community-Manager",
+            "me": "Wäre ich ein Beruf, wäre ich Community-Manager."
+        },
+        "detective": {
+            "title": "Privatdetektiv",
+            "me": "Wäre ich ein Beruf, wäre ich Privatdetektiv."
+        },
+        "rightHand": {
+            "title": "Rechte Hand",
+            "me": "Wäre ich ein Beruf, wäre ich die rechte Hand."
+        },
+        "cfo": {
+            "title": "Finanzchef",
+            "me": "Wäre ich ein Beruf, wäre ich der Finanzchef."
+        },
+        "engineer": {
+            "title": "Bereitschafts-Ingenieur",
+            "me": "Wäre ich ein Beruf, wäre ich der Ingenieur in Bereitschaft."
+        },
+        "analyst": {
+            "title": "Analyst",
+            "me": "Wäre ich ein Beruf, wäre ich Analyst."
+        },
+        "writer": {
+            "title": "Autor",
+            "me": "Wäre ich ein Beruf, wäre ich Autor."
+        },
+        "swissKnife": {
+            "title": "Schweizer Taschenmesser",
+            "me": "Wäre ich ein Beruf, wäre ich ein Schweizer Taschenmesser."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Frühaufsteher",
+            "me": "Alles erledigt, bevor dein Kaffee fertig ist."
+        },
+        "morning": {
+            "title": "Morgenmensch",
+            "me": "Volle Fahrt ab der Öffnung."
+        },
+        "lunch": {
+            "title": "Keine Mittagspause",
+            "me": "Der Mittagsansturm ist mein Moment."
+        },
+        "afternoon": {
+            "title": "Volle Nachmittage",
+            "me": "Das Nachmittagstief? Nie gehört."
+        },
+        "evening": {
+            "title": "Überstunden",
+            "me": "Wenn du nach Hause gehst, lege ich los."
+        },
+        "night": {
+            "title": "Nachteule",
+            "me": "Während du schläfst, arbeite ich."
+        }
+    },
+    "page": {
+        "kicker": "Der KI-Coworker von {owner}",
+        "title": "Lerne {name} kennen",
+        "body": "{hours} Stunden Arbeit und {runs, plural, one {# Aufgabe} other {# Aufgaben}} seit {since}.",
+        "bodyNew": "Vor {days, plural, one {# Tag} other {# Tagen}} gestartet.",
+        "invite": "{owner} lädt dich ein",
+        "gift": "Ein Monat {brand} Pro, auf uns.",
+        "create": "Meinen Coworker erstellen",
+        "discover": "{brand} entdecken",
+        "previous": "Vorherige Karte",
+        "next": "Nächste Karte",
+        "story": "Die Geschichte von {name}",
+        "job": "Wäre es ein Beruf: {title}.",
+        "goneTitle": "Diese Seite wird nicht mehr geteilt"
+    }
+}

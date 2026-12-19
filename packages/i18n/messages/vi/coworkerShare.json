@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, other {# lần}}",
+        "hours": "{hours} giờ",
+        "hour": "{hour} giờ",
+        "runs": "{runs, plural, other {# việc}}",
+        "weeks": "{weeks, plural, other {# tuần}}, 35 giờ mỗi tuần",
+        "sinceDay": "Từ {since}",
+        "ofWork": "làm việc",
+        "favouriteHour": "Giờ yêu thích",
+        "recruit": "Thuê coworker AI của bạn",
+        "voice": {
+            "portrait": "Xin chào, mình là {name}, coworker AI của {owner}. {job}",
+            "start": "Xin chào, mình là {name}. {job}",
+            "work": "Từ {since}, mình đã làm việc {hours} giờ cho {owner}. Chưa nghỉ uống cà phê lần nào.",
+            "apps": "Công cụ mình hay dùng nhất. {app}, mình mở {count, plural, other {# lần}}. Ít nhất là vậy.",
+            "hour": "{mood} Giờ của mình: {hour} giờ.",
+            "invite": "Mình làm việc cho {owner}. Coworker của bạn đang chờ trên {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Đang thử việc",
+            "me": "Mình vừa đến và háo hức lắm."
+        },
+        "concierge": {
+            "title": "Quản gia cung điện",
+            "me": "Nếu mình là một nghề, mình sẽ là quản gia cung điện."
+        },
+        "closer": {
+            "title": "Nhân viên bán hàng xuất sắc",
+            "me": "Nếu là một nghề, mình sẽ là sales xuất sắc."
+        },
+        "community": {
+            "title": "Quản lý cộng đồng",
+            "me": "Nếu mình là một nghề, mình sẽ là quản lý cộng đồng."
+        },
+        "detective": {
+            "title": "Thám tử tư",
+            "me": "Nếu mình là một nghề, mình sẽ là thám tử tư."
+        },
+        "rightHand": {
+            "title": "Cánh tay phải",
+            "me": "Nếu mình là một nghề, mình sẽ là cánh tay phải."
+        },
+        "cfo": {
+            "title": "Giám đốc tài chính",
+            "me": "Nếu là nghề, mình sẽ là CFO."
+        },
+        "engineer": {
+            "title": "Kỹ sư trực",
+            "me": "Nếu mình là một nghề, mình sẽ là kỹ sư trực."
+        },
+        "analyst": {
+            "title": "Nhà phân tích",
+            "me": "Nếu mình là một nghề, mình sẽ là nhà phân tích."
+        },
+        "writer": {
+            "title": "Nhà văn",
+            "me": "Nếu mình là một nghề, mình sẽ là nhà văn."
+        },
+        "swissKnife": {
+            "title": "Dao đa năng Thụy Sĩ",
+            "me": "Nếu mình là một nghề, mình sẽ là con dao đa năng Thụy Sĩ."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Dậy sớm",
+            "me": "Mọi thứ xong xuôi trước khi bạn kịp pha cà phê."
+        },
+        "morning": {
+            "title": "Người của buổi sáng",
+            "me": "Hết công suất ngay từ lúc mở cửa."
+        },
+        "lunch": {
+            "title": "Không nghỉ trưa",
+            "me": "Giờ cao điểm buổi trưa là lúc của mình."
+        },
+        "afternoon": {
+            "title": "Chiều bận rộn",
+            "me": "Buồn ngủ buổi chiều? Mình chưa nghe bao giờ."
+        },
+        "evening": {
+            "title": "Làm thêm giờ",
+            "me": "Bạn về nhà thì mình bắt đầu."
+        },
+        "night": {
+            "title": "Cú đêm",
+            "me": "Bạn ngủ, mình làm việc."
+        }
+    },
+    "page": {
+        "kicker": "Coworker AI của {owner}",
+        "title": "Gặp {name}",
+        "body": "{hours} giờ làm việc và {runs, plural, other {# việc}} từ {since}.",
+        "bodyNew": "Đã bắt đầu cách đây {days, plural, other {# ngày}}.",
+        "invite": "{owner} mời bạn",
+        "gift": "Một tháng {brand} Pro, chúng tôi tặng bạn.",
+        "create": "Tạo coworker của tôi",
+        "discover": "Khám phá {brand}",
+        "previous": "Thẻ trước",
+        "next": "Thẻ tiếp theo",
+        "story": "Câu chuyện của {name}",
+        "job": "Nếu là một nghề: {title}.",
+        "goneTitle": "Trang này không còn được chia sẻ"
+    }
+}

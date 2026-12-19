@@ -5,10 +5,11 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 
-// A coworker's share sheet in the mobile app: its cards and its public page.
+// A coworker's share sheet in the mobile app: its cards, a card as a picture, its public page.
 const SCOUT = '8d4e2a1f-3b6c-4d7e-9a8b-1c2d3e4f5a6b'
 const STRANGER = 'e1d2c3b4-a5f6-4e7d-8c9b-0a1b2c3d4e5f'
 const LINK = 'https://app.rerun.build/c/k7f3q2'
+const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47])
 
 const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, shared: false, empty: false }))
 
@@ -26,6 +27,7 @@ vi.mock('@/app/api/_services/coworker-share.service', async importOriginal => {
             reach(agentId)
             return { name: 'Scout', link: LINK, shared: state.shared, cards: ['portrait', 'work', 'apps', 'hour', 'invite'] }
         },
+        prepareCoworkerShareCard: async (_ctx: unknown, agentId: string) => reach(agentId),
         shareCoworker: async (_ctx: unknown, agentId: string) => {
             reach(agentId)
             state.shared = true
@@ -37,6 +39,7 @@ vi.mock('@/app/api/_services/coworker-share.service', async importOriginal => {
         },
     }
 })
+vi.mock('@/lib/coworker-share/card', () => ({ coworkerCardResponse: async () => new Response(png, { headers: { 'Content-Type': 'image/png' } }) }))
 
 describe('sharing a coworker from the mobile app', { timeout: 30_000 }, () => {
     beforeEach(() => {
@@ -52,6 +55,12 @@ describe('sharing a coworker from the mobile app', { timeout: 30_000 }, () => {
         await expectContract(mobileApi.getCoworkerShare, await callRoute(GET, mobileApi.getCoworkerShare, { params: { id: STRANGER } }), 404)
         state.empty = true
         await expectContract(mobileApi.getCoworkerShare, await callRoute(GET, mobileApi.getCoworkerShare, { params: { id: SCOUT } }), 404)
+    })
+
+    it('hands a card over as a picture', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/share/card/route')
+        expect(await expectContract(mobileApi.getCoworkerShareCard, await callRoute(GET, mobileApi.getCoworkerShareCard, { params: { id: SCOUT }, query: { card: 'work', format: 'square' } }))).toEqual(png)
+        await expectContract(mobileApi.getCoworkerShareCard, await callRoute(GET, mobileApi.getCoworkerShareCard, { params: { id: STRANGER }, query: { card: 'work', format: 'story' } }), 404)
     })
 
     it('makes the page public, then takes it down', async () => {

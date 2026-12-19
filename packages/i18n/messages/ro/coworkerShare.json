@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# dată} few {# ori} other {# de ori}}",
+        "hours": "{hours} h",
+        "hour": "{hour} h",
+        "runs": "{runs,plural,one{# sarcină}few{# sarcini}other{# sarcini}}",
+        "weeks": "{weeks, plural, one {# săpt.} few {# săpt.} other {# săpt.}} × 35 h",
+        "sinceDay": "Din {since}",
+        "ofWork": "de muncă",
+        "favouriteHour": "Ora sa preferată",
+        "recruit": "Angajați-vă coworkerul AI",
+        "voice": {
+            "portrait": "Bună, sunt {name}, coworkerul AI al lui {owner}. {job}",
+            "start": "Bună, sunt {name}. {job}",
+            "work": "Din {since} am lucrat {hours} ore pentru {owner}. Fără nicio pauză de cafea.",
+            "apps": "Instrumentele mele preferate. Pe {app} l-am deschis de {count, plural, one {# dată} few {# ori} other {# de ori}}. Cel puțin.",
+            "hour": "{mood} Ora mea: {hour} h.",
+            "invite": "Lucrez pentru {owner}. Al dumneavoastră vă așteaptă pe {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "În perioadă de probă",
+            "me": "Abia am venit și abia aștept."
+        },
+        "concierge": {
+            "title": "Concierge de palat",
+            "me": "Dacă aș fi o meserie, aș fi concierge de palat."
+        },
+        "closer": {
+            "title": "Vânzător de top",
+            "me": "Dacă aș fi o meserie, aș fi vânzător de top."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "Dacă aș fi o meserie, aș fi community manager."
+        },
+        "detective": {
+            "title": "Detectiv particular",
+            "me": "Dacă aș fi o meserie, aș fi detectiv particular."
+        },
+        "rightHand": {
+            "title": "Mâna dreaptă",
+            "me": "Dacă aș fi o meserie, aș fi mâna dreaptă."
+        },
+        "cfo": {
+            "title": "Director financiar",
+            "me": "Aș fi directorul financiar."
+        },
+        "engineer": {
+            "title": "Inginer de gardă",
+            "me": "Dacă aș fi o meserie, aș fi inginerul de gardă."
+        },
+        "analyst": {
+            "title": "Analist",
+            "me": "Dacă aș fi o meserie, aș fi analist."
+        },
+        "writer": {
+            "title": "Scriitor",
+            "me": "Dacă aș fi o meserie, aș fi scriitor."
+        },
+        "swissKnife": {
+            "title": "Briceag elvețian",
+            "me": "Dacă aș fi o meserie, aș fi un briceag elvețian."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Matinal",
+            "me": "Totul e gata înainte de cafeaua dumneavoastră."
+        },
+        "morning": {
+            "title": "Om de dimineață",
+            "me": "În priză de la deschidere."
+        },
+        "lunch": {
+            "title": "Fără pauză de prânz",
+            "me": "Aglomerația de la prânz e momentul meu."
+        },
+        "afternoon": {
+            "title": "După-amieze aglomerate",
+            "me": "Moleșeala de după-amiază? N-am auzit de ea."
+        },
+        "evening": {
+            "title": "Ore suplimentare",
+            "me": "Când plecați acasă, eu încep."
+        },
+        "night": {
+            "title": "Bufniță de noapte",
+            "me": "Cât dormiți, eu lucrez."
+        }
+    },
+    "page": {
+        "kicker": "Coworkerul AI al lui {owner}",
+        "title": "Cunoaște {name}",
+        "body": "{hours} ore de muncă și {runs, plural, one {# sarcină} few {# sarcini} other {# de sarcini}} din {since}.",
+        "bodyNew": "A început acum {days, plural, one {# zi} few {# zile} other {# de zile}}.",
+        "invite": "{owner} vă invită",
+        "gift": "O lună de {brand} Pro, din partea noastră.",
+        "create": "Creați-vă coworkerul",
+        "discover": "Descoperiți {brand}",
+        "previous": "Cardul anterior",
+        "next": "Cardul următor",
+        "story": "Povestea lui {name}",
+        "job": "Dacă ar fi o meserie: {title}.",
+        "goneTitle": "Această pagină nu mai este partajată"
+    }
+}

@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# volta} other {# volte}}",
+        "hours": "{hours} h",
+        "hour": "{hour} h",
+        "runs": "{runs, plural, one {# attività} other {# attività}}",
+        "weeks": "{weeks, plural, one {# settimana} other {# settimane}} da 35 h",
+        "sinceDay": "Dal {since}",
+        "ofWork": "di lavoro",
+        "favouriteHour": "La sua ora preferita",
+        "recruit": "Assumi il tuo coworker AI",
+        "voice": {
+            "portrait": "Ciao, sono {name}, il coworker AI di {owner}. {job}",
+            "start": "Ciao, sono {name}. {job}",
+            "work": "Dal {since} ho lavorato {hours} ore per {owner}. Nemmeno una pausa caffè.",
+            "apps": "I miei strumenti preferiti. {app}, la apro {count, plural, one {# volta} other {# volte}}. Come minimo.",
+            "hour": "{mood} La mia ora: {hour} h.",
+            "invite": "Lavoro per {owner}. Il tuo ti aspetta su {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "In prova",
+            "me": "Sono appena arrivato e non vedo l'ora."
+        },
+        "concierge": {
+            "title": "Concierge di palazzo",
+            "me": "Se fossi un lavoro, sarei un concierge di palazzo."
+        },
+        "closer": {
+            "title": "Venditore star",
+            "me": "Se fossi un lavoro, sarei un venditore star."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "Se fossi un lavoro, sarei un community manager."
+        },
+        "detective": {
+            "title": "Investigatore privato",
+            "me": "Se fossi un lavoro, sarei un investigatore privato."
+        },
+        "rightHand": {
+            "title": "Braccio destro",
+            "me": "Se fossi un lavoro, sarei il braccio destro."
+        },
+        "cfo": {
+            "title": "Direttore finanziario",
+            "me": "Da grande farei il CFO."
+        },
+        "engineer": {
+            "title": "Ingegnere reperibile",
+            "me": "Se fossi un lavoro, sarei l'ingegnere reperibile."
+        },
+        "analyst": {
+            "title": "Analista",
+            "me": "Se fossi un lavoro, sarei un analista."
+        },
+        "writer": {
+            "title": "Autore",
+            "me": "Se fossi un lavoro, sarei un autore."
+        },
+        "swissKnife": {
+            "title": "Coltellino svizzero",
+            "me": "Se fossi un lavoro, sarei un coltellino svizzero."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Mattiniero",
+            "me": "Tutto fatto prima del tuo caffè."
+        },
+        "morning": {
+            "title": "Del mattino",
+            "me": "A tutta velocità dall'apertura."
+        },
+        "lunch": {
+            "title": "Niente pausa pranzo",
+            "me": "L'ora di pranzo è mia."
+        },
+        "afternoon": {
+            "title": "Pomeriggi pieni",
+            "me": "Il calo del pomeriggio? Mai sentito."
+        },
+        "evening": {
+            "title": "Straordinari",
+            "me": "Quando torni a casa, io parto."
+        },
+        "night": {
+            "title": "Nottambulo",
+            "me": "Mentre dormi, io lavoro."
+        }
+    },
+    "page": {
+        "kicker": "Il coworker AI di {owner}",
+        "title": "Conosci {name}",
+        "body": "{hours} ore di lavoro e {runs, plural, one {# attività} other {# attività}} dal {since}.",
+        "bodyNew": "Iniziato {days, plural, one {# giorno} other {# giorni}} fa.",
+        "invite": "{owner} ti invita",
+        "gift": "Un mese di {brand} Pro, offerto da noi.",
+        "create": "Crea il mio coworker",
+        "discover": "Scopri {brand}",
+        "previous": "Card precedente",
+        "next": "Card successiva",
+        "story": "La storia di {name}",
+        "job": "Se fosse un lavoro: {title}.",
+        "goneTitle": "Questa pagina non è più condivisa"
+    }
+}

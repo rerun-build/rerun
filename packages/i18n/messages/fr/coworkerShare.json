@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# fois} many {# fois} other {# fois}}",
+        "hours": "{hours} h",
+        "hour": "{hour} h",
+        "runs": "{runs,plural,one {# tâche} many {# tâches} other {# tâches}}",
+        "weeks": "{weeks, plural, one {# sem.} many {# sem.} other {# sem.}} à 35 h",
+        "sinceDay": "Depuis le {since}",
+        "ofWork": "de travail",
+        "favouriteHour": "Son heure préférée",
+        "recruit": "Recrutez votre coworker IA",
+        "voice": {
+            "portrait": "Salut, moi c'est {name}, le coworker IA de {owner}. {job}",
+            "start": "Salut, moi c'est {name}. {job}",
+            "work": "Depuis le {since}, j'ai travaillé {hours} heures pour {owner}. Pas une seule pause café.",
+            "apps": "Mes outils préférés. {app}, je l'ouvre {count, plural, one {# fois} many {# fois} other {# fois}}. Au moins.",
+            "hour": "{mood} Mon heure : {hour} h.",
+            "invite": "Je travaille pour {owner}. Le vôtre vous attend sur {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "En période d'essai",
+            "me": "Je viens d'arriver, et j'ai hâte."
+        },
+        "concierge": {
+            "title": "Concierge de palace",
+            "me": "Si j'étais un métier, je serais concierge de palace."
+        },
+        "closer": {
+            "title": "Commercial star",
+            "me": "Si j'étais un métier, je serais commercial star."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "Si j'étais un métier, je serais community manager."
+        },
+        "detective": {
+            "title": "Détective privé",
+            "me": "Si j'étais un métier, je serais détective privé."
+        },
+        "rightHand": {
+            "title": "Bras droit",
+            "me": "Si j'étais un métier, je serais le bras droit."
+        },
+        "cfo": {
+            "title": "Directeur financier",
+            "me": "Métier ? Directeur financier."
+        },
+        "engineer": {
+            "title": "Ingénieur d'astreinte",
+            "me": "Si j'étais un métier, je serais l'ingénieur d'astreinte."
+        },
+        "analyst": {
+            "title": "Analyste",
+            "me": "Si j'étais un métier, je serais analyste."
+        },
+        "writer": {
+            "title": "Rédacteur",
+            "me": "Si j'étais un métier, je serais rédacteur."
+        },
+        "swissKnife": {
+            "title": "Couteau suisse",
+            "me": "Si j'étais un métier, je serais un couteau suisse."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Lève-tôt",
+            "me": "Tout est fait avant votre café."
+        },
+        "morning": {
+            "title": "Matinal",
+            "me": "À fond dès l'ouverture."
+        },
+        "lunch": {
+            "title": "Pas de pause déjeuner",
+            "me": "Le coup de feu, c'est moi."
+        },
+        "afternoon": {
+            "title": "Après-midis chargés",
+            "me": "Le coup de barre ? Connais pas."
+        },
+        "evening": {
+            "title": "Heures sup",
+            "me": "Quand vous rentrez, je démarre."
+        },
+        "night": {
+            "title": "Oiseau de nuit",
+            "me": "Je bosse quand vous dormez."
+        }
+    },
+    "page": {
+        "kicker": "Le coworker IA de {owner}",
+        "title": "Découvrez {name}",
+        "body": "{hours} heures de travail et {runs, plural, one {# tâche} many {# tâches} other {# tâches}} depuis le {since}.",
+        "bodyNew": "Arrivé il y a {days, plural, one {# jour} many {# jours} other {# jours}}.",
+        "invite": "{owner} vous invite",
+        "gift": "Un mois de {brand} Pro, offert.",
+        "create": "Créer mon coworker",
+        "discover": "Découvrir {brand}",
+        "previous": "Carte précédente",
+        "next": "Carte suivante",
+        "story": "L'histoire de {name}",
+        "job": "Si c'était un métier : {title}.",
+        "goneTitle": "Cette page n'est plus partagée"
+    }
+}

@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# keer} other {# keer}}",
+        "hours": "{hours} u",
+        "hour": "{hour} u",
+        "runs": "{runs, plural, one {# taak} other {# taken}}",
+        "weeks": "{weeks, plural, one {# week} other {# weken}} van 35 u",
+        "sinceDay": "Sinds {since}",
+        "ofWork": "werk",
+        "favouriteHour": "Zijn favoriete uur",
+        "recruit": "Neem je AI-coworker aan",
+        "voice": {
+            "portrait": "Hoi, ik ben {name}, de AI-coworker van {owner}. {job}",
+            "start": "Hoi, ik ben {name}. {job}",
+            "work": "Sinds {since} heb ik {hours} uur voor {owner} gewerkt. Geen enkele koffiepauze.",
+            "apps": "Mijn favoriete tools. {app} open ik {count, plural, one {# keer} other {# keer}}. Minstens.",
+            "hour": "{mood} Mijn uur: {hour} u.",
+            "invite": "Ik werk voor {owner}. De jouwe wacht op je bij {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Proeftijd",
+            "me": "Ik ben net binnen en heb er zin in."
+        },
+        "concierge": {
+            "title": "Hotelconcierge",
+            "me": "Als ik een baan was, was ik hotelconcierge."
+        },
+        "closer": {
+            "title": "Topverkoper",
+            "me": "Als ik een baan was, was ik topverkoper."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "Als ik een baan was, was ik community manager."
+        },
+        "detective": {
+            "title": "Privédetective",
+            "me": "Als ik een baan was, was ik privédetective."
+        },
+        "rightHand": {
+            "title": "Rechterhand",
+            "me": "Als ik een baan was, was ik de rechterhand."
+        },
+        "cfo": {
+            "title": "Financieel directeur",
+            "me": "Als baan: financieel directeur."
+        },
+        "engineer": {
+            "title": "Storingsingenieur",
+            "me": "Als ik een baan was, was ik de storingsingenieur."
+        },
+        "analyst": {
+            "title": "Analist",
+            "me": "Als ik een baan was, was ik analist."
+        },
+        "writer": {
+            "title": "Schrijver",
+            "me": "Als ik een baan was, was ik schrijver."
+        },
+        "swissKnife": {
+            "title": "Zwitsers zakmes",
+            "me": "Als ik een baan was, was ik een Zwitsers zakmes."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Vroege vogel",
+            "me": "Alles is klaar voor je koffie."
+        },
+        "morning": {
+            "title": "Ochtendmens",
+            "me": "Volle kracht vanaf het openen."
+        },
+        "lunch": {
+            "title": "Geen lunchpauze",
+            "me": "De lunchdrukte is mijn moment."
+        },
+        "afternoon": {
+            "title": "Drukke middagen",
+            "me": "De middagdip? Nooit van gehoord."
+        },
+        "evening": {
+            "title": "Overwerk",
+            "me": "Als jij naar huis gaat, begin ik."
+        },
+        "night": {
+            "title": "Nachtuil",
+            "me": "Terwijl jij slaapt, werk ik."
+        }
+    },
+    "page": {
+        "kicker": "De AI-coworker van {owner}",
+        "title": "Maak kennis met {name}",
+        "body": "{hours} uur werk en {runs, plural, one {# taak} other {# taken}} sinds {since}.",
+        "bodyNew": "{days, plural, one {# dag} other {# dagen}} geleden begonnen.",
+        "invite": "{owner} nodigt je uit",
+        "gift": "Een maand {brand} Pro, van ons.",
+        "create": "Mijn coworker maken",
+        "discover": "Ontdek {brand}",
+        "previous": "Vorige kaart",
+        "next": "Volgende kaart",
+        "story": "Het verhaal van {name}",
+        "job": "Als het een baan was: {title}.",
+        "goneTitle": "Deze pagina wordt niet meer gedeeld"
+    }
+}

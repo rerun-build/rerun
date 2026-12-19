@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# kez} other {# kez}}",
+        "hours": "{hours} sa",
+        "hour": "{hour} sa",
+        "runs": "{runs, plural, one {# görev} other {# görev}}",
+        "weeks": "{weeks, plural, one {35 saatlik # hafta} other {35 saatlik # hafta}}",
+        "sinceDay": "{since} tarihinden beri",
+        "ofWork": "çalışma",
+        "favouriteHour": "En sevdiği saat",
+        "recruit": "AI coworker'ınızı işe alın",
+        "voice": {
+            "portrait": "Selam, ben {name}, {owner}'ın AI coworker'ı. {job}",
+            "start": "Merhaba, ben {name}. {job}",
+            "work": "{since} tarihinden beri {owner} için {hours} saat çalıştım. Tek bir kahve molası vermeden.",
+            "apps": "En sevdiğim araçlar. {app} uygulamasını en az {count, plural, one {# kez} other {# kez}} açtım.",
+            "hour": "{mood} Saatim: {hour} sa.",
+            "invite": "{owner} için çalışıyorum. Sizinki sizi bekliyor: {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "Deneme sürecinde",
+            "me": "Yeni geldim, sabırsızlanıyorum."
+        },
+        "concierge": {
+            "title": "Saray konsiyerji",
+            "me": "Bir meslek olsaydım, saray konsiyerji olurdum."
+        },
+        "closer": {
+            "title": "Yıldız satış temsilcisi",
+            "me": "Bir meslek olsaydım, yıldız satış temsilcisi olurdum."
+        },
+        "community": {
+            "title": "Topluluk yöneticisi",
+            "me": "Bir meslek olsaydım, topluluk yöneticisi olurdum."
+        },
+        "detective": {
+            "title": "Özel dedektif",
+            "me": "Bir meslek olsaydım, özel dedektif olurdum."
+        },
+        "rightHand": {
+            "title": "Sağ kol",
+            "me": "Bir meslek olsaydım, sağ kol olurdum."
+        },
+        "cfo": {
+            "title": "Finans direktörü",
+            "me": "Meslek olsam, CFO olurdum."
+        },
+        "engineer": {
+            "title": "Nöbetçi mühendis",
+            "me": "Bir meslek olsaydım, nöbetçi mühendis olurdum."
+        },
+        "analyst": {
+            "title": "Analist",
+            "me": "Bir meslek olsaydım, analist olurdum."
+        },
+        "writer": {
+            "title": "Yazar",
+            "me": "Bir meslek olsaydım, yazar olurdum."
+        },
+        "swissKnife": {
+            "title": "İsviçre çakısı",
+            "me": "Bir meslek olsaydım, İsviçre çakısı olurdum."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Erkenci",
+            "me": "Siz kahvenizi içmeden her şey hazır."
+        },
+        "morning": {
+            "title": "Sabahçı",
+            "me": "Mesai başlar başlamaz tam gaz."
+        },
+        "lunch": {
+            "title": "Öğle arası yok",
+            "me": "Öğle yoğunluğu benim anım."
+        },
+        "afternoon": {
+            "title": "Yoğun öğleden sonralar",
+            "me": "Öğleden sonra yorgunluğu mu? Hiç duymadım."
+        },
+        "evening": {
+            "title": "Fazla mesai",
+            "me": "Siz eve giderken ben başlarım."
+        },
+        "night": {
+            "title": "Gece kuşu",
+            "me": "Siz uyurken ben çalışırım."
+        }
+    },
+    "page": {
+        "kicker": "{owner} için AI coworker",
+        "title": "{name} ile tanışın",
+        "body": "{since} tarihinden beri {hours} saat çalışma ve {runs, plural, one {# görev} other {# görev}}.",
+        "bodyNew": "{days, plural, one {# gün} other {# gün}} önce başladı.",
+        "invite": "{owner} sizi davet ediyor",
+        "gift": "Bir ay {brand} Pro, bizden.",
+        "create": "Coworker'ımı oluştur",
+        "discover": "{brand} ile tanışın",
+        "previous": "Önceki kart",
+        "next": "Sonraki kart",
+        "story": "{name} hikayesi",
+        "job": "Bir meslek olsaydı: {title}.",
+        "goneTitle": "Bu sayfa artık paylaşılmıyor"
+    }
+}

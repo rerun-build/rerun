@@ -30,7 +30,7 @@ import { machineHealthViewSchema, machineSaturationViewSchema } from './health.j
 import { planNudgeRecordSchema, planNudgeStateSchema } from './plan-nudge.js'
 import { markWhatsNewSeenSchema, whatsNewFeedSchema, whatsNewQuerySchema } from './whats-new.js'
 import { referralViewSchema } from './referral.js'
-import { coworkerSharedSchema, coworkerShareViewSchema } from './coworker-share.js'
+import { coworkerShareCardQuerySchema, coworkerSharedSchema, coworkerShareViewSchema } from './coworker-share.js'
 import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
 import { freeMachineStorageRequestSchema, machineStorageQuerySchema, machineStorageViewSchema } from './storage.js'
 import {
@@ -282,9 +282,10 @@ export const mobileApi = {
     deleteAgent: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}', response: 'none' }),
     // « Clear the error »: the coworker's conversations in error go back to rest, those waiting on someone stay.
     clearCoworkerErrors: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/clear-error', response: 'none' }),
-    // The coworker's share cards and its public page: what the sheet shows, making the page public (its
-    // numbers frozen as they are), and taking it down.
+    // The coworker's share cards and its public page: what the sheet shows, a card as a picture, making the
+    // page public (its numbers frozen as they are), and taking it down.
     getCoworkerShare: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/share', response: coworkerShareViewSchema, errors: { 404: hubErrorSchema } }),
+    getCoworkerShareCard: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/share/card', query: coworkerShareCardQuerySchema, response: 'bytes', errors: { 404: hubErrorSchema } }),
     shareCoworker: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/share', response: coworkerSharedSchema, errors: { 404: hubErrorSchema } }),
     unshareCoworker: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}/share', response: 'none', errors: { 404: hubErrorSchema } }),
     // The coworker's own email address, the Chief of Staff's under `foreman`: null when the install sends no mail.

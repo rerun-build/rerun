@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { imageQuerySigned, signImageQuery } from '@/lib/og/image-signature'
+import { readExpiringQuery, signExpiringQuery } from '@/lib/og/image-signature'
 import { capturePage } from '@/lib/og/shot'
 import { REWIND_CARD_FORMATS } from '@rerun/contracts'
 
@@ -19,21 +19,14 @@ export const isRewindCardFormat = (value: unknown): value is RewindCardFormat =>
 // The render page draws the card of a workspace that has not made its Rewind public: only a short
 // lived query our server signed opens it.
 export function signedRewindCardQuery(workspaceId: number, format: RewindCardFormat, now = Date.now()): string {
-    const params = new URLSearchParams({ w: String(workspaceId), format, exp: String(now + LINK_LIFE_MS) })
-    params.sort()
-    params.set('sig', signImageQuery(params.toString()))
-    return params.toString()
+    return signExpiringQuery({ w: String(workspaceId), format }, LINK_LIFE_MS, now)
 }
 
 export function readSignedRewindCard(search: URLSearchParams, now = Date.now()): { workspaceId: number; format: RewindCardFormat } | null {
-    const signature = search.get('sig')
-    const workspaceId = Number(search.get('w'))
-    const format = search.get('format')
-    const expires = Number(search.get('exp'))
-    if (!signature || !Number.isInteger(workspaceId) || !isRewindCardFormat(format) || !(expires > now)) return null
-    const signed = new URLSearchParams({ w: String(workspaceId), format, exp: String(expires) })
-    signed.sort()
-    return imageQuerySigned(signed.toString(), signature) ? { workspaceId, format } : null
+    const signed = readExpiringQuery(search, ['w', 'format'], now)
+    const workspaceId = Number(signed?.w)
+    if (!signed?.w || !Number.isInteger(workspaceId) || !isRewindCardFormat(signed.format)) return null
+    return { workspaceId, format: signed.format }
 }
 
 // The card of the workspace's Rewind as a picture to keep, drawn by the screenshot service.

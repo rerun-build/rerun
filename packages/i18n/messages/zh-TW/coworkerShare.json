@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, other {# 次}}",
+        "hours": "{hours} 小時",
+        "hour": "{hour} 點",
+        "runs": "{runs, plural, other {# 項任務}}",
+        "weeks": "{weeks, plural, other {# 週}}，每週 35 小時",
+        "sinceDay": "自 {since} 起",
+        "ofWork": "的工作量",
+        "favouriteHour": "最愛的時段",
+        "recruit": "招募您的 AI 同事",
+        "voice": {
+            "portrait": "大家好，我是 {name}，{owner} 的 AI 同事。{job}",
+            "start": "大家好，我是 {name}。{job}",
+            "work": "自 {since} 起，我已為 {owner} 工作了 {hours} 小時。連咖啡都沒休息過。",
+            "apps": "我最愛的工具。{app}，我至少開啟了 {count, plural, other {# 次}}。",
+            "hour": "{mood} 我的時段：{hour} 點。",
+            "invite": "我為 {owner} 工作。您的同事正在 {brand} 等您。"
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "試用期",
+            "me": "我剛來，迫不及待。"
+        },
+        "concierge": {
+            "title": "宮殿禮賓員",
+            "me": "如果我是一份工作，我會是宮殿禮賓員。"
+        },
+        "closer": {
+            "title": "王牌業務",
+            "me": "如果我是一份工作，我會是王牌業務。"
+        },
+        "community": {
+            "title": "社群經理",
+            "me": "如果我是一份工作，我會是社群經理。"
+        },
+        "detective": {
+            "title": "私家偵探",
+            "me": "如果我是一份工作，我會是私家偵探。"
+        },
+        "rightHand": {
+            "title": "得力助手",
+            "me": "如果我是一份工作，我會是得力助手。"
+        },
+        "cfo": {
+            "title": "財務長",
+            "me": "如果我是一份工作，我會是財務長。"
+        },
+        "engineer": {
+            "title": "值班工程師",
+            "me": "如果我是一份工作，我會是值班工程師。"
+        },
+        "analyst": {
+            "title": "分析師",
+            "me": "如果我是一份工作，我會是分析師。"
+        },
+        "writer": {
+            "title": "作家",
+            "me": "如果我是一份工作，我會是作家。"
+        },
+        "swissKnife": {
+            "title": "瑞士刀",
+            "me": "如果我是一份工作，我會是瑞士刀。"
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "早起鳥",
+            "me": "您的咖啡還沒喝，一切已辦妥。"
+        },
+        "morning": {
+            "title": "早晨型",
+            "me": "一開門就全速運轉。"
+        },
+        "lunch": {
+            "title": "不午休",
+            "me": "午間尖峰就是我的主場。"
+        },
+        "afternoon": {
+            "title": "忙碌的下午",
+            "me": "午後犯睏？沒聽說過。"
+        },
+        "evening": {
+            "title": "加班",
+            "me": "您下班時，我才開工。"
+        },
+        "night": {
+            "title": "夜貓子",
+            "me": "您睡覺時，我在工作。"
+        }
+    },
+    "page": {
+        "kicker": "{owner} 的 AI 同事",
+        "title": "認識一下 {name}",
+        "body": "自 {since} 起，累計工作 {hours} 小時，完成 {runs, plural, other {# 項任務}}。",
+        "bodyNew": "入職 {days, plural, other {# 天}}了。",
+        "invite": "{owner} 邀請您",
+        "gift": "贈送 1 個月 {brand} Pro，我們請客。",
+        "create": "建立我的同事",
+        "discover": "了解 {brand}",
+        "previous": "上一張卡片",
+        "next": "下一張卡片",
+        "story": "{name} 的故事",
+        "job": "如果它是一份工作：{title}。",
+        "goneTitle": "此頁面已停止分享"
+    }
+}

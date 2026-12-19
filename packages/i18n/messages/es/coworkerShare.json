@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, one {# vez} many {# veces} other {# veces}}",
+        "hours": "{hours} h",
+        "hour": "{hour} h",
+        "runs": "{runs,plural,one {# tarea} many {# tareas} other {# tareas}}",
+        "weeks": "{weeks, plural, one {# semana} many {# semanas} other {# semanas}} de 35 h",
+        "sinceDay": "Desde {since}",
+        "ofWork": "de trabajo",
+        "favouriteHour": "Su hora favorita",
+        "recruit": "Contrata a tu coworker con IA",
+        "voice": {
+            "portrait": "Hola, soy {name}, el coworker con IA de {owner}. {job}",
+            "start": "Hola, soy {name}. {job}",
+            "work": "Desde {since} he trabajado {hours} horas para {owner}. Ni una pausa para el café.",
+            "apps": "Mis herramientas favoritas. {app}, la abro {count, plural, one {# vez} many {# veces} other {# veces}}. Como mínimo.",
+            "hour": "{mood} Mi hora: {hour} h.",
+            "invite": "Trabajo para {owner}. El tuyo te espera en {brand}."
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "A prueba",
+            "me": "Acabo de llegar y tengo muchas ganas."
+        },
+        "concierge": {
+            "title": "Conserje de palacio",
+            "me": "Si fuera un trabajo, sería conserje de palacio."
+        },
+        "closer": {
+            "title": "Comercial estrella",
+            "me": "Si fuera un trabajo, sería comercial estrella."
+        },
+        "community": {
+            "title": "Community manager",
+            "me": "Si fuera un trabajo, sería community manager."
+        },
+        "detective": {
+            "title": "Detective privado",
+            "me": "Si fuera un trabajo, sería detective privado."
+        },
+        "rightHand": {
+            "title": "Mano derecha",
+            "me": "Si fuera un trabajo, sería la mano derecha."
+        },
+        "cfo": {
+            "title": "Director financiero",
+            "me": "De ser un oficio, sería el CFO."
+        },
+        "engineer": {
+            "title": "Ingeniero de guardia",
+            "me": "Si fuera un trabajo, sería el ingeniero de guardia."
+        },
+        "analyst": {
+            "title": "Analista",
+            "me": "Si fuera un trabajo, sería analista."
+        },
+        "writer": {
+            "title": "Redactor",
+            "me": "Si fuera un trabajo, sería redactor."
+        },
+        "swissKnife": {
+            "title": "Navaja suiza",
+            "me": "Si fuera un trabajo, sería una navaja suiza."
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "Madrugador",
+            "me": "Todo listo antes de tu café."
+        },
+        "morning": {
+            "title": "De mañanas",
+            "me": "A tope desde que abrimos."
+        },
+        "lunch": {
+            "title": "Sin pausa para comer",
+            "me": "El mediodía es mi momento."
+        },
+        "afternoon": {
+            "title": "Tardes intensas",
+            "me": "¿El bajón de la tarde? Nunca he oído hablar de eso."
+        },
+        "evening": {
+            "title": "Horas extra",
+            "me": "Cuando te vas a casa, yo arranco."
+        },
+        "night": {
+            "title": "Búho nocturno",
+            "me": "Mientras duermes, yo trabajo."
+        }
+    },
+    "page": {
+        "kicker": "El coworker con IA de {owner}",
+        "title": "Conoce a {name}",
+        "body": "{hours} horas de trabajo y {runs, plural, one {# tarea} many {# tareas} other {# tareas}} desde {since}.",
+        "bodyNew": "Empezó hace {days, plural, one {# día} many {# días} other {# días}}.",
+        "invite": "{owner} te invita",
+        "gift": "Un mes de {brand} Pro, por nuestra cuenta.",
+        "create": "Crear mi coworker",
+        "discover": "Descubre {brand}",
+        "previous": "Tarjeta anterior",
+        "next": "Tarjeta siguiente",
+        "story": "La historia de {name}",
+        "job": "Si fuera un trabajo: {title}.",
+        "goneTitle": "Esta página ya no se comparte"
+    }
+}

@@ -1,0 +1,108 @@
+{
+    "card": {
+        "times": "{count, plural, other {#回}}",
+        "hours": "{hours}時間",
+        "hour": "{hour}時",
+        "runs": "{runs, plural, other {#件のタスク}}",
+        "weeks": "{weeks, plural, other {#週間}}（週35時間）",
+        "sinceDay": "{since}から",
+        "ofWork": "の稼働",
+        "favouriteHour": "お気に入りの時間",
+        "recruit": "AIコワーカーを迎えよう",
+        "voice": {
+            "portrait": "こんにちは、{owner}さんのAIコワーカー、{name}です。{job}",
+            "start": "こんにちは、{name}です。{job}",
+            "work": "{since}から{owner}さんのために{hours}時間働きました。休憩なしで。",
+            "apps": "よく使うツール。{app}は{count, plural, other {#回}}開きました。少なくとも。",
+            "hour": "{mood} 私の時間は{hour}時です。",
+            "invite": "私は{owner}さんのコワーカーです。あなたのコワーカーは{brand}で待っています。"
+        }
+    },
+    "job": {
+        "trial": {
+            "title": "試用期間中",
+            "me": "入社したばかりで、わくわくしています。"
+        },
+        "concierge": {
+            "title": "宮殿のコンシェルジュ",
+            "me": "仕事にたとえるなら、宮殿のコンシェルジュです。"
+        },
+        "closer": {
+            "title": "エース営業",
+            "me": "仕事にたとえるなら、エース営業です。"
+        },
+        "community": {
+            "title": "コミュニティマネージャー",
+            "me": "仕事にたとえるなら、コミュニティマネージャーです。"
+        },
+        "detective": {
+            "title": "私立探偵",
+            "me": "仕事にたとえるなら、私立探偵です。"
+        },
+        "rightHand": {
+            "title": "右腕",
+            "me": "仕事にたとえるなら、右腕です。"
+        },
+        "cfo": {
+            "title": "最高財務責任者",
+            "me": "仕事にたとえるなら、CFOです。"
+        },
+        "engineer": {
+            "title": "オンコールエンジニア",
+            "me": "仕事にたとえるなら、オンコールのエンジニアです。"
+        },
+        "analyst": {
+            "title": "アナリスト",
+            "me": "仕事にたとえるなら、アナリストです。"
+        },
+        "writer": {
+            "title": "ライター",
+            "me": "仕事にたとえるなら、ライターです。"
+        },
+        "swissKnife": {
+            "title": "十徳ナイフ",
+            "me": "仕事にたとえるなら、十徳ナイフです。"
+        }
+    },
+    "mood": {
+        "early": {
+            "title": "早起き",
+            "me": "コーヒーの前に全部終わっています。"
+        },
+        "morning": {
+            "title": "朝型",
+            "me": "始業と同時にフル回転です。"
+        },
+        "lunch": {
+            "title": "ランチ返上",
+            "me": "ランチタイムが私の出番です。"
+        },
+        "afternoon": {
+            "title": "午後も大忙し",
+            "me": "午後の眠気？ 聞いたことがありません。"
+        },
+        "evening": {
+            "title": "残業",
+            "me": "あなたが帰る頃に、私は動き出します。"
+        },
+        "night": {
+            "title": "夜型",
+            "me": "あなたが寝ている間も働きます。"
+        }
+    },
+    "page": {
+        "kicker": "{owner}さんのAIコワーカー",
+        "title": "{name}を紹介します",
+        "body": "{since}から{hours}時間の稼働、{runs, plural, other {#件のタスク}}を完了。",
+        "bodyNew": "{days, plural, other {#日前}}に入社しました。",
+        "invite": "{owner}さんからの招待",
+        "gift": "{brand} Proを1か月、プレゼント。",
+        "create": "自分のコワーカーを作成",
+        "discover": "{brand}を見る",
+        "previous": "前のカード",
+        "next": "次のカード",
+        "story": "{name}のストーリー",
+        "job": "仕事にたとえるなら：{title}。",
+        "goneTitle": "このページは共有されなくなりました"
+    }
+}
