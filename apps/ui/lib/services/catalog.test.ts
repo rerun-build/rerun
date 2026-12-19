@@ -190,6 +190,20 @@ describe('the whole catalog', () => {
         expect(metaAds?.description).not.toMatch(/Rerun/)
     })
 
+    // The same customer wanted their coworker to propose a Key Event change and make it only once approved (RER-1413).
+    it('lets a coworker mark or unmark a Google Analytics Key Event once approved, and change nothing else', () => {
+        const analytics = catalog.find(manifest => manifest.slug === 'google-analytics')
+        const allowedTools = analytics?.authMethods[0].composio?.allowedTools ?? []
+        expect(allowedTools.filter(tool => /_(CREATE|UPDATE|DELETE|ARCHIVE|SOFT_DELETE)_/.test(tool))).toEqual(['GOOGLE_ANALYTICS_CREATE_KEY_EVENT', 'GOOGLE_ANALYTICS_DELETE_KEY_EVENT'])
+        const body = analytics?.skills[0]?.body ?? ''
+        expect(body).toContain('This connector reads and changes nothing but Key Events.')
+        expect(body).toContain('call `request_approval` with one approval per Key Event')
+        expect(body).toContain('There is no update: a new counting method or default value is a delete, then a create.')
+        expect(body).not.toContain('This connector is read-only.')
+        const namedTools = analytics?.skills.flatMap(skill => skill.body.match(/GOOGLE_ANALYTICS_[A-Z0-9_]+/g) ?? []) ?? []
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     const compiled = catalog.filter(usesInstances).flatMap(manifest => manifest.authMethods.map(method => ({ slug: manifest.slug, methodId: method.id, manifest })))
 
     it.each(compiled)('keeps two accounts of $slug ($methodId) apart', ({ manifest, methodId }) => {
