@@ -1,8 +1,9 @@
-import { MESSAGE_NOT_FOUND, MESSAGE_PAGE_MAX_TURNS, MESSAGE_PAGE_TURNS } from '@rerun/contracts'
+import { isReactionEmoji, MESSAGE_NOT_FOUND, MESSAGE_PAGE_MAX_TURNS, MESSAGE_PAGE_TURNS } from '@rerun/contracts'
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { deleteSession, getSession, listSessions, sessionBelongsToAgent, setSessionArchived } from '../../db/repos/sessions.js'
-import { countSessionMessages, deleteConversationMessage, forkConversationMessage, listMessages, listMessagesFrom, listMessageTurns } from '../../db/repos/messages.js'
+import { countSessionMessages, deleteConversationMessage, forkConversationMessage, listMessages, listMessagesFrom, listMessageTurns, sessionHoldsMessage } from '../../db/repos/messages.js'
+import { messageReactions, sessionReactions, setReaction, withReactions } from '../../db/repos/reactions.js'
 import { forgetCliThread } from '../../agents/cli-threads.js'
 import { newId } from '../../lib/ids.js'
 import { abortRun, claimSession, releaseSession, sessionClaim } from '../../runtime/run-control.js'
@@ -37,10 +38,16 @@ sessionRoutes.get('/:sid/messages', async c => {
     const query = messagePageSchema.safeParse(c.req.query())
     if (!query.success) return c.json({ error: 'invalid page' }, 400)
     const { turns, before, from } = query.data
-    if (turns === undefined && before === undefined && from === undefined) return c.json({ messages: await listMessages(agentId, sid) })
+    if (turns === undefined && before === undefined && from === undefined) {
+        const [rows, reactions] = await Promise.all([listMessages(agentId, sid), sessionReactions(agentId, sid)])
+        return c.json({ messages: withReactions(rows, reactions) })
+    }
     const page = from ? await listMessagesFrom(agentId, sid, from) : await listMessageTurns(agentId, sid, turns ?? MESSAGE_PAGE_TURNS, before)
     if (!page) return c.json({ error: 'message not found', code: MESSAGE_NOT_FOUND }, 404)
-    return c.json(page)
+    // A page carries every reaction of the conversation: the messages a chat already holds above it get
+    // theirs again, set or taken back since.
+    const reactions = await sessionReactions(agentId, sid)
+    return c.json({ ...page, messages: withReactions(page.messages, reactions), reactions: Object.fromEntries(reactions) })
 })
 
 // The message the screening held, run as its trigger would have run it, on the person's word.
@@ -84,6 +91,21 @@ sessionRoutes.post('/:sid/messages/:mid/fork', async c => {
     const forked = await forkConversationMessage(agentId, sid, c.req.param('mid'), { sessionId: body.data.thread, title: body.data.title })
     if (!forked) return c.json({ error: 'message not found', code: MESSAGE_NOT_FOUND }, 404)
     return c.json(forked, 201)
+})
+
+const reactionSchema = z.object({ memberId: z.string().min(1), emoji: z.string().refine(isReactionEmoji), reacted: z.boolean() })
+
+// A member's emoji on a message, set or taken back; the answer is every reaction the message now holds.
+sessionRoutes.put('/:sid/messages/:mid/reactions', async c => {
+    const agentId = c.req.param('id')!
+    const sid = c.req.param('sid')
+    const mid = c.req.param('mid')
+    if (!(await sessionBelongsToAgent(sid, agentId))) return c.json({ error: 'session not found' }, 404)
+    const body = reactionSchema.safeParse(await c.req.json().catch(() => null))
+    if (!body.success) return c.json({ error: 'invalid reaction' }, 400)
+    if (!(await sessionHoldsMessage(agentId, sid, mid))) return c.json({ error: 'message not found', code: MESSAGE_NOT_FOUND }, 404)
+    await setReaction(agentId, sid, mid, body.data.memberId, body.data.emoji, body.data.reacted)
+    return c.json({ reactions: await messageReactions(agentId, mid) })
 })
 
 const sessionPatchSchema = z.object({ archived: z.boolean() })

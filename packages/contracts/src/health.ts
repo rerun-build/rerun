@@ -266,6 +266,10 @@ export const ENGINE_CAPABILITY_SERVICE_TARGET = 'hitl.service.target'
 // The Chief of Staff's prompt and tools carry the rules the hub's instructions used to say for them.
 export const ENGINE_CAPABILITY_FOREMAN_TOOL_RULES = 'foreman.tool-rules'
 
+// `PUT /agents/:id/sessions/:sid/messages/:mid/reactions` sets or takes back a member's emoji on a
+// message, and a read of the conversation names who reacted with what.
+export const ENGINE_CAPABILITY_MESSAGE_REACTIONS = 'messages.reactions'
+
 // What the mobile app shows about the machine of the workspace: the hub picks the one alert that stops
 // the coworkers soonest. A shipped build parses `kind` strictly: a new kind goes only to the builds
 // that know it (see the mobile-api-change skill).

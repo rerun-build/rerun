@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { messageReactionSchema } from './message-reactions.js'
+
 export const sessionSourceSchema = z.enum(['dashboard', 'builder', 'schedule', 'agent', 'delegate', 'api', 'trigger'])
 export type SessionSource = z.infer<typeof sessionSourceSchema>
 
@@ -34,12 +36,16 @@ export const messageSchema = z.object({
     // Who sent it for that author, `foreman` for the Chief of Staff. Absent on an older engine.
     authorVia: z.string().nullish(),
     createdAt: z.string(),
+    // Who reacted with what, on a read of the conversation. Absent on an engine older than reactions.
+    reactions: z.array(messageReactionSchema).optional(),
 })
 export type Message = z.infer<typeof messageSchema>
 
 // `olderCursor` comes with a page only (`turns`, `before`, `from`): the message the page before it ends
 // on, null once the first message is on the page.
-export const messagesListSchema = z.object({ messages: z.array(messageSchema), olderCursor: z.string().nullish() })
+// `reactions`: on a page, every reaction of the conversation by message, the messages before the page
+// included. Absent from an engine older than reactions.
+export const messagesListSchema = z.object({ messages: z.array(messageSchema), olderCursor: z.string().nullish(), reactions: z.record(z.string(), z.array(messageReactionSchema)).optional() })
 
 // How many turns a conversation opens on, and the most a page may ask for. A turn runs from a message of
 // the user to the next one, whatever it holds: 8 turns are some 16 to 30 messages.

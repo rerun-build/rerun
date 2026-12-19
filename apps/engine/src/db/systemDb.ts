@@ -52,6 +52,7 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
     { version: 20, id: 'step-cache-ttl-break', up: frozen.stepCacheTtlAndBreak },
     { version: 21, id: 'session-curated-through', up: frozen.sessionCuratedThrough },
     { version: 22, id: 'run-outcome', up: frozen.runOutcome },
+    { version: 23, id: 'message-reactions', up: frozen.messageReactions },
 ]
 
 export const SYSTEM_DB_VERSION = latestVersion(SYSTEM_DB_MIGRATIONS)

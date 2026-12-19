@@ -93,6 +93,7 @@ export async function deleteSession(agentId: string, id: string): Promise<boolea
         [
             { sql: 'DELETE FROM messages_fts WHERE message_id IN (SELECT id FROM messages WHERE session_id = ?)', args: [id] },
             { sql: 'DELETE FROM remote_jobs WHERE session_id = ?', args: [id] },
+            { sql: 'DELETE FROM message_reactions WHERE session_id = ?', args: [id] },
         ],
         'write'
     )

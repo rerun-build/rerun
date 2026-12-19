@@ -391,3 +391,16 @@ describe('system.db v21 to v22', () => {
         expect({ ...(await client.execute('SELECT id, status, outcome FROM runs')).rows[0] }).toEqual({ id: 'r1', status: 'done', outcome: null })
     })
 })
+
+describe('system.db v22 to v23', () => {
+    it('adds the reactions to messages, keeps the messages already there, and replays without harm', async () => {
+        const client = freshFile('v22-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 22), 'v22-system.db')
+        await client.execute("INSERT INTO messages (id, session_id, role, content_json, created_at) VALUES ('m1', 's1', 'assistant', '\"hello\"', '2026-12-18T00:00:00.000Z')")
+        await migrateSystemDb(client, 'v22-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[22].up(client)
+        expect(await columns(client, 'message_reactions')).toEqual(['message_id', 'session_id', 'member_id', 'emoji', 'created_at'])
+        expect((await client.execute('SELECT id FROM messages')).rows.map(row => row.id)).toEqual(['m1'])
+    })
+})

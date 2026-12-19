@@ -2,6 +2,7 @@ import { and, asc, desc, eq, gte, inArray, isNotNull, like, sql } from 'drizzle-
 import type { ModelMessage } from 'ai'
 import { buildForkedFromMessage, isContextPart, PROVIDER_SWITCH_ENTRY, readProviderSwitchEntry, visibleText, type ForkedFrom, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
 import { getSystemDb } from '../systemDb.js'
+import { forgetReactions } from './reactions.js'
 import { createSession } from './sessions.js'
 import { compactionCheckpoints, messages, type MessageRow } from '../schema.js'
 import { newId, nowIso } from '../../lib/ids.js'
@@ -126,6 +127,10 @@ export async function listMessagesFrom(agentId: string, sessionId: string, from:
     const start = await positionOf(agentId, sessionId, from)
     if (!start) return null
     return pageFrom(agentId, sessionId, start, null)
+}
+
+export async function sessionHoldsMessage(agentId: string, sessionId: string, messageId: string): Promise<boolean> {
+    return (await positionOf(agentId, sessionId, messageId)) !== null
 }
 
 // The messages a person sees in the conversation: each message of the user, and each answer, an answer
@@ -265,6 +270,7 @@ export async function deleteMessage(agentId: string, messageId: string): Promise
     const { db, client } = await getSystemDb(agentId)
     await db.delete(messages).where(eq(messages.id, messageId))
     await client.execute({ sql: 'DELETE FROM messages_fts WHERE message_id = ?', args: [messageId] })
+    await forgetReactions(agentId, [messageId])
 }
 
 type OrderedRow = { id: string; role: string; createdAt: string }
@@ -284,6 +290,7 @@ async function removeRows(agentId: string, sessionId: string, rows: OrderedRow[]
     await db.delete(messages).where(and(eq(messages.sessionId, sessionId), inArray(messages.id, ids)))
     await client.execute({ sql: `DELETE FROM messages_fts WHERE message_id IN (${ids.map(() => '?').join(', ')})`, args: ids })
     await db.delete(compactionCheckpoints).where(and(eq(compactionCheckpoints.sessionId, sessionId), gte(compactionCheckpoints.throughCreatedAt, earliest)))
+    await forgetReactions(agentId, ids)
     return ids
 }
 

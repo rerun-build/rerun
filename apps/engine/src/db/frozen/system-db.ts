@@ -432,3 +432,18 @@ export async function routeChoices(client: Client): Promise<void> {
 export async function runOutcome(client: Client): Promise<void> {
     await ensureColumns(client, 'runs', ['outcome TEXT'])
 }
+
+// The emoji each member set on a message. A message that goes takes its reactions with it.
+export async function messageReactions(client: Client): Promise<void> {
+    await client.executeMultiple(`
+CREATE TABLE IF NOT EXISTS message_reactions (
+    message_id TEXT NOT NULL,
+    session_id TEXT NOT NULL,
+    member_id TEXT NOT NULL,
+    emoji TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (message_id, member_id, emoji)
+);
+CREATE INDEX IF NOT EXISTS message_reactions_session ON message_reactions(session_id);
+`)
+}

@@ -190,6 +190,72 @@ describe('DELETE /agents/:id/sessions/:sid/messages/:mid', () => {
     })
 })
 
+describe('PUT /agents/:id/sessions/:sid/messages/:mid/reactions', () => {
+    type Read = { messages: { id: string; reactions?: { emoji: string; memberIds: string[] }[] }[] }
+
+    async function react(sid: string, mid: string, body: unknown) {
+        return app.request(`/agents/${id}/sessions/${sid}/messages/${mid}/reactions`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    }
+
+    async function read(sid: string, query = ''): Promise<Read> {
+        return (await (await app.request(`/agents/${id}/sessions/${sid}/messages${query}`)).json()) as Read
+    }
+
+    it('sets and takes back members’ emojis, and the conversation reads who reacted with what', async () => {
+        const session = await createSession(id, 'reactions')
+        await appendMessage(id, session.id, { role: 'user', content: 'three agencies please' })
+        const reply = await appendMessage(id, session.id, { role: 'assistant', content: 'Atelier Nord, Studio Brume and Kollectif.' })
+        expect(await (await react(session.id, reply.id, { memberId: 'ana', emoji: '👍', reacted: true })).json()).toEqual({ reactions: [{ emoji: '👍', memberIds: ['ana'] }] })
+        await react(session.id, reply.id, { memberId: 'ben', emoji: '👍', reacted: true })
+        await react(session.id, reply.id, { memberId: 'ben', emoji: '🔥', reacted: true })
+        await react(session.id, reply.id, { memberId: 'ben', emoji: '🔥', reacted: true })
+        const whole = await read(session.id)
+        expect(whole.messages[0].reactions).toBeUndefined()
+        expect(whole.messages[1].reactions).toEqual([
+            { emoji: '👍', memberIds: ['ana', 'ben'] },
+            { emoji: '🔥', memberIds: ['ben'] },
+        ])
+        expect((await read(session.id, '?turns=4')).messages[1].reactions).toHaveLength(2)
+        const back = await react(session.id, reply.id, { memberId: 'ana', emoji: '👍', reacted: false })
+        expect(await back.json()).toEqual({ reactions: [{ emoji: '👍', memberIds: ['ben'] }, { emoji: '🔥', memberIds: ['ben'] }] })
+    })
+
+    it('hands every reaction of the conversation with a page, those of the messages before it included', async () => {
+        const session = await createSession(id, 'reactions above the page')
+        await appendMessage(id, session.id, { role: 'user', content: 'first' })
+        const earlier = await appendMessage(id, session.id, { role: 'assistant', content: 'first answer' })
+        const later = await appendMessage(id, session.id, { role: 'user', content: 'second' })
+        await react(session.id, earlier.id, { memberId: 'ana', emoji: '🇫🇷', reacted: true })
+        const page = (await (await app.request(`/agents/${id}/sessions/${session.id}/messages?from=${later.id}`)).json()) as Read & { reactions?: Record<string, unknown> }
+        expect(page.messages.map(message => message.id)).toEqual([later.id])
+        expect(page.reactions).toEqual({ [earlier.id]: [{ emoji: '🇫🇷', memberIds: ['ana'] }] })
+        expect('reactions' in (await read(session.id))).toBe(false)
+    })
+
+    it('refuses text for an emoji, and 404s on a message of another conversation', async () => {
+        const session = await createSession(id, 'reactions refused')
+        const ask = await appendMessage(id, session.id, { role: 'user', content: 'hello' })
+        expect((await react(session.id, ask.id, { memberId: 'ana', emoji: 'lol', reacted: true })).status).toBe(400)
+        const other = await createSession(id, 'elsewhere')
+        expect((await react(other.id, ask.id, { memberId: 'ana', emoji: '👍', reacted: true })).status).toBe(404)
+    })
+
+    it('lets the reactions go with their message, and with their conversation', async () => {
+        const session = await createSession(id, 'reactions gone')
+        const ask = await appendMessage(id, session.id, { role: 'user', content: 'hello' })
+        const reply = await appendMessage(id, session.id, { role: 'assistant', content: 'hi' })
+        await react(session.id, ask.id, { memberId: 'ana', emoji: '🎉', reacted: true })
+        await react(session.id, reply.id, { memberId: 'ana', emoji: '❤️', reacted: true })
+        await app.request(`/agents/${id}/sessions/${session.id}/messages/${reply.id}`, { method: 'DELETE' })
+        const again = await appendMessage(id, session.id, { role: 'assistant', content: 'hi again' })
+        expect((await read(session.id)).messages.map(message => message.reactions?.map(reaction => reaction.emoji) ?? [])).toEqual([['🎉'], []])
+        expect(again.id).not.toBe(reply.id)
+        await app.request(`/agents/${id}/sessions/${session.id}`, { method: 'DELETE' })
+        const { messageReactions } = await import('../../db/repos/reactions.js')
+        expect(await messageReactions(id, ask.id)).toEqual([])
+    })
+})
+
 describe('POST /agents/:id/sessions/:sid/messages/:mid/fork', () => {
     type Row = { id: string; role: string; contentJson: string; authorId: string | null }
     const origin = { thread: 'hub-thread-1', title: 'Weekly agency follow-up' }
