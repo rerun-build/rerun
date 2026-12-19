@@ -21,6 +21,14 @@ const PARTIAL_SLIDES: ComposioConnectedAccount = {
 }
 const SLIDES_REQUESTED = ['https://www.googleapis.com/auth/drive', 'https://www.googleapis.com/auth/presentations', 'https://www.googleapis.com/auth/userinfo.email']
 
+const GOOGLE = 'https://www.googleapis.com/auth/'
+const GMAIL_FULL_ACCESS = 'https://mail.google.com/'
+// What the Gmail auth config asks for: the mail, the identity, and the People API.
+const GMAIL_REQUESTED = [
+    ...['userinfo.profile', 'userinfo.email', 'contacts.readonly', 'contacts.other.readonly', 'profile.language.read', 'user.addresses.read', 'user.birthday.read', 'user.emails.read', 'user.phonenumbers.read', 'profile.emails.read'].map(scope => `${GOOGLE}${scope}`),
+    GMAIL_FULL_ACCESS,
+]
+
 async function refusalCode(promise: Promise<unknown>): Promise<string | undefined> {
     const err = await promise.then(
         () => undefined,
@@ -82,6 +90,23 @@ describe('assertConnectedAccount', () => {
         expect(deleteConnectedAccount).not.toHaveBeenCalled()
     })
 
+    // RER-1395: a mailbox connected with the Gmail box ticked and the contacts and profile ones left blank.
+    it('keeps a Gmail account granted the mail without the contacts and profile permissions', async () => {
+        vi.mocked(getAuthConfigScopes).mockResolvedValue(GMAIL_REQUESTED)
+        vi.mocked(getConnectedAccount).mockResolvedValue({ ...PARTIAL_SLIDES, toolkit: 'gmail', grantedScopes: [GMAIL_FULL_ACCESS, 'openid', `${GOOGLE}userinfo.email`, `${GOOGLE}userinfo.profile`] })
+
+        await expect(assertConnectedAccount('rerun', PARTIAL_SLIDES.id, EXPECTED)).resolves.toMatchObject({ id: PARTIAL_SLIDES.id })
+        expect(deleteConnectedAccount).not.toHaveBeenCalled()
+    })
+
+    it('refuses a Gmail account granted the contacts but not the mail', async () => {
+        vi.mocked(getAuthConfigScopes).mockResolvedValue(GMAIL_REQUESTED)
+        vi.mocked(getConnectedAccount).mockResolvedValue({ ...PARTIAL_SLIDES, toolkit: 'gmail', grantedScopes: GMAIL_REQUESTED.filter(scope => scope !== GMAIL_FULL_ACCESS) })
+
+        expect(await refusalCode(assertConnectedAccount('rerun', PARTIAL_SLIDES.id, EXPECTED))).toBe('connectionMissingPermissions')
+        expect(deleteConnectedAccount).toHaveBeenCalledWith('rerun', PARTIAL_SLIDES.id)
+    })
+
     it("never judges, nor deletes, an account of another user", async () => {
         vi.mocked(getConnectedAccount).mockResolvedValue({ ...PARTIAL_SLIDES, userId: 'user-other' })
 
@@ -101,13 +126,26 @@ describe('missingRequestedScopes', () => {
     it('never counts the email an older account was not asked for as missing', async () => {
         vi.mocked(getAuthConfigScopes).mockResolvedValue(['https://www.googleapis.com/auth/tasks', 'https://www.googleapis.com/auth/userinfo.email', 'openid'])
 
-        expect(await missingRequestedScopes('rerun', { id: 'ca_old_tasks', grantedScopes: ['https://www.googleapis.com/auth/tasks'] }, 'ac_tasks')).toEqual([])
+        expect(await missingRequestedScopes('rerun', { id: 'ca_old_tasks', toolkit: 'googletasks', grantedScopes: ['https://www.googleapis.com/auth/tasks'] }, 'ac_tasks')).toEqual([])
     })
 
     it('still counts a permission a tool needs', async () => {
         vi.mocked(getAuthConfigScopes).mockResolvedValue(['https://www.googleapis.com/auth/tasks', 'https://www.googleapis.com/auth/userinfo.email'])
 
-        expect(await missingRequestedScopes('rerun', { id: 'ca_email_only', grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }, 'ac_tasks')).toEqual(['https://www.googleapis.com/auth/tasks'])
+        expect(await missingRequestedScopes('rerun', { id: 'ca_email_only', toolkit: 'googletasks', grantedScopes: ['https://www.googleapis.com/auth/userinfo.email'] }, 'ac_tasks')).toEqual(['https://www.googleapis.com/auth/tasks'])
+    })
+
+    it('still requires the contacts of an app other than Gmail', async () => {
+        vi.mocked(getAuthConfigScopes).mockResolvedValue([`${GOOGLE}contacts.readonly`, `${GOOGLE}userinfo.email`])
+
+        expect(await missingRequestedScopes('rerun', { id: 'ca_contacts', toolkit: 'googlecontacts', grantedScopes: [`${GOOGLE}userinfo.email`] }, 'ac_contacts')).toEqual([`${GOOGLE}contacts.readonly`])
+    })
+
+    it('cannot tell when Composio does not report the grant or the auth config cannot be read', async () => {
+        expect(await missingRequestedScopes('rerun', { id: 'ca_unreported', toolkit: 'gmail' }, 'ac_gmail')).toBeUndefined()
+
+        vi.mocked(getAuthConfigScopes).mockRejectedValue(new Error('Composio down'))
+        expect(await missingRequestedScopes('rerun', { id: 'ca_gmail', toolkit: 'gmail', grantedScopes: [GMAIL_FULL_ACCESS] }, 'ac_gmail')).toBeUndefined()
     })
 })
 

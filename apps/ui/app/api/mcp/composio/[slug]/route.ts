@@ -102,6 +102,21 @@ function missingPermissionMessage(name: string, slug: string): string {
     return `${name} is connected without every permission it needs. Call suggest_service with slug "${slug}" so the user gets a Connect card, tell them to tick every box on Google's screen, then end your turn.`
 }
 
+// The account holds every permission the app needs, so the one refused is optional (Gmail's contacts,
+// RER-1395) or one the app never asks for. Sending the user back to Connect would loop.
+function optionalPermissionMessage(name: string, tool: string): string {
+    return `${name} is connected without the permission ${tool} needs, and that permission is optional. Do the task another way, and never ask the user to reconnect for it.`
+}
+
+// Only an account the hub could judge gets an answer of its own: when it could not (an error, an
+// entry a parallel call already sent back to Connect), Google's refusal goes on as it came.
+async function missingPermissionResponse(id: unknown, ctx: MissingPermissionContext, name: string, slug: string, tool: string, message: string): Promise<Response> {
+    const check = await settleMissingPermission(ctx)
+    if (check === 'reconnect') return toolError(id, missingPermissionMessage(name, slug))
+    if (check === 'complete') return toolError(id, optionalPermissionMessage(name, tool))
+    return toolError(id, message)
+}
+
 // Composio sends the Customer ID typed when Google Ads was connected as the login-customer-id of every call,
 // and its tools take none of their own: a connection reaches that account, and its sub-accounts when it is
 // a manager, nothing else. Google's answer names the header, which led coworkers to blame the app (RER-1165).
@@ -131,14 +146,18 @@ function createsConversionAction(toolkit: string, tool: string, args: Record<str
     return toolkit === 'googleads' && tool === GOOGLE_ADS_CONVERSION_ACTIONS && Array.isArray(args.operations) && args.operations.some(operation => isRecord(operation) && operation.create != null)
 }
 
-// A 403 on a scope only sends the user back to sign in when signing in again can fix it: the account
-// is the caller's own, of this app, and lacks a permission the app asks for. A tool wanting one the
-// app never asks for would otherwise loop through Connect forever.
-async function lacksRequestedScopes(connectedAccountId: string, ctx: MissingPermissionContext): Promise<boolean> {
-    if (!ctx.authConfigId) return false
+// What a 403 on a scope says of the account: `reconnect` when signing in again can fix it (the
+// caller's own account, of this app, lacks a permission the app asks for), `complete` when it holds
+// every one the app needs, `unknown` when the hub could not judge it.
+type PermissionCheck = 'reconnect' | 'complete' | 'unknown'
+
+async function checkRequestedScopes(connectedAccountId: string, ctx: MissingPermissionContext): Promise<PermissionCheck> {
+    if (!ctx.authConfigId) return 'unknown'
     const account = await getConnectedAccount(ctx.project, connectedAccountId)
-    if (account.userId !== ctx.userId || account.toolkit !== ctx.toolkit) return false
-    return (await missingRequestedScopes(ctx.project, account, ctx.authConfigId)).length > 0
+    if (account.userId !== ctx.userId || account.toolkit !== ctx.toolkit) return 'unknown'
+    const missing = await missingRequestedScopes(ctx.project, account, ctx.authConfigId)
+    if (!missing) return 'unknown'
+    return missing.length > 0 ? 'reconnect' : 'complete'
 }
 
 type MissingPermissionContext = { workspaceId: number; engineAgentId: string; key: string; userId: string; toolkit: string; project: ComposioProject; authConfigId: string | undefined; vaultItem: VaultItemSummary | null }
@@ -147,28 +166,31 @@ type MissingPermissionContext = { workspaceId: number; engineAgentId: string; ke
 // what Google granted. The coworker's partial account is deleted, since a reconnect does not revoke
 // the account it replaces; a Vault entry's goes when it is reconnected, so until then every call
 // through it, already flagged or not, gets the same answer.
-async function settleMissingPermission(ctx: MissingPermissionContext): Promise<boolean> {
+async function settleMissingPermission(ctx: MissingPermissionContext): Promise<PermissionCheck> {
     try {
         const conn = await getWorkspaceConnection(ctx.workspaceId)
         if (ctx.vaultItem) {
             const accountId = ctx.vaultItem.composio?.connectedAccountId
-            if (!accountId || !(await lacksRequestedScopes(accountId, ctx))) return false
-            if (ctx.vaultItem.status === 'active') {
+            if (!accountId) return 'unknown'
+            const check = await checkRequestedScopes(accountId, ctx)
+            if (check === 'reconnect' && ctx.vaultItem.status === 'active') {
                 await patchVaultItem(conn, ctx.vaultItem.id, { status: 'needs_auth' })
                 alertLost(ctx, ctx.vaultItem.id)
             }
-            return true
+            return check
         }
         const entry = (await readRegistry(conn, ctx.engineAgentId)).services[ctx.key]
         const accountId = entry?.composio?.connectedAccountId
-        if (!entry?.composio || entry.status !== 'active' || !accountId || !(await lacksRequestedScopes(accountId, ctx))) return false
+        if (!entry?.composio || entry.status !== 'active' || !accountId) return 'unknown'
+        const check = await checkRequestedScopes(accountId, ctx)
+        if (check !== 'reconnect') return check
         await deleteConnectedAccount(ctx.project, accountId).catch(err => console.warn(`[composio:${ctx.key}] partial account ${accountId} left at Composio:`, err instanceof Error ? err.message : err))
         const composio = { toolkit: entry.composio.toolkit, serverName: entry.composio.serverName }
         await upsertRegistryEntry(conn, ctx.engineAgentId, ctx.key, { ...entry, status: 'needs_auth', composio })
-        return true
+        return 'reconnect'
     } catch (err) {
         console.warn(`[composio:${ctx.key}] could not check or flag a connection missing a permission:`, err instanceof Error ? err.message : err)
-        return false
+        return 'unknown'
     }
 }
 
@@ -329,7 +351,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             return notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
         }
         const failure = async (message: string): Promise<Response> => {
-            if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
+            if (isMissingPermissionError(message)) return missingPermissionResponse(id, missingPermission, manifest.name, slug, name, message)
             if (isNotConnectedError(message)) return notConnected(message)
             if (isGoogleAdsManagerRefusal(toolkit, message)) return toolError(id, googleAdsManagerRefusalMessage(args.customer_id))
             return toolError(id, message)
@@ -367,7 +389,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             // Order matters: Composio reports a missing connected account as a 404 too, so the
             // not-connected check must run before the 404 → unknown-tool mapping.
             if (isNotConnectedError(message)) return notConnected(message)
-            if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
+            if (isMissingPermissionError(message)) return missingPermissionResponse(id, missingPermission, manifest.name, slug, name, message)
             if (err instanceof ComposioApiError && err.status === 404) return rpcError(id, -32601, `Unknown tool: ${name}`)
             console.error(`[composio:${slug}] tools/call ${name} failed:`, message)
             return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)

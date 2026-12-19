@@ -7,8 +7,10 @@ const ACTIVE_POLL_ATTEMPTS = 5
 const ACTIVE_POLL_DELAY_MS = 1000
 
 // Only Google's scopes are compared: Microsoft and LinkedIn write what they grant in another form
-// than what the auth config asks for, so every one of their accounts would look partial.
+// than what the auth config asks for, so every one of their accounts would look partial. Gmail's full
+// access is the one Google scope outside googleapis.com.
 const GOOGLE_SCOPE_PREFIX = 'https://www.googleapis.com/auth/'
+const GOOGLE_SCOPE_PREFIXES = [GOOGLE_SCOPE_PREFIX, 'https://mail.google.com/']
 
 // Google always reports the long form. The bare `email` is also what LinkedIn and Microsoft grant, and
 // their tokens must never be sent to Google.
@@ -18,23 +20,30 @@ const GOOGLE_EMAIL_SCOPE = `${GOOGLE_SCOPE_PREFIX}userinfo.email`
 // started asking for them is still complete.
 const GOOGLE_IDENTITY_SCOPES = new Set([GOOGLE_EMAIL_SCOPE, 'email', 'openid', 'profile', `${GOOGLE_SCOPE_PREFIX}userinfo.profile`])
 
-// The permissions the app asks for that the person left unticked. Unknown is not missing: an account
-// whose grant Composio does not report, or an auth config it cannot read, is taken as complete.
-export async function missingRequestedScopes(project: ComposioProject, account: Pick<ComposioConnectedAccount, 'id' | 'grantedScopes'>, authConfigId: string): Promise<string[]> {
-    if (!account.grantedScopes) return []
+// Permissions a person may leave unticked without the app ceasing to work: Gmail's auth config asks for
+// the People API, which only GMAIL_SEARCH_PEOPLE uses, and a mailbox works without it (RER-1395). Kept
+// by toolkit, so an app built on contacts still requires them.
+const PEOPLE_API_SCOPES = ['contacts', 'contacts.readonly', 'contacts.other.readonly', 'profile.emails.read', 'profile.language.read', 'user.addresses.read', 'user.birthday.read', 'user.emails.read', 'user.phonenumbers.read'].map(scope => `${GOOGLE_SCOPE_PREFIX}${scope}`)
+const OPTIONAL_GOOGLE_SCOPES: Record<string, ReadonlySet<string>> = { gmail: new Set(PEOPLE_API_SCOPES) }
+
+// The permissions the app needs that the person left unticked, or undefined when it cannot be told: an
+// account whose grant Composio does not report, or an auth config it cannot read.
+export async function missingRequestedScopes(project: ComposioProject, account: Pick<ComposioConnectedAccount, 'id' | 'grantedScopes' | 'toolkit'>, authConfigId: string): Promise<string[] | undefined> {
+    if (!account.grantedScopes) return undefined
     let requested: string[]
     try {
         requested = await getAuthConfigScopes(project, authConfigId)
     } catch (err) {
-        console.warn(`[composio] could not read the scopes of auth config ${authConfigId}, account ${account.id} taken as complete:`, err instanceof Error ? err.message : err)
-        return []
+        console.warn(`[composio] could not read the scopes of auth config ${authConfigId} for account ${account.id}:`, err instanceof Error ? err.message : err)
+        return undefined
     }
     const granted = new Set(account.grantedScopes)
-    return requested.filter(scope => scope.startsWith(GOOGLE_SCOPE_PREFIX) && !GOOGLE_IDENTITY_SCOPES.has(scope) && !granted.has(scope))
+    const optional = OPTIONAL_GOOGLE_SCOPES[account.toolkit]
+    return requested.filter(scope => GOOGLE_SCOPE_PREFIXES.some(prefix => scope.startsWith(prefix)) && !GOOGLE_IDENTITY_SCOPES.has(scope) && !optional?.has(scope) && !granted.has(scope))
 }
 
 // A sign-in is only worth what Composio says of the account it made: the expected user, made with the
-// app's own auth config, active, and granted every permission the app asks for. Composio marks an
+// app's own auth config, active, and granted every permission the app needs. Composio marks an
 // account active even when the person unticked boxes on Google's consent screen, so a partial one is
 // deleted here, before anything records it, and the person is told to sign in again.
 export async function assertConnectedAccount(project: ComposioProject, connectedAccountId: string, expected: { userId: string; authConfigId: string }): Promise<ComposioConnectedAccount> {
@@ -49,8 +58,9 @@ export async function assertConnectedAccount(project: ComposioProject, connected
     }
     if (account.status !== 'ACTIVE') throw new AppError('connectionNotActiveYet', { status: account.status })
 
+    // Unknown is not missing: an account whose grant cannot be read is taken as complete.
     const missing = await missingRequestedScopes(project, account, expected.authConfigId)
-    if (missing.length === 0) return account
+    if (!missing?.length) return account
     console.warn(`[composio] connected account ${connectedAccountId} lacks requested scopes, deleting it:`, missing.join(' '))
     await deleteConnectedAccount(project, connectedAccountId).catch(err => console.warn(`[composio] partial account ${connectedAccountId} left at Composio:`, err instanceof Error ? err.message : err))
     throw new AppError('connectionMissingPermissions')
