@@ -45,6 +45,7 @@ type Client = SupabaseClient<Database>
 type OrganizationInsert = Database['public']['Tables']['organizations']['Insert']
 type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
 type MemberInsert = Database['public']['Tables']['organization_members']['Insert']
+type CheckoutStartInsert = Database['public']['Tables']['organization_checkout_starts']['Insert']
 
 const UNIQUE_VIOLATION = '23505'
 // A slug another organization already has gets `-2`, `-3`... Far more than ever needed.
@@ -130,7 +131,26 @@ export async function createOrganizationCheckout(start: OrganizationStart): Prom
         return_url: `${origin}${START_DONE_PATH}?session_id={CHECKOUT_SESSION_ID}`,
     })
     if (!checkout.client_secret) throw new Error('Stripe did not return a checkout secret')
+    if (start.trial) await recordCheckoutStart(supabase, account.userId, input)
     return { clientSecret: checkout.client_secret, sessionId: checkout.id, adConversion: checkoutConversion(checkout.id, whiteLabelMonthlyCents(input.workspaces), [whiteLabelPriceId()]) }
+}
+
+// What the reminders of an unpaid checkout read (ee/lib/lifecycle, `organization_checkout_*`). Only a
+// checkout with its trial: both reminders promise one. Never in the way of the payment: without the row,
+// the agency only misses its reminder.
+async function recordCheckoutStart(supabase: Client, userId: string, input: Pick<OrganizationStart, 'name' | 'workspaces'>): Promise<void> {
+    const { error } = await supabase
+        .from('organization_checkout_starts')
+        .upsert<CheckoutStartInsert>({ user_id: userId, name: input.name, workspaces: input.workspaces, started_at: new Date().toISOString() }, { onConflict: 'user_id' })
+    if (error) console.error('[organizations] the start of a checkout was not recorded, its reminders will not go', userId, error)
+}
+
+// A card that already had its trial is never reminded of one. Logged, not thrown: Stripe would deliver
+// the event again for a reminder.
+async function refusedTrial(supabase: Client, userId: string): Promise<'trialUsed'> {
+    const { error } = await supabase.from('organization_checkout_starts').delete().eq('user_id', userId)
+    if (error) console.error('[organizations] the checkout of a refused trial is still recorded, its reminder may promise a trial', userId, error)
+    return 'trialUsed'
 }
 
 // The agency ticked the terms on the page: the time lands on the session, read back by the delivery.
@@ -314,12 +334,12 @@ export async function deliverOrganizationCheckout(session: Stripe.Checkout.Sessi
 
     const supabase = createServiceRoleClient()
     const subscription = await stripe.subscriptions.retrieve(subscriptionId)
-    if (isRefusedTrial(subscription)) return 'trialUsed'
+    if (isRefusedTrial(subscription)) return refusedTrial(supabase, meta.userId)
     if (session.payment_status === 'no_payment_required' && !subscription.trial_end) return null
     // Ticked on the page; a hosted Checkout (the renewal) took it with the session itself.
     const acceptedAt = session.metadata?.[TERMS_ACCEPTED_METADATA_KEY] ?? new Date((session.created ?? Date.now() / 1000) * 1000).toISOString()
     const opened = meta.organizationId ? await renewOrganization(supabase, { ...meta, organizationId: meta.organizationId }, subscription, acceptedAt) : await openOrganization(supabase, meta, subscription, session, acceptedAt)
-    if (opened === 'trialUsed') return 'trialUsed'
+    if (opened === 'trialUsed') return refusedTrial(supabase, meta.userId)
 
     // Written again on a replay: an owner row lost to a failure halfway is put back.
     const owned = await addOwner(supabase, opened.organizationId, meta.userId)

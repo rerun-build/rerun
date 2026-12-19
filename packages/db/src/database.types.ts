@@ -2386,6 +2386,35 @@ export type Database = {
           },
         ]
       }
+      organization_checkout_starts: {
+        Row: {
+          name: string
+          started_at: string
+          user_id: string
+          workspaces: number
+        }
+        Insert: {
+          name: string
+          started_at?: string
+          user_id: string
+          workspaces: number
+        }
+        Update: {
+          name?: string
+          started_at?: string
+          user_id?: string
+          workspaces?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_checkout_starts_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_credit_movements: {
         Row: {
           actor_user_id: string | null

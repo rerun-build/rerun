@@ -202,7 +202,10 @@ describe('opening an organization on its free trial', () => {
         expect(mocks.stripe.subscriptions.cancel).not.toHaveBeenCalled()
     })
 
+    const leftCheckout = () => world.rows('organization_checkout_starts').push({ user_id: STRANGER, name: 'Studio Nova', workspaces: 12, started_at: new Date().toISOString() })
+
     it('refuses a second trial on the same card, cancels it without charging, and says so on the way back', async () => {
+        leftCheckout()
         Object.assign(world.rows('organizations')[0]!, { trial_card_fingerprint: 'fp_new', stripe_subscription_id: 'sub_old' })
         mocks.stripe.checkout.sessions.retrieve.mockResolvedValue(trialSession())
         mocks.stripe.subscriptions.cancel.mockResolvedValue({ ...trialing('sub_new'), status: 'canceled', cancellation_details: { comment: 'organization_trial_card_reused' } })
@@ -211,13 +214,17 @@ describe('opening an organization on its free trial', () => {
         expect(opened()).toBeUndefined()
         expect(mocks.stripe.subscriptions.cancel).toHaveBeenCalledExactlyOnceWith('sub_new', { cancellation_details: { comment: 'organization_trial_card_reused' } }, { idempotencyKey: 'org-trial-card-block:sub_new' })
         expect(mocks.announce).not.toHaveBeenCalled()
+        // Its reminders would promise the trial the card already had.
+        expect(world.rows('organization_checkout_starts')).toEqual([])
     })
 
     it('knows a refused trial again when the webhook delivers it after the browser', async () => {
+        leftCheckout()
         mocks.stripe.subscriptions.retrieve.mockResolvedValue({ ...trialing('sub_new'), status: 'canceled', cancellation_details: { comment: 'organization_trial_card_reused' } })
         expect(await signup.deliverOrganizationCheckout(trialSession())).toBe('trialUsed')
         expect(mocks.stripe.subscriptions.cancel).not.toHaveBeenCalled()
         expect(opened()).toBeUndefined()
+        expect(world.rows('organization_checkout_starts')).toEqual([])
     })
 
     it('lets the trial through when Stripe does not describe the card', async () => {
@@ -254,6 +261,27 @@ describe('the checkout', () => {
         for (const hosted of ['consent_collection', 'custom_text', 'success_url', 'cancel_url']) expect(params).not.toHaveProperty(hosted)
         expect(params.subscription_data).toMatchObject({ metadata: { kind: 'organization_subscription' }, trial_period_days: 5 })
         expect(params.payment_method_collection).toBe('always')
+    })
+
+    it('remembers when the account opened it, with the name and the workspaces, for its reminders', async () => {
+        await signup.createOrganizationCheckout({ name: ' Studio Nova ', workspaces: 12, trial: true, color: null, icon: null })
+        expect(world.rows('organization_checkout_starts')).toEqual([{ id: expect.anything(), user_id: STRANGER, name: 'Studio Nova', workspaces: 12, started_at: expect.any(String) }])
+    })
+
+    it('remembers no checkout without a trial: both reminders promise one', async () => {
+        await signup.createOrganizationCheckout({ name: 'Studio Nova', workspaces: 12, trial: false, color: null, icon: null })
+        expect(world.rows('organization_checkout_starts')).toEqual([])
+    })
+
+    it('still opens the payment when its start cannot be recorded', async () => {
+        world = organizationWorld({ organizations: [organizationRow()] }, table => (table === 'organization_checkout_starts' ? { data: null, error: { message: 'down' } } : undefined))
+        for (const row of world.rows('users')) row.deleted_at ??= null
+        withServiceRole(world)
+        const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+        await expect(signup.createOrganizationCheckout({ name: 'Studio Nova', workspaces: 12, trial: true, color: null, icon: null })).resolves.toMatchObject({ clientSecret: 'cs_new_secret' })
+        expect(logged).toHaveBeenCalledWith(expect.stringContaining('not recorded'), STRANGER, { message: 'down' })
+        logged.mockRestore()
     })
 
     it('hosts the icon picked under the account before Stripe, and carries it with the colour', async () => {
