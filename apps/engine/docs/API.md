@@ -365,7 +365,7 @@ capabilities, facts), the engine answers `welcome` with the highest version both
 `req` frames the computer answers with `res`, while the computer sends `event` frames (`job.finished`,
 acknowledged with `ack`, and `status` when the person pauses it or switches a capability on or off).
 A capability newer than version 1 comes in a `status` event once the welcome names its version:
-`mcp` from version 2, `admin` from version 3 (the owner switched on Admin commands on the computer,
+`mcp` from version 2, `admin` from version 3, `apps` from version 4 (the Mac apps the owner switched on, listed in the `apps` field of the `status` event, reached with `apps.call`). `admin`: the owner switched on Admin commands on the computer,
 its sudo password kept in that computer's keychain, never sent to the engine). Both ends ping every 25 s; two
 missed pings close the socket. Close codes: `4001` no hello, `4002` bad hello, `4003` no common
 protocol, `4004` replaced by a newer connection of the same computer, `4005` unlinked, `4006` unresponsive.
@@ -413,6 +413,15 @@ goes through; elsewhere it needs a yes (`request_computer_access` with `paths`),
 `full`. Where secrets live it always needs one, on every computer, by a yes to a path that is itself one of those: a yes to the home folder does not open the keys in it. The engine sends the computer the folders it may reach (`roots`) and whether the person said
 yes to a secret (`sensitiveOk`); the computer checks them on the real path, links followed. The prompt
 lists the linked computers in a `linked_computers` section.
+
+While a Mac lends its apps (`apps` capability), the coworker also gets `remote_mac_app`
+(`{ computer, action, … }`, `action` one of `MAC_APP_ACTIONS` of `@rerun/contracts`: Reminders, Notes,
+Messages, Mail, Contacts and Calendar, each only once its owner switched it on in the desktop app).
+Reading runs at once. A write (`MAC_APP_WRITES`: a reminder created or checked off, a note created or
+added to, a message sent, a mail drafted, an event created) goes through the same rules as a command,
+as one line that is never run in a shell (`apple-messages send --to '…' --text '…'`, with a digest
+when a value is cut short): a card in `ask`, a card or "Always allow apple-messages" in `remember`,
+none in `full`. A mail is only drafted, left open in Mail.
 
 While no computer is linked (and the box takes them, `RERUN_REMOTE_COMPUTERS` not `off`, under the Rerun
 brand rather than a white label one), a coworker with the family on gets `request_computer_link` instead,

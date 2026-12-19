@@ -66,6 +66,7 @@ export function viewOf(computer: StoredComputer): RemoteComputerView {
         facts: connection?.facts ?? computer.facts,
         settings: computer.settings,
         runningJobs: connection?.runningJobs ?? 0,
+        ...(connection?.apps.length ? { apps: [...connection.apps] } : {}),
     }
 }
 

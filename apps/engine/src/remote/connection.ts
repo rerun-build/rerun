@@ -8,6 +8,7 @@ import {
     parseRemoteFrame,
     remoteEventFrameSchema,
     remoteResponseFrameSchema,
+    type MacApp,
     type RemoteCapability,
     type RemoteErrorCode,
     type RemoteEventFrame,
@@ -56,6 +57,8 @@ export class RemoteConnection {
     readonly appVersion: string
     readonly connectedAt: Date
     capabilities: Set<RemoteCapability>
+    // The Mac apps switched on, told with the `apps` capability.
+    apps: MacApp[] = []
     facts: RemoteFacts
     paused: boolean
     runningJobs: number
@@ -168,6 +171,7 @@ export class RemoteConnection {
             if (frame.event === 'status') {
                 this.paused = frame.paused
                 if (frame.capabilities) this.capabilities = new Set(frame.capabilities)
+                if (frame.capabilities) this.apps = frame.capabilities.includes('apps') ? (frame.apps ?? []) : []
                 if (frame.runningJobs !== undefined) this.runningJobs = frame.runningJobs
             }
             for (const listener of this.eventListeners) listener(frame)

@@ -55,8 +55,10 @@ import type { RunContext } from '../runtime/context.js'
 import { noComputerLinked } from '../agents/remote-computers-note.js'
 import { agentMcpServers } from '../vault/runtime.js'
 import { remoteComputerTools } from './builtin/remote.js'
+import { offeredMacApps, remoteMacAppTools } from './builtin/remote-mac-apps.js'
 import { remoteComputersEnabled } from '../config/env.js'
 import { readComputers } from '../remote/store.js'
+import { listComputerViews } from '../remote/registry.js'
 import { readingMcp, runToolsConfig, withoutWritingTools } from './read-only.js'
 
 // The engine's own search and call tools: a server's tool of one of these names is not one the model
@@ -204,7 +206,11 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const computer = runOffersComputer(config, ctx.provider, ctx.model, ctx.agent.resolved.connection) ? computerTools(ctx) : null
     if (computer) add('computer', computer.tools)
     // Only once a computer is linked: a coworker of a workspace without one carries none of these.
-    if (cfg.remoteComputers && remoteComputersEnabled() && (await readComputers()).length > 0) add('remoteComputers', remoteComputerTools(ctx))
+    if (cfg.remoteComputers && remoteComputersEnabled() && (await readComputers()).length > 0) {
+        add('remoteComputers', remoteComputerTools(ctx))
+        // Only while a Mac lends its apps: the coworkers of the other workspaces carry no such tool.
+        if ((await listComputerViews()).some(view => offeredMacApps(view).length > 0)) add('remoteComputers', remoteMacAppTools(ctx))
+    }
     if (cfg.notify) add('notify', notifyTools(ctx))
     if (cfg.hub) add('hub', ctx.agent.config.kind === 'foreman' ? foremanHubTools(ctx) : hubTools(ctx))
     if (cfg.paidData && (await paidDataOffered())) add('paidData', paidDataTools(ctx))
