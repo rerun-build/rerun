@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
+import { reportWhatsAppMessage } from './analytics'
 import { loadWhatsAppRecipient } from './recipient'
 import { deliverWhatsApp } from './send'
 import { isTemplateApproved } from './templates'
 import { workActionPhrase } from './trial-phrases'
 import { sweepTrialSequence } from './trial-sequence'
 
-vi.mock('./send', () => ({ deliverWhatsApp: vi.fn(), loadWhatsAppLanguage: vi.fn(async () => 'en') }))
+vi.mock('./send', () => ({ deliverWhatsApp: vi.fn(), loadWhatsAppLanguage: vi.fn(async () => 'en'), whatsappRefusalSeed: (key: string) => `refused:${key}` }))
+vi.mock('./analytics', () => ({ reportWhatsAppMessage: vi.fn() }))
 vi.mock('./recipient', () => ({ loadWhatsAppRecipient: vi.fn() }))
 vi.mock('./trial-phrases', () => ({ workActionPhrase: vi.fn() }))
 vi.mock('./templates', async importOriginal => ({ ...(await importOriginal<typeof import('./templates')>()), isTemplateApproved: vi.fn(() => true) }))
@@ -20,6 +22,8 @@ const START = new Date('2026-10-10T14:00:00.000Z')
 const TRIAL_STARTED_AT = '2026-10-10T14:00:00+00:00'
 const TRIAL_ENDS_AT = '2026-10-15T14:00:00+00:00'
 const DAY_ZERO_EVENING = new Date(START.getTime() + 3.5 * HOUR)
+// The first sweep of day 0's slot, which opens three hours after the start.
+const DAY_ZERO_FIRST_SWEEP = new Date(START.getTime() + 3 * HOUR + 5 * 60_000)
 const DAY_ONE = new Date(START.getTime() + 24.5 * HOUR)
 const DAY_THREE = new Date(START.getTime() + 72.5 * HOUR)
 const ALL_DONE = { data: [{ item: 'ai_provider' }, { item: 'work_tool' }, { item: 'invite' }] }
@@ -69,7 +73,7 @@ describe('sweepTrialSequence', () => {
         const report = await sweepTrialSequence(database().client, DAY_ZERO_EVENING)
 
         expect(report).toEqual({ considered: 1, sent: [{ workspaceId: 7, key: 'trial_connect_ai' }], skipped: [] })
-        expect(delivered()).toMatchObject({ userId: 'owner', workspaceId: 7, dedupeKey: 'trial:7:day0' })
+        expect(delivered()).toMatchObject({ userId: 'owner', workspaceId: 7, dedupeKey: 'trial:7:day0', at: new Date(START.getTime() + 3 * HOUR) })
         expect(delivered().message).toMatchObject({
             slug: 'rerun_trial_connect_ai',
             language: 'en',
@@ -136,6 +140,38 @@ describe('sweepTrialSequence', () => {
         expect(vi.mocked(loadWhatsAppRecipient).mock.calls[0][2]).toBe('marketing')
         expect(workActionPhrase).not.toHaveBeenCalled()
         expect(report.skipped).toEqual(['7: no_phone'])
+    })
+
+    it('reports a refusal under the message of the day, on the first sweep of its slot and dated at its opening', async () => {
+        vi.mocked(loadWhatsAppRecipient).mockResolvedValue({ ok: false, reason: 'unverified' })
+
+        const first = await sweepTrialSequence(database().client, DAY_ZERO_FIRST_SWEEP)
+        const later = database()
+        const second = await sweepTrialSequence(later.client, new Date(DAY_ZERO_FIRST_SWEEP.getTime() + HOUR))
+
+        expect(vi.mocked(reportWhatsAppMessage).mock.calls.map(call => call[1])).toEqual([
+            {
+                userId: 'owner',
+                workspaceId: 7,
+                message: { key: 'trial_connect_ai', category: 'marketing', language: 'en' },
+                status: 'refused',
+                reason: 'unverified',
+                seed: 'refused:trial:7:day0',
+                at: new Date(START.getTime() + 3 * HOUR),
+            },
+        ])
+        expect([first.skipped, second.skipped]).toEqual([['7: unverified'], ['7: unverified']])
+        // A later sweep reads no more than the number before giving up.
+        expect(later.chainsOn('whatsapp_messages')).toEqual([])
+        expect(deliverWhatsApp).not.toHaveBeenCalled()
+    })
+
+    it('reports no refusal on a day with nothing to say', async () => {
+        vi.mocked(loadWhatsAppRecipient).mockResolvedValue({ ok: false, reason: 'unverified' })
+
+        await sweepTrialSequence(database({ user_phones: { data: { whatsapp_replied_at: '2026-10-10T16:00:00.000Z' } } }).client, DAY_ZERO_FIRST_SWEEP)
+
+        expect(reportWhatsAppMessage).not.toHaveBeenCalled()
     })
 
     it('stays quiet between two slots and after a reply', async () => {

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase } from '@/test/supabase-fake'
+import { reportWhatsAppMessage } from './analytics'
 import { sendWhatsAppTemplate } from './client'
 import { loadWhatsAppRecipient } from './recipient'
 import { deliverWhatsApp } from './send'
@@ -8,6 +9,7 @@ import { marketingRefusal } from '@/lib/notifications/marketing-audience'
 import { trialConnectAiMessage, trialMoreTimeMessage } from './templates'
 
 vi.mock('./client', () => ({ sendWhatsAppTemplate: vi.fn() }))
+vi.mock('./analytics', () => ({ reportWhatsAppMessage: vi.fn() }))
 vi.mock('./recipient', () => ({ loadWhatsAppRecipient: vi.fn() }))
 vi.mock('@/lib/notifications/marketing-audience', () => ({ marketingRefusal: vi.fn() }))
 vi.mock('./store', () => ({ applyWhatsAppFailure: vi.fn(), claimWhatsAppMessage: vi.fn(), markWhatsAppMessageAccepted: vi.fn(), releaseWhatsAppMessage: vi.fn() }))
@@ -89,5 +91,57 @@ describe('deliverWhatsApp', () => {
 
         expect(await deliver()).toEqual({ sent: true, id: 'row-1' })
         expect(marketingRefusal).toHaveBeenCalledTimes(1)
+    })
+
+    describe('reports every message to PostHog', () => {
+        const reported = () => vi.mocked(reportWhatsAppMessage).mock.calls.map(call => call[1])
+        const report = (fields: object) => ({ userId: 'user-1', workspaceId: 7, message: MESSAGE, reason: undefined, seed: undefined, ...fields })
+
+        it('as sent, under the id of its row', async () => {
+            await deliver()
+
+            expect(reported()).toEqual([report({ status: 'sent', seed: 'row-1' })])
+        })
+
+        it('as refused with the reason, once per dedupe key', async () => {
+            vi.mocked(loadWhatsAppRecipient).mockResolvedValue({ ok: false, reason: 'unverified' })
+
+            await deliver()
+
+            expect(reported()).toEqual([report({ status: 'refused', reason: 'unverified', seed: 'refused:trial:7:day0' })])
+        })
+
+        it('as rejected with the code Bird answered', async () => {
+            vi.mocked(sendWhatsAppTemplate).mockResolvedValue({ ok: false, error: 'rejected', detail: '422' })
+
+            await deliver()
+
+            expect(reported()).toEqual([report({ status: 'rejected', reason: 'rejected', seed: 'row-1' })])
+        })
+
+        it('as refused when the row is given back, and without a seed when nothing dedupes it', async () => {
+            vi.mocked(sendWhatsAppTemplate).mockResolvedValue({ ok: false, error: 'rate_limited', detail: '429' })
+
+            await deliverWhatsApp(fakeSupabase().client, { userId: 'user-1', message: MESSAGE })
+
+            expect(reported()).toEqual([report({ workspaceId: null, status: 'refused', reason: 'rate_limited' })])
+        })
+
+        it('as refused at the date its caller gives, so every try of one slot is one event', async () => {
+            vi.mocked(loadWhatsAppRecipient).mockResolvedValue({ ok: false, reason: 'unverified' })
+            const at = new Date('2026-10-10T17:00:00.000Z')
+
+            await deliverWhatsApp(fakeSupabase().client, { userId: 'user-1', workspaceId: 7, message: MESSAGE, dedupeKey: 'trial:7:day0', at })
+
+            expect(reported()).toEqual([report({ status: 'refused', reason: 'unverified', seed: 'refused:trial:7:day0', at })])
+        })
+
+        it('not at all for a duplicate, which the try that claimed it reports', async () => {
+            vi.mocked(claimWhatsAppMessage).mockResolvedValue({ outcome: 'duplicate' })
+
+            await deliver()
+
+            expect(reportWhatsAppMessage).not.toHaveBeenCalled()
+        })
     })
 })

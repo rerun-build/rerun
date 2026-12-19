@@ -11,11 +11,12 @@ import type { StoredAgentIdeas } from '@/lib/agent-ideas/stored'
 import { loadTeam, type TeamMember, type TeamStatus } from '@/lib/og/team-board'
 import { companyNameFromAnswers } from '@/lib/onboarding/box-name'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { reportWhatsAppMessage } from './analytics'
 import { loadWhatsAppRecipient } from './recipient'
-import { deliverWhatsApp, loadWhatsAppLanguage } from './send'
+import { deliverWhatsApp, loadWhatsAppLanguage, whatsappRefusalSeed } from './send'
 import { teamBoardUrl } from './team'
 import { workActionPhrase } from './trial-phrases'
-import { openTrialSlot, pickTrialMessage, type TrialAction, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
+import { isFirstSweepOfSlot, openTrialSlot, pickTrialMessage, slotOpensAt, type TrialAction, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
 import { firstWorkTool } from '@/lib/onboarding/work-tools'
 import { loadMoreTimeFacts, moreTimeTier } from '@/ee/lib/billing/more-time'
 import { ACTION_LINK_PATH, ACTION_LINK_TTL_MS, createActionLinkToken } from '@/ee/lib/billing/action-link'
@@ -29,6 +30,7 @@ import {
     isTemplateApproved,
     fallbackWords,
     templateLanguage,
+    WHATSAPP_TEMPLATES,
     type WhatsAppLanguage,
     type WhatsAppMessage,
 } from './templates'
@@ -148,16 +150,33 @@ async function sweepWorkspace(supabase: Client, workspace: TrialWorkspace, now: 
 
     const userId = await earliestMember(supabase, workspace.id)
     if (!userId) return { skipped: 'no_owner' }
-    // Checked before any model or engine is asked anything: most refusals are a missing number.
-    const recipient = await loadWhatsAppRecipient(supabase, userId, 'marketing')
-    if (!recipient.ok) return { skipped: recipient.reason }
 
-    const team = await loadTeam(supabase, workspace.id)
-    if (!team.length) return { skipped: 'no_coworker' }
+    // Checked before anything else: most refusals are a missing number. The refusal is the day's
+    // message not leaving, so it is told under that message, on the slot's first sweep only.
+    const recipient = await loadWhatsAppRecipient(supabase, userId, 'marketing')
+    if (!recipient.ok && !isFirstSweepOfSlot(slot, now)) return { skipped: recipient.reason }
 
     const signals = await signalsOf(supabase, { id: workspace.id, startedAt: slot.startedAt, cancelled: !!workspace.subscription_cancel_at }, userId, now)
     const pick = pickTrialMessage(signals, slot, now)
     if ('skip' in pick) return pick.skip === 'nothing_to_say' || pick.skip === 'daily_cap' ? null : { skipped: pick.skip }
+
+    const dedupeKey = `trial:${workspace.id}:day${pick.day}`
+    if (!recipient.ok) {
+        const language = templateLanguage(pick.key, await loadWhatsAppLanguage(supabase, userId, workspace.id))
+        await reportWhatsAppMessage(supabase, {
+            userId,
+            workspaceId: workspace.id,
+            message: { key: pick.key, category: WHATSAPP_TEMPLATES[pick.key].category, language },
+            status: 'refused',
+            reason: recipient.reason,
+            seed: whatsappRefusalSeed(dedupeKey),
+            at: slotOpensAt(slot),
+        })
+        return { skipped: recipient.reason }
+    }
+
+    const team = await loadTeam(supabase, workspace.id)
+    if (!team.length) return { skipped: 'no_coworker' }
 
     const [firstName, language, { data: runLog }] = await Promise.all([
         loadFirstName(supabase, userId),
@@ -171,7 +190,7 @@ async function sweepWorkspace(supabase: Client, workspace: TrialWorkspace, now: 
 
     // One message per trial day, and one trial per workspace: `trial_ends_at` is never cleared and
     // gates a second one in basePlanCheckoutParams.
-    const result = await deliverWhatsApp(supabase, { userId, workspaceId: workspace.id, message, dedupeKey: `trial:${workspace.id}:day${pick.day}` })
+    const result = await deliverWhatsApp(supabase, { userId, workspaceId: workspace.id, message, dedupeKey, at: slotOpensAt(slot) })
     if (result.sent) return { sent: pick.key }
     return result.reason === 'duplicate' ? null : { skipped: `${pick.key}: ${result.reason}` }
 }

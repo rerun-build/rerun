@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { openTrialSlot, pickTrialMessage, type TrialSignals, type TrialSlot } from './trial-sequence-decide'
+import { isFirstSweepOfSlot, openTrialSlot, pickTrialMessage, type TrialSignals, type TrialSlot } from './trial-sequence-decide'
 
 const HOUR = 60 * 60_000
 const DAY = 24 * HOUR
@@ -52,6 +52,19 @@ describe('openTrialSlot', () => {
         expect(openTrialSlot(START, EXTENDED_ENDS_AT, at(4 * 24 + 1))).toEqual({ day: 4, startedAt: START, lastDay: 7 })
         expect(openTrialSlot(START, EXTENDED_ENDS_AT, at(7 * 24 + 1))).toEqual({ day: 7, startedAt: START, lastDay: 7 })
         expect(openTrialSlot(START, EXTENDED_ENDS_AT, at(8 * 24 + 1))).toBeNull()
+    })
+})
+
+describe('isFirstSweepOfSlot', () => {
+    const MINUTE = 60_000
+    const sweepAt = (day: number, minutes: number) => new Date(START.getTime() + (day === 0 ? 3 * HOUR : day * DAY) + minutes * MINUTE)
+
+    it('is the one sweep that falls within the first interval of the slot', () => {
+        expect(isFirstSweepOfSlot(slotOf(0), sweepAt(0, 0))).toBe(true)
+        expect(isFirstSweepOfSlot(slotOf(0), sweepAt(0, 14))).toBe(true)
+        expect(isFirstSweepOfSlot(slotOf(0), sweepAt(0, 15))).toBe(false)
+        expect(isFirstSweepOfSlot(slotOf(2), sweepAt(2, 9))).toBe(true)
+        expect(isFirstSweepOfSlot(slotOf(2), sweepAt(2, 30))).toBe(false)
     })
 })
 

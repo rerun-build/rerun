@@ -16,6 +16,7 @@ vi.mock('@/lib/whatsapp/store', () => ({ applyWhatsAppFailure: vi.fn(), applyWha
 const SECRET = `whsec_${Buffer.from('bird webhook test secret').toString('base64')}`
 const AT = '2026-10-09T10:00:00.000Z'
 const PHONE = '+32492000000'
+const OWNER = { user_id: 'user-1', phone: PHONE, workspace_id: 7, template_key: 'trial_connect_ai', status: 'sent' }
 
 function signed(event: object, secret = SECRET): Request {
     const body = JSON.stringify(event)
@@ -42,7 +43,7 @@ beforeEach(() => {
     vi.mocked(setWhatsAppOptOut).mockResolvedValue(true)
     vi.mocked(markWhatsAppUnreachable).mockResolvedValue(true)
     vi.mocked(markWhatsAppReplied).mockResolvedValue(true)
-    vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue({ user_id: 'user-1', phone: PHONE })
+    vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue(OWNER)
     vi.mocked(phoneOwnerId).mockResolvedValue({ userId: null })
     getUserById.mockResolvedValue({ data: { user: { id: 'user-1', email: 'ada@rerun.build' } } })
 })
@@ -106,7 +107,7 @@ describe('POST /api/webhooks/bird', () => {
     })
 
     it('does not blame the intended number for a failure on the redirect phone', async () => {
-        vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue({ user_id: 'user-1', phone: '+33600000000' })
+        vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue({ ...OWNER, phone: '+33600000000' })
 
         await POST(signed(undeliverable('131026')))
 
@@ -142,6 +143,64 @@ describe('POST /api/webhooks/bird', () => {
 
         expect(setWhatsAppOptOut).not.toHaveBeenCalled()
         expect(applyWhatsAppProgress).not.toHaveBeenCalled()
+    })
+
+    describe('WhatsApp statuses in PostHog', () => {
+        it.each(['delivered', 'read'] as const)('reports %s once per message and status', async status => {
+            await POST(signed(messageEvent(`whatsapp.${status}`)))
+
+            expect(captureServer).toHaveBeenCalledWith(
+                'ada@rerun.build',
+                'whatsapp_message_status',
+                { template_key: 'trial_connect_ai', status, workspace_id: 7 },
+                { uuid: deterministicUuid(`whatsapp_message_status:row-1:${status}`), timestamp: new Date(AT) },
+            )
+        })
+
+        it('reports a failure with the codes of Bird and Meta', async () => {
+            vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue({ ...OWNER, status: 'failed' })
+            await POST(signed(undeliverable('131026')))
+
+            expect(vi.mocked(captureServer).mock.calls[0][2]).toEqual({ template_key: 'trial_connect_ai', status: 'failed', error_code: 'undeliverable', meta_error_code: '131026', workspace_id: 7 })
+        })
+
+        it('reports nothing for sent, for a message that is not ours, nor for a write that failed', async () => {
+            await POST(signed(messageEvent('whatsapp.sent')))
+            await POST(signed(messageEvent('whatsapp.delivered', { metadata: null })))
+            vi.mocked(applyWhatsAppProgress).mockResolvedValue(false)
+            await POST(signed(messageEvent('whatsapp.read')))
+
+            expect(captureServer).not.toHaveBeenCalled()
+        })
+
+        it('reports a failure only when the row took it', async () => {
+            vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue({ ...OWNER, status: 'failed' })
+            await POST(signed(undeliverable('131026')))
+            expect(captureServer).toHaveBeenCalledTimes(1)
+
+            vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue({ ...OWNER, status: 'delivered' })
+            const response = await POST(signed(undeliverable('131026')))
+
+            expect(response.status).toBe(200)
+            expect(captureServer).toHaveBeenCalledTimes(1)
+        })
+
+        it('reports no progress on a failed row, but a delivery arriving after the read', async () => {
+            vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue({ ...OWNER, status: 'failed' })
+            await POST(signed(messageEvent('whatsapp.delivered')))
+            expect(captureServer).not.toHaveBeenCalled()
+
+            vi.mocked(loadWhatsAppMessageOwner).mockResolvedValue({ ...OWNER, status: 'read' })
+            await POST(signed(messageEvent('whatsapp.delivered')))
+            expect(vi.mocked(captureServer).mock.calls[0][2]).toMatchObject({ status: 'delivered' })
+        })
+
+        it('still answers 200 when PostHog is down', async () => {
+            vi.spyOn(console, 'warn').mockImplementation(() => {})
+            vi.mocked(captureServer).mockRejectedValue(new Error('posthog down'))
+
+            expect((await POST(signed(messageEvent('whatsapp.read')))).status).toBe(200)
+        })
     })
 
     describe('verify events', () => {

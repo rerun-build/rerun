@@ -59,6 +59,18 @@ function slotAt(start: Date, day: number): number {
     return start.getTime() + (day === 0 ? DAY_ZERO_DELAY_MS : day * DAY_MS)
 }
 
+export function slotOpensAt(slot: TrialSlot): Date {
+    return new Date(slotAt(slot.startedAt, slot.day))
+}
+
+// The interval of the sweep's cron (trigger/whatsapp-trial-sequence.ts).
+export const SWEEP_TICK_MS = 15 * 60_000
+
+// Only one sweep of a slot falls in its first interval: what has to be said once per slot is said there.
+export function isFirstSweepOfSlot(slot: TrialSlot, now: Date): boolean {
+    return now.getTime() - slotOpensAt(slot).getTime() < SWEEP_TICK_MS
+}
+
 // The trial day whose slot is open right now, or null between two slots.
 export function openTrialSlot(startedAt: Date, endsAt: Date, now: Date): TrialSlot | null {
     const day = Math.floor((now.getTime() - startedAt.getTime()) / DAY_MS)

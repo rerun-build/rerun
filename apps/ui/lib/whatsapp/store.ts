@@ -20,7 +20,7 @@ const PROGRESS_DATE = { sent: 'sent_at', delivered: 'delivered_at', read: 'read_
 // on a message still on its way.
 const FAILABLE = ['pending', 'accepted', 'sent']
 
-const OWNER_COLUMNS = ['user_id', 'phone'] as const
+const OWNER_COLUMNS = ['user_id', 'phone', 'workspace_id', 'template_key', 'status'] as const
 
 export type ClaimInput = {
     userId: string
@@ -104,7 +104,9 @@ export async function applyWhatsAppFailure(supabase: SupabaseClient<Database>, i
     return !error
 }
 
-export async function loadWhatsAppMessageOwner(supabase: SupabaseClient<Database>, id: string): Promise<{ user_id: string; phone: string } | null> {
+export type WhatsAppMessageOwner = { user_id: string; phone: string; workspace_id: number | null; template_key: string; status: string }
+
+export async function loadWhatsAppMessageOwner(supabase: SupabaseClient<Database>, id: string): Promise<WhatsAppMessageOwner | null> {
     const { data } = await selectMaybeSingle(supabase, 'whatsapp_messages', OWNER_COLUMNS, { id })
     return data
 }

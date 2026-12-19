@@ -374,6 +374,13 @@ export interface AnalyticsEventMap {
     // rather than against the Resend dashboard.
     lifecycle_email_sent: { sequence: string; category: string }
 
+    // One per WhatsApp message that left (`sent`, accepted by Bird) or did not: `refused` before
+    // leaving, `rejected` by Bird. `reason` is the refusal (`unverified`, `no_consent`…) or Bird's
+    // error code. A visit the message brings back is the `$pageview` with `ref=whatsapp&wa=<key>`.
+    whatsapp_message_sent: { template_key: string; category: 'marketing' | 'utility'; language: string; status: 'sent' | 'refused' | 'rejected'; reason?: string; workspace_id?: number }
+    // What Bird later says became of a sent message, once per status.
+    whatsapp_message_status: { template_key: string; status: 'delivered' | 'read' | 'failed' | 'rejected'; error_code?: string; meta_error_code?: string; workspace_id?: number }
+
     api_key_created: { type: 'read_only' | 'full' | 'custom' }
     agent_import_prepared: { source: string }
 

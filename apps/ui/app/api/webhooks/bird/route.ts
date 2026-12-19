@@ -2,9 +2,17 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { Webhook } from 'standardwebhooks'
 import type { Database } from '@/app/api/database.types'
 import { isVerifyEvent, recordVerifyEvent, type VerifyEventData } from '@/app/api/_services/phone-delivery.service'
+import { reportWhatsAppStatus, type WhatsAppStatusReport } from '@/lib/whatsapp/analytics'
 import { markWhatsAppReplied, markWhatsAppUnreachable, setWhatsAppOptOut } from '@/lib/whatsapp/recipient'
 import { MESSAGE_ID_METADATA } from '@/lib/whatsapp/send'
-import { applyWhatsAppFailure, applyWhatsAppProgress, loadWhatsAppMessageOwner, type WhatsAppFailureStatus, type WhatsAppProgress } from '@/lib/whatsapp/store'
+import {
+    applyWhatsAppFailure,
+    applyWhatsAppProgress,
+    loadWhatsAppMessageOwner,
+    type WhatsAppFailureStatus,
+    type WhatsAppMessageOwner,
+    type WhatsAppProgress,
+} from '@/lib/whatsapp/store'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 
 type Address = { phone_number?: string | null }
@@ -39,14 +47,34 @@ function trackedMessageId(data: MessageData): string | null {
 
 // On staging every message is redirected to one phone, so a failure there says nothing about the
 // number the message was meant for.
-async function flagFailedNumber(supabase: SupabaseClient<Database>, messageId: string, data: MessageData, at: string): Promise<boolean> {
+async function flagFailedNumber(supabase: SupabaseClient<Database>, owner: WhatsAppMessageOwner | null, data: MessageData, at: string): Promise<boolean> {
     const metaCode = data.error?.meta_error_code
     if (metaCode !== META_UNDELIVERABLE && metaCode !== META_MARKETING_STOPPED) return true
-
-    const owner = await loadWhatsAppMessageOwner(supabase, messageId)
     if (!owner || owner.phone !== data.to?.phone_number) return true
 
     return metaCode === META_UNDELIVERABLE ? markWhatsAppUnreachable(supabase, owner.phone, at) : setWhatsAppOptOut(supabase, owner.phone, at)
+}
+
+// PostHog says what the journal says. A failure the row did not take (it had already reached the
+// phone) is not reported. A progress on a failed row is not either, but a `delivered` arriving after
+// `read` is: its date is written all the same.
+function rowTook(owner: WhatsAppMessageOwner, status: WhatsAppStatusReport['status']): boolean {
+    const failures: string[] = Object.values(FAILURE_EVENTS)
+    return failures.includes(status) ? owner.status === status : !failures.includes(owner.status)
+}
+
+function reportStatus(supabase: SupabaseClient<Database>, owner: WhatsAppMessageOwner | null, messageId: string, status: WhatsAppStatusReport['status'], at: string, data: MessageData): Promise<void> {
+    if (!owner || !rowTook(owner, status)) return Promise.resolve()
+    return reportWhatsAppStatus(supabase, {
+        userId: owner.user_id,
+        workspaceId: owner.workspace_id,
+        messageId,
+        templateKey: owner.template_key,
+        status,
+        at: new Date(at),
+        errorCode: data.error?.code,
+        metaErrorCode: data.error?.meta_error_code,
+    })
 }
 
 async function handle(supabase: SupabaseClient<Database>, event: BirdEvent, webhookId: string | null): Promise<boolean> {
@@ -63,7 +91,12 @@ async function handle(supabase: SupabaseClient<Database>, event: BirdEvent, webh
     if (progress || failure) {
         const messageId = trackedMessageId(data)
         if (!messageId) return true
-        if (progress) return applyWhatsAppProgress(supabase, messageId, { status: progress, at: timestamp, birdMessageId: data.whatsapp_id ?? '' })
+        if (progress) {
+            const recorded = await applyWhatsAppProgress(supabase, messageId, { status: progress, at: timestamp, birdMessageId: data.whatsapp_id ?? '' })
+            // `sent` only says Meta has the message: what the person got is `delivered`, `read` or a failure.
+            if (recorded && progress !== 'sent') await reportStatus(supabase, await loadWhatsAppMessageOwner(supabase, messageId), messageId, progress, timestamp, data)
+            return recorded
+        }
 
         const at = data.error?.occurred_at ?? timestamp
         const recorded = await applyWhatsAppFailure(supabase, messageId, {
@@ -73,7 +106,10 @@ async function handle(supabase: SupabaseClient<Database>, event: BirdEvent, webh
             metaCode: data.error?.meta_error_code ?? null,
             description: data.error?.description ?? null,
         })
-        return recorded && flagFailedNumber(supabase, messageId, data, at)
+        if (!recorded) return false
+        const owner = await loadWhatsAppMessageOwner(supabase, messageId)
+        await reportStatus(supabase, owner, messageId, failure, at, data)
+        return flagFailedNumber(supabase, owner, data, at)
     }
 
     if (type === 'whatsapp.received') {
