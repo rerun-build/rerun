@@ -1,12 +1,15 @@
 import type { ReferralView } from '@rerun/contracts'
 import { router } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
+import { Confetti } from '@/components/referral/Confetti'
 import { MonthsTrack } from '@/components/referral/MonthsTrack'
+import { justRevealed, readReferralScratchedAt, saveReferralScratchedAt } from '@/components/referral/scratch'
+import { ScratchStrip } from '@/components/referral/ScratchStrip'
 import { copyLink, shareByMail, shareByMessages, shareByWhatsApp, shareWithSystem, type SharePayload } from '@/components/share/share-actions'
 import { ShareBar, type ShareTarget } from '@/components/share/ShareBar'
 import { ShareToast, toastOf, type ToastSignal } from '@/components/share/ShareToast'
@@ -19,6 +22,7 @@ import { Icon } from '@/components/ui/Icon'
 import { SheetHeader } from '@/components/ui/SheetHeader'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { useReferral } from '@/data/useReferral'
+import * as Haptics from '@/lib/haptics'
 import { hubAssetUrl } from '@/lib/hub-asset'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing, withAlpha } from '@/theme/tokens'
@@ -35,20 +39,44 @@ const CREW = [
     { id: 'referral-crew-4', look: { color: '#7a2cf5', eyes: 'pill' as const } },
 ]
 
-// Refer a friend: the link, what each side gets, the friends it brought, and where to send it.
+// Refer a friend: a link to scratch, what each side gets, the friends it brought, and where to send it.
 export default function ReferralSheet() {
     const t = useTranslations('mobileHome.referral')
     const ts = useTranslations('mobileHome.share')
     const theme = useTheme()
     const insets = useSafeAreaInsets()
-    const { value: view, fresh, failed, reload } = useReferral()
+    const { value: view, fresh, failed, reload, userId, workspaceId } = useReferral()
+    const [revealed, setRevealed] = useState<boolean | null>(null)
+    const [scratching, setScratching] = useState(false)
+    const [burst, setBurst] = useState(0)
     const [toast, setToast] = useState<ToastSignal>(null)
     const [copied, setCopied] = useState(false)
+    const revealedAt = useRef(0)
+
+    useEffect(() => {
+        if (!userId || workspaceId === null) return
+        let live = true
+        void readReferralScratchedAt(userId, workspaceId).then(at => live && setRevealed(at !== null))
+        return () => {
+            live = false
+        }
+    }, [userId, workspaceId])
+
     useEffect(() => {
         if (fresh && !view && !failed) router.back()
     }, [fresh, view, failed])
 
+    const reveal = () => {
+        if (revealed) return
+        revealedAt.current = Date.now()
+        setRevealed(true)
+        setBurst(Date.now())
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+        if (userId && workspaceId !== null) saveReferralScratchedAt(userId, workspaceId)
+    }
+
     const copy = async (current: ReferralView) => {
+        if (justRevealed(revealedAt.current)) return
         await copyLink(payloadOf(current))
         setToast(toastOf(ts('copied')))
         setCopied(true)
@@ -63,6 +91,7 @@ export default function ReferralSheet() {
     const payloadOf = (current: ReferralView): SharePayload => ({ text: t('shareMessage', { link: current.link }), url: current.link, subject: t('title') })
     const send = (action: (payload: SharePayload) => Promise<void>) => {
         if (!view) return
+        reveal()
         void action(payloadOf(view))
     }
     const targets: ShareTarget[] = [
@@ -76,6 +105,8 @@ export default function ReferralSheet() {
             icon: 'link',
             onPress: () => {
                 if (!view) return
+                reveal()
+                revealedAt.current = 0
                 void copy(view)
             },
         },
@@ -85,14 +116,17 @@ export default function ReferralSheet() {
     // sized over the share row by react-native-screens.
     return (
         <View collapsable={false} style={{ flex: 1, backgroundColor: theme.background }}>
-            <ScrollView contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.xl }}>
+            <ScrollView scrollEnabled={!scratching} contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.xl }}>
                 <SheetHeader title={t('title')} onClose={() => router.back()} />
                 <Crew />
                 <View style={{ marginTop: spacing.lg }}>
-                    {view ? (
-                        <View style={{ height: STRIP_HEIGHT }}>
-                            <LinkStrip view={view} copied={copied} onCopy={() => void copy(view)} />
-                        </View>
+                    {view && revealed !== null ? (
+                        <>
+                            <ScratchStrip label={t('scratch')} revealLabel={t('reveal')} height={STRIP_HEIGHT} corner={STRIP_CORNER} revealed={revealed} onReveal={reveal} onScratching={setScratching}>
+                                <LinkStrip view={view} copied={copied} onCopy={() => void copy(view)} />
+                            </ScratchStrip>
+                            <Confetti burst={burst} />
+                        </>
                     ) : failed && !view ? null : (
                         <Skeleton style={{ height: STRIP_HEIGHT, borderRadius: STRIP_CORNER }} />
                     )}
