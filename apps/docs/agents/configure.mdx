@@ -83,6 +83,16 @@ When you create a coworker, the **Model** row under its Box is the one it runs b
 
 Picking a model from the chat changes the model the coworker runs, in every conversation with it, on the web, the desktop app and the [iPhone and Android app](/iphone-app). Pick **Workspace default** to make it follow the workspace again. For a few seconds the pill says **Default for** and the coworker's name, then shows the model again. If the change cannot be saved, the pill goes back to the model the coworker had and a message says why. Only an admin or a manager of the coworker's Box can change its model: for anyone else the rows of the picker are greyed, with the reason when you point at one.
 
+### New and retired models
+
+Every morning, Rerun reads the public model lists of [models.dev](https://models.dev) and OpenRouter. A model Anthropic, OpenAI, Google or OpenRouter released since then shows up in the picker of every connection of that provider the next morning, switched on, with no reconnection and no update of the app. Its row carries a **New** badge for 14 days and no intelligence rating yet. In the [iPhone and Android app](/iphone-app), the row says **New** under its name. A model you switched off on a connection stays off. The model a coworker runs never changes on its own.
+
+A model of a subscription (Claude, ChatGPT, Grok, Google AI, Kimi Code) arrives with the version of that provider's tool that brings it. Rerun moves those tools to their latest versions after testing them on real accounts, and your machine runs them after its next update. A model your plan does not include stays greyed, with the reason when you point at it.
+
+When a provider stops serving a model, and both lists have dropped it for 3 days in a row, Rerun moves everything that ran on it to its successor: the coworkers and the Chief of Staff, their backups and routes, their routines and triggers, the workspace default, and the models you pinned. The successor is the one Rerun names for it, else the newest model of the same line (a newer GPT Sol for a GPT Sol), else the newest of the same name (another GPT), else the provider's first model. When more than 3 models of one provider vanish at once, Rerun reads it as a fault in the lists and moves nothing that day: if they are still missing two weeks later, they move then.
+
+A model too new for Rerun to know its context window runs with the window its provider lists, or 128,000 tokens when none is listed, so a long conversation is still summarized before it overflows.
+
 ### Pin your models to the top
 
 With several connections, the model you use most can sit far down the list. Point at a model's row and click the pin that shows before its brain: the model moves to **Pinned**, at the top of the list, under **Workspace default**. Pinned models keep the order you pinned them in, each with its provider's logo, and with the connection's name when two connections of one provider are plugged in. Click the pin again to put the model back in its group.
