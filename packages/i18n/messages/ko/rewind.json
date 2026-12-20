@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "{workspace}의 {year} Rewind",
         "description": "{hours, plural, other {#시간}} 일하고 {runs, plural, other {#회}} 실행한 한 해를 이야기로 풀었어요."
+    },
+    "banner": {
+        "until": "Rewind {year} · {date}까지",
+        "title": "나의 한 해 돌아보기",
+        "watch": "보기"
     }
 }

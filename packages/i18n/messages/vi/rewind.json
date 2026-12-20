@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "Rewind {year} của {workspace}",
         "description": "{hours, plural, other {# giờ}} làm việc và {runs, plural, other {# lượt chạy}}, kể như một câu chuyện."
+    },
+    "banner": {
+        "until": "Rewind {year} · đến {date}",
+        "title": "Nhìn lại năm của bạn",
+        "watch": "Xem"
     }
 }

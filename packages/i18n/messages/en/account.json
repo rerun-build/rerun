@@ -27,7 +27,15 @@
         "display.fontDefault": "One of three options of the font setting: the app's usual typeface. Keep it one short word.",
         "display.fontSystem": "One of three options of the font setting: the typeface of the person's operating system. Keep it one short word.",
         "display.fontSerif": "One of three options of the font setting: a serif typeface (in Japanese the Mincho style, in Chinese Song/Ming, in Korean Myeongjo). Use the usual word for that style in the language. Keep it one short word.",
-        "display.reduceMotion": "Label of a switch in the Display section of the Preferences settings page that stops the animations of the app, for this person on this device only."
+        "display.reduceMotion": "Label of a switch in the Display section of the Preferences settings page that stops the animations of the app, for this person on this device only.",
+        "overview.graph.detail": "Under the activity graph of the profile. {days}: days the person had the app open; {streak}: days in a row up to now; {record}: their longest run of days in a row.",
+        "overview.graph.here": "Appended to a day's tooltip in the activity graph: the person had the app open that day.",
+        "overview.card.subtitle": "On the shareable picture of the person's year, under their name, written in the first person. {year} is a year like 2026.",
+        "overview.card.hoursLabel": "Under a number of hours on the shareable card: the hours of work the coworkers did for the person.",
+        "overview.card.topLabel": "Under 'Top N %' on the shareable card: the workspace is among the top N percent of Rerun workspaces by runs.",
+        "overview.share.postText": "Text of a post on X, written in the first person, followed by the person's link.",
+        "overview.share.fileName": "File name of the downloaded picture: lowercase, hyphens, no spaces, keep .png.",
+        "overview.referrals.count": "The count of friends who signed up with the person's referral link."
     },
     "language": {
         "field": "Language",
@@ -212,6 +220,56 @@
             "chromebook": "Chromebook",
             "securityKey": "Security key",
             "passkey": "Passkey"
+        }
+    },
+    "overview": {
+        "memberSince": "Member since {date}",
+        "changePhoto": "Change your photo",
+        "edit": "Edit profile",
+        "graph": {
+            "title": "{count, plural, one {# run over the past year} other {# runs over the past year}}",
+            "detail": "You were here {days, plural, one {# day} other {# days}} · {streak, plural, =0 {no streak right now} one {# day in a row right now} other {# days in a row right now}}, your record is {record, plural, one {# day} other {# days}}",
+            "label": "{count, plural, one {# run over the past year} other {# runs over the past year}}",
+            "runs": "{count, plural, =0 {No runs} one {# run} other {# runs}}",
+            "here": "you were here",
+            "less": "Less",
+            "more": "More"
+        },
+        "crew": {
+            "title": "Your team",
+            "detail": "The coworkers who did the most for you this year",
+            "runs": "{count, plural, one {# run} other {# runs}}"
+        },
+        "card": {
+            "subtitle": "My {year} with my coworkers",
+            "hoursValue": "{hours} h",
+            "hoursLabel": "of work handed over",
+            "runsLabel": "{count, plural, one {run} other {runs}}",
+            "daysLabel": "{count, plural, one {day active} other {days active}}",
+            "topValue": "Top {percent} %",
+            "topLabel": "of {brand} workspaces"
+        },
+        "share": {
+            "title": "Share your card",
+            "withLink": "Every share carries your referral link. A friend subscribes with it: you each get a month.",
+            "withoutLink": "Download the picture of your year, or copy it to post it.",
+            "copy": "Copy",
+            "copyLink": "Copy the link",
+            "copied": "Copied",
+            "copyFailed": "The link could not be copied.",
+            "postX": "Post on X",
+            "linkedin": "LinkedIn",
+            "download": "Download",
+            "copyImage": "Copy image",
+            "pictureFailed": "The picture could not be made. Try again.",
+            "postText": "My {year} with my coworkers on {brand}",
+            "fileName": "my-{year}-on-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Nobody signed up with your link yet} one {# signed up thanks to you} other {# signed up thanks to you}}",
+            "none": "A friend who subscribes gets you both a month.",
+            "statuses": "{subscribed, plural, one {# subscribed} other {# subscribed}} · {trial, plural, one {# on trial} other {# on trial}}",
+            "months": "{count, plural, one {# month earned} other {# months earned}}"
         }
     }
 }

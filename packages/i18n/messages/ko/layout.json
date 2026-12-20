@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "프로필",
-                "description": "사진, 이름, 로그인 방법이에요."
+                "description": "나의 한 해, 카드, 사진, 로그인 방법."
             },
             "security": {
                 "label": "보안",
-                "description": "2단계 인증, 패스키, 세션이에요."
+                "description": "2단계 인증, 패스키, 연결된 기기."
             },
             "emails": {
                 "label": "이메일",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "로그인",
             "display": "화면 표시",
-            "desktop": "데스크톱 앱"
+            "desktop": "데스크톱 앱",
+            "photo": "사진과 이름"
         }
     },
     "machineState": {

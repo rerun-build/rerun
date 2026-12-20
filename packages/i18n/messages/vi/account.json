@@ -183,5 +183,55 @@
             "securityKey": "Khóa bảo mật",
             "passkey": "Passkey"
         }
+    },
+    "overview": {
+        "memberSince": "Thành viên từ {date}",
+        "changePhoto": "Đổi ảnh của bạn",
+        "edit": "Sửa hồ sơ",
+        "graph": {
+            "title": "{count, plural, other {# lượt chạy trong năm qua}}",
+            "detail": "Bạn đã ghé {days, plural, other {# ngày}} · {streak, plural, =0 {hiện chưa có chuỗi ngày} other {hiện đang # ngày liên tiếp}}, kỷ lục của bạn là {record, plural, other {# ngày}}",
+            "label": "{count, plural, other {# lượt chạy trong năm qua}}",
+            "runs": "{count, plural, =0 {Không có lượt chạy} other {# lượt chạy}}",
+            "here": "bạn đã ghé",
+            "less": "Ít",
+            "more": "Nhiều"
+        },
+        "crew": {
+            "title": "Đội của bạn",
+            "detail": "Những coworker làm nhiều nhất cho bạn năm nay",
+            "runs": "{count, plural, other {# lượt chạy}}"
+        },
+        "card": {
+            "subtitle": "Năm {year} của tôi cùng các coworker",
+            "hoursValue": "{hours} giờ",
+            "hoursLabel": "công việc đã giao",
+            "runsLabel": "{count, plural, other {lượt chạy}}",
+            "daysLabel": "{count, plural, other {ngày hoạt động}}",
+            "topValue": "Top {percent} %",
+            "topLabel": "workspace trên {brand}"
+        },
+        "share": {
+            "title": "Chia sẻ thẻ của bạn",
+            "withLink": "Mỗi lượt chia sẻ đều kèm liên kết giới thiệu của bạn. Bạn bè đăng ký gói qua liên kết đó: mỗi người nhận một tháng.",
+            "withoutLink": "Tải ảnh về năm của bạn, hoặc sao chép để đăng.",
+            "copy": "Sao chép",
+            "copyLink": "Sao chép liên kết",
+            "copied": "Đã sao chép",
+            "copyFailed": "Không thể sao chép liên kết.",
+            "postX": "Đăng lên X",
+            "linkedin": "LinkedIn",
+            "download": "Tải xuống",
+            "copyImage": "Sao chép ảnh",
+            "pictureFailed": "Không thể tạo ảnh. Hãy thử lại.",
+            "postText": "Năm {year} của tôi cùng các coworker trên {brand}",
+            "fileName": "năm-{year}-của-tôi-trên-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Chưa có ai đăng ký qua liên kết của bạn} other {# người đã đăng ký nhờ bạn}}",
+            "none": "Bạn bè đăng ký gói thì cả hai đều nhận một tháng.",
+            "statuses": "{subscribed, plural, other {# đã đăng ký gói}} · {trial, plural, other {# đang dùng thử}}",
+            "months": "{count, plural, other {Đã nhận # tháng}}"
+        }
     }
 }

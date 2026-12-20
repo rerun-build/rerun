@@ -183,5 +183,55 @@
             "securityKey": "Güvenlik anahtarı",
             "passkey": "Geçiş anahtarı"
         }
+    },
+    "overview": {
+        "memberSince": "Üyelik tarihi: {date}",
+        "changePhoto": "Fotoğrafı değiştir",
+        "edit": "Profili düzenle",
+        "graph": {
+            "title": "{count, plural, one {Son bir yılda # çalıştırma} other {Son bir yılda # çalıştırma}}",
+            "detail": "{days, plural, one {# gün} other {# gün}} buradaydınız · {streak, plural, =0 {şu an seri yok} one {şu an # gün üst üste} other {şu an # gün üst üste}}, rekorunuz {record, plural, one {# gün} other {# gün}}",
+            "label": "{count, plural, one {Son bir yılda # çalıştırma} other {Son bir yılda # çalıştırma}}",
+            "runs": "{count, plural, =0 {Çalıştırma yok} one {# çalıştırma} other {# çalıştırma}}",
+            "here": "buradaydınız",
+            "less": "Az",
+            "more": "Çok"
+        },
+        "crew": {
+            "title": "Ekibiniz",
+            "detail": "Bu yıl sizin için en çok iş yapan coworker'lar",
+            "runs": "{count, plural, one {# çalıştırma} other {# çalıştırma}}"
+        },
+        "card": {
+            "subtitle": "Coworker'larımla {year} yılım",
+            "hoursValue": "{hours} sa",
+            "hoursLabel": "devredilen iş",
+            "runsLabel": "{count, plural, one {çalıştırma} other {çalıştırma}}",
+            "daysLabel": "{count, plural, one {aktif gün} other {aktif gün}}",
+            "topValue": "İlk %{percent}",
+            "topLabel": "{brand} çalışma alanları arasında"
+        },
+        "share": {
+            "title": "Kartınızı paylaşın",
+            "withLink": "Her paylaşım davet bağlantınızı içerir. Bir arkadaşınız bununla abone olursa ikiniz de bir ay kazanırsınız.",
+            "withoutLink": "Yılınızın görselini indirin ya da paylaşmak için kopyalayın.",
+            "copy": "Kopyala",
+            "copyLink": "Bağlantıyı kopyala",
+            "copied": "Kopyalandı",
+            "copyFailed": "Bağlantı kopyalanamadı.",
+            "postX": "X'te paylaş",
+            "linkedin": "LinkedIn",
+            "download": "İndir",
+            "copyImage": "Görseli kopyala",
+            "pictureFailed": "Görsel oluşturulamadı. Tekrar deneyin.",
+            "postText": "{brand}'da coworker'larımla {year} yılım",
+            "fileName": "rerunda-{year}-yilim.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Bağlantınızla henüz kimse kaydolmadı} one {Sayenizde # kişi kaydoldu} other {Sayenizde # kişi kaydoldu}}",
+            "none": "Abone olan bir arkadaşınız ikinize de bir ay kazandırır.",
+            "statuses": "{subscribed, plural, one {# abone} other {# abone}} · {trial, plural, one {# deneme sürümünde} other {# deneme sürümünde}}",
+            "months": "{count, plural, one {# ay kazanıldı} other {# ay kazanıldı}}"
+        }
     }
 }

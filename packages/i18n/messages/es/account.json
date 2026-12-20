@@ -183,5 +183,55 @@
             "securityKey": "Llave de seguridad",
             "passkey": "Llave de acceso"
         }
+    },
+    "overview": {
+        "memberSince": "Miembro desde el {date}",
+        "changePhoto": "Cambiar tu foto",
+        "edit": "Editar perfil",
+        "graph": {
+            "title": "{count, plural, one {# ejecución en el último año} other {# ejecuciones en el último año}}",
+            "detail": "Estuviste aquí {days, plural, one {# día} other {# días}} · {streak, plural, =0 {sin racha ahora mismo} one {# día seguido ahora mismo} other {# días seguidos ahora mismo}}, tu récord es de {record, plural, one {# día} other {# días}}",
+            "label": "{count, plural, one {# ejecución en el último año} other {# ejecuciones en el último año}}",
+            "runs": "{count, plural, =0 {Sin ejecuciones} one {# ejecución} other {# ejecuciones}}",
+            "here": "estuviste aquí",
+            "less": "Menos",
+            "more": "Más"
+        },
+        "crew": {
+            "title": "Tu equipo",
+            "detail": "Los coworkers que más hicieron por ti este año",
+            "runs": "{count, plural, one {# ejecución} other {# ejecuciones}}"
+        },
+        "card": {
+            "subtitle": "Mi {year} con mis coworkers",
+            "hoursValue": "{hours} h",
+            "hoursLabel": "de trabajo delegado",
+            "runsLabel": "{count, plural, one {ejecución} other {ejecuciones}}",
+            "daysLabel": "{count, plural, one {día activo} other {días activos}}",
+            "topValue": "Top {percent} %",
+            "topLabel": "de los workspaces de {brand}"
+        },
+        "share": {
+            "title": "Comparte tu tarjeta",
+            "withLink": "Todo lo que compartes lleva tu enlace de invitación. Si un amigo se suscribe con él, ambos reciben un mes.",
+            "withoutLink": "Descarga la imagen de tu año o cópiala para publicarla.",
+            "copy": "Copiar",
+            "copyLink": "Copiar el enlace",
+            "copied": "Copiado",
+            "copyFailed": "No se pudo copiar el enlace.",
+            "postX": "Publicar en X",
+            "linkedin": "LinkedIn",
+            "download": "Descargar",
+            "copyImage": "Copiar imagen",
+            "pictureFailed": "No se pudo crear la imagen. Inténtalo de nuevo.",
+            "postText": "Mi {year} con mis coworkers en {brand}",
+            "fileName": "mi-{year}-en-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Nadie se ha registrado con tu enlace todavía} one {# registro gracias a ti} other {# registros gracias a ti}}",
+            "none": "Si un amigo se suscribe, ambos reciben un mes.",
+            "statuses": "{subscribed, plural, one {# suscrito} other {# suscritos}} · {trial, plural, one {# en prueba} other {# en prueba}}",
+            "months": "{count, plural, one {# mes ganado} other {# meses ganados}}"
+        }
     }
 }

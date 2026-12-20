@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "Profil",
-                "description": "Dein Foto, dein Name und wie du dich anmeldest."
+                "description": "Dein Jahr, deine Karte, dein Foto und wie du dich anmeldest."
             },
             "security": {
                 "label": "Sicherheit",
-                "description": "Bestätigung in zwei Schritten, Passkeys und Sitzungen."
+                "description": "Bestätigung in zwei Schritten, Passkeys und verbundene Geräte."
             },
             "emails": {
                 "label": "E-Mails",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "Anmeldung",
             "display": "Anzeige",
-            "desktop": "Desktop-App"
+            "desktop": "Desktop-App",
+            "photo": "Foto und Name"
         }
     },
     "machineState": {

@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "Rewind {year} al spațiului de lucru {workspace}",
         "description": "{hours, plural, one {# oră lucrată} few {# ore lucrate} other {# de ore lucrate}} și {runs, plural, one {# rulare} few {# rulări} other {# de rulări}}, povestite ca o poveste."
+    },
+    "banner": {
+        "until": "Rewind {year} · până pe {date}",
+        "title": "Anul dvs. în retrospectivă",
+        "watch": "Urmăriți"
     }
 }

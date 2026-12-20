@@ -22,7 +22,9 @@ export const BRAND_BAND_COLORS = ['#24188f', '#4d34f7', '#a99dff', '#7a68ff']
 
 // The same indigo, deeper and without its light tints: for a band that carries a form, where white
 // fields and white text sit right on the grain.
-const DEEP_BAND_COLORS = ['#160d63', '#3220c8', '#4d34f7', '#2a1aa6']
+export const DEEP_BAND_COLORS = ['#160d63', '#3220c8', '#4d34f7', '#2a1aa6']
+
+const CAPTURABLE_CONTEXT: WebGLContextAttributes = { preserveDrawingBuffer: true }
 
 // How much grain shows over the colours: `full` for a hero, `light` for a small surface such as a button.
 const GRAIN = {
@@ -37,6 +39,9 @@ type ShaderBandProps = {
     grain?: keyof typeof GRAIN
     // A picture captured once (an email's head) stands still whatever the reader's setting.
     still?: boolean
+    // Saved as a picture from the page (the card of the year): the grain stays in the canvas between
+    // frames, so the capture reads it instead of an empty buffer.
+    capturable?: boolean
     className?: string
 }
 
@@ -44,7 +49,7 @@ type ShaderBandProps = {
 // still for reduced motion and keeps a flat colour where there is no WebGL. Its parent is `relative`.
 // The grain is drawn only near the screen: a browser keeps about 16 WebGL contexts, and a page of
 // bands (the Vault's categories) holds more than that.
-export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysStill = false, className }: ShaderBandProps) {
+export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysStill = false, capturable = false, className }: ShaderBandProps) {
     const still = usePrefersReducedMotion() || alwaysStill
     const ref = useRef<HTMLDivElement>(null)
     const near = useInView(ref, { margin: '200px' })
@@ -66,6 +71,7 @@ export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysS
                     intensity={GRAIN[grain].intensity}
                     noise={GRAIN[grain].noise}
                     speed={still ? 0 : 0.6}
+                    webGlContextAttributes={capturable ? CAPTURABLE_CONTEXT : undefined}
                 />
             )}
         </div>

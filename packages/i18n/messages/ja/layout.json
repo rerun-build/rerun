@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "プロフィール",
-                "description": "写真、名前、サインイン方法。"
+                "description": "あなたの1年、カード、写真、サインイン方法。"
             },
             "security": {
                 "label": "セキュリティ",
-                "description": "2段階認証、パスキー、セッション。"
+                "description": "2段階認証、パスキー、接続済みのデバイス。"
             },
             "emails": {
                 "label": "メール",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "サインイン",
             "display": "表示",
-            "desktop": "デスクトップアプリ"
+            "desktop": "デスクトップアプリ",
+            "photo": "写真と名前"
         }
     },
     "machineState": {

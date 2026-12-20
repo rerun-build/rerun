@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "Profiel",
-                "description": "Je foto, je naam en hoe je inlogt."
+                "description": "Je jaar, je kaart, je foto en hoe je inlogt."
             },
             "security": {
                 "label": "Beveiliging",
-                "description": "Verificatie in twee stappen, passkeys en sessies."
+                "description": "Verificatie in twee stappen, passkeys en gekoppelde apparaten."
             },
             "emails": {
                 "label": "E-mails",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "Inloggen",
             "display": "Weergave",
-            "desktop": "Desktop-app"
+            "desktop": "Desktop-app",
+            "photo": "Foto en naam"
         }
     },
     "machineState": {

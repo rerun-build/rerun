@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "Profilo",
-                "description": "La tua foto, il tuo nome e come accedi."
+                "description": "Il tuo anno, la tua card, la tua foto e come accedi."
             },
             "security": {
                 "label": "Sicurezza",
-                "description": "Verifica in due passaggi, passkey e sessioni."
+                "description": "Verifica in due passaggi, passkey e dispositivi connessi."
             },
             "emails": {
                 "label": "Email",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "Accesso",
             "display": "Aspetto",
-            "desktop": "App desktop"
+            "desktop": "App desktop",
+            "photo": "Foto e nome"
         }
     },
     "machineState": {

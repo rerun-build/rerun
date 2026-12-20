@@ -428,11 +428,11 @@
             },
             "profile": {
                 "label": "Profile",
-                "description": "Your photo, your name and how you sign in."
+                "description": "Your year, your card, your photo and how you sign in."
             },
             "security": {
                 "label": "Security",
-                "description": "Two-step verification, passkeys and sessions."
+                "description": "Two-step verification, passkeys and connected devices."
             },
             "emails": {
                 "label": "Emails",
@@ -448,7 +448,8 @@
         "sections": {
             "signIn": "Sign-in",
             "display": "Display",
-            "desktop": "Desktop app"
+            "desktop": "Desktop app",
+            "photo": "Photo and name"
         }
     },
     "machineState": {

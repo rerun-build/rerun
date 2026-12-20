@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "Rewind {year}: {workspace}",
         "description": "{hours, plural, one {# година} few {# години} many {# годин} other {# години}} роботи і {runs, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}}, розказані як історія."
+    },
+    "banner": {
+        "until": "Rewind {year} · до {date}",
+        "title": "Підсумки вашого року",
+        "watch": "Дивитися"
     }
 }

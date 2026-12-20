@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "{workspace}の{year}年のRewind",
         "description": "{hours, plural, other {#時間}}の作業と{runs, plural, other {#回}}の実行を、ストーリーでお届けします。"
+    },
+    "banner": {
+        "until": "Rewind {year}・{date}まで",
+        "title": "あなたの1年を振り返る",
+        "watch": "見る"
     }
 }

@@ -183,5 +183,55 @@
             "securityKey": "보안 키",
             "passkey": "패스키"
         }
+    },
+    "overview": {
+        "memberSince": "가입일: {date}",
+        "changePhoto": "사진 변경",
+        "edit": "프로필 편집",
+        "graph": {
+            "title": "{count, plural, other {지난 1년간 실행 #회}}",
+            "detail": "{days, plural, other {#일}} 방문했어요 · {streak, plural, =0 {현재 연속 기록 없음} other {현재 #일 연속}}, 최고 기록: {record, plural, other {#일}}",
+            "label": "{count, plural, other {지난 1년간 실행 #회}}",
+            "runs": "{count, plural, =0 {실행 없음} other {실행 #회}}",
+            "here": "방문함",
+            "less": "적음",
+            "more": "많음"
+        },
+        "crew": {
+            "title": "내 팀",
+            "detail": "올해 나를 위해 가장 많이 일한 동료",
+            "runs": "{count, plural, other {실행 #회}}"
+        },
+        "card": {
+            "subtitle": "동료와 함께한 나의 {year}년",
+            "hoursValue": "{hours}시간",
+            "hoursLabel": "맡긴 업무",
+            "runsLabel": "{count, plural, other {실행}}",
+            "daysLabel": "{count, plural, other {활동한 날}}",
+            "topValue": "상위 {percent}%",
+            "topLabel": "{brand} 워크스페이스 중"
+        },
+        "share": {
+            "title": "카드 공유하기",
+            "withLink": "공유할 때마다 내 추천 링크가 함께 전달돼요. 친구가 이 링크로 구독하면 둘 다 한 달을 받아요.",
+            "withoutLink": "올해의 이미지를 다운로드하거나 복사해서 게시하세요.",
+            "copy": "복사",
+            "copyLink": "링크 복사",
+            "copied": "복사됨",
+            "copyFailed": "링크를 복사하지 못했어요.",
+            "postX": "X에 게시",
+            "linkedin": "LinkedIn",
+            "download": "다운로드",
+            "copyImage": "이미지 복사",
+            "pictureFailed": "이미지를 만들지 못했어요. 다시 시도하세요.",
+            "postText": "{brand}에서 동료와 함께한 나의 {year}년",
+            "fileName": "나의-{year}년-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {아직 내 링크로 가입한 사람이 없어요} other {내 덕분에 #명이 가입했어요}}",
+            "none": "친구가 구독하면 둘 다 한 달을 받아요.",
+            "statuses": "{subscribed, plural, other {구독 #명}} · {trial, plural, other {체험 중 #명}}",
+            "months": "{count, plural, other {#개월 획득}}"
+        }
     }
 }

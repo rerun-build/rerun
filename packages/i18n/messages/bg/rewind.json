@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "Rewind {year} на {workspace}",
         "description": "{hours, plural, one {# отработен час} other {# отработени часа}} и {runs, plural, one {# изпълнение} other {# изпълнения}}, разказани като история."
+    },
+    "banner": {
+        "until": "Rewind {year} · до {date}",
+        "title": "Годината ти накратко",
+        "watch": "Гледай"
     }
 }

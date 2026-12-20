@@ -5,9 +5,8 @@ import { randomBytes } from 'node:crypto'
 import { actorFromContext, visibleAgentIds } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
-import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
+import { readWorkspaceEngineRewind } from '@/app/api/_services/engine-rewind.service'
 import { workspaceAppUrl, workspaceBrand } from '@/lib/brand/workspace'
-import { EngineRequestError, readEngineRewind } from '@/lib/engine/client'
 import { buildRewindYear, rewindWindow } from '@/lib/rewind/build'
 import { rewindYearOpen } from '@/lib/rewind/period'
 import { loadServiceCatalog } from '@/lib/templates/catalog'
@@ -31,18 +30,6 @@ type RewindWorkspaceRow = { id: number; name: string | null; created_at: string;
 
 const engineYears = new Map<string, { until: number; rewind: Promise<EngineRewind | null> }>()
 
-async function readEngineYear(workspaceId: number, year: number, timezone: string): Promise<{ rewind: EngineRewind | null; failed: boolean }> {
-    const engine = await findWorkspaceEngine(workspaceId)
-    if (!engine) return { rewind: null, failed: false }
-    try {
-        return { rewind: await readEngineRewind(engine.conn, rewindWindow(year, timezone)), failed: false }
-    } catch (err) {
-        if (err instanceof EngineRequestError && err.status === 404) return { rewind: null, failed: false }
-        console.error('[rewind] the machine did not give its year', err)
-        return { rewind: null, failed: true }
-    }
-}
-
 // The engine's year, or null when it has no machine, runs an engine from before the Rewind, or did not
 // answer. Every member and every opening share one read while it is kept.
 function engineYear(workspaceId: number, year: number, timezone: string): Promise<EngineRewind | null> {
@@ -53,7 +40,7 @@ function engineYear(workspaceId: number, year: number, timezone: string): Promis
     if (engineYears.size >= ENGINE_REWIND_KEPT_MAX) engineYears.delete(engineYears.keys().next().value!)
 
     const entry = { until: Number.POSITIVE_INFINITY, rewind: Promise.resolve<EngineRewind | null>(null) }
-    entry.rewind = readEngineYear(workspaceId, year, timezone).then(
+    entry.rewind = readWorkspaceEngineRewind(workspaceId, rewindWindow(year, timezone), 'rewind').then(
         ({ rewind, failed }) => {
             entry.until = Date.now() + (failed ? ENGINE_REWIND_FAILED_TTL_MS : ENGINE_REWIND_TTL_MS)
             return rewind

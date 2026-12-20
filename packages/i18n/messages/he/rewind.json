@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "ה-Rewind של {workspace} ל-{year}",
         "description": "{hours, plural, one {שעת עבודה אחת} two {# שעות עבודה} other {# שעות עבודה}} ו{runs, plural, one {הרצה אחת} two {# הרצות} other {# הרצות}}, מסופרות כסיפור."
+    },
+    "banner": {
+        "until": "Rewind {year} · עד {date}",
+        "title": "סיכום השנה שלך",
+        "watch": "לצפות"
     }
 }

@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "{workspace} 的 {year} Rewind",
         "description": "工作 {hours, plural, other {# 小时}}，共 {runs, plural, other {# 次运行}}，以故事呈现。"
+    },
+    "banner": {
+        "until": "Rewind {year} · 截至 {date}",
+        "title": "您的年度回顾",
+        "watch": "观看"
     }
 }

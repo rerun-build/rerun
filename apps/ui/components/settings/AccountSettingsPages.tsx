@@ -17,6 +17,7 @@ import { DeleteAccountPanel } from '@/components/account/DeleteAccountPanel'
 import { DesktopAppPanel } from '@/components/account/DesktopAppPanel'
 import { DisplayPanel } from '@/components/account/DisplayPanel'
 import { LanguagePanel } from '@/components/account/LanguagePanel'
+import { ProfileOverview } from '@/components/account/ProfileOverview'
 import { ProfilePanel } from '@/components/account/ProfilePanel'
 import { SignInMethodsPanel } from '@/components/account/SignInMethodsPanel'
 import { useLanguageChoice } from '@/components/account/useLanguageChoice'
@@ -33,7 +34,7 @@ import type { AccountDeletionBlocker } from '@/lib/auth/account-deletion'
 import { forgetLinkIntent, rememberLinkIntent } from '@/lib/auth/link-intent'
 import { OAUTH_PROVIDER_CONFIG, type OAuthProvider } from '@/lib/auth/oauth-providers'
 import { realEmail } from '@/lib/auth/placeholder-email'
-import { readProfile } from '@/lib/auth/user-profile'
+import { displayNameOf, readProfile } from '@/lib/auth/user-profile'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { MailIcon, PhoneIcon } from '@/lib/icons'
 import { detectInAppBrowser } from '@/lib/in-app-browser'
@@ -271,13 +272,23 @@ function Language() {
     return <LanguagePanel value={value} onChange={change} />
 }
 
-// Who you are and how you get in, on one page: the profile, the ways to sign in, and at the very end
-// closing the account, where nobody reaches it by mistake. Changing the email or the phone takes the
-// whole page, as a step the header goes back from.
+function Overview({ onEdit }: { onEdit: () => void }) {
+    const { session } = useSession()
+    const authUser = session?.user
+    if (!authUser) return null
+    const profile = readProfile(authUser)
+    const email = realEmail(authUser.email)
+    return <ProfileOverview person={{ name: displayNameOf(authUser) ?? '', avatarUrl: profile.avatarUrl }} email={email} memberSince={authUser.created_at ?? null} onEdit={onEdit} />
+}
+
+// Who you are and how you get in, on one page: your year and its card, the profile, the ways to sign
+// in, and at the very end closing the account, where nobody reaches it by mistake. Changing the email
+// or the phone takes the whole page, as a step the header goes back from.
 export function AccountProfilePage() {
     const t = useTranslations('layout.settings')
     const landing = useSettingsStore(state => state.landing)
     const [signInStep, setSignInStep] = useState<SignInStep>(landing.signInStart ?? 'list')
+    const photo = useRef<HTMLElement>(null)
     const signIn = useRef<HTMLElement>(null)
     const danger = useRef<HTMLElement>(null)
 
@@ -288,9 +299,14 @@ export function AccountProfilePage() {
 
     if (signInStep !== 'list') return <SignInMethodsSection step={signInStep} setStep={setSignInStep} />
 
+    const editProfile = () => photo.current?.scrollIntoView({ behavior: document.documentElement.hasAttribute('data-reduce-motion') ? 'auto' : 'smooth', block: 'start' })
+
     return (
-        <>
+        <div className="w-full max-w-5xl">
             <SettingsPageSection>
+                <Overview onEdit={editProfile} />
+            </SettingsPageSection>
+            <SettingsPageSection ref={photo} title={t('sections.photo')}>
                 <ProfileForm />
             </SettingsPageSection>
             <SettingsPageSection ref={signIn} title={t('sections.signIn')}>
@@ -301,7 +317,7 @@ export function AccountProfilePage() {
             <SettingsPageSection ref={danger} title={t('dangerZone')} tone="destructive">
                 <DeleteAccount />
             </SettingsPageSection>
-        </>
+        </div>
     )
 }
 

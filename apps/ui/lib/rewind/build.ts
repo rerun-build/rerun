@@ -26,7 +26,7 @@ export function rewindWindow(year: number, timezone: string, now: Date = new Dat
 const pad = (value: number) => String(value).padStart(2, '0')
 
 // Runs per hour of the day and per day, moved from the engine's UTC hours into the workspace's zone.
-export function localHours(hours: EngineRewind['hours'], timezone: string): { hourly: number[]; busiestDay: RewindYear['busiestDay'] } {
+export function localHours(hours: EngineRewind['hours'], timezone: string): { hourly: number[]; days: Map<string, number>; busiestDay: RewindYear['busiestDay'] } {
     const hourly = Array.from({ length: 24 }, () => 0)
     const days = new Map<string, number>()
     for (const { hour, runs } of hours) {
@@ -37,7 +37,7 @@ export function localHours(hours: EngineRewind['hours'], timezone: string): { ho
     }
     let busiestDay = { date: '', runs: 0 }
     for (const [date, runs] of days) if (runs > busiestDay.runs) busiestDay = { date, runs }
-    return { hourly, busiestDay }
+    return { hourly, days, busiestDay }
 }
 
 // The engine's year of the workspace, told for its people: coworkers by name, apps by their name and

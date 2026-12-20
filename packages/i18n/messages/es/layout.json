@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "Perfil",
-                "description": "Tu foto, tu nombre y cómo inicias sesión."
+                "description": "Tu año, tu tarjeta, tu foto y cómo inicias sesión."
             },
             "security": {
                 "label": "Seguridad",
-                "description": "Verificación en dos pasos, llaves de acceso y sesiones."
+                "description": "Verificación en dos pasos, llaves de acceso y dispositivos conectados."
             },
             "emails": {
                 "label": "Correos",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "Inicio de sesión",
             "display": "Visualización",
-            "desktop": "App de escritorio"
+            "desktop": "App de escritorio",
+            "photo": "Foto y nombre"
         }
     },
     "machineState": {

@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "Rewind {year} von {workspace}",
         "description": "{hours, plural, one {# Stunde} other {# Stunden}} gearbeitet und {runs, plural, one {# Ausführung} other {# Ausführungen}}, als Geschichte erzählt."
+    },
+    "banner": {
+        "until": "Rewind {year} · bis {date}",
+        "title": "Dein Jahresrückblick",
+        "watch": "Ansehen"
     }
 }

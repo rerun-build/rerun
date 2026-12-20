@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "{workspace}'s {year} Rewind",
         "description": "{hours, plural, one {# hour} other {# hours}} worked and {runs, plural, one {# run} other {# runs}}, told as a story."
+    },
+    "banner": {
+        "until": "Rewind {year} · until {date}",
+        "title": "Your year in review",
+        "watch": "Watch"
     }
 }

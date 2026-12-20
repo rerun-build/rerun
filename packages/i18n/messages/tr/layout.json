@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "Profil",
-                "description": "Fotoğrafınız, adınız ve giriş yöntemleriniz."
+                "description": "Yılınız, kartınız, fotoğrafınız ve giriş yönteminiz."
             },
             "security": {
                 "label": "Güvenlik",
-                "description": "İki adımlı doğrulama, geçiş anahtarları ve oturumlar."
+                "description": "İki adımlı doğrulama, geçiş anahtarları ve bağlı cihazlar."
             },
             "emails": {
                 "label": "E-postalar",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "Giriş",
             "display": "Görünüm",
-            "desktop": "Masaüstü uygulaması"
+            "desktop": "Masaüstü uygulaması",
+            "photo": "Fotoğraf ve ad"
         }
     },
     "machineState": {

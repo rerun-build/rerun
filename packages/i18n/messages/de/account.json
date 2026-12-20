@@ -183,5 +183,55 @@
             "securityKey": "Sicherheitsschlüssel",
             "passkey": "Passkey"
         }
+    },
+    "overview": {
+        "memberSince": "Mitglied seit {date}",
+        "changePhoto": "Foto ändern",
+        "edit": "Profil bearbeiten",
+        "graph": {
+            "title": "{count, plural, one {# Ausführung im letzten Jahr} other {# Ausführungen im letzten Jahr}}",
+            "detail": "Du warst an {days, plural, one {# Tag} other {# Tagen}} da · {streak, plural, =0 {gerade keine Serie} one {gerade # Tag in Folge} other {gerade # Tage in Folge}}, dein Rekord liegt bei {record, plural, one {# Tag} other {# Tagen}}",
+            "label": "{count, plural, one {# Ausführung im letzten Jahr} other {# Ausführungen im letzten Jahr}}",
+            "runs": "{count, plural, =0 {Keine Ausführungen} one {# Ausführung} other {# Ausführungen}}",
+            "here": "du warst da",
+            "less": "Weniger",
+            "more": "Mehr"
+        },
+        "crew": {
+            "title": "Dein Team",
+            "detail": "Die Coworker, die dieses Jahr am meisten für dich erledigt haben",
+            "runs": "{count, plural, one {# Ausführung} other {# Ausführungen}}"
+        },
+        "card": {
+            "subtitle": "Mein {year} mit meinen Coworkern",
+            "hoursValue": "{hours} Std.",
+            "hoursLabel": "Arbeit abgegeben",
+            "runsLabel": "{count, plural, one {Ausführung} other {Ausführungen}}",
+            "daysLabel": "{count, plural, one {aktiver Tag} other {aktive Tage}}",
+            "topValue": "Top {percent} %",
+            "topLabel": "der {brand} Workspaces"
+        },
+        "share": {
+            "title": "Teile deine Karte",
+            "withLink": "Jedes Teilen enthält deinen Empfehlungslink. Abonniert ein Freund darüber, bekommt ihr beide einen Monat.",
+            "withoutLink": "Lade das Bild deines Jahres herunter oder kopiere es, um es zu posten.",
+            "copy": "Kopieren",
+            "copyLink": "Link kopieren",
+            "copied": "Kopiert",
+            "copyFailed": "Der Link konnte nicht kopiert werden.",
+            "postX": "Auf X posten",
+            "linkedin": "LinkedIn",
+            "download": "Herunterladen",
+            "copyImage": "Bild kopieren",
+            "pictureFailed": "Das Bild ließ sich nicht erstellen. Versuch es noch mal.",
+            "postText": "Mein {year} mit meinen Coworkern auf {brand}",
+            "fileName": "mein-{year}-auf-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Noch niemand hat sich über deinen Link angemeldet} one {# Anmeldung dank dir} other {# Anmeldungen dank dir}}",
+            "none": "Abonniert ein Freund, bekommt ihr beide einen Monat.",
+            "statuses": "{subscribed, plural, one {# abonniert} other {# abonniert}} · {trial, plural, one {# im Test} other {# im Test}}",
+            "months": "{count, plural, one {# Monat verdient} other {# Monate verdient}}"
+        }
     }
 }

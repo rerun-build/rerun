@@ -183,5 +183,55 @@
             "securityKey": "セキュリティキー",
             "passkey": "パスキー"
         }
+    },
+    "overview": {
+        "memberSince": "{date}から利用",
+        "changePhoto": "写真を変更",
+        "edit": "プロフィールを編集",
+        "graph": {
+            "title": "{count, plural, other {過去1年間の実行：#回}}",
+            "detail": "{days, plural, other {#日}}利用しました・{streak, plural, =0 {現在は連続記録なし} other {現在#日連続}}、最高記録は{record, plural, other {#日}}です",
+            "label": "{count, plural, other {過去1年間の実行：#回}}",
+            "runs": "{count, plural, =0 {実行なし} other {#回実行}}",
+            "here": "利用あり",
+            "less": "少ない",
+            "more": "多い"
+        },
+        "crew": {
+            "title": "あなたのチーム",
+            "detail": "今年あなたのために最も働いたコワーカー",
+            "runs": "{count, plural, other {#回実行}}"
+        },
+        "card": {
+            "subtitle": "コワーカーと過ごした私の{year}年",
+            "hoursValue": "{hours}時間",
+            "hoursLabel": "任せた作業",
+            "runsLabel": "{count, plural, other {実行回数}}",
+            "daysLabel": "{count, plural, other {アクティブ日数}}",
+            "topValue": "上位{percent}%",
+            "topLabel": "{brand}のワークスペース中"
+        },
+        "share": {
+            "title": "カードをシェア",
+            "withLink": "シェアには紹介リンクが含まれます。友だちがそのリンクから有料登録すると、2人とも1か月分もらえます。",
+            "withoutLink": "あなたの1年の画像をダウンロードするか、コピーして投稿してください。",
+            "copy": "コピー",
+            "copyLink": "リンクをコピー",
+            "copied": "コピーしました",
+            "copyFailed": "リンクをコピーできませんでした。",
+            "postX": "Xに投稿",
+            "linkedin": "LinkedIn",
+            "download": "ダウンロード",
+            "copyImage": "画像をコピー",
+            "pictureFailed": "画像を作成できませんでした。もう一度お試しください。",
+            "postText": "{brand}でコワーカーと過ごした私の{year}年",
+            "fileName": "私の{year}年-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {あなたのリンクから登録した人はまだいません} other {あなたの紹介で#人が登録}}",
+            "none": "友だちが有料登録すると、2人とも1か月分もらえます。",
+            "statuses": "{subscribed, plural, other {有料登録#人}}・{trial, plural, other {トライアル中#人}}",
+            "months": "{count, plural, other {#か月分を獲得}}"
+        }
     }
 }

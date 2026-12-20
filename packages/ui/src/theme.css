@@ -119,6 +119,14 @@
   --brand-text: var(--brand);
   --brand-tint: #b7a8ff;
 
+  /* The sequential ramp of an activity graph: one hue, the brand, an empty day then four steps. Its
+     own steps in the dark (brand to its tint), never an automatic flip. */
+  --heat-0: color-mix(in oklab, var(--foreground) 7%, transparent);
+  --heat-1: color-mix(in oklab, var(--brand) 42%, var(--background));
+  --heat-2: color-mix(in oklab, var(--brand) 62%, var(--background));
+  --heat-3: color-mix(in oklab, var(--brand) 82%, var(--background));
+  --heat-4: var(--brand);
+
   /* "Relief" family: light comes from above, hence a light inner edge on the top and both sides, a
      diffuse veil under the top edge, a drop shadow below. Everything goes through box-shadow, the
      only property of the set that interpolates: a background-image is discrete and would jump in
@@ -269,6 +277,12 @@
   --brand: #4d34f7;
   --brand-text: #b7a8ff;
   --brand-tint: #b7a8ff;
+
+  --heat-0: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --heat-1: var(--brand);
+  --heat-2: color-mix(in oklab, var(--brand-tint) 33%, var(--brand));
+  --heat-3: color-mix(in oklab, var(--brand-tint) 66%, var(--brand));
+  --heat-4: var(--brand-tint);
 
   /* Solid fills are white in dark mode: one more white veil would show nothing. The relief comes
      from the opposite, a dark veil on the bottom, which leaves the top and sides pure white. On

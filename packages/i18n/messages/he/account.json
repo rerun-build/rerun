@@ -183,5 +183,55 @@
             "securityKey": "מפתח אבטחה",
             "passkey": "מפתח גישה"
         }
+    },
+    "overview": {
+        "memberSince": "חבר מאז {date}",
+        "changePhoto": "לשנות את התמונה",
+        "edit": "לערוך את הפרופיל",
+        "graph": {
+            "title": "{count, plural, one {הרצה אחת בשנה האחרונה} two {# הרצות בשנה האחרונה} other {# הרצות בשנה האחרונה}}",
+            "detail": "היית כאן {days, plural, one {יום אחד} two {יומיים} other {# ימים}} · {streak, plural, =0 {אין רצף כרגע} one {יום אחד ברצף כרגע} two {יומיים ברצף כרגע} other {# ימים ברצף כרגע}}, השיא שלך הוא {record, plural, one {יום אחד} two {יומיים} other {# ימים}}",
+            "label": "{count, plural, one {הרצה אחת בשנה האחרונה} two {# הרצות בשנה האחרונה} other {# הרצות בשנה האחרונה}}",
+            "runs": "{count, plural, =0 {אין הרצות} one {הרצה אחת} two {# הרצות} other {# הרצות}}",
+            "here": "היית כאן",
+            "less": "פחות",
+            "more": "יותר"
+        },
+        "crew": {
+            "title": "הצוות שלך",
+            "detail": "העמיתים שעשו הכי הרבה בשבילך השנה",
+            "runs": "{count, plural, one {הרצה אחת} two {# הרצות} other {# הרצות}}"
+        },
+        "card": {
+            "subtitle": "שנת {year} שלי עם העמיתים שלי",
+            "hoursValue": "{hours} ש׳",
+            "hoursLabel": "של עבודה שהועברה",
+            "runsLabel": "{count, plural, one {הרצה} two {הרצות} other {הרצות}}",
+            "daysLabel": "{count, plural, one {יום פעיל} two {ימים פעילים} other {ימים פעילים}}",
+            "topValue": "טופ {percent} %",
+            "topLabel": "מסביבות העבודה ב-{brand}"
+        },
+        "share": {
+            "title": "שיתוף הכרטיס שלך",
+            "withLink": "כל שיתוף כולל את קישור ההמלצה שלך. חבר שנרשם דרכו למינוי: כל אחד מכם מקבל חודש.",
+            "withoutLink": "אפשר להוריד את התמונה של השנה שלך, או להעתיק אותה כדי לפרסם.",
+            "copy": "להעתיק",
+            "copyLink": "להעתיק את הקישור",
+            "copied": "הועתק",
+            "copyFailed": "לא ניתן היה להעתיק את הקישור.",
+            "postX": "לפרסם ב-X",
+            "linkedin": "LinkedIn",
+            "download": "להוריד",
+            "copyImage": "להעתיק תמונה",
+            "pictureFailed": "לא ניתן היה ליצור את התמונה. אפשר לנסות שוב.",
+            "postText": "שנת {year} שלי עם העמיתים שלי ב-{brand}",
+            "fileName": "השנה-שלי-{year}-ב-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {עדיין אף אחד לא נרשם עם הקישור שלך} one {אדם אחד נרשם בזכותך} two {# נרשמו בזכותך} other {# נרשמו בזכותך}}",
+            "none": "חבר שנרשם למינוי מזכה את שניכם בחודש.",
+            "statuses": "{subscribed, plural, one {מנוי אחד} two {# מנויים} other {# מנויים}} · {trial, plural, one {# בתקופת ניסיון} two {# בתקופת ניסיון} other {# בתקופת ניסיון}}",
+            "months": "{count, plural, one {חודש אחד שהורווח} two {חודשיים שהורווחו} other {# חודשים שהורווחו}}"
+        }
     }
 }

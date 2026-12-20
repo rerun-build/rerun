@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "Rewind {year}: {workspace}",
         "description": "Отработано {hours, plural, one {# час} few {# часа} many {# часов} other {# часа}}, {runs, plural, one {# запуск} few {# запуска} many {# запусков} other {# запуска}}. История в виде рассказа."
+    },
+    "banner": {
+        "until": "Rewind {year} · до {date}",
+        "title": "Итоги вашего года",
+        "watch": "Смотреть"
     }
 }

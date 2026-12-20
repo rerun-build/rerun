@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "个人资料",
-                "description": "您的照片、姓名和登录方式。"
+                "description": "您的一年、卡片、照片和登录方式。"
             },
             "security": {
                 "label": "安全",
-                "description": "两步验证、通行密钥和会话。"
+                "description": "两步验证、通行密钥和已连接的设备。"
             },
             "emails": {
                 "label": "邮件",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "登录方式",
             "display": "显示",
-            "desktop": "桌面应用"
+            "desktop": "桌面应用",
+            "photo": "照片和姓名"
         }
     },
     "machineState": {

@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "Profil",
-                "description": "Fotografia, numele și modul dumneavoastră de conectare."
+                "description": "Anul dvs., cardul, fotografia și modul de conectare."
             },
             "security": {
                 "label": "Securitate",
-                "description": "Verificare în doi pași, chei de acces și sesiuni."
+                "description": "Verificare în doi pași, chei de acces și dispozitive conectate."
             },
             "emails": {
                 "label": "E-mailuri",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "Conectare",
             "display": "Afișare",
-            "desktop": "Aplicația desktop"
+            "desktop": "Aplicația desktop",
+            "photo": "Fotografie și nume"
         }
     },
     "machineState": {

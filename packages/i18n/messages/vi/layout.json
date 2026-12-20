@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "Hồ sơ",
-                "description": "Ảnh, tên và cách bạn đăng nhập."
+                "description": "Năm của bạn, thẻ, ảnh và cách bạn đăng nhập."
             },
             "security": {
                 "label": "Bảo mật",
-                "description": "Xác minh hai bước, passkey và phiên đăng nhập."
+                "description": "Xác minh hai bước, passkey và thiết bị đã kết nối."
             },
             "emails": {
                 "label": "Email",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "Đăng nhập",
             "display": "Hiển thị",
-            "desktop": "Ứng dụng máy tính"
+            "desktop": "Ứng dụng máy tính",
+            "photo": "Ảnh và tên"
         }
     },
     "machineState": {

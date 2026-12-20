@@ -15,5 +15,10 @@ export function rewindYearOpen(now: Date = new Date()): number | null {
     return null
 }
 
+// The last day the Rewind of `year` can be watched, as `YYYY-MM-DD`.
+export function rewindClosesOn(year: number): string {
+    return `${year + 1}-${String(CLOSES_AFTER.month + 1).padStart(2, '0')}-${String(CLOSES_AFTER.day).padStart(2, '0')}`
+}
+
 // Below this many runs in the year, there is no story to tell.
 export const REWIND_MIN_RUNS = 20

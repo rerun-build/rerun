@@ -183,5 +183,55 @@
             "securityKey": "Beveiligingssleutel",
             "passkey": "Passkey"
         }
+    },
+    "overview": {
+        "memberSince": "Lid sinds {date}",
+        "changePhoto": "Je foto wijzigen",
+        "edit": "Profiel bewerken",
+        "graph": {
+            "title": "{count, plural, one {# run in het afgelopen jaar} other {# runs in het afgelopen jaar}}",
+            "detail": "Je was hier {days, plural, one {# dag} other {# dagen}} · {streak, plural, =0 {nu geen reeks} one {nu # dag op rij} other {nu # dagen op rij}}, je record is {record, plural, one {# dag} other {# dagen}}",
+            "label": "{count, plural, one {# run in het afgelopen jaar} other {# runs in het afgelopen jaar}}",
+            "runs": "{count, plural, =0 {Geen runs} one {# run} other {# runs}}",
+            "here": "je was hier",
+            "less": "Minder",
+            "more": "Meer"
+        },
+        "crew": {
+            "title": "Je team",
+            "detail": "De coworkers die dit jaar het meest voor je deden",
+            "runs": "{count, plural, one {# run} other {# runs}}"
+        },
+        "card": {
+            "subtitle": "Mijn {year} met mijn coworkers",
+            "hoursValue": "{hours} u",
+            "hoursLabel": "aan werk uit handen gegeven",
+            "runsLabel": "{count, plural, one {run} other {runs}}",
+            "daysLabel": "{count, plural, one {dag actief} other {dagen actief}}",
+            "topValue": "Top {percent} %",
+            "topLabel": "van de {brand}-workspaces"
+        },
+        "share": {
+            "title": "Deel je kaart",
+            "withLink": "Elke share bevat je uitnodigingslink. Neemt een vriend daarmee een abonnement, dan krijgen jullie allebei een maand.",
+            "withoutLink": "Download de afbeelding van je jaar, of kopieer hem om te posten.",
+            "copy": "Kopiëren",
+            "copyLink": "Link kopiëren",
+            "copied": "Gekopieerd",
+            "copyFailed": "De link kon niet worden gekopieerd.",
+            "postX": "Posten op X",
+            "linkedin": "LinkedIn",
+            "download": "Downloaden",
+            "copyImage": "Afbeelding kopiëren",
+            "pictureFailed": "Afbeelding maken mislukt. Probeer het opnieuw.",
+            "postText": "Mijn {year} met mijn coworkers op {brand}",
+            "fileName": "mijn-{year}-op-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Nog niemand heeft zich met je link aangemeld} one {# aanmelding dankzij jou} other {# aanmeldingen dankzij jou}}",
+            "none": "Abonneert een vriend zich, dan krijgen jullie elk een maand.",
+            "statuses": "{subscribed, plural, one {# geabonneerd} other {# geabonneerd}} · {trial, plural, one {# in proefperiode} other {# in proefperiode}}",
+            "months": "{count, plural, one {# maand verdiend} other {# maanden verdiend}}"
+        }
     }
 }

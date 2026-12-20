@@ -79,7 +79,7 @@ export function useSettingsEntries(): SettingsEntry[] {
     ]
 
     const accountEntries: (SettingsEntry | false)[] = [
-        entry('profile', 'account', UserRoundIcon, 'profile'),
+        entry('profile', 'account', UserRoundIcon, 'profile', { wide: true }),
         entry('security', 'account', ShieldCheck, 'security'),
         // The emails of the account are the same in every workspace, unlike the notifications. An
         // organization's clients get neither Rerun's news nor its billing notices.

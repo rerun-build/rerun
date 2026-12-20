@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "{workspace} çalışma alanı, {year} Rewind",
         "description": "{hours, plural, one {# saat} other {# saat}} çalışma ve {runs, plural, one {# çalıştırma} other {# çalıştırma}}, bir hikâye olarak."
+    },
+    "banner": {
+        "until": "Rewind {year} · son gün {date}",
+        "title": "Yılınızın özeti",
+        "watch": "İzle"
     }
 }

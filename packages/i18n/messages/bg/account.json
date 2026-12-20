@@ -183,5 +183,55 @@
             "securityKey": "Ключ за сигурност",
             "passkey": "Ключ за достъп"
         }
+    },
+    "overview": {
+        "memberSince": "Член от {date}",
+        "changePhoto": "Смяна на снимката",
+        "edit": "Редакция на профила",
+        "graph": {
+            "title": "{count, plural, one {# изпълнение за последната година} other {# изпълнения за последната година}}",
+            "detail": "Тук {days, plural, one {# ден} other {# дни}} · {streak, plural, =0 {няма поредица в момента} one {# ден поред в момента} other {# дни поред в момента}}, рекордът ти е {record, plural, one {# ден} other {# дни}}",
+            "label": "{count, plural, one {# изпълнение за последната година} other {# изпълнения за последната година}}",
+            "runs": "{count, plural, =0 {Няма изпълнения} one {# изпълнение} other {# изпълнения}}",
+            "here": "беше тук",
+            "less": "По-малко",
+            "more": "Повече"
+        },
+        "crew": {
+            "title": "Твоят екип",
+            "detail": "Колегите, които свършиха най-много за теб тази година",
+            "runs": "{count, plural, one {# изпълнение} other {# изпълнения}}"
+        },
+        "card": {
+            "subtitle": "Моята {year} с моите колеги",
+            "hoursValue": "{hours} ч",
+            "hoursLabel": "поета работа",
+            "runsLabel": "{count, plural, one {изпълнение} other {изпълнения}}",
+            "daysLabel": "{count, plural, one {активен ден} other {активни дни}}",
+            "topValue": "Топ {percent} %",
+            "topLabel": "от екипите в {brand}"
+        },
+        "share": {
+            "title": "Сподели картата си",
+            "withLink": "Всяко споделяне носи твоя линк за покана. Приятел се абонира с него: всеки от вас получава месец.",
+            "withoutLink": "Изтегли картинката на годината си или я копирай, за да я публикуваш.",
+            "copy": "Копиране",
+            "copyLink": "Копиране на линка",
+            "copied": "Копирано",
+            "copyFailed": "Линкът не можа да се копира.",
+            "postX": "Публикуване в X",
+            "linkedin": "LinkedIn",
+            "download": "Изтегляне",
+            "copyImage": "Копиране на картинката",
+            "pictureFailed": "Картинката не можа да се създаде. Опитай отново.",
+            "postText": "Моята {year} с моите колеги в {brand}",
+            "fileName": "moyata-{year}-v-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {Още никой не се е регистрирал с линка ти} one {# регистрация благодарение на теб} other {# регистрации благодарение на теб}}",
+            "none": "Приятел, който се абонира, носи месец и на двама ви.",
+            "statuses": "{subscribed, plural, one {# абониран} other {# абонирани}} · {trial, plural, one {# на пробен период} other {# на пробен период}}",
+            "months": "{count, plural, one {# спечелен месец} other {# спечелени месеца}}"
+        }
     }
 }

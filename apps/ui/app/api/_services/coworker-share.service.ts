@@ -6,16 +6,15 @@ import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { usableCoworkerRow } from '@/app/api/_services/board-agents.service'
 import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
-import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
+import { readWorkspaceEngineRewind, type WorkspaceRewindRead } from '@/app/api/_services/engine-rewind.service'
 import { workspaceAppUrl } from '@/lib/brand/workspace'
 import { buildCoworkerShareStats } from '@/lib/coworker-share/build'
 import { cardsOf, coworkerShareStatsSchema, type CoworkerShareStats } from '@/lib/coworker-share/stats'
-import { EngineRequestError, readEngineRewind } from '@/lib/engine/client'
 import { loadServiceCatalog } from '@/lib/templates/catalog'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { referralCodeFor } from '@rerun/cloud/billing.server'
-import { ORGANIZATION_AUTHOR_ID, validTimeZone, type CoworkerShareView, type EngineRewind } from '@rerun/contracts'
+import { ORGANIZATION_AUTHOR_ID, validTimeZone, type CoworkerShareView } from '@rerun/contracts'
 
 type ShareInsert = Database['public']['Tables']['coworker_shares']['Insert']
 type ShareUpdate = Database['public']['Tables']['coworker_shares']['Update']
@@ -32,24 +31,10 @@ const ENGINE_KEPT_MAX = 500
 
 type ShareRow = { slug: string; workspace_id: number; agent_id: string; created_by: string | null; published_at: string | null; stats: unknown; referral_code: string | null }
 
-type EngineRead = { rewind: EngineRewind | null; failed: boolean }
-
-const engineReads = new Map<string, { until: number; read: Promise<EngineRead> }>()
-
-async function readEngine(workspaceId: number, engineAgentId: string, from: string): Promise<EngineRead> {
-    const engine = await findWorkspaceEngine(workspaceId)
-    if (!engine) return { rewind: null, failed: false }
-    try {
-        return { rewind: await readEngineRewind(engine.conn, { from, to: new Date().toISOString(), agentId: engineAgentId }), failed: false }
-    } catch (err) {
-        if (err instanceof EngineRequestError && err.status === 404) return { rewind: null, failed: false }
-        console.error('[coworker-share] the machine did not give the coworker its numbers', err)
-        return { rewind: null, failed: true }
-    }
-}
+const engineReads = new Map<string, { until: number; read: Promise<WorkspaceRewindRead> }>()
 
 // `retryFailed`: a failed read kept from earlier is read again instead of answered as it is.
-async function engineNumbers(workspaceId: number, engineAgentId: string, from: string, { retryFailed = false } = {}): Promise<EngineRead> {
+async function engineNumbers(workspaceId: number, engineAgentId: string, from: string, { retryFailed = false } = {}): Promise<WorkspaceRewindRead> {
     const key = `${workspaceId}:${engineAgentId}`
     const kept = engineReads.get(key)
     if (kept && Date.now() < kept.until) {
@@ -58,8 +43,8 @@ async function engineNumbers(workspaceId: number, engineAgentId: string, from: s
     }
     engineReads.delete(key)
     if (engineReads.size >= ENGINE_KEPT_MAX) engineReads.delete(engineReads.keys().next().value!)
-    const entry = { until: Number.POSITIVE_INFINITY, read: Promise.resolve<EngineRead>({ rewind: null, failed: false }) }
-    entry.read = readEngine(workspaceId, engineAgentId, from).then(read => {
+    const entry = { until: Number.POSITIVE_INFINITY, read: Promise.resolve<WorkspaceRewindRead>({ rewind: null, failed: false }) }
+    entry.read = readWorkspaceEngineRewind(workspaceId, { from, to: new Date().toISOString(), agentId: engineAgentId }, 'coworker-share').then(read => {
         entry.until = Date.now() + (read.failed ? ENGINE_FAILED_TTL_MS : ENGINE_TTL_MS)
         return read
     })

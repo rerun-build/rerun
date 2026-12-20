@@ -367,11 +367,11 @@
             },
             "profile": {
                 "label": "Profil",
-                "description": "Votre photo, votre nom et votre façon de vous connecter."
+                "description": "Votre année, votre carte, votre photo et votre connexion."
             },
             "security": {
                 "label": "Sécurité",
-                "description": "Validation en deux étapes, clés d'accès et sessions."
+                "description": "Validation en deux étapes, clés d’accès et appareils connectés."
             },
             "emails": {
                 "label": "E-mails",
@@ -387,7 +387,8 @@
         "sections": {
             "signIn": "Connexion",
             "display": "Affichage",
-            "desktop": "App de bureau"
+            "desktop": "App de bureau",
+            "photo": "Photo et nom"
         }
     },
     "machineState": {

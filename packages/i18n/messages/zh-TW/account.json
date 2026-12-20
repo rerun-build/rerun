@@ -183,5 +183,55 @@
             "securityKey": "安全金鑰",
             "passkey": "密碼金鑰"
         }
+    },
+    "overview": {
+        "memberSince": "{date} 加入",
+        "changePhoto": "更換相片",
+        "edit": "編輯個人資料",
+        "graph": {
+            "title": "{count, plural, other {過去一年執行 # 次}}",
+            "detail": "您來過 {days, plural, other {# 天}} · {streak, plural, =0 {目前沒有連續紀錄} other {目前已連續 # 天}}，最長紀錄為 {record, plural, other {# 天}}",
+            "label": "{count, plural, other {過去一年執行 # 次}}",
+            "runs": "{count, plural, =0 {沒有執行} other {# 次執行}}",
+            "here": "您來過",
+            "less": "少",
+            "more": "多"
+        },
+        "crew": {
+            "title": "您的團隊",
+            "detail": "今年為您做最多事的同事",
+            "runs": "{count, plural, other {# 次執行}}"
+        },
+        "card": {
+            "subtitle": "我和同事們的 {year} 年",
+            "hoursValue": "{hours} 小時",
+            "hoursLabel": "交出去的工作",
+            "runsLabel": "{count, plural, other {次執行}}",
+            "daysLabel": "{count, plural, other {活躍天數}}",
+            "topValue": "前 {percent}%",
+            "topLabel": "{brand} 工作區排名"
+        },
+        "share": {
+            "title": "分享您的卡片",
+            "withLink": "每次分享都會附上您的推薦連結。朋友透過它訂閱後，你們各得一個月。",
+            "withoutLink": "下載您的年度圖片，或複製後發布。",
+            "copy": "複製",
+            "copyLink": "複製連結",
+            "copied": "已複製",
+            "copyFailed": "無法複製連結。",
+            "postX": "發布到 X",
+            "linkedin": "LinkedIn",
+            "download": "下載",
+            "copyImage": "複製圖片",
+            "pictureFailed": "無法產生圖片。請再試一次。",
+            "postText": "我在 {brand} 上和同事們的 {year} 年",
+            "fileName": "我的-{year}-rerun.png"
+        },
+        "referrals": {
+            "count": "{count, plural, =0 {還沒有人透過您的連結註冊} other {# 人因您而註冊}}",
+            "none": "朋友訂閱後，你們各得一個月。",
+            "statuses": "{subscribed, plural, other {# 人已訂閱}} · {trial, plural, other {# 人試用中}}",
+            "months": "{count, plural, other {已獲得 # 個月}}"
+        }
     }
 }

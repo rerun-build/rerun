@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "Rewind {year} لـ {workspace}",
         "description": "{hours, plural, zero {صفر ساعة} one {ساعة عمل واحدة} two {ساعتا عمل} few {# ساعات عمل} many {# ساعة عمل} other {# ساعة عمل}} و{runs, plural, zero {صفر عملية تشغيل} one {عملية تشغيل واحدة} two {عمليتا تشغيل} few {# عمليات تشغيل} many {# عملية تشغيل} other {# عملية تشغيل}}، تُروى كقصة."
+    },
+    "banner": {
+        "until": "Rewind {year} · حتى {date}",
+        "title": "عامك في لمحة",
+        "watch": "مشاهدة"
     }
 }

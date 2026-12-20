@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "Rewind {year} de {workspace}",
         "description": "{hours, plural, one {# heure travaillée} other {# heures travaillées}} et {runs, plural, one {# exécution} other {# exécutions}}, racontées comme une histoire."
+    },
+    "banner": {
+        "until": "Rewind {year} · jusqu’au {date}",
+        "title": "Votre année en revue",
+        "watch": "Regarder"
     }
 }

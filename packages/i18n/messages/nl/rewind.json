@@ -104,5 +104,10 @@
     "publicPage": {
         "title": "De Rewind van {workspace} voor {year}",
         "description": "{hours, plural, one {# uur} other {# uur}} gewerkt en {runs, plural, one {# run} other {# runs}}, verteld als verhaal."
+    },
+    "banner": {
+        "until": "Rewind {year} · tot {date}",
+        "title": "Je jaaroverzicht",
+        "watch": "Bekijken"
     }
 }
