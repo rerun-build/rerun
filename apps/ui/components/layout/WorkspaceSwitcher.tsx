@@ -16,6 +16,7 @@ import { WorkspaceMenuDeveloper } from '@/components/layout/workspace-menu/Works
 import { WorkspaceMenuDialogs } from '@/components/layout/workspace-menu/WorkspaceMenuDialogs'
 import { WorkspaceMenuDiscover } from '@/components/layout/workspace-menu/WorkspaceMenuDiscover'
 import { WorkspaceMenuAccount } from '@/components/layout/workspace-menu/WorkspaceMenuAccount'
+import { ViewMenuRow } from '@/components/workspace-view/ViewMenuRow'
 import { keepEscapeForName, WorkspaceMenuHeader } from '@/components/layout/workspace-menu/WorkspaceMenuHeader'
 import { WorkspaceMenuMachineCard } from '@/components/layout/workspace-menu/WorkspaceMenuMachineCard'
 import { WorkspaceMenuTools } from '@/components/layout/workspace-menu/WorkspaceMenuTools'
@@ -38,7 +39,8 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 
 // `column`: at the top of the Simple view's list, in the flow, alone: help and the offer sit at its foot.
-export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corner' | 'column' }) {
+// `accountAtFoot`: the person has their own door at the foot of that list, so the menu leaves them out.
+export function WorkspaceSwitcher({ placement = 'corner', accountAtFoot = false }: { placement?: 'corner' | 'column'; accountAtFoot?: boolean }) {
     const brand = useBrand()
     const whiteLabel = isWhiteLabel(brand)
     const manager = useWorkspaceManager()
@@ -130,8 +132,9 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     <WorkspaceMenuDiscover canRefer={canRefer} offerWhiteLabel={!managed} nudgeMobileApp={nudgeMobileApp} />
                 </div>
             </Appear>
-            <Appear delay={staggerDelay(4)}>
-                <WorkspaceMenuAccount onSignOut={signOut} />
+            <Appear delay={staggerDelay(4)} className="empty:hidden">
+                <ViewMenuRow />
+                {!accountAtFoot && <WorkspaceMenuAccount onSignOut={signOut} />}
             </Appear>
         </>
     )

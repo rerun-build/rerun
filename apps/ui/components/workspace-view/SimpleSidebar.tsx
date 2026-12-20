@@ -38,13 +38,12 @@ import type { IsoAgent } from '@/lib/board/types'
 import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { loadCollapsedBoxes, saveCollapsedBoxes, sidebarSections } from '@/lib/workspace-view'
-import { CirclePlusIcon, GridIcon, SearchIcon, SettingsIcon, UsersIcon } from '@/lib/icons'
+import { CirclePlusIcon, GridIcon, SearchIcon, UsersIcon } from '@/lib/icons'
 import { useAccountStore } from '@/stores/account.store'
 import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
-import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 const TILE_SKELETONS = 4
@@ -106,7 +105,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
         <aside className="flex h-full min-h-0 w-full flex-col">
             {/* As tall as the chat's tabs beside it, so both lines run as one. */}
             <div className="flex h-12 shrink-0 items-center gap-1 ps-2 pe-3">
-                <WorkspaceSwitcher placement="column" />
+                <WorkspaceSwitcher placement="column" accountAtFoot />
                 <span className="flex-1" />
                 <TooltipLabeled label={t('search')}>
                     <Button variant="ghost" size="icon-sm" aria-label={t('search')} onClick={openControlCenter}>
@@ -212,12 +211,12 @@ function BoxDialogs({ dialog, onClose }: { dialog: { kind: BoxDialogKind; boxId:
     )
 }
 
-// The offer while it shows, then the person, getting started, help and the workspace's settings.
+// The offer while it shows, then the person (their side of the settings) and help. The workspace's
+// settings open from its menu at the top.
 function SidebarFoot() {
     const tMenu = useTranslations('layout.workspaceMenu')
     const { session } = useSession()
     const openAccount = useAccountStore(s => s.openAccount)
-    const openWorkspacePanel = useWorkspaceSettingsStore(s => s.openWorkspacePanel)
     const authUser = session?.user
     const profile = authUser ? readProfile(authUser) : null
     const label = profile?.name || accountLabel(authUser?.email) || tMenu('account')
@@ -240,12 +239,7 @@ function SidebarFoot() {
                     <span className="truncate">{label}</span>
                 </button>
                 <GettingStartedPill trigger="icon" />
-                <HelpButton trigger="icon" />
-                <TooltipLabeled label={tMenu('settings')}>
-                    <Button variant="ghost" size="icon-sm" aria-label={tMenu('settings')} onClick={() => openWorkspacePanel('workspace')}>
-                        <SettingsIcon className="size-4" />
-                    </Button>
-                </TooltipLabeled>
+                <HelpButton trigger="label" />
             </div>
         </div>
     )
