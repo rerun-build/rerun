@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Davet et",
             "sent": "Davet gönderildi: {email}",
-            "role": "Rol"
+            "role": "Rol",
+            "bandTitle": "Ekibinizi davet edin",
+            "bandDescription": "Her kişi bir e-posta ve kendine ait bir bağlantı alır. Rolünü ve hangi Boxes içinde çalışacağını siz seçersiniz.",
+            "adminsOnly": "Yalnızca bir admin davet edebilir",
+            "askAdmins": "Sorun: {admins}.",
+            "team": "{people, plural, one {# kişi} other {# kişi}}{pending, plural, =0 {} one { · # bekliyor} other { · # bekliyor}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Kendi rolünüzü değiştiremezsiniz",
         "adminGivesAdmin": "Admin'i yalnızca Admin verir",
         "roleTooWide": "Kendi rolünüzün ötesinde",
-        "nowRole": "{name} artık {role}"
+        "nowRole": "{name} artık {role}",
+        "sectionCount": "{count, plural, one {# kişi} other {# kişi}}",
+        "noRole": "Rol yok",
+        "namedBoxes": "Atanan Boxes"
     },
     "createWorkspace": {
         "nameRequired": "Ad gerekli",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Faturalandırma ve roller dahil her şey"
             },
             "manager": {
-                "name": "Manager"
+                "name": "Manager",
+                "summary": "Coworker'ları, Boxes ve Brain'i yönetir, kişileri davet eder"
             },
             "member": {
-                "name": "Üye"
+                "name": "Üye",
+                "summary": "Kendi Boxes içindeki coworker'lara iş verir"
             },
             "viewer": {
-                "name": "Görüntüleyici"
+                "name": "Görüntüleyici",
+                "summary": "Brain'i okur, hiçbir şeyi değiştirmez"
             },
             "billing": {
-                "name": "Faturalandırma"
+                "name": "Faturalandırma",
+                "summary": "Faturaları öder, kullanımı takip eder"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# üyede} other {# üyede}} bu rol var. Onlara şunu verin:",
             "replacement": "Yeni rolleri",
             "confirm": "Sil"
-        }
+        },
+        "summaryGroups": "Çalıştığı alanlar: {groups}",
+        "summaryNothing": "Henüz izin yok",
+        "listTitle": "{count, plural, one {# rol} other {# rol}}",
+        "listDescription": "Herkesin bir rolü vardır. Bir kişinin rolü Üyeler'den değiştirilir.",
+        "matrixTitle": "Grup grup ayrıntılar",
+        "matrixDescription": "Her tıklama bir hücreyi bir seviye yükseltir: Okuma, Yazma, Yönetim. Tek bir izni işaretlemek için bir grubu açın."
     }
 }

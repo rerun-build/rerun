@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "להזמין",
             "sent": "ההזמנה נשלחה אל {email}",
-            "role": "תפקיד"
+            "role": "תפקיד",
+            "bandTitle": "להזמין את הצוות",
+            "bandDescription": "כל אדם מקבל אימייל וקישור משלו. אתה בוחר את התפקיד שלו ואת ה-Boxes שבהם הוא עובד.",
+            "adminsOnly": "רק מנהל יכול להזמין",
+            "askAdmins": "כדאי לפנות אל {admins}.",
+            "team": "{people, plural, one {אדם אחד} two {שני אנשים} other {# אנשים}}{pending, plural, =0 {} one { · # ממתין} two { · # ממתינים} other { · # ממתינים}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "אי אפשר לשנות את התפקיד שלך",
         "adminGivesAdmin": "רק מנהל נותן תפקיד מנהל",
         "roleTooWide": "מעל התפקיד שלך",
-        "nowRole": "{name} הוא עכשיו {role}"
+        "nowRole": "{name} הוא עכשיו {role}",
+        "sectionCount": "{count, plural, one {אדם אחד} two {שני אנשים} other {# אנשים}}",
+        "noRole": "ללא תפקיד",
+        "namedBoxes": "Boxes שנבחרו"
     },
     "createWorkspace": {
         "nameRequired": "חובה להזין שם",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "מנהל"
+                "name": "מנהל",
+                "summary": "הכול, כולל חיוב ותפקידים"
             },
             "manager": {
-                "name": "מנהל צוות"
+                "name": "מנהל צוות",
+                "summary": "מנהל את העמיתים, ה-Boxes וה-Brain, ומזמין אנשים"
             },
             "member": {
-                "name": "חבר"
+                "name": "חבר",
+                "summary": "מפעיל את העמיתים של ה-Boxes שלו"
             },
             "viewer": {
-                "name": "צופה"
+                "name": "צופה",
+                "summary": "קורא את ה-Brain, לא משנה דבר"
             },
             "billing": {
-                "name": "חיוב"
+                "name": "חיוב",
+                "summary": "משלם את החשבוניות, עוקב אחר השימוש"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {לחבר # יש} two {ל-# חברים יש} other {ל-# חברים יש}} את התפקיד הזה. תן להם:",
             "replacement": "התפקיד החדש שלהם",
             "confirm": "מחיקה"
-        }
+        },
+        "summaryGroups": "עובד עם {groups}",
+        "summaryNothing": "עדיין אין הרשאות",
+        "listTitle": "{count, plural, one {תפקיד אחד} two {שני תפקידים} other {# תפקידים}}",
+        "listDescription": "לכל אחד יש תפקיד. משנים תפקיד של אדם בעמוד חברים.",
+        "matrixTitle": "הפירוט, קבוצה אחר קבוצה",
+        "matrixDescription": "כל לחיצה מעלה תא ברמה אחת: קריאה, כתיבה, ניהול. אפשר לפתוח קבוצה כדי לסמן הרשאה בודדת."
     }
 }

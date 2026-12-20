@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Запросити",
             "sent": "Запрошення надіслано на {email}",
-            "role": "Роль"
+            "role": "Роль",
+            "bandTitle": "Запросіть свою команду",
+            "bandDescription": "Кожна людина отримає email і власне посилання. Ви обираєте її роль і Boxes, у яких вона працює.",
+            "adminsOnly": "Лише адмін запрошує",
+            "askAdmins": "Спитайте {admins}.",
+            "team": "{people, plural, one {# особа} few {# особи} many {# осіб} other {# особи}}{pending, plural, =0 {} one { · # очікує} few { · # очікують} many { · # очікують} other { · # очікують}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Ви не можете змінити власну роль",
         "adminGivesAdmin": "Лише Admin надає Admin",
         "roleTooWide": "Вище за вашу роль",
-        "nowRole": "Нова роль для {name}: {role}"
+        "nowRole": "Нова роль для {name}: {role}",
+        "sectionCount": "{count, plural, one {# особа} few {# особи} many {# осіб} other {# особи}}",
+        "noRole": "Без ролі",
+        "namedBoxes": "Названі Boxes"
     },
     "createWorkspace": {
         "nameRequired": "Назва обовʼязкова",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Адміністратор"
+                "name": "Адміністратор",
+                "summary": "Усе, включно з оплатою і ролями"
             },
             "manager": {
-                "name": "Менеджер"
+                "name": "Менеджер",
+                "summary": "Керує колегами, Boxes і Brain, запрошує людей"
             },
             "member": {
-                "name": "Учасник"
+                "name": "Учасник",
+                "summary": "Дає роботу колегам зі своїх Boxes"
             },
             "viewer": {
-                "name": "Глядач"
+                "name": "Глядач",
+                "summary": "Читає Brain, нічого не змінює"
             },
             "billing": {
-                "name": "Оплата"
+                "name": "Оплата",
+                "summary": "Оплачує рахунки, стежить за використанням"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# особа} few {# особи} many {# осіб} other {# особи}} з цією роллю. Нова роль:",
             "replacement": "Їхня нова роль",
             "confirm": "Видалити"
-        }
+        },
+        "summaryGroups": "Працює з: {groups}",
+        "summaryNothing": "Поки без дозволів",
+        "listTitle": "{count, plural, one {# роль} few {# ролі} many {# ролей} other {# ролі}}",
+        "listDescription": "Роль є в кожного. Змінити роль людини можна в розділі «Учасники».",
+        "matrixTitle": "Деталі за групами",
+        "matrixDescription": "Кожен клік підвищує рівень клітинки: Читання, Запис, Керування. Відкрийте групу, щоб позначити окремий дозвіл."
     }
 }

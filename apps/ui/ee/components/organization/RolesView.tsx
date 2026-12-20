@@ -82,7 +82,7 @@ export function RolesView({ roles, workspaces, features, block, onCreate, onChan
                 {roles.length === 0 ? (
                     <EmptyState icon={UserCogIcon} title={t('empty.title')} description={t('empty.description')} action={newButton} className="py-20" />
                 ) : (
-                    <div className="flex overflow-hidden rounded-2xl bg-popover ring-1 ring-border">
+                    <div className="flex overflow-hidden rounded-2xl bg-popover ring-1 ring-border [--background:var(--popover)]">
                         <RolesMatrix
                             roles={roles.map(matrixRole)}
                             members={holders(roles)}
@@ -181,7 +181,7 @@ export function RolesSkeleton() {
         <Page>
             <div className="space-y-8">
                 <Heading title={t('title')} />
-                <div className="flex overflow-hidden rounded-2xl bg-popover ring-1 ring-border">
+                <div className="flex overflow-hidden rounded-2xl bg-popover ring-1 ring-border [--background:var(--popover)]">
                     <MatrixSkeleton />
                 </div>
             </div>

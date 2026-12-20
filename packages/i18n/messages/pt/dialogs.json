@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Convidar",
             "sent": "Convite enviado para {email}",
-            "role": "Função"
+            "role": "Função",
+            "bandTitle": "Convide sua equipe",
+            "bandDescription": "Cada pessoa recebe um e-mail e um link só dela. Você escolhe a função e os Boxes em que ela trabalha.",
+            "adminsOnly": "Só um admin pode convidar",
+            "askAdmins": "Peça a {admins}.",
+            "team": "{people, plural, one {# pessoa} other {# pessoas}}{pending, plural, =0 {} one { · # pendente} other { · # pendentes}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Você não pode alterar sua própria função",
         "adminGivesAdmin": "Só um Admin concede Admin",
         "roleTooWide": "Além da sua própria função",
-        "nowRole": "{name} agora é {role}"
+        "nowRole": "{name} agora é {role}",
+        "sectionCount": "{count, plural, one {# pessoa} other {# pessoas}}",
+        "noRole": "Sem função",
+        "namedBoxes": "Boxes designados"
     },
     "createWorkspace": {
         "nameRequired": "O nome é obrigatório",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Tudo, incluindo cobrança e funções"
             },
             "manager": {
-                "name": "Manager"
+                "name": "Manager",
+                "summary": "Gerencia os coworkers, os Boxes e o Brain, convida pessoas"
             },
             "member": {
-                "name": "Membro"
+                "name": "Membro",
+                "summary": "Coloca os coworkers dos seus Boxes para trabalhar"
             },
             "viewer": {
-                "name": "Visualizador"
+                "name": "Visualizador",
+                "summary": "Lê o Brain, não altera nada"
             },
             "billing": {
-                "name": "Cobrança"
+                "name": "Cobrança",
+                "summary": "Paga as faturas, acompanha o uso"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# membro tem} many {# membros têm} other {# membros têm}} esta função. Dê a eles:",
             "replacement": "A nova função deles",
             "confirm": "Excluir"
-        }
+        },
+        "summaryGroups": "Trabalha com {groups}",
+        "summaryNothing": "Nenhuma permissão ainda",
+        "listTitle": "{count, plural, one {# função} other {# funções}}",
+        "listDescription": "Cada pessoa tem uma. A função de alguém é alterada em Membros.",
+        "matrixTitle": "O detalhe, grupo por grupo",
+        "matrixDescription": "Cada clique sobe uma célula um nível: Leitura, Escrita, Gerenciamento. Abra um grupo para marcar uma única permissão."
     }
 }

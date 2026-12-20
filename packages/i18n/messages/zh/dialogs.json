@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "邀请",
             "sent": "已向 {email} 发送邀请",
-            "role": "角色"
+            "role": "角色",
+            "bandTitle": "邀请您的团队",
+            "bandDescription": "每个人都会收到一封邮件和一个专属链接。由您选择他们的角色和所在的 Boxes。",
+            "adminsOnly": "只有管理员可以邀请",
+            "askAdmins": "请联系 {admins}。",
+            "team": "{people, plural, other {# 人}}{pending, plural, =0 {} other { · # 人待接受}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "您无法更改自己的角色",
         "adminGivesAdmin": "只有管理员才能授予管理员角色",
         "roleTooWide": "超出您自己的角色权限",
-        "nowRole": "{name} 现在是{role}"
+        "nowRole": "{name} 现在是{role}",
+        "sectionCount": "{count, plural, other {# 人}}",
+        "noRole": "无角色",
+        "namedBoxes": "指定的 Boxes"
     },
     "createWorkspace": {
         "nameRequired": "名称为必填项",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "管理员"
+                "name": "管理员",
+                "summary": "全部权限，包括账单和角色"
             },
             "manager": {
-                "name": "经理"
+                "name": "经理",
+                "summary": "管理同事、Boxes 和 Brain，邀请成员"
             },
             "member": {
-                "name": "成员"
+                "name": "成员",
+                "summary": "安排所在 Boxes 的同事开展工作"
             },
             "viewer": {
-                "name": "查看者"
+                "name": "查看者",
+                "summary": "读取 Brain，不做任何更改"
             },
             "billing": {
-                "name": "账单"
+                "name": "账单",
+                "summary": "支付账单，查看用量"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, other {# 名成员拥有此角色。}}请为他们选择：",
             "replacement": "他们的新角色",
             "confirm": "删除"
-        }
+        },
+        "summaryGroups": "可使用 {groups}",
+        "summaryNothing": "暂无权限",
+        "listTitle": "{count, plural, other {# 个角色}}",
+        "listDescription": "每人都有一个角色。可在“成员”中更改某人的角色。",
+        "matrixTitle": "按组查看详情",
+        "matrixDescription": "每点击一次，单元格提升一级：读取、写入、管理。展开一个组可勾选单个权限。"
     }
 }

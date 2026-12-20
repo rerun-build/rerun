@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Einladen",
             "sent": "Einladung an {email} gesendet",
-            "role": "Rolle"
+            "role": "Rolle",
+            "bandTitle": "Lade dein Team ein",
+            "bandDescription": "Jede Person bekommt eine E-Mail und einen eigenen Link. Du wählst ihre Rolle und die Boxes, in denen sie arbeitet.",
+            "adminsOnly": "Nur Admins laden ein",
+            "askAdmins": "Frag {admins}.",
+            "team": "{people, plural, one {# Person} other {# Personen}}{pending, plural, =0 {} other { · # ausstehend}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Du kannst deine eigene Rolle nicht ändern",
         "adminGivesAdmin": "Nur ein Admin vergibt Admin",
         "roleTooWide": "Über deiner eigenen Rolle",
-        "nowRole": "{name} ist jetzt {role}"
+        "nowRole": "{name} ist jetzt {role}",
+        "sectionCount": "{count, plural, one {# Person} other {# Personen}}",
+        "noRole": "Keine Rolle",
+        "namedBoxes": "Ausgewählte Boxes"
     },
     "createWorkspace": {
         "nameRequired": "Name ist erforderlich",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Alles, inklusive Abrechnung und Rollen"
             },
             "manager": {
-                "name": "Manager"
+                "name": "Manager",
+                "summary": "Steuert die Coworker, die Boxes und das Brain, lädt Personen ein"
             },
             "member": {
-                "name": "Mitglied"
+                "name": "Mitglied",
+                "summary": "Setzt die Coworker der eigenen Boxes ein"
             },
             "viewer": {
-                "name": "Betrachter"
+                "name": "Betrachter",
+                "summary": "Liest das Brain, ändert nichts"
             },
             "billing": {
-                "name": "Abrechnung"
+                "name": "Abrechnung",
+                "summary": "Bezahlt die Rechnungen, verfolgt die Nutzung"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# Mitglied hat} other {# Mitglieder haben}} diese Rolle. Gib ihnen:",
             "replacement": "Ihre neue Rolle",
             "confirm": "Löschen"
-        }
+        },
+        "summaryGroups": "Arbeitet mit {groups}",
+        "summaryNothing": "Noch keine Berechtigung",
+        "listTitle": "{count, plural, one {# Rolle} other {# Rollen}}",
+        "listDescription": "Jede Person hat eine. Die Rolle einer Person änderst du unter Mitglieder.",
+        "matrixTitle": "Im Detail, Gruppe für Gruppe",
+        "matrixDescription": "Jeder Klick hebt eine Zelle eine Stufe höher: Lesen, Schreiben, Verwalten. Öffne eine Gruppe, um eine einzelne Berechtigung anzuhaken."
     }
 }

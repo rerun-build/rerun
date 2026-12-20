@@ -52,7 +52,7 @@ export type RolesMatrixProps = {
 // A role created while the page is open: its column slides in, line after line.
 type RowProps = RolesMatrixProps & { freshRoleId: string | null }
 
-const STICKY_FIRST = 'sticky start-0 z-10 bg-popover'
+const STICKY_FIRST = 'sticky start-0 z-10 bg-background'
 const ROLE_COLUMN = 'w-24 min-w-24 px-1'
 // The first column keeps one width whatever is open: a long permission wraps instead of pushing the roles.
 const FIRST_WIDTH = 'w-44'
@@ -157,7 +157,7 @@ export function MatrixSkeleton() {
 
 // The fades say there is more: past the pinned column on the left, at the right edge, at the bottom.
 function ScrollEdges({ edges }: { edges: MatrixEdges }) {
-    const fade = 'pointer-events-none absolute z-40 from-popover to-transparent transition-opacity duration-300'
+    const fade = 'pointer-events-none absolute z-40 from-background to-transparent transition-opacity duration-300'
     return (
         <>
             <span aria-hidden className={cn(fade, 'inset-y-0 start-52 w-10 bg-gradient-to-r rtl:bg-gradient-to-l', edges.left ? 'opacity-100' : 'opacity-0')} />
@@ -181,7 +181,7 @@ function RoleHeader({ roles, members, freshRoleId, readOnlyReason, menuItems, on
     const t = useTranslations('dialogs.roles')
     const copy = useRoleCopy()
     return (
-        <thead className="sticky top-0 z-20 bg-popover">
+        <thead className="sticky top-0 z-20 bg-background">
             <tr>
                 <th className={cn(STICKY_FIRST, 'z-30 border-b px-4 py-3 text-start align-bottom font-normal')}>
                     <span className={cn('block', FIRST_WIDTH)}>
@@ -340,7 +340,7 @@ const TIERS = [1, 2, 3] as const
 function LevelLegend() {
     const t = useTranslations('dialogs.roles')
     return (
-        <span className="flex items-end gap-3">
+        <span className="flex flex-wrap items-end gap-x-3 gap-y-1.5">
             {TIERS.map(tier => (
                 <span key={tier} className="flex h-3.5 items-end gap-1.5 text-[11px] leading-none text-muted-foreground">
                     <LevelBars lit={tier} />

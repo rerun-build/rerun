@@ -137,7 +137,12 @@
             "boxes": "Boxes",
             "submit": "Invite",
             "sent": "Invitation sent to {email}",
-            "role": "Role"
+            "role": "Role",
+            "bandTitle": "Invite your team",
+            "bandDescription": "Each person gets an email and a link of their own. You choose their role and the Boxes they work in.",
+            "adminsOnly": "Only an admin invites",
+            "askAdmins": "Ask {admins}.",
+            "team": "{people, plural, one {# person} other {# people}}{pending, plural, =0 {} other { · # pending}}"
         },
         "scope": {
             "all": {
@@ -184,7 +189,10 @@
         "ownRole": "You can't change your own role",
         "adminGivesAdmin": "Only an Admin gives Admin",
         "roleTooWide": "Beyond your own role",
-        "nowRole": "{name} is now {role}"
+        "nowRole": "{name} is now {role}",
+        "sectionCount": "{count, plural, one {# person} other {# people}}",
+        "noRole": "No role",
+        "namedBoxes": "Named Boxes"
     },
     "createWorkspace": {
         "nameRequired": "Name is required",
@@ -1123,19 +1131,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Everything, billing and roles included"
             },
             "manager": {
-                "name": "Manager"
+                "name": "Manager",
+                "summary": "Runs the coworkers, the Boxes and the Brain, invites people"
             },
             "member": {
-                "name": "Member"
+                "name": "Member",
+                "summary": "Puts the coworkers of their Boxes to work"
             },
             "viewer": {
-                "name": "Viewer"
+                "name": "Viewer",
+                "summary": "Reads the Brain, changes nothing"
             },
             "billing": {
-                "name": "Billing"
+                "name": "Billing",
+                "summary": "Pays the invoices, follows the usage"
             }
         },
         "groups": {
@@ -1232,6 +1245,12 @@
             "heldBy": "{count, plural, one {# member has} other {# members have}} this role. Give them:",
             "replacement": "Their new role",
             "confirm": "Delete"
-        }
+        },
+        "summaryGroups": "Works with {groups}",
+        "summaryNothing": "No permission yet",
+        "listTitle": "{count, plural, one {# role} other {# roles}}",
+        "listDescription": "Everyone has one. A person's role changes from Members.",
+        "matrixTitle": "The detail, group by group",
+        "matrixDescription": "Each click moves a cell up a level: Read, Write, Manage. Open a group to tick a single permission."
     }
 }

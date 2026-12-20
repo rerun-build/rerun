@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Mời",
             "sent": "Đã gửi lời mời tới {email}",
-            "role": "Vai trò"
+            "role": "Vai trò",
+            "bandTitle": "Mời nhóm của bạn",
+            "bandDescription": "Mỗi người nhận một email và một liên kết riêng. Bạn chọn vai trò của họ và các Boxes họ làm việc.",
+            "adminsOnly": "Chỉ quản trị viên mới mời được",
+            "askAdmins": "Hãy hỏi {admins}.",
+            "team": "{people, plural, other {# người}}{pending, plural, =0 {} other { · # đang chờ}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Bạn không thể đổi vai trò của chính mình",
         "adminGivesAdmin": "Chỉ Admin cấp được Admin",
         "roleTooWide": "Vượt quá vai trò của bạn",
-        "nowRole": "{name} hiện là {role}"
+        "nowRole": "{name} hiện là {role}",
+        "sectionCount": "{count, plural, other {# người}}",
+        "noRole": "Chưa có vai trò",
+        "namedBoxes": "Boxes được chỉ định"
     },
     "createWorkspace": {
         "nameRequired": "Vui lòng nhập tên",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Mọi thứ, kể cả thanh toán và vai trò"
             },
             "manager": {
-                "name": "Quản lý"
+                "name": "Quản lý",
+                "summary": "Điều hành coworker, Boxes và Brain, mời người khác"
             },
             "member": {
-                "name": "Thành viên"
+                "name": "Thành viên",
+                "summary": "Giao việc cho coworker trong Boxes của mình"
             },
             "viewer": {
-                "name": "Người xem"
+                "name": "Người xem",
+                "summary": "Đọc Brain, không thay đổi gì"
             },
             "billing": {
-                "name": "Thanh toán"
+                "name": "Thanh toán",
+                "summary": "Thanh toán hóa đơn, theo dõi mức sử dụng"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, other {# thành viên}} đang có vai trò này. Gán cho họ:",
             "replacement": "Vai trò mới của họ",
             "confirm": "Xóa"
-        }
+        },
+        "summaryGroups": "Làm việc với {groups}",
+        "summaryNothing": "Chưa có quyền nào",
+        "listTitle": "{count, plural, other {# vai trò}}",
+        "listDescription": "Ai cũng có một vai trò. Đổi vai trò của một người trong Thành viên.",
+        "matrixTitle": "Chi tiết theo từng nhóm",
+        "matrixDescription": "Mỗi lần nhấn nâng ô lên một mức: Đọc, Ghi, Quản lý. Mở một nhóm để chọn từng quyền riêng."
     }
 }

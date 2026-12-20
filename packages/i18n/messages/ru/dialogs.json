@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Пригласить",
             "sent": "Приглашение отправлено: {email}",
-            "role": "Роль"
+            "role": "Роль",
+            "bandTitle": "Пригласите команду",
+            "bandDescription": "Каждый получит письмо и личную ссылку. Вы выбираете роль и Boxes, в которых человек работает.",
+            "adminsOnly": "Приглашает только админ",
+            "askAdmins": "Спросите {admins}.",
+            "team": "{people, plural, one {# человек} few {# человека} many {# человек} other {# человека}}{pending, plural, =0 {} one { · # ожидает} few { · # ожидают} many { · # ожидают} other { · # ожидают}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Вы не можете изменить свою роль",
         "adminGivesAdmin": "Только Admin выдаёт Admin",
         "roleTooWide": "Выше вашей роли",
-        "nowRole": "Новая роль для {name}: {role}"
+        "nowRole": "Новая роль для {name}: {role}",
+        "sectionCount": "{count, plural, one {# человек} few {# человека} many {# человек} other {# человека}}",
+        "noRole": "Без роли",
+        "namedBoxes": "Назначенные Boxes"
     },
     "createWorkspace": {
         "nameRequired": "Укажите название",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Администратор"
+                "name": "Администратор",
+                "summary": "Всё, включая оплату и роли"
             },
             "manager": {
-                "name": "Менеджер"
+                "name": "Менеджер",
+                "summary": "Управляет коллегами, Boxes и Brain, приглашает людей"
             },
             "member": {
-                "name": "Участник"
+                "name": "Участник",
+                "summary": "Поручает работу коллегам своих Boxes"
             },
             "viewer": {
-                "name": "Наблюдатель"
+                "name": "Наблюдатель",
+                "summary": "Читает Brain, ничего не меняет"
             },
             "billing": {
-                "name": "Оплата"
+                "name": "Оплата",
+                "summary": "Оплачивает счета, следит за расходом"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# человек} few {# человека} many {# человек} other {# человека}} с этой ролью. Новая роль:",
             "replacement": "Их новая роль",
             "confirm": "Удалить"
-        }
+        },
+        "summaryGroups": "Работает с: {groups}",
+        "summaryNothing": "Пока нет прав",
+        "listTitle": "{count, plural, one {# роль} few {# роли} many {# ролей} other {# роли}}",
+        "listDescription": "У каждого она одна. Роль человека меняется в разделе «Участники».",
+        "matrixTitle": "Подробно, по группам",
+        "matrixDescription": "Каждый клик повышает ячейку на уровень: Чтение, Запись, Управление. Откройте группу, чтобы отметить отдельное право."
     }
 }

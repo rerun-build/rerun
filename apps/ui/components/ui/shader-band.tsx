@@ -1,10 +1,12 @@
 'use client'
 
 import { GrainGradient } from '@paper-design/shaders-react'
-import { usePrefersReducedMotion } from '@rerun/ui/motion'
+import { brandBandColors, isWhiteLabel } from '@rerun/contracts'
+import { Appear, usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useInView } from 'motion/react'
-import { useRef } from 'react'
+import { useRef, type CSSProperties, type ReactNode } from 'react'
 
+import { useBrand } from '@/components/brand/BrandProvider'
 import { useDrawsWebGl } from '@/hooks/useDrawsWebGl'
 import { cn } from '@/lib/utils'
 
@@ -17,6 +19,10 @@ const FADE_MASK = 'linear-gradient(to bottom, #000 45%, transparent)'
 // The brand's indigo, the same in both themes. In hex because a shader reads no CSS variable: the
 // first colour is the back, the second the flat fill where there is no WebGL.
 export const BRAND_BAND_COLORS = ['#24188f', '#4d34f7', '#a99dff', '#7a68ff']
+
+// The same indigo, deeper and without its light tints: for a band that carries a form, where white
+// fields and white text sit right on the grain.
+const DEEP_BAND_COLORS = ['#160d63', '#3220c8', '#4d34f7', '#2a1aa6']
 
 // How much grain shows over the colours: `full` for a hero, `light` for a small surface such as a button.
 const GRAIN = {
@@ -62,6 +68,26 @@ export function ShaderBand({ colors, fade = true, grain = 'full', still: alwaysS
                     speed={still ? 0 : 0.6}
                 />
             )}
+        </div>
+    )
+}
+
+// A field or a button laid on a deep band: white with the band's ink, in both themes.
+export const ON_DEEP_BAND = 'bg-white text-deep-band hover:bg-white/90 dark:bg-white dark:text-deep-band dark:hover:bg-white/90'
+
+// The band that carries a form or a figure (the invitation of Members, the plan of Billing): the deep
+// grain, its glow under it, white on top. An organization's band is made of its own colour, and so is the
+// ink of what is laid on it.
+export function DeepBand({ className, children }: { className?: string; children: ReactNode }) {
+    const brand = useBrand()
+    const colors = isWhiteLabel(brand) ? brandBandColors(brand.color) : DEEP_BAND_COLORS
+    const ink = isWhiteLabel(brand) ? ({ '--deep-band': colors[0], '--deep-band-glow': colors[1] } as CSSProperties) : undefined
+    return (
+        <div className="contents" style={ink}>
+            <Appear preset="rise" className={cn('relative isolate overflow-hidden rounded-2xl text-white shadow-[0_24px_48px_-28px_var(--deep-band-glow)]', className)}>
+                <ShaderBand colors={colors} fade={false} />
+                {children}
+            </Appear>
         </div>
     )
 }

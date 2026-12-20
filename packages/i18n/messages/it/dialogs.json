@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Invita",
             "sent": "Invito inviato a {email}",
-            "role": "Ruolo"
+            "role": "Ruolo",
+            "bandTitle": "Invita il tuo team",
+            "bandDescription": "Ogni persona riceve un'email e un link tutto suo. Scegli tu il ruolo e i Boxes in cui lavora.",
+            "adminsOnly": "Solo un admin può invitare",
+            "askAdmins": "Chiedi a {admins}.",
+            "team": "{people, plural, one {# persona} other {# persone}}{pending, plural, =0 {} one { · # in attesa} other { · # in attesa}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Non puoi cambiare il tuo ruolo",
         "adminGivesAdmin": "Solo un Admin può dare Admin",
         "roleTooWide": "Oltre il tuo ruolo",
-        "nowRole": "{name} ora è {role}"
+        "nowRole": "{name} ora è {role}",
+        "sectionCount": "{count, plural, one {# persona} other {# persone}}",
+        "noRole": "Nessun ruolo",
+        "namedBoxes": "Boxes assegnati"
     },
     "createWorkspace": {
         "nameRequired": "Il nome è obbligatorio",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Tutto, fatturazione e ruoli inclusi"
             },
             "manager": {
-                "name": "Manager"
+                "name": "Manager",
+                "summary": "Gestisce i coworker, i Boxes e il Brain, invita persone"
             },
             "member": {
-                "name": "Membro"
+                "name": "Membro",
+                "summary": "Mette al lavoro i coworker dei suoi Boxes"
             },
             "viewer": {
-                "name": "Visualizzatore"
+                "name": "Visualizzatore",
+                "summary": "Legge il Brain, non modifica nulla"
             },
             "billing": {
-                "name": "Fatturazione"
+                "name": "Fatturazione",
+                "summary": "Paga le fatture, segue i consumi"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# membro ha} other {# membri hanno}} questo ruolo. Assegna loro:",
             "replacement": "Il loro nuovo ruolo",
             "confirm": "Elimina"
-        }
+        },
+        "summaryGroups": "Lavora con {groups}",
+        "summaryNothing": "Ancora nessun permesso",
+        "listTitle": "{count, plural, one {# ruolo} other {# ruoli}}",
+        "listDescription": "Ognuno ne ha uno. Il ruolo di una persona si cambia da Membri.",
+        "matrixTitle": "Il dettaglio, gruppo per gruppo",
+        "matrixDescription": "Ogni clic alza una cella di un livello: Lettura, Scrittura, Gestione. Apri un gruppo per spuntare un singolo permesso."
     }
 }

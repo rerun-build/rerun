@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "招待",
             "sent": "{email}に招待を送信しました",
-            "role": "ロール"
+            "role": "ロール",
+            "bandTitle": "チームを招待",
+            "bandDescription": "メンバーごとに、本人専用のメールとリンクが届きます。ロールと、作業するBoxesはあなたが選びます。",
+            "adminsOnly": "招待できるのは管理者のみです",
+            "askAdmins": "{admins}に依頼してください。",
+            "team": "{people, plural, other {#人}}{pending, plural, =0 {} other { · 保留中#人}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "自分のロールは変更できません",
         "adminGivesAdmin": "管理者のみが管理者を付与できます",
         "roleTooWide": "自分のロールを超えています",
-        "nowRole": "{name}さんは{role}になりました"
+        "nowRole": "{name}さんは{role}になりました",
+        "sectionCount": "{count, plural, other {#人}}",
+        "noRole": "ロールなし",
+        "namedBoxes": "指定のBoxes"
     },
     "createWorkspace": {
         "nameRequired": "名前は必須です",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "管理者"
+                "name": "管理者",
+                "summary": "請求とロールを含むすべて"
             },
             "manager": {
-                "name": "マネージャー"
+                "name": "マネージャー",
+                "summary": "コワーカー、Boxes、Brainを運用し、メンバーを招待"
             },
             "member": {
-                "name": "メンバー"
+                "name": "メンバー",
+                "summary": "自分のBoxesのコワーカーに仕事を任せる"
             },
             "viewer": {
-                "name": "閲覧者"
+                "name": "閲覧者",
+                "summary": "Brainを閲覧、変更は不可"
             },
             "billing": {
-                "name": "請求"
+                "name": "請求",
+                "summary": "請求書の支払いと利用状況の確認"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, other {#人のメンバーがこのロールを持っています。}}新しいロールを選択してください：",
             "replacement": "新しいロール",
             "confirm": "削除"
-        }
+        },
+        "summaryGroups": "{groups}を扱えます",
+        "summaryNothing": "権限はまだありません",
+        "listTitle": "{count, plural, other {#件のロール}}",
+        "listDescription": "全員に1つずつあります。メンバーのロールは「メンバー」から変更できます。",
+        "matrixTitle": "グループごとの詳細",
+        "matrixDescription": "クリックするたびにセルが1段階上がります：閲覧、書き込み、管理。グループを開くと、権限を1つずつ選べます。"
     }
 }

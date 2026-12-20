@@ -10,7 +10,7 @@ import { useRoleCopy } from '@/components/settings/roles/role-copy'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { UNNAMED } from '@/hooks/useMemberProfiles'
-import { ChevronRightIcon, EllipsisIcon, XIcon } from '@/lib/icons'
+import { BoxIcon, ChevronRightIcon, EllipsisIcon, XIcon } from '@/lib/icons'
 import type { AuthorProfile } from '@/lib/chat/message-author'
 import { Badge } from '@rerun/ui/primitives'
 import { CardAvatar } from '@rerun/ui/chat'
@@ -67,11 +67,10 @@ export function WorkspaceMemberRow({ member, profile, isSelf, role, roles, givab
                 description={name ? email : undefined}
                 actions={
                     <>
-                        {role && role.defaultKey !== 'member' && (
-                            <Badge size="xs" tone={role.kind === 'admin' ? 'brand' : 'neutral'} glow={false} className="me-1">
-                                {roleCopy.name(role)}
-                            </Badge>
-                        )}
+                        <span className="me-1 flex items-center gap-1 text-xs whitespace-nowrap text-muted-foreground @max-md:hidden">
+                            <BoxIcon className="size-3.5 shrink-0" />
+                            {role?.kind === 'admin' || member.boxScope === 'all' ? t('scope.all.label') : t('namedBoxes')}
+                        </span>
                         {/* The menu is portaled, and React still bubbles its clicks to the row. */}
                         <div className="flex" onClick={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
                             <DropdownMenu>

@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "邀請",
             "sent": "已寄送邀請給 {email}",
-            "role": "角色"
+            "role": "角色",
+            "bandTitle": "邀請您的團隊",
+            "bandDescription": "每個人都會收到一封電子郵件和專屬連結。由您選擇他們的角色和所在的 Boxes。",
+            "adminsOnly": "只有管理員可以邀請",
+            "askAdmins": "請洽 {admins}。",
+            "team": "{people, plural, other {# 人}}{pending, plural, =0 {} other { · # 人待處理}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "您無法變更自己的角色",
         "adminGivesAdmin": "只有管理員才能授予管理員角色",
         "roleTooWide": "超出您自己的角色權限",
-        "nowRole": "{name} 現在是{role}"
+        "nowRole": "{name} 現在是{role}",
+        "sectionCount": "{count, plural, other {# 人}}",
+        "noRole": "無角色",
+        "namedBoxes": "指定的 Boxes"
     },
     "createWorkspace": {
         "nameRequired": "請輸入名稱",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "管理員"
+                "name": "管理員",
+                "summary": "所有權限，包含帳單和角色"
             },
             "manager": {
-                "name": "經理"
+                "name": "經理",
+                "summary": "管理同事、Boxes 和 Brain，邀請成員"
             },
             "member": {
-                "name": "成員"
+                "name": "成員",
+                "summary": "安排所屬 Boxes 的同事工作"
             },
             "viewer": {
-                "name": "檢視者"
+                "name": "檢視者",
+                "summary": "讀取 Brain，不做任何變更"
             },
             "billing": {
-                "name": "帳單"
+                "name": "帳單",
+                "summary": "支付帳單，掌握用量"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, other {# 位成員擁有此角色。}}請為他們選擇：",
             "replacement": "他們的新角色",
             "confirm": "刪除"
-        }
+        },
+        "summaryGroups": "可使用 {groups}",
+        "summaryNothing": "尚無權限",
+        "listTitle": "{count, plural, other {# 個角色}}",
+        "listDescription": "每個人都有一個角色。可在「成員」中變更某人的角色。",
+        "matrixTitle": "依群組檢視細節",
+        "matrixDescription": "每點按一次，儲存格就提升一級：讀取、寫入、管理。展開群組即可勾選單一權限。"
     }
 }

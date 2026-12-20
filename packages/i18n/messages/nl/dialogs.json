@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Uitnodigen",
             "sent": "Uitnodiging gestuurd naar {email}",
-            "role": "Rol"
+            "role": "Rol",
+            "bandTitle": "Nodig je team uit",
+            "bandDescription": "Iedereen krijgt een e-mail en een eigen link. Jij kiest hun rol en de Boxes waarin ze werken.",
+            "adminsOnly": "Alleen een admin kan uitnodigen",
+            "askAdmins": "Vraag het aan {admins}.",
+            "team": "{people, plural, one {# persoon} other {# personen}}{pending, plural, =0 {} one { · # in afwachting} other { · # in afwachting}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Je kunt je eigen rol niet wijzigen",
         "adminGivesAdmin": "Alleen een Admin geeft Admin",
         "roleTooWide": "Buiten je eigen rol",
-        "nowRole": "{name} is nu {role}"
+        "nowRole": "{name} is nu {role}",
+        "sectionCount": "{count, plural, one {# persoon} other {# personen}}",
+        "noRole": "Geen rol",
+        "namedBoxes": "Toegewezen Boxes"
     },
     "createWorkspace": {
         "nameRequired": "Naam is verplicht",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Alles, facturatie en rollen inbegrepen"
             },
             "manager": {
-                "name": "Manager"
+                "name": "Manager",
+                "summary": "Beheert de coworkers, de Boxes en het Brain, nodigt mensen uit"
             },
             "member": {
-                "name": "Lid"
+                "name": "Lid",
+                "summary": "Zet de coworkers van de eigen Boxes aan het werk"
             },
             "viewer": {
-                "name": "Kijker"
+                "name": "Kijker",
+                "summary": "Leest het Brain, wijzigt niets"
             },
             "billing": {
-                "name": "Facturatie"
+                "name": "Facturatie",
+                "summary": "Betaalt de facturen, volgt het verbruik"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# lid heeft} other {# leden hebben}} deze rol. Geef ze:",
             "replacement": "Hun nieuwe rol",
             "confirm": "Verwijderen"
-        }
+        },
+        "summaryGroups": "Werkt met {groups}",
+        "summaryNothing": "Nog geen rechten",
+        "listTitle": "{count, plural, one {# rol} other {# rollen}}",
+        "listDescription": "Iedereen heeft er één. Iemands rol wijzig je bij Leden.",
+        "matrixTitle": "Per groep in detail",
+        "matrixDescription": "Elke klik zet een cel een niveau hoger: Lezen, Schrijven, Beheren. Open een groep om één recht aan te vinken."
     }
 }

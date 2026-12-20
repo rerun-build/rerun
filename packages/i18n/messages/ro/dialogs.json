@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Invitați",
             "sent": "Invitație trimisă către {email}",
-            "role": "Rol"
+            "role": "Rol",
+            "bandTitle": "Invitați-vă echipa",
+            "bandDescription": "Fiecare persoană primește un e-mail și un link propriu. Dumneavoastră alegeți rolul și Boxes în care lucrează.",
+            "adminsOnly": "Doar un admin poate invita",
+            "askAdmins": "Contactați {admins}.",
+            "team": "{people, plural, one {# persoană} few {# persoane} other {# de persoane}}{pending, plural, =0 {} one { · # în așteptare} few { · # în așteptare} other { · # în așteptare}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Nu vă puteți schimba propriul rol",
         "adminGivesAdmin": "Doar un Admin poate acorda Admin",
         "roleTooWide": "Dincolo de rolul dumneavoastră",
-        "nowRole": "{name} are acum rolul {role}"
+        "nowRole": "{name} are acum rolul {role}",
+        "sectionCount": "{count, plural, one {# persoană} few {# persoane} other {# de persoane}}",
+        "noRole": "Fără rol",
+        "namedBoxes": "Boxes desemnate"
     },
     "createWorkspace": {
         "nameRequired": "Numele este obligatoriu",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Totul, inclusiv facturarea și rolurile"
             },
             "manager": {
-                "name": "Manager"
+                "name": "Manager",
+                "summary": "Gestionează coworkerii, Boxes și Brain, invită persoane"
             },
             "member": {
-                "name": "Membru"
+                "name": "Membru",
+                "summary": "Pune la lucru coworkerii din propriile Boxes"
             },
             "viewer": {
-                "name": "Vizualizator"
+                "name": "Vizualizator",
+                "summary": "Citește Brain, nu modifică nimic"
             },
             "billing": {
-                "name": "Facturare"
+                "name": "Facturare",
+                "summary": "Plătește facturile, urmărește consumul"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# membru are} few {# membri au} other {# de membri au}} acest rol. Dați-le:",
             "replacement": "Noul lor rol",
             "confirm": "Ștergeți"
-        }
+        },
+        "summaryGroups": "Lucrează cu {groups}",
+        "summaryNothing": "Nicio permisiune încă",
+        "listTitle": "{count, plural, one {# rol} few {# roluri} other {# de roluri}}",
+        "listDescription": "Fiecare persoană are unul. Rolul unei persoane se schimbă din Membri.",
+        "matrixTitle": "Detaliul, grup cu grup",
+        "matrixDescription": "Fiecare clic urcă o celulă cu un nivel: Citire, Scriere, Administrare. Deschideți un grup pentru a bifa o singură permisiune."
     }
 }

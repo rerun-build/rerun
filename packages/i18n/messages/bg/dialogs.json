@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Покана",
             "sent": "Поканата е изпратена до {email}",
-            "role": "Роля"
+            "role": "Роля",
+            "bandTitle": "Покани екипа си",
+            "bandDescription": "Всеки получава имейл и своя връзка. Ти избираш ролята и Boxes, в които работи.",
+            "adminsOnly": "Кани само администратор",
+            "askAdmins": "Попитай {admins}.",
+            "team": "{people, plural, one {# човек} other {# души}}{pending, plural, =0 {} other { · # чакат}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "Не можеш да променяш собствената си роля",
         "adminGivesAdmin": "Само админ дава админ",
         "roleTooWide": "Над твоята роля",
-        "nowRole": "{name} вече е {role}"
+        "nowRole": "{name} вече е {role}",
+        "sectionCount": "{count, plural, one {# човек} other {# души}}",
+        "noRole": "Без роля",
+        "namedBoxes": "Избрани Boxes"
     },
     "createWorkspace": {
         "nameRequired": "Името е задължително",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Админ"
+                "name": "Админ",
+                "summary": "Всичко, с таксуването и ролите"
             },
             "manager": {
-                "name": "Мениджър"
+                "name": "Мениджър",
+                "summary": "Води колегите, Boxes и Brain, кани хора"
             },
             "member": {
-                "name": "Член"
+                "name": "Член",
+                "summary": "Дава работа на колегите от своите Boxes"
             },
             "viewer": {
-                "name": "Наблюдател"
+                "name": "Наблюдател",
+                "summary": "Чете Brain, не променя нищо"
             },
             "billing": {
-                "name": "Фактуриране"
+                "name": "Фактуриране",
+                "summary": "Плаща фактурите, следи използването"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# член има} other {# члена имат}} тази роля. Дай им:",
             "replacement": "Новата им роля",
             "confirm": "Изтриване"
-        }
+        },
+        "summaryGroups": "Работи с {groups}",
+        "summaryNothing": "Още няма права",
+        "listTitle": "{count, plural, one {# роля} other {# роли}}",
+        "listDescription": "Всеки има една. Ролята се сменя от Членове.",
+        "matrixTitle": "Подробно, група по група",
+        "matrixDescription": "Всяко щракване вдига клетката с ниво: Четене, Запис, Управление. Отвори група, за да избереш едно право."
     }
 }

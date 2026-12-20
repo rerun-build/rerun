@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "Invitar",
             "sent": "Invitación enviada a {email}",
-            "role": "Rol"
+            "role": "Rol",
+            "bandTitle": "Invita a tu equipo",
+            "bandDescription": "Cada persona recibe un correo y un enlace propio. Tú eliges su rol y las Boxes en las que trabaja.",
+            "adminsOnly": "Solo un admin puede invitar",
+            "askAdmins": "Pídeselo a {admins}.",
+            "team": "{people, plural, one {# persona} many {# personas} other {# personas}}{pending, plural, =0 {} one { · # pendiente} many { · # pendientes} other { · # pendientes}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "No puedes cambiar tu propio rol",
         "adminGivesAdmin": "Solo un Admin puede dar Admin",
         "roleTooWide": "Más allá de tu propio rol",
-        "nowRole": "{name} ahora es {role}"
+        "nowRole": "{name} ahora es {role}",
+        "sectionCount": "{count, plural, one {# persona} many {# personas} other {# personas}}",
+        "noRole": "Sin rol",
+        "namedBoxes": "Boxes asignadas"
     },
     "createWorkspace": {
         "nameRequired": "El nombre es obligatorio",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "Admin"
+                "name": "Admin",
+                "summary": "Todo, incluidos la facturación y los roles"
             },
             "manager": {
-                "name": "Manager"
+                "name": "Manager",
+                "summary": "Gestiona los coworkers, las Boxes y el Brain, invita a personas"
             },
             "member": {
-                "name": "Miembro"
+                "name": "Miembro",
+                "summary": "Pone a trabajar a los coworkers de sus Boxes"
             },
             "viewer": {
-                "name": "Lector"
+                "name": "Lector",
+                "summary": "Lee el Brain, no cambia nada"
             },
             "billing": {
-                "name": "Facturación"
+                "name": "Facturación",
+                "summary": "Paga las facturas, sigue el consumo"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {# miembro tiene} many {# miembros tienen} other {# miembros tienen}} este rol. Dales:",
             "replacement": "Su nuevo rol",
             "confirm": "Eliminar"
-        }
+        },
+        "summaryGroups": "Trabaja con {groups}",
+        "summaryNothing": "Aún sin permisos",
+        "listTitle": "{count, plural, one {# rol} many {# roles} other {# roles}}",
+        "listDescription": "Cada persona tiene uno. El rol de una persona se cambia desde Miembros.",
+        "matrixTitle": "El detalle, grupo por grupo",
+        "matrixDescription": "Cada clic sube una celda un nivel: Lectura, Escritura, Gestión. Abre un grupo para marcar un solo permiso."
     }
 }

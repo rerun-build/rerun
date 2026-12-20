@@ -1,24 +1,27 @@
 'use client'
 
-import { GROUP_ICONS, PERMISSION_GROUPS, type Role } from '@/components/settings/roles/permission-catalog'
+import { asIs } from '@/components/dialogs/access-person'
+import { GROUP_ICONS, PERMISSION_GROUPS, isLockedRole, type Role, type RoleMember } from '@/components/settings/roles/permission-catalog'
 import { LevelCell, MatrixSkeleton, checkReadOnlyReason, PermissionCheck, PermissionLabel, RolesMatrix, type RolesMatrixProps } from '@/components/settings/roles/RolesMatrix'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
 import { RoleKindBadge } from '@/components/settings/roles/RoleKindBadge'
 import { useRoleCopy } from '@/components/settings/roles/role-copy'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import { Button } from '@/components/ui/button'
+import { PanelList, PanelSection } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { ChevronRightIcon, PlusIcon, UserCogIcon } from '@/lib/icons'
+import { ChevronRightIcon, LockIcon, PlusIcon, UserCogIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import { CardAvatar } from '@rerun/ui/chat'
 import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
 export type WorkspaceRolesViewProps = RolesMatrixProps & { onCreate: () => void }
 
-// The Roles page of Settings: every role side by side, what each one may do. On a phone,
-// the roles as a list, and one role at a time.
+// The Roles page of Settings: a line per role that says what it gives and who holds it, then every role
+// side by side in the matrix. On a phone, the lines open one role at a time.
 export function WorkspaceRolesView({ onCreate, ...matrix }: WorkspaceRolesViewProps) {
     const t = useTranslations('dialogs.roles')
     const phone = useIsMobile()
@@ -28,7 +31,7 @@ export function WorkspaceRolesView({ onCreate, ...matrix }: WorkspaceRolesViewPr
 
     useSettingsSubPage(
         opened
-            ? { key: `roles:${opened.id}`, icon: UserCogIcon, title: copy.name(opened), onBack: () => setOpenedId(null), backLabel: t('title') }
+            ? { key: `roles:${opened.id}`, icon: UserCogIcon, title: copy.name(opened), description: copy.summary(opened), onBack: () => setOpenedId(null), backLabel: t('title') }
             : {
                   key: 'roles',
                   description: t('description'),
@@ -44,26 +47,68 @@ export function WorkspaceRolesView({ onCreate, ...matrix }: WorkspaceRolesViewPr
     )
 
     const loading = matrix.roles.length === 0
-    if (!phone) return loading ? <MatrixSkeleton /> : <RolesMatrix {...matrix} />
     if (opened) return <RoleDetail {...matrix} role={opened} />
     return (
-        <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4">
-            {loading && <SkeletonPanelRows rows={5} />}
-            {matrix.roles.map(role => (
-                <PanelRow
-                    key={role.id}
-                    onClick={() => setOpenedId(role.id)}
-                    title={
-                        <span className="flex min-w-0 items-center gap-1.5">
-                            <span className="truncate">{copy.name(role)}</span>
-                            <RoleKindBadge role={role} />
-                        </span>
-                    }
-                    description={t('memberCount', { count: matrix.members.filter(member => member.roleId === role.id).length })}
-                    actions={<ChevronRightIcon className="size-4 text-muted-foreground" />}
-                />
-            ))}
+        <div className="@container flex flex-col gap-8 px-4 pt-2 pb-8">
+            <RoleSummary roles={matrix.roles} members={matrix.members} loading={loading} onOpen={phone ? setOpenedId : undefined} />
+            {!phone && (
+                <PanelSection label={t('matrixTitle')} description={t('matrixDescription')}>
+                    <div className="-mx-4 flex flex-col">{loading ? <MatrixSkeleton /> : <RolesMatrix {...matrix} />}</div>
+                </PanelSection>
+            )}
         </div>
+    )
+}
+
+// The roles first, each on a line that reads alone: what it lets its people do, and who they are. On a
+// phone a line opens the role, where the matrix has no room.
+function RoleSummary({ roles, members, loading, onOpen }: { roles: Role[]; members: RoleMember[]; loading: boolean; onOpen?: (roleId: string) => void }) {
+    const t = useTranslations('dialogs.roles')
+    const copy = useRoleCopy()
+    return (
+        <PanelSection label={loading ? t('title') : t('listTitle', { count: roles.length })} description={t('listDescription')}>
+            {loading ? (
+                <SkeletonPanelRows rows={5} />
+            ) : (
+                <PanelList>
+                    {roles.map(role => (
+                        <PanelRow
+                            key={role.id}
+                            icon={isLockedRole(role) ? LockIcon : UserCogIcon}
+                            onClick={onOpen ? () => onOpen(role.id) : undefined}
+                            title={
+                                <span className="flex min-w-0 items-center gap-1.5">
+                                    <span className="truncate">{copy.name(role)}</span>
+                                    <RoleKindBadge role={role} />
+                                </span>
+                            }
+                            description={copy.summary(role)}
+                            actions={
+                                <>
+                                    <Holders members={members.filter(member => member.roleId === role.id)} />
+                                    {onOpen && <ChevronRightIcon className="size-4 text-muted-foreground" />}
+                                </>
+                            }
+                        />
+                    ))}
+                </PanelList>
+            )}
+        </PanelSection>
+    )
+}
+
+function Holders({ members }: { members: RoleMember[] }) {
+    const t = useTranslations('dialogs.roles')
+    if (members.length === 0) return <span className="text-xs whitespace-nowrap text-muted-foreground">{t('memberCount', { count: 0 })}</span>
+    return (
+        <span className="flex items-center gap-2" aria-label={t('memberCount', { count: members.length })}>
+            <span className="flex gap-1">
+                {members.slice(0, 3).map(member => (
+                    <CardAvatar key={member.id} src={member.photo} fileUrl={asIs} name={member.name} className="size-6" />
+                ))}
+            </span>
+            <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums @max-md:hidden">{t('memberCount', { count: members.length })}</span>
+        </span>
     )
 }
 

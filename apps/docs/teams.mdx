@@ -19,14 +19,14 @@ A workspace is a hard boundary. Nothing crosses it: not a coworker, not the shar
 
 Admins and Managers can invite, or anyone whose role allows it.
 
-<Shot src="/images/teams/members" alt="The Members dialog: the admin of the workspace, and the Invite by email field with its Boxes picker" />
+<Shot src="/images/teams/members" alt="The Members page: the Invite your team band with its Role and Boxes fields, then the team listed by role" />
 
 <Steps>
   <Step title="Open the members">
     Click the workspace pill, then **Members**.
   </Step>
   <Step title="Enter an email address">
-    Type it under **Invite by email**, then pick the **Boxes** they reach: **All Boxes**, every Box open to the workspace, or **None, assign later**, only the Boxes you give them afterwards. Pick their **Role**, **Member** unless you choose another. Click **Invite**.
+    Type it in the **Invite your team** band at the top of the page. Pick their **Role**, **Member** unless you choose another: each role says in one line what it lets them do. Pick the **Boxes** they reach: **All Boxes**, every Box open to the workspace, or **None, assign later**, only the Boxes you give them afterwards. Click **Invite**.
   </Step>
   <Step title="They accept">
     The invitation link is valid for 7 days and works once, for that email only. They join with the role you picked and see the Boxes you gave them.
@@ -37,7 +37,9 @@ Admins and Managers can invite, or anyone whose role allows it.
 
 On Rerun Cloud the invitation goes out by email. A self-hosted install that sends no email shows the link instead: click **Copy the invitation link** and pass it on yourself.
 
-Pending invitations are listed under the members, and whoever may invite can revoke one before it is accepted, even once your organization has turned new invitations off. Inviting the same address again keeps the same link, and the role it carries unless you pick another.
+Someone whose role does not allow inviting sees the band give way to the names of the admins to ask, and a workspace with every seat taken says so in it.
+
+The team is listed by role, each role under the line that says what it lets its people do. Each person's line shows the Boxes they reach, **All Boxes** or **Named Boxes**: click the line to see and change them. Pending invitations sit with the people of the role they carry, and whoever may invite can revoke one before it is accepted, even once your organization has turned new invitations off. Inviting the same address again keeps the same link, and the role it carries unless you pick another.
 
 You can also ask the [Chief of Staff](/chief-of-staff) to invite them: it asks you for the addresses, shows them back to you, and only sends the invitations you confirm, with the same choice between every Box and the ones you give them later. Whoever may invite can, as long as their role covers Member: the people it invites arrive as Members.
 
@@ -57,8 +59,11 @@ A role is a set of permissions, and every member holds one. The role says what s
 
 Open **Settings**, then **Roles**, to see what each role can do. Every member can read the page; an Admin changes it.
 
+The page opens on one line per role: what it lets its people do, and who holds it. A role you changed, or created, says which groups of permissions it reaches. Under it, the matrix gives the detail:
+
 - Each row is a group of permissions, each column a role. Click a cell to move the role a level up: **Read**, **Write**, **Manage**, then none. Open a row with its arrow to set its permissions one by one.
 - A permission with a Box icon only works in the Boxes the person reaches at that level.
+- On a phone, the matrix gives way to the lines: tap a role to set its groups and permissions.
 - **New role** starts an empty role. From a role's menu: **Rename**, **Duplicate**, **Reset** (a default role goes back to what Rerun gives it) and **Delete** (a role you created; its members get the role you choose, **Member** by default).
 
 In a workspace run by an [organization](/organizations#roles), its own roles show with its name: you give them, but only the organization changes them. A permission it turned off for the workspace shows greyed, with its name: nobody holds it while it stays off.

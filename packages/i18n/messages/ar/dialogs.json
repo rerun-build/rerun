@@ -47,7 +47,12 @@
             "boxes": "Boxes",
             "submit": "دعوة",
             "sent": "تم إرسال الدعوة إلى {email}",
-            "role": "الدور"
+            "role": "الدور",
+            "bandTitle": "ادعُ فريقك",
+            "bandDescription": "يتلقى كل شخص بريدًا إلكترونيًا ورابطًا خاصًا به. أنت تختار دوره وBoxes التي يعمل فيها.",
+            "adminsOnly": "الدعوة للمسؤولين فقط",
+            "askAdmins": "اطلب ذلك من {admins}.",
+            "team": "{people, plural, zero {# شخص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}{pending, plural, =0 {} zero { · # قيد الانتظار} one { · # قيد الانتظار} two { · # قيد الانتظار} few { · # قيد الانتظار} many { · # قيد الانتظار} other { · # قيد الانتظار}}"
         },
         "scope": {
             "all": {
@@ -94,7 +99,10 @@
         "ownRole": "لا يمكنك تغيير دورك",
         "adminGivesAdmin": "المسؤول فقط يمنح دور المسؤول",
         "roleTooWide": "يتجاوز دورك",
-        "nowRole": "{name} أصبح الآن {role}"
+        "nowRole": "{name} أصبح الآن {role}",
+        "sectionCount": "{count, plural, zero {# شخص} one {شخص واحد} two {شخصان} few {# أشخاص} many {# شخصًا} other {# شخص}}",
+        "noRole": "بلا دور",
+        "namedBoxes": "Boxes محددة"
     },
     "createWorkspace": {
         "nameRequired": "الاسم مطلوب",
@@ -1033,19 +1041,24 @@
         },
         "defaults": {
             "admin": {
-                "name": "مسؤول"
+                "name": "مسؤول",
+                "summary": "كل شيء، بما في ذلك الفوترة والأدوار"
             },
             "manager": {
-                "name": "مدير"
+                "name": "مدير",
+                "summary": "يدير الزملاء وBoxes وBrain، ويدعو الأشخاص"
             },
             "member": {
-                "name": "عضو"
+                "name": "عضو",
+                "summary": "يكلّف زملاء Boxes الخاصة به بالعمل"
             },
             "viewer": {
-                "name": "مشاهد"
+                "name": "مشاهد",
+                "summary": "يقرأ Brain، ولا يغيّر شيئًا"
             },
             "billing": {
-                "name": "الفوترة"
+                "name": "الفوترة",
+                "summary": "يدفع الفواتير، ويتابع الاستخدام"
             }
         },
         "groups": {
@@ -1142,6 +1155,12 @@
             "heldBy": "{count, plural, one {لعضو هذا الدور} two {لعضوين هذا الدور} other {لـ # أعضاء هذا الدور}}. امنحهم:",
             "replacement": "دورهم الجديد",
             "confirm": "حذف"
-        }
+        },
+        "summaryGroups": "يعمل مع {groups}",
+        "summaryNothing": "لا أذونات بعد",
+        "listTitle": "{count, plural, zero {# دور} one {دور واحد} two {دوران} few {# أدوار} many {# دورًا} other {# دور}}",
+        "listDescription": "لكل شخص دور واحد. يتغير دور الشخص من صفحة الأعضاء.",
+        "matrixTitle": "التفاصيل، مجموعة بمجموعة",
+        "matrixDescription": "كل نقرة ترفع الخلية مستوى واحدًا: قراءة، كتابة، إدارة. افتح مجموعة لتحديد إذن واحد."
     }
 }
