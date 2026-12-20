@@ -12,7 +12,8 @@
         "empty": "لا يوجد زملاء بعد",
         "newBox": "Box جديد",
         "emptyBox": "لا يوجد زملاء",
-        "boxMore": "إجراءات {name}"
+        "boxMore": "إجراءات {name}",
+        "boxWaiting": "{count, plural, zero {لا زملاء بانتظارك} one {زميل واحد بانتظارك} two {زميلان بانتظارك} few {# زملاء بانتظارك} many {# زميلًا بانتظارك} other {# زميل بانتظارك}}"
     },
     "tile": {
         "more": "المزيد لـ {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "دورك",
-        "waitingOn": "دورك · {detail}",
-        "done": "انتهى",
-        "doneWith": "انتهى · {message}"
+        "doneCount": "انتهى <number>{count}</number>",
+        "error": "خطأ"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

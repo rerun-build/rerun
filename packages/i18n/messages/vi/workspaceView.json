@@ -12,7 +12,8 @@
         "empty": "Chưa có coworker nào",
         "newBox": "Box mới",
         "emptyBox": "Chưa có coworker",
-        "boxMore": "Thao tác cho {name}"
+        "boxMore": "Thao tác cho {name}",
+        "boxWaiting": "{count, plural, other {# coworker đang chờ bạn}}"
     },
     "tile": {
         "more": "Thêm cho {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "Đến lượt bạn",
-        "waitingOn": "Đến lượt bạn · {detail}",
-        "done": "Xong",
-        "doneWith": "Xong · {message}"
+        "doneCount": "Xong <number>{count}</number>",
+        "error": "Lỗi"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

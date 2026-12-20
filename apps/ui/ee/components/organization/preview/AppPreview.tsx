@@ -6,6 +6,7 @@ import { Orb } from '@rerun/ui/foreman'
 import { CoworkerPortraitsProvider, type PortraitIdentity } from '@rerun/ui/inbox'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge, ScrollFade } from '@rerun/ui/primitives'
+import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useMemo, type ReactNode } from 'react'
 
@@ -81,6 +82,7 @@ function AppScreen({ brand }: { brand: Brand }) {
 
 function Sidebar({ brand }: { brand: Brand }) {
     const t = useTranslations('organization.preview')
+    const tList = useTranslations('workspaceView.list')
     const locale = useLocale()
     return (
         <aside className="flex h-full w-72 shrink-0 flex-col">
@@ -104,6 +106,10 @@ function Sidebar({ brand }: { brand: Brand }) {
                     </Badge>
                 </p>
             </div>
+            <h2 className="flex items-baseline gap-1.5 pt-3 pe-3 pb-1.5 ps-5 text-sm font-medium">
+                {tList('label')}
+                <span className="text-xs font-normal text-muted-foreground tabular-nums">{formatNumber(TEAM.length, locale)}</span>
+            </h2>
             <TeamList className="min-h-0 flex-1 overflow-hidden px-2" />
             <div className="space-y-1.5 p-4 text-xs">
                 <p className="flex justify-between">

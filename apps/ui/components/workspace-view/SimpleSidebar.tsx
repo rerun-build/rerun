@@ -1,10 +1,11 @@
 'use client'
 
 import { UpgradePill } from '@rerun/cloud/billing.client'
+import { formatNumber } from '@rerun/i18n/format'
 import { CardAvatar } from '@rerun/ui/chat'
 import { EmptyState, useScrollFade } from '@rerun/ui/primitives'
-import { useTranslations } from 'next-intl'
-import { memo, useEffect, useMemo, useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { memo, useMemo, useState } from 'react'
 
 import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { Button } from '@/components/ui/button'
@@ -75,16 +76,19 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     const createCoworkers = useWorkspaceFeature('createCoworkers')
     const canCreateBox = useCan('boxes.create')
     const tErrors = useTranslations('errors')
+    const locale = useLocale()
     const { user, workspace } = useSession()
     const workspaceId = workspace?.id ?? null
 
     const sections = useMemo(() => sidebarSections(agents, spaces), [agents, spaces])
-    const [collapsed, setCollapsed] = useState<string[]>([])
-    useEffect(() => setCollapsed(workspaceId ? loadCollapsedBoxes(workspaceId) : []), [workspaceId])
+    // Read while rendering, not after the first paint: a Box kept folded on this device would otherwise fold before the person's eyes.
+    const [folded, setFolded] = useState(() => ({ workspaceId, ids: workspaceId ? loadCollapsedBoxes(workspaceId) : [] }))
+    if (folded.workspaceId !== workspaceId) setFolded({ workspaceId, ids: workspaceId ? loadCollapsedBoxes(workspaceId) : [] })
+    const collapsed = folded.ids
     const toggleBox = (boxId: string) => {
         if (!workspaceId) return
         const next = collapsed.includes(boxId) ? collapsed.filter(id => id !== boxId) : [...collapsed, boxId]
-        setCollapsed(next)
+        setFolded({ workspaceId, ids: next })
         saveCollapsedBoxes(workspaceId, next)
     }
     const [boxDialog, setBoxDialog] = useState<{ kind: BoxDialogKind; boxId: string } | null>(null)
@@ -123,13 +127,16 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                 )}
             </div>
 
-            <div className="flex items-center gap-1 pt-2 pe-3 pb-1 ps-5">
-                <h2 className="text-xs font-medium text-muted-foreground">{t('label')}</h2>
+            <div className="flex items-center gap-1 pt-3 pe-3 pb-1.5 ps-5">
+                <h2 className="flex min-w-0 items-baseline gap-1.5 text-sm font-medium">
+                    {t('label')}
+                    {agents.length > 0 && <span className="text-xs font-normal text-muted-foreground tabular-nums">{formatNumber(agents.length, locale)}</span>}
+                </h2>
                 <span className="flex-1" />
                 {createCoworkers && <SidebarCreateMenu newBoxReason={canCreateBox ? null : tErrors('missingPermission')} />}
             </div>
 
-            <nav ref={setListElement} aria-label={t('label')} className="me-2 min-h-0 flex-1 overflow-y-auto ps-2" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>
+            <nav ref={setListElement} aria-label={t('label')} className="me-3 min-h-0 flex-1 overflow-y-auto ps-3" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>
                 <div className="space-y-1 pb-2">
                     <ForemanTile />
                     {!previewsLoaded ? (

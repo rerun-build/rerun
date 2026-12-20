@@ -39,8 +39,8 @@ async function render(props: { agent?: IsoAgent; preview?: CoworkerPreview; sele
 
 const text = () => container.textContent ?? ''
 const lineOf = (content: string) => [...container.querySelectorAll('span')].findLast(span => span.textContent === content)
-// The mark on the buddy's corner.
-const mark = () => container.querySelector<HTMLElement>('.ring-background')
+// The chip at the start of the line, for where it stands.
+const chip = () => container.querySelector<HTMLElement>('button .rounded-md')
 const nameOf = (name: string) => [...container.querySelectorAll('span')].find(span => span.textContent === name && span.className.includes('truncate'))
 const openButton = () => container.querySelector<HTMLButtonElement>('button:not([aria-label^="More"])')
 
@@ -66,7 +66,7 @@ describe('CoworkerTile', () => {
         expect(text()).toContain('Scout')
         expect(text()).toContain('5m')
         expect(lineOf('Q4 prospects')?.className).toContain('text-muted-foreground')
-        expect(mark()).toBeNull()
+        expect(chip()).toBeNull()
         expect(nameOf('Scout')?.className).toContain('font-medium')
         expect(openButton()?.getAttribute('aria-label')).toBeNull()
     })
@@ -87,64 +87,64 @@ describe('CoworkerTile', () => {
         expect(text()).not.toMatch(/\d+m/)
     })
 
-    it('marks a paused coworker with nothing, draws it asleep and says it is paused, whatever it was doing', async () => {
+    it('gives a paused coworker no chip, draws it asleep and says it is paused, whatever it was doing', async () => {
         await render({ agent: agent({ disabledAt: '2026-11-01T00:00:00Z', status: 'waiting_human' }), preview: preview() })
-        expect(mark()).toBeNull()
+        expect(chip()).toBeNull()
         expect(container.querySelector('[data-mood="asleep"]')).not.toBeNull()
         expect(lineOf('Paused')?.className).toContain('text-muted-foreground')
         expect(nameOf('Scout')?.className).toContain('font-medium')
     })
 
-    it('marks a coworker waiting for an answer in orange, says it is your turn and sets its name in bold', async () => {
+    it('starts the line of a coworker waiting for an answer with an orange "Your turn" chip, the detail muted, its name in bold', async () => {
         await render({ agent: agent({ status: 'waiting_human' }), preview: preview({ title: 'Approve the renewal' }) })
-        expect(mark()?.className).toContain('bg-attention')
-        expect(lineOf('Your turn · Approve the renewal')?.className).toContain('text-attention')
+        expect(chip()?.textContent).toBe('Your turn')
+        expect(chip()?.className).toContain('bg-attention/12')
+        expect(lineOf('Approve the renewal')?.className).toContain('text-muted-foreground')
         expect(nameOf('Scout')?.className).toContain('font-semibold')
         expect(openButton()?.getAttribute('aria-label')).toBeNull()
-        expect(openButton()?.textContent).toContain('Your turn · Approve the renewal')
+        expect(openButton()?.textContent).toContain('Your turnApprove the renewal')
     })
 
-    it('counts the runs nobody opened yet on the buddy, and says it is done with its last message', async () => {
+    it('counts the runs nobody opened yet in a "Done" chip, then its last message', async () => {
         await render({ preview: preview({ lastMessage: { text: 'Three new leads', from: 'agent', authorId: null } }), unseen: true })
-        expect(mark()?.className).toContain('bg-brand')
-        expect(mark()?.textContent).toBe('1')
-        expect(lineOf('Done · Three new leads')?.className).toContain('text-foreground')
+        expect(chip()?.textContent).toBe('Done 1')
+        expect(chip()?.className).toContain('text-foreground')
+        expect(lineOf('Three new leads')?.className).toContain('text-muted-foreground')
         expect(nameOf('Scout')?.className).toContain('font-semibold')
-        expect(openButton()?.textContent).toContain('Done · Three new leads')
         await render({ preview: preview(), unseen: true, unseenCount: 12 })
-        expect(mark()?.textContent).toBe('12')
+        expect(chip()?.textContent).toBe('Done 12')
         await render({ preview: preview(), unseen: true, unseenCount: 168 })
-        expect(mark()?.textContent).toBe('99+')
+        expect(chip()?.textContent).toBe('Done 99+')
     })
 
     it('lets a question win over an unseen result', async () => {
         await render({ agent: agent({ status: 'waiting_human' }), preview: preview(), unseen: true, unseenCount: 2 })
-        expect(mark()?.className).toContain('bg-attention')
+        expect(chip()?.textContent).toBe('Your turn')
         expect(text()).not.toContain('Done')
     })
 
     it('shows an unseen result on a coworker asleep or paused', async () => {
         await render({ agent: agent({ status: 'offline' }), preview: preview() })
-        expect(mark()).toBeNull()
+        expect(chip()).toBeNull()
         await render({ agent: agent({ status: 'offline' }), preview: preview(), unseen: true })
-        expect(mark()?.className).toContain('bg-brand')
+        expect(chip()?.textContent).toBe('Done 1')
         await render({ agent: agent({ disabledAt: '2026-11-01T00:00:00Z' }), preview: preview(), unseen: true })
-        expect(mark()?.className).toContain('bg-brand')
+        expect(chip()?.textContent).toBe('Done 1')
     })
 
-    it('marks an error in red and says something went wrong', async () => {
+    it('starts the line of a coworker in error with a red "Error" chip, then the conversation it failed in', async () => {
         await render({ agent: agent({ status: 'error' }), preview: preview() })
-        expect(mark()?.className).toContain('bg-destructive')
-        expect(lineOf('Something went wrong')?.className).toContain('text-destructive')
-        expect(openButton()?.textContent).toContain('Something went wrong')
+        expect(chip()?.textContent).toBe('Error')
+        expect(chip()?.className).toContain('bg-destructive/10')
+        expect(lineOf('Q4 prospects')?.className).toContain('text-muted-foreground')
     })
 
-    it('marks a working coworker with a pulsing green dot, an unseen result behind it', async () => {
+    it('starts the line of a working coworker with a green chip and a live dot, an unseen result behind it', async () => {
         await render({ agent: agent({ status: 'working' }), preview: preview(), unseen: true })
-        expect(mark()?.querySelector('.bg-success.animate-ping')).not.toBeNull()
-        expect(lineOf('Working · Q4 prospects')?.className).toContain('text-muted-foreground')
+        expect(chip()?.textContent).toBe('Working')
+        expect(chip()?.querySelector('.bg-success.animate-ping')).not.toBeNull()
+        expect(lineOf('Q4 prospects')?.className).toContain('text-muted-foreground')
         expect(nameOf('Scout')?.className).toContain('font-medium')
-        expect(openButton()?.textContent).toContain('Working · Q4 prospects')
     })
 
     it('opens the coworker on a click and says which one is open', async () => {

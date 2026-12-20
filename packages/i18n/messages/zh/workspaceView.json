@@ -12,7 +12,8 @@
         "empty": "暂无同事",
         "newBox": "新建 Box",
         "emptyBox": "暂无同事",
-        "boxMore": "{name} 的操作"
+        "boxMore": "{name} 的操作",
+        "boxWaiting": "{count, plural, other {# 位同事在等你}}"
     },
     "tile": {
         "more": "{name} 的更多操作",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "轮到您了",
-        "waitingOn": "轮到您了 · {detail}",
-        "done": "已完成",
-        "doneWith": "已完成 · {message}"
+        "doneCount": "已完成 <number>{count}</number>",
+        "error": "出错"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

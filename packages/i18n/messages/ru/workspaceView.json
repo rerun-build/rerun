@@ -12,7 +12,8 @@
         "empty": "Коллег пока нет",
         "newBox": "Новый Box",
         "emptyBox": "Нет коллег",
-        "boxMore": "Действия для {name}"
+        "boxMore": "Действия для {name}",
+        "boxWaiting": "{count, plural, one {# коллега ждёт вас} few {# коллеги ждут вас} many {# коллег ждут вас} other {# коллеги ждут вас}}"
     },
     "tile": {
         "more": "Ещё для {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "Ваш ход",
-        "waitingOn": "Ваш ход · {detail}",
-        "done": "Готово",
-        "doneWith": "Готово · {message}"
+        "doneCount": "Готово <number>{count}</number>",
+        "error": "Ошибка"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

@@ -12,7 +12,8 @@
         "empty": "Niciun coworker încă",
         "newBox": "Box nou",
         "emptyBox": "Niciun coworker",
-        "boxMore": "Acțiuni pentru {name}"
+        "boxMore": "Acțiuni pentru {name}",
+        "boxWaiting": "{count, plural, one {# coworker vă așteaptă} few {# coworkeri vă așteaptă} other {# de coworkeri vă așteaptă}}"
     },
     "tile": {
         "more": "Mai multe pentru {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "E rândul dvs.",
-        "waitingOn": "E rândul dvs. · {detail}",
-        "done": "Gata",
-        "doneWith": "Gata · {message}"
+        "doneCount": "Gata <number>{count}</number>",
+        "error": "Eroare"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

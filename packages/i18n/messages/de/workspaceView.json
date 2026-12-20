@@ -12,7 +12,8 @@
         "empty": "Noch keine Coworker",
         "newBox": "Neue Box",
         "emptyBox": "Keine Coworker",
-        "boxMore": "Aktionen für {name}"
+        "boxMore": "Aktionen für {name}",
+        "boxWaiting": "{count, plural, one {# Coworker wartet auf dich} other {# Coworker warten auf dich}}"
     },
     "tile": {
         "more": "Mehr zu {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "Du bist dran",
-        "waitingOn": "Du bist dran · {detail}",
-        "done": "Fertig",
-        "doneWith": "Fertig · {message}"
+        "doneCount": "Fertig <number>{count}</number>",
+        "error": "Fehler"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

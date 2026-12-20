@@ -12,7 +12,8 @@
         "empty": "コワーカーはまだいません",
         "newBox": "新しいBox",
         "emptyBox": "コワーカーなし",
-        "boxMore": "{name}の操作"
+        "boxMore": "{name}の操作",
+        "boxWaiting": "{count, plural, other {#人のコワーカーがあなたを待っています}}"
     },
     "tile": {
         "more": "{name}のその他の操作",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "あなたの番です",
-        "waitingOn": "あなたの番です · {detail}",
-        "done": "完了",
-        "doneWith": "完了 · {message}"
+        "doneCount": "完了 <number>{count}</number>",
+        "error": "エラー"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

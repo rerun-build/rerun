@@ -3,8 +3,9 @@
 import { closestCenter, DndContext, DragOverlay, KeyboardSensor, PointerSensor, pointerWithin, useDroppable, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragOverEvent, type DragStartEvent } from '@dnd-kit/core'
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import { formatNumber } from '@rerun/i18n/format'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { type BoxDialogKind, SidebarBoxSection } from '@/components/workspace-view/SidebarBoxSection'
@@ -196,7 +197,7 @@ function SortableTile({ agent, draggable, landingBefore, children }: { agent: Is
 // What follows the pointer: the coworker as it reads in the list, without its line and menus.
 function TileGhost({ agent }: { agent: IsoAgent }) {
     return (
-        <div className="flex w-[calc(var(--simple-list-w,18rem)-1rem)] cursor-grabbing items-center gap-3 rounded-lg border border-border bg-background py-2.5 pe-3 ps-2 shadow-lg">
+        <div className="flex w-[calc(var(--simple-list-w,18rem)-1.5rem)] cursor-grabbing items-center gap-3 rounded-lg border border-border bg-background py-2.5 pe-3 ps-2 shadow-lg">
             <AgentBuddy agentId={agent.id} mood={agent.disabledAt ? 'asleep' : 'idle'} size={36} facing="right" className="shrink-0" />
             <span className="min-w-0 flex-1 truncate text-[15px] leading-5 font-medium">{agent.name}</span>
         </div>
@@ -205,11 +206,13 @@ function TileGhost({ agent }: { agent: IsoAgent }) {
 
 function BoxGhost({ section }: { section: SidebarSection<IsoAgent, SpacePublic> }) {
     const tMenu = useTranslations('builder.contextMenu')
+    const locale = useLocale()
     return (
-        <div className="flex h-9 w-[calc(var(--simple-list-w,18rem)-1rem)] cursor-grabbing items-center gap-1.5 rounded-md border border-border bg-background px-2 text-xs font-medium text-muted-foreground shadow-lg">
-            <ChevronDownIcon className="size-3 shrink-0" />
-            <span className="truncate">{section.box.name?.trim() || tMenu('untitledBox')}</span>
-            <span className="shrink-0 text-muted-foreground/60 tabular-nums">{section.members.length}</span>
+        <div className="flex h-8 w-[calc(var(--simple-list-w,18rem)-1.5rem)] cursor-grabbing items-center gap-2 rounded-lg border border-border bg-background px-2 shadow-lg">
+            <span className="truncate text-xs font-semibold text-foreground/75">{section.box.name?.trim() || tMenu('untitledBox')}</span>
+            <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{formatNumber(section.members.length, locale)}</span>
+            <span className="flex-1" />
+            <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
         </div>
     )
 }

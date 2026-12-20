@@ -12,7 +12,8 @@
         "empty": "עדיין אין עמיתים",
         "newBox": "Box חדש",
         "emptyBox": "אין עמיתים",
-        "boxMore": "פעולות עבור {name}"
+        "boxMore": "פעולות עבור {name}",
+        "boxWaiting": "{count, plural, one {עמית אחד מחכה לך} two {# עמיתים מחכים לך} other {# עמיתים מחכים לך}}"
     },
     "tile": {
         "more": "עוד עבור {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "תורך",
-        "waitingOn": "תורך · {detail}",
-        "done": "סיים",
-        "doneWith": "סיים · {message}"
+        "doneCount": "סיים <number>{count}</number>",
+        "error": "שגיאה"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

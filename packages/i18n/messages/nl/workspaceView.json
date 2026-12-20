@@ -12,7 +12,8 @@
         "empty": "Nog geen coworkers",
         "newBox": "Nieuwe Box",
         "emptyBox": "Geen coworkers",
-        "boxMore": "Acties voor {name}"
+        "boxMore": "Acties voor {name}",
+        "boxWaiting": "{count, plural, one {# coworker wacht op je} other {# coworkers wachten op je}}"
     },
     "tile": {
         "more": "Meer voor {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "Jouw beurt",
-        "waitingOn": "Jouw beurt · {detail}",
-        "done": "Klaar",
-        "doneWith": "Klaar · {message}"
+        "doneCount": "Klaar <number>{count}</number>",
+        "error": "Fout"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

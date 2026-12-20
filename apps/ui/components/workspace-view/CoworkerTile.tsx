@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type { IsoAgent } from '@/lib/board/types'
-import { EllipsisIcon, MessageCircleQuestionIcon, TriangleAlertIcon } from '@/lib/icons'
+import { EllipsisIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import type { CoworkerPreview } from '@/stores/coworker-previews.store'
 
@@ -77,7 +77,7 @@ function useArrival(waiting: boolean): boolean {
     return arrived
 }
 
-/** One coworker in the Simple view's list: its buddy with a mark on its corner for where it stands, its name, when it last spoke, and one line that says it in words. */
+/** One coworker in the Simple view's list: its buddy, its name, when it last spoke, and one line that starts with a chip for where it stands. */
 export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unseenCount = unseen ? 1 : 0, onOpen, actions, size = 'compact', avatar, machine = null }: CoworkerTileProps) {
     const t = useTranslations('workspaceView')
     const tMachine = useTranslations('layout.machineState.tile')
@@ -91,8 +91,8 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
     const detail = preview?.title?.trim() || atRest.text
     const large = size === 'large'
 
-    const lineText = machine ? tMachine(machine) : state === 'waiting' ? (detail ? t('state.waitingOn', { detail }) : t('state.waiting')) : state === 'done' ? (atRest.text ? t('state.doneWith', { message: atRest.text }) : t('state.done')) : state === 'rest' ? atRest.text : stated.text
-    const lineTone = state === 'waiting' ? 'text-attention' : state === 'error' ? 'text-destructive' : state === 'done' ? 'text-foreground' : 'text-muted-foreground'
+    // The state is said once, in the chip; the line is always the muted detail.
+    const lineText = machine ? tMachine(machine) : state === 'rest' || state === 'done' ? atRest.text : state === 'paused' || state === 'asleep' ? stated.text : detail
     const bold = needsYou(state)
     const whiteLabel = useCoworkerPortraits() !== null
     const avatarSize = large ? 48 : 36
@@ -109,14 +109,16 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
                 <button type="button" onClick={onOpen} aria-current={selected ? 'true' : undefined} className={cn('flex min-w-0 flex-1 items-center text-start', large ? 'gap-4 py-[17px] pe-12 ps-5' : 'gap-3 py-2.5 pe-1 ps-2')}>
                     <span className="relative flex shrink-0 items-center justify-center" style={{ width: avatarSize, height: avatarSize }}>
                         {avatar ? avatar(avatarSize) : <AgentBuddy agentId={agent.id} mood={whiteLabel ? (RING_OF[state] ?? 'idle') : paused || state === 'asleep' ? 'asleep' : 'idle'} size={avatarSize} animated={!whiteLabel} facing="right" />}
-                        <AvatarMark state={state} count={unseenCount} locale={locale} />
                     </span>
                     <span className={cn('min-w-0 flex-1', large && 'space-y-1')}>
                         <span className="flex items-baseline gap-2">
                             <span className={cn('min-w-0 flex-1 truncate', large ? 'text-[17px] leading-[22px]' : 'text-[15px] leading-5', bold ? 'font-semibold' : 'font-medium')}>{agent.name}</span>
                             {preview && <span className={cn('shrink-0 tabular-nums group-hover:invisible group-focus-within:invisible', large ? 'text-[15px] text-muted-foreground/60' : 'text-[11px] text-muted-foreground [@media(hover:none)]:invisible', bold && 'font-medium text-foreground')}>{shortRelativeTime(preview.updatedAt, locale)}</span>}
                         </span>
-                        <span className={cn('block truncate', lineTone, large ? 'text-[15px] leading-5' : 'text-[13px] leading-[18px]')}>{lineText || '\u00a0'}</span>
+                        <span className={cn('flex items-center', large ? 'gap-2' : 'mt-0.5 gap-1.5')}>
+                            <StateChip state={state} count={unseenCount} locale={locale} large={large} />
+                            <span className={cn('min-w-0 flex-1 truncate text-muted-foreground', large ? 'text-[15px] leading-5' : 'text-[13px] leading-[18px]')}>{lineText || '\u00a0'}</span>
+                        </span>
                     </span>
                 </button>
                 <TileMoreMenu agent={agent} actions={actions} large={large} onOpenChange={setMenuOpen} />
@@ -134,26 +136,43 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
 
 const MAX_COUNT = 99
 
-// On the buddy's corner, popping in as the state that draws it begins. The line under the name says the
-// same in words, so a screen reader skips it.
-function AvatarMark({ state, count, locale }: { state: TileState; count: number; locale: string }) {
-    const mark = markOf(state, count, locale)
+// Where it stands, at the start of its line, popping in as that state begins. Asleep, paused or at rest
+// it says nothing: the line is enough.
+function StateChip({ state, count, locale, large }: { state: TileState; count: number; locale: string; large: boolean }) {
+    const t = useTranslations('workspaceView')
+    const chip = chipOf(state, count, locale, t)
     return (
-        <AnimatePresence initial={false}>
-            {mark && (
-                <motion.span key={state} aria-hidden {...MOTION.pop} className={cn('absolute -end-1 -bottom-1 flex items-center justify-center rounded-full ring-2 ring-background', mark.className)}>
-                    {mark.content}
+        <AnimatePresence initial={false} mode="popLayout">
+            {chip && (
+                <motion.span key={state} {...MOTION.pop} className={cn('inline-flex shrink-0 items-center gap-1 rounded-md leading-none font-medium', large ? 'h-6 px-2 text-[13px]' : 'h-[18px] px-1.5 text-[11px]', chip.className)}>
+                    {chip.content}
                 </motion.span>
             )}
         </AnimatePresence>
     )
 }
 
-function markOf(state: TileState, count: number, locale: string): { className: string; content: ReactNode } | null {
-    if (state === 'working') return { className: 'size-4 bg-background', content: <StatusDot tone="success" pulse /> }
-    if (state === 'waiting') return { className: 'size-4 bg-attention text-white', content: <MessageCircleQuestionIcon className="size-2.5" /> }
-    if (state === 'error') return { className: 'size-4 bg-destructive text-white', content: <TriangleAlertIcon className="size-2.5" /> }
-    if (state === 'done') return { className: 'h-4 min-w-4 bg-brand px-1 text-[10px] leading-none font-semibold text-white tabular-nums', content: count > MAX_COUNT ? `${formatNumber(MAX_COUNT, locale)}+` : formatNumber(count, locale) }
+function chipOf(state: TileState, count: number, locale: string, t: ReturnType<typeof useTranslations<'workspaceView'>>): { className: string; content: ReactNode } | null {
+    if (state === 'waiting') return { className: 'bg-attention/12 text-attention', content: t('state.waiting') }
+    if (state === 'error') return { className: 'bg-destructive/10 text-destructive', content: t('state.error') }
+    if (state === 'working')
+        return {
+            className: 'bg-success/10 text-success',
+            content: (
+                <>
+                    <StatusDot tone="success" pulse className="size-1.5 [&>span]:size-1.5" />
+                    {t('line.working')}
+                </>
+            ),
+        }
+    if (state === 'done')
+        return {
+            className: 'bg-foreground/[0.07] text-foreground',
+            content: t.rich('state.doneCount', {
+                count: count > MAX_COUNT ? `${formatNumber(MAX_COUNT, locale)}+` : formatNumber(count, locale),
+                number: chunks => <span className="text-muted-foreground tabular-nums">{chunks}</span>,
+            }),
+        }
     return null
 }
 

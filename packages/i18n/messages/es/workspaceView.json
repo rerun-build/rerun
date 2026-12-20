@@ -12,7 +12,8 @@
         "empty": "Aún no hay coworkers",
         "newBox": "Nueva Box",
         "emptyBox": "Sin coworkers",
-        "boxMore": "Acciones para {name}"
+        "boxMore": "Acciones para {name}",
+        "boxWaiting": "{count, plural, one {# coworker te espera} many {# coworkers te esperan} other {# coworkers te esperan}}"
     },
     "tile": {
         "more": "Más para {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "Te toca",
-        "waitingOn": "Te toca · {detail}",
-        "done": "Listo",
-        "doneWith": "Listo · {message}"
+        "doneCount": "Listo <number>{count}</number>",
+        "error": "Error"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

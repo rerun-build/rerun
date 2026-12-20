@@ -12,7 +12,8 @@
         "empty": "아직 동료가 없어요",
         "newBox": "새 Box",
         "emptyBox": "동료 없음",
-        "boxMore": "{name} 작업"
+        "boxMore": "{name} 작업",
+        "boxWaiting": "{count, plural, other {동료 #명이 기다리고 있어요}}"
     },
     "tile": {
         "more": "{name} 더 보기",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "내 차례",
-        "waitingOn": "내 차례 · {detail}",
-        "done": "완료",
-        "doneWith": "완료 · {message}"
+        "doneCount": "완료 <number>{count}</number>",
+        "error": "오류"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

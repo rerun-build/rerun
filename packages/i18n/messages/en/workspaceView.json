@@ -30,10 +30,10 @@
         "checkins.reasons.pulse": "A line in the list of past check-ins: the daily one found nothing worth saying.",
         "checkins.running": "A line in the list of check-ins: this one is under way right now.",
         "checkins.stopped": "A line in the list of past check-ins: someone stopped this one before it finished.",
-        "state.waiting": "Line under a coworker's name, without a detail: it asked the person something and waits for their answer.",
-        "state.waitingOn": "Line under a coworker's name: it waits for the person's answer. {detail} is the title of its conversation or its last message.",
-        "state.done": "Line under a coworker's name, without its last message: it finished a run the person has not opened yet.",
-        "state.doneWith": "Line under a coworker's name: it finished a run the person has not opened yet. {message} is its last message, cut to one line."
+        "state.waiting": "Short label on a chip at the start of a coworker's line in the list: it asked the person something and waits for their answer. Two or three words at most.",
+        "state.doneCount": "Short label on a chip at the start of a coworker's line in the list: it finished {count} runs the person has not opened yet. Keep the <number> tag around {count}, it is drawn in a lighter colour. One or two words besides the number.",
+        "state.error": "Short label on a chip at the start of a coworker's line in the list: its last run failed. One word if possible.",
+        "list.boxWaiting": "Read by a screen reader beside a folded Box's name in the coworker list, where an orange dot and a number show: how many of its coworkers wait for the person's answer."
     },
     "switch": {
         "label": "View",
@@ -48,7 +48,8 @@
         "empty": "No coworkers yet",
         "newBox": "New Box",
         "emptyBox": "No coworkers",
-        "boxMore": "Actions for {name}"
+        "boxMore": "Actions for {name}",
+        "boxWaiting": "{count, plural, one {# coworker waits for you} other {# coworkers wait for you}}"
     },
     "tile": {
         "more": "More for {name}",
@@ -75,9 +76,8 @@
     },
     "state": {
         "waiting": "Your turn",
-        "waitingOn": "Your turn · {detail}",
-        "done": "Done",
-        "doneWith": "Done · {message}"
+        "doneCount": "Done <number>{count}</number>",
+        "error": "Error"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",

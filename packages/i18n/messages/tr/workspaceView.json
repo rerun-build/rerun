@@ -12,7 +12,8 @@
         "empty": "Henüz coworker yok",
         "newBox": "Yeni Box",
         "emptyBox": "Coworker yok",
-        "boxMore": "İşlemler: {name}"
+        "boxMore": "İşlemler: {name}",
+        "boxWaiting": "{count, plural, one {# coworker sizi bekliyor} other {# coworker sizi bekliyor}}"
     },
     "tile": {
         "more": "Diğer: {name}",
@@ -39,9 +40,8 @@
     },
     "state": {
         "waiting": "Sıra sizde",
-        "waitingOn": "Sıra sizde · {detail}",
-        "done": "Bitti",
-        "doneWith": "Bitti · {message}"
+        "doneCount": "Bitti <number>{count}</number>",
+        "error": "Hata"
     },
     "foreman": {
         "name": "{named, select, yes {{name}} other {Chief of Staff}}",
