@@ -404,3 +404,31 @@ describe('system.db v22 to v23', () => {
         expect((await client.execute('SELECT id FROM messages')).rows.map(row => row.id)).toEqual(['m1'])
     })
 })
+
+describe('system.db v23 to v24', () => {
+    it('counts the tool calls of the Rewind year without reading their payloads, keeps them, and replays without harm', async () => {
+        const client = freshFile('v23-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 23), 'v23-system.db')
+        await client.execute("INSERT INTO runs (id, agent_id, session_id, status, started_at) VALUES ('r1', 'a1', 's1', 'done', '2026-12-19T00:00:00.000Z')")
+        await client.execute(
+            "INSERT INTO tool_calls (id, run_id, agent_id, session_id, step_number, tool_name, input_json, result_json, created_at) VALUES ('t1', 'r1', 'a1', 's1', 1, 'web_fetch', '{}', '\"page\"', '2026-12-19T00:00:01.000Z')"
+        )
+        const yearTools = async () =>
+            (
+                await client.execute({
+                    sql: 'EXPLAIN QUERY PLAN WITH yr AS (SELECT r.id FROM runs r WHERE r.agent_id = ? AND r.started_at >= ? AND r.started_at < ?) SELECT tc.tool_name, count(*) AS calls FROM tool_calls tc JOIN yr ON yr.id = tc.run_id GROUP BY tc.tool_name',
+                    args: ['a1', '2026-01-01T00:00:00.000Z', '2027-01-01T00:00:00.000Z'],
+                })
+            ).rows
+                .map(row => String(row.detail))
+                .join(' | ')
+        expect(await yearTools()).not.toContain('COVERING INDEX tool_calls_run_tool_idx')
+
+        await migrateSystemDb(client, 'v23-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[23].up(client)
+
+        expect(await yearTools()).toContain('USING COVERING INDEX tool_calls_run_tool_idx')
+        expect({ ...(await client.execute('SELECT id, tool_name, result_json FROM tool_calls')).rows[0] }).toEqual({ id: 't1', tool_name: 'web_fetch', result_json: '"page"' })
+    })
+})

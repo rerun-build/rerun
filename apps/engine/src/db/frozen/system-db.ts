@@ -447,3 +447,7 @@ CREATE TABLE IF NOT EXISTS message_reactions (
 CREATE INDEX IF NOT EXISTS message_reactions_session ON message_reactions(session_id);
 `)
 }
+
+export async function toolCallsRunToolIndex(client: Client): Promise<void> {
+    await client.execute('CREATE INDEX IF NOT EXISTS tool_calls_run_tool_idx ON tool_calls(run_id, tool_name)')
+}

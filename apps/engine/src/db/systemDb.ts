@@ -53,6 +53,14 @@ export const SYSTEM_DB_MIGRATIONS: SqliteMigration[] = [
     { version: 21, id: 'session-curated-through', up: frozen.sessionCuratedThrough },
     { version: 22, id: 'run-outcome', up: frozen.runOutcome },
     { version: 23, id: 'message-reactions', up: frozen.messageReactions },
+    {
+        // The Rewind counts a year of tool calls by name: through `tool_calls_run_idx` it read every
+        // call, its JSON payloads included. Measured on a cold cache over 1.3 GB of coworker files, that
+        // count took 11.2 of the 12.6 s the year's queries held the engine for.
+        version: 24,
+        id: 'tool-calls-run-tool-index',
+        up: frozen.toolCallsRunToolIndex,
+    },
 ]
 
 export const SYSTEM_DB_VERSION = latestVersion(SYSTEM_DB_MIGRATIONS)
