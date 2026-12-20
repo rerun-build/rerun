@@ -26,15 +26,17 @@ type WaitingListProps<T extends InboxEntry> = {
     Decision?: ComponentType<RowDecisionProps<T>>
     onHold: (item: T, held: boolean) => void
     onSettled: (item: T) => void
+    /** False leaves the list empty rather than saying « All settled »: something else still speaks above it. */
+    showSettled?: boolean
 }
 
 /** One list, no sections: a row folds away once settled, « All settled » once nothing is left. */
-export function WaitingList<T extends InboxEntry>({ items, startWithAllRows, onOpen, Decision, onHold, onSettled }: WaitingListProps<T>) {
+export function WaitingList<T extends InboxEntry>({ items, startWithAllRows, onOpen, Decision, onHold, onSettled, showSettled = true }: WaitingListProps<T>) {
     const budget = useDeferredRows(startWithAllRows)
     return (
         <AnimatePresence initial={false} mode="popLayout">
             {items.length === 0 ? (
-                <AllSettled key="settled" />
+                showSettled && <AllSettled key="settled" />
             ) : (
                 <motion.div key="list" {...MOTION.fade} className="flex flex-col">
                     <AnimatePresence initial={false}>

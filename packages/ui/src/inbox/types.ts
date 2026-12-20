@@ -15,6 +15,9 @@ export type InboxEntry = {
     actor?: { name: string; avatarUrl: string | null }
 }
 
+/** What the Chief of Staff has to tell on its own: `id` names its conversation, `items` are its points, none when it gave only a title. */
+export type ChiefOfStaffRecap = { id: string; title: string; items: string[] }
+
 export type InboxAnnouncement = {
     key: string
     item: InboxEntry

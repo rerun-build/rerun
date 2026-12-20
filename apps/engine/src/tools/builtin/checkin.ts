@@ -1,4 +1,5 @@
 import { tool, type ToolSet } from 'ai'
+import { checkinPointsSchema } from '@rerun/contracts'
 import { z } from 'zod'
 import { writeCheckinLog } from '../../checkins/log.js'
 import type { RunContext } from '../../runtime/context.js'
@@ -16,10 +17,13 @@ export function reportToMemberTool(ctx: RunContext): ToolSet {
                 member: z.string().min(1).max(64).optional().describe('The id of the member it is for, from the list of people in the check-in message.'),
                 about: z.array(z.string().min(1).max(64)).max(20).optional().describe('The ids of the coworkers it is about, as list_agents returned them.'),
                 title: z.string().min(1).max(REPORT_TITLE_MAX).describe('The title of the thread, a few words in their language, e.g. "Your invoices coworker keeps failing".'),
+                points: checkinPointsSchema
+                    .optional()
+                    .describe('What they should know at a glance, one short plain sentence each, in their language, no markdown: shown as bullets under the title on the card at the top of their inbox. Usually one to three.'),
             }),
-            execute: async ({ member, about, title }) => {
+            execute: async ({ member, about, title, points }) => {
                 if (!ctx.runId) return 'Nothing to report from here.'
-                await writeCheckinLog(ctx.runId, { reportedTo: member, about, title: title.trim() })
+                await writeCheckinLog(ctx.runId, { reportedTo: member, about, title: title.trim(), ...(points?.length ? { points } : {}) })
                 return 'Noted. Now write the message itself as your final answer: it is what they will read.'
             },
         }),

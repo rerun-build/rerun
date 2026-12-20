@@ -2,8 +2,10 @@
 
 import { FOREMAN_AGENT_ID, type ForemanCheckins, type Proactive } from '@rerun/contracts'
 
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { requirePermission } from '@/app/api/_auth/permissions'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
+import { readCheckinPoints } from '@/lib/foreman/checkin-thread'
 import { failureOf } from '@/lib/i18n/action-error'
 import { clearForemanCheckins, getForemanCheckins, patchAgent, runForemanCheckin, supportsForemanCheckins, supportsForemanCheckinsClear } from '@/lib/engine/client'
 import type { ActionResult } from './space.actions'
@@ -51,5 +53,16 @@ export async function clearForemanCheckinsAction(): Promise<ActionResult> {
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'clearCheckinsFailed')
+    }
+}
+
+// The points of one of the caller's check-in threads, for the card pinned on top of « Needs you ». None
+// when they cannot be read: the card then shows its title alone.
+export async function loadCheckinPointsAction(sessionId: string): Promise<string[]> {
+    try {
+        return await readCheckinPoints(await requireWorkspaceContext(), sessionId)
+    } catch (err) {
+        console.error('[foreman] failed to read the points of a check-in', err)
+        return []
     }
 }

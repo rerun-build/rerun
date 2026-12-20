@@ -411,6 +411,9 @@
         "needsYouRow": "Ждут вас",
         "settled": "Всё решено",
         "inPlace": "в {place}",
+        "recap": {
+            "open": "Подробнее"
+        },
         "needsYouCount": "{count, plural, one {# ждёт вас} few {# ждут вас} many {# ждут вас} other {# ждут вас}}",
         "doneCount": "{count, plural, one {# готово} few {# готово} many {# готово} other {# готово}}",
         "needsYouRich": "{count, plural, one {<b>#</b> ждёт вас} few {<b>#</b> ждут вас} many {<b>#</b> ждут вас} other {<b>#</b> ждут вас}}",

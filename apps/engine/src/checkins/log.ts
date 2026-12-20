@@ -1,12 +1,12 @@
-import { FOREMAN_AGENT_ID, checkinReasonSchema, type CheckinEntry } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, checkinPointsSchema, checkinReasonSchema, type CheckinEntry } from '@rerun/contracts'
 import { and, desc, eq, sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { getSystemDb } from '../db/systemDb.js'
 import { runs } from '../db/schema.js'
 
 // What a check-in made of its run, kept on the run row: why it woke and what it concluded (`note`,
-// its final message), and once it decided to speak, to whom, about which coworkers, under which title,
-// and when the hub was told. `clearedAt`: when someone cleared it from the card's Recent list; it then
+// its final message), and once it decided to speak, to whom, about which coworkers, under which title
+// and with which points, and when the hub was told. `clearedAt`: when someone cleared it from the card's Recent list; it then
 // leaves that list and what the next check-ins know, but still counts against the promise cap, and
 // one the hub never heard is still announced.
 export const checkinLogSchema = z.object({
@@ -15,6 +15,7 @@ export const checkinLogSchema = z.object({
     reportedTo: z.string().optional(),
     about: z.array(z.string()).optional(),
     title: z.string().optional(),
+    points: checkinPointsSchema.optional(),
     announcedAt: z.string().optional(),
     clearedAt: z.string().optional(),
 })

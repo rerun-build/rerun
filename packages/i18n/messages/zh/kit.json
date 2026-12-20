@@ -411,6 +411,9 @@
         "needsYouRow": "需要您处理",
         "settled": "全部处理完毕",
         "inPlace": "在 {place}",
+        "recap": {
+            "open": "查看详情"
+        },
         "needsYouCount": "{count, plural, other {# 项需要您处理}}",
         "doneCount": "{count, plural, other {# 项已完成}}",
         "needsYouRich": "{count, plural, other {<b>#</b> 项需要您处理}}",

@@ -411,6 +411,9 @@
         "needsYouRow": "Braucht dich",
         "settled": "Alles erledigt",
         "inPlace": "in {place}",
+        "recap": {
+            "open": "Details ansehen"
+        },
         "needsYouCount": "{count, plural, one {# braucht dich} other {# brauchen dich}}",
         "doneCount": "{count, plural, one {# fertig} other {# fertig}}",
         "needsYouRich": "{count, plural, one {<b>#</b> braucht dich} other {<b>#</b> brauchen dich}}",

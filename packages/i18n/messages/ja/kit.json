@@ -411,6 +411,9 @@
         "needsYouRow": "対応が必要",
         "settled": "すべて対応済み",
         "inPlace": "{place} で",
+        "recap": {
+            "open": "詳細を見る"
+        },
         "needsYouCount": "{count, plural, other {#件の対応が必要}}",
         "doneCount": "{count, plural, other {#件完了}}",
         "needsYouRich": "{count, plural, other {<b>#</b>件の対応が必要}}",

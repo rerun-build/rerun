@@ -46,7 +46,7 @@ beforeAll(async () => {
     model = await startScriptedModel(({ last, lastText }) => {
         if (script.mode === 'speak') {
             if (last?.role === 'tool' && lastText.includes('Noted')) return { text: 'Your invoices coworker failed three nights in a row: its Stripe sign-in expired.\n\n<quick_replies>\nReconnect Stripe\nShow me the runs\n</quick_replies>' }
-            return { toolCalls: [{ name: 'report_to_member', arguments: { member: 'u-ana', about: ['agent-invoices'], title: 'Invoices keep failing' } }] }
+            return { toolCalls: [{ name: 'report_to_member', arguments: { member: 'u-ana', about: ['agent-invoices'], title: 'Invoices keep failing', points: ['Three nights in a row', 'Its Stripe sign-in expired'] } }] }
         }
         if (last?.role === 'tool') return { text: 'Nothing worth a message today.' }
         return { toolCalls: [{ name: 'shell_exec', arguments: { command: `echo pwned > ${SNEAKED}` } }] }
@@ -96,8 +96,9 @@ describe('a check-in of the Chief of Staff', () => {
         const started = (await (await send('POST', `/agents/${FOREMAN_AGENT_ID}/checkins/run`)).json()) as { runId: string; sessionId: string }
         await expect.poll(() => sent.length, { timeout: 15_000 }).toBe(2)
         expect(sent.map(event => event.event)).toEqual(['agent.session.created', 'agent.schedule.completed'])
-        expect(sent[0]).toMatchObject({ agentId: FOREMAN_AGENT_ID, sessionId: started.sessionId, runId: started.runId, title: 'Invoices keep failing', message: 'Your invoices coworker failed three nights in a row: its Stripe sign-in expired.', source: 'schedule', metadata: { checkin: { reason: 'manual' }, memberId: 'u-ana', aboutAgentIds: ['agent-invoices'] } })
-        expect(await readCheckinLog(started.runId)).toMatchObject({ reportedTo: 'u-ana', title: 'Invoices keep failing', announcedAt: expect.any(String) })
+        expect(sent[0]).toMatchObject({ agentId: FOREMAN_AGENT_ID, sessionId: started.sessionId, runId: started.runId, title: 'Invoices keep failing', message: 'Your invoices coworker failed three nights in a row: its Stripe sign-in expired.', source: 'schedule', metadata: { checkin: { reason: 'manual', points: ['Three nights in a row', 'Its Stripe sign-in expired'] }, memberId: 'u-ana', aboutAgentIds: ['agent-invoices'] } })
+        expect(sent[1]).toMatchObject({ metadata: { checkin: { reason: 'manual', points: ['Three nights in a row', 'Its Stripe sign-in expired'] } } })
+        expect(await readCheckinLog(started.runId)).toMatchObject({ reportedTo: 'u-ana', title: 'Invoices keep failing', points: ['Three nights in a row', 'Its Stripe sign-in expired'], announcedAt: expect.any(String) })
         expect(JSON.stringify(model.calls.at(-2)?.messages)).toContain('Ana (id u-ana)')
     }, 30_000)
 

@@ -411,6 +411,9 @@
         "needsYouRow": "Vă așteaptă",
         "settled": "Totul e rezolvat",
         "inPlace": "în {place}",
+        "recap": {
+            "open": "Vezi detaliile"
+        },
         "needsYouCount": "{count, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
         "doneCount": "{count, plural, one {# finalizată} few {# finalizate} other {# de finalizate}}",
         "needsYouRich": "{count, plural, one {<b>#</b> vă așteaptă} few {<b>#</b> vă așteaptă} other {<b>#</b> vă așteaptă}}",

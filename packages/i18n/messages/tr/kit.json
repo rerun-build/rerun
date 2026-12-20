@@ -411,6 +411,9 @@
         "needsYouRow": "Sizi bekliyor",
         "settled": "Her şey tamam",
         "inPlace": "{place} içinde",
+        "recap": {
+            "open": "Ayrıntıları gör"
+        },
         "needsYouCount": "{count, plural, one {# sizi bekliyor} other {# sizi bekliyor}}",
         "doneCount": "{count, plural, other {# tamamlandı}}",
         "needsYouRich": "{count, plural, one {<b>#</b> sizi bekliyor} other {<b>#</b> sizi bekliyor}}",

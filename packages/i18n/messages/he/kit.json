@@ -411,6 +411,9 @@
         "needsYouRow": "מחכה לך",
         "settled": "הכול סודר",
         "inPlace": "ב{place}",
+        "recap": {
+            "open": "הצגת פרטים"
+        },
         "needsYouCount": "{count, plural, one {# מחכה לך} two {# מחכים לך} other {# מחכים לך}}",
         "doneCount": "{count, plural, one {# הושלם} two {# הושלמו} other {# הושלמו}}",
         "needsYouRich": "{count, plural, one {<b>#</b> מחכה לך} two {<b>#</b> מחכים לך} other {<b>#</b> מחכים לך}}",

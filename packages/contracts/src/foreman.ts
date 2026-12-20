@@ -63,6 +63,27 @@ export const CHECKIN_REASONS = ['pulse', 'promise', 'manual'] as const
 export const checkinReasonSchema = z.enum(CHECKIN_REASONS)
 export type CheckinReason = z.infer<typeof checkinReasonSchema>
 
+// The points of a check-in that spoke, as its card on top of « Needs you » lists them: a few short
+// lines, set by the Chief of Staff when it decides to speak. The engine sends them in the metadata of
+// the notifications that announce it, under `checkin.points`.
+export const CHECKIN_POINTS_MAX = 5
+export const CHECKIN_POINT_MAX = 160
+export const checkinPointsSchema = z.array(z.string().trim().min(1).max(CHECKIN_POINT_MAX)).max(CHECKIN_POINTS_MAX)
+
+// A thread the Chief of Staff opened on its own to tell something (a check-in that spoke, a heads-up of
+// one of its routines): it waits to be read, not answered, and the newest is the card pinned on top of
+// « Needs you ».
+export function isChiefOfStaffRecap(item: { agentId: string; status: string }): boolean {
+    return item.agentId === FOREMAN_AGENT_ID && item.status === 'awaiting_ack'
+}
+
+/** The points a check-in's notification carries, none for an engine older than them or a malformed list. */
+export function checkinPointsOf(metadata: unknown): string[] {
+    const checkin = (metadata as { checkin?: { points?: unknown } } | null)?.checkin
+    const parsed = checkinPointsSchema.safeParse(checkin?.points)
+    return parsed.success ? parsed.data : []
+}
+
 // POST /api/foreman/checkin-brief, from the box: the brief of a check-in. Its tools only read, and
 // its token only opens the hub tools that read.
 export const checkinBriefRequestSchema = z.object({ reason: checkinReasonSchema })

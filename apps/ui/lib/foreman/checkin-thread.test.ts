@@ -1,16 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ memberActor: vi.fn(), visibleAgentIds: vi.fn(), openForemanRoutineThread: vi.fn(), pushNotification: vi.fn(), selectMaybeSingle: vi.fn(), readMembersNotificationPrefs: vi.fn() }))
+const mocks = vi.hoisted(() => ({ memberActor: vi.fn(), visibleAgentIds: vi.fn(), openForemanRoutineThread: vi.fn(), pushNotification: vi.fn(), selectMaybeSingle: vi.fn(), selectMany: vi.fn(), ensureForemanAgentRow: vi.fn(), readMembersNotificationPrefs: vi.fn() }))
 
 vi.mock('@/app/api/_auth/access', () => ({ memberActor: mocks.memberActor, visibleAgentIds: mocks.visibleAgentIds }))
 vi.mock('@/lib/foreman/conversation', () => ({ openForemanRoutineThread: mocks.openForemanRoutineThread }))
 vi.mock('./conversation', () => ({ openForemanRoutineThread: mocks.openForemanRoutineThread }))
 vi.mock('@rerun/cloud/email', () => ({ pushNotification: mocks.pushNotification }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
-vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle }))
+vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: mocks.selectMaybeSingle, selectMany: mocks.selectMany }))
+vi.mock('./agent-row', () => ({ ensureForemanAgentRow: mocks.ensureForemanAgentRow }))
 vi.mock('@/app/api/_services/notification-prefs.service', () => ({ readMembersNotificationPrefs: mocks.readMembersNotificationPrefs }))
 
-const { checkinReaderOf, isCheckinAnnouncement, openCheckinThread } = await import('./checkin-thread')
+const { checkinReaderOf, isCheckinAnnouncement, openCheckinThread, readCheckinPoints } = await import('./checkin-thread')
 
 const ana = { kind: 'user', userId: 'ana', workspaceId: 7, role: 'member', boxScope: 'assigned' }
 
@@ -74,5 +75,29 @@ describe('openCheckinThread', () => {
         mocks.openForemanRoutineThread.mockResolvedValue(null)
         await openCheckinThread(7, payload({ checkin: { reason: 'pulse' } }))
         expect(mocks.pushNotification).not.toHaveBeenCalled()
+    })
+})
+
+describe('readCheckinPoints', () => {
+    const ctx = { userId: 'ana', workspace: { id: 7 } } as Parameters<typeof readCheckinPoints>[0]
+
+    beforeEach(() => {
+        mocks.ensureForemanAgentRow.mockResolvedValue('foreman-row')
+        mocks.selectMaybeSingle.mockResolvedValue({ data: { engine_session_id: 'engine-9' } })
+        mocks.selectMany.mockResolvedValue({ data: [{ metadata: { checkin: { reason: 'pulse', points: ['Three nights in a row', 'Its Stripe sign-in expired'] } } }], error: null })
+    })
+
+    it('reads the points the end of the check-in carried, in the caller’s own thread', async () => {
+        expect(await readCheckinPoints(ctx, 'thread-1')).toEqual(['Three nights in a row', 'Its Stripe sign-in expired'])
+        expect(mocks.selectMaybeSingle).toHaveBeenCalledWith(expect.anything(), 'sessions', ['engine_session_id'], { id: 'thread-1', agent_id: 'foreman-row', owner_user_id: 'ana' })
+        expect(mocks.selectMany).toHaveBeenCalledWith(expect.anything(), 'notifications', ['metadata'], { workspace_id: 7, engine_agent_id: 'foreman', engine_session_id: 'engine-9', event: 'agent.schedule.completed' }, { column: 'created_at', ascending: false }, 1)
+    })
+
+    it('has none for a thread that is not the caller’s, nor for an engine older than the points', async () => {
+        mocks.selectMaybeSingle.mockResolvedValueOnce({ data: null })
+        expect(await readCheckinPoints(ctx, 'thread-of-someone-else')).toEqual([])
+        expect(mocks.selectMany).not.toHaveBeenCalled()
+        mocks.selectMany.mockResolvedValueOnce({ data: [{ metadata: { checkin: { reason: 'pulse' } } }], error: null })
+        expect(await readCheckinPoints(ctx, 'thread-1')).toEqual([])
     })
 })

@@ -1,25 +1,27 @@
 'use client'
 
+import { AnimatePresence, motion } from 'motion/react'
 import { startTransition, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 
 import { cn } from '../cn'
 import { Settings2Icon } from '../icons'
 import { useKitTranslations } from '../locale'
-import { usePrefersReducedMotion } from '../motion'
-import { Button, useScrollFade } from '../primitives'
+import { MOTION, usePrefersReducedMotion } from '../motion'
+import { Button, scrollFadeMask, useScrollEdges } from '../primitives'
 import { TooltipDisabledReason, TooltipLabeled } from '../primitives/tooltip'
 import { useStepDirection } from '../steps'
+import { ChiefOfStaffCard } from './ChiefOfStaffCard'
 import { InboxCornerCard } from './InboxCornerCard'
 import { InboxPopover } from './InboxPopover'
 import { InboxRow } from './InboxRow'
 import { LIST_DEFAULT_MAX_HEIGHT } from './list-height'
-import type { InboxAnnouncement, InboxEntry, RowDecisionProps } from './types'
+import type { ChiefOfStaffRecap, InboxAnnouncement, InboxEntry, RowDecisionProps } from './types'
 import { useListScroll } from './useListScroll'
 import { useResizableListHeight } from './useResizableListHeight'
 import { WaitingList } from './WaitingList'
 
 export { InboxRow }
-export type { InboxAnnouncement, InboxEntry, RowDecisionProps }
+export type { ChiefOfStaffRecap, InboxAnnouncement, InboxEntry, RowDecisionProps }
 
 export type InboxSurfaceProps<T extends InboxEntry> = {
     /** What waits on the person. The list shows it newest first. */
@@ -27,6 +29,12 @@ export type InboxSurfaceProps<T extends InboxEntry> = {
     open: boolean
     onOpenChange: (open: boolean) => void
     onOpenItem: (item: T) => void
+    /** What the Chief of Staff has to tell on its own: a card pinned on top of the list, which scrolls under it while it leaves room for some rows. */
+    recap?: ChiefOfStaffRecap | null
+    /** Opens the recap's conversation; the card leaves the list at once. */
+    onOpenRecap?: (recap: ChiefOfStaffRecap) => void
+    /** The coloured grain behind the recap's title: the app's shader, which the kit does not carry, without a fade of its own. */
+    recapBand?: ReactNode
     /** False removes the Preferences button: a showcase has no settings to open, and leaving it
      *  disabled only adds a dimmed label. */
     showSettings?: boolean
@@ -68,6 +76,9 @@ export function InboxSurface<T extends InboxEntry>({
     open,
     onOpenChange,
     onOpenItem,
+    recap = null,
+    onOpenRecap,
+    recapBand,
     onOpenSettings,
     showSettings = true,
     settingsDisabledReason,
@@ -94,7 +105,7 @@ export function InboxSurface<T extends InboxEntry>({
     const [pillWidth, setPillWidth] = useState(0)
     const [listEl, setListEl] = useState<HTMLDivElement | null>(null)
     const resize = useResizableListHeight(listEl, defaultListMaxHeight)
-    const mask = useScrollFade(listEl)
+    const scrollEdges = useScrollEdges(listEl)
     // Closing only starts the card's fold: the pill stays hidden until the card has shrunk back to its
     // size, or both shadows stack up while it folds and the pill's beam pops in over it.
     const hasDetail = detail !== null && detail !== undefined
@@ -124,6 +135,15 @@ export function InboxSurface<T extends InboxEntry>({
         setSettled(previous => new Set(previous).add(settledKey(item)))
         setHeld(previous => withEntry(previous, item, false))
     }, [])
+    const pinned = recap && !settled.has(recapKey(recap)) ? recap : null
+    const [pinnedEl, setPinnedEl] = useState<HTMLDivElement | null>(null)
+    const sticks = useRecapSticks(listEl, pinnedEl)
+    // Under a pinned recap the rows slide beneath an opaque card: a fade at the top would only blur the card.
+    const mask = scrollFadeMask(pinned && sticks ? { ...scrollEdges, top: 0 } : scrollEdges)
+    const openRecap = (opened: ChiefOfStaffRecap) => {
+        setSettled(previous => new Set(previous).add(recapKey(opened)))
+        onOpenRecap?.(opened)
+    }
 
     useEffect(() => {
         if (cardMounted || !refocusPillRef.current) return
@@ -222,7 +242,14 @@ export function InboxSurface<T extends InboxEntry>({
                 style={{ maxHeight: resize.listMaxHeight, maskImage: mask, WebkitMaskImage: mask }}
                 className={cn('relative overflow-y-auto overscroll-contain px-2 pb-2', !resize.dragging && 'transition-[max-height] duration-300 ease-out motion-reduce:transition-none')}
             >
-                <WaitingList items={waiting} startWithAllRows={scrolledBack} onOpen={onOpenItem} Decision={RowDecision} onHold={hold} onSettled={settle} />
+                <AnimatePresence initial={false}>
+                    {pinned && (
+                        <motion.div ref={setPinnedEl} key={recapKey(pinned)} {...MOTION.collapse} className={cn('overflow-hidden pb-2', sticks && 'sticky top-0 z-10', trigger === 'row' ? 'bg-popover' : 'bg-card')}>
+                            <ChiefOfStaffCard recap={pinned} onOpen={() => openRecap(pinned)} band={recapBand} />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+                <WaitingList items={waiting} startWithAllRows={scrolledBack} onOpen={onOpenItem} Decision={RowDecision} onHold={hold} onSettled={settle} showSettled={!pinned} />
             </div>
         </div>
     )
@@ -254,6 +281,25 @@ export function InboxSurface<T extends InboxEntry>({
     return <InboxCornerCard {...shared} cardMounted={cardMounted} onClose={closeToPill} onFolded={() => setCardMounted(false)} pillWidth={pillWidth} contentFade={contentFade} />
 }
 
+// What a list too short for its recap still shows under it: about two rows.
+const ROOM_UNDER_RECAP_PX = 128
+
+// The recap sticks on top while the rows scroll under it only when the list keeps room for some of them:
+// a tall recap in a short list scrolls away with the rows, or no request could be reached.
+function useRecapSticks(list: HTMLElement | null, recap: HTMLElement | null): boolean {
+    const [sticks, setSticks] = useState(true)
+    useEffect(() => {
+        if (!list || !recap) return
+        const measure = () => setSticks(recap.offsetHeight + ROOM_UNDER_RECAP_PX <= list.clientHeight)
+        measure()
+        const observer = new ResizeObserver(measure)
+        observer.observe(list)
+        observer.observe(recap)
+        return () => observer.disconnect()
+    }, [list, recap])
+    return sticks
+}
+
 const updatedAtOf = (item: InboxEntry) => (item.updatedAt ? Date.parse(item.updatedAt) : 0)
 
 const newestFirst = <T extends InboxEntry>(items: T[]): T[] => [...items].sort((a, b) => updatedAtOf(b) - updatedAtOf(a))
@@ -275,3 +321,5 @@ function withEntry<T extends InboxEntry>(map: ReadonlyMap<string, T>, item: T, k
     else next.delete(item.id)
     return next
 }
+
+const recapKey = (recap: ChiefOfStaffRecap) => `recap:${recap.id}`

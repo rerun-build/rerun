@@ -47,11 +47,11 @@ async function tellHub(sessionId: string, runId: string, log: Spoken): Promise<b
         message: preview || log.title,
         title: log.title,
         source: 'schedule',
-        metadata: { checkin: { reason: log.reason }, ...(log.reportedTo ? { memberId: log.reportedTo } : {}), aboutAgentIds: log.about ?? [] },
+        metadata: { checkin: { reason: log.reason, points: log.points ?? [] }, ...(log.reportedTo ? { memberId: log.reportedTo } : {}), aboutAgentIds: log.about ?? [] },
     })
     if (!opened.delivered) return false
     await writeCheckinLog(runId, { announcedAt: nowIso() })
-    await sendNotification({ event: 'agent.schedule.completed', kind: 'done', agentId: FOREMAN_AGENT_ID, sessionId, runId, message: log.title, source: 'schedule', metadata: { source: 'schedule', status: 'done', checkin: { reason: log.reason } } })
+    await sendNotification({ event: 'agent.schedule.completed', kind: 'done', agentId: FOREMAN_AGENT_ID, sessionId, runId, message: log.title, source: 'schedule', metadata: { source: 'schedule', status: 'done', checkin: { reason: log.reason, points: log.points ?? [] } } })
     return true
 }
 

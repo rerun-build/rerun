@@ -411,6 +411,9 @@
         "needsYouRow": "Чака те",
         "settled": "Всичко е уредено",
         "inPlace": "в {place}",
+        "recap": {
+            "open": "Виж подробностите"
+        },
         "needsYouCount": "{count, plural, one {# чака теб} other {# чакат теб}}",
         "doneCount": "{count, plural, one {# готово} other {# готови}}",
         "needsYouRich": "{count, plural, one {<b>#</b> чака теб} other {<b>#</b> чакат теб}}",

@@ -1,6 +1,6 @@
 'use client'
 
-import { InboxSurface, type InboxAnnouncement, type InboxEntry } from '@rerun/ui/inbox'
+import { InboxSurface, type ChiefOfStaffRecap, type InboxAnnouncement, type InboxEntry } from '@rerun/ui/inbox'
 import { Button } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -9,8 +9,10 @@ import { InboxDetailCard } from '@/components/notifications/InboxDetailCard'
 import { InboxPeekCard } from '@/components/notifications/InboxPeekCard'
 import { InboxQuickReply } from '@/components/notifications/InboxQuickReply'
 import { InboxRowDecision } from '@/components/notifications/InboxRowDecision'
+import { BRAND_BAND_COLORS, ShaderBand } from '@/components/ui/shader-band'
 import { useHeldRevision } from '@/components/notifications/PendingRequestPeekBody'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
+import { useChiefOfStaffRecap } from '@/hooks/useChiefOfStaffRecap'
 import { useInboxAnnouncer } from '@/hooks/useInboxAnnouncer'
 import { inboxCount, useInboxItems, type InboxItem } from '@/hooks/useInboxItems'
 import { useInboxPeek, type InboxPeekTarget } from '@/hooks/useInboxPeek'
@@ -44,6 +46,7 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
     const { items: feed, sessions } = useInboxItems()
     // Finished runs and heads-ups only wait to be read: they stay on the coworker's line and in its conversation.
     const items = useMemo(() => feed.filter(item => waitsOnYou(item.status)), [feed])
+    const recap = useChiefOfStaffRecap(feed)
     // Until its notification is read, a row may well be someone else's: it waits rather than flashes.
     const reasonsLoaded = sessions.every(s => s.reason !== undefined)
 
@@ -134,6 +137,12 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
         setView(null)
         openInboxItem(item)
     }, [])
+    // Read once opened: the Chief of Staff's conversation does not clear a heads-up on its own.
+    const openRecap = useCallback((opened: ChiefOfStaffRecap) => {
+        setView(null)
+        markInboxItemRead({ id: opened.id })
+        openForemanConversation(opened.id)
+    }, [])
     const openPeekConversation = useCallback((peek: Peek) => {
         setView(null)
         const { agentId, sessionId, engineSessionId } = peek.target
@@ -221,6 +230,9 @@ export function WorkspaceInbox({ trigger = 'pill' }: { trigger?: 'pill' | 'row' 
                 onOpenChange={open => show(open ? 'hub' : null)}
                 pulse={pulse}
                 onOpenItem={openItem}
+                recap={recap}
+                onOpenRecap={openRecap}
+                recapBand={<ShaderBand colors={BRAND_BAND_COLORS} fade={false} />}
                 RowDecision={InboxRowDecision}
                 onOpenSettings={openSettings}
                 announcement={announcement}

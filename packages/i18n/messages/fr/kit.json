@@ -411,6 +411,9 @@
         "needsYouRow": "Vous attend",
         "settled": "Tout est réglé",
         "inPlace": "dans {place}",
+        "recap": {
+            "open": "Voir le détail"
+        },
         "needsYouCount": "{count, plural, one {# vous attend} other {# vous attendent}}",
         "doneCount": "{count, plural, one {# terminée} other {# terminées}}",
         "needsYouRich": "{count, plural, one {<b>#</b> vous attend} other {<b>#</b> vous attendent}}",

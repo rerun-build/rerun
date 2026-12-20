@@ -411,6 +411,9 @@
         "needsYouRow": "Wacht op jou",
         "settled": "Alles geregeld",
         "inPlace": "in {place}",
+        "recap": {
+            "open": "Details bekijken"
+        },
         "needsYouCount": "{count, plural, one {# wacht op jou} other {# wachten op jou}}",
         "doneCount": "{count, plural, other {# klaar}}",
         "needsYouRich": "{count, plural, one {<b>#</b> wacht op jou} other {<b>#</b> wachten op jou}}",

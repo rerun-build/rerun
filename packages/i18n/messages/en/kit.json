@@ -507,6 +507,9 @@
         "needsYouRow": "Needs you",
         "settled": "All settled",
         "inPlace": "in {place}",
+        "recap": {
+            "open": "See details"
+        },
         "needsYouCount": "{count, plural, one {# needs you} other {# need you}}",
         "doneCount": "{count, plural, other {# done}}",
         "needsYouRich": "{count, plural, one {<b>#</b> needs you} other {<b>#</b> need you}}",

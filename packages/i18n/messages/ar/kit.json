@@ -411,6 +411,9 @@
         "needsYouRow": "بانتظارك",
         "settled": "تمت تسوية كل شيء",
         "inPlace": "في {place}",
+        "recap": {
+            "open": "عرض التفاصيل"
+        },
         "needsYouCount": "{count, plural, zero {# بانتظارك} one {# بانتظارك} two {# بانتظارك} few {# بانتظارك} many {# بانتظارك} other {# بانتظارك}}",
         "doneCount": "{count, plural, zero {# مكتمل} one {# مكتمل} two {# مكتمل} few {# مكتمل} many {# مكتمل} other {# مكتمل}}",
         "needsYouRich": "{count, plural, zero {<b>#</b> بانتظارك} one {<b>#</b> بانتظارك} two {<b>#</b> بانتظارك} few {<b>#</b> بانتظارك} many {<b>#</b> بانتظارك} other {<b>#</b> بانتظارك}}",

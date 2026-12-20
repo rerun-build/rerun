@@ -1,13 +1,15 @@
 import 'server-only'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
+import { checkinPointsOf, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
 
 import { memberActor, visibleAgentIds } from '@/app/api/_auth/access'
+import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { NotificationPayload } from '@/lib/engine/types'
 import { pushNotification } from '@rerun/cloud/email'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { ensureForemanAgentRow } from './agent-row'
 import { openForemanRoutineThread } from './conversation'
 import { sanitizeForemanName } from './name'
 import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
@@ -66,4 +68,17 @@ export async function openCheckinThread(workspaceId: number, payload: Notificati
     } catch (err) {
         console.error('[foreman] failed to push a check-in', err)
     }
+}
+
+// The points of a check-in thread of the caller, as the engine sent them with the end of its run: its
+// card on top of « Needs you » lists them. Through the service role, as the notification may have
+// reached nobody's inbox, once the thread is known to be the caller's own.
+export async function readCheckinPoints(ctx: WorkspaceContext, sessionId: string): Promise<string[]> {
+    const supabase = createServiceRoleClient()
+    const agentId = await ensureForemanAgentRow(supabase, ctx.workspace.id)
+    const { data: thread } = await selectMaybeSingle(supabase, 'sessions', ['engine_session_id'] as const, { id: sessionId, agent_id: agentId, owner_user_id: ctx.userId })
+    if (!thread?.engine_session_id) return []
+    const { data, error } = await selectMany(supabase, 'notifications', ['metadata'] as const, { workspace_id: ctx.workspace.id, engine_agent_id: FOREMAN_AGENT_ID, engine_session_id: thread.engine_session_id, event: 'agent.schedule.completed' }, { column: 'created_at', ascending: false }, 1)
+    if (error) throw error
+    return checkinPointsOf(data?.[0]?.metadata)
 }

@@ -411,6 +411,9 @@
         "needsYouRow": "Tocca a te",
         "settled": "Tutto sistemato",
         "inPlace": "in {place}",
+        "recap": {
+            "open": "Vedi dettagli"
+        },
         "needsYouCount": "{count, plural, one {# ha bisogno di te} other {# hanno bisogno di te}}",
         "doneCount": "{count, plural, one {# completata} other {# completate}}",
         "needsYouRich": "{count, plural, one {<b>#</b> ha bisogno di te} other {<b>#</b> hanno bisogno di te}}",

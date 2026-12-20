@@ -168,6 +168,17 @@ it('folds a row away at once when its request was answered elsewhere', () => {
     expect(document.querySelector('button[aria-controls]')?.textContent).toBe('Needs you1')
 })
 
+it.each([
+    [500, true],
+    [300, false],
+])('pins the recap on top only while a list of %ipx keeps room for rows under it', (listHeight, sticks) => {
+    const heights = [vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(listHeight), vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(230)]
+    renderOpen('row', { recap: { id: 'recap-1', title: 'Three things this morning', items: ['One', 'Two', 'Three'] } })
+    const title = [...document.querySelectorAll('h3')].find(heading => heading.textContent === 'Three things this morning')!
+    expect(title.closest('.sticky') !== null).toBe(sticks)
+    for (const height of heights) height.mockRestore()
+})
+
 it('says all is settled once nothing waits', () => {
     renderOpen('row', { items: [] })
     expect(document.body.textContent).toContain('All settled')

@@ -411,6 +411,9 @@
         "needsYouRow": "Чекає на вас",
         "settled": "Усе вирішено",
         "inPlace": "у {place}",
+        "recap": {
+            "open": "Переглянути деталі"
+        },
         "needsYouCount": "{count, plural, one {# чекає на вас} few {# чекають на вас} many {# чекають на вас} other {# чекають на вас}}",
         "doneCount": "{count, plural, one {# готово} few {# готово} many {# готово} other {# готово}}",
         "needsYouRich": "{count, plural, one {<b>#</b> чекає на вас} few {<b>#</b> чекають на вас} many {<b>#</b> чекають на вас} other {<b>#</b> чекають на вас}}",
