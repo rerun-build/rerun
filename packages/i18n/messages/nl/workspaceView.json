@@ -8,6 +8,7 @@
         "label": "Coworkers",
         "search": "Zoeken",
         "templates": "Templates",
+        "fromTemplate": "Vanuit een template",
         "empty": "Nog geen coworkers",
         "newBox": "Nieuwe Box",
         "emptyBox": "Geen coworkers",

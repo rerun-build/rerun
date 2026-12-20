@@ -8,6 +8,7 @@
         "label": "Колеги",
         "search": "Пошук",
         "templates": "Шаблони",
+        "fromTemplate": "Із шаблону",
         "empty": "Колег поки немає",
         "newBox": "Новий Box",
         "emptyBox": "Немає колег",

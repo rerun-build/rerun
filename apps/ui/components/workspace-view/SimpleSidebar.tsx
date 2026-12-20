@@ -26,6 +26,7 @@ import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
 import { SidebarBoxList } from '@/components/workspace-view/SidebarBoxList'
+import { SidebarCreateMenu } from '@/components/workspace-view/SidebarCreateMenu'
 import type { BoxDialogKind } from '@/components/workspace-view/SidebarBoxSection'
 import { useBoxViewer, useCan } from '@/hooks/useBoxAccess'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
@@ -36,7 +37,7 @@ import type { IsoAgent } from '@/lib/board/types'
 import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { loadCollapsedBoxes, saveCollapsedBoxes, sidebarSections } from '@/lib/workspace-view'
-import { BoxIcon, CirclePlusIcon, GridIcon, PlusIcon, SearchIcon, SettingsIcon, UsersIcon } from '@/lib/icons'
+import { CirclePlusIcon, GridIcon, SearchIcon, SettingsIcon, UsersIcon } from '@/lib/icons'
 import { useAccountStore } from '@/stores/account.store'
 import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
@@ -55,7 +56,7 @@ type SimpleSidebarProps = {
 }
 
 /**
- * The left column of the Simple view: the workspace, search and what needs the person, then the Chief
+ * The left column of the Simple view: the workspace and search, what needs the person, then the Chief
  * of Staff and the coworkers by Box, and the person at its foot.
  */
 export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actionsFor }: SimpleSidebarProps) {
@@ -70,7 +71,6 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
     const openNewAgent = useBuilderDialogsStore(s => s.openNewAgent)
     const openLibrary = useBuilderDialogsStore(s => s.openLibrary)
-    const setNewBoxOpen = useBuilderDialogsStore(s => s.setNewBoxOpen)
     const { needsMachineReason } = useWorkspaceAccess()
     const createCoworkers = useWorkspaceFeature('createCoworkers')
     const canCreateBox = useCan('boxes.create')
@@ -101,15 +101,17 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     return (
         <aside className="flex h-full min-h-0 w-full flex-col">
             {/* As tall as the chat's tabs beside it, so both lines run as one. */}
-            <div className="flex h-12 shrink-0 items-center px-2">
+            <div className="flex h-12 shrink-0 items-center gap-1 ps-2 pe-3">
                 <WorkspaceSwitcher placement="column" />
+                <span className="flex-1" />
+                <TooltipLabeled label={t('search')}>
+                    <Button variant="ghost" size="icon-sm" aria-label={t('search')} onClick={openControlCenter}>
+                        <SearchIcon className="size-4" />
+                    </Button>
+                </TooltipLabeled>
             </div>
 
             <div className="space-y-0.5 px-3 pt-2 pb-2">
-                <button type="button" onClick={openControlCenter} className={SIDEBAR_ROW}>
-                    <SearchIcon className="size-4 shrink-0" />
-                    <span className="truncate">{t('search')}</span>
-                </button>
                 <WorkspaceInbox trigger="row" />
                 {createCoworkers && (
                     <TooltipDisabledReason reason={needsMachineReason ?? undefined} className="flex w-full rounded-md">
@@ -124,24 +126,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
             <div className="flex items-center gap-1 pt-2 pe-3 pb-1 ps-5">
                 <h2 className="text-xs font-medium text-muted-foreground">{t('label')}</h2>
                 <span className="flex-1" />
-                {createCoworkers && (
-                    <>
-                        <TooltipDisabledReason reason={canCreateBox ? undefined : tErrors('missingPermission')}>
-                            <TooltipLabeled label={t('newBox')}>
-                                <Button variant="ghost" size="icon-sm" aria-label={t('newBox')} disabled={!canCreateBox} onClick={() => setNewBoxOpen(true)}>
-                                    <BoxIcon className="size-4" />
-                                </Button>
-                            </TooltipLabeled>
-                        </TooltipDisabledReason>
-                        <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
-                            <TooltipLabeled label={tBuilder('newCoworker')}>
-                                <Button variant="ghost" size="icon-sm" aria-label={tBuilder('newCoworker')} disabled={!!needsMachineReason} onClick={openNewAgent}>
-                                    <PlusIcon className="size-4" />
-                                </Button>
-                            </TooltipLabeled>
-                        </TooltipDisabledReason>
-                    </>
-                )}
+                {createCoworkers && <SidebarCreateMenu newBoxReason={canCreateBox ? null : tErrors('missingPermission')} />}
             </div>
 
             <nav ref={setListElement} aria-label={t('label')} className="me-2 min-h-0 flex-1 overflow-y-auto ps-2" style={{ maskImage: listFade, WebkitMaskImage: listFade }}>

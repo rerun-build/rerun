@@ -8,6 +8,7 @@
         "label": "Coworkeri",
         "search": "Căutați",
         "templates": "Șabloane",
+        "fromTemplate": "Dintr-un șablon",
         "empty": "Niciun coworker încă",
         "newBox": "Box nou",
         "emptyBox": "Niciun coworker",

@@ -8,6 +8,7 @@
         "label": "Coworkers",
         "search": "Rechercher",
         "templates": "Templates",
+        "fromTemplate": "Depuis un template",
         "empty": "Aucun coworker pour l'instant",
         "newBox": "Nouvelle Box",
         "emptyBox": "Aucun coworker",

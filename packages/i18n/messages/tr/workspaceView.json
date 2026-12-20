@@ -8,6 +8,7 @@
         "label": "Coworker'lar",
         "search": "Ara",
         "templates": "Şablonlar",
+        "fromTemplate": "Şablondan",
         "empty": "Henüz coworker yok",
         "newBox": "Yeni Box",
         "emptyBox": "Coworker yok",

@@ -8,6 +8,7 @@
         "label": "동료",
         "search": "검색",
         "templates": "템플릿",
+        "fromTemplate": "템플릿에서",
         "empty": "아직 동료가 없어요",
         "newBox": "새 Box",
         "emptyBox": "동료 없음",

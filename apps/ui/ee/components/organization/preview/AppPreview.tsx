@@ -84,18 +84,18 @@ function Sidebar({ brand }: { brand: Brand }) {
     const locale = useLocale()
     return (
         <aside className="flex h-full w-72 shrink-0 flex-col">
-            <div className="flex h-12 shrink-0 items-center px-2">
+            <div className="flex h-12 shrink-0 items-center gap-1 ps-2 pe-3">
                 <span className="flex h-8 max-w-full min-w-0 items-center gap-2 rounded-md px-1.5 text-sm font-medium">
                     <SquareLogo name={brand.name} iconUrl={brand.iconUrl} className="size-6 rounded-md" />
                     <span className="truncate">{brand.name}</span>
                     <ChevronDownIcon className="size-3.5 shrink-0 text-muted-foreground" />
                 </span>
+                <span className="flex-1" />
+                <span role="img" aria-label={t('search')} className="flex size-8 items-center justify-center text-muted-foreground">
+                    <SearchIcon className="size-4" />
+                </span>
             </div>
             <div className="space-y-0.5 px-3 pt-2 pb-2 text-sm text-muted-foreground">
-                <p className="flex h-8 items-center gap-2 px-2">
-                    <SearchIcon className="size-4" />
-                    {t('search')}
-                </p>
                 <p className="flex h-8 items-center gap-2 px-2">
                     <InboxIcon className="size-4" />
                     {t('inbox')}

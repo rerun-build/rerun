@@ -8,6 +8,7 @@
         "label": "コワーカー",
         "search": "検索",
         "templates": "テンプレート",
+        "fromTemplate": "テンプレートから",
         "empty": "コワーカーはまだいません",
         "newBox": "新しいBox",
         "emptyBox": "コワーカーなし",

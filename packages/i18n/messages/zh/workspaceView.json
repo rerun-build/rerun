@@ -8,6 +8,7 @@
         "label": "同事",
         "search": "搜索",
         "templates": "模板",
+        "fromTemplate": "从模板创建",
         "empty": "暂无同事",
         "newBox": "新建 Box",
         "emptyBox": "暂无同事",
