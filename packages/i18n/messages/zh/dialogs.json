@@ -351,8 +351,10 @@
     },
     "apiKeys": {
         "title": "API 密钥",
-        "connectSection": "连接客户端",
-        "keysSection": "密钥",
+        "connectSection": "连接 MCP 客户端",
+        "connectDescription": "Claude、ChatGPT、Cursor 或其他工具可使用此工作区的密钥在 {brand} 中操作。",
+        "keysSection": "API 密钥",
+        "keysDescription": "{count, plural, =0 {每个密钥都按其权限操作，请像密码一样妥善保管。} other {# 个密钥 · 每个密钥都按其权限操作，请像密码一样妥善保管。}}",
         "docsLink": "API 密钥",
         "newKey": {
             "open": "新建密钥",
@@ -396,10 +398,13 @@
         },
         "revoked": "已撤销 {name}",
         "adminOnly": "只有管理员可以管理 API 密钥",
-        "empty": "还没有密钥。请像对待密码一样对待密钥：它以你的权限执行操作。",
-        "lastUsed": "使用于 {time}",
+        "empty": "还没有密钥。",
         "neverUsed": "从未使用",
-        "revokeThisKey": "撤销此密钥",
+        "usedAgo": "{time}使用",
+        "neverUsedFor": "{days, plural, other {# 天}}内未使用",
+        "createdBy": "由 {name} 于 {date} 创建",
+        "revokeOne": "撤销",
+        "revokeNamed": "撤销 {name}",
         "created": {
             "warning": "请立即复制此密钥。它不会再次显示。",
             "copyKey": "复制密钥",
@@ -415,7 +420,8 @@
     "webhooks": {
         "title": "Webhook",
         "adminOnly": "只有管理员可以管理 Webhook",
-        "endpointsSection": "端点",
+        "endpointsSection": "您的端点",
+        "endpointsDescription": "当您选择的事件发生时，{brand} 会向每个 URL 发送带签名的 POST 请求。",
         "emptyTitle": "还没有 Webhook",
         "emptyDescription": "运行结束或同事需要您时，在您的服务器、Slack 或手机上收到一个 POST。",
         "docsLink": "Webhook 的工作原理",
@@ -425,7 +431,15 @@
             "never": "尚无投递",
             "paused": "已暂停"
         },
-        "rowSummary": "{host} · {count, plural, other {# 个事件}} · {coworkers}",
+        "rowScope": "{count, plural, other {# 个事件}} · {coworkers}",
+        "last": {
+            "delivered": "最近发送：{time} · {code}",
+            "pending": "{time}已发送 · 等待响应",
+            "retrying": "{time}失败 · {code} · 下次重试：{when}",
+            "retryingSoon": "{time}失败 · {code} · 正在重试",
+            "failed": "{time}放弃，已尝试 {attempts} 次 · {code}",
+            "paused": "已暂停：不会发送任何内容"
+        },
         "toggle": "发送到 {name}",
         "paused": "{name} 已暂停",
         "resumed": "{name} 已开启",
@@ -443,13 +457,14 @@
         },
         "detail": {
             "secretSection": "签名密钥",
-            "secretHelp": "用它校验 {header} 标头，方式与校验 Stripe 的签名相同。",
+            "secretHelp": "用它校验每次投递的 <mono>{header}</mono> 标头，可证明投递来自 {brand}。",
             "showSecret": "显示密钥",
             "hideSecret": "隐藏密钥",
             "copySecret": "复制密钥",
             "secretCopied": "密钥已复制",
             "rotate": "轮换",
             "deliveriesSection": "最近投递",
+            "deliveriesDescription": "投递失败时，{brand} 会在 {hours} 小时内重试。",
             "sendTest": "发送测试",
             "testSent": "测试事件已发送",
             "noDeliveries": "尚未发送任何内容。发送一个测试事件即可在此查看。",
@@ -463,9 +478,12 @@
             "redelivered": "已重新发送",
             "testEvent": "测试事件",
             "coworkersSection": "同事",
+            "coworkersDescription": "仅发送这些同事的事件。",
             "eventsSection": "事件",
+            "eventsDescription": "触发投递的事件。",
             "delete": "删除",
-            "deleteTitle": "删除此 Webhook"
+            "deleteTitle": "删除此 Webhook",
+            "deleteDescription": "它将不再接收任何内容，其投递日志也会一并删除。"
         },
         "delete": {
             "title": "删除此 Webhook？",

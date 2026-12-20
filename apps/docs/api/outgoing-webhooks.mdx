@@ -18,7 +18,7 @@ Open the workspace pill, then **Settings**, then **Webhooks** (under **Developer
 
 Only an admin of the workspace sees and manages webhooks. On Rerun Cloud, they come with an active subscription, like [API keys](/api/authentication).
 
-A workspace holds up to 20 webhooks. The switch of each row pauses it: a paused webhook receives no new event.
+A workspace holds up to 20 webhooks. The switch of each row pauses it: a paused webhook receives no new event. **Delete this webhook**, at the bottom of its page, removes it for good, with its delivery log.
 
 ## What Rerun sends
 
@@ -109,7 +109,7 @@ The page of a webhook lists its last 20 deliveries: the answer code (or **Timed 
 - **Send a test** sends a `webhook.test` event, whatever the webhook listens to, paused or not.
 - **Send again** delivers the same event once more, with the same `id`.
 
-Each row of the list shows how the webhook is doing: **Healthy** when its last delivery went through, **Failing** when it failed or waits for its next attempt, **No deliveries yet**, or **Paused**.
+Each row of the list shows how the webhook is doing: **Healthy** when its last delivery went through, **Failing** when it failed or waits for its next attempt, **No deliveries yet**, or **Paused**. The line under it says how its last delivery went: when it was sent and the answer code, or, when it failed, when the next attempt comes, or that Rerun gave up after the 5 attempts. A failing webhook says it in red.
 
 Rerun keeps events and their deliveries for 30 days.
 

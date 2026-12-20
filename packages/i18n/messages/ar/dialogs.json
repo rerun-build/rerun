@@ -351,8 +351,10 @@
     },
     "apiKeys": {
         "title": "مفاتيح API",
-        "connectSection": "ربط عميل",
-        "keysSection": "المفاتيح",
+        "connectSection": "ربط عميل MCP",
+        "connectDescription": "يعمل Claude أو ChatGPT أو Cursor أو أي أداة أخرى في {brand} بمفتاح من مساحة العمل هذه.",
+        "keysSection": "مفاتيح API",
+        "keysDescription": "{count, plural, =0 {يعمل كل مفتاح بصلاحياته: تعامل معه ككلمة مرور.} zero {# مفتاح · يعمل كل منها بصلاحياته: تعامل معها ككلمات مرور.} one {مفتاح واحد · يعمل بصلاحياته: تعامل معه ككلمة مرور.} two {مفتاحان · يعمل كل منهما بصلاحياته: تعامل معهما ككلمتي مرور.} few {# مفاتيح · يعمل كل منها بصلاحياته: تعامل معها ككلمات مرور.} many {# مفتاحًا · يعمل كل منها بصلاحياته: تعامل معها ككلمات مرور.} other {# مفتاح · يعمل كل منها بصلاحياته: تعامل معها ككلمات مرور.}}",
         "docsLink": "مفاتيح API",
         "newKey": {
             "open": "مفتاح جديد",
@@ -396,10 +398,13 @@
         },
         "revoked": "تم إبطال {name}",
         "adminOnly": "لا يمكن إدارة مفاتيح API إلا لمشرف",
-        "empty": "لا يوجد مفتاح بعد. تعامل مع المفتاح ككلمة مرور: فهو يعمل بصلاحياتك.",
-        "lastUsed": "استُخدم {time}",
+        "empty": "لا يوجد مفتاح بعد.",
         "neverUsed": "لم يُستخدم قط",
-        "revokeThisKey": "إبطال هذا المفتاح",
+        "usedAgo": "استُخدم {time}",
+        "neverUsedFor": "لم يُستخدم منذ {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
+        "createdBy": "أنشأه {name} في {date}",
+        "revokeOne": "إبطال",
+        "revokeNamed": "إبطال {name}",
         "created": {
             "warning": "انسخ هذا المفتاح الآن. لن يظهر مرة أخرى.",
             "copyKey": "نسخ المفتاح",
@@ -415,7 +420,8 @@
     "webhooks": {
         "title": "خطافات الويب",
         "adminOnly": "لا يمكن إدارة خطافات الويب إلا لمشرف",
-        "endpointsSection": "نقاط النهاية",
+        "endpointsSection": "نقاط النهاية الخاصة بك",
+        "endpointsDescription": "يرسل {brand} طلب POST موقّعًا إلى كل عنوان URL عند وقوع حدث اخترته.",
         "emptyTitle": "لا يوجد خطاف ويب بعد",
         "emptyDescription": "استقبل طلب POST على خادمك أو في Slack أو على هاتفك عندما ينتهي تشغيل أو يحتاج إليك زميل.",
         "docsLink": "كيف تعمل خطافات الويب",
@@ -425,7 +431,15 @@
             "never": "لا عمليات تسليم بعد",
             "paused": "متوقف مؤقتًا"
         },
-        "rowSummary": "{host} · {count, plural, zero {# حدث} one {حدث واحد} two {حدثان} few {# أحداث} many {# حدثًا} other {# حدث}} · {coworkers}",
+        "rowScope": "{count, plural, zero {# حدث} one {حدث واحد} two {حدثان} few {# أحداث} many {# حدثًا} other {# حدث}} · {coworkers}",
+        "last": {
+            "delivered": "آخر إرسال {time} · {code}",
+            "pending": "أُرسل {time} · في انتظار الرد",
+            "retrying": "فشل {time} · {code} · المحاولة التالية {when}",
+            "retryingSoon": "فشل {time} · {code} · جارٍ إعادة المحاولة",
+            "failed": "توقف {time} بعد {attempts} محاولات · {code}",
+            "paused": "متوقف مؤقتًا: لا يُرسَل شيء"
+        },
         "toggle": "الإرسال إلى {name}",
         "paused": "تم إيقاف {name} مؤقتًا",
         "resumed": "تم تفعيل {name}",
@@ -443,13 +457,14 @@
         },
         "detail": {
             "secretSection": "سر التوقيع",
-            "secretHelp": "تحقق به من ترويسة {header}، كما تتحقق من ترويسة Stripe.",
+            "secretHelp": "تحقق به من ترويسة <mono>{header}</mono> في كل عملية تسليم: فهي تثبت أن التسليم صادر من {brand}.",
             "showSecret": "إظهار السر",
             "hideSecret": "إخفاء السر",
             "copySecret": "نسخ السر",
             "secretCopied": "تم نسخ السر",
             "rotate": "تدوير",
             "deliveriesSection": "عمليات التسليم الأخيرة",
+            "deliveriesDescription": "يعيد {brand} محاولة أي عملية تسليم تفشل، لمدة {hours} ساعات.",
             "sendTest": "إرسال اختبار",
             "testSent": "تم إرسال حدث الاختبار",
             "noDeliveries": "لم يُرسَل شيء بعد. أرسل حدث اختبار لتراه هنا.",
@@ -463,9 +478,12 @@
             "redelivered": "تمت إعادة الإرسال",
             "testEvent": "حدث اختبار",
             "coworkersSection": "الزملاء",
+            "coworkersDescription": "لا تُرسَل إلا أحداث هؤلاء الزملاء.",
             "eventsSection": "الأحداث",
+            "eventsDescription": "ما يُطلق عملية التسليم.",
             "delete": "حذف",
-            "deleteTitle": "حذف خطاف الويب هذا"
+            "deleteTitle": "حذف خطاف الويب هذا",
+            "deleteDescription": "لن يستقبل أي شيء بعد الآن، وسيُحذف سجل عمليات التسليم الخاص به معه."
         },
         "delete": {
             "title": "حذف خطاف الويب هذا؟",

@@ -33,6 +33,9 @@ const RECENT_DELIVERIES = 20
 
 export type WebhookHealth = 'ok' | 'failing' | 'never'
 
+// `attemptedAt`: when its last try went out, or when it gave up; a delivery is one row updated at each try.
+type WebhookLastDelivery = { status: WebhookDeliveryStatus; code: number | null; attemptedAt: string; nextAttemptAt: string | null }
+
 export type WebhookView = {
     id: string
     name: string
@@ -42,6 +45,7 @@ export type WebhookView = {
     agentIds: string[] | null
     enabled: boolean
     health: WebhookHealth
+    lastDelivery: WebhookLastDelivery | null
 }
 
 export type WebhookDeliveryView = {
@@ -63,13 +67,31 @@ export type WebhookDetail = WebhookView & { secret: string; deliveries: WebhookD
 
 export type WebhookInput = { name: string; url: string; events: string[]; agentIds: string[] | null }
 
-function healthOf(last: { status: string } | undefined): WebhookHealth {
+const LAST_DELIVERY_COLUMNS = ['status', 'response_code', 'next_attempt_at', 'created_at', 'finished_at', 'signed_at'] as const
+
+type LastDeliveryRow = { status: string; response_code: number | null; next_attempt_at: string | null; created_at: string; finished_at: string | null; signed_at: number | null }
+
+function attemptedAtOf(last: LastDeliveryRow): string {
+    if (last.finished_at) return last.finished_at
+    return last.signed_at ? new Date(last.signed_at * 1000).toISOString() : last.created_at
+}
+
+function healthOf(last: LastDeliveryRow | undefined): WebhookHealth {
     if (!last) return 'never'
     return last.status === 'delivered' || last.status === 'pending' ? 'ok' : 'failing'
 }
 
-function toView(endpoint: { id: string; name: string; url: string; events: string[]; agent_ids: string[] | null; enabled: boolean }, last: { status: string } | undefined): WebhookView {
-    return { id: endpoint.id, name: endpoint.name, url: endpoint.url, events: endpoint.events, agentIds: endpoint.agent_ids, enabled: endpoint.enabled, health: healthOf(last) }
+function toView(endpoint: { id: string; name: string; url: string; events: string[]; agent_ids: string[] | null; enabled: boolean }, last: LastDeliveryRow | undefined): WebhookView {
+    return {
+        id: endpoint.id,
+        name: endpoint.name,
+        url: endpoint.url,
+        events: endpoint.events,
+        agentIds: endpoint.agent_ids,
+        enabled: endpoint.enabled,
+        health: healthOf(last),
+        lastDelivery: last ? { status: last.status as WebhookDeliveryStatus, code: last.response_code, attemptedAt: attemptedAtOf(last), nextAttemptAt: last.next_attempt_at } : null,
+    }
 }
 
 async function requireEntitled(ctx: WorkspaceContext): Promise<void> {
@@ -105,11 +127,11 @@ export async function listWebhooksAction(): Promise<ActionResult<{ webhooks: Web
     }
 }
 
-async function lastDeliveries(ctx: WorkspaceContext, endpointIds: string[]): Promise<Map<string, { status: string }>> {
-    const last = new Map<string, { status: string }>()
+async function lastDeliveries(ctx: WorkspaceContext, endpointIds: string[]): Promise<Map<string, LastDeliveryRow>> {
+    const last = new Map<string, LastDeliveryRow>()
     await Promise.all(
         endpointIds.map(async endpointId => {
-            const { data } = await selectMany(ctx.supabase, 'webhook_deliveries', ['status', 'created_at'] as const, { endpoint_id: endpointId }, { column: 'created_at', ascending: false }, 1)
+            const { data } = await selectMany(ctx.supabase, 'webhook_deliveries', LAST_DELIVERY_COLUMNS, { endpoint_id: endpointId }, { column: 'created_at', ascending: false }, 1)
             if (data?.[0]) last.set(endpointId, data[0])
         }),
     )
@@ -125,7 +147,7 @@ export async function getWebhookAction(id: string): Promise<ActionResult<{ webho
         const { data: rows } = await selectMany(
             ctx.supabase,
             'webhook_deliveries',
-            ['id', 'event_id', 'status', 'response_code', 'attempt', 'duration_ms', 'signed_at', 'next_attempt_at', 'created_at'] as const,
+            ['id', 'event_id', 'status', 'response_code', 'attempt', 'duration_ms', 'signed_at', 'finished_at', 'next_attempt_at', 'created_at'] as const,
             { endpoint_id: id },
             { column: 'created_at', ascending: false },
             RECENT_DELIVERIES,

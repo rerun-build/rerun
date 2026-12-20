@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
-import { WEBHOOK_SIGNATURE_HEADER } from '@rerun/contracts'
+import { WEBHOOK_RETRY_MINUTES, WEBHOOK_SIGNATURE_HEADER } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
@@ -25,10 +25,9 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DocsLink } from '@/components/ui/docs-link'
 import { PanelSection } from '@/components/ui/panel-list'
-import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
-import { PlusIcon, SendIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
+import { PlusIcon, SendIcon, WebhookIcon } from '@/lib/icons'
 import { sameEntries } from '@/lib/utils'
 import { UnsavedChangesBar } from '@rerun/ui/forms'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
@@ -44,6 +43,8 @@ type Page = { key: 'list' } | { key: 'new' } | { key: 'detail'; id: string }
 
 // A delivery still being sent shows its answer a moment later: the log is read again until it has one.
 const PENDING_REFRESH_MS = 2500
+
+const RETRY_HOURS = Math.round(WEBHOOK_RETRY_MINUTES.reduce((sum, minutes) => sum + minutes, 0) / 60)
 
 // The Webhooks tab of the API & MCP page. The signing secret shown in clear goes away with the page,
 // like a fresh API key.
@@ -177,7 +178,7 @@ export function WebhooksPage() {
                         }}
                     />
                 ) : (
-                    <div className="space-y-4 p-4">
+                    <div className="flex min-w-0 flex-col gap-6 p-4">
                         {page.key === 'new' ? (
                             <NewWebhookForm onCancel={backToList} onCreate={create} />
                         ) : page.key === 'detail' ? (
@@ -185,6 +186,7 @@ export function WebhooksPage() {
                         ) : (
                             <PanelSection
                                 label={t('endpointsSection')}
+                                description={t('endpointsDescription')}
                                 aside={
                                     <Button size="sm" variant="outline" onClick={() => setPage({ key: 'new' })}>
                                         <PlusIcon />
@@ -281,13 +283,16 @@ function WebhookDetailPage({
 
     return (
         <>
-            <div className="space-y-4 p-4">
-                <PanelSection label={t('secretSection')}>
+            <div className="flex min-w-0 flex-col gap-6 p-4">
+                <PanelSection
+                    label={t('secretSection')}
+                    description={t.rich('secretHelp', { header: WEBHOOK_SIGNATURE_HEADER, mono: chunks => <span className="font-mono">{chunks}</span> })}
+                >
                     <SigningSecret secret={webhook.secret} onRotate={onRotate} />
-                    <p className="px-1 text-xs text-muted-foreground">{t('secretHelp', { header: WEBHOOK_SIGNATURE_HEADER })}</p>
                 </PanelSection>
                 <PanelSection
                     label={t('deliveriesSection')}
+                    description={t('deliveriesDescription', { hours: RETRY_HOURS })}
                     aside={
                         <Button size="sm" variant="outline" disabled={busy} onClick={onSendTest}>
                             <SendIcon />
@@ -298,16 +303,16 @@ function WebhookDetailPage({
                     {/* Keyed by the newest delivery: one that just arrived opens, like the first one shown. */}
                     <DeliveryLog key={webhook.deliveries[0]?.id ?? 'none'} deliveries={webhook.deliveries} onRedeliver={onRedeliver} />
                 </PanelSection>
-                <PanelSection label={t('coworkersSection')}>
+                <PanelSection label={t('coworkersSection')} description={t('coworkersDescription')}>
                     <CoworkerSelect value={scope} onChange={setScope} />
                 </PanelSection>
-                <PanelSection label={t('eventsSection')}>
+                <PanelSection label={t('eventsSection')} description={t('eventsDescription')}>
                     <EventPicker selected={events} onChange={setEvents} />
                 </PanelSection>
-                <PanelRow
-                    icon={Trash2Icon}
-                    title={t('deleteTitle')}
-                    actions={
+                <PanelSection
+                    label={t('deleteTitle')}
+                    description={t('deleteDescription')}
+                    aside={
                         <Button variant="outline" size="sm" className="text-destructive hover:text-destructive" disabled={busy} onClick={onDelete}>
                             {t('delete')}
                         </Button>

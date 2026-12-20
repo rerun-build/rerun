@@ -351,8 +351,10 @@
     },
     "apiKeys": {
         "title": "API ключове",
-        "connectSection": "Свързване на клиент",
-        "keysSection": "Ключове",
+        "connectSection": "Свързване на MCP клиент",
+        "connectDescription": "Claude, ChatGPT, Cursor или друг инструмент работи в {brand} с ключ на това работно пространство.",
+        "keysSection": "API ключове",
+        "keysDescription": "{count, plural, =0 {Всеки ключ работи със своя достъп: пази го като парола.} one {# ключ · работи със своя достъп: пази го като парола.} other {# ключа · всеки работи със своя достъп: пази ги като пароли.}}",
         "docsLink": "API ключове",
         "newKey": {
             "open": "Нов ключ",
@@ -396,10 +398,13 @@
         },
         "revoked": "{name} е отнет",
         "adminOnly": "API ключовете се управляват от админ",
-        "empty": "Още няма ключ. Пази го като парола: действа с твоя достъп.",
-        "lastUsed": "Ползван {time}",
-        "neverUsed": "Никога ползван",
-        "revokeThisKey": "Отнемане на ключа",
+        "empty": "Още няма ключ.",
+        "neverUsed": "неизползван",
+        "usedAgo": "използван {time}",
+        "neverUsedFor": "неизползван от {days, plural, one {# ден} other {# дни}}",
+        "createdBy": "създаден от {name} на {date}",
+        "revokeOne": "Отмяна",
+        "revokeNamed": "Отмяна на {name}",
         "created": {
             "warning": "Копирай ключа сега. Повече няма да се покаже.",
             "copyKey": "Копиране на ключа",
@@ -415,7 +420,8 @@
     "webhooks": {
         "title": "Уебхукове",
         "adminOnly": "Уебхуковете се управляват от админ",
-        "endpointsSection": "Крайни точки",
+        "endpointsSection": "Твоите адреси",
+        "endpointsDescription": "{brand} праща подписан POST към всеки URL при избрано от теб събитие.",
         "emptyTitle": "Още няма уебхук",
         "emptyDescription": "Получавай POST на сървъра си, в Slack или на телефона, когато изпълнение приключи или колега има нужда от теб.",
         "docsLink": "Как работят уебхуковете",
@@ -425,7 +431,15 @@
             "never": "Няма доставки",
             "paused": "На пауза"
         },
-        "rowSummary": "{host} · {count, plural, one {# събитие} other {# събития}} · {coworkers}",
+        "rowScope": "{count, plural, one {# събитие} other {# събития}} · {coworkers}",
+        "last": {
+            "delivered": "Последно пратен {time} · {code}",
+            "pending": "Пратен {time} · чака отговор",
+            "retrying": "Неуспешен {time} · {code} · пак {when}",
+            "retryingSoon": "Неуспешен {time} · {code} · опитва пак",
+            "failed": "Спрян {time} след {attempts} опита · {code}",
+            "paused": "На пауза: нищо не се праща"
+        },
         "toggle": "Изпращане към {name}",
         "paused": "{name} е на пауза",
         "resumed": "{name} е включен",
@@ -443,13 +457,14 @@
         },
         "detail": {
             "secretSection": "Таен ключ за подпис",
-            "secretHelp": "Проверявай хедъра {header} с него, както проверяваш този на Stripe.",
+            "secretHelp": "Провери с него заглавката <mono>{header}</mono> на всяка доставка: тя доказва, че доставката идва от {brand}.",
             "showSecret": "Показване на ключа",
             "hideSecret": "Скриване на ключа",
             "copySecret": "Копиране на ключа",
             "secretCopied": "Ключът е копиран",
             "rotate": "Подмяна",
             "deliveriesSection": "Последни доставки",
+            "deliveriesDescription": "{brand} повтаря неуспешна доставка в продължение на {hours} часа.",
             "sendTest": "Тестово изпращане",
             "testSent": "Тестът е изпратен",
             "noDeliveries": "Още нищо не е изпратено. Прати тестово събитие, за да се покаже тук.",
@@ -463,9 +478,12 @@
             "redelivered": "Изпратено отново",
             "testEvent": "Тестово събитие",
             "coworkersSection": "Колеги",
+            "coworkersDescription": "Пращат се само събитията на тези колеги.",
             "eventsSection": "Събития",
+            "eventsDescription": "Какво задейства доставка.",
             "delete": "Изтриване",
-            "deleteTitle": "Изтриване на този уебхук"
+            "deleteTitle": "Изтриване на този уебхук",
+            "deleteDescription": "Вече не получава нищо, а дневникът на доставките му се изтрива."
         },
         "delete": {
             "title": "Да се изтрие ли този уебхук?",

@@ -7,7 +7,6 @@ import { DocsLink } from '@/components/ui/docs-link'
 import { Field } from '@/components/ui/field'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { KEY_PLACEHOLDER, mcpClientDocs, mcpClientSnippets, mcpServerName, type McpClientId, type McpSnippet } from '@/lib/mcp/connect'
-import { Stripes } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -21,10 +20,9 @@ export function McpSnippets({ mcpUrl, apiKey = KEY_PLACEHOLDER }: { mcpUrl: stri
     const labelOf = (snippet: McpSnippet) => (typeof snippet.label === 'string' ? tConnect(`labels.${snippet.label}`) : snippet.label.file)
 
     return (
-        <div className="min-w-0 overflow-hidden rounded-lg border border-border/60 bg-muted/20">
-            <div className="relative overflow-hidden border-b border-border/60 bg-muted/30 px-3 py-2.5">
-                <Stripes />
-                <McpClientPicker value={client} onChange={setClient} className="relative" />
+        <div className="min-w-0 rounded-xl bg-muted/50">
+            <div className="px-3 pt-3">
+                <McpClientPicker value={client} onChange={setClient} />
             </div>
 
             <div className="space-y-2.5 p-3">

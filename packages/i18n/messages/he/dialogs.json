@@ -351,8 +351,10 @@
     },
     "apiKeys": {
         "title": "מפתחות API",
-        "connectSection": "לחבר לקוח",
-        "keysSection": "מפתחות",
+        "connectSection": "לחבר לקוח MCP",
+        "connectDescription": "Claude, ChatGPT, Cursor או כלי אחר פועלים ב-{brand} עם מפתח של סביבת העבודה הזו.",
+        "keysSection": "מפתחות API",
+        "keysDescription": "{count, plural, =0 {כל מפתח פועל עם הגישה שלו: יש להתייחס אליו כמו לסיסמה.} one {מפתח אחד · הוא פועל עם הגישה שלו: יש להתייחס אליו כמו לסיסמה.} two {שני מפתחות · כל אחד פועל עם הגישה שלו: יש להתייחס אליהם כמו לסיסמאות.} other {# מפתחות · כל אחד פועל עם הגישה שלו: יש להתייחס אליהם כמו לסיסמאות.}}",
         "docsLink": "מפתחות API",
         "newKey": {
             "open": "מפתח חדש",
@@ -396,10 +398,13 @@
         },
         "revoked": "{name} בוטל",
         "adminOnly": "רק מנהל יכול לנהל מפתחות API",
-        "empty": "עדיין אין מפתח. יש להתייחס למפתח כמו לסיסמה: הוא פועל עם הגישה שלך.",
-        "lastUsed": "שימוש אחרון {time}",
+        "empty": "עדיין אין מפתח.",
         "neverUsed": "לא היה בשימוש",
-        "revokeThisKey": "לבטל את המפתח הזה",
+        "usedAgo": "שימוש אחרון {time}",
+        "neverUsedFor": "לא היה בשימוש כבר {days, plural, one {יום אחד} two {יומיים} other {# ימים}}",
+        "createdBy": "נוצר על ידי {name} ב-{date}",
+        "revokeOne": "לבטל",
+        "revokeNamed": "לבטל את {name}",
         "created": {
             "warning": "יש להעתיק את המפתח עכשיו. הוא לא יוצג שוב.",
             "copyKey": "להעתיק את המפתח",
@@ -415,7 +420,8 @@
     "webhooks": {
         "title": "וובהוקים",
         "adminOnly": "רק מנהל יכול לנהל וובהוקים",
-        "endpointsSection": "נקודות קצה",
+        "endpointsSection": "נקודות הקצה שלך",
+        "endpointsDescription": "{brand} שולח POST חתום לכל URL כשמתרחש אירוע שבחרת.",
         "emptyTitle": "עדיין אין וובהוק",
         "emptyDescription": "לקבל POST בשרת שלך, ב-Slack או בטלפון כשהרצה מסתיימת או כשעמית צריך אותך.",
         "docsLink": "איך וובהוקים עובדים",
@@ -425,7 +431,15 @@
             "never": "עדיין אין שליחות",
             "paused": "מושהה"
         },
-        "rowSummary": "{host} · {count, plural, one {אירוע אחד} two {שני אירועים} other {# אירועים}} · {coworkers}",
+        "rowScope": "{count, plural, one {אירוע אחד} two {שני אירועים} other {# אירועים}} · {coworkers}",
+        "last": {
+            "delivered": "נשלח לאחרונה {time} · {code}",
+            "pending": "נשלח {time} · ממתין לתשובה",
+            "retrying": "נכשל {time} · {code} · הניסיון הבא {when}",
+            "retryingSoon": "נכשל {time} · {code} · מנסה שוב",
+            "failed": "הופסק {time} אחרי {attempts} ניסיונות · {code}",
+            "paused": "מושהה: שום דבר לא נשלח"
+        },
         "toggle": "לשלוח אל {name}",
         "paused": "{name} מושהה",
         "resumed": "{name} פעיל",
@@ -443,13 +457,14 @@
         },
         "detail": {
             "secretSection": "סוד חתימה",
-            "secretHelp": "יש לבדוק איתו את הכותרת {header}, כמו שבודקים את זו של Stripe.",
+            "secretHelp": "יש לבדוק איתו את הכותרת <mono>{header}</mono> של כל שליחה: היא מוכיחה שהשליחה מגיעה מ-{brand}.",
             "showSecret": "להציג את הסוד",
             "hideSecret": "להסתיר את הסוד",
             "copySecret": "להעתיק את הסוד",
             "secretCopied": "הסוד הועתק",
             "rotate": "להחליף",
             "deliveriesSection": "שליחות אחרונות",
+            "deliveriesDescription": "{brand} מנסה שוב שליחה שנכשלה, במשך {hours} שעות.",
             "sendTest": "לשלוח בדיקה",
             "testSent": "אירוע הבדיקה נשלח",
             "noDeliveries": "עדיין לא נשלח כלום. אפשר לשלוח אירוע בדיקה כדי לראות אותו כאן.",
@@ -463,9 +478,12 @@
             "redelivered": "נשלח שוב",
             "testEvent": "אירוע בדיקה",
             "coworkersSection": "עמיתים",
+            "coworkersDescription": "רק האירועים של העמיתים האלה נשלחים.",
             "eventsSection": "אירועים",
+            "eventsDescription": "מה מפעיל שליחה.",
             "delete": "למחוק",
-            "deleteTitle": "למחוק את הוובהוק הזה"
+            "deleteTitle": "למחוק את הוובהוק הזה",
+            "deleteDescription": "הוא לא יקבל יותר שום דבר, ויומן השליחות שלו יימחק איתו."
         },
         "delete": {
             "title": "למחוק את הוובהוק הזה?",

@@ -28,7 +28,7 @@ Only an admin of the workspace sees, creates or revokes a key. For any other mem
     **API keys & MCP**, under **Developers**, lists your active keys and the connection snippets for every supported client. On Rerun Cloud, a workspace whose subscription is over opens the plan dialog from that entry instead.
   </Step>
   <Step title="Click New key">
-    The button sits on the right of the **Keys** title and opens the **New key** page.
+    The button sits on the right of the **API keys** title and opens the **New key** page.
   </Step>
   <Step title="Name the key and choose its type">
     Name it after what will hold it, for example `claude-code-laptop` or `ci`. Names are limited to 60 characters. Then pick its type, **Read only** to start with, and click **Create key**. See [Key types](#key-types).
@@ -51,7 +51,7 @@ Only an admin of the workspace sees, creates or revokes a key. For any other mem
 | Active keys per workspace | 20 |
 | Storage | SHA-256 hash. The first 12 characters are kept in clear so you can tell keys apart in the list |
 
-The key list shows each key by its name and its type, plus when it was last used, so you can spot one that nothing calls anymore.
+The key list shows each key by its name and its type, the start of the key, when it was last used and who created it on which day. A key nothing has used for 30 days or more is marked in orange, so you can spot one that nothing calls anymore.
 
 ## Keys created by an app
 
@@ -59,7 +59,7 @@ Claude Desktop, claude.ai and the ChatGPT app sign in by OAuth instead of taking
 
 ## Revoke a key
 
-Open **API keys & MCP** again and click **Revoke this key** on the row. Revocation takes effect immediately: the next request with that key gets a `401`.
+Open **API keys & MCP** again and click **Revoke** on its row, then confirm. Revocation takes effect immediately: the next request with that key gets a `401`.
 
 A key never expires, so rotate deliberately: create the replacement, update whatever holds the old key, then revoke.
 

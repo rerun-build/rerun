@@ -351,8 +351,10 @@
     },
     "apiKeys": {
         "title": "API-ключі",
-        "connectSection": "Підключити клієнт",
-        "keysSection": "Ключі",
+        "connectSection": "Підключити MCP-клієнт",
+        "connectDescription": "Claude, ChatGPT, Cursor або інший інструмент діє в {brand} із ключем цього робочого простору.",
+        "keysSection": "API-ключі",
+        "keysDescription": "{count, plural, =0 {Кожен ключ діє зі своїм доступом: бережіть його як пароль.} one {# ключ · він діє зі своїм доступом: бережіть його як пароль.} few {# ключі · кожен діє зі своїм доступом: бережіть їх як паролі.} many {# ключів · кожен діє зі своїм доступом: бережіть їх як паролі.} other {# ключа · кожен діє зі своїм доступом: бережіть їх як паролі.}}",
         "docsLink": "API-ключі",
         "newKey": {
             "open": "Новий ключ",
@@ -396,10 +398,13 @@
         },
         "revoked": "Ключ {name} відкликано",
         "adminOnly": "Лише адміністратор може керувати API-ключами",
-        "empty": "Ключів ще немає. Бережіть ключ як пароль: він діє з вашим доступом.",
-        "lastUsed": "Використано {time}",
-        "neverUsed": "Не використовувався",
-        "revokeThisKey": "Відкликати цей ключ",
+        "empty": "Ключів ще немає.",
+        "neverUsed": "не використовувався",
+        "usedAgo": "використано {time}",
+        "neverUsedFor": "не використовувався вже {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}",
+        "createdBy": "створено {date}, автор: {name}",
+        "revokeOne": "Відкликати",
+        "revokeNamed": "Відкликати {name}",
         "created": {
             "warning": "Скопіюйте цей ключ зараз. Його більше ніколи не буде показано.",
             "copyKey": "Копіювати ключ",
@@ -415,7 +420,8 @@
     "webhooks": {
         "title": "Вебхуки",
         "adminOnly": "Лише адміністратор може керувати вебхуками",
-        "endpointsSection": "Кінцеві точки",
+        "endpointsSection": "Ваші кінцеві точки",
+        "endpointsDescription": "{brand} надсилає підписаний POST на кожен URL, коли стається вибрана вами подія.",
         "emptyTitle": "Вебхуків ще немає",
         "emptyDescription": "Отримуйте POST на свій сервер, у Slack або на телефон, коли запуск завершується чи колега потребує вас.",
         "docsLink": "Як працюють вебхуки",
@@ -425,7 +431,15 @@
             "never": "Ще нічого не надіслано",
             "paused": "Призупинено"
         },
-        "rowSummary": "{host} · {count, plural, one {# подія} few {# події} many {# подій} other {# події}} · {coworkers}",
+        "rowScope": "{count, plural, one {# подія} few {# події} many {# подій} other {# події}} · {coworkers}",
+        "last": {
+            "delivered": "Востаннє надіслано {time} · {code}",
+            "pending": "Надіслано {time} · очікуємо відповіді",
+            "retrying": "Збій {time} · {code} · наступна спроба {when}",
+            "retryingSoon": "Збій {time} · {code} · пробуємо ще раз",
+            "failed": "Зупинено {time} після {attempts} спроб · {code}",
+            "paused": "Призупинено: нічого не надсилається"
+        },
         "toggle": "Надсилати до {name}",
         "paused": "Вебхук {name} призупинено",
         "resumed": "Вебхук {name} увімкнено",
@@ -443,13 +457,14 @@
         },
         "detail": {
             "secretSection": "Секрет підпису",
-            "secretHelp": "Перевіряйте ним заголовок {header} так само, як перевіряєте підпис Stripe.",
+            "secretHelp": "Перевіряйте ним заголовок <mono>{header}</mono> кожної доставки: він доводить, що доставка надходить від {brand}.",
             "showSecret": "Показати секрет",
             "hideSecret": "Приховати секрет",
             "copySecret": "Копіювати секрет",
             "secretCopied": "Секрет скопійовано",
             "rotate": "Змінити",
             "deliveriesSection": "Останні доставки",
+            "deliveriesDescription": "{brand} повторює невдалу доставку протягом {hours} год.",
             "sendTest": "Надіслати тест",
             "testSent": "Тестову подію надіслано",
             "noDeliveries": "Ще нічого не надіслано. Надішліть тестову подію, щоб побачити її тут.",
@@ -463,9 +478,12 @@
             "redelivered": "Надіслано ще раз",
             "testEvent": "Тестова подія",
             "coworkersSection": "Колеги",
+            "coworkersDescription": "Надсилаються лише події цих колег.",
             "eventsSection": "Події",
+            "eventsDescription": "Що запускає доставку.",
             "delete": "Видалити",
-            "deleteTitle": "Видалити цей вебхук"
+            "deleteTitle": "Видалити цей вебхук",
+            "deleteDescription": "Він більше нічого не отримає, і його журнал доставок зникне."
         },
         "delete": {
             "title": "Видалити цей вебхук?",

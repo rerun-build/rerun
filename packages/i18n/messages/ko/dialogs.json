@@ -351,8 +351,10 @@
     },
     "apiKeys": {
         "title": "API 키",
-        "connectSection": "클라이언트 연결",
-        "keysSection": "키",
+        "connectSection": "MCP 클라이언트 연결",
+        "connectDescription": "Claude, ChatGPT, Cursor 등의 도구가 이 워크스페이스의 키로 {brand}에서 작업해요.",
+        "keysSection": "API 키",
+        "keysDescription": "{count, plural, =0 {각 키는 자신의 권한으로 작동해요. 비밀번호처럼 다루세요.} other {키 #개 · 각 키는 자신의 권한으로 작동해요. 비밀번호처럼 다루세요.}}",
         "docsLink": "API 키",
         "newKey": {
             "open": "새 키",
@@ -396,10 +398,13 @@
         },
         "revoked": "{name} 키 해지됨",
         "adminOnly": "관리자만 API 키를 관리할 수 있어요",
-        "empty": "아직 키가 없어요. 키는 내 권한으로 작동하니 비밀번호처럼 다루세요.",
-        "lastUsed": "{time} 사용",
+        "empty": "아직 키가 없어요.",
         "neverUsed": "사용한 적 없음",
-        "revokeThisKey": "이 키 해지",
+        "usedAgo": "{time} 사용",
+        "neverUsedFor": "{days, plural, other {#일}} 동안 사용 안 함",
+        "createdBy": "{date}에 {name}님이 생성",
+        "revokeOne": "해지",
+        "revokeNamed": "{name} 해지",
         "created": {
             "warning": "지금 이 키를 복사하세요. 다시는 표시되지 않아요.",
             "copyKey": "키 복사",
@@ -415,7 +420,8 @@
     "webhooks": {
         "title": "웹훅",
         "adminOnly": "관리자만 웹훅을 관리할 수 있어요",
-        "endpointsSection": "엔드포인트",
+        "endpointsSection": "내 엔드포인트",
+        "endpointsDescription": "선택한 이벤트가 발생하면 {brand}에서 각 URL로 서명된 POST를 보내요.",
         "emptyTitle": "아직 웹훅이 없어요",
         "emptyDescription": "실행이 끝나거나 동료가 도움을 요청하면 서버, Slack 또는 휴대폰으로 POST를 받아요.",
         "docsLink": "웹훅 작동 방식",
@@ -425,7 +431,15 @@
             "never": "아직 전송 없음",
             "paused": "일시 중지됨"
         },
-        "rowSummary": "{host} · {count, plural, other {이벤트 #개}} · {coworkers}",
+        "rowScope": "{count, plural, other {이벤트 #개}} · {coworkers}",
+        "last": {
+            "delivered": "마지막 전송 {time} · {code}",
+            "pending": "{time} 전송 · 응답 대기 중",
+            "retrying": "{time} 실패 · {code} · 다음 시도 {when}",
+            "retryingSoon": "{time} 실패 · {code} · 다시 시도 중",
+            "failed": "{attempts}회 시도 후 {time} 중단 · {code}",
+            "paused": "일시 중지됨: 아무것도 보내지 않아요"
+        },
         "toggle": "{name}에 보내기",
         "paused": "{name} 일시 중지됨",
         "resumed": "{name} 켜짐",
@@ -443,13 +457,14 @@
         },
         "detail": {
             "secretSection": "서명 시크릿",
-            "secretHelp": "이 시크릿으로 {header} 헤더를 확인하세요. Stripe 서명을 확인하는 방식과 같아요.",
+            "secretHelp": "이 시크릿으로 각 전송의 <mono>{header}</mono> 헤더를 확인하세요. 전송이 {brand}에서 왔다는 증거예요.",
             "showSecret": "시크릿 보기",
             "hideSecret": "시크릿 숨기기",
             "copySecret": "시크릿 복사",
             "secretCopied": "시크릿을 복사했어요",
             "rotate": "교체",
             "deliveriesSection": "최근 전송",
+            "deliveriesDescription": "전송에 실패하면 {brand}에서 {hours}시간 동안 다시 시도해요.",
             "sendTest": "테스트 보내기",
             "testSent": "테스트 이벤트를 보냈어요",
             "noDeliveries": "아직 보낸 게 없어요. 테스트 이벤트를 보내면 여기에 표시돼요.",
@@ -463,9 +478,12 @@
             "redelivered": "다시 보냈어요",
             "testEvent": "테스트 이벤트",
             "coworkersSection": "동료",
+            "coworkersDescription": "이 동료의 이벤트만 보내요.",
             "eventsSection": "이벤트",
+            "eventsDescription": "전송을 일으키는 이벤트예요.",
             "delete": "삭제",
-            "deleteTitle": "이 웹훅 삭제"
+            "deleteTitle": "이 웹훅 삭제",
+            "deleteDescription": "더 이상 아무것도 받지 않고, 전송 기록도 함께 삭제돼요."
         },
         "delete": {
             "title": "이 웹훅을 삭제할까요?",

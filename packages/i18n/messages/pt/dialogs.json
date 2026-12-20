@@ -351,8 +351,10 @@
     },
     "apiKeys": {
         "title": "Chaves de API",
-        "connectSection": "Conectar um cliente",
-        "keysSection": "Chaves",
+        "connectSection": "Conectar um cliente MCP",
+        "connectDescription": "Claude, ChatGPT, Cursor ou outra ferramenta age no {brand} com uma chave deste workspace.",
+        "keysSection": "Chaves de API",
+        "keysDescription": "{count, plural, =0 {Cada chave age com o acesso dela: trate-a como uma senha.} one {# chave · ela age com o acesso dela: trate-a como uma senha.} other {# chaves · cada uma age com o acesso dela: trate-as como senhas.}}",
         "docsLink": "Chaves de API",
         "newKey": {
             "open": "Nova chave",
@@ -396,10 +398,13 @@
         },
         "revoked": "{name} revogada",
         "adminOnly": "Só um admin pode gerenciar as chaves de API",
-        "empty": "Nenhuma chave ainda. Trate uma chave como uma senha: ela age com o seu acesso.",
-        "lastUsed": "Usada {time}",
-        "neverUsed": "Nunca usada",
-        "revokeThisKey": "Revogar esta chave",
+        "empty": "Nenhuma chave ainda.",
+        "neverUsed": "nunca usada",
+        "usedAgo": "usada {time}",
+        "neverUsedFor": "sem uso há {days, plural, one {# dia} other {# dias}}",
+        "createdBy": "criada por {name} em {date}",
+        "revokeOne": "Revogar",
+        "revokeNamed": "Revogar {name}",
         "created": {
             "warning": "Copie esta chave agora. Ela nunca mais será mostrada.",
             "copyKey": "Copiar a chave",
@@ -415,7 +420,8 @@
     "webhooks": {
         "title": "Webhooks",
         "adminOnly": "Só um admin pode gerenciar os webhooks",
-        "endpointsSection": "Endpoints",
+        "endpointsSection": "Seus endpoints",
+        "endpointsDescription": "O {brand} envia um POST assinado para cada URL quando acontece um evento que você escolheu.",
         "emptyTitle": "Nenhum webhook ainda",
         "emptyDescription": "Receba um POST no seu servidor, no Slack ou no seu celular quando uma execução termina ou um coworker precisa de você.",
         "docsLink": "Como os webhooks funcionam",
@@ -425,7 +431,15 @@
             "never": "Nenhum envio ainda",
             "paused": "Pausado"
         },
-        "rowSummary": "{host} · {count, plural, one {# evento} other {# eventos}} · {coworkers}",
+        "rowScope": "{count, plural, one {# evento} other {# eventos}} · {coworkers}",
+        "last": {
+            "delivered": "Último envio {time} · {code}",
+            "pending": "Enviado {time} · aguardando resposta",
+            "retrying": "Falhou {time} · {code} · próxima tentativa {when}",
+            "retryingSoon": "Falhou {time} · {code} · tentando de novo",
+            "failed": "Abandonado {time} após {attempts} tentativas · {code}",
+            "paused": "Pausado: nada é enviado"
+        },
         "toggle": "Enviar para {name}",
         "paused": "{name} está pausado",
         "resumed": "{name} está ativo",
@@ -443,13 +457,14 @@
         },
         "detail": {
             "secretSection": "Segredo de assinatura",
-            "secretHelp": "Use-o para verificar o cabeçalho {header}, do mesmo jeito que você verifica o da Stripe.",
+            "secretHelp": "Use-o para verificar o cabeçalho <mono>{header}</mono> de cada envio: ele prova que o envio vem do {brand}.",
             "showSecret": "Mostrar o segredo",
             "hideSecret": "Ocultar o segredo",
             "copySecret": "Copiar o segredo",
             "secretCopied": "Segredo copiado",
             "rotate": "Trocar",
             "deliveriesSection": "Envios recentes",
+            "deliveriesDescription": "O {brand} tenta de novo um envio que falha, por {hours} horas.",
             "sendTest": "Enviar um teste",
             "testSent": "Evento de teste enviado",
             "noDeliveries": "Nada enviado ainda. Envie um evento de teste para vê-lo aqui.",
@@ -463,9 +478,12 @@
             "redelivered": "Enviado de novo",
             "testEvent": "Evento de teste",
             "coworkersSection": "Coworkers",
+            "coworkersDescription": "Só os eventos destes coworkers são enviados.",
             "eventsSection": "Eventos",
+            "eventsDescription": "O que dispara um envio.",
             "delete": "Excluir",
-            "deleteTitle": "Excluir este webhook"
+            "deleteTitle": "Excluir este webhook",
+            "deleteDescription": "Ele não recebe mais nada, e o histórico de envios vai junto."
         },
         "delete": {
             "title": "Excluir este webhook?",

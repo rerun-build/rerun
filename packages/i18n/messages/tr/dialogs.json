@@ -351,8 +351,10 @@
     },
     "apiKeys": {
         "title": "API anahtarları",
-        "connectSection": "İstemci bağla",
-        "keysSection": "Anahtarlar",
+        "connectSection": "MCP istemcisi bağlayın",
+        "connectDescription": "Claude, ChatGPT, Cursor veya başka bir araç, bu çalışma alanının bir anahtarıyla {brand} içinde çalışır.",
+        "keysSection": "API anahtarları",
+        "keysDescription": "{count, plural, =0 {Her anahtar kendi erişimiyle çalışır: ona parola gibi davranın.} one {# anahtar · kendi erişimiyle çalışır: ona parola gibi davranın.} other {# anahtar · her biri kendi erişimiyle çalışır: onlara parola gibi davranın.}}",
         "docsLink": "API anahtarları",
         "newKey": {
             "open": "Yeni anahtar",
@@ -396,10 +398,13 @@
         },
         "revoked": "{name} iptal edildi",
         "adminOnly": "API anahtarlarını yalnızca bir yönetici yönetebilir",
-        "empty": "Henüz anahtar yok. Bir anahtara parola gibi davranın: sizin erişiminizle çalışır.",
-        "lastUsed": "{time} kullanıldı",
-        "neverUsed": "Hiç kullanılmadı",
-        "revokeThisKey": "Bu anahtarı iptal et",
+        "empty": "Henüz anahtar yok.",
+        "neverUsed": "hiç kullanılmadı",
+        "usedAgo": "{time} kullanıldı",
+        "neverUsedFor": "{days, plural, one {# gündür} other {# gündür}} hiç kullanılmadı",
+        "createdBy": "{date}, {name} oluşturdu",
+        "revokeOne": "İptal et",
+        "revokeNamed": "İptal et: {name}",
         "created": {
             "warning": "Bu anahtarı şimdi kopyalayın. Bir daha gösterilmeyecek.",
             "copyKey": "Anahtarı kopyala",
@@ -415,7 +420,8 @@
     "webhooks": {
         "title": "Webhook'lar",
         "adminOnly": "Webhook'ları yalnızca bir yönetici yönetebilir",
-        "endpointsSection": "Uç noktalar",
+        "endpointsSection": "Uç noktalarınız",
+        "endpointsDescription": "Seçtiğiniz bir olay gerçekleştiğinde {brand}, her URL'ye imzalı bir POST gönderir.",
         "emptyTitle": "Henüz webhook yok",
         "emptyDescription": "Bir çalıştırma bittiğinde veya bir coworker size ihtiyaç duyduğunda sunucunuzda, Slack'te veya telefonunuzda bir POST alın.",
         "docsLink": "Webhook'lar nasıl çalışır",
@@ -425,7 +431,15 @@
             "never": "Henüz gönderim yok",
             "paused": "Duraklatıldı"
         },
-        "rowSummary": "{host} · {count, plural, one {# olay} other {# olay}} · {coworkers}",
+        "rowScope": "{count, plural, one {# olay} other {# olay}} · {coworkers}",
+        "last": {
+            "delivered": "Son gönderim {time} · {code}",
+            "pending": "{time} gönderildi · yanıt bekleniyor",
+            "retrying": "{time} başarısız oldu · {code} · sonraki deneme {when}",
+            "retryingSoon": "{time} başarısız oldu · {code} · yeniden deneniyor",
+            "failed": "{attempts} denemeden sonra {time} bırakıldı · {code}",
+            "paused": "Duraklatıldı: gönderim yok"
+        },
         "toggle": "Gönderim: {name}",
         "paused": "{name} duraklatıldı",
         "resumed": "{name} açık",
@@ -443,13 +457,14 @@
         },
         "detail": {
             "secretSection": "İmzalama anahtarı",
-            "secretHelp": "{header} başlığını, Stripe'ınkini doğruladığınız gibi bununla doğrulayın.",
+            "secretHelp": "Her gönderimin <mono>{header}</mono> başlığını bununla doğrulayın: gönderimin {brand} kaynaklı olduğunu kanıtlar.",
             "showSecret": "Anahtarı göster",
             "hideSecret": "Anahtarı gizle",
             "copySecret": "Anahtarı kopyala",
             "secretCopied": "Anahtar kopyalandı",
             "rotate": "Yenile",
             "deliveriesSection": "Son gönderimler",
+            "deliveriesDescription": "{brand}, başarısız olan bir gönderimi {hours} saat boyunca yeniden dener.",
             "sendTest": "Test gönder",
             "testSent": "Test olayı gönderildi",
             "noDeliveries": "Henüz bir şey gönderilmedi. Burada görmek için bir test olayı gönderin.",
@@ -463,9 +478,12 @@
             "redelivered": "Yeniden gönderildi",
             "testEvent": "Test olayı",
             "coworkersSection": "Coworker'lar",
+            "coworkersDescription": "Yalnızca bu coworker'ların olayları gönderilir.",
             "eventsSection": "Olaylar",
+            "eventsDescription": "Bir gönderimi tetikleyen olaylar.",
             "delete": "Sil",
-            "deleteTitle": "Bu webhook'u sil"
+            "deleteTitle": "Bu webhook'u sil",
+            "deleteDescription": "Artık hiçbir şey almaz ve gönderim günlüğü de onunla birlikte silinir."
         },
         "delete": {
             "title": "Bu webhook silinsin mi?",

@@ -89,12 +89,12 @@ export function ApiKeysPage() {
                         <NewApiKeyForm disabledReason={adminReason} onCreate={create} />
                     </div>
                 ) : (
-                    <div className="space-y-4 p-4">
+                    <div className="flex min-w-0 flex-col gap-6 p-4">
                         {loading ? (
                             <SkeletonList rows={3} />
                         ) : (
                             <>
-                                <PanelSection label={t('connectSection')} className="min-w-0">
+                                <PanelSection label={t('connectSection')} description={t('connectDescription')} className="min-w-0">
                                     {/* The fresh key takes the snippets' place rather than sitting under the fold:
                                         it is the one thing on screen that cannot be recovered by reopening the page. */}
                                     {createdKey ? <CreatedApiKey value={createdKey} mcpUrl={mcpUrl} onDismiss={() => setCreatedKey(null)} /> : <McpSnippets mcpUrl={mcpUrl} />}
@@ -102,6 +102,7 @@ export function ApiKeysPage() {
 
                                 <PanelSection
                                     label={t('keysSection')}
+                                    description={t('keysDescription', { count: keys.length })}
                                     className="min-w-0"
                                     aside={
                                         <TooltipDisabledReason reason={adminReason}>
