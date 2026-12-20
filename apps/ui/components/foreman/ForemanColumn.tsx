@@ -14,6 +14,7 @@ import { ForemanHeader } from '@/components/foreman/ForemanHeader'
 import { ForemanHistory } from '@/components/foreman/ForemanHistory'
 import { Orb } from '@/components/foreman/Orb'
 import { ForemanTopBar } from '@/components/foreman/ForemanTopBar'
+import { ForemanSteps } from '@/components/foreman/ForemanSteps'
 import { useForemanTabs } from '@/components/foreman/useForemanTabs'
 import { ResumeChatPill } from '@/components/agent/sheet/ResumeChatPill'
 import { useResetGeneral } from '@/components/agent/sheet/ResetGeneralDialog'
@@ -38,7 +39,7 @@ import { useForemanSheetResize } from '@/components/foreman/useForemanSheetResiz
 import { useForemanFiles } from '@/components/foreman/useForemanFiles'
 import { useForemanComposerQueue } from '@/components/foreman/useForemanComposerQueue'
 import { useBoardCoverWhileMoving } from '@/components/foreman/useBoardCoverWhileMoving'
-import { PanelSteps } from '@/components/ui/panel-steps'
+import { SHELL_SURFACE } from '@/components/workspace-view/shell-surface'
 import { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useSkillProposals } from '@/hooks/useSkillProposals'
 import { useQueuedMessage } from '@/hooks/useQueuedMessage'
@@ -467,8 +468,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     floating
                         ? 'end-0 md:inset-x-0 md:overflow-hidden md:rounded-xl md:border md:border-border md:shadow-2xl'
                         : pinned
-                          ? // A surface raised on the Simple view's frame, as a coworker's chat is (SimpleChatPane).
-                            'end-0 [--chat-column:48rem] md:inset-y-2 md:end-2 md:w-[calc(var(--foreman-dock-track)-0.5rem)] md:overflow-hidden md:rounded-shell md:bg-shell-surface md:shadow-shell md:[--background:var(--shell-surface)] md:[--border:var(--shell-line)]'
+                          ? // On the Simple view's frame, as a coworker's chat is (SimpleChatPane): its tabs on the frame, the conversation in a surface raised under them.
+                            'end-0 [--chat-column:48rem] md:w-(--foreman-dock-track) md:[--background:var(--shell-frame)]'
                           : cn(
                                 'md:w-[calc(var(--foreman-dock-track)-8px)] md:overflow-hidden md:rounded-3xl md:border md:border-border md:shadow',
                                 dockSide === 'left' ? 'start-0' : 'end-0'
@@ -476,7 +477,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                 )}
             >
                 {/* In the Simple view's middle its column sits beside the chat, as a coworker's card does. */}
-                <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+                <div className={cn('flex min-h-0 min-w-0 flex-1 flex-col', pinned && 'md:me-2 md:mb-2')}>
                     {pinned ? (
                         <ForemanTopBar
                             conversations={conversations}
@@ -501,9 +502,9 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     {/* Hidden rather than unmounted off the Assistant tab: a round trip to
                         Routines must lose neither the composer draft nor the position in the
                         conversation. */}
-                    <div className={onRoutines ? 'hidden' : 'contents'}>
+                    <div data-shell-surface={pinned ? '' : undefined} className={onRoutines ? 'hidden' : pinned ? cn('flex min-h-0 flex-1 flex-col', SHELL_SURFACE) : 'contents'}>
                         {/* General keeps one key whatever id it gets from the server: only a thread slides. */}
-                        <PanelSteps stepKey={inThread ? sessionId : 'general'} depth={inThread ? 1 : 0}>
+                        <ForemanSteps stepKey={inThread ? sessionId : 'general'} depth={inThread ? 1 : 0} travel={pinned ? conversations : null}>
                             <ForemanChatLayer
                                 orbPaused={!open}
                                 messages={messages}
@@ -542,7 +543,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                                 handleRef={layerRef}
                                 className="min-h-0 flex-1"
                             />
-                        </PanelSteps>
+                        </ForemanSteps>
                         <ResumeChatPill resume={resume} onContinue={openThread} onDismiss={dismissResume} />
                         <ForemanComposerSlot
                             ref={setSlotEl}
@@ -590,3 +591,4 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         </div>
     )
 }
+

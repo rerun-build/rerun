@@ -1,5 +1,6 @@
 'use client'
 
+import { clippedWhileMoving, MOTION } from '@rerun/ui/motion'
 import { AnimatePresence, motion } from 'motion/react'
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from 'react'
 
@@ -22,15 +23,10 @@ import { useForemanStore } from '@/stores/foreman.store'
  * then nothing else to do but answer it, and each widget carries its own exit so that stays true.
  */
 
-// The agent sheet's height fold, to the exact figure: the two panel feet must read the same.
+// A coworker's chat foot folds its field the same way (AgentChatFooter): the two feet read the same.
 // `popLayout` is what keeps the outgoing composer and the incoming card from pushing each other.
 
-const SLOT_MOTION = {
-    initial: { height: 0, opacity: 0 },
-    animate: { height: 'auto' as const, opacity: 1 },
-    exit: { height: 0, opacity: 0 },
-    transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] },
-}
+const SLOT_MOTION = clippedWhileMoving(MOTION.collapse)
 
 type ForemanComposerSlotProps = Omit<ForemanComposerProps, keyof ForemanComposerMentionProps> & {
     /** A question waits in the conversation: the foot carries nothing anymore. */
@@ -101,6 +97,7 @@ function ComposerSlot({ aside, sessionId, framed = false, above, onComposerKeyDo
         // Empty, it stays mounted: the mobile sheet measures it, and it keeps the safe area for it.
         <div
             ref={ref}
+            data-slot={framed ? 'chat-footer' : undefined}
             className={cn(
                 'relative z-10',
                 framed ? cn('*:mx-auto *:max-w-[var(--chat-column,none)]', bare ? 'hidden' : 'p-3') : cn('px-3', bare ? 'pb-[env(safe-area-inset-bottom)] md:pb-0' : 'pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-3')
@@ -109,7 +106,7 @@ function ComposerSlot({ aside, sessionId, framed = false, above, onComposerKeyDo
             {composerShown && above}
             <AnimatePresence initial={false} mode="popLayout">
                 {composerShown && (
-                    <motion.div key="composer" {...SLOT_MOTION} className="overflow-hidden pb-px">
+                    <motion.div key="composer" {...SLOT_MOTION}>
                         {/* Keyed on the conversation: the field reads the draft of the one taking the screen. */}
                         <ForemanComposer key={composer.uid} {...composer} textareaRef={inputRef} textareaProps={textareaProps} mentionTokens={mentionTokens} commands={mentionCommands} side={side} />
                     </motion.div>

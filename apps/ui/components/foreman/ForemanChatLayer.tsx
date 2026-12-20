@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactElement, type ReactNode, type Ref, type RefObject } from 'react'
 import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
 import { useScrollFade } from '@rerun/ui/primitives'
+import { Appear } from '@rerun/ui/motion'
 
 
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
@@ -215,7 +216,14 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])
     const runLines = useMemo(() => (routineRuns?.length ? placeRoutineRuns(messageTimes, routineRuns) : null), [messageTimes, routineRuns])
     const threadOwner = useMemo(() => ({ agentId: FOREMAN_AGENT_ID, agentName: tName('name', foremanName) }), [tName, foremanName])
-    const threadBranches = (rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />)
+    // A thread opened while the conversation is on screen rises in where it lands, as in a coworker's General; the ones already there stay still.
+    const [paintedAt] = useState(() => Date.now())
+    const threadBranches = (rows: ThreadRow[] | undefined) =>
+        rows?.map(thread => (
+            <Appear key={thread.id} initial={Date.parse(thread.createdAt) > paintedAt}>
+                <ThreadBranch thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />
+            </Appear>
+        ))
 
     // An empty stack before the server conversation has arrived means it is still in flight: say it
     // with the shape of what is coming.

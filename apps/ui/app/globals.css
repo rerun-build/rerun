@@ -52,9 +52,11 @@
   --color-shell-surface: var(--shell-surface);
   --color-shell-hover: var(--shell-hover);
   --color-shell-selected: var(--shell-selected);
+  --color-shell-composer: var(--shell-composer);
   --radius-shell: var(--shell-radius);
   --shadow-shell: var(--shell-shadow);
   --shadow-shell-selected: var(--shell-selected-shadow);
+  --shadow-shell-composer: var(--shell-composer-shadow);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -230,7 +232,11 @@ html:not(.dark) .progress-fill {
   --shell-hover: color-mix(in oklab, var(--foreground) 5%, var(--shell-frame));
   --shell-selected: oklch(1 0 0);
   --shell-selected-shadow: 0 0 0 0.5px oklch(0 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.06);
+  --shell-tab-ghost: color-mix(in oklab, var(--shell-surface) 55%, transparent);
   --shell-line: color-mix(in oklab, var(--foreground) 7%, var(--shell-surface));
+  --shell-composer: oklch(1 0 0);
+  --shell-composer-ring: oklch(0 0 0 / 0.045);
+  --shell-composer-shadow: 0 2px 4px oklch(0 0 0 / 0.05), 0 14px 32px -12px oklch(0 0 0 / 0.22);
 }
 
 .dark {
@@ -262,6 +268,9 @@ html:not(.dark) .progress-fill {
   --shell-selected: oklch(0.215 0 0);
   --shell-selected-shadow: 0 1px 2px oklch(0 0 0 / 0.4), inset 0 0 0 1px oklch(1 0 0 / 0.06);
   --shell-line: oklch(1 0 0 / 0.07);
+  --shell-composer: oklch(0.225 0 0);
+  --shell-composer-ring: oklch(1 0 0 / 0.09);
+  --shell-composer-shadow: 0 2px 4px oklch(0 0 0 / 0.35), 0 16px 40px -14px oklch(0 0 0 / 0.8);
 }
 
 @keyframes agent-breathing {
@@ -620,6 +629,48 @@ html[data-reduce-motion] {
 }
 html:not(.dark) .beam-soft.border-beam--arcs.border-beam--white {
   --beam-1: rgba(0, 0, 0, 0.4);
+}
+
+/* The active tab of a chat whose tabs sit on the shell's frame is the top of its surface, as a browser
+   draws it: the surface's colour and hairline, two concave feet curving into the surface. Its own
+   bottom edge is clipped away, so the surface under it stays open. */
+.shell-tab {
+  box-shadow: 0 0 0 0.5px var(--shell-edge), 0 -3px 10px -6px oklch(0 0 0 / 0.12);
+  clip-path: inset(-16px -1rem 0 -1rem);
+}
+.shell-tab::before,
+.shell-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.shell-tab::before {
+  inset-inline-start: -0.75rem;
+  background: radial-gradient(circle at 0 0, transparent calc(0.75rem - 1.5px), var(--shell-edge) calc(0.75rem - 1px), var(--shell-edge) calc(0.75rem - 0.5px), var(--shell-surface) calc(0.75rem - 0.25px));
+}
+.shell-tab::after {
+  inset-inline-end: -0.75rem;
+  background: radial-gradient(circle at 100% 0, transparent calc(0.75rem - 1.5px), var(--shell-edge) calc(0.75rem - 1px), var(--shell-edge) calc(0.75rem - 0.5px), var(--shell-surface) calc(0.75rem - 0.25px));
+}
+[dir='rtl'] .shell-tab::before {
+  background-image: radial-gradient(circle at 100% 0, transparent calc(0.75rem - 1.5px), var(--shell-edge) calc(0.75rem - 1px), var(--shell-edge) calc(0.75rem - 0.5px), var(--shell-surface) calc(0.75rem - 0.25px));
+}
+[dir='rtl'] .shell-tab::after {
+  background-image: radial-gradient(circle at 0 0, transparent calc(0.75rem - 1.5px), var(--shell-edge) calc(0.75rem - 1px), var(--shell-edge) calc(0.75rem - 0.5px), var(--shell-surface) calc(0.75rem - 0.25px));
+}
+
+/* The composer on the shell's surface: no outline, a field raised on it; its ring darkens while it has the focus. */
+[data-shell-surface] [data-slot='chat-footer'] [data-slot='input-group'] {
+  border-color: transparent;
+  background: var(--shell-composer);
+  border-radius: calc(var(--shell-radius) + 0.125rem);
+  box-shadow: var(--shell-composer-shadow), 0 0 0 1px var(--shell-composer-ring);
+  transition: box-shadow var(--motion-fast) var(--ease-standard);
+}
+[data-shell-surface] [data-slot='chat-footer'] [data-slot='input-group']:focus-within {
+  box-shadow: var(--shell-composer-shadow), 0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent);
 }
 
 /* Thin, theme-aware scrollbars so Windows classic scrollbars look like the

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { HOP, LAND, MOTION, SLIDE } from './presets'
+import { clippedWhileMoving, HOP, LAND, MOTION, SLIDE } from './presets'
 import { DURATION, staggerDelay } from './tokens'
 
 function seconds(transition: unknown): number {
@@ -22,6 +22,23 @@ describe('motion tokens', () => {
 
     it('leaves a tab quicker than the next one comes in', () => {
         expect(seconds(SLIDE.variants.exit(1).transition)).toBeLessThanOrEqual(seconds(SLIDE.transition))
+        expect(seconds(SLIDE.variants.kept(1).transition)).toBeLessThanOrEqual(seconds(SLIDE.variants.shown(1).transition))
+    })
+
+    // Reduced motion jumps to the last frame: a pane picked ends in place, one put away ends hidden.
+    it('ends a kept pane in place when shown and out of the layout when put away', () => {
+        const shown = SLIDE.variants.shown(-1)
+        expect(shown.opacity.at(-1)).toBe(1)
+        expect(shown.x.at(-1)).toBe(0)
+        expect(SLIDE.variants.kept(1).transitionEnd.display).toBe('none')
+    })
+
+    it('cuts what grows by its edge only while it moves', () => {
+        const widen = clippedWhileMoving(MOTION.widen)
+        expect(widen.initial.overflow).toBe('hidden')
+        expect(widen.exit.overflow).toBe('hidden')
+        expect(widen.animate.transitionEnd?.overflow).toBe('visible')
+        expect(widen.animate.width).toBe('auto')
     })
 
     // Reduced motion jumps to the last frame: a hop must end standing, a landing at rest on the pill.

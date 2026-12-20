@@ -29,8 +29,8 @@ type ForemanTopBarProps = {
 }
 
 /**
- * The Chief of Staff's bar in the Simple view's middle, the one a coworker's chat has: General pinned
- * first, then the threads opened here, between its card button and its history.
+ * The Chief of Staff's bar in the Simple view's middle, the one a coworker's chat has: its tabs on the
+ * shell's frame, General pinned first, then the threads opened here, between its card button and its history.
  */
 export function ForemanTopBar({ conversations, onNewTask, start, history, active = true, generalId = null, onResetGeneral }: ForemanTopBarProps) {
     const t = useTranslations('foreman.threads')
@@ -78,10 +78,10 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, active
     )
 
     return (
-        <div className="flex min-h-12 shrink-0 items-center gap-1 px-2">
+        <div className="relative z-10 flex min-h-12 shrink-0 items-end gap-1 px-2 [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5">
             {start}
-            <div className="min-w-0 flex-1">
-                <OpenChatsTabs tabs={shownTabs} activeIndex={activeIndex} onSelect={show} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={onNewTask} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
+            <div data-slot="tabs" className="min-w-0 flex-1">
+                <OpenChatsTabs look="browser" tabs={shownTabs} activeIndex={activeIndex} onSelect={show} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={onNewTask} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
             </div>
             {history}
             <CloseRunningTabDialog

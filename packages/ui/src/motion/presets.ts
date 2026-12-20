@@ -92,16 +92,35 @@ export function unfoldFrom(side: keyof typeof UNFOLD_OFFSET = 'bottom'): MotionP
     return { ...MOTION.unfold, initial: { opacity, scale, ...UNFOLD_OFFSET[side] } }
 }
 
+type SizeMotion = { initial: TargetAndTransition; animate: TargetAndTransition; exit: TargetAndTransition }
+
+// What grows or folds (MOTION.widen, MOTION.collapse, a field's height) is cut by its own edge only while
+// it moves: settled, a shadow or the foot of a tab reaches past it again.
+export function clippedWhileMoving<P extends SizeMotion>(preset: P): P {
+    return {
+        ...preset,
+        initial: { ...preset.initial, overflow: 'hidden' },
+        animate: { ...preset.animate, transitionEnd: { ...preset.animate.transitionEnd, overflow: 'visible' } },
+        exit: { ...preset.exit, overflow: 'hidden' },
+    }
+}
+
 export const MOTION_PRESET_NAMES = Object.keys(MOTION) as MotionPresetName[]
 
 // The content of a tab comes in from the side of the tab that was picked, and the one it replaces
 // leaves the other way. `custom` is the direction of travel: 1 toward the reading end, -1 toward its
 // start (flip it in a right-to-left locale). Spread on a keyed motion element inside
 // `<AnimatePresence custom={direction}>`, with `custom={direction}` on the element too.
+// A pane kept mounted behind the one on screen (a reply still streaming in it) never goes through
+// AnimatePresence: `variants={SLIDE.variants} animate={shown ? 'shown' : 'kept'} custom={direction}`
+// on a flex column. Put away, it leaves the same way and is hidden at the end; picked again, it comes
+// in from the side it is picked from, wherever it was left. Direction 0 is a plain cross-fade.
 const SLIDE_VARIANTS = {
     enter: (direction: number) => ({ opacity: 0, x: direction * DISTANCE.slide }),
     center: { opacity: 1, x: 0 },
     exit: (direction: number) => ({ opacity: 0, x: direction * -DISTANCE.slide, transition: TRANSITION.fast }),
+    shown: (direction: number) => ({ display: 'flex', opacity: [0, 1], x: [direction * DISTANCE.slide, 0], transition: TRANSITION.base }),
+    kept: (direction: number) => ({ opacity: 0, x: direction * -DISTANCE.slide, transition: TRANSITION.fast, transitionEnd: { display: 'none' } }),
 } as const satisfies Variants
 
 export const SLIDE = {

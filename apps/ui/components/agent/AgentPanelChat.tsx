@@ -12,10 +12,13 @@ import { installSessionTitle } from '@/lib/chat/install-marker'
 import { useBoardStore } from '@/stores/board.store'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 import { bestEffort } from '@rerun/contracts'
-import { AnimatePresence } from 'motion/react'
+import { SLIDE } from '@rerun/ui/motion'
+import { useUiDirection } from '@rerun/ui/locale'
+import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AgentSheetChat } from '@/components/agent/AgentSheetChat'
+import { useTabTravel } from '@/hooks/useTabTravel'
 import { AgentChatsList, type ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
 import { FloatingSurface } from '@/components/agent/sheet/floating'
 import { OpenChatsTabs } from '@/components/agent/sheet/OpenChatsTabs'
@@ -64,12 +67,15 @@ type AgentPanelChatProps = {
     // `docked`: a column of its own, its tabs a header in the flow, with `headerStart` at their left and the conversations button at their right.
     presentation?: 'floating' | 'docked'
     headerStart?: ReactNode
+    // Docked on the shell's frame: the tabs stay on the frame as a browser's, the conversation and its
+    // composer in a surface drawn with these classes, under the active tab.
+    surfaceClassName?: string
     // Asked from outside the chat (a menu of the Simple view's list): a new conversation, once.
     newThreadRequest?: boolean
     onNewThreadConsumed?: () => void
 }
 
-export function AgentPanelChat({ agentId, agentName, selected, openSessionRequest, onOpenSessionConsumed, chats, onCloseChats, onOpenChats, chatsAttention = 0, presentation = 'floating', headerStart, newThreadRequest = false, onNewThreadConsumed }: AgentPanelChatProps) {
+export function AgentPanelChat({ agentId, agentName, selected, openSessionRequest, onOpenSessionConsumed, chats, onCloseChats, onOpenChats, chatsAttention = 0, presentation = 'floating', headerStart, surfaceClassName, newThreadRequest = false, onNewThreadConsumed }: AgentPanelChatProps) {
     const t = useTranslations('agent.agentPanelChat')
     const tView = useTranslations('workspaceView.chat')
     const sessionTabs = useSessionTabs(agentId)
@@ -138,6 +144,13 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     )
 
     const activeUid = tabs[activeIndex]?.uid
+
+    // The content of the tab picked comes in from its side, the one it replaces leaves the other way.
+    // The first tab on screen is simply there.
+    const rtl = useUiDirection() === 'rtl'
+    const [firstUid] = useState(activeUid)
+    const travel = useTabTravel(tabs, activeIndex)
+    const direction = rtl ? -travel : travel
 
     // An install runs in a thread of its own, never in General: while it is due, General hands over
     // to a blank thread, where its gate stands.
@@ -289,7 +302,8 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     })
 
     const docked = presentation === 'docked'
-    const openChatsTabs = <OpenChatsTabs tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onCreate={createNew} onMove={moveTab} rename={tabRename} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
+    const onFrame = docked && surfaceClassName !== undefined
+    const openChatsTabs = <OpenChatsTabs look={onFrame ? 'browser' : 'chip'} tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onCreate={createNew} onMove={moveTab} rename={tabRename} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
     // Closing sets `chats` to null while the popover is still fading out: its list stays on the last filter until it has left.
     const [lastChats, setLastChats] = useState(chats)
     if (chats && chats !== lastChats) setLastChats(chats)
@@ -321,9 +335,11 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     return (
         <div className={cn('flex flex-col h-full', docked && '[--chat-column:48rem] **:data-[slot=chat-footer]:border-t-0')}>
             {docked ? (
-                <div className="flex min-h-12 shrink-0 items-center gap-1 px-2">
+                <div className={cn('flex min-h-12 shrink-0 items-center gap-1 px-2', onFrame && 'relative z-10 items-end [--accent:var(--shell-hover)] *:not-data-[slot=tabs]:mb-1.5')}>
                     {headerStart}
-                    <div className="min-w-0 flex-1">{openChatsTabs}</div>
+                    <div data-slot="tabs" className="min-w-0 flex-1">
+                        {openChatsTabs}
+                    </div>
                     <Popover open={chats !== null} onOpenChange={open => (open ? onOpenChats?.() : onCloseChats())}>
                         <PopoverTrigger asChild>
                             <Button variant="ghost" size="icon-sm" aria-label={tView('allConversations')} className={cn(chats && 'bg-accent')}>
@@ -351,57 +367,69 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                     {selected && <div className="absolute inset-x-0 top-[3.75rem] z-20">{openChatsTabs}</div>}
                 </>
             )}
-            {/* Skipping hides the gate, not the fact that the agent still has nothing connected. */}
-            {setup.pending && setup.skipped && (
-                <div className="flex shrink-0 items-center gap-2 border-b border-border bg-muted/40 py-1 pe-1.5 ps-3 text-xs text-muted-foreground">
-                    <WrenchIcon className="size-3.5 shrink-0" />
-                    <span className="min-w-0 flex-1 truncate">{t('notSetUp')}</span>
-                    <Button
-                        size="xs"
-                        variant="outline"
-                        onClick={() => {
-                            setup.unskip()
-                            // The gate only stands where a composer would, so it needs a conversation
-                            // nobody has spoken in: coming back to the setup opens one.
-                            if (tabs[activeIndex]?.id) createNew()
-                        }}
-                    >
-                        {t('setUp')}
-                        <ArrowRightIcon className="size-3" />
-                    </Button>
-                </div>
-            )}
-            {tabs.map((tab, index) => {
-                if (!mountedUids.includes(tab.uid)) return null
-                const active = index === activeIndex
-                return (
-                    <div key={tabChatKey(tab)} className={active ? 'flex flex-1 flex-col overflow-hidden' : 'hidden'}>
-                        <AgentSheetChat
-                            uid={tab.uid}
-                            active={active}
-                            onScreen={active && selected}
-                            agentId={agentId}
-                            sessionId={tab.id}
-                            sessionPending={isGeneralTab(tab) && !tab.id && !generalLookedUp}
-                            onSessionCreated={(id) => handleSessionCreated(tab.uid, id)}
-                            initialRunId={tab.id && tab.id === kickoffRun?.sessionId ? kickoffRun.runId : null}
-                            arrival={tab.id ? arrivals[tab.id] : undefined}
-                            focusMessageId={tab.id ? focusMessages[tab.id] : undefined}
-                            setup={isGeneralTab(tab) ? undefined : setup}
-                            onSetupSkipped={setup.skip}
-                            onOpenInstall={openInstall}
-                            onRunFinished={handleRunFinished}
-                            onNewConversation={createNew}
-                            kind={tab.kind}
-                            title={tab.title}
-                            threadFeed={isGeneralTab(tab) ? threadFeed : undefined}
-                            generalReset={isGeneralTab(tab) && tab.id ? generalReset : undefined}
-                            onOpenThread={openTab}
-                            aboveComposer={active && <ResumeChatPill resume={resume} onContinue={openTab} onDismiss={dismissResume} />}
-                        />
+            <div data-shell-surface={onFrame ? '' : undefined} className={cn('flex min-h-0 flex-1 flex-col', surfaceClassName)}>
+                {/* Skipping hides the gate, not the fact that the agent still has nothing connected. */}
+                {setup.pending && setup.skipped && (
+                    <div className="flex shrink-0 items-center gap-2 border-b border-border bg-muted/40 py-1 pe-1.5 ps-3 text-xs text-muted-foreground">
+                        <WrenchIcon className="size-3.5 shrink-0" />
+                        <span className="min-w-0 flex-1 truncate">{t('notSetUp')}</span>
+                        <Button
+                            size="xs"
+                            variant="outline"
+                            onClick={() => {
+                                setup.unskip()
+                                // The gate only stands where a composer would, so it needs a conversation
+                                // nobody has spoken in: coming back to the setup opens one.
+                                if (tabs[activeIndex]?.id) createNew()
+                            }}
+                        >
+                            {t('setUp')}
+                            <ArrowRightIcon className="size-3" />
+                        </Button>
                     </div>
-                )
-            })}
+                )}
+                <div className="relative min-h-0 flex-1">
+                    {tabs.map((tab, index) => {
+                        if (!mountedUids.includes(tab.uid)) return null
+                        const active = index === activeIndex
+                        return (
+                            <motion.div
+                                key={tabChatKey(tab)}
+                                variants={SLIDE.variants}
+                                custom={direction}
+                                initial={tab.uid === firstUid ? false : { opacity: 0 }}
+                                animate={active ? 'shown' : 'kept'}
+                                inert={!active}
+                                className="absolute inset-0 flex flex-col overflow-hidden"
+                            >
+                                <AgentSheetChat
+                                    uid={tab.uid}
+                                    active={active}
+                                    onScreen={active && selected}
+                                    agentId={agentId}
+                                    sessionId={tab.id}
+                                    sessionPending={isGeneralTab(tab) && !tab.id && !generalLookedUp}
+                                    onSessionCreated={(id) => handleSessionCreated(tab.uid, id)}
+                                    initialRunId={tab.id && tab.id === kickoffRun?.sessionId ? kickoffRun.runId : null}
+                                    arrival={tab.id ? arrivals[tab.id] : undefined}
+                                    focusMessageId={tab.id ? focusMessages[tab.id] : undefined}
+                                    setup={isGeneralTab(tab) ? undefined : setup}
+                                    onSetupSkipped={setup.skip}
+                                    onOpenInstall={openInstall}
+                                    onRunFinished={handleRunFinished}
+                                    onNewConversation={createNew}
+                                    kind={tab.kind}
+                                    title={tab.title}
+                                    threadFeed={isGeneralTab(tab) ? threadFeed : undefined}
+                                    generalReset={isGeneralTab(tab) && tab.id ? generalReset : undefined}
+                                    onOpenThread={openTab}
+                                    aboveComposer={active && <ResumeChatPill resume={resume} onContinue={openTab} onDismiss={dismissResume} />}
+                                />
+                            </motion.div>
+                        )
+                    })}
+                </div>
+            </div>
             <AnimatePresence>
                 {!docked && chats && (
                     <FloatingSurface key="chats" className="top-16 start-3 w-[min(620px,calc(100%-1.5rem))]">

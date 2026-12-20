@@ -21,6 +21,7 @@ import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, 
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
 import { generalWindowOf, isUnwrittenCueMessage, messageText, paidDataSourcesByTurn, parseMeetingWake, placeRoutineRuns, type ConversationRoutine, type ThreadRow } from '@rerun/contracts'
+import { Appear } from '@rerun/ui/motion'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
 type SkillProposals = ReturnType<typeof useSkillProposals>
@@ -160,7 +161,17 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
     const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(messages), [messages])
     const tablesByTurn = useTablesByTurn(messages)
     const threadOwner = useMemo(() => ({ agentId, agentName }), [agentId, agentName])
-    const threadBranches = useCallback((rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} />), [threadOwner, onOpenThread])
+    // A thread opened while the conversation is on screen rises in where it lands; the ones already there stay still.
+    const [paintedAt] = useState(() => Date.now())
+    const threadBranches = useCallback(
+        (rows: ThreadRow[] | undefined) =>
+            rows?.map(thread => (
+                <Appear key={thread.id} initial={Date.parse(thread.createdAt) > paintedAt}>
+                    <ThreadBranch thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} />
+                </Appear>
+            )),
+        [paintedAt, threadOwner, onOpenThread]
+    )
     const stopScreen = useCallback(() => (sessionId ? stopScreenControlAction(sessionId) : Promise.resolve(false)), [sessionId])
     const readCapture = useCallback((captureId: string) => (sessionId ? screenCaptureAction(sessionId, captureId) : Promise.resolve(null)), [sessionId])
 

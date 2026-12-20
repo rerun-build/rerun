@@ -63,7 +63,7 @@ export function SimpleDetailsPane({ agent, open, slideIn, screen, onScreenChange
     )
 
     return (
-        <DetailsColumn label={t('label', { name: agent.name })} open={open} slideIn={slideIn} onClose={onClose} raised>
+        <DetailsColumn label={t('label', { name: agent.name })} open={open} slideIn={slideIn} onClose={onClose}>
             {steps}
         </DetailsColumn>
     )

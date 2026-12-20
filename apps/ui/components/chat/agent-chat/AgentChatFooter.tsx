@@ -1,12 +1,14 @@
 'use client'
 
+import { clippedWhileMoving, MOTION } from '@rerun/ui/motion'
 import { AnimatePresence, motion } from 'motion/react'
 import type { ComponentProps, ReactNode } from 'react'
 
 import { AlertBlock } from '@/components/chat/AlertBlock'
 import { SkillProposalDock } from '@/components/chat/SkillProposalDock'
 
-const SLIDE = { initial: { height: 0, opacity: 0 }, animate: { height: 'auto', opacity: 1 }, exit: { height: 0, opacity: 0 }, transition: { duration: 0.28, ease: [0.4, 0, 0.2, 1] as const } }
+// The composer's shadow reaches past its edges: it is cut only while the field folds in or out.
+const FIELD_FOLD = clippedWhileMoving(MOTION.collapse)
 
 type AgentChatFooterProps = {
     agentId: string
@@ -27,7 +29,7 @@ export function AgentChatFooter({ agentId, alert, proposals, routineOffer, meeti
         <div data-slot="chat-footer" className="border-t border-border p-3 *:mx-auto *:max-w-[var(--chat-column,none)]">
             <AnimatePresence initial={false}>
                 {alert && (
-                    <motion.div key="alert" {...SLIDE} className="overflow-hidden">
+                    <motion.div key="alert" {...MOTION.collapse} className="overflow-hidden">
                         <AlertBlock {...alert} />
                     </motion.div>
                 )}
@@ -37,7 +39,7 @@ export function AgentChatFooter({ agentId, alert, proposals, routineOffer, meeti
             {meeting}
             <AnimatePresence initial={false} mode="popLayout">
                 {field && (
-                    <motion.div key={field.key} {...SLIDE} className={field.key === 'composer' ? 'overflow-hidden pb-px' : 'overflow-hidden'}>
+                    <motion.div key={field.key} {...FIELD_FOLD}>
                         {field.content}
                     </motion.div>
                 )}

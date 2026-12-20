@@ -4,9 +4,11 @@ import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSens
 import { horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { BorderBeam } from '@rerun/ui'
+import { clippedWhileMoving, MOTION, TRANSITION } from '@rerun/ui/motion'
 import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
+import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { createContext, use, useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
@@ -20,6 +22,16 @@ import { useBoardStore } from '@/stores/board.store'
 import { TabRenameField, type SessionRename } from './SessionRename'
 
 export type TabState = 'live' | 'needs' | 'quiet'
+
+// `chip`: the active tab on a muted fill. `browser`: the row sits on the shell's frame and the active tab
+// is the top of the surface under it, as a browser draws it.
+type TabsLook = 'chip' | 'browser'
+
+// The row's look, and the one fill every tab of the row shares (`layoutId`): it glides to the tab picked.
+const RowContext = createContext<{ look: TabsLook; fillId: string }>({ look: 'chip', fillId: '' })
+
+// A new tab takes its room as it comes and fades in; settled, the feet of the active tab reach past it.
+const TAB_ROOM = clippedWhileMoving(MOTION.widen)
 
 export function tabStateOf(status: SessionStatus | undefined): TabState {
     if (status === 'working') return 'live'
@@ -45,22 +57,27 @@ type OpenChatsTabsProps = {
     unseenIds?: ReadonlySet<string>
     // General's right-click menu; without it, General has none.
     onResetGeneral?: () => void
+    look?: TabsLook
 }
 
 /**
  * The coworker's open conversations, left-aligned under the pills: General pinned first, out of the
- * row that scrolls, then the open threads, the active one on a muted fill, the others as plain text.
- * Too many to fit, the row scrolls and only the edge still hiding a tab fades. A thread is renamed
- * where its title stands: the tab turns into a field, and a save that failed says so under the row.
+ * row that scrolls, then the open threads, the active one on a fill that glides from tab to tab, the
+ * others as plain text; a new thread takes its room as it comes. Too many to fit, the row scrolls and
+ * only the edge still hiding a tab fades. A thread is renamed where its title stands: the tab turns
+ * into a field, and a save that failed says so under the row.
  * A thread is dragged left or right to another place, never before General.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral, look = 'chip' }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
     const fadeMask = useScrollFade(scroller, { axis: 'x' })
     const sessions = useBoardStore(s => s.sessions)
     const statusById = useMemo(() => new Map(sessions.map(session => [session.id, session.status])), [sessions])
+    const fillId = useId()
+    const row = useMemo(() => ({ look, fillId }), [look, fillId])
+    const browser = look === 'browser'
 
     useEffect(() => {
         scroller?.querySelector<HTMLElement>('[data-active="true"]')?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
@@ -76,58 +93,65 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
     const renameFailed = renaming?.status === 'error' && threads.some(tab => tab.id === renaming.id)
 
     return (
-        <div className="flex flex-col gap-1">
-            <div className="flex w-full items-center gap-1 px-3">
-                {general && (
-                    <>
-                        <MainChatTab active={activeIndex === 0} unseen={!!general.id && !!unseenIds?.has(general.id)} onSelect={() => onSelect(0)} onReset={general.id ? onResetGeneral : undefined} />
-                        <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-border" />
-                    </>
-                )}
-                <div ref={setScroller} className="min-w-0 overflow-x-auto [scrollbar-width:none]" style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}>
-                    <SortableThreads uids={threads.map(tab => tab.uid)} onMove={onMove && ((from, to) => onMove(from + offset, to + offset))}>
-                        {threads.map((tab, i) => {
-                            const index = i + offset
-                            const sessionId = tab.id
-                            if (rename && renaming && sessionId && renaming.id === sessionId) {
-                                return (
-                                    <SortableThread key={tab.uid} uid={tab.uid} sortable={!!onMove} disabled>
-                                        <TabRenameField title={tab.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(sessionId, title)} onCancel={rename.cancel} />
-                                    </SortableThread>
-                                )
-                            }
-                            return (
-                                <SortableThread key={tab.uid} uid={tab.uid} sortable={!!onMove}>
-                                    <ThreadTab
-                                        tab={tab}
-                                        active={index === activeIndex}
-                                        state={stateOf(tab)}
-                                        onSelect={() => onSelect(index)}
-                                        onClose={() => onClose(index)}
-                                        onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
-                                        onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
-                                        renamable={!!rename}
-                                    />
-                                </SortableThread>
-                            )
-                        })}
-                    </SortableThreads>
+        <RowContext value={row}>
+            <div className="flex flex-col gap-1">
+                <div className={cn('flex w-full gap-1', browser ? 'items-end px-2 md:px-3' : 'items-center px-3')}>
+                    {general && (
+                        <>
+                            <MainChatTab active={activeIndex === 0} unseen={!!general.id && !!unseenIds?.has(general.id)} onSelect={() => onSelect(0)} onReset={general.id ? onResetGeneral : undefined} />
+                            {!browser && <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-border" />}
+                        </>
+                    )}
+                    <div ref={setScroller} className={cn('min-w-0 overflow-x-auto [scrollbar-width:none]', browser && '-ms-3 ps-3 pe-3')} style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}>
+                        <SortableThreads uids={threads.map(tab => tab.uid)} onMove={onMove && ((from, to) => onMove(from + offset, to + offset))}>
+                            <AnimatePresence initial={false}>
+                                {threads.map((tab, i) => {
+                                    const index = i + offset
+                                    const sessionId = tab.id
+                                    return (
+                                        <motion.div key={tab.uid} {...TAB_ROOM} className="shrink-0">
+                                            <motion.div {...MOTION.fade}>
+                                                {rename && renaming && sessionId && renaming.id === sessionId ? (
+                                                    <SortableThread uid={tab.uid} sortable={!!onMove} disabled>
+                                                        <TabRenameField title={tab.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(sessionId, title)} onCancel={rename.cancel} />
+                                                    </SortableThread>
+                                                ) : (
+                                                    <SortableThread uid={tab.uid} sortable={!!onMove}>
+                                                        <ThreadTab
+                                                            tab={tab}
+                                                            active={index === activeIndex}
+                                                            state={stateOf(tab)}
+                                                            onSelect={() => onSelect(index)}
+                                                            onClose={() => onClose(index)}
+                                                            onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
+                                                            onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
+                                                            renamable={!!rename}
+                                                        />
+                                                    </SortableThread>
+                                                )}
+                                            </motion.div>
+                                        </motion.div>
+                                    )
+                                })}
+                            </AnimatePresence>
+                        </SortableThreads>
+                    </div>
+                    <button
+                        type="button"
+                        aria-label={t('newThread')}
+                        onClick={onCreate}
+                        className={cn('flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors duration-(--motion-fast) ease-standard hover:bg-muted/50 hover:text-foreground', browser && 'mb-1')}
+                    >
+                        <PlusIcon className="size-3.5" />
+                    </button>
                 </div>
-                <button
-                    type="button"
-                    aria-label={t('newThread')}
-                    onClick={onCreate}
-                    className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground"
-                >
-                    <PlusIcon className="size-3.5" />
-                </button>
+                {renameFailed && (
+                    <p role="alert" className="px-4 text-[11px] text-destructive">
+                        {tRename('failed')}
+                    </p>
+                )}
             </div>
-            {renameFailed && (
-                <p role="alert" className="px-4 text-[11px] text-destructive">
-                    {tRename('failed')}
-                </p>
-            )}
-        </div>
+        </RowContext>
     )
 }
 
@@ -139,7 +163,8 @@ function SortableThreads({ uids, onMove, children }: { uids: string[]; onMove?: 
     const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }), useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 5 } }))
     // The same id on the server and in the browser: dnd-kit counts its own otherwise, and they differ.
     const id = useId()
-    const row = <div className="flex w-max items-center gap-1">{children}</div>
+    const { look } = use(RowContext)
+    const row = <div className={cn('flex w-max gap-1', look === 'browser' ? 'items-end' : 'items-center')}>{children}</div>
     if (!onMove) return row
     const end = ({ active, over }: DragEndEvent) => {
         if (over && active.id !== over.id) onMove(uids.indexOf(String(active.id)), uids.indexOf(String(over.id)))
@@ -205,15 +230,18 @@ type ThreadTabProps = {
 function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRename, renamable }: ThreadTabProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
+    const browser = use(RowContext).look === 'browser'
     const chip = (
         <div
             data-active={active}
             className={cn(
-                'group relative flex h-7 shrink-0 items-center gap-1 rounded-md ps-2.5 pe-1 text-xs transition-colors',
-                active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/50 hover:text-foreground'
+                'group relative flex shrink-0 items-center gap-1 text-xs transition-colors duration-(--motion-fast) ease-standard',
+                browser ? 'h-9 rounded-t-xl ps-3.5 pe-1.5' : 'h-7 rounded-md ps-2.5 pe-1',
+                active ? cn('text-foreground', browser && 'font-medium') : cn('text-muted-foreground hover:text-foreground', browser ? 'hover:bg-(--shell-tab-ghost)' : 'hover:bg-muted/50')
             )}
         >
-            <button type="button" onClick={onSelect} onDoubleClick={onRename} className="flex min-w-0 items-center gap-1.5 after:absolute after:inset-0 after:rounded-md after:content-['']">
+            {active && <ActiveFill />}
+            <button type="button" onClick={onSelect} onDoubleClick={onRename} className={cn("relative flex min-w-0 items-center gap-1.5 after:absolute after:inset-0 after:content-['']", browser ? 'after:rounded-t-xl' : 'after:rounded-md')}>
                 <StateDot state={state} />
                 <span className="max-w-[160px] truncate">{tab.title}</span>
             </button>
@@ -261,18 +289,29 @@ function MainChatTab({ active, unseen, onSelect, onReset }: { active: boolean; u
     const tList = useTranslations('agent.agentChatsList')
     const tReset = useTranslations('agent.resetGeneral')
     const animationPlayState = active ? 'running' : 'paused'
+    const browser = use(RowContext).look === 'browser'
     const tab = (
         <button
             type="button"
             data-general-tab
             data-active={active}
             onClick={onSelect}
-            className={cn('relative flex h-7 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-semibold transition-colors', active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground')}
+            className={cn(
+                'relative flex shrink-0 items-center gap-1.5 text-xs font-semibold transition-colors duration-(--motion-fast) ease-standard',
+                browser ? 'h-9 rounded-t-xl px-3.5' : 'h-7 rounded-md px-2.5',
+                active ? 'text-foreground' : cn('text-muted-foreground hover:text-foreground', browser && 'hover:bg-(--shell-tab-ghost)')
+            )}
         >
-            <BorderBeam pattern="arcs" animated className={cn('transition-opacity duration-500', active && 'opacity-0')} style={{ animationPlayState }} />
-            <BorderBeam pattern="arcs" tone="white" animated glow className={cn('transition-opacity duration-500', !active && 'opacity-0')} style={{ animationPlayState }} />
-            <MessagesSquare className={cn('size-3.5 transition-colors', active && 'text-brand-text')} />
-            {t('general')}
+            {browser ? (
+                active && <ActiveFill />
+            ) : (
+                <>
+                    <BorderBeam pattern="arcs" animated className={cn('transition-opacity duration-500', active && 'opacity-0')} style={{ animationPlayState }} />
+                    <BorderBeam pattern="arcs" tone="white" animated glow className={cn('transition-opacity duration-500', !active && 'opacity-0')} style={{ animationPlayState }} />
+                </>
+            )}
+            <MessagesSquare className={cn('relative size-3.5 transition-colors', active && 'text-brand-text')} />
+            <span className="relative">{t('general')}</span>
             {unseen && <StatusDot tone="brand" label={tList('notOpened')} />}
         </button>
     )
@@ -288,6 +327,13 @@ function MainChatTab({ active, unseen, onSelect, onReset }: { active: boolean; u
             </ContextMenuContent>
         </ContextMenu>
     )
+}
+
+// One element for the whole row, so it glides from the tab it leaves to the tab picked.
+function ActiveFill() {
+    const { look, fillId } = use(RowContext)
+    if (look === 'browser') return <motion.span aria-hidden layoutId={fillId} transition={TRANSITION.base} className="shell-tab absolute inset-x-0 top-0 -bottom-px rounded-t-xl bg-shell-surface" />
+    return <motion.span aria-hidden layoutId={fillId} transition={TRANSITION.base} className="absolute inset-0 rounded-md bg-muted" />
 }
 
 export function StateDot({ state, className }: { state: TabState; className?: string }) {

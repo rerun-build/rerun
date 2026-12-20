@@ -26,7 +26,7 @@ const draft: SessionTab = { uid: 'draft', id: null, title: NEW_THREAD_TITLE }
 let unmount = () => {}
 afterEach(() => unmount())
 
-function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; rename?: SessionRename; onResetGeneral?: () => void } = {}) {
+function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; rename?: SessionRename; onResetGeneral?: () => void; look?: 'chip' | 'browser' } = {}) {
     const host = document.createElement('div')
     document.body.appendChild(host)
     const root = createRoot(host)
@@ -39,6 +39,15 @@ function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers
 }
 
 describe('OpenChatsTabs', () => {
+    // On the shell's frame the tab picked is the top of the surface under it, as a browser draws it.
+    it('draws the tab picked as the top of the surface on the frame, and as a chip elsewhere', () => {
+        const fillOf = (host: HTMLElement) => host.querySelector('[data-active="true"] .shell-tab')
+
+        expect(fillOf(renderRow([general, threads[0]], undefined, { look: 'browser' }))).not.toBeNull()
+        unmount()
+        expect(fillOf(renderRow([general, threads[0]]))).toBeNull()
+    })
+
     it('keeps every open thread in the row, each one closable, with nothing folded away', () => {
         const openThreads = [...threads, draft]
         const host = renderRow([general, ...openThreads])

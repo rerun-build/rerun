@@ -21,21 +21,18 @@ type DetailsColumnProps = {
     // middle, it is simply there or gone.
     slideIn: boolean
     onClose: () => void
-    // Beside a coworker's chat, the card is a surface of its own raised on the Simple view's frame; inside
-    // the Chief of Staff's surface it stays a column of that surface.
-    raised?: boolean
     children: ReactNode
 }
 
 /**
- * The right column of the Simple view, beside whoever holds the middle. From `xl` it sits beside the
- * chat and its left edge resizes it; under `xl` it is a Sheet over the chat.
+ * The right column of the Simple view, beside whoever holds the middle. From `xl` it is a surface of its
+ * own raised on the frame beside the chat, and its left edge resizes it; under `xl` it is a Sheet over the chat.
  *
  * Beside the chat it stays mounted once opened, so opening it again draws nothing new. Its room widens
  * and narrows while the column keeps its own width, cut by that room's edge: the chat follows the
  * card's edge on every frame, and nothing empty ever shows between them.
  */
-export function DetailsColumn({ label, open, slideIn, onClose, raised = false, children }: DetailsColumnProps) {
+export function DetailsColumn({ label, open, slideIn, onClose, children }: DetailsColumnProps) {
     const columnRef = useRef<HTMLElement>(null)
     const besideChat = useDetailsBesideChat()
     // Holds the column's room until it has slid out.
@@ -77,16 +74,11 @@ export function DetailsColumn({ label, open, slideIn, onClose, raised = false, c
                 inert={!open}
                 ref={columnRef}
                 style={{ '--details-width': `${DETAILS_COLUMN_WIDTH.defaultWidth}px` } as CSSProperties}
-                className={cn(
-                    'relative flex w-(--details-width) max-w-[45vw] shrink-0 flex-col',
-                    raised
-                        ? 'my-2 me-2 rounded-shell bg-shell-surface shadow-shell [--background:var(--shell-surface)] [--border:var(--shell-line)]'
-                        : 'border-s border-border bg-background'
-                )}
+                className="relative my-2 me-2 flex w-(--details-width) max-w-[45vw] shrink-0 flex-col rounded-shell bg-shell-surface shadow-shell [--background:var(--shell-surface)] [--border:var(--shell-line)]"
             >
                 <SidePanelResizeHandle panelRef={columnRef} config={DETAILS_COLUMN_WIDTH} widthVar="--details-width" />
                 {/* The grip sits past the column's edge, so only the content is clipped to the rounded corners. */}
-                {raised ? <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[inherit]">{children}</div> : children}
+                <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[inherit]">{children}</div>
             </aside>
         </motion.div>
     )
