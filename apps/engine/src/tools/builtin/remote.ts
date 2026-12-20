@@ -276,7 +276,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                 .object({
                     computer: z.string().min(1).max(100).describe('The #handle of the computer'),
                     reason: z.string().min(1).max(500).describe('What it is for, in a sentence'),
-                    commands: jsonTolerantArray(z.array(z.string().min(1).max(20_000)).max(10)).optional().describe('The exact commands you will run'),
+                    commands: jsonTolerantArray(z.array(z.string().min(1).max(20_000)).max(10)).optional().describe('The exact commands you will run. Always allow keeps one program per card: when the user wants several kept, ask one card per program'),
                     cwd: z.string().max(4096).optional().describe('The folder the commands will run in, when it is not the working folder. The yes is for the commands in that folder: pass the same cwd to remote_exec'),
                     paths: jsonTolerantArray(z.array(z.string().min(1).max(4096)).max(20)).optional().describe('The files or folders you will read or write'),
                     screen: z

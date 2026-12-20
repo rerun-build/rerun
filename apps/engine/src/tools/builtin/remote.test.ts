@@ -59,6 +59,13 @@ afterEach(async () => {
 
 const ran = (command: string, extra: Record<string, unknown> = {}) => ({ exitCode: 0, stdout: `ran ${command}\n`, stderr: '', truncated: false, timedOut: false, durationMs: 1234, ...extra })
 
+// The cap of registry.test.ts never sees these: its runs have no computer linked, so the family is not built.
+describe('the descriptions of the remote tools', () => {
+    it('stay within what the OpenAI chat API accepts, with the longer card timing of a message-first model', () => {
+        for (const [name, t] of Object.entries(remoteComputerTools(ctx()))) expect((t.description ?? '').length, name).toBeLessThanOrEqual(1_024)
+    })
+})
+
 describe('remote_computers', () => {
     it('lists each computer with what the coworker needs to pick one', async () => {
         await connect({ facts: { gpus: ['NVIDIA RTX 4090'], memoryBytes: 64 * 1024 ** 3 } })
