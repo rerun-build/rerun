@@ -1434,6 +1434,7 @@
         "open": "אימייל {address}, מי יכול לכתוב",
         "addressLabel": "הכתובת של {name}",
         "copy": "העתקת הכתובת",
+        "senderNameLabel": "שם השולח",
         "allowedLabel": "מורשים נוספים",
         "allowedHelper": "חברי סביבת העבודה תמיד יכולים לכתוב.",
         "addSender": "הוספת שולח",

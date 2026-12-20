@@ -1434,6 +1434,7 @@
         "open": "E-Mail {address}, wer schreiben darf",
         "addressLabel": "Adresse von {name}",
         "copy": "Adresse kopieren",
+        "senderNameLabel": "Absendername",
         "allowedLabel": "Zusätzlich erlaubt",
         "allowedHelper": "Workspace-Mitglieder dürfen immer schreiben.",
         "addSender": "Absender hinzufügen",

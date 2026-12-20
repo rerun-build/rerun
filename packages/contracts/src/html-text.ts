@@ -40,11 +40,20 @@ export function decodeEntities(text: string): string {
     })
 }
 
-export function htmlToText(html: string): string {
-    const text = html
-        .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '')
+// A web link as the reader of a plain text mail needs it: its label, then the address it opens.
+function spellOutLink(_anchor: string, _quote: string, href: string, inner: string): string {
+    const label = inner.replace(/<[^>]+>/g, '').trim()
+    if (!/^https?:\/\//i.test(href)) return inner
+    return !label || label === href ? href : `${inner} (${href})`
+}
+
+export function htmlToText(html: string, options: { links?: boolean } = {}): string {
+    const withLinks = options.links ? html.replace(/<a\b[^>]*?\bhref\s*=\s*(["'])(.*?)\1[^>]*>([\s\S]*?)<\/a>/gi, spellOutLink) : html
+    const text = withLinks
+        .replace(/<(head|script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
         .replace(/<br\s*\/?>/gi, '\n')
         .replace(/<li[^>]*>/gi, '\n- ')
+        .replace(/<\/t[dh]>/gi, ' ')
         .replace(/<\/(p|div|ul|ol|h[1-6]|tr|table|section)>/gi, '\n')
         .replace(/<[^>]+>/g, '')
     return decodeEntities(text)

@@ -177,6 +177,7 @@ export type Database = {
           disabled_schedule_slugs: string[]
           email_allowed_senders: string[]
           email_local_part: string | null
+          email_sender_name: string | null
           email_trigger_slug: string | null
           email_trigger_token: string | null
           email_unknown_senders: string
@@ -203,6 +204,7 @@ export type Database = {
           disabled_schedule_slugs?: string[]
           email_allowed_senders?: string[]
           email_local_part?: string | null
+          email_sender_name?: string | null
           email_trigger_slug?: string | null
           email_trigger_token?: string | null
           email_unknown_senders?: string
@@ -229,6 +231,7 @@ export type Database = {
           disabled_schedule_slugs?: string[]
           email_allowed_senders?: string[]
           email_local_part?: string | null
+          email_sender_name?: string | null
           email_trigger_slug?: string | null
           email_trigger_token?: string | null
           email_unknown_senders?: string

@@ -1434,6 +1434,7 @@
         "open": "البريد الإلكتروني {address}، من يمكنه الكتابة",
         "addressLabel": "عنوان {name}",
         "copy": "نسخ العنوان",
+        "senderNameLabel": "اسم المرسل",
         "allowedLabel": "مسموح أيضًا",
         "allowedHelper": "يمكن لأعضاء مساحة العمل الكتابة دائمًا.",
         "addSender": "إضافة مرسل",

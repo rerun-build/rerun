@@ -11,6 +11,17 @@ describe('htmlToText', () => {
         expect(htmlToText('<br>line<br/>break')).toBe('line\nbreak')
     })
 
+    it('reads a whole mail template: no head, a row per line, its cells apart', () => {
+        const template = '<html><head><title>Status</title><style>td{}</style></head><body><header><h1>All sites up</h1></header><table><tr><td>acme.com</td><td>&#10003; up</td></tr><tr><td>shop.acme.com</td><td>&#10003; up</td></tr></table></body></html>'
+        expect(htmlToText(template)).toBe('All sites up\nacme.com ✓ up\nshop.acme.com ✓ up')
+    })
+
+    it('spells out the address of a web link when asked', () => {
+        const html = '<p>Down. <a href="https://status.acme.com/i/42?a=1&amp;b=2"><b>See the incident</b></a></p><p><a href="https://acme.com">https://acme.com</a> <a href="mailto:ops@acme.com">Write to us</a></p>'
+        expect(htmlToText(html, { links: true })).toBe('Down. See the incident (https://status.acme.com/i/42?a=1&b=2)\nhttps://acme.com Write to us')
+        expect(htmlToText(html)).toBe('Down. See the incident\nhttps://acme.com Write to us')
+    })
+
     it('joins the text around an inline tag', () => {
         expect(htmlToText('a<b>c</b>d')).toBe('acd')
     })

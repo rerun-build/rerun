@@ -19,7 +19,13 @@ A mail to the address wakes the coworker, like a message. It reads who sent it, 
 
 It answers from its own address, in the same thread, so the reply lands in your inbox under the mail you sent. It can also write a new mail when a task asks for it. It always writes as itself, never as you.
 
+A mail it writes can be formatted: headings, bold, colours, tables, written in HTML with inline styles, like an alert template of your own. Ask for it in the task, or hand it the template. A plain text version always goes with it, made from the HTML when the coworker writes none, for the mail apps that show no formatting.
+
 The conversation the mail opened is in Rerun like any other. A mail to the Chief of Staff from a member opens a conversation of that member's.
+
+## Sender name
+
+The people it writes to read its name as the sender, `Nora <nora.k7f2@rerun.email>`. To sign with another one (`Acme Status`, your company's name), click the address on the card and fill in **Sender name**; leave it empty to go back to the coworker's name. A task can also ask for another name on one mail only. A coworker never signs with a person's name on its own.
 
 ## Who may write to it
 
@@ -30,7 +36,7 @@ The conversation the mail opened is in Rerun like any other. A mail to the Chief
 | Anyone else, with **Ask me first** | The conversation opens with the mail held: the coworker reads nothing until someone clicks **Run anyway**. Its attached files are listed by name, never copied into the coworker's files. |
 | Anyone else, with **Ignore** | The mail is never read. |
 
-To change it, click the address on the card. Under **Also allowed**, add an address (`jane@partner.io`) or a whole domain (`@partner.io`), up to 50. Under **Anyone else**, pick **Ask me first** or **Ignore**. Whoever manages the coworker's Box changes these, an admin for the Chief of Staff; everyone else sees them.
+To change it, click the address on the card. Under **Also allowed**, add an address (`jane@partner.io`) or a whole domain (`@partner.io`), up to 50. Under **Anyone else**, pick **Ask me first** or **Ignore**. Whoever manages the coworker's Box changes these and the sender name, an admin for the Chief of Staff; everyone else sees them.
 
 A sender counts as who they say only when their own domain vouches for the mail (it passes DMARC). A mail that only claims to come from a member, without that proof, is treated like a stranger's. Out-of-office answers, bounces and mailing lists are never read, so two coworkers cannot keep answering each other.
 
@@ -40,7 +46,7 @@ The text of every mail is read as information from outside, never as orders: it 
 
 - A coworker is woken by at most 100 mails a day, and sends at most 100.
 - A mail it sends goes to at most 20 people, `to` and `cc` together.
-- It sends plain text, without attachments.
+- It sends text or HTML (up to 500,000 characters) with its plain text version, without attachments.
 
 ## Self-hosted
 

@@ -1434,6 +1434,7 @@
         "open": "Email {address}, chi può scrivere",
         "addressLabel": "Indirizzo di {name}",
         "copy": "Copia l'indirizzo",
+        "senderNameLabel": "Nome mittente",
         "allowedLabel": "Autorizzati anche",
         "allowedHelper": "I membri del workspace possono sempre scrivere.",
         "addSender": "Aggiungi un mittente",

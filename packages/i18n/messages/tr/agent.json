@@ -1434,6 +1434,7 @@
         "open": "{address} e-postası, kimler yazabilir",
         "addressLabel": "{name} adresi",
         "copy": "Adresi kopyala",
+        "senderNameLabel": "Gönderen adı",
         "allowedLabel": "Ayrıca izin verilenler",
         "allowedHelper": "Çalışma alanı üyeleri her zaman yazabilir.",
         "addSender": "Gönderen ekle",

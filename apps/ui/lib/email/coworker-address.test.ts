@@ -13,7 +13,7 @@ const { coworkerEmailDomainOf, ensureCoworkerAddress, splitAddress } = await imp
 
 const AGENCY: Brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
 
-const ROW = { workspace_id: 7, kind: 'coworker', handle: 'nora', name: 'Nora', email_local_part: null, email_allowed_senders: ['@clientco.com'], email_unknown_senders: 'ignore' }
+const ROW = { workspace_id: 7, kind: 'coworker', handle: 'nora', name: 'Nora', email_local_part: null, email_sender_name: 'Nora at Acme', email_allowed_senders: ['@clientco.com'], email_unknown_senders: 'ignore' }
 
 beforeEach(() => {
     vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'Rerun.Email')
@@ -30,7 +30,7 @@ describe('ensureCoworkerAddress', () => {
         })
         const email = await ensureCoworkerAddress(db.client, 'agent-1')
         expect(email?.address).toMatch(/^nora\.[a-hj-km-np-z2-9]{4}@rerun\.email$/)
-        expect(email).toMatchObject({ allowedSenders: ['@clientco.com'], unknownSenders: 'ignore' })
+        expect(email).toMatchObject({ senderName: 'Nora at Acme', allowedSenders: ['@clientco.com'], unknownSenders: 'ignore' })
         const update = db.chainsOn('agents').find(chain => writeMethodOf(chain))
         expect(update?.find(call => call.method === 'is')?.args).toEqual(['email_local_part', null])
     })

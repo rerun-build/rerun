@@ -1434,6 +1434,7 @@
         "open": "電子郵件 {address}，設定誰可以寫信給它",
         "addressLabel": "{name} 的電子郵件地址",
         "copy": "複製地址",
+        "senderNameLabel": "寄件者名稱",
         "allowedLabel": "另外允許",
         "allowedHelper": "工作區成員一律可以寄信。",
         "addSender": "新增寄件者",

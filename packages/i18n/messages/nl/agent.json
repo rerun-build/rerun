@@ -1434,6 +1434,7 @@
         "open": "E-mail {address}, wie mag schrijven",
         "addressLabel": "Adres van {name}",
         "copy": "Adres kopiëren",
+        "senderNameLabel": "Afzendernaam",
         "allowedLabel": "Ook toegestaan",
         "allowedHelper": "Leden van de workspace mogen altijd schrijven.",
         "addSender": "Afzender toevoegen",

@@ -1434,6 +1434,7 @@
         "open": "Email {address}, ai có thể gửi thư",
         "addressLabel": "Địa chỉ của {name}",
         "copy": "Sao chép địa chỉ",
+        "senderNameLabel": "Tên người gửi",
         "allowedLabel": "Được phép thêm",
         "allowedHelper": "Thành viên workspace luôn có thể gửi thư.",
         "addSender": "Thêm người gửi",

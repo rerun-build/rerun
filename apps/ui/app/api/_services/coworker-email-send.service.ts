@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, htmlToText } from '@rerun/contracts'
 import { z } from 'zod'
 import { claimQuota } from '@/lib/apps/connections'
 import { dayKey } from '@/lib/apps/quotas'
@@ -18,19 +18,25 @@ const MAX_EMAIL_RECIPIENTS = 20
 const DAILY_EMAIL_SEND_LIMIT = 100
 const MAX_SUBJECT = 300
 const MAX_TEXT = 100_000
+const MAX_HTML = 500_000
 // A Message-ID as mail writes it: one `<…@…>`, nothing a header could be split on.
 const MESSAGE_ID = /^<[^<>\s@]+@[^<>\s@]+>$/
 
 const messageIdSchema = z.string().trim().regex(MESSAGE_ID, 'a Message-ID like <abc@example.com>')
 
-const emailSendSchema = z.object({
-    to: z.array(z.string().trim().email()).min(1),
-    cc: z.array(z.string().trim().email()).default([]),
-    subject: z.string().trim().min(1).max(MAX_SUBJECT),
-    text: z.string().min(1).max(MAX_TEXT),
-    inReplyTo: messageIdSchema.optional(),
-    references: z.string().trim().max(4000).optional(),
-})
+// `text` and `html` are each optional in the tool, a union Gemini refuses: one of them is required here.
+const emailSendSchema = z
+    .object({
+        to: z.array(z.string().trim().email()).min(1),
+        cc: z.array(z.string().trim().email()).default([]),
+        subject: z.string().trim().min(1).max(MAX_SUBJECT),
+        text: z.string().max(MAX_TEXT).optional(),
+        html: z.string().max(MAX_HTML).optional(),
+        fromName: z.string().max(200).optional(),
+        inReplyTo: messageIdSchema.optional(),
+        references: z.string().trim().max(4000).optional(),
+    })
+    .refine(args => args.text?.trim() || args.html?.trim(), { message: 'needs a body: text, html or both', path: ['text'] })
 
 class EmailSendRefusal extends Error {}
 
@@ -42,6 +48,11 @@ function threadHeaders(inReplyTo: string | undefined, references: string | undef
 
 function replySubject(subject: string, replying: boolean): string {
     return replying && !/^re:/i.test(subject) ? `Re: ${subject}` : subject
+}
+
+async function coworkerName(supabase: ReturnType<typeof createServiceRoleClient>, rowId: string): Promise<string> {
+    const { data: agent } = await selectMaybeSingle(supabase, 'agents', ['name'] as const, { id: rowId })
+    return senderName(agent?.name ?? '')
 }
 
 export async function sendCoworkerEmail(agentId: string, workspaceId: number, rawArgs: Record<string, unknown>): Promise<{ sent: true; id: string | null; from: string; to: string[]; cc: string[] }> {
@@ -58,8 +69,7 @@ export async function sendCoworkerEmail(agentId: string, workspaceId: number, ra
     if (!resend || !email) throw new EmailSendRefusal('Email is not turned on for this workspace: you have no address to write from.')
     if (!(await claimQuota(supabase, `agent:${rowId}`, 'email_send', [dayKey(new Date())], [DAILY_EMAIL_SEND_LIMIT]))) throw new EmailSendRefusal(`You already sent ${DAILY_EMAIL_SEND_LIMIT} emails today. Try again tomorrow.`)
 
-    const { data: agent } = await selectMaybeSingle(supabase, 'agents', ['name'] as const, { id: rowId })
-    const name = senderName(agent?.name ?? '')
+    const name = senderName(args.fromName ?? '') || email.senderName || (await coworkerName(supabase, rowId))
     const from = name ? `"${name}" <${email.address}>` : email.address
     const subject = replySubject(args.subject, !!args.inReplyTo)
     // On a copy of production every mail goes to one inbox, as the rest of the mailer does.
@@ -70,7 +80,8 @@ export async function sendCoworkerEmail(agentId: string, workspaceId: number, ra
         to,
         ...(to === args.to && args.cc.length ? { cc: args.cc } : {}),
         subject: redirected.subject,
-        text: args.text,
+        text: args.text?.trim() ? args.text : htmlToText(args.html ?? '', { links: true }),
+        ...(args.html?.trim() ? { html: args.html } : {}),
         headers: threadHeaders(args.inReplyTo, args.references),
     })
     if (error) throw new Error(`The email could not be sent: ${error.message}`)

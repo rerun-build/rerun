@@ -7,8 +7,9 @@ import { EMAIL_SHAPE } from '@rerun/contracts'
 export type UnknownSenderPolicy = 'ask' | 'ignore'
 
 // A member of the workspace may always write; `allowedSenders` are the outside addresses, or whole
-// domains written `@company.com`, whose mail is read without asking.
-export type CoworkerEmailSettings = { address: string; allowedSenders: string[]; unknownSenders: UnknownSenderPolicy }
+// domains written `@company.com`, whose mail is read without asking. `senderName` signs what it sends,
+// null for the coworker's own name.
+export type CoworkerEmailSettings = { address: string; senderName: string | null; allowedSenders: string[]; unknownSenders: UnknownSenderPolicy }
 
 export const UNKNOWN_SENDER_POLICIES: readonly UnknownSenderPolicy[] = ['ask', 'ignore']
 

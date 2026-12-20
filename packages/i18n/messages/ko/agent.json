@@ -1434,6 +1434,7 @@
         "open": "{address} 이메일, 보낼 수 있는 사람 설정",
         "addressLabel": "{name}의 주소",
         "copy": "주소 복사",
+        "senderNameLabel": "보낸 사람 이름",
         "allowedLabel": "추가 허용",
         "allowedHelper": "워크스페이스 멤버는 항상 보낼 수 있어요.",
         "addSender": "발신자 추가",

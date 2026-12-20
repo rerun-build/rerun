@@ -46,7 +46,7 @@ function useCoworkerEmail(agentId: string) {
             const request = ++latest.current
             known.set(agentId, next)
             setEmail(next)
-            void updateCoworkerEmailAction(agentId, { allowedSenders: next.allowedSenders, unknownSenders: next.unknownSenders }).then(result => {
+            void updateCoworkerEmailAction(agentId, { senderName: next.senderName, allowedSenders: next.allowedSenders, unknownSenders: next.unknownSenders }).then(result => {
                 if (request !== latest.current) return
                 if (result.success && result.email) {
                     known.set(agentId, result.email)

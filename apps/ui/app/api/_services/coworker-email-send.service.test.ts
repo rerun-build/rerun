@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const state = vi.hoisted(() => ({ sent: [] as Array<Record<string, unknown>>, quota: true, address: 'nora.k7f2@rerun.email' as string | null, resend: true }))
+const state = vi.hoisted(() => ({ sent: [] as Array<Record<string, unknown>>, quota: true, address: 'nora.k7f2@rerun.email' as string | null, senderName: null as string | null, resend: true }))
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: async () => ({ data: { name: 'Nora' } }) }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: async () => 'agent-cos' }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: async () => state.quota }))
-vi.mock('@/lib/email/coworker-address', () => ({ ensureCoworkerAddress: async () => (state.address ? { address: state.address, allowedSenders: [], unknownSenders: 'ask' } : null) }))
+vi.mock('@/lib/email/coworker-address', () => ({ ensureCoworkerAddress: async () => (state.address ? { address: state.address, senderName: state.senderName, allowedSenders: [], unknownSenders: 'ask' } : null) }))
 vi.mock('@/lib/email/client', async importOriginal => ({
     ...(await importOriginal<typeof import('@/lib/email/client')>()),
     getResendClient: () =>
@@ -29,6 +29,7 @@ beforeEach(() => {
     state.sent.length = 0
     state.quota = true
     state.address = 'nora.k7f2@rerun.email'
+    state.senderName = null
     state.resend = true
 })
 
@@ -39,6 +40,39 @@ describe('sendCoworkerEmail', () => {
         const result = await sendCoworkerEmail('agent-nora', 7, { to: ['jane@acme.com'], cc: ['bob@acme.com'], subject: 'Notes', text: 'Here are the notes.' })
         expect(result).toEqual({ sent: true, id: 'resend-1', from: 'nora.k7f2@rerun.email', to: ['jane@acme.com'], cc: ['bob@acme.com'] })
         expect(state.sent[0]).toMatchObject({ from: '"Nora" <nora.k7f2@rerun.email>', to: ['jane@acme.com'], cc: ['bob@acme.com'], subject: 'Notes', text: 'Here are the notes.', headers: {} })
+        expect(state.sent[0].html).toBeUndefined()
+    })
+
+    // RER-1488: an alert written as a formatted template, readable in a mail app that shows no HTML.
+    it('sends an HTML mail with a plain text version made from it', async () => {
+        const html = '<html><head><title>Status</title></head><body><h1 style="color:#16a34a">All sites up</h1><table><tr><td><b>acme.com</b></td><td>&#10003; up</td></tr></table><p><a href="https://status.acme.com">Status page</a></p></body></html>'
+        await sendCoworkerEmail('agent-nora', 7, { to: ['jane@acme.com'], subject: 'Status', html })
+        expect(state.sent[0]).toMatchObject({ html, text: 'All sites up\nacme.com ✓ up\n\nStatus page (https://status.acme.com)' })
+    })
+
+    it('keeps the plain text version it is given beside the HTML', async () => {
+        await sendCoworkerEmail('agent-nora', 7, { to: ['jane@acme.com'], subject: 'Status', text: 'All up.', html: '<p>All <b>up</b>.</p>' })
+        expect(state.sent[0]).toMatchObject({ text: 'All up.', html: '<p>All <b>up</b>.</p>' })
+    })
+
+    it('refuses a mail without a body', async () => {
+        await expect(sendCoworkerEmail('agent-nora', 7, { to: ['jane@acme.com'], subject: 'x', text: '  ', html: '' })).rejects.toThrow('needs a body')
+        expect(state.sent).toHaveLength(0)
+    })
+
+    it('signs with the name of the mail, else the name set for its address, else its own', async () => {
+        await sendCoworkerEmail('agent-nora', 7, { to: ['jane@acme.com'], subject: 'x', text: 'y', fromName: 'Acme "Status"\r\nBcc: all@evil.com' })
+        state.senderName = 'Website Keeper'
+        await sendCoworkerEmail('agent-nora', 7, { to: ['jane@acme.com'], subject: 'x', text: 'y', fromName: '  ' })
+        await sendCoworkerEmail('agent-nora', 7, { to: ['jane@acme.com'], subject: 'x', text: 'y', fromName: 'Acme Status' })
+        state.senderName = null
+        await sendCoworkerEmail('agent-nora', 7, { to: ['jane@acme.com'], subject: 'x', text: 'y' })
+        expect(state.sent.map(message => message.from)).toEqual([
+            '"Acme Status Bcc: all@evil.com" <nora.k7f2@rerun.email>',
+            '"Website Keeper" <nora.k7f2@rerun.email>',
+            '"Acme Status" <nora.k7f2@rerun.email>',
+            '"Nora" <nora.k7f2@rerun.email>',
+        ])
     })
 
     it('answers in the thread of the mail it received', async () => {

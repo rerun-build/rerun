@@ -1434,6 +1434,7 @@
         "open": "E-mail {address}, cine poate scrie",
         "addressLabel": "Adresa lui {name}",
         "copy": "Copiați adresa",
+        "senderNameLabel": "Numele expeditorului",
         "allowedLabel": "Permise în plus",
         "allowedHelper": "Membrii spațiului de lucru pot scrie oricând.",
         "addSender": "Adăugați un expeditor",

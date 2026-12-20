@@ -56,7 +56,7 @@ export function splitAddress(address: string): { localPart: string; domain: stri
     return { localPart: lower.slice(0, at), domain: lower.slice(at + 1) }
 }
 
-const SETTINGS_COLUMNS = ['workspace_id', 'kind', 'handle', 'name', 'email_local_part', 'email_allowed_senders', 'email_unknown_senders'] as const
+const SETTINGS_COLUMNS = ['workspace_id', 'kind', 'handle', 'name', 'email_local_part', 'email_sender_name', 'email_allowed_senders', 'email_unknown_senders'] as const
 
 // A coworker's address, given the first time it is asked for and kept through a rename. Null when
 // the feature is off or the coworker is gone.
@@ -69,6 +69,7 @@ export async function ensureCoworkerAddress(supabase: Client, agentRowId: string
     if (!domain) return null
     const settings = (localPart: string): CoworkerEmailSettings => ({
         address: coworkerAddress(localPart, domain),
+        senderName: agent.email_sender_name,
         allowedSenders: agent.email_allowed_senders,
         unknownSenders: isUnknownSenderPolicy(agent.email_unknown_senders) ? agent.email_unknown_senders : 'ask',
     })

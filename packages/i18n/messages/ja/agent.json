@@ -1434,6 +1434,7 @@
         "open": "メール{address}、送信できる人を設定",
         "addressLabel": "{name}のアドレス",
         "copy": "アドレスをコピー",
+        "senderNameLabel": "送信者名",
         "allowedLabel": "追加で許可",
         "allowedHelper": "ワークスペースのメンバーは常に送信できます。",
         "addSender": "送信者を追加",

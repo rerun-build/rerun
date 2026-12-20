@@ -1550,6 +1550,7 @@
         "open": "Email {address}, who can write",
         "addressLabel": "{name}'s address",
         "copy": "Copy the address",
+        "senderNameLabel": "Sender name",
         "allowedLabel": "Also allowed",
         "allowedHelper": "Workspace members can always write.",
         "addSender": "Add a sender",
