@@ -1,4 +1,6 @@
 import 'server-only'
+import { connect } from 'node:net'
+
 import { diskAlertLevel, isMachineSaturated, type MachineHealthView, type MachineTransitionView } from '@rerun/contracts'
 import { isMachineEntitled, isPausedAt } from '@rerun/cloud/billing'
 import { readMachine, readMachinePressure, readMachineTransition } from '@rerun/cloud/engines'
@@ -10,6 +12,49 @@ import { pickMachineAlert } from '@/lib/machine/machine-alert'
 import { transitionView } from '@/lib/machine/machine-transition'
 
 const UNKNOWN_TIME = { minutesLeft: null, progress: null }
+const PROBE_TIMEOUT_MS = 2000
+// As long as the board shows a slow engine as it last answered: past it, a silent engine is away.
+const BUSY_AT_MOST_MS = 60_000
+
+// When each workspace's engine went silent, forgotten as soon as it answers. Kept by this hub
+// process: another one counts from its own first silent read.
+const silentSince = new Map<number, number>()
+
+// A read that ran out of time, rather than one the machine refused: the timeout is wrapped in an
+// `EngineUnreachableError` when it cut the request, and thrown as it is when it cut the body.
+function isTimeout(err: unknown): boolean {
+    const cause = err instanceof Error ? err.cause : undefined
+    return (err instanceof Error && err.name === 'TimeoutError') || (cause instanceof Error && cause.name === 'TimeoutError')
+}
+
+// A stopped VM drops the connection (the host forwards to an address nobody holds) and a stopped
+// engine refuses it, while the kernel of a running VM accepts it for an engine whose thread is held.
+function acceptsConnections(baseUrl: string): Promise<boolean> {
+    let url: URL
+    try {
+        url = new URL(baseUrl)
+    } catch {
+        return Promise.resolve(false)
+    }
+    const port = Number(url.port) || (url.protocol === 'https:' ? 443 : 80)
+    return new Promise(resolve => {
+        const socket = connect({ host: url.hostname.replace(/^\[|\]$/g, ''), port, timeout: PROBE_TIMEOUT_MS })
+        const settle = (accepted: boolean) => {
+            socket.destroy()
+            resolve(accepted)
+        }
+        socket.once('connect', () => settle(true))
+        socket.once('timeout', () => settle(false))
+        socket.once('error', () => settle(false))
+    })
+}
+
+// An engine too slow to answer on a VM that still takes its connections is busy with a heavy read, not
+// restarting, for as long as the board would show it as it last answered.
+async function isBusy(workspaceId: number, baseUrl: string): Promise<boolean> {
+    const since = silentSince.get(workspaceId) ?? Date.now()
+    return Date.now() - since <= BUSY_AT_MOST_MS && (await acceptsConnections(baseUrl))
+}
 
 // The machine of the workspace as the mobile Home shows it, with the rules of the web banner: the
 // engine's own sample, the disk its host last read, and the host's view when the engine is silent.
@@ -21,12 +66,16 @@ export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspa
     if (ctx.workspace.boxes_disabled_at) return { alert: null, transition: null }
     const workspaceId = ctx.workspace.id
     const [machine, engine] = await Promise.all([readMachine(workspaceId).catch(() => null), findWorkspaceEngine(workspaceId).catch(() => null)])
-    const health = engine ? await getEngineHealth(engine.conn).catch(() => null) : null
-    const saturated = engine !== null && health === null && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
+    const { health, timedOut } = engine ? await getEngineHealth(engine.conn).then(health => ({ health, timedOut: false }), (err: unknown) => ({ health: null, timedOut: isTimeout(err) })) : { health: null, timedOut: false }
+    const silent = engine !== null && health === null
+    if (!silent) silentSince.delete(workspaceId)
+    else if (!silentSince.has(workspaceId)) silentSince.set(workspaceId, Date.now())
+    const saturated = silent && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
+    const busy = silent && !saturated && timedOut && (await isBusy(workspaceId, engine.conn.baseUrl))
     const resources = health?.resources ?? null
     const diskLevel = machine ? diskAlertLevel(machine.usedDiskGib, machine.diskGib) : null
     const disk = machine && diskLevel ? { level: diskLevel, usedGib: machine.usedDiskGib ?? 0, diskGib: machine.diskGib, canAddStorage: false } : null
-    const reading = engine !== null && health === null && !saturated ? await readMachineTransition(workspaceId).catch(() => null) : null
+    const reading = silent && !saturated && !busy ? await readMachineTransition(workspaceId).catch(() => null) : null
     const transition = reading ? transitionView(reading) : null
     const kind = pickMachineAlert(resources, saturated, disk)
     if (!kind) return { alert: null, transition }
