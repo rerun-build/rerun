@@ -302,14 +302,14 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
 
     // While a run holds the conversation, what the person sends waits behind it and leaves on its
     // own once the run ends, the web's queue.
-    const send = (text: string, files?: Parameters<typeof chat.send>[1]) => {
+    const send = (text: string, files?: Parameters<typeof chat.send>[1], answering?: string) => {
         stick(true)
         if (chat.busy) {
             queue.enqueue(text, chat.activeRunId())
             return
         }
         queuedSendRef.current = false
-        return chat.send(text, files)
+        return answering ? chat.send(text, files, { answering }) : chat.send(text, files)
     }
 
     const takeover = useTakeoverRequest(coworker.id, coworker.name, takeoverPending, text => send(text))
@@ -546,7 +546,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                                                     awaitedApprover={awaitedApprover}
                                                     upload={canAttach && caller ? attachment => uploadChatFile(caller, coworker.id, attachment.uri, attachment.name) : undefined}
                                                     transcribe={caller ? uri => transcribeRecording(caller, uri) : undefined}
-                                                    onAnswer={text => send(text)}
+                                                    onAnswer={text => send(text, undefined, isForeman ? undefined : pending.toolCallId)}
                                                     onDismiss={() => {
                                                         setDismissedCallId(pending.toolCallId)
                                                         void stopRun()

@@ -332,7 +332,8 @@ describeOnIos('a block that waits on an answer', () => {
         chatIs({ messages: [...conversation, asking] })
         await openPane({ status: 'awaiting_question' })
         await fireEvent.press(screen.getByTestId('hitl-answer'))
-        expect(mockChat.send).toHaveBeenCalledWith('Yes, the Pro plan', undefined)
+        // It names its card: the hub refuses it once answered elsewhere (RER-1510).
+        expect(mockChat.send).toHaveBeenCalledWith('Yes, the Pro plan', undefined, { answering: 'call-1' })
     })
 
     it('closes and stops the run when dismissed', async () => {
