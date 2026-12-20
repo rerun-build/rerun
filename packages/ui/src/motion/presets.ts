@@ -1,6 +1,6 @@
-import type { TargetAndTransition, Transition } from 'motion/react'
+import type { TargetAndTransition, Transition, Variants } from 'motion/react'
 
-import { DISTANCE, TRANSITION } from './tokens'
+import { DISTANCE, DURATION, EASE, TRANSITION } from './tokens'
 
 export type MotionPreset = {
     initial: TargetAndTransition
@@ -56,8 +56,82 @@ export const MOTION = {
         exit: { width: 0, transition: TRANSITION.base },
         transition: TRANSITION.base,
     },
+    // A menu grows out of its trigger: Radix sets the transform origin on its content.
+    unfold: {
+        initial: { opacity: 0, scale: DISTANCE.pop, y: -DISTANCE.rise },
+        animate: { opacity: 1, scale: 1, y: 0 },
+        exit: { opacity: 0, scale: DISTANCE.fold, transition: TRANSITION.micro },
+        transition: TRANSITION.base,
+    },
+    unfoldSide: {
+        initial: { opacity: 0, scale: DISTANCE.pop, x: -DISTANCE.rise },
+        animate: { opacity: 1, scale: 1, x: 0 },
+        exit: { opacity: 0, scale: DISTANCE.fold, transition: TRANSITION.micro },
+        transition: TRANSITION.fast,
+    },
+    sheet: {
+        initial: { y: '100%' },
+        animate: { y: 0 },
+        exit: { y: '100%', transition: TRANSITION.base },
+        transition: TRANSITION.slow,
+    },
 } as const satisfies Record<string, MotionPreset>
 
 export type MotionPresetName = keyof typeof MOTION
 
 export const MOTION_PRESET_NAMES = Object.keys(MOTION) as MotionPresetName[]
+
+// The content of a tab comes in from the side of the tab that was picked, and the one it replaces
+// leaves the other way. `custom` is the direction of travel: 1 toward the reading end, -1 toward its
+// start (flip it in a right-to-left locale). Spread on a keyed motion element inside
+// `<AnimatePresence custom={direction}>`, with `custom={direction}` on the element too.
+const SLIDE_VARIANTS = {
+    enter: (direction: number) => ({ opacity: 0, x: direction * DISTANCE.slide }),
+    center: { opacity: 1, x: 0 },
+    exit: (direction: number) => ({ opacity: 0, x: direction * -DISTANCE.slide, transition: TRANSITION.fast }),
+} as const satisfies Variants
+
+export const SLIDE = {
+    variants: SLIDE_VARIANTS,
+    initial: 'enter',
+    animate: 'center',
+    exit: 'exit',
+    transition: TRANSITION.base,
+} as const
+
+// A highlight shared by a group of rows (one `layoutId`) glides to the row under the pointer instead
+// of blinking off one and on the next.
+export const GLIDE = TRANSITION.fast
+
+// A row's icon answers the hover with one small gesture of its own, held while the row is lit and
+// undone when it leaves: a turn, a tilt or a lift, never a zoom.
+// `<motion.span animate={lit ? ICON_POSES.tilt : ICON_REST} transition={ICON_MOVE} />`
+export const ICON_POSES = {
+    tilt: { rotate: -10 },
+    lean: { rotate: 12 },
+    turn: { rotate: 45 },
+    rewind: { rotate: -40 },
+    lift: { y: -1.5 },
+    nudge: { x: 1.5 },
+} as const satisfies Record<string, TargetAndTransition>
+
+export type IconPose = keyof typeof ICON_POSES
+
+export const ICON_REST = { rotate: 0, x: 0, y: 0 } as const satisfies TargetAndTransition
+
+export const ICON_MOVE = TRANSITION.base
+
+// A portrait standing on a pill hops off it under the pointer and lands back when it leaves:
+// `animate={up ? HOP : LAND}`. It gathers a hair down before it rises and never passes the height it
+// stands at. Reduced motion jumps to the last frame: it just stands up, or down.
+const PERCH_HEIGHT = 10
+
+export const HOP: TargetAndTransition = {
+    y: [0, 1, -PERCH_HEIGHT],
+    transition: { duration: DURATION.slow, ease: EASE.standard, times: [0, 0.25, 1] },
+}
+
+export const LAND: TargetAndTransition = {
+    y: 0,
+    transition: TRANSITION.slow,
+}

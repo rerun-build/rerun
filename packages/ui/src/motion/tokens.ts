@@ -35,6 +35,7 @@ export const DISTANCE = {
     rise: 6,
     slide: 20,
     pop: 0.96,
+    fold: 0.98,
 } as const
 
 const STAGGER_STEP = 0.03

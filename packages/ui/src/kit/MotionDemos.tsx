@@ -1,11 +1,12 @@
 'use client'
 
-import { motion } from 'motion/react'
-import { useState, type ReactNode } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useId, useState, type ComponentType, type ReactNode } from 'react'
 
 import { cn } from '../cn'
-import { RefreshCw } from '../icons'
-import { AnimatedList, AnimatedListItem, Appear, cssBezier, Marquee, type MotionPresetName } from '../motion'
+import { Bell, Pencil, RefreshCw, Server, Share2, Wrench } from '../icons'
+import { useUiDirection } from '../locale'
+import { AnimatedList, AnimatedListItem, Appear, cssBezier, GLIDE, HOP, ICON_MOVE, ICON_POSES, ICON_REST, LAND, Marquee, SLIDE, type IconPose, type MotionPresetName } from '../motion'
 import { Button } from '../primitives/button'
 import { AnimatedSize, StepTransition, useStepDirection } from '../steps'
 
@@ -30,8 +31,10 @@ function DemoFrame({ toolbar, className, children }: { toolbar: ReactNode; class
 
 export function PresetDemo({ preset }: { preset: MotionPresetName }) {
     const [shown, setShown] = useState(true)
+    const fromBottomEdge = preset === 'sheet'
     return (
         <DemoFrame
+            className={fromBottomEdge ? 'items-end pb-0' : undefined}
             toolbar={
                 <>
                     <Button size="xs" variant="outline" onClick={() => setShown(value => !value)}>
@@ -41,11 +44,128 @@ export function PresetDemo({ preset }: { preset: MotionPresetName }) {
                 </>
             }
         >
-            <div className="flex h-24 items-center">
+            <div className={cn('flex h-24', fromBottomEdge ? 'items-end' : 'items-center')}>
                 <Appear preset={preset} show={shown} initial={false}>
-                    <SampleCard />
+                    <SampleCard className={fromBottomEdge ? 'rounded-b-none' : undefined} />
                 </Appear>
             </div>
+        </DemoFrame>
+    )
+}
+
+const SLIDE_TABS = ['Chat', 'Files', 'Runs']
+
+export function SlideDemo() {
+    const [tab, setTab] = useState(0)
+    const travel = useStepDirection(tab)
+    const direction = useUiDirection() === 'rtl' ? -travel : travel
+    return (
+        <DemoFrame
+            className="flex-col items-stretch justify-start gap-3"
+            toolbar={<span className="font-mono text-[11px] text-foreground/40">SLIDE · custom={'{direction}'}</span>}
+        >
+            <div className="flex gap-1 self-center rounded-lg bg-foreground/5 p-1">
+                {SLIDE_TABS.map((name, index) => (
+                    <button
+                        key={name}
+                        type="button"
+                        onClick={() => setTab(index)}
+                        className={cn('rounded-md px-2.5 py-1 text-xs font-medium transition-colors duration-(--motion-fast) ease-standard', index === tab ? 'bg-popover text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
+                    >
+                        {name}
+                    </button>
+                ))}
+            </div>
+            <div className="relative flex justify-center overflow-hidden">
+                <AnimatePresence mode="popLayout" custom={direction} initial={false}>
+                    <motion.div key={tab} custom={direction} {...SLIDE}>
+                        <div className="flex w-48 flex-col gap-2 rounded-lg bg-popover p-3 ring-1 ring-foreground/10">
+                            <span className="text-sm font-medium text-foreground">{SLIDE_TABS[tab]}</span>
+                            <span className="h-2 w-32 rounded-full bg-foreground/20" />
+                        </div>
+                    </motion.div>
+                </AnimatePresence>
+            </div>
+        </DemoFrame>
+    )
+}
+
+const GLIDE_ROWS = ['Profile', 'Members', 'Billing', 'Usage']
+
+// The rows answer the pointer and the keyboard alike, so the highlight is seen without a mouse.
+export function GlideDemo() {
+    const highlightId = useId()
+    const [lit, setLit] = useState<string | null>(null)
+    return (
+        <DemoFrame toolbar={<span className="font-mono text-[11px] text-foreground/40">GLIDE · layoutId</span>}>
+            <div className="flex w-48 flex-col rounded-lg bg-popover p-1 ring-1 ring-foreground/10" onPointerLeave={() => setLit(null)}>
+                {GLIDE_ROWS.map(name => (
+                    <button key={name} type="button" onPointerEnter={() => setLit(name)} onFocus={() => setLit(name)} onBlur={() => setLit(null)} className="relative rounded-md px-2.5 py-1.5 text-start text-sm text-foreground outline-none">
+                        {lit === name && <motion.span layoutId={highlightId} transition={GLIDE} className="absolute inset-0 rounded-md bg-foreground/[0.07]" />}
+                        <span className="relative">{name}</span>
+                    </button>
+                ))}
+            </div>
+        </DemoFrame>
+    )
+}
+
+const POSED_ICONS: { pose: IconPose; Icon: ComponentType<{ className?: string }> }[] = [
+    { pose: 'tilt', Icon: Bell },
+    { pose: 'lean', Icon: Pencil },
+    { pose: 'turn', Icon: Wrench },
+    { pose: 'rewind', Icon: RefreshCw },
+    { pose: 'lift', Icon: Server },
+    { pose: 'nudge', Icon: Share2 },
+]
+
+export function IconPoseDemo() {
+    const [lit, setLit] = useState<IconPose | null>(null)
+    return (
+        <DemoFrame toolbar={<span className="font-mono text-[11px] text-foreground/40">ICON_POSES · ICON_REST · ICON_MOVE</span>}>
+            <div className="grid w-full max-w-64 grid-cols-2 gap-1 rounded-lg bg-popover p-1 ring-1 ring-foreground/10" onPointerLeave={() => setLit(null)}>
+                {POSED_ICONS.map(({ pose, Icon }) => (
+                    <button
+                        key={pose}
+                        type="button"
+                        onPointerEnter={() => setLit(pose)}
+                        onFocus={() => setLit(pose)}
+                        onBlur={() => setLit(null)}
+                        className={cn('flex items-center gap-2 rounded-md px-2 py-1.5 text-start font-mono text-xs text-foreground outline-none transition-colors duration-(--motion-fast) ease-standard', lit === pose && 'bg-foreground/[0.07]')}
+                    >
+                        <motion.span className="inline-flex" animate={lit === pose ? ICON_POSES[pose] : ICON_REST} transition={ICON_MOVE}>
+                            <Icon className="size-4" />
+                        </motion.span>
+                        {pose}
+                    </button>
+                ))}
+            </div>
+        </DemoFrame>
+    )
+}
+
+// A face standing on a pill of its name: it hops off under the pointer (or a press, on a touch
+// screen) and lands back when it leaves.
+export function HopDemo() {
+    const [up, setUp] = useState(false)
+    return (
+        <DemoFrame
+            toolbar={
+                <>
+                    <Button size="xs" variant="outline" onClick={() => setUp(value => !value)}>
+                        {up ? 'Land' : 'Hop'}
+                    </Button>
+                    <span className="font-mono text-[11px] text-foreground/40">HOP · LAND</span>
+                </>
+            }
+        >
+            <button type="button" onPointerEnter={() => setUp(true)} onPointerLeave={() => setUp(false)} onFocus={() => setUp(true)} onBlur={() => setUp(false)} className="relative mt-8 flex h-7 items-center rounded-full bg-foreground/[0.07] px-3 pt-1 text-xs font-semibold text-foreground outline-none">
+                <motion.span initial={false} animate={up ? HOP : LAND} className="absolute -top-8 start-1/2 -ms-5 flex size-10 items-center justify-center gap-1.5 rounded-full bg-brand">
+                    <span className="size-1.5 rounded-full bg-background" />
+                    <span className="size-1.5 rounded-full bg-background" />
+                </motion.span>
+                Nova
+            </button>
         </DemoFrame>
     )
 }
