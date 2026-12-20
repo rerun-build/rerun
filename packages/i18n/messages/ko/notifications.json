@@ -38,6 +38,14 @@
             "busy": "{agent} 동료가 아직 작업 중이에요. 잠시 후 다시 시도하세요.",
             "failed": "답변을 보내지 못했어요. 다시 시도하세요."
         },
+        "decision": {
+            "approve": "승인",
+            "decline": "거절",
+            "approved": "승인됨",
+            "declined": "거절됨",
+            "sent": "전송됨: “{answer}”",
+            "connect": "{app} 연결"
+        },
         "quickReply": {
             "start": "빠른 답변",
             "title": "확인 필요",
@@ -52,34 +60,7 @@
             "backToInbox": "받은편지함으로 돌아가기",
             "goThroughSkipped": "건너뛴 요청 보기"
         },
-        "markAll": {
-            "label": "알림 읽음으로 표시",
-            "markRead": "{count, plural, other {알림 #개 읽음으로 표시}}",
-            "nothingToMark": "표시할 알림이 없어요",
-            "clearAll": "{count, plural, other {요청 #건을 포함해 모두 지우기}}",
-            "confirmTitle": "모든 알림을 지울까요?",
-            "confirmDescription": "{count, plural, other {대기 중인 요청 #건이 답변 없이 받은편지함에서 사라지고, 동료는 계속 답변을 기다려요.}}",
-            "confirm": "모두 지우기"
-        },
-        "rowMenu": {
-            "options": "알림 옵션",
-            "undo": "실행 취소",
-            "unfollow": "예약 작업 팔로우 중지",
-            "unfollowed": "더 이상 {name}의 예약 작업을 팔로우하지 않아요.",
-            "mute": "{name} 알림 끄기",
-            "muted": "{name} 알림을 껐어요.",
-            "settings": "알림 설정"
-        },
         "untitledSession": "제목 없는 세션",
-        "reasons": {
-            "mine": "내가 시작한 실행이에요",
-            "participant": "내가 참여 중인 대화예요",
-            "followed": "{agentName}의 예약 작업을 팔로우하고 있어요",
-            "allActivity": "{agentName}의 모든 활동을 받고 있어요",
-            "everything": "워크스페이스의 모든 실행을 받고 있어요",
-            "workspace": "내 워크스페이스에 관한 알림이에요",
-            "mentioned": "나를 멘션한 메시지예요"
-        },
         "mention": {
             "title": "{name}님이 나를 멘션했어요",
             "body": "{agent} 대화 · {message}"

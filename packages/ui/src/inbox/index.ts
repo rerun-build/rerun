@@ -5,4 +5,4 @@ export { CoworkerPortrait, PortraitFace, initialsOf, type PortraitArt } from './
 export { CoworkerPortraitsProvider, useCoworkerPortraits, type PortraitIdentity } from './coworker-portraits'
 export { InboxRow, InboxSurface } from './InboxSurface'
 export { MemberAvatar } from './MemberAvatar'
-export type { InboxAnnouncement, InboxEntry, InboxSurfaceProps, RowMenuProps } from './InboxSurface'
+export type { InboxAnnouncement, InboxEntry, InboxSurfaceProps, RowDecisionProps } from './InboxSurface'

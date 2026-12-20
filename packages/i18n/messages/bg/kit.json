@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Известия",
         "resize": "Преоразмеряване на известията",
         "close": "Затваряне на известията",
         "preferences": "Предпочитания",
         "preferencesUnavailable": "Предпочитанията не са налични тук",
-        "markAllRead": "Всички като прочетени",
-        "nothingToMark": "Няма какво да се отбележи",
         "markRead": "Като прочетено",
         "noUpdates": "Няма новини",
         "pillLabel": "Известия: {summary}",
         "pillLabelEmpty": "Известия: няма новини",
         "needsYouRow": "Чака те",
+        "settled": "Всичко е уредено",
+        "inPlace": "в {place}",
         "needsYouCount": "{count, plural, one {# чака теб} other {# чакат теб}}",
         "doneCount": "{count, plural, one {# готово} other {# готови}}",
         "needsYouRich": "{count, plural, one {<b>#</b> чака теб} other {<b>#</b> чакат теб}}",
         "doneRich": "{count, plural, one {<b>#</b> готово} other {<b>#</b> готови}}",
         "newUpdates": "{count, plural, one {<b>#</b> нова новина} other {<b>#</b> нови новини}}",
-        "running": "{count, plural, one {<n>#</n> задача в ход} other {<n>#</n> задачи в ход}}",
-        "empty": {
-            "title": "Няма за обработка",
-            "description": "Когато колега има нужда от теб или завърши задача, това се появява тук."
-        },
-        "sections": {
-            "needsYou": "Чака те",
-            "headsUps": "Предупреждения",
-            "errors": "Грешки",
-            "done": "Готови"
-        },
         "sentences": {
             "awaiting_question": "{agent} ти зададе въпрос",
             "awaiting_approval": "{agent} чака твоето одобрение",

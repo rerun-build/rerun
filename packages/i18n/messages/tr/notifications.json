@@ -38,6 +38,14 @@
             "busy": "{agent} hâlâ çalışıyor. Birazdan tekrar deneyin.",
             "failed": "Yanıtınız iletilemedi. Tekrar deneyin."
         },
+        "decision": {
+            "approve": "Onayla",
+            "decline": "Reddet",
+            "approved": "Onaylandı",
+            "declined": "Reddedildi",
+            "sent": "Gönderildi: “{answer}”",
+            "connect": "{app} bağla"
+        },
         "quickReply": {
             "start": "Hızlı yanıt",
             "title": "Sizi bekliyor",
@@ -52,34 +60,7 @@
             "backToInbox": "Gelen kutusuna dön",
             "goThroughSkipped": "Atlananları gözden geçir"
         },
-        "markAll": {
-            "label": "Bildirimleri okundu işaretle",
-            "markRead": "{count, plural, one {# bildirimi okundu işaretle} other {# bildirimi okundu işaretle}}",
-            "nothingToMark": "İşaretlenecek bildirim yok",
-            "clearAll": "{count, plural, one {# istek dahil tümünü temizle} other {# istek dahil tümünü temizle}}",
-            "confirmTitle": "Tüm bildirimler temizlensin mi?",
-            "confirmDescription": "{count, plural, one {Bekleyen # istek yanıtlanmadan gelen kutusundan kalkar ve coworker'ınız yanıtı beklemeye devam eder.} other {Bekleyen # istek yanıtlanmadan gelen kutusundan kalkar ve coworker'larınız yanıtı beklemeye devam eder.}}",
-            "confirm": "Tümünü temizle"
-        },
-        "rowMenu": {
-            "options": "Bildirim seçenekleri",
-            "undo": "Geri al",
-            "unfollow": "Zamanlanmış görevlerini takip etmeyi bırak",
-            "unfollowed": "{name} adlı coworker'ın zamanlanmış görevlerini artık takip etmiyorsunuz.",
-            "mute": "Sessize al: {name}",
-            "muted": "{name} sessize alındı.",
-            "settings": "Bildirim ayarları"
-        },
         "untitledSession": "Adsız oturum",
-        "reasons": {
-            "mine": "Bu çalıştırmayı siz başlattınız",
-            "participant": "Bu sohbette yer alıyorsunuz",
-            "followed": "{agentName} adlı coworker'ın zamanlanmış görevlerini takip ediyorsunuz",
-            "allActivity": "{agentName} adlı coworker'ın tüm etkinliğini alıyorsunuz",
-            "everything": "Çalışma alanındaki her çalıştırmayı alıyorsunuz",
-            "workspace": "Bu, çalışma alanınızla ilgili",
-            "mentioned": "Sizden bahsedildi"
-        },
         "mention": {
             "title": "{name} sizden bahsetti",
             "body": "{agent} içinde · {message}"

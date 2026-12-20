@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Уведомления",
         "resize": "Изменить размер уведомлений",
         "close": "Закрыть уведомления",
         "preferences": "Настройки",
         "preferencesUnavailable": "Настройки здесь недоступны",
-        "markAllRead": "Отметить все прочитанными",
-        "nothingToMark": "Нечего отмечать прочитанным",
         "markRead": "Отметить прочитанным",
         "noUpdates": "Нет новостей",
         "pillLabel": "Уведомления: {summary}",
         "pillLabelEmpty": "Уведомления: нет новостей",
         "needsYouRow": "Ждут вас",
+        "settled": "Всё решено",
+        "inPlace": "в {place}",
         "needsYouCount": "{count, plural, one {# ждёт вас} few {# ждут вас} many {# ждут вас} other {# ждут вас}}",
         "doneCount": "{count, plural, one {# готово} few {# готово} many {# готово} other {# готово}}",
         "needsYouRich": "{count, plural, one {<b>#</b> ждёт вас} few {<b>#</b> ждут вас} many {<b>#</b> ждут вас} other {<b>#</b> ждут вас}}",
         "doneRich": "{count, plural, one {<b>#</b> готово} few {<b>#</b> готово} many {<b>#</b> готово} other {<b>#</b> готово}}",
         "newUpdates": "{count, plural, one {<b>#</b> новое обновление} few {<b>#</b> новых обновления} many {<b>#</b> новых обновлений} other {<b>#</b> нового обновления}}",
-        "running": "{count, plural, one {<n>#</n> задача выполняется} few {<n>#</n> задачи выполняются} many {<n>#</n> задач выполняются} other {<n>#</n> задачи выполняются}}",
-        "empty": {
-            "title": "Ничего не требует внимания",
-            "description": "Когда коллеге понадобитесь вы или он закончит задачу, это появится здесь."
-        },
-        "sections": {
-            "needsYou": "Ждут вас",
-            "headsUps": "Предупреждения",
-            "errors": "Ошибки",
-            "done": "Готово"
-        },
         "sentences": {
             "awaiting_question": "{agent} задал вам вопрос",
             "awaiting_approval": "{agent} ждёт вашего подтверждения",

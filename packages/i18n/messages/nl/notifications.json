@@ -38,6 +38,14 @@
             "busy": "{agent} is nog bezig. Probeer het zo opnieuw.",
             "failed": "Je antwoord is niet aangekomen. Probeer het opnieuw."
         },
+        "decision": {
+            "approve": "Goedkeuren",
+            "decline": "Weigeren",
+            "approved": "Goedgekeurd",
+            "declined": "Geweigerd",
+            "sent": "Verzonden: ‘{answer}’",
+            "connect": "{app} koppelen"
+        },
         "quickReply": {
             "start": "Snel antwoorden",
             "title": "Wacht op jou",
@@ -52,34 +60,7 @@
             "backToInbox": "Terug naar de inbox",
             "goThroughSkipped": "Overgeslagen afwerken"
         },
-        "markAll": {
-            "label": "Meldingen markeren als gelezen",
-            "markRead": "{count, plural, one {# melding markeren als gelezen} other {# meldingen markeren als gelezen}}",
-            "nothingToMark": "Geen melding om te markeren",
-            "clearAll": "{count, plural, one {Alles wissen, ook # verzoek} other {Alles wissen, ook # verzoeken}}",
-            "confirmTitle": "Alle meldingen wissen?",
-            "confirmDescription": "{count, plural, one {# openstaand verzoek verdwijnt zonder antwoord uit de inbox, en je coworker blijft erop wachten.} other {# openstaande verzoeken verdwijnen zonder antwoord uit de inbox, en je coworkers blijven erop wachten.}}",
-            "confirm": "Alles wissen"
-        },
-        "rowMenu": {
-            "options": "Meldingsopties",
-            "undo": "Ongedaan maken",
-            "unfollow": "Geplande taken niet meer volgen",
-            "unfollowed": "Je volgt de geplande taken van {name} niet meer.",
-            "mute": "{name} dempen",
-            "muted": "{name} is gedempt.",
-            "settings": "Meldingsinstellingen"
-        },
         "untitledSession": "Naamloze sessie",
-        "reasons": {
-            "mine": "Je hebt deze run gestart",
-            "participant": "Je zit in dit gesprek",
-            "followed": "Je volgt de geplande taken van {agentName}",
-            "allActivity": "Je krijgt alle activiteit van {agentName}",
-            "everything": "Je krijgt elke run in de workspace",
-            "workspace": "Dit gaat over je workspace",
-            "mentioned": "Je bent genoemd"
-        },
         "mention": {
             "title": "{name} heeft je genoemd",
             "body": "In {agent} · {message}"

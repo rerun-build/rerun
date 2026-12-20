@@ -11,7 +11,7 @@ import { useKitTranslations } from '../locale'
 import { CoworkerFace } from './CoworkerFace'
 import type { InboxEntry } from './types'
 
-export const PILL_STACK_SIZE = 3
+const PILL_STACK_SIZE = 3
 
 const doneCountOf = (items: InboxEntry[]) => items.reduce((sum, item) => sum + (item.status === 'done' ? (item.count ?? 1) : 0), 0)
 

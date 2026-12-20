@@ -496,34 +496,22 @@
         }
     },
     "inbox": {
-        "title": "Notifications",
         "resize": "Resize notifications",
         "close": "Close notifications",
         "preferences": "Preferences",
         "preferencesUnavailable": "Preferences are not available here",
-        "markAllRead": "Mark all as read",
-        "nothingToMark": "Nothing to mark as read",
         "markRead": "Mark as read",
         "noUpdates": "No updates",
         "pillLabel": "Notifications: {summary}",
         "pillLabelEmpty": "Notifications: no updates",
         "needsYouRow": "Needs you",
+        "settled": "All settled",
+        "inPlace": "in {place}",
         "needsYouCount": "{count, plural, one {# needs you} other {# need you}}",
         "doneCount": "{count, plural, other {# done}}",
         "needsYouRich": "{count, plural, one {<b>#</b> needs you} other {<b>#</b> need you}}",
         "doneRich": "{count, plural, other {<b>#</b> done}}",
         "newUpdates": "{count, plural, one {<b>#</b> new update} other {<b>#</b> new updates}}",
-        "running": "{count, plural, one {<n>#</n> task running} other {<n>#</n> tasks running}}",
-        "empty": {
-            "title": "Nothing to handle",
-            "description": "When a coworker needs you or finishes a task, it lands here."
-        },
-        "sections": {
-            "needsYou": "Needs you",
-            "headsUps": "Heads-ups",
-            "errors": "Errors",
-            "done": "Done"
-        },
         "sentences": {
             "awaiting_question": "{agent} asked you a question",
             "awaiting_approval": "{agent} needs your approval",

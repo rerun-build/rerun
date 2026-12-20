@@ -38,6 +38,14 @@
             "busy": "{agent}はまだ作業中です。しばらくしてからもう一度お試しください。",
             "failed": "回答を送信できませんでした。もう一度お試しください。"
         },
+        "decision": {
+            "approve": "承認",
+            "decline": "却下",
+            "approved": "承認済み",
+            "declined": "却下済み",
+            "sent": "送信済み：「{answer}」",
+            "connect": "{app} を接続"
+        },
         "quickReply": {
             "start": "クイック返信",
             "title": "対応が必要",
@@ -52,34 +60,7 @@
             "backToInbox": "受信トレイに戻る",
             "goThroughSkipped": "スキップしたものを確認"
         },
-        "markAll": {
-            "label": "通知を既読にする",
-            "markRead": "{count, plural, other {#件の通知を既読にする}}",
-            "nothingToMark": "既読にする通知はありません",
-            "clearAll": "{count, plural, other {すべてクリア（リクエスト#件を含む）}}",
-            "confirmTitle": "すべての通知をクリアしますか？",
-            "confirmDescription": "{count, plural, other {回答待ちのリクエスト#件が未回答のまま受信トレイから消え、コワーカーは待ち続けます。}}",
-            "confirm": "すべてクリア"
-        },
-        "rowMenu": {
-            "options": "通知のオプション",
-            "undo": "元に戻す",
-            "unfollow": "スケジュールタスクのフォローを解除",
-            "unfollowed": "{name}のスケジュールタスクのフォローを解除しました。",
-            "mute": "{name}をミュート",
-            "muted": "{name}をミュートしました。",
-            "settings": "通知設定"
-        },
         "untitledSession": "無題のセッション",
-        "reasons": {
-            "mine": "あなたが開始した実行です",
-            "participant": "あなたが参加している会話です",
-            "followed": "{agentName}のスケジュールタスクをフォローしています",
-            "allActivity": "{agentName}のすべてのアクティビティを受け取っています",
-            "everything": "ワークスペースのすべての実行を受け取っています",
-            "workspace": "あなたのワークスペースに関する通知です",
-            "mentioned": "あなたがメンションされました"
-        },
         "mention": {
             "title": "{name}があなたをメンションしました",
             "body": "{agent}内 · {message}"

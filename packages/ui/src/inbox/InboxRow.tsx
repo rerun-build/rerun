@@ -16,10 +16,10 @@ import type { InboxEntry, RowMenuProps } from './types'
 
 const noop = () => {}
 
-type InboxRowProps<T extends InboxEntry> = { item: T; onOpen: (item: T) => void; onMarkRead: (item: T) => void; reason?: ReactNode; Menu?: ComponentType<RowMenuProps<T>>; onMenuOpenChange?: (open: boolean) => void }
+type InboxRowProps<T extends InboxEntry> = { item: T; onOpen: (item: T) => void; onMarkRead: (item: T) => void; Menu?: ComponentType<RowMenuProps<T>>; onMenuOpenChange?: (open: boolean) => void }
 
 // `memo` drops the type parameter: the cast gives it back, so a row hands its caller the item type it was given.
-export const InboxRow = memo(function InboxRow({ item, onOpen, onMarkRead, reason, Menu, onMenuOpenChange = noop }: InboxRowProps<InboxEntry>) {
+export const InboxRow = memo(function InboxRow({ item, onOpen, onMarkRead, Menu, onMenuOpenChange = noop }: InboxRowProps<InboxEntry>) {
     const locale = useUiLocale()
     const t = useKitTranslations()
     const meta = ATTENTION_STATUS_META[item.status] ?? ATTENTION_STATUS_META.waiting_human
@@ -74,7 +74,6 @@ export const InboxRow = memo(function InboxRow({ item, onOpen, onMarkRead, reaso
                             <span className="truncate">{item.message ? `${item.agentName} · ${item.title}` : statusSentence(item, t)}</span>
                             {(item.count ?? 1) > 1 && <span className="shrink-0 tabular-nums">×{item.count}</span>}
                         </span>
-                        {reason && <span className="truncate text-[11px] text-muted-foreground/80">{reason}</span>}
                     </div>
                 </>
             )}

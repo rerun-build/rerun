@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "התראות",
         "resize": "לשנות את גודל ההתראות",
         "close": "לסגור את ההתראות",
         "preferences": "העדפות",
         "preferencesUnavailable": "ההעדפות לא זמינות כאן",
-        "markAllRead": "לסמן הכול כנקרא",
-        "nothingToMark": "אין מה לסמן כנקרא",
         "markRead": "לסמן כנקרא",
         "noUpdates": "אין עדכונים",
         "pillLabel": "התראות: {summary}",
         "pillLabelEmpty": "התראות: אין עדכונים",
         "needsYouRow": "מחכה לך",
+        "settled": "הכול סודר",
+        "inPlace": "ב{place}",
         "needsYouCount": "{count, plural, one {# מחכה לך} two {# מחכים לך} other {# מחכים לך}}",
         "doneCount": "{count, plural, one {# הושלם} two {# הושלמו} other {# הושלמו}}",
         "needsYouRich": "{count, plural, one {<b>#</b> מחכה לך} two {<b>#</b> מחכים לך} other {<b>#</b> מחכים לך}}",
         "doneRich": "{count, plural, one {<b>#</b> הושלם} two {<b>#</b> הושלמו} other {<b>#</b> הושלמו}}",
         "newUpdates": "{count, plural, one {<b>#</b> עדכון חדש} two {<b>#</b> עדכונים חדשים} other {<b>#</b> עדכונים חדשים}}",
-        "running": "{count, plural, one {<n>#</n> משימה פועלת} two {<n>#</n> משימות פועלות} other {<n>#</n> משימות פועלות}}",
-        "empty": {
-            "title": "אין מה לטפל",
-            "description": "כשעמית צריך אותך או מסיים משימה, זה מגיע לכאן."
-        },
-        "sections": {
-            "needsYou": "מחכה לך",
-            "headsUps": "לתשומת לבך",
-            "errors": "שגיאות",
-            "done": "הושלם"
-        },
         "sentences": {
             "awaiting_question": "{agent} שאל אותך שאלה",
             "awaiting_approval": "{agent} צריך את האישור שלך",

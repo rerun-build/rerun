@@ -4,8 +4,8 @@ import { THREAD_PAGE_SIZE, type Conversation } from '@rerun/contracts'
 
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { historyCursorSchema } from '@/lib/chat/history-filter'
-import { pendingRequestPeek, type PendingRequestPeek } from '@/lib/chat/pending-request-peek'
-import { findForemanThreadId, listForemanConversations, readForemanEngineMessages } from '@/lib/foreman/conversation'
+import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
+import { findForemanThreadId, listForemanConversations, readForemanPendingRequest } from '@/lib/foreman/conversation'
 
 /** The caller's thread of an engine conversation of the Chief of Staff, null when it is another member's. */
 export async function findForemanThreadAction(engineSessionId: string): Promise<string | null> {
@@ -28,8 +28,7 @@ export async function listForemanConversationsAction(before?: string, shown?: st
 /** What a conversation of the Chief of Staff waits on, read the way `peekPendingRequestAction` reads a coworker's. */
 export async function peekForemanPendingRequestAction(sessionId: string): Promise<PendingRequestPeek | null> {
     try {
-        const messages = await readForemanEngineMessages(await requireWorkspaceContext(), sessionId)
-        return messages.length ? pendingRequestPeek(messages) : null
+        return await readForemanPendingRequest(await requireWorkspaceContext(), sessionId)
     } catch {
         return null
     }

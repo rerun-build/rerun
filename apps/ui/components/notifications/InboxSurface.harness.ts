@@ -25,4 +25,4 @@ export function mountsInboxSurface(): void {
 }
 
 export const render = (props: Partial<ComponentProps<typeof InboxSurface>>) =>
-    act(() => root.render(createElement(InboxSurface, { items: [item], open: true, onOpenChange: () => {}, onOpenItem: () => {}, onMarkRead: () => {}, showSettings: false, ...props })))
+    act(() => root.render(createElement(InboxSurface, { items: [item], open: true, onOpenChange: () => {}, onOpenItem: () => {}, showSettings: false, ...props })))

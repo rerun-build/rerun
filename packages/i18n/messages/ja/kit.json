@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "通知",
         "resize": "通知のサイズを変更",
         "close": "通知を閉じる",
         "preferences": "通知設定",
         "preferencesUnavailable": "ここでは通知設定を利用できません",
-        "markAllRead": "すべて既読にする",
-        "nothingToMark": "既読にするものはありません",
         "markRead": "既読にする",
         "noUpdates": "更新はありません",
         "pillLabel": "通知：{summary}",
         "pillLabelEmpty": "通知：更新なし",
         "needsYouRow": "対応が必要",
+        "settled": "すべて対応済み",
+        "inPlace": "{place} で",
         "needsYouCount": "{count, plural, other {#件の対応が必要}}",
         "doneCount": "{count, plural, other {#件完了}}",
         "needsYouRich": "{count, plural, other {<b>#</b>件の対応が必要}}",
         "doneRich": "{count, plural, other {<b>#</b>件完了}}",
         "newUpdates": "{count, plural, other {<b>#</b>件の新しい更新}}",
-        "running": "{count, plural, other {<n>#</n>件のタスクを実行中}}",
-        "empty": {
-            "title": "対応するものはありません",
-            "description": "コワーカーがあなたを必要としたり、タスクを終えたりすると、ここに届きます。"
-        },
-        "sections": {
-            "needsYou": "対応が必要",
-            "headsUps": "お知らせ",
-            "errors": "エラー",
-            "done": "完了"
-        },
         "sentences": {
             "awaiting_question": "{agent}から質問があります",
             "awaiting_approval": "{agent}があなたの承認を待っています",

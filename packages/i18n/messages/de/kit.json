@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Benachrichtigungen",
         "resize": "Größe der Benachrichtigungen ändern",
         "close": "Benachrichtigungen schließen",
         "preferences": "Einstellungen",
         "preferencesUnavailable": "Einstellungen sind hier nicht verfügbar",
-        "markAllRead": "Alle als gelesen markieren",
-        "nothingToMark": "Nichts als gelesen zu markieren",
         "markRead": "Als gelesen markieren",
         "noUpdates": "Keine Neuigkeiten",
         "pillLabel": "Benachrichtigungen: {summary}",
         "pillLabelEmpty": "Benachrichtigungen: keine Neuigkeiten",
         "needsYouRow": "Braucht dich",
+        "settled": "Alles erledigt",
+        "inPlace": "in {place}",
         "needsYouCount": "{count, plural, one {# braucht dich} other {# brauchen dich}}",
         "doneCount": "{count, plural, one {# fertig} other {# fertig}}",
         "needsYouRich": "{count, plural, one {<b>#</b> braucht dich} other {<b>#</b> brauchen dich}}",
         "doneRich": "{count, plural, one {<b>#</b> fertig} other {<b>#</b> fertig}}",
         "newUpdates": "{count, plural, one {<b>#</b> neue Meldung} other {<b>#</b> neue Meldungen}}",
-        "running": "{count, plural, one {<n>#</n> Aufgabe läuft} other {<n>#</n> Aufgaben laufen}}",
-        "empty": {
-            "title": "Nichts zu erledigen",
-            "description": "Wenn ein Coworker dich braucht oder eine Aufgabe abschließt, landet es hier."
-        },
-        "sections": {
-            "needsYou": "Braucht dich",
-            "headsUps": "Hinweise",
-            "errors": "Fehler",
-            "done": "Fertig"
-        },
         "sentences": {
             "awaiting_question": "{agent} hat dir eine Frage gestellt",
             "awaiting_approval": "{agent} braucht deine Freigabe",

@@ -12,9 +12,8 @@ const REST_OF_ROWS_DELAY_MS = 300
  * the first screen comes with the card, the rest in one go once it has finished opening, so they never
  * cut into its animation.
  */
-export function useDeferredRows(startWithAllRows: boolean, revealAll: boolean): number {
+export function useDeferredRows(startWithAllRows: boolean): number {
     const [allRows, setAllRows] = useState(startWithAllRows)
-    if (revealAll && !allRows) setAllRows(true)
 
     useEffect(() => {
         if (allRows) return

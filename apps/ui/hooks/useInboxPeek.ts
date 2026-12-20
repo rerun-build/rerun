@@ -29,14 +29,17 @@ function readPendingRequest(agentId: string, sessionId: string): Promise<Pending
 // Reads what a conversation waits on and answers it from the inbox, the way its chat would. Held off
 // while `enabled` is false, and read again each time it turns true or `revision` changes: a thread of
 // General asks again, and its status alone may have gone there and back between two reads of the list.
-export function useInboxPeek({ agentId, sessionId, engineSessionId }: InboxPeekTarget, enabled = true, revision?: string) {
-    const [peek, setPeek] = useState<InboxPeek>({ state: 'loading' })
+// `preread`: what a caller already read with others (the rows of « Needs you »), which this hook then never reads.
+export function useInboxPeek({ agentId, sessionId, engineSessionId }: InboxPeekTarget, enabled = true, revision?: string, preread?: InboxPeek) {
+    const [ownPeek, setPeek] = useState<InboxPeek>({ state: 'loading' })
+    const peek = preread ?? ownPeek
+    const reads = enabled && !preread
     // The `revision` the peek was read for: a caller that changes target keeps the previous peek until
     // the next read lands, and can tell the two apart.
     const [peekRevision, setPeekRevision] = useState<string | undefined>(undefined)
 
     useEffect(() => {
-        if (!enabled) return
+        if (!reads) return
         let cancelled = false
         const load = async (): Promise<InboxPeek> => {
             const resolved = sessionId ?? (engineSessionId ? await resolveSessionId(agentId, engineSessionId) : null)
@@ -54,7 +57,7 @@ export function useInboxPeek({ agentId, sessionId, engineSessionId }: InboxPeekT
         return () => {
             cancelled = true
         }
-    }, [agentId, sessionId, engineSessionId, enabled, revision])
+    }, [agentId, sessionId, engineSessionId, reads, revision])
 
     // The card may have stayed open while the question was answered elsewhere: the chat, another tab, a
     // teammate. Read again right before sending, so an answer never lands on a request that is gone.

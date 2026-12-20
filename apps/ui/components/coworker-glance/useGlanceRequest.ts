@@ -1,18 +1,20 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { singleChoiceOptions } from '@rerun/contracts'
+import { useEffect, useRef, useState } from 'react'
 
 import { usePeekAnswer, type PeekNotice } from '@/components/notifications/PendingRequestPeekBody'
 import type { InboxItem } from '@/hooks/useInboxItems'
-import { useInboxPeek } from '@/hooks/useInboxPeek'
+import { useInboxPeek, type InboxPeek } from '@/hooks/useInboxPeek'
 import { pendingApprovals, pendingQuestions } from '@/lib/chat-hitl'
 import { replyTextOf } from '@/lib/chat/reply-text'
 
 type GlanceDecision = 'approve' | 'decline'
 
 // `ready` false while the request is read: its controls show, held, rather than appear under the reader's pointer.
+// `choices`: the options of a question that takes one of them, each a whole answer to `reply` with.
 // `reply` resolves false when the answer did not go, for the field to keep its text.
-export type GlanceRequest = { form: 'reply' | 'decide'; ready: boolean; sending: boolean; notice: PeekNotice | null; reply: (text: string) => Promise<boolean>; decide: (decision: GlanceDecision) => void }
+export type GlanceRequest = { form: 'reply' | 'decide'; ready: boolean; sending: boolean; notice: PeekNotice | null; choices: string[]; reply: (text: string) => Promise<boolean>; decide: (decision: GlanceDecision) => void }
 
 // `prompt`: what the request asks, read in its conversation, for an entry that came without its words.
 // `reading` while that read is on its way.
@@ -23,19 +25,27 @@ const FORM_OF: Record<string, GlanceRequest['form']> = { awaiting_question: 'rep
 /**
  * What answers a request in the glance: one question takes a line of text, one approval a yes or a no,
  * sent the way the inbox sends them. Anything else (several questions, a secret, an app to connect)
- * needs its conversation: `request` null. `onSettled` runs once the answer went, or the request was gone already.
+ * needs its conversation: `request` null. `onSettled` runs once the answer went (`answered`), or the request
+ * was gone already. `preread`: the request as a caller already read it, never read again here.
  */
-export function useGlanceRequest(item: InboxItem, onSettled: () => void): GlanceRead {
+export function useGlanceRequest(item: InboxItem, onSettled: (answered: boolean) => void, preread?: InboxPeek): GlanceRead {
     const form = item.sessionIds || item.mention ? undefined : FORM_OF[item.status]
-    const { peek, answer, decide } = useInboxPeek({ agentId: item.agentId, sessionId: item.id, engineSessionId: item.engineSessionId }, !!form)
+    const { peek, answer, decide } = useInboxPeek({ agentId: item.agentId, sessionId: item.id, engineSessionId: item.engineSessionId }, !!form, undefined, preread)
     const settledRef = useRef(onSettled)
     useEffect(() => {
         settledRef.current = onSettled
     })
-    const { phase, notice, submit } = usePeekAnswer({ answer, decide }, () => settledRef.current(), 0)
+    const { phase, notice, submit, rearm } = usePeekAnswer({ answer, decide }, () => settledRef.current(true), 0)
     const stale = phase.step === 'stale'
+    // The conversation asked again after an answer came too late: the new request gets its controls back.
+    const requestId = peek.state === 'ready' ? (peek.peek.pending?.toolCallId ?? null) : undefined
+    const [shownRequest, setShownRequest] = useState(requestId)
+    if (requestId !== undefined && requestId !== shownRequest) {
+        setShownRequest(requestId)
+        if (stale) rearm()
+    }
     useEffect(() => {
-        if (stale) settledRef.current()
+        if (stale) settledRef.current(false)
     }, [stale])
 
     if (!form || peek.state === 'unreadable') return { prompt: null, reading: false, request: null }
@@ -54,6 +64,7 @@ export function useGlanceRequest(item: InboxItem, onSettled: () => void): Glance
             ready: peek.state === 'ready',
             sending: phase.step !== 'asking',
             notice,
+            choices: singleChoiceOptions(questions),
             reply: async text => {
                 const message = pending && replyTextOf({ action: 'reply', text }, pending)
                 return message ? submit(message) : false

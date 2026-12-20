@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "通知",
         "resize": "调整通知面板大小",
         "close": "关闭通知",
         "preferences": "偏好设置",
         "preferencesUnavailable": "此处无法使用偏好设置",
-        "markAllRead": "全部标记为已读",
-        "nothingToMark": "没有可标记为已读的内容",
         "markRead": "标记为已读",
         "noUpdates": "没有更新",
         "pillLabel": "通知：{summary}",
         "pillLabelEmpty": "通知：没有更新",
         "needsYouRow": "需要您处理",
+        "settled": "全部处理完毕",
+        "inPlace": "在 {place}",
         "needsYouCount": "{count, plural, other {# 项需要您处理}}",
         "doneCount": "{count, plural, other {# 项已完成}}",
         "needsYouRich": "{count, plural, other {<b>#</b> 项需要您处理}}",
         "doneRich": "{count, plural, other {<b>#</b> 项已完成}}",
         "newUpdates": "{count, plural, other {<b>#</b> 条新动态}}",
-        "running": "{count, plural, other {<n>#</n> 项任务运行中}}",
-        "empty": {
-            "title": "没有待处理事项",
-            "description": "当同事需要您或完成任务时，会显示在这里。"
-        },
-        "sections": {
-            "needsYou": "需要您处理",
-            "headsUps": "提醒",
-            "errors": "错误",
-            "done": "已完成"
-        },
         "sentences": {
             "awaiting_question": "{agent} 向您提了一个问题",
             "awaiting_approval": "{agent} 需要您的批准",

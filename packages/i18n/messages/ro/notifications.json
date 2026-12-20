@@ -38,6 +38,14 @@
             "busy": "{agent} încă lucrează. Încercați din nou peste câteva momente.",
             "failed": "Răspunsul nu a fost trimis. Încercați din nou."
         },
+        "decision": {
+            "approve": "Aprobă",
+            "decline": "Refuză",
+            "approved": "Aprobat",
+            "declined": "Refuzat",
+            "sent": "Trimis: „{answer}”",
+            "connect": "Conectează {app}"
+        },
         "quickReply": {
             "start": "Răspuns rapid",
             "title": "Vă așteaptă",
@@ -52,34 +60,7 @@
             "backToInbox": "Înapoi la inbox",
             "goThroughSkipped": "Parcurgeți cererile omise"
         },
-        "markAll": {
-            "label": "Marcați notificările ca citite",
-            "markRead": "{count, plural, one {Marcați # notificare ca citită} few {Marcați # notificări ca citite} other {Marcați # de notificări ca citite}}",
-            "nothingToMark": "Nicio notificare de marcat",
-            "clearAll": "{count, plural, one {Ștergeți tot, inclusiv # cerere} few {Ștergeți tot, inclusiv # cereri} other {Ștergeți tot, inclusiv # de cereri}}",
-            "confirmTitle": "Ștergeți toate notificările?",
-            "confirmDescription": "{count, plural, one {# cerere în așteptare iese din inbox fără răspuns, iar coworkerul așteaptă în continuare.} few {# cereri în așteptare ies din inbox fără răspuns, iar coworkerii așteaptă în continuare.} other {# de cereri în așteptare ies din inbox fără răspuns, iar coworkerii așteaptă în continuare.}}",
-            "confirm": "Ștergeți tot"
-        },
-        "rowMenu": {
-            "options": "Opțiuni de notificare",
-            "undo": "Anulați",
-            "unfollow": "Nu mai urmăriți sarcinile programate",
-            "unfollowed": "Nu mai urmăriți sarcinile programate ale lui {name}.",
-            "mute": "Dezactivați notificările de la {name}",
-            "muted": "{name} nu mai trimite notificări.",
-            "settings": "Setări de notificare"
-        },
         "untitledSession": "Sesiune fără titlu",
-        "reasons": {
-            "mine": "Ați pornit această rulare",
-            "participant": "Participați la această conversație",
-            "followed": "Urmăriți sarcinile programate ale lui {agentName}",
-            "allActivity": "Primiți toată activitatea de la {agentName}",
-            "everything": "Primiți fiecare rulare din spațiul de lucru",
-            "workspace": "Privește spațiul dumneavoastră de lucru",
-            "mentioned": "Ați fost menționat"
-        },
         "mention": {
             "title": "{name} v-a menționat",
             "body": "În {agent} · {message}"

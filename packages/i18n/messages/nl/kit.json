@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Meldingen",
         "resize": "Grootte van meldingen wijzigen",
         "close": "Meldingen sluiten",
         "preferences": "Voorkeuren",
         "preferencesUnavailable": "Voorkeuren zijn hier niet beschikbaar",
-        "markAllRead": "Alles markeren als gelezen",
-        "nothingToMark": "Niets om als gelezen te markeren",
         "markRead": "Markeren als gelezen",
         "noUpdates": "Geen updates",
         "pillLabel": "Meldingen: {summary}",
         "pillLabelEmpty": "Meldingen: geen updates",
         "needsYouRow": "Wacht op jou",
+        "settled": "Alles geregeld",
+        "inPlace": "in {place}",
         "needsYouCount": "{count, plural, one {# wacht op jou} other {# wachten op jou}}",
         "doneCount": "{count, plural, other {# klaar}}",
         "needsYouRich": "{count, plural, one {<b>#</b> wacht op jou} other {<b>#</b> wachten op jou}}",
         "doneRich": "{count, plural, other {<b>#</b> klaar}}",
         "newUpdates": "{count, plural, one {<b>#</b> nieuwe update} other {<b>#</b> nieuwe updates}}",
-        "running": "{count, plural, one {<n>#</n> taak bezig} other {<n>#</n> taken bezig}}",
-        "empty": {
-            "title": "Niets te doen",
-            "description": "Als een coworker je nodig heeft of een taak afrondt, komt dat hier."
-        },
-        "sections": {
-            "needsYou": "Wacht op jou",
-            "headsUps": "Ter info",
-            "errors": "Fouten",
-            "done": "Klaar"
-        },
         "sentences": {
             "awaiting_question": "{agent} heeft je een vraag gesteld",
             "awaiting_approval": "{agent} heeft je goedkeuring nodig",

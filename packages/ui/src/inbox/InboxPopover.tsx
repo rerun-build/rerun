@@ -76,7 +76,7 @@ export function InboxPopover({
             </PopoverAnchor>
             <PopoverContent
                 id={cardId}
-                aria-label={t('inbox.title')}
+                aria-label={t('inbox.needsYouRow')}
                 align="start"
                 className="w-auto gap-0 overflow-hidden p-0"
                 onOpenAutoFocus={event => event.preventDefault()}

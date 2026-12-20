@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Сповіщення",
         "resize": "Змінити розмір сповіщень",
         "close": "Закрити сповіщення",
         "preferences": "Налаштування",
         "preferencesUnavailable": "Налаштування тут недоступні",
-        "markAllRead": "Позначити всі прочитаними",
-        "nothingToMark": "Немає непрочитаних",
         "markRead": "Позначити прочитаним",
         "noUpdates": "Немає оновлень",
         "pillLabel": "Сповіщення: {summary}",
         "pillLabelEmpty": "Сповіщення: немає оновлень",
         "needsYouRow": "Чекає на вас",
+        "settled": "Усе вирішено",
+        "inPlace": "у {place}",
         "needsYouCount": "{count, plural, one {# чекає на вас} few {# чекають на вас} many {# чекають на вас} other {# чекають на вас}}",
         "doneCount": "{count, plural, one {# готово} few {# готово} many {# готово} other {# готово}}",
         "needsYouRich": "{count, plural, one {<b>#</b> чекає на вас} few {<b>#</b> чекають на вас} many {<b>#</b> чекають на вас} other {<b>#</b> чекають на вас}}",
         "doneRich": "{count, plural, one {<b>#</b> готово} few {<b>#</b> готово} many {<b>#</b> готово} other {<b>#</b> готово}}",
         "newUpdates": "{count, plural, one {<b>#</b> нове оновлення} few {<b>#</b> нові оновлення} many {<b>#</b> нових оновлень} other {<b>#</b> нового оновлення}}",
-        "running": "{count, plural, one {<n>#</n> завдання виконується} few {<n>#</n> завдання виконуються} many {<n>#</n> завдань виконуються} other {<n>#</n> завдання виконуються}}",
-        "empty": {
-            "title": "Нічого не потребує уваги",
-            "description": "Коли колега потребує вас або завершує завдання, це зʼявляється тут."
-        },
-        "sections": {
-            "needsYou": "Чекає на вас",
-            "headsUps": "До відома",
-            "errors": "Помилки",
-            "done": "Готово"
-        },
         "sentences": {
             "awaiting_question": "{agent} поставив вам запитання",
             "awaiting_approval": "{agent} чекає вашого схвалення",

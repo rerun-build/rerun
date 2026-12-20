@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "通知",
         "resize": "調整通知大小",
         "close": "關閉通知",
         "preferences": "偏好設定",
         "preferencesUnavailable": "這裡無法使用偏好設定",
-        "markAllRead": "全部標示為已讀",
-        "nothingToMark": "沒有需要標示為已讀的項目",
         "markRead": "標示為已讀",
         "noUpdates": "沒有更新",
         "pillLabel": "通知：{summary}",
         "pillLabelEmpty": "通知：沒有更新",
         "needsYouRow": "待您處理",
+        "settled": "全部處理完畢",
+        "inPlace": "在 {place}",
         "needsYouCount": "{count, plural, other {# 則待您處理}}",
         "doneCount": "{count, plural, other {# 則已完成}}",
         "needsYouRich": "{count, plural, other {<b>#</b> 則待您處理}}",
         "doneRich": "{count, plural, other {<b>#</b> 則已完成}}",
         "newUpdates": "{count, plural, other {<b>#</b> 則新更新}}",
-        "running": "{count, plural, other {<n>#</n> 項任務執行中}}",
-        "empty": {
-            "title": "沒有待處理的事項",
-            "description": "當同事需要您或完成任務時，通知會出現在這裡。"
-        },
-        "sections": {
-            "needsYou": "待您處理",
-            "headsUps": "提醒",
-            "errors": "錯誤",
-            "done": "已完成"
-        },
         "sentences": {
             "awaiting_question": "{agent} 問了您一個問題",
             "awaiting_approval": "{agent} 需要您的核准",

@@ -38,6 +38,14 @@
             "busy": "{agent} vẫn đang làm việc. Hãy thử lại sau giây lát.",
             "failed": "Câu trả lời của bạn chưa được gửi đi. Hãy thử lại."
         },
+        "decision": {
+            "approve": "Phê duyệt",
+            "decline": "Từ chối",
+            "approved": "Đã phê duyệt",
+            "declined": "Đã từ chối",
+            "sent": "Đã gửi: “{answer}”",
+            "connect": "Kết nối {app}"
+        },
         "quickReply": {
             "start": "Trả lời nhanh",
             "title": "Cần bạn",
@@ -52,34 +60,7 @@
             "backToInbox": "Quay lại hộp thư",
             "goThroughSkipped": "Xem lại mục đã bỏ qua"
         },
-        "markAll": {
-            "label": "Đánh dấu thông báo đã đọc",
-            "markRead": "{count, plural, other {Đánh dấu # thông báo đã đọc}}",
-            "nothingToMark": "Không có thông báo nào để đánh dấu",
-            "clearAll": "{count, plural, other {Xóa tất cả, gồm cả # yêu cầu}}",
-            "confirmTitle": "Xóa tất cả thông báo?",
-            "confirmDescription": "{count, plural, other {# yêu cầu đang chờ sẽ rời khỏi hộp thư mà chưa được trả lời, và các coworker của bạn vẫn tiếp tục chờ.}}",
-            "confirm": "Xóa tất cả"
-        },
-        "rowMenu": {
-            "options": "Tùy chọn thông báo",
-            "undo": "Hoàn tác",
-            "unfollow": "Ngừng theo dõi các tác vụ theo lịch của nó",
-            "unfollowed": "Bạn không còn theo dõi các tác vụ theo lịch của {name}.",
-            "mute": "Tắt tiếng {name}",
-            "muted": "{name} đã bị tắt tiếng.",
-            "settings": "Cài đặt thông báo"
-        },
         "untitledSession": "Phiên chưa đặt tên",
-        "reasons": {
-            "mine": "Bạn đã bắt đầu lượt chạy này",
-            "participant": "Bạn đang trong cuộc trò chuyện này",
-            "followed": "Bạn theo dõi các tác vụ theo lịch của {agentName}",
-            "allActivity": "Bạn nhận mọi hoạt động từ {agentName}",
-            "everything": "Bạn nhận mọi lượt chạy trong workspace",
-            "workspace": "Nội dung này liên quan đến workspace của bạn",
-            "mentioned": "Bạn đã được nhắc đến"
-        },
         "mention": {
             "title": "{name} đã nhắc đến bạn",
             "body": "Trong {agent} · {message}"

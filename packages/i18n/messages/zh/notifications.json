@@ -38,6 +38,14 @@
             "busy": "{agent} 仍在工作，请稍后重试。",
             "failed": "您的回答未能发送，请重试。"
         },
+        "decision": {
+            "approve": "批准",
+            "decline": "拒绝",
+            "approved": "已批准",
+            "declined": "已拒绝",
+            "sent": "已发送：“{answer}”",
+            "connect": "连接 {app}"
+        },
         "quickReply": {
             "start": "快速回复",
             "title": "需要您处理",
@@ -52,34 +60,7 @@
             "backToInbox": "返回收件箱",
             "goThroughSkipped": "处理已跳过的请求"
         },
-        "markAll": {
-            "label": "将通知标为已读",
-            "markRead": "{count, plural, other {将 # 条通知标为已读}}",
-            "nothingToMark": "没有可标记的通知",
-            "clearAll": "{count, plural, other {全部清除，包括 # 个请求}}",
-            "confirmTitle": "清除所有通知？",
-            "confirmDescription": "{count, plural, other {# 个等待中的请求将离开收件箱且不会得到回答，您的同事会继续等待。}}",
-            "confirm": "全部清除"
-        },
-        "rowMenu": {
-            "options": "通知选项",
-            "undo": "撤销",
-            "unfollow": "不再关注其定时任务",
-            "unfollowed": "您已不再关注 {name} 的定时任务。",
-            "mute": "静音 {name}",
-            "muted": "{name} 已静音。",
-            "settings": "通知设置"
-        },
         "untitledSession": "未命名会话",
-        "reasons": {
-            "mine": "这次运行由您发起",
-            "participant": "您在此对话中",
-            "followed": "您关注了 {agentName} 的定时任务",
-            "allActivity": "您会收到 {agentName} 的所有活动",
-            "everything": "您会收到工作区中的每次运行",
-            "workspace": "这与您的工作区有关",
-            "mentioned": "有人提及了您"
-        },
         "mention": {
             "title": "{name} 提及了您",
             "body": "在 {agent} 中 · {message}"

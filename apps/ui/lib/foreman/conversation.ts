@@ -14,7 +14,7 @@ import { workspaceAiRegion } from '@/lib/workspace/ai-data.server'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
 import { sweepZombieSessions } from '@/lib/board/live-sessions'
-import { openSkillProposal, pendingRequestPeek } from '@/lib/chat/pending-request-peek'
+import { openSkillProposal, pendingRequestPeek, type PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals } from '@/lib/engine/client'
 import { cancelRuns } from '@/lib/engine/cancel-runs'
 import { EMPTY_MESSAGE_PAGE } from '@/lib/engine/message-page'
@@ -245,6 +245,12 @@ export async function readForemanEngineMessages(ctx: WorkspaceContext, sessionId
     const session = await engineSessionOf(ctx, sessionId)
     if (!session?.engineSessionId) return []
     return readEngineTranscript(await getWorkspaceConnection(ctx.workspace.id), session.engineSessionId)
+}
+
+// What a conversation of the Chief of Staff waits on, read the way a coworker's is: null when it has no transcript yet.
+export async function readForemanPendingRequest(ctx: WorkspaceContext, sessionId: string): Promise<PendingRequestPeek | null> {
+    const messages = await readForemanEngineMessages(ctx, sessionId)
+    return messages.length ? pendingRequestPeek(messages) : null
 }
 
 // Stop covers the whole conversation, not just the run this tab happens to be streaming: after a

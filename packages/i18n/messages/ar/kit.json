@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "الإشعارات",
         "resize": "تغيير حجم الإشعارات",
         "close": "إغلاق الإشعارات",
         "preferences": "التفضيلات",
         "preferencesUnavailable": "التفضيلات غير متاحة هنا",
-        "markAllRead": "وضع علامة مقروء على الكل",
-        "nothingToMark": "لا شيء لوضع علامة مقروء عليه",
         "markRead": "وضع علامة مقروء",
         "noUpdates": "لا توجد تحديثات",
         "pillLabel": "الإشعارات: {summary}",
         "pillLabelEmpty": "الإشعارات: لا توجد تحديثات",
         "needsYouRow": "بانتظارك",
+        "settled": "تمت تسوية كل شيء",
+        "inPlace": "في {place}",
         "needsYouCount": "{count, plural, zero {# بانتظارك} one {# بانتظارك} two {# بانتظارك} few {# بانتظارك} many {# بانتظارك} other {# بانتظارك}}",
         "doneCount": "{count, plural, zero {# مكتمل} one {# مكتمل} two {# مكتمل} few {# مكتمل} many {# مكتمل} other {# مكتمل}}",
         "needsYouRich": "{count, plural, zero {<b>#</b> بانتظارك} one {<b>#</b> بانتظارك} two {<b>#</b> بانتظارك} few {<b>#</b> بانتظارك} many {<b>#</b> بانتظارك} other {<b>#</b> بانتظارك}}",
         "doneRich": "{count, plural, zero {<b>#</b> مكتمل} one {<b>#</b> مكتمل} two {<b>#</b> مكتمل} few {<b>#</b> مكتمل} many {<b>#</b> مكتمل} other {<b>#</b> مكتمل}}",
         "newUpdates": "{count, plural, zero {<b>#</b> تحديثات جديدة} one {<b>#</b> تحديث جديد} two {<b>#</b> تحديثان جديدان} few {<b>#</b> تحديثات جديدة} many {<b>#</b> تحديثًا جديدًا} other {<b>#</b> تحديث جديد}}",
-        "running": "{count, plural, zero {<n>#</n> مهام قيد التشغيل} one {<n>#</n> مهمة قيد التشغيل} two {<n>#</n> مهمتان قيد التشغيل} few {<n>#</n> مهام قيد التشغيل} many {<n>#</n> مهمة قيد التشغيل} other {<n>#</n> مهمة قيد التشغيل}}",
-        "empty": {
-            "title": "لا شيء للمعالجة",
-            "description": "عندما يحتاج إليك زميل أو ينهي مهمة، يظهر ذلك هنا."
-        },
-        "sections": {
-            "needsYou": "بانتظارك",
-            "headsUps": "تنبيهات",
-            "errors": "الأخطاء",
-            "done": "مكتمل"
-        },
         "sentences": {
             "awaiting_question": "طرح عليك {agent} سؤالًا",
             "awaiting_approval": "{agent} يحتاج إلى موافقتك",

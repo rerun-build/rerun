@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Bildirimler",
         "resize": "Bildirimleri yeniden boyutlandır",
         "close": "Bildirimleri kapat",
         "preferences": "Tercihler",
         "preferencesUnavailable": "Tercihler burada kullanılamıyor",
-        "markAllRead": "Tümünü okundu işaretle",
-        "nothingToMark": "Okundu işaretlenecek bir şey yok",
         "markRead": "Okundu işaretle",
         "noUpdates": "Güncelleme yok",
         "pillLabel": "Bildirimler: {summary}",
         "pillLabelEmpty": "Bildirimler: güncelleme yok",
         "needsYouRow": "Sizi bekliyor",
+        "settled": "Her şey tamam",
+        "inPlace": "{place} içinde",
         "needsYouCount": "{count, plural, one {# sizi bekliyor} other {# sizi bekliyor}}",
         "doneCount": "{count, plural, other {# tamamlandı}}",
         "needsYouRich": "{count, plural, one {<b>#</b> sizi bekliyor} other {<b>#</b> sizi bekliyor}}",
         "doneRich": "{count, plural, other {<b>#</b> tamamlandı}}",
         "newUpdates": "{count, plural, one {<b>#</b> yeni güncelleme} other {<b>#</b> yeni güncelleme}}",
-        "running": "{count, plural, one {<n>#</n> görev çalışıyor} other {<n>#</n> görev çalışıyor}}",
-        "empty": {
-            "title": "İlgilenilecek bir şey yok",
-            "description": "Bir coworker'ın size ihtiyacı olduğunda veya bir görevi bitirdiğinde burada görünür."
-        },
-        "sections": {
-            "needsYou": "Sizi bekliyor",
-            "headsUps": "Bilgilendirmeler",
-            "errors": "Hatalar",
-            "done": "Tamamlandı"
-        },
         "sentences": {
             "awaiting_question": "{agent} size bir soru sordu",
             "awaiting_approval": "{agent} onayınızı bekliyor",

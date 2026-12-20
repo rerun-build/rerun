@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Thông báo",
         "resize": "Đổi kích thước thông báo",
         "close": "Đóng thông báo",
         "preferences": "Tùy chọn",
         "preferencesUnavailable": "Không có tùy chọn ở đây",
-        "markAllRead": "Đánh dấu tất cả đã đọc",
-        "nothingToMark": "Không có gì để đánh dấu đã đọc",
         "markRead": "Đánh dấu đã đọc",
         "noUpdates": "Không có cập nhật",
         "pillLabel": "Thông báo: {summary}",
         "pillLabelEmpty": "Thông báo: không có cập nhật",
         "needsYouRow": "Cần bạn",
+        "settled": "Đã xử lý xong",
+        "inPlace": "trong {place}",
         "needsYouCount": "{count, plural, other {# cần bạn}}",
         "doneCount": "{count, plural, other {# xong}}",
         "needsYouRich": "{count, plural, other {<b>#</b> cần bạn}}",
         "doneRich": "{count, plural, other {<b>#</b> xong}}",
         "newUpdates": "{count, plural, other {<b>#</b> cập nhật mới}}",
-        "running": "{count, plural, other {<n>#</n> tác vụ đang chạy}}",
-        "empty": {
-            "title": "Không có gì cần xử lý",
-            "description": "Khi một coworker cần bạn hoặc hoàn thành tác vụ, nó sẽ xuất hiện ở đây."
-        },
-        "sections": {
-            "needsYou": "Cần bạn",
-            "headsUps": "Lưu ý",
-            "errors": "Lỗi",
-            "done": "Xong"
-        },
         "sentences": {
             "awaiting_question": "{agent} đã hỏi bạn một câu hỏi",
             "awaiting_approval": "{agent} cần bạn phê duyệt",

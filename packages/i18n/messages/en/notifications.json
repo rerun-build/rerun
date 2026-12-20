@@ -68,6 +68,14 @@
             "busy": "{agent} is still working. Try again in a moment.",
             "failed": "Your answer did not go through. Try again."
         },
+        "decision": {
+            "approve": "Approve",
+            "decline": "Decline",
+            "approved": "Approved",
+            "declined": "Declined",
+            "sent": "Sent: “{answer}”",
+            "connect": "Connect {app}"
+        },
         "quickReply": {
             "start": "Quick reply",
             "title": "Needs you",
@@ -82,34 +90,7 @@
             "backToInbox": "Back to the inbox",
             "goThroughSkipped": "Go through skipped"
         },
-        "markAll": {
-            "label": "Mark notifications as read",
-            "markRead": "{count, plural, one {Mark # notification as read} other {Mark # notifications as read}}",
-            "nothingToMark": "No notification to mark",
-            "clearAll": "{count, plural, one {Clear all, including # request} other {Clear all, including # requests}}",
-            "confirmTitle": "Clear all notifications?",
-            "confirmDescription": "{count, plural, one {# waiting request leaves the inbox without an answer, and your coworker keeps waiting on it.} other {# waiting requests leave the inbox without an answer, and your coworkers keep waiting on them.}}",
-            "confirm": "Clear all"
-        },
-        "rowMenu": {
-            "options": "Notification options",
-            "undo": "Undo",
-            "unfollow": "Stop following its scheduled tasks",
-            "unfollowed": "You no longer follow {name}'s scheduled tasks.",
-            "mute": "Mute {name}",
-            "muted": "{name} is muted.",
-            "settings": "Notification settings"
-        },
         "untitledSession": "Untitled session",
-        "reasons": {
-            "mine": "You started this run",
-            "participant": "You are in this conversation",
-            "followed": "You follow {agentName}'s scheduled tasks",
-            "allActivity": "You get all activity from {agentName}",
-            "everything": "You get every run in the workspace",
-            "workspace": "This is about your workspace",
-            "mentioned": "You were mentioned"
-        },
         "mention": {
             "title": "{name} mentioned you",
             "body": "In {agent} · {message}"

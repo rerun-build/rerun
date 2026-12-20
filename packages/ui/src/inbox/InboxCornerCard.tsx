@@ -105,7 +105,7 @@ export function InboxCornerCard({
                         id={cardId}
                         data-inbox-card
                         role="region"
-                        aria-label={t('inbox.title')}
+                        aria-label={t('inbox.needsYouRow')}
                         initial={folded}
                         animate={{ width: 'auto', height: 'auto', borderRadius: 14 }}
                         exit={folded}

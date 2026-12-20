@@ -38,6 +38,14 @@
             "busy": "{agent} ainda está trabalhando. Tente de novo em instantes.",
             "failed": "Sua resposta não foi enviada. Tente de novo."
         },
+        "decision": {
+            "approve": "Aprovar",
+            "decline": "Recusar",
+            "approved": "Aprovado",
+            "declined": "Recusado",
+            "sent": "Enviado: “{answer}”",
+            "connect": "Conectar {app}"
+        },
         "quickReply": {
             "start": "Resposta rápida",
             "title": "Precisam de você",
@@ -52,34 +60,7 @@
             "backToInbox": "Voltar para a caixa de entrada",
             "goThroughSkipped": "Revisar os pulados"
         },
-        "markAll": {
-            "label": "Marcar notificações como lidas",
-            "markRead": "{count, plural, one {Marcar # notificação como lida} other {Marcar # notificações como lidas}}",
-            "nothingToMark": "Nenhuma notificação para marcar",
-            "clearAll": "{count, plural, one {Limpar tudo, incluindo # pedido} other {Limpar tudo, incluindo # pedidos}}",
-            "confirmTitle": "Limpar todas as notificações?",
-            "confirmDescription": "{count, plural, one {# pedido pendente sai da caixa de entrada sem resposta, e seu coworker continua esperando.} other {# pedidos pendentes saem da caixa de entrada sem resposta, e seus coworkers continuam esperando.}}",
-            "confirm": "Limpar tudo"
-        },
-        "rowMenu": {
-            "options": "Opções de notificação",
-            "undo": "Desfazer",
-            "unfollow": "Deixar de seguir as tarefas agendadas",
-            "unfollowed": "Você não segue mais as tarefas agendadas de {name}.",
-            "mute": "Silenciar {name}",
-            "muted": "{name} foi silenciado.",
-            "settings": "Configurações de notificação"
-        },
         "untitledSession": "Sessão sem título",
-        "reasons": {
-            "mine": "Você iniciou esta execução",
-            "participant": "Você está nesta conversa",
-            "followed": "Você segue as tarefas agendadas de {agentName}",
-            "allActivity": "Você recebe toda a atividade de {agentName}",
-            "everything": "Você recebe todas as execuções do workspace",
-            "workspace": "Isto é sobre o seu workspace",
-            "mentioned": "Mencionaram você"
-        },
         "mention": {
             "title": "{name} mencionou você",
             "body": "Em {agent} · {message}"

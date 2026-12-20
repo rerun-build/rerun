@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Notifications",
         "resize": "Redimensionner les notifications",
         "close": "Fermer les notifications",
         "preferences": "Préférences",
         "preferencesUnavailable": "Les préférences ne sont pas disponibles ici",
-        "markAllRead": "Tout marquer comme lu",
-        "nothingToMark": "Rien à marquer comme lu",
         "markRead": "Marquer comme lu",
         "noUpdates": "Aucune nouveauté",
         "pillLabel": "Notifications : {summary}",
         "pillLabelEmpty": "Notifications : aucune nouveauté",
         "needsYouRow": "Vous attend",
+        "settled": "Tout est réglé",
+        "inPlace": "dans {place}",
         "needsYouCount": "{count, plural, one {# vous attend} other {# vous attendent}}",
         "doneCount": "{count, plural, one {# terminée} other {# terminées}}",
         "needsYouRich": "{count, plural, one {<b>#</b> vous attend} other {<b>#</b> vous attendent}}",
         "doneRich": "{count, plural, one {<b>#</b> terminée} other {<b>#</b> terminées}}",
         "newUpdates": "{count, plural, one {<b>#</b> nouveauté} other {<b>#</b> nouveautés}}",
-        "running": "{count, plural, one {<n>#</n> tâche en cours} other {<n>#</n> tâches en cours}}",
-        "empty": {
-            "title": "Rien à traiter",
-            "description": "Quand un coworker a besoin de vous ou termine une tâche, ça arrive ici."
-        },
-        "sections": {
-            "needsYou": "Vous attendent",
-            "headsUps": "Signalements",
-            "errors": "Erreurs",
-            "done": "Terminées"
-        },
         "sentences": {
             "awaiting_question": "{agent} vous a posé une question",
             "awaiting_approval": "{agent} attend votre approbation",

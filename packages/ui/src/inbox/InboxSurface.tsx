@@ -1,38 +1,32 @@
 'use client'
 
-import { startTransition, useEffect, useId, useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
+import { startTransition, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react'
 
 import { cn } from '../cn'
-import { CheckCheckIcon, InboxIcon } from '../icons'
+import { Settings2Icon } from '../icons'
 import { useKitTranslations } from '../locale'
 import { usePrefersReducedMotion } from '../motion'
-import { Button, Chip, EmptyState, useScrollFade } from '../primitives'
+import { Button, useScrollFade } from '../primitives'
 import { TooltipDisabledReason, TooltipLabeled } from '../primitives/tooltip'
 import { useStepDirection } from '../steps'
 import { InboxCornerCard } from './InboxCornerCard'
 import { InboxPopover } from './InboxPopover'
 import { InboxRow } from './InboxRow'
-import { InboxSections } from './InboxSections'
 import { LIST_DEFAULT_MAX_HEIGHT } from './list-height'
-import { RunningLine } from './RunningLine'
-import type { InboxAnnouncement, InboxEntry, RowMenuProps } from './types'
+import type { InboxAnnouncement, InboxEntry, RowDecisionProps } from './types'
+import { useListScroll } from './useListScroll'
 import { useResizableListHeight } from './useResizableListHeight'
-import { useSectionNavigation } from './useSectionNavigation'
+import { WaitingList } from './WaitingList'
 
 export { InboxRow }
-export type { InboxAnnouncement, InboxEntry, RowMenuProps }
+export type { InboxAnnouncement, InboxEntry, RowDecisionProps }
 
 export type InboxSurfaceProps<T extends InboxEntry> = {
+    /** What waits on the person. The list shows it newest first. */
     items: T[]
-    /** One coworker id per conversation still running, for the line above the list. */
-    running?: string[]
     open: boolean
     onOpenChange: (open: boolean) => void
     onOpenItem: (item: T) => void
-    onMarkRead: (item: T) => void
-    onMarkAllRead?: () => void
-    /** In place of the « Mark all as read » button while there is something to mark: a menu the app brings. */
-    markAllControl?: ReactNode
     /** False removes the Preferences button: a showcase has no settings to open, and leaving it
      *  disabled only adds a dimmed label. */
     showSettings?: boolean
@@ -52,12 +46,8 @@ export type InboxSurfaceProps<T extends InboxEntry> = {
     onAnnouncementClick?: () => void
     /** True while the pointer or the focus is on the announcement. */
     onAnnouncementHoldChange?: (held: boolean) => void
-    /** Under a row: why it reached you. */
-    rowReason?: (item: T) => ReactNode
-    /** Beside a row: what can be changed about it, a menu the app brings. A component, not a render function, so the memoised row keeps its props stable. */
-    RowMenu?: ComponentType<RowMenuProps<T>>
-    /** True while a row's menu is open: it is portaled out of the card, which would otherwise close on its clicks. */
-    onRowMenuOpenChange?: (open: boolean) => void
+    /** Under a row's text: the buttons that settle it, a component the app brings. A component, not a render function, so the memoised row keeps its props stable. */
+    RowDecision?: ComponentType<RowDecisionProps<T>>
     /** When set, the card rises from the pill around this body instead of the list. */
     detail?: ReactNode
     /** Names the detail shown: a new key slides the next one in. */
@@ -75,13 +65,9 @@ export type InboxSurfaceProps<T extends InboxEntry> = {
  */
 export function InboxSurface<T extends InboxEntry>({
     items,
-    running = [],
     open,
     onOpenChange,
     onOpenItem,
-    onMarkRead,
-    onMarkAllRead,
-    markAllControl,
     onOpenSettings,
     showSettings = true,
     settingsDisabledReason,
@@ -93,9 +79,7 @@ export function InboxSurface<T extends InboxEntry>({
     announcement = null,
     onAnnouncementClick,
     onAnnouncementHoldChange,
-    rowReason,
-    RowMenu,
-    onRowMenuOpenChange,
+    RowDecision,
     detail = null,
     detailKey = '',
     detailClassName = 'w-[calc(100vw-2rem)] sm:w-[340px]',
@@ -127,7 +111,19 @@ export function InboxSurface<T extends InboxEntry>({
     const shown = cardOpen ? { detail, detailKey, detailClassName } : lastShownRef.current
     const showsDetail = shown.detail !== null && shown.detail !== undefined
     const direction = useStepDirection(showsDetail ? 1 : 0)
-    const { sections, shownSection, jumpToSection, jumping, scrolledBack } = useSectionNavigation(items, listEl, cardOpen, reducedMotion)
+    const { scrolledBack } = useListScroll(listEl, cardOpen)
+    // A row settled from the list folds away at once, before the next read says it no longer waits.
+    // Keyed on its state, so the same conversation waiting again comes back.
+    const [settled, setSettled] = useState<ReadonlySet<string>>(() => new Set())
+    // A row answered from the list stays as it was until its receipt has been read: the answer starts a
+    // run, and the next read drops the row before the receipt could show.
+    const [held, setHeld] = useState<ReadonlyMap<string, T>>(() => new Map())
+    const waiting = useMemo(() => newestFirst(withHeld(items, held)).filter(item => !settled.has(settledKey(item))), [items, held, settled])
+    const hold = useCallback((item: T, keep: boolean) => setHeld(previous => withEntry(previous, item, keep)), [])
+    const settle = useCallback((item: T) => {
+        setSettled(previous => new Set(previous).add(settledKey(item)))
+        setHeld(previous => withEntry(previous, item, false))
+    }, [])
 
     useEffect(() => {
         if (cardMounted || !refocusPillRef.current) return
@@ -204,67 +200,29 @@ export function InboxSurface<T extends InboxEntry>({
                 </button>
             )}
 
-            <div className={cn('flex items-center justify-between gap-3 px-4 pb-2', resizable ? 'pt-5' : 'pt-4')}>
-                <h2 className="min-w-0 truncate text-base font-semibold text-foreground">{t('inbox.title')}</h2>
-                <div className="flex shrink-0 items-center gap-1.5">
-                    {!showSettings ? null : onOpenSettings ? (
-                        <Button size="sm" variant="ghost" onClick={onOpenSettings}>
-                            {t('inbox.preferences')}
+            <div className={cn('flex items-center justify-between gap-3 px-4 pb-2', resizable ? 'pt-5' : 'pt-3.5')}>
+                <h2 className="min-w-0 truncate text-base font-semibold text-foreground">{t('inbox.needsYouRow')}</h2>
+                {!showSettings ? null : onOpenSettings ? (
+                    <TooltipLabeled label={t('inbox.preferences')}>
+                        <Button size="icon-sm" variant="ghost" aria-label={t('inbox.preferences')} onClick={onOpenSettings}>
+                            <Settings2Icon className="size-4" />
                         </Button>
-                    ) : (
-                        <TooltipDisabledReason reason={settingsDisabledReason ?? t('inbox.preferencesUnavailable')}>
-                            <Button size="sm" variant="ghost" disabled>
-                                {t('inbox.preferences')}
-                            </Button>
-                        </TooltipDisabledReason>
-                    )}
-                    {items.length === 0 ? (
-                        <TooltipDisabledReason reason={t('inbox.nothingToMark')}>
-                            <Button size="icon-sm" variant="outline" aria-label={t('inbox.markAllRead')} disabled>
-                                <CheckCheckIcon className="size-3.5" />
-                            </Button>
-                        </TooltipDisabledReason>
-                    ) : (
-                        (markAllControl ?? (
-                            <TooltipLabeled label={t('inbox.markAllRead')}>
-                                <Button size="icon-sm" variant="outline" aria-label={t('inbox.markAllRead')} onClick={onMarkAllRead}>
-                                    <CheckCheckIcon className="size-3.5" />
-                                </Button>
-                            </TooltipLabeled>
-                        ))
-                    )}
-                </div>
+                    </TooltipLabeled>
+                ) : (
+                    <TooltipDisabledReason reason={settingsDisabledReason ?? t('inbox.preferencesUnavailable')}>
+                        <Button size="icon-sm" variant="ghost" aria-label={t('inbox.preferences')} disabled>
+                            <Settings2Icon className="size-4" />
+                        </Button>
+                    </TooltipDisabledReason>
+                )}
             </div>
-
-            {sections.length > 1 && (
-                <div className="flex flex-wrap gap-1.5 px-4 pb-2">
-                    {sections.map(section => (
-                        <Chip key={section.key} selected={section.key === shownSection} onClick={() => jumpToSection(section.key)}>
-                            {t(`inbox.sections.${section.key}`)} <span className="ms-0.5 tabular-nums opacity-60">{section.items.reduce((sum, item) => sum + (item.count ?? 1), 0)}</span>
-                        </Chip>
-                    ))}
-                </div>
-            )}
-
-            {running.length > 0 && <RunningLine agentIds={running} />}
 
             <div
                 ref={setListEl}
                 style={{ maxHeight: resize.listMaxHeight, maskImage: mask, WebkitMaskImage: mask }}
                 className={cn('relative overflow-y-auto overscroll-contain px-2 pb-2', !resize.dragging && 'transition-[max-height] duration-300 ease-out motion-reduce:transition-none')}
             >
-                <div>
-                    {sections.length === 0 ? (
-                        <EmptyState icon={InboxIcon} title={t('inbox.empty.title')} description={t('inbox.empty.description')} className="py-8" />
-                    ) : (
-                        <InboxSections
-                            sections={sections}
-                            startWithAllRows={scrolledBack}
-                            revealAll={jumping}
-                            renderRow={item => <InboxRow key={item.id} item={item} onOpen={onOpenItem} onMarkRead={onMarkRead} reason={rowReason?.(item)} Menu={RowMenu} onMenuOpenChange={onRowMenuOpenChange} />}
-                        />
-                    )}
-                </div>
+                <WaitingList items={waiting} startWithAllRows={scrolledBack} onOpen={onOpenItem} Decision={RowDecision} onHold={hold} onSettled={settle} />
             </div>
         </div>
     )
@@ -273,7 +231,7 @@ export function InboxSurface<T extends InboxEntry>({
         rootRef,
         pillRef,
         cardId,
-        items,
+        items: waiting,
         open,
         cardOpen,
         onToggle: togglePill,
@@ -294,4 +252,26 @@ export function InboxSurface<T extends InboxEntry>({
     if (trigger === 'row') return <InboxPopover {...shared} keepOpen={keepOpen} onOpenChange={onOpenChange} />
 
     return <InboxCornerCard {...shared} cardMounted={cardMounted} onClose={closeToPill} onFolded={() => setCardMounted(false)} pillWidth={pillWidth} contentFade={contentFade} />
+}
+
+const updatedAtOf = (item: InboxEntry) => (item.updatedAt ? Date.parse(item.updatedAt) : 0)
+
+const newestFirst = <T extends InboxEntry>(items: T[]): T[] => [...items].sort((a, b) => updatedAtOf(b) - updatedAtOf(a))
+
+const settledKey = (item: InboxEntry) => `${item.id}@${item.status}@${item.updatedAt ?? ''}`
+
+// A held row shows as it was answered, even when the same conversation already asks again: its new
+// request comes in once the receipt has been read.
+function withHeld<T extends InboxEntry>(items: T[], held: ReadonlyMap<string, T>): T[] {
+    if (held.size === 0) return items
+    const live = new Set(items.map(item => item.id))
+    return [...items.map(item => held.get(item.id) ?? item), ...[...held.values()].filter(item => !live.has(item.id))]
+}
+
+function withEntry<T extends InboxEntry>(map: ReadonlyMap<string, T>, item: T, keep: boolean): ReadonlyMap<string, T> {
+    if (keep ? map.has(item.id) : !map.has(item.id)) return map
+    const next = new Map(map)
+    if (keep) next.set(item.id, item)
+    else next.delete(item.id)
+    return next
 }

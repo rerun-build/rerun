@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Notificações",
         "resize": "Redimensionar notificações",
         "close": "Fechar notificações",
         "preferences": "Preferências",
         "preferencesUnavailable": "As preferências não estão disponíveis aqui",
-        "markAllRead": "Marcar tudo como lido",
-        "nothingToMark": "Nada para marcar como lido",
         "markRead": "Marcar como lida",
         "noUpdates": "Nenhuma novidade",
         "pillLabel": "Notificações: {summary}",
         "pillLabelEmpty": "Notificações: nenhuma novidade",
         "needsYouRow": "Precisa de você",
+        "settled": "Tudo resolvido",
+        "inPlace": "em {place}",
         "needsYouCount": "{count, plural, one {# precisa de você} other {# precisam de você}}",
         "doneCount": "{count, plural, one {# concluída} other {# concluídas}}",
         "needsYouRich": "{count, plural, one {<b>#</b> precisa de você} other {<b>#</b> precisam de você}}",
         "doneRich": "{count, plural, one {<b>#</b> concluída} other {<b>#</b> concluídas}}",
         "newUpdates": "{count, plural, one {<b>#</b> novidade} other {<b>#</b> novidades}}",
-        "running": "{count, plural, one {<n>#</n> tarefa em andamento} other {<n>#</n> tarefas em andamento}}",
-        "empty": {
-            "title": "Nada para resolver",
-            "description": "Quando um coworker precisar de você ou terminar uma tarefa, aparece aqui."
-        },
-        "sections": {
-            "needsYou": "Precisam de você",
-            "headsUps": "Avisos",
-            "errors": "Erros",
-            "done": "Concluídas"
-        },
         "sentences": {
             "awaiting_question": "{agent} fez uma pergunta para você",
             "awaiting_approval": "{agent} precisa da sua aprovação",

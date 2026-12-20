@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Notificări",
         "resize": "Redimensionați notificările",
         "close": "Închideți notificările",
         "preferences": "Preferințe",
         "preferencesUnavailable": "Preferințele nu sunt disponibile aici",
-        "markAllRead": "Marcați toate ca citite",
-        "nothingToMark": "Nimic de marcat ca citit",
         "markRead": "Marcați ca citit",
         "noUpdates": "Nicio noutate",
         "pillLabel": "Notificări: {summary}",
         "pillLabelEmpty": "Notificări: nicio noutate",
         "needsYouRow": "Vă așteaptă",
+        "settled": "Totul e rezolvat",
+        "inPlace": "în {place}",
         "needsYouCount": "{count, plural, one {# vă așteaptă} few {# vă așteaptă} other {# vă așteaptă}}",
         "doneCount": "{count, plural, one {# finalizată} few {# finalizate} other {# de finalizate}}",
         "needsYouRich": "{count, plural, one {<b>#</b> vă așteaptă} few {<b>#</b> vă așteaptă} other {<b>#</b> vă așteaptă}}",
         "doneRich": "{count, plural, one {<b>#</b> finalizată} few {<b>#</b> finalizate} other {<b>#</b> finalizate}}",
         "newUpdates": "{count, plural, one {<b>#</b> noutate} few {<b>#</b> noutăți} other {<b>#</b> de noutăți}}",
-        "running": "{count, plural, one {<n>#</n> sarcină în lucru} few {<n>#</n> sarcini în lucru} other {<n>#</n> de sarcini în lucru}}",
-        "empty": {
-            "title": "Nimic de rezolvat",
-            "description": "Când un coworker are nevoie de dumneavoastră sau termină o sarcină, apare aici."
-        },
-        "sections": {
-            "needsYou": "Vă așteaptă",
-            "headsUps": "De reținut",
-            "errors": "Erori",
-            "done": "Finalizate"
-        },
         "sentences": {
             "awaiting_question": "{agent} v-a pus o întrebare",
             "awaiting_approval": "{agent} are nevoie de aprobarea dumneavoastră",

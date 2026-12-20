@@ -400,34 +400,22 @@
         }
     },
     "inbox": {
-        "title": "Notifiche",
         "resize": "Ridimensiona le notifiche",
         "close": "Chiudi le notifiche",
         "preferences": "Preferenze",
         "preferencesUnavailable": "Le preferenze non sono disponibili qui",
-        "markAllRead": "Segna tutto come letto",
-        "nothingToMark": "Niente da segnare come letto",
         "markRead": "Segna come letto",
         "noUpdates": "Nessun aggiornamento",
         "pillLabel": "Notifiche: {summary}",
         "pillLabelEmpty": "Notifiche: nessun aggiornamento",
         "needsYouRow": "Tocca a te",
+        "settled": "Tutto sistemato",
+        "inPlace": "in {place}",
         "needsYouCount": "{count, plural, one {# ha bisogno di te} other {# hanno bisogno di te}}",
         "doneCount": "{count, plural, one {# completata} other {# completate}}",
         "needsYouRich": "{count, plural, one {<b>#</b> ha bisogno di te} other {<b>#</b> hanno bisogno di te}}",
         "doneRich": "{count, plural, one {<b>#</b> completata} other {<b>#</b> completate}}",
         "newUpdates": "{count, plural, one {<b>#</b> nuovo aggiornamento} other {<b>#</b> nuovi aggiornamenti}}",
-        "running": "{count, plural, one {<n>#</n> attività in corso} other {<n>#</n> attività in corso}}",
-        "empty": {
-            "title": "Niente da gestire",
-            "description": "Quando un coworker ha bisogno di te o finisce un'attività, la trovi qui."
-        },
-        "sections": {
-            "needsYou": "Tocca a te",
-            "headsUps": "Avvisi",
-            "errors": "Errori",
-            "done": "Completate"
-        },
         "sentences": {
             "awaiting_question": "{agent} ti ha fatto una domanda",
             "awaiting_approval": "{agent} ha bisogno della tua approvazione",

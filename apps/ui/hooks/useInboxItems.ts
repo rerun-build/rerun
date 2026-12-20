@@ -74,7 +74,7 @@ export function useInboxItems(): { items: InboxItem[]; sessions: AttentionSessio
             engineSessionId: mention.engineSessionId,
             status: 'mentioned' as const,
             title: tMention('title', { name: firstNameOf(mention.authorName) }),
-            message: tMention('body', { agent: names.get(mention.agentId) ?? mention.agentName, message: mention.message }),
+            message: mention.message,
             updatedAt: mention.createdAt,
             reason: 'mentioned' as const,
             actor: { name: mention.authorName, avatarUrl: profileOf(mention.authorId)?.photo ?? null },

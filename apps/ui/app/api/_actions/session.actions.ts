@@ -2,7 +2,7 @@
 
 import { z } from 'zod'
 
-import { CONVERSATION_BULK_MAX, conversationTargetSchema, reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread, type ConversationTarget } from '@rerun/contracts'
+import { CONVERSATION_BULK_MAX, conversationTargetSchema, FOREMAN_AGENT_ID, reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread, type ConversationTarget } from '@rerun/contracts'
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
@@ -11,6 +11,7 @@ import { cancelRunAction } from '@/app/api/_actions/agent.actions'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { historyCursorSchema, historyOptionsSchema, sessionHistoryFilterSchema, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
+import { readForemanPendingRequest } from '@/lib/foreman/conversation'
 import { listAgentThreadPlaces } from '@/app/api/_services/thread-places.service'
 import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, generalMessageCount, readPendingRequest, resetGeneral, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
 import { renameSession } from '@/app/api/_services/conversation-rename.service'
@@ -149,6 +150,25 @@ export async function renameSessionAction(sessionId: string, title: string): Pro
 // Null when the conversation cannot be read: the inbox then only offers to open it.
 export async function peekPendingRequestAction(sessionId: string): Promise<PendingRequestPeek | null> {
     return readPendingRequest(sessionId).catch(() => null)
+}
+
+const peekTargetSchema = z.object({ agentId: z.string().min(1), sessionId: z.string().min(1) })
+const peekTargetsSchema = z.array(peekTargetSchema).max(CONVERSATION_BULK_MAX)
+
+export type PeekTarget = z.infer<typeof peekTargetSchema>
+
+// Every row of « Needs you » in one call: Next runs a client's actions one after the other, so a read
+// per row would queue the buttons row after row, and an answer behind them. Null for a row that cannot be read.
+export async function peekPendingRequestsAction(targets: PeekTarget[]): Promise<Record<string, PendingRequestPeek | null>> {
+    const parsed = peekTargetsSchema.safeParse(targets)
+    if (!parsed.success) return {}
+    const foremanCtx = parsed.data.some(target => target.agentId === FOREMAN_AGENT_ID) ? await requireWorkspaceContext().catch(() => null) : null
+    const read = async ({ agentId, sessionId }: PeekTarget) => {
+        if (agentId !== FOREMAN_AGENT_ID) return readPendingRequest(sessionId)
+        return foremanCtx ? readForemanPendingRequest(foremanCtx, sessionId) : null
+    }
+    const peeks = await Promise.all(parsed.data.map(target => read(target).catch(() => null)))
+    return Object.fromEntries(parsed.data.map(({ sessionId }, index) => [sessionId, peeks[index]]))
 }
 
 // Sessions among these the engine confirms are no longer running, for the board's zombie sweep.
