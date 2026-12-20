@@ -62,21 +62,36 @@ export function TooltipLabeled({
 // A tooltip that only exists to say why a control is off. `buttonVariants` carries
 // `disabled:pointer-events-none`, so a disabled button emits no hover of its own: the trigger has
 // to be a wrapper around it, and that wrapper takes the focus the disabled control cannot.
+// `link` is where the person can lift the reason (ask for quota): the tooltip stays open while the
+// pointer moves onto it.
 export function TooltipDisabledReason({
     reason,
+    link,
     children,
     side,
     className,
 }: {
     reason?: string
+    link?: { href: string; label: string }
     children: ReactNode
     side?: ComponentProps<typeof TooltipContent>['side']
     className?: string
 }) {
     if (!reason) return <>{children}</>
 
+    const label = link ? (
+        <span className="flex flex-col gap-0.5">
+            <span>{reason}</span>
+            <a href={link.href} target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2">
+                {link.label}
+            </a>
+        </span>
+    ) : (
+        reason
+    )
+
     return (
-        <TooltipLabeled label={reason} side={side}>
+        <TooltipLabeled label={label} side={side}>
             <span tabIndex={0} data-slot="disabled-reason" className={cn('inline-flex cursor-not-allowed rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50', className)}>
                 {children}
             </span>

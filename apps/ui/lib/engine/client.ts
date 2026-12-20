@@ -35,6 +35,8 @@ export {
     supportsGrok,
     supportsAntigravity,
     supportsKimi,
+    supportsAzure,
+    supportsMicrosoft,
     supportsHeldTrigger,
     supportsMcpFileSecrets,
     supportsMemberInstructions,
@@ -66,6 +68,7 @@ export { clearMachineStorage, getMachineStorage } from './client/storage'
 export {
     cancelAntigravitySignIn,
     cancelKimiSignIn,
+    cancelMicrosoftSignIn,
     createConnection,
     deleteConnection,
     getConnectionUsage,
@@ -73,17 +76,20 @@ export {
     patchConnection,
     pollKimiSignIn,
     probeCustomEndpoint,
+    readMicrosoftSignIn,
     retireModels,
     setBoxBackups,
     setBoxDefault,
     setBoxRoutes,
     startAntigravitySignIn,
     startKimiSignIn,
+    startMicrosoftSignIn,
     submitAntigravitySignInCode,
     updateConnectionKeys,
     type AntigravitySignInSession,
     type KimiSignInPollAnswer,
     type KimiSignInSession,
+    type MicrosoftSignInSession,
 } from './client/connections'
 
 export {

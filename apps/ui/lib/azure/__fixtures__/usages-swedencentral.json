@@ -1,0 +1,263 @@
+{
+ "value": [
+  {
+   "name": {
+    "value": "OpenAI.ProvisionedManaged"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalProvisionedManaged"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneProvisionedManaged"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalStandard.gpt-4o-transcribe"
+   },
+   "currentValue": 0,
+   "limit": 400
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneStandard.gpt-4o-transcribe"
+   },
+   "currentValue": 0,
+   "limit": 400
+  },
+  {
+   "name": {
+    "value": "OpenAI.Standard.text-embedding-3-large"
+   },
+   "currentValue": 0,
+   "limit": 350
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalStandard.text-embedding-3-large"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneStandard.text-embedding-3-large"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalStandard.gpt4.1"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.Standard.gpt4.1"
+   },
+   "currentValue": 0,
+   "limit": 50
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneStandard.gpt4.1"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalStandard.gpt4.1-finetune"
+   },
+   "currentValue": 0,
+   "limit": 250
+  },
+  {
+   "name": {
+    "value": "OpenAI.Standard.gpt4.1-finetune"
+   },
+   "currentValue": 0,
+   "limit": 250
+  },
+  {
+   "name": {
+    "value": "OpenAI.DeveloperTier.gpt4.1-finetune"
+   },
+   "currentValue": 0,
+   "limit": 250
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalBatch.gpt-4.1"
+   },
+   "currentValue": 0,
+   "limit": 50000
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneBatch.gpt-4.1"
+   },
+   "currentValue": 0,
+   "limit": 30000
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalStandard.gpt-5.4-mini"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalBatch.gpt-5.4-mini"
+   },
+   "currentValue": 0,
+   "limit": 50000
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneStandard.gpt-5.4-mini"
+   },
+   "currentValue": 200,
+   "limit": 200
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalStandard.gpt-5.5"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneStandard.gpt-5.5"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalStandard.gpt-6.2-sol"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneStandard.gpt-6.2-sol"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.GlobalStandard.gpt-6.3-astra"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "OpenAI.DataZoneStandard.gpt-6.3-astra"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.DeepSeek-V4-Pro"
+   },
+   "currentValue": 0,
+   "limit": 20
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.Cohere-command-a-plus-05-2026"
+   },
+   "currentValue": 0,
+   "limit": 20
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.grok-4.6"
+   },
+   "currentValue": 50,
+   "limit": 50
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.claude-opus-5-5"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.claude-opus-5-5.Azure"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.claude-sonnet-5-5"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.claude-sonnet-5-5.Azure"
+   },
+   "currentValue": 0,
+   "limit": 0
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.Kimi-K3.1-Pro"
+   },
+   "currentValue": 0,
+   "limit": 100
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.mistral-large-4-latest"
+   },
+   "currentValue": 0,
+   "limit": 20
+  },
+  {
+   "name": {
+    "value": "AIServices.DataZoneStandard.mistral-large-4-latest"
+   },
+   "currentValue": 0,
+   "limit": 20
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.MAI-Thinking-1"
+   },
+   "currentValue": 0,
+   "limit": 500
+  },
+  {
+   "name": {
+    "value": "AIServices.GlobalStandard.MAI-Image-2.7"
+   },
+   "currentValue": 0,
+   "limit": 0
+  }
+ ]
+}

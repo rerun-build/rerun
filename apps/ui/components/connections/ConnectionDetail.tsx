@@ -4,6 +4,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { BaseUrlField } from '@/components/connections/BaseUrlField'
 import { CustomModelList } from '@/components/connections/CustomModelList'
+import { AzureDeployments } from '@/components/connections/azure/AzureDeployments'
 import { CustomEndpointSettings } from '@/components/connections/custom/CustomEndpointSettings'
 import { DeleteConnectionButton, type DeleteResult } from '@/components/connections/DeleteConnectionButton'
 import { DetailBlock } from '@/components/connections/DetailBlock'
@@ -146,6 +147,7 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                 {isOpenRouter && connection.connected && <CustomModelList models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={catalog.models.map(m => m.id)} />}
                 {isCustom && <CustomModelList hint={t.rich('customModels.serverHint', { mono: chunks => <span className="font-mono">{chunks}</span> })} placeholder={t('customModels.idPlaceholder')} models={connection.extraModels} onChange={extraModels => void patch({ extraModels })} reserved={[...connection.models, ...(connection.discoveredModels ?? []).map(m => m.id)]} />}
                 {isCustom && <CustomEndpointSettings key={connection.id} connection={connection} onPatch={next => void patch(next)} onBaseUrl={baseUrl => saveProblem({ baseUrl })} onKeys={saveHeaders} />}
+                {connection.provider === 'azure' && <AzureDeployments connection={connection} onPatch={next => void patch(next)} />}
                 </fieldset>
             </PanelScroller>
             {connection.id !== RERUN_CONNECTION_ID && (

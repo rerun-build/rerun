@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { customProbeResultSchema, type BoxRoutes, type CustomProbeInput, type CustomProbeResult, type ModelRetirement } from '@rerun/contracts'
+import { customProbeResultSchema, microsoftSignInStatusSchema, type BoxRoutes, type CustomProbeInput, type CustomProbeResult, type MicrosoftSignInStatus, type ModelRetirement } from '@rerun/contracts'
 
 import {
     boxConnectionSchema,
@@ -137,4 +137,26 @@ export async function pollKimiSignIn(conn: EngineConnection, signInId: string, t
 
 export async function cancelKimiSignIn(conn: EngineConnection, signInId: string): Promise<void> {
     await request(conn, `/connections/kimi/sign-in/${encodeURIComponent(signInId)}`, { method: 'DELETE' }, () => undefined)
+}
+
+// A Microsoft 365 Copilot licence signs in on the machine too, with the device code flow: the person
+// types `userCode` on `verificationUrl` in their own browser, and the machine polls for the approval and
+// turns the grant into the connection.
+export type MicrosoftSignInSession = { signInId: string; userCode: string; verificationUrl: string; pollIntervalMs: number; expiresAt: number }
+
+const microsoftSignInSessionSchema = z.object({ signInId: z.string(), userCode: z.string(), verificationUrl: z.string(), pollIntervalMs: z.number(), expiresAt: z.number() })
+
+// Asking Microsoft for the device code takes a moment; the box then polls for the approval on its own.
+const MICROSOFT_SIGN_IN_START_TIMEOUT_MS = 30_000
+
+export async function startMicrosoftSignIn(conn: EngineConnection, input: { connectionId?: string; name?: string }): Promise<MicrosoftSignInSession> {
+    return request(conn, '/connections/microsoft/sign-in', { method: 'POST', body: JSON.stringify(input), signal: AbortSignal.timeout(MICROSOFT_SIGN_IN_START_TIMEOUT_MS) }, d => microsoftSignInSessionSchema.parse(d))
+}
+
+export async function readMicrosoftSignIn(conn: EngineConnection, signInId: string): Promise<MicrosoftSignInStatus> {
+    return request(conn, `/connections/microsoft/sign-in/${encodeURIComponent(signInId)}`, {}, d => microsoftSignInStatusSchema.parse(d))
+}
+
+export async function cancelMicrosoftSignIn(conn: EngineConnection, signInId: string): Promise<void> {
+    await request(conn, `/connections/microsoft/sign-in/${encodeURIComponent(signInId)}`, { method: 'DELETE' }, () => undefined)
 }

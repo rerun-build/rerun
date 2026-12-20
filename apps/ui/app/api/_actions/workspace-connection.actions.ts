@@ -80,7 +80,7 @@ export async function listAiConnectionsAction(): Promise<AiConnectionsList> {
     try {
         return await listAiConnectionsWithOffers(await requireWorkspaceId())
     } catch {
-        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, kimiOffered: false, routingOffered: false }
+        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, antigravityOffered: false, kimiOffered: false, azureOffered: false, azureSignInOffered: false, microsoftOffered: false, routingOffered: false }
     }
 }
 

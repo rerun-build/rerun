@@ -46,6 +46,8 @@ import {
     supportsGrok,
     supportsAntigravity,
     supportsKimi,
+    supportsAzure,
+    supportsMicrosoft,
     supportsModelRoutes,
     supportsOpenaiBaseUrl,
     supportsOpencode,
@@ -66,8 +68,11 @@ import { NoPlanError } from '@/app/api/_services/capacity.service'
 import type { BoxBackupModels, BoxConnection, BoxConnectionsList, BoxConnectionUsage, BoxDefault, CreateBoxConnectionInput, EngineConnection, UpdateBoxConnectionInput } from '@/lib/engine/types'
 import { providerKeyProblem } from '@/lib/engine/verify-provider-key'
 import { assertPublicUrl } from '@/lib/net/public-fetch'
-import { AppError, type ActionFailure, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
+import type { ActionFailure } from '@/lib/i18n/action-error'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
+import { ConnectionInputError } from '@/app/api/_services/connection-input-error'
+import { azureProbeRefusal, withAzureEndpoint } from '@/app/api/_services/azure-connection-input'
+import { isAzureSignInOffered } from '@/lib/azure/entra'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { type BoxRoutes, type ModelRoute, NO_BOX_ROUTES, CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 import { z } from 'zod'
@@ -75,14 +80,6 @@ import { z } from 'zod'
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
 // routes. They live at the root of the engine's data dir, never under a Box: the workspace is the
 // whole scope.
-
-// A credential the user handed in that cannot be stored: the message is for them, as is.
-export class ConnectionInputError extends AppError {
-    constructor(code: ErrorCode, params?: ErrorParams) {
-        super(code, params)
-        this.name = 'ConnectionInputError'
-    }
-}
 
 // A workspace without a machine whose claim failed: the message stays the claim's own (no free machine,
 // a restore under way, no server paired on a self-hosted install).
@@ -201,6 +198,17 @@ async function isKimiOffered(conn: EngineConnection | null | undefined): Promise
     return !conn || (await supportsKimi(conn))
 }
 
+// An Azure resource is spoken to by the engine's own loop, which probes the deployments typed by hand:
+// an older engine would refuse the provider outright. Offered without a machine yet, as OpenCode is.
+async function isAzureOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+    return !conn || (await supportsAzure(conn))
+}
+
+// A Microsoft 365 Copilot licence signs in on the machine, which only an engine that announces it does.
+async function isMicrosoftOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+    return !conn || (await supportsMicrosoft(conn))
+}
+
 // Smart routing needs an engine that keeps the routes and picks one per conversation. Not offered
 // without a machine: there is nothing to route yet.
 async function isRoutingOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
@@ -209,22 +217,26 @@ async function isRoutingOffered(conn: EngineConnection | null | undefined): Prom
 
 // `opencodeOffered`: whether this workspace's engine runs OpenCode. `customOffered`: whether it runs
 // custom endpoints. `grokOffered`: whether it runs a Grok plan. `antigravityOffered`: whether it runs a
-// Google AI plan. `kimiOffered`: whether it runs a Kimi Code plan. `routingOffered`: whether it routes.
-export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; kimiOffered: boolean; routingOffered: boolean }
+// Google AI plan. `kimiOffered`: whether it runs a Kimi Code plan. `azureOffered`: whether it runs an Azure
+// resource, `azureSignInOffered` whether this server can set one up through a Microsoft sign-in.
+// `microsoftOffered`: whether it runs a Microsoft 365 Copilot licence. `routingOffered`: whether it routes.
+export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; kimiOffered: boolean; azureOffered: boolean; azureSignInOffered: boolean; microsoftOffered: boolean; routingOffered: boolean }
 
 // A workspace whose machine is not claimed yet has nothing plugged in, and is offered every provider.
 export async function listAiConnectionsWithOffers(workspaceId: number, { fresh = false }: { fresh?: boolean } = {}): Promise<AiConnectionsList> {
     const engine = await findWorkspaceEngine(workspaceId)
-    const [list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, routingOffered] = await Promise.all([
+    const [list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, azureOffered, microsoftOffered, routingOffered] = await Promise.all([
         engine ? listAiConnections(workspaceId, { fresh }) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES },
         isOpencodeOffered(engine?.conn).catch(() => false),
         isCustomOffered(engine?.conn).catch(() => false),
         isGrokOffered(engine?.conn).catch(() => false),
         isAntigravityOffered(engine?.conn).catch(() => false),
         isKimiOffered(engine?.conn).catch(() => false),
+        isAzureOffered(engine?.conn).catch(() => false),
+        isMicrosoftOffered(engine?.conn).catch(() => false),
         isRoutingOffered(engine?.conn).catch(() => false),
     ])
-    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, routingOffered }
+    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, kimiOffered, azureOffered, azureSignInOffered: isAzureSignInOffered(), microsoftOffered, routingOffered }
 }
 
 // The mobile app and the routes reach this without the web's list, so the rule is held here too.
@@ -239,6 +251,8 @@ async function assertProviderOffered(provider: CreateBoxConnectionInput['provide
     if (provider === 'grok' && !(await supportsGrok(conn))) throw new ConnectionInputError('grokNeedsUpdate')
     if (provider === 'antigravity' && !(await supportsAntigravity(conn))) throw new ConnectionInputError('antigravityNeedsUpdate')
     if (provider === 'kimi' && !(await supportsKimi(conn))) throw new ConnectionInputError('kimiNeedsUpdate')
+    if (provider === 'azure' && !(await supportsAzure(conn))) throw new ConnectionInputError('azureNeedsUpdate')
+    if (provider === 'microsoft' && !(await supportsMicrosoft(conn))) throw new ConnectionInputError('microsoftNeedsUpdate')
     if (provider !== 'opencode') return
     if (!(await supportsOpencode(conn))) throw new ConnectionInputError('opencodeNeedsUpdate')
 }
@@ -253,6 +267,7 @@ function assertNotPastedGrok(provider: CreateBoxConnectionInput['provider'], { s
 // nothing the hub or a person hands over ever becomes one.
 function assertNotPastedAntigravity(provider: CreateBoxConnectionInput['provider']): void {
     if (provider === 'antigravity') throw new ConnectionInputError('antigravitySignInOnly')
+    if (provider === 'microsoft') throw new ConnectionInputError('microsoftSignInOnly')
 }
 
 // A Kimi Code plan arrives the same way: the machine's own sign-in creates the connection there.
@@ -260,7 +275,7 @@ function assertNotPastedKimi(provider: CreateBoxConnectionInput['provider']): vo
     if (provider === 'kimi') throw new ConnectionInputError('kimiSignInOnly')
 }
 
-type SignInOrigin = { signedIn?: boolean }
+export type SignInOrigin = { signedIn?: boolean }
 
 // An engine that predates regional OpenAI endpoints would keep the address and still send every
 // request to api.openai.com, outside the data residency the person switched it on for.
@@ -280,12 +295,13 @@ async function assertCustomHeaders(conn: EngineConnection, headers: Record<strin
 
 // Throws NoPlanError (capacity.service) when the workspace has no plan: without one there is no machine to hold a
 // credential, whatever the user pastes.
-export async function createAiConnection(workspaceId: number, params: CreateBoxConnectionInput, origin: SignInOrigin = {}): Promise<BoxConnection> {
+export async function createAiConnection(workspaceId: number, input: CreateBoxConnectionInput, origin: SignInOrigin = {}): Promise<BoxConnection> {
+    const params = withAzureEndpoint(input.provider, input, origin)
     assertNotPastedGrok(params.provider, origin)
     assertNotPastedAntigravity(params.provider)
     assertNotPastedKimi(params.provider)
     assertValidClaudeToken(params.keys)
-    await assertPublicBaseUrl(params.baseUrl)
+    if (!(params.provider === 'azure' && origin.signedIn)) await assertPublicBaseUrl(params.baseUrl)
     await assertClaudePlanOffered(workspaceId, params.provider)
     const conn = await connectionForCreate(workspaceId)
     await assertProviderOffered(params.provider, conn)
@@ -293,7 +309,11 @@ export async function createAiConnection(workspaceId: number, params: CreateBoxC
     await assertCustomHeaders(conn, customHeadersOf(params.keys ?? {}))
     const keyProblem = await providerKeyProblem(params.provider, params.keys, params.baseUrl)
     if (keyProblem) throw new ConnectionInputError(keyProblem.code, keyProblem.params)
-    return engineCreateConnection(conn, params)
+    try {
+        return await engineCreateConnection(conn, params)
+    } catch (err) {
+        throw (params.provider === 'azure' && azureProbeRefusal(err)) || err
+    }
 }
 
 // Asked of the machine, which is what will call the endpoint: on a self-hosted install it sits on a
@@ -316,7 +336,7 @@ export async function updateAiConnection(workspaceId: number, id: string, patch:
     try {
         return brandConnection(await enginePatchConnection(conn, id, patch), await getBrand())
     } catch (err) {
-        throw editedAddressRefusal(err) ?? err
+        throw editedAddressRefusal(err) ?? azureProbeRefusal(err) ?? err
     }
 }
 
@@ -573,7 +593,7 @@ export async function readAiConnectionsView(ctx: WorkspaceContext): Promise<AiCo
             .map(source => connectionView(source, list, credit, t, locale, brand.name)),
         default: { ...pick, label: modelName(pick.connectionId, pick.model, brand.name, list.connections) },
         credit: { percent: credit.percent, usedUp: isCreditUsedUp(credit), backOn: creditResetPhrase(credit, t, locale) },
-        addable: [...planProviders(await isOpencodeOffered(engine?.conn), { claude: isClaudePlanOffered(ctx.workspace), grok: await isGrokOffered(engine?.conn), antigravity: await isAntigravityOffered(engine?.conn), kimi: await isKimiOffered(engine?.conn) }), ...keyProviders(await isCustomOffered(engine?.conn))].map(provider => ({
+        addable: [...planProviders(await isOpencodeOffered(engine?.conn), { claude: isClaudePlanOffered(ctx.workspace), grok: await isGrokOffered(engine?.conn), antigravity: await isAntigravityOffered(engine?.conn), kimi: await isKimiOffered(engine?.conn), microsoft: await isMicrosoftOffered(engine?.conn) }), ...keyProviders(await isCustomOffered(engine?.conn), await isAzureOffered(engine?.conn))].map(provider => ({
             provider,
             kind: sourceKind(provider),
             ...providerPitch(provider, t),

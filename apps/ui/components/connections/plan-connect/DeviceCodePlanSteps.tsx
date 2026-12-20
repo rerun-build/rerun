@@ -14,8 +14,9 @@ import { ForemanTrack, type TrackStep } from './ForemanTrack'
 import { StepError } from './step-bits'
 
 // The plans whose sign-in is a code to approve on the provider's own page, with nothing to switch on
-// first, unlike ChatGPT. The hub (Grok) or the machine (Kimi) stores the connection once approved.
-type DeviceCodeProvider = 'grok' | 'kimi'
+// first, unlike ChatGPT. The hub (Grok) or the machine (Kimi, Microsoft 365 Copilot) stores the connection
+// once approved.
+type DeviceCodeProvider = 'grok' | 'kimi' | 'microsoft'
 
 type DeviceCodeAuth = DeviceCodeSignIn<DeviceCode>
 

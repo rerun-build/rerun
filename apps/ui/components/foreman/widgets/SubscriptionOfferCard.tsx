@@ -11,10 +11,11 @@ import { formatCredits } from '@rerun/contracts'
 import { PANEL_CARD, PanelRow } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
-// What the Chief of Staff can offer: the plans billed flat (Claude, ChatGPT, SuperGrok, Google AI, Kimi Code), plus OpenCode
+// What the Chief of Staff can offer: the plans billed flat (Claude, ChatGPT, SuperGrok, Google AI, Kimi Code, Microsoft 365
+// Copilot), plus OpenCode
 // where the machine runs it. The workspace decides which are offered (a restricted lifetime has no
 // Claude), never the model.
-const OFFERED_PLANS = ['claude', 'codex', 'grok', 'antigravity', 'kimi', 'opencode'] as const
+const OFFERED_PLANS = ['claude', 'codex', 'grok', 'antigravity', 'kimi', 'microsoft', 'opencode'] as const
 
 export type OfferedPlan = (typeof OFFERED_PLANS)[number]
 
@@ -35,6 +36,7 @@ const PLAN_TILE: Record<OfferedPlan, { row: string; button: string }> = {
     grok: { row: 'bg-linear-to-br from-[#3A3A3C] to-[#0B0B0C]', button: 'text-[#0B0B0C]' },
     antigravity: { row: 'bg-linear-to-br from-[#4285F4] to-[#1A5DC8]', button: 'text-[#1A5DC8]' },
     kimi: { row: 'bg-linear-to-br from-[#1E2A44] to-[#0A0F1C]', button: 'text-[#0A0F1C]' },
+    microsoft: { row: 'bg-linear-to-br from-[#2B88D8] to-[#0F5CA8]', button: 'text-[#0F5CA8]' },
     opencode: { row: 'bg-linear-to-br from-[#4A4543] to-[#1F1C1B]', button: 'text-[#1F1C1B]' },
 }
 

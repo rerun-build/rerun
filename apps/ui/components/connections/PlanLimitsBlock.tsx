@@ -24,6 +24,8 @@ export function PlanLimitsBlock({ connection }: { connection: Pick<BoxConnection
     const resetPhrase = useResetPhrase()
 
     if (!connection.planLimits || windows.length === 0) {
+        // Microsoft meters a Copilot licence without saying how much is left: only a block shows, as a spent window.
+        if (connection.provider === 'microsoft') return null
         return (
             <DetailBlock title={t('planLimits.title')}>
                 <p className="text-[11px] text-muted-foreground">{t('planLimits.empty')}</p>

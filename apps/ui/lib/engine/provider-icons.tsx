@@ -115,6 +115,28 @@ function KimiIcon({ className = 'size-3.5' }: IconProps) {
     )
 }
 
+// Microsoft Azure's mark, for a Foundry resource: in `currentColor` like Grok's.
+function AzureIcon({ className = 'size-3.5' }: IconProps) {
+    return (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            {MODEL_LOGOS.azure.paths.map(d => (
+                <path key={d} d={d} />
+            ))}
+        </svg>
+    )
+}
+
+// Microsoft 365 Copilot: Microsoft's four squares, in `currentColor`.
+function MicrosoftIcon({ className = 'size-3.5' }: IconProps) {
+    return (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            {MODEL_LOGOS.microsoft.paths.map(d => (
+                <path key={d} d={d} />
+            ))}
+        </svg>
+    )
+}
+
 const PROVIDER_ICONS: Record<string, (p: IconProps) => JSX.Element> = {
     rerun: RerunIcon,
     anthropic: AnthropicIcon,
@@ -129,6 +151,8 @@ const PROVIDER_ICONS: Record<string, (p: IconProps) => JSX.Element> = {
     grok: GrokIcon,
     antigravity: AntigravityIcon,
     kimi: KimiIcon,
+    azure: AzureIcon,
+    microsoft: MicrosoftIcon,
 }
 
 // Brand logo for a catalog provider id. A provider with no logo of its own — a user's own

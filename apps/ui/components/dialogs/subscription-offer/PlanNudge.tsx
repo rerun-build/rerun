@@ -88,11 +88,11 @@ function PlanNudgeClock({ workspaceId }: { workspaceId: number }) {
 // list without the Rerun connection is a machine that did not answer, not a workspace with nothing
 // plugged in. Another dialog on screen puts it off to the next minute.
 function PlanNudgeWhenFree({ minute, onReady }: { minute: number; onReady: (plans: OfferedPlan[]) => void }) {
-    const { connections, opencodeOffered, grokOffered, antigravityOffered, kimiOffered, loading } = useWorkspaceConnections()
+    const { connections, opencodeOffered, grokOffered, antigravityOffered, kimiOffered, microsoftOffered, loading } = useWorkspaceConnections()
     const claudePlanOffered = useClaudePlanOffered()
     const [fresh, setFresh] = useState(false)
 
-    const plans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered, kimi: kimiOffered }).filter(isOfferedPlan)
+    const plans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered, kimi: kimiOffered, microsoft: microsoftOffered }).filter(isOfferedPlan)
     const answered = connections.some(connection => connection.id === RERUN_CONNECTION_ID)
     const ownConnected = connections.some(connection => connection.connected && connection.id !== RERUN_CONNECTION_ID)
     const ready = !loading && answered && !ownConnected && plans.length > 0

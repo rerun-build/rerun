@@ -1,0 +1,2154 @@
+{
+ "value": [
+  {
+   "model": {
+    "capabilities": {
+     "area": "EUR",
+     "audio": "true",
+     "audioTranscriptions": "true",
+     "chatCompletion": "false",
+     "completion": "false",
+     "maxContextToken": "128000",
+     "maxOutputToken": "16384",
+     "realtime": "true"
+    },
+    "deprecation": {
+     "fineTune": "2026-10-15T00:00:00Z",
+     "inference": "2027-02-26T00:00:00Z"
+    },
+    "description": "GPT-4o transcribe",
+    "format": "OpenAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "gpt-4o-transcribe",
+    "replacementConfig": {
+     "autoUpgradeStartDate": "2026-12-16T00:00:00Z",
+     "targetModelName": "gpt-transcribe",
+     "targetModelVersion": "2026-07-28",
+     "upgradeOnExpiryLeadTimeDays": 15
+    },
+    "skus": [
+     {
+      "capacity": {
+       "default": 50,
+       "maximum": 1000
+      },
+      "costs": [
+       {
+        "name": "AudioContextToken",
+        "offeringId": "bc812532-b85c-5148-80c1-29bb36487ad6",
+        "unit": "1K Tokens"
+       },
+       {
+        "name": "ContextToken",
+        "offeringId": "7448cac0-7073-5c7b-9b1f-f23e66ad6060",
+        "unit": "1K Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "ab475ea6-ea1f-51ef-8d67-52a0e28e23cd",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2027-02-26T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 100,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalStandard.gpt-4o-transcribe"
+     },
+     {
+      "capacity": {
+       "default": 50,
+       "maximum": 4000
+      },
+      "costs": [
+       {
+        "name": "AudioContextToken",
+        "offeringId": "9e94c572-f687-583b-bdeb-966e9dda3ae6",
+        "unit": "1K Tokens"
+       },
+       {
+        "name": "ContextToken",
+        "offeringId": "4b18b75c-b902-51fd-a8a6-a152395cc606",
+        "unit": "1K Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "07c7062d-2306-561d-a819-1d090fb5a763",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2027-02-26T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "DataZoneStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneStandard.gpt-4o-transcribe"
+     }
+    ],
+    "version": "2025-03-20"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "area": "EUR",
+     "embeddings": "true",
+     "embeddingsMaxInputs": "2048"
+    },
+    "deprecation": {
+     "inference": "2028-02-09T00:00:00Z"
+    },
+    "format": "OpenAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "text-embedding-3-large",
+    "skus": [
+     {
+      "capacity": {
+       "default": 120,
+       "maximum": 1000000
+      },
+      "costs": [
+       {
+        "meterId": "0187dde0-7f61-59a9-b6d5-1ad97d1cb394",
+        "name": "TotalToken",
+        "offeringId": "48500c56-ed07-5a96-a3e8-83c6de052f11",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2028-02-09T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "Standard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 10
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.Standard.text-embedding-3-large"
+     },
+     {
+      "capacity": {
+       "default": 120,
+       "maximum": 1000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "TotalToken",
+        "offeringId": "9a09f3c5-eccc-5ad2-885f-407bbdf0db38",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2028-02-09T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 10
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalStandard.text-embedding-3-large"
+     },
+     {
+      "capacity": {
+       "default": 120,
+       "maximum": 1000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "TotalToken",
+        "offeringId": "10deb5d9-cd1d-5897-a75c-6572cf02c29f",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2028-02-09T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "DataZoneStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneStandard.text-embedding-3-large"
+     }
+    ],
+    "version": "1"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "FineTuneTokensMaxValue": "2000000000",
+     "FineTuneTokensMaxValuePerExample": "65536",
+     "agentsV2": "true",
+     "area": "EUR",
+     "assistants": "true",
+     "chatCompletion": "true",
+     "devTierFineTune": "true",
+     "fineTune": "true",
+     "globalFineTune": "true",
+     "priorityTierSkus": "GlobalStandard",
+     "responses": "true"
+    },
+    "deprecation": {
+     "fineTune": "2027-04-14T00:00:00Z",
+     "inference": "2027-04-14T00:00:00Z"
+    },
+    "description": "",
+    "finetuneCapabilities": {
+     "FineTuneTokensMaxValue": "2000000000",
+     "FineTuneTokensMaxValuePerExample": "65536",
+     "agentsV2": "true",
+     "area": "EUR",
+     "assistants": "true",
+     "chatCompletion": "true",
+     "devTierFineTune": "true",
+     "fineTune": "true",
+     "globalFineTune": "true",
+     "priorityTierSkus": "GlobalStandard",
+     "responses": "true"
+    },
+    "format": "OpenAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "Legacy",
+    "maxCapacity": 3,
+    "name": "gpt-4.1",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken",
+        "offeringId": "7f235706-55fd-5466-9e15-6c12d7c3b96a",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "CachedContextToken",
+        "offeringId": "eaa060c5-942f-5dee-9c20-313e84cdfd08",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "46c78356-e9cb-5e02-a326-1ea5c6299e29",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2027-04-14T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "Standard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.Standard.gpt4.1"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "CachedContextToken",
+        "offeringId": "38b7e948-b49c-512f-bf2e-232275557019",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "CachedContextToken.Priority",
+        "offeringId": "53d4ea76-0783-5321-b507-76619ae40c3a",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken",
+        "offeringId": "53994cd4-2a86-585c-9ae8-7ec3c2ef0024",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken.Priority",
+        "offeringId": "f9773779-e077-5a86-bf14-8530b0c91205",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "7f4e2851-f1c4-5f80-b928-c3176a9c32b3",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken.Priority",
+        "offeringId": "a2ae9190-2762-5081-bcdc-49a35c1b2462",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2027-04-14T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalStandard.gpt4.1"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "CachedContextToken",
+        "offeringId": "1e9737b9-1b86-50f0-aca1-0554c120359a",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "CachedContextToken.Priority",
+        "offeringId": "8aa94541-0a1a-5e25-88e4-260feb331853",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken",
+        "offeringId": "ee5dcffd-b60d-5d2e-ac11-44858c387b78",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken.Priority",
+        "offeringId": "7996ea65-157b-59e2-a809-7f8608cc8dda",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "dad07578-562a-5440-a167-c8907b8fae0e",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken.Priority",
+        "offeringId": "77e982f5-98fb-5f4c-8c1b-3d23f0b868e7",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2027-04-14T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "DataZoneStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneStandard.gpt4.1"
+     },
+     {
+      "capacity": {
+       "maximum": 30000,
+       "minimum": 25,
+       "step": 25
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "dbad17fa-3e49-5871-9cda-81a534d012c7",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-04-14T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "ProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.ProvisionedManaged"
+     },
+     {
+      "capacity": {
+       "maximum": 30000,
+       "minimum": 25,
+       "step": 25
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "dbad17fa-3e49-5871-9cda-81a534d012c7",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2028-04-13T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "ProvisionedManaged",
+      "scope": "Finetune",
+      "usageName": "OpenAI.ProvisionedManaged"
+     },
+     {
+      "capacity": {
+       "maximum": 100000,
+       "minimum": 15,
+       "step": 5
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "a3a3e931-a913-54e9-9976-c782e8b9c1e0",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-04-14T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "DataZoneProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneProvisionedManaged"
+     },
+     {
+      "capacity": {
+       "maximum": 30000,
+       "minimum": 15,
+       "step": 5
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "142dc9c2-3cef-572a-933b-7006c665a4f3",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-04-14T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "GlobalProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalProvisionedManaged"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "3de1feee-f036-5e3a-b867-7e56caf4b3a2",
+        "unit": "1 Hour"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken",
+        "offeringId": "aa4525f2-931d-50b8-9608-6402958fd2ef",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "CachedContextToken",
+        "offeringId": "d14d409f-26ff-5cfd-a390-e76c11aab5d0",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "f7bd5fba-3585-5c00-89e5-83b705ef8d6d",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2028-04-13T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Finetune",
+      "usageName": "OpenAI.GlobalStandard.gpt4.1-finetune"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "aa160545-95ca-5db0-91a6-aca02b124fff",
+        "unit": "1 Hour"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken",
+        "offeringId": "0ccd32a5-e5f4-5219-958b-78503e15f9da",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "CachedContextToken",
+        "offeringId": "b877bd44-ee83-5122-9604-30a1d2ab310c",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "2ef6dcab-dbd8-581e-9be7-1cfeab4353ee",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2028-04-13T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "Standard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Finetune",
+      "usageName": "OpenAI.Standard.gpt4.1-finetune"
+     },
+     {
+      "capacity": {
+       "default": 50,
+       "maximum": 250
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken",
+        "offeringId": "8f2dbda0-696c-5185-9b66-8e26fbc2e61f",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "CachedContextToken",
+        "offeringId": "61085f1d-ba69-562f-9bec-4da1ee3616ad",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "ef47132c-9adb-5338-b2b8-7b5e990262f8",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2028-04-13T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "DeveloperTier",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Finetune",
+      "usageName": "OpenAI.DeveloperTier.gpt4.1-finetune"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 100000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "ContextToken",
+        "offeringId": "6358871e-77c8-5fc7-bfc3-2f6b4ebeb905",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "6186d989-56ed-58ad-b041-dd469ffccd81",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2027-04-14T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "GlobalBatch",
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalBatch.gpt-4.1"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 100000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "ContextToken",
+        "offeringId": "dd6c1a1c-7638-5958-8bee-229e7573e322",
+        "unit": "1K Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "605994c3-f70f-5b35-9bbe-646f14b9e037",
+        "unit": "1K Tokens"
+       }
+      ],
+      "deprecationDate": "2027-04-14T00:00:00Z",
+      "lifecycleStatus": "Legacy",
+      "name": "DataZoneBatch",
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneBatch.gpt-4.1"
+     }
+    ],
+    "version": "2025-04-14"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "FineTuneTokensMaxValue": "2000000000",
+     "FineTuneTokensMaxValuePerExample": "196608",
+     "agentsV2": "true",
+     "area": "EUR",
+     "assistants": "true",
+     "chatCompletion": "true",
+     "priorityTierSkus": "GlobalStandard",
+     "responses": "true",
+     "textWatermarking": "true"
+    },
+    "deprecation": {
+     "fineTune": "2027-09-21T00:00:00Z",
+     "inference": "2027-09-21T00:00:00Z"
+    },
+    "format": "OpenAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "gpt-5.4-mini",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "CachedContextToken",
+        "offeringId": "9fa33dea-de84-5e24-84b7-37226f7260dd",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken",
+        "offeringId": "268c0add-f5a3-54fa-9126-1eb8fbcd22c6",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "c4a7365e-6dd7-5d65-8352-fb466a24d6db",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "CachedContextToken.Priority",
+        "offeringId": "2204add6-96fa-551f-aa2d-c7851a51c5fe",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken.Priority",
+        "offeringId": "455727ad-aab8-514d-9f3c-85e4997eb35f",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken.Priority",
+        "offeringId": "1df71a98-eb91-5983-b79d-4cb84ec13c4e",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-09-21T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalStandard.gpt-5.4-mini"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "CachedContextToken",
+        "offeringId": "1b1b3b13-adcc-5315-a4c5-0afeb799b1f0",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken",
+        "offeringId": "4786c05c-0fa9-5eb9-9efe-f3f31d6ff06d",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken",
+        "offeringId": "e99456e0-8b64-5dbe-a313-4cc4e9aafad7",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "CachedContextToken.Priority",
+        "offeringId": "8eaa2c6c-3db0-5d31-99be-63548dc1ea6f",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "NoCachedContextToken.Priority",
+        "offeringId": "909bebeb-7334-510e-894e-1b10ca5ec79b",
+        "unit": "1M Tokens"
+       },
+       {
+        "meterId": "",
+        "name": "GeneratedToken.Priority",
+        "offeringId": "56352425-edec-5895-bff7-b5444f155f46",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-09-21T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "DataZoneStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneStandard.gpt-5.4-mini"
+     },
+     {
+      "capacity": {
+       "maximum": 30000,
+       "minimum": 25,
+       "step": 25
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "dbad17fa-3e49-5871-9cda-81a534d012c7",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-09-21T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "ProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.ProvisionedManaged"
+     },
+     {
+      "capacity": {
+       "maximum": 100000,
+       "minimum": 15,
+       "step": 5
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "a3a3e931-a913-54e9-9976-c782e8b9c1e0",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-09-21T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "DataZoneProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneProvisionedManaged"
+     },
+     {
+      "capacity": {
+       "maximum": 30000,
+       "minimum": 15,
+       "step": 5
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "142dc9c2-3cef-572a-933b-7006c665a4f3",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-09-21T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalProvisionedManaged"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 100000000
+      },
+      "costs": [
+       {
+        "name": "CachedContextToken",
+        "offeringId": "6bd29880-71d7-5d02-98d7-f43b30f25a93",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken",
+        "offeringId": "f62cf09a-0d2e-57fa-8a22-c7a2b228bd74",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "ddcb25ce-b6a2-55b3-a3a5-13957532e527",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-09-21T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalBatch",
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalBatch.gpt-5.4-mini"
+     }
+    ],
+    "version": "2026-03-17"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "area": "EUR",
+     "assistants": "true",
+     "chatCompletion": "true",
+     "priorityTierSkus": "GlobalStandard",
+     "responses": "true",
+     "textWatermarking": "true"
+    },
+    "deprecation": {
+     "inference": "2027-10-26T00:00:00Z"
+    },
+    "format": "OpenAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "gpt-5.5",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "name": "CachedLongContextContextToken",
+        "offeringId": "f4d577bc-6e8f-5d7e-94fb-7e8740de5aa0",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedLongContextContextToken",
+        "offeringId": "df256c91-917b-5fea-9552-51027a4afebd",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "LongContextGeneratedToken",
+        "offeringId": "d9539bae-a438-5296-9e83-4fc255baf701",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken",
+        "offeringId": "eb8ce470-eff7-5a1e-b5fa-98cc7bcc4b19",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken",
+        "offeringId": "671e457a-7529-5e6a-aad8-78feb08d8934",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "18dbf62c-b0dd-589e-9987-48ef5574874a",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken.Priority",
+        "offeringId": "9bc96572-225f-541c-9a6e-4cc18d98b451",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken.Priority",
+        "offeringId": "4585bbff-0247-541c-82b5-37fdc563b464",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken.Priority",
+        "offeringId": "25bd3767-5875-526d-bea6-a32b647cf0ef",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-10-26T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalStandard.gpt-5.5"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "name": "CachedLongContextContextToken",
+        "offeringId": "dc523e7b-f9e3-51c9-b7e6-1caf05cac333",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedLongContextContextToken",
+        "offeringId": "2447d489-cfd6-52a7-8e89-62fd689d1aa5",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "LongContextGeneratedToken",
+        "offeringId": "221c788c-260b-5c6a-8c03-d4f3ff8449c8",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken",
+        "offeringId": "da4644bb-51a2-5062-804e-0ea5d24a1223",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken",
+        "offeringId": "36fa05df-2187-5f12-90d9-7b8248c1ae70",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "e84ed531-f1bf-5706-91cd-4fbbb0307881",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken.Priority",
+        "offeringId": "3ab783f9-9dc2-536f-b5ae-89380b09514e",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken.Priority",
+        "offeringId": "567350b9-bc80-5675-9239-db10d6b98802",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken.Priority",
+        "offeringId": "f366d3e1-ea1b-51c5-8693-b10fd005df4c",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-10-26T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "DataZoneStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneStandard.gpt-5.5"
+     },
+     {
+      "capacity": {
+       "maximum": 100000,
+       "minimum": 15,
+       "step": 5
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "a3a3e931-a913-54e9-9976-c782e8b9c1e0",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-10-26T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "DataZoneProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneProvisionedManaged"
+     },
+     {
+      "capacity": {
+       "maximum": 30000,
+       "minimum": 15,
+       "step": 5
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "142dc9c2-3cef-572a-933b-7006c665a4f3",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-10-26T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalProvisionedManaged"
+     }
+    ],
+    "version": "2026-04-24"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "false",
+     "area": "EUR",
+     "assistants": "false",
+     "chatCompletion": "true",
+     "flexTierSkus": "GlobalStandard",
+     "requiresZda": "true",
+     "responses": "true",
+     "textWatermarking": "true"
+    },
+    "deprecation": {
+     "inference": "2027-11-17T00:00:00Z"
+    },
+    "format": "OpenAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "gpt-6.2-sol",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "name": "CachedLongContextContextToken",
+        "offeringId": "a9e81053-1d09-5e50-9170-5b1f90260da7",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteLongContextContextToken",
+        "offeringId": "b2761081-9871-5cc5-b26a-db26bc7af133",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteLongContextContextToken",
+        "offeringId": "abf664d6-2d11-5342-827a-afd35efdce4f",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedLongContextContextToken",
+        "offeringId": "feaa0258-790b-5bcc-84f0-6583b5ca6bf5",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "LongContextGeneratedToken",
+        "offeringId": "affa61d8-7e20-5089-8e70-4ac908f4a49f",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken",
+        "offeringId": "f51cb752-cb1c-5643-987e-40d6ab0bd941",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteContextToken",
+        "offeringId": "f51e40ee-f78c-59b4-adf6-54418671da03",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteContextToken",
+        "offeringId": "d10456b0-4442-539f-96e9-8b2812e4fdbb",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken",
+        "offeringId": "126e2826-0a97-53ce-843d-dd54135cd9ff",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "b09563c7-4022-5d13-81f5-8ad743f05e4a",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedLongContextContextToken.Flex",
+        "offeringId": "4ff310be-13a8-5d1b-a9eb-a63808f07d19",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteLongContextContextToken.Flex",
+        "offeringId": "6dd8d9e8-857c-5931-a29b-acd1a0234a7b",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteLongContextContextToken.Flex",
+        "offeringId": "36235d25-9782-52e2-8d2b-5a644d5b5aa7",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedLongContextContextToken.Flex",
+        "offeringId": "97f413ae-36e5-50d2-a6a1-605329061925",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "LongContextGeneratedToken.Flex",
+        "offeringId": "ad00d562-9b67-51fc-896a-2f316773805e",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken.Flex",
+        "offeringId": "dc66c74f-1eea-5ff7-9dfa-6443e38980d7",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteContextToken.Flex",
+        "offeringId": "fac9ecf3-c0eb-5a26-a8ea-fb2cb8eacf47",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteContextToken.Flex",
+        "offeringId": "d502089d-5d1c-5614-866f-2f4f4747fb7d",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken.Flex",
+        "offeringId": "184e7d34-7a10-5d5c-b7e6-1ecc73ff94a2",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken.Flex",
+        "offeringId": "49c0cee8-734c-503f-87ae-4697c4974d60",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-11-17T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalStandard.gpt-6.2-sol"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "name": "CachedLongContextContextToken",
+        "offeringId": "03d79fcd-c57d-5629-994c-239eda6486cf",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteLongContextContextToken",
+        "offeringId": "220c9ab5-2e6f-5ece-ad26-063b0d117cf1",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteLongContextContextToken",
+        "offeringId": "1cac0c75-d3e3-5cc6-a263-41aa8fc23f2d",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedLongContextContextToken",
+        "offeringId": "a102c434-a68d-5295-b026-6c742af925a9",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "LongContextGeneratedToken",
+        "offeringId": "cab52650-df73-564a-9ae6-dfcbe7e1631d",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken",
+        "offeringId": "f4b3549e-347d-82ae-e688-8051791a124c",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteContextToken",
+        "offeringId": "82c64c29-ed1d-5f16-83cd-a4bce09cfa0b",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteContextToken",
+        "offeringId": "0ea41828-6fe8-57c8-88c3-335434e560f1",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken",
+        "offeringId": "61da0f15-5b72-54b2-b389-45b8c7218950",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "eca32376-a0f7-53b5-8d0d-523edc7a9562",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedLongContextContextToken.Flex",
+        "offeringId": "f413addd-7e37-5562-a479-905219adc574",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteLongContextContextToken.Flex",
+        "offeringId": "b2534244-e028-55c5-aff2-ab9b62ee2d05",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteLongContextContextToken.Flex",
+        "offeringId": "c0d1d276-2d89-5523-852f-4d23e6769fe4",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedLongContextContextToken.Flex",
+        "offeringId": "b0775808-ca2c-5c30-8792-e9afd4568c66",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "LongContextGeneratedToken.Flex",
+        "offeringId": "391af121-c860-59cd-bbf4-57d1ef865cc8",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken.Flex",
+        "offeringId": "0844751b-913c-5315-b248-13f538f1822d",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteContextToken.Flex",
+        "offeringId": "80d033db-8fc2-5e5e-9e2c-65bc99273f6a",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteContextToken.Flex",
+        "offeringId": "043fd3e6-a7b6-5bfd-bfee-d9d3ddc5435f",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken.Flex",
+        "offeringId": "aa04f648-cc17-5ad1-9714-42be80b056fd",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken.Flex",
+        "offeringId": "43bec568-691c-52a5-988b-d5dbe3acf790",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-11-17T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "DataZoneStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneStandard.gpt-6.2-sol"
+     },
+     {
+      "capacity": {
+       "maximum": 1000000,
+       "minimum": 15,
+       "step": 5
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "142dc9c2-3cef-572a-933b-7006c665a4f3",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-11-17T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalProvisionedManaged"
+     }
+    ],
+    "version": "2026-11-17"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "false",
+     "area": "EUR",
+     "assistants": "false",
+     "chatCompletion": "true",
+     "requiresZda": "true",
+     "responses": "true",
+     "textWatermarking": "true"
+    },
+    "deprecation": {
+     "inference": "2027-12-11T00:00:00Z"
+    },
+    "format": "OpenAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "gpt-6.3-astra",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "name": "CachedLongContextContextToken",
+        "offeringId": "ff956355-2f15-50ff-add5-0c3e05577e59",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteLongContextContextToken",
+        "offeringId": "5e0a1762-0459-59a7-a88a-dd0c114d5f9e",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteLongContextContextToken",
+        "offeringId": "1022e6da-8b3e-57eb-90b1-ebb09e5c688b",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedLongContextContextToken",
+        "offeringId": "77fc684a-472a-5929-94d5-caa0a2eb4fbd",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "LongContextGeneratedToken",
+        "offeringId": "03d2919a-db89-5af6-953d-6e9d9dc40114",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken",
+        "offeringId": "2762b349-9311-5f11-bc09-448d37d793ba",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteContextToken",
+        "offeringId": "1e794c02-2c94-5faa-8e58-42bfa211d291",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteContextToken",
+        "offeringId": "f0f1e9d4-0974-5c00-9054-bbcbdfd4abe5",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken",
+        "offeringId": "be0746ce-f412-5caf-82b8-db4080660ade",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "b5a8209e-bfde-5221-aafc-858a40373e1e",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-12-11T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalStandard.gpt-6.3-astra"
+     },
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 10000000
+      },
+      "costs": [
+       {
+        "name": "CachedLongContextContextToken",
+        "offeringId": "7d338acf-88e4-5c9c-87e1-88f59f65a1b5",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteLongContextContextToken",
+        "offeringId": "f92a6c6e-8af1-55f2-9761-219a2f3a2c51",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteLongContextContextToken",
+        "offeringId": "972d808a-bfca-5963-a4fd-3db437496fa7",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedLongContextContextToken",
+        "offeringId": "e9be5157-a0da-5280-a7fd-0d7723017ab6",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "LongContextGeneratedToken",
+        "offeringId": "bd54dbfc-60a7-516f-8ba6-b317b79011b6",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "CachedContextToken",
+        "offeringId": "e3c3ca3c-ab13-5b53-92a3-288c54c8782b",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedCacheWriteContextToken",
+        "offeringId": "ab87a4c1-7067-5dd9-83b0-b63c99452df5",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCached12HourCacheWriteContextToken",
+        "offeringId": "184d47fa-27d7-5b9a-b104-d899dbfc452e",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "NoCachedContextToken",
+        "offeringId": "5b907dba-1a13-56b6-aae4-fb321390700b",
+        "unit": "1M Tokens"
+       },
+       {
+        "name": "GeneratedToken",
+        "offeringId": "b0f09404-c08b-5ed0-bcf9-80a7f0d43bcd",
+        "unit": "1M Tokens"
+       }
+      ],
+      "deprecationDate": "2027-12-11T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "DataZoneStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "Base",
+      "usageName": "OpenAI.DataZoneStandard.gpt-6.3-astra"
+     },
+     {
+      "capacity": {
+       "maximum": 1000000,
+       "minimum": 15,
+       "step": 5
+      },
+      "costs": [
+       {
+        "meterId": "",
+        "name": "Hosting",
+        "offeringId": "142dc9c2-3cef-572a-933b-7006c665a4f3",
+        "unit": "1 Hour"
+       }
+      ],
+      "deprecationDate": "2027-12-11T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalProvisionedManaged",
+      "scope": "Base",
+      "usageName": "OpenAI.GlobalProvisionedManaged"
+     }
+    ],
+    "version": "2026-12-11"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "chatCompletion": "true"
+    },
+    "deprecation": {
+     "inference": "2028-02-22T00:00:00Z"
+    },
+    "format": "DeepSeek",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "DeepSeek-V4-Pro",
+    "publisher": "DeepSeek",
+    "skus": [
+     {
+      "capacity": {
+       "default": 5000,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2028-02-22T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.DeepSeek-V4-Pro"
+     }
+    ],
+    "version": "2026-04-23"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "chatCompletion": "true"
+    },
+    "deprecation": {
+     "inference": "2026-10-16T00:00:00Z"
+    },
+    "format": "Cohere",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "Deprecated",
+    "maxCapacity": 3,
+    "name": "Cohere-command-a-plus-05-2026",
+    "publisher": "Cohere",
+    "skus": [
+     {
+      "capacity": {
+       "default": 500,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2026-10-16T00:00:00Z",
+      "lifecycleStatus": "Deprecated",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.Cohere-command-a-plus-05-2026"
+     }
+    ],
+    "version": "1"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "chatCompletion": "true"
+    },
+    "deprecation": {
+     "inference": "2027-08-24T00:00:00Z"
+    },
+    "format": "xAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "Preview",
+    "maxCapacity": 3,
+    "name": "grok-4.6",
+    "publisher": "xAI",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-08-24T00:00:00Z",
+      "lifecycleStatus": "Preview",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.grok-4.6"
+     }
+    ],
+    "version": "1"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "chatCompletion": "true",
+     "hostedOn": "anthropic"
+    },
+    "deprecation": {
+     "inference": "2027-09-18T00:00:00Z"
+    },
+    "format": "Anthropic",
+    "isDefaultVersion": false,
+    "isMarketplaceRequired": true,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "claude-opus-5-5",
+    "publisher": "Anthropic",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-09-18T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.claude-opus-5-5"
+     }
+    ],
+    "version": "1"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "chatCompletion": "true",
+     "hostedOn": "azure"
+    },
+    "deprecation": {
+     "inference": "2027-09-18T00:00:00Z"
+    },
+    "format": "Anthropic",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": true,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "claude-opus-5-5",
+    "publisher": "Anthropic",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-09-18T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.claude-opus-5-5.Azure"
+     }
+    ],
+    "version": "2"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "chatCompletion": "true",
+     "hostedOn": "anthropic"
+    },
+    "deprecation": {
+     "inference": "2027-09-29T00:00:00Z"
+    },
+    "format": "Anthropic",
+    "isDefaultVersion": false,
+    "isMarketplaceRequired": true,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "claude-sonnet-5-5",
+    "publisher": "Anthropic",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-09-29T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.claude-sonnet-5-5"
+     }
+    ],
+    "version": "1"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "chatCompletion": "true",
+     "hostedOn": "azure"
+    },
+    "deprecation": {
+     "inference": "2027-09-29T00:00:00Z"
+    },
+    "format": "Anthropic",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": true,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "claude-sonnet-5-5",
+    "publisher": "Anthropic",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-09-29T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.claude-sonnet-5-5.Azure"
+     }
+    ],
+    "version": "2"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "chatCompletion": "true",
+     "responses": "true"
+    },
+    "deprecation": {
+     "inference": "2027-11-04T00:00:00Z"
+    },
+    "format": "MoonshotAI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "GenerallyAvailable",
+    "maxCapacity": 3,
+    "name": "Kimi-K3.1-Pro",
+    "publisher": "MoonshotAI",
+    "skus": [
+     {
+      "capacity": {
+       "default": 500,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-11-04T00:00:00Z",
+      "lifecycleStatus": "GenerallyAvailable",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.Kimi-K3.1-Pro"
+     }
+    ],
+    "version": "2026-11-04"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "area": "EUR",
+     "chatCompletion": "true",
+     "responses": "true"
+    },
+    "deprecation": {
+     "inference": "2027-10-27T00:00:00Z"
+    },
+    "format": "Mistral AI",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "Preview",
+    "maxCapacity": 3,
+    "name": "mistral-large-4-latest",
+    "publisher": "Mistral AI",
+    "skus": [
+     {
+      "capacity": {
+       "default": 5000,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-10-27T00:00:00Z",
+      "lifecycleStatus": "Preview",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.mistral-large-4-latest"
+     },
+     {
+      "capacity": {
+       "default": 5000,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-10-27T00:00:00Z",
+      "lifecycleStatus": "Preview",
+      "name": "DataZoneStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.DataZoneStandard.mistral-large-4-latest"
+     }
+    ],
+    "version": "1"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "agentsV2": "true",
+     "chatCompletion": "true"
+    },
+    "deprecation": {
+     "inference": "2027-03-02T00:00:00Z"
+    },
+    "format": "Microsoft",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "Preview",
+    "maxCapacity": 3,
+    "name": "MAI-Thinking-1",
+    "publisher": "Microsoft",
+    "skus": [
+     {
+      "capacity": {
+       "default": 10,
+       "maximum": 1000000
+      },
+      "deprecationDate": "2027-03-02T00:00:00Z",
+      "lifecycleStatus": "Preview",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       },
+       {
+        "count": 1000,
+        "key": "token",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.MAI-Thinking-1"
+     }
+    ],
+    "version": "2026-06-01"
+   }
+  },
+  {
+   "model": {
+    "capabilities": {
+     "imageEdits": "true",
+     "imageGenerations": "true"
+    },
+    "deprecation": {
+     "inference": "2027-02-17T00:00:00Z"
+    },
+    "format": "Microsoft",
+    "isDefaultVersion": true,
+    "isMarketplaceRequired": false,
+    "lifecycleStatus": "Preview",
+    "maxCapacity": 150,
+    "name": "MAI-Image-2.7",
+    "publisher": "Microsoft",
+    "skus": [
+     {
+      "capacity": {
+       "default": 1,
+       "maximum": 1500
+      },
+      "deprecationDate": "2027-02-17T00:00:00Z",
+      "lifecycleStatus": "Preview",
+      "name": "GlobalStandard",
+      "rateLimits": [
+       {
+        "count": 1,
+        "key": "request",
+        "renewalPeriod": 60
+       }
+      ],
+      "scope": "All",
+      "usageName": "AIServices.GlobalStandard.MAI-Image-2.7"
+     }
+    ],
+    "version": "2026-11-02"
+   }
+  }
+ ]
+}

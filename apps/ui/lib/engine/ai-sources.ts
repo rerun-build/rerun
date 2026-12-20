@@ -6,7 +6,7 @@ import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
 import { shortUntil } from '@/lib/time'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { formatNumber, shortDate } from '@rerun/i18n/format'
-import { PROVIDER_LABELS, RERUN_BRAND, RERUN_CONNECTION_ID, RERUN_MODEL, RERUN_MODELS, RERUN_TIERS, OPENCODE_SNAPSHOT, canonicalModelId, cliServesModel, isFreeOpencodeModel, isWhiteLabel, opencodePlanOf, opencodeServesModel, toProviderModel, type Brand, type OpencodePlan, type ProviderModel, type PlanLimitWindow, type PlanRings, type PlanWindowView, type Provider, type RerunTier, planRings } from '@rerun/contracts'
+import { PROVIDER_LABELS, RERUN_BRAND, azureModelOf, RERUN_CONNECTION_ID, RERUN_MODEL, RERUN_MODELS, RERUN_TIERS, OPENCODE_SNAPSHOT, canonicalModelId, cliServesModel, isFreeOpencodeModel, isWhiteLabel, opencodePlanOf, opencodeServesModel, toProviderModel, type Brand, type OpencodePlan, type ProviderModel, type PlanLimitWindow, type PlanRings, type PlanWindowView, type Provider, type RerunTier, planRings } from '@rerun/contracts'
 
 // The AI providers dialog sorts every connection by who pays for it: the credit included with
 // Rerun, the user's own subscription, or the user's own API key.
@@ -15,8 +15,9 @@ export type SourceKind = 'included' | 'plan' | 'key'
 export type AddableProvider = Exclude<Provider, 'rerun'>
 
 // The API key providers with a key to fetch from a console. A custom endpoint is listed beside them
-// but asks for its address first, and its key is optional.
-export type KeyProvider = Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'kimi' | 'opencode' | 'custom'>
+// but asks for its address first, and its key is optional. An Azure resource has a page of its own:
+// its address, its key and its deployments, or a Microsoft sign-in that sets them up.
+export type KeyProvider = Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'kimi' | 'microsoft' | 'opencode' | 'custom' | 'azure'>
 
 // The providers connected by pasting a key, whose page walks the user through getting one. OpenCode
 // is one of them while it sells a plan: it sits with the subscriptions, not with the API keys.
@@ -29,7 +30,7 @@ export function sourceKind(provider: string): SourceKind {
 
 // How a provider is connected, and therefore how it is connected again once its credential is
 // turned away. A comparison on the provider name alone sent OpenCode to Claude's sign-in.
-export type ConnectMethod = 'oauth-claude' | 'device-codex' | 'device-grok' | 'paste-antigravity' | 'device-kimi' | 'key'
+export type ConnectMethod = 'oauth-claude' | 'device-codex' | 'device-grok' | 'paste-antigravity' | 'device-kimi' | 'screen-microsoft' | 'key'
 
 export function connectMethod(provider: string): ConnectMethod {
     if (provider === 'claude') return 'oauth-claude'
@@ -37,10 +38,11 @@ export function connectMethod(provider: string): ConnectMethod {
     if (provider === 'grok') return 'device-grok'
     if (provider === 'antigravity') return 'paste-antigravity'
     if (provider === 'kimi') return 'device-kimi'
+    if (provider === 'microsoft') return 'screen-microsoft'
     return 'key'
 }
 
-const PLAN_OF_METHOD: Record<Exclude<ConnectMethod, 'key'>, SubscriptionProvider> = { 'oauth-claude': 'claude', 'device-codex': 'codex', 'device-grok': 'grok', 'paste-antigravity': 'antigravity', 'device-kimi': 'kimi' }
+const PLAN_OF_METHOD: Record<Exclude<ConnectMethod, 'key'>, SubscriptionProvider> = { 'oauth-claude': 'claude', 'device-codex': 'codex', 'device-grok': 'grok', 'paste-antigravity': 'antigravity', 'device-kimi': 'kimi', 'screen-microsoft': 'microsoft' }
 
 // The subscription whose sign-in a connect method runs.
 export function signInProviderOf(method: Exclude<ConnectMethod, 'key'>): SubscriptionProvider {
@@ -48,7 +50,7 @@ export function signInProviderOf(method: Exclude<ConnectMethod, 'key'>): Subscri
 }
 
 type PlanWindowCopy = 'session' | 'fiveHour' | 'groupFiveHour' | 'weekly' | 'monthly' | 'modelWeekly' | 'modelWeeklyUnnamed' | 'monthlyCredit' | 'credit'
-type CliUnavailableCopy = 'opencodeRetired' | 'codexOutdated' | 'notInChatgptPlan' | 'notInGrokPlan' | 'notInGooglePlan' | 'notInKimiPlan'
+type CliUnavailableCopy = 'opencodeRetired' | 'codexOutdated' | 'notInChatgptPlan' | 'notInGrokPlan' | 'notInGooglePlan' | 'notInKimiPlan' | 'notInCopilotLicense' | 'azureNoQuota'
 
 export type SourceCopy = (
     key:
@@ -86,23 +88,23 @@ export function providerGuide(provider: GuidedProvider, t: SourceCopy): { title:
     return { title: t(`sources.guide.${provider}.title`), steps: steps.join('\n') }
 }
 
-export const PLAN_PROVIDERS: AddableProvider[] = ['claude', 'codex', 'grok', 'antigravity', 'kimi']
+export const PLAN_PROVIDERS: AddableProvider[] = ['claude', 'codex', 'grok', 'antigravity', 'kimi', 'microsoft']
 
 // OpenCode, Grok, a Google AI plan and a Kimi Code plan join the subscriptions only where they can run: on a machine whose
 // engine says it knows the provider. A workspace on the restricted lifetime plan is not offered the Claude
 // plan: AppSumo will not list a deal that signs buyers in with their Claude subscription.
-export function planProviders(opencodeOffered: boolean, { claude = true, grok = false, antigravity = false, kimi = false }: { claude?: boolean; grok?: boolean; antigravity?: boolean; kimi?: boolean } = {}): AddableProvider[] {
+export function planProviders(opencodeOffered: boolean, { claude = true, grok = false, antigravity = false, kimi = false, microsoft = false }: { claude?: boolean; grok?: boolean; antigravity?: boolean; kimi?: boolean; microsoft?: boolean } = {}): AddableProvider[] {
     const providers = opencodeOffered ? [...PLAN_PROVIDERS, 'opencode' as const] : PLAN_PROVIDERS
-    return providers.filter(provider => (claude || provider !== 'claude') && (grok || provider !== 'grok') && (antigravity || provider !== 'antigravity') && (kimi || provider !== 'kimi'))
+    return providers.filter(provider => (claude || provider !== 'claude') && (grok || provider !== 'grok') && (antigravity || provider !== 'antigravity') && (kimi || provider !== 'kimi') && (microsoft || provider !== 'microsoft'))
 }
 export const KEY_PROVIDERS: KeyProvider[] = ['anthropic', 'openai', 'google', 'openrouter']
 
-// A custom endpoint joins the API keys only on a machine whose engine runs it.
-export function keyProviders(customOffered: boolean): AddableProvider[] {
-    return customOffered ? [...KEY_PROVIDERS, 'custom'] : KEY_PROVIDERS
+// A custom endpoint and an Azure resource join the API keys only on a machine whose engine runs them.
+export function keyProviders(customOffered: boolean, azureOffered = false): AddableProvider[] {
+    return [...KEY_PROVIDERS, ...(azureOffered ? (['azure'] as const) : []), ...(customOffered ? (['custom'] as const) : [])]
 }
 
-const PLAN_NAMES: Partial<Record<Provider, string>> = { claude: 'Claude', codex: 'ChatGPT', grok: 'Grok', antigravity: 'Google AI', kimi: 'Kimi', opencode: 'OpenCode' }
+const PLAN_NAMES: Partial<Record<Provider, string>> = { claude: 'Claude', codex: 'ChatGPT', grok: 'Grok', antigravity: 'Google AI', kimi: 'Kimi', microsoft: 'Microsoft 365 Copilot', opencode: 'OpenCode' }
 
 // What a person calls the plan behind a connection: "Claude", "ChatGPT", or the connection's own name.
 // Rerun's own connection is named by the machine, which knows no other brand.
@@ -213,6 +215,8 @@ export function discoveredModelName(connections: readonly Pick<BoxConnection, 'i
 function catalogOf(source: BoxConnection, brandName?: string): CatalogModel[] {
     if (source.providerModels) return source.providerModels.map(m => ({ id: m.id, label: m.label }))
     if (source.discoveredModels) return source.discoveredModels.map(m => ({ id: m.id, label: m.name ?? m.id }))
+    // An Azure resource's deployments, switched off ones included: a list only its owner adds to.
+    if (source.provider === 'azure') return Object.keys(source.azure?.deployments ?? {}).map(id => ({ id, label: modelLabel(id, brandName), power: modelPower(azureModelOf(source.azure, id)) }))
     return withCatalogUpdate(catalogFor(source.provider, brandName).models, source.catalogUpdate)
 }
 
@@ -273,6 +277,7 @@ export function cliUnavailableReason(connection: Pick<BoxConnection, 'provider' 
     if (connection.provider === 'grok') return t('sources.unavailable.notInGrokPlan')
     if (connection.provider === 'antigravity') return t('sources.unavailable.notInGooglePlan')
     if (connection.provider === 'kimi') return t('sources.unavailable.notInKimiPlan')
+    if (connection.provider === 'microsoft') return t('sources.unavailable.notInCopilotLicense')
     return connection.cliModels?.outdated ? t('sources.unavailable.codexOutdated') : t('sources.unavailable.notInChatgptPlan')
 }
 
@@ -426,7 +431,7 @@ export function sourceSummary(source: BoxConnection, credit: RerunCredit, t: Sou
     if (source.id === RERUN_CONNECTION_ID) return creditSummary(credit, t, locale)
     const planWindows = livePlanWindows(source).filter(window => window.kind !== 'model')
     if (planWindows.length) return planWindows.map(window => t('sources.summaryWindow', { name: planWindowName(window, t, source.provider), percent: planWindowPercent(window) })).join(' · ')
-    const kind = source.provider === 'custom' ? t('sources.pitch.custom.title') : t(`sources.kinds.${sourceKind(source.provider)}`)
+    const kind = source.provider === 'custom' || source.provider === 'azure' ? t(`sources.pitch.${source.provider}.title`) : t(`sources.kinds.${sourceKind(source.provider)}`)
     return t('sources.summary', { kind, count: enabledModels(source).length })
 }
 

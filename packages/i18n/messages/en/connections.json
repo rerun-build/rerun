@@ -46,6 +46,14 @@
                 "title": "Google AI Pro or Ultra",
                 "hint": "Sign in with your Google account"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Your company's Azure budget"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Sign in with your work account"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Sign in with your Kimi account"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "Not in your ChatGPT plan",
             "notInGrokPlan": "Not in your Grok plan",
             "notInGooglePlan": "Not in your Google AI plan",
+            "azureNoQuota": "No quota on your Azure subscription",
+            "notInCopilotLicense": "Not in your Copilot licence",
             "notInKimiPlan": "Not in your Kimi Code plan"
         },
         "pricePerMillion": "{input} in · {output} out /M",
@@ -206,6 +216,8 @@
         "sources.windows.groupFiveHour": "{label} names a group of models that share a limit, e.g. 'Claude and GPT'. The window lasts 5 hours.",
         "antigravity.freeTier": "Antigravity is Google's coding agent; its free quota is what an account without a paid plan gets. Google AI Pro and Ultra are Google's paid plans. A Google Workspace (work) account always gets the free quota.",
         "antigravity.open": "Google's own wording on its sign-in buttons.",
+        "azure": "Microsoft Azure AI Foundry: a company's own Azure resource that runs AI models, paid on its Microsoft bill. A deployment is a model set up on that resource, under a name. Sweden Central is an Azure region: keep it as it is.",
+        "microsoft": "Microsoft 365 Copilot is Microsoft's paid AI assistant for work accounts. A licence is the paid seat of one person. The screen below is the screen of the workspace's machine, shown in the dialog, where Microsoft's sign-in page opened.",
         "kimi.plans": "Kimi Code is the name of Moonshot AI's paid coding plan for its Kimi models: a product name, keep it as it is.",
         "sources.unavailable.notInKimiPlan": "Why a model cannot be picked: the user's Kimi Code subscription does not include it. Kimi Code is a product name."
     },
@@ -675,6 +687,73 @@
             "title": "Use {plan} in {brand}?",
             "titleMany": "Use your AI plans in {brand}?",
             "linked": "Your AI plan linked to {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Deployments",
+        "connect": "Connect",
+        "endpointInvalid": "Paste the endpoint of your Azure AI Foundry resource.",
+        "limits": "Limits",
+        "perMinute": "{requests} requests · {tokens} tokens a minute",
+        "noQuota": "No quota yet",
+        "requestQuota": "Request quota",
+        "addHint": "A deployment made in Azure AI Foundry since.",
+        "deploymentPlaceholder": "deployment name",
+        "addDeployment": "Add a deployment",
+        "signInStep": "Sign in with Microsoft",
+        "signIn": "Sign in with Microsoft",
+        "pickStep": "Subscription and models",
+        "createStep": "Create",
+        "subscription": "Subscription",
+        "resource": "Resource",
+        "newResource": "New resource, Sweden Central (EU)",
+        "models": "Models",
+        "anyRegion": "May run outside the EU",
+        "alreadyDeployed": "Already deployed",
+        "create": "Create",
+        "useKey": "Use an endpoint and a key",
+        "useMicrosoft": "Sign in with Microsoft",
+        "signInFailed": "The Microsoft sign-in did not finish.",
+        "setupFailed": "Azure could not finish the set-up.",
+        "partner": {
+            "organization": "Organization",
+            "country": "Country",
+            "industry": "Industry"
+        },
+        "progress": {
+            "creating": "Creating {name}",
+            "reused": "Using {name}",
+            "deployed": "{model} deployed",
+            "notDeployed": "{model} not deployed: {reason}",
+            "tooSlow": "Azure is taking too long. Try again in a few minutes."
+        },
+        "remarks": {
+            "idle": "Sign in with the account of your Azure subscription.",
+            "signing-in": "Waiting for Microsoft…",
+            "choosing": "Pick where your coworkers run.",
+            "creating": "Setting it up…",
+            "connected": "Your coworkers can run on it.",
+            "retry": "Something went wrong. Try again."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Get a code from Microsoft",
+        "approveStep": "Approve it on Microsoft",
+        "getCode": "Get code",
+        "gettingCode": "Getting code…",
+        "newCode": "Get a new code",
+        "copyCode": "Copy code",
+        "enterCode": "Enter it on <link>Microsoft's page</link> and sign in with your work account. This window picks it up on its own.",
+        "opening": "Microsoft is opening in a new tab",
+        "plans": "Works with a paid Microsoft 365 Copilot licence.",
+        "remarks": {
+            "connected": "Your coworkers can run on Copilot.",
+            "starting": "Getting a code",
+            "waiting": "Waiting for Microsoft",
+            "expired": "That code ran out.",
+            "retry": "Let's try again.",
+            "grabCode": "Grab a code first."
         }
     }
 }

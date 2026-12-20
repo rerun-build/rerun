@@ -61,6 +61,21 @@ export function mintAntigravitySignIn(userId: string, workspaceId: number, sessi
     return sealPrivate({ kind: 'antigravity-sign-in', userId, workspaceId, signInId: session.signInId }, Math.max(session.expiresAt - Date.now(), 1))
 }
 
+// The same for a Microsoft 365 Copilot sign-in, which the machine keeps for fifteen minutes.
+type MicrosoftSignInTicket = { kind: 'microsoft-sign-in'; userId: string; workspaceId: number; signInId: string; exp: number }
+
+export function mintMicrosoftSignIn(userId: string, workspaceId: number, session: { signInId: string; expiresAt: number }): string {
+    return sealPrivate({ kind: 'microsoft-sign-in', userId, workspaceId, signInId: session.signInId }, Math.max(session.expiresAt - Date.now(), 1))
+}
+
+export function openMicrosoftSignIn(ticket: string, userId: string, workspaceId: number): { signInId: string } {
+    const claims = openPrivate<MicrosoftSignInTicket>(ticket, 'sign-in')
+    if (claims.kind !== 'microsoft-sign-in') throw new Error('Invalid sign-in')
+    if (claims.userId !== userId) throw new Error(SOMEONE_ELSE)
+    if (claims.workspaceId !== workspaceId) throw new Error(ANOTHER_WORKSPACE)
+    return { signInId: claims.signInId }
+}
+
 export function openAntigravitySignIn(ticket: string, userId: string, workspaceId: number): { signInId: string } {
     const claims = openPrivate<AntigravitySignInTicket>(ticket, 'sign-in')
     if (claims.kind !== 'antigravity-sign-in') throw new Error('Invalid sign-in')

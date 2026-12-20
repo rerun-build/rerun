@@ -19,16 +19,18 @@ const SUBMENU_CLOSE_DELAY_MS = 120
 
 // The section heading already says plan or API key, so a subscription's hint names the eligible
 // plans and an API key's hint names the models it unlocks.
-const ADDABLE: { provider: Extract<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'kimi' | 'anthropic' | 'openai' | 'google' | 'openrouter'>; label: string; section: 'subscription' | 'api' }[] = [
+const ADDABLE: { provider: Extract<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity' | 'kimi' | 'microsoft' | 'anthropic' | 'openai' | 'google' | 'openrouter' | 'azure'>; label: string; section: 'subscription' | 'api' }[] = [
     { provider: 'claude', label: 'Claude', section: 'subscription' },
     { provider: 'codex', label: 'ChatGPT', section: 'subscription' },
     { provider: 'grok', label: 'Grok', section: 'subscription' },
     { provider: 'antigravity', label: 'Gemini', section: 'subscription' },
     { provider: 'kimi', label: 'Kimi', section: 'subscription' },
+    { provider: 'microsoft', label: 'Microsoft 365 Copilot', section: 'subscription' },
     { provider: 'anthropic', label: 'Anthropic', section: 'api' },
     { provider: 'openai', label: 'OpenAI', section: 'api' },
     { provider: 'google', label: 'Google', section: 'api' },
     { provider: 'openrouter', label: 'OpenRouter', section: 'api' },
+    { provider: 'azure', label: 'Microsoft Azure', section: 'api' },
 ]
 
 type SubscriptionCallProps = { providers: SubscriptionProvider[]; onConnect: (provider: SubscriptionProvider) => void }
@@ -76,13 +78,15 @@ type AddProviderItemProps = {
     grokOffered: boolean
     antigravityOffered: boolean
     kimiOffered: boolean
+    microsoftOffered: boolean
+    azureOffered: boolean
     onConnect: (provider: AddableProvider) => void
     onManage: () => void
 }
 
 // A submenu opened by hovering, like a native menu's: the row and the submenu count as one surface,
 // so closing waits a beat after the pointer leaves either. Enter on the row opens it for keyboards.
-export function AddProviderItem({ connectedProviders, claudePlanOffered, grokOffered, antigravityOffered, kimiOffered, onConnect, onManage }: AddProviderItemProps) {
+export function AddProviderItem({ connectedProviders, claudePlanOffered, grokOffered, antigravityOffered, kimiOffered, microsoftOffered, azureOffered, onConnect, onManage }: AddProviderItemProps) {
     const t = useTranslations('agent.modelPickerProviders')
     const [open, setOpen] = useState(false)
     const closeTimer = useRef<number | undefined>(undefined)
@@ -126,7 +130,7 @@ export function AddProviderItem({ connectedProviders, claudePlanOffered, grokOff
                     <CommandList className="max-h-[min(32rem,70vh)]">
                         {(['subscription', 'api'] as const).map(section => (
                             <CommandGroup key={section} heading={t(`sections.${section}`)}>
-                                {ADDABLE.filter(p => p.section === section && (claudePlanOffered || p.provider !== 'claude') && (grokOffered || p.provider !== 'grok') && (antigravityOffered || p.provider !== 'antigravity') && (kimiOffered || p.provider !== 'kimi')).map(p => (
+                                {ADDABLE.filter(p => p.section === section && (claudePlanOffered || p.provider !== 'claude') && (grokOffered || p.provider !== 'grok') && (antigravityOffered || p.provider !== 'antigravity') && (kimiOffered || p.provider !== 'kimi') && (microsoftOffered || p.provider !== 'microsoft') && (azureOffered || p.provider !== 'azure')).map(p => (
                                     <CommandItem key={p.provider} value={`${p.label} ${t(`hints.${p.provider}`)}`} onSelect={() => onConnect(p.provider)} className="gap-2.5 [&>svg:last-child]:hidden">
                                         <ProviderIcon provider={p.provider} className="size-4" />
                                         <span className="flex min-w-0 flex-1 flex-col">

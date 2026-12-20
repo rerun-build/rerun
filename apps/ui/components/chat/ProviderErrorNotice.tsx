@@ -20,8 +20,9 @@ const GrokGlyph = ({ className }: { className?: string }) => <ProviderIcon provi
 const GoogleGlyph = ({ className }: { className?: string }) => <ProviderIcon provider="google" className={className} />
 const AntigravityGlyph = ({ className }: { className?: string }) => <ProviderIcon provider="antigravity" className={className} />
 const KimiGlyph = ({ className }: { className?: string }) => <ProviderIcon provider="kimi" className={className} />
+const MicrosoftGlyph = ({ className }: { className?: string }) => <ProviderIcon provider="microsoft" className={className} />
 
-const PLAN_GLYPHS = { claude: ClaudeGlyph, anthropic: AnthropicGlyph, opencode: OpencodeGlyph, grok: GrokGlyph, google: GoogleGlyph, antigravity: AntigravityGlyph, kimi: KimiGlyph, chatgpt: OpenAIGlyph, openai: OpenAIGlyph } as const
+const PLAN_GLYPHS = { claude: ClaudeGlyph, anthropic: AnthropicGlyph, opencode: OpencodeGlyph, grok: GrokGlyph, google: GoogleGlyph, antigravity: AntigravityGlyph, kimi: KimiGlyph, microsoft: MicrosoftGlyph, chatgpt: OpenAIGlyph, openai: OpenAIGlyph } as const
 
 const ICONS: Record<NoticeKind, ComponentType<{ className?: string }>> = {
     usage_limit: GaugeIcon,

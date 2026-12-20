@@ -6,7 +6,7 @@
 // per-agent API key that must be set for its models to be "available". Edit freely to
 // add/remove models.
 
-import { AGY_DEFAULT_MODEL, DEFAULT_CONNECTION_MODELS, KIMI_DEFAULT_MODEL, KIMI_PRICING_URL, MODEL_LABEL, agyModelId, kimiModelId, OPENCODE_SNAPSHOT, RERUN_BRAND, isFreeOpencodeModel, modelLabel } from '@rerun/contracts'
+import { AGY_DEFAULT_MODEL, COPILOT_DEFAULT_MODEL, DEFAULT_CONNECTION_MODELS, KIMI_DEFAULT_MODEL, KIMI_PRICING_URL, MODEL_LABEL, agyModelId, kimiModelId, OPENCODE_SNAPSHOT, RERUN_BRAND, isFreeOpencodeModel, modelLabel } from '@rerun/contracts'
 
 import { RERUN_DEMO_MODEL_IDS } from './constants'
 
@@ -127,6 +127,26 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         // Grok Build's own list for the account: a model it leaves out is locked (`cliModels`). The
         // fast variant spends the week's allowance twice as fast as the model it speeds up.
         models: [model('grok-4.6', 4), model('grok-4.7', 5), model('grok-4.7-build-fast', 5), model('grok-4.5', 3)],
+    },
+    {
+        provider: 'microsoft',
+        label: 'Microsoft 365 Copilot (Subscription)',
+        keyName: 'MICROSOFT_OAUTH_TOKEN',
+        section: 'subscription',
+        apiKeyUrl: 'https://www.microsoft.com/microsoft-365/copilot/business',
+        // What the licence serves the account, read at sign-in, decides (`cliModels`): Claude depends on
+        // a setting of the tenant.
+        models: [model(COPILOT_DEFAULT_MODEL, 4), ...DEFAULT_CONNECTION_MODELS.microsoft.filter(id => id !== COPILOT_DEFAULT_MODEL).map(id => model(id, id.includes('auto') ? undefined : 4))],
+    },
+    {
+        provider: 'azure',
+        label: 'Microsoft Azure',
+        keyName: 'AZURE_API_KEY',
+        section: 'api',
+        apiKeyUrl: 'https://ai.azure.com',
+        // The resource's own deployments, which arrive with the connection: Azure has no catalogue a
+        // workspace could pick from before it has a resource.
+        models: [],
     },
     {
         provider: 'antigravity',

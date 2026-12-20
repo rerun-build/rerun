@@ -36,7 +36,7 @@ export type DeviceCodeSignIn<Code extends DeviceCode> = {
 }
 
 export type DeviceCodeSignInOptions<Code extends DeviceCode, Approval> = {
-    provider: 'codex' | 'grok' | 'kimi'
+    provider: 'codex' | 'grok' | 'kimi' | 'microsoft'
     surface: AiConnectionSurface
     // The code takes the machine a few seconds to make: past the click, Safari would block the tab.
     // It is opened blank on the click instead, and sent to the provider's page once the code is there.
