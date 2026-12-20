@@ -57,7 +57,8 @@
         "menu.whatsNewUnread": "Read by screen readers for the small red dot beside \"What's new\": there is a change not seen yet.",
         "workspaceMenu.machine.state.running": "Short state of the workspace's machine, next to a green dot in the workspace menu.",
         "workspaceMenu.machine.state.updating": "Short state shown in place of the machine's gauges while its engine updates.",
-        "workspaceMenu.machine.specs": "The machine's processors and memory, like \"4 vCPU · 16 GB\"."
+        "workspaceMenu.machine.specs": "The machine's processors and memory, like \"4 vCPU · 16 GB\".",
+        "workspaceMenu.title": "Name of the workspace menu read by a screen reader, e.g. when it opens as a sheet from the bottom of a phone."
     },
     "loading": "Loading...",
     "signIn": "Sign in",
@@ -135,6 +136,7 @@
         "webhooks": "Webhooks",
         "settings": "Settings",
         "members": "Members",
+        "title": "Workspace menu",
         "tools": "Tools",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {# proposal to review} other {# proposals to review}}",

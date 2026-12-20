@@ -75,6 +75,7 @@
         "webhooks": "וובהוקים",
         "settings": "הגדרות",
         "members": "חברים",
+        "title": "תפריט סביבת העבודה",
         "tools": "כלים",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {הצעה אחת לבדיקה} two {שתי הצעות לבדיקה} other {# הצעות לבדיקה}}",

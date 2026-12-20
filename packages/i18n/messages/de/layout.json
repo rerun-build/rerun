@@ -75,6 +75,7 @@
         "webhooks": "Webhooks",
         "settings": "Einstellungen",
         "members": "Mitglieder",
+        "title": "Workspace-Menü",
         "tools": "Werkzeuge",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {# Vorschlag zu prüfen} other {# Vorschläge zu prüfen}}",

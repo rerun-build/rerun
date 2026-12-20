@@ -75,6 +75,7 @@
         "webhooks": "Webhook",
         "settings": "Cài đặt",
         "members": "Thành viên",
+        "title": "Menu workspace",
         "tools": "Công cụ",
         "brain": "Brain",
         "brainProposals": "{count, plural, other {# đề xuất cần xem}}",

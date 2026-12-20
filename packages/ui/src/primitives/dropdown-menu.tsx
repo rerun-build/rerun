@@ -9,11 +9,13 @@ import { Checkbox } from '../forms/checkbox'
 import { CheckIcon, ChevronRightIcon } from '../icons'
 import { GLIDE, ICON_MOVE, ICON_POSES, ICON_REST, MOTION, type IconPose } from '../motion'
 import { unfoldFrom } from '../motion/presets'
+import { SHEET_SCRIM, SheetPanel } from './sheet-panel'
 import { useOpenState } from './use-open-state'
 
 // The menu and each submenu keep their own open state, so their content can stay mounted while it
 // folds back into its trigger. `null`: a content placed under a bare Radix root, drawn without motion.
-const MenuOpenContext = React.createContext<boolean | null>(null)
+type MenuOpen = { open: boolean; setOpen: (open: boolean) => void }
+const MenuOpenContext = React.createContext<MenuOpen | null>(null)
 const SubOpenContext = React.createContext<boolean | null>(null)
 
 type Glide = { scope: string; active: string | null; setActive: React.Dispatch<React.SetStateAction<string | null>> }
@@ -76,8 +78,9 @@ function DropdownMenu({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   const [isOpen, setOpen] = useOpenState(open, defaultOpen, onOpenChange)
+  const menu = React.useMemo(() => ({ open: isOpen, setOpen }), [isOpen, setOpen])
   return (
-    <MenuOpenContext.Provider value={isOpen}>
+    <MenuOpenContext.Provider value={menu}>
       <DropdownMenuPrimitive.Root data-slot="dropdown-menu" open={isOpen} onOpenChange={setOpen} {...props} />
     </MenuOpenContext.Provider>
   )
@@ -104,16 +107,21 @@ function DropdownMenuTrigger({
 
 const CONTENT = "z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) min-w-32 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-xl bg-popover p-1 text-popover-foreground shadow-(--shadow-popover) outline-hidden"
 
+// The menu grows out of its trigger and folds back into it. `sheet`: on a phone the same rows come up
+// in a sheet from the bottom edge instead, `className` then dresses its body and `sheetClassName` the
+// sheet itself; an `aria-label` names it, apart from its trigger.
 function DropdownMenuContent({
   className,
   align = "start",
   side = "bottom",
   sideOffset = 4,
+  sheet = false,
+  sheetClassName,
   children,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
-  const open = React.useContext(MenuOpenContext)
-  if (open === null)
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & { sheet?: boolean; sheetClassName?: string }) {
+  const menu = React.useContext(MenuOpenContext)
+  if (menu === null)
     return (
       <DropdownMenuPrimitive.Portal>
         <DropdownMenuPrimitive.Content data-slot="dropdown-menu-content" side={side} sideOffset={sideOffset} align={align} className={cn(CONTENT, className)} {...props}>
@@ -121,14 +129,27 @@ function DropdownMenuContent({
         </DropdownMenuPrimitive.Content>
       </DropdownMenuPrimitive.Portal>
     )
+  const named = sheet && props["aria-label"] !== undefined ? { "aria-labelledby": undefined } : {}
   return (
     <AnimatePresence>
-      {open && (
-        <DropdownMenuPrimitive.Portal forceMount>
-          <DropdownMenuPrimitive.Content forceMount asChild data-slot="dropdown-menu-content" side={side} sideOffset={sideOffset} align={align} {...props}>
-            <motion.div {...unfoldFrom(side)} className={cn(CONTENT, className)}>
-              {children}
-            </motion.div>
+      {/* Radix's menu portal takes one child: the scrim has its own. */}
+      {menu.open && sheet && (
+        <DropdownMenuPrimitive.Portal key="scrim" forceMount>
+          <motion.div {...MOTION.fade} className={SHEET_SCRIM} />
+        </DropdownMenuPrimitive.Portal>
+      )}
+      {menu.open && (
+        <DropdownMenuPrimitive.Portal key="content" forceMount>
+          <DropdownMenuPrimitive.Content forceMount asChild data-slot="dropdown-menu-content" data-menu-sheet={sheet || undefined} side={side} sideOffset={sideOffset} align={align} {...props} {...named}>
+            {sheet ? (
+              <SheetPanel onClose={() => menu.setOpen(false)} className={sheetClassName} bodyClassName={className}>
+                {children}
+              </SheetPanel>
+            ) : (
+              <motion.div {...unfoldFrom(side)} className={cn(CONTENT, className)}>
+                {children}
+              </motion.div>
+            )}
           </DropdownMenuPrimitive.Content>
         </DropdownMenuPrimitive.Portal>
       )}

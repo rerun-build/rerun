@@ -75,6 +75,7 @@
         "webhooks": "웹훅",
         "settings": "설정",
         "members": "멤버",
+        "title": "워크스페이스 메뉴",
         "tools": "도구",
         "brain": "브레인",
         "brainProposals": "{count, plural, other {검토할 제안 #개}}",

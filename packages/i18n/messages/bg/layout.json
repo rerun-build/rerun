@@ -75,6 +75,7 @@
         "webhooks": "Webhooks",
         "settings": "Настройки",
         "members": "Членове",
+        "title": "Меню на пространството",
         "tools": "Инструменти",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {# предложение за преглед} other {# предложения за преглед}}",

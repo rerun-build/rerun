@@ -75,6 +75,7 @@
         "webhooks": "Webhook'lar",
         "settings": "Ayarlar",
         "members": "Üyeler",
+        "title": "Çalışma alanı menüsü",
         "tools": "Araçlar",
         "brain": "Brain",
         "brainProposals": "{count, plural, one {İncelenecek # öneri} other {İncelenecek # öneri}}",

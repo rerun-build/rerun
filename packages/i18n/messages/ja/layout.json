@@ -75,6 +75,7 @@
         "webhooks": "Webhook",
         "settings": "設定",
         "members": "メンバー",
+        "title": "ワークスペースメニュー",
         "tools": "ツール",
         "brain": "Brain",
         "brainProposals": "{count, plural, other {確認待ちの提案#件}}",

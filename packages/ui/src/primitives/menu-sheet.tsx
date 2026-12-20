@@ -1,13 +1,14 @@
 'use client'
 
-import { animate, AnimatePresence, motion, useDragControls, useMotionValue } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { createContext, useContext, useMemo, useState, type ReactElement, type ReactNode } from 'react'
 
 import { cn } from '../cn'
 import { ChevronRightIcon } from '../icons'
-import { Appear, MOTION, TRANSITION } from '../motion'
+import { Appear, MOTION } from '../motion'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from './dropdown-menu'
+import { SHEET_SCRIM, SheetPanel } from './sheet-panel'
 import { useIsMobile } from './use-is-mobile'
 import { useOpenState } from './use-open-state'
 
@@ -15,44 +16,20 @@ type Surface = { kind: 'menu' | 'sheet'; close: () => void }
 
 const SurfaceContext = createContext<Surface>({ kind: 'menu', close: () => {} })
 
-const SHEET_CLOSE_DISTANCE = 120
-const SHEET_CLOSE_SPEED = 600
-
 const SHEET_ROW = 'flex h-11 w-full cursor-default items-center gap-2.5 rounded-lg px-2 text-start text-[15px] outline-hidden transition-colors duration-(--motion-fast) ease-standard select-none focus-visible:bg-popover-hover active:bg-popover-hover disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg:not([class*="size-"])]:size-4'
 
-// A sheet from the bottom edge, where a thumb reaches it: a swipe down puts it away, released short
-// of that it settles back.
 function BottomSheet({ title, className, children }: { title: string; className?: string; children: ReactNode }) {
     const { close } = useContext(SurfaceContext)
-    const drag = useDragControls()
-    const y = useMotionValue(0)
     return (
         <DialogPrimitive.Portal forceMount>
             <DialogPrimitive.Overlay forceMount asChild>
-                <motion.div {...MOTION.fade} className="fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs" />
+                <motion.div {...MOTION.fade} className={SHEET_SCRIM} />
             </DialogPrimitive.Overlay>
             <DialogPrimitive.Content forceMount asChild aria-describedby={undefined}>
-                <motion.div
-                    {...MOTION.sheet}
-                    style={{ y }}
-                    drag="y"
-                    dragControls={drag}
-                    dragListener={false}
-                    dragConstraints={{ top: 0 }}
-                    dragElastic={0}
-                    dragMomentum={false}
-                    onDragEnd={(_, info) => {
-                        if (info.offset.y > SHEET_CLOSE_DISTANCE || info.velocity.y > SHEET_CLOSE_SPEED) close()
-                        else animate(y, 0, TRANSITION.base)
-                    }}
-                    className={cn('fixed inset-x-0 bottom-0 z-50 flex max-h-[88dvh] flex-col rounded-t-3xl bg-popover pb-[env(safe-area-inset-bottom)] text-popover-foreground shadow-(--shadow-popover) outline-hidden', className)}
-                >
-                    <div onPointerDown={event => drag.start(event)} className="flex shrink-0 cursor-grab touch-none justify-center pt-2.5 pb-2">
-                        <span className="h-1 w-9 rounded-full bg-muted-foreground/30" />
-                    </div>
+                <SheetPanel onClose={close} className={className}>
                     <DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title>
-                    <div className="min-h-0 overflow-y-auto overscroll-contain px-3 pb-4">{children}</div>
-                </motion.div>
+                    {children}
+                </SheetPanel>
             </DialogPrimitive.Content>
         </DialogPrimitive.Portal>
     )

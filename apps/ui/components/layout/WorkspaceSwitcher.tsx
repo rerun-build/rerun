@@ -168,11 +168,14 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     </div>
                 )}
                 <DropdownMenuContent
+                    sheet={isMobile}
+                    aria-label={t('title')}
                     align="start"
                     side="bottom"
                     sideOffset={6}
                     collisionPadding={12}
-                    className="flex w-72 max-h-[calc(100dvh-5rem)] flex-col gap-1.5 overflow-y-auto overscroll-contain rounded-2xl bg-popover-sunken p-1.5"
+                    className={isMobile ? 'flex flex-col gap-1.5' : 'flex w-72 max-h-[calc(100dvh-5rem)] flex-col gap-1.5 overflow-y-auto overscroll-contain rounded-2xl bg-popover-sunken p-1.5'}
+                    sheetClassName="bg-popover-sunken"
                     onEscapeKeyDown={keepEscapeForName}
                 >
                     {sections}

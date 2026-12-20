@@ -75,6 +75,7 @@
         "webhooks": "Webhook",
         "settings": "设置",
         "members": "成员",
+        "title": "工作区菜单",
         "tools": "工具",
         "brain": "Brain",
         "brainProposals": "{count, plural, other {# 条待审核提议}}",

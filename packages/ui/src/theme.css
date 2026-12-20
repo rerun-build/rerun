@@ -389,3 +389,12 @@
   --chrome-top: calc(var(--chrome-edge) + env(safe-area-inset-top, 0px));
   --chrome-bottom-inset: max(var(--consent-inset), env(safe-area-inset-bottom, 0px));
 }
+
+/* A menu drawn as a bottom sheet (`DropdownMenuContent sheet`) leaves its trigger. Radix still moves
+   the box it wraps the menu in next to the trigger, and a transformed box would hold the fixed sheet
+   there: it stays put instead. */
+[data-radix-popper-content-wrapper]:has(> [data-menu-sheet]) {
+  transform: none !important;
+  will-change: auto !important;
+  min-width: 0 !important;
+}
