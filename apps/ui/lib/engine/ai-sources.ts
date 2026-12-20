@@ -186,9 +186,16 @@ export function isHiddenModel(connectionId: string, model: string): boolean {
     return connectionId === RERUN_CONNECTION_ID && HIDDEN_RERUN_MODELS.has(model)
 }
 
-// The name a custom endpoint gives one of its models at `/models`, read on the connection that runs it,
-// or on any connection when only the id is known (usage). Undefined when the server names none.
-export function discoveredModelName(connections: readonly Pick<BoxConnection, 'id' | 'discoveredModels'>[], connectionId: string | null, model: string): string | undefined {
+// The name the box reads for a model, on the connection that runs it, or on any connection when only
+// the id is known (usage, logs): OpenCode's live catalog, which renames a model without changing its id
+// (RER-1480), or what a custom endpoint lists at `/models`. Undefined when neither names it.
+export function discoveredModelName(connections: readonly Pick<BoxConnection, 'id' | 'discoveredModels' | 'providerModels'>[], connectionId: string | null, model: string): string | undefined {
+    // Ahead of the guard below: a `go/` or `console/` id is OpenCode's alone, no other key serves it.
+    for (const connection of connections) {
+        if (connectionId && connection.id !== connectionId) continue
+        const live = connection.providerModels?.find(entry => entry.id === model)?.label
+        if (live) return live
+    }
     // Without the connection, an id the catalog already names keeps that name: an OpenRouter key may serve it too.
     if (!connectionId && modelLabel(model) !== model) return undefined
     for (const connection of connections) {
@@ -248,8 +255,8 @@ export function enabledModels(source: BoxConnection, brandName?: string): Catalo
 }
 
 // Balanced is labelled with the brand's name already; only a tier pinned before the others were hidden needs the prefix.
-// A custom endpoint's model goes by the name its server gives it, when `connections` holds its reading.
-export function modelName(connectionId: string, model: string, brandName: string = RERUN_BRAND.name, connections: readonly Pick<BoxConnection, 'id' | 'discoveredModels'>[] = []) {
+// An OpenCode or custom endpoint's model goes by the name the box read for it, when `connections` holds that reading.
+export function modelName(connectionId: string, model: string, brandName: string = RERUN_BRAND.name, connections: readonly Pick<BoxConnection, 'id' | 'discoveredModels' | 'providerModels'>[] = []) {
     const discovered = discoveredModelName(connections, connectionId, model)
     if (discovered) return discovered
     const label = modelLabel(model, brandName)

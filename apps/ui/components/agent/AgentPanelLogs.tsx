@@ -132,7 +132,7 @@ function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; o
         { key: 'usage', node: usage },
         { key: 'cacheWrite', node: cacheWrite },
         { key: 'route', node: route && <RouteMeta route={route} /> },
-        { key: 'model', node: run.model && <span className="font-mono">{discoveredModelName(connections, null, run.model) ?? modelLogLabel(run.model, brandName)}</span> },
+        { key: 'model', node: run.model && <span className="font-mono">{modelLogLabel(run.model, brandName, discoveredModelName(connections, null, run.model))}</span> },
         { key: 'trigger', node: trigger },
     ].filter(part => part.node)
     return (

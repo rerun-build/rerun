@@ -245,11 +245,12 @@ const isRerunDemoModel = (id: string) => (RERUN_DEMO_MODEL_IDS as readonly strin
 
 // Fully-qualified label for logs: provider + model (e.g. `OpenAI GPT-5.5`). Falls back to the
 // bare label, then the raw id, for custom/unknown models. A label that already is the provider's
-// name (`Rerun`) is not doubled.
-export function modelLogLabel(id: string | null | undefined, brandName: string = RERUN_BRAND.name): string {
+// name (`Rerun`) is not doubled. `named` is the name the box read for it (an OpenCode model renamed
+// since this build's snapshot, a custom endpoint's own), which replaces the catalog's.
+export function modelLogLabel(id: string | null | undefined, brandName: string = RERUN_BRAND.name, named?: string): string {
     if (!id) return ''
-    if (!MODEL_LABEL[id]) return id
-    const label = modelLabel(id, brandName)
+    const label = named ?? (MODEL_LABEL[id] ? modelLabel(id, brandName) : undefined)
+    if (!label) return id
     const provider = isRerunDemoModel(id) ? brandName : MODEL_PROVIDER_LABEL[id]
     return provider && provider !== label ? `${provider} ${label}` : label
 }
