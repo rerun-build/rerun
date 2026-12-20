@@ -26,8 +26,9 @@ type AgentChatPendingHitlProps = {
     // A pending question's free answer is the field the mentions write into.
     textareaRef: ComponentProps<typeof QuestionForm>['textareaRef']
     textareaProps: ComponentProps<typeof QuestionForm>['textareaProps']
-    send: (message: { text: string }) => boolean
-    submitSpend: (decision: SpendDecision) => Promise<void>
+    send: (message: { text: string }, options?: { body?: Record<string, unknown> }) => boolean
+    // `answering`: the card it answers, as every answer names it.
+    submitSpend: (decision: SpendDecision, answering: string) => Promise<void>
     // Closing a block ends the conversation without answering it.
     dismiss: (toolCallId: string) => void
 }
@@ -36,7 +37,10 @@ type AgentChatPendingHitlProps = {
  * The request a coworker's turn stopped on, at the end of its conversation: answering it sends a plain
  * message of the user that resumes the run. The takeover of a browser is drawn by the live screen.
  */
-export function AgentChatPendingHitl({ pending, agentId, agentName, sessionId, blockRef, questionFormRef, textareaRef, textareaProps, send, submitSpend, dismiss }: AgentChatPendingHitlProps) {
+export function AgentChatPendingHitl({ pending, agentId, agentName, sessionId, blockRef, questionFormRef, textareaRef, textareaProps, send: sendAny, submitSpend, dismiss }: AgentChatPendingHitlProps) {
+    // Every answer names its card: the hub refuses it once the conversation no longer waits on it,
+    // answered meanwhile from the island, the inbox, a phone or by a teammate (RER-1510).
+    const send = (message: { text: string }) => sendAny(message, { body: { answering: pending.toolCallId } })
     const reply = (text: string) => send({ text })
     const approver = useApprovalApprover(pending, agentId)
     return (
@@ -47,7 +51,7 @@ export function AgentChatPendingHitl({ pending, agentId, agentName, sessionId, b
             {pending.kind === 'computer' && <ComputerAccessBlock input={pending.input} output={pending.output} coworkerName={agentName} onReply={reply} />}
             {pending.kind === 'computerLink' && <ComputerLinkBlock input={pending.input} coworkerName={agentName} onReply={reply} />}
             {pending.kind === 'feature' && <FeatureRequestBlock request={pendingFeatureRequest(pending.input)} toolCallId={pending.toolCallId} onSent={reply} onSkip={() => send({ text: HITL_CANCELLED.feature })} />}
-            {pending.kind === 'spend' && <SpendRequestBlock input={pending.input} output={pending.output} onSubmit={decision => void submitSpend(decision)} />}
+            {pending.kind === 'spend' && <SpendRequestBlock input={pending.input} output={pending.output} onSubmit={decision => void submitSpend(decision, pending.toolCallId)} />}
             {pending.kind === 'mcp' && agentId && <McpSignInBlock inline agentId={agentId} {...pendingMcpSignIn(pending.input)} onDone={reply} onSkip={() => send({ text: HITL_CANCELLED.mcp })} />}
             {pending.kind === 'service' && agentId && <ServiceSuggestionBlock inline agentId={agentId} services={pendingServices(pending.input)} onDone={reply} />}
         </motion.div>

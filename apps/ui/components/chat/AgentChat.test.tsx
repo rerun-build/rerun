@@ -131,7 +131,9 @@ vi.mock('@/components/chat/quote/QuoteSelectionPill', () => ({ QuoteSelectionPil
 vi.mock('@/components/chat/quote/useQuoteReply', () => ({ QuoteReplyContext: ({ children }: { children: ReactNode }) => children, useQuoteReply: () => ui.quoteReply }))
 vi.mock('@/components/chat/message-actions/useMessageActions', () => ({ useMessageActions: () => ui.messageActions }))
 vi.mock('@/components/services/ServiceSuggestionBlock', () => ({ ServiceSuggestionBlock: () => h('div', { 'data-hitl': 'service' }) }))
-vi.mock('@/components/chat/spend/SpendRequestBlock', () => ({ SpendRequestBlock: () => h('div', { 'data-hitl': 'spend' }) }))
+vi.mock('@/components/chat/spend/SpendRequestBlock', () => ({
+    SpendRequestBlock: ({ onSubmit }: { onSubmit: (decision: { purpose: string; decision: 'approved' }) => void }) => h('div', { 'data-hitl': 'spend' }, h('button', { 'data-action': 'approve-spend', onClick: () => onSubmit({ purpose: 'Enrich 40 leads', decision: 'approved' }) })),
+}))
 vi.mock('@/components/chat/computer/ComputerAccessBlock', () => ({ ComputerAccessBlock: () => h('div', { 'data-hitl': 'computer' }) }))
 vi.mock('@/components/chat/computer/ComputerLinkBlock', () => ({ ComputerLinkBlock: () => h('div', { 'data-hitl': 'computerLink' }) }))
 vi.mock('@/components/chat/feature-request/FeatureRequestBlock', () => ({ FeatureRequestBlock: () => h('div', { 'data-hitl': 'feature' }) }))
@@ -196,6 +198,8 @@ type Props = ComponentProps<typeof AgentChat>
 const said = (id: string, role: 'user' | 'assistant', text: string) => ({ id, role, parts: [{ type: 'text', text }] }) as UIMessage
 const ASK = { type: 'tool-ask_user', toolCallId: 'call-ask', state: 'input-available', input: { questions: [{ question: 'Which sizes?', options: ['Small', 'Large'] }] } }
 const ASKED = [said('engine-u1', 'user', 'Make the pack'), { id: 'engine-a1', role: 'assistant', parts: [ASK] } as UIMessage]
+const SPEND = { type: 'tool-request_spend', toolCallId: 'call-spend', state: 'output-available', input: { purpose: 'Enrich 40 leads' }, output: { quote: { totalMicros: 1200000, lines: [] } } }
+const SPEND_ASKED = [said('engine-u1', 'user', 'Enrich my leads'), { id: 'engine-a1', role: 'assistant', parts: [SPEND] } as UIMessage]
 const REFUSED = new Error('{"error":"run_in_flight"}')
 
 let root: Root | null = null
@@ -372,7 +376,17 @@ describe('AgentChat', () => {
         expect(ui.transcript!.pendingHitlToolCallId).toBe('call-ask')
 
         await click('[data-action="answer"]')
-        expect(fakeChat.sendMessage).toHaveBeenCalledWith({ text: 'Small', metadata: { authorId: 'user-1' } }, undefined)
+        // It names its card: the hub refuses it once answered elsewhere (RER-1510).
+        expect(fakeChat.sendMessage).toHaveBeenCalledWith({ text: 'Small', metadata: { authorId: 'user-1' } }, { body: { answering: 'call-ask' } })
+    })
+
+    it('answers a spend card naming the card it answers', async () => {
+        history.fetchSessionSnapshot.mockResolvedValue({ ...EMPTY_SNAPSHOT, messages: SPEND_ASKED })
+        await mount()
+
+        await click('[data-action="approve-spend"]')
+        await settle()
+        expect(fakeChat.sendMessage).toHaveBeenCalledWith(expect.objectContaining({ text: expect.stringContaining('Enrich 40 leads') }), { body: { answering: 'call-spend' } })
     })
 
     it('closing the question ends the run instead of answering it', async () => {

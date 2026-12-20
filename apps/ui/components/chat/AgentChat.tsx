@@ -314,7 +314,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     // drops the flag: the coworker would otherwise read that paid data no longer asks while the
     // engine still holds it to this estimate.
     const submitSpend = useCallback(
-        async (decision: SpendDecision) => {
+        async (decision: SpendDecision, answering: string) => {
             let granted = decision
             if (decision.always && agentId) {
                 const result = await updateAgentConfigAction(agentId, { paidDataAlwaysAllow: true })
@@ -323,7 +323,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                     granted = { purpose: decision.purpose, decision: 'approved' }
                 }
             }
-            sendMessage({ text: serializeSpendDecision(granted) })
+            sendMessage({ text: serializeSpendDecision(granted) }, { body: { answering } })
         },
         [agentId, sendMessage, t]
     )

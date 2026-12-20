@@ -1,7 +1,7 @@
 'use client'
 
 import { useChat } from '@ai-sdk/react'
-import { contextStatsOf, conversationTokensOf, sleep, turnOpenerId, type UsageSeed } from '@rerun/contracts'
+import { contextStatsOf, conversationTokensOf, REQUEST_ALREADY_ANSWERED, sleep, turnOpenerId, withoutLastTurn, type UsageSeed } from '@rerun/contracts'
 import type { ChatOnDataCallback, ChatOnErrorCallback, ChatOnFinishCallback, UIMessage } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -17,6 +17,9 @@ import { historyCovers, needsReconcile } from '@/lib/chat/transcript-reconcile'
 
 const HISTORY_RETRY_MS = 600
 const RECONCILE_ATTEMPTS = 5
+
+// The hub refused an answer sent from a card the conversation no longer waits on (RER-1510).
+const answeredElsewhere = (error: Error | undefined) => !!error && unwrapChatError(error.message) === REQUEST_ALREADY_ANSWERED
 
 const NO_TAIL = () => Promise.resolve(null)
 const NO_OLDER = () => Promise.reject(new Error('No conversation'))
@@ -155,7 +158,7 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
     const reconnecting = useRunReconnect({
         error,
         completedRef,
-        start: () => reconnect?.({ readHistoryOrNothing, setRunError }) ?? null,
+        start: () => (answeredElsewhere(error) ? null : (reconnect?.({ readHistoryOrNothing, setRunError }) ?? null)),
         resumeStream,
         messages,
         setMessages: applyHistory as (messages: never[]) => void,
@@ -230,6 +233,19 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
         callbacks.current.onRefused?.({ ...sent, teammateRun: teammateRunOf(error.message) })
     }, [error])
 
+    // The card was answered from the island, the inbox, a phone or by a teammate while this chat still
+    // showed it: nothing left. The answer just put on screen goes first, so a read that fails never
+    // shows it as sent; the conversation read again shows the one given and what followed.
+    useEffect(() => {
+        if (!answeredElsewhere(error)) return
+        lastSentRef.current = null
+        clearError()
+        setMessages(withoutLastTurn)
+        void readHistoryOrNothing().then(read => {
+            if (read.length > 0 && mountedRef.current) applyHistory(read)
+        })
+    }, [error, clearError, setMessages, readHistoryOrNothing, applyHistory])
+
     // `stopping` is true from the click to the engine's answer, whichever button asked: a queued
     // message waits behind it.
     const [stopping, setStopping] = useState(false)
@@ -275,7 +291,8 @@ export function useEngineConversation({ chatId, conversationId, transport, autho
         messages,
         setMessages,
         status,
-        error,
+        // Read again rather than shown: the effect above clears it before anyone acts on it.
+        error: answeredElsewhere(error) ? undefined : error,
         clearError,
         resumeStream,
         stopStream,
