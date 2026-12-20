@@ -102,7 +102,9 @@
         "keyOptional": "Clé API (facultative)",
         "modelLabel": "Identifiant du modèle",
         "keyPlaceholder": "Collez votre clé",
-        "connect": "Connecter"
+        "connect": "Connecter",
+        "azureEndpoint": "Point de terminaison",
+        "azureDeployments": "Déploiements"
     },
     "modelSheet": {
         "title": "Choisir un modèle",
@@ -223,5 +225,17 @@
         "checking": "Vérification du code…",
         "paste": "Coller",
         "connect": "Connecter"
+    },
+    "microsoft": {
+        "codeStep": "Obtenez un code de Microsoft",
+        "approveStep": "Approuvez-le sur Microsoft",
+        "getCode": "Obtenir le code",
+        "gettingCode": "Obtention du code…",
+        "getNewCode": "Obtenir un nouveau code",
+        "copyCode": "Copier le code",
+        "openMicrosoft": "Ouvrir Microsoft",
+        "enterHint": "Collez le code sur la page de Microsoft et connectez-vous avec votre compte pro. Cet écran le détecte tout seul.",
+        "plans": "Fonctionne avec une licence Microsoft 365 Copilot payante.",
+        "expired": "Ce code a expiré. Obtenez-en un nouveau."
     }
 }

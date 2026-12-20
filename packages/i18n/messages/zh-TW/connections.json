@@ -46,6 +46,14 @@
                 "title": "Google AI Pro 或 Ultra",
                 "hint": "使用您的 Google 帳號登入"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "貴公司的 Azure 預算"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "使用您的工作帳號登入"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "使用您的 Kimi 帳號登入"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "不在您的 ChatGPT 方案中",
             "notInGrokPlan": "不在您的 Grok 方案中",
             "notInGooglePlan": "不在您的 Google AI 方案中",
+            "azureNoQuota": "您的 Azure 訂閱沒有配額",
+            "notInCopilotLicense": "不在您的 Copilot 授權中",
             "notInKimiPlan": "不在您的 Kimi Code 方案中"
         },
         "pricePerMillion": "輸入 {input} · 輸出 {output} /M",
@@ -592,6 +602,73 @@
             "title": "在 {brand} 中使用 {plan}？",
             "titleMany": "在 {brand} 中使用你的 AI 方案？",
             "linked": "你的 AI 方案已連結到 {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "端點",
+        "deployments": "部署",
+        "connect": "連線",
+        "endpointInvalid": "貼上您的 Azure AI Foundry 資源的端點。",
+        "limits": "限制",
+        "perMinute": "每分鐘 {requests} 個請求 · {tokens} 個 token",
+        "noQuota": "尚無配額",
+        "requestQuota": "請求配額",
+        "addHint": "之後在 Azure AI Foundry 中建立的部署。",
+        "deploymentPlaceholder": "部署名稱",
+        "addDeployment": "新增部署",
+        "signInStep": "使用 Microsoft 登入",
+        "signIn": "使用 Microsoft 登入",
+        "pickStep": "訂閱和模型",
+        "createStep": "建立",
+        "subscription": "訂閱",
+        "resource": "資源",
+        "newResource": "新資源，Sweden Central（歐盟）",
+        "models": "模型",
+        "anyRegion": "可能在歐盟以外執行",
+        "alreadyDeployed": "已部署",
+        "create": "建立",
+        "useKey": "使用端點和金鑰",
+        "useMicrosoft": "使用 Microsoft 登入",
+        "signInFailed": "Microsoft 登入未完成。",
+        "setupFailed": "Azure 無法完成設定。",
+        "partner": {
+            "organization": "組織",
+            "country": "國家/地區",
+            "industry": "產業"
+        },
+        "progress": {
+            "creating": "正在建立 {name}",
+            "reused": "正在使用 {name}",
+            "deployed": "已部署 {model}",
+            "notDeployed": "未部署 {model}：{reason}",
+            "tooSlow": "Azure 耗時過久。請幾分鐘後再試。"
+        },
+        "remarks": {
+            "idle": "使用您的 Azure 訂閱帳號登入。",
+            "signing-in": "正在等待 Microsoft…",
+            "choosing": "選擇您的同事在哪裡執行。",
+            "creating": "正在設定…",
+            "connected": "您的同事可以在其上執行。",
+            "retry": "發生錯誤。請再試一次。"
+        }
+    },
+    "microsoft": {
+        "codeStep": "從 Microsoft 取得代碼",
+        "approveStep": "在 Microsoft 上核准",
+        "getCode": "取得代碼",
+        "gettingCode": "正在取得代碼…",
+        "newCode": "取得新代碼",
+        "copyCode": "複製代碼",
+        "enterCode": "在 <link>Microsoft 頁面</link>上輸入並使用您的工作帳號登入。此視窗會自動偵測。",
+        "opening": "正在新分頁中開啟 Microsoft",
+        "plans": "適用於付費的 Microsoft 365 Copilot 授權。",
+        "remarks": {
+            "connected": "您的同事可以在 Copilot 上執行。",
+            "starting": "正在取得代碼",
+            "waiting": "正在等待 Microsoft",
+            "expired": "這組代碼已過期。",
+            "retry": "我們再試一次。",
+            "grabCode": "先取得一組代碼。"
         }
     }
 }

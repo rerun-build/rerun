@@ -102,7 +102,9 @@
         "keyOptional": "API anahtarı (isteğe bağlı)",
         "modelLabel": "Model kimliği",
         "keyPlaceholder": "Anahtarınızı yapıştırın",
-        "connect": "Bağla"
+        "connect": "Bağla",
+        "azureEndpoint": "Uç nokta",
+        "azureDeployments": "Dağıtımlar"
     },
     "modelSheet": {
         "title": "Model seçin",
@@ -223,5 +225,17 @@
         "checking": "Kod kontrol ediliyor…",
         "paste": "Yapıştır",
         "connect": "Bağla"
+    },
+    "microsoft": {
+        "codeStep": "Microsoft'tan bir kod alın",
+        "approveStep": "Microsoft'ta onaylayın",
+        "getCode": "Kod al",
+        "gettingCode": "Kod alınıyor…",
+        "getNewCode": "Yeni kod al",
+        "copyCode": "Kodu kopyala",
+        "openMicrosoft": "Microsoft'u aç",
+        "enterHint": "Kodu Microsoft sayfasına yapıştırın ve çalışma hesabınızla oturum açın. Bu ekran bunu kendiliğinden algılar.",
+        "plans": "Ücretli bir Microsoft 365 Copilot lisansıyla çalışır.",
+        "expired": "Bu kodun süresi doldu. Yeni bir kod alın."
     }
 }

@@ -46,6 +46,14 @@
                 "title": "Google AI Pro או Ultra",
                 "hint": "התחברו עם חשבון Google שלכם"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "תקציב Azure של החברה שלך"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "התחבר עם חשבון העבודה שלך"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "התחברו עם חשבון Kimi שלכם"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "לא כלול במנוי ChatGPT שלך",
             "notInGrokPlan": "לא כלול במינוי ה-Grok שלכם",
             "notInGooglePlan": "לא כלול במינוי Google AI שלכם",
+            "azureNoQuota": "אין מכסה במנוי Azure שלך",
+            "notInCopilotLicense": "לא כלול ברישיון Copilot שלך",
             "notInKimiPlan": "לא כלול במינוי ה-Kimi Code שלכם"
         },
         "pricePerMillion": "{input} קלט · {output} פלט /M",
@@ -592,6 +602,73 @@
             "title": "להשתמש ב-{plan} ב-{brand}?",
             "titleMany": "להשתמש במינויי ה-AI שלך ב-{brand}?",
             "linked": "מינוי ה-AI שלך מחובר ל-{brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "נקודת קצה",
+        "deployments": "פריסות",
+        "connect": "להתחבר",
+        "endpointInvalid": "הדבק את נקודת הקצה של משאב Azure AI Foundry שלך.",
+        "limits": "מגבלות",
+        "perMinute": "{requests} בקשות · {tokens} טוקנים בדקה",
+        "noQuota": "עדיין אין מכסה",
+        "requestQuota": "מכסת בקשות",
+        "addHint": "פריסה שנוצרה מאז ב-Azure AI Foundry.",
+        "deploymentPlaceholder": "שם הפריסה",
+        "addDeployment": "להוסיף פריסה",
+        "signInStep": "להתחבר עם Microsoft",
+        "signIn": "להתחבר עם Microsoft",
+        "pickStep": "מנוי ומודלים",
+        "createStep": "ליצור",
+        "subscription": "מנוי",
+        "resource": "משאב",
+        "newResource": "משאב חדש, Sweden Central (האיחוד האירופי)",
+        "models": "מודלים",
+        "anyRegion": "עשוי לפעול מחוץ לאיחוד האירופי",
+        "alreadyDeployed": "כבר נפרס",
+        "create": "ליצור",
+        "useKey": "להשתמש בנקודת קצה ובמפתח",
+        "useMicrosoft": "להתחבר עם Microsoft",
+        "signInFailed": "ההתחברות ל-Microsoft לא הסתיימה.",
+        "setupFailed": "Azure לא הצליח לסיים את ההגדרה.",
+        "partner": {
+            "organization": "ארגון",
+            "country": "מדינה",
+            "industry": "תחום"
+        },
+        "progress": {
+            "creating": "יוצר את {name}",
+            "reused": "משתמש ב-{name}",
+            "deployed": "{model} נפרס",
+            "notDeployed": "{model} לא נפרס: {reason}",
+            "tooSlow": "Azure לוקח יותר מדי זמן. נסה שוב בעוד כמה דקות."
+        },
+        "remarks": {
+            "idle": "התחבר עם החשבון של מנוי Azure שלך.",
+            "signing-in": "ממתין ל-Microsoft…",
+            "choosing": "בחר איפה העמיתים שלך פועלים.",
+            "creating": "מגדיר…",
+            "connected": "העמיתים שלך יכולים לפעול עליו.",
+            "retry": "משהו השתבש. נסה שוב."
+        }
+    },
+    "microsoft": {
+        "codeStep": "קבלו קוד מ-Microsoft",
+        "approveStep": "אשרו אותו ב-Microsoft",
+        "getCode": "קבלת קוד",
+        "gettingCode": "מקבלים קוד…",
+        "newCode": "קבלת קוד חדש",
+        "copyCode": "העתקת הקוד",
+        "enterCode": "הזינו אותו ב<link>דף של Microsoft</link> והתחברו עם חשבון העבודה שלכם. החלון הזה יזהה זאת לבד.",
+        "opening": "Microsoft נפתח בכרטיסייה חדשה",
+        "plans": "עובד עם רישיון בתשלום של Microsoft 365 Copilot.",
+        "remarks": {
+            "connected": "העמיתים שלך יכולים לפעול על Copilot.",
+            "starting": "מקבלים קוד",
+            "waiting": "ממתינים ל-Microsoft",
+            "expired": "תוקף הקוד הזה פג.",
+            "retry": "ננסה שוב.",
+            "grabCode": "קודם קבלו קוד."
         }
     }
 }

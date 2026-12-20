@@ -102,7 +102,9 @@
         "keyOptional": "מפתח API (אופציונלי)",
         "modelLabel": "מזהה מודל",
         "keyPlaceholder": "להדביק את המפתח שלך",
-        "connect": "לחבר"
+        "connect": "לחבר",
+        "azureEndpoint": "נקודת קצה",
+        "azureDeployments": "פריסות"
     },
     "modelSheet": {
         "title": "בחירת מודל",
@@ -223,5 +225,17 @@
         "checking": "בודק את הקוד…",
         "paste": "להדביק",
         "connect": "לחבר"
+    },
+    "microsoft": {
+        "codeStep": "קבלו קוד מ-Microsoft",
+        "approveStep": "אשרו אותו ב-Microsoft",
+        "getCode": "קבלת קוד",
+        "gettingCode": "מקבלים קוד…",
+        "getNewCode": "קבלת קוד חדש",
+        "copyCode": "העתקת הקוד",
+        "openMicrosoft": "פתיחת Microsoft",
+        "enterHint": "הדביקו את הקוד בדף של Microsoft והתחברו עם חשבון העבודה שלכם. המסך הזה יזהה זאת לבד.",
+        "plans": "עובד עם רישיון בתשלום של Microsoft 365 Copilot.",
+        "expired": "תוקף הקוד הזה פג. קבלו קוד חדש."
     }
 }

@@ -46,6 +46,14 @@
                 "title": "Google AI Pro 또는 Ultra",
                 "hint": "Google 계정으로 로그인"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "회사의 Azure 예산"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "회사 계정으로 로그인"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Kimi 계정으로 로그인"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "ChatGPT 요금제에 없음",
             "notInGrokPlan": "Grok 요금제에 없음",
             "notInGooglePlan": "Google AI 요금제에 없음",
+            "azureNoQuota": "Azure 구독에 할당량이 없어요",
+            "notInCopilotLicense": "Copilot 라이선스에 없어요",
             "notInKimiPlan": "Kimi Code 요금제에 없음"
         },
         "pricePerMillion": "입력 {input} · 출력 {output} /M",
@@ -592,6 +602,73 @@
             "title": "{brand}에서 {plan} 사용할까요?",
             "titleMany": "{brand}에서 AI 플랜을 사용할까요?",
             "linked": "{brand}에 연결된 AI 플랜"
+        }
+    },
+    "azure": {
+        "endpoint": "엔드포인트",
+        "deployments": "배포",
+        "connect": "연결",
+        "endpointInvalid": "Azure AI Foundry 리소스의 엔드포인트를 붙여넣으세요.",
+        "limits": "한도",
+        "perMinute": "분당 요청 {requests}개 · 토큰 {tokens}개",
+        "noQuota": "아직 할당량 없음",
+        "requestQuota": "요청 할당량",
+        "addHint": "이후 Azure AI Foundry에서 만든 배포예요.",
+        "deploymentPlaceholder": "배포 이름",
+        "addDeployment": "배포 추가",
+        "signInStep": "Microsoft로 로그인",
+        "signIn": "Microsoft로 로그인",
+        "pickStep": "구독 및 모델",
+        "createStep": "만들기",
+        "subscription": "구독",
+        "resource": "리소스",
+        "newResource": "새 리소스, Sweden Central (EU)",
+        "models": "모델",
+        "anyRegion": "EU 밖에서 실행될 수 있어요",
+        "alreadyDeployed": "이미 배포됨",
+        "create": "만들기",
+        "useKey": "엔드포인트와 키 사용",
+        "useMicrosoft": "Microsoft로 로그인",
+        "signInFailed": "Microsoft 로그인이 완료되지 않았어요.",
+        "setupFailed": "Azure에서 설정을 완료하지 못했어요.",
+        "partner": {
+            "organization": "조직",
+            "country": "국가",
+            "industry": "업종"
+        },
+        "progress": {
+            "creating": "{name} 만드는 중",
+            "reused": "{name} 사용 중",
+            "deployed": "{model} 배포됨",
+            "notDeployed": "{model} 배포 안 됨: {reason}",
+            "tooSlow": "Azure가 너무 오래 걸려요. 몇 분 뒤에 다시 시도하세요."
+        },
+        "remarks": {
+            "idle": "Azure 구독의 계정으로 로그인하세요.",
+            "signing-in": "Microsoft 대기 중…",
+            "choosing": "동료를 실행할 곳을 고르세요.",
+            "creating": "설정하는 중…",
+            "connected": "동료를 여기서 실행할 수 있어요.",
+            "retry": "문제가 생겼어요. 다시 시도하세요."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Microsoft에서 코드 받기",
+        "approveStep": "Microsoft에서 승인",
+        "getCode": "코드 받기",
+        "gettingCode": "코드를 받는 중…",
+        "newCode": "새 코드 받기",
+        "copyCode": "코드 복사",
+        "enterCode": "<link>Microsoft 페이지</link>에 입력하고 회사 계정으로 로그인하세요. 이 창이 자동으로 알아채요.",
+        "opening": "새 탭에서 Microsoft가 열려요",
+        "plans": "유료 Microsoft 365 Copilot 라이선스에서 작동해요.",
+        "remarks": {
+            "connected": "동료를 Copilot에서 실행할 수 있어요.",
+            "starting": "코드를 받는 중",
+            "waiting": "Microsoft를 기다리는 중",
+            "expired": "코드가 만료됐어요.",
+            "retry": "다시 해 볼게요.",
+            "grabCode": "먼저 코드를 받으세요."
         }
     }
 }

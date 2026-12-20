@@ -102,7 +102,9 @@
         "keyOptional": "Khóa API (tùy chọn)",
         "modelLabel": "ID model",
         "keyPlaceholder": "Dán khóa của bạn",
-        "connect": "Kết nối"
+        "connect": "Kết nối",
+        "azureEndpoint": "Endpoint",
+        "azureDeployments": "Bản triển khai"
     },
     "modelSheet": {
         "title": "Chọn model",
@@ -223,5 +225,17 @@
         "checking": "Đang kiểm tra mã…",
         "paste": "Dán",
         "connect": "Kết nối"
+    },
+    "microsoft": {
+        "codeStep": "Lấy mã từ Microsoft",
+        "approveStep": "Phê duyệt trên Microsoft",
+        "getCode": "Lấy mã",
+        "gettingCode": "Đang lấy mã…",
+        "getNewCode": "Lấy mã mới",
+        "copyCode": "Sao chép mã",
+        "openMicrosoft": "Mở Microsoft",
+        "enterHint": "Dán mã trên trang của Microsoft và đăng nhập bằng tài khoản công việc của bạn. Màn hình này tự nhận được.",
+        "plans": "Dùng được với giấy phép Microsoft 365 Copilot trả phí.",
+        "expired": "Mã đó đã hết hạn. Hãy lấy mã mới."
     }
 }

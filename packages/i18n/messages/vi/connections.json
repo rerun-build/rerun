@@ -46,6 +46,14 @@
                 "title": "Google AI Pro hoặc Ultra",
                 "hint": "Đăng nhập bằng tài khoản Google của bạn"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Ngân sách Azure của công ty bạn"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Đăng nhập bằng tài khoản công việc của bạn"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Đăng nhập bằng tài khoản Kimi của bạn"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "Không có trong gói ChatGPT của bạn",
             "notInGrokPlan": "Không có trong gói Grok của bạn",
             "notInGooglePlan": "Không có trong gói Google AI của bạn",
+            "azureNoQuota": "Gói đăng ký Azure của bạn không có hạn mức",
+            "notInCopilotLicense": "Không có trong giấy phép",
             "notInKimiPlan": "Không có trong gói Kimi Code của bạn"
         },
         "pricePerMillion": "{input} vào · {output} ra /M",
@@ -592,6 +602,73 @@
             "title": "Dùng {plan} trong {brand}?",
             "titleMany": "Dùng các gói AI của bạn trong {brand}?",
             "linked": "Gói AI của bạn được liên kết với {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Bản triển khai",
+        "connect": "Kết nối",
+        "endpointInvalid": "Dán endpoint của tài nguyên Azure AI Foundry của bạn.",
+        "limits": "Giới hạn",
+        "perMinute": "{requests} yêu cầu · {tokens} token mỗi phút",
+        "noQuota": "Chưa có hạn mức",
+        "requestQuota": "Hạn mức yêu cầu",
+        "addHint": "Một bản triển khai được tạo trong Azure AI Foundry sau đó.",
+        "deploymentPlaceholder": "tên bản triển khai",
+        "addDeployment": "Thêm bản triển khai",
+        "signInStep": "Đăng nhập bằng Microsoft",
+        "signIn": "Đăng nhập bằng Microsoft",
+        "pickStep": "Gói đăng ký và model",
+        "createStep": "Tạo",
+        "subscription": "Gói đăng ký",
+        "resource": "Tài nguyên",
+        "newResource": "Tài nguyên mới, Sweden Central (EU)",
+        "models": "Model",
+        "anyRegion": "Có thể chạy ngoài EU",
+        "alreadyDeployed": "Đã triển khai",
+        "create": "Tạo",
+        "useKey": "Dùng endpoint và khóa",
+        "useMicrosoft": "Đăng nhập bằng Microsoft",
+        "signInFailed": "Đăng nhập Microsoft chưa hoàn tất.",
+        "setupFailed": "Azure không thể hoàn tất việc thiết lập.",
+        "partner": {
+            "organization": "Tổ chức",
+            "country": "Quốc gia",
+            "industry": "Ngành"
+        },
+        "progress": {
+            "creating": "Đang tạo {name}",
+            "reused": "Đang dùng {name}",
+            "deployed": "Đã triển khai {model}",
+            "notDeployed": "Chưa triển khai {model}: {reason}",
+            "tooSlow": "Azure đang mất quá nhiều thời gian. Hãy thử lại sau vài phút."
+        },
+        "remarks": {
+            "idle": "Đăng nhập bằng tài khoản của gói đăng ký Azure của bạn.",
+            "signing-in": "Đang chờ Microsoft…",
+            "choosing": "Chọn nơi coworker của bạn chạy.",
+            "creating": "Đang thiết lập…",
+            "connected": "Coworker của bạn có thể chạy trên đó.",
+            "retry": "Đã xảy ra lỗi. Hãy thử lại."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Lấy mã từ Microsoft",
+        "approveStep": "Phê duyệt trên Microsoft",
+        "getCode": "Lấy mã",
+        "gettingCode": "Đang lấy mã…",
+        "newCode": "Lấy mã mới",
+        "copyCode": "Sao chép mã",
+        "enterCode": "Nhập mã trên <link>trang của Microsoft</link> và đăng nhập bằng tài khoản công việc của bạn. Cửa sổ này sẽ tự nhận.",
+        "opening": "Microsoft đang mở trong một tab mới",
+        "plans": "Dùng được với giấy phép Microsoft 365 Copilot trả phí.",
+        "remarks": {
+            "connected": "Coworker của bạn có thể chạy trên Copilot.",
+            "starting": "Đang lấy mã",
+            "waiting": "Đang chờ Microsoft",
+            "expired": "Mã đó đã hết hạn.",
+            "retry": "Thử lại nhé.",
+            "grabCode": "Hãy lấy một mã trước."
         }
     }
 }

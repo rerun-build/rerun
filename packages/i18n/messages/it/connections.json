@@ -46,6 +46,14 @@
                 "title": "Google AI Pro o Ultra",
                 "hint": "Accedi con il tuo account Google"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Il budget Azure della tua azienda"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Accedi con il tuo account di lavoro"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Accedi con il tuo account Kimi"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "Non incluso nel tuo piano ChatGPT",
             "notInGrokPlan": "Non incluso nel tuo piano Grok",
             "notInGooglePlan": "Non incluso nel tuo piano Google AI",
+            "azureNoQuota": "Nessuna quota sul tuo abbonamento Azure",
+            "notInCopilotLicense": "Non è nella tua licenza Copilot",
             "notInKimiPlan": "Non incluso nel tuo piano Kimi Code"
         },
         "pricePerMillion": "{input} in · {output} out /M",
@@ -592,6 +602,73 @@
             "title": "Usare {plan} in {brand}?",
             "titleMany": "Usare i tuoi piani AI in {brand}?",
             "linked": "Il tuo piano AI collegato a {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Distribuzioni",
+        "connect": "Collega",
+        "endpointInvalid": "Incolla l'endpoint della tua risorsa Azure AI Foundry.",
+        "limits": "Limiti",
+        "perMinute": "{requests} richieste · {tokens} token al minuto",
+        "noQuota": "Ancora nessuna quota",
+        "requestQuota": "Quota di richieste",
+        "addHint": "Una distribuzione creata da allora in Azure AI Foundry.",
+        "deploymentPlaceholder": "nome della distribuzione",
+        "addDeployment": "Aggiungi una distribuzione",
+        "signInStep": "Accedi con Microsoft",
+        "signIn": "Accedi con Microsoft",
+        "pickStep": "Abbonamento e modelli",
+        "createStep": "Crea",
+        "subscription": "Abbonamento",
+        "resource": "Risorsa",
+        "newResource": "Nuova risorsa, Sweden Central (UE)",
+        "models": "Modelli",
+        "anyRegion": "Può girare fuori dall'UE",
+        "alreadyDeployed": "Già distribuito",
+        "create": "Crea",
+        "useKey": "Usa un endpoint e una chiave",
+        "useMicrosoft": "Accedi con Microsoft",
+        "signInFailed": "L'accesso con Microsoft non è stato completato.",
+        "setupFailed": "Configurazione Azure non riuscita.",
+        "partner": {
+            "organization": "Organizzazione",
+            "country": "Paese",
+            "industry": "Settore"
+        },
+        "progress": {
+            "creating": "Creazione di {name}",
+            "reused": "Uso di {name}",
+            "deployed": "{model} distribuito",
+            "notDeployed": "{model} non distribuito: {reason}",
+            "tooSlow": "Azure ci mette troppo. Riprova tra qualche minuto."
+        },
+        "remarks": {
+            "idle": "Accedi con l'account del tuo abbonamento Azure.",
+            "signing-in": "In attesa di Microsoft…",
+            "choosing": "Scegli dove girano i tuoi coworker.",
+            "creating": "Configurazione in corso…",
+            "connected": "I tuoi coworker possono girare su questo.",
+            "retry": "Qualcosa è andato storto. Riprova."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Ottieni un codice da Microsoft",
+        "approveStep": "Approvalo su Microsoft",
+        "getCode": "Ottieni il codice",
+        "gettingCode": "Ottengo il codice…",
+        "newCode": "Ottieni un nuovo codice",
+        "copyCode": "Copia il codice",
+        "enterCode": "Inseriscilo nella <link>pagina di Microsoft</link> e accedi con il tuo account di lavoro. Questa finestra lo rileva da sola.",
+        "opening": "Microsoft si sta aprendo in una nuova scheda",
+        "plans": "Funziona con una licenza Microsoft 365 Copilot a pagamento.",
+        "remarks": {
+            "connected": "I tuoi coworker possono girare su Copilot.",
+            "starting": "Sto ottenendo un codice",
+            "waiting": "In attesa di Microsoft",
+            "expired": "Quel codice è scaduto.",
+            "retry": "Riproviamo.",
+            "grabCode": "Prendi prima un codice."
         }
     }
 }

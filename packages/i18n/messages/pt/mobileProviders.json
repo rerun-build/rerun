@@ -102,7 +102,9 @@
         "keyOptional": "Chave de API (opcional)",
         "modelLabel": "Id do modelo",
         "keyPlaceholder": "Cole sua chave",
-        "connect": "Conectar"
+        "connect": "Conectar",
+        "azureEndpoint": "Endpoint",
+        "azureDeployments": "Implantações"
     },
     "modelSheet": {
         "title": "Selecionar modelo",
@@ -223,5 +225,17 @@
         "checking": "Verificando o código…",
         "paste": "Colar",
         "connect": "Conectar"
+    },
+    "microsoft": {
+        "codeStep": "Obtenha um código da Microsoft",
+        "approveStep": "Aprove-o na Microsoft",
+        "getCode": "Obter código",
+        "gettingCode": "Obtendo código…",
+        "getNewCode": "Obter um novo código",
+        "copyCode": "Copiar código",
+        "openMicrosoft": "Abrir Microsoft",
+        "enterHint": "Cole o código na página da Microsoft e entre com sua conta de trabalho. Esta tela detecta sozinha.",
+        "plans": "Funciona com uma licença paga do Microsoft 365 Copilot.",
+        "expired": "Esse código expirou. Obtenha um novo."
     }
 }

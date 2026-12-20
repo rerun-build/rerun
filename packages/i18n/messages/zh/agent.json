@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "只有此 Box 的管理员或经理可以更改",
         "creditPaused": "{brand} 积分已暂停",
-        "creditNotIncluded": "您的方案不含 {brand} 积分"
+        "creditNotIncluded": "您的方案不含 {brand} 积分",
+        "requestQuota": "请求配额"
     },
     "modelSelector": {
         "setUp": "设置模型",
@@ -688,6 +689,11 @@
                 "hint": "使用您的 Google 账号登录",
                 "nudge": "有 Google AI Pro 吗？"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "使用您的工作账号登录",
+                "nudge": "已有 Microsoft 365 Copilot？"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "使用你的 Kimi 账户登录",
@@ -703,6 +709,8 @@
             "openrouter": "所有模型",
             "grok": "SuperGrok",
             "antigravity": "Pro 或 Ultra",
+            "azure": "贵公司的预算",
+            "microsoft": "Business 或 Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "使用您已付费的套餐运行",

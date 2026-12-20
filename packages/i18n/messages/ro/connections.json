@@ -46,6 +46,14 @@
                 "title": "Google AI Pro sau Ultra",
                 "hint": "Conectați-vă cu contul Google"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Bugetul Azure al firmei"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Conectați-vă cu contul de serviciu"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Conectați-vă cu contul Kimi"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "Nu este inclus în planul ChatGPT",
             "notInGrokPlan": "Nu este inclus în planul Grok",
             "notInGooglePlan": "Nu este inclus în planul Google AI",
+            "azureNoQuota": "Nicio cotă pe abonamentul Azure",
+            "notInCopilotLicense": "Nu este în licența Copilot",
             "notInKimiPlan": "Nu este inclus în planul Kimi Code"
         },
         "pricePerMillion": "{input} intrare · {output} ieșire /M",
@@ -592,6 +602,73 @@
             "title": "Folosești {plan} în {brand}?",
             "titleMany": "Folosești planurile tale AI în {brand}?",
             "linked": "Planul tău AI conectat la {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Implementări",
+        "connect": "Conectați",
+        "endpointInvalid": "Lipiți endpoint-ul resursei Azure AI Foundry.",
+        "limits": "Limite",
+        "perMinute": "{requests} solicitări · {tokens} tokeni pe minut",
+        "noQuota": "Încă nicio cotă",
+        "requestQuota": "Cotă de solicitări",
+        "addHint": "O implementare făcută de atunci în Azure AI Foundry.",
+        "deploymentPlaceholder": "numele implementării",
+        "addDeployment": "Adăugați o implementare",
+        "signInStep": "Conectați-vă cu Microsoft",
+        "signIn": "Conectați-vă cu Microsoft",
+        "pickStep": "Abonament și modele",
+        "createStep": "Creați",
+        "subscription": "Abonament",
+        "resource": "Resursă",
+        "newResource": "Resursă nouă, Sweden Central (UE)",
+        "models": "Modele",
+        "anyRegion": "Poate rula în afara UE",
+        "alreadyDeployed": "Deja implementat",
+        "create": "Creați",
+        "useKey": "Folosiți un endpoint și o cheie",
+        "useMicrosoft": "Conectați-vă cu Microsoft",
+        "signInFailed": "Conectarea cu Microsoft nu s-a încheiat.",
+        "setupFailed": "Azure nu a putut încheia configurarea.",
+        "partner": {
+            "organization": "Organizație",
+            "country": "Țară",
+            "industry": "Domeniu"
+        },
+        "progress": {
+            "creating": "Se creează {name}",
+            "reused": "Se folosește {name}",
+            "deployed": "{model} implementat",
+            "notDeployed": "{model} neimplementat: {reason}",
+            "tooSlow": "Azure durează prea mult. Reîncercați peste câteva minute."
+        },
+        "remarks": {
+            "idle": "Conectați-vă cu contul abonamentului Azure.",
+            "signing-in": "Se așteaptă Microsoft…",
+            "choosing": "Alegeți unde rulează coworkerii.",
+            "creating": "Se configurează…",
+            "connected": "Coworkerii dumneavoastră pot rula pe el.",
+            "retry": "A apărut o eroare. Reîncercați."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Obțineți un cod de la Microsoft",
+        "approveStep": "Aprobați-l pe Microsoft",
+        "getCode": "Obțineți codul",
+        "gettingCode": "Se obține codul…",
+        "newCode": "Obțineți un cod nou",
+        "copyCode": "Copiați codul",
+        "enterCode": "Introduceți-l pe <link>pagina Microsoft</link> și conectați-vă cu contul de serviciu. Această fereastră îl preia automat.",
+        "opening": "Microsoft se deschide într-o filă nouă",
+        "plans": "Funcționează cu o licență Microsoft 365 Copilot plătită.",
+        "remarks": {
+            "connected": "Coworkerii dumneavoastră pot rula pe Copilot.",
+            "starting": "Obțin un cod",
+            "waiting": "Aștept Microsoft",
+            "expired": "Codul a expirat.",
+            "retry": "Să încercăm din nou.",
+            "grabCode": "Mai întâi obțineți un cod."
         }
     }
 }

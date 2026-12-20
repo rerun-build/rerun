@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Змінити це може лише адміністратор або менеджер цього Box",
         "creditPaused": "Кредити {brand} призупинено",
-        "creditNotIncluded": "Ваш план не містить кредитів {brand}"
+        "creditNotIncluded": "Ваш план не містить кредитів {brand}",
+        "requestQuota": "Квота запитів"
     },
     "modelSelector": {
         "setUp": "Налаштувати модель",
@@ -688,6 +689,11 @@
                 "hint": "Увійдіть з акаунтом Google",
                 "nudge": "Маєте Google AI Pro?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Увійдіть робочим обліковим записом",
+                "nudge": "Є Microsoft 365 Copilot?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Увійдіть з акаунтом Kimi",
@@ -703,6 +709,8 @@
             "openrouter": "Усі моделі",
             "grok": "SuperGrok",
             "antigravity": "Pro або Ultra",
+            "azure": "Бюджет вашої компанії",
+            "microsoft": "Business або Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "Працюйте на плані, за який уже платите",

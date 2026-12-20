@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Bunu yalnızca bu Box'ın yöneticisi veya sorumlusu değiştirebilir",
         "creditPaused": "{brand} kredileri duraklatıldı",
-        "creditNotIncluded": "Planınız {brand} kredisi içermiyor"
+        "creditNotIncluded": "Planınız {brand} kredisi içermiyor",
+        "requestQuota": "İstek kotası"
     },
     "modelSelector": {
         "setUp": "Model kur",
@@ -688,6 +689,11 @@
                 "hint": "Google hesabınızla giriş yapın",
                 "nudge": "Google AI Pro'nuz var mı?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Çalışma hesabınızla oturum açın",
+                "nudge": "Microsoft 365 Copilot var mı?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Kimi hesabınızla giriş yapın",
@@ -703,6 +709,8 @@
             "openrouter": "Tüm modeller",
             "grok": "SuperGrok",
             "antigravity": "Pro veya Ultra",
+            "azure": "Şirketinizin bütçesi",
+            "microsoft": "Business veya Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "Zaten ödediğiniz planla çalıştırın",

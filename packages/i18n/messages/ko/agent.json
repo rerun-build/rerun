@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "이 Box의 관리자나 매니저만 바꿀 수 있어요",
         "creditPaused": "{brand} 크레딧이 일시 중지됐어요",
-        "creditNotIncluded": "요금제에 {brand} 크레딧이 포함돼 있지 않아요"
+        "creditNotIncluded": "요금제에 {brand} 크레딧이 포함돼 있지 않아요",
+        "requestQuota": "요청 할당량"
     },
     "modelSelector": {
         "setUp": "모델 설정",
@@ -688,6 +689,11 @@
                 "hint": "Google 계정으로 로그인",
                 "nudge": "Google AI Pro를 쓰고 있나요?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "회사 계정으로 로그인",
+                "nudge": "Microsoft 365 Copilot을 쓰고 있나요?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Kimi 계정으로 로그인",
@@ -703,6 +709,8 @@
             "openrouter": "모든 모델",
             "grok": "SuperGrok",
             "antigravity": "Pro 또는 Ultra",
+            "azure": "회사 예산",
+            "microsoft": "Business 또는 Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "이미 결제 중인 요금제로 실행",

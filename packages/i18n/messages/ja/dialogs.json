@@ -807,6 +807,7 @@
             "codex": "ChatGPT PlusまたはPro",
             "grok": "SuperGrok",
             "antigravity": "Google AI",
+            "microsoft": "Microsoft 365 Copilot",
             "kimi": "Kimi Code"
         },
         "arguments": {

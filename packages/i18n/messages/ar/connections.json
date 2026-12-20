@@ -46,6 +46,14 @@
                 "title": "Google AI Pro أو Ultra",
                 "hint": "سجّل الدخول بحساب Google"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "ميزانية Azure في شركتك"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "سجّل الدخول بحسابك في العمل"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "سجّل الدخول بحساب Kimi الخاص بك"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "غير متاح في اشتراك ChatGPT",
             "notInGrokPlan": "غير مشمول في اشتراك Grok الخاص بك",
             "notInGooglePlan": "غير مشمول في خطة Google AI الخاصة بك",
+            "azureNoQuota": "لا توجد حصة في اشتراك Azure لديك",
+            "notInCopilotLicense": "غير مشمول في ترخيص Copilot لديك",
             "notInKimiPlan": "غير مشمول في اشتراك Kimi Code الخاص بك"
         },
         "pricePerMillion": "{input} إدخال · {output} إخراج /مليون",
@@ -592,6 +602,73 @@
             "title": "استخدام {plan} في {brand}؟",
             "titleMany": "استخدام خطط الذكاء الاصطناعي في {brand}؟",
             "linked": "خطة الذكاء الاصطناعي مرتبطة بـ {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "نقطة النهاية",
+        "deployments": "عمليات النشر",
+        "connect": "اتصال",
+        "endpointInvalid": "الصق نقطة نهاية مورد Azure AI Foundry لديك.",
+        "limits": "الحدود",
+        "perMinute": "{requests} طلب · {tokens} رمز في الدقيقة",
+        "noQuota": "لا توجد حصة بعد",
+        "requestQuota": "حصة الطلبات",
+        "addHint": "عملية نشر تمت في Azure AI Foundry منذ ذلك الحين.",
+        "deploymentPlaceholder": "اسم عملية النشر",
+        "addDeployment": "أضف عملية نشر",
+        "signInStep": "سجّل الدخول بحساب Microsoft",
+        "signIn": "سجّل الدخول بحساب Microsoft",
+        "pickStep": "الاشتراك والنماذج",
+        "createStep": "إنشاء",
+        "subscription": "الاشتراك",
+        "resource": "المورد",
+        "newResource": "مورد جديد، Sweden Central (الاتحاد الأوروبي)",
+        "models": "النماذج",
+        "anyRegion": "قد يعمل خارج الاتحاد الأوروبي",
+        "alreadyDeployed": "تم نشره مسبقًا",
+        "create": "إنشاء",
+        "useKey": "استخدم نقطة نهاية ومفتاحًا",
+        "useMicrosoft": "سجّل الدخول بحساب Microsoft",
+        "signInFailed": "لم يكتمل تسجيل الدخول إلى Microsoft.",
+        "setupFailed": "تعذّر على Azure إكمال الإعداد.",
+        "partner": {
+            "organization": "المؤسسة",
+            "country": "البلد",
+            "industry": "المجال"
+        },
+        "progress": {
+            "creating": "جارٍ إنشاء {name}",
+            "reused": "جارٍ استخدام {name}",
+            "deployed": "تم نشر {model}",
+            "notDeployed": "لم يتم نشر {model}: {reason}",
+            "tooSlow": "Azure يستغرق وقتًا طويلًا. حاول مرة أخرى بعد بضع دقائق."
+        },
+        "remarks": {
+            "idle": "سجّل الدخول بحساب اشتراك Azure لديك.",
+            "signing-in": "في انتظار Microsoft…",
+            "choosing": "اختر مكان تشغيل زملائك.",
+            "creating": "جارٍ الإعداد…",
+            "connected": "يمكن لزملائك العمل عليه.",
+            "retry": "حدث خطأ ما. حاول مرة أخرى."
+        }
+    },
+    "microsoft": {
+        "codeStep": "احصل على رمز من Microsoft",
+        "approveStep": "وافق عليه في Microsoft",
+        "getCode": "احصل على الرمز",
+        "gettingCode": "جارٍ الحصول على الرمز…",
+        "newCode": "احصل على رمز جديد",
+        "copyCode": "انسخ الرمز",
+        "enterCode": "أدخله في <link>صفحة Microsoft</link> وسجّل الدخول بحسابك في العمل. ستلتقط هذه النافذة ذلك تلقائيًا.",
+        "opening": "يتم فتح Microsoft في علامة تبويب جديدة",
+        "plans": "يعمل مع ترخيص مدفوع لـ Microsoft 365 Copilot.",
+        "remarks": {
+            "connected": "يمكن لزملائك العمل على Copilot.",
+            "starting": "جارٍ الحصول على رمز",
+            "waiting": "في انتظار Microsoft",
+            "expired": "انتهت صلاحية هذا الرمز.",
+            "retry": "لنحاول مرة أخرى.",
+            "grabCode": "احصل على رمز أولًا."
         }
     }
 }

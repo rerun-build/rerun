@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Solo un admin o un manager de esta Box puede cambiar esto",
         "creditPaused": "Los créditos de {brand} están en pausa",
-        "creditNotIncluded": "Tu plan no incluye créditos de {brand}"
+        "creditNotIncluded": "Tu plan no incluye créditos de {brand}",
+        "requestQuota": "Cuota de solicitudes"
     },
     "modelSelector": {
         "setUp": "Configura un modelo",
@@ -688,6 +689,11 @@
                 "hint": "Inicia sesión con tu cuenta de Google",
                 "nudge": "¿Tienes Google AI Pro?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Inicia sesión con tu cuenta de trabajo",
+                "nudge": "¿Tienes Microsoft 365 Copilot?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Inicia sesión con tu cuenta de Kimi",
@@ -703,6 +709,8 @@
             "openrouter": "Todos los modelos",
             "grok": "SuperGrok",
             "antigravity": "Pro o Ultra",
+            "azure": "El presupuesto de tu empresa",
+            "microsoft": "Business o Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "Usa el plan que ya pagas",

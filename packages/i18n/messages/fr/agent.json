@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Seul un admin ou un manager de cette Box peut modifier ceci",
         "creditPaused": "Les crédits {brand} sont en pause",
-        "creditNotIncluded": "Votre forfait n’inclut aucun crédit {brand}"
+        "creditNotIncluded": "Votre forfait n’inclut aucun crédit {brand}",
+        "requestQuota": "Quota de requêtes"
     },
     "modelSelector": {
         "setUp": "Configurer un modèle",
@@ -688,6 +689,11 @@
                 "hint": "Connectez-vous avec votre compte Google",
                 "nudge": "Vous avez Google AI Pro ?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Via votre compte pro",
+                "nudge": "Vous avez Microsoft 365 Copilot ?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Connectez-vous avec votre compte Kimi",
@@ -703,6 +709,8 @@
             "openrouter": "Tous les modèles",
             "grok": "SuperGrok",
             "antigravity": "Pro ou Ultra",
+            "azure": "Le budget de votre entreprise",
+            "microsoft": "Business ou Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "Utilisez l'abonnement que vous payez déjà",

@@ -46,6 +46,14 @@
                 "title": "Google AI Pro или Ultra",
                 "hint": "Войдите через аккаунт Google"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Бюджет Azure вашей компании"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Войдите с рабочим аккаунтом"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Войдите через аккаунт Kimi"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "Нет в вашем тарифе ChatGPT",
             "notInGrokPlan": "Нет в вашем тарифе Grok",
             "notInGooglePlan": "Нет в вашем тарифе Google AI",
+            "azureNoQuota": "Нет квоты в вашей подписке Azure",
+            "notInCopilotLicense": "Нет в вашей лицензии Copilot",
             "notInKimiPlan": "Нет в вашем тарифе Kimi Code"
         },
         "pricePerMillion": "{input} вход · {output} выход /млн",
@@ -592,6 +602,73 @@
             "title": "Использовать {plan} в {brand}?",
             "titleMany": "Использовать ваши ИИ-подписки в {brand}?",
             "linked": "Ваша ИИ-подписка подключена к {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Эндпоинт",
+        "deployments": "Развёртывания",
+        "connect": "Подключить",
+        "endpointInvalid": "Вставьте эндпоинт вашего ресурса Azure AI Foundry.",
+        "limits": "Лимиты",
+        "perMinute": "Запросов: {requests} · токенов: {tokens} в минуту",
+        "noQuota": "Квоты пока нет",
+        "requestQuota": "Квота запросов",
+        "addHint": "Развёртывание, созданное в Azure AI Foundry позже.",
+        "deploymentPlaceholder": "название развёртывания",
+        "addDeployment": "Добавить развёртывание",
+        "signInStep": "Войти через Microsoft",
+        "signIn": "Войти через Microsoft",
+        "pickStep": "Подписка и модели",
+        "createStep": "Создать",
+        "subscription": "Подписка",
+        "resource": "Ресурс",
+        "newResource": "Новый ресурс, Sweden Central (ЕС)",
+        "models": "Модели",
+        "anyRegion": "Может работать за пределами ЕС",
+        "alreadyDeployed": "Уже развёрнуто",
+        "create": "Создать",
+        "useKey": "Использовать эндпоинт и ключ",
+        "useMicrosoft": "Войти через Microsoft",
+        "signInFailed": "Вход через Microsoft не завершён.",
+        "setupFailed": "Azure не смог завершить настройку.",
+        "partner": {
+            "organization": "Организация",
+            "country": "Страна",
+            "industry": "Отрасль"
+        },
+        "progress": {
+            "creating": "Создаём {name}",
+            "reused": "Используем {name}",
+            "deployed": "Развёрнуто: {model}",
+            "notDeployed": "Не развёрнуто: {model}. Причина: {reason}",
+            "tooSlow": "Azure отвечает слишком долго. Попробуйте ещё раз через несколько минут."
+        },
+        "remarks": {
+            "idle": "Войдите с аккаунтом вашей подписки Azure.",
+            "signing-in": "Ждём Microsoft…",
+            "choosing": "Выберите, где работают ваши коллеги.",
+            "creating": "Настраиваем…",
+            "connected": "Ваши коллеги могут работать на этом.",
+            "retry": "Что-то пошло не так. Попробуйте ещё раз."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Получите код от Microsoft",
+        "approveStep": "Подтвердите его на сайте Microsoft",
+        "getCode": "Получить код",
+        "gettingCode": "Получаем код…",
+        "newCode": "Получить новый код",
+        "copyCode": "Скопировать код",
+        "enterCode": "Введите его на <link>странице Microsoft</link> и войдите с рабочим аккаунтом. Это окно подхватит результат само.",
+        "opening": "Microsoft открывается в новой вкладке",
+        "plans": "Работает с платной лицензией Microsoft 365 Copilot.",
+        "remarks": {
+            "connected": "Ваши коллеги могут работать на Copilot.",
+            "starting": "Получаю код",
+            "waiting": "Жду Microsoft",
+            "expired": "Код истёк.",
+            "retry": "Попробуем ещё раз.",
+            "grabCode": "Сначала возьмите код."
         }
     }
 }

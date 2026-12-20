@@ -102,7 +102,9 @@
         "keyOptional": "API-Schlüssel (optional)",
         "modelLabel": "Modell-ID",
         "keyPlaceholder": "Schlüssel einfügen",
-        "connect": "Verbinden"
+        "connect": "Verbinden",
+        "azureEndpoint": "Endpunkt",
+        "azureDeployments": "Bereitstellungen"
     },
     "modelSheet": {
         "title": "Modell auswählen",
@@ -223,5 +225,17 @@
         "checking": "Code wird geprüft…",
         "paste": "Einfügen",
         "connect": "Verbinden"
+    },
+    "microsoft": {
+        "codeStep": "Hol dir einen Code von Microsoft",
+        "approveStep": "Bestätige ihn bei Microsoft",
+        "getCode": "Code holen",
+        "gettingCode": "Code wird geholt…",
+        "getNewCode": "Neuen Code holen",
+        "copyCode": "Code kopieren",
+        "openMicrosoft": "Microsoft öffnen",
+        "enterHint": "Füge den Code auf der Seite von Microsoft ein und melde dich mit deinem Arbeitskonto an. Dieser Bildschirm erkennt es von selbst.",
+        "plans": "Mit kostenpflichtiger Microsoft 365 Copilot-Lizenz.",
+        "expired": "Dieser Code ist abgelaufen. Neuen holen."
     }
 }

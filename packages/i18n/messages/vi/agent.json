@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Chỉ quản trị viên hoặc người quản lý của Box này mới có thể thay đổi",
         "creditPaused": "Credit {brand} đang tạm dừng",
-        "creditNotIncluded": "Gói của bạn không bao gồm credit {brand}"
+        "creditNotIncluded": "Gói của bạn không bao gồm credit {brand}",
+        "requestQuota": "Hạn mức yêu cầu"
     },
     "modelSelector": {
         "setUp": "Thiết lập model",
@@ -688,6 +689,11 @@
                 "hint": "Đăng nhập bằng tài khoản Google của bạn",
                 "nudge": "Bạn có Google AI Pro?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Đăng nhập bằng tài khoản công việc của bạn",
+                "nudge": "Bạn có Microsoft 365 Copilot?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Đăng nhập bằng tài khoản Kimi của bạn",
@@ -703,6 +709,8 @@
             "openrouter": "Mọi model",
             "grok": "SuperGrok",
             "antigravity": "Pro hoặc Ultra",
+            "azure": "Ngân sách của công ty bạn",
+            "microsoft": "Business hoặc Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "Chạy bằng gói bạn đã trả tiền",

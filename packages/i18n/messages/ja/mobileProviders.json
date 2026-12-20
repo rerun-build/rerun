@@ -102,7 +102,9 @@
         "keyOptional": "APIキー（任意）",
         "modelLabel": "モデルID",
         "keyPlaceholder": "キーを貼り付け",
-        "connect": "接続"
+        "connect": "接続",
+        "azureEndpoint": "エンドポイント",
+        "azureDeployments": "デプロイ"
     },
     "modelSheet": {
         "title": "モデルを選択",
@@ -223,5 +225,17 @@
         "checking": "コードを確認中…",
         "paste": "貼り付け",
         "connect": "接続"
+    },
+    "microsoft": {
+        "codeStep": "Microsoftからコードを取得",
+        "approveStep": "Microsoftで承認",
+        "getCode": "コードを取得",
+        "gettingCode": "コードを取得中…",
+        "getNewCode": "新しいコードを取得",
+        "copyCode": "コードをコピー",
+        "openMicrosoft": "Microsoftを開く",
+        "enterHint": "Microsoftのページにコードを貼り付け、職場のアカウントでサインインしてください。この画面は自動で検知します。",
+        "plans": "有料のMicrosoft 365 Copilotライセンスで利用できます。",
+        "expired": "コードの期限が切れました。新しいコードを取得してください。"
     }
 }

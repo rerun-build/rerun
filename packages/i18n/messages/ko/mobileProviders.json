@@ -102,7 +102,9 @@
         "keyOptional": "API 키(선택 사항)",
         "modelLabel": "모델 ID",
         "keyPlaceholder": "키를 붙여 넣으세요",
-        "connect": "연결"
+        "connect": "연결",
+        "azureEndpoint": "엔드포인트",
+        "azureDeployments": "배포"
     },
     "modelSheet": {
         "title": "모델 선택",
@@ -223,5 +225,17 @@
         "checking": "코드를 확인하는 중…",
         "paste": "붙여 넣기",
         "connect": "연결"
+    },
+    "microsoft": {
+        "codeStep": "Microsoft에서 코드 받기",
+        "approveStep": "Microsoft에서 승인",
+        "getCode": "코드 받기",
+        "gettingCode": "코드를 받는 중…",
+        "getNewCode": "새 코드 받기",
+        "copyCode": "코드 복사",
+        "openMicrosoft": "Microsoft 열기",
+        "enterHint": "Microsoft 페이지에 코드를 붙여 넣고 회사 계정으로 로그인하세요. 이 화면이 자동으로 인식해요.",
+        "plans": "유료 Microsoft 365 Copilot 라이선스에서 작동해요.",
+        "expired": "코드가 만료되었어요. 새 코드를 받으세요."
     }
 }

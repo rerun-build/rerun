@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Alleen een admin of een manager van deze Box kan dit wijzigen",
         "creditPaused": "{brand}-credits zijn gepauzeerd",
-        "creditNotIncluded": "Je abonnement bevat geen {brand}-credits"
+        "creditNotIncluded": "Je abonnement bevat geen {brand}-credits",
+        "requestQuota": "Aanvraaglimiet"
     },
     "modelSelector": {
         "setUp": "Model instellen",
@@ -688,6 +689,11 @@
                 "hint": "Log in met je Google-account",
                 "nudge": "Heb je Google AI Pro?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Log in met je werkaccount",
+                "nudge": "Heb je Microsoft 365 Copilot?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Log in met je Kimi-account",
@@ -703,6 +709,8 @@
             "openrouter": "Elk model",
             "grok": "SuperGrok",
             "antigravity": "Pro of Ultra",
+            "azure": "Het budget van je bedrijf",
+            "microsoft": "Business of Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "Draai op het abonnement waarvoor je al betaalt",

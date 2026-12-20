@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Это может изменить только администратор или менеджер этого Box",
         "creditPaused": "Кредиты {brand} приостановлены",
-        "creditNotIncluded": "В вашем тарифе нет кредитов {brand}"
+        "creditNotIncluded": "В вашем тарифе нет кредитов {brand}",
+        "requestQuota": "Квота запросов"
     },
     "modelSelector": {
         "setUp": "Настроить модель",
@@ -688,6 +689,11 @@
                 "hint": "Войдите через аккаунт Google",
                 "nudge": "Есть Google AI Pro?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Войдите с рабочим аккаунтом",
+                "nudge": "Есть Microsoft 365 Copilot?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Войдите через аккаунт Kimi",
@@ -703,6 +709,8 @@
             "openrouter": "Все модели",
             "grok": "SuperGrok",
             "antigravity": "Pro или Ultra",
+            "azure": "Бюджет вашей компании",
+            "microsoft": "Business или Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "Работайте на подписке, за которую уже платите",

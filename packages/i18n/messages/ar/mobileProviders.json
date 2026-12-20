@@ -102,7 +102,9 @@
         "keyOptional": "مفتاح API (اختياري)",
         "modelLabel": "معرّف النموذج",
         "keyPlaceholder": "الصق مفتاحك",
-        "connect": "ربط"
+        "connect": "ربط",
+        "azureEndpoint": "نقطة النهاية",
+        "azureDeployments": "عمليات النشر"
     },
     "modelSheet": {
         "title": "اختر النموذج",
@@ -223,5 +225,17 @@
         "checking": "جارٍ التحقق من الرمز…",
         "paste": "لصق",
         "connect": "ربط"
+    },
+    "microsoft": {
+        "codeStep": "احصل على رمز من Microsoft",
+        "approveStep": "وافق عليه في Microsoft",
+        "getCode": "احصل على الرمز",
+        "gettingCode": "جارٍ الحصول على الرمز…",
+        "getNewCode": "احصل على رمز جديد",
+        "copyCode": "انسخ الرمز",
+        "openMicrosoft": "افتح Microsoft",
+        "enterHint": "الصق الرمز في صفحة Microsoft وسجّل الدخول بحسابك في العمل. ستلتقط هذه الشاشة ذلك تلقائيًا.",
+        "plans": "يعمل مع ترخيص مدفوع لـ Microsoft 365 Copilot.",
+        "expired": "انتهت صلاحية هذا الرمز. احصل على رمز جديد."
     }
 }

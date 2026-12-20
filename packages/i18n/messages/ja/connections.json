@@ -46,6 +46,14 @@
                 "title": "Google AI ProまたはUltra",
                 "hint": "Googleアカウントでサインイン"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "会社のAzure予算"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "職場のアカウントでサインイン"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Kimiアカウントでサインイン"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "ご利用のChatGPTプランには含まれていません",
             "notInGrokPlan": "ご利用のGrokプランには含まれていません",
             "notInGooglePlan": "ご利用のGoogle AIプランには含まれていません",
+            "azureNoQuota": "Azureサブスクリプションにクォータがありません",
+            "notInCopilotLicense": "Copilotライセンスに含まれていません",
             "notInKimiPlan": "ご利用のKimi Codeプランには含まれていません"
         },
         "pricePerMillion": "入力{input} · 出力{output} /M",
@@ -592,6 +602,73 @@
             "title": "{brand} で {plan} を使いますか？",
             "titleMany": "{brand} で AI プランを使いますか？",
             "linked": "{brand} に接続された AI プラン"
+        }
+    },
+    "azure": {
+        "endpoint": "エンドポイント",
+        "deployments": "デプロイ",
+        "connect": "接続",
+        "endpointInvalid": "Azure AI Foundryリソースのエンドポイントを貼り付けてください。",
+        "limits": "上限",
+        "perMinute": "1分あたり{requests}リクエスト · {tokens}トークン",
+        "noQuota": "クォータなし",
+        "requestQuota": "リクエストクォータ",
+        "addHint": "それ以降にAzure AI Foundryで作成したデプロイです。",
+        "deploymentPlaceholder": "デプロイ名",
+        "addDeployment": "デプロイを追加",
+        "signInStep": "Microsoftでサインイン",
+        "signIn": "Microsoftでサインイン",
+        "pickStep": "サブスクリプションとモデル",
+        "createStep": "作成",
+        "subscription": "サブスクリプション",
+        "resource": "リソース",
+        "newResource": "新しいリソース、Sweden Central（EU）",
+        "models": "モデル",
+        "anyRegion": "EU域外で実行される場合があります",
+        "alreadyDeployed": "デプロイ済み",
+        "create": "作成",
+        "useKey": "エンドポイントとキーを使う",
+        "useMicrosoft": "Microsoftでサインイン",
+        "signInFailed": "Microsoftのサインインが完了しませんでした。",
+        "setupFailed": "Azureがセットアップを完了できませんでした。",
+        "partner": {
+            "organization": "組織",
+            "country": "国",
+            "industry": "業種"
+        },
+        "progress": {
+            "creating": "{name}を作成中",
+            "reused": "{name}を使用中",
+            "deployed": "{model}をデプロイしました",
+            "notDeployed": "{model}はデプロイされませんでした：{reason}",
+            "tooSlow": "Azureの処理に時間がかかっています。数分後にもう一度お試しください。"
+        },
+        "remarks": {
+            "idle": "Azureサブスクリプションのアカウントでサインインしてください。",
+            "signing-in": "Microsoftを待っています…",
+            "choosing": "コワーカーの実行先を選んでください。",
+            "creating": "セットアップ中…",
+            "connected": "コワーカーをこの環境で実行できます。",
+            "retry": "問題が発生しました。もう一度お試しください。"
+        }
+    },
+    "microsoft": {
+        "codeStep": "Microsoftからコードを取得",
+        "approveStep": "Microsoftで承認",
+        "getCode": "コードを取得",
+        "gettingCode": "コードを取得中…",
+        "newCode": "新しいコードを取得",
+        "copyCode": "コードをコピー",
+        "enterCode": "<link>Microsoftのページ</link>でコードを入力し、職場のアカウントでサインインしてください。このウィンドウが自動で検知します。",
+        "opening": "Microsoftを新しいタブで開いています",
+        "plans": "有料のMicrosoft 365 Copilotライセンスで利用できます。",
+        "remarks": {
+            "connected": "コワーカーをCopilotで実行できます。",
+            "starting": "コードを取得しています",
+            "waiting": "Microsoftを待っています",
+            "expired": "そのコードは期限切れです。",
+            "retry": "もう一度試しましょう。",
+            "grabCode": "まずはコードを取得しましょう。"
         }
     }
 }

@@ -46,6 +46,14 @@
                 "title": "Google AI Pro of Ultra",
                 "hint": "Log in met je Google-account"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Het Azure-budget van je bedrijf"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Log in met je werkaccount"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Log in met je Kimi-account"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "Niet in je ChatGPT-abonnement",
             "notInGrokPlan": "Niet in je Grok-abonnement",
             "notInGooglePlan": "Niet in je Google AI-abonnement",
+            "azureNoQuota": "Geen quotum op je Azure-abonnement",
+            "notInCopilotLicense": "Niet in je Copilot-licentie",
             "notInKimiPlan": "Niet in je Kimi Code-abonnement"
         },
         "pricePerMillion": "{input} in · {output} uit /M",
@@ -592,6 +602,73 @@
             "title": "{plan} in {brand} gebruiken?",
             "titleMany": "Je AI-abonnementen in {brand} gebruiken?",
             "linked": "Je AI-abonnement gekoppeld aan {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Deployments",
+        "connect": "Verbinden",
+        "endpointInvalid": "Plak het endpoint van je Azure AI Foundry-resource.",
+        "limits": "Limieten",
+        "perMinute": "{requests} aanvragen · {tokens} tokens per minuut",
+        "noQuota": "Nog geen quotum",
+        "requestQuota": "Aanvraaglimiet",
+        "addHint": "Een deployment die sindsdien in Azure AI Foundry is gemaakt.",
+        "deploymentPlaceholder": "naam van deployment",
+        "addDeployment": "Deployment toevoegen",
+        "signInStep": "Inloggen met Microsoft",
+        "signIn": "Inloggen met Microsoft",
+        "pickStep": "Abonnement en modellen",
+        "createStep": "Aanmaken",
+        "subscription": "Abonnement",
+        "resource": "Resource",
+        "newResource": "Nieuwe resource, Sweden Central (EU)",
+        "models": "Modellen",
+        "anyRegion": "Kan buiten de EU draaien",
+        "alreadyDeployed": "Al gedeployed",
+        "create": "Aanmaken",
+        "useKey": "Gebruik een endpoint en een sleutel",
+        "useMicrosoft": "Inloggen met Microsoft",
+        "signInFailed": "De Microsoft-login is niet voltooid.",
+        "setupFailed": "Azure kon de installatie niet voltooien.",
+        "partner": {
+            "organization": "Organisatie",
+            "country": "Land",
+            "industry": "Branche"
+        },
+        "progress": {
+            "creating": "{name} aanmaken",
+            "reused": "{name} gebruiken",
+            "deployed": "{model} gedeployed",
+            "notDeployed": "{model} niet gedeployed: {reason}",
+            "tooSlow": "Azure doet er te lang over. Probeer het over een paar minuten opnieuw."
+        },
+        "remarks": {
+            "idle": "Log in met het account van je Azure-abonnement.",
+            "signing-in": "Wachten op Microsoft…",
+            "choosing": "Kies waar je coworkers draaien.",
+            "creating": "Bezig met instellen…",
+            "connected": "Je coworkers kunnen erop draaien.",
+            "retry": "Er ging iets mis. Probeer het opnieuw."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Haal een code op bij Microsoft",
+        "approveStep": "Keur hem goed bij Microsoft",
+        "getCode": "Code ophalen",
+        "gettingCode": "Code ophalen…",
+        "newCode": "Nieuwe code ophalen",
+        "copyCode": "Code kopiëren",
+        "enterCode": "Vul hem in op <link>de pagina van Microsoft</link> en log in met je werkaccount. Dit venster pikt het vanzelf op.",
+        "opening": "Microsoft opent in een nieuw tabblad",
+        "plans": "Werkt met een betaalde Microsoft 365 Copilot-licentie.",
+        "remarks": {
+            "connected": "Je coworkers kunnen op Copilot draaien.",
+            "starting": "Code ophalen",
+            "waiting": "Wachten op Microsoft",
+            "expired": "Die code is verlopen.",
+            "retry": "Nog een poging.",
+            "grabCode": "Haal eerst een code op."
         }
     }
 }

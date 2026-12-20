@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "Doar un administrator sau un manager al acestui Box poate modifica această setare",
         "creditPaused": "Creditele {brand} sunt suspendate",
-        "creditNotIncluded": "Planul dumneavoastră nu include credite {brand}"
+        "creditNotIncluded": "Planul dumneavoastră nu include credite {brand}",
+        "requestQuota": "Cotă de solicitări"
     },
     "modelSelector": {
         "setUp": "Configurați un model",
@@ -688,6 +689,11 @@
                 "hint": "Conectați-vă cu contul Google",
                 "nudge": "Aveți Google AI Pro?"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "Conectați-vă cu contul de serviciu",
+                "nudge": "Aveți Microsoft 365 Copilot?"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "Conectați-vă cu contul Kimi",
@@ -703,6 +709,8 @@
             "openrouter": "Toate modelele",
             "grok": "SuperGrok",
             "antigravity": "Pro sau Ultra",
+            "azure": "Bugetul companiei dumneavoastră",
+            "microsoft": "Business sau Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "Folosiți abonamentul pe care îl plătiți deja",

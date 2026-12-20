@@ -102,7 +102,9 @@
         "keyOptional": "API 金鑰（選填）",
         "modelLabel": "模型 ID",
         "keyPlaceholder": "貼上您的金鑰",
-        "connect": "連線"
+        "connect": "連線",
+        "azureEndpoint": "端點",
+        "azureDeployments": "部署"
     },
     "modelSheet": {
         "title": "選擇模型",
@@ -223,5 +225,17 @@
         "checking": "正在檢查代碼…",
         "paste": "貼上",
         "connect": "連線"
+    },
+    "microsoft": {
+        "codeStep": "從 Microsoft 取得代碼",
+        "approveStep": "在 Microsoft 上核准",
+        "getCode": "取得代碼",
+        "gettingCode": "正在取得代碼…",
+        "getNewCode": "取得新代碼",
+        "copyCode": "複製代碼",
+        "openMicrosoft": "開啟 Microsoft",
+        "enterHint": "在 Microsoft 頁面上貼上代碼並使用您的工作帳號登入。此畫面會自動偵測。",
+        "plans": "適用於付費的 Microsoft 365 Copilot 授權。",
+        "expired": "這組代碼已過期。請取得新代碼。"
     }
 }

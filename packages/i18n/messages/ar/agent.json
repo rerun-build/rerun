@@ -628,7 +628,8 @@
     "modelsShared": {
         "boxManageReason": "يمكن للمسؤول أو مدير هذا Box فقط تغيير هذا",
         "creditPaused": "رصيد {brand} متوقف",
-        "creditNotIncluded": "لا يتضمن اشتراكك أي رصيد {brand}"
+        "creditNotIncluded": "لا يتضمن اشتراكك أي رصيد {brand}",
+        "requestQuota": "حصة الطلبات"
     },
     "modelSelector": {
         "setUp": "إعداد نموذج",
@@ -688,6 +689,11 @@
                 "hint": "سجّل الدخول بحساب Google",
                 "nudge": "هل لديك Google AI Pro؟"
             },
+            "microsoft": {
+                "plan": "Microsoft 365 Copilot",
+                "hint": "سجّل الدخول بحسابك في العمل",
+                "nudge": "هل لديك Microsoft 365 Copilot؟"
+            },
             "kimi": {
                 "plan": "Kimi Code",
                 "hint": "سجّل الدخول بحساب Kimi الخاص بك",
@@ -703,6 +709,8 @@
             "openrouter": "كل النماذج",
             "grok": "SuperGrok",
             "antigravity": "Pro أو Ultra",
+            "azure": "ميزانية شركتك",
+            "microsoft": "Business أو Enterprise",
             "kimi": "Kimi Code"
         },
         "pitchHeading": "اعمل على الخطة التي تدفع مقابلها بالفعل",

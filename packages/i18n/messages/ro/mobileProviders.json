@@ -102,7 +102,9 @@
         "keyOptional": "Cheie API (opțională)",
         "modelLabel": "ID model",
         "keyPlaceholder": "Lipiți cheia",
-        "connect": "Conectați"
+        "connect": "Conectați",
+        "azureEndpoint": "Endpoint",
+        "azureDeployments": "Implementări"
     },
     "modelSheet": {
         "title": "Alegeți modelul",
@@ -223,5 +225,17 @@
         "checking": "Se verifică codul…",
         "paste": "Lipiți",
         "connect": "Conectați"
+    },
+    "microsoft": {
+        "codeStep": "Obțineți un cod de la Microsoft",
+        "approveStep": "Aprobați-l pe Microsoft",
+        "getCode": "Obțineți codul",
+        "gettingCode": "Se obține codul…",
+        "getNewCode": "Obțineți un cod nou",
+        "copyCode": "Copiați codul",
+        "openMicrosoft": "Deschideți Microsoft",
+        "enterHint": "Lipiți codul pe pagina Microsoft și conectați-vă cu contul de serviciu. Acest ecran îl preia singur.",
+        "plans": "Funcționează cu o licență Microsoft 365 Copilot plătită.",
+        "expired": "Codul a expirat. Obțineți unul nou."
     }
 }

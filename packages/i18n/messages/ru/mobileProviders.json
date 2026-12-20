@@ -102,7 +102,9 @@
         "keyOptional": "API-ключ (необязательно)",
         "modelLabel": "ID модели",
         "keyPlaceholder": "Вставьте ключ",
-        "connect": "Подключить"
+        "connect": "Подключить",
+        "azureEndpoint": "Эндпоинт",
+        "azureDeployments": "Развёртывания"
     },
     "modelSheet": {
         "title": "Выбор модели",
@@ -223,5 +225,17 @@
         "checking": "Проверяем код…",
         "paste": "Вставить",
         "connect": "Подключить"
+    },
+    "microsoft": {
+        "codeStep": "Получите код от Microsoft",
+        "approveStep": "Подтвердите его на сайте Microsoft",
+        "getCode": "Получить код",
+        "gettingCode": "Получаем код…",
+        "getNewCode": "Получить новый код",
+        "copyCode": "Скопировать код",
+        "openMicrosoft": "Открыть Microsoft",
+        "enterHint": "Вставьте код на странице Microsoft и войдите с рабочим аккаунтом. Этот экран подхватит результат сам.",
+        "plans": "Работает с платной лицензией Microsoft 365 Copilot.",
+        "expired": "Срок действия кода истёк. Получите новый."
     }
 }

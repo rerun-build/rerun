@@ -46,6 +46,14 @@
                 "title": "Google AI Pro oder Ultra",
                 "hint": "Mit deinem Google-Konto anmelden"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Das Azure-Budget deines Unternehmens"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Melde dich mit deinem Arbeitskonto an"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Mit deinem Kimi-Konto anmelden"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "Nicht in deinem ChatGPT-Tarif",
             "notInGrokPlan": "Nicht in deinem Grok-Abo enthalten",
             "notInGooglePlan": "Nicht in deinem Google-AI-Abo enthalten",
+            "azureNoQuota": "Kein Kontingent in deinem Azure-Abonnement",
+            "notInCopilotLicense": "Nicht in deiner Copilot-Lizenz",
             "notInKimiPlan": "Nicht in deinem Kimi-Abo"
         },
         "pricePerMillion": "{input} rein · {output} raus /M",
@@ -592,6 +602,73 @@
             "title": "{plan} in {brand} verwenden?",
             "titleMany": "Deine KI-Abos in {brand} verwenden?",
             "linked": "Dein KI-Abo mit {brand} verbunden"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpunkt",
+        "deployments": "Bereitstellungen",
+        "connect": "Verbinden",
+        "endpointInvalid": "Füge den Endpunkt deiner Azure-AI-Foundry-Ressource ein.",
+        "limits": "Limits",
+        "perMinute": "{requests} Anfragen · {tokens} Tokens pro Minute",
+        "noQuota": "Noch kein Kontingent",
+        "requestQuota": "Anfragekontingent",
+        "addHint": "Eine seitdem in Azure AI Foundry erstellte Bereitstellung.",
+        "deploymentPlaceholder": "Name der Bereitstellung",
+        "addDeployment": "Bereitstellung hinzufügen",
+        "signInStep": "Mit Microsoft anmelden",
+        "signIn": "Mit Microsoft anmelden",
+        "pickStep": "Abonnement und Modelle",
+        "createStep": "Erstellen",
+        "subscription": "Abonnement",
+        "resource": "Ressource",
+        "newResource": "Neue Ressource, Sweden Central (EU)",
+        "models": "Modelle",
+        "anyRegion": "Läuft eventuell außerhalb der EU",
+        "alreadyDeployed": "Bereits bereitgestellt",
+        "create": "Erstellen",
+        "useKey": "Endpunkt und Schlüssel verwenden",
+        "useMicrosoft": "Mit Microsoft anmelden",
+        "signInFailed": "Die Microsoft-Anmeldung wurde nicht abgeschlossen.",
+        "setupFailed": "Azure konnte die Einrichtung nicht abschließen.",
+        "partner": {
+            "organization": "Organisation",
+            "country": "Land",
+            "industry": "Branche"
+        },
+        "progress": {
+            "creating": "{name} wird erstellt",
+            "reused": "{name} wird verwendet",
+            "deployed": "{model} bereitgestellt",
+            "notDeployed": "{model} nicht bereitgestellt: {reason}",
+            "tooSlow": "Azure braucht zu lange. Versuche es in ein paar Minuten erneut."
+        },
+        "remarks": {
+            "idle": "Melde dich mit dem Konto deines Azure-Abonnements an.",
+            "signing-in": "Warten auf Microsoft…",
+            "choosing": "Wähle, wo deine Coworker laufen.",
+            "creating": "Wird eingerichtet…",
+            "connected": "Deine Coworker können darauf laufen.",
+            "retry": "Fehler. Versuche es erneut."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Hol dir einen Code von Microsoft",
+        "approveStep": "Bestätige ihn bei Microsoft",
+        "getCode": "Code holen",
+        "gettingCode": "Code wird geholt…",
+        "newCode": "Neuen Code holen",
+        "copyCode": "Code kopieren",
+        "enterCode": "Gib ihn auf <link>der Seite von Microsoft</link> ein und melde dich mit deinem Arbeitskonto an. Dieses Fenster erkennt es von selbst.",
+        "opening": "Microsoft öffnet sich in einem neuen Tab",
+        "plans": "Mit kostenpflichtiger Microsoft 365 Copilot-Lizenz.",
+        "remarks": {
+            "connected": "Deine Coworker können auf Copilot laufen.",
+            "starting": "Code wird geholt",
+            "waiting": "Warte auf Microsoft",
+            "expired": "Dieser Code ist abgelaufen.",
+            "retry": "Versuchen wir es noch mal.",
+            "grabCode": "Hol dir zuerst einen Code."
         }
     }
 }

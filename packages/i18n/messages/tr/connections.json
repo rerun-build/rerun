@@ -46,6 +46,14 @@
                 "title": "Google AI Pro veya Ultra",
                 "hint": "Google hesabınızla giriş yapın"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Şirketinizin Azure bütçesi"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Çalışma hesabınızla oturum açın"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Kimi hesabınızla giriş yapın"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "ChatGPT planınızda yok",
             "notInGrokPlan": "Grok planınıza dahil değil",
             "notInGooglePlan": "Google AI planınıza dahil değil",
+            "azureNoQuota": "Azure aboneliğinizde kota yok",
+            "notInCopilotLicense": "Copilot lisansınızda yok",
             "notInKimiPlan": "Kimi Code planınıza dahil değil"
         },
         "pricePerMillion": "{input} giriş · {output} çıkış /M",
@@ -592,6 +602,73 @@
             "title": "{brand} içinde {plan} kullanılsın mı?",
             "titleMany": "{brand} içinde yapay zeka aboneliklerin kullanılsın mı?",
             "linked": "Yapay zeka aboneliğin {brand} ile bağlı"
+        }
+    },
+    "azure": {
+        "endpoint": "Uç nokta",
+        "deployments": "Dağıtımlar",
+        "connect": "Bağlan",
+        "endpointInvalid": "Azure AI Foundry kaynağınızın uç noktasını yapıştırın.",
+        "limits": "Sınırlar",
+        "perMinute": "Dakikada {requests} istek · {tokens} token",
+        "noQuota": "Henüz kota yok",
+        "requestQuota": "İstek kotası",
+        "addHint": "Azure AI Foundry'de sonradan oluşturulmuş bir dağıtım.",
+        "deploymentPlaceholder": "dağıtım adı",
+        "addDeployment": "Dağıtım ekle",
+        "signInStep": "Microsoft ile oturum aç",
+        "signIn": "Microsoft ile oturum aç",
+        "pickStep": "Abonelik ve modeller",
+        "createStep": "Oluştur",
+        "subscription": "Abonelik",
+        "resource": "Kaynak",
+        "newResource": "Yeni kaynak, Sweden Central (AB)",
+        "models": "Modeller",
+        "anyRegion": "AB dışında çalışabilir",
+        "alreadyDeployed": "Zaten dağıtılmış",
+        "create": "Oluştur",
+        "useKey": "Uç nokta ve anahtar kullan",
+        "useMicrosoft": "Microsoft ile oturum aç",
+        "signInFailed": "Microsoft ile oturum açma tamamlanmadı.",
+        "setupFailed": "Azure kurulumu tamamlayamadı.",
+        "partner": {
+            "organization": "Kuruluş",
+            "country": "Ülke",
+            "industry": "Sektör"
+        },
+        "progress": {
+            "creating": "{name} oluşturuluyor",
+            "reused": "{name} kullanılıyor",
+            "deployed": "{model} dağıtıldı",
+            "notDeployed": "{model} dağıtılmadı: {reason}",
+            "tooSlow": "Azure çok uzun sürüyor. Birkaç dakika sonra tekrar deneyin."
+        },
+        "remarks": {
+            "idle": "Azure aboneliğinizin hesabıyla oturum açın.",
+            "signing-in": "Microsoft bekleniyor…",
+            "choosing": "coworker'larınız nerede çalışsın?",
+            "creating": "Kuruluyor…",
+            "connected": "coworker'larınız bunda çalışabilir.",
+            "retry": "Bir şeyler ters gitti. Tekrar deneyin."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Microsoft'tan bir kod alın",
+        "approveStep": "Microsoft'ta onaylayın",
+        "getCode": "Kod al",
+        "gettingCode": "Kod alınıyor…",
+        "newCode": "Yeni kod al",
+        "copyCode": "Kodu kopyala",
+        "enterCode": "Kodu <link>Microsoft sayfasına</link> girin ve çalışma hesabınızla oturum açın. Bu pencere bunu kendiliğinden algılar.",
+        "opening": "Microsoft yeni bir sekmede açılıyor",
+        "plans": "Ücretli bir Microsoft 365 Copilot lisansıyla çalışır.",
+        "remarks": {
+            "connected": "coworker'larınız Copilot üzerinde çalışabilir.",
+            "starting": "Kod alınıyor",
+            "waiting": "Microsoft bekleniyor",
+            "expired": "Bu kodun süresi doldu.",
+            "retry": "Tekrar deneyelim.",
+            "grabCode": "Önce bir kod alın."
         }
     }
 }

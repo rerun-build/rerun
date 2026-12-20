@@ -46,6 +46,14 @@
                 "title": "Google AI Pro ou Ultra",
                 "hint": "Entre com sua conta do Google"
             },
+            "azure": {
+                "title": "Microsoft Azure",
+                "hint": "Orçamento do Azure da sua empresa"
+            },
+            "microsoft": {
+                "title": "Microsoft 365 Copilot",
+                "hint": "Entre com sua conta de trabalho"
+            },
             "kimi": {
                 "title": "Kimi Code",
                 "hint": "Entre com sua conta Kimi"
@@ -87,6 +95,8 @@
             "notInChatgptPlan": "Não incluído no seu plano do ChatGPT",
             "notInGrokPlan": "Não incluído no seu plano do Grok",
             "notInGooglePlan": "Não incluído no seu plano do Google AI",
+            "azureNoQuota": "Sem cota na sua assinatura do Azure",
+            "notInCopilotLicense": "Fora da sua licença do Copilot",
             "notInKimiPlan": "Não incluído no seu plano do Kimi Code"
         },
         "pricePerMillion": "{input} entrada · {output} saída /M",
@@ -592,6 +602,73 @@
             "title": "Usar o {plan} no {brand}?",
             "titleMany": "Usar os seus planos de IA no {brand}?",
             "linked": "O seu plano de IA ligado ao {brand}"
+        }
+    },
+    "azure": {
+        "endpoint": "Endpoint",
+        "deployments": "Implantações",
+        "connect": "Conectar",
+        "endpointInvalid": "Cole o endpoint do seu recurso do Azure AI Foundry.",
+        "limits": "Limites",
+        "perMinute": "{requests} requisições · {tokens} tokens por minuto",
+        "noQuota": "Ainda sem cota",
+        "requestQuota": "Cota de requisições",
+        "addHint": "Uma implantação feita no Azure AI Foundry desde então.",
+        "deploymentPlaceholder": "nome da implantação",
+        "addDeployment": "Adicionar implantação",
+        "signInStep": "Entrar com a Microsoft",
+        "signIn": "Entrar com a Microsoft",
+        "pickStep": "Assinatura e modelos",
+        "createStep": "Criar",
+        "subscription": "Assinatura",
+        "resource": "Recurso",
+        "newResource": "Novo recurso, Sweden Central (UE)",
+        "models": "Modelos",
+        "anyRegion": "Pode rodar fora da UE",
+        "alreadyDeployed": "Já implantado",
+        "create": "Criar",
+        "useKey": "Usar um endpoint e uma chave",
+        "useMicrosoft": "Entrar com a Microsoft",
+        "signInFailed": "O login da Microsoft não foi concluído.",
+        "setupFailed": "O Azure não conseguiu concluir a configuração.",
+        "partner": {
+            "organization": "Organização",
+            "country": "País",
+            "industry": "Setor"
+        },
+        "progress": {
+            "creating": "Criando {name}",
+            "reused": "Usando {name}",
+            "deployed": "{model} implantado",
+            "notDeployed": "{model} não implantado: {reason}",
+            "tooSlow": "O Azure está demorando demais. Tente de novo em alguns minutos."
+        },
+        "remarks": {
+            "idle": "Entre com a conta da sua assinatura do Azure.",
+            "signing-in": "Aguardando a Microsoft…",
+            "choosing": "Escolha onde seus coworkers rodam.",
+            "creating": "Configurando…",
+            "connected": "Seus coworkers podem rodar nele.",
+            "retry": "Algo deu errado. Tente de novo."
+        }
+    },
+    "microsoft": {
+        "codeStep": "Obtenha um código da Microsoft",
+        "approveStep": "Aprove-o na Microsoft",
+        "getCode": "Obter código",
+        "gettingCode": "Obtendo código…",
+        "newCode": "Obter um novo código",
+        "copyCode": "Copiar código",
+        "enterCode": "Digite-o na <link>página da Microsoft</link> e entre com sua conta de trabalho. Esta janela detecta sozinha.",
+        "opening": "A Microsoft está abrindo em uma nova aba",
+        "plans": "Funciona com uma licença paga do Microsoft 365 Copilot.",
+        "remarks": {
+            "connected": "Seus coworkers podem rodar no Copilot.",
+            "starting": "Obtendo um código",
+            "waiting": "Aguardando a Microsoft",
+            "expired": "Esse código expirou.",
+            "retry": "Vamos tentar de novo.",
+            "grabCode": "Primeiro obtenha um código."
         }
     }
 }

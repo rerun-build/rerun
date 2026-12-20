@@ -102,7 +102,9 @@
         "keyOptional": "API-sleutel (optioneel)",
         "modelLabel": "Model-id",
         "keyPlaceholder": "Plak je sleutel",
-        "connect": "Verbinden"
+        "connect": "Verbinden",
+        "azureEndpoint": "Endpoint",
+        "azureDeployments": "Deployments"
     },
     "modelSheet": {
         "title": "Model kiezen",
@@ -223,5 +225,17 @@
         "checking": "Code controleren…",
         "paste": "Plakken",
         "connect": "Verbinden"
+    },
+    "microsoft": {
+        "codeStep": "Haal een code op bij Microsoft",
+        "approveStep": "Keur hem goed bij Microsoft",
+        "getCode": "Code ophalen",
+        "gettingCode": "Code ophalen…",
+        "getNewCode": "Nieuwe code ophalen",
+        "copyCode": "Code kopiëren",
+        "openMicrosoft": "Microsoft openen",
+        "enterHint": "Plak de code op de pagina van Microsoft en log in met je werkaccount. Dit scherm pikt het vanzelf op.",
+        "plans": "Werkt met een betaalde Microsoft 365 Copilot-licentie.",
+        "expired": "Die code is verlopen. Haal een nieuwe op."
     }
 }
