@@ -40,6 +40,7 @@ describe('the festive dress of the kit', () => {
         expect(drawn(<AgentBuddy agentId="scout" look={look} size={12} />, true)).not.toMatch(HAT)
         expect(drawn(<FrontBuddy agentId="scout" look={look} size={96} />, true)).not.toMatch(HAT)
         expect(drawn(<AgentBuddy agentId="scout" look={look} size={64} />, true)).toContain('🦊')
+        expect(drawn(<FrontBuddy agentId="scout" look={look} size={96} />, true)).toContain('🦊')
         const stickered = drawn(<TileBuddy id="scout" style={{ color: '#6366f1', buddy: look }} width={120} height={120} floorOffset={0} reducedMotion paused />, true)
         expect(stickered).not.toMatch(HAT)
         expect(stickered).toContain('🦊')

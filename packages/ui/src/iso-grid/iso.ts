@@ -44,6 +44,8 @@ type BuddyFootprint = true | { footprintShare?: number }
 // The sticker printed on a buddy's top: its side as a share of the top's half-width. At √2 it would
 // fill the top corner to corner.
 export const BUDDY_STICKER_SHARE = 0.86
+// Drawn smaller than this, a buddy's sticker would be a speck of two or three pixels.
+export const BUDDY_STICKER_MIN_SIZE = 18
 
 // A buddy's name pill rests on the back of its head, just clear of the sticker printed in the middle
 // of its top. Higher, it would cover the face of a coworker parked right behind it.

@@ -86,15 +86,16 @@ function Displace({ frequency, scale, seed, octaves = 2 }: { frequency: string; 
 function materialSteps(material: Exclude<BuddyMaterial, 'classic'>, relief: number, fibres: boolean): ReactNode {
     const k = SOFTNESS
     switch (material) {
+        // Long hair at the outline and coarse fibres: the coat that still reads on a face in a list.
         case 'fluffy':
             return (
                 <>
-                    <Displace frequency="0.07" scale={6 * k} seed={4} />
-                    <Displace frequency="0.7" scale={8 * k} seed={8} />
-                    {fibres && <Fibres frequency="1.1 0.45" octaves={2} surface={1.05 * relief} seed={11} diffuse={1.1} />}
+                    <Displace frequency="0.07" scale={5} seed={4} />
+                    <Displace frequency="0.6" scale={11} seed={8} />
+                    {fibres && <Fibres frequency="0.9 0.35" octaves={2} surface={1.15 * relief} seed={11} diffuse={1.1} />}
                     <feGaussianBlur in="body" stdDeviation={0.35} result="body" />
-                    <Displace frequency="1.5" scale={3.2 * k} seed={13} octaves={1} />
-                    <Sheen width={3.2} opacity={0.22} />
+                    <Displace frequency="1.5" scale={3.4} seed={13} octaves={1} />
+                    <Sheen width={3.2} opacity={0.32} />
                 </>
             )
         case 'plush':

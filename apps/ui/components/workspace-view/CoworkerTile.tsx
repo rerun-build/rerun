@@ -2,8 +2,8 @@
 
 import { formatNumber, shortRelativeTime } from '@rerun/i18n/format'
 import { coworkerLine, type MachineTransition } from '@rerun/contracts'
-import { useCoworkerPortraits } from '@rerun/ui/inbox'
-import { AgentBuddy, type BuddyMood } from '@rerun/ui/iso-grid'
+import { CoworkerFace, useCoworkerPortraits } from '@rerun/ui/inbox'
+import type { BuddyMood } from '@rerun/ui/iso-grid'
 import { MOTION, TRANSITION } from '@rerun/ui/motion'
 import { StatusDot } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
@@ -96,6 +96,8 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
     const bold = needsYou(state)
     const whiteLabel = useCoworkerPortraits() !== null
     const avatarSize = large ? 48 : 36
+    // Framed on its block, the face fills its square: a little smaller than the slot, it keeps the iso buddy's weight.
+    const faceSize = large ? 44 : 34
     const [menuOpen, setMenuOpen] = useState(false)
     const arrived = useArrival(state === 'waiting')
     const glance = useCoworkerGlance({ id: agent.id, name: agent.name, avatar }, { state: glanceActivityState(agent, !!machine), text: state === 'working' ? detail || stated.text : detail, at: preview?.updatedAt ?? null })
@@ -108,7 +110,7 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
                 <AnimatePresence>{arrived && <motion.span key="arrival" aria-hidden {...MOTION.fade} className="absolute inset-0 -z-10 rounded-lg bg-attention/12" />}</AnimatePresence>
                 <button type="button" onClick={onOpen} aria-current={selected ? 'true' : undefined} className={cn('flex min-w-0 flex-1 items-center text-start', large ? 'gap-4 py-[17px] pe-12 ps-5' : 'gap-3 py-2.5 pe-1 ps-2')}>
                     <span className="relative flex shrink-0 items-center justify-center" style={{ width: avatarSize, height: avatarSize }}>
-                        {avatar ? avatar(avatarSize) : <AgentBuddy agentId={agent.id} mood={whiteLabel ? (RING_OF[state] ?? 'idle') : paused || state === 'asleep' ? 'asleep' : 'idle'} size={avatarSize} animated={!whiteLabel} facing="right" />}
+                        {avatar ? avatar(avatarSize) : <CoworkerFace agentId={agent.id} mood={whiteLabel ? (RING_OF[state] ?? 'idle') : paused || state === 'asleep' ? 'asleep' : 'idle'} size={whiteLabel ? avatarSize : faceSize} alive={!whiteLabel} />}
                     </span>
                     <span className={cn('min-w-0 flex-1', large && 'space-y-1')}>
                         <span className="flex items-baseline gap-2">

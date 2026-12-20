@@ -4,7 +4,7 @@ import { closestCenter, DndContext, DragOverlay, KeyboardSensor, PointerSensor, 
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { formatNumber } from '@rerun/i18n/format'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { CoworkerFace } from '@rerun/ui/inbox'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 
@@ -198,7 +198,9 @@ function SortableTile({ agent, draggable, landingBefore, children }: { agent: Is
 function TileGhost({ agent }: { agent: IsoAgent }) {
     return (
         <div className="flex w-[calc(var(--simple-list-w,18rem)-1.5rem)] cursor-grabbing items-center gap-3 rounded-lg border border-border bg-background py-2.5 pe-3 ps-2 shadow-lg">
-            <AgentBuddy agentId={agent.id} mood={agent.disabledAt ? 'asleep' : 'idle'} size={36} facing="right" className="shrink-0" />
+            <span className="flex size-9 shrink-0 items-center justify-center">
+                <CoworkerFace agentId={agent.id} mood={agent.disabledAt ? 'asleep' : 'idle'} size={34} />
+            </span>
             <span className="min-w-0 flex-1 truncate text-[15px] leading-5 font-medium">{agent.name}</span>
         </div>
     )

@@ -111,7 +111,7 @@ export function CardContent({ card, stats, format }: CardContentProps) {
             <div className="flex items-end" style={{ gap: u(2), marginInlineStart: face ? u(2) : 0 }}>
                 {!face && (
                     <span className="shrink-0" style={{ marginBottom: u(-1) }}>
-                        <ScaledBuddy stats={stats} share={16} facing="right" />
+                        <ScaledBuddy stats={stats} share={16} />
                     </span>
                 )}
                 <div className="min-w-0 flex-1">

@@ -39,6 +39,48 @@ function useStickerIcon(name: string | null): StickerIconGlyph | null {
     return loadedIcons.get(name) ?? (loaded?.name === name ? loaded.Icon : null)
 }
 
+type StickerInkProps = {
+    uid: string
+    sticker: CoworkerSticker
+    // The side of the square the sticker is printed in, centred on the origin.
+    side: number
+    // A buddy a few pixels wide: an icon's line is drawn thicker so it does not fade to a speck.
+    bold?: boolean
+}
+
+// What a sticker prints, upright in a square centred on the origin: the plane it lies on is the caller's.
+export function StickerInk({ uid, sticker, side, bold = false }: StickerInkProps) {
+    const Icon = useStickerIcon(sticker.kind === 'icon' ? sticker.icon : null)
+    const softened = `url(#${uid}-sticker-ink)`
+
+    if (sticker.kind === 'icon') {
+        if (!Icon) return null
+        const size = side * ICON_SHARE
+        return <Icon x={-size / 2} y={-size / 2} width={size} height={size} color="#fff" opacity={ICON_OPACITY} className={bold ? 'iso-buddy-sticker-bold' : undefined} />
+    }
+    return (
+        <>
+            <defs>
+                <filter id={`${uid}-sticker-ink`} colorInterpolationFilters="sRGB">
+                    <feColorMatrix type="saturate" values="0.9" />
+                    <feComponentTransfer>
+                        <feFuncR type="linear" slope="0.95" intercept="0.025" />
+                        <feFuncG type="linear" slope="0.95" intercept="0.025" />
+                        <feFuncB type="linear" slope="0.95" intercept="0.025" />
+                    </feComponentTransfer>
+                </filter>
+            </defs>
+            {sticker.kind === 'emoji' ? (
+                <text x={0} y={0} fontSize={side * EMOJI_SHARE} textAnchor="middle" dominantBaseline="central" opacity={COLOUR_OPACITY} filter={softened} style={{ userSelect: 'none' }}>
+                    {sticker.emoji}
+                </text>
+            ) : (
+                <image href={sticker.src} x={-side / 2} y={-side / 2} width={side} height={side} preserveAspectRatio="xMidYMid meet" opacity={COLOUR_OPACITY} filter={softened} />
+            )}
+        </>
+    )
+}
+
 type BuddyStickerProps = {
     uid: string
     sticker: CoworkerSticker
@@ -46,48 +88,19 @@ type BuddyStickerProps = {
     // The buddy is drawn flipped to face right: the sticker flips back in its own frame, so it reads
     // the right way and its bottom still runs along the edge above the eyes.
     mirrored?: boolean
-    // A buddy a few pixels wide: an icon's line is drawn thicker so it does not fade to a speck.
     bold?: boolean
 }
 
 // The sticker printed flat on the top of the block, turned the way the face looks: its bottom runs
 // along the front-left edge, the one above the eyes.
 export function BuddySticker({ uid, sticker, geometry, mirrored = false, bold = false }: BuddyStickerProps) {
-    const Icon = useStickerIcon(sticker.kind === 'icon' ? sticker.icon : null)
     const side = (geometry.halfW * BUDDY_STICKER_SHARE) / Math.SQRT2
     const centre = geometry.halfW / 2
-    const softened = `url(#${uid}-sticker-ink)`
-
-    let ink = null
-    if (sticker.kind === 'icon') {
-        if (!Icon) return null
-        const size = side * ICON_SHARE
-        ink = <Icon x={-size / 2} y={-size / 2} width={size} height={size} color="#fff" opacity={ICON_OPACITY} className={bold ? 'iso-buddy-sticker-bold' : undefined} />
-    } else if (sticker.kind === 'emoji') {
-        ink = (
-            <text x={0} y={0} fontSize={side * EMOJI_SHARE} textAnchor="middle" dominantBaseline="central" opacity={COLOUR_OPACITY} filter={softened} style={{ userSelect: 'none' }}>
-                {sticker.emoji}
-            </text>
-        )
-    } else {
-        ink = <image href={sticker.src} x={-side / 2} y={-side / 2} width={side} height={side} preserveAspectRatio="xMidYMid meet" opacity={COLOUR_OPACITY} filter={softened} />
-    }
-
     return (
         <g transform={topPlane(geometry)}>
-            {sticker.kind !== 'icon' && (
-                <defs>
-                    <filter id={`${uid}-sticker-ink`} colorInterpolationFilters="sRGB">
-                        <feColorMatrix type="saturate" values="0.9" />
-                        <feComponentTransfer>
-                            <feFuncR type="linear" slope="0.95" intercept="0.025" />
-                            <feFuncG type="linear" slope="0.95" intercept="0.025" />
-                            <feFuncB type="linear" slope="0.95" intercept="0.025" />
-                        </feComponentTransfer>
-                    </filter>
-                </defs>
-            )}
-            <g transform={`translate(${centre} ${centre}) rotate(90)${mirrored ? ' scale(-1 1)' : ''}`}>{ink}</g>
+            <g transform={`translate(${centre} ${centre}) rotate(90)${mirrored ? ' scale(-1 1)' : ''}`}>
+                <StickerInk uid={uid} sticker={sticker} side={side} bold={bold} />
+            </g>
         </g>
     )
 }

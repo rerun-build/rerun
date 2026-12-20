@@ -7,7 +7,7 @@ import { CoworkerPortrait } from '../../../inbox/CoworkerPortrait'
 import { useCoworkerPortraits } from '../../../inbox/coworker-portraits'
 import { useBuddyBlinks } from '../../hooks/useBuddyBlinks'
 import { usePrefersReducedMotion } from '../../../motion'
-import { hashUnit } from '../../iso'
+import { BUDDY_STICKER_MIN_SIZE, hashUnit } from '../../iso'
 import type { BuddyEyes, BuddyLook } from '../../types'
 import { BUDDY_GEOMETRY, BuddyArt } from './BuddyArt'
 import { buddyEyes, type BuddyMood } from './buddy-look'
@@ -22,8 +22,6 @@ import type { BoxGeometry } from './RoundedBox'
 const SMALL_BELOW = 40
 const SMALL_GEOMETRY: BoxGeometry = { ...BUDDY_GEOMETRY, depth: 30 }
 const SMALL_FACE_SCALE = 1.6
-// Smaller, its sticker would be a speck of two or three pixels.
-const STICKER_MIN_SIZE = 18
 // Eyes whose thin strokes do not survive a few pixels are drawn as their closest solid shape.
 const SMALL_EYES: Partial<Record<BuddyEyes, BuddyEyes>> = { glasses: 'round', shades: 'visor', line: 'pill', dot: 'round' }
 function smallLook(agentId: string, look: BuddyLook): BuddyLook {
@@ -107,7 +105,7 @@ function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated =
             {/* Chrome paints a material's lighting filters black in an SVG it mirrors while painting: on a layer of
                 its own, the buddy is painted facing left and the compositor mirrors it. */}
             <svg viewBox={viewBox} width="100%" height="100%" style={{ overflow: 'visible', ...(facing === 'right' && MIRRORED) }}>
-                <BuddyArt uid={uid} id={agentId} mood={mood} look={small ? smallLook(agentId, look) : look} geometry={geometry} lit={!small} faceScale={small ? SMALL_FACE_SCALE : 1} detail={size / side} closesEyesAtRest={closesEyesAtRest} sticker={size >= STICKER_MIN_SIZE ? look.sticker : undefined} stickerMirrored={facing === 'right'} santaHat={santaHat} />
+                <BuddyArt uid={uid} id={agentId} mood={mood} look={small ? smallLook(agentId, look) : look} geometry={geometry} lit={!small} faceScale={small ? SMALL_FACE_SCALE : 1} detail={size / side} closesEyesAtRest={closesEyesAtRest} sticker={size >= BUDDY_STICKER_MIN_SIZE ? look.sticker : undefined} stickerMirrored={facing === 'right'} santaHat={santaHat} />
             </svg>
             {badge && <span className={cn('absolute -bottom-1 flex', facing === 'right' ? '-left-1' : '-right-1')}>{badge}</span>}
         </span>

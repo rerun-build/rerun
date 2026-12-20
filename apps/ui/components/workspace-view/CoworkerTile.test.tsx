@@ -12,7 +12,7 @@ import type { CoworkerPreview } from '@/stores/coworker-previews.store'
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { spaces: never[] }) => unknown) => select({ spaces: [] }) }))
 const access = vi.hoisted(() => ({ canManage: true }))
 vi.mock('@/hooks/useBoxAccess', () => ({ useCanOnAgent: () => access.canManage, useRefusalOnAgent: () => (access.canManage ? null : 'box'), useSpaceIdsWhereCan: () => new Set() }))
-vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: ({ mood }: { mood: string }) => createElement('span', { 'data-mood': mood }) }))
+vi.mock('@rerun/ui/inbox', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/ui/inbox')>()), CoworkerFace: ({ mood }: { mood: string }) => createElement('span', { 'data-mood': mood }) }))
 
 const { CoworkerTile } = await import('@/components/workspace-view/CoworkerTile')
 const { CoworkerGlanceProvider } = await import('@/components/coworker-glance/CoworkerGlance')

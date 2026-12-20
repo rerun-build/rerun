@@ -1,7 +1,7 @@
 'use client'
 
 import type { CoworkerShareFormat } from '@rerun/contracts'
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { FrontBuddy } from '@rerun/ui/iso-grid'
 import { createContext, use } from 'react'
 
 import { BrandLogo } from '@/components/brand/BrandLogo'
@@ -31,11 +31,11 @@ export function colorOf(stats: CoworkerShareStats) {
     return stats.look.color ?? '#5b3dff'
 }
 
-export function ScaledBuddy({ stats, share, facing = 'left' }: { stats: Pick<CoworkerShareStats, 'agentId' | 'look'>; share: number; facing?: 'left' | 'right' }) {
+export function ScaledBuddy({ stats, share }: { stats: Pick<CoworkerShareStats, 'agentId' | 'look'>; share: number }) {
     const unit = use(UnitPx)
     return (
         <span className="inline-flex items-center justify-center" style={{ width: u(share), height: u(share) }}>
-            <AgentBuddy agentId={stats.agentId} look={stats.look} size={Math.max(8, Math.round(share * unit))} facing={facing} animated={false} />
+            <FrontBuddy agentId={stats.agentId} look={stats.look} size={Math.max(8, Math.round(share * unit))} alive={false} />
         </span>
     )
 }
@@ -95,7 +95,7 @@ export function InviteCrew({ stats, size }: { stats: CoworkerShareStats; size: n
     return (
         <div className="flex items-end justify-center">
             <span style={{ marginInlineEnd: u(-size * 0.16) }}>
-                <ScaledBuddy stats={side('left')} share={size * 0.78} facing="right" />
+                <ScaledBuddy stats={side('left')} share={size * 0.78} />
             </span>
             <span className="relative z-10">
                 <ScaledBuddy stats={stats} share={size} />

@@ -1,6 +1,6 @@
 'use client'
 
-import { AgentBuddy } from '@rerun/ui/iso-grid'
+import { CoworkerFace } from '@rerun/ui/inbox'
 import { SLIDE } from '@rerun/ui/motion'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
@@ -80,7 +80,7 @@ export const SimpleChatPane = memo(function SimpleChatPane({ chats, onChatsChang
                         onCloseChats={() => onChatsChange(null)}
                         onOpenChats={() => onChatsChange('all')}
                         chatsAttention={selectedAgentId === id ? attentionCount : 0}
-                        headerStart={<DetailsToggle label={t('card')} avatar={<AgentBuddy agentId={id} size={28} facing="right" />} />}
+                        headerStart={<DetailsToggle label={t('card')} avatar={<CoworkerFace agentId={id} size={28} alive />} />}
                         openSessionRequest={selectedAgentId === id ? openSessionRequest : null}
                         onOpenSessionConsumed={onOpenSessionConsumed}
                         newThreadRequest={newThreadFor === id}

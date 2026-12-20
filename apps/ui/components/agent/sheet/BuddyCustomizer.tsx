@@ -3,6 +3,7 @@
 import type { OrganizationCoworkerImage } from '@rerun/contracts'
 import { CoworkerPortrait, useCoworkerPortraits } from '@rerun/ui/inbox'
 import { AgentBuddy, FrontBuddy, type BuddyMood } from '@rerun/ui/iso-grid'
+import { cssBezier, EASE } from '@rerun/ui/motion'
 import { ScrollFade } from '@rerun/ui/primitives'
 import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
@@ -23,39 +24,37 @@ const SIZE = 116
 const LIFT = 'translateY(-12px)'
 const TURN_MS = 240
 const EASE_IN = 'cubic-bezier(0.5, 0, 0.75, 0)'
-const SPRING = 'cubic-bezier(0.2, 0.9, 0.25, 1.3)'
+const SETTLE = cssBezier(EASE.standard)
 
 type StandingBuddyProps = {
     agentId: string
     mood: BuddyMood
-    // Hovered or focused: it stands up, turns to face you and loses its paint, a figurine waiting
-    // for its colours.
+    // Hovered or focused: it stands up and loses its paint, a figurine waiting for its colours.
     active: boolean
-    // The editor is open: it stays up and facing you, back in colour to show each choice on it.
+    // The editor is open: it stays up, back in colour to show each choice on it.
     editing: boolean
-    // Its sticker is being chosen: it stays in its board pose, where its top and the sticker on it show.
-    showsTop: boolean
+    // Its material or its sticker is being chosen: it turns to its board pose, where both show.
+    showsBoard: boolean
 }
 
-// The iso block turns away first, then the front view turns in, a little higher; leaving plays it
-// backwards. With reduced motion only the paint changes. Standing to be dressed, it is awake and in
-// its own colour whatever it is doing on the board, so every choice reads on it.
-function StandingBuddy({ agentId, mood, active, editing, showsTop }: StandingBuddyProps) {
+// It faces you as it does in the list, its chat and its updates. Choosing what only the board shows, the
+// face turns away and the iso block turns in; leaving plays it backwards. With reduced motion only the
+// paint changes. Standing to be dressed, it is awake and in its own colour whatever it is doing on the board.
+function StandingBuddy({ agentId, mood, active, editing, showsBoard }: StandingBuddyProps) {
     const shown = active || editing
-    const up = shown && !showsTop
     const sketch = active && !editing
     const side = SIZE + 24
 
     const isoTurn: CSSProperties = {
-        transform: up ? `${LIFT} rotateY(-90deg)` : 'rotateY(0deg)',
-        transition: `transform ${TURN_MS}ms ${EASE_IN} ${up ? 0 : TURN_MS}ms, opacity 0ms linear ${TURN_MS}ms`,
-        opacity: up ? 0 : 1,
+        transform: showsBoard ? 'rotateY(0deg)' : 'rotateY(-90deg)',
+        transition: `transform ${showsBoard ? TURN_MS * 1.8 : TURN_MS}ms ${showsBoard ? SETTLE : EASE_IN} ${showsBoard ? TURN_MS : 0}ms, opacity 0ms linear ${TURN_MS}ms`,
+        opacity: showsBoard ? 1 : 0,
         backfaceVisibility: 'hidden',
     }
     const frontTurn: CSSProperties = {
-        transform: up ? `${LIFT} rotateY(0deg)` : 'rotateY(90deg)',
-        transition: `transform ${up ? TURN_MS * 1.8 : TURN_MS}ms ${up ? SPRING : EASE_IN} ${up ? TURN_MS : 0}ms, opacity 0ms linear ${TURN_MS}ms, filter 380ms ease ${up ? TURN_MS * 1.6 : 0}ms`,
-        opacity: up ? 1 : 0,
+        transform: showsBoard ? `${LIFT} rotateY(90deg)` : `${shown ? LIFT : 'translateY(0)'} rotateY(0deg)`,
+        transition: `transform ${showsBoard ? TURN_MS : TURN_MS * 1.8}ms ${showsBoard ? EASE_IN : SETTLE} ${showsBoard ? 0 : TURN_MS}ms, opacity 0ms linear ${TURN_MS}ms, filter 380ms ease ${shown ? TURN_MS * 1.6 : 0}ms`,
+        opacity: showsBoard ? 0 : 1,
         backfaceVisibility: 'hidden',
         filter: sketch ? 'grayscale(1) contrast(0.8) brightness(1.2)' : 'none',
     }
@@ -72,14 +71,14 @@ function StandingBuddy({ agentId, mood, active, editing, showsTop }: StandingBud
                 }}
             />
             <SketchCorners shown={shown} />
-            <span aria-hidden className={cn('pointer-events-none absolute bottom-2 left-1/2 h-4 -translate-x-1/2 rounded-[50%] border border-dashed border-foreground/35 transition-all duration-500', up ? 'w-[56%] opacity-100' : 'w-[40%] opacity-0')} />
+            <span aria-hidden className={cn('pointer-events-none absolute bottom-2 left-1/2 h-4 -translate-x-1/2 rounded-[50%] border border-dashed border-foreground/35 transition-all duration-500', shown && !showsBoard ? 'w-[56%] opacity-100' : 'w-[40%] opacity-0')} />
             {/* A face turned edge-on under the perspective still catches clicks along the card's centre line,
                 far below the buddy (RER-713): the button takes the pointer, never the drawings. */}
             <span className="pointer-events-none absolute inset-0 flex items-center justify-center" style={isoTurn}>
-                <AgentBuddy agentId={agentId} mood={showsTop ? 'idle' : mood} size={SIZE} facing="left" alive closesEyesAtRest={!showsTop} />
+                <AgentBuddy agentId={agentId} size={SIZE} facing="left" alive />
             </span>
             <span className="pointer-events-none absolute inset-0 flex items-center justify-center" style={frontTurn}>
-                <FrontBuddy agentId={agentId} size={SIZE} />
+                <FrontBuddy agentId={agentId} mood={shown ? 'idle' : mood} size={SIZE} />
             </span>
         </span>
     )
@@ -195,7 +194,7 @@ export function BuddyCustomizer({ agent, mood, lockedReason }: BuddyCustomizerPr
                     <span className="absolute -bottom-1 start-3 size-2 rotate-45 bg-foreground" />
                 </span>
             )}
-            {whiteLabel ? <StandingPortrait agent={agent} mood={mood} shown={active || editing} /> : <StandingBuddy agentId={agent.id} mood={mood} active={active} editing={editing} showsTop={editing && tab === 'sticker'} />}
+            {whiteLabel ? <StandingPortrait agent={agent} mood={mood} shown={active || editing} /> : <StandingBuddy agentId={agent.id} mood={mood} active={active} editing={editing} showsBoard={editing && (tab === 'material' || tab === 'sticker')} />}
             <span className="absolute -bottom-1 left-1/2 -translate-x-1/2">
                 <span
                     className={cn(
