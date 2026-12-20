@@ -120,6 +120,9 @@ description and a line under it, with the same padding in every frame. A wizard 
 - Exceptions, on purpose: confirmations (`ConfirmDialog`), the hero and marketing dialogs (sign-in,
   billing and plans, new coworker, subscription offer, changelog, deep links) and the full-screen
   viewers (Knowledge base, Desktop, template library, lightbox).
+- Settings are not a dialog: they are pages in the shell's frame (`SettingsView`), each opened on
+  `SettingsPageFrame`'s header. A new page is an entry of `useSettingsEntries` (its group, its side)
+  and a case of `SettingsHost`; a step inside it reports itself with `useSettingsSubPage`.
 
 Follow the `create-dialog` skill.
 

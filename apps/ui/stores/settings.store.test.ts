@@ -20,7 +20,18 @@ const shown = () => {
     return { open, page, landing }
 }
 
-describe('the openers of the Settings dialog', () => {
+describe('the openers of Settings', () => {
+    it('opens the side the page belongs to', () => {
+        useAccountStore.getState().openAccount('security')
+        expect(useSettingsStore.getState().scope).toBe('account')
+        useWorkspaceSettingsStore.getState().openWorkspacePanel('members')
+        expect(useSettingsStore.getState().scope).toBe('workspace')
+        useSettingsStore.getState().openSettings(null, undefined, 'account')
+        expect(useSettingsStore.getState()).toMatchObject({ scope: 'account', page: null })
+        useSettingsStore.getState().setPage(null)
+        expect(useSettingsStore.getState().scope).toBe('account')
+    })
+
     it('opens the account where each of its former tabs now lives', () => {
         useAccountStore.getState().openAccount()
         expect(shown()).toEqual({ open: true, page: 'profile', landing: { section: undefined, signInStart: undefined } })

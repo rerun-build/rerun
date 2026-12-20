@@ -39,7 +39,7 @@ export function useCreditSoldApps(): CreditSoldApp[] {
     return apps && apps.workspaceId === workspaceId ? apps.apps : []
 }
 
-// From a page of Settings (Billing), the Settings dialog gives way to the Vault.
+// From a page of Settings (Billing), Settings give way to the Vault.
 export function openCreditSoldApp(slug: string) {
     useSettingsStore.getState().setOpen(false)
     useWorkspaceSettingsStore.getState().openVaultApp(slug)

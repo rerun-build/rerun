@@ -4,7 +4,7 @@ import { useSettingsStore } from '@/stores/settings.store'
 import type { SettingsPage } from '@/lib/settings/panels'
 
 // The tabs the account dialog used to have, still the names its callers (deep links, the foreman,
-// the getting-started steps) open it by. Each lands on a page of the Settings dialog.
+// the getting-started steps) open it by. Each lands on a page of Settings.
 type AccountTab = 'profile' | 'sign-in' | 'security' | 'language' | 'display' | 'desktop' | 'delete'
 
 // The sign-in methods can open straight on their phone editor, for the getting-started step that asks for it.

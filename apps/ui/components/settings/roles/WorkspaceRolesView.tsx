@@ -17,7 +17,7 @@ import { useState } from 'react'
 
 export type WorkspaceRolesViewProps = RolesMatrixProps & { onCreate: () => void }
 
-// The Roles page of the Settings dialog: every role side by side, what each one may do. On a phone,
+// The Roles page of Settings: every role side by side, what each one may do. On a phone,
 // the roles as a list, and one role at a time.
 export function WorkspaceRolesView({ onCreate, ...matrix }: WorkspaceRolesViewProps) {
     const t = useTranslations('dialogs.roles')

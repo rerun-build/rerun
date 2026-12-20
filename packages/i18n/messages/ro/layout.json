@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "Setări",
-        "description": "Spațiul dumneavoastră de lucru și contul, într-un singur loc.",
+        "workspaceSettings": "Setările spațiului de lucru",
+        "eyebrow": "Setările spațiului de lucru · {group}",
+        "back": "Înapoi la aplicație",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "Spațiu de lucru",
             "account": "Contul meu"
+        },
+        "groups": {
+            "workspace": "Spațiu de lucru",
+            "team": "Echipă",
+            "plan": "Plan",
+            "developers": "Dezvoltatori",
+            "activity": "Alerte și audit"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "Confidențialitate",
                 "description": "Unde rulează IA și ce citește."
+            },
+            "storage": {
+                "label": "Stocare",
+                "description": "Ce ocupă discul mașinii."
             },
             "members": {
                 "label": "Membri",
@@ -332,23 +345,21 @@
                 "label": "Consum",
                 "description": "Ce au cheltuit coworkerii, zi de zi."
             },
-            "storage": {
-                "label": "Stocare",
-                "description": "Ce ocupă discul mașinii."
-            },
-            "developers": {
-                "label": "API și MCP",
-                "description": "Chei API, MCP și webhook-uri."
-            },
             "apiKeys": {
-                "label": "Chei API",
-                "title": "Chei API și MCP",
+                "label": "Chei API și MCP",
                 "description": "Chei și server MCP pentru instrumentele dvs."
             },
             "webhooks": {
                 "label": "Webhook-uri",
-                "title": "Webhook-uri",
                 "description": "Evenimente trimise către propriile endpoint-uri."
+            },
+            "coworkerNotifications": {
+                "label": "Notificări",
+                "description": "Ce merită să vă întrerupă. Se salvează automat."
+            },
+            "alerts": {
+                "label": "Alerte",
+                "description": "Aflați când rulările eșuează sau aprobările se adună."
             },
             "auditLog": {
                 "label": "Jurnal de audit",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "E-mailuri",
                 "description": "Alegeți ce e-mailuri de cont primiți."
-            },
-            "notifications": {
-                "label": "Notificări",
-                "description": "Ce vă ajunge și unde."
-            },
-            "coworkerNotifications": {
-                "label": "Coworkeri",
-                "title": "Notificări coworkeri",
-                "description": "Ce merită să vă întrerupă. Se salvează automat."
-            },
-            "alerts": {
-                "label": "Alerte",
-                "title": "Alerte de rulare",
-                "description": "Aflați când rulările eșuează sau aprobările se adună."
             },
             "preferences": {
                 "label": "Preferințe",

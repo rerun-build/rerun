@@ -45,6 +45,7 @@ import { MACHINE_CHECKOUT_PARAM } from '@/ee/lib/billing/lifetime-addons'
 import { SaveAsTemplateDialog, useCanSaveAsTemplate } from '@/ee/components/templates/SaveAsTemplate'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useBoardStore } from '@/stores/board.store'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useAgentsRealtime } from '@/supabase/useAgentsRealtime'
 import { useAgentShareStore } from '@/stores/agent-share.store'
@@ -80,6 +81,8 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     const hydrate = useBoardStore(s => s.hydrate)
     const agentPanelOpen = useBoardStore(s => !!s.selectedAgentId)
     const { view } = useWorkspaceView()
+    // Settings cover the app as a page of their own: what is under them stays as it was, out of reach.
+    const settingsOpen = useSettingsStore(s => s.open)
     // Under `md` the Simple view is the phone's Home, the coworker's panel opening over it as on the
     // board. Unknown until the window is measured, so neither frame mounts for a frame on the wrong side.
     const phone = useResolvedIsMobile(FOREMAN_COLUMN_QUERY)
@@ -168,7 +171,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     if (boardLoading) return null
 
     return (
-        <div className="flex flex-col h-full bg-background overflow-hidden">
+        <div inert={settingsOpen} className="flex flex-col h-full bg-background overflow-hidden">
             <main className="@container/board flex-1 relative overflow-hidden">
                 {simple ? (
                     <WorkspaceGlanceProvider>

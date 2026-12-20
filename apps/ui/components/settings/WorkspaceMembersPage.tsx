@@ -27,7 +27,7 @@ import { toast } from 'sonner'
 
 type Result = { ok: true } | { ok: false; error: string }
 
-// The Members page of the Settings dialog: who is in the workspace, their role and their Boxes.
+// The Members page of Settings: who is in the workspace, their role and their Boxes.
 export function WorkspaceMembersPage() {
     const t = useTranslations('dialogs.members')
     const errorText = useErrorText()

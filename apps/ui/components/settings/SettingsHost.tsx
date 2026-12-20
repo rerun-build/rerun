@@ -6,9 +6,11 @@ import { AuditLogPage } from '@/components/audit/AuditLogPanel'
 import { SecurityTab } from '@/components/account/SecurityTab'
 import { CoworkerNotificationsPage, RunAlertsPage } from '@/components/notifications/settings/NotificationsPage'
 import { AccountEmailsPage, AccountPreferencesPage, AccountProfilePage } from '@/components/settings/AccountSettingsPages'
-import { SettingsDialog, firstOpenEntry, resolveEntry, type SettingsEntry } from '@/components/settings/SettingsDialog'
+import { firstOpenEntry, opensPage, resolveEntry, type SettingsEntry } from '@/components/settings/settings-entry'
 import { WorkspaceRolesPage } from '@/components/settings/roles/WorkspaceRolesPage'
 import { isSettingsStep, SettingsSubPageProvider, type SettingsSubPage } from '@/components/settings/settings-sub-page'
+import { SettingsView } from '@/components/settings/SettingsView'
+import { useSettingsUrl } from '@/components/settings/useSettingsUrl'
 import { useSettingsEntries } from '@/components/settings/useSettingsEntries'
 import { WorkspaceGeneralPage } from '@/components/settings/WorkspaceGeneralPage'
 import { WorkspacePrivacyPage } from '@/components/settings/WorkspacePrivacyPage'
@@ -17,7 +19,6 @@ import { UsagePage } from '@/components/usage/UsagePage'
 import { StoragePageHost } from '@/components/storage/StoragePageHost'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { readProfile } from '@/lib/auth/user-profile'
-import type { SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { BillingPage } from '@rerun/cloud/billing.client'
@@ -26,18 +27,19 @@ import { useIsMobile } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
-// The one Settings dialog: the workspace's pages on one side, the person's on the other. Every
-// caller opens it through the stores (`openWorkspacePanel`, `openAccount`, `openNotifications`), which
-// name the page it lands on.
-export function SettingsDialogHost({ workspaceName, fallbackIconUrl }: { workspaceName: string; fallbackIconUrl: string }) {
+// Settings, as pages over the app: the workspace's side or the person's, read from the page asked
+// for. Every caller opens it through the stores (`openWorkspacePanel`, `openAccount`,
+// `openNotifications`), which name the page it lands on.
+export function SettingsHost({ workspaceName, fallbackIconUrl }: { workspaceName: string; fallbackIconUrl: string }) {
     const t = useTranslations('layout.workspaceMenu')
     const open = useSettingsStore(s => s.open)
+    const scope = useSettingsStore(s => s.scope)
     const page = useSettingsStore(s => s.page)
     const request = useSettingsStore(s => s.request)
     const setOpen = useSettingsStore(s => s.setOpen)
     const setPage = useSettingsStore(s => s.setPage)
     const { session, workspace, signOut } = useSession()
-    const entries = useSettingsEntries()
+    const entries = useSettingsEntries().filter(entry => entry.scope === scope)
     const compact = useIsMobile()
     const [subPage, setSubPage] = useState<SettingsSubPage | null>(null)
     // Bumped when the entry shown is chosen again from a step of its page: the page starts over on its
@@ -45,45 +47,50 @@ export function SettingsDialogHost({ workspaceName, fallbackIconUrl }: { workspa
     const [restart, setRestart] = useState(0)
 
     const requested = resolveEntry(entries, page)
-    const active = requested && !requested.disabledReason && !requested.action ? requested.id : compact ? null : firstOpenEntry(entries).id
+    const active = requested && opensPage(requested) ? requested : compact ? undefined : firstOpenEntry(entries)
+    useSettingsUrl(open, active?.id ?? null, scope)
 
-    const select = (id: string | null) => {
-        const entry = resolveEntry(entries, id)
-        if (entry && entry.id === active && isSettingsStep(subPage)) {
+    const close = () => {
+        setSubPage(null)
+        setOpen(false)
+    }
+
+    const select = (entry: SettingsEntry | null) => {
+        if (entry && entry.id === active?.id && isSettingsStep(subPage)) {
             // Reached from the list now: what a button elsewhere asked Billing to open is over.
-            if (active === 'billing') useBillingStore.getState().setOpen(false)
+            if (entry.id === 'billing') useBillingStore.getState().setOpen(false)
             setRestart(count => count + 1)
         }
         setSubPage(null)
         if (entry?.action) return entry.action()
-        setPage((entry?.id as SettingsPage | undefined) ?? null)
+        setPage(entry?.id ?? null)
     }
 
     const authUser = session?.user
     const profile = authUser ? readProfile(authUser) : null
     const email = accountLabel(authUser?.email) ?? ''
+    const identity =
+        scope === 'workspace'
+            ? { name: workspaceName, imageUrl: workspace?.icon_url, fallbackImageUrl: fallbackIconUrl }
+            : { name: profile?.name || email || t('account'), detail: email, imageUrl: profile?.avatarUrl }
 
     return (
-        <SettingsDialog
+        <SettingsView
             open={open}
-            onOpenChange={next => {
-                if (!next) setSubPage(null)
-                setOpen(next)
-            }}
-            compact={compact}
+            scope={scope}
             entries={entries}
-            active={active}
+            entry={active}
             onSelect={select}
-            workspace={{ name: workspaceName, imageUrl: workspace?.icon_url, fallbackImageUrl: fallbackIconUrl }}
-            account={{ name: profile?.name || email || t('account'), detail: email, imageUrl: profile?.avatarUrl }}
+            identity={identity}
+            onClose={close}
             onSignOut={() => {
-                setOpen(false)
+                close()
                 void signOut()
             }}
             subPage={subPage}
         >
-            <SettingsSubPageProvider value={setSubPage}>{active && <SettingsPageContent key={`${request}:${restart}`} page={active} workspaceName={workspaceName} fallbackIconUrl={fallbackIconUrl} onClose={() => setOpen(false)} />}</SettingsSubPageProvider>
-        </SettingsDialog>
+            <SettingsSubPageProvider value={setSubPage}>{active && <SettingsPageContent key={`${request}:${restart}`} page={active.id} workspaceName={workspaceName} fallbackIconUrl={fallbackIconUrl} onClose={close} />}</SettingsSubPageProvider>
+        </SettingsView>
     )
 }
 

@@ -9,7 +9,7 @@ import { useBillingStore } from '@/stores/billing.store'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 
-// Billing itself is an entry of the Settings dialog: the menu keeps the offer to invite friends.
+// Billing itself is an entry of Settings: the menu keeps the offer to invite friends.
 export function WorkspaceMenuBilling({ canRefer }: { canRefer: boolean }) {
     const t = useTranslations('layout.workspaceMenu')
     const canBill = useCan('workspace.billing')

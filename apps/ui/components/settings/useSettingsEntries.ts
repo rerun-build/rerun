@@ -3,11 +3,11 @@
 import { useBrand } from '@/components/brand/BrandProvider'
 import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
-import type { SettingsEntry } from '@/components/settings/SettingsDialog'
+import type { SettingsEntry, SettingsGroup } from '@/components/settings/settings-entry'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useCan } from '@/hooks/useCan'
 import { AlertTriangle, BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, LockKeyholeIcon, MailIcon, ScrollTextIcon, ServerIcon, Settings2Icon, ShieldCheck, UserCogIcon, SunMoonIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
-import type { SettingsPage } from '@/lib/settings/panels'
+import { settingsScopeOf, type SettingsPage } from '@/lib/settings/panels'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -15,17 +15,16 @@ import { BILLING_ENABLED, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
 import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
-type Entry = SettingsEntry & { id: SettingsPage; children?: Entry[] }
+type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'apiKeys' | 'webhooks' | 'auditLog' | 'profile' | 'security' | 'coworkerNotifications' | 'alerts' | 'emails' | 'preferences'
 
-type EntryText = 'general' | 'privacy' | 'members' | 'roles' | 'billing' | 'usage' | 'storage' | 'developers' | 'auditLog' | 'profile' | 'security' | 'notifications' | 'emails' | 'preferences'
-
-type SubEntryText = 'apiKeys' | 'webhooks' | 'coworkerNotifications' | 'alerts'
+type EntryExtra = Pick<SettingsEntry, 'disabledReason' | 'action' | 'wide'>
 
 // The entries follow what the workspace menu used to offer, under the same conditions: an entry the
 // workspace cannot have is left out, one the person may not use is shown greyed with its reason.
 // Brain, the Vault, the AI providers and the Computers stay in the workspace menu: they are what the
-// coworkers work with, not settings.
-export function useSettingsEntries(): Entry[] {
+// coworkers work with, not settings. One flat list per side under group titles, never a page holding
+// a list of its own pages.
+export function useSettingsEntries(): SettingsEntry[] {
     const t = useTranslations('layout.settings.entries')
     const menu = useTranslations('layout.workspaceMenu')
     const tManaged = useTranslations('managed.paused')
@@ -46,8 +45,7 @@ export function useSettingsEntries(): Entry[] {
     const needsPlanReason = manager ? tManaged('reason', { manager: manager.name }) : menu('needsPlan')
     const adminOnly = (key: keyof typeof allowed) => (allowed[key] ? undefined : menu(`adminOnly.${key}`))
 
-    const entry = (id: SettingsPage, scope: SettingsEntry['scope'], icon: SettingsEntry['icon'], key: EntryText, extra?: Pick<Entry, 'disabledReason' | 'action' | 'children'>): Entry => ({ id, scope, icon, label: t(`${key}.label`), description: t(`${key}.description`), ...extra })
-    const sub = (id: SettingsPage, icon: SettingsEntry['icon'], key: SubEntryText): Entry => ({ id, scope: 'workspace', icon, label: t(`${key}.label`), title: t(`${key}.title`), description: t(`${key}.description`) })
+    const entry = (id: SettingsPage, group: SettingsGroup, icon: SettingsEntry['icon'], key: EntryText, extra?: EntryExtra): SettingsEntry => ({ id, scope: settingsScopeOf(id), group, icon, label: t(`${key}.label`), description: t(`${key}.description`), ...extra })
 
     // A managed workspace pays its organization, on the page the organization names.
     const billingUrl = features.billing ? manager?.billingUrl : undefined
@@ -59,26 +57,28 @@ export function useSettingsEntries(): Entry[] {
         : undefined
     const billingPage = BILLING_ENABLED && !managed && !noWorkspace
 
-    const workspaceEntries: (Entry | false)[] = [
+    // A workspace without API access is offered the plan that has it, from the same entries.
+    const developers = (page: 'api_keys' | 'webhooks'): EntryExtra => ({
+        disabledReason: adminOnly('apiKeys') ?? (managed && !apiEntitled ? needsPlanReason : undefined),
+        action: apiEntitled ? undefined : () => openBilling(undefined, page),
+    })
+
+    const workspaceEntries: (SettingsEntry | false)[] = [
         !noWorkspace && entry('general', 'workspace', Settings2Icon, 'general', { disabledReason: adminOnly('settings') }),
         !noWorkspace && entry('privacy', 'workspace', LockKeyholeIcon, 'privacy', { disabledReason: adminOnly('settings') }),
-        !noWorkspace && entry('members', 'workspace', UsersIcon, 'members'),
-        !noWorkspace && entry('roles', 'workspace', UserCogIcon, 'roles'),
-        (!!billingLink || billingPage) && entry('billing', 'workspace', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingLink }),
-        features.usage && entry('usage', 'workspace', BarChart3Icon, 'usage', { disabledReason: needsPlan ? needsPlanReason : readsUsage ? undefined : tErrors('missingPermission') }),
         !noWorkspace && entry('storage', 'workspace', ServerIcon, 'storage'),
-        // A workspace without API access is offered the plan that has it, from the same entry.
-        (features.apiKeys || features.webhooks) &&
-            entry('developers', 'workspace', KeyIcon, 'developers', {
-                disabledReason: adminOnly('apiKeys') ?? (managed && !apiEntitled ? needsPlanReason : undefined),
-                action: apiEntitled ? undefined : () => openBilling(undefined, features.apiKeys ? 'api_keys' : 'webhooks'),
-                children: [features.apiKeys && sub('api_keys', KeyIcon, 'apiKeys'), features.webhooks && sub('webhooks', WebhookIcon, 'webhooks')].filter(item => item !== false),
-            }),
-        features.auditLog && entry('audit_log', 'workspace', ScrollTextIcon, 'auditLog', { disabledReason: adminOnly('auditLog') ?? (needsPlan ? needsPlanReason : undefined) }),
-        entry('notifications', 'workspace', BellIcon, 'notifications', { children: [sub('coworker_notifications', BellIcon, 'coworkerNotifications'), sub('alerts', AlertTriangle, 'alerts')] }),
+        !noWorkspace && entry('members', 'team', UsersIcon, 'members'),
+        !noWorkspace && entry('roles', 'team', UserCogIcon, 'roles', { wide: true }),
+        (!!billingLink || billingPage) && entry('billing', 'plan', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingLink }),
+        features.usage && entry('usage', 'plan', BarChart3Icon, 'usage', { wide: true, disabledReason: needsPlan ? needsPlanReason : readsUsage ? undefined : tErrors('missingPermission') }),
+        features.apiKeys && entry('api_keys', 'developers', KeyIcon, 'apiKeys', developers('api_keys')),
+        features.webhooks && entry('webhooks', 'developers', WebhookIcon, 'webhooks', developers('webhooks')),
+        entry('coworker_notifications', 'activity', BellIcon, 'coworkerNotifications'),
+        entry('alerts', 'activity', AlertTriangle, 'alerts'),
+        features.auditLog && entry('audit_log', 'activity', ScrollTextIcon, 'auditLog', { wide: true, disabledReason: adminOnly('auditLog') ?? (needsPlan ? needsPlanReason : undefined) }),
     ]
 
-    const accountEntries: (Entry | false)[] = [
+    const accountEntries: (SettingsEntry | false)[] = [
         entry('profile', 'account', UserRoundIcon, 'profile'),
         entry('security', 'account', ShieldCheck, 'security'),
         // The emails of the account are the same in every workspace, unlike the notifications. An

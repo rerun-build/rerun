@@ -50,7 +50,7 @@ type Overlay = 'auto' | 'checkout' | null
 
 const closeSettings = () => useSettingsStore.getState().setOpen(false)
 
-// The Billing page of the Settings dialog, where every openBilling() of an admin lands. A plan that
+// The Billing page of Settings, where every openBilling() of an admin lands. A plan that
 // is paid or on a card trial, and a lifetime deal, are managed in tiles on the page. A workspace
 // with no plan to manage is sold one by the checkout, a dialog over the page: Rerun credit is sold
 // to every workspace, and one with no paid plan buys it from a dialog of its own.

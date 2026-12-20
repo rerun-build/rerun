@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "設定",
-        "description": "您的工作區和帳號，集中在同一處。",
+        "workspaceSettings": "工作區設定",
+        "eyebrow": "工作區設定 · {group}",
+        "back": "返回應用程式",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "工作區",
             "account": "我的帳號"
+        },
+        "groups": {
+            "workspace": "工作區",
+            "team": "團隊",
+            "plan": "方案",
+            "developers": "開發者",
+            "activity": "提醒與稽核"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "隱私",
                 "description": "AI 在哪裡執行、讀取什麼。"
+            },
+            "storage": {
+                "label": "儲存空間",
+                "description": "佔用機器磁碟的內容。"
             },
             "members": {
                 "label": "成員",
@@ -332,23 +345,21 @@
                 "label": "用量",
                 "description": "同事每天的花費。"
             },
-            "storage": {
-                "label": "儲存空間",
-                "description": "佔用機器磁碟的內容。"
-            },
-            "developers": {
-                "label": "API 與 MCP",
-                "description": "API 金鑰、MCP 和 Webhook。"
-            },
             "apiKeys": {
-                "label": "API 金鑰",
-                "title": "API 金鑰與 MCP",
+                "label": "API 金鑰與 MCP",
                 "description": "供您的工具使用的金鑰和 MCP 伺服器。"
             },
             "webhooks": {
                 "label": "Webhook",
-                "title": "Webhook",
                 "description": "傳送到您自有端點的事件。"
+            },
+            "coworkerNotifications": {
+                "label": "通知",
+                "description": "哪些事值得打擾您。變更會自動儲存。"
+            },
+            "alerts": {
+                "label": "提醒",
+                "description": "執行失敗或核准堆積時通知您。"
             },
             "auditLog": {
                 "label": "稽核記錄",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "電子郵件",
                 "description": "選擇您要接收哪些帳號電子郵件。"
-            },
-            "notifications": {
-                "label": "通知",
-                "description": "哪些內容會送達您，以及送到哪裡。"
-            },
-            "coworkerNotifications": {
-                "label": "同事",
-                "title": "同事通知",
-                "description": "哪些事值得打擾您。變更會自動儲存。"
-            },
-            "alerts": {
-                "label": "提醒",
-                "title": "執行提醒",
-                "description": "執行失敗或核准堆積時通知您。"
             },
             "preferences": {
                 "label": "偏好設定",

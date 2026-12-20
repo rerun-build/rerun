@@ -8,7 +8,7 @@ import { ServerIcon } from '@/lib/icons'
 import { SERVERS_ENABLED } from '@rerun/cloud/servers'
 import { useTranslations } from 'next-intl'
 
-// The API keys and the webhooks are a page of the Settings dialog: only the servers the coworkers
+// The API keys and the webhooks are a page of Settings: only the servers the coworkers
 // reach stay in the menu.
 export function WorkspaceMenuDeveloper({ onOpenServers }: { onOpenServers: () => void }) {
     const t = useTranslations('layout.workspaceMenu')

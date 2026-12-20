@@ -5,7 +5,7 @@ import type { AnnouncedNotification } from '@/lib/notifications/announcement'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useSettingsStore } from '@/stores/settings.store'
 
-// The settings themselves are a page of the Settings dialog: opening them lands there.
+// The settings themselves are a page of Settings: opening them lands there.
 type NotificationsState = {
     // Agent the page should land on when it opens; null means the global "All agents" view.
     targetAgentId: string | null

@@ -173,14 +173,14 @@ function MembersList({ loading, members, invites, currentUserId, roles, maxSeats
             )}
 
             {inviteMembers && (
-                <div className="space-y-2 border-t p-4">
+                <div className="@container space-y-2 border-t p-4">
                     {inviteLink && (
                         <div className="space-y-1.5">
                             <p className="text-xs text-muted-foreground">{t('invite.linkHint', { email: inviteLink.email })}</p>
                             <CopyLine value={inviteLink.url} label={t('invite.copyLink')} />
                         </div>
                     )}
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+                    <div className="flex flex-col gap-2 @xl:flex-row @xl:items-end">
                         <div className="min-w-0 flex-1">
                             <Input
                                 label={t('invite.emailLabel')}
@@ -197,7 +197,7 @@ function MembersList({ loading, members, invites, currentUserId, roles, maxSeats
                                 }}
                             />
                         </div>
-                        <Field label={t('invite.boxes')} htmlFor="invite-box-scope" className="sm:w-44">
+                        <Field label={t('invite.boxes')} htmlFor="invite-box-scope" className="@xl:w-44">
                             <Select value={boxScope} onValueChange={value => setBoxScope(value as BoxScope)} disabled={!loading && !canInvite}>
                                 <SelectTrigger id="invite-box-scope" className="w-full">
                                     <SelectValue>{t(`scope.${boxScope}.label`)}</SelectValue>
@@ -212,7 +212,7 @@ function MembersList({ loading, members, invites, currentUserId, roles, maxSeats
                                 </SelectContent>
                             </Select>
                         </Field>
-                        <Field label={t('invite.role')} htmlFor="invite-role" className="sm:w-36">
+                        <Field label={t('invite.role')} htmlFor="invite-role" className="@xl:w-36">
                             <Select value={inviteRoleId ?? ''} onValueChange={setRoleId} disabled={!loading && !canInvite}>
                                 <SelectTrigger id="invite-role" className="w-full">
                                     <SelectValue />
@@ -226,8 +226,8 @@ function MembersList({ loading, members, invites, currentUserId, roles, maxSeats
                                 </SelectContent>
                             </Select>
                         </Field>
-                        <TooltipDisabledReason reason={inviteDisabledReason} className="max-sm:w-full">
-                            <Button className="max-sm:w-full" onClick={invite} disabled={!!inviteDisabledReason || loading || !EMAIL_SHAPE.test(email) || inviting}>
+                        <TooltipDisabledReason reason={inviteDisabledReason} className="@max-xl:w-full">
+                            <Button className="@max-xl:w-full" onClick={invite} disabled={!!inviteDisabledReason || loading || !EMAIL_SHAPE.test(email) || inviting}>
                                 {inviting && <Loader2Icon className="animate-spin" />}
                                 {t('invite.submit')}
                             </Button>

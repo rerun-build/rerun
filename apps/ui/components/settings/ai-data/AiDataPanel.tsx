@@ -153,7 +153,7 @@ export function AiDataSections(props: AiDataProps) {
     )
 }
 
-// The Privacy page of the Settings dialog.
+// The Privacy page of Settings.
 export function AiDataPage(props: AiDataProps) {
     return (
         <>

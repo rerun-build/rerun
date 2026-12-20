@@ -37,7 +37,7 @@ type LogoDraft = { kind: 'current' } | { kind: 'blob'; file: string } | { kind: 
 
 const VISIBLE_ILLUSTRATIONS = 10
 
-// The General page of the Settings dialog: the workspace's name, logo, coworkers' language and time
+// The General page of Settings: the workspace's name, logo, coworkers' language and time
 // zone, its public links and, last, deleting it. Saving keeps the page open.
 export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIconUrl?: string; onClose: () => void }) {
     const t = useTranslations('workspace.settings')
@@ -237,7 +237,7 @@ function WorkspaceSettingsForm({
                     </div>
                 </div>
 
-                {/* The Settings dialog scrolls the whole page: the bar floats at the bottom of it. */}
+                {/* Settings scroll the whole page: the bar floats at the bottom of it. */}
                 <UnsavedChangesBar dirty={dirty} saving={isSubmitting} error={form.formState.errors.root?.message} saveDisabled={!name.trim()} disabledReason={disabledReason} onDiscard={discard} />
             </form>
         </Form>

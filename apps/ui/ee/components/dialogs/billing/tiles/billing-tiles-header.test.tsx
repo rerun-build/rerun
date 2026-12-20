@@ -6,7 +6,7 @@ import type { SubscriptionState } from '@/ee/services/billing'
 
 import { billingDate } from './bits'
 
-// The header is the Settings dialog's own: Billing reports its description to it.
+// The header is Settings' own: Billing reports its description to it.
 const reported = vi.hoisted(() => ({ description: '' }))
 vi.mock('@/components/settings/settings-sub-page', () => ({ useSettingsSubPage: (page: { description?: string }) => void (reported.description = page.description ?? '') }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))

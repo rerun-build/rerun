@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "Cài đặt",
-        "description": "Workspace và tài khoản của bạn, ở cùng một nơi.",
+        "workspaceSettings": "Cài đặt workspace",
+        "eyebrow": "Cài đặt workspace · {group}",
+        "back": "Quay lại ứng dụng",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "Workspace",
             "account": "Tài khoản của tôi"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "team": "Đội ngũ",
+            "plan": "Gói",
+            "developers": "Nhà phát triển",
+            "activity": "Cảnh báo và kiểm tra"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "Quyền riêng tư",
                 "description": "Nơi AI chạy và những gì AI đọc."
+            },
+            "storage": {
+                "label": "Lưu trữ",
+                "description": "Những gì đang chiếm ổ đĩa của máy."
             },
             "members": {
                 "label": "Thành viên",
@@ -332,23 +345,21 @@
                 "label": "Mức sử dụng",
                 "description": "Các coworker đã tiêu bao nhiêu, theo từng ngày."
             },
-            "storage": {
-                "label": "Lưu trữ",
-                "description": "Những gì đang chiếm ổ đĩa của máy."
-            },
-            "developers": {
-                "label": "API & MCP",
-                "description": "API key, MCP và webhook."
-            },
             "apiKeys": {
-                "label": "API key",
-                "title": "API key & MCP",
+                "label": "API key & MCP",
                 "description": "Key và máy chủ MCP cho công cụ của bạn."
             },
             "webhooks": {
                 "label": "Webhook",
-                "title": "Webhook",
                 "description": "Sự kiện được gửi đến endpoint của riêng bạn."
+            },
+            "coworkerNotifications": {
+                "label": "Thông báo",
+                "description": "Những việc đáng để làm phiền bạn. Tự động lưu khi bạn chọn."
+            },
+            "alerts": {
+                "label": "Cảnh báo",
+                "description": "Nhận tin khi các lượt chạy thất bại hoặc yêu cầu phê duyệt dồn lại."
             },
             "auditLog": {
                 "label": "Nhật ký kiểm tra",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "Email",
                 "description": "Chọn những email tài khoản bạn muốn nhận."
-            },
-            "notifications": {
-                "label": "Thông báo",
-                "description": "Bạn nhận được gì và ở đâu."
-            },
-            "coworkerNotifications": {
-                "label": "Coworker",
-                "title": "Thông báo coworker",
-                "description": "Những việc đáng để làm phiền bạn. Tự động lưu khi bạn chọn."
-            },
-            "alerts": {
-                "label": "Cảnh báo",
-                "title": "Cảnh báo lượt chạy",
-                "description": "Nhận tin khi các lượt chạy thất bại hoặc yêu cầu phê duyệt dồn lại."
             },
             "preferences": {
                 "label": "Tùy chọn",

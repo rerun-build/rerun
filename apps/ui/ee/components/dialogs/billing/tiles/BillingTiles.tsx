@@ -97,7 +97,7 @@ function useHomeHeader(state: SubscriptionState, trialDaysLeft: number | null): 
 }
 
 // The billing of a workspace with a plan to manage: a home of tiles, and a page for each thing it
-// changes, sliding in under the header of the Settings dialog, which goes back.
+// changes, sliding in under the header of Settings, which goes back.
 export function BillingTiles({ state, initialView = 'home', onChanged }: { state: SubscriptionState; initialView?: View; onChanged: () => Promise<void> }) {
     const t = useTranslations('billing')
     const { workspace, refreshWorkspace } = useSession()

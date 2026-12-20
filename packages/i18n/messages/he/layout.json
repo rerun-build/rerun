@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "הגדרות",
-        "description": "סביבת העבודה והחשבון שלך, במקום אחד.",
+        "workspaceSettings": "הגדרות סביבת העבודה",
+        "eyebrow": "הגדרות סביבת העבודה · {group}",
+        "back": "חזרה לאפליקציה",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "סביבת העבודה",
             "account": "החשבון שלי"
+        },
+        "groups": {
+            "workspace": "סביבת העבודה",
+            "team": "צוות",
+            "plan": "תוכנית",
+            "developers": "מפתחים",
+            "activity": "התרעות וביקורת"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "פרטיות",
                 "description": "היכן ה-AI פועל ומה הוא קורא."
+            },
+            "storage": {
+                "label": "אחסון",
+                "description": "מה תופס את הדיסק של המכונה."
             },
             "members": {
                 "label": "חברים",
@@ -332,23 +345,21 @@
                 "label": "שימוש",
                 "description": "כמה העמיתים הוציאו, יום אחרי יום."
             },
-            "storage": {
-                "label": "אחסון",
-                "description": "מה תופס את הדיסק של המכונה."
-            },
-            "developers": {
-                "label": "API ו-MCP",
-                "description": "מפתחות API, MCP ו-Webhooks."
-            },
             "apiKeys": {
-                "label": "מפתחות API",
-                "title": "מפתחות API ו-MCP",
+                "label": "מפתחות API ו-MCP",
                 "description": "מפתחות ושרת MCP לכלים שלך."
             },
             "webhooks": {
                 "label": "וובהוקים",
-                "title": "וובהוקים",
                 "description": "אירועים שנשלחים לנקודות הקצה שלך."
+            },
+            "coworkerNotifications": {
+                "label": "התראות",
+                "description": "על מה שווה להפריע לך. נשמר תוך כדי."
+            },
+            "alerts": {
+                "label": "התרעות",
+                "description": "לדעת מתי הרצות נכשלות או אישורים מצטברים."
             },
             "auditLog": {
                 "label": "יומן ביקורת",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "אימיילים",
                 "description": "לבחור אילו אימיילים של החשבון לקבל."
-            },
-            "notifications": {
-                "label": "התראות",
-                "description": "מה מגיע אליך, ולאן."
-            },
-            "coworkerNotifications": {
-                "label": "עמיתים",
-                "title": "התראות עמיתים",
-                "description": "על מה שווה להפריע לך. נשמר תוך כדי."
-            },
-            "alerts": {
-                "label": "התרעות",
-                "title": "התרעות הרצה",
-                "description": "לדעת מתי הרצות נכשלות או אישורים מצטברים."
             },
             "preferences": {
                 "label": "העדפות",

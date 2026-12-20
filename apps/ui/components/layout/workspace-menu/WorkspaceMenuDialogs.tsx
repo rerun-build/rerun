@@ -9,11 +9,12 @@ import type { AppSlug } from '@/lib/apps/types'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSettingsStore } from '@/stores/settings.store'
 import { useLazyMount } from '@/hooks/useLazyMount'
-import { LazyKnowledgeBaseDialog, LazySettingsDialogHost, loadKnowledgeBaseDialog, loadSettingsDialogHost } from './lazy-menu-dialogs'
+import { LazyKnowledgeBaseDialog, LazySettingsHost, loadKnowledgeBaseDialog, loadSettingsHost } from './lazy-menu-dialogs'
 import { SERVERS_ENABLED } from '@rerun/cloud/servers'
 import { PaidAppDialogs } from '@rerun/cloud/apps.client'
 import type { WorkspaceFeatures } from '@rerun/contracts'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { clearSearchParams } from '@/lib/clear-search-params'
+import { useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 
 // Outside the menu: closing the menu would unmount a dialog it holds before it ever opens.
@@ -44,20 +45,18 @@ export function WorkspaceMenuDialogs({
     // messages to the panel of their action (`?panel=`), and the param is dropped at once so a refresh
     // does not reopen it.
     const searchParams = useSearchParams()
-    const router = useRouter()
-    const pathname = usePathname()
     const linkedPanel = searchParams.get('members') === '1' ? 'members' : linkablePanel(searchParams.get('panel'))
-    const settingsMounted = useLazyMount(useSettingsStore(s => s.open), loadSettingsDialogHost)
+    const settingsMounted = useLazyMount(useSettingsStore(s => s.open), loadSettingsHost)
     const knowledgeBaseMounted = useLazyMount(panel === 'knowledge_base', loadKnowledgeBaseDialog)
     useEffect(() => {
         if (!linkedPanel) return
         setPanel(linkedPanel)
-        router.replace(pathname, { scroll: false })
-    }, [linkedPanel, setPanel, router, pathname])
+        clearSearchParams('members', 'panel')
+    }, [linkedPanel, setPanel])
 
     return (
         <>
-            {settingsMounted && <LazySettingsDialogHost workspaceName={workspaceName} fallbackIconUrl={activeIcon} />}
+            {settingsMounted && <LazySettingsHost workspaceName={workspaceName} fallbackIconUrl={activeIcon} />}
             <CreateWorkspaceDialog open={createOpen} onOpenChange={onCreateOpenChange} />
             {SERVERS_ENABLED && <ServersDialog open={serversOpen} onOpenChange={onServersOpenChange} />}
             {features.aiProviders && <AiProvidersDialog open={panel === 'ai_providers'} onOpenChange={open => setPanel(open ? 'ai_providers' : null)} />}

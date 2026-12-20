@@ -13,7 +13,7 @@ export function asTitle(firstName: string): string {
     return name ? name[0].toLocaleUpperCase() + name.slice(1) : name
 }
 
-// The one place the apostrophe lives, so the pill, the settings dialog and the lifecycle emails
+// The one place the apostrophe lives, so the pill, Settings and the lifecycle emails
 // cannot disagree on what a name ending in s looks like.
 export function possessive(firstName: string): string {
     const name = firstName.trim()

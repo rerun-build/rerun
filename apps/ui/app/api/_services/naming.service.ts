@@ -68,7 +68,7 @@ export async function ensureWorkspaceNamed(params: { workspaceId: number; userId
         const supabase = createServiceRoleClient()
         const { data: workspace } = await selectSingle(supabase, 'workspaces', ['id', 'name', 'icon_url'] as const, { id: params.workspaceId })
         if (!workspace) return
-        // A name already on the row was either chosen in the settings dialog or written by an earlier
+        // A name already on the row was either chosen in Settings or written by an earlier
         // pass. Either way it is someone's answer, and nothing here overwrites it.
         const unnamed = !workspace.name || workspace.name === DEFAULT_WORKSPACE_NAME
         if (!unnamed && !params.overFirstName) return

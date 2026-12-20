@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "الإعدادات",
-        "description": "مساحة عملك وحسابك في مكان واحد.",
+        "workspaceSettings": "إعدادات مساحة العمل",
+        "eyebrow": "إعدادات مساحة العمل · {group}",
+        "back": "العودة إلى التطبيق",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "مساحة العمل",
             "account": "حسابي"
+        },
+        "groups": {
+            "workspace": "مساحة العمل",
+            "team": "الفريق",
+            "plan": "الخطة",
+            "developers": "المطورون",
+            "activity": "التنبيهات والتدقيق"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "الخصوصية",
                 "description": "أين يعمل الذكاء الاصطناعي وماذا يقرأ."
+            },
+            "storage": {
+                "label": "التخزين",
+                "description": "ما يشغل قرص الجهاز."
             },
             "members": {
                 "label": "الأعضاء",
@@ -332,23 +345,21 @@
                 "label": "الاستخدام",
                 "description": "ما أنفقه الزملاء يومًا بيوم."
             },
-            "storage": {
-                "label": "التخزين",
-                "description": "ما يشغل قرص الجهاز."
-            },
-            "developers": {
-                "label": "API و MCP",
-                "description": "مفاتيح API وMCP وخطافات الويب."
-            },
             "apiKeys": {
-                "label": "مفاتيح API",
-                "title": "مفاتيح API و MCP",
+                "label": "مفاتيح API و MCP",
                 "description": "المفاتيح وخادم MCP لأدواتك."
             },
             "webhooks": {
                 "label": "خطافات الويب",
-                "title": "خطافات الويب",
                 "description": "أحداث تُرسل إلى نقاط النهاية الخاصة بك."
+            },
+            "coworkerNotifications": {
+                "label": "الإشعارات",
+                "description": "ما يستحق مقاطعتك من أجله. يُحفظ تلقائيًا."
+            },
+            "alerts": {
+                "label": "التنبيهات",
+                "description": "اعرف متى تفشل عمليات التشغيل أو تتراكم الموافقات."
             },
             "auditLog": {
                 "label": "سجل التدقيق",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "البريد الإلكتروني",
                 "description": "اختر رسائل الحساب التي تتلقاها."
-            },
-            "notifications": {
-                "label": "الإشعارات",
-                "description": "ما يصلك وأين."
-            },
-            "coworkerNotifications": {
-                "label": "الزملاء",
-                "title": "إشعارات الزملاء",
-                "description": "ما يستحق مقاطعتك من أجله. يُحفظ تلقائيًا."
-            },
-            "alerts": {
-                "label": "التنبيهات",
-                "title": "تنبيهات التشغيل",
-                "description": "اعرف متى تفشل عمليات التشغيل أو تتراكم الموافقات."
             },
             "preferences": {
                 "label": "التفضيلات",

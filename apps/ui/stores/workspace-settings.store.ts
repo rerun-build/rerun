@@ -28,7 +28,7 @@ type WorkspaceSettingsState = {
 }
 
 // The workspace's own settings (general, members, usage, API keys and webhooks, audit log) are pages of
-// the Settings dialog: naming one of them opens that page instead.
+// Settings: naming one of them opens that page instead.
 function openPanel(panel: WorkspaceDialogPanel | null): Pick<WorkspaceSettingsState, 'panel' | 'focus'> {
     const page = panel && PANEL_SETTINGS_PAGE[panel]
     if (!page) return { panel, focus: null }

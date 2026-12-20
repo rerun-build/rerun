@@ -29,7 +29,7 @@ function roleOf(entry: WorkspaceRoleEntry, organizationName: string | undefined)
 
 type Naming = { mode: 'create' } | { mode: 'rename'; role: Role } | { mode: 'duplicate'; role: Role }
 
-// The Roles page of the Settings dialog: every member reads it, whoever may write roles changes them,
+// The Roles page of Settings: every member reads it, whoever may write roles changes them,
 // each click saved at once.
 export function WorkspaceRolesPage() {
     const t = useTranslations('dialogs.roles')

@@ -3,7 +3,9 @@
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { clearSearchParams } from '@/lib/clear-search-params'
 import { RECONNECT_PARAM } from '@/lib/engine/ai-sources'
+import { readSettingsLink, SETTINGS_PARAM } from '@/lib/settings/settings-link'
 import { VAULT_ENTRY_PARAM } from '@/lib/vault/alert'
+import { useSettingsStore } from '@/stores/settings.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useSearchParams } from 'next/navigation'
@@ -29,4 +31,13 @@ export function usePanelLinks() {
         useWorkspaceSettingsStore.getState().reconnectAiProvider(connectionId)
         clearSearchParams(RECONNECT_PARAM)
     }, [searchParams, loading, features.aiProviders])
+
+    // A page of Settings in the address (a link, a reload, Forward): it opens there and stays in the
+    // address while it is open.
+    useEffect(() => {
+        const link = readSettingsLink(searchParams.get(SETTINGS_PARAM))
+        if (!link || loading || useSettingsStore.getState().open) return
+        if ('page' in link) useSettingsStore.getState().openSettings(link.page)
+        else useSettingsStore.getState().openSettings(null, undefined, link.scope)
+    }, [searchParams, loading])
 }

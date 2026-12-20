@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "Настройки",
-        "description": "Твоето работно пространство и твоят профил на едно място.",
+        "workspaceSettings": "Настройки на пространството",
+        "eyebrow": "Настройки на пространството · {group}",
+        "back": "Към приложението",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "Работно пространство",
             "account": "Моят профил"
+        },
+        "groups": {
+            "workspace": "Работно пространство",
+            "team": "Екип",
+            "plan": "План",
+            "developers": "Разработчици",
+            "activity": "Сигнали и одит"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "Поверителност",
                 "description": "Къде работи ИИ и какво чете."
+            },
+            "storage": {
+                "label": "Хранилище",
+                "description": "Какво заема диска на машината."
             },
             "members": {
                 "label": "Членове",
@@ -332,23 +345,21 @@
                 "label": "Използване",
                 "description": "Какво са изразходвали колегите, ден по ден."
             },
-            "storage": {
-                "label": "Хранилище",
-                "description": "Какво заема диска на машината."
-            },
-            "developers": {
-                "label": "API и MCP",
-                "description": "API ключове, MCP и webhooks."
-            },
             "apiKeys": {
-                "label": "API ключове",
-                "title": "API ключове и MCP",
+                "label": "API ключове и MCP",
                 "description": "Ключове и MCP сървърът за твоите инструменти."
             },
             "webhooks": {
                 "label": "Webhooks",
-                "title": "Webhooks",
                 "description": "Събития към твоите крайни точки."
+            },
+            "coworkerNotifications": {
+                "label": "Известия",
+                "description": "Какво си заслужава да те прекъсва. Запазва се автоматично."
+            },
+            "alerts": {
+                "label": "Сигнали",
+                "description": "Научавай за провалени изпълнения."
             },
             "auditLog": {
                 "label": "Журнал за одит",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "Имейли",
                 "description": "Избери кои имейли за профила да получаваш."
-            },
-            "notifications": {
-                "label": "Известия",
-                "description": "Какво стига до теб и къде."
-            },
-            "coworkerNotifications": {
-                "label": "Колеги",
-                "title": "Известия от колеги",
-                "description": "Какво си заслужава да те прекъсва. Запазва се автоматично."
-            },
-            "alerts": {
-                "label": "Сигнали",
-                "title": "Сигнали за изпълнения",
-                "description": "Научавай за провалени изпълнения."
             },
             "preferences": {
                 "label": "Предпочитания",

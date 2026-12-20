@@ -256,7 +256,7 @@ function UsageSkeleton() {
     )
 }
 
-// The Usage page of the Settings dialog: what the coworkers spent, day by day.
+// The Usage page of Settings: what the coworkers spent, day by day.
 export function UsagePage() {
     const t = useTranslations('usage')
     const api = useUsageFilters('30d')

@@ -22,7 +22,7 @@ type AuditLogProps = { events: AuditEvent[]; workspaceName: string; now: number;
 const LOADED_DAYS = 365
 type Loaded = { result: WorkspaceAuditResult; now: number }
 
-// The Audit log page of the Settings dialog. Mounted each time the page opens, so every opening
+// The Audit log page of Settings. Mounted each time the page opens, so every opening
 // reads the log afresh.
 export function AuditLogPage({ workspaceName }: { workspaceName: string }) {
     const [loaded, setLoaded] = useState<Loaded | null>(null)
@@ -58,7 +58,7 @@ function AuditLogPanel({ events, workspaceName, now, loading, truncated }: Audit
 
     useSettingsSubPage(open ? { key: open.id, icon: CATEGORY_ICONS[auditCategoryOf(open)], title: text.actorName(open.actor), description: text.sentence(open), onBack: () => setOpenId(null), backLabel: text.t('title') } : null)
 
-    // The Settings dialog scrolls the page: no scroll area of its own here.
+    // Settings scroll the page: no scroll area of its own here.
     return (
         <PanelSteps stepKey={open ? 'event' : 'log'} depth={open ? 1 : 0}>
             {loading ? (

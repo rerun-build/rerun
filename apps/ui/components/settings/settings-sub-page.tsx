@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useEffectEvent, type ComponentType, type ReactNode } from 'react'
 
-// What a page of the Settings dialog tells its header. With `onBack`, a step inside the page (change
+// What a page of Settings tells its header. With `onBack`, a step inside the page (change
 // the email, open a member, edit an alert) that the header names and goes back from. Without it, the
 // page's own first screen, which only adds to the entry's header (actions, a sharper description).
 export type SettingsSubPage = {

@@ -7,7 +7,7 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 
 export type TilesHeader = { icon: ComponentType<{ className?: string }> | ReactNode; title: string; description: string; backLabel?: string }
 
-// Billing is a page of the Settings dialog: its home and the pages it opens slide in under the
+// Billing is a page of Settings: its home and the pages it opens slide in under the
 // dialog's one header, which this reports to. The home only sharpens the description; any page past it
 // names itself, and goes back unless it ends a flow. `scrollKey` is a step inside a page, which also
 // starts at the top.

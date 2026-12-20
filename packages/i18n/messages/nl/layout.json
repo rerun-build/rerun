@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "Instellingen",
-        "description": "Je workspace en je account, op één plek.",
+        "workspaceSettings": "Workspace-instellingen",
+        "eyebrow": "Workspace-instellingen · {group}",
+        "back": "Terug naar de app",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "Workspace",
             "account": "Mijn account"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "team": "Team",
+            "plan": "Abonnement",
+            "developers": "Ontwikkelaars",
+            "activity": "Waarschuwingen en audit"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "Privacy",
                 "description": "Waar AI draait en wat het leest."
+            },
+            "storage": {
+                "label": "Opslag",
+                "description": "Wat de schijf van de machine vult."
             },
             "members": {
                 "label": "Leden",
@@ -332,23 +345,21 @@
                 "label": "Gebruik",
                 "description": "Wat de coworkers hebben uitgegeven, dag voor dag."
             },
-            "storage": {
-                "label": "Opslag",
-                "description": "Wat de schijf van de machine vult."
-            },
-            "developers": {
-                "label": "API & MCP",
-                "description": "API-sleutels, MCP en webhooks."
-            },
             "apiKeys": {
-                "label": "API-sleutels",
-                "title": "API-sleutels & MCP",
+                "label": "API-sleutels & MCP",
                 "description": "Sleutels en MCP-server voor je tools."
             },
             "webhooks": {
                 "label": "Webhooks",
-                "title": "Webhooks",
                 "description": "Events die naar je eigen endpoints worden gestuurd."
+            },
+            "coworkerNotifications": {
+                "label": "Meldingen",
+                "description": "Waarvoor je gestoord mag worden. Wordt meteen opgeslagen."
+            },
+            "alerts": {
+                "label": "Waarschuwingen",
+                "description": "Hoor het als runs mislukken of goedkeuringen blijven liggen."
             },
             "auditLog": {
                 "label": "Auditlog",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "E-mails",
                 "description": "Kies welke account-e-mails je ontvangt."
-            },
-            "notifications": {
-                "label": "Meldingen",
-                "description": "Wat je bereikt, en waar."
-            },
-            "coworkerNotifications": {
-                "label": "Coworkers",
-                "title": "Coworker-meldingen",
-                "description": "Waarvoor je gestoord mag worden. Wordt meteen opgeslagen."
-            },
-            "alerts": {
-                "label": "Waarschuwingen",
-                "title": "Waarschuwingen voor runs",
-                "description": "Hoor het als runs mislukken of goedkeuringen blijven liggen."
             },
             "preferences": {
                 "label": "Voorkeuren",

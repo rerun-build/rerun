@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "Ayarlar",
-        "description": "Çalışma alanınız ve hesabınız, tek yerde.",
+        "workspaceSettings": "Çalışma alanı ayarları",
+        "eyebrow": "Çalışma alanı ayarları · {group}",
+        "back": "Uygulamaya dön",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "Çalışma alanı",
             "account": "Hesabım"
+        },
+        "groups": {
+            "workspace": "Çalışma alanı",
+            "team": "Ekip",
+            "plan": "Plan",
+            "developers": "Geliştiriciler",
+            "activity": "Uyarılar ve denetim"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "Gizlilik",
                 "description": "YZ nerede çalışır, neyi okur."
+            },
+            "storage": {
+                "label": "Depolama",
+                "description": "Makinenin diskini neler dolduruyor."
             },
             "members": {
                 "label": "Üyeler",
@@ -332,23 +345,21 @@
                 "label": "Kullanım",
                 "description": "Coworker'ların günlük harcadıkları."
             },
-            "storage": {
-                "label": "Depolama",
-                "description": "Makinenin diskini neler dolduruyor."
-            },
-            "developers": {
-                "label": "API ve MCP",
-                "description": "API anahtarları, MCP ve webhook'lar."
-            },
             "apiKeys": {
-                "label": "API anahtarları",
-                "title": "API anahtarları ve MCP",
+                "label": "API anahtarları ve MCP",
                 "description": "Araçlarınız için anahtarlar ve MCP sunucusu."
             },
             "webhooks": {
                 "label": "Webhook'lar",
-                "title": "Webhook'lar",
                 "description": "Kendi uç noktalarınıza gönderilen olaylar."
+            },
+            "coworkerNotifications": {
+                "label": "Bildirimler",
+                "description": "Sizi rahatsız etmeye değecek şeyler. Siz değiştirdikçe kaydedilir."
+            },
+            "alerts": {
+                "label": "Uyarılar",
+                "description": "Çalıştırmalar başarısız olduğunda veya onaylar biriktiğinde haberdar olun."
             },
             "auditLog": {
                 "label": "Denetim günlüğü",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "E-postalar",
                 "description": "Hangi hesap e-postalarını alacağınızı seçin."
-            },
-            "notifications": {
-                "label": "Bildirimler",
-                "description": "Size ne ulaşır ve nereden."
-            },
-            "coworkerNotifications": {
-                "label": "Coworker'lar",
-                "title": "Coworker bildirimleri",
-                "description": "Sizi rahatsız etmeye değecek şeyler. Siz değiştirdikçe kaydedilir."
-            },
-            "alerts": {
-                "label": "Uyarılar",
-                "title": "Çalıştırma uyarıları",
-                "description": "Çalıştırmalar başarısız olduğunda veya onaylar biriktiğinde haberdar olun."
             },
             "preferences": {
                 "label": "Tercihler",

@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "Impostazioni",
-        "description": "Il tuo workspace e il tuo account, in un solo posto.",
+        "workspaceSettings": "Impostazioni del workspace",
+        "eyebrow": "Impostazioni del workspace · {group}",
+        "back": "Torna all'app",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "Workspace",
             "account": "Il mio account"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "team": "Team",
+            "plan": "Piano",
+            "developers": "Sviluppatori",
+            "activity": "Avvisi e controllo"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "Privacy",
                 "description": "Dove gira l'AI e cosa legge."
+            },
+            "storage": {
+                "label": "Archiviazione",
+                "description": "Cosa occupa il disco della macchina."
             },
             "members": {
                 "label": "Membri",
@@ -332,23 +345,21 @@
                 "label": "Utilizzo",
                 "description": "Quanto hanno speso i coworker, giorno per giorno."
             },
-            "storage": {
-                "label": "Archiviazione",
-                "description": "Cosa occupa il disco della macchina."
-            },
-            "developers": {
-                "label": "API e MCP",
-                "description": "Chiavi API, MCP e webhook."
-            },
             "apiKeys": {
-                "label": "Chiavi API",
-                "title": "Chiavi API e MCP",
+                "label": "Chiavi API e MCP",
                 "description": "Chiavi e server MCP per i tuoi strumenti."
             },
             "webhooks": {
                 "label": "Webhook",
-                "title": "Webhook",
                 "description": "Eventi inviati ai tuoi endpoint."
+            },
+            "coworkerNotifications": {
+                "label": "Notifiche",
+                "description": "Cosa vale la pena di interromperti. Salvato man mano."
+            },
+            "alerts": {
+                "label": "Avvisi",
+                "description": "Scopri quando le esecuzioni falliscono o le approvazioni si accumulano."
             },
             "auditLog": {
                 "label": "Registro di controllo",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "Email",
                 "description": "Scegli quali email dell'account ricevere."
-            },
-            "notifications": {
-                "label": "Notifiche",
-                "description": "Cosa ti raggiunge, e dove."
-            },
-            "coworkerNotifications": {
-                "label": "Coworker",
-                "title": "Notifiche dei coworker",
-                "description": "Cosa vale la pena di interromperti. Salvato man mano."
-            },
-            "alerts": {
-                "label": "Avvisi",
-                "title": "Avvisi sulle esecuzioni",
-                "description": "Scopri quando le esecuzioni falliscono o le approvazioni si accumulano."
             },
             "preferences": {
                 "label": "Preferenze",

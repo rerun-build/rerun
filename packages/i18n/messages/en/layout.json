@@ -363,10 +363,19 @@
     },
     "settings": {
         "title": "Settings",
-        "description": "Your workspace and your account, in one place.",
+        "workspaceSettings": "Workspace settings",
+        "eyebrow": "Workspace settings · {group}",
+        "back": "Back to app",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "Workspace",
             "account": "My account"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "team": "Team",
+            "plan": "Plan",
+            "developers": "Developers",
+            "activity": "Alerts & audit"
         },
         "entries": {
             "general": {
@@ -376,6 +385,10 @@
             "privacy": {
                 "label": "Privacy",
                 "description": "Where AI runs and what it reads."
+            },
+            "storage": {
+                "label": "Storage",
+                "description": "What takes up the machine's disk."
             },
             "members": {
                 "label": "Members",
@@ -393,23 +406,21 @@
                 "label": "Usage",
                 "description": "What the coworkers spent, day by day."
             },
-            "storage": {
-                "label": "Storage",
-                "description": "What takes up the machine's disk."
-            },
-            "developers": {
-                "label": "API & MCP",
-                "description": "API keys, MCP and webhooks."
-            },
             "apiKeys": {
-                "label": "API keys",
-                "title": "API keys & MCP",
+                "label": "API keys & MCP",
                 "description": "Keys and the MCP server for your tools."
             },
             "webhooks": {
                 "label": "Webhooks",
-                "title": "Webhooks",
                 "description": "Events sent to your own endpoints."
+            },
+            "coworkerNotifications": {
+                "label": "Notifications",
+                "description": "What is worth interrupting you for. Saved as you go."
+            },
+            "alerts": {
+                "label": "Alerts",
+                "description": "Hear when runs fail or approvals pile up."
             },
             "auditLog": {
                 "label": "Audit log",
@@ -426,20 +437,6 @@
             "emails": {
                 "label": "Emails",
                 "description": "Choose which account emails you receive."
-            },
-            "notifications": {
-                "label": "Notifications",
-                "description": "What reaches you, and where."
-            },
-            "coworkerNotifications": {
-                "label": "Coworkers",
-                "title": "Coworker notifications",
-                "description": "What is worth interrupting you for. Saved as you go."
-            },
-            "alerts": {
-                "label": "Alerts",
-                "title": "Run alerts",
-                "description": "Hear when runs fail or approvals pile up."
             },
             "preferences": {
                 "label": "Preferences",

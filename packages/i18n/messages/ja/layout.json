@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "設定",
-        "description": "ワークスペースとアカウントを、ひとつの場所で。",
+        "workspaceSettings": "ワークスペースの設定",
+        "eyebrow": "ワークスペースの設定 · {group}",
+        "back": "アプリに戻る",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "ワークスペース",
             "account": "マイアカウント"
+        },
+        "groups": {
+            "workspace": "ワークスペース",
+            "team": "チーム",
+            "plan": "プラン",
+            "developers": "開発者",
+            "activity": "アラートと監査"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "プライバシー",
                 "description": "AIの実行場所と読み取る内容。"
+            },
+            "storage": {
+                "label": "ストレージ",
+                "description": "マシンのディスクの使用内容を表示します。"
             },
             "members": {
                 "label": "メンバー",
@@ -332,23 +345,21 @@
                 "label": "使用状況",
                 "description": "コワーカーが使った量を、日ごとに表示します。"
             },
-            "storage": {
-                "label": "ストレージ",
-                "description": "マシンのディスクの使用内容を表示します。"
-            },
-            "developers": {
-                "label": "APIとMCP",
-                "description": "APIキー、MCP、Webhook。"
-            },
             "apiKeys": {
-                "label": "APIキー",
-                "title": "APIキーとMCP",
+                "label": "APIキーとMCP",
                 "description": "ツール用のキーとMCPサーバー。"
             },
             "webhooks": {
                 "label": "Webhook",
-                "title": "Webhook",
                 "description": "自分のエンドポイントに送信されるイベント。"
+            },
+            "coworkerNotifications": {
+                "label": "通知",
+                "description": "通知を受け取る価値があるもの。変更は自動で保存されます。"
+            },
+            "alerts": {
+                "label": "アラート",
+                "description": "実行の失敗や承認の滞留を知らせます。"
             },
             "auditLog": {
                 "label": "監査ログ",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "メール",
                 "description": "受け取るアカウントのメールを選びます。"
-            },
-            "notifications": {
-                "label": "通知",
-                "description": "届く内容と届け先。"
-            },
-            "coworkerNotifications": {
-                "label": "コワーカー",
-                "title": "コワーカーの通知",
-                "description": "通知を受け取る価値があるもの。変更は自動で保存されます。"
-            },
-            "alerts": {
-                "label": "アラート",
-                "title": "実行アラート",
-                "description": "実行の失敗や承認の滞留を知らせます。"
             },
             "preferences": {
                 "label": "環境設定",

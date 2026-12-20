@@ -30,31 +30,39 @@ export const KNOWLEDGE_BASE_TABS = ['company', 'proposals', 'published', 'files'
 
 export type KnowledgeBaseTab = (typeof KNOWLEDGE_BASE_TABS)[number]
 
-// The pages of the one Settings dialog: the workspace's on one side, the person's on the other.
-// Billing is where every openBilling() of an admin lands, except in a workspace an organization
-// bills, where it opens the organization's page. `developers` and `notifications` are groups: each
-// opens its first sub-entry.
-export type SettingsPage =
-    | 'general'
-    | 'privacy'
-    | 'members'
-    | 'roles'
-    | 'billing'
-    | 'usage'
-    | 'storage'
-    | 'developers'
-    | 'api_keys'
-    | 'webhooks'
-    | 'audit_log'
-    | 'notifications'
-    | 'coworker_notifications'
-    | 'alerts'
-    | 'profile'
-    | 'security'
-    | 'emails'
-    | 'preferences'
+// The pages of Settings: the workspace's on one side, the person's on the other, each its own place
+// with its own navigation. Billing is where every openBilling() of an admin lands, except in a
+// workspace an organization bills, where it opens the organization's page.
+const SETTINGS_PAGES = [
+    'general',
+    'privacy',
+    'storage',
+    'members',
+    'roles',
+    'billing',
+    'usage',
+    'api_keys',
+    'webhooks',
+    'coworker_notifications',
+    'alerts',
+    'audit_log',
+    'profile',
+    'security',
+    'emails',
+    'preferences',
+] as const
 
-// The workspace panels that are now a page of the Settings dialog rather than a dialog of their own.
+export type SettingsPage = (typeof SETTINGS_PAGES)[number]
+
+export type SettingsScope = 'workspace' | 'account'
+
+const ACCOUNT_PAGES: readonly SettingsPage[] = ['profile', 'security', 'emails', 'preferences']
+
+export const settingsScopeOf = (page: SettingsPage): SettingsScope => (ACCOUNT_PAGES.includes(page) ? 'account' : 'workspace')
+
+export const isSettingsPage = (value: string | null | undefined): value is SettingsPage => (SETTINGS_PAGES as readonly string[]).includes(value ?? '')
+
+// The workspace panels that are now a page of Settings rather than a dialog of their own.
 export const PANEL_SETTINGS_PAGE: Partial<Record<WorkspaceDialogPanel, SettingsPage>> = {
     workspace: 'general',
     members: 'members',

@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useCan } from '@/hooks/useCan'
 
-// The Privacy page of the Settings dialog. Each choice is saved as it is made, and put back if the
+// The Privacy page of Settings. Each choice is saved as it is made, and put back if the
 // hub refuses it.
 export function WorkspacePrivacyPage() {
     const t = useTranslations('workspace.settings')

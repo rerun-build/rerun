@@ -302,10 +302,19 @@
     },
     "settings": {
         "title": "Einstellungen",
-        "description": "Dein Workspace und dein Konto, an einem Ort.",
+        "workspaceSettings": "Workspace-Einstellungen",
+        "eyebrow": "Workspace-Einstellungen · {group}",
+        "back": "Zurück zur App",
+        "escKey": "Esc",
         "scopes": {
-            "workspace": "Workspace",
             "account": "Mein Konto"
+        },
+        "groups": {
+            "workspace": "Workspace",
+            "team": "Team",
+            "plan": "Tarif",
+            "developers": "Entwickler",
+            "activity": "Warnungen und Audit"
         },
         "entries": {
             "general": {
@@ -315,6 +324,10 @@
             "privacy": {
                 "label": "Datenschutz",
                 "description": "Wo KI läuft und was sie liest."
+            },
+            "storage": {
+                "label": "Speicher",
+                "description": "Was die Festplatte der Maschine belegt."
             },
             "members": {
                 "label": "Mitglieder",
@@ -332,23 +345,21 @@
                 "label": "Verbrauch",
                 "description": "Was die Coworker ausgegeben haben, Tag für Tag."
             },
-            "storage": {
-                "label": "Speicher",
-                "description": "Was die Festplatte der Maschine belegt."
-            },
-            "developers": {
-                "label": "API & MCP",
-                "description": "API-Schlüssel, MCP und Webhooks."
-            },
             "apiKeys": {
-                "label": "API-Schlüssel",
-                "title": "API-Schlüssel & MCP",
+                "label": "API-Schlüssel & MCP",
                 "description": "Schlüssel und MCP-Server für deine Tools."
             },
             "webhooks": {
                 "label": "Webhooks",
-                "title": "Webhooks",
                 "description": "Ereignisse, die an deine eigenen Endpunkte gesendet werden."
+            },
+            "coworkerNotifications": {
+                "label": "Benachrichtigungen",
+                "description": "Wofür es sich lohnt, dich zu unterbrechen. Wird automatisch gespeichert."
+            },
+            "alerts": {
+                "label": "Warnungen",
+                "description": "Erfahre, wenn Ausführungen fehlschlagen oder Freigaben liegen bleiben."
             },
             "auditLog": {
                 "label": "Audit-Log",
@@ -365,20 +376,6 @@
             "emails": {
                 "label": "E-Mails",
                 "description": "Wähle, welche Konto-E-Mails du erhältst."
-            },
-            "notifications": {
-                "label": "Benachrichtigungen",
-                "description": "Was dich erreicht und wo."
-            },
-            "coworkerNotifications": {
-                "label": "Coworker",
-                "title": "Coworker-Benachrichtigungen",
-                "description": "Wofür es sich lohnt, dich zu unterbrechen. Wird automatisch gespeichert."
-            },
-            "alerts": {
-                "label": "Warnungen",
-                "title": "Ausführungswarnungen",
-                "description": "Erfahre, wenn Ausführungen fehlschlagen oder Freigaben liegen bleiben."
             },
             "preferences": {
                 "label": "Präferenzen",
